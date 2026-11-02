@@ -53,6 +53,14 @@ func run(g: Node, t: SceneTree) -> void:
 	var f: FileAccess = FileAccess.open("res://tests/artifacts/passive-v1-controlled.json", FileAccess.WRITE)
 	f.store_string(JSON.stringify(rows, "  "))
 	g.sell_tower(tower)
+	# tooltips say how Agony works on bleed and what Fracture costs on poison (user, 2026-11-02)
+	var HT = preload("res://ui/hud_towers.gd")
+	var tip_sd: String = HT.passive_tip({"passive": "swift_decay", "tier": 5})
+	var tip_bp: String = HT.passive_tip({"passive": "breaking_point", "tier": 5})
+	var tip_cm: String = HT.passive_tip({"passive": "chain_master", "tier": 5})
+	t.check(tip_sd.contains("×1.6") and not tip_sd.contains("{"), "Agony tooltip explains the distance-based bleed with its multiplier", tip_sd)
+	t.check(tip_bp.contains("1") and tip_bp.to_lower().contains("poison") and not tip_bp.contains("{"), "Fracture tooltip names its poison stack-cap cost", tip_bp)
+	t.check(not tip_cm.contains("[color=#C4BEB0]"), "passives without a note get no extra line")
 	t.finish()
 
 func _acquisition(g: Node, tower: Node, t: SceneTree) -> void:

@@ -655,6 +655,8 @@
     "passive_abbr_harvest": "RH",
     "passive_family_harvest": "öldürme başına mana",
     "passive_value_harvest": "Öldürme başına +{n} mana",
+    "passive_note_swift_decay": "Kanama zamana değil yürünen mesafeye bağlı: karo başına hasar ×{x}, kanama aşıları her {d} karoda. Duran düşman kanamaz.",
+    "passive_note_breaking_point": "Zehir: eşiği yığın tavanıdır; tavan da {n} düşer (en yüksek zehir hasarı azalır).",
     "msg_wave_cleared_reward": "{n}. dalga temizlendi: +{reward} mana."
   }
 }

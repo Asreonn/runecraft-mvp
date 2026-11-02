@@ -22,3 +22,9 @@ static func t(key: String, vals: Dictionary = {}) -> String:
 	for k in vals:
 		s = s.replace("{%s}" % k, str(vals[k]))
 	return s
+
+
+static func has(key: String) -> bool:
+	if _ui.is_empty():
+		load_lang("en")
+	return _ui.has(key)

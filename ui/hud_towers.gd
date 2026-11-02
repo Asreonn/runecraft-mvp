@@ -55,6 +55,12 @@ static func passive_tip(item: Dictionary, tower = null) -> String:
 	var text := "[b]%s · %s[/b]\n" % [T.t("passive_" + id), T.t("passive_tier", {"n": int(item.tier)})]
 	text += T.t("passive_value_" + id, {"x": Towers.value(ps, id, "x") + 1.0} if id == "swift_decay" else _values(ps, id))
 	text += "\n" + T.t("passive_boosts", {"family": T.t("passive_family_" + id)})
+	if T.has("passive_note_" + id):          # how it really works where that is not obvious (user, 2026-11-02)
+		var nv := _values(ps, id)
+		if id == "swift_decay":
+			var x: float = Towers.value(ps, id, "x") + 1.0
+			nv = {"x": snappedf(x, 0.01), "d": snappedf(1.0 / x, 0.01)}
+		text += "\n[color=#C4BEB0]%s[/color]" % T.t("passive_note_" + id, nv)
 	if tower != null and not Towers.has_effect(tower.game.rl.compile_recipe(tower.rune) if tower.rune != null else {}, item):
 		text += "\n[color=#FF8C83]%s[/color]" % T.t("passive_no_effect")
 	return text

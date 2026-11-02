@@ -655,6 +655,8 @@
     "passive_abbr_harvest": "SS",
     "passive_family_harvest": "mana per kill",
     "passive_value_harvest": "+{n} mana / kill",
+    "passive_note_swift_decay": "Bleed counts tiles walked, not time: damage per tile ×{x}, bleed grafts every {d} tile. A standing enemy does not bleed.",
+    "passive_note_breaking_point": "Poison: its threshold is the stack cap, so the cap also drops by {n} (lower top poison damage).",
     "msg_wave_cleared_reward": "Wave {n} cleared: +{reward} mana."
   }
 }
