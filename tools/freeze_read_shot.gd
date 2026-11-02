@@ -59,6 +59,8 @@ func _measure(spd: int, sim_span: float) -> Dictionary:
 	var open := {}            # eid -> {t0 sim, r0 usec, until, ext, refreeze}
 	var last_end := {}        # eid -> sim time of the last thaw
 	var eps: Array = []
+	var frozen_frames := 0
+	var settled_frames := 0                     # frozen and the shell back at rest (snap finished)
 	var strip := -1
 	var t_start: float = game.now
 	while game.now - t_start < sim_span:
@@ -71,6 +73,10 @@ func _measure(spd: int, sim_span: float) -> Dictionary:
 			var fu := float(e.frozen_until)
 			if game.now < fu:
 				seen[e.eid] = true
+				frozen_frames += 1
+				var rec = e.get_meta("ice_shell") if e.has_meta("ice_shell") else null
+				if rec != null and is_instance_valid(rec.node) and rec.node.scale.x < 1.05:
+					settled_frames += 1
 				if not open.has(e.eid):
 					open[e.eid] = {"t0": game.now, "r0": r, "until": fu, "ext": 0,
 						"refreeze": last_end.has(e.eid) and game.now - float(last_end[e.eid]) < 0.5}
@@ -91,7 +97,8 @@ func _measure(spd: int, sim_span: float) -> Dictionary:
 			await RenderingServer.frame_post_draw
 			root.get_texture().get_image().save_png("%s/speed%d_%02d.png" % [shot, spd, strip])
 			strip += 1
-	var out := {"speed": spd, "sim_span": sim_span, "episodes": eps.size()}
+	var out := {"speed": spd, "sim_span": sim_span, "episodes": eps.size(), "frozen_frames": frozen_frames,
+		"settled_share": snappedf(float(settled_frames) / maxf(1.0, frozen_frames), 0.01)}
 	for cls in ["single", "merged", "refreeze"]:
 		var sub := eps.filter(func(x): return (cls == "single" and x.ext == 0 and not x.refreeze) or (cls == "merged" and x.ext > 0) or (cls == "refreeze" and x.refreeze))
 		var sims: Array = sub.map(func(x): return x.sim)

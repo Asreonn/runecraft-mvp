@@ -1,0 +1,25 @@
+{
+ "episodes": 27,
+ "frozen_frames": 113,
+ "merged": {
+  "n": 0,
+  "real_median": 0.0,
+  "real_min": 0.0,
+  "sim_median": 0.0
+ },
+ "refreeze": {
+  "n": 0,
+  "real_median": 0.0,
+  "real_min": 0.0,
+  "sim_median": 0.0
+ },
+ "settled_share": 0.66,
+ "sim_span": 40.0,
+ "single": {
+  "n": 27,
+  "real_median": 0.21,
+  "real_min": 0.13,
+  "sim_median": 0.66
+ },
+ "speed": 3
+}

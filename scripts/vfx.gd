@@ -255,7 +255,7 @@ func puff(at: Vector3, c: Color) -> void:
 ## of stacking a second translucent shell (stacked shells read as solid white). The onset "snap" runs in REAL time so
 ## it stays visible at 3x; the thaw shatters into a few shards so the end is visible too (user, 2026-11-02, T01:
 ## make the freeze noticeable at 3x without changing any number, and never look frozen after it ends).
-const SHELL_SNAP_MS := 160.0
+const SHELL_SNAP_MS := 80.0          # short: at 3x a freeze lasts ~0.21 s real, most of it must show the settled shell
 
 func freeze(e, _dur: float) -> void:
 	var rec = e.get_meta("ice_shell") if e.has_meta("ice_shell") else null
@@ -558,7 +558,7 @@ func _update_fx(dt: float) -> void:
 					f.life = 0.0
 				else:
 					var k := clampf(float(Time.get_ticks_msec() - int(f.born_ms)) / SHELL_SNAP_MS, 0.0, 1.0)
-					n.scale = Vector3.ONE * (1.0 + 0.35 * (1.0 - k) * (1.0 - k))   # real-time snap, also at 3x
+					n.scale = Vector3.ONE * (1.0 + 0.25 * (1.0 - k) * (1.0 - k))   # real-time snap, also at 3x
 			"cell":
 				# additive cell tint stays under enemies (user, 2026-11-02: area cells must not hide them; was 0.75)
 				f.mat.albedo_color.a = 0.0 if t < 0.0 else 0.35 * (1.0 - t) * minf(1.0, t * 8.0 + 0.3)
