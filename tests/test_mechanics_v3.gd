@@ -196,4 +196,19 @@ func run(game, t) -> void:
 	game.now += badges.LINGER + 0.1
 	t.check(badges.badges(7).is_empty() and not cb2.graft_recent.has(7), "families expire after LINGER and the record is dropped")
 	badges.free()
+	# T01 readability (user, 2026-11-02): one ice shell per frozen enemy, removed the frame the freeze ends
+	var fz = _enemy(game)
+	var vf = game.vfx
+	fz.frozen_until = game.now + 1.0
+	vf.freeze(fz, 1.0)
+	fz.frozen_until = game.now + 1.5
+	vf.freeze(fz, 0.5)
+	var shells: Array = vf.fx.filter(func(f): return f.kind == "shell" and f.get("e") == fz)
+	t.check(shells.size() == 1, "a re-freeze extends the one ice shell instead of stacking another", str(shells.size()))
+	game.now += 1.2
+	vf._update_fx(0.0)
+	t.check(vf.fx.filter(func(f): return f.kind == "shell" and f.get("e") == fz).size() == 1, "the shell stays while the enemy is still frozen")
+	game.now += 0.4
+	vf._update_fx(0.0)
+	t.check(vf.fx.filter(func(f): return f.kind == "shell" and f.get("e") == fz).is_empty() and not fz.has_meta("ice_shell"), "the shell is gone the frame the freeze ends")
 	t.finish()

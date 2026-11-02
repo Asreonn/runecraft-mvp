@@ -1,0 +1,23 @@
+{
+ "episodes": 28,
+ "merged": {
+  "n": 0,
+  "real_median": 0.0,
+  "real_min": 0.0,
+  "sim_median": 0.0
+ },
+ "refreeze": {
+  "n": 0,
+  "real_median": 0.0,
+  "real_min": 0.0,
+  "sim_median": 0.0
+ },
+ "sim_span": 40.0,
+ "single": {
+  "n": 28,
+  "real_median": 0.61,
+  "real_min": 0.56,
+  "sim_median": 0.61
+ },
+ "speed": 1
+}

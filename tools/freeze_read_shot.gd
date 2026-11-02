@@ -2,12 +2,13 @@ extends SceneTree
 ## T01 readability (user, 2026-11-02): is a freeze noticeable at 1× and 3× game speed? Two ice towers on the
 ## classic map fight a real wave; for every freeze episode this measures how long the enemy is shown frozen in REAL
 ## time (and frames), and saves a strip of frames around one freeze at each speed.
-##   gamescope --backend headless -w 1920 -h 1080 -- godot --path . --resolution 1920x1080 --script res://tools/freeze_read_shot.gd -- --world classic --seed 3 --shot DIR
+##   gamescope --backend headless -w 1920 -h 1080 -- godot --path . --resolution 1920x1080 --script res://tools/freeze_read_shot.gd -- --world classic --seed 3 --speed 1|3 --shot DIR
 
 const RECIPES := ["ice5", "ice4"]
 
 var game
 var shot := "tests/artifacts/freeze_read"
+var speed := 1
 
 
 func _initialize() -> void:
@@ -15,6 +16,8 @@ func _initialize() -> void:
 	for i in a.size():
 		if a[i] == "--shot" and i + 1 < a.size():
 			shot = a[i + 1]
+		if a[i] == "--speed" and i + 1 < a.size():
+			speed = int(a[i + 1])
 	_run.call_deferred()
 
 
@@ -40,50 +43,62 @@ func _run() -> void:
 	game.cam_rig.focus(mid / maxf(1.0, built), 9.0)
 	game.cam_rig.snap_now()
 	DirAccess.make_dir_recursive_absolute(shot)
-	var res := {}
-	for speed in [1, 3]:
-		game.wave = 7
-		game.start_wave()
-		game.set_speed(speed)
-		res[str(speed)] = await _measure(speed, 20.0)
+	game.wave = 7
+	game.start_wave()
+	game.set_speed(speed)
+	var res := await _measure(speed, 40.0)
 	print("FREEZE_READ " + JSON.stringify(res))
-	FileAccess.open(shot + "/freeze_read.json", FileAccess.WRITE).store_string(JSON.stringify(res, " "))
+	FileAccess.open("%s/freeze_read_speed%d.json" % [shot, speed], FileAccess.WRITE).store_string(JSON.stringify(res, " "))
 	quit(0)
 
 
-## Real-time length of each freeze episode as the player sees it (enemy flagged frozen), plus one strip of frames.
-func _measure(speed: int, secs: float) -> Dictionary:
-	var since: Dictionary = {}          # enemy id -> [real start usec, frames]
-	var real_ms: Array = []
-	var frames: Array = []
+## Same seed, towers and wave at either speed; measured over the same SIMULATED span. Per freeze episode (enemy goes
+## frozen -> not frozen): simulated and real length, how often it was extended while frozen (merged freezes), and
+## whether it started within 0.5 sim s of the previous thaw of that enemy (re-freeze).
+func _measure(spd: int, sim_span: float) -> Dictionary:
+	var open := {}            # eid -> {t0 sim, r0 usec, until, ext, refreeze}
+	var last_end := {}        # eid -> sim time of the last thaw
+	var eps: Array = []
 	var strip := -1
-	var end := Time.get_ticks_msec() + int(secs * 1000.0)
-	while Time.get_ticks_msec() < end:
+	var t_start: float = game.now
+	while game.now - t_start < sim_span:
 		await process_frame
-		var now := Time.get_ticks_usec()
-		var frozen_now := {}
+		var r := Time.get_ticks_usec()
+		var seen := {}
 		for e in game.enemies:
-			if is_instance_valid(e) and e.alive and game.now < float(e.frozen_until):
-				frozen_now[e.eid] = e
-		for id in frozen_now:
-			if not since.has(id):
-				since[id] = [now, 0]
-				if strip < 0:
-					strip = 0
-					game.cam_rig.focus(frozen_now[id].global_position, 6.0)
-					game.cam_rig.snap_now()
-			since[id][1] += 1
-		for id in since.keys():
-			if not frozen_now.has(id):
-				real_ms.append((now - int(since[id][0])) / 1000.0)
-				frames.append(int(since[id][1]))
-				since.erase(id)
+			if not is_instance_valid(e) or not e.alive:
+				continue
+			var fu := float(e.frozen_until)
+			if game.now < fu:
+				seen[e.eid] = true
+				if not open.has(e.eid):
+					open[e.eid] = {"t0": game.now, "r0": r, "until": fu, "ext": 0,
+						"refreeze": last_end.has(e.eid) and game.now - float(last_end[e.eid]) < 0.5}
+					if strip < 0:
+						strip = 0
+						game.cam_rig.focus(e.global_position, 6.0)
+						game.cam_rig.snap_now()
+				elif fu > float(open[e.eid].until) + 1e-6:
+					open[e.eid].ext += 1
+					open[e.eid].until = fu
+		for id in open.keys():
+			if not seen.has(id):
+				var o: Dictionary = open[id]
+				eps.append({"sim": game.now - float(o.t0), "real": (r - int(o.r0)) / 1e6, "ext": int(o.ext), "refreeze": bool(o.refreeze)})
+				last_end[id] = game.now
+				open.erase(id)
 		if strip >= 0 and strip < 8:
 			await RenderingServer.frame_post_draw
-			root.get_texture().get_image().save_png("%s/speed%d_%02d.png" % [shot, speed, strip])
+			root.get_texture().get_image().save_png("%s/speed%d_%02d.png" % [shot, spd, strip])
 			strip += 1
-	real_ms.sort()
-	frames.sort()
-	var n := real_ms.size()
-	return {"episodes": n, "real_ms_median": real_ms[n / 2] if n > 0 else 0.0, "real_ms_min": real_ms[0] if n > 0 else 0.0,
-		"real_ms_max": real_ms[n - 1] if n > 0 else 0.0, "frames_median": frames[n / 2] if n > 0 else 0}
+	var out := {"speed": spd, "sim_span": sim_span, "episodes": eps.size()}
+	for cls in ["single", "merged", "refreeze"]:
+		var sub := eps.filter(func(x): return (cls == "single" and x.ext == 0 and not x.refreeze) or (cls == "merged" and x.ext > 0) or (cls == "refreeze" and x.refreeze))
+		var sims: Array = sub.map(func(x): return x.sim)
+		var reals: Array = sub.map(func(x): return x.real)
+		sims.sort()
+		reals.sort()
+		var n := sims.size()
+		out[cls] = {"n": n, "sim_median": snappedf(sims[n / 2], 0.01) if n > 0 else 0.0, "real_median": snappedf(reals[n / 2], 0.01) if n > 0 else 0.0,
+			"real_min": snappedf(reals[0], 0.01) if n > 0 else 0.0}
+	return out
