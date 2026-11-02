@@ -1,0 +1,60 @@
+{
+  "compared_before": 2064,
+  "compared_after": 2072,
+  "changed": [
+    {
+      "path": "TODO.md",
+      "before_sha256": "29a45ba046cd09d2cd8ddcde67c9947f4b8e001e50007bd816161fd34d561654",
+      "after_sha256": "7b808f8f83d361d3e7d6097b24cf68f4aec689c0fd3cf7df3d8c4e9c04791468"
+    },
+    {
+      "path": "tools/analyze_graft_targeted.py",
+      "before_sha256": null,
+      "after_sha256": "5513c32cb587eaea12197831f0ecdcd2aeb42e293f60d21b27ac58927cbda6f9"
+    },
+    {
+      "path": "tools/audit_graft_targeted.py",
+      "before_sha256": null,
+      "after_sha256": "9f546f38cf893382a7e0d24fd8ba7e261cf47d076620dc7e83051a7378d2563e"
+    },
+    {
+      "path": "tools/build_graft_targeted_report.py",
+      "before_sha256": null,
+      "after_sha256": "1cc1509d4bfa4d29d99cd66a00e1e23e38e225b2598a392e3118d4e70fb67a9b"
+    },
+    {
+      "path": "tools/graft_checkpoint_probe.gd",
+      "before_sha256": null,
+      "after_sha256": "fe948811e3989134b9813ee222071081911901e0b0726ffe9f7aa6afa27fbdca"
+    },
+    {
+      "path": "tools/graft_targeted.gd",
+      "before_sha256": null,
+      "after_sha256": "50a9af9b6255b4c5527a42f9da861a1623d3e33d71afc1d6561bcb9669ccb424"
+    },
+    {
+      "path": "tools/graft_targeted_spend.gd",
+      "before_sha256": null,
+      "after_sha256": "24207045575e6a83a460dd5651f7e647be673b793c2842bb597fe5a6edbbc914"
+    },
+    {
+      "path": "tools/progress_graft_targeted.py",
+      "before_sha256": null,
+      "after_sha256": "fa038bc172db946fcb17d1226c9fe175a96c32948e0afa2fdd77f66d195a78de"
+    },
+    {
+      "path": "tools/run_graft_targeted.py",
+      "before_sha256": null,
+      "after_sha256": "74cd25642e49580711639f2f20d277bf77542b789c238e055c5ec30ebe7001e8"
+    }
+  ],
+  "runtime_or_data_changes": [],
+  "game_rules_unchanged": true,
+  "diff_sha256": "f98a9d9fbdb54b3c57a4f81eef26f439d09a1ef090ce5784fdbcb90e945a1985",
+  "excluded": [
+    ".godot",
+    "tests/artifacts",
+    "*.uid",
+    "__pycache__"
+  ]
+}
