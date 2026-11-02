@@ -1,0 +1,485 @@
+[
+{
+"n": "icon_ab_armor_shred",
+"x": 2,
+"y": 2,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_ab_beetle_bite",
+"x": 30,
+"y": 2,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_ab_bleed",
+"x": 58,
+"y": 2,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_ab_brood",
+"x": 86,
+"y": 2,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_ab_burn",
+"x": 114,
+"y": 2,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_ab_chain",
+"x": 142,
+"y": 2,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_ab_chill",
+"x": 170,
+"y": 2,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_ab_concussion",
+"x": 198,
+"y": 2,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_ab_contagion",
+"x": 226,
+"y": 2,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_ab_crystallize",
+"x": 254,
+"y": 2,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_ab_dazzle",
+"x": 282,
+"y": 2,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_ab_electric_hit",
+"x": 310,
+"y": 2,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_ab_fire_hit",
+"x": 2,
+"y": 30,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_ab_fire_trail",
+"x": 30,
+"y": 30,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_ab_fragments",
+"x": 58,
+"y": 30,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_ab_freeze",
+"x": 86,
+"y": 30,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_ab_frost_nova",
+"x": 114,
+"y": 30,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_ab_golem_punch",
+"x": 142,
+"y": 30,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_ab_ground_slam",
+"x": 170,
+"y": 30,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_ab_heal_suppression",
+"x": 198,
+"y": 30,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_ab_ice_hit",
+"x": 226,
+"y": 30,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_ab_ice_shards",
+"x": 254,
+"y": 30,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_ab_illuminate",
+"x": 282,
+"y": 30,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_ab_intensity",
+"x": 310,
+"y": 30,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_ab_lava_blob",
+"x": 2,
+"y": 58,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_ab_lava_pool",
+"x": 30,
+"y": 58,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_ab_light_beam",
+"x": 58,
+"y": 58,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_ab_mana_mark",
+"x": 86,
+"y": 58,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_ab_mana_siphon",
+"x": 114,
+"y": 58,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_ab_meteor_area",
+"x": 142,
+"y": 58,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_ab_meteor_fragments",
+"x": 170,
+"y": 58,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_ab_meteor_shower",
+"x": 198,
+"y": 58,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_ab_meteor_strike",
+"x": 226,
+"y": 58,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_ab_overload",
+"x": 254,
+"y": 58,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_ab_pierce",
+"x": 282,
+"y": 58,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_ab_poison_tick",
+"x": 310,
+"y": 58,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_ab_push",
+"x": 2,
+"y": 86,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_ab_rupture",
+"x": 30,
+"y": 86,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_ab_splash",
+"x": 58,
+"y": 86,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_ab_stone_hit",
+"x": 86,
+"y": 86,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_ab_stone_skin",
+"x": 114,
+"y": 86,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_ab_swarm_focus",
+"x": 142,
+"y": 86,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_ab_toxic_stack",
+"x": 170,
+"y": 86,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_ab_water_hit",
+"x": 198,
+"y": 86,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_ab_wave",
+"x": 226,
+"y": 86,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_ab_wet",
+"x": 254,
+"y": 86,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_ab_wide_eruption",
+"x": 282,
+"y": 86,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_st_bleed",
+"x": 310,
+"y": 86,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_st_blind",
+"x": 2,
+"y": 114,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_st_burn",
+"x": 30,
+"y": 114,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_st_charge",
+"x": 58,
+"y": 114,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_st_cold",
+"x": 86,
+"y": 114,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_st_lit",
+"x": 114,
+"y": 114,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_st_mana_mark",
+"x": 142,
+"y": 114,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_st_poison",
+"x": 170,
+"y": 114,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_st_shred",
+"x": 198,
+"y": 114,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_st_slow",
+"x": 226,
+"y": 114,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_st_stun",
+"x": 254,
+"y": 114,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_st_wet",
+"x": 282,
+"y": 114,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_pa_blood_oath",
+"x": 310,
+"y": 114,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_pa_breaking_point",
+"x": 2,
+"y": 142,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_pa_chain_master",
+"x": 30,
+"y": 142,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_pa_echo",
+"x": 58,
+"y": 142,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_pa_expanse",
+"x": 86,
+"y": 142,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_pa_harvest",
+"x": 114,
+"y": 142,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_pa_lingering",
+"x": 142,
+"y": 142,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_pa_momentum",
+"x": 170,
+"y": 142,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_pa_soul_tether",
+"x": 198,
+"y": 142,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_pa_swift_decay",
+"x": 226,
+"y": 142,
+"w": 24,
+"h": 24
+}
+]

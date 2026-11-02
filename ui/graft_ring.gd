@@ -73,7 +73,8 @@ func open_for(slot: String, idx: int, from_pos = null) -> bool:
 		var a: Dictionary = all[i]
 		var locked: bool = int(a.grade) > int(donor.grade)
 		var s = Slot.new(game, "pick", i, Vector2(CH, CH))
-		s.set_node(donor)
+		s.glyph = UISkin.tex("icon_ab_" + str(a.id))      # the ability's own icon in its family colour (Penpot icons v8)
+		s.glyph_tint = S.FAMILY_TINT.get(str(donor.rune), S.ICON_FG)
 		s.locked = locked
 		s.hint = ""
 		var id := str(a.id)
@@ -283,13 +284,13 @@ func _input(ev: InputEvent) -> void:
 
 func _draw() -> void:
 	var k := _ease(open_t)
-	var col := Color(game.rune_colors(donor.rune).glow) if not donor.is_empty() else S.RUNE
+	var col: Color = S.FAMILY_TINT.get(str(donor.get("rune", "")), S.RUNE)
 	var c: Vector2 = from.lerp(centre, k)
 	# the donor's own disc: dark stone well + the engraved circle turning the other way, lit in the donor colour
 	draw_circle(c, (R + CH * 0.5 + 6.0) * k, Color(0.06, 0.06, 0.08, 0.86 * k))
 	draw_set_transform(c, -spin * 0.5, Vector2.ONE * k)
 	var d := (R + CH * 0.5) * 2.0
-	draw_texture_rect(UISkin.tex("craft_circle"), Rect2(Vector2(-d, -d) * 0.5, Vector2(d, d)), false, Color(col.lightened(0.2), 0.85))
+	draw_texture_rect(UISkin.tex("craft_circle"), Rect2(Vector2(-d, -d) * 0.5, Vector2(d, d)), false, Color(1, 1, 1, 0.9))   # the arena's own circle
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	draw_arc(c, (R + CH * 0.5 + 4.0) * k, 0.0, TAU, 64, Color(col, 0.55 + 0.25 * sin(spin * 3.0)), 2.0, true)
 	# conduit from the socket the rune was dropped on

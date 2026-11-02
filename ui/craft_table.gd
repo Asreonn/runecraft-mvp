@@ -369,7 +369,7 @@ func _nested(c: Vector2, node: Dictionary, level: int, out_ang: float) -> void:
 func _rune_col(node) -> Color:
 	if node == null:
 		return S.TRIM_LIGHT
-	return Color(game.rune_colors(node.rune).glow)
+	return S.FAMILY_TINT.get(str(node.rune), Color(game.rune_colors(node.rune).glow))   # = Penpot rune.* tokens
 
 
 func _process(dt: float) -> void:

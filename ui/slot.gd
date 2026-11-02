@@ -47,6 +47,8 @@ var no_effect: bool = false:
 		if no_effect != value:
 			no_effect = value
 			queue_redraw()
+var glyph: Texture2D = null           # an icon drawn instead of the rune (ability choices on the graft ring)
+var glyph_tint := Color.WHITE
 var locked: bool = false:
 	set(value):
 		if locked != value:
@@ -165,7 +167,14 @@ func _draw() -> void:
 		draw_texture_rect(UISkin.tex("slot5_glow_bad" if bad_t > drop_t else "slot5_glow"), r.grow(r.size.x * 0.25), false, Color(1, 1, 1, a))
 	draw_style_box(_box(st), r)
 	var well := r.grow(-r.size.x * 5.0 / 64.0)
-	if node != null:
+	if glyph != null:
+		var gs := size.x * 0.56
+		var gr := Rect2(r.get_center() - Vector2(gs, gs) * 0.5, Vector2(gs, gs))
+		draw_texture_rect(glyph, gr, false, Color(S.TEXT_MUTED, 0.6) if locked else glyph_tint.lerp(Color.WHITE, 0.15 * hover_t))
+		if locked:
+			var ls := minf(14.0, size.x * 0.3)
+			draw_texture_rect(UISkin.tex("icon_lock"), Rect2(r.end - Vector2(ls + 3.0, ls + 3.0), Vector2(ls, ls)), false, Color(1, 1, 1, 0.7))
+	elif node != null:
 		Icon.draw(self, well, node, game, dim, hover_t)
 	elif locked:
 		var ls := minf(22.0, size.x * 0.4)

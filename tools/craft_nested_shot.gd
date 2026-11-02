@@ -36,4 +36,18 @@ func _run() -> void:
 	var r: Rect2 = g.hud.table.get_global_rect()
 	img.get_region(Rect2i(r.grow(24))).save_png("%s/table.png" % out)
 	print("CRAFT_NESTED_SHOT ", r)
+	# the graft ring with ability icons: drop a Fire G5 on the Ice Shards socket
+	g.inventory[0] = {"rune": "fire", "grade": 5, "grafts": {}}
+	g.craft.base.grade = 5
+	g.hud.table.rebuild()
+	var sock = null
+	for a in g.hud.table.ab_slots:
+		if a.ability.id == "ice_shards":
+			sock = a.slot
+	g.hud.table.picker.open_for("ice_shards", 0, sock.position + sock.size * 0.5 if sock else null)
+	for _i in 40:
+		await process_frame
+	await RenderingServer.frame_post_draw
+	img = root.get_texture().get_image()
+	img.get_region(Rect2i(g.hud.table.get_global_rect().grow(24))).save_png("%s/ring.png" % out)
 	quit(0)

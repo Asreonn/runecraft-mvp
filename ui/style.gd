@@ -12,6 +12,12 @@ const MANA := Color("#5CB9FF")
 const GOOD := Color("#8ED45E")
 const BAD := Color("#F06A5A")
 const GOLD := Color("#F2C14E")
+## Icon tint per rune family = Penpot tokens rune.* (rc.core). Icons are single-colour glyphs; the family colour makes
+## them recognisable (user, 2026-11-02). Passives stay bone (icon.fg).
+const FAMILY_TINT := {"fire": Color("#FF9A3C"), "ice": Color("#A6E2F7"), "electric": Color("#B79BFF"), "poison": Color("#A6E35C"),
+	"water": Color("#5AA8F0"), "stone": Color("#C9B796"), "light": Color("#F6E08A"), "blood": Color("#E4505E"),
+	"meteor": Color("#FF74DA"), "volcano": Color("#FF6A1A"), "golem": Color("#6FF0D0"), "hive": Color("#F7C452"), "mana": Color("#D6FFF4")}
+const ICON_FG := Color("#ECE6D6")
 
 
 static var _fonts: Dictionary = {}
