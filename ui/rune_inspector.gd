@@ -127,7 +127,7 @@ func show_rune(n, src := {}) -> void:
 	item = RV.build(game, n)
 	picked_item = item
 	tree.set_item(item)
-	title.text = "%s  G%d" % [game.rl.rune_name(n.rune), int(n.grade)]
+	title.text = game.rl.node_label(n)
 	title.add_theme_color_override("font_color", RV.grade_color(int(n.grade)).lerp(S.TRIM_LIGHT, 0.45))
 	subtitle.text = game.rl.rune_identity(n.rune)
 	_show_detail(item)

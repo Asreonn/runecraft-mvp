@@ -10,6 +10,7 @@ const Slot := preload("res://ui/slot.gd")
 const UISkin := preload("res://ui/skin.gd")
 const T := preload("res://ui/i18n.gd")
 
+var picker
 var game
 var hud
 var base_slot
@@ -33,6 +34,8 @@ const COL_X := 250.0             # output column
 
 func _init(g, h) -> void:
 	game = g
+	picker = preload("res://ui/graft_picker.gd").new(game)
+	add_child(picker)
 	hud = h
 	custom_minimum_size = Vector2(388, 236)
 	mouse_filter = Control.MOUSE_FILTER_PASS
@@ -100,12 +103,12 @@ func rebuild() -> void:
 			s.dim = pend.is_empty() and not existing.is_empty()
 			s.hint = "" if locked else "+"
 			s.can_drop = func(d): return not locked and d.src == "inv" and game.graft_check(a.id, d.node)[0]
-			s.on_drop = func(d): game.craft_add(a.id, d.idx); selected_ability = a.id; _pop(s)
+			s.on_drop = func(d): picker.open_for(a.id, d.idx); selected_ability = a.id; _pop(s)
 			s.on_click = func(_dbl):
 				if locked:
 					return
 				if hud.sel_inv >= 0:
-					game.craft_add(a.id, hud.sel_inv); hud.sel_inv = -1
+					picker.open_for(a.id, hud.sel_inv); hud.sel_inv = -1
 				selected_ability = a.id if selected_ability != a.id else ""
 				hud.show_structure_of("base", a.id)
 			s.tooltip_fn = func(): return _slot_tip(a, locked)
@@ -171,9 +174,9 @@ func _slot_tip(a: Dictionary, locked: bool) -> String:
 	if existing.is_empty() and pend.is_empty():
 		t += T.t("tip_ability_empty")
 	for d in existing:
-		t += "• %s G%d [color=#8C877D](%s)[/color]\n" % [game.rl.rune_name(d.rune), int(d.grade), T.t("grafted")]
+		t += "• %s [color=#8C877D](%s)[/color]\n" % [game.rl.node_label(d), T.t("grafted")]
 	for d in pend:
-		t += "• %s G%d [color=#9FD3FF](%s)[/color]\n" % [game.rl.rune_name(d.rune), int(d.grade), T.t("pending")]
+		t += "• %s [color=#9FD3FF](%s)[/color]\n" % [game.rl.node_label(d), T.t("pending")]
 	return t.strip_edges()
 
 

@@ -47,6 +47,18 @@ class Node:
     grade: int
     grafts: dict = field(default_factory=dict)  # ability_id -> [Node]
 
+    pick: str = ""  # trailing field preserves every legacy positional Node API
+
+    def to_json(self) -> dict:
+        out = {"rune": self.rune, "grade": self.grade, "grafts": {a: [k.to_json() for k in kids] for a, kids in self.grafts.items()}}
+        if self.pick:
+            out["pick"] = self.pick
+        return out
+
+    @classmethod
+    def from_json(cls, data):
+        return cls(data["rune"], int(data["grade"]), {a: [cls.from_json(k) for k in kids] for a, kids in data.get("grafts", {}).items()}, data.get("pick", ""))
+
     def size(self) -> int:
         return 1 + sum(c.size() for cs in self.grafts.values() for c in cs)
 
@@ -85,6 +97,9 @@ def parse(text: str, spec: dict = SPEC) -> Node:
         if not 1 <= g <= 5:
             raise RecipeError("bad_grade", t)
         n = Node(rid, g)
+        if peek() == ":":
+            take(":")
+            n.pick = take()
         if peek() == "{":
             take("{")
             while peek() != "}":
@@ -112,8 +127,19 @@ def parse(text: str, spec: dict = SPEC) -> Node:
 
 def validate(n: Node, spec: dict = SPEC) -> None:
     r = spec["runes"][n.rune]
+    ability_by_id = {a["id"]: a for a in r["abilities"]}
+    if n.pick:
+        picked = ability_by_id.get(n.pick)
+        if picked is None:
+            raise RecipeError("unknown_ability", f"{n.rune} has no ability {n.pick!r}")
+        if picked["grade"] > n.grade:
+            raise RecipeError("locked_on_donor", f"{r['tr']} G{n.grade}: '{picked['tr']}' {gde(picked['grade'])} açılır")
+    if n.pick:
+        slot = ability_by_id[n.pick]["slot"]
+        if slot != n.pick and slot in n.grafts and slot not in ability_by_id:
+            n.grafts.setdefault(n.pick, []).extend(n.grafts.pop(slot))
     for ab, kids in n.grafts.items():
-        a = r["ability_by_id"].get(ab)
+        a = ability_by_id.get(ab)
         if a is None:
             raise RecipeError("unknown_ability", f"{n.rune} has no ability {ab!r}")
         if a["grade"] > n.grade:
@@ -125,7 +151,7 @@ def validate(n: Node, spec: dict = SPEC) -> None:
 
 def canonical(n: Node, spec: dict = SPEC) -> str:
     r = spec["runes"][n.rune]
-    s = f"{n.rune}{n.grade}"
+    s = f"{n.rune}{n.grade}" + (f":{n.pick}" if n.pick else "")
     parts = []
     for a in r["abilities"]:  # ability order = grade order, fixed by spec
         kids = n.grafts.get(a["id"])
@@ -262,6 +288,7 @@ def _round(x):
 
 def compile_recipe(recipe, spec: dict = SPEC) -> Compiled:
     root = parse(recipe, spec) if isinstance(recipe, str) else recipe
+    validate(root, spec)
     rejected, notes = [], []
     ops = _compile_node(root, 0, 1.0, None, "", "r", rejected, notes, spec)
     if model(spec) == "v2":
@@ -274,8 +301,8 @@ def _compile_node(n: Node, depth: int, coef: float, carrier, verb: str, path: st
                   rejected, notes, spec) -> list:
     r = spec["runes"][n.rune]
     stats = grade_stats(r, n.grade)
-    open_abs = [a for a in r["abilities"] if a["grade"] <= n.grade]
-    if depth > 0:
+    open_abs = [a for a in r["abilities"] if a["grade"] <= n.grade and (not n.pick or a["id"] == n.pick)]
+    if depth > 0 and not n.pick:
         locked = [a for a in r["abilities"] if a["grade"] > n.grade]
         if locked:
             nxt = locked[0]
@@ -284,10 +311,12 @@ def _compile_node(n: Node, depth: int, coef: float, carrier, verb: str, path: st
     built: dict[str, Op] = {}
     order = []
     for a in open_abs:
-        for key in a["ops"]:
+        definitions = a["graft_export"] if n.pick else {key: r["ops"][key] for key in a["ops"]}
+        for key, d in definitions.items():
             if key not in built:
-                d = r["ops"][key]
                 params = _resolve({k: v for k, v in d.items() if k != "family"}, stats)
+                if n.pick and d["family"] == "CreateGroundField":
+                    params["tick_slot"] = a["slot"]
                 params = _scale(params, depth, spec)
                 if depth > 0 and d["family"] == "Damage":
                     params["amount"] = params["amount"] * coef
@@ -304,6 +333,9 @@ def _compile_node(n: Node, depth: int, coef: float, carrier, verb: str, path: st
         if depth > 0:
             if op.family in HOST_ONLY:
                 _make_mini(op, built, spec)
+                if n.pick:
+                    op.params["picked"] = 1
+                    op.params.update(_resolve(open_abs[0].get("graft_mini_set", {}), stats))
             elif op.family not in spec["carriers"][carrier]["allows"]:
                 oc = spec["graft_everywhere"]["off_carrier"]
                 op.params = _mul(op.params, oc["power"], spec)
@@ -328,7 +360,10 @@ def _compile_node(n: Node, depth: int, coef: float, carrier, verb: str, path: st
             out += children
         else:
             # attach to the (first kept) op of this ability
-            host_ops = [built[k] for k in a["ops"] if id(built[k]) in kept]
+            keys = [key for key in a["ops"] if key in built]
+            if not keys and n.pick:
+                keys = a["graft_export"]
+            host_ops = [built[k] for k in keys if id(built[k]) in kept]
             if not host_ops:
                 continue
             tgt = host_ops[-1]
@@ -577,7 +612,7 @@ def _op_text(o: Op, spec: dict = SPEC) -> str:
         return f"{_f(p['n'])} küçük meteor (%{_pct(p['frac'])})"
     if f == "CreateGroundField":
         nat = ", ".join(_op_text(Op("", x["family"], x, o.rune, o.grade, o.depth, []), spec) for x in p.get("native", []))
-        kind = {"lava_pool": "lav birikintisi"}.get(p["kind"], p["kind"])
+        kind = {"lava_pool": "lav birikintisi", "fire_field": spec["runes"]["fire"]["ability_by_id"]["fire_trail"]["tr"]}.get(p["kind"], p["kind"])
         return f"{kind} {_f(p['dur'])} sn ({nat}/sn)"
     if f == "ModifyIncomingDamage":
         return f"golem %{_pct(p['pct'])} az hasar alır"
@@ -596,7 +631,8 @@ def describe(recipe, spec: dict = SPEC) -> str:
     for x in c.rejected:
         rej.setdefault(x.path, []).append(x)
     notes = {x["path"]: x["text"] for x in c.notes}
-    lines = [f"{r['tr']} G{n.grade}" + (f"  · {n.size() - 1} aşı, derinlik {n.depth() - 1}" if n.size() > 1 else "")]
+    picked_name = " · " + r["ability_by_id"][n.pick]["tr"] if n.pick else ""
+    lines = [f"{r['tr']} G{n.grade}{picked_name}" + (f"  · {n.size() - 1} aşı, derinlik {n.depth() - 1}" if n.size() > 1 else "")]
     lines += _node_lines(n, "r", 0, by_path, rej, notes, spec)
     return "\n".join(lines)
 
@@ -618,6 +654,8 @@ def _node_lines(n: Node, path: str, depth: int, by_path, rej, notes, spec) -> li
     if depth == 0:
         t = _tmpl(r, n.grade)
         for a in r["abilities"]:
+            if n.pick and a["id"] != n.pick:
+                continue
             if a["grade"] > n.grade:
                 out.append(f"  🔒 {a['tr']} ({gde(a['grade'])} açılır)")
                 continue
@@ -637,13 +675,14 @@ def _kid_lines(n: Node, a: dict, path: str, depth: int, by_path, rej, notes, spe
         kr = spec["runes"][k.rune]
         own = [o for o in by_path.get(kp, []) if o.depth == depth + 1]
         body = "; ".join(op_text(o, spec) for o in own) or "katkı yok"
-        out.append(f"{ind}↳ {kr['tr']} G{k.grade} — {car}: {body}")
+        picked_name = " · " + kr["ability_by_id"][k.pick]["tr"] if k.pick else ""
+        out.append(f"{ind}↳ {kr['tr']} G{k.grade}{picked_name} — {car}: {body}")
         for x in rej.get(kp, []):
             out.append(f"{ind}    ✗ {spec['family_tr'][x.family]} taşınmadı: {x.reason}")
         if kp in notes:
             out.append(f"{ind}    {notes[kp]}")
         for ka in kr["abilities"]:
-            if ka["grade"] <= k.grade and k.grafts.get(ka["id"]):
+            if ka["grade"] <= k.grade and (not k.pick or ka["id"] == k.pick) and k.grafts.get(ka["id"]):
                 out.append(f"{ind}    [{kr['tr']} · {ka['tr']}]")
                 out += _kid_lines(k, ka, kp, depth + 1, by_path, rej, notes, spec)
     return out

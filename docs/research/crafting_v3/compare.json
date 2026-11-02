@@ -1,0 +1,11365 @@
+{
+ "hosts": [
+  [
+   "fire3",
+   "fire_hit"
+  ],
+  [
+   "ice4",
+   "freeze"
+  ],
+  [
+   "light3",
+   "light_beam"
+  ],
+  [
+   "poison3",
+   "poison_tick"
+  ]
+ ],
+ "hp": 1000000.0,
+ "rows": [
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "fire1",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 12.04,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 38,
+    "gain": 3.24,
+    "cost": 260
+   },
+   "picks": {
+    "fire_hit": {
+     "dps": 12.04,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 260,
+     "gain": 3.24
+    }
+   },
+   "best_pick": "fire_hit",
+   "best_gain": 3.24,
+   "mean_gain": 3.24,
+   "n_open": 1
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "fire2",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 13.46,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 38,
+    "gain": 4.66,
+    "cost": 310
+   },
+   "picks": {
+    "fire_hit": {
+     "dps": 12.37,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 310,
+     "gain": 3.57
+    },
+    "burn": {
+     "dps": 9.89,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 310,
+     "gain": 1.09
+    }
+   },
+   "best_pick": "fire_hit",
+   "best_gain": 3.57,
+   "mean_gain": 2.33,
+   "n_open": 2
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "fire3",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 13.99,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 76,
+    "gain": 5.19,
+    "cost": 420
+   },
+   "picks": {
+    "fire_hit": {
+     "dps": 12.69,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 420,
+     "gain": 3.89
+    },
+    "burn": {
+     "dps": 10.11,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 420,
+     "gain": 1.31
+    },
+    "fire_trail": {
+     "dps": 9.02,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 45,
+     "cost": 420,
+     "gain": 0.22
+    }
+   },
+   "best_pick": "fire_hit",
+   "best_gain": 3.89,
+   "mean_gain": 1.807,
+   "n_open": 3
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "fire4",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 15.94,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 76,
+    "gain": 7.14,
+    "cost": 650
+   },
+   "picks": {
+    "fire_hit": {
+     "dps": 13.01,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 650,
+     "gain": 4.21
+    },
+    "burn": {
+     "dps": 10.33,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 650,
+     "gain": 1.53
+    },
+    "fire_trail": {
+     "dps": 9.41,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 45,
+     "cost": 650,
+     "gain": 0.61
+    }
+   },
+   "best_pick": "fire_hit",
+   "best_gain": 4.21,
+   "mean_gain": 2.117,
+   "n_open": 3
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "fire5",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 18.58,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 82,
+    "gain": 9.78,
+    "cost": 1120
+   },
+   "picks": {
+    "fire_hit": {
+     "dps": 14.31,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 1120,
+     "gain": 5.51
+    },
+    "burn": {
+     "dps": 10.9,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 1120,
+     "gain": 2.1
+    },
+    "fire_trail": {
+     "dps": 9.61,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 45,
+     "cost": 1120,
+     "gain": 0.81
+    }
+   },
+   "best_pick": "fire_hit",
+   "best_gain": 5.51,
+   "mean_gain": 2.807,
+   "n_open": 3
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "ice1",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 10.75,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 38,
+    "gain": 1.95,
+    "cost": 260
+   },
+   "picks": {
+    "ice_hit": {
+     "dps": 10.75,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 260,
+     "gain": 1.95
+    }
+   },
+   "best_pick": "ice_hit",
+   "best_gain": 1.95,
+   "mean_gain": 1.95,
+   "n_open": 1
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "ice2",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 11.2,
+    "frozen": 0,
+    "slow": 7,
+    "stun": 0,
+    "fields": 29,
+    "gain": 2.4,
+    "cost": 310
+   },
+   "picks": {
+    "ice_hit": {
+     "dps": 11.72,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 310,
+     "gain": 2.92
+    },
+    "chill": {
+     "dps": 8.29,
+     "frozen": 0,
+     "slow": 7,
+     "stun": 0,
+     "fields": 29,
+     "cost": 310,
+     "gain": -0.51
+    }
+   },
+   "best_pick": "ice_hit",
+   "best_gain": 2.92,
+   "mean_gain": 1.205,
+   "n_open": 2
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "ice3",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 11.44,
+    "frozen": 1,
+    "slow": 7,
+    "stun": 0,
+    "fields": 21,
+    "gain": 2.64,
+    "cost": 420
+   },
+   "picks": {
+    "ice_hit": {
+     "dps": 12.69,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 420,
+     "gain": 3.89
+    },
+    "chill": {
+     "dps": 7.9,
+     "frozen": 0,
+     "slow": 7,
+     "stun": 0,
+     "fields": 23,
+     "cost": 420,
+     "gain": -0.9
+    },
+    "freeze": {
+     "dps": 8.46,
+     "frozen": 1,
+     "slow": 0,
+     "stun": 0,
+     "fields": 32,
+     "cost": 420,
+     "gain": -0.34
+    }
+   },
+   "best_pick": "ice_hit",
+   "best_gain": 3.89,
+   "mean_gain": 0.883,
+   "n_open": 3
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "ice4",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 14.9,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 18,
+    "gain": 6.1,
+    "cost": 650
+   },
+   "picks": {
+    "ice_hit": {
+     "dps": 14.63,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 650,
+     "gain": 5.83
+    },
+    "chill": {
+     "dps": 7.81,
+     "frozen": 0,
+     "slow": 7,
+     "stun": 0,
+     "fields": 23,
+     "cost": 650,
+     "gain": -0.99
+    },
+    "freeze": {
+     "dps": 8.29,
+     "frozen": 1,
+     "slow": 0,
+     "stun": 0,
+     "fields": 31,
+     "cost": 650,
+     "gain": -0.51
+    },
+    "ice_shards": {
+     "dps": 8.29,
+     "frozen": 1,
+     "slow": 0,
+     "stun": 0,
+     "fields": 31,
+     "cost": 650,
+     "gain": -0.51
+    }
+   },
+   "best_pick": "ice_hit",
+   "best_gain": 5.83,
+   "mean_gain": 0.955,
+   "n_open": 4
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "ice5",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 18.34,
+    "frozen": 4,
+    "slow": 8,
+    "stun": 0,
+    "fields": 17,
+    "gain": 9.54,
+    "cost": 1120
+   },
+   "picks": {
+    "ice_hit": {
+     "dps": 17.23,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 1120,
+     "gain": 8.43
+    },
+    "chill": {
+     "dps": 8.41,
+     "frozen": 0,
+     "slow": 7,
+     "stun": 0,
+     "fields": 20,
+     "cost": 1120,
+     "gain": -0.39
+    },
+    "freeze": {
+     "dps": 8.29,
+     "frozen": 1,
+     "slow": 0,
+     "stun": 0,
+     "fields": 31,
+     "cost": 1120,
+     "gain": -0.51
+    },
+    "ice_shards": {
+     "dps": 8.29,
+     "frozen": 1,
+     "slow": 0,
+     "stun": 0,
+     "fields": 31,
+     "cost": 1120,
+     "gain": -0.51
+    },
+    "frost_nova": {
+     "dps": 8.29,
+     "frozen": 2,
+     "slow": 0,
+     "stun": 0,
+     "fields": 31,
+     "cost": 1120,
+     "gain": -0.51
+    }
+   },
+   "best_pick": "ice_hit",
+   "best_gain": 8.43,
+   "mean_gain": 1.302,
+   "n_open": 5
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "electric1",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 11.72,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 38,
+    "gain": 2.92,
+    "cost": 260
+   },
+   "picks": {
+    "electric_hit": {
+     "dps": 11.72,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 260,
+     "gain": 2.92
+    }
+   },
+   "best_pick": "electric_hit",
+   "best_gain": 2.92,
+   "mean_gain": 2.92,
+   "n_open": 1
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "electric2",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 18.52,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 72,
+    "gain": 9.72,
+    "cost": 310
+   },
+   "picks": {
+    "electric_hit": {
+     "dps": 11.88,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 310,
+     "gain": 3.08
+    },
+    "chain": {
+     "dps": 14.11,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 72,
+     "cost": 310,
+     "gain": 5.31
+    }
+   },
+   "best_pick": "chain",
+   "best_gain": 5.31,
+   "mean_gain": 4.195,
+   "n_open": 2
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "electric3",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 23.19,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 98,
+    "gain": 14.39,
+    "cost": 420
+   },
+   "picks": {
+    "electric_hit": {
+     "dps": 12.04,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 420,
+     "gain": 3.24
+    },
+    "chain": {
+     "dps": 17.72,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 98,
+     "cost": 420,
+     "gain": 8.92
+    }
+   },
+   "best_pick": "chain",
+   "best_gain": 8.92,
+   "mean_gain": 6.08,
+   "n_open": 2
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "electric4",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 25.46,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 97,
+    "gain": 16.66,
+    "cost": 650
+   },
+   "picks": {
+    "electric_hit": {
+     "dps": 12.37,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 650,
+     "gain": 3.57
+    },
+    "chain": {
+     "dps": 18.11,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 98,
+     "cost": 650,
+     "gain": 9.31
+    },
+    "overload": {
+     "dps": 9.19,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 650,
+     "gain": 0.39
+    }
+   },
+   "best_pick": "chain",
+   "best_gain": 9.31,
+   "mean_gain": 4.423,
+   "n_open": 3
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "electric5",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 31.64,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 124,
+    "gain": 22.84,
+    "cost": 1120
+   },
+   "picks": {
+    "electric_hit": {
+     "dps": 12.69,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 1120,
+     "gain": 3.89
+    },
+    "chain": {
+     "dps": 21.72,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 124,
+     "cost": 1120,
+     "gain": 12.92
+    },
+    "overload": {
+     "dps": 9.36,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 37,
+     "cost": 1120,
+     "gain": 0.56
+    }
+   },
+   "best_pick": "chain",
+   "best_gain": 12.92,
+   "mean_gain": 5.79,
+   "n_open": 3
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "poison1",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 10.66,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 38,
+    "gain": 1.86,
+    "cost": 260
+   },
+   "picks": {
+    "poison_tick": {
+     "dps": 10.66,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 260,
+     "gain": 1.86
+    }
+   },
+   "best_pick": "poison_tick",
+   "best_gain": 1.86,
+   "mean_gain": 1.86,
+   "n_open": 1
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "poison2",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 11.99,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 38,
+    "gain": 3.19,
+    "cost": 310
+   },
+   "picks": {
+    "poison_tick": {
+     "dps": 11.02,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 310,
+     "gain": 2.22
+    },
+    "toxic_stack": {
+     "dps": 11.99,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 310,
+     "gain": 3.19
+    }
+   },
+   "best_pick": "toxic_stack",
+   "best_gain": 3.19,
+   "mean_gain": 2.705,
+   "n_open": 2
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "poison3",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 12.86,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 38,
+    "gain": 4.06,
+    "cost": 420
+   },
+   "picks": {
+    "poison_tick": {
+     "dps": 11.63,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 420,
+     "gain": 2.83
+    },
+    "toxic_stack": {
+     "dps": 12.86,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 420,
+     "gain": 4.06
+    },
+    "heal_suppression": {
+     "dps": 11.63,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 420,
+     "gain": 2.83
+    }
+   },
+   "best_pick": "toxic_stack",
+   "best_gain": 4.06,
+   "mean_gain": 3.24,
+   "n_open": 3
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "poison4",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 14.3,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 38,
+    "gain": 5.5,
+    "cost": 650
+   },
+   "picks": {
+    "poison_tick": {
+     "dps": 12.53,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 650,
+     "gain": 3.73
+    },
+    "toxic_stack": {
+     "dps": 14.3,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 650,
+     "gain": 5.5
+    },
+    "heal_suppression": {
+     "dps": 12.53,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 650,
+     "gain": 3.73
+    },
+    "contagion": {
+     "dps": 12.53,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 650,
+     "gain": 3.73
+    }
+   },
+   "best_pick": "toxic_stack",
+   "best_gain": 5.5,
+   "mean_gain": 4.173,
+   "n_open": 4
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "poison5",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 15.85,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 38,
+    "gain": 7.05,
+    "cost": 1120
+   },
+   "picks": {
+    "poison_tick": {
+     "dps": 13.58,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 1120,
+     "gain": 4.78
+    },
+    "toxic_stack": {
+     "dps": 15.85,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 1120,
+     "gain": 7.05
+    },
+    "heal_suppression": {
+     "dps": 13.58,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 1120,
+     "gain": 4.78
+    },
+    "contagion": {
+     "dps": 13.58,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 1120,
+     "gain": 4.78
+    }
+   },
+   "best_pick": "toxic_stack",
+   "best_gain": 7.05,
+   "mean_gain": 5.348,
+   "n_open": 4
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "water1",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 10.75,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 38,
+    "gain": 1.95,
+    "cost": 260
+   },
+   "picks": {
+    "water_hit": {
+     "dps": 10.75,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 260,
+     "gain": 1.95
+    }
+   },
+   "best_pick": "water_hit",
+   "best_gain": 1.95,
+   "mean_gain": 1.95,
+   "n_open": 1
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "water2",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 11.12,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 33,
+    "gain": 2.32,
+    "cost": 310
+   },
+   "picks": {
+    "water_hit": {
+     "dps": 11.72,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 310,
+     "gain": 2.92
+    },
+    "wet": {
+     "dps": 8.2,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 33,
+     "cost": 310,
+     "gain": -0.6
+    }
+   },
+   "best_pick": "water_hit",
+   "best_gain": 2.92,
+   "mean_gain": 1.16,
+   "n_open": 2
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "water3",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 12.15,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 27,
+    "gain": 3.35,
+    "cost": 420
+   },
+   "picks": {
+    "water_hit": {
+     "dps": 13.01,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 420,
+     "gain": 4.21
+    },
+    "wet": {
+     "dps": 8.2,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 33,
+     "cost": 420,
+     "gain": -0.6
+    },
+    "push": {
+     "dps": 8.11,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 24,
+     "cost": 420,
+     "gain": -0.69
+    }
+   },
+   "best_pick": "water_hit",
+   "best_gain": 4.21,
+   "mean_gain": 0.973,
+   "n_open": 3
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "water4",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 15.86,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 30,
+    "gain": 7.06,
+    "cost": 650
+   },
+   "picks": {
+    "water_hit": {
+     "dps": 15.28,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 650,
+     "gain": 6.48
+    },
+    "wet": {
+     "dps": 8.2,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 33,
+     "cost": 650,
+     "gain": -0.6
+    },
+    "push": {
+     "dps": 8.8,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 29,
+     "cost": 650,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "water_hit",
+   "best_gain": 6.48,
+   "mean_gain": 1.96,
+   "n_open": 3
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "water5",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 22.62,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 66,
+    "gain": 13.82,
+    "cost": 1120
+   },
+   "picks": {
+    "water_hit": {
+     "dps": 15.93,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 1120,
+     "gain": 7.13
+    },
+    "wet": {
+     "dps": 8.2,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 33,
+     "cost": 1120,
+     "gain": -0.6
+    },
+    "push": {
+     "dps": 8.58,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 31,
+     "cost": 1120,
+     "gain": -0.22
+    },
+    "wave": {
+     "dps": 8.8,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 1120,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "water_hit",
+   "best_gain": 7.13,
+   "mean_gain": 1.577,
+   "n_open": 4
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "stone1",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 13.34,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 38,
+    "gain": 4.54,
+    "cost": 260
+   },
+   "picks": {
+    "stone_hit": {
+     "dps": 13.34,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 260,
+     "gain": 4.54
+    }
+   },
+   "best_pick": "stone_hit",
+   "best_gain": 4.54,
+   "mean_gain": 4.54,
+   "n_open": 1
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "stone2",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 15.95,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 38,
+    "gain": 7.15,
+    "cost": 310
+   },
+   "picks": {
+    "stone_hit": {
+     "dps": 15.28,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 310,
+     "gain": 6.48
+    },
+    "armor_shred": {
+     "dps": 9.19,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 310,
+     "gain": 0.39
+    }
+   },
+   "best_pick": "stone_hit",
+   "best_gain": 6.48,
+   "mean_gain": 3.435,
+   "n_open": 2
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "stone3",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 27.33,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 84,
+    "gain": 18.53,
+    "cost": 420
+   },
+   "picks": {
+    "stone_hit": {
+     "dps": 15.93,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 420,
+     "gain": 7.13
+    },
+    "armor_shred": {
+     "dps": 9.37,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 420,
+     "gain": 0.57
+    },
+    "fragments": {
+     "dps": 14.88,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 84,
+     "cost": 420,
+     "gain": 6.08
+    }
+   },
+   "best_pick": "stone_hit",
+   "best_gain": 7.13,
+   "mean_gain": 4.593,
+   "n_open": 3
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "stone4",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 30.38,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 84,
+    "gain": 21.58,
+    "cost": 650
+   },
+   "picks": {
+    "stone_hit": {
+     "dps": 17.87,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 650,
+     "gain": 9.07
+    },
+    "armor_shred": {
+     "dps": 9.37,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 650,
+     "gain": 0.57
+    },
+    "fragments": {
+     "dps": 14.88,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 84,
+     "cost": 650,
+     "gain": 6.08
+    }
+   },
+   "best_pick": "stone_hit",
+   "best_gain": 9.07,
+   "mean_gain": 5.24,
+   "n_open": 3
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "stone5",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 38.8,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 20,
+    "fields": 91,
+    "gain": 30.0,
+    "cost": 1120
+   },
+   "picks": {
+    "stone_hit": {
+     "dps": 18.52,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 1120,
+     "gain": 9.72
+    },
+    "armor_shred": {
+     "dps": 9.37,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 1120,
+     "gain": 0.57
+    },
+    "fragments": {
+     "dps": 14.88,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 84,
+     "cost": 1120,
+     "gain": 6.08
+    },
+    "concussion": {
+     "dps": 8.54,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 7,
+     "fields": 30,
+     "cost": 1120,
+     "gain": -0.26
+    }
+   },
+   "best_pick": "stone_hit",
+   "best_gain": 9.72,
+   "mean_gain": 4.027,
+   "n_open": 4
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "light1",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 11.39,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 38,
+    "gain": 2.59,
+    "cost": 260
+   },
+   "picks": {
+    "light_beam": {
+     "dps": 11.39,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 260,
+     "gain": 2.59
+    }
+   },
+   "best_pick": "light_beam",
+   "best_gain": 2.59,
+   "mean_gain": 2.59,
+   "n_open": 1
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "light2",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 12.69,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 38,
+    "gain": 3.89,
+    "cost": 310
+   },
+   "picks": {
+    "light_beam": {
+     "dps": 12.69,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 310,
+     "gain": 3.89
+    },
+    "dazzle": {
+     "dps": 8.8,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 310,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "light_beam",
+   "best_gain": 3.89,
+   "mean_gain": 1.945,
+   "n_open": 2
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "light3",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 20.14,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 72,
+    "gain": 11.34,
+    "cost": 420
+   },
+   "picks": {
+    "light_beam": {
+     "dps": 13.01,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 420,
+     "gain": 4.21
+    },
+    "dazzle": {
+     "dps": 8.8,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 420,
+     "gain": 0.0
+    },
+    "pierce": {
+     "dps": 14.11,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 72,
+     "cost": 420,
+     "gain": 5.31
+    }
+   },
+   "best_pick": "pierce",
+   "best_gain": 5.31,
+   "mean_gain": 3.173,
+   "n_open": 3
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "light4",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 22.7,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 84,
+    "gain": 13.9,
+    "cost": 650
+   },
+   "picks": {
+    "light_beam": {
+     "dps": 13.99,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 650,
+     "gain": 5.19
+    },
+    "dazzle": {
+     "dps": 8.8,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 650,
+     "gain": 0.0
+    },
+    "pierce": {
+     "dps": 15.0,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 84,
+     "cost": 650,
+     "gain": 6.2
+    }
+   },
+   "best_pick": "pierce",
+   "best_gain": 6.2,
+   "mean_gain": 3.797,
+   "n_open": 3
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "light5",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 27.41,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 84,
+    "gain": 18.61,
+    "cost": 1120
+   },
+   "picks": {
+    "light_beam": {
+     "dps": 15.61,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 1120,
+     "gain": 6.81
+    },
+    "dazzle": {
+     "dps": 8.8,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 1120,
+     "gain": 0.0
+    },
+    "pierce": {
+     "dps": 15.0,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 84,
+     "cost": 1120,
+     "gain": 6.2
+    },
+    "illuminate": {
+     "dps": 9.45,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 1120,
+     "gain": 0.65
+    }
+   },
+   "best_pick": "light_beam",
+   "best_gain": 6.81,
+   "mean_gain": 3.415,
+   "n_open": 4
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "blood1",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 10.83,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 38,
+    "gain": 2.03,
+    "cost": 260
+   },
+   "picks": {
+    "bleed": {
+     "dps": 10.6,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 260,
+     "gain": 1.8
+    }
+   },
+   "best_pick": "bleed",
+   "best_gain": 1.8,
+   "mean_gain": 1.8,
+   "n_open": 1
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "blood2",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 11.7,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 38,
+    "gain": 2.9,
+    "cost": 310
+   },
+   "picks": {
+    "bleed": {
+     "dps": 10.9,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 310,
+     "gain": 2.1
+    },
+    "intensity": {
+     "dps": 11.7,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 310,
+     "gain": 2.9
+    }
+   },
+   "best_pick": "intensity",
+   "best_gain": 2.9,
+   "mean_gain": 2.5,
+   "n_open": 2
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "blood3",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 12.76,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 38,
+    "gain": 3.96,
+    "cost": 420
+   },
+   "picks": {
+    "bleed": {
+     "dps": 11.66,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 420,
+     "gain": 2.86
+    },
+    "intensity": {
+     "dps": 12.76,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 420,
+     "gain": 3.96
+    }
+   },
+   "best_pick": "intensity",
+   "best_gain": 3.96,
+   "mean_gain": 3.41,
+   "n_open": 2
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "blood4",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 14.58,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 38,
+    "gain": 5.78,
+    "cost": 650
+   },
+   "picks": {
+    "bleed": {
+     "dps": 12.85,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 650,
+     "gain": 4.05
+    },
+    "intensity": {
+     "dps": 14.54,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 650,
+     "gain": 5.74
+    },
+    "rupture": {
+     "dps": 14.58,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 650,
+     "gain": 5.78
+    }
+   },
+   "best_pick": "rupture",
+   "best_gain": 5.78,
+   "mean_gain": 5.19,
+   "n_open": 3
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "blood5",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 18.32,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 38,
+    "gain": 9.52,
+    "cost": 1120
+   },
+   "picks": {
+    "bleed": {
+     "dps": 15.52,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 1120,
+     "gain": 6.72
+    },
+    "intensity": {
+     "dps": 18.32,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 1120,
+     "gain": 9.52
+    },
+    "rupture": {
+     "dps": 18.32,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 1120,
+     "gain": 9.52
+    }
+   },
+   "best_pick": "intensity",
+   "best_gain": 9.52,
+   "mean_gain": 8.587,
+   "n_open": 3
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "meteor1",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 15.47,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 38,
+    "gain": 6.67,
+    "cost": 280
+   },
+   "picks": {
+    "meteor_strike": {
+     "dps": 15.47,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 280,
+     "gain": 6.67
+    }
+   },
+   "best_pick": "meteor_strike",
+   "best_gain": 6.67,
+   "mean_gain": 6.67,
+   "n_open": 1
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "meteor2",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 18.43,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 38,
+    "gain": 9.63,
+    "cost": 350
+   },
+   "picks": {
+    "meteor_strike": {
+     "dps": 18.43,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 350,
+     "gain": 9.63
+    },
+    "meteor_area": {
+     "dps": 8.8,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 350,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "meteor_strike",
+   "best_gain": 9.63,
+   "mean_gain": 4.815,
+   "n_open": 2
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "meteor3",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 29.68,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 84,
+    "gain": 20.88,
+    "cost": 500
+   },
+   "picks": {
+    "meteor_strike": {
+     "dps": 19.17,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 500,
+     "gain": 10.37
+    },
+    "meteor_area": {
+     "dps": 8.8,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 500,
+     "gain": 0.0
+    },
+    "meteor_fragments": {
+     "dps": 14.88,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 84,
+     "cost": 500,
+     "gain": 6.08
+    }
+   },
+   "best_pick": "meteor_strike",
+   "best_gain": 10.37,
+   "mean_gain": 5.483,
+   "n_open": 3
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "meteor4",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 39.43,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 84,
+    "gain": 30.63,
+    "cost": 810
+   },
+   "picks": {
+    "meteor_strike": {
+     "dps": 19.91,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 810,
+     "gain": 11.11
+    },
+    "meteor_area": {
+     "dps": 15.38,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 84,
+     "cost": 810,
+     "gain": 6.58
+    },
+    "meteor_fragments": {
+     "dps": 14.88,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 84,
+     "cost": 810,
+     "gain": 6.08
+    }
+   },
+   "best_pick": "meteor_strike",
+   "best_gain": 11.11,
+   "mean_gain": 7.923,
+   "n_open": 3
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "meteor5",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 46.92,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 84,
+    "gain": 38.12,
+    "cost": 1440
+   },
+   "picks": {
+    "meteor_strike": {
+     "dps": 20.65,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 1440,
+     "gain": 11.85
+    },
+    "meteor_area": {
+     "dps": 15.38,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 84,
+     "cost": 1440,
+     "gain": 6.58
+    },
+    "meteor_fragments": {
+     "dps": 14.88,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 84,
+     "cost": 1440,
+     "gain": 6.08
+    },
+    "meteor_shower": {
+     "dps": 14.38,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 84,
+     "cost": 1440,
+     "gain": 5.58
+    }
+   },
+   "best_pick": "meteor_strike",
+   "best_gain": 11.85,
+   "mean_gain": 7.522,
+   "n_open": 4
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "volcano1",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 15.88,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 38,
+    "gain": 7.08,
+    "cost": 280
+   },
+   "picks": {
+    "lava_blob": {
+     "dps": 15.88,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 280,
+     "gain": 7.08
+    }
+   },
+   "best_pick": "lava_blob",
+   "best_gain": 7.08,
+   "mean_gain": 7.08,
+   "n_open": 1
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "volcano2",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 17.55,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 38,
+    "gain": 8.75,
+    "cost": 350
+   },
+   "picks": {
+    "lava_blob": {
+     "dps": 17.55,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 350,
+     "gain": 8.75
+    },
+    "splash": {
+     "dps": 8.8,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 350,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "lava_blob",
+   "best_gain": 8.75,
+   "mean_gain": 4.375,
+   "n_open": 2
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "volcano3",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 18.38,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 38,
+    "gain": 9.58,
+    "cost": 500
+   },
+   "picks": {
+    "lava_blob": {
+     "dps": 18.38,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 500,
+     "gain": 9.58
+    },
+    "splash": {
+     "dps": 8.8,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 500,
+     "gain": 0.0
+    },
+    "wide_eruption": {
+     "dps": 20.51,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 500,
+     "gain": 11.71
+    }
+   },
+   "best_pick": "wide_eruption",
+   "best_gain": 11.71,
+   "mean_gain": 7.097,
+   "n_open": 3
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "volcano4",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 26.11,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 50,
+    "gain": 17.31,
+    "cost": 810
+   },
+   "picks": {
+    "lava_blob": {
+     "dps": 23.75,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 810,
+     "gain": 14.95
+    },
+    "splash": {
+     "dps": 8.8,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 810,
+     "gain": 0.0
+    },
+    "wide_eruption": {
+     "dps": 27.69,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 810,
+     "gain": 18.89
+    },
+    "lava_pool": {
+     "dps": 10.61,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 45,
+     "cost": 810,
+     "gain": 1.81
+    }
+   },
+   "best_pick": "wide_eruption",
+   "best_gain": 18.89,
+   "mean_gain": 8.912,
+   "n_open": 4
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "volcano5",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 27.64,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 49,
+    "gain": 18.84,
+    "cost": 1440
+   },
+   "picks": {
+    "lava_blob": {
+     "dps": 25.05,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 1440,
+     "gain": 16.25
+    },
+    "splash": {
+     "dps": 8.8,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 1440,
+     "gain": 0.0
+    },
+    "wide_eruption": {
+     "dps": 28.66,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 1440,
+     "gain": 19.86
+    },
+    "lava_pool": {
+     "dps": 10.91,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 45,
+     "cost": 1440,
+     "gain": 2.11
+    }
+   },
+   "best_pick": "wide_eruption",
+   "best_gain": 19.86,
+   "mean_gain": 9.555,
+   "n_open": 4
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "golem1",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 13.06,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 38,
+    "gain": 4.26,
+    "cost": 280
+   },
+   "picks": {
+    "golem_punch": {
+     "dps": 13.06,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 280,
+     "gain": 4.26
+    }
+   },
+   "best_pick": "golem_punch",
+   "best_gain": 4.26,
+   "mean_gain": 4.26,
+   "n_open": 1
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "golem2",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 14.36,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 38,
+    "gain": 5.56,
+    "cost": 350
+   },
+   "picks": {
+    "golem_punch": {
+     "dps": 14.36,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 350,
+     "gain": 5.56
+    },
+    "stone_skin": {
+     "dps": 8.8,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 350,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "golem_punch",
+   "best_gain": 5.56,
+   "mean_gain": 2.78,
+   "n_open": 2
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "golem3",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 14.66,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 38,
+    "gain": 5.86,
+    "cost": 500
+   },
+   "picks": {
+    "golem_punch": {
+     "dps": 14.66,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 500,
+     "gain": 5.86
+    },
+    "stone_skin": {
+     "dps": 8.8,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 500,
+     "gain": 0.0
+    },
+    "ground_slam": {
+     "dps": 15.42,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 500,
+     "gain": 6.62
+    }
+   },
+   "best_pick": "ground_slam",
+   "best_gain": 6.62,
+   "mean_gain": 4.16,
+   "n_open": 3
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "golem4",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 18.24,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 38,
+    "gain": 9.44,
+    "cost": 810
+   },
+   "picks": {
+    "golem_punch": {
+     "dps": 18.24,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 810,
+     "gain": 9.44
+    },
+    "stone_skin": {
+     "dps": 8.8,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 810,
+     "gain": 0.0
+    },
+    "ground_slam": {
+     "dps": 19.43,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 810,
+     "gain": 10.63
+    }
+   },
+   "best_pick": "ground_slam",
+   "best_gain": 10.63,
+   "mean_gain": 6.69,
+   "n_open": 3
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "golem5",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 21.53,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 38,
+    "gain": 12.73,
+    "cost": 1440
+   },
+   "picks": {
+    "golem_punch": {
+     "dps": 21.53,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 1440,
+     "gain": 12.73
+    },
+    "stone_skin": {
+     "dps": 8.8,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 1440,
+     "gain": 0.0
+    },
+    "ground_slam": {
+     "dps": 22.69,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 1440,
+     "gain": 13.89
+    }
+   },
+   "best_pick": "ground_slam",
+   "best_gain": 13.89,
+   "mean_gain": 8.873,
+   "n_open": 3
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "hive1",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 10.67,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 38,
+    "gain": 1.87,
+    "cost": 280
+   },
+   "picks": {
+    "beetle_bite": {
+     "dps": 10.67,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 280,
+     "gain": 1.87
+    }
+   },
+   "best_pick": "beetle_bite",
+   "best_gain": 1.87,
+   "mean_gain": 1.87,
+   "n_open": 1
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "hive2",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 11.02,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 38,
+    "gain": 2.22,
+    "cost": 350
+   },
+   "picks": {
+    "beetle_bite": {
+     "dps": 11.02,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 350,
+     "gain": 2.22
+    },
+    "brood": {
+     "dps": 11.02,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 350,
+     "gain": 2.22
+    }
+   },
+   "best_pick": "beetle_bite",
+   "best_gain": 2.22,
+   "mean_gain": 2.22,
+   "n_open": 2
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "hive3",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 11.46,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 38,
+    "gain": 2.66,
+    "cost": 500
+   },
+   "picks": {
+    "beetle_bite": {
+     "dps": 11.46,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 500,
+     "gain": 2.66
+    },
+    "brood": {
+     "dps": 11.46,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 500,
+     "gain": 2.66
+    },
+    "swarm_focus": {
+     "dps": 11.46,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 500,
+     "gain": 2.66
+    }
+   },
+   "best_pick": "beetle_bite",
+   "best_gain": 2.66,
+   "mean_gain": 2.66,
+   "n_open": 3
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "hive4",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 12.41,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 38,
+    "gain": 3.61,
+    "cost": 810
+   },
+   "picks": {
+    "beetle_bite": {
+     "dps": 12.41,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 810,
+     "gain": 3.61
+    },
+    "brood": {
+     "dps": 12.41,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 810,
+     "gain": 3.61
+    },
+    "swarm_focus": {
+     "dps": 12.41,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 810,
+     "gain": 3.61
+    }
+   },
+   "best_pick": "beetle_bite",
+   "best_gain": 3.61,
+   "mean_gain": 3.61,
+   "n_open": 3
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "hive5",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 13.38,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 38,
+    "gain": 4.58,
+    "cost": 1440
+   },
+   "picks": {
+    "beetle_bite": {
+     "dps": 13.38,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 1440,
+     "gain": 4.58
+    },
+    "brood": {
+     "dps": 13.38,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 1440,
+     "gain": 4.58
+    },
+    "swarm_focus": {
+     "dps": 13.38,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 1440,
+     "gain": 4.58
+    }
+   },
+   "best_pick": "beetle_bite",
+   "best_gain": 4.58,
+   "mean_gain": 4.58,
+   "n_open": 3
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "mana1",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 10.26,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 38,
+    "gain": 1.46,
+    "cost": 260
+   },
+   "picks": {
+    "mana_siphon": {
+     "dps": 10.26,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 260,
+     "gain": 1.46
+    }
+   },
+   "best_pick": "mana_siphon",
+   "best_gain": 1.46,
+   "mean_gain": 1.46,
+   "n_open": 1
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "mana2",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 10.91,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 38,
+    "gain": 2.11,
+    "cost": 310
+   },
+   "picks": {
+    "mana_siphon": {
+     "dps": 10.91,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 310,
+     "gain": 2.11
+    }
+   },
+   "best_pick": "mana_siphon",
+   "best_gain": 2.11,
+   "mean_gain": 2.11,
+   "n_open": 1
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "mana3",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 12.04,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 38,
+    "gain": 3.24,
+    "cost": 420
+   },
+   "picks": {
+    "mana_siphon": {
+     "dps": 12.04,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 420,
+     "gain": 3.24
+    },
+    "mana_mark": {
+     "dps": 8.8,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 420,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "mana_siphon",
+   "best_gain": 3.24,
+   "mean_gain": 1.62,
+   "n_open": 2
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "mana4",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 13.66,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 38,
+    "gain": 4.86,
+    "cost": 650
+   },
+   "picks": {
+    "mana_siphon": {
+     "dps": 13.66,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 650,
+     "gain": 4.86
+    },
+    "mana_mark": {
+     "dps": 8.8,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 650,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "mana_siphon",
+   "best_gain": 4.86,
+   "mean_gain": 2.43,
+   "n_open": 2
+  },
+  {
+   "host": "fire3",
+   "slot": "fire_hit",
+   "donor": "mana5",
+   "base_dps": 8.8,
+   "legacy": {
+    "dps": 15.93,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 38,
+    "gain": 7.13,
+    "cost": 1120
+   },
+   "picks": {
+    "mana_siphon": {
+     "dps": 15.93,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 1120,
+     "gain": 7.13
+    },
+    "mana_mark": {
+     "dps": 8.8,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 1120,
+     "gain": 0.0
+    },
+    "crystallize": {
+     "dps": 8.8,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 38,
+     "cost": 1120,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "mana_siphon",
+   "best_gain": 7.13,
+   "mean_gain": 2.377,
+   "n_open": 3
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "fire1",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 10.18,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 0,
+    "gain": 0.92,
+    "cost": 490
+   },
+   "picks": {
+    "fire_hit": {
+     "dps": 10.18,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 490,
+     "gain": 0.92
+    }
+   },
+   "best_pick": "fire_hit",
+   "best_gain": 0.92,
+   "mean_gain": 0.92,
+   "n_open": 1
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "fire2",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 10.51,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 0,
+    "gain": 1.25,
+    "cost": 540
+   },
+   "picks": {
+    "fire_hit": {
+     "dps": 10.28,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 540,
+     "gain": 1.02
+    },
+    "burn": {
+     "dps": 9.49,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 540,
+     "gain": 0.23
+    }
+   },
+   "best_pick": "fire_hit",
+   "best_gain": 1.02,
+   "mean_gain": 0.625,
+   "n_open": 2
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "fire3",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 10.77,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 3,
+    "gain": 1.51,
+    "cost": 650
+   },
+   "picks": {
+    "fire_hit": {
+     "dps": 10.37,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 1.11
+    },
+    "burn": {
+     "dps": 9.54,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 0.28
+    },
+    "fire_trail": {
+     "dps": 9.3,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 2,
+     "cost": 650,
+     "gain": 0.04
+    }
+   },
+   "best_pick": "fire_hit",
+   "best_gain": 1.11,
+   "mean_gain": 0.477,
+   "n_open": 3
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "fire4",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 10.97,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 3,
+    "gain": 1.71,
+    "cost": 880
+   },
+   "picks": {
+    "fire_hit": {
+     "dps": 10.46,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 880,
+     "gain": 1.2
+    },
+    "burn": {
+     "dps": 9.58,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 880,
+     "gain": 0.32
+    },
+    "fire_trail": {
+     "dps": 9.37,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 2,
+     "cost": 880,
+     "gain": 0.11
+    }
+   },
+   "best_pick": "fire_hit",
+   "best_gain": 1.2,
+   "mean_gain": 0.543,
+   "n_open": 3
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "fire5",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 11.76,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 5,
+    "gain": 2.5,
+    "cost": 1350
+   },
+   "picks": {
+    "fire_hit": {
+     "dps": 10.83,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1350,
+     "gain": 1.57
+    },
+    "burn": {
+     "dps": 9.82,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1350,
+     "gain": 0.56
+    },
+    "fire_trail": {
+     "dps": 9.41,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 2,
+     "cost": 1350,
+     "gain": 0.15
+    }
+   },
+   "best_pick": "fire_hit",
+   "best_gain": 1.57,
+   "mean_gain": 0.76,
+   "n_open": 3
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "ice1",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 9.81,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 0,
+    "gain": 0.55,
+    "cost": 490
+   },
+   "picks": {
+    "ice_hit": {
+     "dps": 9.81,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 490,
+     "gain": 0.55
+    }
+   },
+   "best_pick": "ice_hit",
+   "best_gain": 0.55,
+   "mean_gain": 0.55,
+   "n_open": 1
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "ice2",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 10.09,
+    "frozen": 2,
+    "slow": 10,
+    "stun": 0,
+    "fields": 0,
+    "gain": 0.83,
+    "cost": 540
+   },
+   "picks": {
+    "ice_hit": {
+     "dps": 10.09,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 540,
+     "gain": 0.83
+    },
+    "chill": {
+     "dps": 9.26,
+     "frozen": 2,
+     "slow": 10,
+     "stun": 0,
+     "fields": 0,
+     "cost": 540,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "ice_hit",
+   "best_gain": 0.83,
+   "mean_gain": 0.415,
+   "n_open": 2
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "ice3",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 10.37,
+    "frozen": 2,
+    "slow": 10,
+    "stun": 0,
+    "fields": 0,
+    "gain": 1.11,
+    "cost": 650
+   },
+   "picks": {
+    "ice_hit": {
+     "dps": 10.37,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 1.11
+    },
+    "chill": {
+     "dps": 9.26,
+     "frozen": 2,
+     "slow": 10,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 0.0
+    },
+    "freeze": {
+     "dps": 9.26,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "ice_hit",
+   "best_gain": 1.11,
+   "mean_gain": 0.37,
+   "n_open": 3
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "ice4",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 10.92,
+    "frozen": 2,
+    "slow": 10,
+    "stun": 0,
+    "fields": 0,
+    "gain": 1.66,
+    "cost": 880
+   },
+   "picks": {
+    "ice_hit": {
+     "dps": 10.92,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 880,
+     "gain": 1.66
+    },
+    "chill": {
+     "dps": 9.26,
+     "frozen": 2,
+     "slow": 10,
+     "stun": 0,
+     "fields": 0,
+     "cost": 880,
+     "gain": 0.0
+    },
+    "freeze": {
+     "dps": 9.26,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 880,
+     "gain": 0.0
+    },
+    "ice_shards": {
+     "dps": 9.26,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 880,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "ice_hit",
+   "best_gain": 1.66,
+   "mean_gain": 0.415,
+   "n_open": 4
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "ice5",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 11.66,
+    "frozen": 2,
+    "slow": 10,
+    "stun": 0,
+    "fields": 0,
+    "gain": 2.4,
+    "cost": 1350
+   },
+   "picks": {
+    "ice_hit": {
+     "dps": 11.66,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1350,
+     "gain": 2.4
+    },
+    "chill": {
+     "dps": 9.26,
+     "frozen": 2,
+     "slow": 10,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1350,
+     "gain": 0.0
+    },
+    "freeze": {
+     "dps": 9.26,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1350,
+     "gain": 0.0
+    },
+    "ice_shards": {
+     "dps": 9.26,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1350,
+     "gain": 0.0
+    },
+    "frost_nova": {
+     "dps": 9.26,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1350,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "ice_hit",
+   "best_gain": 2.4,
+   "mean_gain": 0.48,
+   "n_open": 5
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "electric1",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 10.09,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 0,
+    "gain": 0.83,
+    "cost": 490
+   },
+   "picks": {
+    "electric_hit": {
+     "dps": 10.09,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 490,
+     "gain": 0.83
+    }
+   },
+   "best_pick": "electric_hit",
+   "best_gain": 0.83,
+   "mean_gain": 0.83,
+   "n_open": 1
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "electric2",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 10.52,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 0,
+    "gain": 1.26,
+    "cost": 540
+   },
+   "picks": {
+    "electric_hit": {
+     "dps": 10.14,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 540,
+     "gain": 0.88
+    },
+    "chain": {
+     "dps": 9.26,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 540,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "electric_hit",
+   "best_gain": 0.88,
+   "mean_gain": 0.44,
+   "n_open": 2
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "electric3",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 10.82,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 0,
+    "gain": 1.56,
+    "cost": 650
+   },
+   "picks": {
+    "electric_hit": {
+     "dps": 10.18,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 0.92
+    },
+    "chain": {
+     "dps": 9.26,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "electric_hit",
+   "best_gain": 0.92,
+   "mean_gain": 0.46,
+   "n_open": 2
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "electric4",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 11.05,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 0,
+    "gain": 1.79,
+    "cost": 880
+   },
+   "picks": {
+    "electric_hit": {
+     "dps": 10.28,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 880,
+     "gain": 1.02
+    },
+    "chain": {
+     "dps": 9.26,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 880,
+     "gain": 0.0
+    },
+    "overload": {
+     "dps": 9.26,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 880,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "electric_hit",
+   "best_gain": 1.02,
+   "mean_gain": 0.34,
+   "n_open": 3
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "electric5",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 11.47,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 0,
+    "gain": 2.21,
+    "cost": 1350
+   },
+   "picks": {
+    "electric_hit": {
+     "dps": 10.37,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1350,
+     "gain": 1.11
+    },
+    "chain": {
+     "dps": 9.26,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1350,
+     "gain": 0.0
+    },
+    "overload": {
+     "dps": 9.26,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1350,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "electric_hit",
+   "best_gain": 1.11,
+   "mean_gain": 0.37,
+   "n_open": 3
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "poison1",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 9.57,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 0,
+    "gain": 0.31,
+    "cost": 490
+   },
+   "picks": {
+    "poison_tick": {
+     "dps": 9.57,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 490,
+     "gain": 0.31
+    }
+   },
+   "best_pick": "poison_tick",
+   "best_gain": 0.31,
+   "mean_gain": 0.31,
+   "n_open": 1
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "poison2",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 9.71,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 0,
+    "gain": 0.45,
+    "cost": 540
+   },
+   "picks": {
+    "poison_tick": {
+     "dps": 9.71,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 540,
+     "gain": 0.45
+    },
+    "toxic_stack": {
+     "dps": 9.71,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 540,
+     "gain": 0.45
+    }
+   },
+   "best_pick": "poison_tick",
+   "best_gain": 0.45,
+   "mean_gain": 0.45,
+   "n_open": 2
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "poison3",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 9.84,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 0,
+    "gain": 0.58,
+    "cost": 650
+   },
+   "picks": {
+    "poison_tick": {
+     "dps": 9.84,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 0.58
+    },
+    "toxic_stack": {
+     "dps": 9.84,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 0.58
+    },
+    "heal_suppression": {
+     "dps": 9.84,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 0.58
+    }
+   },
+   "best_pick": "poison_tick",
+   "best_gain": 0.58,
+   "mean_gain": 0.58,
+   "n_open": 3
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "poison4",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 10.14,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 0,
+    "gain": 0.88,
+    "cost": 880
+   },
+   "picks": {
+    "poison_tick": {
+     "dps": 10.14,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 880,
+     "gain": 0.88
+    },
+    "toxic_stack": {
+     "dps": 10.14,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 880,
+     "gain": 0.88
+    },
+    "heal_suppression": {
+     "dps": 10.14,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 880,
+     "gain": 0.88
+    },
+    "contagion": {
+     "dps": 10.14,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 880,
+     "gain": 0.88
+    }
+   },
+   "best_pick": "poison_tick",
+   "best_gain": 0.88,
+   "mean_gain": 0.88,
+   "n_open": 4
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "poison5",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 10.39,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 0,
+    "gain": 1.13,
+    "cost": 1350
+   },
+   "picks": {
+    "poison_tick": {
+     "dps": 10.39,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1350,
+     "gain": 1.13
+    },
+    "toxic_stack": {
+     "dps": 10.39,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1350,
+     "gain": 1.13
+    },
+    "heal_suppression": {
+     "dps": 10.39,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1350,
+     "gain": 1.13
+    },
+    "contagion": {
+     "dps": 10.39,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1350,
+     "gain": 1.13
+    }
+   },
+   "best_pick": "poison_tick",
+   "best_gain": 1.13,
+   "mean_gain": 1.13,
+   "n_open": 4
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "water1",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 9.81,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 0,
+    "gain": 0.55,
+    "cost": 490
+   },
+   "picks": {
+    "water_hit": {
+     "dps": 9.81,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 490,
+     "gain": 0.55
+    }
+   },
+   "best_pick": "water_hit",
+   "best_gain": 0.55,
+   "mean_gain": 0.55,
+   "n_open": 1
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "water2",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 10.09,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 0,
+    "gain": 0.83,
+    "cost": 540
+   },
+   "picks": {
+    "water_hit": {
+     "dps": 10.09,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 540,
+     "gain": 0.83
+    },
+    "wet": {
+     "dps": 9.26,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 540,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "water_hit",
+   "best_gain": 0.83,
+   "mean_gain": 0.415,
+   "n_open": 2
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "water3",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 10.46,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 0,
+    "gain": 1.2,
+    "cost": 650
+   },
+   "picks": {
+    "water_hit": {
+     "dps": 10.46,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 1.2
+    },
+    "wet": {
+     "dps": 9.26,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 0.0
+    },
+    "push": {
+     "dps": 9.26,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "water_hit",
+   "best_gain": 1.2,
+   "mean_gain": 0.4,
+   "n_open": 3
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "water4",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 11.11,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 0,
+    "gain": 1.85,
+    "cost": 880
+   },
+   "picks": {
+    "water_hit": {
+     "dps": 11.11,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 880,
+     "gain": 1.85
+    },
+    "wet": {
+     "dps": 9.26,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 880,
+     "gain": 0.0
+    },
+    "push": {
+     "dps": 9.26,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 880,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "water_hit",
+   "best_gain": 1.85,
+   "mean_gain": 0.617,
+   "n_open": 3
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "water5",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 11.66,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 0,
+    "gain": 2.4,
+    "cost": 1350
+   },
+   "picks": {
+    "water_hit": {
+     "dps": 11.29,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1350,
+     "gain": 2.03
+    },
+    "wet": {
+     "dps": 9.26,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1350,
+     "gain": 0.0
+    },
+    "push": {
+     "dps": 9.26,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1350,
+     "gain": 0.0
+    },
+    "wave": {
+     "dps": 9.26,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1350,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "water_hit",
+   "best_gain": 2.03,
+   "mean_gain": 0.507,
+   "n_open": 4
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "stone1",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 10.55,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 0,
+    "gain": 1.29,
+    "cost": 490
+   },
+   "picks": {
+    "stone_hit": {
+     "dps": 10.55,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 490,
+     "gain": 1.29
+    }
+   },
+   "best_pick": "stone_hit",
+   "best_gain": 1.29,
+   "mean_gain": 1.29,
+   "n_open": 1
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "stone2",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 11.28,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 0,
+    "gain": 2.02,
+    "cost": 540
+   },
+   "picks": {
+    "stone_hit": {
+     "dps": 11.11,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 540,
+     "gain": 1.85
+    },
+    "armor_shred": {
+     "dps": 9.43,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 540,
+     "gain": 0.17
+    }
+   },
+   "best_pick": "stone_hit",
+   "best_gain": 1.85,
+   "mean_gain": 1.01,
+   "n_open": 2
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "stone3",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 11.92,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 0,
+    "gain": 2.66,
+    "cost": 650
+   },
+   "picks": {
+    "stone_hit": {
+     "dps": 11.29,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 2.03
+    },
+    "armor_shred": {
+     "dps": 9.51,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 0.25
+    },
+    "fragments": {
+     "dps": 9.26,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "stone_hit",
+   "best_gain": 2.03,
+   "mean_gain": 0.76,
+   "n_open": 3
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "stone4",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 12.57,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 0,
+    "gain": 3.31,
+    "cost": 880
+   },
+   "picks": {
+    "stone_hit": {
+     "dps": 11.85,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 880,
+     "gain": 2.59
+    },
+    "armor_shred": {
+     "dps": 9.51,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 880,
+     "gain": 0.25
+    },
+    "fragments": {
+     "dps": 9.26,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 880,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "stone_hit",
+   "best_gain": 2.59,
+   "mean_gain": 0.947,
+   "n_open": 3
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "stone5",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 13.04,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 5,
+    "fields": 0,
+    "gain": 3.78,
+    "cost": 1350
+   },
+   "picks": {
+    "stone_hit": {
+     "dps": 12.03,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1350,
+     "gain": 2.77
+    },
+    "armor_shred": {
+     "dps": 9.51,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1350,
+     "gain": 0.25
+    },
+    "fragments": {
+     "dps": 9.26,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1350,
+     "gain": 0.0
+    },
+    "concussion": {
+     "dps": 9.26,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 2,
+     "fields": 0,
+     "cost": 1350,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "stone_hit",
+   "best_gain": 2.77,
+   "mean_gain": 0.755,
+   "n_open": 4
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "light1",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 10.0,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 0,
+    "gain": 0.74,
+    "cost": 490
+   },
+   "picks": {
+    "light_beam": {
+     "dps": 10.0,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 490,
+     "gain": 0.74
+    }
+   },
+   "best_pick": "light_beam",
+   "best_gain": 0.74,
+   "mean_gain": 0.74,
+   "n_open": 1
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "light2",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 10.37,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 0,
+    "gain": 1.11,
+    "cost": 540
+   },
+   "picks": {
+    "light_beam": {
+     "dps": 10.37,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 540,
+     "gain": 1.11
+    },
+    "dazzle": {
+     "dps": 9.26,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 540,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "light_beam",
+   "best_gain": 1.11,
+   "mean_gain": 0.555,
+   "n_open": 2
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "light3",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 10.59,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 0,
+    "gain": 1.33,
+    "cost": 650
+   },
+   "picks": {
+    "light_beam": {
+     "dps": 10.46,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 1.2
+    },
+    "dazzle": {
+     "dps": 9.26,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 0.0
+    },
+    "pierce": {
+     "dps": 9.26,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "light_beam",
+   "best_gain": 1.2,
+   "mean_gain": 0.4,
+   "n_open": 3
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "light4",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 10.93,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 0,
+    "gain": 1.67,
+    "cost": 880
+   },
+   "picks": {
+    "light_beam": {
+     "dps": 10.74,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 880,
+     "gain": 1.48
+    },
+    "dazzle": {
+     "dps": 9.26,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 880,
+     "gain": 0.0
+    },
+    "pierce": {
+     "dps": 9.26,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 880,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "light_beam",
+   "best_gain": 1.48,
+   "mean_gain": 0.493,
+   "n_open": 3
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "light5",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 11.75,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 0,
+    "gain": 2.49,
+    "cost": 1350
+   },
+   "picks": {
+    "light_beam": {
+     "dps": 11.2,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1350,
+     "gain": 1.94
+    },
+    "dazzle": {
+     "dps": 9.26,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1350,
+     "gain": 0.0
+    },
+    "pierce": {
+     "dps": 9.26,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1350,
+     "gain": 0.0
+    },
+    "illuminate": {
+     "dps": 9.55,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1350,
+     "gain": 0.29
+    }
+   },
+   "best_pick": "light_beam",
+   "best_gain": 1.94,
+   "mean_gain": 0.557,
+   "n_open": 4
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "blood1",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 9.41,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 0,
+    "gain": 0.15,
+    "cost": 490
+   },
+   "picks": {
+    "bleed": {
+     "dps": 9.41,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 490,
+     "gain": 0.15
+    }
+   },
+   "best_pick": "bleed",
+   "best_gain": 0.15,
+   "mean_gain": 0.15,
+   "n_open": 1
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "blood2",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 9.5,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 0,
+    "gain": 0.24,
+    "cost": 540
+   },
+   "picks": {
+    "bleed": {
+     "dps": 9.5,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 540,
+     "gain": 0.24
+    },
+    "intensity": {
+     "dps": 9.5,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 540,
+     "gain": 0.24
+    }
+   },
+   "best_pick": "bleed",
+   "best_gain": 0.24,
+   "mean_gain": 0.24,
+   "n_open": 2
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "blood3",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 9.59,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 0,
+    "gain": 0.33,
+    "cost": 650
+   },
+   "picks": {
+    "bleed": {
+     "dps": 9.59,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 0.33
+    },
+    "intensity": {
+     "dps": 9.59,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 0.33
+    }
+   },
+   "best_pick": "bleed",
+   "best_gain": 0.33,
+   "mean_gain": 0.33,
+   "n_open": 2
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "blood4",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 9.85,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 0,
+    "gain": 0.59,
+    "cost": 880
+   },
+   "picks": {
+    "bleed": {
+     "dps": 9.85,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 880,
+     "gain": 0.59
+    },
+    "intensity": {
+     "dps": 9.85,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 880,
+     "gain": 0.59
+    },
+    "rupture": {
+     "dps": 9.85,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 880,
+     "gain": 0.59
+    }
+   },
+   "best_pick": "bleed",
+   "best_gain": 0.59,
+   "mean_gain": 0.59,
+   "n_open": 3
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "blood5",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 10.24,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 0,
+    "gain": 0.98,
+    "cost": 1350
+   },
+   "picks": {
+    "bleed": {
+     "dps": 10.24,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1350,
+     "gain": 0.98
+    },
+    "intensity": {
+     "dps": 10.24,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1350,
+     "gain": 0.98
+    },
+    "rupture": {
+     "dps": 10.24,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1350,
+     "gain": 0.98
+    }
+   },
+   "best_pick": "bleed",
+   "best_gain": 0.98,
+   "mean_gain": 0.98,
+   "n_open": 3
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "meteor1",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 11.34,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 0,
+    "gain": 2.08,
+    "cost": 510
+   },
+   "picks": {
+    "meteor_strike": {
+     "dps": 11.34,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 510,
+     "gain": 2.08
+    }
+   },
+   "best_pick": "meteor_strike",
+   "best_gain": 2.08,
+   "mean_gain": 2.08,
+   "n_open": 1
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "meteor2",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 13.44,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 0,
+    "gain": 4.18,
+    "cost": 580
+   },
+   "picks": {
+    "meteor_strike": {
+     "dps": 12.27,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 580,
+     "gain": 3.01
+    },
+    "meteor_area": {
+     "dps": 9.26,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 580,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "meteor_strike",
+   "best_gain": 3.01,
+   "mean_gain": 1.505,
+   "n_open": 2
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "meteor3",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 14.22,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 0,
+    "gain": 4.96,
+    "cost": 730
+   },
+   "picks": {
+    "meteor_strike": {
+     "dps": 12.5,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 730,
+     "gain": 3.24
+    },
+    "meteor_area": {
+     "dps": 9.26,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 730,
+     "gain": 0.0
+    },
+    "meteor_fragments": {
+     "dps": 9.26,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 730,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "meteor_strike",
+   "best_gain": 3.24,
+   "mean_gain": 1.08,
+   "n_open": 3
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "meteor4",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 14.58,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 0,
+    "gain": 5.32,
+    "cost": 1040
+   },
+   "picks": {
+    "meteor_strike": {
+     "dps": 12.73,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1040,
+     "gain": 3.47
+    },
+    "meteor_area": {
+     "dps": 9.26,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1040,
+     "gain": 0.0
+    },
+    "meteor_fragments": {
+     "dps": 9.26,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1040,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "meteor_strike",
+   "best_gain": 3.47,
+   "mean_gain": 1.157,
+   "n_open": 3
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "meteor5",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 15.95,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 0,
+    "gain": 6.69,
+    "cost": 1670
+   },
+   "picks": {
+    "meteor_strike": {
+     "dps": 12.96,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1670,
+     "gain": 3.7
+    },
+    "meteor_area": {
+     "dps": 9.26,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1670,
+     "gain": 0.0
+    },
+    "meteor_fragments": {
+     "dps": 9.26,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1670,
+     "gain": 0.0
+    },
+    "meteor_shower": {
+     "dps": 9.26,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1670,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "meteor_strike",
+   "best_gain": 3.7,
+   "mean_gain": 0.925,
+   "n_open": 4
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "volcano1",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 11.62,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 0,
+    "gain": 2.36,
+    "cost": 510
+   },
+   "picks": {
+    "lava_blob": {
+     "dps": 11.62,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 510,
+     "gain": 2.36
+    }
+   },
+   "best_pick": "lava_blob",
+   "best_gain": 2.36,
+   "mean_gain": 2.36,
+   "n_open": 1
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "volcano2",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 12.59,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 0,
+    "gain": 3.33,
+    "cost": 580
+   },
+   "picks": {
+    "lava_blob": {
+     "dps": 12.17,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 580,
+     "gain": 2.91
+    },
+    "splash": {
+     "dps": 9.26,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 580,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "lava_blob",
+   "best_gain": 2.91,
+   "mean_gain": 1.455,
+   "n_open": 2
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "volcano3",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 12.91,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 0,
+    "gain": 3.65,
+    "cost": 730
+   },
+   "picks": {
+    "lava_blob": {
+     "dps": 12.45,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 730,
+     "gain": 3.19
+    },
+    "splash": {
+     "dps": 9.26,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 730,
+     "gain": 0.0
+    },
+    "wide_eruption": {
+     "dps": 13.52,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 730,
+     "gain": 4.26
+    }
+   },
+   "best_pick": "wide_eruption",
+   "best_gain": 4.26,
+   "mean_gain": 2.483,
+   "n_open": 3
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "volcano4",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 16.0,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 3,
+    "gain": 6.74,
+    "cost": 1040
+   },
+   "picks": {
+    "lava_blob": {
+     "dps": 14.77,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1040,
+     "gain": 5.51
+    },
+    "splash": {
+     "dps": 9.26,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1040,
+     "gain": 0.0
+    },
+    "wide_eruption": {
+     "dps": 17.13,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1040,
+     "gain": 7.87
+    },
+    "lava_pool": {
+     "dps": 9.6,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 2,
+     "cost": 1040,
+     "gain": 0.34
+    }
+   },
+   "best_pick": "wide_eruption",
+   "best_gain": 7.87,
+   "mean_gain": 3.43,
+   "n_open": 4
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "volcano5",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 17.04,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 3,
+    "gain": 7.78,
+    "cost": 1670
+   },
+   "picks": {
+    "lava_blob": {
+     "dps": 15.58,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1670,
+     "gain": 6.32
+    },
+    "splash": {
+     "dps": 9.26,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1670,
+     "gain": 0.0
+    },
+    "wide_eruption": {
+     "dps": 18.28,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1670,
+     "gain": 9.02
+    },
+    "lava_pool": {
+     "dps": 9.66,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 2,
+     "cost": 1670,
+     "gain": 0.4
+    }
+   },
+   "best_pick": "wide_eruption",
+   "best_gain": 9.02,
+   "mean_gain": 3.935,
+   "n_open": 4
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "golem1",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 10.92,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 0,
+    "gain": 1.66,
+    "cost": 510
+   },
+   "picks": {
+    "golem_punch": {
+     "dps": 10.92,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 510,
+     "gain": 1.66
+    }
+   },
+   "best_pick": "golem_punch",
+   "best_gain": 1.66,
+   "mean_gain": 1.66,
+   "n_open": 1
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "golem2",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 11.57,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 0,
+    "gain": 2.31,
+    "cost": 580
+   },
+   "picks": {
+    "golem_punch": {
+     "dps": 11.57,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 580,
+     "gain": 2.31
+    },
+    "stone_skin": {
+     "dps": 9.26,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 580,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "golem_punch",
+   "best_gain": 2.31,
+   "mean_gain": 1.155,
+   "n_open": 2
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "golem3",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 11.8,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 0,
+    "gain": 2.54,
+    "cost": 730
+   },
+   "picks": {
+    "golem_punch": {
+     "dps": 11.8,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 730,
+     "gain": 2.54
+    },
+    "stone_skin": {
+     "dps": 9.26,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 730,
+     "gain": 0.0
+    },
+    "ground_slam": {
+     "dps": 12.06,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 730,
+     "gain": 2.8
+    }
+   },
+   "best_pick": "ground_slam",
+   "best_gain": 2.8,
+   "mean_gain": 1.78,
+   "n_open": 3
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "golem4",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 13.58,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 0,
+    "gain": 4.32,
+    "cost": 1040
+   },
+   "picks": {
+    "golem_punch": {
+     "dps": 13.58,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1040,
+     "gain": 4.32
+    },
+    "stone_skin": {
+     "dps": 9.26,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1040,
+     "gain": 0.0
+    },
+    "ground_slam": {
+     "dps": 13.98,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1040,
+     "gain": 4.72
+    }
+   },
+   "best_pick": "ground_slam",
+   "best_gain": 4.72,
+   "mean_gain": 3.013,
+   "n_open": 3
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "golem5",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 15.62,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 0,
+    "gain": 6.36,
+    "cost": 1670
+   },
+   "picks": {
+    "golem_punch": {
+     "dps": 15.62,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1670,
+     "gain": 6.36
+    },
+    "stone_skin": {
+     "dps": 9.26,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1670,
+     "gain": 0.0
+    },
+    "ground_slam": {
+     "dps": 16.2,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1670,
+     "gain": 6.94
+    }
+   },
+   "best_pick": "ground_slam",
+   "best_gain": 6.94,
+   "mean_gain": 4.433,
+   "n_open": 3
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "hive1",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 9.99,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 0,
+    "gain": 0.73,
+    "cost": 510
+   },
+   "picks": {
+    "beetle_bite": {
+     "dps": 9.99,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 510,
+     "gain": 0.73
+    }
+   },
+   "best_pick": "beetle_bite",
+   "best_gain": 0.73,
+   "mean_gain": 0.73,
+   "n_open": 1
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "hive2",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 10.18,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 0,
+    "gain": 0.92,
+    "cost": 580
+   },
+   "picks": {
+    "beetle_bite": {
+     "dps": 10.18,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 580,
+     "gain": 0.92
+    },
+    "brood": {
+     "dps": 10.18,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 580,
+     "gain": 0.92
+    }
+   },
+   "best_pick": "beetle_bite",
+   "best_gain": 0.92,
+   "mean_gain": 0.92,
+   "n_open": 2
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "hive3",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 10.41,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 0,
+    "gain": 1.15,
+    "cost": 730
+   },
+   "picks": {
+    "beetle_bite": {
+     "dps": 10.41,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 730,
+     "gain": 1.15
+    },
+    "brood": {
+     "dps": 10.41,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 730,
+     "gain": 1.15
+    },
+    "swarm_focus": {
+     "dps": 10.41,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 730,
+     "gain": 1.15
+    }
+   },
+   "best_pick": "beetle_bite",
+   "best_gain": 1.15,
+   "mean_gain": 1.15,
+   "n_open": 3
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "hive4",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 10.91,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 0,
+    "gain": 1.65,
+    "cost": 1040
+   },
+   "picks": {
+    "beetle_bite": {
+     "dps": 10.91,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1040,
+     "gain": 1.65
+    },
+    "brood": {
+     "dps": 10.91,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1040,
+     "gain": 1.65
+    },
+    "swarm_focus": {
+     "dps": 10.91,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1040,
+     "gain": 1.65
+    }
+   },
+   "best_pick": "beetle_bite",
+   "best_gain": 1.65,
+   "mean_gain": 1.65,
+   "n_open": 3
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "hive5",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 11.55,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 0,
+    "gain": 2.29,
+    "cost": 1670
+   },
+   "picks": {
+    "beetle_bite": {
+     "dps": 11.55,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1670,
+     "gain": 2.29
+    },
+    "brood": {
+     "dps": 11.55,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1670,
+     "gain": 2.29
+    },
+    "swarm_focus": {
+     "dps": 11.55,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1670,
+     "gain": 2.29
+    }
+   },
+   "best_pick": "beetle_bite",
+   "best_gain": 2.29,
+   "mean_gain": 2.29,
+   "n_open": 3
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "mana1",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 9.67,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 0,
+    "gain": 0.41,
+    "cost": 490
+   },
+   "picks": {
+    "mana_siphon": {
+     "dps": 9.67,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 490,
+     "gain": 0.41
+    }
+   },
+   "best_pick": "mana_siphon",
+   "best_gain": 0.41,
+   "mean_gain": 0.41,
+   "n_open": 1
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "mana2",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 9.86,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 0,
+    "gain": 0.6,
+    "cost": 540
+   },
+   "picks": {
+    "mana_siphon": {
+     "dps": 9.86,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 540,
+     "gain": 0.6
+    }
+   },
+   "best_pick": "mana_siphon",
+   "best_gain": 0.6,
+   "mean_gain": 0.6,
+   "n_open": 1
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "mana3",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 10.18,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 0,
+    "gain": 0.92,
+    "cost": 650
+   },
+   "picks": {
+    "mana_siphon": {
+     "dps": 10.18,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 0.92
+    },
+    "mana_mark": {
+     "dps": 9.26,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "mana_siphon",
+   "best_gain": 0.92,
+   "mean_gain": 0.46,
+   "n_open": 2
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "mana4",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 10.65,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 0,
+    "gain": 1.39,
+    "cost": 880
+   },
+   "picks": {
+    "mana_siphon": {
+     "dps": 10.65,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 880,
+     "gain": 1.39
+    },
+    "mana_mark": {
+     "dps": 9.26,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 880,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "mana_siphon",
+   "best_gain": 1.39,
+   "mean_gain": 0.695,
+   "n_open": 2
+  },
+  {
+   "host": "ice4",
+   "slot": "freeze",
+   "donor": "mana5",
+   "base_dps": 9.26,
+   "legacy": {
+    "dps": 11.29,
+    "frozen": 2,
+    "slow": 8,
+    "stun": 0,
+    "fields": 0,
+    "gain": 2.03,
+    "cost": 1350
+   },
+   "picks": {
+    "mana_siphon": {
+     "dps": 11.29,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1350,
+     "gain": 2.03
+    },
+    "mana_mark": {
+     "dps": 9.26,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1350,
+     "gain": 0.0
+    },
+    "crystallize": {
+     "dps": 9.26,
+     "frozen": 2,
+     "slow": 8,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1350,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "mana_siphon",
+   "best_gain": 2.03,
+   "mean_gain": 0.677,
+   "n_open": 3
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "fire1",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 18.7,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 6.67,
+    "cost": 260
+   },
+   "picks": {
+    "fire_hit": {
+     "dps": 18.7,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 260,
+     "gain": 6.67
+    }
+   },
+   "best_pick": "fire_hit",
+   "best_gain": 6.67,
+   "mean_gain": 6.67,
+   "n_open": 1
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "fire2",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 21.54,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 9.51,
+    "cost": 310
+   },
+   "picks": {
+    "fire_hit": {
+     "dps": 19.37,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 310,
+     "gain": 7.34
+    },
+    "burn": {
+     "dps": 14.21,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 310,
+     "gain": 2.18
+    }
+   },
+   "best_pick": "fire_hit",
+   "best_gain": 7.34,
+   "mean_gain": 4.76,
+   "n_open": 2
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "fire3",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 24.87,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 80,
+    "gain": 12.84,
+    "cost": 420
+   },
+   "picks": {
+    "fire_hit": {
+     "dps": 20.03,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 420,
+     "gain": 8.0
+    },
+    "burn": {
+     "dps": 14.64,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 420,
+     "gain": 2.61
+    },
+    "fire_trail": {
+     "dps": 12.31,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 9,
+     "cost": 420,
+     "gain": 0.28
+    }
+   },
+   "best_pick": "fire_hit",
+   "best_gain": 8.0,
+   "mean_gain": 3.63,
+   "n_open": 3
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "fire4",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 29.26,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 80,
+    "gain": 17.23,
+    "cost": 650
+   },
+   "picks": {
+    "fire_hit": {
+     "dps": 20.7,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 8.67
+    },
+    "burn": {
+     "dps": 15.08,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 3.05
+    },
+    "fire_trail": {
+     "dps": 12.83,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 9,
+     "cost": 650,
+     "gain": 0.8
+    }
+   },
+   "best_pick": "fire_hit",
+   "best_gain": 8.67,
+   "mean_gain": 4.173,
+   "n_open": 3
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "fire5",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 35.19,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 85,
+    "gain": 23.16,
+    "cost": 1120
+   },
+   "picks": {
+    "fire_hit": {
+     "dps": 23.37,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 11.34
+    },
+    "burn": {
+     "dps": 16.23,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 4.2
+    },
+    "fire_trail": {
+     "dps": 13.09,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 9,
+     "cost": 1120,
+     "gain": 1.06
+    }
+   },
+   "best_pick": "fire_hit",
+   "best_gain": 11.34,
+   "mean_gain": 5.533,
+   "n_open": 3
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "ice1",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 16.03,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 4.0,
+    "cost": 260
+   },
+   "picks": {
+    "ice_hit": {
+     "dps": 16.03,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 260,
+     "gain": 4.0
+    }
+   },
+   "best_pick": "ice_hit",
+   "best_gain": 4.0,
+   "mean_gain": 4.0,
+   "n_open": 1
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "ice2",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 18.03,
+    "frozen": 0,
+    "slow": 18,
+    "stun": 0,
+    "fields": 0,
+    "gain": 6.0,
+    "cost": 310
+   },
+   "picks": {
+    "ice_hit": {
+     "dps": 18.03,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 310,
+     "gain": 6.0
+    },
+    "chill": {
+     "dps": 12.03,
+     "frozen": 0,
+     "slow": 18,
+     "stun": 0,
+     "fields": 0,
+     "cost": 310,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "ice_hit",
+   "best_gain": 6.0,
+   "mean_gain": 3.0,
+   "n_open": 2
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "ice3",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 22.26,
+    "frozen": 2,
+    "slow": 20,
+    "stun": 0,
+    "fields": 0,
+    "gain": 10.23,
+    "cost": 420
+   },
+   "picks": {
+    "ice_hit": {
+     "dps": 20.03,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 420,
+     "gain": 8.0
+    },
+    "chill": {
+     "dps": 12.03,
+     "frozen": 0,
+     "slow": 18,
+     "stun": 0,
+     "fields": 0,
+     "cost": 420,
+     "gain": 0.0
+    },
+    "freeze": {
+     "dps": 12.03,
+     "frozen": 2,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 420,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "ice_hit",
+   "best_gain": 8.0,
+   "mean_gain": 2.667,
+   "n_open": 3
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "ice4",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 26.7,
+    "frozen": 3,
+    "slow": 20,
+    "stun": 0,
+    "fields": 0,
+    "gain": 14.67,
+    "cost": 650
+   },
+   "picks": {
+    "ice_hit": {
+     "dps": 24.03,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 12.0
+    },
+    "chill": {
+     "dps": 12.03,
+     "frozen": 0,
+     "slow": 18,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 0.0
+    },
+    "freeze": {
+     "dps": 12.03,
+     "frozen": 2,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 0.0
+    },
+    "ice_shards": {
+     "dps": 12.03,
+     "frozen": 2,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "ice_hit",
+   "best_gain": 12.0,
+   "mean_gain": 3.0,
+   "n_open": 4
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "ice5",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 32.63,
+    "frozen": 14,
+    "slow": 20,
+    "stun": 0,
+    "fields": 0,
+    "gain": 20.6,
+    "cost": 1120
+   },
+   "picks": {
+    "ice_hit": {
+     "dps": 29.36,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 17.33
+    },
+    "chill": {
+     "dps": 12.03,
+     "frozen": 0,
+     "slow": 18,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 0.0
+    },
+    "freeze": {
+     "dps": 12.03,
+     "frozen": 2,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 0.0
+    },
+    "ice_shards": {
+     "dps": 12.03,
+     "frozen": 2,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 0.0
+    },
+    "frost_nova": {
+     "dps": 12.03,
+     "frozen": 10,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "ice_hit",
+   "best_gain": 17.33,
+   "mean_gain": 3.466,
+   "n_open": 5
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "electric1",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 18.03,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 6.0,
+    "cost": 260
+   },
+   "picks": {
+    "electric_hit": {
+     "dps": 18.03,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 260,
+     "gain": 6.0
+    }
+   },
+   "best_pick": "electric_hit",
+   "best_gain": 6.0,
+   "mean_gain": 6.0,
+   "n_open": 1
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "electric2",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 23.33,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 11.3,
+    "cost": 310
+   },
+   "picks": {
+    "electric_hit": {
+     "dps": 18.37,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 310,
+     "gain": 6.34
+    },
+    "chain": {
+     "dps": 15.28,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 310,
+     "gain": 3.25
+    }
+   },
+   "best_pick": "electric_hit",
+   "best_gain": 6.34,
+   "mean_gain": 4.795,
+   "n_open": 2
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "electric3",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 26.73,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 14.7,
+    "cost": 420
+   },
+   "picks": {
+    "electric_hit": {
+     "dps": 18.7,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 420,
+     "gain": 6.67
+    },
+    "chain": {
+     "dps": 17.2,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 420,
+     "gain": 5.17
+    }
+   },
+   "best_pick": "electric_hit",
+   "best_gain": 6.67,
+   "mean_gain": 5.92,
+   "n_open": 2
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "electric4",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 28.32,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 16.29,
+    "cost": 650
+   },
+   "picks": {
+    "electric_hit": {
+     "dps": 19.37,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 7.34
+    },
+    "chain": {
+     "dps": 17.74,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 5.71
+    },
+    "overload": {
+     "dps": 12.73,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 0.7
+    }
+   },
+   "best_pick": "electric_hit",
+   "best_gain": 7.34,
+   "mean_gain": 4.583,
+   "n_open": 3
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "electric5",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 32.69,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 20.66,
+    "cost": 1120
+   },
+   "picks": {
+    "electric_hit": {
+     "dps": 20.03,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 8.0
+    },
+    "chain": {
+     "dps": 19.47,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 7.44
+    },
+    "overload": {
+     "dps": 13.15,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 1.12
+    }
+   },
+   "best_pick": "electric_hit",
+   "best_gain": 8.0,
+   "mean_gain": 5.52,
+   "n_open": 3
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "poison1",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 15.96,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 3.93,
+    "cost": 260
+   },
+   "picks": {
+    "poison_tick": {
+     "dps": 15.96,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 260,
+     "gain": 3.93
+    }
+   },
+   "best_pick": "poison_tick",
+   "best_gain": 3.93,
+   "mean_gain": 3.93,
+   "n_open": 1
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "poison2",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 19.26,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 7.23,
+    "cost": 310
+   },
+   "picks": {
+    "poison_tick": {
+     "dps": 16.7,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 310,
+     "gain": 4.67
+    },
+    "toxic_stack": {
+     "dps": 19.26,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 310,
+     "gain": 7.23
+    }
+   },
+   "best_pick": "toxic_stack",
+   "best_gain": 7.23,
+   "mean_gain": 5.95,
+   "n_open": 2
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "poison3",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 21.23,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 9.2,
+    "cost": 420
+   },
+   "picks": {
+    "poison_tick": {
+     "dps": 17.97,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 420,
+     "gain": 5.94
+    },
+    "toxic_stack": {
+     "dps": 21.23,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 420,
+     "gain": 9.2
+    },
+    "heal_suppression": {
+     "dps": 17.97,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 420,
+     "gain": 5.94
+    }
+   },
+   "best_pick": "toxic_stack",
+   "best_gain": 9.2,
+   "mean_gain": 7.027,
+   "n_open": 3
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "poison4",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 24.71,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 12.68,
+    "cost": 650
+   },
+   "picks": {
+    "poison_tick": {
+     "dps": 19.57,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 7.54
+    },
+    "toxic_stack": {
+     "dps": 24.71,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 12.68
+    },
+    "heal_suppression": {
+     "dps": 19.57,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 7.54
+    },
+    "contagion": {
+     "dps": 19.57,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 7.54
+    }
+   },
+   "best_pick": "toxic_stack",
+   "best_gain": 12.68,
+   "mean_gain": 8.825,
+   "n_open": 4
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "poison5",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 28.74,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 16.71,
+    "cost": 1120
+   },
+   "picks": {
+    "poison_tick": {
+     "dps": 21.69,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 9.66
+    },
+    "toxic_stack": {
+     "dps": 28.74,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 16.71
+    },
+    "heal_suppression": {
+     "dps": 21.69,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 9.66
+    },
+    "contagion": {
+     "dps": 21.69,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 9.66
+    }
+   },
+   "best_pick": "toxic_stack",
+   "best_gain": 16.71,
+   "mean_gain": 11.422,
+   "n_open": 4
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "water1",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 16.03,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 4.0,
+    "cost": 260
+   },
+   "picks": {
+    "water_hit": {
+     "dps": 16.03,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 260,
+     "gain": 4.0
+    }
+   },
+   "best_pick": "water_hit",
+   "best_gain": 4.0,
+   "mean_gain": 4.0,
+   "n_open": 1
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "water2",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 18.03,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 6.0,
+    "cost": 310
+   },
+   "picks": {
+    "water_hit": {
+     "dps": 18.03,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 310,
+     "gain": 6.0
+    },
+    "wet": {
+     "dps": 12.03,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 310,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "water_hit",
+   "best_gain": 6.0,
+   "mean_gain": 3.0,
+   "n_open": 2
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "water3",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 20.7,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 8.67,
+    "cost": 420
+   },
+   "picks": {
+    "water_hit": {
+     "dps": 20.7,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 420,
+     "gain": 8.67
+    },
+    "wet": {
+     "dps": 12.03,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 420,
+     "gain": 0.0
+    },
+    "push": {
+     "dps": 12.03,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 420,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "water_hit",
+   "best_gain": 8.67,
+   "mean_gain": 2.89,
+   "n_open": 3
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "water4",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 25.36,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 13.33,
+    "cost": 650
+   },
+   "picks": {
+    "water_hit": {
+     "dps": 25.36,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 13.33
+    },
+    "wet": {
+     "dps": 12.03,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 0.0
+    },
+    "push": {
+     "dps": 12.03,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "water_hit",
+   "best_gain": 13.33,
+   "mean_gain": 4.443,
+   "n_open": 3
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "water5",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 33.33,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 21.3,
+    "cost": 1120
+   },
+   "picks": {
+    "water_hit": {
+     "dps": 26.7,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 14.67
+    },
+    "wet": {
+     "dps": 12.03,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 0.0
+    },
+    "push": {
+     "dps": 13.37,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 1.34
+    },
+    "wave": {
+     "dps": 12.03,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "water_hit",
+   "best_gain": 14.67,
+   "mean_gain": 4.003,
+   "n_open": 4
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "stone1",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 21.37,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 9.34,
+    "cost": 260
+   },
+   "picks": {
+    "stone_hit": {
+     "dps": 21.37,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 260,
+     "gain": 9.34
+    }
+   },
+   "best_pick": "stone_hit",
+   "best_gain": 9.34,
+   "mean_gain": 9.34,
+   "n_open": 1
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "stone2",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 26.64,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 14.61,
+    "cost": 310
+   },
+   "picks": {
+    "stone_hit": {
+     "dps": 25.36,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 310,
+     "gain": 13.33
+    },
+    "armor_shred": {
+     "dps": 12.64,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 310,
+     "gain": 0.61
+    }
+   },
+   "best_pick": "stone_hit",
+   "best_gain": 13.33,
+   "mean_gain": 6.97,
+   "n_open": 2
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "stone3",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 36.88,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 24.85,
+    "cost": 420
+   },
+   "picks": {
+    "stone_hit": {
+     "dps": 26.7,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 420,
+     "gain": 14.67
+    },
+    "armor_shred": {
+     "dps": 12.93,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 420,
+     "gain": 0.9
+    },
+    "fragments": {
+     "dps": 15.34,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 420,
+     "gain": 3.31
+    }
+   },
+   "best_pick": "stone_hit",
+   "best_gain": 14.67,
+   "mean_gain": 6.293,
+   "n_open": 3
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "stone4",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 42.41,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 30.38,
+    "cost": 650
+   },
+   "picks": {
+    "stone_hit": {
+     "dps": 30.7,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 18.67
+    },
+    "armor_shred": {
+     "dps": 12.93,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 0.9
+    },
+    "fragments": {
+     "dps": 15.34,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 3.31
+    }
+   },
+   "best_pick": "stone_hit",
+   "best_gain": 18.67,
+   "mean_gain": 7.627,
+   "n_open": 3
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "stone5",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 50.76,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 36,
+    "fields": 0,
+    "gain": 38.73,
+    "cost": 1120
+   },
+   "picks": {
+    "stone_hit": {
+     "dps": 32.03,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 20.0
+    },
+    "armor_shred": {
+     "dps": 12.93,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 0.9
+    },
+    "fragments": {
+     "dps": 15.34,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 3.31
+    },
+    "concussion": {
+     "dps": 12.03,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 18,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "stone_hit",
+   "best_gain": 20.0,
+   "mean_gain": 6.053,
+   "n_open": 4
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "light1",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 17.37,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 5.34,
+    "cost": 260
+   },
+   "picks": {
+    "light_beam": {
+     "dps": 17.37,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 260,
+     "gain": 5.34
+    }
+   },
+   "best_pick": "light_beam",
+   "best_gain": 5.34,
+   "mean_gain": 5.34,
+   "n_open": 1
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "light2",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 20.03,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 8.0,
+    "cost": 310
+   },
+   "picks": {
+    "light_beam": {
+     "dps": 20.03,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 310,
+     "gain": 8.0
+    },
+    "dazzle": {
+     "dps": 12.03,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 310,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "light_beam",
+   "best_gain": 8.0,
+   "mean_gain": 4.0,
+   "n_open": 2
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "light3",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 26.29,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 14.26,
+    "cost": 420
+   },
+   "picks": {
+    "light_beam": {
+     "dps": 20.7,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 420,
+     "gain": 8.67
+    },
+    "dazzle": {
+     "dps": 12.03,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 420,
+     "gain": 0.0
+    },
+    "pierce": {
+     "dps": 15.28,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 420,
+     "gain": 3.25
+    }
+   },
+   "best_pick": "light_beam",
+   "best_gain": 8.67,
+   "mean_gain": 3.973,
+   "n_open": 3
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "light4",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 29.42,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 17.39,
+    "cost": 650
+   },
+   "picks": {
+    "light_beam": {
+     "dps": 22.7,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 10.67
+    },
+    "dazzle": {
+     "dps": 12.03,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 0.0
+    },
+    "pierce": {
+     "dps": 15.6,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 3.57
+    }
+   },
+   "best_pick": "light_beam",
+   "best_gain": 10.67,
+   "mean_gain": 4.747,
+   "n_open": 3
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "light5",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 37.02,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 24.99,
+    "cost": 1120
+   },
+   "picks": {
+    "light_beam": {
+     "dps": 26.03,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 14.0
+    },
+    "dazzle": {
+     "dps": 12.03,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 0.0
+    },
+    "pierce": {
+     "dps": 15.6,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 3.57
+    },
+    "illuminate": {
+     "dps": 13.06,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 1.03
+    }
+   },
+   "best_pick": "light_beam",
+   "best_gain": 14.0,
+   "mean_gain": 4.65,
+   "n_open": 4
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "blood1",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 16.38,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 4.35,
+    "cost": 260
+   },
+   "picks": {
+    "bleed": {
+     "dps": 15.77,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 260,
+     "gain": 3.74
+    }
+   },
+   "best_pick": "bleed",
+   "best_gain": 3.74,
+   "mean_gain": 3.74,
+   "n_open": 1
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "blood2",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 18.19,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 6.16,
+    "cost": 310
+   },
+   "picks": {
+    "bleed": {
+     "dps": 16.15,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 310,
+     "gain": 4.12
+    },
+    "intensity": {
+     "dps": 18.19,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 310,
+     "gain": 6.16
+    }
+   },
+   "best_pick": "intensity",
+   "best_gain": 6.16,
+   "mean_gain": 5.14,
+   "n_open": 2
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "blood3",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 20.44,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 8.41,
+    "cost": 420
+   },
+   "picks": {
+    "bleed": {
+     "dps": 17.65,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 420,
+     "gain": 5.62
+    },
+    "intensity": {
+     "dps": 20.44,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 420,
+     "gain": 8.41
+    }
+   },
+   "best_pick": "intensity",
+   "best_gain": 8.41,
+   "mean_gain": 7.015,
+   "n_open": 2
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "blood4",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 24.1,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 12.07,
+    "cost": 650
+   },
+   "picks": {
+    "bleed": {
+     "dps": 19.82,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 7.79
+    },
+    "intensity": {
+     "dps": 23.83,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 11.8
+    },
+    "rupture": {
+     "dps": 24.1,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 12.07
+    }
+   },
+   "best_pick": "rupture",
+   "best_gain": 12.07,
+   "mean_gain": 10.553,
+   "n_open": 3
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "blood5",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 31.76,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 19.73,
+    "cost": 1120
+   },
+   "picks": {
+    "bleed": {
+     "dps": 24.95,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 12.92
+    },
+    "intensity": {
+     "dps": 32.6,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 20.57
+    },
+    "rupture": {
+     "dps": 31.76,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 19.73
+    }
+   },
+   "best_pick": "intensity",
+   "best_gain": 20.57,
+   "mean_gain": 17.74,
+   "n_open": 3
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "meteor1",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 24.86,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 12.83,
+    "cost": 280
+   },
+   "picks": {
+    "meteor_strike": {
+     "dps": 24.86,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 280,
+     "gain": 12.83
+    }
+   },
+   "best_pick": "meteor_strike",
+   "best_gain": 12.83,
+   "mean_gain": 12.83,
+   "n_open": 1
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "meteor2",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 30.57,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 18.54,
+    "cost": 350
+   },
+   "picks": {
+    "meteor_strike": {
+     "dps": 30.57,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 350,
+     "gain": 18.54
+    },
+    "meteor_area": {
+     "dps": 12.03,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 350,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "meteor_strike",
+   "best_gain": 18.54,
+   "mean_gain": 9.27,
+   "n_open": 2
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "meteor3",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 40.67,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 28.64,
+    "cost": 500
+   },
+   "picks": {
+    "meteor_strike": {
+     "dps": 31.99,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 500,
+     "gain": 19.96
+    },
+    "meteor_area": {
+     "dps": 12.03,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 500,
+     "gain": 0.0
+    },
+    "meteor_fragments": {
+     "dps": 15.34,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 500,
+     "gain": 3.31
+    }
+   },
+   "best_pick": "meteor_strike",
+   "best_gain": 19.96,
+   "mean_gain": 7.757,
+   "n_open": 3
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "meteor4",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 53.35,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 41.32,
+    "cost": 810
+   },
+   "picks": {
+    "meteor_strike": {
+     "dps": 33.42,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 810,
+     "gain": 21.39
+    },
+    "meteor_area": {
+     "dps": 16.01,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 810,
+     "gain": 3.98
+    },
+    "meteor_fragments": {
+     "dps": 15.34,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 810,
+     "gain": 3.31
+    }
+   },
+   "best_pick": "meteor_strike",
+   "best_gain": 21.39,
+   "mean_gain": 9.56,
+   "n_open": 3
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "meteor5",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 63.17,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 51.14,
+    "cost": 1440
+   },
+   "picks": {
+    "meteor_strike": {
+     "dps": 34.84,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1440,
+     "gain": 22.81
+    },
+    "meteor_area": {
+     "dps": 16.01,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1440,
+     "gain": 3.98
+    },
+    "meteor_fragments": {
+     "dps": 15.34,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1440,
+     "gain": 3.31
+    },
+    "meteor_shower": {
+     "dps": 14.68,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1440,
+     "gain": 2.65
+    }
+   },
+   "best_pick": "meteor_strike",
+   "best_gain": 22.81,
+   "mean_gain": 8.188,
+   "n_open": 4
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "volcano1",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 24.94,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 12.91,
+    "cost": 280
+   },
+   "picks": {
+    "lava_blob": {
+     "dps": 24.94,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 280,
+     "gain": 12.91
+    }
+   },
+   "best_pick": "lava_blob",
+   "best_gain": 12.91,
+   "mean_gain": 12.91,
+   "n_open": 1
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "volcano2",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 27.98,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 15.95,
+    "cost": 350
+   },
+   "picks": {
+    "lava_blob": {
+     "dps": 27.98,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 350,
+     "gain": 15.95
+    },
+    "splash": {
+     "dps": 12.03,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 350,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "lava_blob",
+   "best_gain": 15.95,
+   "mean_gain": 7.975,
+   "n_open": 2
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "volcano3",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 29.49,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 17.46,
+    "cost": 500
+   },
+   "picks": {
+    "lava_blob": {
+     "dps": 29.49,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 500,
+     "gain": 17.46
+    },
+    "splash": {
+     "dps": 12.03,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 500,
+     "gain": 0.0
+    },
+    "wide_eruption": {
+     "dps": 31.62,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 500,
+     "gain": 19.59
+    }
+   },
+   "best_pick": "wide_eruption",
+   "best_gain": 19.59,
+   "mean_gain": 12.35,
+   "n_open": 3
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "volcano4",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 41.55,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 14,
+    "gain": 29.52,
+    "cost": 810
+   },
+   "picks": {
+    "lava_blob": {
+     "dps": 38.63,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 810,
+     "gain": 26.6
+    },
+    "splash": {
+     "dps": 12.03,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 810,
+     "gain": 0.0
+    },
+    "wide_eruption": {
+     "dps": 42.56,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 810,
+     "gain": 30.53
+    },
+    "lava_pool": {
+     "dps": 14.39,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 9,
+     "cost": 810,
+     "gain": 2.36
+    }
+   },
+   "best_pick": "wide_eruption",
+   "best_gain": 30.53,
+   "mean_gain": 14.873,
+   "n_open": 4
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "volcano5",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 45.94,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 14,
+    "gain": 33.91,
+    "cost": 1440
+   },
+   "picks": {
+    "lava_blob": {
+     "dps": 42.54,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1440,
+     "gain": 30.51
+    },
+    "splash": {
+     "dps": 12.03,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1440,
+     "gain": 0.0
+    },
+    "wide_eruption": {
+     "dps": 47.05,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1440,
+     "gain": 35.02
+    },
+    "lava_pool": {
+     "dps": 14.79,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 9,
+     "cost": 1440,
+     "gain": 2.76
+    }
+   },
+   "best_pick": "wide_eruption",
+   "best_gain": 35.02,
+   "mean_gain": 17.073,
+   "n_open": 4
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "golem1",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 19.03,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 7.0,
+    "cost": 280
+   },
+   "picks": {
+    "golem_punch": {
+     "dps": 19.03,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 280,
+     "gain": 7.0
+    }
+   },
+   "best_pick": "golem_punch",
+   "best_gain": 7.0,
+   "mean_gain": 7.0,
+   "n_open": 1
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "golem2",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 20.78,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 8.75,
+    "cost": 350
+   },
+   "picks": {
+    "golem_punch": {
+     "dps": 20.78,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 350,
+     "gain": 8.75
+    },
+    "stone_skin": {
+     "dps": 12.03,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 350,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "golem_punch",
+   "best_gain": 8.75,
+   "mean_gain": 4.375,
+   "n_open": 2
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "golem3",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 21.66,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 9.63,
+    "cost": 500
+   },
+   "picks": {
+    "golem_punch": {
+     "dps": 21.66,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 500,
+     "gain": 9.63
+    },
+    "stone_skin": {
+     "dps": 12.03,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 500,
+     "gain": 0.0
+    },
+    "ground_slam": {
+     "dps": 22.42,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 500,
+     "gain": 10.39
+    }
+   },
+   "best_pick": "ground_slam",
+   "best_gain": 10.39,
+   "mean_gain": 6.673,
+   "n_open": 3
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "golem4",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 26.91,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 14.88,
+    "cost": 810
+   },
+   "picks": {
+    "golem_punch": {
+     "dps": 26.91,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 810,
+     "gain": 14.88
+    },
+    "stone_skin": {
+     "dps": 12.03,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 810,
+     "gain": 0.0
+    },
+    "ground_slam": {
+     "dps": 27.69,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 810,
+     "gain": 15.66
+    }
+   },
+   "best_pick": "ground_slam",
+   "best_gain": 15.66,
+   "mean_gain": 10.18,
+   "n_open": 3
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "golem5",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 34.48,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 22.45,
+    "cost": 1440
+   },
+   "picks": {
+    "golem_punch": {
+     "dps": 34.48,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1440,
+     "gain": 22.45
+    },
+    "stone_skin": {
+     "dps": 12.03,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1440,
+     "gain": 0.0
+    },
+    "ground_slam": {
+     "dps": 35.64,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1440,
+     "gain": 23.61
+    }
+   },
+   "best_pick": "ground_slam",
+   "best_gain": 23.61,
+   "mean_gain": 15.353,
+   "n_open": 3
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "hive1",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 15.1,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 3.07,
+    "cost": 280
+   },
+   "picks": {
+    "beetle_bite": {
+     "dps": 15.1,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 280,
+     "gain": 3.07
+    }
+   },
+   "best_pick": "beetle_bite",
+   "best_gain": 3.07,
+   "mean_gain": 3.07,
+   "n_open": 1
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "hive2",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 15.53,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 3.5,
+    "cost": 350
+   },
+   "picks": {
+    "beetle_bite": {
+     "dps": 15.53,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 350,
+     "gain": 3.5
+    },
+    "brood": {
+     "dps": 15.53,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 350,
+     "gain": 3.5
+    }
+   },
+   "best_pick": "beetle_bite",
+   "best_gain": 3.5,
+   "mean_gain": 3.5,
+   "n_open": 2
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "hive3",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 16.41,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 4.38,
+    "cost": 500
+   },
+   "picks": {
+    "beetle_bite": {
+     "dps": 16.41,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 500,
+     "gain": 4.38
+    },
+    "brood": {
+     "dps": 16.41,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 500,
+     "gain": 4.38
+    },
+    "swarm_focus": {
+     "dps": 16.41,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 500,
+     "gain": 4.38
+    }
+   },
+   "best_pick": "beetle_bite",
+   "best_gain": 4.38,
+   "mean_gain": 4.38,
+   "n_open": 3
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "hive4",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 17.72,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 5.69,
+    "cost": 810
+   },
+   "picks": {
+    "beetle_bite": {
+     "dps": 17.72,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 810,
+     "gain": 5.69
+    },
+    "brood": {
+     "dps": 17.72,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 810,
+     "gain": 5.69
+    },
+    "swarm_focus": {
+     "dps": 17.72,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 810,
+     "gain": 5.69
+    }
+   },
+   "best_pick": "beetle_bite",
+   "best_gain": 5.69,
+   "mean_gain": 5.69,
+   "n_open": 3
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "hive5",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 19.7,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 7.67,
+    "cost": 1440
+   },
+   "picks": {
+    "beetle_bite": {
+     "dps": 19.7,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1440,
+     "gain": 7.67
+    },
+    "brood": {
+     "dps": 19.7,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1440,
+     "gain": 7.67
+    },
+    "swarm_focus": {
+     "dps": 19.7,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1440,
+     "gain": 7.67
+    }
+   },
+   "best_pick": "beetle_bite",
+   "best_gain": 7.67,
+   "mean_gain": 7.67,
+   "n_open": 3
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "mana1",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 15.03,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 3.0,
+    "cost": 260
+   },
+   "picks": {
+    "mana_siphon": {
+     "dps": 15.03,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 260,
+     "gain": 3.0
+    }
+   },
+   "best_pick": "mana_siphon",
+   "best_gain": 3.0,
+   "mean_gain": 3.0,
+   "n_open": 1
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "mana2",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 16.37,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 4.34,
+    "cost": 310
+   },
+   "picks": {
+    "mana_siphon": {
+     "dps": 16.37,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 310,
+     "gain": 4.34
+    }
+   },
+   "best_pick": "mana_siphon",
+   "best_gain": 4.34,
+   "mean_gain": 4.34,
+   "n_open": 1
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "mana3",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 18.7,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 6.67,
+    "cost": 420
+   },
+   "picks": {
+    "mana_siphon": {
+     "dps": 18.7,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 420,
+     "gain": 6.67
+    },
+    "mana_mark": {
+     "dps": 12.03,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 420,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "mana_siphon",
+   "best_gain": 6.67,
+   "mean_gain": 3.335,
+   "n_open": 2
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "mana4",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 22.03,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 10.0,
+    "cost": 650
+   },
+   "picks": {
+    "mana_siphon": {
+     "dps": 22.03,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 10.0
+    },
+    "mana_mark": {
+     "dps": 12.03,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "mana_siphon",
+   "best_gain": 10.0,
+   "mean_gain": 5.0,
+   "n_open": 2
+  },
+  {
+   "host": "light3",
+   "slot": "light_beam",
+   "donor": "mana5",
+   "base_dps": 12.03,
+   "legacy": {
+    "dps": 26.7,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 14.67,
+    "cost": 1120
+   },
+   "picks": {
+    "mana_siphon": {
+     "dps": 26.7,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 14.67
+    },
+    "mana_mark": {
+     "dps": 12.03,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 0.0
+    },
+    "crystallize": {
+     "dps": 12.03,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "mana_siphon",
+   "best_gain": 14.67,
+   "mean_gain": 4.89,
+   "n_open": 3
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "fire1",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 8.06,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 2.43,
+    "cost": 260
+   },
+   "picks": {
+    "fire_hit": {
+     "dps": 8.06,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 260,
+     "gain": 2.43
+    }
+   },
+   "best_pick": "fire_hit",
+   "best_gain": 2.43,
+   "mean_gain": 2.43,
+   "n_open": 1
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "fire2",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 9.32,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 3.69,
+    "cost": 310
+   },
+   "picks": {
+    "fire_hit": {
+     "dps": 8.31,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 310,
+     "gain": 2.68
+    },
+    "burn": {
+     "dps": 6.64,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 310,
+     "gain": 1.01
+    }
+   },
+   "best_pick": "fire_hit",
+   "best_gain": 2.68,
+   "mean_gain": 1.845,
+   "n_open": 2
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "fire3",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 10.91,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 40,
+    "gain": 5.28,
+    "cost": 420
+   },
+   "picks": {
+    "fire_hit": {
+     "dps": 8.55,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 420,
+     "gain": 2.92
+    },
+    "burn": {
+     "dps": 6.84,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 420,
+     "gain": 1.21
+    },
+    "fire_trail": {
+     "dps": 5.65,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 1,
+     "cost": 420,
+     "gain": 0.02
+    }
+   },
+   "best_pick": "fire_hit",
+   "best_gain": 2.92,
+   "mean_gain": 1.383,
+   "n_open": 3
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "fire4",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 13.34,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 40,
+    "gain": 7.71,
+    "cost": 650
+   },
+   "picks": {
+    "fire_hit": {
+     "dps": 8.79,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 3.16
+    },
+    "burn": {
+     "dps": 7.05,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 1.42
+    },
+    "fire_trail": {
+     "dps": 5.68,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 1,
+     "cost": 650,
+     "gain": 0.05
+    }
+   },
+   "best_pick": "fire_hit",
+   "best_gain": 3.16,
+   "mean_gain": 1.543,
+   "n_open": 3
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "fire5",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 15.74,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 40,
+    "gain": 10.11,
+    "cost": 1120
+   },
+   "picks": {
+    "fire_hit": {
+     "dps": 9.76,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 4.13
+    },
+    "burn": {
+     "dps": 7.45,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 1.82
+    },
+    "fire_trail": {
+     "dps": 5.7,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 1,
+     "cost": 1120,
+     "gain": 0.07
+    }
+   },
+   "best_pick": "fire_hit",
+   "best_gain": 4.13,
+   "mean_gain": 2.007,
+   "n_open": 3
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "ice1",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 7.09,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 1.46,
+    "cost": 260
+   },
+   "picks": {
+    "ice_hit": {
+     "dps": 7.09,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 260,
+     "gain": 1.46
+    }
+   },
+   "best_pick": "ice_hit",
+   "best_gain": 1.46,
+   "mean_gain": 1.46,
+   "n_open": 1
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "ice2",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 7.53,
+    "frozen": 0,
+    "slow": 13,
+    "stun": 0,
+    "fields": 0,
+    "gain": 1.9,
+    "cost": 310
+   },
+   "picks": {
+    "ice_hit": {
+     "dps": 7.82,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 310,
+     "gain": 2.19
+    },
+    "chill": {
+     "dps": 5.63,
+     "frozen": 0,
+     "slow": 13,
+     "stun": 0,
+     "fields": 0,
+     "cost": 310,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "ice_hit",
+   "best_gain": 2.19,
+   "mean_gain": 1.095,
+   "n_open": 2
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "ice3",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 7.37,
+    "frozen": 2,
+    "slow": 11,
+    "stun": 0,
+    "fields": 0,
+    "gain": 1.74,
+    "cost": 420
+   },
+   "picks": {
+    "ice_hit": {
+     "dps": 8.55,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 420,
+     "gain": 2.92
+    },
+    "chill": {
+     "dps": 5.63,
+     "frozen": 0,
+     "slow": 13,
+     "stun": 0,
+     "fields": 0,
+     "cost": 420,
+     "gain": 0.0
+    },
+    "freeze": {
+     "dps": 5.63,
+     "frozen": 2,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 420,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "ice_hit",
+   "best_gain": 2.92,
+   "mean_gain": 0.973,
+   "n_open": 3
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "ice4",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 8.44,
+    "frozen": 2,
+    "slow": 11,
+    "stun": 0,
+    "fields": 0,
+    "gain": 2.81,
+    "cost": 650
+   },
+   "picks": {
+    "ice_hit": {
+     "dps": 10.01,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 4.38
+    },
+    "chill": {
+     "dps": 5.23,
+     "frozen": 0,
+     "slow": 11,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": -0.4
+    },
+    "freeze": {
+     "dps": 5.23,
+     "frozen": 2,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": -0.4
+    },
+    "ice_shards": {
+     "dps": 5.23,
+     "frozen": 2,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": -0.4
+    }
+   },
+   "best_pick": "ice_hit",
+   "best_gain": 4.38,
+   "mean_gain": 0.795,
+   "n_open": 4
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "ice5",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 9.86,
+    "frozen": 5,
+    "slow": 11,
+    "stun": 0,
+    "fields": 0,
+    "gain": 4.23,
+    "cost": 1120
+   },
+   "picks": {
+    "ice_hit": {
+     "dps": 11.95,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 6.32
+    },
+    "chill": {
+     "dps": 5.23,
+     "frozen": 0,
+     "slow": 11,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": -0.4
+    },
+    "freeze": {
+     "dps": 5.23,
+     "frozen": 2,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": -0.4
+    },
+    "ice_shards": {
+     "dps": 5.23,
+     "frozen": 2,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": -0.4
+    },
+    "frost_nova": {
+     "dps": 5.23,
+     "frozen": 6,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": -0.4
+    }
+   },
+   "best_pick": "ice_hit",
+   "best_gain": 6.32,
+   "mean_gain": 0.944,
+   "n_open": 5
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "electric1",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 7.82,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 2.19,
+    "cost": 260
+   },
+   "picks": {
+    "electric_hit": {
+     "dps": 7.82,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 260,
+     "gain": 2.19
+    }
+   },
+   "best_pick": "electric_hit",
+   "best_gain": 2.19,
+   "mean_gain": 2.19,
+   "n_open": 1
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "electric2",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 13.41,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 7.78,
+    "cost": 310
+   },
+   "picks": {
+    "electric_hit": {
+     "dps": 7.94,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 310,
+     "gain": 2.31
+    },
+    "chain": {
+     "dps": 8.55,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 310,
+     "gain": 2.92
+    }
+   },
+   "best_pick": "chain",
+   "best_gain": 2.92,
+   "mean_gain": 2.615,
+   "n_open": 2
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "electric3",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 19.94,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 14.31,
+    "cost": 420
+   },
+   "picks": {
+    "electric_hit": {
+     "dps": 8.06,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 420,
+     "gain": 2.43
+    },
+    "chain": {
+     "dps": 12.68,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 420,
+     "gain": 7.05
+    }
+   },
+   "best_pick": "chain",
+   "best_gain": 7.05,
+   "mean_gain": 4.74,
+   "n_open": 2
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "electric4",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 23.09,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 17.46,
+    "cost": 650
+   },
+   "picks": {
+    "electric_hit": {
+     "dps": 8.31,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 2.68
+    },
+    "chain": {
+     "dps": 12.68,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 7.05
+    },
+    "overload": {
+     "dps": 6.33,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 0.7
+    }
+   },
+   "best_pick": "chain",
+   "best_gain": 7.05,
+   "mean_gain": 3.477,
+   "n_open": 3
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "electric5",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 33.13,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 27.5,
+    "cost": 1120
+   },
+   "picks": {
+    "electric_hit": {
+     "dps": 8.55,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 2.92
+    },
+    "chain": {
+     "dps": 16.6,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 10.97
+    },
+    "overload": {
+     "dps": 6.74,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 1.11
+    }
+   },
+   "best_pick": "chain",
+   "best_gain": 10.97,
+   "mean_gain": 5.0,
+   "n_open": 3
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "poison1",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 7.65,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 2.02,
+    "cost": 260
+   },
+   "picks": {
+    "poison_tick": {
+     "dps": 7.65,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 260,
+     "gain": 2.02
+    }
+   },
+   "best_pick": "poison_tick",
+   "best_gain": 2.02,
+   "mean_gain": 2.02,
+   "n_open": 1
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "poison2",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 9.28,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 3.65,
+    "cost": 310
+   },
+   "picks": {
+    "poison_tick": {
+     "dps": 7.85,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 310,
+     "gain": 2.22
+    },
+    "toxic_stack": {
+     "dps": 9.28,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 310,
+     "gain": 3.65
+    }
+   },
+   "best_pick": "toxic_stack",
+   "best_gain": 3.65,
+   "mean_gain": 2.935,
+   "n_open": 2
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "poison3",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 10.27,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 4.64,
+    "cost": 420
+   },
+   "picks": {
+    "poison_tick": {
+     "dps": 8.46,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 420,
+     "gain": 2.83
+    },
+    "toxic_stack": {
+     "dps": 10.27,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 420,
+     "gain": 4.64
+    },
+    "heal_suppression": {
+     "dps": 8.46,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 420,
+     "gain": 2.83
+    }
+   },
+   "best_pick": "toxic_stack",
+   "best_gain": 4.64,
+   "mean_gain": 3.433,
+   "n_open": 3
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "poison4",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 11.84,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 6.21,
+    "cost": 650
+   },
+   "picks": {
+    "poison_tick": {
+     "dps": 9.09,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 3.46
+    },
+    "toxic_stack": {
+     "dps": 11.84,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 6.21
+    },
+    "heal_suppression": {
+     "dps": 9.09,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 3.46
+    },
+    "contagion": {
+     "dps": 9.09,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 3.46
+    }
+   },
+   "best_pick": "toxic_stack",
+   "best_gain": 6.21,
+   "mean_gain": 4.147,
+   "n_open": 4
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "poison5",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 14.61,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 8.98,
+    "cost": 1120
+   },
+   "picks": {
+    "poison_tick": {
+     "dps": 10.07,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 4.44
+    },
+    "toxic_stack": {
+     "dps": 14.61,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 8.98
+    },
+    "heal_suppression": {
+     "dps": 10.07,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 4.44
+    },
+    "contagion": {
+     "dps": 10.07,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 4.44
+    }
+   },
+   "best_pick": "toxic_stack",
+   "best_gain": 8.98,
+   "mean_gain": 5.575,
+   "n_open": 4
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "water1",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 7.09,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 1.46,
+    "cost": 260
+   },
+   "picks": {
+    "water_hit": {
+     "dps": 7.09,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 260,
+     "gain": 1.46
+    }
+   },
+   "best_pick": "water_hit",
+   "best_gain": 1.46,
+   "mean_gain": 1.46,
+   "n_open": 1
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "water2",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 7.82,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 2.19,
+    "cost": 310
+   },
+   "picks": {
+    "water_hit": {
+     "dps": 7.82,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 310,
+     "gain": 2.19
+    },
+    "wet": {
+     "dps": 5.63,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 310,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "water_hit",
+   "best_gain": 2.19,
+   "mean_gain": 1.095,
+   "n_open": 2
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "water3",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 8.37,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 2.74,
+    "cost": 420
+   },
+   "picks": {
+    "water_hit": {
+     "dps": 8.79,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 420,
+     "gain": 3.16
+    },
+    "wet": {
+     "dps": 5.63,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 420,
+     "gain": 0.0
+    },
+    "push": {
+     "dps": 5.63,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 420,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "water_hit",
+   "best_gain": 3.16,
+   "mean_gain": 1.053,
+   "n_open": 3
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "water4",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 9.85,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 4.22,
+    "cost": 650
+   },
+   "picks": {
+    "water_hit": {
+     "dps": 10.49,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 4.86
+    },
+    "wet": {
+     "dps": 5.63,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 0.0
+    },
+    "push": {
+     "dps": 5.63,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "water_hit",
+   "best_gain": 4.86,
+   "mean_gain": 1.62,
+   "n_open": 3
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "water5",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 10.27,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 4.64,
+    "cost": 1120
+   },
+   "picks": {
+    "water_hit": {
+     "dps": 10.98,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 5.35
+    },
+    "wet": {
+     "dps": 5.63,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 0.0
+    },
+    "push": {
+     "dps": 5.63,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 0.0
+    },
+    "wave": {
+     "dps": 5.63,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "water_hit",
+   "best_gain": 5.35,
+   "mean_gain": 1.337,
+   "n_open": 4
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "stone1",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 9.04,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 3.41,
+    "cost": 260
+   },
+   "picks": {
+    "stone_hit": {
+     "dps": 9.04,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 260,
+     "gain": 3.41
+    }
+   },
+   "best_pick": "stone_hit",
+   "best_gain": 3.41,
+   "mean_gain": 3.41,
+   "n_open": 1
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "stone2",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 11.17,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 5.54,
+    "cost": 310
+   },
+   "picks": {
+    "stone_hit": {
+     "dps": 10.49,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 310,
+     "gain": 4.86
+    },
+    "armor_shred": {
+     "dps": 6.01,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 310,
+     "gain": 0.38
+    }
+   },
+   "best_pick": "stone_hit",
+   "best_gain": 4.86,
+   "mean_gain": 2.62,
+   "n_open": 2
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "stone3",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 14.56,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 8.93,
+    "cost": 420
+   },
+   "picks": {
+    "stone_hit": {
+     "dps": 10.98,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 420,
+     "gain": 5.35
+    },
+    "armor_shred": {
+     "dps": 6.19,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 420,
+     "gain": 0.56
+    },
+    "fragments": {
+     "dps": 6.44,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 420,
+     "gain": 0.81
+    }
+   },
+   "best_pick": "stone_hit",
+   "best_gain": 5.35,
+   "mean_gain": 2.24,
+   "n_open": 3
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "stone4",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 16.59,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 10.96,
+    "cost": 650
+   },
+   "picks": {
+    "stone_hit": {
+     "dps": 12.44,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 6.81
+    },
+    "armor_shred": {
+     "dps": 6.19,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 0.56
+    },
+    "fragments": {
+     "dps": 6.44,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 0.81
+    }
+   },
+   "best_pick": "stone_hit",
+   "best_gain": 6.81,
+   "mean_gain": 2.727,
+   "n_open": 3
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "stone5",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 16.27,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 18,
+    "fields": 0,
+    "gain": 10.64,
+    "cost": 1120
+   },
+   "picks": {
+    "stone_hit": {
+     "dps": 12.92,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 7.29
+    },
+    "armor_shred": {
+     "dps": 6.19,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 0.56
+    },
+    "fragments": {
+     "dps": 6.44,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 0.81
+    },
+    "concussion": {
+     "dps": 5.63,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 13,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "stone_hit",
+   "best_gain": 7.29,
+   "mean_gain": 2.165,
+   "n_open": 4
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "light1",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 7.58,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 1.95,
+    "cost": 260
+   },
+   "picks": {
+    "light_beam": {
+     "dps": 7.58,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 260,
+     "gain": 1.95
+    }
+   },
+   "best_pick": "light_beam",
+   "best_gain": 1.95,
+   "mean_gain": 1.95,
+   "n_open": 1
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "light2",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 8.55,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 2.92,
+    "cost": 310
+   },
+   "picks": {
+    "light_beam": {
+     "dps": 8.55,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 310,
+     "gain": 2.92
+    },
+    "dazzle": {
+     "dps": 5.63,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 310,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "light_beam",
+   "best_gain": 2.92,
+   "mean_gain": 1.46,
+   "n_open": 2
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "light3",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 10.49,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 4.86,
+    "cost": 420
+   },
+   "picks": {
+    "light_beam": {
+     "dps": 8.79,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 420,
+     "gain": 3.16
+    },
+    "dazzle": {
+     "dps": 5.63,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 420,
+     "gain": 0.0
+    },
+    "pierce": {
+     "dps": 6.44,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 420,
+     "gain": 0.81
+    }
+   },
+   "best_pick": "light_beam",
+   "best_gain": 3.16,
+   "mean_gain": 1.323,
+   "n_open": 3
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "light4",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 11.42,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 5.79,
+    "cost": 650
+   },
+   "picks": {
+    "light_beam": {
+     "dps": 9.52,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 3.89
+    },
+    "dazzle": {
+     "dps": 5.63,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 0.0
+    },
+    "pierce": {
+     "dps": 6.44,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 0.81
+    }
+   },
+   "best_pick": "light_beam",
+   "best_gain": 3.89,
+   "mean_gain": 1.567,
+   "n_open": 3
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "light5",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 14.41,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 8.78,
+    "cost": 1120
+   },
+   "picks": {
+    "light_beam": {
+     "dps": 10.74,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 5.11
+    },
+    "dazzle": {
+     "dps": 5.63,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 0.0
+    },
+    "pierce": {
+     "dps": 6.44,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 0.81
+    },
+    "illuminate": {
+     "dps": 6.28,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 0.65
+    }
+   },
+   "best_pick": "light_beam",
+   "best_gain": 5.11,
+   "mean_gain": 1.643,
+   "n_open": 4
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "blood1",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 7.87,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 2.24,
+    "cost": 260
+   },
+   "picks": {
+    "bleed": {
+     "dps": 7.49,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 260,
+     "gain": 1.86
+    }
+   },
+   "best_pick": "bleed",
+   "best_gain": 1.86,
+   "mean_gain": 1.86,
+   "n_open": 1
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "blood2",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 8.68,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 3.05,
+    "cost": 310
+   },
+   "picks": {
+    "bleed": {
+     "dps": 7.55,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 310,
+     "gain": 1.92
+    },
+    "intensity": {
+     "dps": 8.68,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 310,
+     "gain": 3.05
+    }
+   },
+   "best_pick": "intensity",
+   "best_gain": 3.05,
+   "mean_gain": 2.485,
+   "n_open": 2
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "blood3",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 9.8,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 4.17,
+    "cost": 420
+   },
+   "picks": {
+    "bleed": {
+     "dps": 8.25,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 420,
+     "gain": 2.62
+    },
+    "intensity": {
+     "dps": 9.8,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 420,
+     "gain": 4.17
+    }
+   },
+   "best_pick": "intensity",
+   "best_gain": 4.17,
+   "mean_gain": 3.395,
+   "n_open": 2
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "blood4",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 12.52,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 6.89,
+    "cost": 650
+   },
+   "picks": {
+    "bleed": {
+     "dps": 9.13,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 3.5
+    },
+    "intensity": {
+     "dps": 11.19,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 5.56
+    },
+    "rupture": {
+     "dps": 12.52,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 6.89
+    }
+   },
+   "best_pick": "rupture",
+   "best_gain": 6.89,
+   "mean_gain": 5.317,
+   "n_open": 3
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "blood5",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 15.78,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 10.15,
+    "cost": 1120
+   },
+   "picks": {
+    "bleed": {
+     "dps": 11.42,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 5.79
+    },
+    "intensity": {
+     "dps": 15.38,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 9.75
+    },
+    "rupture": {
+     "dps": 15.78,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 10.15
+    }
+   },
+   "best_pick": "rupture",
+   "best_gain": 10.15,
+   "mean_gain": 8.563,
+   "n_open": 3
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "meteor1",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 10.3,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 4.67,
+    "cost": 280
+   },
+   "picks": {
+    "meteor_strike": {
+     "dps": 10.3,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 280,
+     "gain": 4.67
+    }
+   },
+   "best_pick": "meteor_strike",
+   "best_gain": 4.67,
+   "mean_gain": 4.67,
+   "n_open": 1
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "meteor2",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 12.37,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 6.74,
+    "cost": 350
+   },
+   "picks": {
+    "meteor_strike": {
+     "dps": 12.37,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 350,
+     "gain": 6.74
+    },
+    "meteor_area": {
+     "dps": 5.63,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 350,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "meteor_strike",
+   "best_gain": 6.74,
+   "mean_gain": 3.37,
+   "n_open": 2
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "meteor3",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 15.59,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 9.96,
+    "cost": 500
+   },
+   "picks": {
+    "meteor_strike": {
+     "dps": 12.89,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 500,
+     "gain": 7.26
+    },
+    "meteor_area": {
+     "dps": 5.63,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 500,
+     "gain": 0.0
+    },
+    "meteor_fragments": {
+     "dps": 6.44,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 500,
+     "gain": 0.81
+    }
+   },
+   "best_pick": "meteor_strike",
+   "best_gain": 7.26,
+   "mean_gain": 2.69,
+   "n_open": 3
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "meteor4",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 16.75,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 11.12,
+    "cost": 810
+   },
+   "picks": {
+    "meteor_strike": {
+     "dps": 13.41,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 810,
+     "gain": 7.78
+    },
+    "meteor_area": {
+     "dps": 6.44,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 810,
+     "gain": 0.81
+    },
+    "meteor_fragments": {
+     "dps": 6.44,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 810,
+     "gain": 0.81
+    }
+   },
+   "best_pick": "meteor_strike",
+   "best_gain": 7.78,
+   "mean_gain": 3.133,
+   "n_open": 3
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "meteor5",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 17.89,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 12.26,
+    "cost": 1440
+   },
+   "picks": {
+    "meteor_strike": {
+     "dps": 13.93,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1440,
+     "gain": 8.3
+    },
+    "meteor_area": {
+     "dps": 6.44,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1440,
+     "gain": 0.81
+    },
+    "meteor_fragments": {
+     "dps": 6.44,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1440,
+     "gain": 0.81
+    },
+    "meteor_shower": {
+     "dps": 6.44,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1440,
+     "gain": 0.81
+    }
+   },
+   "best_pick": "meteor_strike",
+   "best_gain": 8.3,
+   "mean_gain": 2.683,
+   "n_open": 4
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "volcano1",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 10.32,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 4.69,
+    "cost": 280
+   },
+   "picks": {
+    "lava_blob": {
+     "dps": 10.32,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 280,
+     "gain": 4.69
+    }
+   },
+   "best_pick": "lava_blob",
+   "best_gain": 4.69,
+   "mean_gain": 4.69,
+   "n_open": 1
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "volcano2",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 11.42,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 5.79,
+    "cost": 350
+   },
+   "picks": {
+    "lava_blob": {
+     "dps": 11.42,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 350,
+     "gain": 5.79
+    },
+    "splash": {
+     "dps": 5.63,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 350,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "lava_blob",
+   "best_gain": 5.79,
+   "mean_gain": 2.895,
+   "n_open": 2
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "volcano3",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 11.97,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 6.34,
+    "cost": 500
+   },
+   "picks": {
+    "lava_blob": {
+     "dps": 11.97,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 500,
+     "gain": 6.34
+    },
+    "splash": {
+     "dps": 5.63,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 500,
+     "gain": 0.0
+    },
+    "wide_eruption": {
+     "dps": 12.71,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 500,
+     "gain": 7.08
+    }
+   },
+   "best_pick": "wide_eruption",
+   "best_gain": 7.08,
+   "mean_gain": 4.473,
+   "n_open": 3
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "volcano4",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 15.97,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 6,
+    "gain": 10.34,
+    "cost": 810
+   },
+   "picks": {
+    "lava_blob": {
+     "dps": 15.27,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 810,
+     "gain": 9.64
+    },
+    "splash": {
+     "dps": 5.63,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 810,
+     "gain": 0.0
+    },
+    "wide_eruption": {
+     "dps": 16.65,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 810,
+     "gain": 11.02
+    },
+    "lava_pool": {
+     "dps": 5.77,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 1,
+     "cost": 810,
+     "gain": 0.14
+    }
+   },
+   "best_pick": "wide_eruption",
+   "best_gain": 11.02,
+   "mean_gain": 5.2,
+   "n_open": 4
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "volcano5",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 17.27,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 6,
+    "gain": 11.64,
+    "cost": 1440
+   },
+   "picks": {
+    "lava_blob": {
+     "dps": 16.37,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1440,
+     "gain": 10.74
+    },
+    "splash": {
+     "dps": 5.63,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1440,
+     "gain": 0.0
+    },
+    "wide_eruption": {
+     "dps": 17.64,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1440,
+     "gain": 12.01
+    },
+    "lava_pool": {
+     "dps": 5.8,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 1,
+     "cost": 1440,
+     "gain": 0.17
+    }
+   },
+   "best_pick": "wide_eruption",
+   "best_gain": 12.01,
+   "mean_gain": 5.73,
+   "n_open": 4
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "golem1",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 8.16,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 2.53,
+    "cost": 280
+   },
+   "picks": {
+    "golem_punch": {
+     "dps": 8.16,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 280,
+     "gain": 2.53
+    }
+   },
+   "best_pick": "golem_punch",
+   "best_gain": 2.53,
+   "mean_gain": 2.53,
+   "n_open": 1
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "golem2",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 8.79,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 3.16,
+    "cost": 350
+   },
+   "picks": {
+    "golem_punch": {
+     "dps": 8.79,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 350,
+     "gain": 3.16
+    },
+    "stone_skin": {
+     "dps": 5.63,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 350,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "golem_punch",
+   "best_gain": 3.16,
+   "mean_gain": 1.58,
+   "n_open": 2
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "golem3",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 9.11,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 3.48,
+    "cost": 500
+   },
+   "picks": {
+    "golem_punch": {
+     "dps": 9.11,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 500,
+     "gain": 3.48
+    },
+    "stone_skin": {
+     "dps": 5.63,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 500,
+     "gain": 0.0
+    },
+    "ground_slam": {
+     "dps": 9.38,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 500,
+     "gain": 3.75
+    }
+   },
+   "best_pick": "ground_slam",
+   "best_gain": 3.75,
+   "mean_gain": 2.41,
+   "n_open": 3
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "golem4",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 11.0,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 5.37,
+    "cost": 810
+   },
+   "picks": {
+    "golem_punch": {
+     "dps": 11.0,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 810,
+     "gain": 5.37
+    },
+    "stone_skin": {
+     "dps": 5.63,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 810,
+     "gain": 0.0
+    },
+    "ground_slam": {
+     "dps": 11.28,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 810,
+     "gain": 5.65
+    }
+   },
+   "best_pick": "ground_slam",
+   "best_gain": 5.65,
+   "mean_gain": 3.673,
+   "n_open": 3
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "golem5",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 13.53,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 7.9,
+    "cost": 1440
+   },
+   "picks": {
+    "golem_punch": {
+     "dps": 13.53,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1440,
+     "gain": 7.9
+    },
+    "stone_skin": {
+     "dps": 5.63,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1440,
+     "gain": 0.0
+    },
+    "ground_slam": {
+     "dps": 13.94,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1440,
+     "gain": 8.31
+    }
+   },
+   "best_pick": "ground_slam",
+   "best_gain": 8.31,
+   "mean_gain": 5.403,
+   "n_open": 3
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "hive1",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 6.74,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 1.11,
+    "cost": 280
+   },
+   "picks": {
+    "beetle_bite": {
+     "dps": 6.74,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 280,
+     "gain": 1.11
+    }
+   },
+   "best_pick": "beetle_bite",
+   "best_gain": 1.11,
+   "mean_gain": 1.11,
+   "n_open": 1
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "hive2",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 6.9,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 1.27,
+    "cost": 350
+   },
+   "picks": {
+    "beetle_bite": {
+     "dps": 6.9,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 350,
+     "gain": 1.27
+    },
+    "brood": {
+     "dps": 6.9,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 350,
+     "gain": 1.27
+    }
+   },
+   "best_pick": "beetle_bite",
+   "best_gain": 1.27,
+   "mean_gain": 1.27,
+   "n_open": 2
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "hive3",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 7.21,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 1.58,
+    "cost": 500
+   },
+   "picks": {
+    "beetle_bite": {
+     "dps": 7.21,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 500,
+     "gain": 1.58
+    },
+    "brood": {
+     "dps": 7.21,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 500,
+     "gain": 1.58
+    },
+    "swarm_focus": {
+     "dps": 7.21,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 500,
+     "gain": 1.58
+    }
+   },
+   "best_pick": "beetle_bite",
+   "best_gain": 1.58,
+   "mean_gain": 1.58,
+   "n_open": 3
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "hive4",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 7.69,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 2.06,
+    "cost": 810
+   },
+   "picks": {
+    "beetle_bite": {
+     "dps": 7.69,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 810,
+     "gain": 2.06
+    },
+    "brood": {
+     "dps": 7.69,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 810,
+     "gain": 2.06
+    },
+    "swarm_focus": {
+     "dps": 7.69,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 810,
+     "gain": 2.06
+    }
+   },
+   "best_pick": "beetle_bite",
+   "best_gain": 2.06,
+   "mean_gain": 2.06,
+   "n_open": 3
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "hive5",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 8.48,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 2.85,
+    "cost": 1440
+   },
+   "picks": {
+    "beetle_bite": {
+     "dps": 8.48,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1440,
+     "gain": 2.85
+    },
+    "brood": {
+     "dps": 8.48,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1440,
+     "gain": 2.85
+    },
+    "swarm_focus": {
+     "dps": 8.48,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1440,
+     "gain": 2.85
+    }
+   },
+   "best_pick": "beetle_bite",
+   "best_gain": 2.85,
+   "mean_gain": 2.85,
+   "n_open": 3
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "mana1",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 6.73,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 1.1,
+    "cost": 260
+   },
+   "picks": {
+    "mana_siphon": {
+     "dps": 6.73,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 260,
+     "gain": 1.1
+    }
+   },
+   "best_pick": "mana_siphon",
+   "best_gain": 1.1,
+   "mean_gain": 1.1,
+   "n_open": 1
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "mana2",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 7.21,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 1.58,
+    "cost": 310
+   },
+   "picks": {
+    "mana_siphon": {
+     "dps": 7.21,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 310,
+     "gain": 1.58
+    }
+   },
+   "best_pick": "mana_siphon",
+   "best_gain": 1.58,
+   "mean_gain": 1.58,
+   "n_open": 1
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "mana3",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 8.06,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 2.43,
+    "cost": 420
+   },
+   "picks": {
+    "mana_siphon": {
+     "dps": 8.06,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 420,
+     "gain": 2.43
+    },
+    "mana_mark": {
+     "dps": 5.63,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 420,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "mana_siphon",
+   "best_gain": 2.43,
+   "mean_gain": 1.215,
+   "n_open": 2
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "mana4",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 9.28,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 3.65,
+    "cost": 650
+   },
+   "picks": {
+    "mana_siphon": {
+     "dps": 9.28,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 3.65
+    },
+    "mana_mark": {
+     "dps": 5.63,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 650,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "mana_siphon",
+   "best_gain": 3.65,
+   "mean_gain": 1.825,
+   "n_open": 2
+  },
+  {
+   "host": "poison3",
+   "slot": "poison_tick",
+   "donor": "mana5",
+   "base_dps": 5.63,
+   "legacy": {
+    "dps": 10.98,
+    "frozen": 0,
+    "slow": 0,
+    "stun": 0,
+    "fields": 0,
+    "gain": 5.35,
+    "cost": 1120
+   },
+   "picks": {
+    "mana_siphon": {
+     "dps": 10.98,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 5.35
+    },
+    "mana_mark": {
+     "dps": 5.63,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 0.0
+    },
+    "crystallize": {
+     "dps": 5.63,
+     "frozen": 0,
+     "slow": 0,
+     "stun": 0,
+     "fields": 0,
+     "cost": 1120,
+     "gain": 0.0
+    }
+   },
+   "best_pick": "mana_siphon",
+   "best_gain": 5.35,
+   "mean_gain": 1.783,
+   "n_open": 3
+  }
+ ],
+ "nested": [
+  {
+   "legacy": "light3{light_beam:[fire3{fire_hit:[poison2],burn:[ice2]}]}",
+   "picked": "light3{light_beam:[fire3:burn{burn:[ice2]}]}",
+   "legacy_cost": {
+    "runes_mana": 580,
+    "graft_fees_mana": 80,
+    "total_mana": 660,
+    "mana_stone": 0,
+    "nodes": 4,
+    "graft_steps": 3,
+    "note": "R\u00fcnler mana ile al\u0131n\u0131r ve birle\u015ftirilir; kuleler mana ta\u015f\u0131yla kurulur."
+   },
+   "picked_cost": {
+    "runes_mana": 490,
+    "graft_fees_mana": 46,
+    "total_mana": 536,
+    "mana_stone": 0,
+    "nodes": 3,
+    "graft_steps": 2,
+    "note": "R\u00fcnler mana ile al\u0131n\u0131r ve birle\u015ftirilir; kuleler mana ta\u015f\u0131yla kurulur."
+   },
+   "legacy_dps": 33.39,
+   "picked_dps": 17.38
+  },
+  {
+   "legacy": "light3{light_beam:[ice4{ice_hit:[fire2],freeze:[electric2]}]}",
+   "picked": "light3{light_beam:[ice4:freeze{freeze:[electric2]}]}",
+   "legacy_cost": {
+    "runes_mana": 810,
+    "graft_fees_mana": 80,
+    "total_mana": 890,
+    "mana_stone": 0,
+    "nodes": 4,
+    "graft_steps": 3,
+    "note": "R\u00fcnler mana ile al\u0131n\u0131r ve birle\u015ftirilir; kuleler mana ta\u015f\u0131yla kurulur."
+   },
+   "picked_cost": {
+    "runes_mana": 720,
+    "graft_fees_mana": 46,
+    "total_mana": 766,
+    "mana_stone": 0,
+    "nodes": 3,
+    "graft_steps": 2,
+    "note": "R\u00fcnler mana ile al\u0131n\u0131r ve birle\u015ftirilir; kuleler mana ta\u015f\u0131yla kurulur."
+   },
+   "legacy_dps": 35.32,
+   "picked_dps": 12.86
+  }
+ ]
+}

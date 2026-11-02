@@ -59,7 +59,7 @@ static func _abilities(game, it: Dictionary, by_path: Dictionary, rej: Dictionar
 		if it.depth > 0 and kids.is_empty():
 			continue                                # nested runes only show the abilities that carry grafts
 		var ab := {"kind": "ability", "rune": n.rune, "ability": a.id, "carrier": a.carrier, "depth": it.depth,
-			"trail": it.get("trail", []) + ["%s G%d" % [rl.rune_name(n.rune), int(n.grade)]],
+			"trail": it.get("trail", []) + [rl.node_label(n)],
 			"path": it.path, "kids": [], "locked_at": int(a.grade), "node": n, "grade": int(n.grade),
 			"state": "locked" if locked else ("active" if not (kids.is_empty() and pend.is_empty()) else "empty")}
 		for i in kids.size():
@@ -114,7 +114,7 @@ static func describe(game, it, with_trail := false) -> String:
 			t += _donor_lines(game, d)
 		return t.strip_edges()
 	# rune
-	var head := "[b][color=#%s]%s G%d[/color][/b]" % [_hex(grade_color(it.grade).lerp(Color("#ECE6D6"), 0.4)), rl.rune_name(it.rune), it.grade]
+	var head := "[b][color=#%s]%s[/color][/b]" % [_hex(grade_color(it.grade).lerp(Color("#ECE6D6"), 0.4)), rl.node_label(it.node)]
 	if it.depth == 0:
 		t += head + "\n[color=#8C877D]%s[/color]\n\n" % rl.rune_identity(it.rune)
 		for ab in it.kids:
@@ -126,7 +126,7 @@ static func describe(game, it, with_trail := false) -> String:
 			else:
 				var names := []
 				for d in ab.kids:
-					names.append("%s G%d" % [rl.rune_name(d.rune), d.grade])
+					names.append(rl.node_label(d.node))
 				t += "[color=#7FE3F0]◆[/color] [color=#ECE6D6]%s[/color] [color=#8C877D]←[/color] [color=#9FD3FF]%s[/color]\n" % [an, ", ".join(names)]
 			t += "[color=#8C877D]%s[/color]\n" % rl.slot_trigger(it.rune, ab.ability)
 		return t.strip_edges()
@@ -135,7 +135,7 @@ static func describe(game, it, with_trail := false) -> String:
 
 static func _donor_lines(game, d: Dictionary) -> String:
 	var rl = game.rl
-	var t := "[b][color=#%s]%s G%d[/color][/b]\n" % [_hex(grade_color(d.grade).lerp(Color("#ECE6D6"), 0.4)), rl.rune_name(d.rune), d.grade]
+	var t := "[b][color=#%s]%s[/color][/b]\n" % [_hex(grade_color(d.grade).lerp(Color("#ECE6D6"), 0.4)), rl.node_label(d.node)]
 	if d.has("host"):
 		t += "[color=#C4BEB0]%s[/color]\n" % rl.slot_trigger(d.host[0], d.host[1])
 	if d.pending:
@@ -150,7 +150,7 @@ static func _donor_lines(game, d: Dictionary) -> String:
 	for ab in d.kids:
 		var names := []
 		for k in ab.kids:
-			names.append("%s G%d" % [rl.rune_name(k.rune), k.grade])
+			names.append(rl.node_label(k.node))
 		nested.append("%s ← %s\n%s" % [rl.ability_name(d.rune, ab.ability), ", ".join(names), rl.slot_trigger(d.rune, ab.ability)])
 	if not nested.is_empty():
 		t += "   [color=#8C877D]%s[/color]\n" % "; ".join(nested)

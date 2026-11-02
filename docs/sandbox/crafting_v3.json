@@ -1,0 +1,21 @@
+{
+  "world": "classic",
+  "seed": 3,
+  "duration": 35,
+  "warmup": 2,
+  "speed": 3,
+  "enemies": {
+    "interval": 0.7,
+    "kinds": [
+      "normal"
+    ],
+    "hp": 600,
+    "speed_mult": 0.65
+  },
+  "towers": [
+    {
+      "recipe": "ice4{freeze:[fire3:fire_trail{trail:[ice2:chill]}]}",
+      "at": 8.0
+    }
+  ]
+}

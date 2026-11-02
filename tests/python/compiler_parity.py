@@ -74,6 +74,35 @@ def main():
             failures.append({'recipe': recipe, 'python': expected, 'godot': actual.get(recipe)})
     (artifacts/'parity-failures.json').write_text(json.dumps(failures, indent=2))
     print(f'compiler parity: {len(recipes)-len(failures)}/{len(recipes)} recipes passed')
+    picked = []
+    for rid, rune in resolver.SPEC['runes'].items():
+        for ability in rune['abilities']:
+            for grade in range(ability['grade'], 6):
+                picked.append('ice4{freeze:[' + rid + str(grade) + ':' + ability['id'] + ']}')
+    picked += ['ice4{freeze:[fire3:fire_trail{trail:[ice2:chill]}]}',
+               'fire5{fire_hit:[golem5:ground_slam,golem5:stone_skin]}',
+               'fire1{fire_hit:[ice1:freeze]}', 'fire1{fire_hit:[fire5:missing]}',
+               'fire5{fire_hit:[ice5:chill{freeze:[mana1:mana_siphon],chill:[water1:water_hit]}]}']
+    picked += [f'fire5{{fire_hit:[{rid}5:{pick}{{{pick}:[ice2:chill]}}]}}' for rid,pick in [('volcano','wide_eruption'),('golem','ground_slam'),('hive','brood'),('hive','swarm_focus')]]
+    inp.write_text(json.dumps(picked))
+    out.unlink(missing_ok=True)
+    p = subprocess.run([os.environ.get('GODOT_BIN','godot'), '--headless', '--path', str(ROOT),
+                        '--script', 'res://tests/manual/compile_dump.gd', '--', str(inp), str(out)],
+                       capture_output=True, text=True, env=env, timeout=120)
+    (artifacts/'parity-picked-engine.log').write_text(p.stdout+p.stderr)
+    if p.returncode or 'SCRIPT ERROR' in p.stdout+p.stderr or not out.exists():
+        raise RuntimeError('Picked compiler dump failed; see parity-picked-engine.log')
+    actual = json.loads(out.read_text())
+    picked_failures = []
+    for recipe in picked:
+        try:
+            expected = resolver.compile_recipe(recipe).to_json()
+        except resolver.RecipeError as e:
+            expected = {'error': e.code}
+        if not equal(expected, actual.get(recipe)):
+            picked_failures.append(dict(recipe=recipe, python=expected, godot=actual.get(recipe)))
+    (artifacts/'parity-picked-failures.json').write_text(json.dumps(picked_failures, indent=2))
+    print(f'picked compiler parity: {len(picked)-len(picked_failures)}/{len(picked)} recipes passed')
     # Test-only mechanics specification: shipped abilities stay untouched.
     spec = copy.deepcopy(resolver.SPEC)
     rune = spec['runes']['fire']
@@ -115,7 +144,7 @@ def main():
             field_failures.append(dict(recipe=recipe, python=expected, godot=actual.get(recipe)))
     (artifacts/'parity-field-failures.json').write_text(json.dumps(field_failures, indent=2))
     print(f'field compiler parity (test-only spec): {len(cases)-len(field_failures)}/{len(cases)} recipes passed')
-    return bool(failures or field_failures)
+    return bool(failures or field_failures or picked_failures)
 
 
 if __name__ == '__main__':

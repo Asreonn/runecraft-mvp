@@ -219,11 +219,77 @@ func clear_table() -> bool:
 	return _moved()
 
 
-func add_pending(ability: String, idx: int) -> bool:
+## Crafting v3 (user, 2026-11-02): a new graft ALWAYS carries a pick. Legacy (pickless) nodes keep working where
+## they already are (old saves), but never travel into a new graft with their all-ability export: the donor keeps
+## only the picked ability's branch, and inside it every pickless graft node returns to the inventory with its
+## subtree, exactly like a branch of an unpicked ability. Returns [kept donor copy, returned runes].
+func pick_split(donor: Dictionary, pick: String) -> Array:
+	var back := []
+	var kept: Dictionary = donor.duplicate(true)
+	kept["pick"] = pick
+	for ab in kept.get("grafts", {}).keys():
+		if ab != pick:
+			back.append_array(kept.grafts[ab])
+			kept.grafts.erase(ab)
+	_strip_legacy(kept, back)
+	return [kept, back]
+
+
+func _strip_legacy(n: Dictionary, back: Array) -> void:
+	for ab in n.get("grafts", {}).keys():
+		var keep := []
+		for c in n.grafts[ab]:
+			if c is Dictionary and str(c.get("pick", "")) != "":
+				_strip_legacy(c, back)
+				keep.append(c)
+			else:
+				back.append(c)
+		if keep.is_empty():
+			n.grafts.erase(ab)
+		else:
+			n.grafts[ab] = keep
+
+
+## The runes that return to the inventory when `donor` is grafted with `pick` (listed by the picker before confirm).
+func pick_returns(donor: Dictionary, pick: String) -> Array:
+	return pick_split(donor, pick)[1]
+
+
+func pick_valid(donor: Dictionary, pick: String) -> bool:
+	for a in game.spec.runes.get(str(donor.get("rune", "")), {}).get("abilities", []):
+		if a.id == pick:
+			return int(a.grade) <= int(donor.get("grade", 0))
+	return false
+
+
+## Callers without a picker (bots, dev sessions, tests): the donor's highest open ability. Players always choose.
+func default_pick(donor: Dictionary) -> String:
+	var best := ""
+	var best_g := 0
+	for a in game.spec.runes.get(str(donor.get("rune", "")), {}).get("abilities", []):
+		if int(a.grade) <= int(donor.get("grade", 0)) and int(a.grade) >= best_g:
+			best = str(a.id)
+			best_g = int(a.grade)
+	return best
+
+
+func add_pending(ability: String, idx: int, pick := "") -> bool:
 	var inv := _inv()
 	if game.craft.base == null or idx < 0 or idx >= inv.size() or inv[idx] == null:
 		return false
 	var d = inv[idx]
+	if Towers.is_passive(d):
+		game.notify(T.t("msg_graft_rejected", {"why": T.t("passive_only")}))
+		return false
+	if pick == "":
+		pick = default_pick(d)
+	if not pick_valid(d, pick):
+		return false
+	var split := pick_split(d, pick)
+	d = split[0]
+	var back: Array = split[1]
+	if back.size() > free_slots() + 1:
+		return _full()
 	var res: Array = game.graft_check(ability, d)
 	if not res[0]:
 		game.notify(T.t("msg_graft_rejected", {"why": str(res[1][0]) if res[1].size() > 0 else T.t("incompatible")}))
@@ -232,6 +298,9 @@ func add_pending(ability: String, idx: int) -> bool:
 		game.craft.pending[ability] = []
 	game.craft.pending[ability].append(d)
 	inv[idx] = null
+	for item in back:
+		item.erase("pick")                 # back in the inventory it is a plain rune again
+		put(item)
 	return _moved()
 
 

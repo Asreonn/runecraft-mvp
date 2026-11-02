@@ -691,7 +691,14 @@
      "slot": "event",
      "carrier": "projectile_hit",
      "source": "user",
-     "desc_tr": "{hit} ateş hasarlı mermi."
+     "desc_tr": "{hit} ateş hasarlı mermi.",
+     "graft_export": {
+      "hit": {
+       "family": "Damage",
+       "element": "fire",
+       "amount": "$hit"
+      }
+     }
     },
     {
      "id": "burn",
@@ -704,7 +711,15 @@
      "carrier": "dot_tick",
      "source": "user",
      "desc_tr": "İsabet yakar: {burn_dps}/sn × {burn_dur} sn.",
-     "trigger_key": "slot_trigger_burn_tick"
+     "trigger_key": "slot_trigger_burn_tick",
+     "graft_export": {
+      "burn": {
+       "family": "ApplyStatus",
+       "status": "burn",
+       "dps": "$burn_dps",
+       "dur": "$burn_dur"
+      }
+     }
     },
     {
      "id": "fire_trail",
@@ -716,7 +731,23 @@
      "slot": "trail",
      "carrier": "field",
      "source": "user",
-     "desc_tr": "Yanan düşman arkasında {trail_dur} sn yanan iz bırakır; izdeki düşmanlar {trail_dps}/sn ateş hasarı alır."
+     "desc_tr": "Yanan düşman arkasında {trail_dur} sn yanan iz bırakır; izdeki düşmanlar {trail_dps}/sn ateş hasarı alır.",
+     "graft_export": {
+      "field": {
+       "family": "CreateGroundField",
+       "kind": "fire_field",
+       "r": 0.35,
+       "dur": "$trail_dur",
+       "native": [
+        {
+         "family": "Damage",
+         "element": "fire",
+         "amount": "$trail_dps"
+        }
+       ],
+       "delivery": "event_position"
+      }
+     }
     }
    ],
    "balance": {
@@ -804,7 +835,14 @@
      "slot": "event",
      "carrier": "projectile_hit",
      "source": "user",
-     "desc_tr": "{hit} buz hasarı."
+     "desc_tr": "{hit} buz hasarı.",
+     "graft_export": {
+      "hit": {
+       "family": "Damage",
+       "element": "ice",
+       "amount": "$hit"
+      }
+     }
     },
     {
      "id": "chill",
@@ -816,7 +854,15 @@
      "slot": "apply",
      "carrier": "status_apply",
      "source": "user",
-     "desc_tr": "%{slow_pct} yavaşlatır ({slow_dur} sn)."
+     "desc_tr": "%{slow_pct} yavaşlatır ({slow_dur} sn).",
+     "graft_export": {
+      "slow": {
+       "family": "ApplyStatus",
+       "status": "slow",
+       "pct": "$slow",
+       "dur": "$slow_dur"
+      }
+     }
     },
     {
      "id": "freeze",
@@ -829,7 +875,16 @@
      "carrier": "threshold",
      "source": "user",
      "desc_tr": "Her isabet 1 soğuk; {cold_threshold} soğukta {freeze} sn donar.",
-     "trigger_key": "slot_trigger_freeze"
+     "trigger_key": "slot_trigger_freeze",
+     "graft_export": {
+      "cold": {
+       "family": "ApplyStatus",
+       "status": "cold",
+       "per_hit": 1,
+       "threshold": "$cold_threshold",
+       "freeze": "$freeze"
+      }
+     }
     },
     {
      "id": "ice_shards",
@@ -842,7 +897,18 @@
      "carrier": "retarget",
      "source": "user",
      "desc_tr": "Donmuşken ölen düşman {shards} parçaya ayrılır; yakındakilere {shard_dmg} buz hasarı.",
-     "trigger_key": "slot_trigger_frozen_death"
+     "trigger_key": "slot_trigger_frozen_death",
+     "graft_export": {
+      "cold": {
+       "family": "ApplyStatus",
+       "status": "cold",
+       "per_hit": 1,
+       "threshold": "$cold_threshold",
+       "freeze": "$freeze",
+       "shards": "$shards",
+       "shard_dmg": "$shard_dmg"
+      }
+     }
     },
     {
      "id": "frost_nova",
@@ -854,7 +920,17 @@
      "slot": "nova",
      "carrier": "impact_area",
      "source": "user",
-     "desc_tr": "Bir düşman donunca {nova_r} karo içindekiler de yarı süre donar."
+     "desc_tr": "Bir düşman donunca {nova_r} karo içindekiler de yarı süre donar.",
+     "graft_export": {
+      "cold": {
+       "family": "ApplyStatus",
+       "status": "cold",
+       "per_hit": 1,
+       "threshold": "$cold_threshold",
+       "freeze": "$freeze",
+       "nova_r": "$nova_r"
+      }
+     }
     }
    ],
    "balance": {
@@ -933,7 +1009,14 @@
      "slot": "event",
      "carrier": "projectile_hit",
      "source": "v4",
-     "desc_tr": "{hit} elektrik hasarı."
+     "desc_tr": "{hit} elektrik hasarı.",
+     "graft_export": {
+      "hit": {
+       "family": "Damage",
+       "element": "electric",
+       "amount": "$hit"
+      }
+     }
     },
     {
      "id": "chain",
@@ -945,7 +1028,14 @@
      "slot": "jump",
      "carrier": "retarget",
      "source": "v4",
-     "desc_tr": "Saldırı {chain} yakın hedefe seker (her sekmede güç ×{chain_power})."
+     "desc_tr": "Saldırı {chain} yakın hedefe seker (her sekmede güç ×{chain_power}).",
+     "graft_export": {
+      "chain": {
+       "family": "ChainTransfer",
+       "hops": "$chain",
+       "power": "$chain_power"
+      }
+     }
     },
     {
      "id": "overload",
@@ -958,7 +1048,16 @@
      "carrier": "threshold",
      "source": "v4+proposal",
      "desc_tr": "Her elektrik isabeti 1 yük; {charge_max} yükte boşalır: +{discharge} elektrik ve {shock} sn şok.",
-     "trigger_key": "slot_trigger_discharge"
+     "trigger_key": "slot_trigger_discharge",
+     "graft_export": {
+      "charge": {
+       "family": "ApplyStatus",
+       "status": "charge",
+       "max": "$charge_max",
+       "burst": "$discharge",
+       "stun": "$shock"
+      }
+     }
     }
    ],
    "balance": {
@@ -1033,7 +1132,17 @@
      "carrier": "dot_tick",
      "source": "v4",
      "desc_tr": "İsabet zehirler: {dps}/sn × {dur} sn.",
-     "trigger_key": "slot_trigger_poison_tick"
+     "trigger_key": "slot_trigger_poison_tick",
+     "graft_export": {
+      "poison": {
+       "family": "ApplyStatus",
+       "status": "poison",
+       "dps": "$dps",
+       "dur": "$dur",
+       "stack_bonus": 0.5,
+       "max_stacks": 2
+      }
+     }
     },
     {
      "id": "toxic_stack",
@@ -1046,7 +1155,17 @@
      "carrier": "threshold",
      "source": "v4",
      "desc_tr": "Zehir {max_stacks} yığına kadar birikir (yığın başına +%50).",
-     "trigger_key": "slot_trigger_poison_cap"
+     "trigger_key": "slot_trigger_poison_cap",
+     "graft_export": {
+      "poison": {
+       "family": "ApplyStatus",
+       "status": "poison",
+       "dps": "$dps",
+       "dur": "$dur",
+       "max_stacks": "$max_stacks",
+       "stack_bonus": 0.5
+      }
+     }
     },
     {
      "id": "heal_suppression",
@@ -1058,7 +1177,18 @@
      "slot": "heal",
      "carrier": "heal",
      "source": "v4",
-     "desc_tr": "Zehirli düşmanın iyileşmesi %{heal_supp_pct} azalır."
+     "desc_tr": "Zehirli düşmanın iyileşmesi %{heal_supp_pct} azalır.",
+     "graft_export": {
+      "poison": {
+       "family": "ApplyStatus",
+       "status": "poison",
+       "dps": "$dps",
+       "dur": "$dur",
+       "heal_supp": "$heal_supp",
+       "stack_bonus": 0.5,
+       "max_stacks": 2
+      }
+     }
     },
     {
      "id": "contagion",
@@ -1070,7 +1200,18 @@
      "slot": "infect",
      "carrier": "death",
      "source": "proposal",
-     "desc_tr": "Zehirli ölen düşmanın yığınlarının %{contagion_pct}'si en yakın düşmana geçer (patlama yok)."
+     "desc_tr": "Zehirli ölen düşmanın yığınlarının %{contagion_pct}'si en yakın düşmana geçer (patlama yok).",
+     "graft_export": {
+      "poison": {
+       "family": "ApplyStatus",
+       "status": "poison",
+       "dps": "$dps",
+       "dur": "$dur",
+       "contagion": "$contagion",
+       "stack_bonus": 0.5,
+       "max_stacks": 2
+      }
+     }
     }
    ],
    "balance": {
@@ -1144,7 +1285,14 @@
      "slot": "event",
      "carrier": "projectile_hit",
      "source": "v4",
-     "desc_tr": "{hit} su hasarı."
+     "desc_tr": "{hit} su hasarı.",
+     "graft_export": {
+      "hit": {
+       "family": "Damage",
+       "element": "water",
+       "amount": "$hit"
+      }
+     }
     },
     {
      "id": "wet",
@@ -1156,7 +1304,14 @@
      "slot": "apply",
      "carrier": "status_apply",
      "source": "v4",
-     "desc_tr": "{wet_dur} sn ıslatır (ıslak: elektrikten ×1,5, daha çabuk donar, yanma kısalır)."
+     "desc_tr": "{wet_dur} sn ıslatır (ıslak: elektrikten ×1,5, daha çabuk donar, yanma kısalır).",
+     "graft_export": {
+      "wet": {
+       "family": "ApplyStatus",
+       "status": "wet",
+       "dur": "$wet_dur"
+      }
+     }
     },
     {
      "id": "push",
@@ -1168,7 +1323,13 @@
      "slot": "push",
      "carrier": "forced_move",
      "source": "v4",
-     "desc_tr": "Hedefi yol boyunca {push} karo geri iter (yanan hedef ×1,5)."
+     "desc_tr": "Hedefi yol boyunca {push} karo geri iter (yanan hedef ×1,5).",
+     "graft_export": {
+      "push": {
+       "family": "ForceMove",
+       "dist": "$push"
+      }
+     }
     },
     {
      "id": "wave",
@@ -1180,7 +1341,14 @@
      "slot": "area",
      "carrier": "impact_area",
      "source": "proposal",
-     "desc_tr": "Su isabeti dalga olur: {wave_r} karo içindekilere %25 hasar, ıslaklık ve itiş."
+     "desc_tr": "Su isabeti dalga olur: {wave_r} karo içindekilere %25 hasar, ıslaklık ve itiş.",
+     "graft_export": {
+      "wave": {
+       "family": "AreaImpact",
+       "r": "$wave_r",
+       "frac": 0.25
+      }
+     }
     }
    ],
    "balance": {
@@ -1257,7 +1425,14 @@
      "slot": "event",
      "carrier": "projectile_hit",
      "source": "v4",
-     "desc_tr": "{hit} fiziksel hasar."
+     "desc_tr": "{hit} fiziksel hasar.",
+     "graft_export": {
+      "hit": {
+       "family": "Damage",
+       "element": "physical",
+       "amount": "$hit"
+      }
+     }
     },
     {
      "id": "armor_shred",
@@ -1269,7 +1444,15 @@
      "slot": "apply",
      "carrier": "status_apply",
      "source": "v4",
-     "desc_tr": "Zırhı 3 sn %{shred_pct} azaltır."
+     "desc_tr": "Zırhı 3 sn %{shred_pct} azaltır.",
+     "graft_export": {
+      "shred": {
+       "family": "ApplyStatus",
+       "status": "shred",
+       "pct": "$shred",
+       "dur": 3
+      }
+     }
     },
     {
      "id": "fragments",
@@ -1281,7 +1464,14 @@
      "slot": "fragment",
      "carrier": "retarget",
      "source": "v4",
-     "desc_tr": "Çarpmada {frags} parça yakındakilere isabetin %50'sini taşır."
+     "desc_tr": "Çarpmada {frags} parça yakındakilere isabetin %50'sini taşır.",
+     "graft_export": {
+      "frags": {
+       "family": "SpawnFragments",
+       "n": "$frags",
+       "frac": 0.5
+      }
+     }
     },
     {
      "id": "concussion",
@@ -1294,7 +1484,15 @@
      "carrier": "status_apply",
      "source": "proposal",
      "desc_tr": "İsabet {stun} sn sersemletir (aynı hedefe 2 sn'de bir).",
-     "trigger_key": "slot_trigger_stun"
+     "trigger_key": "slot_trigger_stun",
+     "graft_export": {
+      "stun": {
+       "family": "ApplyStatus",
+       "status": "stun",
+       "dur": "$stun",
+       "icd": 2.0
+      }
+     }
     }
    ],
    "balance": {
@@ -1372,7 +1570,14 @@
      "slot": "event",
      "carrier": "projectile_hit",
      "source": "v4",
-     "desc_tr": "{hit} ışık hasarlı ışın."
+     "desc_tr": "{hit} ışık hasarlı ışın.",
+     "graft_export": {
+      "hit": {
+       "family": "Damage",
+       "element": "light",
+       "amount": "$hit"
+      }
+     }
     },
     {
      "id": "dazzle",
@@ -1384,7 +1589,15 @@
      "slot": "apply",
      "carrier": "status_apply",
      "source": "v4",
-     "desc_tr": "{blind_dur} sn kamaştırır: düşman saldırılarının isabeti %30 düşer."
+     "desc_tr": "{blind_dur} sn kamaştırır: düşman saldırılarının isabeti %30 düşer.",
+     "graft_export": {
+      "blind": {
+       "family": "ApplyStatus",
+       "status": "blind",
+       "pct": 0.3,
+       "dur": "$blind_dur"
+      }
+     }
     },
     {
      "id": "pierce",
@@ -1396,7 +1609,14 @@
      "slot": "pierce",
      "carrier": "retarget",
      "source": "v4",
-     "desc_tr": "Işın {pierce} hedefi daha deler (her delişte ×0,6)."
+     "desc_tr": "Işın {pierce} hedefi daha deler (her delişte ×0,6).",
+     "graft_export": {
+      "pierce": {
+       "family": "Pierce",
+       "n": "$pierce",
+       "power": 0.6
+      }
+     }
     },
     {
      "id": "illuminate",
@@ -1408,7 +1628,15 @@
      "slot": "lit",
      "carrier": "status_apply",
      "source": "proposal",
-     "desc_tr": "Vurulan düşman 3 sn aydınlanır: tüm kulelerden +%{lit_pct} hasar alır."
+     "desc_tr": "Vurulan düşman 3 sn aydınlanır: tüm kulelerden +%{lit_pct} hasar alır.",
+     "graft_export": {
+      "lit": {
+       "family": "ApplyStatus",
+       "status": "lit",
+       "pct": "$lit",
+       "dur": 3
+      }
+     }
     }
    ],
    "balance": {
@@ -1477,7 +1705,15 @@
      "slot": "move",
      "carrier": "movement",
      "source": "v4",
-     "desc_tr": "Kanayan düşman yürüdüğü her karo için {per_tile} hasar alır ({dur} sn). İtiş de sayılır."
+     "desc_tr": "Kanayan düşman yürüdüğü her karo için {per_tile} hasar alır ({dur} sn). İtiş de sayılır.",
+     "graft_export": {
+      "bleed": {
+       "family": "ApplyStatus",
+       "status": "bleed",
+       "per_tile": "$per_tile",
+       "dur": "$dur"
+      }
+     }
     },
     {
      "id": "intensity",
@@ -1490,7 +1726,17 @@
      "carrier": "threshold",
      "source": "v4",
      "desc_tr": "Tekrar isabet yoğunluğu artırır (en çok {max_int}, her kat +%25).",
-     "trigger_key": "slot_trigger_bleed_cap"
+     "trigger_key": "slot_trigger_bleed_cap",
+     "graft_export": {
+      "bleed": {
+       "family": "ApplyStatus",
+       "status": "bleed",
+       "per_tile": "$per_tile",
+       "dur": "$dur",
+       "max_int": "$max_int",
+       "int_step": 0.25
+      }
+     }
     },
     {
      "id": "rupture",
@@ -1502,7 +1748,18 @@
      "slot": "rupture",
      "carrier": "impact_hit",
      "source": "proposal",
-     "desc_tr": "Yoğunluk tavana ulaşınca yırtılır: {rupture} kan hasarı, yoğunluk sıfırlanır."
+     "desc_tr": "Yoğunluk tavana ulaşınca yırtılır: {rupture} kan hasarı, yoğunluk sıfırlanır.",
+     "graft_export": {
+      "bleed": {
+       "family": "ApplyStatus",
+       "status": "bleed",
+       "per_tile": "$per_tile",
+       "dur": "$dur",
+       "max_int": "$max_int",
+       "int_step": 0.25,
+       "rupture": "$rupture"
+      }
+     }
     }
    ],
    "balance": {
@@ -1595,7 +1852,19 @@
      "slot": "event",
      "carrier": "impact_hit",
      "source": "v4",
-     "desc_tr": "Her {period} sn hedefe gökten meteor düşer: {hit} çarpma hasarı."
+     "desc_tr": "Her {period} sn hedefe gökten meteor düşer: {hit} çarpma hasarı.",
+     "graft_export": {
+      "call": {
+       "family": "MeteorCall",
+       "period": "$period",
+       "delay": "$delay"
+      },
+      "hit": {
+       "family": "Damage",
+       "element": "impact",
+       "amount": "$hit"
+      }
+     }
     },
     {
      "id": "meteor_area",
@@ -1607,7 +1876,14 @@
      "slot": "area",
      "carrier": "impact_area",
      "source": "v4",
-     "desc_tr": "Çarpma {area_r} karo içindekilere %60 hasar verir."
+     "desc_tr": "Çarpma {area_r} karo içindekilere %60 hasar verir.",
+     "graft_export": {
+      "area": {
+       "family": "AreaImpact",
+       "r": "$area_r",
+       "frac": 0.6
+      }
+     }
     },
     {
      "id": "meteor_fragments",
@@ -1619,7 +1895,14 @@
      "slot": "fragment",
      "carrier": "retarget",
      "source": "v4",
-     "desc_tr": "{frags} parça yakındakilere %50 taşır."
+     "desc_tr": "{frags} parça yakındakilere %50 taşır.",
+     "graft_export": {
+      "frags": {
+       "family": "SpawnFragments",
+       "n": "$frags",
+       "frac": 0.5
+      }
+     }
     },
     {
      "id": "meteor_shower",
@@ -1631,7 +1914,15 @@
      "slot": "mini",
      "carrier": "impact_hit",
      "source": "proposal",
-     "desc_tr": "Ana meteorun çevresine {minis} küçük meteor düşer (%40)."
+     "desc_tr": "Ana meteorun çevresine {minis} küçük meteor düşer (%40).",
+     "graft_export": {
+      "shower": {
+       "family": "MultiImpact",
+       "n": "$minis",
+       "frac": 0.4,
+       "spread": 0.6
+      }
+     }
     }
    ],
    "balance": {
@@ -1734,7 +2025,22 @@
      "carrier": "entity_attack",
      "source": "user",
      "desc_tr": "Yol kenarına {life} sn'lik volkan çağırır; her {period} sn kraterden 1,5 karo içine lav topu fışkırır: {lava} lav hasarı.",
-     "chain_verb": "lav topu düşmandan düşmana zıplayarak"
+     "chain_verb": "lav topu düşmandan düşmana zıplayarak",
+     "graft_export": {
+      "summon": {
+       "family": "SummonVolcano",
+       "life": "$life",
+       "period": "$period",
+       "reach": 1.5,
+       "flight": 0.6
+      },
+      "lava": {
+       "family": "Damage",
+       "element": "lava",
+       "amount": "$lava"
+      }
+     },
+     "graft_mini_set": {}
     },
     {
      "id": "splash",
@@ -1746,7 +2052,14 @@
      "slot": "area",
      "carrier": "impact_area",
      "source": "v4",
-     "desc_tr": "Top düştüğü yerde {splash_r} karo sıçrar (%60)."
+     "desc_tr": "Top düştüğü yerde {splash_r} karo sıçrar (%60).",
+     "graft_export": {
+      "splash": {
+       "family": "AreaImpact",
+       "r": "$splash_r",
+       "frac": 0.6
+      }
+     }
     },
     {
      "id": "wide_eruption",
@@ -1759,7 +2072,25 @@
      "carrier": "entity_attack",
      "source": "v4",
      "desc_tr": "Her fışkırmada {blobs} top farklı hedeflere.",
-     "chain_verb": "ek toplar düşmandan düşmana zıplayarak"
+     "chain_verb": "ek toplar düşmandan düşmana zıplayarak",
+     "graft_export": {
+      "summon": {
+       "family": "SummonVolcano",
+       "life": "$life",
+       "period": "$period",
+       "blobs": "$blobs",
+       "reach": 1.5,
+       "flight": 0.6
+      },
+      "lava": {
+       "family": "Damage",
+       "element": "lava",
+       "amount": "$lava"
+      }
+     },
+     "graft_mini_set": {
+      "blobs": "$blobs"
+     }
     },
     {
      "id": "lava_pool",
@@ -1771,7 +2102,23 @@
      "slot": "field",
      "carrier": "field",
      "source": "proposal",
-     "desc_tr": "Top düştüğü yerde {pool_dur} sn lav birikintisi: {pool_dps}/sn."
+     "desc_tr": "Top düştüğü yerde {pool_dur} sn lav birikintisi: {pool_dps}/sn.",
+     "graft_export": {
+      "pool": {
+       "family": "CreateGroundField",
+       "kind": "lava_pool",
+       "r": 0.3,
+       "dur": "$pool_dur",
+       "native": [
+        {
+         "family": "Damage",
+         "element": "lava",
+         "amount": "$pool_dps"
+        }
+       ],
+       "delivery": "event_position"
+      }
+     }
     }
    ],
    "balance": {
@@ -1859,7 +2206,22 @@
      "carrier": "entity_attack",
      "source": "v4",
      "desc_tr": "{life} sn'lik golem çağırır; en yakın düşmana yürür, saniyede bir {punch} fiziksel vurur.",
-     "chain_verb": "yumruk şok dalgası yandakine geçerek"
+     "chain_verb": "yumruk şok dalgası yandakine geçerek",
+     "graft_export": {
+      "summon": {
+       "family": "SummonGolem",
+       "hp": "$hp",
+       "life": "$life",
+       "attack_s": 1.0,
+       "speed": 1.5
+      },
+      "punch": {
+       "family": "Damage",
+       "element": "physical",
+       "amount": "$punch"
+      }
+     },
+     "graft_mini_set": {}
     },
     {
      "id": "stone_skin",
@@ -1871,7 +2233,13 @@
      "slot": "defense",
      "carrier": "defense",
      "source": "v4",
-     "desc_tr": "Golem %{armor_pct} az hasar alır."
+     "desc_tr": "Golem %{armor_pct} az hasar alır.",
+     "graft_export": {
+      "armor": {
+       "family": "ModifyIncomingDamage",
+       "pct": "$armor"
+      }
+     }
     },
     {
      "id": "ground_slam",
@@ -1883,7 +2251,27 @@
      "slot": "slam",
      "carrier": "impact_area",
      "source": "v4",
-     "desc_tr": "Her {slam_every}. vuruş {slam_r} karo zemin darbesidir."
+     "desc_tr": "Her {slam_every}. vuruş {slam_r} karo zemin darbesidir.",
+     "graft_export": {
+      "summon": {
+       "family": "SummonGolem",
+       "hp": "$hp",
+       "life": "$life",
+       "attack_s": 1.0,
+       "speed": 1.5,
+       "slam_r": "$slam_r",
+       "slam_every": "$slam_every"
+      },
+      "punch": {
+       "family": "Damage",
+       "element": "physical",
+       "amount": "$punch"
+      }
+     },
+     "graft_mini_set": {
+      "slam_r": "$slam_r",
+      "slam_every": "$slam_every"
+     }
     }
    ],
    "balance": {
@@ -1964,7 +2352,23 @@
      "carrier": "entity_attack",
      "source": "v4",
      "desc_tr": "{life} sn'lik kovan kurar; en çok {beetles} böcek, ısırık başına {bite} hasar.",
-     "chain_verb": "ısırık yandakine sıçrayarak"
+     "chain_verb": "ısırık yandakine sıçrayarak",
+     "graft_export": {
+      "summon": {
+       "family": "SummonHive",
+       "life": "$life",
+       "beetles": "$beetles",
+       "spawn_s": 1.5,
+       "bite_s": 1.0,
+       "speed": 2.5
+      },
+      "bite": {
+       "family": "Damage",
+       "element": "physical",
+       "amount": "$bite"
+      }
+     },
+     "graft_mini_set": {}
     },
     {
      "id": "brood",
@@ -1976,7 +2380,26 @@
      "slot": "birth",
      "carrier": "spawn",
      "source": "proposal",
-     "desc_tr": "Öldüren böcek yeni böcek doğurur (en çok +2)."
+     "desc_tr": "Öldüren böcek yeni böcek doğurur (en çok +2).",
+     "graft_export": {
+      "summon": {
+       "family": "SummonHive",
+       "life": "$life",
+       "beetles": "$beetles",
+       "spawn_s": 1.5,
+       "bite_s": 1.0,
+       "speed": 2.5,
+       "brood": "$brood"
+      },
+      "bite": {
+       "family": "Damage",
+       "element": "physical",
+       "amount": "$bite"
+      }
+     },
+     "graft_mini_set": {
+      "brood": "$brood"
+     }
     },
     {
      "id": "swarm_focus",
@@ -1988,7 +2411,26 @@
      "slot": "mark",
      "carrier": "mark",
      "source": "v4",
-     "desc_tr": "Böcekler işaretlenen tek hedefe birlikte saldırır."
+     "desc_tr": "Böcekler işaretlenen tek hedefe birlikte saldırır.",
+     "graft_export": {
+      "summon": {
+       "family": "SummonHive",
+       "life": "$life",
+       "beetles": "$beetles",
+       "spawn_s": 1.5,
+       "bite_s": 1.0,
+       "speed": 2.5,
+       "focus": "$focus"
+      },
+      "bite": {
+       "family": "Damage",
+       "element": "physical",
+       "amount": "$bite"
+      }
+     },
+     "graft_mini_set": {
+      "focus": "$focus"
+     }
     }
    ],
    "balance": {
@@ -2080,7 +2522,18 @@
      "slot": "event",
      "carrier": "projectile_hit",
      "source": "user",
-     "desc_tr": "{hit} mana hasarı; bu olaydaki hasarın %{siphon_pct}'i mana olur. Aşılandığı yetenekte ana rünün hasarını da manaya çevirir."
+     "desc_tr": "{hit} mana hasarı; bu olaydaki hasarın %{siphon_pct}'i mana olur. Aşılandığı yetenekte ana rünün hasarını da manaya çevirir.",
+     "graft_export": {
+      "hit": {
+       "family": "Damage",
+       "element": "arcane",
+       "amount": "$hit"
+      },
+      "siphon": {
+       "family": "ManaSiphon",
+       "siphon": "$siphon"
+      }
+     }
     },
     {
      "id": "mana_mark",
@@ -2092,7 +2545,16 @@
      "slot": "mark",
      "carrier": "status_apply",
      "source": "user",
-     "desc_tr": "Vurulan düşman {mark_dur} sn işaretlenir: bu düşmana hangi kuleden gelirse gelsin verilen gerçek hasarın %{mark_pct_pct} payı gelir bütçesine girer. Aynı hasarı yalnızca en güçlü dönüştürücü işler."
+     "desc_tr": "Vurulan düşman {mark_dur} sn işaretlenir: bu düşmana hangi kuleden gelirse gelsin verilen gerçek hasarın %{mark_pct_pct} payı gelir bütçesine girer. Aynı hasarı yalnızca en güçlü dönüştürücü işler.",
+     "graft_export": {
+      "mark": {
+       "family": "ApplyStatus",
+       "status": "mana_mark",
+       "mark_pct": "$mark_pct",
+       "r": "$mark_r",
+       "dur": "$mark_dur"
+      }
+     }
     },
     {
      "id": "crystallize",
@@ -2105,7 +2567,17 @@
      "carrier": "death",
      "source": "proposal",
      "desc_tr": "İşaretli düşman ölünce +{crystal} mana taşı düşer.",
-     "trigger_key": "slot_trigger_crystal_death"
+     "trigger_key": "slot_trigger_crystal_death",
+     "graft_export": {
+      "mark": {
+       "family": "ApplyStatus",
+       "status": "mana_mark",
+       "mark_pct": "$mark_pct",
+       "r": "$mark_r",
+       "dur": "$mark_dur",
+       "crystal": "$crystal"
+      }
+     }
     }
    ]
   }

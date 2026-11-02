@@ -164,7 +164,9 @@ func bag(g: Object, nodes: Array) -> Array:
 			continue
 		var recipe = g.call("recipe", item)
 		if recipe is String:
-			result.append(recipe)
+			# conservation is about rune identity and grade: a graft's chosen ability (crafting v3 `:pick`) is a label
+			var rx := RegEx.create_from_string(":[a-z_]+")
+			result.append(rx.sub(recipe, "", true))
 		else:
 			check(false, "canonical recipe type", str(recipe))
 	result.sort()

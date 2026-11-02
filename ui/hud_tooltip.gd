@@ -50,7 +50,7 @@ func tip_for(node) -> String:
 		return preload("res://ui/hud_towers.gd").passive_tip(node)
 	var rl = hud.game.rl
 	var g := int(node.grade)
-	var out := "[b][color=#%s]%s G%d[/color][/b]\n" % [RV.grade_color(g).lerp(S.TRIM_LIGHT, 0.4).to_html(false), rl.rune_name(node.rune), g]
+	var out := "[b][color=#%s]%s[/color][/b]\n" % [RV.grade_color(g).lerp(S.TRIM_LIGHT, 0.4).to_html(false), rl.node_label(node)]
 	out += "[color=#8C877D]%s[/color]" % rl.rune_identity(node.rune)
 	var lines := []
 	var locked := []
@@ -63,7 +63,7 @@ func tip_for(node) -> String:
 			continue
 		var names := []
 		for k in rl.sorted_kids(kids):
-			names.append("%s G%d" % [rl.rune_name(k.rune), int(k.grade)])
+			names.append(rl.node_label(k))
 		lines.append("[color=#7FE3F0]◆[/color] %s [color=#8C877D]←[/color] [color=#9FD3FF]%s[/color]" % [rl.ability_name(node.rune, a.id), ", ".join(names)] + "\n[color=#C4BEB0]%s[/color]" % rl.slot_trigger(node.rune, a.id))
 	if not lines.is_empty():
 		out += "\n" + "\n".join(lines.slice(0, 4))

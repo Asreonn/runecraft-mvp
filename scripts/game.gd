@@ -1186,8 +1186,8 @@ func graft_check(ability: String, donor) -> Array:
 	return _graft_cache[key]
 
 
-func craft_add(ability: String, idx: int) -> bool:
-	return _done(store.add_pending(ability, idx))
+func craft_add(ability: String, idx: int, pick := "") -> bool:
+	return _done(store.add_pending(ability, idx, pick))
 
 
 func craft_remove_pending(ability: String, i: int) -> bool:

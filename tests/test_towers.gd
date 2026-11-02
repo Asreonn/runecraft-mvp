@@ -303,7 +303,10 @@ func _saves(g, t) -> void:
 	g.chosen_class = "focus"
 	g.passive_pack_serial = 14
 	var d: Dictionary = g.serialize()
-	t.check(d.version == 4 and g.saves.check(d) == "", "v4 validates")
+	t.check(d.version == preload("res://scripts/save_system.gd").VERSION and g.saves.check(d) == "", "current save validates")
+	var legacy: Dictionary = d.duplicate(true)
+	legacy.version = 4
+	t.check(g.saves.check(legacy) == "", "v4 tower fixture validates")
 	var expect := Towers.roll_pack(g.seed_value, g.passive_pack_serial)
 	var next: int = g.next_tid
 	var bads := {
@@ -323,7 +326,7 @@ func _saves(g, t) -> void:
 		t.check(g.saves.check(b) != "", "reject invalid " + why)
 		t.check(not g.restore(b) and g.serialize() == d, "reject " + why + " before mutation")
 	g._clear_run()
-	t.check(g.restore(JSON.parse_string(JSON.stringify(d))), "v4 JSON restore")
+	t.check(g.restore(JSON.parse_string(JSON.stringify(legacy))), "v4 JSON restore")
 	var loaded = g.towers.back()
 	t.check(loaded.tower_class == "siege" and loaded.rarity == "legendary" and loaded.rolls == d.towers.back().rolls, "class rarity and exact rolls persist")
 	t.check(loaded.passives == d.towers.back().passives and is_equal_approx(loaded.blood_oath, 0.24), "passives and blood progress persist")

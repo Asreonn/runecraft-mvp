@@ -168,7 +168,15 @@ func run_event(ops: Array, target, pos: Vector2, ctx: Dictionary) -> void:
 			graft_trigger(o, target, ctx)
 			minis.spawn(o, target, pos, ctx)
 	if target != null:
-		apply_payload(payload, target, ctx)
+		apply_payload(payload, target, ctx, pos)
+	else:
+		# A picked delivery belongs to the event position, including events without an actor.
+		var positional: Array = payload.filter(func(o): return _positional_field(o, ctx))
+		if not positional.is_empty() and int(ctx.budget.left) > 0:
+			ctx.budget.left = int(ctx.budget.left) - 1
+			for op in positional:
+				graft_trigger(op, null, ctx)
+				make_field(pos, op, ctx)
 	var carry: Array = payload.filter(func(o): return o.family != "CreateGroundField") + ctx.carried
 	for p in props:
 		if v2 and int(ctx.budget.left) <= 0:
@@ -178,8 +186,13 @@ func run_event(ops: Array, target, pos: Vector2, ctx: Dictionary) -> void:
 			propagate(p, carry, target, pos, ctx)
 
 
-func apply_payload(payload: Array, e, ctx: Dictionary) -> void:
-	if (not e.alive and float(ctx.event_damage) <= 0.0) or int(ctx.budget.left) <= 0:
+func _positional_field(o: Dictionary, ctx: Dictionary) -> bool:
+	return o.family == "CreateGroundField" and o.params.get("delivery", "") == "event_position" and int(ctx.gen) < int(BUD.max_generation_hard)
+
+
+func apply_payload(payload: Array, e, ctx: Dictionary, event_pos: Variant = null) -> void:
+	var has_positional: bool = payload.any(func(o): return _positional_field(o, ctx))
+	if (not e.alive and float(ctx.event_damage) <= 0.0 and not has_positional) or int(ctx.budget.left) <= 0:
 		return
 	ctx.budget.left = int(ctx.budget.left) - 1
 	# The compiler already scheduled this event. A local reaction queue lets a pre-damage threshold
@@ -192,7 +205,7 @@ func apply_payload(payload: Array, e, ctx: Dictionary) -> void:
 		ctx["conv"] = {"real": 0.0}          # HP of this event already turned into mana (each HP converts once)
 	var before := damage_real
 	for o in payload:
-		if not e.alive and o.family != "ManaSiphon":
+		if not e.alive and o.family != "ManaSiphon" and not _positional_field(o, ctx):
 			continue
 		graft_trigger(o, e, ctx)
 		match o.family:
@@ -201,7 +214,10 @@ func apply_payload(payload: Array, e, ctx: Dictionary) -> void:
 			"ApplyStatus":
 				apply_status(e, o, ctx)
 			"CreateGroundField":
-				make_field(e.tile_pos(), o, ctx)
+				if o.params.get("delivery", "") != "event_position":
+					make_field(e.tile_pos(), o, ctx)
+				elif _positional_field(o, ctx):
+					make_field(e.tile_pos() if event_pos == null else event_pos, o, ctx)
 			"ForceMove":
 				push(e, o, ctx)
 
@@ -754,19 +770,25 @@ func field_event_data(o: Dictionary) -> Dictionary:
 
 func make_field(pos: Vector2, o: Dictionary, ctx: Dictionary) -> void:
 	var p: Dictionary = o.params
+	var picked: bool = p.get("delivery", "") == "event_position"
+	var tick_slot: String = str(p.get("tick_slot", "field"))
+	var tick_carrier: String = str(o.get("slot_meta", {}).get(tick_slot, {}).get("carrier", tick_slot))
+	var subs: Array = [] if picked and tick_carrier in ["field_enter", "field_exit"] else o.slots.get(tick_slot, [])
 	var nat := []
 	for n in p.get("native", []):
 		var params: Dictionary = n.duplicate()
 		params.erase("family")
 		nat.append({"family": n.family, "uid": o.uid + ".native." + n.family, "params": params, "slots": {}})
 	add_field({"pos": pos, "r": float(p.r), "left": float(p.dur), "dur": float(p.dur), "native": nat,
-		"expand": float(p.get("expanded", 0.0)), "subs": o.slots.get("field", []), "gen": int(ctx.gen), "kind": p.kind, "tower": ctx.tower, "next_tick": game.now}.merged(field_event_data(o)), ctx.budget)
+		"expand": float(p.get("expanded", 0.0)), "subs": subs,
+		"gen": int(ctx.gen), "kind": p.kind, "tower": ctx.tower, "next_tick": game.now,
+		"picked": picked, "source": o.uid, "power": float(ctx.power) if picked else 1.0}.merged(field_event_data(o)), ctx.budget)
 
 
 func add_field(f: Dictionary, event_budget = null) -> void:
 	f.pos = _cellv(f.pos)
 	for x in fields:
-		if x.tower == f.tower and x.kind == f.kind and x.pos == f.pos:
+		if x.tower == f.tower and x.kind == f.kind and x.pos == f.pos and (not x.get("picked", false) and not f.get("picked", false) or x.get("source", "") == f.get("source", "")):
 			x.left = maxf(x.left, f.left)
 			x.dur = maxf(x.dur, f.dur)
 			if f.has("echo_once_until") and not x.has("echo_once_until"):
@@ -782,6 +804,8 @@ func add_field(f: Dictionary, event_budget = null) -> void:
 	_fid += 1
 	f.fid = _fid                       # stable identity: field dictionaries change every tick
 	fields.append(f)
+	if f.get("picked", false):
+		count("field.created." + str(f.kind))
 	game.vfx.field_start(f)
 	membership.add(f, event_budget)
 
@@ -804,6 +828,10 @@ func update_fields(dt: float) -> void:
 			continue
 		if game.now + 0.0001 >= f.next_tick:
 			f.next_tick = game.now + 1.0
+			var picked: bool = bool(f.get("picked", false))
+			if picked and int(f.gen) >= int(BUD.max_generation_hard):
+				continue
+			var batch: Dictionary = {"left": int(BUD.applications_per_root_event)}
 			var subs: Array = f.subs
 			var echo_once := false
 			if f.has("echo_once_until"):              # deferred Echo right of a trail drop: its first delivery only
@@ -816,11 +844,17 @@ func update_fields(dt: float) -> void:
 			var delivered := false
 			for e in alive():
 				var k := "%d|%s|%d" % [e.eid, f.kind, f.tower]
+				if picked:
+					k += "|" + str(f.get("source", ""))
 				if (_cellv(e.tile_pos()) == f.pos or (float(f.get("expand", 0.0)) > 0.0 and (e.tile_pos() - f.pos).length() <= float(f.r))) and not touched.has(k):
 					touched[k] = true
 					delivered = true
 					count("field.hit")
-					run_event(f.native + subs, e, e.tile_pos(), ctx_new(f.tower, f.gen))
+					if picked:
+						count("field.picked_tick." + str(f.kind))
+						run_event(f.native + subs, e, e.tile_pos(), ctx_new(f.tower, int(f.gen) + 1, batch, float(f.power)))
+					else:
+						run_event(f.native + subs, e, e.tile_pos(), ctx_new(f.tower, f.gen))
 			if echo_once and delivered:
 				f.erase("echo_once_until")
 				count("echo.deferred_used")

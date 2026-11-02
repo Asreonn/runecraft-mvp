@@ -5,12 +5,13 @@ const T := preload("res://ui/i18n.gd")
 ## seed. Saving is only allowed between waves (build phase), so a load always resumes at a clean "next wave"
 ## point — no wave can be skipped or replayed for extra resources. `serialize()` itself works at any time: during
 ## a wave it records the last completed wave (the interrupted wave would be played again).
+## Format version 5 preserves selected donor ability (`pick`); absent picks remain legacy.
 ## Format version 4 adds class/rarity/rolls, passive items, blood progress and the two seeded item serials.
 ## Version 3 adds "world" (kind, size, explored cells, scout wisp). Versions 1 and 2 have no world
 ## block: they were made on the classic 22×14 map and load on it (explicit migration). Corrupt / unknown / incomplete files are
 ## rejected without touching the running game.
 
-const VERSION := 4
+const VERSION := 5
 const REQUIRED := ["seed", "wave", "mana", "stones", "castle_hp", "inventory", "towers"]
 
 var game
@@ -89,7 +90,7 @@ func check(d) -> String:
 			if v < 4 or not Towers.passive_ok(item):
 				return "unknown passive data"
 	for node in _all_nodes(d):
-		if not _node_ok(node):
+		if not _node_ok(node, v >= 5):
 			return "unknown rune data"
 	return ""
 
@@ -159,11 +160,13 @@ func _all_nodes(d: Dictionary) -> Array:
 	return out
 
 
-func _node_ok(n) -> bool:
+func _node_ok(n, allow_pick := true) -> bool:
 	if not n is Dictionary or n.has("passive") or not game.spec.runes.has(str(n.get("rune", ""))):
 		return false
 	var g := int(n.get("grade", 0))
 	if g < 1 or g > 5 or not n.get("grafts", {}) is Dictionary:
+		return false
+	if n.has("pick") and (not allow_pick or not n.pick is String or not game.store.pick_valid(n, n.pick)):
 		return false
 	var abil := {}
 	for a in game.spec.runes[n.rune].abilities:
@@ -172,7 +175,7 @@ func _node_ok(n) -> bool:
 		if not abil.has(ab) or not n.grafts[ab] is Array:
 			return false
 		for k in n.grafts[ab]:
-			if not _node_ok(k):
+			if not _node_ok(k, allow_pick):
 				return false
 	return true
 

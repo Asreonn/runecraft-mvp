@@ -15,8 +15,11 @@ not exist. Old recipes and saves must keep working.
    the donor's own grafts that sit on THAT ability's slot. Grafts the donor carries on other abilities do not travel:
    the craft UI returns those runes to the inventory (it lists them before the player confirms) — nothing is lost
    silently.
-3. **Legacy nodes** (no `pick`, all recipes and saves made before v3) keep today's behaviour: every open ability is
-   exported. Compiler parity and every existing test stay valid. New grafts made in the UI always carry a pick.
+3. **Legacy nodes** (no `pick`, all recipes and saves made before v3) keep today's behaviour where they already are:
+   every open ability is exported. Compiler parity and every existing test stay valid. **They never enter a new graft
+   that way** (user, 2026-11-02): every new graft carries a pick (callers without a picker get the donor's highest open
+   ability), and inside the picked branch every pickless node returns to the inventory with its subtree. Returns are
+   checked against inventory capacity; if they do not fit, the graft is refused atomically (decision 21).
 4. Unchanged: depth coefficient 0.72 per level, sibling ranking, the event budget, generation caps, mini summons
    (decision 16), off-carrier ×0.5 / ICD 2 s, M01 phases, M08 mini payloads, graft fees, the donor is consumed.
 5. **Godot and Python together** (parser, canonical text, compiler, op text, cost) with parity tests for picked

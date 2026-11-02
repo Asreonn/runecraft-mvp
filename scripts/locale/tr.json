@@ -659,6 +659,13 @@
     "passive_value_harvest": "Öldürme başına +{n} mana",
     "passive_note_swift_decay": "Kanama zamana değil yürünen mesafeye bağlı: karo başına hasar ×{x}, kanama aşıları her {d} karoda. Duran düşman kanamaz.",
     "passive_note_breaking_point": "Zehir: eşik {n} yığın erken dolar; yığın tavanı değişmez.",
-    "msg_wave_cleared_reward": "{n}. dalga temizlendi: +{reward} mana."
+    "msg_wave_cleared_reward": "{n}. dalga temizlendi: +{reward} mana.",
+    "pick_title": "Aktarılacak yeteneği seç",
+    "pick_confirm": "Onayla",
+    "pick_cancel": "İptal",
+    "pick_locked": "G{g} seviyesinde açılır",
+    "pick_returns": "Bu rünler envanterine döner: {list}",
+    "pick_fee": "Aşılama ücreti: {n} mana",
+    "pick_defense_note": "Savunma değiştiricisi: yalnızca gelen hasarı alan bir çağrı için anlamlıdır."
   }
 }

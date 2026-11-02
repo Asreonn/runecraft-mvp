@@ -1,0 +1,19 @@
+{
+ "attacks": 49,
+ "dmg_fire": 16.22,
+ "enemies_losing_hp_in_field": 0,
+ "enemies_slowed_by_field_chill": 0,
+ "enemy_frames_in_fire_field": 0,
+ "enemy_frames_slowed_by_field_chill": 0,
+ "field_chill_uids": [],
+ "field_hits": 0,
+ "fields_created_picked": 0,
+ "freezes": 6,
+ "kills": -1,
+ "picked_field_ticks": 0,
+ "real_fire": 16.22,
+ "recipe": "ice4{freeze:[fire3{fire_trail:[ice2]}]}",
+ "sim_seconds": 60.02,
+ "trail_fields": 0,
+ "wave": 6
+}

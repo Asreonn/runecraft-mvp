@@ -59,6 +59,9 @@ class Field:
     admitted: dict = field(default_factory=dict)
     members: dict = field(default_factory=dict)
     reentry_until: dict = field(default_factory=dict)
+    power: float = 1.0
+    picked: bool = False
+    source_uid: str = ""
 
 
 @dataclass
@@ -191,10 +194,14 @@ class World:
                 pass
             if self.t + 1e-9 >= f.next_tick:
                 f.next_tick = self.t + REF["field_tick_s"]
+                tick_budget = {"left": BUD["applications_per_root_event"]}
+                if f.picked and f.gen >= BUD.get("max_generation_hard", 8):
+                    continue
                 for e in self.alive():
-                    if abs(e.x - f.x) <= f.r and (e.id, f.kind, f.tower) not in touched:
-                        touched.add((e.id, f.kind, f.tower))
-                        ctx = Ctx(gen=f.gen, budget={"left": BUD["applications_per_root_event"]}, tag="field", tower=f.tower)
+                    key = (e.id, f.kind, f.tower, f.source_uid) if f.picked else (e.id, f.kind, f.tower)
+                    if abs(e.x - f.x) <= f.r and key not in touched:
+                        touched.add(key)
+                        ctx = Ctx(gen=f.gen + int(f.picked), budget=tick_budget if f.picked else {"left": BUD["applications_per_root_event"]}, power=f.power, tag="field", tower=f.tower)
                         self.run_event(f.native + f.subs, e, e.x, ctx, carrier="field")
         self.update_minis(dt)
         # towers
@@ -211,8 +218,14 @@ class World:
         props = [o for o in ops if o.family in PROPAGATORS]
         if ctx.gen < BUD.get("max_generation_hard", 1 << 30):      # the no-spread sentinel is not a generation
             self.stats["max_gen"] = max(self.stats["max_gen"], ctx.gen)
+        positional = [o for o in payload if o.family == "CreateGroundField" and o.params.get("delivery") == "event_position"]
         if target is not None:
-            self.apply_payload(payload, target, ctx)
+            self.apply_payload(payload, target, ctx, event_pos=pos)
+        elif positional and ctx.budget["left"] > 0 and ctx.gen < BUD.get("max_generation_hard", 8):
+            ctx.budget["left"] -= 1
+            self.stats["applications"] += 1
+            for o in positional:
+                self.make_field(pos, o, ctx)
         carry = [o for o in payload if o.family != "CreateGroundField"] + ctx.carried
         v2 = resolver.model(SPEC) == "v2"
         for p in props:
@@ -262,7 +275,8 @@ class World:
             self.later(p["delay"], impact)
             return
         self.minis.append({"o": o, "kind": kind, "x": x + (0.5 if kind == "volcano" else 0.0), "left": p["life"],
-                           "cd": 0.4, "t": None, "nat": nat, "tower": ctx.tower,
+                           "cd": 0.4, "t": None, "nat": nat, "tower": ctx.tower, "n": 0,
+                           "brood_state": {"extra":0,"mark":None},
                            "pending_birth": self.birth_pending(o, x, Ctx(0, {"left": BUD["applications_per_root_event"]}, tower=ctx.tower, mini_attack=ctx.mini_attack))})
 
     def mini_ctx(self, tower):
@@ -282,14 +296,26 @@ class World:
             if m["kind"] == "volcano":
                 if m["cd"] <= 0:
                     m["cd"] = P["period"]
-                    t = self.nearest(m["x"], within=P["reach"])
-                    if t is not None:
-                        def land(t=t, m=m):
-                            if t.alive and not t.leaked:
-                                self.run_event(m["nat"], t, t.x, self.mini_ctx(m["tower"]), carrier="entity_attack")
-                        self.later(P["flight"], land)
+                    near = sorted([e for e in self.alive() if abs(e.x-m["x"]) <= P["reach"]], key=lambda e:(abs(e.x-m["x"]),e.id))
+                    if near:
+                        eruption_ctx = self.mini_ctx(m["tower"]) if P.get("picked") else None
+                        for i in range(int(P.get("blobs",1)) if P.get("picked") else 1):
+                            t = near[i % len(near)]
+                            ops = m["nat"] + (m["o"].slots.get("extra_blobs",[]) if i > 0 else [])
+                            def land(t=t, m=m, ops=ops, eruption_ctx=eruption_ctx):
+                                if t.alive and not t.leaked:
+                                    self.run_event(ops, t, t.x, eruption_ctx or self.mini_ctx(m["tower"]), carrier="entity_attack")
+                            self.later(P["flight"], land)
                 continue
             golem = m["kind"] == "golem"
+            if not golem and P.get("picked") and P.get("focus"):
+                state = m["brood_state"]
+                mark = state["mark"]
+                if mark is None or not mark.alive or mark.leaked:
+                    mark = state["mark"] = self.nearest(m["x"],within=2.5)
+                    if mark is not None:
+                        self.run_event(m["o"].slots.get("mark",[]),mark,mark.x,self.mini_ctx(m["tower"]),carrier="mark")
+                m["t"] = mark
             t = m["t"]
             if t is None or not t.alive or t.leaked:
                 t = m["t"] = self.nearest(m["x"], within=4.0 if golem else 2.5)
@@ -302,10 +328,26 @@ class World:
             if abs(t.x - m["x"]) <= reach and m["cd"] <= 0:
                 m["cd"] = P["attack_s"] if golem else P["bite_s"]
                 self.first_contact(m, t, Ctx(0, {"left": BUD["applications_per_root_event"]}, tower=m["tower"]))
-                self.run_event(m["nat"], t, t.x, self.mini_ctx(m["tower"]), carrier="entity_attack")
+                m["n"] += 1
+                if golem and P.get("picked") and P.get("slam_r") and P.get("slam_every") and m["n"] % int(P["slam_every"]) == 0:
+                    ops = m["nat"] + m["o"].slots.get("slam",[])
+                    ctx = self.mini_ctx(m["tower"])
+                    for enemy in list(self.alive()):
+                        if abs(enemy.x-m["x"]) <= P["slam_r"]:
+                            self.run_event(ops,enemy,enemy.x,ctx,carrier="impact_area")
+                else:
+                    was = t.alive
+                    self.run_event(m["nat"], t, t.x, self.mini_ctx(m["tower"]), carrier="entity_attack")
+                    state = m["brood_state"]
+                    if not golem and P.get("picked") and P.get("brood") and was and not t.alive and state["extra"] < BUD["extra_beetles_from_brood"]:
+                        state["extra"] += 1
+                        child = dict(m, t=None, cd=0.4, n=0)
+                        child["pending_birth"] = self.birth_pending(m["o"],m["x"],self.mini_ctx(m["tower"]))
+                        self.minis.append(child)
 
-    def apply_payload(self, payload, e: Enemy, ctx: Ctx, carried_status_ops=()):
-        if (not e.alive and ctx.event_damage <= 0) or ctx.budget["left"] <= 0:
+    def apply_payload(self, payload, e: Enemy, ctx: Ctx, carried_status_ops=(), event_pos=None):
+        spatial = ctx.gen < BUD.get("max_generation_hard", 8) and any(o.family == "CreateGroundField" and o.params.get("delivery") == "event_position" for o in payload)
+        if (not e.alive and ctx.event_damage <= 0 and not spatial) or ctx.budget["left"] <= 0:
             if ctx.budget["left"] <= 0:
                 self.stats["rejected_events"] += 1
             return
@@ -317,15 +359,18 @@ class World:
                       converter=None, converters=[o for o in payload if o.family == "ManaSiphon"])
         before = self.stats["damage_capped"]
         for o in payload:
-            if not e.alive:
-                break          # a lethal hit still pays its siphon below (matches the Godot runtime)
+            positional = o.family == "CreateGroundField" and o.params.get("delivery") == "event_position"
+            if positional and ctx.gen >= BUD.get("max_generation_hard", 8):
+                continue
+            if not e.alive and not positional:
+                continue       # lethal payloads retain positional fields and later siphon arbitration
             f = o.family
             if f == "Damage":
                 self.deal(e, o.params["amount"] * ctx.power, o.params["element"], ctx, cause=o.uid)
             elif f == "ApplyStatus":
                 self.apply_status(e, o, ctx)
             elif f == "CreateGroundField":
-                self.make_field(e.x, o, ctx)
+                self.make_field(event_pos if positional and event_pos is not None else e.x, o, ctx)
             elif f == "ForceMove":
                 self.push(e, o, ctx)
         # a reaction (e.g. the freeze of a lethal hit) carries the hit's HP that no converter took yet: its own
@@ -735,8 +780,10 @@ class World:
     def make_field(self, x, o, ctx: Ctx):
         p = o.params
         nat = [_inline_op(n, o) for n in p.get("native", [])]
-        self.add_field(Field(x, p["r"], p["dur"], nat, o.slots.get("field", []), ctx.gen, p["kind"], ctx.tower,
-                             next_tick=self.t, **self.field_event_data(o)), "hit", event_budget=ctx.budget)
+        tick_slot = p.get("tick_slot", "field")
+        subs = [] if o.slot_meta.get(tick_slot, {}).get("carrier") in ("field_enter", "field_exit") else o.slots.get(tick_slot, [])
+        self.add_field(Field(x, p["r"], p["dur"], nat, subs, ctx.gen, p["kind"], ctx.tower,
+                             next_tick=self.t, power=ctx.power, picked=p.get("delivery") == "event_position", source_uid=o.uid, **self.field_event_data(o)), "hit", event_budget=ctx.budget)
 
     def add_field(self, f: Field, origin: str, event_budget=None):
         mine = [x for x in self.fields if x.tower == f.tower]
@@ -787,7 +834,7 @@ class World:
                 else:
                     target = e
                 self.run_event(ops, target, e.x, Ctx(f.gen + 1, self._field_budget,
-                               tower=f.tower, tag=carrier), carrier=carrier)
+                               power=f.power, tower=f.tower, tag=carrier), carrier=carrier)
         finally:
             self._field_budget = previous_budget
 

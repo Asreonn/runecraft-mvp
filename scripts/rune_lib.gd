@@ -127,6 +127,9 @@ func _parse_node(ctx: Dictionary) -> Dictionary:
 		ctx.error = _error("bad_grade", t)
 		return {}
 	var n := {"rune": rid, "grade": g, "grafts": {}}
+	if _peek(ctx) == ":":
+		_take(ctx, ":")
+		n["pick"] = _take(ctx)
 	if _peek(ctx) == "{":
 		_take(ctx, "{")
 		while _peek(ctx) != "}":
@@ -154,7 +157,21 @@ func _parse_node(ctx: Dictionary) -> Dictionary:
 
 ## {} means valid; errors use the same envelope as parse().
 func validate(n: Dictionary) -> Dictionary:
+	if not spec.runes.has(n.get("rune", "")):
+		return _error("unknown_rune", str(n.get("rune", "")))
 	var r: Dictionary = spec.runes[n.rune]
+	if n.has("pick"):
+		var chosen: Variant = r.ability_by_id.get(n.pick)
+		if chosen == null:
+			return _error("unknown_ability", str(n.pick))
+		if chosen.grade > n.grade:
+			return _error("locked_on_donor", _t("locked_receiver", {"rune": rune_name(n.rune), "grade": n.grade, "ability": ability_name(n.rune, chosen.id), "unlock": gde(chosen.grade)}))
+		# Picked field recipes may name the authored sub-event slot (e.g. trail).
+		if chosen.slot != chosen.id and not r.ability_by_id.has(chosen.slot) and n.grafts.has(chosen.slot):
+			if not n.grafts.has(chosen.id):
+				n.grafts[chosen.id] = []
+			n.grafts[chosen.id].append_array(n.grafts[chosen.slot])
+			n.grafts.erase(chosen.slot)
 	for ab in n.grafts:
 		var a = r.ability_by_id.get(ab)
 		if a == null:
@@ -177,6 +194,8 @@ func canonical(n: Dictionary) -> String:
 				names.append(canonical(k))
 			parts.append("%s:[%s]" % [a.id, ",".join(names)])
 	var base := "%s%d" % [n.rune, n.grade]
+	if n.has("pick"):
+		base += ":" + str(n.pick)
 	return base + ("{" + ",".join(parts) + "}" if not parts.is_empty() else "")
 
 func sorted_kids(kids: Array) -> Array:
@@ -303,6 +322,9 @@ func compile_recipe(text_or_node: Variant) -> Dictionary:
 	var root: Dictionary = parse(text_or_node) if text_or_node is String else text_or_node
 	if root.has("error"):
 		return root
+	var checked: Dictionary = validate(root)
+	if checked.has("error"):
+		return checked
 	var rejected: Array = []
 	var notes: Array = []
 	var ops := _compile_node(root, 0, 1.0, "", "", "r", rejected, notes)
@@ -321,21 +343,26 @@ func _compile_node(n: Dictionary, depth: int, coef: float, carrier: String,
 	var locked: Array = []
 	for a in r.abilities:
 		if a.grade <= n.grade:
-			open_abs.append(a)
+			if not n.has("pick") or a.id == n.pick:
+				open_abs.append(a)
 		else:
 			locked.append(a)
-	if depth > 0 and not locked.is_empty():
+	if depth > 0 and not n.has("pick") and not locked.is_empty():
 		var nxt: Dictionary = locked[0]
 		notes.append({"path": path, "text": _t("compile_locked", {"rune": rune_name(n.rune), "grade": n.grade, "ability": ability_name(n.rune, nxt.id), "unlock": gde(nxt.grade)})})
 	var built: Dictionary = {}
 	var order: Array = []
 	for a in open_abs:
-		for key in a.ops:
+		var definitions: Dictionary = a.graft_export if n.has("pick") else r.ops
+		var keys: Array = definitions.keys() if n.has("pick") else a.ops
+		for key in keys:
 			if not built.has(key):
-				var d: Dictionary = r.ops[key]
+				var d: Dictionary = definitions[key]
 				var raw := d.duplicate()
 				raw.erase("family")
 				var params := _scale(_resolve(raw, stats), depth)
+				if n.has("pick") and d.family == "CreateGroundField":
+					params["tick_slot"] = a.slot
 				if depth > 0 and d.family == "Damage":
 					params.amount = params.amount * coef
 				var op := {"uid": "%s.%s%d.%s" % [path, n.rune, n.grade, key],
@@ -353,6 +380,12 @@ func _compile_node(n: Dictionary, depth: int, coef: float, carrier: String,
 		if depth > 0:
 			if op.family in SUMMONS:
 				_make_mini(op, built, order)
+				if n.has("pick"):
+					op.params["picked"] = 1
+					var chosen: Dictionary = r.ability_by_id[n.pick]
+					var overrides: Dictionary = _resolve(chosen.get("graft_mini_set", {}), stats)
+					for key in overrides:
+						op.params[key] = overrides[key]
 			elif op.family not in spec.carriers[carrier].allows:
 				var oc: Dictionary = spec.graft_everywhere.off_carrier
 				op.params = _mul(op.params, float(oc.power))
@@ -382,9 +415,16 @@ func _compile_node(n: Dictionary, depth: int, coef: float, carrier: String,
 			out.append_array(children)
 		else:
 			var host_ops: Array = []
+			# Preserve the authored slot owner; extra native Damage on a selected mini
+			# is its attack payload, not the owner of birth/slam/mark/extra_blobs.
 			for key in a.ops:
-				if kept.has(built[key].uid):
+				if built.has(key) and kept.has(built[key].uid):
 					host_ops.append(built[key])
+			# A selected export may replace its authored delivery (burn -> field).
+			if host_ops.is_empty() and n.has("pick"):
+				for key in a.graft_export:
+					if kept.has(built[key].uid):
+						host_ops.append(built[key])
 			if host_ops.is_empty():
 				continue
 			# The reference selects the LAST kept op (despite its earlier comment).
@@ -714,7 +754,7 @@ func _op_text(o: Dictionary) -> String:
 			var native_texts: Array[String] = []
 			for x in p.get("native", []):
 				native_texts.append(_op_text({"family": x.family, "params": x, "rune": o.rune, "grade": o.grade, "depth": o.depth, "verb": ""}))
-			var kind: String = _t("lava_pool") if p.kind == "lava_pool" else p.kind
+			var kind: String = _t("lava_pool") if p.kind == "lava_pool" else (ability_name("fire", "fire_trail") if p.kind == "fire_field" else p.kind)
 			return _t("op_field", {"kind": kind, "dur": _f(p.dur), "effects": ", ".join(native_texts)})
 		"ModifyIncomingDamage":
 			return _t("op_armor", {"pct": _pct(p.pct)})
@@ -751,11 +791,13 @@ func describe(text_or_compiled: Variant) -> String:
 	var notes: Dictionary = {}
 	for x in c.notes:
 		notes[x.path] = x.text
-	var title := _t("rune_grade", {"rune": rune_name(n.rune), "grade": n.grade})
+	var title := node_label(n)
 	if node_size(n) > 1:
 		title += _t("title_grafts", {"count": node_size(n) - 1, "depth": node_depth(n) - 1})
 	var lines: Array[String] = [title]
 	for a in r.abilities:
+		if n.has("pick") and a.id != n.pick:
+			continue
 		if a.grade > n.grade:
 			lines.append(_t("ability_locked", {"ability": ability_name(n.rune, a.id), "unlock": gde(a.grade)}))
 			continue
@@ -802,13 +844,13 @@ func _kid_lines(n: Dictionary, a: Dictionary, path: String, depth: int,
 			if o.depth == depth + 1:
 				own.append(op_text(o))
 		var body := "; ".join(own) if not own.is_empty() else _t("no_contribution")
-		out.append(_t("kid_line", {"indent": ind, "rune": rune_name(k.rune), "grade": k.grade, "carrier": car, "body": body}))
+		out.append(_t("kid_line", {"indent": ind, "rune": rune_name(k.rune) + (" · " + ability_name(k.rune, k.pick) if k.has("pick") else ""), "grade": k.grade, "carrier": car, "body": body}))
 		for x in rej.get(kp, []):
 			out.append(_t("rejected_line", {"indent": ind, "family": family_name(x.family), "reason": x.reason}))
 		if notes.has(kp):
 			out.append(ind + "    " + notes[kp])
 		for ka in kr.abilities:
-			if ka.grade <= k.grade and not k.grafts.get(ka.id, []).is_empty():
+			if ka.grade <= k.grade and (not k.has("pick") or ka.id == k.pick) and not k.grafts.get(ka.id, []).is_empty():
 				out.append(_t("nested_heading", {"indent": ind, "rune": rune_name(k.rune), "ability": ability_name(k.rune, ka.id)}))
 				out.append(ind + "    " + slot_trigger(k.rune, ka.id))
 				out.append_array(_kid_lines(k, ka, kp, depth + 1, by_path, rej, notes))
@@ -944,3 +986,33 @@ func _verb_text(verb_key: String) -> String:
 	# Raw Turkish verb values are opaque compiler keys, never display text.
 	assert(_verb_keys.has(verb_key))
 	return _text("verbs", _verb_keys[verb_key])
+
+## Selected donors retain only the chosen authored slot. UI returns other branches before crafting.
+func picked_slot(rune_id: String, pick: String) -> String:
+	return str(spec.runes[rune_id].ability_by_id[pick].slot)
+
+func node_label(n: Dictionary) -> String:
+	var label: String = _t("rune_grade", {"rune": rune_name(n.rune), "grade": n.grade})
+	if n.has("pick"):
+		label += " · " + ability_name(n.rune, n.pick)
+	return label
+
+## Preview uses the real compiler at the receiver carrier and ordinary graft depth.
+func picked_export_preview(n: Dictionary, pick: String, carrier: String) -> String:
+	var selected: Dictionary = n.duplicate(true)
+	selected["pick"] = pick
+	var checked: Dictionary = validate(selected)
+	if checked.has("error"):
+		return checked.error.message
+	var rejected: Array = []
+	var notes: Array = []
+	var ops: Array = _compile_node(selected, 1, float(spec.carriers[carrier].coef), carrier,
+		str(spec.carriers[carrier].chain_verb), "r.preview0", rejected, notes)
+	var lines: Array[String] = []
+	for op in ops:
+		lines.append(op_text(op))
+		if op.family == "ModifyIncomingDamage":
+			lines.append(_text("ui", "pick_defense_note"))
+		if op.params.get("picked", 0):
+			lines.append(ability_desc(selected.rune, pick, selected.grade))
+	return "; ".join(lines)

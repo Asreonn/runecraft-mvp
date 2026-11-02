@@ -386,7 +386,7 @@ func focus(e) -> void:
 ## Kept dim enough that enemies standing on it stay readable (user, 2026-11-02: cell highlights must not hide enemies;
 ## the old emission 1.2 + additive rim 0.85 bloomed to near-white).
 func field_start(f: Dictionary) -> void:
-	var c: Color = {"fire_trail": col("fire"), "lava_pool": col("lava"), "crater": Color(0.45, 0.32, 0.22)}.get(f.kind, col("arcane"))
+	var c: Color = {"fire_trail": col("fire"), "fire_field": col("fire"), "lava_pool": col("lava"), "crater": Color(0.45, 0.32, 0.22)}.get(f.kind, col("arcane"))
 	var cell := Vector2i(roundi(f.pos.x), roundi(-f.pos.y))
 	var y: float = game.cell_height(cell) + 0.05
 	var root := Node3D.new()
@@ -416,12 +416,12 @@ func field_start(f: Dictionary) -> void:
 	add_child(root)
 	create_tween().tween_property(root, "scale", Vector3.ONE, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	field_nodes[int(f.fid)] = {"node": root, "mat": m, "f": f}
-	if f.kind == "fire_trail" or f.kind == "lava_pool":
+	if f.kind in ["fire_trail", "fire_field", "lava_pool"]:
 		particles(root.position + Vector3(0, 0.1, 0), col(_el_of(f.kind), "hot"), c, 6, 0.8, 0.07, 0.6, 1.5, 25.0)
 
 
 func _el_of(kind: String) -> String:
-	return {"fire_trail": "fire", "lava_pool": "lava", "crater": "impact"}.get(kind, "arcane")
+	return {"fire_trail": "fire", "fire_field": "fire", "lava_pool": "lava", "crater": "impact"}.get(kind, "arcane")
 
 
 func field_end(f: Dictionary) -> void:

@@ -659,6 +659,13 @@
     "passive_value_harvest": "+{n} mana / kill",
     "passive_note_swift_decay": "Bleed counts tiles walked, not time: damage per tile ×{x}, bleed grafts every {d} tile. A standing enemy does not bleed.",
     "passive_note_breaking_point": "Poison: the threshold fills {n} stack earlier; the stack cap stays the same.",
-    "msg_wave_cleared_reward": "Wave {n} cleared: +{reward} mana."
+    "msg_wave_cleared_reward": "Wave {n} cleared: +{reward} mana.",
+    "pick_title": "Choose donor ability",
+    "pick_confirm": "Confirm",
+    "pick_cancel": "Cancel",
+    "pick_locked": "Unlocks at G{g}",
+    "pick_returns": "These runes return to your inventory: {list}",
+    "pick_fee": "Graft fee: {n} mana",
+    "pick_defense_note": "Defence modifier: only meaningful for a summon receiving incoming damage."
   }
 }

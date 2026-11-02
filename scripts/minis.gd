@@ -62,7 +62,7 @@ func spawn(o: Dictionary, target, pos: Vector2, ctx: Dictionary) -> void:
 			combat.run_event(nat, combat.nearest(tp, {}, 0.45), tp, attack_ctx(tower, source_power))
 		)
 		return
-	var m := {"power": source_power, "kind": kind, "tower": tower, "left": float(P.life), "cd": 0.4, "t": null, "nat": nat, "P": P, "bug": null}
+	var m := {"power": source_power, "kind": kind, "tower": tower, "left": float(P.life), "cd": 0.4, "t": null, "nat": nat, "P": P, "bug": null, "op": o, "n": 0, "extra": 0, "children": [], "mark": null}
 	if kind == "golem":
 		m.pos = game.cell_world(game.summon_cell(at, false))
 		m.node = game.vfx.summon("summons/golem.glb", m.pos, 1.0 * SCALE, tower)
@@ -89,24 +89,45 @@ func step(dt: float) -> void:
 			"volcano":
 				if m.cd <= 0.0:
 					m.cd = float(P.period) / _speed(int(m.tower))
-					var t = combat.nearest(mp, {}, float(P.reach))
-					if t != null and game.cell_visible(t.cell()):
-						var tid: int = t.get_instance_id()
-						var nat: Array = m.nat
-						var tower: int = m.tower
-						var power: float = m.power
+					var near: Array = combat.alive().filter(func(e): return (e.tile_pos() - mp).length() <= float(P.reach) and game.cell_visible(e.cell()))
+					near.sort_custom(func(a, b): return (a.tile_pos() - mp).length() < (b.tile_pos() - mp).length())
+					if not P.get("picked", 0):
+						var original = combat.nearest(mp, {}, float(P.reach))
+						near = [original] if original != null and game.cell_visible(original.cell()) else []
+					if not near.is_empty():
 						game.vfx.eruption(m.pos)
-						game.vfx.lava_blob(m.pos + Vector3(0, 0.6, 0), t, float(P.flight), func():
-							var tt = instance_from_id(tid)
-							if tt != null and tt.alive and not tt.leaked:
-								combat.run_event(nat, tt, tt.tile_pos(), attack_ctx(tower, power))
-						)
+						var shared: Dictionary = attack_ctx(m.tower, float(m.power))
+						var count: int = int(P.get("blobs", 1)) if P.get("picked", 0) else 1
+						for i in count:
+							var target = near[i % near.size()]
+							var tid: int = target.get_instance_id()
+							var ops: Array = m.nat + (m.op.slots.get("extra_blobs", []) if i > 0 else [])
+							game.vfx.lava_blob(m.pos + Vector3(0, 0.6, 0), target, float(P.flight), func():
+								var tt = instance_from_id(tid)
+								if tt != null and tt.alive and not tt.leaked:
+									combat.run_event(ops, tt, tt.tile_pos(), shared)
+							)
+
 			"golem":
 				_melee(m, m.pos, 4.0, 0.5, float(P.attack_s), dt)
 				m.node.position = m.pos
 			"hive":
-				_melee(m, m.bpos, 2.5, 0.3, float(P.bite_s), dt)
-				m.bug.position = m.bpos + Vector3(0, sin(game.now * 14.0) * 0.05, 0)
+				if P.get("picked", 0) and float(P.get("focus", 0)) > 0:
+					var mark = m.mark
+					if mark == null or not is_instance_valid(mark) or not mark.alive or mark.leaked:
+						mark = combat.nearest(mp, {}, 2.5)
+						m.mark = mark
+						if mark != null:
+							game.vfx.focus(mark)
+							combat.run_event(m.op.slots.get("mark", []), mark, mark.tile_pos(), attack_ctx(m.tower, float(m.power)))
+				for bug in [m] + m.children.duplicate():
+					if bug != m:
+						bug.cd -= dt
+					if m.mark != null and is_instance_valid(m.mark) and m.mark.alive and not m.mark.leaked:
+						bug.t = m.mark
+					_melee(bug, bug.bpos, 2.5, 0.3, float(P.bite_s), dt)
+					bug.bug.position = bug.bpos + Vector3(0, sin(game.now * 14.0) * 0.05, 0)
+
 
 
 ## Walk (golem) or fly (beetle) to the nearest enemy and hit it in reach (tiles); positions are world units.
@@ -132,7 +153,29 @@ func _melee(m: Dictionary, p: Vector3, within: float, reach: float, every: float
 		m.cd = every / _speed(int(m.tower))
 		game.vfx.punch(m.node if m.kind == "golem" else m.bug)
 		combat.first_contact(m, t, combat.ctx_new(m.tower, 0, null, float(m.power)))
-		combat.run_event(m.nat, t, t.tile_pos(), attack_ctx(m.tower, float(m.power)))
+		var ctx: Dictionary = attack_ctx(m.tower, float(m.power))
+		var was_alive: bool = t.alive
+		m.n += 1
+		if m.kind == "golem" and m.P.get("picked", 0) and float(m.P.get("slam_r", 0)) > 0 and int(m.P.get("slam_every", 0)) > 0 and m.n % int(m.P.slam_every) == 0:
+			var native: Array = m.nat.filter(func(o): return o.family == "Damage" and o.depth == m.op.depth)
+			var gp: Vector2 = Vector2(m.pos.x, m.pos.z) * 0.5
+			game.vfx.area(m.pos, float(m.P.slam_r), "physical")
+			for enemy in combat.alive():
+				if (enemy.tile_pos() - gp).length() <= float(m.P.slam_r):
+					combat.run_event(native + m.op.slots.get("slam", []), enemy, enemy.tile_pos(), ctx)
+		else:
+			combat.run_event(m.nat, t, t.tile_pos(), ctx)
+		if m.kind == "hive" and m.P.get("picked", 0) and float(m.P.get("brood", 0)) > 0 and was_alive and not t.alive:
+			var hive: Dictionary = m.get("hive", m)
+			if int(hive.extra) < int(game.spec.budgets.extra_beetles_from_brood):
+				hive.extra += 1
+				var child: Dictionary = {"power": m.power, "kind": "hive", "tower": m.tower, "cd": 0.0, "t": null,
+					"nat": m.nat, "P": m.P, "op": m.op, "n": 0, "node": hive.node, "pos": hive.pos,
+					"bpos": p, "hive": hive}
+				child["bug"] = game.vfx.summon("summons/bug.glb", p, 0.8 * SCALE, m.tower)
+				child["pending_birth"] = combat.birth_pending(m.op, Vector2(p.x, p.z) * 0.5, ctx)
+				hive.children.append(child)
+
 
 
 func _remove(m: Dictionary) -> void:
@@ -141,6 +184,11 @@ func _remove(m: Dictionary) -> void:
 	game.vfx.unsummon(m.node)
 	if m.bug != null:
 		game.vfx.unsummon(m.bug)
+	for child in m.get("children", []):
+		child["pending_birth"] = []
+		child.erase("hive")
+		game.vfx.unsummon(child.bug)
+	m.get("children", []).clear()
 	list.erase(m)
 
 
