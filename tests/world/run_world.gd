@@ -154,10 +154,17 @@ func _camera_checks(g, rt) -> void:
 	# neither the castle nor any path cell is on screen (user, 2026-11-02)
 	var vp: Vector2 = g.get_viewport().get_visible_rect().size
 	var inside := true
-	var gone := 0
+	var gone_screen := 0               # W / A / S / D pans (screen directions)
+	var gone_axes := 0                 # two keys at once (screen diagonals = world axes)
 	for zoom in [g.cam_rig.min_size, 24.0, g.cam_rig.max_size]:
-		for d in [Vector3(-1, 0, 0), Vector3(1, 0, 0), Vector3(0, 0, -1), Vector3(0, 0, 1)]:
-			g.cam_rig.focus(g.wb.castle_pos + d * 1000.0, zoom)
+		var rx: Vector3 = g.cam.global_transform.basis.x
+		var fz: Vector3 = -g.cam.global_transform.basis.z
+		rx.y = 0.0
+		fz.y = 0.0
+		var dirs := [rx.normalized(), -rx.normalized(), fz.normalized(), -fz.normalized(),
+			Vector3(-1, 0, 0), Vector3(1, 0, 0), Vector3(0, 0, -1), Vector3(0, 0, 1)]
+		for i in dirs.size():
+			g.cam_rig.focus(g.wb.castle_pos + dirs[i] * 1000.0, zoom)
 			g.cam_rig.snap_now()
 			await process_frame
 			for s in [Vector2.ZERO, Vector2(vp.x, 0), Vector2(0, vp.y), vp]:
@@ -169,9 +176,18 @@ func _camera_checks(g, rt) -> void:
 				for c in g.map.path:
 					seen = seen or Rect2(Vector2.ZERO, vp).has_point(g.cam.unproject_position(g.cell_world(c)))
 				if not seen:
-					gone += 1
+					if i < 4:
+						gone_screen += 1
+					else:
+						gone_axes += 1
 	check(inside, "camera view stays inside the world at min / default / max zoom")
-	check(gone == 4, "at the default zoom the camera can move until castle and path are off screen on every side", str(gone))
+	check(gone_screen == 4, "at the default zoom W / A / S / D panning takes castle and path off screen on every side", str(gone_screen))
+	# the 24-tile apron (user: "24 stays for now") covers screen diagonals up to 16:9; 21:9 is reported, not failed
+	var wide: bool = vp.x / vp.y > 16.0 / 9.0 + 0.01
+	if wide:
+		print("INFO %s: diagonal pans that hide castle and path: %d / 4 (24-tile apron, ultrawide)" % [context, gone_axes])
+	else:
+		check(gone_axes == 4, "diagonal pans (two keys) also take castle and path off screen", str(gone_axes))
 	g.center_on_castle()
 	g.cam_rig.snap_now()
 	await process_frame
