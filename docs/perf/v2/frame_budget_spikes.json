@@ -1,0 +1,362 @@
+{
+ "empty_paused": {
+  "draw_calls": 547,
+  "enemies_max": 0,
+  "fps": 64.3,
+  "frame_ms": {
+   "avg": 15.54,
+   "max": 102.35,
+   "p50": 14.29,
+   "p95": 20.0,
+   "p99": 37.78,
+   "sd": 6.64
+  },
+  "frames": 386,
+  "primitives": 321159,
+  "process_ms": {
+   "avg": 28.06,
+   "max": 100.93,
+   "p50": 20.31,
+   "p95": 100.93,
+   "p99": 100.93,
+   "sd": 20.84
+  },
+  "render_cpu_ms": {
+   "avg": 2.57,
+   "max": 4.36,
+   "p50": 2.52,
+   "p95": 3.3,
+   "p99": 3.57,
+   "sd": 0.39
+  },
+  "render_gpu_ms": {
+   "avg": 15.21,
+   "max": 103.57,
+   "p50": 13.92,
+   "p95": 19.94,
+   "p99": 37.24,
+   "sd": 6.6
+  },
+  "spike_frames": [
+   {
+    "draw_calls": 547,
+    "enemies": 0,
+    "fields": 0,
+    "fx": 0,
+    "gpu": 18.7,
+    "i": 355,
+    "ms": 40.1,
+    "nodes_delta": 0,
+    "vmem_mb": 152.1
+   },
+   {
+    "draw_calls": 547,
+    "enemies": 0,
+    "fields": 0,
+    "fx": 0,
+    "gpu": 23.5,
+    "i": 356,
+    "ms": 92.5,
+    "nodes_delta": 0,
+    "vmem_mb": 152.1
+   },
+   {
+    "draw_calls": 547,
+    "enemies": 0,
+    "fields": 0,
+    "fx": 0,
+    "gpu": 16.6,
+    "i": 357,
+    "ms": 102.4,
+    "nodes_delta": 0,
+    "vmem_mb": 152.1
+   },
+   {
+    "draw_calls": 547,
+    "enemies": 0,
+    "fields": 0,
+    "fx": 0,
+    "gpu": 16.4,
+    "i": 358,
+    "ms": 37.8,
+    "nodes_delta": 0,
+    "vmem_mb": 152.1
+   }
+  ],
+  "spikes_over_33ms": 4,
+  "spikes_over_50ms": 2
+ },
+ "paused": {
+  "draw_calls": 633,
+  "enemies_max": 0,
+  "fps": 59.0,
+  "frame_ms": {
+   "avg": 16.96,
+   "max": 111.62,
+   "p50": 15.52,
+   "p95": 21.72,
+   "p99": 62.97,
+   "sd": 8.72
+  },
+  "frames": 295,
+  "primitives": 407901,
+  "process_ms": {
+   "avg": 37.59,
+   "max": 108.72,
+   "p50": 20.51,
+   "p95": 108.72,
+   "p99": 108.72,
+   "sd": 35.58
+  },
+  "render_cpu_ms": {
+   "avg": 3.1,
+   "max": 5.02,
+   "p50": 3.03,
+   "p95": 3.91,
+   "p99": 4.23,
+   "sd": 0.45
+  },
+  "render_gpu_ms": {
+   "avg": 16.62,
+   "max": 108.73,
+   "p50": 15.12,
+   "p95": 21.59,
+   "p99": 64.83,
+   "sd": 8.6
+  },
+  "spike_frames": [
+   {
+    "draw_calls": 633,
+    "enemies": 0,
+    "fields": 0,
+    "fx": 0,
+    "gpu": 14.2,
+    "i": 154,
+    "ms": 38.8,
+    "nodes_delta": 0,
+    "vmem_mb": 158.2
+   },
+   {
+    "draw_calls": 633,
+    "enemies": 0,
+    "fields": 0,
+    "fx": 0,
+    "gpu": 14.0,
+    "i": 157,
+    "ms": 111.6,
+    "nodes_delta": 0,
+    "vmem_mb": 158.2
+   },
+   {
+    "draw_calls": 633,
+    "enemies": 0,
+    "fields": 0,
+    "fx": 0,
+    "gpu": 39.0,
+    "i": 158,
+    "ms": 109.0,
+    "nodes_delta": 0,
+    "vmem_mb": 158.2
+   },
+   {
+    "draw_calls": 633,
+    "enemies": 0,
+    "fields": 0,
+    "fx": 0,
+    "gpu": 23.0,
+    "i": 159,
+    "ms": 63.0,
+    "nodes_delta": 0,
+    "vmem_mb": 158.2
+   }
+  ],
+  "spikes_over_33ms": 4,
+  "spikes_over_50ms": 3
+ },
+ "renderer": "Mesa Intel(R) Graphics (RPL-S)",
+ "speed1": {
+  "draw_calls": 633,
+  "enemies_max": 0,
+  "fps": 63.8,
+  "frame_ms": {
+   "avg": 15.67,
+   "max": 32.85,
+   "p50": 15.18,
+   "p95": 19.01,
+   "p99": 24.06,
+   "sd": 1.98
+  },
+  "frames": 383,
+  "primitives": 407901,
+  "process_ms": {
+   "avg": 28.77,
+   "max": 114.24,
+   "p50": 23.79,
+   "p95": 114.24,
+   "p99": 114.24,
+   "sd": 21.26
+  },
+  "render_cpu_ms": {
+   "avg": 3.04,
+   "max": 5.17,
+   "p50": 2.96,
+   "p95": 3.9,
+   "p99": 4.3,
+   "sd": 0.46
+  },
+  "render_gpu_ms": {
+   "avg": 15.35,
+   "max": 32.0,
+   "p50": 14.85,
+   "p95": 18.92,
+   "p99": 22.38,
+   "sd": 1.9
+  },
+  "spike_frames": [],
+  "spikes_over_33ms": 0,
+  "spikes_over_50ms": 0
+ },
+ "speed3": {
+  "draw_calls": 626,
+  "enemies_max": 8,
+  "fps": 59.8,
+  "frame_ms": {
+   "avg": 16.71,
+   "max": 129.59,
+   "p50": 15.63,
+   "p95": 21.06,
+   "p99": 30.84,
+   "sd": 6.76
+  },
+  "frames": 479,
+  "primitives": 407779,
+  "process_ms": {
+   "avg": 35.71,
+   "max": 126.85,
+   "p50": 20.13,
+   "p95": 126.85,
+   "p99": 126.85,
+   "sd": 35.03
+  },
+  "render_cpu_ms": {
+   "avg": 2.98,
+   "max": 4.75,
+   "p50": 2.89,
+   "p95": 3.92,
+   "p99": 4.25,
+   "sd": 0.48
+  },
+  "render_gpu_ms": {
+   "avg": 16.34,
+   "max": 126.88,
+   "p50": 15.13,
+   "p95": 20.4,
+   "p99": 30.3,
+   "sd": 6.67
+  },
+  "spike_frames": [
+   {
+    "draw_calls": 626,
+    "enemies": 4,
+    "fields": 0,
+    "fx": 13,
+    "gpu": 30.2,
+    "i": 346,
+    "ms": 129.6,
+    "nodes_delta": 6,
+    "vmem_mb": 158.1
+   },
+   {
+    "draw_calls": 626,
+    "enemies": 5,
+    "fields": 1,
+    "fx": 20,
+    "gpu": 17.4,
+    "i": 347,
+    "ms": 80.7,
+    "nodes_delta": 27,
+    "vmem_mb": 158.1
+   },
+   {
+    "draw_calls": 626,
+    "enemies": 6,
+    "fields": 2,
+    "fx": 20,
+    "gpu": 17.6,
+    "i": 348,
+    "ms": 62.6,
+    "nodes_delta": 16,
+    "vmem_mb": 158.1
+   }
+  ],
+  "spikes_over_33ms": 3,
+  "spikes_over_50ms": 3
+ },
+ "speed3_again": {
+  "draw_calls": 637,
+  "enemies_max": 8,
+  "fps": 63.5,
+  "frame_ms": {
+   "avg": 15.75,
+   "max": 38.33,
+   "p50": 15.36,
+   "p95": 18.85,
+   "p99": 22.39,
+   "sd": 2.06
+  },
+  "frames": 508,
+  "primitives": 408101,
+  "process_ms": {
+   "avg": 24.49,
+   "max": 36.9,
+   "p50": 22.12,
+   "p95": 36.9,
+   "p99": 36.9,
+   "sd": 6.47
+  },
+  "render_cpu_ms": {
+   "avg": 3.01,
+   "max": 27.22,
+   "p50": 2.86,
+   "p95": 3.86,
+   "p99": 4.05,
+   "sd": 1.18
+  },
+  "render_gpu_ms": {
+   "avg": 15.42,
+   "max": 33.57,
+   "p50": 15.0,
+   "p95": 18.56,
+   "p99": 22.09,
+   "sd": 1.83
+  },
+  "spike_frames": [
+   {
+    "draw_calls": 626,
+    "enemies": 0,
+    "fields": 0,
+    "fx": 0,
+    "gpu": 14.0,
+    "i": 237,
+    "ms": 33.4,
+    "nodes_delta": 0,
+    "vmem_mb": 158.1
+   },
+   {
+    "draw_calls": 643,
+    "enemies": 0,
+    "fields": 2,
+    "fx": 18,
+    "gpu": 15.7,
+    "i": 351,
+    "ms": 38.3,
+    "nodes_delta": -11,
+    "vmem_mb": 158.2
+   }
+  ],
+  "spikes_over_33ms": 2,
+  "spikes_over_50ms": 0
+ },
+ "towers": 14,
+ "vsync": false
+}

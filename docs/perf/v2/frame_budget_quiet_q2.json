@@ -1,0 +1,505 @@
+{
+ "empty_paused": {
+  "draw_calls": 479,
+  "enemies_max": 0,
+  "fps": 58.2,
+  "frame_ms": {
+   "avg": 17.18,
+   "max": 32.41,
+   "p50": 16.13,
+   "p95": 25.59,
+   "p99": 29.24,
+   "sd": 3.82
+  },
+  "frames": 350,
+  "primitives": 299117,
+  "process_ms": {
+   "avg": 26.88,
+   "max": 36.93,
+   "p50": 28.47,
+   "p95": 36.93,
+   "p99": 36.93,
+   "sd": 6.31
+  },
+  "render_cpu_ms": {
+   "avg": 2.34,
+   "max": 3.59,
+   "p50": 2.3,
+   "p95": 3.02,
+   "p99": 3.25,
+   "sd": 0.35
+  },
+  "render_gpu_ms": {
+   "avg": 16.8,
+   "max": 32.55,
+   "p50": 16.05,
+   "p95": 25.58,
+   "p99": 28.77,
+   "sd": 3.76
+  },
+  "spike_frames": [],
+  "spikes_over_33ms": 0,
+  "spikes_over_50ms": 0
+ },
+ "paused": {
+  "draw_calls": 542,
+  "enemies_max": 0,
+  "fps": 49.7,
+  "frame_ms": {
+   "avg": 20.1,
+   "max": 114.88,
+   "p50": 18.74,
+   "p95": 30.08,
+   "p99": 53.96,
+   "sd": 9.31
+  },
+  "frames": 249,
+  "primitives": 338199,
+  "process_ms": {
+   "avg": 35.95,
+   "max": 113.21,
+   "p50": 25.65,
+   "p95": 113.21,
+   "p99": 113.21,
+   "sd": 23.85
+  },
+  "render_cpu_ms": {
+   "avg": 2.54,
+   "max": 4.32,
+   "p50": 2.46,
+   "p95": 3.31,
+   "p99": 3.82,
+   "sd": 0.4
+  },
+  "render_gpu_ms": {
+   "avg": 19.67,
+   "max": 112.95,
+   "p50": 18.18,
+   "p95": 30.06,
+   "p99": 54.48,
+   "sd": 9.24
+  },
+  "spike_frames": [
+   {
+    "draw_calls": 543,
+    "enemies": 0,
+    "fields": 0,
+    "fx": 0,
+    "gpu": 28.1,
+    "i": 137,
+    "ms": 36.3,
+    "nodes_delta": 0,
+    "vmem_mb": 158.2
+   },
+   {
+    "draw_calls": 543,
+    "enemies": 0,
+    "fields": 0,
+    "fx": 0,
+    "gpu": 25.8,
+    "i": 138,
+    "ms": 35.8,
+    "nodes_delta": 0,
+    "vmem_mb": 158.2
+   },
+   {
+    "draw_calls": 542,
+    "enemies": 0,
+    "fields": 0,
+    "fx": 0,
+    "gpu": 13.9,
+    "i": 212,
+    "ms": 51.6,
+    "nodes_delta": 0,
+    "vmem_mb": 158.2
+   },
+   {
+    "draw_calls": 542,
+    "enemies": 0,
+    "fields": 0,
+    "fx": 0,
+    "gpu": 27.6,
+    "i": 213,
+    "ms": 114.9,
+    "nodes_delta": 0,
+    "vmem_mb": 158.2
+   },
+   {
+    "draw_calls": 543,
+    "enemies": 0,
+    "fields": 0,
+    "fx": 0,
+    "gpu": 29.3,
+    "i": 214,
+    "ms": 82.2,
+    "nodes_delta": 0,
+    "vmem_mb": 158.2
+   },
+   {
+    "draw_calls": 543,
+    "enemies": 0,
+    "fields": 0,
+    "fx": 0,
+    "gpu": 15.9,
+    "i": 215,
+    "ms": 54.0,
+    "nodes_delta": 0,
+    "vmem_mb": 158.2
+   }
+  ],
+  "spikes_over_33ms": 6,
+  "spikes_over_50ms": 4
+ },
+ "renderer": "Mesa Intel(R) Graphics (RPL-S)",
+ "speed1": {
+  "draw_calls": 543,
+  "enemies_max": 1,
+  "fps": 54.8,
+  "frame_ms": {
+   "avg": 18.26,
+   "max": 187.28,
+   "p50": 15.67,
+   "p95": 26.48,
+   "p99": 34.34,
+   "sd": 10.98
+  },
+  "frames": 329,
+  "primitives": 339691,
+  "process_ms": {
+   "avg": 58.84,
+   "max": 185.03,
+   "p50": 32.28,
+   "p95": 185.03,
+   "p99": 185.03,
+   "sd": 59.9
+  },
+  "render_cpu_ms": {
+   "avg": 2.63,
+   "max": 20.94,
+   "p50": 2.53,
+   "p95": 3.26,
+   "p99": 3.82,
+   "sd": 1.09
+  },
+  "render_gpu_ms": {
+   "avg": 17.82,
+   "max": 185.84,
+   "p50": 15.18,
+   "p95": 25.87,
+   "p99": 34.0,
+   "sd": 10.87
+  },
+  "spike_frames": [
+   {
+    "draw_calls": 556,
+    "enemies": 1,
+    "fields": 0,
+    "fx": 17,
+    "gpu": 14.3,
+    "i": 35,
+    "ms": 43.2,
+    "nodes_delta": -2,
+    "vmem_mb": 158.1
+   },
+   {
+    "draw_calls": 555,
+    "enemies": 1,
+    "fields": 0,
+    "fx": 17,
+    "gpu": 14.3,
+    "i": 37,
+    "ms": 85.0,
+    "nodes_delta": 0,
+    "vmem_mb": 158.1
+   },
+   {
+    "draw_calls": 555,
+    "enemies": 1,
+    "fields": 1,
+    "fx": 11,
+    "gpu": 14.5,
+    "i": 38,
+    "ms": 187.3,
+    "nodes_delta": 0,
+    "vmem_mb": 158.1
+   },
+   {
+    "draw_calls": 565,
+    "enemies": 0,
+    "fields": 0,
+    "fx": 0,
+    "gpu": 16.9,
+    "i": 192,
+    "ms": 34.3,
+    "nodes_delta": 0,
+    "vmem_mb": 158.2
+   }
+  ],
+  "spikes_over_33ms": 4,
+  "spikes_over_50ms": 2
+ },
+ "speed3": {
+  "draw_calls": 563,
+  "enemies_max": 17,
+  "fps": 46.8,
+  "frame_ms": {
+   "avg": 21.38,
+   "max": 154.69,
+   "p50": 20.23,
+   "p95": 28.49,
+   "p99": 47.69,
+   "sd": 9.38
+  },
+  "frames": 375,
+  "primitives": 345019,
+  "process_ms": {
+   "avg": 36.58,
+   "max": 153.76,
+   "p50": 28.1,
+   "p95": 153.76,
+   "p99": 153.76,
+   "sd": 29.06
+  },
+  "render_cpu_ms": {
+   "avg": 2.8,
+   "max": 43.7,
+   "p50": 2.5,
+   "p95": 3.46,
+   "p99": 18.68,
+   "sd": 2.65
+  },
+  "render_gpu_ms": {
+   "avg": 20.82,
+   "max": 131.1,
+   "p50": 19.77,
+   "p95": 27.78,
+   "p99": 44.04,
+   "sd": 8.38
+  },
+  "spike_frames": [
+   {
+    "draw_calls": 567,
+    "enemies": 11,
+    "fields": 1,
+    "fx": 42,
+    "gpu": 15.1,
+    "i": 324,
+    "ms": 47.7,
+    "nodes_delta": -10,
+    "vmem_mb": 158.2
+   },
+   {
+    "draw_calls": 549,
+    "enemies": 8,
+    "fields": 0,
+    "fx": 1,
+    "gpu": 24.7,
+    "i": 344,
+    "ms": 34.3,
+    "nodes_delta": 0,
+    "vmem_mb": 158.1
+   },
+   {
+    "draw_calls": 551,
+    "enemies": 8,
+    "fields": 0,
+    "fx": 2,
+    "gpu": 24.1,
+    "i": 345,
+    "ms": 36.2,
+    "nodes_delta": 4,
+    "vmem_mb": 158.1
+   },
+   {
+    "draw_calls": 552,
+    "enemies": 8,
+    "fields": 0,
+    "fx": 2,
+    "gpu": 21.4,
+    "i": 346,
+    "ms": 33.4,
+    "nodes_delta": -3,
+    "vmem_mb": 158.1
+   },
+   {
+    "draw_calls": 553,
+    "enemies": 8,
+    "fields": 0,
+    "fx": 2,
+    "gpu": 32.6,
+    "i": 348,
+    "ms": 44.3,
+    "nodes_delta": 0,
+    "vmem_mb": 158.1
+   },
+   {
+    "draw_calls": 554,
+    "enemies": 8,
+    "fields": 0,
+    "fx": 1,
+    "gpu": 28.9,
+    "i": 351,
+    "ms": 99.7,
+    "nodes_delta": -1,
+    "vmem_mb": 158.1
+   },
+   {
+    "draw_calls": 556,
+    "enemies": 8,
+    "fields": 0,
+    "fx": 0,
+    "gpu": 44.0,
+    "i": 352,
+    "ms": 154.7,
+    "nodes_delta": -1,
+    "vmem_mb": 158.1
+   },
+   {
+    "draw_calls": 558,
+    "enemies": 8,
+    "fields": 0,
+    "fx": 1,
+    "gpu": 16.9,
+    "i": 353,
+    "ms": 51.3,
+    "nodes_delta": 4,
+    "vmem_mb": 158.1
+   }
+  ],
+  "spikes_over_33ms": 8,
+  "spikes_over_50ms": 3
+ },
+ "speed3_again": {
+  "draw_calls": 557,
+  "enemies_max": 18,
+  "fps": 56.8,
+  "frame_ms": {
+   "avg": 17.6,
+   "max": 92.85,
+   "p50": 15.24,
+   "p95": 26.79,
+   "p99": 37.85,
+   "sd": 6.07
+  },
+  "frames": 455,
+  "primitives": 343893,
+  "process_ms": {
+   "avg": 48.5,
+   "max": 153.76,
+   "p50": 33.65,
+   "p95": 153.76,
+   "p99": 153.76,
+   "sd": 35.21
+  },
+  "render_cpu_ms": {
+   "avg": 3.01,
+   "max": 83.75,
+   "p50": 2.44,
+   "p95": 3.38,
+   "p99": 17.57,
+   "sd": 4.71
+  },
+  "render_gpu_ms": {
+   "avg": 16.91,
+   "max": 45.41,
+   "p50": 14.79,
+   "p95": 25.49,
+   "p99": 33.96,
+   "sd": 4.42
+  },
+  "spike_frames": [
+   {
+    "draw_calls": 562,
+    "enemies": 11,
+    "fields": 1,
+    "fx": 46,
+    "gpu": 24.9,
+    "i": 35,
+    "ms": 35.8,
+    "nodes_delta": 9,
+    "vmem_mb": 158.2
+   },
+   {
+    "draw_calls": 562,
+    "enemies": 11,
+    "fields": 1,
+    "fx": 37,
+    "gpu": 23.7,
+    "i": 36,
+    "ms": 33.5,
+    "nodes_delta": -9,
+    "vmem_mb": 158.2
+   },
+   {
+    "draw_calls": 562,
+    "enemies": 11,
+    "fields": 1,
+    "fx": 9,
+    "gpu": 29.6,
+    "i": 37,
+    "ms": 37.9,
+    "nodes_delta": -28,
+    "vmem_mb": 158.1
+   },
+   {
+    "draw_calls": 562,
+    "enemies": 11,
+    "fields": 1,
+    "fx": 4,
+    "gpu": 25.9,
+    "i": 38,
+    "ms": 37.9,
+    "nodes_delta": -2,
+    "vmem_mb": 158.1
+   },
+   {
+    "draw_calls": 565,
+    "enemies": 11,
+    "fields": 1,
+    "fx": 33,
+    "gpu": 16.4,
+    "i": 85,
+    "ms": 34.2,
+    "nodes_delta": -6,
+    "vmem_mb": 158.1
+   },
+   {
+    "draw_calls": 559,
+    "enemies": 17,
+    "fields": 0,
+    "fx": 23,
+    "gpu": 13.3,
+    "i": 137,
+    "ms": 46.0,
+    "nodes_delta": 0,
+    "vmem_mb": 158.1
+   },
+   {
+    "draw_calls": 581,
+    "enemies": 12,
+    "fields": 2,
+    "fx": 34,
+    "gpu": 13.9,
+    "i": 336,
+    "ms": 92.9,
+    "nodes_delta": 9,
+    "vmem_mb": 158.2
+   },
+   {
+    "draw_calls": 579,
+    "enemies": 9,
+    "fields": 2,
+    "fx": 76,
+    "gpu": 16.0,
+    "i": 342,
+    "ms": 53.2,
+    "nodes_delta": -12,
+    "vmem_mb": 158.2
+   }
+  ],
+  "spikes_over_33ms": 8,
+  "spikes_over_50ms": 2
+ },
+ "towers": 14,
+ "vsync": false
+}

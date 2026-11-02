@@ -1,0 +1,215 @@
+{
+ "empty_paused": {
+  "draw_calls": 549,
+  "enemies_max": 0,
+  "fps": 506.1,
+  "frame_ms": {
+   "avg": 1.98,
+   "max": 4.67,
+   "p50": 1.85,
+   "p95": 2.86,
+   "p99": 3.39,
+   "sd": 0.45
+  },
+  "frames": 3037,
+  "primitives": 322969,
+  "process_ms": {
+   "avg": 4.35,
+   "max": 10.43,
+   "p50": 3.92,
+   "p95": 10.43,
+   "p99": 10.43,
+   "sd": 1.96
+  },
+  "render_cpu_ms": {
+   "avg": 1.45,
+   "max": 3.62,
+   "p50": 1.33,
+   "p95": 2.19,
+   "p99": 2.65,
+   "sd": 0.36
+  },
+  "render_gpu_ms": {
+   "avg": 1.14,
+   "max": 3.63,
+   "p50": 1.07,
+   "p95": 1.26,
+   "p99": 2.91,
+   "sd": 0.33
+  },
+  "spike_frames": [],
+  "spikes_over_33ms": 0,
+  "spikes_over_50ms": 0
+ },
+ "paused": {
+  "draw_calls": 630,
+  "enemies_max": 0,
+  "fps": 444.9,
+  "frame_ms": {
+   "avg": 2.25,
+   "max": 6.0,
+   "p50": 2.09,
+   "p95": 3.28,
+   "p99": 4.11,
+   "sd": 0.54
+  },
+  "frames": 2225,
+  "primitives": 401671,
+  "process_ms": {
+   "avg": 4.27,
+   "max": 5.68,
+   "p50": 3.89,
+   "p95": 5.68,
+   "p99": 5.68,
+   "sd": 0.79
+  },
+  "render_cpu_ms": {
+   "avg": 1.58,
+   "max": 4.48,
+   "p50": 1.44,
+   "p95": 2.4,
+   "p99": 2.91,
+   "sd": 0.4
+  },
+  "render_gpu_ms": {
+   "avg": 1.27,
+   "max": 3.69,
+   "p50": 1.18,
+   "p95": 1.79,
+   "p99": 3.0,
+   "sd": 0.33
+  },
+  "spike_frames": [],
+  "spikes_over_33ms": 0,
+  "spikes_over_50ms": 0
+ },
+ "renderer": "NVIDIA GeForce RTX 4060 Laptop GPU",
+ "speed1": {
+  "draw_calls": 630,
+  "enemies_max": 0,
+  "fps": 427.8,
+  "frame_ms": {
+   "avg": 2.34,
+   "max": 5.15,
+   "p50": 2.22,
+   "p95": 3.27,
+   "p99": 3.76,
+   "sd": 0.48
+  },
+  "frames": 2567,
+  "primitives": 401671,
+  "process_ms": {
+   "avg": 4.31,
+   "max": 5.01,
+   "p50": 4.18,
+   "p95": 5.01,
+   "p99": 5.01,
+   "sd": 0.41
+  },
+  "render_cpu_ms": {
+   "avg": 1.54,
+   "max": 4.09,
+   "p50": 1.43,
+   "p95": 2.26,
+   "p99": 2.62,
+   "sd": 0.35
+  },
+  "render_gpu_ms": {
+   "avg": 1.21,
+   "max": 3.19,
+   "p50": 1.14,
+   "p95": 1.34,
+   "p99": 2.98,
+   "sd": 0.3
+  },
+  "spike_frames": [],
+  "spikes_over_33ms": 0,
+  "spikes_over_50ms": 0
+ },
+ "speed3": {
+  "draw_calls": 623,
+  "enemies_max": 9,
+  "fps": 306.1,
+  "frame_ms": {
+   "avg": 3.27,
+   "max": 13.14,
+   "p50": 3.14,
+   "p95": 4.84,
+   "p99": 6.25,
+   "sd": 0.93
+  },
+  "frames": 2449,
+  "primitives": 401549,
+  "process_ms": {
+   "avg": 8.33,
+   "max": 12.39,
+   "p50": 7.9,
+   "p95": 12.39,
+   "p99": 12.39,
+   "sd": 1.85
+  },
+  "render_cpu_ms": {
+   "avg": 1.59,
+   "max": 4.08,
+   "p50": 1.47,
+   "p95": 2.36,
+   "p99": 2.86,
+   "sd": 0.4
+  },
+  "render_gpu_ms": {
+   "avg": 1.13,
+   "max": 3.1,
+   "p50": 1.07,
+   "p95": 1.24,
+   "p99": 2.88,
+   "sd": 0.26
+  },
+  "spike_frames": [],
+  "spikes_over_33ms": 0,
+  "spikes_over_50ms": 0
+ },
+ "speed3_again": {
+  "draw_calls": 634,
+  "enemies_max": 9,
+  "fps": 339.0,
+  "frame_ms": {
+   "avg": 2.95,
+   "max": 12.64,
+   "p50": 2.74,
+   "p95": 4.71,
+   "p99": 5.98,
+   "sd": 0.99
+  },
+  "frames": 2713,
+  "primitives": 401871,
+  "process_ms": {
+   "avg": 8.71,
+   "max": 12.43,
+   "p50": 8.95,
+   "p95": 12.43,
+   "p99": 12.43,
+   "sd": 2.22
+  },
+  "render_cpu_ms": {
+   "avg": 1.61,
+   "max": 5.33,
+   "p50": 1.48,
+   "p95": 2.4,
+   "p99": 3.07,
+   "sd": 0.43
+  },
+  "render_gpu_ms": {
+   "avg": 1.22,
+   "max": 3.67,
+   "p50": 1.11,
+   "p95": 1.78,
+   "p99": 2.97,
+   "sd": 0.37
+  },
+  "spike_frames": [],
+  "spikes_over_33ms": 0,
+  "spikes_over_50ms": 0
+ },
+ "towers": 14,
+ "vsync": false
+}

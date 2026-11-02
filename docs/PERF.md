@@ -119,3 +119,23 @@ the frame max), they remain when the same combat window is measured a second tim
 shader compilation) and they also appear in some paused windows. Next step: capture the frames around a spike
 (RenderDoc / Mesa `INTEL_DEBUG`, or Godot's per-pass GPU timings) to find the pass; candidates are MultiMesh / fog
 buffer uploads and transparent VFX overdraw.
+
+### Frame-time spikes: where they come from (2026-11-02)
+
+`tools/frame_budget_probe.gd` now also measures an **empty, paused** phase (explored world, no towers, no enemies)
+and records, for every frame over 33 ms, what changed in it (node count delta, draw calls, VFX / field records,
+enemies, video memory). Raw: `docs/perf/v2/frame_budget_{spikes,quiet_q1,quiet_q2,nvidia}.json`.
+
+| Run | Phases with spikes | Worst frame | Notes |
+|---|---|---|---|
+| iGPU, 4 headless bot processes at 100 % CPU | all, incl. empty paused | 102–130 ms | GPU time during spikes only 14–39 ms: the wait was outside rendering |
+| iGPU, quiet machine (run 1) | combat only | 94–99 ms | GPU time ≈ frame time |
+| iGPU, quiet machine (run 2) | all, incl. paused | 115–187 ms | GPU time ≈ frame time; spikes in paused frames with no node changes |
+| **NVIDIA RTX 4060** (PRIME, `run.sh`) | **none** | **13 ms** | 300–500 fps, p99 3.4–6.3 ms |
+
+Conclusion: the spikes are **GPU-side stalls of the Intel iGPU**, not caused by game content: they appear in paused
+frames where nothing changes, vary from run to run, and disappear completely on the NVIDIA GPU with the same
+scene. The iGPU also composites the desktop (Hyprland) and the browser, and its clocks scale with load; when the
+probe shares the machine with CPU-heavy processes the frame also waits outside rendering. What the game can do on
+the iGPU is keep GPU work per frame lower (W2 / W4) so a stall costs less; the recommended way to play on this
+laptop stays `./run.sh` (NVIDIA).

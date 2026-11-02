@@ -28,6 +28,12 @@ func _run() -> void:
 	for _i in 12:
 		game.world_rt.process(0.1, 0.0)
 		await process_frame
+	var vp0 := root.get_viewport_rid()
+	RenderingServer.viewport_set_measure_render_time(vp0, true)
+	game.paused = true
+	await _wait(1.0)
+	var res0 := await _budget(vp0, 6.0)                 # explored world, no towers, no enemies, paused
+	game.paused = false
 	game.mana = 1e6
 	game.stones = 999
 	var free: Array = game.wb.buildable.keys().filter(func(c):
@@ -46,7 +52,7 @@ func _run() -> void:
 	game.start_wave()
 	game.set_speed(3)
 	await _wait(4.0)
-	var res := {"vsync": vsync_on, "renderer": RenderingServer.get_video_adapter_name(), "towers": game.towers.size()}
+	var res := {"vsync": vsync_on, "renderer": RenderingServer.get_video_adapter_name(), "towers": game.towers.size(), "empty_paused": res0}
 	res["speed3"] = await _budget(vp, 8.0)
 	res["speed3_again"] = await _budget(vp, 8.0)      # spikes that vanish here were first-use costs (shader / buffer)
 	game.set_speed(1)
@@ -68,6 +74,8 @@ func _budget(vp: RID, sec: float) -> Dictionary:
 	var rcpu: Array[float] = []
 	var rgpu: Array[float] = []
 	var enemies := 0
+	var spikes := []                                  # frames over 33 ms: what changed in that frame
+	var nodes_prev := int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT))
 	var end := Time.get_ticks_msec() + int(sec * 1000.0)
 	var last := Time.get_ticks_usec()
 	while Time.get_ticks_msec() < end:
@@ -79,10 +87,16 @@ func _budget(vp: RID, sec: float) -> Dictionary:
 		rcpu.append(RenderingServer.viewport_get_measured_render_time_cpu(vp) + RenderingServer.get_frame_setup_time_cpu())
 		rgpu.append(RenderingServer.viewport_get_measured_render_time_gpu(vp))
 		enemies = maxi(enemies, game.enemies.size())
+		var nodes := int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT))
+		if frame[-1] > 33.3 and spikes.size() < 12:
+			spikes.append({"i": frame.size() - 1, "ms": snappedf(frame[-1], 0.1), "gpu": snappedf(rgpu[-1], 0.1), "nodes_delta": nodes - nodes_prev,
+				"draw_calls": int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)), "fx": game.vfx.fx.size(), "fields": game.vfx.field_nodes.size(),
+				"enemies": game.enemies.size(), "vmem_mb": snappedf(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0, 0.1)})
+		nodes_prev = nodes
 	return {"frames": frame.size(), "fps": snappedf(1000.0 * frame.size() / maxf(1.0, _sum(frame)), 0.1),
 		"frame_ms": _stats(frame), "process_ms": _stats(proc), "render_cpu_ms": _stats(rcpu), "render_gpu_ms": _stats(rgpu),
 		"spikes_over_33ms": frame.filter(func(x): return x > 33.3).size(), "spikes_over_50ms": frame.filter(func(x): return x > 50.0).size(),
-		"enemies_max": enemies, "draw_calls": int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)),
+		"spike_frames": spikes, "enemies_max": enemies, "draw_calls": int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)),
 		"primitives": int(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME))}
 
 
