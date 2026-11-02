@@ -8,15 +8,15 @@
       "abilities": {
         "fire_hit": {
           "name": "Ateş isabeti",
-          "desc": "{hit} ateş hasarlı mermi."
+          "desc": "Mermi, vurduğu düşmana {hit} ateş hasarı verir."
         },
         "burn": {
           "name": "Yanma",
-          "desc": "İsabet yakar: {burn_dps}/sn × {burn_dur} sn."
+          "desc": "İsabet, {burn_dur} sn Yanma uygular; saniyede {burn_dps} ateş hasarı verir."
         },
         "fire_trail": {
           "name": "Ateş izi",
-          "desc": "Yanan düşman arkasında {trail_dur} sn yanan iz bırakır; izdeki düşmanlar {trail_dps}/sn ateş hasarı alır."
+          "desc": "Yanan düşmanlar hareket ederken ateş izi bırakır. Her iz {trail_dur} sn sürer; üzerindeki düşmanlara saniyede {trail_dps} ateş hasarı verir."
         }
       }
     },
@@ -26,19 +26,19 @@
       "abilities": {
         "ice_hit": {
           "name": "Buz isabeti",
-          "desc": "{hit} buz hasarı."
+          "desc": "Vurulan düşmana {hit} buz hasarı verir."
         },
         "chill": {
           "name": "Yavaşlatma",
-          "desc": "%{slow_pct} yavaşlatır ({slow_dur} sn)."
+          "desc": "Düşmanı {slow_dur} sn boyunca %{slow_pct} yavaşlatır."
         },
         "freeze": {
           "name": "Donma",
-          "desc": "Her isabet 1 soğuk; {cold_threshold} soğukta {freeze} sn donar."
+          "desc": "Her isabet 1 Soğuk ekler. {cold_threshold} Soğuk biriktiğinde düşman {freeze} sn donar."
         },
         "ice_shards": {
           "name": "Buz parçaları",
-          "desc": "Donmuşken ölen düşman {shards} parçaya ayrılır; yakındakilere {shard_dmg} buz hasarı."
+          "desc": "Donmuşken ölen düşman {shards} parçaya ayrılır; parçalar yakındaki düşmanlara {shard_dmg} buz hasarı verir."
         },
         "frost_nova": {
           "name": "Çevreyi dondurma",
@@ -52,7 +52,7 @@
       "abilities": {
         "electric_hit": {
           "name": "Elektrik isabeti",
-          "desc": "{hit} elektrik hasarı."
+          "desc": "Vurulan düşmana {hit} elektrik hasarı verir."
         },
         "chain": {
           "name": "Sekme",
@@ -60,7 +60,7 @@
         },
         "overload": {
           "name": "Aşırı yük",
-          "desc": "Her elektrik isabeti 1 yük; {charge_max} yükte boşalır: +{discharge} elektrik ve {shock} sn şok."
+          "desc": "Her elektrik isabeti 1 Yük ekler. {charge_max} Yük biriktiğinde +{discharge} elektrik hasarı verir ve {shock} sn sersemletir."
         }
       }
     },
@@ -70,7 +70,7 @@
       "abilities": {
         "poison_tick": {
           "name": "Zehir tiki",
-          "desc": "İsabet zehirler: {dps}/sn × {dur} sn."
+          "desc": "İsabet, {dur} sn Zehir uygular; saniyede {dps} zehir hasarı verir."
         },
         "toxic_stack": {
           "name": "Yığılma",
@@ -92,7 +92,7 @@
       "abilities": {
         "water_hit": {
           "name": "Su isabeti",
-          "desc": "{hit} su hasarı."
+          "desc": "Vurulan düşmana {hit} su hasarı verir."
         },
         "wet": {
           "name": "Islatma",
@@ -114,7 +114,7 @@
       "abilities": {
         "stone_hit": {
           "name": "Ağır darbe",
-          "desc": "{hit} fiziksel hasar."
+          "desc": "Vurulan düşmana {hit} fiziksel hasar verir."
         },
         "armor_shred": {
           "name": "Zırh aşındırma",
@@ -122,7 +122,7 @@
         },
         "fragments": {
           "name": "Taş parçaları",
-          "desc": "Çarpmada {frags} parça yakındakilere isabetin %50'sini taşır."
+          "desc": "Çarpmada {frags} parça yakındaki düşmanlara ilk isabetin %50 hasarını verir."
         },
         "concussion": {
           "name": "Sarsıntı",
@@ -136,7 +136,7 @@
       "abilities": {
         "light_beam": {
           "name": "Işın",
-          "desc": "{hit} ışık hasarlı ışın."
+          "desc": "Işın, vurduğu düşmana {hit} ışık hasarı verir."
         },
         "dazzle": {
           "name": "Kamaşma",
@@ -184,11 +184,11 @@
         },
         "meteor_fragments": {
           "name": "Çarpma parçaları",
-          "desc": "{frags} parça yakındakilere %50 taşır."
+          "desc": "Çarpmada {frags} parça yakındaki düşmanlara ilk isabetin %50 hasarını verir."
         },
         "meteor_shower": {
           "name": "Meteor yağmuru",
-          "desc": "Ana meteorun çevresine {minis} küçük meteor düşer (%40)."
+          "desc": "Ana çarpmanın çevresine {minis} küçük meteor düşer; her biri ana meteorun %40 hasarını verir."
         }
       }
     },
@@ -202,15 +202,15 @@
         },
         "splash": {
           "name": "Lav sıçraması",
-          "desc": "Top düştüğü yerde {splash_r} karo sıçrar (%60)."
+          "desc": "Lav topları, çarpma noktasının {splash_r} karo çevresindeki düşmanlara %60 hasar verir."
         },
         "wide_eruption": {
           "name": "Geniş püskürme",
-          "desc": "Her fışkırmada {blobs} top farklı hedeflere."
+          "desc": "Her püskürmede farklı hedeflere {blobs} lav topu gönderir."
         },
         "lava_pool": {
           "name": "Lav birikintisi",
-          "desc": "Top düştüğü yerde {pool_dur} sn lav birikintisi: {pool_dps}/sn."
+          "desc": "Lav topları {pool_dur} sn süren bir lav birikintisi bırakır. İçindeki düşmanlar saniyede {pool_dps} lav hasarı alır."
         }
       }
     },
@@ -220,7 +220,7 @@
       "abilities": {
         "golem_punch": {
           "name": "Golem yumruğu",
-          "desc": "{life} sn'lik golem çağırır; en yakın düşmana yürür, saniyede bir {punch} fiziksel vurur."
+          "desc": "{life} sn süren bir golem çağırır. Golem en yakın düşmana yürür ve saniyede bir {punch} fiziksel hasar verir."
         },
         "stone_skin": {
           "name": "Taş deri",
@@ -228,7 +228,7 @@
         },
         "ground_slam": {
           "name": "Zemin darbesi",
-          "desc": "Her {slam_every}. vuruş {slam_r} karo zemin darbesidir."
+          "desc": "Golem her {slam_every} yumrukta bir yere vurur; {slam_r} karo içindeki düşmanlara yumruk hasarını verir."
         }
       }
     },
@@ -238,11 +238,11 @@
       "abilities": {
         "beetle_bite": {
           "name": "Böcek ısırığı",
-          "desc": "{life} sn'lik kovan kurar; en çok {beetles} böcek, ısırık başına {bite} hasar."
+          "desc": "{life} sn süren bir kovan kurar; en fazla {beetles} böcek çıkarır. Her ısırık {bite} fiziksel hasar verir."
         },
         "brood": {
           "name": "Üreme",
-          "desc": "Öldüren böcek yeni böcek doğurur (en çok +2)."
+          "desc": "Bir böcek düşman öldürdüğünde yeni bir böcek doğar; en fazla 2 ek böcek oluşabilir."
         },
         "swarm_focus": {
           "name": "Sürü odağı",
@@ -256,7 +256,7 @@
       "abilities": {
         "mana_siphon": {
           "name": "Mana sifonu",
-          "desc": "{hit} mana hasarı; bu olaydaki hasarın %{siphon_pct}'i mana olur. Aşılandığı yetenekte ana rünün hasarını da manaya çevirir."
+          "desc": "{hit} mana hasarı verir; bu olaydaki hasarın %{siphon_pct} kadarını manaya çevirir."
         },
         "mana_mark": {
           "name": "Mana işareti",
@@ -366,31 +366,31 @@
     "default": "seker"
   },
   "templates": {
-    "slot_trigger_freeze": "Aşılar, düşman donduğu anda o düşmanda tetiklenir.",
-    "slot_trigger_burn_tick": "Aşılar, yanmanın her tikinde yanan düşmanda tetiklenir.",
-    "slot_trigger_frozen_death": "Donmuş bir düşman öldüğünde aşılar, parçalarının vurduğu düşmanlarda tetiklenir.",
-    "slot_trigger_discharge": "Aşılar, yük boşaldığında yüklü düşmanda tetiklenir.",
-    "slot_trigger_poison_tick": "Aşılar, zehrin her tikinde zehirli düşmanda tetiklenir.",
-    "slot_trigger_poison_cap": "Aşılar, zehir yığınları sınıra ulaştığında zehirli düşmanda tetiklenir.",
-    "slot_trigger_bleed_cap": "Aşılar, kanama yoğunluğu sınıra ulaştığında kanayan düşmanda tetiklenir.",
-    "slot_trigger_stun": "Aşılar, bu yetenek düşmanı sersemlettiğinde o düşmanda tetiklenir.",
-    "slot_trigger_crystal_death": "İşaretli düşman ölüp kristalleştiğinde aşılar yakındaki bir düşmanda tetiklenir.",
-    "slot_trigger_projectile_hit": "Aşılar, her isabette vurulan düşmanda tetiklenir.",
-    "slot_trigger_dot_tick": "Aşılar, her hasar tikinde etkilenen düşmanda tetiklenir.",
-    "slot_trigger_status_apply": "Aşılar, bu durum uygulandığında etkilenen düşmanda tetiklenir.",
-    "slot_trigger_threshold": "Aşılar, bu yetenek eşiğine ulaştığında etkilenen düşmanda tetiklenir.",
-    "slot_trigger_retarget": "Aşılar, bu etkinin ulaştığı her yeni düşmanda tetiklenir.",
-    "slot_trigger_impact_area": "Aşılar, bu alan etkisinin vurduğu her düşmanda tetiklenir.",
-    "slot_trigger_movement": "Aşılar, kanayan düşman her bir karo ilerlediğinde o düşmanda tetiklenir.",
-    "slot_trigger_impact_hit": "Aşılar, bu darbenin vurduğu her düşmanda tetiklenir.",
-    "slot_trigger_entity_attack": "Aşılar, çağrılanın her saldırısında vurulan düşmanda tetiklenir.",
-    "slot_trigger_field": "Aşılar, zemin alanının her tikinde etkilenen düşmanlarda tetiklenir.",
-    "slot_trigger_defense": "Aşılar, çağrılan darbe aldığında saldıran düşmanda tetiklenir.",
-    "slot_trigger_spawn": "Aşılar, çağrılan doğduğunda hedefte; doğumda hedef yoksa ilk saldırısında tetiklenir.",
-    "slot_trigger_mark": "Aşılar, sürü odak hedefini seçtiğinde o düşmanda tetiklenir.",
-    "slot_trigger_death": "Aşılar, bu yeteneğin etkilediği düşman öldüğünde tetiklenir.",
-    "slot_trigger_heal": "Aşılar, etkilenen düşman iyileşme aldığında o düşmanda tetiklenir.",
-    "slot_trigger_forced_move": "Aşılar, bu yetenek düşmanı ittiğinde o düşmanda tetiklenir.",
+    "slot_trigger_freeze": "Buradaki aşılar: Donör etkileri, düşman donduğu anda o düşmanda tetiklenir.",
+    "slot_trigger_burn_tick": "Buradaki aşılar: Donör etkileri, yanmanın her tikinde yanan düşmanda tetiklenir.",
+    "slot_trigger_frozen_death": "Buradaki aşılar: Donmuş bir düşman öldüğünde donör etkileri, parçalarının vurduğu düşmanlarda tetiklenir.",
+    "slot_trigger_discharge": "Buradaki aşılar: Donör etkileri, yük boşaldığında yüklü düşmanda tetiklenir.",
+    "slot_trigger_poison_tick": "Buradaki aşılar: Donör etkileri, zehrin her tikinde zehirli düşmanda tetiklenir.",
+    "slot_trigger_poison_cap": "Buradaki aşılar: Donör etkileri, zehir yığınları sınıra ulaştığında zehirli düşmanda tetiklenir.",
+    "slot_trigger_bleed_cap": "Buradaki aşılar: Donör etkileri, kanama yoğunluğu sınıra ulaştığında kanayan düşmanda tetiklenir.",
+    "slot_trigger_stun": "Buradaki aşılar: Donör etkileri, bu yetenek düşmanı sersemlettiğinde o düşmanda tetiklenir.",
+    "slot_trigger_crystal_death": "Buradaki aşılar: İşaretli düşman ölüp kristalleştiğinde aşılar yakındaki bir düşmanda tetiklenir.",
+    "slot_trigger_projectile_hit": "Buradaki aşılar: Donör etkileri, her isabette vurulan düşmanda tetiklenir.",
+    "slot_trigger_dot_tick": "Buradaki aşılar: Donör etkileri, her hasar tikinde etkilenen düşmanda tetiklenir.",
+    "slot_trigger_status_apply": "Buradaki aşılar: Donör etkileri, bu durum uygulandığında etkilenen düşmanda tetiklenir.",
+    "slot_trigger_threshold": "Buradaki aşılar: Donör etkileri, bu yetenek eşiğine ulaştığında etkilenen düşmanda tetiklenir.",
+    "slot_trigger_retarget": "Buradaki aşılar: Donör etkileri, bu etkinin ulaştığı her yeni düşmanda tetiklenir.",
+    "slot_trigger_impact_area": "Buradaki aşılar: Donör etkileri, bu alan etkisinin vurduğu her düşmanda tetiklenir.",
+    "slot_trigger_movement": "Buradaki aşılar: Donör etkileri, kanayan düşman her bir karo ilerlediğinde o düşmanda tetiklenir.",
+    "slot_trigger_impact_hit": "Buradaki aşılar: Donör etkileri, bu darbenin vurduğu her düşmanda tetiklenir.",
+    "slot_trigger_entity_attack": "Buradaki aşılar: Donör etkileri, çağrılanın her saldırısında vurulan düşmanda tetiklenir.",
+    "slot_trigger_field": "Buradaki aşılar: Donör etkileri, alandaki her düşmana saniyede bir uygulanır.",
+    "slot_trigger_defense": "Buradaki aşılar: Donör etkileri, çağrılan darbe aldığında saldıran düşmanda tetiklenir.",
+    "slot_trigger_spawn": "Buradaki aşılar: Donör etkileri, çağrılan doğduğunda hedefte; doğumda hedef yoksa ilk saldırısında tetiklenir.",
+    "slot_trigger_mark": "Buradaki aşılar: Donör etkileri, sürü odak hedefini seçtiğinde o düşmanda tetiklenir.",
+    "slot_trigger_death": "Buradaki aşılar: Donör etkileri, bu yeteneğin etkilediği düşman öldüğünde tetiklenir.",
+    "slot_trigger_heal": "Buradaki aşılar: Donör etkileri, etkilenen düşman iyileşme aldığında o düşmanda tetiklenir.",
+    "slot_trigger_forced_move": "Buradaki aşılar: Donör etkileri, bu yetenek düşmanı ittiğinde o düşmanda tetiklenir.",
     "spec_load": "Cannot load rune mechanics: {path}",
     "error": "{code}: {message}",
     "parse_unparsable": "unparsable recipe: {text}",
@@ -439,7 +439,7 @@
     "op_fragments": "{count} parça (%{pct})",
     "op_meteors": "{count} küçük meteor (%{pct})",
     "lava_pool": "lav birikintisi",
-    "op_field": "{kind} {dur} sn ({effects}/sn)",
+    "op_field": "{kind}, {dur} sn sürer: her saniye {effects}.",
     "op_armor": "golem %{pct} az hasar alır",
     "title_grafts": "  · {count} aşı, derinlik {depth}",
     "ability_locked": "  🔒 {ability} ({unlock} açılır)",
@@ -451,9 +451,14 @@
     "cost_note": "Rünler mana ile alınır ve birleştirilir; kuleler mana taşıyla kurulur.",
     "locale_load": "Cannot load rune locale: {path}",
     "locale_invalid": "Invalid rune locale: {path}",
-    "op_mini": "{kind}{life} ({effects}; en çok {icd} sn'de bir)",
+    "op_mini": "{kind}{life}: {effects}; bu aşıdan kule başına aynı anda en fazla 1 tane; önceki bittikten sonra, en fazla {icd} sn arayla.",
     "op_mini_life": " {life} sn",
-    "op_off_carrier": " (taşıyıcı dışı: en çok {icd} sn'de bir)"
+    "op_off_carrier": " (taşıyıcı dışı: en çok {icd} sn'de bir)",
+    "op_mini_meteor": "{kind}: {effects}; {delay} sn sonra çarpar; bu aşıdan kule başına aynı anda en fazla 1 bekleyen çarpma, en fazla {icd} sn arayla.",
+    "op_field_limits": " Kule başına toplam en fazla {cap} alan; sınırda yeni alan en eskisinin yerini alır. Bu aşıdan doğan alanlar üst üste hasar vermez. {cadence}",
+    "op_field_event": "Her tetikleyen olayda oluşur; ek bekleme süresi yoktur.",
+    "op_field_icd": "Bu aşı en fazla {icd} sn arayla alan oluşturur.",
+    "mana_graft_note": " Buraya aşılandığında taşıyıcı yeteneğin hasarını da manaya çevirir."
   },
   "status_ops": {
     "frozen": "frozen",
@@ -713,6 +718,9 @@
     "offer_type_pack": "Paket",
     "cancel": "İptal",
     "panel_expand": "Paneli aç (Tab)",
-    "panel_collapse": "Paneli kapat (Tab)"
+    "panel_collapse": "Paneli kapat (Tab)",
+    "graft_conversion": "Buraya aşılandığında:",
+    "tip_alt": "Kavramları incelemek için Alt tuşunu basılı tut.",
+    "menu_open": "Menü (Esc)"
   }
 }

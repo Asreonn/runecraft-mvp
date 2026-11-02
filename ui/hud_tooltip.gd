@@ -3,6 +3,7 @@ extends RefCounted
 ## Part of the HUD, split out of hud.gd: hud.gd keeps every public member (tests, game.gd and the inspector use
 ## them), this file holds the code that builds / updates them through `hud`.
 
+const Keywords := preload("res://ui/keyword_text.gd")
 const S := preload("res://ui/style.gd")
 const UISkin := preload("res://ui/skin.gd")
 const Slot := preload("res://ui/slot.gd")
@@ -17,6 +18,11 @@ const PANEL_W := 440
 const PAD := 26
 
 var hud
+var locked := false
+var alt_held := false
+var nested: Array[PanelContainer] = []
+var _outside_time := 0.0
+var _viewport := Vector2.ZERO
 
 
 func _init(h) -> void:
@@ -39,6 +45,7 @@ func _tooltip() -> void:
 	hud.tip_text.add_theme_font_size_override("bold_font_size", 16)
 	hud.tip_text.add_theme_color_override("default_color", S.TEXT_DIM)
 	hud.tip_text.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bind_keywords(hud.tip_text, 0)
 	hud.tip.add_child(hud.tip_text)
 	hud.tip_layer = CanvasLayer.new()
 	hud.tip_layer.layer = 100
@@ -51,49 +58,39 @@ func tip_for(node) -> String:
 	if node == null:
 		return ""
 	if node.has("tower"):
-		return preload("res://ui/merchant_skin.gd").body_tip(node)
+		return Keywords.format(preload("res://ui/merchant_skin.gd").body_tip(node))
 	if node.has("passive"):
-		return preload("res://ui/hud_towers.gd").passive_tip(node)
+		return Keywords.format(preload("res://ui/hud_towers.gd").passive_tip(node))
 	var rl = hud.game.rl
 	var g := int(node.grade)
 	var out := "[b][color=#%s]%s[/color][/b]\n" % [RV.grade_color(g).lerp(S.TRIM_LIGHT, 0.4).to_html(false), rl.node_label(node)]
-	out += "[color=#8C877D]%s[/color]" % rl.rune_identity(node.rune)
-	var lines := []
-	var locked := []
+	out += rl.rune_identity(node.rune)
 	for a in hud.game.spec.runes[node.rune].abilities:
-		if int(a.grade) > g:
-			locked.append(T.t("grade_short", {"g": int(a.grade)}))
+		if int(a.grade) > g or node.has("pick") and node.pick != a.id:
 			continue
-		var kids: Array = node.grafts.get(a.id, [])
-		if kids.is_empty():
-			continue
-		var names := []
-		for k in rl.sorted_kids(kids):
-			names.append(rl.node_label(k))
-		lines.append("[color=#7FE3F0]◆[/color] %s [color=#8C877D]←[/color] [color=#9FD3FF]%s[/color]" % [rl.ability_name(node.rune, a.id), ", ".join(names)] + "\n[color=#C4BEB0]%s[/color]" % rl.slot_trigger(node.rune, a.id))
-	if not lines.is_empty():
-		out += "\n" + "\n".join(lines.slice(0, 4))
-		if lines.size() > 4:
-			out += "\n[color=#8C877D]%s[/color]" % T.t("tip_more", {"n": lines.size() - 4})
-	if not locked.is_empty():
-		out += "\n[color=#6E6A78]◇ %s[/color]" % T.t("tip_locked", {"list": ", ".join(locked)})
-	out += "\n[color=#7FE3F0]%s[/color]" % T.t("tip_inspect")
-	return out
+		out += "\n\n[b]%s[/b]\n%s" % [rl.ability_name(node.rune, a.id), rl.ability_text(node.rune, a.id, g)]
+	# Converted donor values come from the actual compiled tree, including depth / carrier / width.
+	if rl.node_size(node) > 1:
+		out += "\n\n" + rl.describe(node)
+	out += "\n" + T.t("tip_alt")
+	return Keywords.format(out)
 
 
 func show_tip(text: String, owner: Control) -> void:
-	if text == "" or not is_instance_valid(owner) or hud.inspector.visible:
+	if locked or text == "" or not is_instance_valid(owner) or hud.inspector.visible:
 		return
 	hud.tip_owner = owner
 	hud.tip_text.fit_content = true
 	hud.tip_text.custom_minimum_size = Vector2(312, 0)
-	hud.tip_text.text = text
+	hud.tip_text.text = Keywords.format(text)
 	hud.tip.visible = true
 	hud.tip.modulate.a = 1.0
 	_place_tip(owner)
+	if alt_held:
+		set_alt(true)
 	# Containers finish text wrapping on the next frame; re-clamp the final rect as well.
 	await hud.get_tree().process_frame
-	if is_instance_valid(hud) and hud.tip_owner == owner and is_instance_valid(owner):
+	if is_instance_valid(hud) and hud.tip_owner == owner and is_instance_valid(owner) and not locked:
 		_place_tip(owner)
 
 
@@ -118,6 +115,131 @@ func _place_tip(owner: Control) -> void:
 
 
 func hide_tip(owner: Control) -> void:
-	if hud.tip_owner == owner:
-		hud.tip.visible = false
-		hud.tip_owner = null
+	if not locked and hud.tip_owner == owner:
+		close_all()
+
+
+## Also bind permanent rich captions: Alt + a keyword starts the same top-layer tip stack.
+func bind_keywords(label: RichTextLabel, depth := -1) -> void:
+	label.meta_hover_started.connect(func(meta):
+		if not alt_held or not str(meta).begins_with("kw:"):
+			return
+		if depth < 0:
+			if locked:
+				return
+			hud.tip_owner = label
+			hud.tip_text.text = Keywords.definition(str(meta).trim_prefix("kw:"))
+			hud.tip_text.fit_content = true
+			hud.tip_text.custom_minimum_size.y = 0
+			hud.tip.visible = true
+			_place_tip(label)
+			set_alt(true)
+		else:
+			open_keyword(str(meta).trim_prefix("kw:"), depth))
+
+func set_alt(held: bool) -> void:
+	alt_held = held
+	if not held:
+		if locked:
+			close_all()
+		return
+	if hud.tip.visible:
+		locked = true
+		_outside_time = 0.0
+		hud.tip.mouse_filter = Control.MOUSE_FILTER_STOP
+		hud.tip_text.mouse_filter = Control.MOUSE_FILTER_STOP
+
+func open_keyword(id: String, parent_depth: int) -> void:
+	if not locked or not alt_held or parent_depth < 0 or parent_depth > nested.size():
+		return
+	var text := Keywords.definition(id)
+	if text == "":
+		return
+	# Keep the branch while moving from the link to its child panel.
+	if nested.size() > parent_depth and nested[parent_depth].get_meta("keyword") == id:
+		return
+	while nested.size() > parent_depth:
+		var old: PanelContainer = nested.pop_back()
+		old.visible = false
+		old.queue_free()
+	var panel := PanelContainer.new()
+	panel.theme = hud.root.theme
+	panel.set_meta("keyword", id)
+	panel.add_theme_stylebox_override("panel", UISkin.box("plaque", Vector4(22, 22, 22, 22), Vector4(18, 14, 18, 14)))
+	panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	panel.custom_minimum_size = Vector2(300, 0)
+	var label := RichTextLabel.new()
+	label.bbcode_enabled = true
+	label.fit_content = true
+	label.custom_minimum_size = Vector2(264, 0)
+	label.mouse_filter = Control.MOUSE_FILTER_STOP
+	label.add_theme_font_override("normal_font", S.font("body"))
+	label.add_theme_font_override("bold_font", S.font("bold"))
+	label.add_theme_font_size_override("normal_font_size", 14)
+	label.text = text
+	bind_keywords(label, parent_depth + 1)
+	panel.add_child(label)
+	hud.tip_layer.add_child(panel)
+	nested.append(panel)
+	_outside_time = 0.0
+	_place_nested(parent_depth)
+	await hud.get_tree().process_frame
+	if is_instance_valid(panel) and nested.has(panel):
+		_place_nested(parent_depth)
+
+func _clamp(panel: Control, point: Vector2) -> Vector2:
+	var vp: Vector2 = hud.root.get_viewport_rect().size
+	return Vector2(clampf(point.x, 8, maxf(8, vp.x - panel.size.x - 8)), clampf(point.y, 8, maxf(8, vp.y - panel.size.y - 8))).round()
+
+func _place_nested(index: int) -> void:
+	var panel := nested[index]
+	var parent: Control = hud.tip if index == 0 else nested[index - 1]
+	var vp: Vector2 = hud.root.get_viewport_rect().size
+	panel.reset_size()
+	var label: RichTextLabel = panel.get_child(0)
+	var max_h := vp.y - 16.0
+	if panel.size.y > max_h:
+		label.fit_content = false
+		label.custom_minimum_size.y = max_h - 28.0
+		panel.size.y = max_h
+	var r := parent.get_global_rect()
+	var point := Vector2(r.end.x + 6, r.position.y + 22)
+	if point.x + panel.size.x > vp.x - 8:
+		point.x = r.position.x - panel.size.x - 6
+	panel.position = _clamp(panel, point)
+
+## Pointer grace permits crossing the small gutter, but never leaves detached locked tips behind.
+func update(dt: float, pointer: Vector2) -> void:
+	if not hud.tip.visible:
+		return
+	var vp: Vector2 = hud.root.get_viewport_rect().size
+	if locked:
+		if vp != _viewport:
+			hud.tip.position = _clamp(hud.tip, hud.tip.position)
+			for i in nested.size():
+				_place_nested(i)
+		var inside: bool = hud.tip.get_global_rect().grow(8).has_point(pointer)
+		for panel in nested:
+			inside = inside or panel.get_global_rect().grow(8).has_point(pointer)
+		# Owner remains a bridge while the pointer starts moving into the locked tip.
+		if is_instance_valid(hud.tip_owner):
+			inside = inside or hud.tip_owner.get_global_rect().has_point(pointer)
+		_outside_time = 0.0 if inside else _outside_time + dt
+		if _outside_time > 0.25 or not is_instance_valid(hud.tip_owner):
+			close_all()
+	elif is_instance_valid(hud.tip_owner):
+		_place_tip(hud.tip_owner)
+	else:
+		close_all()
+	_viewport = vp
+
+func close_all() -> void:
+	locked = false
+	for panel in nested:
+		panel.visible = false
+		panel.queue_free()
+	nested.clear()
+	hud.tip.visible = false
+	hud.tip_owner = null
+	hud.tip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hud.tip_text.mouse_filter = Control.MOUSE_FILTER_IGNORE

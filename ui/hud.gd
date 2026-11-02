@@ -4,7 +4,7 @@ extends CanvasLayer
 ##  top-centre : big wave counter "W3" + enemies-left chip + naked pause / 1× 2× 3× stones;
 ##               between waves a small row underneath: "Remaining 12s" + "Start now"
 ##  right      : tabbed stone panel — CRAFT (rune table + inventory) · TOWERS (armory + merchant) ·
-##               MENU (pauses the game: resume, settings, save, load, quit)
+##  menu       : independent centered pause modal (resume, settings, save, load, quit)
 ##  bottom-left: selected tower card
 ## All UI motion runs in real time (game speed only scales the simulation).
 
@@ -81,6 +81,11 @@ var save_btn: Button
 var inspector
 var settings_box: VBoxContainer
 var veil: ColorRect
+var menu_button: Button
+var menu_modal: PanelContainer
+var menu_layer: CanvasLayer
+var menu_open := false
+var _menu_focus: Control
 # tower card
 var tower_card: Control
 var tower_ring: Control                 # the selected tower's options, around the tower in the world (tower_ring.gd)
@@ -137,6 +142,8 @@ func setup(g) -> void:
 	inspector = RuneInspector.new(game, self)
 	root.add_child(inspector)
 	tips._tooltip()
+	_build_menu()
+	get_window().focus_exited.connect(func(): tips.set_alt(false))
 	fx_layer = Control.new()
 	fx_layer.set_anchors_preset(Control.PRESET_FULL_RECT)
 	fx_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -204,7 +211,7 @@ func _right_panel() -> void:
 	holder.add_child(panel)
 	var group := ButtonGroup.new()
 	var i := 0
-	for k in [["craft", T.t("tab_craft"), "craft"], ["shop", T.t("tab_towers"), "shop"], ["menu", T.t("tab_menu"), "menu"]]:
+	for k in [["craft", T.t("tab_craft"), "craft"], ["shop", T.t("tab_towers"), "shop"]]:
 		var b := Button.new()
 		b.toggle_mode = true
 		b.button_group = group
@@ -237,7 +244,6 @@ func _right_panel() -> void:
 	var content := Rect2(PAD, 40 + PAD, PANEL_W - 2 * PAD, 1008 - 2 * PAD)
 	pages["craft"] = craft_ui._craft_page(content)
 	pages["shop"] = _shop_entry_page(content)
-	pages["menu"] = pages_ui._menu_page(content)
 	for k in pages:
 		holder.add_child(pages[k])
 
@@ -255,13 +261,16 @@ func _page(content: Rect2) -> VBoxContainer:
 
 
 func select_tab(key: String, animate := true) -> void:
+	if key == "menu":   # public bot/dev API retained; menu is no longer a tab
+		open_menu()
+		return
+	close_menu()
 	set_panel_collapsed(false, animate)
 	if merchant_panel != null and merchant_panel.is_open:
 		close_merchant()
-	var prev := current_tab
 	current_tab = key
 	tabs[key].button_pressed = true
-	for k in pages:
+	for k in tabs:
 		var p: Control = pages[k]
 		var on: bool = k == key
 		if on and not p.visible and animate:
@@ -273,15 +282,6 @@ func select_tab(key: String, animate := true) -> void:
 			tw.tween_property(p, "offset_left", float(PAD), 0.2).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 			tw.tween_property(p, "offset_right", float(-PAD), 0.2).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 		p.visible = on
-	# the Menu tab pauses the game; leaving it resumes (if the menu paused it)
-	if key == "menu" and prev != "menu":
-		game.set_menu_pause(true)
-	elif key != "menu" and prev == "menu":
-		game.set_menu_pause(false)
-	veil.visible = key == "menu"
-	if key == "menu" and animate:
-		veil.modulate.a = 0.0
-		create_tween().tween_property(veil, "modulate:a", 1.0, 0.2)
 	_dirty = true
 
 
@@ -309,9 +309,6 @@ func set_panel_collapsed(value: bool, animate := true, persist := true) -> void:
 		hide_tip(tip_owner)
 		if table != null and table.picker.visible:
 			table.picker.cancel()
-	if current_tab == "menu":
-		game.set_menu_pause(not value)
-		veil.visible = not value
 	if persist and changed_state:
 		game.apply_setting("panel_collapsed", value)
 
@@ -366,12 +363,11 @@ func clear_drag_hint(owner) -> void:
 func inspect(node, src := {}) -> void:
 	if node == null or node.has("passive") or node.has("tower"):
 		return
-	tips.hide_tip(tip_owner)
+	tips.close_all()
 	inspector.show_rune(node, src)
 
 
-## Short loot-style tooltip: name in its grade colour, one identity line, the abilities that carry grafts (max 4),
-## then a hint. Everything longer lives in the inspector (right-click), so the tooltip never grows off-screen.
+## Shared own-effect-first tooltips, decorated from the keyword glossary and clamped by hud_tooltip.gd.
 # ------------------------------------------------------------------ UI sparks
 
 func burst_at(p: Vector2, c := S.RUNE) -> void:
@@ -418,6 +414,7 @@ func _process(dt: float) -> void:
 		drag_hint_owner = null
 		drag_hint = ""
 	_update_live(dt)
+	tips.update(dt, root.get_global_mouse_position())
 	if not ui_sparks.is_empty():               # the fx layer redraws only while sparks live (+1 frame to clear)
 		for i in range(ui_sparks.size() - 1, -1, -1):
 			var sp: Dictionary = ui_sparks[i]
@@ -516,8 +513,7 @@ func open_merchant(id := "castle") -> void:
 	set_panel_collapsed(false)
 	if merchant_panel == null:
 		return
-	if current_tab == "menu":
-		select_tab("craft", false)
+	close_menu()
 	merchant_panel.open_panel(id)
 
 func close_merchant() -> void:
@@ -525,6 +521,14 @@ func close_merchant() -> void:
 		merchant_panel.close_panel()
 
 func _input(event: InputEvent) -> void:
+	if event is InputEventKey and event.keycode == KEY_ALT:
+		tips.set_alt(event.pressed)
+	if menu_open:
+		if event is InputEventKey:
+			if event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
+				close_menu()
+				get_viewport().set_input_as_handled()
+		return
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_TAB:
 		if inspector != null and inspector.visible:
 			return
@@ -539,6 +543,13 @@ func _input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 		elif merchant_panel != null and merchant_panel.is_open:
 			close_merchant()
+			get_viewport().set_input_as_handled()
+		elif inspector.visible or table.picker.visible:
+			return
+		elif game.selected_tower != null or game.selected_body >= 0:
+			return   # existing game Esc cancels selection first
+		else:
+			open_menu()
 			get_viewport().set_input_as_handled()
 
 
@@ -590,3 +601,77 @@ func flash_tab(key: String) -> void:
 	for i in 2:
 		tw.tween_property(button, "modulate", Color(1.7, 1.45, 1.9), 0.12)
 		tw.tween_property(button, "modulate", Color.WHITE, 0.2)
+
+
+## Independent modal: reusable when the right panel is replaced by drawers.
+func _build_menu() -> void:
+	menu_button = HW.btn("", "btn", Vector2(44, 40), "menu", open_menu)
+	menu_button.name = "MenuButton"
+	menu_button.tooltip_text = T.t("menu_open")
+	menu_button.anchor_left = 1.0
+	menu_button.anchor_right = 1.0
+	menu_button.offset_left = -PANEL_W - 72
+	menu_button.offset_right = -PANEL_W - 28
+	menu_button.offset_top = 16
+	menu_button.offset_bottom = 56
+	root.add_child(menu_button)
+	menu_layer = CanvasLayer.new()
+	menu_layer.layer = 80
+	add_child(menu_layer)
+	# Reparent the existing world-blocking veil above all ordinary HUD surfaces.
+	veil.reparent(menu_layer)
+	menu_modal = PanelContainer.new()
+	menu_modal.theme = root.theme
+	menu_modal.name = "MenuModal"
+	menu_modal.add_theme_stylebox_override("panel", UISkin.box("panel_float", Vector4(34, 34, 34, 34), Vector4(32, 28, 32, 28)))
+	menu_modal.mouse_filter = Control.MOUSE_FILTER_STOP
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	menu_modal.add_child(scroll)
+	var content: Control = pages_ui._menu_page(Rect2())
+	content.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(content)
+	pages["menu"] = content   # retained public reference for tools; never added to the tabs
+	menu_layer.add_child(menu_modal)
+	menu_modal.visible = false
+	root.resized.connect(_layout_menu)
+	_layout_menu()
+
+func _layout_menu() -> void:
+	if menu_modal == null:
+		return
+	var vp: Vector2 = root.get_viewport_rect().size
+	menu_modal.size = Vector2(minf(520, vp.x - 32), minf(850, vp.y - 64))
+	menu_modal.position = ((vp - menu_modal.size) * 0.5).round()
+
+func open_menu() -> void:
+	if menu_modal == null or menu_open:
+		return
+	tips.close_all()
+	close_merchant()
+	menu_open = true
+	_menu_focus = root.get_viewport().gui_get_focus_owner()
+	veil.visible = true
+	menu_modal.visible = true
+	_layout_menu()
+	game.set_menu_pause(true)
+	var resume: Button = pages["menu"].get_child(1)
+	resume.grab_focus()
+
+func close_menu() -> void:
+	if not menu_open:
+		return
+	menu_open = false
+	veil.visible = false
+	menu_modal.visible = false
+	game.set_menu_pause(false)
+	if is_instance_valid(_menu_focus):
+		_menu_focus.grab_focus()
+	else:
+		menu_button.grab_focus()
+
+
+func _unhandled_input(_event: InputEvent) -> void:
+	if menu_open:
+		get_viewport().set_input_as_handled()

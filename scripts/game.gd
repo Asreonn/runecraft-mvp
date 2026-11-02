@@ -1027,8 +1027,8 @@ func _unhandled_input(ev: InputEvent) -> void:
 
 # ------------------------------------------------------------------ speed
 
-## While the Menu tab owns the pause (_menu_paused), speed keys only change the speed and Space does nothing:
-## the simulation must not run behind the menu. Leaving the tab resumes (set_menu_pause).
+## While the menu modal owns the pause (_menu_paused), speed keys only change the speed and Space does nothing:
+## the simulation must not run behind the menu. Closing the modal resumes (set_menu_pause).
 func set_speed(x: float) -> void:
 	speed = x
 	if not _menu_paused:
@@ -1044,15 +1044,17 @@ func toggle_pause() -> void:
 
 
 var _menu_paused := false
+var _menu_was_paused := false
 
 
-## The Menu tab pauses the simulation; leaving the tab resumes only if the menu was what paused it.
+## The menu modal owns pause while open and restores the prior pause state.
 func set_menu_pause(on: bool) -> void:
-	if on and not paused:
-		paused = true
+	if on and not _menu_paused:
+		_menu_was_paused = paused
 		_menu_paused = true
+		paused = true
 	elif not on and _menu_paused:
-		paused = false
+		paused = _menu_was_paused
 		_menu_paused = false
 	changed.emit()
 

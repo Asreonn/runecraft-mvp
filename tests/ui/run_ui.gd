@@ -42,6 +42,7 @@ func _ui_run() -> void:
 	print("UI canvas %s  window %s" % [vp, DisplayServer.window_get_size()])
 	await _panel_checks(g, vp)
 	await _layout_checks(g, vp)
+	await _tips_v2_checks(g, vp)
 	await _drag_checks(g)
 	await _passive_checks(g)
 	await _inspector_checks(g, vp)
@@ -221,13 +222,15 @@ func _layout_checks(g, vp: Vector2) -> void:
 		hud.select_tab(tab, false)
 		if tab == "menu":
 			hud.settings_box.visible = true
+			check(hud.menu_open and g.time_mult() == 0, "menu API opens paused center modal")
 		await _wait(0.1)
-		var o := _overflow(hud.pages[tab])
+		var o := _overflow(hud.pages[tab]) if tab != "menu" else _overflow(hud.menu_modal)
 		check(o.is_empty(), "%s page: nothing overflows" % tab, str(o.slice(0, 3)))
 		if tab == "shop":
 			check(hud.armory_slots.size() == g.ARMORY_SIZE, "Towers tab has every armory slot")
 		await _shot(tab)
 	hud.settings_box.visible = false
+	hud.close_menu()
 	hud.select_tab("craft", false)
 	g.sell_tower(t)
 	g.craft.base = null
@@ -370,9 +373,12 @@ func _drag_checks(g) -> void:
 	await _wait(0.1)
 	check(g.selected_tower == t, "clicking the tower's rune selects the tower")
 	var ring = hud.tower_ring
-	check(ring.visible and ring.buttons.size() == 3, "the tower's options open in the world")
-	var ring_c: Vector2 = ring.buttons[1].get_global_rect().get_center()
-	check(ring_c.distance_to(rune_pt) < 160.0, "the options sit around the tower on screen", str(ring_c.distance_to(rune_pt)))
+	check(ring.visible and ring.buttons.size() == 2, "the tower's options open in the world")
+	var base_pt: Vector2 = g.cam.unproject_position(t.global_position)
+	var screen := Rect2(Vector2.ZERO, hud.root.get_viewport_rect().size)
+	for button in ring.buttons:
+		check(button.get_global_rect().position.y > base_pt.y and screen.encloses(button.get_global_rect()), "tower actions below base and inside viewport")
+	check(ring.get_children().all(func(child): return not child is PanelContainer), "world actions have no tower name plaque")
 	await _shot("tower_ring")
 	await _click(Vector2(g.cam.unproject_position(t.global_position + Vector3(6, 0, 6))))
 	await _wait(0.1)
@@ -382,7 +388,7 @@ func _drag_checks(g) -> void:
 	await _click(g.cam.unproject_position(t.global_position + Vector3(0, 1.0, 0)))
 	await _wait(0.4)
 	var n_towers: int = g.towers.size()
-	await _click(ring.buttons[2].get_global_rect().get_center())
+	await _click(ring.buttons[1].get_global_rect().get_center())
 	await _wait(0.1)
 	check(g.towers.size() == n_towers - 1 and not ring.visible, "Sell in the world options sells the tower")
 	if t in g.towers:
@@ -463,9 +469,11 @@ func _inspector_checks(g, vp: Vector2) -> void:
 	g.changed.emit()
 	await _wait(0.1)
 	await _wait(0.4)                                   # the world options pop in
-	await _click(_c(hud.tower_ring.buttons[0]))
+	check(hud.tower_card.visible and not hud.tower_name.text.is_empty(), "selection shows automatic bottom-left inspector")
+	# Full rune inspector remains accessible by right-clicking the socket.
+	await _click(_c(hud.sock_slot), MOUSE_BUTTON_RIGHT)
 	await _wait(0.2)
-	check(ins.visible and is_same(ins.node, t.rune), "Inspect in the tower's world options opens its rune")
+	check(ins.visible and is_same(ins.node, t.rune), "right-click tower socket opens full rune inspector")
 	g.inventory[9] = node("electric", 3)
 	g.socket(t, 9)
 	await _wait(0.1)
@@ -554,6 +562,10 @@ func _passive_checks(g) -> void:
 	await _wait(0.1)
 	var ring = hud.tower_ring
 	check(ring.passive_slots.size() == 1, "rare tower has one passive drop slot")
+	var screen: Rect2 = hud.root.get_viewport_rect()
+	var base_y: float = g.cam.unproject_position(tower.global_position).y
+	for passive_slot in ring.passive_slots:
+		check(screen.encloses(passive_slot.get_global_rect()) and passive_slot.get_global_rect().position.y > base_y, "passive drag targets below tower inside viewport")
 	await _move(_c(hud.armory_slots[0]))
 	await _wait(0.1)
 	check(hud.tip.visible and hud.tip_text.text.contains(preload("res://ui/i18n.gd").t("passive_expanse")), "passive inventory tooltip names its family and tier")
@@ -866,3 +878,77 @@ func _craft_qol_checks(g) -> void:
 	g.store.invalidate()
 	g.changed.emit()
 	await _wait(0.15)
+
+
+# Run by the existing five-viewport GPU matrix. Real pointer + RichTextLabel metadata hit testing.
+func _tips_v2_checks(g, vp: Vector2) -> void:
+	var hud = g.hud
+	var screen := Rect2(Vector2.ZERO, vp)
+	var button_rect: Rect2 = hud.menu_button.get_global_rect()
+	check(screen.encloses(button_rect) and not button_rect.intersects(hud.right_panel.get_global_rect()) and not button_rect.intersects(hud.panel_handle.get_global_rect()), "menu button is inside free top-right space")
+	for ctrl in [hud.wave_lbl, hud.left_lbl] + hud.ctrl_btns:
+		check(not button_rect.intersects(ctrl.get_global_rect()), "menu button avoids top HUD")
+	g.paused = false
+	await _click(_c(hud.menu_button))
+	await _wait(0.1)
+	check(hud.menu_open and g.time_mult() == 0 and screen.encloses(hud.menu_modal.get_global_rect()), "menu click opens paused modal inside viewport")
+	check(hud.menu_modal.get_global_rect().get_center().distance_to(screen.get_center()) < 2, "menu modal centered")
+	await _shot("menu_modal")
+	await _key(KEY_ESCAPE)
+	check(not hud.menu_open and not g.paused, "Esc closes modal and resumes")
+	# Esc clears a selection first; earlier checks may leave a tower selected or the rune inspector open
+	g.select_tower(null)
+	g.selected_body = -1
+	if hud.inspector.visible:
+		hud.inspector.hide_inspector()
+	await _wait(0.05)
+	await _key(KEY_ESCAPE)
+	check(hud.menu_open and g.paused, "Esc with no overlay opens menu")
+	await _click(_c(hud.pages.menu.get_child(1)))
+	check(not hud.menu_open and not g.paused, "Resume button closes modal and resumes")
+	g.paused = true
+	var K := preload("res://ui/keyword_text.gd")
+	var owner: Control = hud.inv_slots[0]
+	await _move(_c(owner))
+	hud.show_tip(K.glossary().burn[lang].name, owner)
+	await _wait(0.05)
+	await _hold_alt(true)
+	var fixed_position: Vector2 = hud.tip.position
+	check(hud.tips.locked and hud.tip.mouse_filter == Control.MOUSE_FILTER_STOP, "holding Alt makes tip interactive")
+	# Scan rendered glyph locations, asserting the real signal opened a keyword panel.
+	await _hover_keyword(hud.tip_text, 1, "burn")
+	check(hud.tips.nested.size() == 1 and hud.tip.position == fixed_position, "real keyword hover opens first nested tip without moving parent")
+	if hud.tips.nested.size() == 1:
+		await _hover_keyword(hud.tips.nested[0].get_child(0), 2, "trail")
+	if hud.tips.nested.size() == 2:
+		await _hover_keyword(hud.tips.nested[1].get_child(0), 3, "field")
+	check(hud.tips.nested.size() >= 3, "real keyword hover nests three levels")
+	for tip_panel in hud.tips.nested:
+		check(screen.encloses(tip_panel.get_global_rect()), "nested tooltip stays inside viewport")
+	await _shot("alt_nested_keywords")
+	await _hold_alt(false)
+	check(not hud.tip.visible and hud.tips.nested.is_empty(), "releasing Alt closes all nested tips")
+	await _move(_c(owner))
+	hud.show_tip(K.glossary().burn[lang].name, owner)
+	await _hold_alt(true)
+	await _move(Vector2(8, vp.y - 8))
+	await _wait(0.35)
+	check(not hud.tip.visible, "moving away from locked tips closes them")
+	await _hold_alt(false)
+
+func _hold_alt(held: bool) -> void:
+	var event := InputEventKey.new()
+	event.keycode = KEY_ALT
+	event.pressed = held
+	event.alt_pressed = held
+	root.push_input(event)
+	await process_frame
+
+func _hover_keyword(label: RichTextLabel, expected: int, keyword: String) -> void:
+	# The title itself is a linked glossary name. Hit actual glyphs rather than emitting metadata signals.
+	var r := label.get_global_rect()
+	for y in range(4, mini(160, int(r.size.y)), 4):
+		for x in range(4, mini(240, int(r.size.x)), 5):
+			await _move(r.position + Vector2(x, y))
+			if game.hud.tips.nested.size() >= expected and game.hud.tips.nested[expected - 1].get_meta("keyword") == keyword:
+				return

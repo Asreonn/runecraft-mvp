@@ -318,6 +318,9 @@ ICONS = {
     "ui/speed": '<path d="M2 4 L11.5 12 L2 20 Z M12 4 L21.5 12 L12 20 Z" {fc}/>',
     "ui/act_inspect": '<circle cx="10" cy="10" r="7" ' + st(2.6) + '/><path d="M15 15 L22 22" ' + st(3.4) + '/><circle cx="10" cy="10" r="3" {fc}/>',
     "ui/act_remove": '<path d="M2.5 15 V21.5 H21.5 V15" ' + st(2.4) + '/><path d="M12 16.5 V3 M6.5 8.5 L12 3 L17.5 8.5" ' + st(2.6) + '/>',
+    "ui/bag": '<path d="M8 2.5 H16 L14.2 6.4 C18.6 8.4 21 12.4 21 16.4 C21 20 18.6 22 15 22 H9 C5.4 22 3 20 3 16.4 C3 12.4 5.4 8.4 9.8 6.4 Z" {fc}/>'
+        + '<path d="M9.6 6.6 H14.4" stroke="#000" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>'
+        + '<path d="M12 11.5 L14.6 14.8 L12 18.1 L9.4 14.8 Z" fill="#000" fill-opacity="0.45"/>',
     "ui/act_sell": '<path d="M9 2 L14.5 7.5 L9 17.5 L3.5 7.5 Z" {fc}/><path d="M13.5 20.5 A7 7 0 0 0 20.5 9.5 M17.5 9.5 H20.5 V6.5" ' + st(2.2) + '/>',
 }
 

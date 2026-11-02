@@ -1,0 +1,976 @@
+{
+  "version": 1,
+  "number_color": "#F2C14E",
+  "keywords": {
+    "burn": {
+      "en": {
+        "name": "Burn",
+        "definition": "Fire damage over time. A burning enemy can leave a Trail while moving.",
+        "aliases": [
+          "Burn",
+          "burning",
+          "burns",
+          "yanan",
+          "yanmanın"
+        ]
+      },
+      "tr": {
+        "name": "Yanma",
+        "definition": "Zamanla ateş hasarı verir. Yanan düşman hareket ederken İz bırakabilir.",
+        "aliases": [
+          "Yanma",
+          "burning",
+          "burns",
+          "yanan",
+          "yanmanın"
+        ]
+      },
+      "color": null,
+      "family": "fire"
+    },
+    "heat": {
+      "en": {
+        "name": "Heat",
+        "definition": "Fire concept; see Burn for the damage over time status.",
+        "aliases": [
+          "Heat"
+        ]
+      },
+      "tr": {
+        "name": "Isı",
+        "definition": "Ateşle ilgili kavram; zamanla hasar durumu için Yanma konusuna bak.",
+        "aliases": [
+          "Isı"
+        ]
+      },
+      "color": null,
+      "family": "fire"
+    },
+    "cold": {
+      "en": {
+        "name": "Cold",
+        "definition": "Hits build Cold. Reaching the Threshold causes Freeze.",
+        "aliases": [
+          "Cold",
+          "cold stacks",
+          "soğukta"
+        ]
+      },
+      "tr": {
+        "name": "Soğuk",
+        "definition": "İsabetler Soğuk biriktirir. Eşiğe ulaşınca Donma olur.",
+        "aliases": [
+          "Soğuk",
+          "cold stacks",
+          "soğukta"
+        ]
+      },
+      "color": null,
+      "family": "ice"
+    },
+    "freeze": {
+      "en": {
+        "name": "Freeze",
+        "definition": "Stops movement temporarily. Cold builds toward this status.",
+        "aliases": [
+          "Freeze",
+          "freezes",
+          "frozen",
+          "freezing",
+          "donar",
+          "donmuş",
+          "donduğu",
+          "donunca"
+        ]
+      },
+      "tr": {
+        "name": "Donma",
+        "definition": "Hareketi geçici olarak durdurur. Soğuk birikimi bu duruma yol açar.",
+        "aliases": [
+          "Donma",
+          "freezes",
+          "frozen",
+          "freezing",
+          "donar",
+          "donmuş",
+          "donduğu",
+          "donunca"
+        ]
+      },
+      "color": null,
+      "family": "ice"
+    },
+    "slow": {
+      "en": {
+        "name": "Chill / Slow",
+        "definition": "Reduces movement speed for its duration.",
+        "aliases": [
+          "Chill / Slow",
+          "chill",
+          "slow",
+          "slows",
+          "slowed",
+          "üşüme",
+          "yavaşlatır",
+          "yavaşlama"
+        ]
+      },
+      "tr": {
+        "name": "Üşüme / Yavaşlatma",
+        "definition": "Süresi boyunca hareket hızını azaltır.",
+        "aliases": [
+          "Üşüme / Yavaşlatma",
+          "chill",
+          "slow",
+          "slows",
+          "slowed",
+          "üşüme",
+          "yavaşlatır",
+          "yavaşlama"
+        ]
+      },
+      "color": null,
+      "family": "ice"
+    },
+    "wet": {
+      "en": {
+        "name": "Wet",
+        "definition": "Water status: increases electric damage, hastens Freeze and shortens Burn.",
+        "aliases": [
+          "Wet",
+          "wets",
+          "ıslak",
+          "ıslatır"
+        ]
+      },
+      "tr": {
+        "name": "Islaklık",
+        "definition": "Su durumu: elektrik hasarını artırır, Donmayı hızlandırır ve Yanmayı kısaltır.",
+        "aliases": [
+          "Islaklık",
+          "wets",
+          "ıslak",
+          "ıslatır"
+        ]
+      },
+      "color": null,
+      "family": "water"
+    },
+    "shred": {
+      "en": {
+        "name": "Shred",
+        "definition": "Reduces armor, increasing physical damage taken.",
+        "aliases": [
+          "Shred",
+          "armor shred",
+          "zırhı"
+        ]
+      },
+      "tr": {
+        "name": "Zırh aşındırma",
+        "definition": "Zırhı azaltarak alınan fiziksel hasarı artırır.",
+        "aliases": [
+          "Zırh aşındırma",
+          "armor shred",
+          "zırhı"
+        ]
+      },
+      "color": null,
+      "family": "stone"
+    },
+    "bleed": {
+      "en": {
+        "name": "Bleed",
+        "definition": "Damage when the affected enemy moves a tile, including forced movement.",
+        "aliases": [
+          "Bleed",
+          "bleeding",
+          "kanayan",
+          "kanamanın"
+        ]
+      },
+      "tr": {
+        "name": "Kanama",
+        "definition": "Etkilenen düşman bir karo ilerlediğinde hasar verir; zorunlu hareket de sayılır.",
+        "aliases": [
+          "Kanama",
+          "bleeding",
+          "kanayan",
+          "kanamanın"
+        ]
+      },
+      "color": null,
+      "family": "blood"
+    },
+    "poison": {
+      "en": {
+        "name": "Poison",
+        "definition": "Damage over time. Stacks strengthen it up to its stated limit.",
+        "aliases": [
+          "Poison",
+          "poisoned",
+          "zehirli",
+          "zehirler",
+          "zehrin"
+        ]
+      },
+      "tr": {
+        "name": "Zehir",
+        "definition": "Zamanla hasar verir. Yığınlar belirtilen sınıra kadar etkisini artırır.",
+        "aliases": [
+          "Zehir",
+          "poisoned",
+          "zehirli",
+          "zehirler",
+          "zehrin"
+        ]
+      },
+      "color": null,
+      "family": "poison"
+    },
+    "blind": {
+      "en": {
+        "name": "Blind",
+        "definition": "Lowers enemy attack accuracy for its duration.",
+        "aliases": [
+          "Blind",
+          "blinds",
+          "dazzle",
+          "kamaştırır"
+        ]
+      },
+      "tr": {
+        "name": "Körlük",
+        "definition": "Süresi boyunca düşman saldırılarının isabet oranını düşürür.",
+        "aliases": [
+          "Körlük",
+          "blinds",
+          "dazzle",
+          "kamaştırır"
+        ]
+      },
+      "color": null,
+      "family": "light"
+    },
+    "stun": {
+      "en": {
+        "name": "Stun",
+        "definition": "Temporarily prevents movement. An ICD can limit repeat applications.",
+        "aliases": [
+          "Stun",
+          "stuns",
+          "shock",
+          "sersemletir",
+          "sersemlettiğinde",
+          "şok"
+        ]
+      },
+      "tr": {
+        "name": "Sersemletme",
+        "definition": "Hareketi geçici olarak durdurur. Tekrar uygulama ICD ile sınırlanabilir.",
+        "aliases": [
+          "Sersemletme",
+          "stuns",
+          "shock",
+          "sersemletir",
+          "sersemlettiğinde",
+          "şok"
+        ]
+      },
+      "color": null,
+      "family": "electric"
+    },
+    "charge": {
+      "en": {
+        "name": "Charge",
+        "definition": "Electric hits build Charge. At the Threshold it discharges for damage and Stun.",
+        "aliases": [
+          "Charge",
+          "charges",
+          "charged",
+          "yüklü",
+          "yükte"
+        ]
+      },
+      "tr": {
+        "name": "Yük",
+        "definition": "Elektrik isabetleri Yük biriktirir. Eşikte boşalarak hasar ve Sersemletme uygular.",
+        "aliases": [
+          "Yük",
+          "charges",
+          "charged",
+          "yüklü",
+          "yükte"
+        ]
+      },
+      "color": null,
+      "family": "electric"
+    },
+    "mana_mark": {
+      "en": {
+        "name": "Mana mark",
+        "definition": "Routes a share of actual damage to the Mana income budget; each hit is converted only once.",
+        "aliases": [
+          "Mana mark",
+          "marked",
+          "işaretli",
+          "işaretlenir"
+        ]
+      },
+      "tr": {
+        "name": "Mana işareti",
+        "definition": "Gerçek hasarın bir payını Mana gelir bütçesine aktarır; her isabet yalnız bir kez dönüştürülür.",
+        "aliases": [
+          "Mana işareti",
+          "marked",
+          "işaretli",
+          "işaretlenir"
+        ]
+      },
+      "color": null,
+      "family": "mana"
+    },
+    "graft": {
+      "en": {
+        "name": "Graft",
+        "definition": "Connects one picked Donor ability to a Host ability. The host event delivers its converted effects.",
+        "aliases": [
+          "Graft",
+          "grafts",
+          "grafted",
+          "aşılar",
+          "aşıdan",
+          "aşılandığında",
+          "aşıları"
+        ]
+      },
+      "tr": {
+        "name": "Aşı",
+        "definition": "Donörün seçilmiş bir yeteneğini Taşıyıcı yeteneğe bağlar. Taşıyıcı olay, dönüştürülmüş etkileri uygular.",
+        "aliases": [
+          "Aşı",
+          "grafts",
+          "grafted",
+          "aşılar",
+          "aşıdan",
+          "aşılandığında",
+          "aşıları"
+        ]
+      },
+      "color": "#7FE3F0",
+      "family": null
+    },
+    "donor": {
+      "en": {
+        "name": "Donor",
+        "definition": "Rune contributing a Pick to a Graft. Only the picked ability and its branch travel in new grafts.",
+        "aliases": [
+          "Donor",
+          "donor’s",
+          "donor's",
+          "donörün"
+        ]
+      },
+      "tr": {
+        "name": "Donör",
+        "definition": "Aşıya Seçim sağlayan rün. Yeni aşılarda yalnız seçilen yetenek ve dalı taşınır.",
+        "aliases": [
+          "Donör",
+          "donor’s",
+          "donor's",
+          "donörün"
+        ]
+      },
+      "color": "#9FD3FF",
+      "family": null
+    },
+    "host": {
+      "en": {
+        "name": "Host",
+        "definition": "Rune receiving a Graft. Its ability determines when and where the Donor fires.",
+        "aliases": [
+          "Host",
+          "ana rün"
+        ]
+      },
+      "tr": {
+        "name": "Taşıyıcı",
+        "definition": "Aşıyı alan rün. Yeteneği, Donörün ne zaman ve nerede tetikleneceğini belirler.",
+        "aliases": [
+          "Taşıyıcı",
+          "ana rün"
+        ]
+      },
+      "color": "#7FE3F0",
+      "family": null
+    },
+    "pick": {
+      "en": {
+        "name": "Pick",
+        "definition": "The one Donor ability selected for a new Graft; other branches return to inventory.",
+        "aliases": [
+          "Pick",
+          "picked",
+          "selected ability",
+          "seçilmiş",
+          "seçilen"
+        ]
+      },
+      "tr": {
+        "name": "Seçim",
+        "definition": "Yeni Aşı için seçilen tek Donör yeteneği; diğer dallar envantere döner.",
+        "aliases": [
+          "Seçim",
+          "picked",
+          "selected ability",
+          "seçilmiş",
+          "seçilen"
+        ]
+      },
+      "color": "#9FD3FF",
+      "family": null
+    },
+    "grade": {
+      "en": {
+        "name": "Grade",
+        "definition": "Rune grade determines its stats and unlocked abilities.",
+        "aliases": [
+          "Grade",
+          "G1",
+          "G2",
+          "G3",
+          "G4",
+          "G5"
+        ]
+      },
+      "tr": {
+        "name": "Derece",
+        "definition": "Rün derecesi değerlerini ve açık yeteneklerini belirler.",
+        "aliases": [
+          "Derece",
+          "G1",
+          "G2",
+          "G3",
+          "G4",
+          "G5"
+        ]
+      },
+      "color": "#F2C14E",
+      "family": null
+    },
+    "tier": {
+      "en": {
+        "name": "Tier",
+        "definition": "Strength level of a Passive. Separate from rune Grade.",
+        "aliases": [
+          "Tier",
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5"
+        ]
+      },
+      "tr": {
+        "name": "Kademe",
+        "definition": "Pasifin güç seviyesi. Rün Derecesinden ayrıdır.",
+        "aliases": [
+          "Kademe",
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5"
+        ]
+      },
+      "color": "#F2C14E",
+      "family": null
+    },
+    "rarity": {
+      "en": {
+        "name": "Rarity",
+        "definition": "Tower body rarity determines its rolled attributes and passive slots.",
+        "aliases": [
+          "Rarity"
+        ]
+      },
+      "tr": {
+        "name": "Nadirlik",
+        "definition": "Kule gövdesinin nadirliği, özelliklerini ve pasif yuvalarını belirler.",
+        "aliases": [
+          "Nadirlik"
+        ]
+      },
+      "color": "#F2C14E",
+      "family": null
+    },
+    "field": {
+      "en": {
+        "name": "Field",
+        "definition": "Persistent ground effect. Fields tick on enemies inside; overlapping fields from the same graft do not stack.",
+        "aliases": [
+          "Field",
+          "fields",
+          "ground-field",
+          "alanlar",
+          "alanının",
+          "alanı"
+        ]
+      },
+      "tr": {
+        "name": "Alan",
+        "definition": "Kalıcı zemin etkisi. İçindeki düşmanlara tik uygular; aynı aşıdan doğan örtüşen alanlar üst üste hasar vermez.",
+        "aliases": [
+          "Alan",
+          "fields",
+          "ground-field",
+          "alanlar",
+          "alanının",
+          "alanı"
+        ]
+      },
+      "color": "#7FE3F0",
+      "family": null
+    },
+    "trail": {
+      "en": {
+        "name": "Trail",
+        "definition": "Field left behind a moving burning enemy. It damages enemies standing on it.",
+        "aliases": [
+          "Trail",
+          "fire trail",
+          "ateş izi",
+          "trail’s",
+          "izler",
+          "izdeki",
+          "izinin"
+        ]
+      },
+      "tr": {
+        "name": "İz",
+        "definition": "Hareket eden yanan düşmanın bıraktığı Alan. Üzerindeki düşmanlara hasar verir.",
+        "aliases": [
+          "İz",
+          "fire trail",
+          "ateş izi",
+          "trail’s",
+          "izler",
+          "izdeki",
+          "izinin"
+        ]
+      },
+      "color": null,
+      "family": "fire"
+    },
+    "summon": {
+      "en": {
+        "name": "Summon",
+        "definition": "Temporary allied entity. A grafted summon has its own lifetime and per-tower, per-graft ICD.",
+        "aliases": [
+          "Summon",
+          "summons",
+          "summoned",
+          "çağrılan",
+          "çağırır"
+        ]
+      },
+      "tr": {
+        "name": "Çağırma",
+        "definition": "Geçici dost varlık. Aşıdan doğan çağırmanın kendi ömrü ve kule/aşı başına ICD sınırı vardır.",
+        "aliases": [
+          "Çağırma",
+          "summons",
+          "summoned",
+          "çağrılan",
+          "çağırır"
+        ]
+      },
+      "color": null,
+      "family": "golem"
+    },
+    "chain": {
+      "en": {
+        "name": "Chain",
+        "definition": "Transfers an effect to nearby targets, limited by its hops and the event budget.",
+        "aliases": [
+          "Chain",
+          "bounces",
+          "bounce",
+          "seker",
+          "sekmede"
+        ]
+      },
+      "tr": {
+        "name": "Zincir",
+        "definition": "Etkiyi yakın hedeflere taşır; sekme sayısı ve olay bütçesi ile sınırlıdır.",
+        "aliases": [
+          "Zincir",
+          "bounces",
+          "bounce",
+          "seker",
+          "sekmede"
+        ]
+      },
+      "color": null,
+      "family": "electric"
+    },
+    "pierce": {
+      "en": {
+        "name": "Pierce",
+        "definition": "Continues through extra targets, with reduced power at each pierce.",
+        "aliases": [
+          "Pierce",
+          "pierces",
+          "deler",
+          "delişte"
+        ]
+      },
+      "tr": {
+        "name": "Delme",
+        "definition": "Her delişte azalan güçle ek hedeflere devam eder.",
+        "aliases": [
+          "Delme",
+          "pierces",
+          "deler",
+          "delişte"
+        ]
+      },
+      "color": null,
+      "family": "light"
+    },
+    "fragments": {
+      "en": {
+        "name": "Fragments",
+        "definition": "Secondary hits sent to nearby enemies after an impact or frozen death.",
+        "aliases": [
+          "Fragments",
+          "fragment",
+          "shards",
+          "shard",
+          "parça",
+          "parçaya",
+          "parçalarının"
+        ]
+      },
+      "tr": {
+        "name": "Parçalar",
+        "definition": "Çarpma veya donmuş ölüm sonrası yakındaki düşmanlara giden ikincil isabetler.",
+        "aliases": [
+          "Parçalar",
+          "fragment",
+          "shards",
+          "shard",
+          "parça",
+          "parçaya",
+          "parçalarının"
+        ]
+      },
+      "color": null,
+      "family": "stone"
+    },
+    "threshold": {
+      "en": {
+        "name": "Threshold",
+        "definition": "Required amount of a status before its threshold event triggers.",
+        "aliases": [
+          "Threshold",
+          "cap",
+          "maximum intensity",
+          "eşiğine",
+          "eşikte",
+          "eşiğe",
+          "tavana"
+        ]
+      },
+      "tr": {
+        "name": "Eşik",
+        "definition": "Eşik olayının tetiklenmesi için birikmesi gereken durum miktarı.",
+        "aliases": [
+          "Eşik",
+          "cap",
+          "maximum intensity",
+          "eşiğine",
+          "eşikte",
+          "eşiğe",
+          "tavana"
+        ]
+      },
+      "color": "#F2C14E",
+      "family": null
+    },
+    "cooldown": {
+      "en": {
+        "name": "Cooldown (ICD)",
+        "definition": "Minimum time between activations. Graft ICD is shared by that graft node on one tower, across all enemies.",
+        "aliases": [
+          "Cooldown (ICD)",
+          "cooldown",
+          "ICD",
+          "bekleme süresi"
+        ]
+      },
+      "tr": {
+        "name": "Bekleme süresi (ICD)",
+        "definition": "Tetiklemeler arasındaki en kısa süre. Aşı ICD sınırı bir kulede aynı aşı düğümü için tüm düşmanlar arasında ortaktır.",
+        "aliases": [
+          "Bekleme süresi (ICD)",
+          "cooldown",
+          "ICD",
+          "bekleme süresi"
+        ]
+      },
+      "color": "#F2C14E",
+      "family": null
+    },
+    "dot": {
+      "en": {
+        "name": "Damage over time",
+        "definition": "Repeated damage during a status or Field lifetime. See Burn, Poison and Bleed.",
+        "aliases": [
+          "Damage over time",
+          "DoT"
+        ]
+      },
+      "tr": {
+        "name": "Zamanla hasar",
+        "definition": "Durum veya Alan ömrü boyunca tekrarlanan hasar. Yanma, Zehir ve Kanama konularına bak.",
+        "aliases": [
+          "Zamanla hasar",
+          "DoT"
+        ]
+      },
+      "color": "#E4505E",
+      "family": null
+    },
+    "mana": {
+      "en": {
+        "name": "Mana",
+        "definition": "Currency for rune purchases and crafting. Mana effects can convert actual damage into income.",
+        "aliases": [
+          "Mana",
+          "manaya"
+        ]
+      },
+      "tr": {
+        "name": "Mana",
+        "definition": "Rün alımı ve üretimde kullanılan kaynak. Mana etkileri gerçek hasarı gelire dönüştürebilir.",
+        "aliases": [
+          "Mana",
+          "manaya"
+        ]
+      },
+      "color": null,
+      "family": "mana"
+    },
+    "mana_stone": {
+      "en": {
+        "name": "Mana stone",
+        "definition": "Currency used by the merchant for tower bodies, passives and packs.",
+        "aliases": [
+          "Mana stone",
+          "mana stones",
+          "mana taşları",
+          "mana taşını"
+        ]
+      },
+      "tr": {
+        "name": "Mana taşı",
+        "definition": "Tüccarda kule gövdesi, pasif ve paketler için kullanılan kaynak.",
+        "aliases": [
+          "Mana taşı",
+          "mana stones",
+          "mana taşları",
+          "mana taşını"
+        ]
+      },
+      "color": null,
+      "family": "mana"
+    },
+    "passive": {
+      "en": {
+        "name": "Passive",
+        "definition": "Modifier equipped in a tower passive slot. It changes the compiled rune program for that tower.",
+        "aliases": [
+          "Passive",
+          "passives",
+          "pasifler",
+          "pasifin"
+        ]
+      },
+      "tr": {
+        "name": "Pasif",
+        "definition": "Kulenin pasif yuvasına takılan değiştirici. O kulenin derlenmiş rün programını etkiler.",
+        "aliases": [
+          "Pasif",
+          "passives",
+          "pasifler",
+          "pasifin"
+        ]
+      },
+      "color": "#ECE6D6",
+      "family": null
+    },
+    "fire": {
+      "en": {
+        "name": "Fire",
+        "definition": "Damage type. Uses the amount stated by the ability or converted graft.",
+        "aliases": [
+          "Fire"
+        ]
+      },
+      "tr": {
+        "name": "Ateş",
+        "definition": "Hasar türü. Yeteneğin veya dönüştürülmüş aşının belirtilen değerini kullanır.",
+        "aliases": [
+          "Ateş"
+        ]
+      },
+      "color": null,
+      "family": "fire"
+    },
+    "ice": {
+      "en": {
+        "name": "Ice",
+        "definition": "Damage type. Uses the amount stated by the ability or converted graft.",
+        "aliases": [
+          "Ice"
+        ]
+      },
+      "tr": {
+        "name": "Buz",
+        "definition": "Hasar türü. Yeteneğin veya dönüştürülmüş aşının belirtilen değerini kullanır.",
+        "aliases": [
+          "Buz"
+        ]
+      },
+      "color": null,
+      "family": "ice"
+    },
+    "electric": {
+      "en": {
+        "name": "Electric",
+        "definition": "Damage type. Uses the amount stated by the ability or converted graft.",
+        "aliases": [
+          "Electric"
+        ]
+      },
+      "tr": {
+        "name": "Elektrik",
+        "definition": "Hasar türü. Yeteneğin veya dönüştürülmüş aşının belirtilen değerini kullanır.",
+        "aliases": [
+          "Elektrik"
+        ]
+      },
+      "color": null,
+      "family": "electric"
+    },
+    "water": {
+      "en": {
+        "name": "Water",
+        "definition": "Damage type. Uses the amount stated by the ability or converted graft.",
+        "aliases": [
+          "Water"
+        ]
+      },
+      "tr": {
+        "name": "Su",
+        "definition": "Hasar türü. Yeteneğin veya dönüştürülmüş aşının belirtilen değerini kullanır.",
+        "aliases": [
+          "Su"
+        ]
+      },
+      "color": null,
+      "family": "water"
+    },
+    "physical": {
+      "en": {
+        "name": "Physical",
+        "definition": "Damage type. Uses the amount stated by the ability or converted graft.",
+        "aliases": [
+          "Physical"
+        ]
+      },
+      "tr": {
+        "name": "Fiziksel",
+        "definition": "Hasar türü. Yeteneğin veya dönüştürülmüş aşının belirtilen değerini kullanır.",
+        "aliases": [
+          "Fiziksel"
+        ]
+      },
+      "color": null,
+      "family": "stone"
+    },
+    "light": {
+      "en": {
+        "name": "Light",
+        "definition": "Damage type. Uses the amount stated by the ability or converted graft.",
+        "aliases": [
+          "Light"
+        ]
+      },
+      "tr": {
+        "name": "Işık",
+        "definition": "Hasar türü. Yeteneğin veya dönüştürülmüş aşının belirtilen değerini kullanır.",
+        "aliases": [
+          "Işık"
+        ]
+      },
+      "color": null,
+      "family": "light"
+    },
+    "blood": {
+      "en": {
+        "name": "Blood",
+        "definition": "Damage type. Uses the amount stated by the ability or converted graft.",
+        "aliases": [
+          "Blood"
+        ]
+      },
+      "tr": {
+        "name": "Kan",
+        "definition": "Hasar türü. Yeteneğin veya dönüştürülmüş aşının belirtilen değerini kullanır.",
+        "aliases": [
+          "Kan"
+        ]
+      },
+      "color": null,
+      "family": "blood"
+    },
+    "impact": {
+      "en": {
+        "name": "Impact",
+        "definition": "Damage type. Uses the amount stated by the ability or converted graft.",
+        "aliases": [
+          "Impact"
+        ]
+      },
+      "tr": {
+        "name": "Çarpma",
+        "definition": "Hasar türü. Yeteneğin veya dönüştürülmüş aşının belirtilen değerini kullanır.",
+        "aliases": [
+          "Çarpma"
+        ]
+      },
+      "color": null,
+      "family": "meteor"
+    },
+    "lava": {
+      "en": {
+        "name": "Lava",
+        "definition": "Damage type. Uses the amount stated by the ability or converted graft.",
+        "aliases": [
+          "Lava"
+        ]
+      },
+      "tr": {
+        "name": "Lav",
+        "definition": "Hasar türü. Yeteneğin veya dönüştürülmüş aşının belirtilen değerini kullanır.",
+        "aliases": [
+          "Lav"
+        ]
+      },
+      "color": null,
+      "family": "volcano"
+    }
+  }
+}

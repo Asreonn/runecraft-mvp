@@ -84,6 +84,7 @@ func _init(g, h) -> void:
 	detail.add_theme_color_override("default_color", S.TEXT_DIM)
 	detail.add_theme_constant_override("line_separation", 3)
 	plaque.add_child(detail)
+	hud.tips.bind_keywords(detail)
 	resized.connect(_layout)
 
 

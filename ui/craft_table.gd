@@ -219,9 +219,9 @@ func update_cost() -> void:
 func _slot_tip(a: Dictionary, locked: bool) -> String:
 	var b = game.craft.base
 	var t := "[b][color=#ECE6D6]%s[/color][/b]\n" % game.rl.ability_name(b.rune, a.id)
-	t += "[color=#C4BEB0]%s[/color]\n" % game.rl.slot_trigger(b.rune, a.id)
 	if locked:
 		return t + "[color=#8C877D]%s[/color]" % T.t("tip_ability_locked", {"g": int(a.grade)})
+	t += "[color=#C4BEB0]%s[/color]\n" % game.rl.ability_text(b.rune, a.id, int(b.grade))
 	t += "[color=#8C877D]%s[/color]\n" % game.rl.carrier_name(a.carrier)
 	var existing: Array = b.grafts.get(a.id, [])
 	var pend: Array = game.craft.pending.get(a.id, [])

@@ -66,6 +66,7 @@ func _craft_page(content: Rect2) -> Control:
 	ch.add_theme_constant_override("separation", 8)
 	hud.struct_cap = RichTextLabel.new()
 	hud.struct_cap.bbcode_enabled = true
+	hud.tips.bind_keywords(hud.struct_cap)
 	hud.struct_cap.scroll_active = true
 	hud.struct_cap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hud.struct_cap.add_theme_font_override("normal_font", S.font("body"))

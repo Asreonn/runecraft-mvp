@@ -1,9 +1,6 @@
 extends Control
-## Options of the selected tower, shown in the game world around the tower itself (user, 2026-11-01): a name plate
-## above it and three carved stone medallions in an arc — Inspect, Remove rune, Sell (Penpot "Kit v6 · world tower
-## actions": rcui / act_*, icon_act_*, act_plate). It follows the tower on screen
-## every frame (pan, zoom, Q/E turns) and stays inside the free part of the screen. Hovering a button names the
-## action on the plate. The bottom-left tower card stays (rune socket drop target, details).
+## Selected tower actions live below its base in screen space. The automatic bottom-left card carries
+## the tower identity; this strip only contains Remove rune, Sell and the existing passive drop targets.
 
 const Towers := preload("res://scripts/towers.gd")
 const Slot := preload("res://ui/slot.gd")
@@ -14,13 +11,10 @@ const RV := preload("res://ui/rune_view.gd")
 const T := preload("res://ui/i18n.gd")
 const HW := preload("res://ui/hud_widgets.gd")
 const COIN := 56.0
-const ARC := [Vector2(-68, 14), Vector2(0, 0), Vector2(68, 14)]     # inspect · remove · sell, above the rune
+const ARC := [Vector2(-62, 0), Vector2(6, 0)]
 
 var hud
 var game
-var plate: PanelContainer
-var plate_lbl: Label
-var plate_icon: TextureRect
 var buttons: Array[Button] = []
 var sell_lbl: Label
 var passive_slots: Array = []
@@ -33,25 +27,7 @@ func setup(h) -> void:
 	game = h.game
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_preset(Control.PRESET_TOP_LEFT)
-	plate = PanelContainer.new()
-	plate.add_theme_stylebox_override("panel", UISkin.box("act_plate", Vector4(14, 10, 14, 12), Vector4(16, 5, 16, 9)))
-	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	plate_lbl = S.label("", 15, S.TRIM_LIGHT, "bold")
-	plate_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var plate_row := HBoxContainer.new()
-	plate_row.add_theme_constant_override("separation", 6)
-	plate_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	plate_icon = TextureRect.new()             # the tower's class (Penpot rcui / icon_class_*)
-	plate_icon.custom_minimum_size = Vector2(20, 20)
-	plate_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	plate_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	plate_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	plate_row.add_child(plate_icon)
-	plate_row.add_child(plate_lbl)
-	plate.add_child(plate_row)
-	add_child(plate)
-	var defs := [["inspect", func(): hud.inspect(_tower.rune, {"kind": "tower", "tower": _tower})],
-		["remove", func(): game.unsocket(_tower)],
+	var defs := [["remove", func(): game.unsocket(_tower)],
 		["sell", func(): game.sell_tower(_tower)]]
 	for i in defs.size():
 		var b := Button.new()
@@ -76,34 +52,19 @@ func setup(h) -> void:
 		b.mouse_entered.connect(func():
 			_hover = k
 			HW.pop(b, 1.08)
-			_label())
+			hud.show_tip(T.t("remove") if k == 0 else T.t("sell_refund", {"n": game.economy.tower_refund(_tower)}), b))
 		b.mouse_exited.connect(func():
 			if _hover == k:
 				_hover = -1
-				_label())
+				hud.hide_tip(b))
 		add_child(b)
 		buttons.append(b)
 	sell_lbl = S.label("", 12, Color.WHITE, "bold")
 	sell_lbl.add_theme_color_override("font_outline_color", Color("#100F14"))
 	sell_lbl.add_theme_constant_override("outline_size", 5)
 	sell_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	buttons[2].add_child(sell_lbl)
+	buttons[1].add_child(sell_lbl)
 	visible = false
-
-
-func _label() -> void:
-	if _tower == null:
-		return
-	if _hover >= 0:
-		plate_icon.visible = false
-		plate_lbl.text = [T.t("inspect"), T.t("remove"), T.t("sell_refund", {"n": game.economy.tower_refund(_tower)})][_hover]
-		plate_lbl.add_theme_color_override("font_color", S.TRIM_LIGHT)
-		return
-	plate_icon.visible = true
-	plate_icon.texture = UISkin.tex("icon_class_" + _tower.tower_class)
-	plate_lbl.text = "%s · %s" % [T.t("class_" + _tower.tower_class), T.t("rarity_" + _tower.rarity)]
-	plate_lbl.add_theme_color_override("font_color", RV.grade_color(int(Towers.data().rarities[_tower.rarity].grade)).lerp(S.TRIM_LIGHT, 0.45))
-
 
 
 ## Called by the HUD on every refresh (selection, rune, money changed).
@@ -118,10 +79,8 @@ func refresh() -> void:
 	if t == null:
 		return
 	buttons[0].disabled = t.rune == null
-	buttons[1].disabled = t.rune == null
 	_passives()
 	sell_lbl.text = "+%d" % game.economy.tower_refund(t)
-	_label()
 
 
 func _pop_in() -> void:
@@ -141,19 +100,22 @@ func _process(_dt: float) -> void:
 	if _tower == null or not is_instance_valid(_tower) or game.cam == null:
 		visible = false
 		return
-	# anchor: just above the rune; keep the whole ring inside the free screen (left of the right panel)
-	var a: Vector2 = game.cam.unproject_position(_tower.global_position + Vector3(0, _tower.RUNE_Y + 0.75, 0))
+	# Anchor to the foot of the tower, so neither rune nor silhouette is covered.
+	var a: Vector2 = game.cam.unproject_position(_tower.global_position) + Vector2(0, 18)
 	var vp := get_viewport_rect().size
-	var free_right: float = vp.x - (32.0 if hud.panel_collapsed else hud.PANEL_W + 16.0)             # left edge of the right panel
-	a.x = clampf(a.x, 110.0, free_right - 110.0)
-	a.y = clampf(a.y, 150.0, vp.y - 74.0)
+	var free_right: float = vp.x - (32.0 if hud.panel_collapsed else hud.PANEL_W + 16.0)
+	var half_w := maxf(68, float(passive_slots.size()) * 25)
+	a.x = clampf(a.x, half_w + 8, maxf(half_w + 8, free_right - half_w - 8))
+	var strip_h := 106.0 if not passive_slots.is_empty() else COIN
+	a.y = clampf(a.y, 110, vp.y - strip_h - 8)
+	var strip := Rect2(a - Vector2(half_w, 0), Vector2(half_w * 2, strip_h))
+	if hud.tower_card != null and hud.tower_card.visible and strip.intersects(hud.tower_card.get_global_rect()):
+		a.x = minf(free_right - half_w - 8, hud.tower_card.get_global_rect().end.x + half_w + 8)
 	for i in buttons.size():
-		buttons[i].position = a + ARC[i] - Vector2(COIN, COIN) * 0.5 - Vector2(0, COIN * 0.5)
+		buttons[i].position = (a + ARC[i]).round()
 	for i in passive_slots.size():
-		passive_slots[i].position = a + Vector2((float(i) - float(passive_slots.size() - 1) * 0.5) * 50.0 - 22.0, 24.0)
+		passive_slots[i].position = (a + Vector2((float(i) - float(passive_slots.size() - 1) * 0.5) * 50 - 22, 62)).round()
 	sell_lbl.position = Vector2(COIN - sell_lbl.size.x - 2, COIN - 14)
-	plate.reset_size()
-	plate.position = a - Vector2(plate.size.x * 0.5, COIN + 34)
 
 
 func _passives() -> void:

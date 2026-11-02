@@ -539,6 +539,32 @@ Kullanıcı: "UI geliştirmeleri çok önemli, QoL özellikleri çok önemli; he
 ### AF-F Kullanıcı düzeltmeleri (2026-11-03, QoL sonrası)
 - [ ] AF19 Tüccardaki X (kapat) gereksiz → kaldır
 - [ ] AF20 Üstte kenar boşluğu: bazı öğeler üst dekoratif çerçeveyle (yosun / taş) çakışıyor
-- [ ] AF21 Tüccar sağ paneldeki sekmelerden biri olsun (kayan ayrı panel yerine sekme); gezgin tüccara tıklayınca da aynı sekme o tüccarın stoğuyla açılır
-- [ ] AF22 Menü sekmesi kalksın; menü ekranın sağ üstünde bir buton (zaten oyunu durduruyor)
-- [ ] AF23 Kule envanteri (cephanelik) rün envanterinin altına, envanter bölümüne; "Kuleler" sekmesi "Tüccar" sekmesine dönüşür; rün tek satışları (mana) da tüccar sekmesine taşınır
+- [!] AF21 (yerine AG geçti) Tüccar sağ paneldeki sekmelerden biri olsun (kayan ayrı panel yerine sekme); gezgin tüccara tıklayınca da aynı sekme o tüccarın stoğuyla açılır
+- [!] AF22 (yerine AG geçti) Menü sekmesi kalksın; menü ekranın sağ üstünde bir buton (zaten oyunu durduruyor)
+- [!] AF23 (yerine AG geçti) Kule envanteri (cephanelik) rün envanterinin altına, envanter bölümüne; "Kuleler" sekmesi "Tüccar" sekmesine dönüşür; rün tek satışları (mana) da tüccar sekmesine taşınır
+
+## AG — UI yenilemesi v2: oyun alanını serbest bırak (kullanıcı, 2026-11-03)
+
+Kullanıcının yapıştırdığı yön (özet): sürekli açık sağ panel kalksın, rün envanteri ve armory gerektiğinde açılan çekmece; kule eylemleri kulenin çevresinde, ayrıntı yalnız istenince; crafting ayrı ve geniş bir rün tezgâhı (donör sürüklenirken olası bağlantılar aydınlanır, seçilen yetenek ağacı önizlenir, geçersiz bağlantılar açıkça görünür, craft sonucu otomatik envantere); tüccar vitrin gibi (kule gövdesi / pasif / paket farklı siluetli kartlar; fiyat, satın alma ve gideceği envanter tek bakışta); paket açılışı küçük bir ritüel (mühür kırılır, kartlar sırayla, nadirlik ses + kısa animasyon + kart davranışıyla, seçimde kıyaslama kolay); VFX etkileşim geri bildirimi (graft kurulunca çizgiden enerji akışı, craftta rünler merkeze çekilir, satın almada taş parıltıyla ilgili yuvaya gider; sürekli parlayan değil, eyleme tepki veren ekran).
+
+Kullanıcının ek notları:
+- [ ] AG1 Paket kartlarında, ışıklarda, köşelerde dekorasyonla çakışma var (kartlar / çerçeve köşe taşları / yosun)
+- [ ] AG2 "Add a rune to an ability" ipucu yazısı kalksın
+- [ ] AG3 İki tane Cancel butonu var → tek
+- [ ] AG4 Craft + Cancel toplam genişliği panel genişliğine eşit; sağdaki boşluk gereksiz
+- [ ] AG5 Rün fiyatları ayrı bir bedel rozetiyle (badge), daha kompakt; genel dekorasyon havası korunur
+- [x] AG6 İpuçları önce yeteneğin **kendisi ne yaptığını** anlatsın (ör. Ateş İzi: tetik + aşı davranışı değil, önce kendi etkisi), sonra aşı davranışı; dil daha iyi
+- [x] AG7 Kullanıcının kaydı: Kovan ısırığına Volkan aşıladı, "her yerde sürekli volkan doğar" sandı, olmadı — açıklama aşıdan doğan çağırmanın sınırlarını (aynı anda kaç tane, ne sıklıkla, ömür / ICD) açıkça söylemeli
+- [x] AG8 PoE2 gibi renkli anahtar kelimeler (keyword) açıklamalarda; **Alt basılı tutunca** ipucu kilitlenir, fare içinde gezdirilip anahtar kelimelerin üstüne gelince iç içe yeni bilgi panelleri açılır
+- [x] AG9 Menü sekme olmasın; ekranın sağ üstünde buton, ortada açılan modal (oyunu durdurur)
+- [x] AG10 Kule oyun içi UI'ı kötü: Inspect butonu gereksiz (sol alttaki inceleme paneli zaten otomatik açılıyor); tıklayınca rün çıkar / sat / pasif ekle eylemleri kulenin **altında** görünsün; kule adı üstte gereksiz (incelemede zaten var)
+
+Yeniden tasarım görevleri (Penpot önce, kullanıcı onayıyla uygulama):
+- [~] AG11 Bilgi mimarisi + ekran taslakları (Penpot "05 Screens"): serbest oyun alanı HUD'u, envanter / armory çekmecesi, kule bağlam eylemleri, menü modalı — S1 (oyun ekranı: açık taş HUD, Start wave bar altında yalnız dalga arası, alt dock Envanter I / Tezgâh C / Tüccar B, sol alt kule kartı, kule altı eylemler; kapsayıcı iç boşluğu çerçeve + 12 px, kenarlar 24 px) hazır `docs/ui_overhaul/v8_s1_play.png`; S2 çekmece yapımda
+- [ ] AG12 Geniş rün tezgâhı ekranı (crafting deneyimi): bağlantı aydınlatma, yetenek ağacı önizlemesi, geçersiz bağlantı gösterimi, otomatik envantere gidiş
+- [ ] AG13 Tüccar vitrini: siluetle ayrışan kart aileleri (kule gövdesi / pasif / paket / rün), fiyat rozeti, hedef envanter işareti
+- [ ] AG14 Paket ritüeli: mühür, sıralı açılış, nadirlik sesi + animasyon + kart davranışı, kıyaslama düzeni
+- [ ] AG15 Etkileşim VFX'i: graft enerji akışı, craft çekimi, satın alma parıltı uçuşu (sürekli parlama yok)
+- [ ] AG16 Uygulama (taslak onayından sonra): çekmece HUD, tezgâh, vitrin, ritüel, VFX; beş çözünürlük GPU kabulü
+
+AG6–AG10 uygulama kaydı (Codex c2, 2026-11-03): önce kendi etki açıklaması, gerçek aşı/çağırma sınırları, 41 kavramlık EN/TR sözlük ve Alt-kilitli iç içe ipuçları, merkez menü ve kule altı Rün çıkar/Sat/pasif yuvaları uygulandı. Mekanik spec ve Python değişmedi. Başsız kabul 5214/5214 (yeni dosya 951/951); Python ve gerçek sandbox sonucu yeşil. AG8–AG10 görsel kabulü için [~]: güncellenmiş GPU matrisi Claude tarafından çalıştırılacak. Import kontrolü sandbox TCP soketi engeliyle, düzen kontrolü görev kopyasında üretim/work/_build klasörleri bulunmadığı için host kapısıdır; geçiş sayılmadı. Ayrıntılar görev REPORT.md dosyasında.

@@ -12,11 +12,11 @@
         },
         "burn": {
           "name": "Burn",
-          "desc": "Hits burn: {burn_dps}/s × {burn_dur} s."
+          "desc": "Hits apply Burn for {burn_dur} s, dealing {burn_dps} fire damage per second."
         },
         "fire_trail": {
           "name": "Fire Trail",
-          "desc": "Burning enemies leave a trail lasting {trail_dur} s; enemies in it take {trail_dps} fire damage/s."
+          "desc": "Burning enemies leave a fire trail while moving. Each trail lasts {trail_dur} s and deals {trail_dps} fire damage per second to enemies on it."
         }
       }
     },
@@ -70,7 +70,7 @@
       "abilities": {
         "poison_tick": {
           "name": "Poison Tick",
-          "desc": "Hits poison: {dps}/s × {dur} s."
+          "desc": "Hits apply Poison for {dur} s, dealing {dps} poison damage per second."
         },
         "toxic_stack": {
           "name": "Toxic Stacks",
@@ -122,7 +122,7 @@
         },
         "fragments": {
           "name": "Stone Fragments",
-          "desc": "On impact, {frags} fragments carry 50% of the hit to nearby enemies."
+          "desc": "On impact, {frags} fragments hit nearby enemies for 50% of the original damage."
         },
         "concussion": {
           "name": "Concussion",
@@ -184,11 +184,11 @@
         },
         "meteor_fragments": {
           "name": "Impact Fragments",
-          "desc": "{frags} fragments carry 50% damage to nearby enemies."
+          "desc": "On impact, {frags} fragments hit nearby enemies for 50% of the original damage."
         },
         "meteor_shower": {
           "name": "Meteor Shower",
-          "desc": "{minis} small meteors land around the main impact (40%)."
+          "desc": "{minis} small meteors land around the main impact, each dealing 40% of its damage."
         }
       }
     },
@@ -202,15 +202,15 @@
         },
         "splash": {
           "name": "Lava Splash",
-          "desc": "Blobs splash within {splash_r} tiles on impact (60%)."
+          "desc": "Lava blobs deal 60% of their damage to enemies within {splash_r} tiles of impact."
         },
         "wide_eruption": {
           "name": "Wide Eruption",
-          "desc": "Each eruption sends {blobs} blobs at different targets."
+          "desc": "Each eruption sends {blobs} lava blobs at different targets."
         },
         "lava_pool": {
           "name": "Lava Pool",
-          "desc": "Blobs leave a lava pool lasting {pool_dur} s: {pool_dps}/s."
+          "desc": "Lava blobs leave a pool for {pool_dur} s. Enemies in it take {pool_dps} lava damage per second."
         }
       }
     },
@@ -228,7 +228,7 @@
         },
         "ground_slam": {
           "name": "Ground Slam",
-          "desc": "Every {slam_every} hits, slams the ground within {slam_r} tiles."
+          "desc": "Every {slam_every} punches, the golem slams enemies within {slam_r} tiles for its punch damage."
         }
       }
     },
@@ -238,7 +238,7 @@
       "abilities": {
         "beetle_bite": {
           "name": "Beetle Bite",
-          "desc": "Creates a hive for {life} s; up to {beetles} beetles, {bite} damage per bite."
+          "desc": "Creates a hive for {life} s with up to {beetles} beetles. Each bite deals {bite} physical damage."
         },
         "brood": {
           "name": "Brood",
@@ -256,7 +256,7 @@
       "abilities": {
         "mana_siphon": {
           "name": "Mana Siphon",
-          "desc": "{hit} mana damage; {siphon_pct}% of damage in this event becomes mana. When grafted, also converts the base rune's damage on that ability."
+          "desc": "{hit} mana damage; converts {siphon_pct}% of damage in this event into mana."
         },
         "mana_mark": {
           "name": "Mana Mark",
@@ -366,31 +366,31 @@
     "default": "bounces"
   },
   "templates": {
-    "slot_trigger_freeze": "Grafts trigger on the enemy when it freezes.",
-    "slot_trigger_burn_tick": "Grafts trigger on the burning enemy on every burn tick.",
-    "slot_trigger_frozen_death": "When a frozen enemy dies, grafts trigger on enemies hit by its shards.",
-    "slot_trigger_discharge": "Grafts trigger on the charged enemy when its charge discharges.",
-    "slot_trigger_poison_tick": "Grafts trigger on the poisoned enemy on every poison tick.",
-    "slot_trigger_poison_cap": "Grafts trigger on the poisoned enemy when its poison stacks reach the cap.",
-    "slot_trigger_bleed_cap": "Grafts trigger on the bleeding enemy when its bleed intensity reaches the cap.",
-    "slot_trigger_stun": "Grafts trigger on the enemy when this ability stuns it.",
-    "slot_trigger_crystal_death": "When the marked enemy dies and crystallizes, grafts trigger on a nearby enemy.",
-    "slot_trigger_projectile_hit": "Grafts trigger on every hit, on the enemy hit.",
-    "slot_trigger_dot_tick": "Grafts trigger on the affected enemy on every damage tick.",
-    "slot_trigger_status_apply": "Grafts trigger on the enemy when this status is applied.",
-    "slot_trigger_threshold": "Grafts trigger on the affected enemy when this ability reaches its threshold.",
-    "slot_trigger_retarget": "Grafts trigger on each new enemy reached by this effect.",
-    "slot_trigger_impact_area": "Grafts trigger on every enemy hit by this area effect.",
-    "slot_trigger_movement": "Grafts trigger on the bleeding enemy whenever it moves one tile.",
-    "slot_trigger_impact_hit": "Grafts trigger on each enemy hit by this impact.",
-    "slot_trigger_entity_attack": "Grafts trigger on the enemy hit by each summon attack.",
-    "slot_trigger_field": "Grafts trigger on enemies affected by each ground-field tick.",
-    "slot_trigger_defense": "Grafts trigger on the attacking enemy when the summon takes a hit.",
-    "slot_trigger_spawn": "Grafts trigger on the target when a summon is born, or on its first attack if no target exists at birth.",
-    "slot_trigger_mark": "Grafts trigger on the enemy when the swarm selects its focus target.",
-    "slot_trigger_death": "Grafts trigger when an enemy affected by this ability dies.",
-    "slot_trigger_heal": "Grafts trigger on the affected enemy when it receives healing.",
-    "slot_trigger_forced_move": "Grafts trigger on the enemy when this ability pushes it.",
+    "slot_trigger_freeze": "Grafts here: donor effects trigger on the enemy when it freezes.",
+    "slot_trigger_burn_tick": "Grafts here: donor effects trigger on the burning enemy on every burn tick.",
+    "slot_trigger_frozen_death": "Grafts here: When a frozen enemy dies, donor effects trigger on enemies hit by its shards.",
+    "slot_trigger_discharge": "Grafts here: donor effects trigger on the charged enemy when its charge discharges.",
+    "slot_trigger_poison_tick": "Grafts here: donor effects trigger on the poisoned enemy on every poison tick.",
+    "slot_trigger_poison_cap": "Grafts here: donor effects trigger on the poisoned enemy when its poison stacks reach the cap.",
+    "slot_trigger_bleed_cap": "Grafts here: donor effects trigger on the bleeding enemy when its bleed intensity reaches the cap.",
+    "slot_trigger_stun": "Grafts here: donor effects trigger on the enemy when this ability stuns it.",
+    "slot_trigger_crystal_death": "Grafts here: When the marked enemy dies and crystallizes, donor effects trigger on a nearby enemy.",
+    "slot_trigger_projectile_hit": "Grafts here: donor effects trigger on every hit, on the enemy hit.",
+    "slot_trigger_dot_tick": "Grafts here: donor effects trigger on the affected enemy on every damage tick.",
+    "slot_trigger_status_apply": "Grafts here: donor effects trigger on the enemy when this status is applied.",
+    "slot_trigger_threshold": "Grafts here: donor effects trigger on the affected enemy when this ability reaches its threshold.",
+    "slot_trigger_retarget": "Grafts here: donor effects trigger on each new enemy reached by this effect.",
+    "slot_trigger_impact_area": "Grafts here: donor effects trigger on every enemy hit by this area effect.",
+    "slot_trigger_movement": "Grafts here: donor effects trigger on the bleeding enemy whenever it moves one tile.",
+    "slot_trigger_impact_hit": "Grafts here: donor effects trigger on each enemy hit by this impact.",
+    "slot_trigger_entity_attack": "Grafts here: donor effects trigger on the enemy hit by each summon attack.",
+    "slot_trigger_field": "Grafts here: donor effects hit each enemy on the field once per second.",
+    "slot_trigger_defense": "Grafts here: donor effects trigger on the attacking enemy when the summon takes a hit.",
+    "slot_trigger_spawn": "Grafts here: donor effects trigger on the target when a summon is born, or on its first attack if no target exists at birth.",
+    "slot_trigger_mark": "Grafts here: donor effects trigger on the enemy when the swarm selects its focus target.",
+    "slot_trigger_death": "Grafts here: donor effects trigger when an enemy affected by this ability dies.",
+    "slot_trigger_heal": "Grafts here: donor effects trigger on the affected enemy when it receives healing.",
+    "slot_trigger_forced_move": "Grafts here: donor effects trigger on the enemy when this ability pushes it.",
     "spec_load": "Cannot load rune mechanics: {path}",
     "error": "{code}: {message}",
     "parse_unparsable": "unparsable recipe: {text}",
@@ -439,7 +439,7 @@
     "op_fragments": "{count} fragments ({pct}%)",
     "op_meteors": "{count} small meteors ({pct}%)",
     "lava_pool": "lava pool",
-    "op_field": "{kind} for {dur} s ({effects}/s)",
+    "op_field": "{kind} for {dur} s: {effects} each second.",
     "op_armor": "golem takes {pct}% less damage",
     "title_grafts": "  · {count} grafts, depth {depth}",
     "ability_locked": "  🔒 {ability} (unlocks {unlock})",
@@ -451,9 +451,14 @@
     "cost_note": "Runes are bought and combined with mana; towers are built with mana stones.",
     "locale_load": "Cannot load rune locale: {path}",
     "locale_invalid": "Invalid rune locale: {path}",
-    "op_mini": "{kind}{life} ({effects}; at most once every {icd} s)",
+    "op_mini": "{kind}{life}: {effects}; at most 1 from this graft per tower at a time; at most once every {icd} s, after the previous one ends.",
     "op_mini_life": " for {life} s",
-    "op_off_carrier": " (off-carrier: at most once every {icd} s)"
+    "op_off_carrier": " (off-carrier: at most once every {icd} s)",
+    "op_mini_meteor": "{kind}: {effects}; impact after {delay} s; at most 1 pending impact from this graft per tower, at most once every {icd} s.",
+    "op_field_limits": " At most {cap} fields per tower in total; new fields replace the oldest at the limit. Overlapping fields from this graft do not stack. {cadence}",
+    "op_field_event": "Created by each triggering event; no extra cooldown.",
+    "op_field_icd": "Created at most once every {icd} s by this graft.",
+    "mana_graft_note": " Also converts the host ability’s damage when grafted here."
   },
   "status_ops": {
     "frozen": "freeze",
@@ -713,6 +718,9 @@
     "offer_type_pack": "Pack",
     "cancel": "Cancel",
     "panel_expand": "Expand panel (Tab)",
-    "panel_collapse": "Collapse panel (Tab)"
+    "panel_collapse": "Collapse panel (Tab)",
+    "graft_conversion": "Grafted here:",
+    "tip_alt": "Hold Alt to explore keywords.",
+    "menu_open": "Menu (Esc)"
   }
 }

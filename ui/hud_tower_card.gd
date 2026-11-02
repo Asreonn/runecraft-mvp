@@ -1,6 +1,6 @@
 extends RefCounted
-## Selected-tower card (bottom left): socket, name, DPS / mana. Its actions (Inspect / Remove / Sell) moved to the
-## options around the tower in the world (tower_ring.gd, user 2026-11-01).
+## Selected-tower card (bottom left): socket, name, DPS / mana. Remove / Sell and passive slots live below
+## the selected tower; the full rune inspector remains available by right-clicking its socket.
 ## Part of the HUD, split out of hud.gd: hud.gd keeps every public member (tests, game.gd and the inspector use
 ## them), this file holds the code that builds / updates them through `hud`.
 

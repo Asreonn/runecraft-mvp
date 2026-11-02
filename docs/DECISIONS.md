@@ -318,3 +318,22 @@ virgülünü kullanır.
 GPU UI/world kontrolleri kodlandı; kullanıcı talimatıyla bu görevde çalıştırılmaz.
 Görsel kalite/kart kırpılması ve gerçek fare hissi Claude'un host kabul kapısıdır.
 Mekanik dosyası, Python referansı, fiyat/roll/kapasite sayıları değiştirilmedi.
+
+### Tooltips v2 / menu modal / tower actions (AG6–AG10, 2026-11-03)
+
+User-decided scope, implemented in the tips work copy; rendered five-viewport acceptance remains a Claude gate.
+Ability presentations lead with their own effect, followed by a labelled graft line. Actual graft conversions
+use the existing compiler and `op_text`, including mini lifetime / per-tower-per-node ICD and the shared field
+cap. No mechanics spec, reference simulation, coefficients or combat code changes.
+
+`data/keywords_v1.json` owns EN/TR glossary names, definitions and aliases; `ui/keyword_text.gd` owns BBCode
+links, family tints and number highlighting. `hud.tip` and its nested panels stay on CanvasLayer 100. Holding
+Alt freezes the tooltip and enables keyword hover; nested panels use the same data and clamp to the viewport.
+Release Alt or leave the tooltip group to close it (250 ms traversal grace across gutters).
+
+Menu is an independent centered, scrolling modal, opened by the top-right icon button or idle Esc. It owns
+pause until dismissed, preserving an existing manual pause. `hud.select_tab("menu")` remains a compatibility
+forwarder for tools; there is no menu tab. The right panel, crafting and merchant layouts are retained.
+Tower world actions are Remove / Sell followed by passive slots below the tower base; identity remains in
+the automatic bottom-left card, with no world name plaque or Inspect action. Socket right-click still opens
+the full rune inspector. Screen-edge clamping and avoidance of the bottom-left card keep targets reachable.

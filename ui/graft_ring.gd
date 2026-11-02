@@ -196,7 +196,7 @@ func _preview_text(pick: String) -> String:
 	for a in game.spec.runes[host.rune].abilities:
 		if a.id == ability:
 			carrier = str(a.carrier)
-	var lines := ["[color=#C4BEB0]%s[/color]" % game.rl.slot_trigger(host.rune, ability), game.rl.picked_export_preview(donor, pick, carrier)]
+	var lines := [game.rl.ability_desc(donor.rune, pick, int(donor.grade)), "[color=#C4BEB0]%s[/color]" % game.rl.slot_trigger(donor.rune, pick), T.t("graft_conversion"), game.rl.slot_trigger(host.rune, ability), game.rl.picked_export_preview(donor, pick, carrier)]
 	var split: Array = game.store.pick_split(donor, pick)
 	var back: Array = split[1]
 	if not back.is_empty():

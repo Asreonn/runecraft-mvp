@@ -49,7 +49,7 @@ func rune_shop() -> VBoxContainer:
 				hud.animate_purchase(hud.game.inventory[destination], sl)
 		sl.tooltip_fn = func():
 			var reason := "merchant_full" if hud.game.inv_free_slots() < 1 else ("merchant_mana" if hud.game.mana < hud.game.rune_cost(rid) else "")
-			return "[b]%s[/b]  %s\n%s\n%s" % [hud.game.rl.rune_name(rid), T.t("merchant_price", {"n": hud.game.rune_cost(rid), "currency": T.t("merchant_currency_mana")}), hud.game.rl.rune_identity(rid), T.t(reason) if reason != "" else T.t("tip_shop")]
+			return hud.tip_for(sl.node) + "\n" + T.t("merchant_price", {"n": hud.game.rune_cost(rid), "currency": T.t("merchant_currency_mana")}) + "\n" + (T.t(reason) if reason != "" else T.t("tip_shop"))
 		cell.add_child(sl)
 		var ch := HBoxContainer.new()
 		ch.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -67,9 +67,10 @@ func rune_shop() -> VBoxContainer:
 
 
 func _menu_page(content: Rect2) -> Control:
-	var v = hud._page(content)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 8)
 	v.add_child(HW.title(T.t("paused"), 22))
-	v.add_child(HW.btn(T.t("resume"), "btn_rune", Vector2(0, 52), "play", func(): hud.select_tab("craft")))
+	v.add_child(HW.btn(T.t("resume"), "btn_rune", Vector2(0, 52), "play", func(): hud.close_menu()))
 	v.add_child(HW.btn(T.t("settings"), "btn", Vector2(0, 52), "gear", func(): hud.settings_box.visible = not hud.settings_box.visible))
 	hud.settings_box = VBoxContainer.new()
 	hud.settings_box.add_theme_constant_override("separation", 6)

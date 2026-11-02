@@ -6,6 +6,7 @@ extends RefCounted
 ## state — rune: "root" | "active" (contributes here) | "off" (nothing carried) | "pending" (not crafted yet)
 ##       — ability: "active" (has donors) | "empty" | "locked"
 
+const Keywords := preload("res://ui/keyword_text.gd")
 const T := preload("res://ui/i18n.gd")
 
 
@@ -94,19 +95,22 @@ static func _hex(c: Color) -> String:
 
 ## BBCode for the detail plaque (inspector) and the caption under the compact tree. Short lines, no metadata.
 static func describe(game, it, with_trail := false) -> String:
+	return Keywords.format(_describe(game, it, with_trail))
+
+
+static func _describe(game, it, with_trail := false) -> String:
 	if it == null:
 		return ""
 	if with_trail and not it.get("trail", []).is_empty():
-		return "[font_size=12][color=#8C877D]%s ›[/color][/font_size]\n" % " › ".join(it.trail) + describe(game, it, false)
+		return "[font_size=12][color=#8C877D]%s ›[/color][/font_size]\n" % " › ".join(it.trail) + _describe(game, it, false)
 	var rl = game.rl
 	var t := ""
 	if it.kind == "ability":
 		var name: String = rl.ability_name(it.rune, it.ability)
 		t += "[b][color=#ECE6D6]%s[/color][/b]  [color=#8C877D]%s[/color]\n" % [name, rl.carrier_name(it.carrier)]
-		t += "[color=#C4BEB0]%s[/color]\n" % rl.slot_trigger(it.rune, it.ability)
 		if it.state == "locked":
 			return t + "[color=#8C877D]%s[/color]" % T.t("ability_locked_at", {"g": it.locked_at})
-		t += "[color=#C4BEB0]%s[/color]\n" % rl.ability_desc(it.rune, it.ability, int(it.grade))
+		t += "[color=#C4BEB0]%s[/color]\n" % rl.ability_text(it.rune, it.ability, int(it.grade))
 		if it.kids.is_empty():
 			return t + "\n[color=#8C877D]%s[/color]" % T.t("ability_no_donors")
 		t += "\n"
@@ -128,7 +132,8 @@ static func describe(game, it, with_trail := false) -> String:
 				for d in ab.kids:
 					names.append(rl.node_label(d.node))
 				t += "[color=#7FE3F0]◆[/color] [color=#ECE6D6]%s[/color] [color=#8C877D]←[/color] [color=#9FD3FF]%s[/color]\n" % [an, ", ".join(names)]
-			t += "[color=#8C877D]%s[/color]\n" % rl.slot_trigger(it.rune, ab.ability)
+			if ab.state != "locked":
+				t += "[color=#C4BEB0]%s[/color]\n" % rl.ability_text(it.rune, ab.ability, int(it.grade))
 		return t.strip_edges()
 	return (_donor_lines(game, it)).strip_edges()
 
@@ -136,6 +141,8 @@ static func describe(game, it, with_trail := false) -> String:
 static func _donor_lines(game, d: Dictionary) -> String:
 	var rl = game.rl
 	var t := "[b][color=#%s]%s[/color][/b]\n" % [_hex(grade_color(d.grade).lerp(Color("#ECE6D6"), 0.4)), rl.node_label(d.node)]
+	if d.node.has("pick"):
+		t += rl.ability_desc(d.rune, d.node.pick, int(d.grade)) + "\n"
 	if d.has("host"):
 		t += "[color=#C4BEB0]%s[/color]\n" % rl.slot_trigger(d.host[0], d.host[1])
 	if d.pending:
@@ -151,7 +158,7 @@ static func _donor_lines(game, d: Dictionary) -> String:
 		var names := []
 		for k in ab.kids:
 			names.append(rl.node_label(k.node))
-		nested.append("%s ← %s\n%s" % [rl.ability_name(d.rune, ab.ability), ", ".join(names), rl.slot_trigger(d.rune, ab.ability)])
+		nested.append("%s ← %s\n%s" % [rl.ability_name(d.rune, ab.ability), ", ".join(names), rl.ability_text(d.rune, ab.ability, int(d.grade))])
 	if not nested.is_empty():
 		t += "   [color=#8C877D]%s[/color]\n" % "; ".join(nested)
 	return t + "\n"

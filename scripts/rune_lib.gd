@@ -681,6 +681,8 @@ func _op_text(o: Dictionary) -> String:
 		var nat: Array[String] = []
 		for x in p.get("native", []):
 			nat.append(_op_text({"family": x.family, "params": x, "rune": o.rune, "grade": o.grade, "depth": o.depth, "verb": ""}))
+		if o.family == "MeteorCall":
+			return _t("op_mini_meteor", {"kind": _text("mini_kind", o.family), "effects": ", ".join(nat), "delay": _f(p.delay), "icd": _f(p.icd)})
 		return _t("op_mini", {"kind": _text("mini_kind", o.family), "life": _t("op_mini_life", {"life": _f(p.life)}) if p.has("life") else "",
 			"effects": ", ".join(nat), "icd": _f(p.icd)})
 	match o.family:
@@ -755,7 +757,7 @@ func _op_text(o: Dictionary) -> String:
 			for x in p.get("native", []):
 				native_texts.append(_op_text({"family": x.family, "params": x, "rune": o.rune, "grade": o.grade, "depth": o.depth, "verb": ""}))
 			var kind: String = _t("lava_pool") if p.kind == "lava_pool" else (ability_name("fire", "fire_trail") if p.kind == "fire_field" else p.kind)
-			return _t("op_field", {"kind": kind, "dur": _f(p.dur), "effects": ", ".join(native_texts)})
+			return _t("op_field", {"kind": kind, "dur": _f(p.dur), "effects": ", ".join(native_texts)}) + _t("op_field_limits", {"cap": int(spec.budgets.fields_per_tower), "cadence": _t("op_field_icd", {"icd": _f(p.off_carrier)}) if p.get("off_carrier", 0) else _t("op_field_event")})
 		"ModifyIncomingDamage":
 			return _t("op_armor", {"pct": _pct(p.pct)})
 	return _text("family_ops", o.family) if _locale.family_ops.has(o.family) else o.family
@@ -852,7 +854,7 @@ func _kid_lines(n: Dictionary, a: Dictionary, path: String, depth: int,
 		for ka in kr.abilities:
 			if ka.grade <= k.grade and (not k.has("pick") or ka.id == k.pick) and not k.grafts.get(ka.id, []).is_empty():
 				out.append(_t("nested_heading", {"indent": ind, "rune": rune_name(k.rune), "ability": ability_name(k.rune, ka.id)}))
-				out.append(ind + "    " + slot_trigger(k.rune, ka.id))
+				out.append(ind + "    " + ability_text(k.rune, ka.id, int(k.grade)))
 				out.append_array(_kid_lines(k, ka, kp, depth + 1, by_path, rej, notes))
 	return out
 
@@ -960,12 +962,19 @@ func ability_name(rune_id: String, ability_id: String) -> String:
 func ability_desc(rune_id: String, ability_id: String, grade: int) -> String:
 	return _format_template(_lookup(["runes", rune_id, "abilities", ability_id, "desc"]), _tmpl(spec.runes[rune_id], grade))
 
+## Shared own-effect-first presentation used by hover, inspector, craft and describe output.
+func ability_text(rune_id: String, ability_id: String, grade: int) -> String:
+	return ability_desc(rune_id, ability_id, grade) + "\n" + slot_trigger(rune_id, ability_id)
+
 ## Presentation only: the event carrier defines when this graft socket fires.
 ## Authored trigger_key metadata may override a carrier's default without rune-pair rules.
 func slot_trigger(rune_id: String, ability_id: String) -> String:
 	var ability: Dictionary = spec.runes[rune_id].ability_by_id[ability_id]
 	var key: String = ability.get("trigger_key", "slot_trigger_" + str(ability.carrier))
-	return _t(key, {"ability": ability_name(rune_id, ability_id)})
+	var text := _t(key, {"ability": ability_name(rune_id, ability_id)})
+	if rune_id == "mana" and ability_id == "mana_siphon":
+		text += _t("mana_graft_note")
+	return text
 
 func carrier_name(carrier_id: String) -> String:
 	return _text("carriers", carrier_id)
@@ -1013,6 +1022,4 @@ func picked_export_preview(n: Dictionary, pick: String, carrier: String) -> Stri
 		lines.append(op_text(op))
 		if op.family == "ModifyIncomingDamage":
 			lines.append(_text("ui", "pick_defense_note"))
-		if op.params.get("picked", 0):
-			lines.append(ability_desc(selected.rune, pick, selected.grade))
 	return "; ".join(lines)
