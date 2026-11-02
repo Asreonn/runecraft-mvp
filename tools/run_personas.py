@@ -33,7 +33,7 @@ def run_one(name, args, script="persona_bot.gd", seconds=180):
     receipt["valid_result"] = False
     if out.exists():
         d = json.loads(out.read_text())
-        receipt["valid_result"] = bool(d.get("waves")) and rc == 0 and not receipt["script_error"]
+        receipt["valid_result"] = (bool(d.get("waves")) or (script == "crafter_policy_probe.gd" and bool(d.get("checks")) and all(c.get("ok") for c in d["checks"]))) and rc == 0 and not receipt["script_error"]
         receipt["result"] = {k:d.get(k) for k in ["persona","seed","completed","lost_wave","hp","spent"]}
     (runs / f"{name}.process.json").write_text(json.dumps(receipt, indent=2))
     print(name, json.dumps(receipt.get("result",{})), "rc",rc, "valid",receipt["valid_result"],flush=True)
@@ -51,7 +51,7 @@ def main():
     a = parser.parse_args()
     tasks = [(f"{a.tag}-{p}-s{s}",["--world","classic","--seed",s,"--persona",p,"--waves",a.waves,"--budget",a.budget]) for p in a.personas for s in a.seeds]
     with concurrent.futures.ThreadPoolExecutor(max_workers=a.jobs) as pool:
-        results = list(pool.map(lambda task: run_one(*task), tasks))
+        results = list(pool.map(lambda task: run_one(*task, script="persona_crafter_v2.gd" if task[1][task[1].index("--persona") + 1] == "crafter_v2" else "persona_bot.gd"), tasks))
     (WORK/"runs"/f"{a.tag}-manifest.json").write_text(json.dumps(results,indent=2))
     return 0 if all(r["valid_result"] for r in results) else 1
 

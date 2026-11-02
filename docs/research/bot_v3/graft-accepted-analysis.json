@@ -1,0 +1,4840 @@
+{
+  "fixed_horizon_combat_counter_totals": {
+    "root": {
+      "attack.0": 4153.0,
+      "attack.3": 4447.0,
+      "attack.4": 6904.0,
+      "attack.5": 3946.0,
+      "attack.6": 8281.0,
+      "dmg.electric": 122307.32771699979,
+      "dmg.light": 55764.41259999997,
+      "dmg.poison": 64674.40749999918,
+      "dmg.water": 20742.953399999868,
+      "kill": 2352.0,
+      "prop.ChainTransfer.hit": 25325.0,
+      "prop.ChainTransfer.no_target": 3466.0,
+      "prop.ChainTransfer.run": 15559.0,
+      "prop.Pierce.run": 8281.0,
+      "push": 8845.0,
+      "push.without_bleed": 8845.0,
+      "real.electric": 120162.8355960375,
+      "real.light": 54616.18524790958,
+      "real.poison": 63423.70464254604,
+      "real.water": 20613.44263032685,
+      "status.blind": 14338.0,
+      "status.charge": 26271.0,
+      "status.poison": 10889.0,
+      "status.wet": 8845.0,
+      "tool.mini_spawn.golem": 0.0,
+      "tool.mini_spawn.hive": 0.0,
+      "tool.mini_spawn.meteor": 0.0,
+      "tool.mini_spawn.volcano": 0.0,
+      "tower.0": 80367.71178199981,
+      "tower.3": 64674.40749999918,
+      "tower.4": 41939.61593500011,
+      "tower.5": 20742.953399999868,
+      "tower.6": 55764.41259999997,
+      "attack.1": 5600.0,
+      "dmg.fire": 37436.16710000018,
+      "real.fire": 36789.44747167689,
+      "status.burn": 4750.0,
+      "tower.1": 37436.16710000018,
+      "attack.2": 3569.0,
+      "attack.7": 10489.0,
+      "dmg.ice": 16608.478800000066,
+      "dmg.physical": 8833.98099999996,
+      "freeze": 1790.0,
+      "kill_frozen": 280.0,
+      "leak": 28.0,
+      "real.ice": 16494.672657559364,
+      "real.physical": 8811.16518656277,
+      "status.cold": 8169.0,
+      "status.slow": 8057.0,
+      "tower.2": 16608.478800000066,
+      "tower.7": 8833.98099999996,
+      "prop.AreaImpact.run": 0,
+      "real.lava": 0,
+      "real.arcane": 0,
+      "dmg.lava": 0,
+      "conv.late": 0,
+      "graft_trigger": 0,
+      "shard": 0,
+      "conv.hp": 0,
+      "shard_miss": 0,
+      "freeze_nova": 0,
+      "dmg.arcane": 0,
+      "graft_burst": 0,
+      "mini_payload.attack": 0
+    },
+    "shallow": {
+      "attack.0": 2432.0,
+      "attack.3": 3486.0,
+      "attack.5": 2061.0,
+      "attack.6": 6926.0,
+      "dmg.electric": 86151.5206713111,
+      "dmg.ice": 47667.82686191977,
+      "dmg.lava": 61839.13320748868,
+      "dmg.light": 29009.858399999972,
+      "dmg.poison": 32638.172999999813,
+      "dmg.water": 32352.021548639266,
+      "freeze": 9502.0,
+      "graft_burst": 22484.0,
+      "graft_trigger": 271035.0,
+      "kill": 2380.0,
+      "kill_frozen": 1428.0,
+      "mini_payload.attack": 794.0,
+      "prop.AreaImpact.run": 8980.0,
+      "prop.ChainTransfer.hit": 12884.0,
+      "prop.ChainTransfer.no_target": 2677.0,
+      "prop.ChainTransfer.run": 15561.0,
+      "real.electric": 85217.8236819036,
+      "real.ice": 47352.15557742218,
+      "real.lava": 61369.43830639749,
+      "real.light": 28294.996147614664,
+      "real.poison": 32221.109896570888,
+      "real.water": 32237.96958031275,
+      "status.blind": 6605.0,
+      "status.cold": 32622.0,
+      "status.poison": 8053.0,
+      "status.slow": 46010.0,
+      "status.wet": 45758.0,
+      "tool.mini_spawn.golem": 0.0,
+      "tool.mini_spawn.hive": 0.0,
+      "tool.mini_spawn.meteor": 0.0,
+      "tool.mini_spawn.volcano": 570.0,
+      "tower.0": 112605.30798221334,
+      "tower.3": 32638.172999999813,
+      "tower.5": 7402.2902999999615,
+      "tower.6": 29009.858399999972,
+      "attack.4": 4892.0,
+      "tower.4": 22844.914860000004,
+      "attack.2": 1516.0,
+      "tower.2": 58440.497638609166,
+      "attack.1": 4187.0,
+      "conv.hp": 50785.95163909118,
+      "dmg.arcane": 6904.1433951360195,
+      "dmg.fire": 23757.478129600197,
+      "real.arcane": 6876.611058876758,
+      "real.fire": 23367.857336314588,
+      "status.burn": 5808.0,
+      "tower.1": 57379.113033280395,
+      "attack.7": 8322.0,
+      "dmg.physical": 5605.820000000125,
+      "real.physical": 5591.32963361904,
+      "tower.7": 5605.820000000125,
+      "push": 0,
+      "status.charge": 0,
+      "conv.late": 0,
+      "shard": 0,
+      "shard_miss": 0,
+      "freeze_nova": 0,
+      "push.without_bleed": 0,
+      "prop.Pierce.run": 0,
+      "leak": 0
+    },
+    "deep": {
+      "attack.0": 3338.0,
+      "attack.3": 3914.0,
+      "attack.5": 2343.0,
+      "attack.6": 7774.0,
+      "dmg.electric": 101581.44972978416,
+      "dmg.ice": 49313.83826417017,
+      "dmg.lava": 36606.28453181885,
+      "dmg.light": 32581.130399999965,
+      "dmg.poison": 40168.97099999971,
+      "dmg.water": 29286.99038265584,
+      "freeze": 15346.0,
+      "graft_burst": 27592.0,
+      "graft_trigger": 404957.0,
+      "kill": 2380.0,
+      "kill_frozen": 1606.0,
+      "mini_payload.attack": 1082.0,
+      "prop.AreaImpact.run": 12559.0,
+      "prop.ChainTransfer.hit": 17069.0,
+      "prop.ChainTransfer.no_target": 2906.0,
+      "prop.ChainTransfer.run": 19975.0,
+      "real.electric": 100496.39528107007,
+      "real.ice": 49057.727760636095,
+      "real.lava": 36493.64992903646,
+      "real.light": 31738.786860598033,
+      "real.poison": 39622.983207711855,
+      "real.water": 29190.804979611563,
+      "status.blind": 7401.0,
+      "status.cold": 50367.0,
+      "status.poison": 9397.0,
+      "status.slow": 69174.0,
+      "status.wet": 68859.0,
+      "tool.mini_spawn.golem": 0.0,
+      "tool.mini_spawn.hive": 0.0,
+      "tool.mini_spawn.meteor": 0.0,
+      "tool.mini_spawn.volcano": 715.0,
+      "tower.0": 107040.61166616414,
+      "tower.3": 40168.97099999971,
+      "tower.5": 8826.254999999943,
+      "tower.6": 32581.130399999965,
+      "attack.4": 5714.0,
+      "tower.4": 28436.056070000068,
+      "attack.1": 4558.0,
+      "attack.2": 1862.0,
+      "tower.2": 46458.083250092604,
+      "conv.hp": 49177.916612595625,
+      "dmg.arcane": 4018.3747594997612,
+      "dmg.fire": 26477.693449600334,
+      "real.arcane": 4002.648483333198,
+      "real.fire": 26068.061797621474,
+      "status.burn": 6553.0,
+      "tower.1": 56523.62513127206,
+      "attack.7": 8690.0,
+      "dmg.physical": 5868.635600000105,
+      "real.physical": 5858.232919415721,
+      "tower.7": 5868.635600000105,
+      "push": 0,
+      "status.charge": 0,
+      "conv.late": 0,
+      "shard": 0,
+      "shard_miss": 0,
+      "freeze_nova": 0,
+      "push.without_bleed": 0,
+      "prop.Pierce.run": 0,
+      "leak": 0
+    }
+  },
+  "fixed_horizon_combat_counter_per_s": {
+    "root": {
+      "attack.0": 0.748402908553515,
+      "attack.3": 0.8013839957470458,
+      "attack.4": 1.2441545101501246,
+      "attack.5": 0.7110998981825596,
+      "attack.6": 1.4923006226177842,
+      "dmg.electric": 22.040731953000382,
+      "dmg.light": 10.049180973661992,
+      "dmg.poison": 11.654831370569383,
+      "dmg.water": 3.7380415739344866,
+      "kill": 0.4238486975482464,
+      "prop.ChainTransfer.hit": 4.563762017606011,
+      "prop.ChainTransfer.no_target": 0.62460016398904,
+      "prop.ChainTransfer.run": 2.803852842327026,
+      "prop.Pierce.run": 1.4923006226177842,
+      "push": 1.5939378102951698,
+      "push.without_bleed": 1.5939378102951698,
+      "real.electric": 21.654277789576767,
+      "real.light": 9.842261472100436,
+      "real.poison": 11.429444985726109,
+      "real.water": 3.714702725701332,
+      "status.blind": 2.5838191434722604,
+      "status.charge": 4.734238577079073,
+      "status.poison": 1.9622825117359077,
+      "status.wet": 1.5939378102951698,
+      "tool.mini_spawn.golem": 0.0,
+      "tool.mini_spawn.hive": 0.0,
+      "tool.mini_spawn.meteor": 0.0,
+      "tool.mini_spawn.volcano": 0.0,
+      "tower.0": 14.482886889342463,
+      "tower.3": 11.654831370569383,
+      "tower.4": 7.557845063657941,
+      "tower.5": 3.7380415739344866,
+      "tower.6": 10.049180973661992,
+      "attack.1": 1.0091635655910627,
+      "dmg.fire": 6.746288548696254,
+      "real.fire": 6.629744640471886,
+      "status.burn": 0.855986952956705,
+      "tower.1": 6.746288548696254,
+      "attack.2": 0.6431615652847327,
+      "attack.7": 1.8901993999079745,
+      "dmg.ice": 2.9929770865806504,
+      "dmg.physical": 1.5919521007720825,
+      "freeze": 0.3225719254300004,
+      "kill_frozen": 0.05045817827955314,
+      "leak": 0.005045817827955314,
+      "real.ice": 2.9724683343500033,
+      "real.physical": 1.587840513693487,
+      "status.cold": 1.4721173513059629,
+      "status.slow": 1.4519340799941416,
+      "tower.2": 2.9929770865806504,
+      "tower.7": 1.5919521007720825,
+      "prop.AreaImpact.run": 0.0,
+      "real.lava": 0.0,
+      "real.arcane": 0.0,
+      "dmg.lava": 0.0,
+      "conv.late": 0.0,
+      "graft_trigger": 0.0,
+      "shard": 0.0,
+      "conv.hp": 0.0,
+      "shard_miss": 0.0,
+      "freeze_nova": 0.0,
+      "dmg.arcane": 0.0,
+      "graft_burst": 0.0,
+      "mini_payload.attack": 0.0
+    },
+    "shallow": {
+      "attack.0": 0.4782035904594737,
+      "attack.3": 0.6854513636273541,
+      "attack.5": 0.40525394734250625,
+      "attack.6": 1.3618577580272675,
+      "dmg.electric": 16.939953334113707,
+      "dmg.ice": 9.372913632718166,
+      "dmg.lava": 12.159414280724818,
+      "dmg.light": 5.704201663487216,
+      "dmg.poison": 6.417636313584442,
+      "dmg.water": 6.361370420716101,
+      "freeze": 1.8683760347639469,
+      "graft_burst": 4.421023654560364,
+      "graft_trigger": 53.29354857737806,
+      "kill": 0.4679788426371494,
+      "kill_frozen": 0.28078730558228965,
+      "mini_payload.attack": 0.15612403405625908,
+      "prop.AreaImpact.run": 1.7657352970090763,
+      "prop.ChainTransfer.hit": 2.5333779027466523,
+      "prop.ChainTransfer.no_target": 0.5263778830838861,
+      "prop.ChainTransfer.run": 3.0597557858305384,
+      "real.electric": 16.756360713745337,
+      "real.ice": 9.310843261973222,
+      "real.lava": 12.06705828231926,
+      "real.light": 5.563638466211475,
+      "real.poison": 6.335629293227582,
+      "real.water": 6.3389444088934415,
+      "status.blind": 1.2987396032009966,
+      "status.cold": 6.41445622038197,
+      "status.poison": 1.5834595040995647,
+      "status.slow": 9.046935525098842,
+      "status.wet": 8.997384824113732,
+      "tool.mini_spawn.golem": 0.0,
+      "tool.mini_spawn.hive": 0.0,
+      "tool.mini_spawn.meteor": 0.0,
+      "tool.mini_spawn.volcano": 0.11207896651393914,
+      "tower.0": 22.14155533794788,
+      "tower.3": 6.417636313584442,
+      "tower.5": 1.4555106081757057,
+      "tower.6": 5.704201663487216,
+      "attack.4": 0.9619128143617374,
+      "tower.4": 4.491990258960932,
+      "attack.2": 0.2980907249739153,
+      "tower.2": 11.49114136472915,
+      "attack.1": 0.8232888294629178,
+      "conv.hp": 9.986029777431987,
+      "dmg.arcane": 1.3575600989313754,
+      "dmg.fire": 4.67142736095281,
+      "real.arcane": 1.3521464221004065,
+      "real.fire": 4.5948163156128246,
+      "status.burn": 1.1420256798472956,
+      "tower.1": 11.282441558344846,
+      "attack.7": 1.6363529111035116,
+      "dmg.physical": 1.1022710737950603,
+      "real.physical": 1.0994218364469894,
+      "tower.7": 1.1022710737950603,
+      "push": 0.0,
+      "status.charge": 0.0,
+      "conv.late": 0.0,
+      "shard": 0.0,
+      "shard_miss": 0.0,
+      "freeze_nova": 0.0,
+      "push.without_bleed": 0.0,
+      "prop.Pierce.run": 0.0,
+      "leak": 0.0
+    },
+    "deep": {
+      "attack.0": 0.6280043271717607,
+      "attack.3": 0.7363717605003809,
+      "attack.5": 0.44080711161277275,
+      "attack.6": 1.4625840741262037,
+      "dmg.electric": 19.111321147598904,
+      "dmg.ice": 9.277802222692396,
+      "dmg.lava": 6.887029684740242,
+      "dmg.light": 6.129745618737981,
+      "dmg.poison": 7.557306053336364,
+      "dmg.water": 5.509993016820134,
+      "freeze": 2.8871642914253566,
+      "graft_burst": 5.1911010770890424,
+      "graft_trigger": 76.18776162926744,
+      "kill": 0.4477682141008959,
+      "kill_frozen": 0.30214947556556254,
+      "mini_payload.attack": 0.20356521330133168,
+      "prop.AreaImpact.run": 2.362823949955106,
+      "prop.ChainTransfer.hit": 3.211325901885795,
+      "prop.ChainTransfer.no_target": 0.5467287521752956,
+      "prop.ChainTransfer.run": 3.7580546540610906,
+      "real.electric": 18.907181276715313,
+      "real.ice": 9.229618129087381,
+      "real.lava": 6.865838846532749,
+      "real.light": 5.971268869873514,
+      "real.poison": 7.454585053893666,
+      "real.water": 5.491896896591684,
+      "status.blind": 1.3924086355297187,
+      "status.cold": 9.475941865386481,
+      "status.poison": 1.7679318940782012,
+      "status.slow": 13.01425144630898,
+      "status.wet": 12.954988006207392,
+      "tool.mini_spawn.golem": 0.0,
+      "tool.mini_spawn.hive": 0.0,
+      "tool.mini_spawn.meteor": 0.0,
+      "tool.mini_spawn.volcano": 0.1345186021353532,
+      "tower.0": 20.138396437825985,
+      "tower.3": 7.557306053336364,
+      "tower.5": 1.6605531254407888,
+      "tower.6": 6.129745618737981,
+      "attack.4": 1.075019989652319,
+      "tower.4": 5.349900017872635,
+      "attack.1": 0.857532571374741,
+      "attack.2": 0.3503127792671715,
+      "tower.2": 8.740526456909542,
+      "conv.hp": 9.252230207909548,
+      "dmg.arcane": 0.7560086090963551,
+      "dmg.fire": 4.981457777075013,
+      "real.arcane": 0.753049900443599,
+      "real.fire": 4.904390536215445,
+      "status.burn": 1.232867692018139,
+      "tower.1": 10.634236419974037,
+      "attack.7": 1.6349183951835233,
+      "dmg.physical": 1.1041128074878095,
+      "real.physical": 1.1021556689554013,
+      "tower.7": 1.1041128074878095,
+      "push": 0.0,
+      "status.charge": 0.0,
+      "conv.late": 0.0,
+      "shard": 0.0,
+      "shard_miss": 0.0,
+      "freeze_nova": 0.0,
+      "push.without_bleed": 0.0,
+      "prop.Pierce.run": 0.0,
+      "leak": 0.0
+    }
+  },
+  "combat_counter_totals_horizon": "Each arm full observed lifetime, unequal wave horizons; use fixed_horizon counters for common complete waves.",
+  "global_runtime_hash_count": 1,
+  "all_arms_common_complete_waves": [
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "fixed_horizon": {
+    "root": {
+      "per_seed": [
+        {
+          "seed": 3,
+          "real_dps": 66.6040998019518,
+          "dps_per_mana_spent": 0.028659251205659125,
+          "dps_per_mana_budget": 0.0281148585065225,
+          "kills": 237.0,
+          "leaks": 1.0,
+          "hp_lost": 1
+        },
+        {
+          "seed": 17,
+          "real_dps": 61.334846670911425,
+          "dps_per_mana_spent": 0.026335271219798808,
+          "dps_per_mana_budget": 0.02583607694646648,
+          "kills": 238.0,
+          "leaks": 0.0,
+          "hp_lost": 0
+        },
+        {
+          "seed": 42,
+          "real_dps": 52.52206521385574,
+          "dps_per_mana_spent": 0.022551337575721656,
+          "dps_per_mana_budget": 0.02212386908755507,
+          "kills": 233.0,
+          "leaks": 5.0,
+          "hp_lost": 5
+        },
+        {
+          "seed": 1,
+          "real_dps": 54.89585680841474,
+          "dps_per_mana_spent": 0.023570569690173782,
+          "dps_per_mana_budget": 0.023123781300932917,
+          "kills": 228.0,
+          "leaks": 10.0,
+          "hp_lost": 10
+        },
+        {
+          "seed": 7,
+          "real_dps": 52.85697613441175,
+          "dps_per_mana_spent": 0.022695137885105948,
+          "dps_per_mana_budget": 0.02226494361179939,
+          "kills": 237.0,
+          "leaks": 1.0,
+          "hp_lost": 1
+        },
+        {
+          "seed": 11,
+          "real_dps": 59.96640163967593,
+          "dps_per_mana_spent": 0.02574770358079688,
+          "dps_per_mana_budget": 0.025259646857487755,
+          "kills": 238.0,
+          "leaks": 0.0,
+          "hp_lost": 0
+        },
+        {
+          "seed": 23,
+          "real_dps": 52.345198905308706,
+          "dps_per_mana_spent": 0.02247539669613942,
+          "dps_per_mana_budget": 0.022049367693895833,
+          "kills": 232.0,
+          "leaks": 6.0,
+          "hp_lost": 6
+        },
+        {
+          "seed": 31,
+          "real_dps": 52.58486854471972,
+          "dps_per_mana_spent": 0.02257830336827811,
+          "dps_per_mana_budget": 0.022150323734085813,
+          "kills": 238.0,
+          "leaks": 0.0,
+          "hp_lost": 0
+        },
+        {
+          "seed": 59,
+          "real_dps": 68.47755652207621,
+          "dps_per_mana_spent": 0.029402128176073943,
+          "dps_per_mana_budget": 0.028844800556898153,
+          "kills": 238.0,
+          "leaks": 0.0,
+          "hp_lost": 0
+        },
+        {
+          "seed": 73,
+          "real_dps": 62.27143099722657,
+          "dps_per_mana_spent": 0.026737411334146227,
+          "dps_per_mana_budget": 0.026230594354349858,
+          "kills": 233.0,
+          "leaks": 5.0,
+          "hp_lost": 5
+        }
+      ],
+      "metrics": {
+        "real_dps": {
+          "n": 10,
+          "mean": 58.38593012385526,
+          "sd": 6.172951365225455,
+          "min": 52.345198905308706,
+          "max": 68.47755652207621
+        },
+        "dps_per_mana_spent": {
+          "n": 10,
+          "mean": 0.02507525107318939,
+          "sd": 0.002659629821967146,
+          "min": 0.02247539669613942,
+          "max": 0.029402128176073943
+        },
+        "dps_per_mana_budget": {
+          "n": 10,
+          "mean": 0.02459982626499938,
+          "sd": 0.0026090439538339542,
+          "min": 0.022049367693895833,
+          "max": 0.028844800556898153
+        },
+        "kills": {
+          "n": 10,
+          "mean": 235.2,
+          "sd": 3.4896672875473067,
+          "min": 228.0,
+          "max": 238.0
+        },
+        "leaks": {
+          "n": 10,
+          "mean": 2.8,
+          "sd": 3.4896672875473067,
+          "min": 0.0,
+          "max": 10.0
+        },
+        "hp_lost": {
+          "n": 10,
+          "mean": 2.8,
+          "sd": 3.4896672875473067,
+          "min": 0,
+          "max": 10
+        }
+      }
+    },
+    "shallow": {
+      "per_seed": [
+        {
+          "seed": 3,
+          "real_dps": 73.73783521239604,
+          "dps_per_mana_spent": 0.03208783081479375,
+          "dps_per_mana_budget": 0.03112614403224822,
+          "kills": 238.0,
+          "leaks": 0.0,
+          "hp_lost": 0
+        },
+        {
+          "seed": 17,
+          "real_dps": 64.8887015831395,
+          "dps_per_mana_spent": 0.028175727999626355,
+          "dps_per_mana_budget": 0.027333067221204505,
+          "kills": 238.0,
+          "leaks": 0.0,
+          "hp_lost": 0
+        },
+        {
+          "seed": 42,
+          "real_dps": 56.858403035529584,
+          "dps_per_mana_spent": 0.024688841960716277,
+          "dps_per_mana_budget": 0.023950464631646833,
+          "kills": 238.0,
+          "leaks": 0.0,
+          "hp_lost": 0
+        },
+        {
+          "seed": 1,
+          "real_dps": 69.20486883789118,
+          "dps_per_mana_spent": 0.030049877914846368,
+          "dps_per_mana_budget": 0.029151166317561577,
+          "kills": 238.0,
+          "leaks": 0.0,
+          "hp_lost": 0
+        },
+        {
+          "seed": 7,
+          "real_dps": 57.19618571006161,
+          "dps_per_mana_spent": 0.024835512683483114,
+          "dps_per_mana_budget": 0.024092748824794275,
+          "kills": 238.0,
+          "leaks": 0.0,
+          "hp_lost": 0
+        },
+        {
+          "seed": 11,
+          "real_dps": 61.02730202819031,
+          "dps_per_mana_spent": 0.02649904560494586,
+          "dps_per_mana_budget": 0.025706529919204007,
+          "kills": 238.0,
+          "leaks": 0.0,
+          "hp_lost": 0
+        },
+        {
+          "seed": 23,
+          "real_dps": 57.74403208647587,
+          "dps_per_mana_spent": 0.02507339647697606,
+          "dps_per_mana_budget": 0.024323518149315868,
+          "kills": 238.0,
+          "leaks": 0.0,
+          "hp_lost": 0
+        },
+        {
+          "seed": 31,
+          "real_dps": 54.7262732194833,
+          "dps_per_mana_spent": 0.02376303656946735,
+          "dps_per_mana_budget": 0.023052347607196,
+          "kills": 238.0,
+          "leaks": 0.0,
+          "hp_lost": 0
+        },
+        {
+          "seed": 59,
+          "real_dps": 72.5926831462943,
+          "dps_per_mana_spent": 0.03152092190460022,
+          "dps_per_mana_budget": 0.030578215310149245,
+          "kills": 238.0,
+          "leaks": 0.0,
+          "hp_lost": 0
+        },
+        {
+          "seed": 73,
+          "real_dps": 74.42697385923573,
+          "dps_per_mana_spent": 0.0323174007204671,
+          "dps_per_mana_budget": 0.0313508735717084,
+          "kills": 238.0,
+          "leaks": 0.0,
+          "hp_lost": 0
+        }
+      ],
+      "metrics": {
+        "real_dps": {
+          "n": 10,
+          "mean": 64.24032587186974,
+          "sd": 7.7168983354383585,
+          "min": 54.7262732194833,
+          "max": 74.42697385923573
+        },
+        "dps_per_mana_spent": {
+          "n": 10,
+          "mean": 0.027901159264992245,
+          "sd": 0.0033603879508607108,
+          "min": 0.02376303656946735,
+          "max": 0.0323174007204671
+        },
+        "dps_per_mana_budget": {
+          "n": 10,
+          "mean": 0.027066507558502893,
+          "sd": 0.0032596073840579476,
+          "min": 0.023052347607196,
+          "max": 0.0313508735717084
+        },
+        "kills": {
+          "n": 10,
+          "mean": 238.0,
+          "sd": 0.0,
+          "min": 238.0,
+          "max": 238.0
+        },
+        "leaks": {
+          "n": 10,
+          "mean": 0.0,
+          "sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "hp_lost": {
+          "n": 10,
+          "mean": 0,
+          "sd": 0.0,
+          "min": 0,
+          "max": 0
+        }
+      }
+    },
+    "deep": {
+      "per_seed": [
+        {
+          "seed": 3,
+          "real_dps": 68.4848266735397,
+          "dps_per_mana_spent": 0.02980192631572659,
+          "dps_per_mana_budget": 0.028908749123486576,
+          "kills": 238.0,
+          "leaks": 0.0,
+          "hp_lost": 0
+        },
+        {
+          "seed": 17,
+          "real_dps": 61.247491686105484,
+          "dps_per_mana_spent": 0.026594655530223832,
+          "dps_per_mana_budget": 0.025799280406952604,
+          "kills": 238.0,
+          "leaks": 0.0,
+          "hp_lost": 0
+        },
+        {
+          "seed": 42,
+          "real_dps": 53.687772154651555,
+          "dps_per_mana_spent": 0.023312102542184784,
+          "dps_per_mana_budget": 0.02261489981240588,
+          "kills": 238.0,
+          "leaks": 0.0,
+          "hp_lost": 0
+        },
+        {
+          "seed": 1,
+          "real_dps": 64.03837808378951,
+          "dps_per_mana_spent": 0.027806503727220804,
+          "dps_per_mana_budget": 0.026974885460736946,
+          "kills": 238.0,
+          "leaks": 0.0,
+          "hp_lost": 0
+        },
+        {
+          "seed": 7,
+          "real_dps": 56.67855042948901,
+          "dps_per_mana_spent": 0.024610747038423364,
+          "dps_per_mana_budget": 0.02387470531991955,
+          "kills": 238.0,
+          "leaks": 0.0,
+          "hp_lost": 0
+        },
+        {
+          "seed": 11,
+          "real_dps": 59.66687470521205,
+          "dps_per_mana_spent": 0.02590832596839429,
+          "dps_per_mana_budget": 0.02513347712940693,
+          "kills": 238.0,
+          "leaks": 0.0,
+          "hp_lost": 0
+        },
+        {
+          "seed": 23,
+          "real_dps": 56.13109836739243,
+          "dps_per_mana_spent": 0.024373034462610695,
+          "dps_per_mana_budget": 0.023644102092414673,
+          "kills": 238.0,
+          "leaks": 0.0,
+          "hp_lost": 0
+        },
+        {
+          "seed": 31,
+          "real_dps": 53.425425081827406,
+          "dps_per_mana_spent": 0.023198187182730094,
+          "dps_per_mana_budget": 0.02250439135713033,
+          "kills": 238.0,
+          "leaks": 0.0,
+          "hp_lost": 0
+        },
+        {
+          "seed": 59,
+          "real_dps": 70.17608599194907,
+          "dps_per_mana_spent": 0.030471596175401246,
+          "dps_per_mana_budget": 0.029560272111183263,
+          "kills": 238.0,
+          "leaks": 0.0,
+          "hp_lost": 0
+        },
+        {
+          "seed": 73,
+          "real_dps": 69.24201185466075,
+          "dps_per_mana_spent": 0.030066006015918693,
+          "dps_per_mana_budget": 0.029166812070202504,
+          "kills": 238.0,
+          "leaks": 0.0,
+          "hp_lost": 0
+        }
+      ],
+      "metrics": {
+        "real_dps": {
+          "n": 10,
+          "mean": 61.277851502861694,
+          "sd": 6.426301308932106,
+          "min": 53.425425081827406,
+          "max": 70.17608599194907
+        },
+        "dps_per_mana_spent": {
+          "n": 10,
+          "mean": 0.026614308495883438,
+          "sd": 0.0027985300746488587,
+          "min": 0.023198187182730094,
+          "max": 0.030471596175401246
+        },
+        "dps_per_mana_budget": {
+          "n": 10,
+          "mean": 0.025818157488383925,
+          "sd": 0.002714595489834605,
+          "min": 0.02250439135713033,
+          "max": 0.029560272111183263
+        },
+        "kills": {
+          "n": 10,
+          "mean": 238.0,
+          "sd": 0.0,
+          "min": 238.0,
+          "max": 238.0
+        },
+        "leaks": {
+          "n": 10,
+          "mean": 0.0,
+          "sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "hp_lost": {
+          "n": 10,
+          "mean": 0,
+          "sd": 0.0,
+          "min": 0,
+          "max": 0
+        }
+      }
+    }
+  },
+  "income_by_arm": {
+    "root": {
+      "n": 10,
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "shallow": {
+      "n": 10,
+      "mean": 2063.2685138919255,
+      "sd": 935.3802497578671,
+      "min": 454.864353457678,
+      "max": 2866.46826306444
+    },
+    "deep": {
+      "n": 10,
+      "mean": 1246.296050012933,
+      "sd": 596.4245379586162,
+      "min": 189.517670009237,
+      "max": 1891.78884784593
+    }
+  },
+  "diagnostics": [
+    {
+      "log": "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/bot_v3/runs/graft-accepted-baseline-s3.log",
+      "returncode": 0,
+      "script_error": false,
+      "engine_error_lines": 5,
+      "engine_warning_lines": 78,
+      "cleanup_leak_diagnostics": true
+    },
+    {
+      "log": "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/bot_v3/runs/graft-accepted-root-s3.log",
+      "returncode": 0,
+      "script_error": false,
+      "engine_error_lines": 5,
+      "engine_warning_lines": 82,
+      "cleanup_leak_diagnostics": true
+    },
+    {
+      "log": "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/bot_v3/runs/graft-accepted-shallow-s3.log",
+      "returncode": 0,
+      "script_error": false,
+      "engine_error_lines": 5,
+      "engine_warning_lines": 78,
+      "cleanup_leak_diagnostics": true
+    },
+    {
+      "log": "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/bot_v3/runs/graft-accepted-deep-s3.log",
+      "returncode": 0,
+      "script_error": false,
+      "engine_error_lines": 5,
+      "engine_warning_lines": 76,
+      "cleanup_leak_diagnostics": true
+    },
+    {
+      "log": "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/bot_v3/runs/graft-accepted-baseline-s17.log",
+      "returncode": 0,
+      "script_error": false,
+      "engine_error_lines": 5,
+      "engine_warning_lines": 77,
+      "cleanup_leak_diagnostics": true
+    },
+    {
+      "log": "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/bot_v3/runs/graft-accepted-root-s17.log",
+      "returncode": 0,
+      "script_error": false,
+      "engine_error_lines": 5,
+      "engine_warning_lines": 81,
+      "cleanup_leak_diagnostics": true
+    },
+    {
+      "log": "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/bot_v3/runs/graft-accepted-shallow-s17.log",
+      "returncode": 0,
+      "script_error": false,
+      "engine_error_lines": 5,
+      "engine_warning_lines": 77,
+      "cleanup_leak_diagnostics": true
+    },
+    {
+      "log": "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/bot_v3/runs/graft-accepted-deep-s17.log",
+      "returncode": 0,
+      "script_error": false,
+      "engine_error_lines": 5,
+      "engine_warning_lines": 75,
+      "cleanup_leak_diagnostics": true
+    },
+    {
+      "log": "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/bot_v3/runs/graft-accepted-baseline-s42.log",
+      "returncode": 0,
+      "script_error": false,
+      "engine_error_lines": 5,
+      "engine_warning_lines": 81,
+      "cleanup_leak_diagnostics": true
+    },
+    {
+      "log": "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/bot_v3/runs/graft-accepted-root-s42.log",
+      "returncode": 0,
+      "script_error": false,
+      "engine_error_lines": 5,
+      "engine_warning_lines": 83,
+      "cleanup_leak_diagnostics": true
+    },
+    {
+      "log": "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/bot_v3/runs/graft-accepted-shallow-s42.log",
+      "returncode": 0,
+      "script_error": false,
+      "engine_error_lines": 5,
+      "engine_warning_lines": 79,
+      "cleanup_leak_diagnostics": true
+    },
+    {
+      "log": "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/bot_v3/runs/graft-accepted-deep-s42.log",
+      "returncode": 0,
+      "script_error": false,
+      "engine_error_lines": 5,
+      "engine_warning_lines": 77,
+      "cleanup_leak_diagnostics": true
+    },
+    {
+      "log": "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/bot_v3/runs/graft-accepted-baseline-s1.log",
+      "returncode": 0,
+      "script_error": false,
+      "engine_error_lines": 5,
+      "engine_warning_lines": 81,
+      "cleanup_leak_diagnostics": true
+    },
+    {
+      "log": "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/bot_v3/runs/graft-accepted-root-s1.log",
+      "returncode": 0,
+      "script_error": false,
+      "engine_error_lines": 5,
+      "engine_warning_lines": 83,
+      "cleanup_leak_diagnostics": true
+    },
+    {
+      "log": "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/bot_v3/runs/graft-accepted-shallow-s1.log",
+      "returncode": 0,
+      "script_error": false,
+      "engine_error_lines": 5,
+      "engine_warning_lines": 79,
+      "cleanup_leak_diagnostics": true
+    },
+    {
+      "log": "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/bot_v3/runs/graft-accepted-deep-s1.log",
+      "returncode": 0,
+      "script_error": false,
+      "engine_error_lines": 5,
+      "engine_warning_lines": 77,
+      "cleanup_leak_diagnostics": true
+    },
+    {
+      "log": "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/bot_v3/runs/graft-accepted-baseline-s7.log",
+      "returncode": 0,
+      "script_error": false,
+      "engine_error_lines": 5,
+      "engine_warning_lines": 82,
+      "cleanup_leak_diagnostics": true
+    },
+    {
+      "log": "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/bot_v3/runs/graft-accepted-root-s7.log",
+      "returncode": 0,
+      "script_error": false,
+      "engine_error_lines": 5,
+      "engine_warning_lines": 84,
+      "cleanup_leak_diagnostics": true
+    },
+    {
+      "log": "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/bot_v3/runs/graft-accepted-shallow-s7.log",
+      "returncode": 0,
+      "script_error": false,
+      "engine_error_lines": 5,
+      "engine_warning_lines": 80,
+      "cleanup_leak_diagnostics": true
+    },
+    {
+      "log": "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/bot_v3/runs/graft-accepted-deep-s7.log",
+      "returncode": 0,
+      "script_error": false,
+      "engine_error_lines": 5,
+      "engine_warning_lines": 78,
+      "cleanup_leak_diagnostics": true
+    },
+    {
+      "log": "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/bot_v3/runs/graft-accepted-baseline-s11.log",
+      "returncode": 0,
+      "script_error": false,
+      "engine_error_lines": 5,
+      "engine_warning_lines": 79,
+      "cleanup_leak_diagnostics": true
+    },
+    {
+      "log": "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/bot_v3/runs/graft-accepted-root-s11.log",
+      "returncode": 0,
+      "script_error": false,
+      "engine_error_lines": 5,
+      "engine_warning_lines": 83,
+      "cleanup_leak_diagnostics": true
+    },
+    {
+      "log": "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/bot_v3/runs/graft-accepted-shallow-s11.log",
+      "returncode": 0,
+      "script_error": false,
+      "engine_error_lines": 5,
+      "engine_warning_lines": 79,
+      "cleanup_leak_diagnostics": true
+    },
+    {
+      "log": "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/bot_v3/runs/graft-accepted-deep-s11.log",
+      "returncode": 0,
+      "script_error": false,
+      "engine_error_lines": 5,
+      "engine_warning_lines": 77,
+      "cleanup_leak_diagnostics": true
+    },
+    {
+      "log": "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/bot_v3/runs/graft-accepted-baseline-s23.log",
+      "returncode": 0,
+      "script_error": false,
+      "engine_error_lines": 5,
+      "engine_warning_lines": 79,
+      "cleanup_leak_diagnostics": true
+    },
+    {
+      "log": "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/bot_v3/runs/graft-accepted-root-s23.log",
+      "returncode": 0,
+      "script_error": false,
+      "engine_error_lines": 5,
+      "engine_warning_lines": 81,
+      "cleanup_leak_diagnostics": true
+    },
+    {
+      "log": "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/bot_v3/runs/graft-accepted-shallow-s23.log",
+      "returncode": 0,
+      "script_error": false,
+      "engine_error_lines": 5,
+      "engine_warning_lines": 77,
+      "cleanup_leak_diagnostics": true
+    },
+    {
+      "log": "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/bot_v3/runs/graft-accepted-deep-s23.log",
+      "returncode": 0,
+      "script_error": false,
+      "engine_error_lines": 5,
+      "engine_warning_lines": 75,
+      "cleanup_leak_diagnostics": true
+    },
+    {
+      "log": "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/bot_v3/runs/graft-accepted-baseline-s31.log",
+      "returncode": 0,
+      "script_error": false,
+      "engine_error_lines": 5,
+      "engine_warning_lines": 80,
+      "cleanup_leak_diagnostics": true
+    },
+    {
+      "log": "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/bot_v3/runs/graft-accepted-root-s31.log",
+      "returncode": 0,
+      "script_error": false,
+      "engine_error_lines": 5,
+      "engine_warning_lines": 82,
+      "cleanup_leak_diagnostics": true
+    },
+    {
+      "log": "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/bot_v3/runs/graft-accepted-shallow-s31.log",
+      "returncode": 0,
+      "script_error": false,
+      "engine_error_lines": 5,
+      "engine_warning_lines": 78,
+      "cleanup_leak_diagnostics": true
+    },
+    {
+      "log": "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/bot_v3/runs/graft-accepted-deep-s31.log",
+      "returncode": 0,
+      "script_error": false,
+      "engine_error_lines": 5,
+      "engine_warning_lines": 76,
+      "cleanup_leak_diagnostics": true
+    },
+    {
+      "log": "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/bot_v3/runs/graft-accepted-baseline-s59.log",
+      "returncode": 0,
+      "script_error": false,
+      "engine_error_lines": 5,
+      "engine_warning_lines": 80,
+      "cleanup_leak_diagnostics": true
+    },
+    {
+      "log": "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/bot_v3/runs/graft-accepted-root-s59.log",
+      "returncode": 0,
+      "script_error": false,
+      "engine_error_lines": 5,
+      "engine_warning_lines": 82,
+      "cleanup_leak_diagnostics": true
+    },
+    {
+      "log": "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/bot_v3/runs/graft-accepted-shallow-s59.log",
+      "returncode": 0,
+      "script_error": false,
+      "engine_error_lines": 5,
+      "engine_warning_lines": 78,
+      "cleanup_leak_diagnostics": true
+    },
+    {
+      "log": "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/bot_v3/runs/graft-accepted-deep-s59.log",
+      "returncode": 0,
+      "script_error": false,
+      "engine_error_lines": 5,
+      "engine_warning_lines": 76,
+      "cleanup_leak_diagnostics": true
+    },
+    {
+      "log": "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/bot_v3/runs/graft-accepted-baseline-s73.log",
+      "returncode": 0,
+      "script_error": false,
+      "engine_error_lines": 5,
+      "engine_warning_lines": 79,
+      "cleanup_leak_diagnostics": true
+    },
+    {
+      "log": "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/bot_v3/runs/graft-accepted-root-s73.log",
+      "returncode": 0,
+      "script_error": false,
+      "engine_error_lines": 5,
+      "engine_warning_lines": 81,
+      "cleanup_leak_diagnostics": true
+    },
+    {
+      "log": "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/bot_v3/runs/graft-accepted-shallow-s73.log",
+      "returncode": 0,
+      "script_error": false,
+      "engine_error_lines": 5,
+      "engine_warning_lines": 77,
+      "cleanup_leak_diagnostics": true
+    },
+    {
+      "log": "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/bot_v3/runs/graft-accepted-deep-s73.log",
+      "returncode": 0,
+      "script_error": false,
+      "engine_error_lines": 5,
+      "engine_warning_lines": 75,
+      "cleanup_leak_diagnostics": true
+    }
+  ],
+  "tag": "graft-accepted",
+  "valid_controls": true,
+  "errors": [],
+  "seed_count": 10,
+  "controls": [
+    {
+      "seed": 3,
+      "checks": {
+        "checkpoint_identical": true,
+        "budget_identical": true,
+        "wallet_identical": true,
+        "before_setup_identical": true,
+        "class_cell_rarity_identical": true,
+        "runtime_hashes_identical": true,
+        "source_unchanged_during_run": true,
+        "map_path_identical": true,
+        "all_real_damage_attributed": true,
+        "allowed_pool_identical": true,
+        "receipt_spending_reconciles": true,
+        "mini_spawn_deltas_reconcile": true,
+        "conversion_paid_deltas_reconcile": true,
+        "same_stone_investment": true,
+        "all_within_budget": true,
+        "no_passives": true,
+        "same_graft_roots": true,
+        "same_donors_per_tower": true,
+        "shallow_depth1": true,
+        "deep_depth3": true,
+        "root_depth0": true,
+        "graft_exact_equal_spend": true,
+        "grade_arm_preserves_root_identity": true,
+        "purchases_at_W10": true,
+        "frozen_setups": true,
+        "checkpoint_hash_valid": true
+      }
+    },
+    {
+      "seed": 17,
+      "checks": {
+        "checkpoint_identical": true,
+        "budget_identical": true,
+        "wallet_identical": true,
+        "before_setup_identical": true,
+        "class_cell_rarity_identical": true,
+        "runtime_hashes_identical": true,
+        "source_unchanged_during_run": true,
+        "map_path_identical": true,
+        "all_real_damage_attributed": true,
+        "allowed_pool_identical": true,
+        "receipt_spending_reconciles": true,
+        "mini_spawn_deltas_reconcile": true,
+        "conversion_paid_deltas_reconcile": true,
+        "same_stone_investment": true,
+        "all_within_budget": true,
+        "no_passives": true,
+        "same_graft_roots": true,
+        "same_donors_per_tower": true,
+        "shallow_depth1": true,
+        "deep_depth3": true,
+        "root_depth0": true,
+        "graft_exact_equal_spend": true,
+        "grade_arm_preserves_root_identity": true,
+        "purchases_at_W10": true,
+        "frozen_setups": true,
+        "checkpoint_hash_valid": true
+      }
+    },
+    {
+      "seed": 42,
+      "checks": {
+        "checkpoint_identical": true,
+        "budget_identical": true,
+        "wallet_identical": true,
+        "before_setup_identical": true,
+        "class_cell_rarity_identical": true,
+        "runtime_hashes_identical": true,
+        "source_unchanged_during_run": true,
+        "map_path_identical": true,
+        "all_real_damage_attributed": true,
+        "allowed_pool_identical": true,
+        "receipt_spending_reconciles": true,
+        "mini_spawn_deltas_reconcile": true,
+        "conversion_paid_deltas_reconcile": true,
+        "same_stone_investment": true,
+        "all_within_budget": true,
+        "no_passives": true,
+        "same_graft_roots": true,
+        "same_donors_per_tower": true,
+        "shallow_depth1": true,
+        "deep_depth3": true,
+        "root_depth0": true,
+        "graft_exact_equal_spend": true,
+        "grade_arm_preserves_root_identity": true,
+        "purchases_at_W10": true,
+        "frozen_setups": true,
+        "checkpoint_hash_valid": true
+      }
+    },
+    {
+      "seed": 1,
+      "checks": {
+        "checkpoint_identical": true,
+        "budget_identical": true,
+        "wallet_identical": true,
+        "before_setup_identical": true,
+        "class_cell_rarity_identical": true,
+        "runtime_hashes_identical": true,
+        "source_unchanged_during_run": true,
+        "map_path_identical": true,
+        "all_real_damage_attributed": true,
+        "allowed_pool_identical": true,
+        "receipt_spending_reconciles": true,
+        "mini_spawn_deltas_reconcile": true,
+        "conversion_paid_deltas_reconcile": true,
+        "same_stone_investment": true,
+        "all_within_budget": true,
+        "no_passives": true,
+        "same_graft_roots": true,
+        "same_donors_per_tower": true,
+        "shallow_depth1": true,
+        "deep_depth3": true,
+        "root_depth0": true,
+        "graft_exact_equal_spend": true,
+        "grade_arm_preserves_root_identity": true,
+        "purchases_at_W10": true,
+        "frozen_setups": true,
+        "checkpoint_hash_valid": true
+      }
+    },
+    {
+      "seed": 7,
+      "checks": {
+        "checkpoint_identical": true,
+        "budget_identical": true,
+        "wallet_identical": true,
+        "before_setup_identical": true,
+        "class_cell_rarity_identical": true,
+        "runtime_hashes_identical": true,
+        "source_unchanged_during_run": true,
+        "map_path_identical": true,
+        "all_real_damage_attributed": true,
+        "allowed_pool_identical": true,
+        "receipt_spending_reconciles": true,
+        "mini_spawn_deltas_reconcile": true,
+        "conversion_paid_deltas_reconcile": true,
+        "same_stone_investment": true,
+        "all_within_budget": true,
+        "no_passives": true,
+        "same_graft_roots": true,
+        "same_donors_per_tower": true,
+        "shallow_depth1": true,
+        "deep_depth3": true,
+        "root_depth0": true,
+        "graft_exact_equal_spend": true,
+        "grade_arm_preserves_root_identity": true,
+        "purchases_at_W10": true,
+        "frozen_setups": true,
+        "checkpoint_hash_valid": true
+      }
+    },
+    {
+      "seed": 11,
+      "checks": {
+        "checkpoint_identical": true,
+        "budget_identical": true,
+        "wallet_identical": true,
+        "before_setup_identical": true,
+        "class_cell_rarity_identical": true,
+        "runtime_hashes_identical": true,
+        "source_unchanged_during_run": true,
+        "map_path_identical": true,
+        "all_real_damage_attributed": true,
+        "allowed_pool_identical": true,
+        "receipt_spending_reconciles": true,
+        "mini_spawn_deltas_reconcile": true,
+        "conversion_paid_deltas_reconcile": true,
+        "same_stone_investment": true,
+        "all_within_budget": true,
+        "no_passives": true,
+        "same_graft_roots": true,
+        "same_donors_per_tower": true,
+        "shallow_depth1": true,
+        "deep_depth3": true,
+        "root_depth0": true,
+        "graft_exact_equal_spend": true,
+        "grade_arm_preserves_root_identity": true,
+        "purchases_at_W10": true,
+        "frozen_setups": true,
+        "checkpoint_hash_valid": true
+      }
+    },
+    {
+      "seed": 23,
+      "checks": {
+        "checkpoint_identical": true,
+        "budget_identical": true,
+        "wallet_identical": true,
+        "before_setup_identical": true,
+        "class_cell_rarity_identical": true,
+        "runtime_hashes_identical": true,
+        "source_unchanged_during_run": true,
+        "map_path_identical": true,
+        "all_real_damage_attributed": true,
+        "allowed_pool_identical": true,
+        "receipt_spending_reconciles": true,
+        "mini_spawn_deltas_reconcile": true,
+        "conversion_paid_deltas_reconcile": true,
+        "same_stone_investment": true,
+        "all_within_budget": true,
+        "no_passives": true,
+        "same_graft_roots": true,
+        "same_donors_per_tower": true,
+        "shallow_depth1": true,
+        "deep_depth3": true,
+        "root_depth0": true,
+        "graft_exact_equal_spend": true,
+        "grade_arm_preserves_root_identity": true,
+        "purchases_at_W10": true,
+        "frozen_setups": true,
+        "checkpoint_hash_valid": true
+      }
+    },
+    {
+      "seed": 31,
+      "checks": {
+        "checkpoint_identical": true,
+        "budget_identical": true,
+        "wallet_identical": true,
+        "before_setup_identical": true,
+        "class_cell_rarity_identical": true,
+        "runtime_hashes_identical": true,
+        "source_unchanged_during_run": true,
+        "map_path_identical": true,
+        "all_real_damage_attributed": true,
+        "allowed_pool_identical": true,
+        "receipt_spending_reconciles": true,
+        "mini_spawn_deltas_reconcile": true,
+        "conversion_paid_deltas_reconcile": true,
+        "same_stone_investment": true,
+        "all_within_budget": true,
+        "no_passives": true,
+        "same_graft_roots": true,
+        "same_donors_per_tower": true,
+        "shallow_depth1": true,
+        "deep_depth3": true,
+        "root_depth0": true,
+        "graft_exact_equal_spend": true,
+        "grade_arm_preserves_root_identity": true,
+        "purchases_at_W10": true,
+        "frozen_setups": true,
+        "checkpoint_hash_valid": true
+      }
+    },
+    {
+      "seed": 59,
+      "checks": {
+        "checkpoint_identical": true,
+        "budget_identical": true,
+        "wallet_identical": true,
+        "before_setup_identical": true,
+        "class_cell_rarity_identical": true,
+        "runtime_hashes_identical": true,
+        "source_unchanged_during_run": true,
+        "map_path_identical": true,
+        "all_real_damage_attributed": true,
+        "allowed_pool_identical": true,
+        "receipt_spending_reconciles": true,
+        "mini_spawn_deltas_reconcile": true,
+        "conversion_paid_deltas_reconcile": true,
+        "same_stone_investment": true,
+        "all_within_budget": true,
+        "no_passives": true,
+        "same_graft_roots": true,
+        "same_donors_per_tower": true,
+        "shallow_depth1": true,
+        "deep_depth3": true,
+        "root_depth0": true,
+        "graft_exact_equal_spend": true,
+        "grade_arm_preserves_root_identity": true,
+        "purchases_at_W10": true,
+        "frozen_setups": true,
+        "checkpoint_hash_valid": true
+      }
+    },
+    {
+      "seed": 73,
+      "checks": {
+        "checkpoint_identical": true,
+        "budget_identical": true,
+        "wallet_identical": true,
+        "before_setup_identical": true,
+        "class_cell_rarity_identical": true,
+        "runtime_hashes_identical": true,
+        "source_unchanged_during_run": true,
+        "map_path_identical": true,
+        "all_real_damage_attributed": true,
+        "allowed_pool_identical": true,
+        "receipt_spending_reconciles": true,
+        "mini_spawn_deltas_reconcile": true,
+        "conversion_paid_deltas_reconcile": true,
+        "same_stone_investment": true,
+        "all_within_budget": true,
+        "no_passives": true,
+        "same_graft_roots": true,
+        "same_donors_per_tower": true,
+        "shallow_depth1": true,
+        "deep_depth3": true,
+        "root_depth0": true,
+        "graft_exact_equal_spend": true,
+        "grade_arm_preserves_root_identity": true,
+        "purchases_at_W10": true,
+        "frozen_setups": true,
+        "checkpoint_hash_valid": true
+      }
+    }
+  ],
+  "costs": [
+    {
+      "seed": 3,
+      "arm": "root",
+      "cap": 1600.0,
+      "spent": 1555.0,
+      "unspent": 45.0,
+      "cost_by_purchase_depth": {
+        "0": 1555.0
+      },
+      "cost_by_kind": {
+        "rune": 1175.0,
+        "combine": 380.0
+      },
+      "nodes_by_depth": {
+        "0": 8
+      },
+      "roots": [
+        [
+          "electric",
+          4
+        ],
+        [
+          "fire",
+          4
+        ],
+        [
+          "ice",
+          3
+        ],
+        [
+          "poison",
+          3
+        ],
+        [
+          "electric",
+          3
+        ],
+        [
+          "water",
+          3
+        ],
+        [
+          "light",
+          3
+        ],
+        [
+          "hive",
+          3
+        ]
+      ],
+      "donor_multiset": {}
+    },
+    {
+      "seed": 3,
+      "arm": "shallow",
+      "cap": 1600.0,
+      "spent": 1529.0,
+      "unspent": 71.0,
+      "cost_by_purchase_depth": {
+        "1": 1529.0
+      },
+      "cost_by_kind": {
+        "rune": 1139.0,
+        "combine": 150.0,
+        "graft": 240.0
+      },
+      "nodes_by_depth": {
+        "0": 8,
+        "1": 9
+      },
+      "roots": [
+        [
+          "electric",
+          2
+        ],
+        [
+          "fire",
+          2
+        ],
+        [
+          "ice",
+          2
+        ],
+        [
+          "poison",
+          2
+        ],
+        [
+          "electric",
+          2
+        ],
+        [
+          "water",
+          2
+        ],
+        [
+          "light",
+          2
+        ],
+        [
+          "hive",
+          2
+        ]
+      ],
+      "donor_multiset": {
+        "ice3": 2,
+        "water2": 2,
+        "volcano2": 2,
+        "electric2": 2,
+        "mana2": 1
+      }
+    },
+    {
+      "seed": 3,
+      "arm": "deep",
+      "cap": 1600.0,
+      "spent": 1529.0,
+      "unspent": 71.0,
+      "cost_by_purchase_depth": {
+        "1": 522.0,
+        "2": 563.0,
+        "3": 444.0
+      },
+      "cost_by_kind": {
+        "rune": 1139.0,
+        "combine": 150.0,
+        "graft": 240.0
+      },
+      "nodes_by_depth": {
+        "0": 8,
+        "1": 3,
+        "2": 3,
+        "3": 3
+      },
+      "roots": [
+        [
+          "electric",
+          2
+        ],
+        [
+          "fire",
+          2
+        ],
+        [
+          "ice",
+          2
+        ],
+        [
+          "poison",
+          2
+        ],
+        [
+          "electric",
+          2
+        ],
+        [
+          "water",
+          2
+        ],
+        [
+          "light",
+          2
+        ],
+        [
+          "hive",
+          2
+        ]
+      ],
+      "donor_multiset": {
+        "ice3": 2,
+        "water2": 2,
+        "volcano2": 2,
+        "electric2": 2,
+        "mana2": 1
+      }
+    },
+    {
+      "seed": 17,
+      "arm": "root",
+      "cap": 1600.0,
+      "spent": 1555.0,
+      "unspent": 45.0,
+      "cost_by_purchase_depth": {
+        "0": 1555.0
+      },
+      "cost_by_kind": {
+        "rune": 1175.0,
+        "combine": 380.0
+      },
+      "nodes_by_depth": {
+        "0": 8
+      },
+      "roots": [
+        [
+          "electric",
+          4
+        ],
+        [
+          "fire",
+          4
+        ],
+        [
+          "ice",
+          3
+        ],
+        [
+          "poison",
+          3
+        ],
+        [
+          "electric",
+          3
+        ],
+        [
+          "water",
+          3
+        ],
+        [
+          "light",
+          3
+        ],
+        [
+          "hive",
+          3
+        ]
+      ],
+      "donor_multiset": {}
+    },
+    {
+      "seed": 17,
+      "arm": "shallow",
+      "cap": 1600.0,
+      "spent": 1529.0,
+      "unspent": 71.0,
+      "cost_by_purchase_depth": {
+        "1": 1529.0
+      },
+      "cost_by_kind": {
+        "rune": 1139.0,
+        "combine": 150.0,
+        "graft": 240.0
+      },
+      "nodes_by_depth": {
+        "0": 8,
+        "1": 9
+      },
+      "roots": [
+        [
+          "electric",
+          2
+        ],
+        [
+          "fire",
+          2
+        ],
+        [
+          "ice",
+          2
+        ],
+        [
+          "poison",
+          2
+        ],
+        [
+          "electric",
+          2
+        ],
+        [
+          "water",
+          2
+        ],
+        [
+          "light",
+          2
+        ],
+        [
+          "hive",
+          2
+        ]
+      ],
+      "donor_multiset": {
+        "ice3": 2,
+        "water2": 2,
+        "volcano2": 2,
+        "electric2": 2,
+        "mana2": 1
+      }
+    },
+    {
+      "seed": 17,
+      "arm": "deep",
+      "cap": 1600.0,
+      "spent": 1529.0,
+      "unspent": 71.0,
+      "cost_by_purchase_depth": {
+        "1": 522.0,
+        "2": 563.0,
+        "3": 444.0
+      },
+      "cost_by_kind": {
+        "rune": 1139.0,
+        "combine": 150.0,
+        "graft": 240.0
+      },
+      "nodes_by_depth": {
+        "0": 8,
+        "1": 3,
+        "2": 3,
+        "3": 3
+      },
+      "roots": [
+        [
+          "electric",
+          2
+        ],
+        [
+          "fire",
+          2
+        ],
+        [
+          "ice",
+          2
+        ],
+        [
+          "poison",
+          2
+        ],
+        [
+          "electric",
+          2
+        ],
+        [
+          "water",
+          2
+        ],
+        [
+          "light",
+          2
+        ],
+        [
+          "hive",
+          2
+        ]
+      ],
+      "donor_multiset": {
+        "ice3": 2,
+        "water2": 2,
+        "volcano2": 2,
+        "electric2": 2,
+        "mana2": 1
+      }
+    },
+    {
+      "seed": 42,
+      "arm": "root",
+      "cap": 1600.0,
+      "spent": 1555.0,
+      "unspent": 45.0,
+      "cost_by_purchase_depth": {
+        "0": 1555.0
+      },
+      "cost_by_kind": {
+        "rune": 1175.0,
+        "combine": 380.0
+      },
+      "nodes_by_depth": {
+        "0": 8
+      },
+      "roots": [
+        [
+          "electric",
+          4
+        ],
+        [
+          "fire",
+          4
+        ],
+        [
+          "ice",
+          3
+        ],
+        [
+          "poison",
+          3
+        ],
+        [
+          "electric",
+          3
+        ],
+        [
+          "water",
+          3
+        ],
+        [
+          "light",
+          3
+        ],
+        [
+          "hive",
+          3
+        ]
+      ],
+      "donor_multiset": {}
+    },
+    {
+      "seed": 42,
+      "arm": "shallow",
+      "cap": 1600.0,
+      "spent": 1529.0,
+      "unspent": 71.0,
+      "cost_by_purchase_depth": {
+        "1": 1529.0
+      },
+      "cost_by_kind": {
+        "rune": 1139.0,
+        "combine": 150.0,
+        "graft": 240.0
+      },
+      "nodes_by_depth": {
+        "0": 8,
+        "1": 9
+      },
+      "roots": [
+        [
+          "electric",
+          2
+        ],
+        [
+          "fire",
+          2
+        ],
+        [
+          "ice",
+          2
+        ],
+        [
+          "poison",
+          2
+        ],
+        [
+          "electric",
+          2
+        ],
+        [
+          "water",
+          2
+        ],
+        [
+          "light",
+          2
+        ],
+        [
+          "hive",
+          2
+        ]
+      ],
+      "donor_multiset": {
+        "ice3": 2,
+        "water2": 2,
+        "volcano2": 2,
+        "electric2": 2,
+        "mana2": 1
+      }
+    },
+    {
+      "seed": 42,
+      "arm": "deep",
+      "cap": 1600.0,
+      "spent": 1529.0,
+      "unspent": 71.0,
+      "cost_by_purchase_depth": {
+        "1": 522.0,
+        "2": 563.0,
+        "3": 444.0
+      },
+      "cost_by_kind": {
+        "rune": 1139.0,
+        "combine": 150.0,
+        "graft": 240.0
+      },
+      "nodes_by_depth": {
+        "0": 8,
+        "1": 3,
+        "2": 3,
+        "3": 3
+      },
+      "roots": [
+        [
+          "electric",
+          2
+        ],
+        [
+          "fire",
+          2
+        ],
+        [
+          "ice",
+          2
+        ],
+        [
+          "poison",
+          2
+        ],
+        [
+          "electric",
+          2
+        ],
+        [
+          "water",
+          2
+        ],
+        [
+          "light",
+          2
+        ],
+        [
+          "hive",
+          2
+        ]
+      ],
+      "donor_multiset": {
+        "ice3": 2,
+        "water2": 2,
+        "volcano2": 2,
+        "electric2": 2,
+        "mana2": 1
+      }
+    },
+    {
+      "seed": 1,
+      "arm": "root",
+      "cap": 1600.0,
+      "spent": 1555.0,
+      "unspent": 45.0,
+      "cost_by_purchase_depth": {
+        "0": 1555.0
+      },
+      "cost_by_kind": {
+        "rune": 1175.0,
+        "combine": 380.0
+      },
+      "nodes_by_depth": {
+        "0": 8
+      },
+      "roots": [
+        [
+          "electric",
+          4
+        ],
+        [
+          "fire",
+          4
+        ],
+        [
+          "ice",
+          3
+        ],
+        [
+          "poison",
+          3
+        ],
+        [
+          "electric",
+          3
+        ],
+        [
+          "water",
+          3
+        ],
+        [
+          "light",
+          3
+        ],
+        [
+          "hive",
+          3
+        ]
+      ],
+      "donor_multiset": {}
+    },
+    {
+      "seed": 1,
+      "arm": "shallow",
+      "cap": 1600.0,
+      "spent": 1529.0,
+      "unspent": 71.0,
+      "cost_by_purchase_depth": {
+        "1": 1529.0
+      },
+      "cost_by_kind": {
+        "rune": 1139.0,
+        "combine": 150.0,
+        "graft": 240.0
+      },
+      "nodes_by_depth": {
+        "0": 8,
+        "1": 9
+      },
+      "roots": [
+        [
+          "electric",
+          2
+        ],
+        [
+          "fire",
+          2
+        ],
+        [
+          "ice",
+          2
+        ],
+        [
+          "poison",
+          2
+        ],
+        [
+          "electric",
+          2
+        ],
+        [
+          "water",
+          2
+        ],
+        [
+          "light",
+          2
+        ],
+        [
+          "hive",
+          2
+        ]
+      ],
+      "donor_multiset": {
+        "ice3": 2,
+        "water2": 2,
+        "volcano2": 2,
+        "electric2": 2,
+        "mana2": 1
+      }
+    },
+    {
+      "seed": 1,
+      "arm": "deep",
+      "cap": 1600.0,
+      "spent": 1529.0,
+      "unspent": 71.0,
+      "cost_by_purchase_depth": {
+        "1": 522.0,
+        "2": 563.0,
+        "3": 444.0
+      },
+      "cost_by_kind": {
+        "rune": 1139.0,
+        "combine": 150.0,
+        "graft": 240.0
+      },
+      "nodes_by_depth": {
+        "0": 8,
+        "1": 3,
+        "2": 3,
+        "3": 3
+      },
+      "roots": [
+        [
+          "electric",
+          2
+        ],
+        [
+          "fire",
+          2
+        ],
+        [
+          "ice",
+          2
+        ],
+        [
+          "poison",
+          2
+        ],
+        [
+          "electric",
+          2
+        ],
+        [
+          "water",
+          2
+        ],
+        [
+          "light",
+          2
+        ],
+        [
+          "hive",
+          2
+        ]
+      ],
+      "donor_multiset": {
+        "ice3": 2,
+        "water2": 2,
+        "volcano2": 2,
+        "electric2": 2,
+        "mana2": 1
+      }
+    },
+    {
+      "seed": 7,
+      "arm": "root",
+      "cap": 1600.0,
+      "spent": 1555.0,
+      "unspent": 45.0,
+      "cost_by_purchase_depth": {
+        "0": 1555.0
+      },
+      "cost_by_kind": {
+        "rune": 1175.0,
+        "combine": 380.0
+      },
+      "nodes_by_depth": {
+        "0": 8
+      },
+      "roots": [
+        [
+          "electric",
+          4
+        ],
+        [
+          "fire",
+          4
+        ],
+        [
+          "ice",
+          3
+        ],
+        [
+          "poison",
+          3
+        ],
+        [
+          "electric",
+          3
+        ],
+        [
+          "water",
+          3
+        ],
+        [
+          "light",
+          3
+        ],
+        [
+          "hive",
+          3
+        ]
+      ],
+      "donor_multiset": {}
+    },
+    {
+      "seed": 7,
+      "arm": "shallow",
+      "cap": 1600.0,
+      "spent": 1529.0,
+      "unspent": 71.0,
+      "cost_by_purchase_depth": {
+        "1": 1529.0
+      },
+      "cost_by_kind": {
+        "rune": 1139.0,
+        "combine": 150.0,
+        "graft": 240.0
+      },
+      "nodes_by_depth": {
+        "0": 8,
+        "1": 9
+      },
+      "roots": [
+        [
+          "electric",
+          2
+        ],
+        [
+          "fire",
+          2
+        ],
+        [
+          "ice",
+          2
+        ],
+        [
+          "poison",
+          2
+        ],
+        [
+          "electric",
+          2
+        ],
+        [
+          "water",
+          2
+        ],
+        [
+          "light",
+          2
+        ],
+        [
+          "hive",
+          2
+        ]
+      ],
+      "donor_multiset": {
+        "ice3": 2,
+        "water2": 2,
+        "volcano2": 2,
+        "electric2": 2,
+        "mana2": 1
+      }
+    },
+    {
+      "seed": 7,
+      "arm": "deep",
+      "cap": 1600.0,
+      "spent": 1529.0,
+      "unspent": 71.0,
+      "cost_by_purchase_depth": {
+        "1": 522.0,
+        "2": 563.0,
+        "3": 444.0
+      },
+      "cost_by_kind": {
+        "rune": 1139.0,
+        "combine": 150.0,
+        "graft": 240.0
+      },
+      "nodes_by_depth": {
+        "0": 8,
+        "1": 3,
+        "2": 3,
+        "3": 3
+      },
+      "roots": [
+        [
+          "electric",
+          2
+        ],
+        [
+          "fire",
+          2
+        ],
+        [
+          "ice",
+          2
+        ],
+        [
+          "poison",
+          2
+        ],
+        [
+          "electric",
+          2
+        ],
+        [
+          "water",
+          2
+        ],
+        [
+          "light",
+          2
+        ],
+        [
+          "hive",
+          2
+        ]
+      ],
+      "donor_multiset": {
+        "ice3": 2,
+        "water2": 2,
+        "volcano2": 2,
+        "electric2": 2,
+        "mana2": 1
+      }
+    },
+    {
+      "seed": 11,
+      "arm": "root",
+      "cap": 1600.0,
+      "spent": 1555.0,
+      "unspent": 45.0,
+      "cost_by_purchase_depth": {
+        "0": 1555.0
+      },
+      "cost_by_kind": {
+        "rune": 1175.0,
+        "combine": 380.0
+      },
+      "nodes_by_depth": {
+        "0": 8
+      },
+      "roots": [
+        [
+          "electric",
+          4
+        ],
+        [
+          "fire",
+          4
+        ],
+        [
+          "ice",
+          3
+        ],
+        [
+          "poison",
+          3
+        ],
+        [
+          "electric",
+          3
+        ],
+        [
+          "water",
+          3
+        ],
+        [
+          "light",
+          3
+        ],
+        [
+          "hive",
+          3
+        ]
+      ],
+      "donor_multiset": {}
+    },
+    {
+      "seed": 11,
+      "arm": "shallow",
+      "cap": 1600.0,
+      "spent": 1529.0,
+      "unspent": 71.0,
+      "cost_by_purchase_depth": {
+        "1": 1529.0
+      },
+      "cost_by_kind": {
+        "rune": 1139.0,
+        "combine": 150.0,
+        "graft": 240.0
+      },
+      "nodes_by_depth": {
+        "0": 8,
+        "1": 9
+      },
+      "roots": [
+        [
+          "electric",
+          2
+        ],
+        [
+          "fire",
+          2
+        ],
+        [
+          "ice",
+          2
+        ],
+        [
+          "poison",
+          2
+        ],
+        [
+          "electric",
+          2
+        ],
+        [
+          "water",
+          2
+        ],
+        [
+          "light",
+          2
+        ],
+        [
+          "hive",
+          2
+        ]
+      ],
+      "donor_multiset": {
+        "ice3": 2,
+        "water2": 2,
+        "volcano2": 2,
+        "electric2": 2,
+        "mana2": 1
+      }
+    },
+    {
+      "seed": 11,
+      "arm": "deep",
+      "cap": 1600.0,
+      "spent": 1529.0,
+      "unspent": 71.0,
+      "cost_by_purchase_depth": {
+        "1": 522.0,
+        "2": 563.0,
+        "3": 444.0
+      },
+      "cost_by_kind": {
+        "rune": 1139.0,
+        "combine": 150.0,
+        "graft": 240.0
+      },
+      "nodes_by_depth": {
+        "0": 8,
+        "1": 3,
+        "2": 3,
+        "3": 3
+      },
+      "roots": [
+        [
+          "electric",
+          2
+        ],
+        [
+          "fire",
+          2
+        ],
+        [
+          "ice",
+          2
+        ],
+        [
+          "poison",
+          2
+        ],
+        [
+          "electric",
+          2
+        ],
+        [
+          "water",
+          2
+        ],
+        [
+          "light",
+          2
+        ],
+        [
+          "hive",
+          2
+        ]
+      ],
+      "donor_multiset": {
+        "ice3": 2,
+        "water2": 2,
+        "volcano2": 2,
+        "electric2": 2,
+        "mana2": 1
+      }
+    },
+    {
+      "seed": 23,
+      "arm": "root",
+      "cap": 1600.0,
+      "spent": 1555.0,
+      "unspent": 45.0,
+      "cost_by_purchase_depth": {
+        "0": 1555.0
+      },
+      "cost_by_kind": {
+        "rune": 1175.0,
+        "combine": 380.0
+      },
+      "nodes_by_depth": {
+        "0": 8
+      },
+      "roots": [
+        [
+          "electric",
+          4
+        ],
+        [
+          "fire",
+          4
+        ],
+        [
+          "ice",
+          3
+        ],
+        [
+          "poison",
+          3
+        ],
+        [
+          "electric",
+          3
+        ],
+        [
+          "water",
+          3
+        ],
+        [
+          "light",
+          3
+        ],
+        [
+          "hive",
+          3
+        ]
+      ],
+      "donor_multiset": {}
+    },
+    {
+      "seed": 23,
+      "arm": "shallow",
+      "cap": 1600.0,
+      "spent": 1529.0,
+      "unspent": 71.0,
+      "cost_by_purchase_depth": {
+        "1": 1529.0
+      },
+      "cost_by_kind": {
+        "rune": 1139.0,
+        "combine": 150.0,
+        "graft": 240.0
+      },
+      "nodes_by_depth": {
+        "0": 8,
+        "1": 9
+      },
+      "roots": [
+        [
+          "electric",
+          2
+        ],
+        [
+          "fire",
+          2
+        ],
+        [
+          "ice",
+          2
+        ],
+        [
+          "poison",
+          2
+        ],
+        [
+          "electric",
+          2
+        ],
+        [
+          "water",
+          2
+        ],
+        [
+          "light",
+          2
+        ],
+        [
+          "hive",
+          2
+        ]
+      ],
+      "donor_multiset": {
+        "ice3": 2,
+        "water2": 2,
+        "volcano2": 2,
+        "electric2": 2,
+        "mana2": 1
+      }
+    },
+    {
+      "seed": 23,
+      "arm": "deep",
+      "cap": 1600.0,
+      "spent": 1529.0,
+      "unspent": 71.0,
+      "cost_by_purchase_depth": {
+        "1": 522.0,
+        "2": 563.0,
+        "3": 444.0
+      },
+      "cost_by_kind": {
+        "rune": 1139.0,
+        "combine": 150.0,
+        "graft": 240.0
+      },
+      "nodes_by_depth": {
+        "0": 8,
+        "1": 3,
+        "2": 3,
+        "3": 3
+      },
+      "roots": [
+        [
+          "electric",
+          2
+        ],
+        [
+          "fire",
+          2
+        ],
+        [
+          "ice",
+          2
+        ],
+        [
+          "poison",
+          2
+        ],
+        [
+          "electric",
+          2
+        ],
+        [
+          "water",
+          2
+        ],
+        [
+          "light",
+          2
+        ],
+        [
+          "hive",
+          2
+        ]
+      ],
+      "donor_multiset": {
+        "ice3": 2,
+        "water2": 2,
+        "volcano2": 2,
+        "electric2": 2,
+        "mana2": 1
+      }
+    },
+    {
+      "seed": 31,
+      "arm": "root",
+      "cap": 1600.0,
+      "spent": 1555.0,
+      "unspent": 45.0,
+      "cost_by_purchase_depth": {
+        "0": 1555.0
+      },
+      "cost_by_kind": {
+        "rune": 1175.0,
+        "combine": 380.0
+      },
+      "nodes_by_depth": {
+        "0": 8
+      },
+      "roots": [
+        [
+          "electric",
+          4
+        ],
+        [
+          "fire",
+          4
+        ],
+        [
+          "ice",
+          3
+        ],
+        [
+          "poison",
+          3
+        ],
+        [
+          "electric",
+          3
+        ],
+        [
+          "water",
+          3
+        ],
+        [
+          "light",
+          3
+        ],
+        [
+          "hive",
+          3
+        ]
+      ],
+      "donor_multiset": {}
+    },
+    {
+      "seed": 31,
+      "arm": "shallow",
+      "cap": 1600.0,
+      "spent": 1529.0,
+      "unspent": 71.0,
+      "cost_by_purchase_depth": {
+        "1": 1529.0
+      },
+      "cost_by_kind": {
+        "rune": 1139.0,
+        "combine": 150.0,
+        "graft": 240.0
+      },
+      "nodes_by_depth": {
+        "0": 8,
+        "1": 9
+      },
+      "roots": [
+        [
+          "electric",
+          2
+        ],
+        [
+          "fire",
+          2
+        ],
+        [
+          "ice",
+          2
+        ],
+        [
+          "poison",
+          2
+        ],
+        [
+          "electric",
+          2
+        ],
+        [
+          "water",
+          2
+        ],
+        [
+          "light",
+          2
+        ],
+        [
+          "hive",
+          2
+        ]
+      ],
+      "donor_multiset": {
+        "ice3": 2,
+        "water2": 2,
+        "volcano2": 2,
+        "electric2": 2,
+        "mana2": 1
+      }
+    },
+    {
+      "seed": 31,
+      "arm": "deep",
+      "cap": 1600.0,
+      "spent": 1529.0,
+      "unspent": 71.0,
+      "cost_by_purchase_depth": {
+        "1": 522.0,
+        "2": 563.0,
+        "3": 444.0
+      },
+      "cost_by_kind": {
+        "rune": 1139.0,
+        "combine": 150.0,
+        "graft": 240.0
+      },
+      "nodes_by_depth": {
+        "0": 8,
+        "1": 3,
+        "2": 3,
+        "3": 3
+      },
+      "roots": [
+        [
+          "electric",
+          2
+        ],
+        [
+          "fire",
+          2
+        ],
+        [
+          "ice",
+          2
+        ],
+        [
+          "poison",
+          2
+        ],
+        [
+          "electric",
+          2
+        ],
+        [
+          "water",
+          2
+        ],
+        [
+          "light",
+          2
+        ],
+        [
+          "hive",
+          2
+        ]
+      ],
+      "donor_multiset": {
+        "ice3": 2,
+        "water2": 2,
+        "volcano2": 2,
+        "electric2": 2,
+        "mana2": 1
+      }
+    },
+    {
+      "seed": 59,
+      "arm": "root",
+      "cap": 1600.0,
+      "spent": 1555.0,
+      "unspent": 45.0,
+      "cost_by_purchase_depth": {
+        "0": 1555.0
+      },
+      "cost_by_kind": {
+        "rune": 1175.0,
+        "combine": 380.0
+      },
+      "nodes_by_depth": {
+        "0": 8
+      },
+      "roots": [
+        [
+          "electric",
+          4
+        ],
+        [
+          "fire",
+          4
+        ],
+        [
+          "ice",
+          3
+        ],
+        [
+          "poison",
+          3
+        ],
+        [
+          "electric",
+          3
+        ],
+        [
+          "water",
+          3
+        ],
+        [
+          "light",
+          3
+        ],
+        [
+          "hive",
+          3
+        ]
+      ],
+      "donor_multiset": {}
+    },
+    {
+      "seed": 59,
+      "arm": "shallow",
+      "cap": 1600.0,
+      "spent": 1529.0,
+      "unspent": 71.0,
+      "cost_by_purchase_depth": {
+        "1": 1529.0
+      },
+      "cost_by_kind": {
+        "rune": 1139.0,
+        "combine": 150.0,
+        "graft": 240.0
+      },
+      "nodes_by_depth": {
+        "0": 8,
+        "1": 9
+      },
+      "roots": [
+        [
+          "electric",
+          2
+        ],
+        [
+          "fire",
+          2
+        ],
+        [
+          "ice",
+          2
+        ],
+        [
+          "poison",
+          2
+        ],
+        [
+          "electric",
+          2
+        ],
+        [
+          "water",
+          2
+        ],
+        [
+          "light",
+          2
+        ],
+        [
+          "hive",
+          2
+        ]
+      ],
+      "donor_multiset": {
+        "ice3": 2,
+        "water2": 2,
+        "volcano2": 2,
+        "electric2": 2,
+        "mana2": 1
+      }
+    },
+    {
+      "seed": 59,
+      "arm": "deep",
+      "cap": 1600.0,
+      "spent": 1529.0,
+      "unspent": 71.0,
+      "cost_by_purchase_depth": {
+        "1": 522.0,
+        "2": 563.0,
+        "3": 444.0
+      },
+      "cost_by_kind": {
+        "rune": 1139.0,
+        "combine": 150.0,
+        "graft": 240.0
+      },
+      "nodes_by_depth": {
+        "0": 8,
+        "1": 3,
+        "2": 3,
+        "3": 3
+      },
+      "roots": [
+        [
+          "electric",
+          2
+        ],
+        [
+          "fire",
+          2
+        ],
+        [
+          "ice",
+          2
+        ],
+        [
+          "poison",
+          2
+        ],
+        [
+          "electric",
+          2
+        ],
+        [
+          "water",
+          2
+        ],
+        [
+          "light",
+          2
+        ],
+        [
+          "hive",
+          2
+        ]
+      ],
+      "donor_multiset": {
+        "ice3": 2,
+        "water2": 2,
+        "volcano2": 2,
+        "electric2": 2,
+        "mana2": 1
+      }
+    },
+    {
+      "seed": 73,
+      "arm": "root",
+      "cap": 1600.0,
+      "spent": 1555.0,
+      "unspent": 45.0,
+      "cost_by_purchase_depth": {
+        "0": 1555.0
+      },
+      "cost_by_kind": {
+        "rune": 1175.0,
+        "combine": 380.0
+      },
+      "nodes_by_depth": {
+        "0": 8
+      },
+      "roots": [
+        [
+          "electric",
+          4
+        ],
+        [
+          "fire",
+          4
+        ],
+        [
+          "ice",
+          3
+        ],
+        [
+          "poison",
+          3
+        ],
+        [
+          "electric",
+          3
+        ],
+        [
+          "water",
+          3
+        ],
+        [
+          "light",
+          3
+        ],
+        [
+          "hive",
+          3
+        ]
+      ],
+      "donor_multiset": {}
+    },
+    {
+      "seed": 73,
+      "arm": "shallow",
+      "cap": 1600.0,
+      "spent": 1529.0,
+      "unspent": 71.0,
+      "cost_by_purchase_depth": {
+        "1": 1529.0
+      },
+      "cost_by_kind": {
+        "rune": 1139.0,
+        "combine": 150.0,
+        "graft": 240.0
+      },
+      "nodes_by_depth": {
+        "0": 8,
+        "1": 9
+      },
+      "roots": [
+        [
+          "electric",
+          2
+        ],
+        [
+          "fire",
+          2
+        ],
+        [
+          "ice",
+          2
+        ],
+        [
+          "poison",
+          2
+        ],
+        [
+          "electric",
+          2
+        ],
+        [
+          "water",
+          2
+        ],
+        [
+          "light",
+          2
+        ],
+        [
+          "hive",
+          2
+        ]
+      ],
+      "donor_multiset": {
+        "ice3": 2,
+        "water2": 2,
+        "volcano2": 2,
+        "electric2": 2,
+        "mana2": 1
+      }
+    },
+    {
+      "seed": 73,
+      "arm": "deep",
+      "cap": 1600.0,
+      "spent": 1529.0,
+      "unspent": 71.0,
+      "cost_by_purchase_depth": {
+        "1": 522.0,
+        "2": 563.0,
+        "3": 444.0
+      },
+      "cost_by_kind": {
+        "rune": 1139.0,
+        "combine": 150.0,
+        "graft": 240.0
+      },
+      "nodes_by_depth": {
+        "0": 8,
+        "1": 3,
+        "2": 3,
+        "3": 3
+      },
+      "roots": [
+        [
+          "electric",
+          2
+        ],
+        [
+          "fire",
+          2
+        ],
+        [
+          "ice",
+          2
+        ],
+        [
+          "poison",
+          2
+        ],
+        [
+          "electric",
+          2
+        ],
+        [
+          "water",
+          2
+        ],
+        [
+          "light",
+          2
+        ],
+        [
+          "hive",
+          2
+        ]
+      ],
+      "donor_multiset": {
+        "ice3": 2,
+        "water2": 2,
+        "volcano2": 2,
+        "electric2": 2,
+        "mana2": 1
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "left": "root",
+      "right": "shallow",
+      "paired_seeds": [
+        {
+          "seed": 3,
+          "common_waves": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "left": {
+            "real_dps": 70.57155571545879,
+            "dps_per_mana_spent": 0.030366418121970218,
+            "dps_per_mana_budget": 0.029789597178327895,
+            "kills": 282.0,
+            "leaks": 7.0,
+            "hp_lost": 7
+          },
+          "right": {
+            "real_dps": 82.45216317854889,
+            "dps_per_mana_spent": 0.03587996657029978,
+            "dps_per_mana_budget": 0.03480462776637775,
+            "kills": 289.0,
+            "leaks": 0.0,
+            "hp_lost": 0
+          },
+          "delta_right_minus_left": {
+            "real_dps": 11.8806074630901,
+            "dps_per_mana_spent": 0.005513548448329561,
+            "dps_per_mana_budget": 0.0050150305880498555,
+            "kills": 7.0,
+            "leaks": -7.0,
+            "hp_lost": -7
+          },
+          "completed_delta": 5,
+          "hp_end_delta": 0
+        },
+        {
+          "seed": 17,
+          "common_waves": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "left": {
+            "real_dps": 70.16268187005294,
+            "dps_per_mana_spent": 0.0301256684714697,
+            "dps_per_mana_budget": 0.02955462589302988,
+            "kills": 321.0,
+            "leaks": 19.0,
+            "hp_lost": 19
+          },
+          "right": {
+            "real_dps": 81.25421796966705,
+            "dps_per_mana_spent": 0.03528190098552629,
+            "dps_per_mana_budget": 0.03422671355082858,
+            "kills": 340.0,
+            "leaks": 0.0,
+            "hp_lost": 0
+          },
+          "delta_right_minus_left": {
+            "real_dps": 11.091536099614117,
+            "dps_per_mana_spent": 0.005156232514056589,
+            "dps_per_mana_budget": 0.004672087657798703,
+            "kills": 19.0,
+            "leaks": -19.0,
+            "hp_lost": -19
+          },
+          "completed_delta": 6,
+          "hp_end_delta": 0
+        },
+        {
+          "seed": 42,
+          "common_waves": [
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "left": {
+            "real_dps": 52.52206521385574,
+            "dps_per_mana_spent": 0.022551337575721656,
+            "dps_per_mana_budget": 0.02212386908755507,
+            "kills": 233.0,
+            "leaks": 5.0,
+            "hp_lost": 5
+          },
+          "right": {
+            "real_dps": 56.858403035529584,
+            "dps_per_mana_spent": 0.024688841960716277,
+            "dps_per_mana_budget": 0.023950464631646833,
+            "kills": 238.0,
+            "leaks": 0.0,
+            "hp_lost": 0
+          },
+          "delta_right_minus_left": {
+            "real_dps": 4.336337821673844,
+            "dps_per_mana_spent": 0.0021375043849946214,
+            "dps_per_mana_budget": 0.0018265955440917615,
+            "kills": 5.0,
+            "leaks": -5.0,
+            "hp_lost": -5
+          },
+          "completed_delta": 6,
+          "hp_end_delta": 0
+        },
+        {
+          "seed": 1,
+          "common_waves": [
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "left": {
+            "real_dps": 54.89585680841474,
+            "dps_per_mana_spent": 0.023570569690173782,
+            "dps_per_mana_budget": 0.023123781300932917,
+            "kills": 228.0,
+            "leaks": 10.0,
+            "hp_lost": 10
+          },
+          "right": {
+            "real_dps": 69.20486883789118,
+            "dps_per_mana_spent": 0.030049877914846368,
+            "dps_per_mana_budget": 0.029151166317561577,
+            "kills": 238.0,
+            "leaks": 0.0,
+            "hp_lost": 0
+          },
+          "delta_right_minus_left": {
+            "real_dps": 14.309012029476442,
+            "dps_per_mana_spent": 0.006479308224672586,
+            "dps_per_mana_budget": 0.00602738501662866,
+            "kills": 10.0,
+            "leaks": -10.0,
+            "hp_lost": -10
+          },
+          "completed_delta": 7,
+          "hp_end_delta": 0
+        },
+        {
+          "seed": 7,
+          "common_waves": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "left": {
+            "real_dps": 56.80828183124907,
+            "dps_per_mana_spent": 0.024391705380527724,
+            "dps_per_mana_budget": 0.023929352077190005,
+            "kills": 271.0,
+            "leaks": 18.0,
+            "hp_lost": 18
+          },
+          "right": {
+            "real_dps": 64.1166301712959,
+            "dps_per_mana_spent": 0.02784048205440551,
+            "dps_per_mana_budget": 0.027007847586898018,
+            "kills": 289.0,
+            "leaks": 0.0,
+            "hp_lost": 0
+          },
+          "delta_right_minus_left": {
+            "real_dps": 7.308348340046827,
+            "dps_per_mana_spent": 0.0034487766738777875,
+            "dps_per_mana_budget": 0.0030784955097080124,
+            "kills": 18.0,
+            "leaks": -18.0,
+            "hp_lost": -18
+          },
+          "completed_delta": 6,
+          "hp_end_delta": 0
+        },
+        {
+          "seed": 11,
+          "common_waves": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "left": {
+            "real_dps": 63.684905809393705,
+            "dps_per_mana_spent": 0.02734431335740391,
+            "dps_per_mana_budget": 0.026825992337571065,
+            "kills": 275.0,
+            "leaks": 14.0,
+            "hp_lost": 14
+          },
+          "right": {
+            "real_dps": 68.0543202576922,
+            "dps_per_mana_spent": 0.02955029103677473,
+            "dps_per_mana_budget": 0.02866652074881727,
+            "kills": 289.0,
+            "leaks": 0.0,
+            "hp_lost": 0
+          },
+          "delta_right_minus_left": {
+            "real_dps": 4.3694144482984925,
+            "dps_per_mana_spent": 0.002205977679370818,
+            "dps_per_mana_budget": 0.0018405284112462048,
+            "kills": 14.0,
+            "leaks": -14.0,
+            "hp_lost": -14
+          },
+          "completed_delta": 6,
+          "hp_end_delta": 0
+        },
+        {
+          "seed": 23,
+          "common_waves": [
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "left": {
+            "real_dps": 52.345198905308706,
+            "dps_per_mana_spent": 0.02247539669613942,
+            "dps_per_mana_budget": 0.022049367693895833,
+            "kills": 232.0,
+            "leaks": 6.0,
+            "hp_lost": 6
+          },
+          "right": {
+            "real_dps": 57.74403208647587,
+            "dps_per_mana_spent": 0.02507339647697606,
+            "dps_per_mana_budget": 0.024323518149315868,
+            "kills": 238.0,
+            "leaks": 0.0,
+            "hp_lost": 0
+          },
+          "delta_right_minus_left": {
+            "real_dps": 5.398833181167163,
+            "dps_per_mana_spent": 0.002597999780836642,
+            "dps_per_mana_budget": 0.002274150455420034,
+            "kills": 6.0,
+            "leaks": -6.0,
+            "hp_lost": -6
+          },
+          "completed_delta": 6,
+          "hp_end_delta": 0
+        },
+        {
+          "seed": 31,
+          "common_waves": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "left": {
+            "real_dps": 57.305341920549786,
+            "dps_per_mana_spent": 0.024605127488428417,
+            "dps_per_mana_budget": 0.02413872869441861,
+            "kills": 282.0,
+            "leaks": 7.0,
+            "hp_lost": 7
+          },
+          "right": {
+            "real_dps": 61.24984660850112,
+            "dps_per_mana_spent": 0.02659567807577122,
+            "dps_per_mana_budget": 0.02580027237089348,
+            "kills": 289.0,
+            "leaks": 0.0,
+            "hp_lost": 0
+          },
+          "delta_right_minus_left": {
+            "real_dps": 3.944504687951337,
+            "dps_per_mana_spent": 0.0019905505873428035,
+            "dps_per_mana_budget": 0.0016615436764748706,
+            "kills": 7.0,
+            "leaks": -7.0,
+            "hp_lost": -7
+          },
+          "completed_delta": 6,
+          "hp_end_delta": 0
+        },
+        {
+          "seed": 59,
+          "common_waves": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "left": {
+            "real_dps": 72.28550024431378,
+            "dps_per_mana_spent": 0.03103714050850742,
+            "dps_per_mana_budget": 0.03044882065893588,
+            "kills": 276.0,
+            "leaks": 13.0,
+            "hp_lost": 13
+          },
+          "right": {
+            "real_dps": 80.71544228762411,
+            "dps_per_mana_spent": 0.03504795583483461,
+            "dps_per_mana_budget": 0.0339997650748206,
+            "kills": 289.0,
+            "leaks": 0.0,
+            "hp_lost": 0
+          },
+          "delta_right_minus_left": {
+            "real_dps": 8.429942043310334,
+            "dps_per_mana_spent": 0.004010815326327188,
+            "dps_per_mana_budget": 0.003550944415884723,
+            "kills": 13.0,
+            "leaks": -13.0,
+            "hp_lost": -13
+          },
+          "completed_delta": 6,
+          "hp_end_delta": 0
+        },
+        {
+          "seed": 73,
+          "common_waves": [
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "left": {
+            "real_dps": 62.27143099722657,
+            "dps_per_mana_spent": 0.026737411334146227,
+            "dps_per_mana_budget": 0.026230594354349858,
+            "kills": 233.0,
+            "leaks": 5.0,
+            "hp_lost": 5
+          },
+          "right": {
+            "real_dps": 74.42697385923573,
+            "dps_per_mana_spent": 0.0323174007204671,
+            "dps_per_mana_budget": 0.0313508735717084,
+            "kills": 238.0,
+            "leaks": 0.0,
+            "hp_lost": 0
+          },
+          "delta_right_minus_left": {
+            "real_dps": 12.155542862009163,
+            "dps_per_mana_spent": 0.005579989386320872,
+            "dps_per_mana_budget": 0.005120279217358539,
+            "kills": 5.0,
+            "leaks": -5.0,
+            "hp_lost": -5
+          },
+          "completed_delta": 7,
+          "hp_end_delta": 0
+        }
+      ],
+      "paired_deltas": {
+        "real_dps": {
+          "n": 10,
+          "mean": 8.322407897663782,
+          "sd": 3.8170571228079564,
+          "min": 3.944504687951337,
+          "max": 14.309012029476442
+        },
+        "dps_per_mana_spent": {
+          "n": 10,
+          "mean": 0.003912070300612947,
+          "sd": 0.0016729409776203646,
+          "min": 0.0019905505873428035,
+          "max": 0.006479308224672586
+        },
+        "dps_per_mana_budget": {
+          "n": 10,
+          "mean": 0.0035067040492661366,
+          "sd": 0.0016089560465388504,
+          "min": 0.0016615436764748706,
+          "max": 0.00602738501662866
+        },
+        "kills": {
+          "n": 10,
+          "mean": 10.4,
+          "sd": 5.295700562196133,
+          "min": 5.0,
+          "max": 19.0
+        },
+        "leaks": {
+          "n": 10,
+          "mean": -10.4,
+          "sd": 5.295700562196133,
+          "min": -19.0,
+          "max": -5.0
+        },
+        "hp_lost": {
+          "n": 10,
+          "mean": -10.4,
+          "sd": 5.295700562196133,
+          "min": -19,
+          "max": -5
+        }
+      },
+      "completed_delta": {
+        "n": 10,
+        "mean": 6.1,
+        "sd": 0.5676462121975467,
+        "min": 5,
+        "max": 7
+      },
+      "left_seed_DPS_spread": {
+        "n": 10,
+        "mean": 61.28528193158238,
+        "sd": 7.646392436756117,
+        "min": 52.345198905308706,
+        "max": 72.28550024431378
+      },
+      "right_seed_DPS_spread": {
+        "n": 10,
+        "mean": 69.60768982924617,
+        "sd": 9.735964065814812,
+        "min": 56.858403035529584,
+        "max": 82.45216317854889
+      }
+    },
+    {
+      "left": "root",
+      "right": "deep",
+      "paired_seeds": [
+        {
+          "seed": 3,
+          "common_waves": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "left": {
+            "real_dps": 70.57155571545879,
+            "dps_per_mana_spent": 0.030366418121970218,
+            "dps_per_mana_budget": 0.029789597178327895,
+            "kills": 282.0,
+            "leaks": 7.0,
+            "hp_lost": 7
+          },
+          "right": {
+            "real_dps": 73.59308980825953,
+            "dps_per_mana_spent": 0.03202484325859858,
+            "dps_per_mana_budget": 0.031065044241561646,
+            "kills": 289.0,
+            "leaks": 0.0,
+            "hp_lost": 0
+          },
+          "delta_right_minus_left": {
+            "real_dps": 3.0215340928007492,
+            "dps_per_mana_spent": 0.0016584251366283595,
+            "dps_per_mana_budget": 0.0012754470632337506,
+            "kills": 7.0,
+            "leaks": -7.0,
+            "hp_lost": -7
+          },
+          "completed_delta": 3,
+          "hp_end_delta": 0
+        },
+        {
+          "seed": 17,
+          "common_waves": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "left": {
+            "real_dps": 70.16268187005294,
+            "dps_per_mana_spent": 0.0301256684714697,
+            "dps_per_mana_budget": 0.02955462589302988,
+            "kills": 321.0,
+            "leaks": 19.0,
+            "hp_lost": 19
+          },
+          "right": {
+            "real_dps": 72.70848012393796,
+            "dps_per_mana_spent": 0.03157120283279981,
+            "dps_per_mana_budget": 0.030626992470066536,
+            "kills": 340.0,
+            "leaks": 0.0,
+            "hp_lost": 0
+          },
+          "delta_right_minus_left": {
+            "real_dps": 2.5457982538850246,
+            "dps_per_mana_spent": 0.0014455343613301065,
+            "dps_per_mana_budget": 0.0010723665770366562,
+            "kills": 19.0,
+            "leaks": -19.0,
+            "hp_lost": -19
+          },
+          "completed_delta": 4,
+          "hp_end_delta": 0
+        },
+        {
+          "seed": 42,
+          "common_waves": [
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "left": {
+            "real_dps": 52.52206521385574,
+            "dps_per_mana_spent": 0.022551337575721656,
+            "dps_per_mana_budget": 0.02212386908755507,
+            "kills": 233.0,
+            "leaks": 5.0,
+            "hp_lost": 5
+          },
+          "right": {
+            "real_dps": 53.687772154651555,
+            "dps_per_mana_spent": 0.023312102542184784,
+            "dps_per_mana_budget": 0.02261489981240588,
+            "kills": 238.0,
+            "leaks": 0.0,
+            "hp_lost": 0
+          },
+          "delta_right_minus_left": {
+            "real_dps": 1.1657069407958147,
+            "dps_per_mana_spent": 0.0007607649664631289,
+            "dps_per_mana_budget": 0.0004910307248508078,
+            "kills": 5.0,
+            "leaks": -5.0,
+            "hp_lost": -5
+          },
+          "completed_delta": 4,
+          "hp_end_delta": 0
+        },
+        {
+          "seed": 1,
+          "common_waves": [
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "left": {
+            "real_dps": 54.89585680841474,
+            "dps_per_mana_spent": 0.023570569690173782,
+            "dps_per_mana_budget": 0.023123781300932917,
+            "kills": 228.0,
+            "leaks": 10.0,
+            "hp_lost": 10
+          },
+          "right": {
+            "real_dps": 64.03837808378951,
+            "dps_per_mana_spent": 0.027806503727220804,
+            "dps_per_mana_budget": 0.026974885460736946,
+            "kills": 238.0,
+            "leaks": 0.0,
+            "hp_lost": 0
+          },
+          "delta_right_minus_left": {
+            "real_dps": 9.142521275374769,
+            "dps_per_mana_spent": 0.004235934037047022,
+            "dps_per_mana_budget": 0.0038511041598040287,
+            "kills": 10.0,
+            "leaks": -10.0,
+            "hp_lost": -10
+          },
+          "completed_delta": 5,
+          "hp_end_delta": 0
+        },
+        {
+          "seed": 7,
+          "common_waves": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "left": {
+            "real_dps": 56.80828183124907,
+            "dps_per_mana_spent": 0.024391705380527724,
+            "dps_per_mana_budget": 0.023929352077190005,
+            "kills": 271.0,
+            "leaks": 18.0,
+            "hp_lost": 18
+          },
+          "right": {
+            "real_dps": 63.32316528600204,
+            "dps_per_mana_spent": 0.027495946715589248,
+            "dps_per_mana_budget": 0.02667361637995031,
+            "kills": 289.0,
+            "leaks": 0.0,
+            "hp_lost": 0
+          },
+          "delta_right_minus_left": {
+            "real_dps": 6.514883454752969,
+            "dps_per_mana_spent": 0.0031042413350615243,
+            "dps_per_mana_budget": 0.002744264302760306,
+            "kills": 18.0,
+            "leaks": -18.0,
+            "hp_lost": -18
+          },
+          "completed_delta": 4,
+          "hp_end_delta": 0
+        },
+        {
+          "seed": 11,
+          "common_waves": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "left": {
+            "real_dps": 63.684905809393705,
+            "dps_per_mana_spent": 0.02734431335740391,
+            "dps_per_mana_budget": 0.026825992337571065,
+            "kills": 275.0,
+            "leaks": 14.0,
+            "hp_lost": 14
+          },
+          "right": {
+            "real_dps": 65.83442984438689,
+            "dps_per_mana_spent": 0.028586378568991266,
+            "dps_per_mana_budget": 0.027731436328722363,
+            "kills": 289.0,
+            "leaks": 0.0,
+            "hp_lost": 0
+          },
+          "delta_right_minus_left": {
+            "real_dps": 2.149524034993185,
+            "dps_per_mana_spent": 0.0012420652115873558,
+            "dps_per_mana_budget": 0.0009054439911512988,
+            "kills": 14.0,
+            "leaks": -14.0,
+            "hp_lost": -14
+          },
+          "completed_delta": 4,
+          "hp_end_delta": 0
+        },
+        {
+          "seed": 23,
+          "common_waves": [
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "left": {
+            "real_dps": 52.345198905308706,
+            "dps_per_mana_spent": 0.02247539669613942,
+            "dps_per_mana_budget": 0.022049367693895833,
+            "kills": 232.0,
+            "leaks": 6.0,
+            "hp_lost": 6
+          },
+          "right": {
+            "real_dps": 56.13109836739243,
+            "dps_per_mana_spent": 0.024373034462610695,
+            "dps_per_mana_budget": 0.023644102092414673,
+            "kills": 238.0,
+            "leaks": 0.0,
+            "hp_lost": 0
+          },
+          "delta_right_minus_left": {
+            "real_dps": 3.7858994620837265,
+            "dps_per_mana_spent": 0.001897637766471276,
+            "dps_per_mana_budget": 0.0015947343985188399,
+            "kills": 6.0,
+            "leaks": -6.0,
+            "hp_lost": -6
+          },
+          "completed_delta": 4,
+          "hp_end_delta": 0
+        },
+        {
+          "seed": 31,
+          "common_waves": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "left": {
+            "real_dps": 57.305341920549786,
+            "dps_per_mana_spent": 0.024605127488428417,
+            "dps_per_mana_budget": 0.02413872869441861,
+            "kills": 282.0,
+            "leaks": 7.0,
+            "hp_lost": 7
+          },
+          "right": {
+            "real_dps": 59.34440725431575,
+            "dps_per_mana_spent": 0.02576830536444453,
+            "dps_per_mana_budget": 0.024997644167782537,
+            "kills": 289.0,
+            "leaks": 0.0,
+            "hp_lost": 0
+          },
+          "delta_right_minus_left": {
+            "real_dps": 2.0390653337659614,
+            "dps_per_mana_spent": 0.0011631778760161117,
+            "dps_per_mana_budget": 0.0008589154733639262,
+            "kills": 7.0,
+            "leaks": -7.0,
+            "hp_lost": -7
+          },
+          "completed_delta": 5,
+          "hp_end_delta": 0
+        },
+        {
+          "seed": 59,
+          "common_waves": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "left": {
+            "real_dps": 72.28550024431378,
+            "dps_per_mana_spent": 0.03103714050850742,
+            "dps_per_mana_budget": 0.03044882065893588,
+            "kills": 276.0,
+            "leaks": 13.0,
+            "hp_lost": 13
+          },
+          "right": {
+            "real_dps": 78.0292717557916,
+            "dps_per_mana_spent": 0.03388157696734329,
+            "dps_per_mana_budget": 0.0328682694843267,
+            "kills": 289.0,
+            "leaks": 0.0,
+            "hp_lost": 0
+          },
+          "delta_right_minus_left": {
+            "real_dps": 5.743771511477817,
+            "dps_per_mana_spent": 0.002844436458835871,
+            "dps_per_mana_budget": 0.002419448825390823,
+            "kills": 13.0,
+            "leaks": -13.0,
+            "hp_lost": -13
+          },
+          "completed_delta": 4,
+          "hp_end_delta": 0
+        },
+        {
+          "seed": 73,
+          "common_waves": [
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "left": {
+            "real_dps": 62.27143099722657,
+            "dps_per_mana_spent": 0.026737411334146227,
+            "dps_per_mana_budget": 0.026230594354349858,
+            "kills": 233.0,
+            "leaks": 5.0,
+            "hp_lost": 5
+          },
+          "right": {
+            "real_dps": 69.24201185466075,
+            "dps_per_mana_spent": 0.030066006015918693,
+            "dps_per_mana_budget": 0.029166812070202504,
+            "kills": 238.0,
+            "leaks": 0.0,
+            "hp_lost": 0
+          },
+          "delta_right_minus_left": {
+            "real_dps": 6.970580857434179,
+            "dps_per_mana_spent": 0.0033285946817724656,
+            "dps_per_mana_budget": 0.002936217715852646,
+            "kills": 5.0,
+            "leaks": -5.0,
+            "hp_lost": -5
+          },
+          "completed_delta": 6,
+          "hp_end_delta": 0
+        }
+      ],
+      "paired_deltas": {
+        "real_dps": {
+          "n": 10,
+          "mean": 4.30792852173642,
+          "sd": 2.626948680430313,
+          "min": 1.1657069407958147,
+          "max": 9.142521275374769
+        },
+        "dps_per_mana_spent": {
+          "n": 10,
+          "mean": 0.002168081183121322,
+          "sd": 0.001138200202169132,
+          "min": 0.0007607649664631289,
+          "max": 0.004235934037047022
+        },
+        "dps_per_mana_budget": {
+          "n": 10,
+          "mean": 0.0018148973231963083,
+          "sd": 0.0011064037258867504,
+          "min": 0.0004910307248508078,
+          "max": 0.0038511041598040287
+        },
+        "kills": {
+          "n": 10,
+          "mean": 10.4,
+          "sd": 5.295700562196133,
+          "min": 5.0,
+          "max": 19.0
+        },
+        "leaks": {
+          "n": 10,
+          "mean": -10.4,
+          "sd": 5.295700562196133,
+          "min": -19.0,
+          "max": -5.0
+        },
+        "hp_lost": {
+          "n": 10,
+          "mean": -10.4,
+          "sd": 5.295700562196133,
+          "min": -19,
+          "max": -5
+        }
+      },
+      "completed_delta": {
+        "n": 10,
+        "mean": 4.3,
+        "sd": 0.8232726023485646,
+        "min": 3,
+        "max": 6
+      },
+      "left_seed_DPS_spread": {
+        "n": 10,
+        "mean": 61.28528193158238,
+        "sd": 7.646392436756117,
+        "min": 52.345198905308706,
+        "max": 72.28550024431378
+      },
+      "right_seed_DPS_spread": {
+        "n": 10,
+        "mean": 65.5932104533188,
+        "sd": 7.891921803324061,
+        "min": 53.687772154651555,
+        "max": 78.0292717557916
+      }
+    },
+    {
+      "left": "shallow",
+      "right": "deep",
+      "paired_seeds": [
+        {
+          "seed": 3,
+          "common_waves": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "left": {
+            "real_dps": 109.27579236239362,
+            "dps_per_mana_spent": 0.04755256412636798,
+            "dps_per_mana_budget": 0.04612739230155915,
+            "kills": 442.0,
+            "leaks": 0.0,
+            "hp_lost": 0
+          },
+          "right": {
+            "real_dps": 91.78374103385808,
+            "dps_per_mana_spent": 0.039940705410730235,
+            "dps_per_mana_budget": 0.03874366442965727,
+            "kills": 434.0,
+            "leaks": 8.0,
+            "hp_lost": 8
+          },
+          "delta_right_minus_left": {
+            "real_dps": -17.49205132853554,
+            "dps_per_mana_spent": -0.007611858715637743,
+            "dps_per_mana_budget": -0.007383727871901877,
+            "kills": -8.0,
+            "leaks": 8.0,
+            "hp_lost": 8
+          },
+          "completed_delta": -2,
+          "hp_end_delta": 0
+        },
+        {
+          "seed": 17,
+          "common_waves": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "left": {
+            "real_dps": 123.03729995652392,
+            "dps_per_mana_spent": 0.05342479372840813,
+            "dps_per_mana_budget": 0.051827000824146555,
+            "kills": 545.0,
+            "leaks": 0.0,
+            "hp_lost": 0
+          },
+          "right": {
+            "real_dps": 102.08183268494885,
+            "dps_per_mana_spent": 0.04432558952885317,
+            "dps_per_mana_budget": 0.04299992952188241,
+            "kills": 537.0,
+            "leaks": 8.0,
+            "hp_lost": 9
+          },
+          "delta_right_minus_left": {
+            "real_dps": -20.955467271575074,
+            "dps_per_mana_spent": -0.009099204199554962,
+            "dps_per_mana_budget": -0.008827071302264143,
+            "kills": -8.0,
+            "leaks": 8.0,
+            "hp_lost": 9
+          },
+          "completed_delta": -2,
+          "hp_end_delta": 0
+        },
+        {
+          "seed": 42,
+          "common_waves": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "left": {
+            "real_dps": 86.71757272583116,
+            "dps_per_mana_spent": 0.03765417834382595,
+            "dps_per_mana_budget": 0.03652804242874101,
+            "kills": 442.0,
+            "leaks": 0.0,
+            "hp_lost": 0
+          },
+          "right": {
+            "real_dps": 73.9284543239865,
+            "dps_per_mana_spent": 0.03210093544246049,
+            "dps_per_mana_budget": 0.03114088219207519,
+            "kills": 424.0,
+            "leaks": 18.0,
+            "hp_lost": 18
+          },
+          "delta_right_minus_left": {
+            "real_dps": -12.78911840184466,
+            "dps_per_mana_spent": -0.005553242901365461,
+            "dps_per_mana_budget": -0.005387160236665821,
+            "kills": -18.0,
+            "leaks": 18.0,
+            "hp_lost": 18
+          },
+          "completed_delta": -2,
+          "hp_end_delta": 0
+        },
+        {
+          "seed": 1,
+          "common_waves": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "left": {
+            "real_dps": 110.98791403156422,
+            "dps_per_mana_spent": 0.048192754681530274,
+            "dps_per_mana_budget": 0.04675143809248703,
+            "kills": 494.0,
+            "leaks": 0.0,
+            "hp_lost": 0
+          },
+          "right": {
+            "real_dps": 99.46024343306071,
+            "dps_per_mana_spent": 0.04318725290189349,
+            "dps_per_mana_budget": 0.041895637503395415,
+            "kills": 492.0,
+            "leaks": 2.0,
+            "hp_lost": 3
+          },
+          "delta_right_minus_left": {
+            "real_dps": -11.527670598503505,
+            "dps_per_mana_spent": -0.005005501779636781,
+            "dps_per_mana_budget": -0.004855800589091616,
+            "kills": -2.0,
+            "leaks": 2.0,
+            "hp_lost": 3
+          },
+          "completed_delta": -2,
+          "hp_end_delta": 0
+        },
+        {
+          "seed": 7,
+          "common_waves": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "left": {
+            "real_dps": 97.55960593115972,
+            "dps_per_mana_spent": 0.04236196523280926,
+            "dps_per_mana_budget": 0.04109503198448177,
+            "kills": 493.0,
+            "leaks": 1.0,
+            "hp_lost": 2
+          },
+          "right": {
+            "real_dps": 92.45238253069452,
+            "dps_per_mana_spent": 0.04014432589261595,
+            "dps_per_mana_budget": 0.03894371631453013,
+            "kills": 491.0,
+            "leaks": 3.0,
+            "hp_lost": 4
+          },
+          "delta_right_minus_left": {
+            "real_dps": -5.107223400465202,
+            "dps_per_mana_spent": -0.0022176393401933114,
+            "dps_per_mana_budget": -0.0021513156699516436,
+            "kills": -2.0,
+            "leaks": 2.0,
+            "hp_lost": 2
+          },
+          "completed_delta": -2,
+          "hp_end_delta": 0
+        },
+        {
+          "seed": 11,
+          "common_waves": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "left": {
+            "real_dps": 100.64959232298537,
+            "dps_per_mana_spent": 0.04370368750455292,
+            "dps_per_mana_budget": 0.04239662692627859,
+            "kills": 493.0,
+            "leaks": 1.0,
+            "hp_lost": 2
+          },
+          "right": {
+            "real_dps": 97.03844563747332,
+            "dps_per_mana_spent": 0.042135668969810386,
+            "dps_per_mana_budget": 0.040875503638362815,
+            "kills": 493.0,
+            "leaks": 1.0,
+            "hp_lost": 2
+          },
+          "delta_right_minus_left": {
+            "real_dps": -3.611146685512054,
+            "dps_per_mana_spent": -0.0015680185347425324,
+            "dps_per_mana_budget": -0.0015211232879157738,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "hp_lost": 0
+          },
+          "completed_delta": -2,
+          "hp_end_delta": 0
+        },
+        {
+          "seed": 23,
+          "common_waves": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "left": {
+            "real_dps": 88.89082261703682,
+            "dps_per_mana_spent": 0.038597838739486245,
+            "dps_per_mana_budget": 0.03744348046210481,
+            "kills": 442.0,
+            "leaks": 0.0,
+            "hp_lost": 0
+          },
+          "right": {
+            "real_dps": 82.60262574485094,
+            "dps_per_mana_spent": 0.03586740153923185,
+            "dps_per_mana_budget": 0.034794703346609494,
+            "kills": 442.0,
+            "leaks": 0.0,
+            "hp_lost": 0
+          },
+          "delta_right_minus_left": {
+            "real_dps": -6.288196872185878,
+            "dps_per_mana_spent": -0.0027304372002543986,
+            "dps_per_mana_budget": -0.0026487771154953127,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "hp_lost": 0
+          },
+          "completed_delta": -2,
+          "hp_end_delta": 0
+        },
+        {
+          "seed": 31,
+          "common_waves": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "left": {
+            "real_dps": 103.47011069187191,
+            "dps_per_mana_spent": 0.04492840238465997,
+            "dps_per_mana_budget": 0.04358471385504293,
+            "kills": 545.0,
+            "leaks": 0.0,
+            "hp_lost": 0
+          },
+          "right": {
+            "real_dps": 95.11383074992786,
+            "dps_per_mana_spent": 0.041299969930494076,
+            "dps_per_mana_budget": 0.04006479812549615,
+            "kills": 543.0,
+            "leaks": 2.0,
+            "hp_lost": 2
+          },
+          "delta_right_minus_left": {
+            "real_dps": -8.356279941944052,
+            "dps_per_mana_spent": -0.0036284324541658933,
+            "dps_per_mana_budget": -0.0035199157295467826,
+            "kills": -2.0,
+            "leaks": 2.0,
+            "hp_lost": 2
+          },
+          "completed_delta": -1,
+          "hp_end_delta": 0
+        },
+        {
+          "seed": 59,
+          "common_waves": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "left": {
+            "real_dps": 120.31711469261676,
+            "dps_per_mana_spent": 0.05224364511186138,
+            "dps_per_mana_budget": 0.05068117720834741,
+            "kills": 494.0,
+            "leaks": 0.0,
+            "hp_lost": 0
+          },
+          "right": {
+            "real_dps": 111.65845566483708,
+            "dps_per_mana_spent": 0.04848391474808384,
+            "dps_per_mana_budget": 0.047033890339021514,
+            "kills": 486.0,
+            "leaks": 8.0,
+            "hp_lost": 9
+          },
+          "delta_right_minus_left": {
+            "real_dps": -8.658659027779677,
+            "dps_per_mana_spent": -0.0037597303637775387,
+            "dps_per_mana_budget": -0.0036472868693258956,
+            "kills": -8.0,
+            "leaks": 8.0,
+            "hp_lost": 9
+          },
+          "completed_delta": -2,
+          "hp_end_delta": 0
+        },
+        {
+          "seed": 73,
+          "common_waves": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "left": {
+            "real_dps": 131.23874185064238,
+            "dps_per_mana_spent": 0.05698599298768666,
+            "dps_per_mana_budget": 0.055281694124112206,
+            "kills": 545.0,
+            "leaks": 0.0,
+            "hp_lost": 0
+          },
+          "right": {
+            "real_dps": 110.4354391888868,
+            "dps_per_mana_spent": 0.04795286113282102,
+            "dps_per_mana_budget": 0.046518719119160404,
+            "kills": 528.0,
+            "leaks": 17.0,
+            "hp_lost": 18
+          },
+          "delta_right_minus_left": {
+            "real_dps": -20.80330266175558,
+            "dps_per_mana_spent": -0.009033131854865643,
+            "dps_per_mana_budget": -0.008762975004951802,
+            "kills": -17.0,
+            "leaks": 17.0,
+            "hp_lost": 18
+          },
+          "completed_delta": -1,
+          "hp_end_delta": 0
+        }
+      ],
+      "paired_deltas": {
+        "real_dps": {
+          "n": 10,
+          "mean": -11.558911619010122,
+          "sd": 6.339563185331672,
+          "min": -20.955467271575074,
+          "max": -3.611146685512054
+        },
+        "dps_per_mana_spent": {
+          "n": 10,
+          "mean": -0.005020719734419426,
+          "sd": 0.0027544642089766605,
+          "min": -0.009099204199554962,
+          "max": -0.0015680185347425324
+        },
+        "dps_per_mana_budget": {
+          "n": 10,
+          "mean": -0.004870515367711067,
+          "sd": 0.002672035323516177,
+          "min": -0.008827071302264143,
+          "max": -0.0015211232879157738
+        },
+        "kills": {
+          "n": 10,
+          "mean": -6.5,
+          "sd": 6.620674688680402,
+          "min": -18.0,
+          "max": 0.0
+        },
+        "leaks": {
+          "n": 10,
+          "mean": 6.5,
+          "sd": 6.620674688680402,
+          "min": 0.0,
+          "max": 18.0
+        },
+        "hp_lost": {
+          "n": 10,
+          "mean": 6.9,
+          "sd": 6.789698078707182,
+          "min": 0,
+          "max": 18
+        }
+      },
+      "completed_delta": {
+        "n": 10,
+        "mean": -1.8,
+        "sd": 0.4216370213557839,
+        "min": -2,
+        "max": -1
+      },
+      "left_seed_DPS_spread": {
+        "n": 10,
+        "mean": 107.21445671826258,
+        "sd": 14.62079155206418,
+        "min": 86.71757272583116,
+        "max": 131.23874185064238
+      },
+      "right_seed_DPS_spread": {
+        "n": 10,
+        "mean": 95.65554509925246,
+        "sd": 11.548032444926685,
+        "min": 73.9284543239865,
+        "max": 111.65845566483708
+      }
+    }
+  ],
+  "combat_counter_totals": {
+    "root": {
+      "attack.0": 5827.0,
+      "attack.3": 5933.0,
+      "attack.4": 9230.0,
+      "attack.5": 5469.0,
+      "attack.6": 10927.0,
+      "dmg.electric": 180157.1387524993,
+      "dmg.light": 75184.72156000035,
+      "dmg.poison": 94042.41499999759,
+      "dmg.water": 30543.109999999648,
+      "kill": 2882.0,
+      "prop.ChainTransfer.hit": 37418.0,
+      "prop.ChainTransfer.no_target": 4292.0,
+      "prop.ChainTransfer.run": 22142.0,
+      "prop.Pierce.run": 10927.0,
+      "push": 12914.0,
+      "push.without_bleed": 12914.0,
+      "real.electric": 177471.21805412185,
+      "real.light": 73826.73082276984,
+      "real.poison": 92502.54417888547,
+      "real.water": 30373.552327352816,
+      "status.blind": 19421.0,
+      "status.charge": 39010.0,
+      "status.poison": 14856.0,
+      "status.wet": 12914.0,
+      "tool.mini_spawn.golem": 0.0,
+      "tool.mini_spawn.hive": 0.0,
+      "tool.mini_spawn.meteor": 0.0,
+      "tool.mini_spawn.volcano": 0.0,
+      "tower.0": 120970.27489499947,
+      "tower.3": 94042.41499999759,
+      "tower.4": 59186.863857500255,
+      "tower.5": 30543.109999999648,
+      "tower.6": 75184.72156000035,
+      "attack.1": 7560.0,
+      "dmg.fire": 53552.82599999923,
+      "real.fire": 52766.70546898528,
+      "status.burn": 6530.0,
+      "tower.1": 53552.82599999923,
+      "attack.2": 5017.0,
+      "attack.7": 14728.0,
+      "dmg.ice": 24847.197600000065,
+      "dmg.physical": 12440.01000000003,
+      "freeze": 2662.0,
+      "kill_frozen": 356.0,
+      "leak": 202.0,
+      "real.ice": 24691.732424856604,
+      "real.physical": 12408.258963683296,
+      "status.cold": 12104.0,
+      "status.slow": 11953.0,
+      "tower.2": 24847.197600000065,
+      "tower.7": 12440.01000000003,
+      "prop.AreaImpact.run": 0,
+      "real.lava": 0,
+      "real.arcane": 0,
+      "dmg.lava": 0,
+      "conv.late": 0,
+      "graft_trigger": 0,
+      "shard": 0,
+      "conv.hp": 0,
+      "shard_miss": 0,
+      "freeze_nova": 0,
+      "dmg.arcane": 0,
+      "graft_burst": 0,
+      "mini_payload.attack": 0
+    },
+    "shallow": {
+      "attack.0": 13009.0,
+      "attack.3": 12243.0,
+      "attack.5": 8950.0,
+      "attack.6": 23344.0,
+      "dmg.electric": 568596.6780862368,
+      "dmg.ice": 328737.3988795909,
+      "dmg.lava": 501164.5600300976,
+      "dmg.light": 98204.93280000091,
+      "dmg.poison": 153282.10799999663,
+      "dmg.water": 237857.09239555523,
+      "freeze": 78024.0,
+      "graft_burst": 106123.0,
+      "graft_trigger": 2091701.0,
+      "kill": 5962.0,
+      "kill_frozen": 4385.0,
+      "mini_payload.attack": 4715.0,
+      "prop.AreaImpact.run": 56537.0,
+      "prop.ChainTransfer.hit": 73479.0,
+      "prop.ChainTransfer.no_target": 8860.0,
+      "prop.ChainTransfer.run": 82339.0,
+      "real.electric": 566347.1034983945,
+      "real.ice": 327983.0788541789,
+      "real.lava": 499986.1060618138,
+      "real.light": 96831.67415325718,
+      "real.poison": 152331.94996083732,
+      "real.water": 237565.1840273084,
+      "status.blind": 22722.0,
+      "status.cold": 247546.0,
+      "status.poison": 30891.0,
+      "status.slow": 367579.0,
+      "status.wet": 368641.0,
+      "tool.mini_spawn.golem": 0.0,
+      "tool.mini_spawn.hive": 0.0,
+      "tool.mini_spawn.meteor": 0.0,
+      "tool.mini_spawn.volcano": 2802.0,
+      "tower.0": 910904.8310230062,
+      "tower.3": 153282.10799999663,
+      "tower.5": 35575.316099999676,
+      "tower.6": 98204.93280000091,
+      "attack.4": 19377.0,
+      "tower.4": 110711.37378999926,
+      "attack.1": 14902.0,
+      "attack.2": 8353.0,
+      "attack.7": 27031.0,
+      "conv.hp": 206394.50974673044,
+      "dmg.arcane": 28404.177302591903,
+      "dmg.fire": 94381.71532320046,
+      "dmg.physical": 18318.612399999358,
+      "leak": 202.0,
+      "real.arcane": 28334.678386658547,
+      "real.fire": 93641.14183782677,
+      "real.physical": 18295.964022583183,
+      "status.burn": 23855.0,
+      "tower.1": 232238.91449826685,
+      "tower.2": 469711.1866056827,
+      "tower.7": 18318.612399999358,
+      "push": 0,
+      "status.charge": 0,
+      "conv.late": 0,
+      "shard": 0,
+      "shard_miss": 0,
+      "freeze_nova": 0,
+      "push.without_bleed": 0,
+      "prop.Pierce.run": 0
+    },
+    "deep": {
+      "attack.0": 12395.0,
+      "attack.3": 11049.0,
+      "attack.5": 8205.0,
+      "attack.6": 21270.0,
+      "dmg.electric": 452883.89064346976,
+      "dmg.ice": 236233.06413108378,
+      "dmg.lava": 190211.4765481347,
+      "dmg.light": 89417.17200000079,
+      "dmg.poison": 143506.55999999662,
+      "dmg.water": 140139.6172766795,
+      "freeze": 81863.0,
+      "graft_burst": 98393.0,
+      "graft_trigger": 2152613.0,
+      "kill": 5047.0,
+      "kill_frozen": 3821.0,
+      "mini_payload.attack": 4458.0,
+      "prop.AreaImpact.run": 55279.0,
+      "prop.ChainTransfer.hit": 72854.0,
+      "prop.ChainTransfer.no_target": 6032.0,
+      "prop.ChainTransfer.run": 78886.0,
+      "real.electric": 450546.9381927345,
+      "real.ice": 235667.9326385144,
+      "real.lava": 189933.66161747123,
+      "real.light": 88049.66462531882,
+      "real.poison": 142495.12700056055,
+      "real.water": 139940.7969591898,
+      "status.blind": 20651.0,
+      "status.cold": 257718.0,
+      "status.poison": 28549.0,
+      "status.slow": 379131.0,
+      "status.wet": 379787.0,
+      "tool.mini_spawn.golem": 0.0,
+      "tool.mini_spawn.hive": 0.0,
+      "tool.mini_spawn.meteor": 0.0,
+      "tool.mini_spawn.volcano": 2583.0,
+      "tower.0": 534113.4989901199,
+      "tower.3": 143506.55999999662,
+      "tower.5": 33627.46499999953,
+      "tower.6": 89417.17200000079,
+      "attack.4": 17913.0,
+      "tower.4": 105052.59409999967,
+      "attack.1": 13567.0,
+      "conv.hp": 164154.48965260948,
+      "dmg.arcane": 13534.002996457839,
+      "dmg.fire": 87160.12794880044,
+      "real.arcane": 13503.924261200475,
+      "real.fire": 86364.84672866728,
+      "status.burn": 22279.0,
+      "tower.1": 188223.55185258618,
+      "attack.2": 7531.0,
+      "attack.7": 24524.0,
+      "dmg.physical": 16611.78359999957,
+      "leak": 194.0,
+      "real.physical": 16594.42066300655,
+      "tower.2": 259145.06960168976,
+      "tower.7": 16611.78359999957,
+      "push": 0,
+      "status.charge": 0,
+      "conv.late": 0,
+      "shard": 0,
+      "shard_miss": 0,
+      "freeze_nova": 0,
+      "push.without_bleed": 0,
+      "prop.Pierce.run": 0
+    }
+  },
+  "survival": {
+    "root": {
+      "n": 10,
+      "mean": 15.7,
+      "sd": 0.6749485577105528,
+      "min": 15,
+      "max": 17
+    },
+    "shallow": {
+      "n": 10,
+      "mean": 21.8,
+      "sd": 0.6324555320336759,
+      "min": 21,
+      "max": 23
+    },
+    "deep": {
+      "n": 10,
+      "mean": 20,
+      "sd": 0.816496580927726,
+      "min": 19,
+      "max": 21
+    }
+  },
+  "limitations": [
+    "Fixed W10 intervention and frozen later purchases measure these authored trees on volley/sharpshooter, not all graft policies/classes.",
+    "Budget allowance is equal within seed; actual spend differs because unchanged craft fees and indivisible grade upgrades.",
+    "Deep and shallow have identical roots/donors but nesting changes carriers, depth falloff and activation together.",
+    "Loss-wave rows are excluded from paired DPS/kills/leaks comparisons; survival includes losses.",
+    "Headless real simulation validates mechanics, not GPU presentation.",
+    "Zero absent counters mean no events observed, not missing mechanic support. These Ice G3 donors never author Ice G4 shards; mini summon coverage is Volcano only."
+  ]
+}

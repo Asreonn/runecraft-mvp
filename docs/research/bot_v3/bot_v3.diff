@@ -1,0 +1,1220 @@
+--- a/TODO.md
++++ b/TODO.md
+@@ -396,3 +396,16 @@
+   - Sayı değişikliği önerilmedi; adaylar ve sonraki testler raporda
+   - Ana projede duman testi: kurucu, tohum 3, 4 dalga — çalışıyor (`--world classic` zorunlu)
+ - [x] X6 Ani takılmalar — neden bulundu (`docs/PERF.md` "Frame-time spikes"): boş + duraklatılmış sahnede de, düğüm değişmeden oluyor; makine sessizken de iGPU'da var (kare 94–187 ms, GPU süresi kareyle eşit); **NVIDIA RTX 4060'ta hiç yok** (300–500 fps, en kötü kare 13 ms). Sonuç: Intel iGPU'nun GPU tarafı duraklamaları (masaüstü / tarayıcı ile paylaşım, saat ölçekleme), oyun içeriği kaynaklı değil. Oyunun yapabileceği: iGPU'da kare başına GPU işini azaltmak (W2 / W4); bu dizüstünde önerilen yol `./run.sh` (NVIDIA). Sıradaki performans işi W4
++
++
++## Y. Bot v3 — kontrollü aşı araştırması (2026-11-02)
++- [x] Y1 Crafter politikası: eski kök/donörleri yeniden kullan; eşit eşyaları gerçek API ile birleştir; paket alımında boş yuva ve üretim rezervini koru. Eski crafter sürümü korunacak.
++- [x] Y2 Beş profili tek tabloda karşılaştır: v2 profillerinin doğrulanmış tekrarı ve crafter_v2; tohum bazlı savaş/ekonomi/sınıf/pasif/derinlik/tetik/status ölçümleri.
++- [x] Y3 Classic haritada aynı kaynak bütçesi, gövde/sınıf/konum/rarity ve rün havuzuyla aşısız/sığ/derin kolları gerçek alışverişle ölç; 3/17/42, gerekirse en az 10 tohum.
++- [x] Y4 Türkçe REPORT.md, ham runs/ ve repo_base → repo bot_v3.diff teslimi; oyun kuralları, fiyatları ve 0.72 katsayısı değişmeyecek; Git işlemi yapılmayacak.
++
++- Y1 ölçüm: crafter_v2 3/17/42 → 21/22/21 tamamlanan dalga; üçer rün yeniden kullanımı, tepe envanter 6/24; ücretli dolu-enzanter probu 8/8; tohum 3 tam JSON tekrarı aynı. Komut-replay kapsamı belgelenmiştir.
++- Y2 ölçüm: değişmeyen dört profil 12/12 koşuda v2 accepted CSV ile dalga bazında eşleşti; tek tablo ve tam pasif tier/slot atamaları görev runs/ dizininde.
++- Y3 ölçüm: 10 tohum, 40/40 süreç; 260/260 kontrol; W10 ortak 1.600 mana, gerçekleşen ek harcama kök/sığ/derin 1.555/1.529/1.529. Tamamlanan dalga ort. 15,7/21,8/20,0; sığ her seed'de derinden +1–2 dalga. Ortak W11–15 gerçek DPS ort. 58,386/64,240/61,278. Mini oluşumu/saldırısı, dönüşen HP/ödenen mana, tüm status/prop ve derinlik maliyetleri ayrı ölçüldü. Bu sınırlı tarif testinden genel denge kararı çıkarılmadı.
++- Y4 teslim: görev kökünde REPORT.md, bot_v3.diff, runs/ ve son kaynak/doğrulama makbuzları. Oyun kuralları/fiyatları/0,72 korunuyor. Godot 2943/2943; Python 202 mekanik +10 v3 +13 alan, monotonluk 403/0, parite 2185/2185 +29/29; sandbox gerçek sonuç geçti. Rendered 0/10: GPU yok; import socket engeli; layout manifesti hem repo hem repo_base'de eksik — bu üç kapı [!] olarak açık.
++- [!] Y5 Host/kaynak kabul kapıları: GPU rendered + import + eksik production/specs/asset_manifest.json; sayı değişikliği veya ana projeye klasör swap yapılmadı. Claude incelemesi ve swap sonrası tekrar kabul ayrı gerekliliktir.
+--- /dev/null
++++ b/tools/analyze_bot_v3.py
+@@ -0,0 +1,260 @@
++#!/usr/bin/env python3
++"""Build the bot v3 five-profile comparison from schema-2 persona receipts.
++
++This is an offline analyzer: it never runs Godot or edits source run files.
++Expected inputs are in the task's sibling runs/ directory.
++"""
++from __future__ import annotations
++
++import argparse
++import csv
++import json
++import hashlib
++import math
++import re
++import statistics
++import sys
++from collections import Counter
++from pathlib import Path
++
++SEEDS = (3, 17, 42)
++PERSONAS = ("simple", "builder", "greedy", "novice", "crafter_v2")
++LEGACY = ("simple", "builder", "greedy", "novice")
++EPS = 1e-5
++
++
++def number(value, label):
++    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
++        raise ValueError(f"{label}: expected finite number, got {value!r}")
++    return float(value)
++
++
++def as_counter_dict(value):
++    if not isinstance(value, dict):
++        raise ValueError("expected counter dictionary")
++    return {str(k): number(v, f"counter {k}") for k, v in value.items()}
++
++
++def parse_result(path: Path, persona: str, seed: int, runs: Path):
++    data = json.loads(path.read_text(encoding="utf-8"))
++    if not isinstance(data, dict) or data.get("schema") != 2:
++        raise ValueError(f"{path.name}: expected persona schema 2")
++    if data.get("persona") != persona or int(data.get("seed", -1)) != seed:
++        raise ValueError(f"{path.name}: filename/persona/seed mismatch")
++    waves = data.get("waves")
++    if not isinstance(waves, list) or not waves:
++        raise ValueError(f"{path.name}: missing waves")
++    required = {"wave", "hp", "hp_lost", "real_damage", "duration", "kills", "leaks", "damage_by_tower", "combat_stats", "setup"}
++    for row in waves:
++        if not isinstance(row, dict) or not required <= row.keys():
++            raise ValueError(f"{path.name}: wave missing {sorted(required - row.keys()) if isinstance(row, dict) else 'row object'}")
++        for key in ("hp_lost", "real_damage", "duration", "kills", "leaks"):
++            number(row[key], f"{path.name} W{row.get('wave')} {key}")
++        if number(row["duration"], "duration") <= 0:
++            raise ValueError(f"{path.name} W{row['wave']}: nonpositive duration")
++        damage = number(row["real_damage"], "real_damage")
++        attributed = sum(as_counter_dict(row["damage_by_tower"]).values())
++        residual = damage - attributed
++        recorded = number(row.get("tower_damage_residual", residual), "tower_damage_residual")
++        if abs(residual) > EPS or abs(recorded - residual) > EPS:
++            raise ValueError(f"{path.name} W{row['wave']}: damage attribution residual {residual:.12g}")
++        if not isinstance(row["setup"], list):
++            raise ValueError(f"{path.name} W{row['wave']}: setup must be a list")
++
++    purchases = data.get("purchases")
++    if not isinstance(purchases, list):
++        raise ValueError(f"{path.name}: purchases list missing")
++    split = {}
++    for action in purchases:
++        if not isinstance(action, dict) or "kind" not in action:
++            raise ValueError(f"{path.name}: malformed purchase")
++        kind = str(action["kind"])
++        entry = split.setdefault(kind, {"count": 0, "mana": 0.0, "stones": 0.0})
++        entry["count"] += 1
++        entry["mana"] += number(action.get("mana"), f"purchase {kind}.mana")
++        entry["stones"] += number(action.get("stones"), f"purchase {kind}.stones")
++    spent = number(data.get("spent"), "spent")
++    stones_spent = number(data.get("stones_spent"), "stones_spent")
++    if abs(sum(v["mana"] for v in split.values()) - spent) > EPS:
++        raise ValueError(f"{path.name}: purchase mana sum does not match spent")
++    if abs(sum(v["stones"] for v in split.values()) - stones_spent) > EPS:
++        raise ValueError(f"{path.name}: purchase stone sum does not match stones_spent")
++
++    total_damage = sum(number(w["real_damage"], "real_damage") for w in waves)
++    duration = sum(number(w["duration"], "duration") for w in waves)
++    totals = {key: sum(number(w[key], key) for w in waves) for key in ("hp_lost", "kills", "leaks")}
++    income_mana = sum(number(w.get("gross_mana"), "gross_mana") for w in waves)
++    stones_gained = sum(number(w.get("stones_gained"), "stones_gained") for w in waves)
++    final_setup = waves[-1]["setup"]
++    classes = Counter(str(t.get("class", "?")) for t in final_setup)
++    final_depths = [number(t.get("depth"), "final tower depth") for t in final_setup]
++    all_depths = [number(t.get("depth"), "wave tower depth") for row in waves for t in row["setup"]]
++    equipped = []
++    for tower in final_setup:
++        for slot, passive in enumerate(tower.get("passives", [])):
++            if passive is not None:
++                if not isinstance(passive, dict) or not {"passive", "tier"} <= passive.keys():
++                    raise ValueError(f"{path.name}: malformed equipped passive")
++                equipped.append({"passive": str(passive["passive"]), "tier": int(passive["tier"]),
++                                 "tower_id": tower.get("id"), "tower_class": tower.get("class"), "slot": slot})
++    combat = Counter()
++    for w in waves:
++        combat.update(as_counter_dict(w["combat_stats"]))
++    status = {k: v for k, v in sorted(combat.items()) if k.startswith("status.")}
++    proc_path = runs / (path.stem + ".process.json")
++    if not proc_path.is_file():
++        raise ValueError(f"{path.name}: process receipt missing")
++    proc = json.loads(proc_path.read_text(encoding="utf-8"))
++    if proc.get("valid_result") is not True or proc.get("returncode") != 0:
++        raise ValueError(f"{proc_path.name}: process receipt is not valid_result with returncode 0")
++    receipt_result = proc.get("result", {})
++    for key in ("persona", "seed", "completed", "hp", "spent"):
++        if receipt_result.get(key) != data.get(key):
++            raise ValueError(f"{proc_path.name}: receipt {key} disagrees with raw result")
++    policy_rows = [row["policy_v2"] for row in waves if isinstance(row.get("policy_v2"), dict)]
++    policy_v2 = {"per_wave": policy_rows, "final": policy_rows[-1] if policy_rows else None}
++    return {
++        "persona": persona, "seed": seed, "file": path.name,
++        "completed": int(data.get("completed", -1)), "lost_wave": data.get("lost_wave"),
++        "hp_remaining": int(data.get("hp", -1)), **totals,
++        "real_damage": total_damage, "duration": duration,
++        "real_dps": total_damage / duration if duration else None,
++        "mana_earned": income_mana, "mana_spent": spent,
++        "stones_earned": stones_gained, "stones_spent": stones_spent,
++        "spending_by_kind": split, "final_classes": dict(sorted(classes.items())),
++        "final_equipped_passives": equipped,
++        "final_equipped_passive_counts": dict(sorted(Counter(f"{p['passive']} T{p['tier']}" for p in equipped).items())),
++        "final_recipe_depth": {"max": max(final_depths, default=0), "mean": statistics.fmean(final_depths) if final_depths else 0.0},
++        "all_wave_recipe_depth": {"max": max(all_depths, default=0), "mean": statistics.fmean(all_depths) if all_depths else 0.0},
++        "graft_trigger": combat.get("graft_trigger", 0),
++        "graft_burst": combat.get("graft_burst", 0),
++        "status_counts": status,
++        "combat_counters": dict(sorted(combat.items())),
++        "policy_v2": policy_v2,
++        "process_receipt": {"valid_result": proc["valid_result"], "returncode": proc["returncode"]},
++        "runtime_script_sha256": data.get("runtime_script_sha256", {}),
++        "effective_spec_sha256": data.get("effective_spec_sha256"),
++        "effective_towers_sha256": data.get("effective_towers_sha256"),
++        "_raw_waves": [{"wave": int(w["wave"]), **{k: number(w.get(k), f"wave {k}") for k in ("hp_lost", "kills", "leaks", "real_damage", "duration", "spending", "stones_gained", "stone_spending", "gross_mana")}} for w in waves],
++        "max_abs_damage_residual": max(abs(number(w.get("tower_damage_residual", 0), "residual")) for w in waves),
++    }
++
++
++def load_v2_csv(path: Path):
++    grouped = {}
++    with path.open(newline="", encoding="utf-8") as f:
++        for row in csv.DictReader(f):
++            if row.get("cohort") != "accepted" or row.get("persona") not in LEGACY:
++                continue
++            key = (row["persona"], int(row["seed"]))
++            waves = grouped.setdefault(key, {})
++            wave = int(row["wave"])
++            if wave in waves:
++                raise ValueError(f"v2 accepted CSV duplicate {key} W{wave}")
++            g = {k: 0.0 for k in ("hp_lost", "kills", "leaks", "real_damage", "duration", "spending", "stones_gained", "stone_spending", "gross_mana")}
++            for field in g:
++                value = row.get(field, "")
++                if value != "":
++                    g[field] += number(float(value), f"v2 CSV {field}")
++            waves[wave] = g
++    return grouped
++
++
++def crosscheck(record, legacy):
++    old = legacy.get((record["persona"], record["seed"]))
++    if old is None:
++        return {"available": False, "match": None, "reason": "no matching v2 CSV rows"}
++    new_waves = {int(w["wave"]): w for w in record["_raw_waves"]}
++    if set(new_waves) != set(old):
++        return {"available": True, "match": False, "status": "RERUN_MISMATCH", "reason": "wave id sets differ", "v2_wave_ids": sorted(old), "v3_wave_ids": sorted(new_waves)}
++    fields = {"hp_lost": "hp_lost", "kills": "kills", "leaks": "leaks", "real_damage": "real_damage",
++              "duration": "duration", "spending": "spending", "stones_gained": "stones_gained", "stone_spending": "stone_spending", "gross_mana": "gross_mana"}
++    deltas = {str(wave): {key: new_waves[wave][key] - old[wave][old_key] for key, old_key in fields.items()} for wave in sorted(old)}
++    mismatches = [{"wave": int(w), "metric": k, "delta_v3_minus_v2": value} for w, metrics in deltas.items() for k, value in metrics.items() if abs(value) > EPS]
++    match = not mismatches
++    return {"available": True, "match": match, "status": "MATCH" if match else "RERUN_MISMATCH", "per_wave_deltas": deltas, "mismatches": mismatches}
++
++
++def markdown(records):
++    headers = ["Persona / seed", "Completed / lost", "HP lost", "Kills / leaks", "Real DPS", "Mana earned / spent", "Stones earned / spent", "Spending by kind (mana)", "Final classes", "Equipped passives", "Final depth max / mean", "Graft trigger / burst", "Status counts", "v2 check"]
++    lines = ["# Bot v3 persona comparison", "", "Each row is one raw run. v2 cross-check uses the preserved wave CSV for the four unchanged personas; `MISMATCH` means at least one cumulative metric differs by more than 1e-5.", "", "| " + " | ".join(headers) + " |", "|" + "|".join(["---"] * len(headers)) + "|"]
++    for r in records:
++        lost = "—" if r["lost_wave"] is None else f"W{r['lost_wave']}"
++        spending = ", ".join(f"{k}:{v['mana']:.0f}" for k, v in sorted(r["spending_by_kind"].items())) or "—"
++        classes = ", ".join(f"{k}×{v}" for k, v in r["final_classes"].items()) or "—"
++        passive = ", ".join(f"{k}×{v}" for k, v in r["final_equipped_passive_counts"].items()) or "—"
++        statuses = ", ".join(f"{k.removeprefix('status.')}:{v:g}" for k, v in r["status_counts"].items()) or "—"
++        check = r["v2_crosscheck"].get("status", "n/a")
++        depth = r["final_recipe_depth"]
++        vals = [f"{r['persona']} / {r['seed']}", f"{r['completed']} / {lost}", f"{r['hp_lost']:g}", f"{r['kills']:g} / {r['leaks']:g}", f"{r['real_dps']:.3f}", f"{r['mana_earned']:.2f} / {r['mana_spent']:.2f}", f"{r['stones_earned']:g} / {r['stones_spent']:g}", spending, classes, passive, f"{depth['max']:g} / {depth['mean']:.2f}", f"{r['graft_trigger']:g} / {r['graft_burst']:g}", statuses, check]
++        lines.append("| " + " | ".join(str(v).replace("|", "\\|") for v in vals) + " |")
++    lines.append("")
++    return "\n".join(lines)
++
++
++def main():
++    here = Path(__file__).resolve()
++    task_root = here.parents[2]
++    ap = argparse.ArgumentParser(description=__doc__)
++    ap.add_argument("--runs", type=Path, default=task_root / "runs", help="raw v3 results directory (default: task runs/)")
++    ap.add_argument("--v2-csv", type=Path, default=here.parents[1] / "docs/research/bot_v2/persona-waves.csv")
++    ap.add_argument("--output", type=Path, default=None, help="output directory (default: --runs)")
++    args = ap.parse_args()
++    runs = args.runs.resolve()
++    out = (args.output or runs).resolve()
++    legacy = load_v2_csv(args.v2_csv.resolve())
++    records = []
++    missing = []
++    for persona in PERSONAS:
++        for seed in SEEDS:
++            path = runs / f"v3-{persona}-s{seed}.json"
++            if not path.is_file():
++                missing.append(path.name)
++                continue
++            record = parse_result(path, persona, seed, runs)
++            record["v2_crosscheck"] = {"available": False, "match": None, "reason": "new fixed crafter persona"}
++            records.append(record)
++    if missing:
++        raise ValueError("missing v3 raw run(s); no outputs written: " + ", ".join(missing))
++    hash_sets = {}
++    for path in sorted(runs.glob("v3-*-s*.json")):
++        if path.name not in {r["file"] for r in records}:
++            continue
++        d = json.loads(path.read_text(encoding="utf-8"))
++        hashes = d.get("runtime_script_sha256")
++        if not isinstance(hashes, dict) or not hashes:
++            raise ValueError(f"{path.name}: runtime source hashes missing")
++        for source, digest in hashes.items():
++            hash_sets.setdefault(source, set()).add(digest)
++        hash_sets.setdefault("effective_spec_sha256", set()).add(d.get("effective_spec_sha256"))
++        hash_sets.setdefault("effective_towers_sha256", set()).add(d.get("effective_towers_sha256"))
++    hash_differences = {source: sorted(str(v) for v in values) for source, values in hash_sets.items() if len(values) != 1 or None in values}
++    if hash_differences:
++        raise ValueError("runtime/effective source hashes differ across 15-run cohort: " + json.dumps(hash_differences, sort_keys=True))
++    crafter_policy_hashes = {r["policy_v2"].get("final", {}).get("policy_sha256") for r in records if r["persona"] == "crafter_v2"}
++    if len(crafter_policy_hashes) != 1 or None in crafter_policy_hashes:
++        raise ValueError(f"crafter_v2 policy hashes differ/missing: {crafter_policy_hashes}")
++    policy_path = here.parent / "persona_crafter_v2.gd"
++    if policy_path.is_file():
++        actual_policy_hash = hashlib.sha256(policy_path.read_bytes()).hexdigest()
++        if crafter_policy_hashes != {actual_policy_hash}:
++            raise ValueError("crafter_v2 policy source hash does not match current persona_crafter_v2.gd")
++    legacy = load_v2_csv(args.v2_csv.resolve())
++    # Cross-check values after all source data is loaded.
++    for r in records:
++        if r["persona"] in LEGACY:
++            r["v2_crosscheck"] = crosscheck(r, legacy)
++        r.pop("_raw_waves", None)
++    out.mkdir(parents=True, exist_ok=True)
++    (out / "comparison.json").write_text(json.dumps({"schema": 1, "cohort_source_hashes": {k: next(iter(v)) for k, v in hash_sets.items()}, "crafter_v2_policy_sha256": next(iter(crafter_policy_hashes)), "runs": records}, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
++    (out / "comparison.md").write_text(markdown(records), encoding="utf-8")
++    mismatches = sum(r["v2_crosscheck"].get("status") == "RERUN_MISMATCH" for r in records)
++    print(f"Wrote {out / 'comparison.md'} and {out / 'comparison.json'} ({len(records)} runs; {mismatches} v2 rerun mismatches)")
++
++
++if __name__ == "__main__":
++    try:
++        main()
++    except (OSError, ValueError, json.JSONDecodeError) as exc:
++        print(f"analyze_bot_v3: {exc}", file=sys.stderr)
++        raise SystemExit(2)
+--- /dev/null
++++ b/tools/analyze_graft_control.py
+@@ -0,0 +1,157 @@
++#!/usr/bin/env python3
++"""Validate experiment controls before paired, common-complete-wave statistics."""
++import argparse
++import collections
++import hashlib
++import itertools
++import json
++from pathlib import Path
++import statistics
++
++ROOT=Path(__file__).resolve().parents[1]
++WORK=ROOT.parent
++ARMS=['root','shallow','deep']
++
++
++def flatten(node,depth=0):
++    out=[(node['rune'],int(node['grade']),depth)]
++    for donors in node['grafts'].values():
++        for donor in donors:
++            out.extend(flatten(donor,depth+1))
++    return out
++
++
++def compact(t):
++    return {k:t[k] for k in ['id','cell','class','rarity','rolls']}
++
++
++def summary(values):
++    return {'n':len(values),'mean':statistics.mean(values),'sd':statistics.stdev(values) if len(values)>1 else 0,'min':min(values),'max':max(values)} if values else {'n':0}
++
++
++def main():
++    p=argparse.ArgumentParser()
++    p.add_argument('--tag',default='graft-accepted')
++    p.add_argument('--out',type=Path)
++    p.add_argument('--manifest',type=Path)
++    a=p.parse_args()
++    destination=a.out or WORK/'runs'/f'{a.tag}-analysis.json'
++    manifest=json.loads((a.manifest or WORK/'runs'/f'{a.tag}-manifest.json').read_text())
++    errors=[]
++    controls=[]
++    runs={}
++    cost_rows=[]
++    wave_rows=[]
++    for seed in manifest['seeds']:
++        ds={}
++        for arm in ARMS:
++            path=WORK/'runs'/f'{a.tag}-{arm}-s{seed}.json'
++            if not path.exists():
++                errors.append(f's{seed} missing {arm}')
++                continue
++            ds[arm]=json.loads(path.read_text())
++            runs[seed,arm]=ds[arm]
++        if len(ds)!=3: continue
++        r,s,d=(ds[x] for x in ARMS)
++        checks={
++            'checkpoint_identical':len({x['checkpoint_sha256'] for x in ds.values()})==1,
++            'budget_identical':len({x['budget_cap'] for x in ds.values()})==1,
++            'wallet_identical':len({x['checkpoint_wallet'] for x in ds.values()})==1,
++            'before_setup_identical':r['before_setup']==s['before_setup']==d['before_setup'],
++            'class_cell_rarity_identical':[[compact(t) for t in x['setup']] for x in ds.values()].count([compact(t) for t in r['setup']])==3,
++            'runtime_hashes_identical':r['hashes']==s['hashes']==d['hashes'],
++            'source_unchanged_during_run':all(x.get('hashes_at_start')==x['hashes'] for x in ds.values()),
++            'map_path_identical':r.get('map_path_sha256')==s.get('map_path_sha256')==d.get('map_path_sha256'),
++            'all_real_damage_attributed':all(abs(row.get('tower_damage_residual',1))<0.001 for x in ds.values() for row in x['waves']),
++            'allowed_pool_identical':r.get('allowed_rune_pool')==s.get('allowed_rune_pool')==d.get('allowed_rune_pool'),
++            'receipt_spending_reconciles':all(abs(sum(p['mana'] for p in x['setup_purchases'])-x['setup_spent'])<1e-6 for x in ds.values()),
++            'mini_spawn_deltas_reconcile':all(all(sum(row['mini_spawned'].get(kind,0) for row in x['waves'])==x['mini_spawned_total'].get(kind,0) for kind in ['volcano','hive','golem','meteor']) for x in ds.values()),
++            'conversion_paid_deltas_reconcile':all(abs(sum(row['conversion_paid_mana'] for row in x['waves'])-x['rune_income'])<1e-6 for x in ds.values()),
++            'same_stone_investment':len({x['stones_spent'] for x in ds.values()})==1,
++            'all_within_budget':all(x['setup_spent']<=x['budget_cap']+1e-6 for x in ds.values()),
++            'no_passives':all(p is None for x in ds.values() for t in x['setup'] for p in t['passives']),
++            'same_graft_roots':[(t['rune']['rune'],t['rune']['grade']) for t in s['setup']]==[(t['rune']['rune'],t['rune']['grade']) for t in d['setup']],
++            'same_donors_per_tower':all(bool(collections.Counter((rid,g) for rid,g,dep in flatten(st['rune']) if dep)) and collections.Counter((rid,g) for rid,g,dep in flatten(st['rune']) if dep)==collections.Counter((rid,g) for rid,g,dep in flatten(dt['rune']) if dep) for st,dt in zip(s['setup'][:3],d['setup'][:3])),
++            'shallow_depth1':all(t['depth']==1 for t in s['setup'][:3]),
++            'deep_depth3':all(t['depth']==3 for t in d['setup'][:3]),
++            'root_depth0':all(t['depth']==0 for t in r['setup']),
++            'graft_exact_equal_spend':s['setup_spent']==d['setup_spent'],
++            'grade_arm_preserves_root_identity':all(t['rune']['rune']==base['rune']['rune'] and t['rune']['grade']>=base['rune']['grade'] for t,base in zip(r['setup'],r['before_setup'])),
++            'purchases_at_W10':all(int(p['wave'])==10 for x in ds.values() for p in x['setup_purchases']),
++            'frozen_setups':all(row['setup']==x['setup'] for x in ds.values() for row in x['waves']),
++            'checkpoint_hash_valid':all(hashlib.sha256(Path(x['checkpoint']).read_bytes()).hexdigest()==x['checkpoint_sha256'] for x in ds.values()),
++        }
++        controls.append({'seed':seed,'checks':checks})
++        errors.extend(f's{seed}: {k}' for k,v in checks.items() if not v)
++        for arm,x in ds.items():
++            by_depth=collections.defaultdict(float)
++            by_kind=collections.defaultdict(float)
++            for rec in x['setup_purchases']:
++                by_depth[str(rec.get('graft_depth',0))]+=rec['mana']
++                by_kind[rec['kind']]+=rec['mana']
++            cost_rows.append({'seed':seed,'arm':arm,'cap':x['budget_cap'],'spent':x['setup_spent'],'unspent':x['budget_unspent'],'cost_by_purchase_depth':dict(by_depth),'cost_by_kind':dict(by_kind),'nodes_by_depth':dict(collections.Counter(dep for t in x['setup'] for _,_,dep in flatten(t['rune']))),'roots':[(t['rune']['rune'],t['rune']['grade']) for t in x['setup']],'donor_multiset':dict(collections.Counter(f'{rid}{g}' for t in x['setup'] for rid,g,dep in flatten(t['rune']) if dep))})
++            for row in x['waves']:
++                wave_rows.append({'seed':seed,'arm':arm,**{k:row[k] for k in ['wave','lost','hp','hp_lost','kills','leaks','real_damage','duration','real_dps','dps_per_mana_spent','dps_per_mana_budget']},'mini_spawned':row.get('mini_spawned',{}),'conversion_paid_mana':row.get('conversion_paid_mana',0),'conversion_paid_by_source':row.get('conversion_paid_by_source',{}),'combat_stats':row['combat_stats'],'damage_by_tower':row.get('damage_by_tower',{}),'tower_damage_residual':row.get('tower_damage_residual')})
++    if len(manifest['results']) != 4*len(manifest['seeds']): errors.append('manifest does not have one baseline and three arms per seed')
++    if not all(rec.get('valid_result') for rec in manifest['results']): errors.append('manifest has invalid process result')
++    global_hashes={json.dumps(x['hashes'],sort_keys=True) for x in runs.values()}
++    if len(global_hashes)!=1: errors.append('runtime source hashes differ across seeds')
++    pairs=[]
++    for left,right in itertools.combinations(ARMS,2):
++        per_seed=[]
++        for seed in manifest['seeds']:
++            if (seed,left) not in runs or (seed,right) not in runs: continue
++            x,y=runs[seed,left],runs[seed,right]
++            complete_x={int(r['wave']):r for r in x['waves'] if not r['lost']}
++            complete_y={int(r['wave']):r for r in y['waves'] if not r['lost']}
++            common=sorted(set(complete_x)&set(complete_y))
++            if not common: continue
++            def metrics(rows,run):
++                damage=sum(r['real_damage'] for r in rows)
++                duration=sum(r['duration'] for r in rows)
++                return {'real_dps':damage/duration,'dps_per_mana_spent':damage/duration/run['spent'],'dps_per_mana_budget':damage/duration/(run['spent']-run['setup_spent']+run['budget_cap']),'kills':sum(r['kills'] for r in rows),'leaks':sum(r['leaks'] for r in rows),'hp_lost':sum(r['hp_lost'] for r in rows)}
++            xm,ym=metrics([complete_x[w] for w in common],x),metrics([complete_y[w] for w in common],y)
++            per_seed.append({'seed':seed,'common_waves':common,'left':xm,'right':ym,'delta_right_minus_left':{k:ym[k]-xm[k] for k in xm},'completed_delta':y['completed']-x['completed'],'hp_end_delta':y['hp']-x['hp']})
++        delta={k:summary([s['delta_right_minus_left'][k] for s in per_seed]) for k in ['real_dps','dps_per_mana_spent','dps_per_mana_budget','kills','leaks','hp_lost']}
++        pairs.append({'left':left,'right':right,'paired_seeds':per_seed,'paired_deltas':delta,'completed_delta':summary([s['completed_delta'] for s in per_seed]),'left_seed_DPS_spread':summary([s['left']['real_dps'] for s in per_seed]),'right_seed_DPS_spread':summary([s['right']['real_dps'] for s in per_seed])})
++    all_common=set.intersection(*({int(r['wave']) for r in x['waves'] if not r['lost']} for x in runs.values())) if runs else set()
++    fixed_horizon={}
++    for arm in ARMS:
++        values=[]
++        for seed in manifest['seeds']:
++            if (seed,arm) not in runs: continue
++            x=runs[seed,arm]
++            rows=[r for r in x['waves'] if int(r['wave']) in all_common]
++            if rows: values.append({'seed':seed,**metrics(rows,x)})
++        fixed_horizon[arm]={'per_seed':values,'metrics':{key:summary([v[key] for v in values]) for key in ['real_dps','dps_per_mana_spent','dps_per_mana_budget','kills','leaks','hp_lost']}}
++    stats=collections.defaultdict(lambda:collections.defaultdict(float))
++    for row in wave_rows:
++        for key,value in row['combat_stats'].items(): stats[row['arm']][key]+=value
++    fixed_counters=collections.defaultdict(lambda:collections.defaultdict(float))
++    fixed_duration=collections.defaultdict(float)
++    for row in wave_rows:
++        if row['wave'] in all_common:
++            fixed_duration[row['arm']]+=row['duration']
++            for key,value in row['combat_stats'].items(): fixed_counters[row['arm']][key]+=value
++    counter_keys=set().union(*(set(counter) for counter in stats.values()))|{'graft_trigger','graft_burst','freeze','freeze_nova','kill_frozen','shard','shard_miss','conv.hp','conv.late','mini_payload.attack'}
++    for arm in ARMS:
++        for key in counter_keys:
++            stats[arm].setdefault(key,0)
++            fixed_counters[arm].setdefault(key,0)
++    fixed_counter_rates={arm:{key:value/fixed_duration[arm] if fixed_duration[arm] else 0 for key,value in counter.items()} for arm,counter in fixed_counters.items()}
++    diagnostics=[]
++    for rec in manifest['results']:
++        path=Path(rec['command'][rec['command'].index('--out')+1]).with_suffix('.log')
++        log=path.read_text() if path.exists() else ''
++        diagnostics.append({'log':str(path),'returncode':rec['returncode'],'script_error':rec['script_error'],'engine_error_lines':sum(line.startswith('ERROR:') for line in log.splitlines()),'engine_warning_lines':sum(line.startswith('WARNING:') for line in log.splitlines()),'cleanup_leak_diagnostics':('were leaked at exit' in log or 'was leaked at exit' in log)})
++    for arm in ARMS:
++        for key in ['graft_trigger','graft_burst','freeze','freeze_nova','kill_frozen','shard','shard_miss','conv.hp','conv.late']:
++            stats[arm].setdefault(key,0)
++    result={'fixed_horizon_combat_counter_totals':{arm:dict(counter) for arm,counter in fixed_counters.items()},'fixed_horizon_combat_counter_per_s':fixed_counter_rates,'combat_counter_totals_horizon':'Each arm full observed lifetime, unequal wave horizons; use fixed_horizon counters for common complete waves.','global_runtime_hash_count':len(global_hashes),'all_arms_common_complete_waves':sorted(all_common),'fixed_horizon':fixed_horizon,'income_by_arm':{arm:summary([x.get('rune_income',0) for (seed,a),x in runs.items() if a==arm]) for arm in ARMS},'diagnostics':diagnostics,'tag':a.tag,'valid_controls':not errors,'errors':errors,'seed_count':len(manifest['seeds']),'controls':controls,'costs':cost_rows,'pairs':pairs,'combat_counter_totals':{a:dict(v) for a,v in stats.items()},'survival':{arm:summary([x['completed'] for (s,a),x in runs.items() if a==arm]) for arm in ARMS},'limitations':['Fixed W10 intervention and frozen later purchases measure these authored trees on volley/sharpshooter, not all graft policies/classes.','Budget allowance is equal within seed; actual spend differs because unchanged craft fees and indivisible grade upgrades.','Deep and shallow have identical roots/donors but nesting changes carriers, depth falloff and activation together.','Loss-wave rows are excluded from paired DPS/kills/leaks comparisons; survival includes losses.','Headless real simulation validates mechanics, not GPU presentation.','Zero absent counters mean no events observed, not missing mechanic support. These Ice G3 donors never author Ice G4 shards; mini summon coverage is Volcano only.']}
++    destination.write_text(json.dumps(result,indent=2))
++    (destination.with_suffix('.waves.json')).write_text(json.dumps(wave_rows,indent=2))
++    print(json.dumps({'valid_controls':result['valid_controls'],'errors':errors,'seed_count':result['seed_count'],'survival':result['survival'],'pairs':[{k:v for k,v in pair.items() if k in ['left','right','paired_deltas','completed_delta']} for pair in pairs]},indent=2))
++    return bool(errors)
++
++if __name__=='__main__':
++    raise SystemExit(main())
+--- /dev/null
++++ b/tools/bot_v3_delivery.py
+@@ -0,0 +1,58 @@
++#!/usr/bin/env python3
++"""Rebuild the requested no-Git source diff and audit protected runtime files."""
++import difflib
++import hashlib
++import json
++import os
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parents[1]
++WORK = ROOT.parent
++BASE = WORK / 'repo_base'
++EXCLUDED = {'.git', '.godot', '__pycache__'}
++PROTECTED = {'scripts', 'data', 'rules', 'ui', 'assets', 'shaders', 'fonts', 'production'}
++
++
++def inventory(base):
++    result = {}
++    for directory, dirs, files in os.walk(base):
++        relative = Path(directory).relative_to(base)
++        dirs[:] = [d for d in dirs if d not in EXCLUDED and not (relative.as_posix() == 'tests' and d == 'artifacts')]
++        for name in files:
++            p = Path(directory) / name
++            if p.suffix == '.uid':
++                continue
++            key = p.relative_to(base).as_posix()
++            content = ('symlink:' + os.readlink(p)).encode() if p.is_symlink() else p.read_bytes()
++            result[key] = {'sha256': hashlib.sha256(content).hexdigest(), 'bytes': content, 'symlink': p.is_symlink()}
++    return result
++
++
++def main():
++    before, after = inventory(BASE), inventory(ROOT)
++    changed = [p for p in sorted(before.keys() | after.keys()) if before.get(p, {}).get('sha256') != after.get(p, {}).get('sha256')]
++    protected_changed = [p for p in changed if p.split('/')[0] in PROTECTED]
++    if protected_changed:
++        raise SystemExit('Unexpected protected changes: ' + repr(protected_changed))
++    chunks = []
++    for p in changed:
++        a, b = before.get(p), after.get(p)
++        if (a and a['symlink']) or (b and b['symlink']):
++            raise SystemExit('Changed symlink requires manual diff: ' + p)
++        old = a['bytes'].decode().splitlines(keepends=True) if a else []
++        new = b['bytes'].decode().splitlines(keepends=True) if b else []
++        chunks.extend(difflib.unified_diff(old, new, fromfile='a/' + p if a else '/dev/null', tofile='b/' + p if b else '/dev/null'))
++    diff = WORK / 'bot_v3.diff'
++    diff.write_text(''.join(chunks))
++    receipt = {'base_files': len(before), 'repo_files': len(after), 'changed_files': changed,
++               'protected_unchanged': not protected_changed,
++               'protected_file_count': sum(p.split('/')[0] in PROTECTED for p in before.keys() | after.keys()),
++               'diff_sha256': hashlib.sha256(diff.read_bytes()).hexdigest(),
++               'base_changed_sources': {p: before[p]['sha256'] for p in changed if p in before},
++               'new_changed_sources': {p: after[p]['sha256'] for p in changed if p in after}}
++    (WORK / 'runs' / 'source-audit.json').write_text(json.dumps(receipt, indent=2) + '\n')
++    print(json.dumps({k: receipt[k] for k in ['changed_files', 'protected_unchanged', 'protected_file_count', 'diff_sha256']}, indent=2))
++
++
++if __name__ == '__main__':
++    main()
+--- /dev/null
++++ b/tools/crafter_policy_probe.gd
+@@ -0,0 +1,69 @@
++extends "res://tools/persona_crafter_v2.gd"
++## Regression through paid acquisition and public save/actions, without test resource grants.
++var checkpoint_path: String = ""
++var checks: Array = []
++
++func _initialize() -> void:
++	var args: PackedStringArray = OS.get_cmdline_user_args()
++	for i in range(0,args.size(),2):
++		match args[i]:
++			"--checkpoint": checkpoint_path = args[i+1]
++			"--out": out = args[i+1]
++			"--seed": bot_seed = int(args[i+1])
++			"--world": pass
++	persona = "crafter_v2"
++	_probe.call_deferred()
++
++func _check(ok: bool,label: String) -> void:
++	checks.append({"ok":ok,"label":label})
++	_require(ok,label)
++
++func _probe() -> void:
++	seed(bot_seed)
++	game = load("res://main.tscn").instantiate()
++	root.add_child(game)
++	current_scene = game
++	game.set_process(false)
++	game.vfx.set_process(false)
++	game.set_process_unhandled_input(false)
++	var source: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(checkpoint_path))
++	_check(game.restore(source.save),"real earned checkpoint restore")
++	if failed: return
++	spent = float(source.spent)
++	stone_spent = int(source.stones_spent)
++	while game.store.free_slots() > 0:
++		var before: float = game.mana
++		_require(game.buy_rune("water"),"paid full inventory fixture")
++		_record("rune",before,game.stones,"water1")
++	_check(game.store.free_slots() == 0,"inventory really full")
++	var donor_slot: int = 0
++	var graft_target = game.towers[1]
++	_check(_execute({"kind":"graft_owned","tower":graft_target.tid,"index":donor_slot}),"owned donor graft while completely full")
++	_check(game.store.free_slots() == 1,"graft consumes donor and frees a slot")
++	var refill_before: float = game.mana
++	_require(game.buy_rune("water"),"paid refill")
++	_record("rune",refill_before,game.stones,"water1")
++	_check(game.store.free_slots() == 0,"full again before maintenance")
++	_compact()
++	var compact_free: int = game.store.free_slots()
++	_check(compact_free > 0,"equal items compact through real combine")
++	var water_grade: int = 0
++	for n in game.inventory:
++		if n != null and n.get("rune","") == "water": water_grade = maxi(water_grade,int(n.grade))
++	var reused_before: int = reuse_count
++	var target = game.towers[0]
++	_check(_execute({"kind":"recipe","tower":target.tid,"recipe":"electric3{chain:[water%d]}" % water_grade}),"owned root and donor recipe")
++	_check(reuse_count >= reused_before+2,"both old root and old donor reused")
++	if failed: return
++	var result: Dictionary = {"schema":1,"kind":"crafter_policy_probe","seed":bot_seed,"persona":persona,"passed":checks.size(),"starting_spent":source.spent,"spent":spent,"checks":checks,"checkpoint_sha256":FileAccess.get_sha256(checkpoint_path),
++		"reuse_count":reuse_count,"compact_count":compact_count,"pack_skips":pack_skips,"peak_inventory":peak_inventory,
++		"remaining_mana":game.mana,"purchases":actions,
++		"policy_sha256":FileAccess.get_sha256("res://tools/persona_crafter_v2.gd")}
++	var f: FileAccess = FileAccess.open(out,FileAccess.WRITE)
++	f.store_string(JSON.stringify(result,"  "))
++	f.close()
++	root.remove_child(game)
++	game.combat.minis.combat = null
++	game.free()
++	await process_frame
++	quit()
+--- /dev/null
++++ b/tools/graft_control.gd
+@@ -0,0 +1,253 @@
++extends "res://tools/persona_bot.gd"
++## Controlled real-purchase intervention; no runtime overrides or resource grants.
++var arm: String = "baseline"
++var hashes_at_start: Dictionary = {}
++var map_path_sha256: String = ""
++var mini_spawn_mark: Dictionary = {}
++var rune_income_mark: float = 0.0
++var source_income_mark: Dictionary = {}
++var checkpoint_path: String = ""
++var control_cap: float = 1600.0
++var origin_wave: int = 10
++var setup_start_spent: float = 0.0
++var checkpoint_wallet: float = 0.0
++var before_setup: Array = []
++var setup_receipts: Array = []
++
++func _initialize() -> void:
++	var args: PackedStringArray = OS.get_cmdline_user_args()
++	var i: int = 0
++	while i < args.size():
++		if i+1 >= args.size():
++			_require(false,"missing option")
++			return
++		match args[i]:
++			"--arm": arm = args[i+1]
++			"--checkpoint": checkpoint_path = args[i+1]
++			"--budget-cap": control_cap = float(args[i+1])
++			"--out": out = args[i+1]
++			"--seed": bot_seed = int(args[i+1])
++			"--waves": max_waves = int(args[i+1])
++			"--world": pass
++			_:
++				_require(false,"unknown option")
++				return
++		i += 2
++	policy.seed = bot_seed*1009+20261102
++	persona = "controlled_"+arm
++	_run.call_deferred()
++
++func _shop() -> void:
++	for step in 30:
++		var n: int = game.towers.size()
++		if n < 8:
++			var rid: String = ["electric","fire","ice","poison","electric","water","light","hive"][n]
++			var cls: String = ["volley","sharpshooter","volley","volley","sharpshooter","volley","sharpshooter","volley"][n]
++			if not _execute({"kind":"build","rune":rid,"class":cls,"mana_position":-1}): return
++			continue
++		var done: bool = true
++		for t in game.towers:
++			if int(t.rune.grade) < 2:
++				done = false
++				if not _execute({"kind":"upgrade","tower":t.tid}): return
++				break
++		if done: return
++
++func _state() -> Array:
++	var result: Array = []
++	for t in game.towers:
++		result.append({"id":t.tid,"cell":[t.cell.x,t.cell.y],"class":t.tower_class,"rarity":t.rarity,"rolls":t.rolls.duplicate(true),"rune":t.rune.duplicate(true),"recipe":game.rl.canonical(t.rune),"depth":_depth(t.rune),"passives":t.passives.duplicate(true)})
++	return result
++
++func _recipe_for(j: int) -> Dictionary:
++	var node: Dictionary = game.towers[j].rune.duplicate(true)
++	var names: Array = [["ice3","water2","volcano2"],["electric2","ice3","mana2"],["electric2","water2","volcano2"]][j]
++	var ab: String = str(game.spec.runes[node.rune].abilities[0].id)
++	if arm == "shallow":
++		node.grafts[ab] = []
++		for r in names: node.grafts[ab].append(game.rl.parse(str(r)))
++	else:
++		var branch: Dictionary = game.rl.parse(str(names[2]))
++		for k in [1,0]:
++			var parent: Dictionary = game.rl.parse(str(names[k]))
++			var parent_ab: String = str(game.spec.runes[parent.rune].abilities[0].id)
++			parent.grafts[parent_ab] = [branch]
++			branch = parent
++		node.grafts[ab] = [branch]
++	return node
++
++func _install(j: int, node: Dictionary) -> void:
++	var t = game.towers[j]
++	var root_slot: int = game.inventory.find(null)
++	_require(game.unsocket(t),"unsocket existing paid root")
++	for ab in node.grafts:
++		for donor in node.grafts[ab]:
++			var donor_slot: int = _make_recipe(donor,1)
++			_require(game.craft_set_base(root_slot) and game.craft_add(str(ab),donor_slot),"legal table")
++			var wallet: float = game.mana
++			_require(game.do_craft(),"paid graft")
++			graft_depth = 1
++			_record("graft",wallet,game.stones,str(ab))
++			graft_depth = 0
++			root_slot = game.inventory.find(null)
++			_require(game.output_to_slot(root_slot),"legal output")
++	_require(game.socket(t,root_slot),"legal socket")
++
++func _make_recipe(node: Dictionary, depth: int) -> int:
++	graft_depth = depth
++	var host_i: int = _make(str(node.rune),int(node.grade))
++	for ab in node.grafts:
++		for donor in node.grafts[ab]:
++			var donor_i: int = _make_recipe(donor,depth+1)
++			_require(game.craft_set_base(host_i) and game.craft_add(str(ab),donor_i),"nested table")
++			var wallet: float = game.mana
++			_require(game.do_craft(),"nested paid craft")
++			graft_depth = depth+1
++			_record("graft",wallet,game.stones,str(ab))
++			host_i = game.inventory.find(null)
++			_require(game.output_to_slot(host_i),"nested output")
++	graft_depth = depth
++	return host_i
++
++func _setup() -> void:
++	before_setup = _state()
++	setup_start_spent = spent
++	checkpoint_wallet = game.mana
++	control_cap = minf(control_cap,checkpoint_wallet)
++	budget = spent+control_cap
++	if arm == "root":
++		for iteration in 40:
++			var candidates: Array = game.towers.duplicate()
++			candidates.sort_custom(func(a,b): return int(a.rune.grade) < int(b.rune.grade) if int(a.rune.grade) != int(b.rune.grade) else int(a.tid) < int(b.tid))
++			var upgraded: bool = false
++			for t in candidates:
++				if _execute({"kind":"upgrade","tower":t.tid}):
++					upgraded = true
++					break
++			if not upgraded: break
++	else:
++		var plans: Array = []
++		var quote: float = 0.0
++		var counters: Dictionary = game.economy.rune_buys.duplicate(true)
++		for j in 3:
++			var node: Dictionary = _recipe_for(j)
++			plans.append(node)
++			var size: int = 1
++			for ab in node.grafts:
++				for donor in node.grafts[ab]:
++					quote += _quote_tree(donor,counters)
++					size += game.rl.node_size(donor)
++					quote += roundi(game.rl.graft_fee(size))
++		_require(quote <= control_cap,"shared cap funds plan; quote="+str(quote)+" cap="+str(control_cap))
++		if failed: return
++		for j in 3: _install(j,plans[j])
++	_require(spent-setup_start_spent <= control_cap+0.001,"budget cap")
++	setup_receipts = actions.duplicate(true)
++	for t in game.towers:
++		for p in t.passives: _require(p == null,"no passives")
++
++func _hashes() -> Dictionary:
++	var result: Dictionary = {}
++	for path in ["res://tools/graft_control.gd", "res://tools/persona_bot.gd", "res://tools/econ_bot.gd", "res://main.tscn", "res://project.godot", "res://scripts/camera_rig.gd", "res://scripts/combat.gd", "res://scripts/dev/session_modes.gd", "res://scripts/economy.gd", "res://scripts/enemy.gd", "res://scripts/field_membership.gd", "res://scripts/game.gd", "res://scripts/glb.gd", "res://scripts/grid_overlay.gd", "res://scripts/map_gen.gd", "res://scripts/minis.gd", "res://scripts/rune_lib.gd", "res://scripts/rune_store.gd", "res://scripts/save_system.gd", "res://scripts/tower.gd", "res://scripts/towers.gd", "res://scripts/vfx.gd", "res://scripts/world/fog_view.gd", "res://scripts/world/probe.gd", "res://scripts/world/terrain_view.gd", "res://scripts/world/visibility.gd", "res://scripts/world/world_gen.gd", "res://scripts/world/world_rules.gd", "res://scripts/world/world_runtime.gd", "res://scripts/world_builder.gd", "res://data/prop_meta.json", "res://data/rune_colors_v4.json", "res://data/rune_mechanics_v1.json", "res://data/towers_v1.json", "res://data/world_v1.json", "res://ui/bar.gd", "res://ui/castle_bar.gd", "res://ui/craft_table.gd", "res://ui/drag_preview.gd", "res://ui/fps_label.gd", "res://ui/graft_badges.gd", "res://ui/hud.gd", "res://ui/hud_craft_page.gd", "res://ui/hud_pages.gd", "res://ui/hud_refresh.gd", "res://ui/hud_status.gd", "res://ui/hud_tooltip.gd", "res://ui/hud_tower_card.gd", "res://ui/hud_towers.gd", "res://ui/hud_widgets.gd", "res://ui/i18n.gd", "res://ui/rune_icon.gd", "res://ui/rune_inspector.gd", "res://ui/rune_tree.gd", "res://ui/rune_view.gd", "res://ui/skin.gd", "res://ui/slot.gd", "res://ui/style.gd", "res://ui/tex_box.gd", "res://ui/tower_ring.gd", "res://ui/widgets.gd", "res://ui/world_input.gd"]:
++		result[path] = FileAccess.get_sha256(path)
++	return result
++
++func _run() -> void:
++	hashes_at_start = _hashes()
++	seed(bot_seed)
++	game = load("res://main.tscn").instantiate()
++	root.add_child(game)
++	current_scene = game
++	game.set_process(false)
++	game.vfx.set_process(false)
++	game.set_process_unhandled_input(false)
++	game.speed = 1.0
++	_require(game.world_kind == "classic" and not game.sandbox,"real classic")
++	if arm != "baseline":
++		var source: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(checkpoint_path))
++		_require(game.restore(source.save),"public save restore")
++		spent = float(source.spent)
++		stone_spent = int(source.stones_spent)
++		_require(game.wave == origin_wave and game.wave_state == "build","W10 boundary")
++		_setup()
++		if failed: return
++	else:
++		_require(game.mana == 80.0 and game.stones == 6 and game.castle_hp == 20,"starting resources")
++		max_waves = origin_wave
++	var path_receipt: Array = []
++	for cell in game.map.path: path_receipt.append([cell.x,cell.y])
++	map_path_sha256 = JSON.stringify(path_receipt).sha256_text()
++	mini_spawn_mark = game.combat.minis.spawned.duplicate(true)
++	rune_income_mark = game.economy.total_rune_income
++	source_income_mark = game.economy.source_income.duplicate(true)
++	var wave_mark: int = game.wave
++	var hp_mark: int = game.castle_hp
++	var damage_mark: float = game.combat.damage_real
++	var kills_mark: float = float(game.combat.stats.get("kill",0))
++	var leaks_mark: float = float(game.combat.stats.get("leak",0))
++	var time_mark: float = game.now
++	var stats_mark: Dictionary = game.combat.stats.duplicate(true)
++	var wave_rows: Array = []
++	while game.wave_state != "lost":
++		if arm == "baseline": _shop()
++		if failed: return
++		if game.wave_state == "build":
++			if game.wave > wave_mark:
++				wave_rows.append(_control_row(false,hp_mark,damage_mark,kills_mark,leaks_mark,time_mark,stats_mark))
++				wave_mark = game.wave
++				hp_mark = game.castle_hp
++				damage_mark = game.combat.damage_real
++				kills_mark = float(game.combat.stats.get("kill",0))
++				leaks_mark = float(game.combat.stats.get("leak",0))
++				time_mark = game.now
++				stats_mark = game.combat.stats.duplicate(true)
++				if game.wave >= max_waves: break
++			game.start_wave()
++		game._process(0.05)
++		game.vfx._process(0.05)
++		_capture_damage()
++		frame += 1
++		if frame % 100 == 0: await process_frame
++		if game.now > 12000.0:
++			_require(false,"simulation timeout")
++			return
++	if game.wave_state == "lost": wave_rows.append(_control_row(true,hp_mark,damage_mark,kills_mark,leaks_mark,time_mark,stats_mark))
++	if arm == "baseline" and game.wave_state == "build":
++		var checkpoint: FileAccess = FileAccess.open(checkpoint_path,FileAccess.WRITE)
++		checkpoint.store_string(JSON.stringify({"save":game.serialize(),"spent":spent,"stones_spent":stone_spent,"origin_wave":game.wave,"setup":_state(),"purchases":actions}))
++		checkpoint.close()
++	var hashes: Dictionary = _hashes()
++	var result: Dictionary = {"schema":3,"mini_spawned_total":game.combat.minis.spawned.duplicate(true),"hashes_at_start":hashes_at_start,"map_path_sha256":map_path_sha256,"mana_source_income":game.economy.source_income.duplicate(true),"allowed_rune_pool":["electric","fire","ice","poison","water","light","hive","volcano","mana"],"kind":"graft_control","arm":arm,"seed":bot_seed,"world":game.world_kind,"checkpoint":checkpoint_path,"checkpoint_sha256":FileAccess.get_sha256(checkpoint_path) if FileAccess.file_exists(checkpoint_path) else "","origin_wave":origin_wave,"budget_cap":control_cap,"checkpoint_wallet":checkpoint_wallet,"setup_spent":spent-setup_start_spent,"budget_unspent":control_cap-(spent-setup_start_spent),"spent":spent,"stones_spent":stone_spent,"before_setup":before_setup,"setup":_state(),"setup_purchases":setup_receipts,"baseline_purchases":actions if arm == "baseline" else [],"waves":wave_rows,"completed":game.wave-(1 if game.wave_state == "lost" else 0),"lost_wave":game.wave if game.wave_state == "lost" else null,"hp":game.castle_hp,"final_stats":game.combat.stats,"wallet_end":game.mana,"rune_income":game.economy.total_rune_income,"hashes":hashes,"dt":0.05}
++	var output: FileAccess = FileAccess.open(out,FileAccess.WRITE)
++	output.store_string(JSON.stringify(result,"  "))
++	output.close()
++	print("GRAFT_CONTROL arm=%s seed=%d completed=%d hp=%d setup=%.0f cap=%.0f wallet=%.0f" % [arm,bot_seed,result.completed,result.hp,result.setup_spent,control_cap,game.mana])
++	root.remove_child(game)
++	game.combat.minis.combat = null
++	game.free()
++	await process_frame
++	quit()
++
++func _control_row(lost: bool, hp_before: int, damage_before: float, kills_before: float, leaks_before: float, time_before: float, stats_before: Dictionary) -> Dictionary:
++	var stats: Dictionary = {}
++	for key in game.combat.stats: stats[key] = float(game.combat.stats[key])-float(stats_before.get(key,0))
++	var mini_delta: Dictionary = {}
++	for kind in ["volcano","hive","golem","meteor"]:
++		mini_delta[kind] = int(game.combat.minis.spawned.get(kind,0))-int(mini_spawn_mark.get(kind,0))
++		stats["tool.mini_spawn."+kind] = mini_delta[kind]
++	mini_spawn_mark = game.combat.minis.spawned.duplicate(true)
++	var paid_mana: float = game.economy.total_rune_income-rune_income_mark
++	rune_income_mark = game.economy.total_rune_income
++	var income_by_source: Dictionary = {}
++	for src in game.economy.source_income:
++		income_by_source[src] = float(game.economy.source_income[src])-float(source_income_mark.get(src,0))
++	source_income_mark = game.economy.source_income.duplicate(true)
++	var damage: float = game.combat.damage_real-damage_before
++	var duration: float = game.now-time_before
++	var by_tower: Dictionary = {}
++	for tid in damage_by_tower:
++		by_tower[tid] = float(damage_by_tower[tid])-float(wave_damage_by_tower.get(tid,0))
++	wave_damage_by_tower = damage_by_tower.duplicate(true)
++	var attributed: float = 0.0
++	for value in by_tower.values(): attributed += float(value)
++	return {"mini_spawned":mini_delta,"conversion_paid_mana":paid_mana,"conversion_paid_by_source":income_by_source,"damage_by_tower":by_tower,"tower_damage_residual":damage-attributed,"wave":game.wave,"lost":lost,"hp":game.castle_hp,"hp_lost":hp_before-game.castle_hp,"real_damage":damage,"duration":duration,"real_dps":damage/maxf(0.05,duration),"dps_per_mana_spent":damage/maxf(0.05,duration)/maxf(1.0,spent),"dps_per_mana_budget":damage/maxf(0.05,duration)/maxf(1.0,setup_start_spent+control_cap),"kills":float(game.combat.stats.get("kill",0))-kills_before,"leaks":float(game.combat.stats.get("leak",0))-leaks_before,"combat_stats":stats,"setup":_state()}
+--- a/tools/persona_bot.gd
++++ b/tools/persona_bot.gd
+@@ -50,7 +50,7 @@
+ 				replay = d.commands
+ 				replay_enabled = true
+ 		i += 2
+-	if persona not in ["simple", "builder", "crafter", "greedy", "novice"] or max_waves < 1 or max_waves > 25 or out == "":
++	if persona not in ["simple", "builder", "crafter", "crafter_v2", "greedy", "novice"] or max_waves < 1 or max_waves > 25 or out == "":
+ 		_require(false, "invalid persona/waves/output")
+ 		return
+ 	policy.seed = bot_seed * 1009 + 20261102
+@@ -216,7 +216,7 @@
+ 	match persona:
+ 		"simple": return mini(8, 3 + game.wave / 3)
+ 		"builder": return mini(12, 4 + game.wave / 2)
+-		"crafter": return 4 if game.wave < 10 else 5
++		"crafter", "crafter_v2": return 4 if game.wave < 10 else 5
+ 		"greedy": return mini(9, 3 + game.wave / 3)
+ 	return mini(9, 2 + game.wave / 3)
+ 
+@@ -244,14 +244,14 @@
+ 		var cls := "volley" if persona == "simple" else str(class_cycle[n % 6])
+ 		if persona == "novice": cls = str(class_cycle[policy.randi_range(0,5)])
+ 		c = {"kind":"build", "rune":str(elements[n % elements.size()]), "class":cls, "mana_position":-1}
+-	elif persona == "crafter" and game.wave >= 3:
++	elif persona in ["crafter", "crafter_v2"] and game.wave >= 3:
+ 		# Save for one complete recipe; grade buying, fees and nesting are real.
+ 		for j in mini(3,n):
+ 			var target = game.towers[j]
+ 			if not target.has_meta("deep_done"):
+ 				c = {"kind":"recipe", "tower":target.tid, "recipe":_creative(j)}
+ 				break
+-	if c.is_empty() and persona in ["builder", "greedy", "crafter"] and game.wave >= 4 and policy.randf() < (0.32 if persona == "builder" else 0.15):
++	if c.is_empty() and persona in ["builder", "greedy", "crafter", "crafter_v2"] and game.wave >= 4 and policy.randf() < (0.32 if persona == "builder" else 0.15):
+ 		c = {"kind":"passive"}
+ 	if c.is_empty() and persona == "builder" and game.wave >= 7 and policy.randf() < 0.18:
+ 		for t in game.towers:
+--- a/tools/persona_bot.md
++++ b/tools/persona_bot.md
+@@ -119,3 +119,49 @@
+ Kabul betiği `persona_acceptance.sh` altı proje kontrolünü süreli çalıştırır, her
+ kontrolün sonucunu kaydeder ve herhangi bir başarısızlıkta hata kodu döndürür. GPU,
+ editör socket'i veya eksik kaynak dosyası kapısı başarı sayılmaz.
++
++
++## Bot v3 — sürümlü crafter politikası
++
++`crafter` v2 davranışı korunur. `--persona crafter_v2` çalıştırıcısı
++`persona_crafter_v2.gd` alt sınıfını seçer. Eski dört profil v2 dalga CSV'siyle
++karşılaştırılır; script seçimi etiket metnine değil persona argümanına bağlıdır.
++
++Yeni politika, envanterin bir kopyasında işlem planı çıkarır: sahip olunan eş
++tarifleri ve çıplak rün derecelerini ayırır, gereken eksik dereceleri satın
++alıp birleştirir. Tarif değişiminden önce eski kule kökü de plana girer.
++Malzeme rezervasyonu aynı rünün iki kere tüketilmesini önler. Gerçek işlem
++sırasında her alım/birleştirme/aşı bedeli planla eşleşmek zorundadır.
++Hedef tarifler tamamlandığında kalan eski kökler ücretli aşı donörüne dönüşür.
++
++Her düşünmede çıplak eş rünler ve eş tier pasifler `combine` ile toplanır;
++yazılmış aşı ağaçları korunup tam tarif eşleşmesinde yeniden kullanılır.
++Pasifler gerçek uygun yuvalara takılır. Paket için boş pasif yuvası, iki
++adetten az takılmamış pasif ve en az sekiz boş envanter yuvası gerekir.
++Bu sayılar bot tercihidir; oyun fiyatı veya mekaniği değildir. Oyun rün/pasif
++satma/çöpe atma API'si sağlamadığından bot eşya silmez. Tam envanterde mevcut
++donörü aşılamak, socket takası → eski kökü masaya alma → donörü çıkarıp
++ekleme → üretim ile yer açabilir; genel tarif planı yine çalışma yuvası
++gerektirir. Salt kullanılamaz benzersiz pasiflerle doldurulmuş keyfi bir
++kaydın her koşulda kurtarılması garanti edilmez; yeni koşularda bu stok önlenir.
++
++Tohumlu tam tekrar desteklenir. `crafter_v2` için komut listesinden `--replay`
++kabul kanıtı değildir: düşünme bakımındaki birleştirme/takma işlemleri
++`purchases` defterinde olsa da `commands` listesinde ayrı komut değildir.
++Eski persona replay akışı değiştirilmedi.
++
++```bash
++bash tools/bg.sh start bot-v3 1800 -- env PYTHONDONTWRITEBYTECODE=1 python3 tools/run_personas.py --tag v3 --personas simple builder greedy novice crafter_v2 --jobs 3
++bash tools/bg.sh wait bot-v3 1800
++python3 tools/analyze_bot_v3.py
++```
++
++Kontrollü deney: `run_graft_control.py` tek ortak, gerçek satın alınmış W10
++kaydından aşısız kök derecesi / sığ / derin kolları açar. Sığ ve derin
++malzemeler, gövdeler, konumlar, sınıflar, rarity/stat rolları birebirdir.
++Pasif yoktur; her kola aynı 1.600 mana yatırım hakkı verilir, gerçek cüzdandan
++ödenir, kaynak eklenmez. W11 ve sonrasında yeni yatırım hakkı sıfırdır.
++Sığ/derin gerçek harcama eşitliği ve kök kolunun bölünemeyen yükseltmelerden
++kalan farkı ayrıca doğrulanır. Kayıt/kurulum/tetik/status/gerçek hasar ve
++maliyet incelemesi `analyze_graft_control.py` içindedir. Sonuç ve tam
++komutlar görev kökündeki Türkçe `REPORT.md` içindedir.
+--- /dev/null
++++ b/tools/persona_crafter_v2.gd
+@@ -0,0 +1,238 @@
++extends "res://tools/persona_bot.gd"
++## Versioned policy. Plans mutate copies; execution uses public game actions.
++var reuse_count: int = 0
++var compact_count: int = 0
++var pack_skips: int = 0
++var peak_inventory: int = 0
++
++func _shop() -> void:
++	if not replay_enabled and game.now >= next_think:
++		_compact()
++		_equip_passives()
++		# After authored goals are complete, obsolete roots become paid donors.
++		var finished: bool = game.towers.size() >= 3
++		for j in mini(3,game.towers.size()):
++			if not game.towers[j].has_meta("deep_done"): finished = false
++		if finished:
++			for i in game.inventory.size():
++				var n = game.inventory[i]
++				if n == null or Towers.is_passive(n): continue
++				var c: Dictionary = {"kind":"graft_owned","index":i,"tower":game.towers[0].tid,"frame":frame}
++				if _execute(c):
++					commands.append(c)
++					next_think = game.now + policy.randf_range(1.0,3.5)
++					return
++		peak_inventory = maxi(peak_inventory,game.inventory.size()-game.store.free_slots())
++	super._shop()
++
++func _snapshot(lost: bool) -> void:
++	super._snapshot(lost)
++	rows.back()["policy_v2"] = {"reused":reuse_count,"compacted":compact_count,"pack_skips":pack_skips,
++		"inventory_used":game.inventory.size()-game.store.free_slots(),"peak_inventory":peak_inventory,
++		"policy_sha256":FileAccess.get_sha256("res://tools/persona_crafter_v2.gd")}
++
++func _state() -> Dictionary:
++	return {"inv":game.inventory.duplicate(true),"held":{},"buys":game.economy.rune_buys.duplicate(true),
++		"ops":[],"cost":0.0,"peak":game.inventory.size()-game.store.free_slots(),"ok":true}
++
++func _note_peak(s: Dictionary) -> void:
++	var used: int = 0
++	for item in s.inv:
++		if item != null: used += 1
++	s.peak = maxi(int(s.peak),used)
++
++func _find_plain(s: Dictionary,rid: String,grade: int) -> int:
++	for i in s.inv.size():
++		var n = s.inv[i]
++		if not s.held.has(i) and n != null and n.get("rune","") == rid and int(n.grade) == grade and n.grafts.is_empty(): return i
++	return -1
++
++func _plan_grade(s: Dictionary,rid: String,grade: int,depth: int) -> int:
++	var owned: int = _find_plain(s,rid,grade)
++	if owned >= 0:
++		s.held[owned] = true
++		s.ops.append({"kind":"reuse","a":owned,"depth":depth,"recipe":game.rl.canonical(s.inv[owned])})
++		return owned
++	if grade == 1:
++		var idx: int = s.inv.find(null)
++		if idx < 0:
++			s.ok = false
++			return -1
++		var shop: Dictionary = game.spec.economy.shop
++		var k: int = int(s.buys.get(rid,0))
++		var base: float = float(game.spec.economy.rune_buy_g1_mana[game.spec.runes[rid].buy])
++		var price: int = roundi(base*minf(pow(float(shop.rune_price_growth),k),float(shop.rune_price_max_mult)))
++		s.buys[rid] = k+1
++		s.cost += price
++		s.inv[idx] = {"rune":rid,"grade":1,"grafts":{}}
++		s.held[idx] = true
++		s.ops.append({"kind":"rune","a":idx,"rune":rid,"depth":depth,"cost":price})
++		_note_peak(s)
++		return idx
++	var a: int = _plan_grade(s,rid,grade-1,depth)
++	if a < 0: return -1
++	var b: int = _plan_grade(s,rid,grade-1,depth)
++	if b < 0: return -1
++	var fee: int = game.combine_fee(grade-1)
++	s.cost += fee
++	s.inv[a] = {"rune":rid,"grade":grade,"grafts":{}}
++	s.inv[b] = null
++	s.held.erase(b)
++	s.ops.append({"kind":"combine","a":a,"b":b,"depth":depth,"cost":fee})
++	return a
++
++func _plan_tree(s: Dictionary,node: Dictionary,depth: int) -> int:
++	for i in s.inv.size():
++		var n = s.inv[i]
++		if not s.held.has(i) and n != null and not Towers.is_passive(n) and game.rl.canonical(n) == game.rl.canonical(node):
++			s.held[i] = true
++			s.ops.append({"kind":"reuse","a":i,"depth":depth,"recipe":game.rl.canonical(n)})
++			return i
++	var host: int = _plan_grade(s,str(node.rune),int(node.grade),depth)
++	if host < 0: return -1
++	for ab in node.grafts:
++		for donor in node.grafts[ab]:
++			var di: int = _plan_tree(s,donor,depth+1)
++			if di < 0: return -1
++			var fee: int = roundi(game.rl.graft_fee(game.rl.node_size(s.inv[host])+game.rl.node_size(s.inv[di])))
++			s.cost += fee
++			if not s.inv[host].grafts.has(ab): s.inv[host].grafts[ab] = []
++			s.inv[host].grafts[ab].append(s.inv[di])
++			s.inv[di] = null
++			s.held.erase(di)
++			s.ops.append({"kind":"graft","a":host,"b":di,"ability":ab,"depth":depth+1,"cost":fee})
++	return host
++
++func _apply(s: Dictionary) -> void:
++	var before_all: float = game.mana
++	for op in s.ops:
++		var before: float = game.mana
++		graft_depth = int(op.depth)
++		match op.kind:
++			"reuse":
++				_require(game.inventory[int(op.a)] != null and game.rl.canonical(game.inventory[int(op.a)]) == str(op.recipe),"reuse provenance")
++				reuse_count += 1
++				_record("reuse",before,game.stones,str(op.recipe))
++			"rune":
++				_require(game.inventory.find(null) == int(op.a) and game.buy_rune(str(op.rune)),"planned purchase")
++				_record("rune",before,game.stones,str(op.rune)+"1")
++			"combine":
++				_require(game.combine(int(op.a),int(op.b)),"planned combine")
++				_record("combine",before,game.stones,game.recipe(game.inventory[int(op.a)]))
++			"graft":
++				_require(game.craft_set_base(int(op.a)) and game.craft_add(str(op.ability),int(op.b)) and game.do_craft() and game.output_to_slot(int(op.a)),"planned graft")
++				_record("graft",before,game.stones,str(op.ability))
++		peak_inventory = maxi(peak_inventory,game.inventory.size()-game.store.free_slots())
++		if failed: return
++		if op.has("cost"): _require(absf(before-game.mana-float(op.cost)) < 0.00001,"plan cost parity")
++	_require(absf(before_all-game.mana-float(s.cost)) < 0.00001,"total plan cost parity")
++	graft_depth = 0
++
++func _execute(c: Dictionary) -> bool:
++	context = str(c.kind)
++	graft_depth = 0
++	if c.kind == "graft_owned":
++		var t = _tower(int(c.tower))
++		var idx: int = int(c.index)
++		var donor = game.inventory[idx]
++		if t == null or donor == null or Towers.is_passive(donor): return false
++		var ability: String = str(game.spec.runes[t.rune.rune].abilities[0].id)
++		var fee: int = roundi(game.rl.graft_fee(game.rl.node_size(t.rune)+game.rl.node_size(donor)))
++		if not _can_pay(fee): return false
++		# Socket swap frees the old host even in a completely full inventory.
++		# Moving that host to the table then makes room to unsocket the donor.
++		var recipe_before: String = game.rl.canonical(donor)
++		_require(game.socket(t,idx) and game.craft_set_base(idx),"owned donor full-inventory host")
++		var donor_i: int = game.inventory.find(null)
++		_require(game.unsocket(t) and game.craft_add(ability,donor_i),"owned donor pending")
++		var before: float = game.mana
++		_require(game.do_craft() and game.socket_output(t),"owned donor output")
++		graft_depth = 1
++		_record("graft",before,game.stones,ability)
++		reuse_count += 1
++		_record("reuse",game.mana,game.stones,recipe_before)
++		return not failed
++	if c.kind == "recipe":
++		var t = _tower(int(c.tower))
++		if t == null or game.store.free_slots() == 0: return false
++		var node: Dictionary = game.rl.parse(str(c.recipe))
++		_require(not node.has("error"),"v2 recipe parse")
++		if failed: return false
++		var s: Dictionary = _state()
++		var old_slot: int = s.inv.find(null)
++		s.inv[old_slot] = t.rune.duplicate(true)
++		_note_peak(s)
++		var idx: int = _plan_tree(s,node,0)
++		if idx < 0 or not s.ok or not _can_pay(float(s.cost)): return false
++		_require(game.unsocket(t),"reuse old tower root")
++		_apply(s)
++		if failed: return false
++		_require(game.socket(t,idx),"v2 recipe socket")
++		t.set_meta("deep_done",true)
++		return not failed
++	if c.kind == "upgrade":
++		var t = _tower(int(c.tower))
++		if t == null or int(t.rune.grade) >= 5: return false
++		var grade: int = int(t.rune.grade)
++		var s: Dictionary = _state()
++		var idx: int = _plan_grade(s,str(t.rune.rune),grade,0)
++		if idx < 0 or not s.ok or s.inv.find(null) < 0 or not _can_pay(float(s.cost)+game.combine_fee(grade)): return false
++		_apply(s)
++		var host_i: int = game.inventory.find(null)
++		_require(game.unsocket(t),"v2 upgrade unsocket")
++		var before: float = game.mana
++		_require(game.combine(host_i,idx) and game.socket(t,host_i),"v2 upgrade")
++		_record("combine",before,game.stones,str(t.tid)+":"+str(grade+1))
++		return not failed
++	if c.kind == "build":
++		var rid: String = str(c.rune)
++		var s: Dictionary = _state()
++		var idx: int = _plan_grade(s,rid,1,0)
++		if idx < 0 or not _can_pay(float(s.cost)) or game.stones < game.tower_cost(): return false
++		game.chosen_class = str(c["class"])
++		var cell = Vector2i(int(c.cell[0]),int(c.cell[1])) if c.has("cell") else _role_spot(-1)
++		if cell == null: return false
++		c["cell"] = [cell.x,cell.y]
++		var before_stones: int = game.stones
++		_require(game.try_build(cell),"v2 build")
++		_record("tower",game.mana,before_stones,str(game.towers.back().tid)+":"+game.chosen_class)
++		_apply(s)
++		_require(game.socket(game.towers.back(),idx),"v2 build socket")
++		return not failed
++	return super._execute(c)
++
++func _compact() -> void:
++	for a in game.inventory.size():
++		var p = game.inventory[a]
++		if p == null: continue
++		for b in range(a+1,game.inventory.size()):
++			var q = game.inventory[b]
++			if q == null or not Towers.same_item(p,q): continue
++			var passive: bool = Towers.is_passive(p)
++			var grade: int = int(p.tier) if passive else int(p.grade)
++			if grade >= 5: continue
++			if not passive and (not p.grafts.is_empty() or not q.grafts.is_empty()): continue
++			var cost: int = int(Towers.data().passive_combine_mana[grade-1]) if passive else game.combine_fee(grade)
++			if not _can_pay(cost): continue
++			context = "inventory"
++			var before: float = game.mana
++			_require(game.combine(a,b),"inventory equal combine")
++			_record("passive_combine" if passive else "combine",before,game.stones,game.recipe(game.inventory[a]))
++			compact_count += 1
++			p = game.inventory[a]
++
++func _passive_action(c: Dictionary) -> bool:
++	_compact()
++	_equip_passives()
++	var open_slots: int = 0
++	var loose: int = 0
++	for t in game.towers:
++		for p in t.passives:
++			if p == null: open_slots += 1
++	for p in game.inventory:
++		if Towers.is_passive(p): loose += 1
++	# No discard/sell-item API exists. Bound unused stock and reserve workspace.
++	if open_slots == 0 or loose >= 2 or game.store.free_slots() < 8:
++		pack_skips += 1
++		return false
++	return super._passive_action(c)
+--- /dev/null
++++ b/tools/run_graft_control.py
+@@ -0,0 +1,36 @@
++#!/usr/bin/env python3
++"""Finite paired public-checkpoint experiment; every child has timeout and PID receipt."""
++import argparse
++import concurrent.futures
++import json
++from run_personas import run_one, WORK
++
++
++def run_seed(seed, tag, waves, cap):
++    checkpoint=WORK/'runs'/f'{tag}-baseline-s{seed}-w10.save.json'
++    common=['--world','classic','--seed',seed,'--checkpoint',checkpoint,'--waves',waves,'--budget-cap',cap]
++    baseline=run_one(f'{tag}-baseline-s{seed}',[*common,'--arm','baseline'],'graft_control.gd')
++    results=[baseline]
++    if not baseline['valid_result'] or baseline.get('result',{}).get('completed',0)<10:
++        return results
++    for arm in ['root','shallow','deep']:
++        results.append(run_one(f'{tag}-{arm}-s{seed}',[*common,'--arm',arm],'graft_control.gd'))
++    return results
++
++
++def main():
++    p=argparse.ArgumentParser()
++    p.add_argument('--seeds',nargs='+',type=int,default=[3,17,42,1,7,11,23,31,59,73])
++    p.add_argument('--tag',default='graft-accepted')
++    p.add_argument('--waves',type=int,default=25)
++    p.add_argument('--budget-cap',type=float,default=1600)
++    p.add_argument('--jobs',type=int,default=2)
++    a=p.parse_args()
++    with concurrent.futures.ThreadPoolExecutor(max_workers=a.jobs) as pool:
++        batches=list(pool.map(lambda s: run_seed(s,a.tag,a.waves,a.budget_cap),a.seeds))
++    results=[r for batch in batches for r in batch]
++    (WORK/'runs'/f'{a.tag}-manifest.json').write_text(json.dumps({'design':'W10 common public checkpoint, paid intervention then freeze; budget cap not equal spend','seeds':a.seeds,'waves':a.waves,'budget_cap':a.budget_cap,'results':results},indent=2))
++    return 0 if len(results)==4*len(a.seeds) and all(r['valid_result'] for r in results) else 1
++
++if __name__=='__main__':
++    raise SystemExit(main())
+--- a/tools/run_personas.py
++++ b/tools/run_personas.py
+@@ -33,7 +33,7 @@
+     receipt["valid_result"] = False
+     if out.exists():
+         d = json.loads(out.read_text())
+-        receipt["valid_result"] = bool(d.get("waves")) and rc == 0 and not receipt["script_error"]
++        receipt["valid_result"] = (bool(d.get("waves")) or (script == "crafter_policy_probe.gd" and bool(d.get("checks")) and all(c.get("ok") for c in d["checks"]))) and rc == 0 and not receipt["script_error"]
+         receipt["result"] = {k:d.get(k) for k in ["persona","seed","completed","lost_wave","hp","spent"]}
+     (runs / f"{name}.process.json").write_text(json.dumps(receipt, indent=2))
+     print(name, json.dumps(receipt.get("result",{})), "rc",rc, "valid",receipt["valid_result"],flush=True)
+@@ -51,7 +51,7 @@
+     a = parser.parse_args()
+     tasks = [(f"{a.tag}-{p}-s{s}",["--world","classic","--seed",s,"--persona",p,"--waves",a.waves,"--budget",a.budget]) for p in a.personas for s in a.seeds]
+     with concurrent.futures.ThreadPoolExecutor(max_workers=a.jobs) as pool:
+-        results = list(pool.map(lambda task: run_one(*task), tasks))
++        results = list(pool.map(lambda task: run_one(*task, script="persona_crafter_v2.gd" if task[1][task[1].index("--persona") + 1] == "crafter_v2" else "persona_bot.gd"), tasks))
+     (WORK/"runs"/f"{a.tag}-manifest.json").write_text(json.dumps(results,indent=2))
+     return 0 if all(r["valid_result"] for r in results) else 1
+ 

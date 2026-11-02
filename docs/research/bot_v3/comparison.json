@@ -1,0 +1,6106 @@
+{
+  "schema": 1,
+  "cohort_source_hashes": {
+    "res://data/rune_mechanics_v1.json": "82ab708c077e8a27a4da64d73011f6dfd4bf44cdf68bbc4bd211045b21c5550e",
+    "res://data/towers_v1.json": "513203528ab03c9dfe16a6214f827e936117c28322e2d74ee85ba85c1559987c",
+    "res://scripts/combat.gd": "9210c4df2972591e6f7ef6a54066c8d91e71a1af091f4e0639b6d0130057d8cd",
+    "res://scripts/economy.gd": "371648b508d1cd896bab4ef9ea413bbb23f38c14a7b53d95e5dfb2945ea26cb5",
+    "res://scripts/game.gd": "c60abe899efe5f30f3867e3619cd08b70cbc12e7d7a522ecab04d6de35432307",
+    "res://scripts/rune_lib.gd": "dc664199887f0f008f6887f0acf69374f8cfa45898251ea9411d18daf118f9dc",
+    "res://scripts/rune_store.gd": "842930727ac070268de639275a868acc044b147138d283975eb2d702fbef6164",
+    "res://scripts/tower.gd": "7a9481f192705efd9f76bacca95f56927a149e4b534fbc9f3202d3268267b79f",
+    "res://scripts/towers.gd": "d22684764e081340ec2909495cf6c25d8e79489015bcc1a0c11d3bee398dc50c",
+    "res://tools/econ_bot.gd": "e56f86d2a45ca03d8e481adf37f2b4b63dd8949c446b6084fcb980eee8ba48c0",
+    "res://tools/persona_bot.gd": "d2ca7e72ff80387294cb36ab076547d67db244188ccec4cb479ccb191a58b5fe",
+    "effective_spec_sha256": "a82230635d4b7aafb946c815415ba4a486a2cc6db227baa98ba220385d2bed33",
+    "effective_towers_sha256": "0c96951410d5562cd064b0a3ba9b2076be4db919b110590c94c01c99bb9ef684"
+  },
+  "crafter_v2_policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+  "runs": [
+    {
+      "persona": "simple",
+      "seed": 3,
+      "file": "v3-simple-s3.json",
+      "completed": 21,
+      "lost_wave": 22,
+      "hp_remaining": 0,
+      "hp_lost": 20.0,
+      "kills": 822.0,
+      "leaks": 20.0,
+      "real_damage": 184406.5705285915,
+      "duration": 2243.6499999993966,
+      "real_dps": 82.19043546392756,
+      "mana_earned": 12301.49999999966,
+      "mana_spent": 9497.0,
+      "stones_earned": 1154.0,
+      "stones_spent": 55.0,
+      "spending_by_kind": {
+        "tower": {
+          "count": 8,
+          "mana": 0.0,
+          "stones": 55.0
+        },
+        "rune": {
+          "count": 128,
+          "mana": 7417.0,
+          "stones": 0.0
+        },
+        "combine": {
+          "count": 120,
+          "mana": 2080.0,
+          "stones": 0.0
+        }
+      },
+      "final_classes": {
+        "volley": 8
+      },
+      "final_equipped_passives": [],
+      "final_equipped_passive_counts": {},
+      "final_recipe_depth": {
+        "max": 0.0,
+        "mean": 0.0
+      },
+      "all_wave_recipe_depth": {
+        "max": 0.0,
+        "mean": 0.0
+      },
+      "graft_trigger": 0,
+      "graft_burst": 0,
+      "status_counts": {
+        "status.charge": 40839.0,
+        "status.cold": 9615.0,
+        "status.slow": 9466.0
+      },
+      "combat_counters": {
+        "attack.0": 1855.0,
+        "attack.1": 2215.0,
+        "attack.2": 366.0,
+        "attack.3": 2407.0,
+        "attack.4": 1674.0,
+        "attack.5": 1008.0,
+        "attack.6": 405.0,
+        "attack.7": 71.0,
+        "dmg.electric": 136608.03318375096,
+        "dmg.ice": 50309.009799999905,
+        "freeze": 1714.0,
+        "freeze_nova": 11918.0,
+        "kill": 822.0,
+        "kill_frozen": 299.0,
+        "leak": 20.0,
+        "prop.ChainTransfer.hit": 29325.0,
+        "prop.ChainTransfer.no_target": 2959.0,
+        "prop.ChainTransfer.run": 13131.0,
+        "real.electric": 135187.35996164702,
+        "real.ice": 49219.210566937356,
+        "shard": 894.0,
+        "shard_miss": 211.0,
+        "status.charge": 40839.0,
+        "status.cold": 9615.0,
+        "status.slow": 9466.0,
+        "tower.0": 20951.21000000052,
+        "tower.1": 51333.94987500052,
+        "tower.2": 5151.96000000005,
+        "tower.3": 54019.80488125553,
+        "tower.4": 18214.298600000548,
+        "tower.5": 28739.414052500888,
+        "tower.6": 5991.541200000089,
+        "tower.7": 2514.864375
+      },
+      "policy_v2": {
+        "per_wave": [],
+        "final": null
+      },
+      "process_receipt": {
+        "valid_result": true,
+        "returncode": 0
+      },
+      "runtime_script_sha256": {
+        "res://data/rune_mechanics_v1.json": "82ab708c077e8a27a4da64d73011f6dfd4bf44cdf68bbc4bd211045b21c5550e",
+        "res://data/towers_v1.json": "513203528ab03c9dfe16a6214f827e936117c28322e2d74ee85ba85c1559987c",
+        "res://scripts/combat.gd": "9210c4df2972591e6f7ef6a54066c8d91e71a1af091f4e0639b6d0130057d8cd",
+        "res://scripts/economy.gd": "371648b508d1cd896bab4ef9ea413bbb23f38c14a7b53d95e5dfb2945ea26cb5",
+        "res://scripts/game.gd": "c60abe899efe5f30f3867e3619cd08b70cbc12e7d7a522ecab04d6de35432307",
+        "res://scripts/rune_lib.gd": "dc664199887f0f008f6887f0acf69374f8cfa45898251ea9411d18daf118f9dc",
+        "res://scripts/rune_store.gd": "842930727ac070268de639275a868acc044b147138d283975eb2d702fbef6164",
+        "res://scripts/tower.gd": "7a9481f192705efd9f76bacca95f56927a149e4b534fbc9f3202d3268267b79f",
+        "res://scripts/towers.gd": "d22684764e081340ec2909495cf6c25d8e79489015bcc1a0c11d3bee398dc50c",
+        "res://tools/econ_bot.gd": "e56f86d2a45ca03d8e481adf37f2b4b63dd8949c446b6084fcb980eee8ba48c0",
+        "res://tools/persona_bot.gd": "d2ca7e72ff80387294cb36ab076547d67db244188ccec4cb479ccb191a58b5fe"
+      },
+      "effective_spec_sha256": "a82230635d4b7aafb946c815415ba4a486a2cc6db227baa98ba220385d2bed33",
+      "effective_towers_sha256": "0c96951410d5562cd064b0a3ba9b2076be4db919b110590c94c01c99bb9ef684",
+      "max_abs_damage_residual": 4.98766894452274e-09,
+      "v2_crosscheck": {
+        "available": true,
+        "match": true,
+        "status": "MATCH",
+        "per_wave_deltas": {
+          "1": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "2": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "3": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "4": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "5": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "6": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "7": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "8": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "9": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "10": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "11": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "12": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "13": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "14": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "15": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "16": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "17": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "18": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "19": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "20": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "21": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "22": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          }
+        },
+        "mismatches": []
+      }
+    },
+    {
+      "persona": "simple",
+      "seed": 17,
+      "file": "v3-simple-s17.json",
+      "completed": 21,
+      "lost_wave": 22,
+      "hp_remaining": 0,
+      "hp_lost": 20.0,
+      "kills": 799.0,
+      "leaks": 20.0,
+      "real_damage": 173277.16833420453,
+      "duration": 2648.45000000087,
+      "real_dps": 65.42587865889392,
+      "mana_earned": 12701.89999999954,
+      "mana_spent": 9690.0,
+      "stones_earned": 1115.0,
+      "stones_spent": 55.0,
+      "spending_by_kind": {
+        "tower": {
+          "count": 8,
+          "mana": 0.0,
+          "stones": 55.0
+        },
+        "rune": {
+          "count": 128,
+          "mana": 7610.0,
+          "stones": 0.0
+        },
+        "combine": {
+          "count": 120,
+          "mana": 2080.0,
+          "stones": 0.0
+        }
+      },
+      "final_classes": {
+        "volley": 8
+      },
+      "final_equipped_passives": [],
+      "final_equipped_passive_counts": {},
+      "final_recipe_depth": {
+        "max": 0.0,
+        "mean": 0.0
+      },
+      "all_wave_recipe_depth": {
+        "max": 0.0,
+        "mean": 0.0
+      },
+      "graft_trigger": 0,
+      "graft_burst": 0,
+      "status_counts": {
+        "status.charge": 34920.0,
+        "status.cold": 12891.0,
+        "status.slow": 12837.0
+      },
+      "combat_counters": {
+        "attack.0": 1683.0,
+        "attack.1": 1338.0,
+        "attack.2": 439.0,
+        "attack.3": 373.0,
+        "attack.4": 2148.0,
+        "attack.5": 1980.0,
+        "attack.6": 1318.0,
+        "attack.7": 1213.0,
+        "dmg.electric": 113966.24817250595,
+        "dmg.ice": 61861.727600003695,
+        "freeze": 2162.0,
+        "freeze_nova": 11773.0,
+        "kill": 799.0,
+        "kill_frozen": 305.0,
+        "leak": 20.0,
+        "prop.ChainTransfer.hit": 24666.0,
+        "prop.ChainTransfer.no_target": 2444.0,
+        "prop.ChainTransfer.run": 10932.0,
+        "real.electric": 112733.13046725644,
+        "real.ice": 60544.03786697358,
+        "shard": 885.0,
+        "shard_miss": 230.0,
+        "status.charge": 34920.0,
+        "status.cold": 12891.0,
+        "status.slow": 12837.0,
+        "tower.0": 18542.200000000183,
+        "tower.1": 32589.469499999224,
+        "tower.2": 7368.548000000059,
+        "tower.3": 13276.819881749954,
+        "tower.4": 21031.400000000678,
+        "tower.5": 44817.509965748184,
+        "tower.6": 14919.579600000485,
+        "tower.7": 23282.44882499941
+      },
+      "policy_v2": {
+        "per_wave": [],
+        "final": null
+      },
+      "process_receipt": {
+        "valid_result": true,
+        "returncode": 0
+      },
+      "runtime_script_sha256": {
+        "res://data/rune_mechanics_v1.json": "82ab708c077e8a27a4da64d73011f6dfd4bf44cdf68bbc4bd211045b21c5550e",
+        "res://data/towers_v1.json": "513203528ab03c9dfe16a6214f827e936117c28322e2d74ee85ba85c1559987c",
+        "res://scripts/combat.gd": "9210c4df2972591e6f7ef6a54066c8d91e71a1af091f4e0639b6d0130057d8cd",
+        "res://scripts/economy.gd": "371648b508d1cd896bab4ef9ea413bbb23f38c14a7b53d95e5dfb2945ea26cb5",
+        "res://scripts/game.gd": "c60abe899efe5f30f3867e3619cd08b70cbc12e7d7a522ecab04d6de35432307",
+        "res://scripts/rune_lib.gd": "dc664199887f0f008f6887f0acf69374f8cfa45898251ea9411d18daf118f9dc",
+        "res://scripts/rune_store.gd": "842930727ac070268de639275a868acc044b147138d283975eb2d702fbef6164",
+        "res://scripts/tower.gd": "7a9481f192705efd9f76bacca95f56927a149e4b534fbc9f3202d3268267b79f",
+        "res://scripts/towers.gd": "d22684764e081340ec2909495cf6c25d8e79489015bcc1a0c11d3bee398dc50c",
+        "res://tools/econ_bot.gd": "e56f86d2a45ca03d8e481adf37f2b4b63dd8949c446b6084fcb980eee8ba48c0",
+        "res://tools/persona_bot.gd": "d2ca7e72ff80387294cb36ab076547d67db244188ccec4cb479ccb191a58b5fe"
+      },
+      "effective_spec_sha256": "a82230635d4b7aafb946c815415ba4a486a2cc6db227baa98ba220385d2bed33",
+      "effective_towers_sha256": "0c96951410d5562cd064b0a3ba9b2076be4db919b110590c94c01c99bb9ef684",
+      "max_abs_damage_residual": 8.23820300865918e-09,
+      "v2_crosscheck": {
+        "available": true,
+        "match": true,
+        "status": "MATCH",
+        "per_wave_deltas": {
+          "1": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "2": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "3": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "4": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "5": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "6": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "7": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "8": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "9": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "10": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "11": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "12": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "13": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "14": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "15": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "16": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "17": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "18": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "19": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "20": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "21": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "22": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          }
+        },
+        "mismatches": []
+      }
+    },
+    {
+      "persona": "simple",
+      "seed": 42,
+      "file": "v3-simple-s42.json",
+      "completed": 19,
+      "lost_wave": 20,
+      "hp_remaining": 0,
+      "hp_lost": 20.0,
+      "kills": 707.0,
+      "leaks": 20.0,
+      "real_damage": 111912.70814426985,
+      "duration": 2667.400000000936,
+      "real_dps": 41.95572772896101,
+      "mana_earned": 11674.975000000306,
+      "mana_spent": 9809.0,
+      "stones_earned": 965.0,
+      "stones_spent": 55.0,
+      "spending_by_kind": {
+        "tower": {
+          "count": 8,
+          "mana": 0.0,
+          "stones": 55.0
+        },
+        "rune": {
+          "count": 128,
+          "mana": 7729.0,
+          "stones": 0.0
+        },
+        "combine": {
+          "count": 120,
+          "mana": 2080.0,
+          "stones": 0.0
+        }
+      },
+      "final_classes": {
+        "volley": 8
+      },
+      "final_equipped_passives": [],
+      "final_equipped_passive_counts": {},
+      "final_recipe_depth": {
+        "max": 0.0,
+        "mean": 0.0
+      },
+      "all_wave_recipe_depth": {
+        "max": 0.0,
+        "mean": 0.0
+      },
+      "graft_trigger": 0,
+      "graft_burst": 0,
+      "status_counts": {
+        "status.charge": 12101.0,
+        "status.cold": 17053.0,
+        "status.slow": 16783.0
+      },
+      "combat_counters": {
+        "attack.0": 2235.0,
+        "attack.1": 385.0,
+        "attack.2": 2135.0,
+        "attack.3": 444.0,
+        "attack.4": 794.0,
+        "attack.5": 185.0,
+        "attack.6": 1398.0,
+        "attack.7": 703.0,
+        "dmg.electric": 39370.319775000164,
+        "dmg.ice": 74867.16399999536,
+        "freeze": 3277.0,
+        "freeze_nova": 23545.0,
+        "kill": 707.0,
+        "kill_frozen": 371.0,
+        "leak": 20.0,
+        "prop.ChainTransfer.hit": 8893.0,
+        "prop.ChainTransfer.no_target": 840.0,
+        "prop.ChainTransfer.run": 3966.0,
+        "real.electric": 38750.68009159684,
+        "real.ice": 73162.02805268452,
+        "shard": 1005.0,
+        "shard_miss": 224.0,
+        "status.charge": 12101.0,
+        "status.cold": 17053.0,
+        "status.slow": 16783.0,
+        "tower.0": 26003.150000001348,
+        "tower.1": 8977.329375,
+        "tower.2": 20881.780000000985,
+        "tower.3": 10188.950699999967,
+        "tower.4": 9562.703999999878,
+        "tower.5": 4194.080625000003,
+        "tower.6": 18419.53000000028,
+        "tower.7": 16009.959074999859
+      },
+      "policy_v2": {
+        "per_wave": [],
+        "final": null
+      },
+      "process_receipt": {
+        "valid_result": true,
+        "returncode": 0
+      },
+      "runtime_script_sha256": {
+        "res://data/rune_mechanics_v1.json": "82ab708c077e8a27a4da64d73011f6dfd4bf44cdf68bbc4bd211045b21c5550e",
+        "res://data/towers_v1.json": "513203528ab03c9dfe16a6214f827e936117c28322e2d74ee85ba85c1559987c",
+        "res://scripts/combat.gd": "9210c4df2972591e6f7ef6a54066c8d91e71a1af091f4e0639b6d0130057d8cd",
+        "res://scripts/economy.gd": "371648b508d1cd896bab4ef9ea413bbb23f38c14a7b53d95e5dfb2945ea26cb5",
+        "res://scripts/game.gd": "c60abe899efe5f30f3867e3619cd08b70cbc12e7d7a522ecab04d6de35432307",
+        "res://scripts/rune_lib.gd": "dc664199887f0f008f6887f0acf69374f8cfa45898251ea9411d18daf118f9dc",
+        "res://scripts/rune_store.gd": "842930727ac070268de639275a868acc044b147138d283975eb2d702fbef6164",
+        "res://scripts/tower.gd": "7a9481f192705efd9f76bacca95f56927a149e4b534fbc9f3202d3268267b79f",
+        "res://scripts/towers.gd": "d22684764e081340ec2909495cf6c25d8e79489015bcc1a0c11d3bee398dc50c",
+        "res://tools/econ_bot.gd": "e56f86d2a45ca03d8e481adf37f2b4b63dd8949c446b6084fcb980eee8ba48c0",
+        "res://tools/persona_bot.gd": "d2ca7e72ff80387294cb36ab076547d67db244188ccec4cb479ccb191a58b5fe"
+      },
+      "effective_spec_sha256": "a82230635d4b7aafb946c815415ba4a486a2cc6db227baa98ba220385d2bed33",
+      "effective_towers_sha256": "0c96951410d5562cd064b0a3ba9b2076be4db919b110590c94c01c99bb9ef684",
+      "max_abs_damage_residual": 7.10497261025012e-09,
+      "v2_crosscheck": {
+        "available": true,
+        "match": true,
+        "status": "MATCH",
+        "per_wave_deltas": {
+          "1": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "2": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "3": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "4": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "5": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "6": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "7": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "8": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "9": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "10": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "11": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "12": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "13": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "14": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "15": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "16": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "17": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "18": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "19": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "20": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          }
+        },
+        "mismatches": []
+      }
+    },
+    {
+      "persona": "builder",
+      "seed": 3,
+      "file": "v3-builder-s3.json",
+      "completed": 25,
+      "lost_wave": null,
+      "hp_remaining": 20,
+      "hp_lost": 0.0,
+      "kills": 1007.0,
+      "leaks": 0.0,
+      "real_damage": 382933.8451242844,
+      "duration": 3467.4000000038486,
+      "real_dps": 110.43832414023746,
+      "mana_earned": 16276.899999999823,
+      "mana_spent": 15767.0,
+      "stones_earned": 1428.0,
+      "stones_spent": 103.0,
+      "spending_by_kind": {
+        "tower": {
+          "count": 12,
+          "mana": 0.0,
+          "stones": 103.0
+        },
+        "rune": {
+          "count": 200,
+          "mana": 10921.0,
+          "stones": 0.0
+        },
+        "combine": {
+          "count": 176,
+          "mana": 2850.0,
+          "stones": 0.0
+        },
+        "passive_pack": {
+          "count": 40,
+          "mana": 1600.0,
+          "stones": 0.0
+        },
+        "equip_passive": {
+          "count": 14,
+          "mana": 0.0,
+          "stones": 0.0
+        },
+        "passive_combine": {
+          "count": 22,
+          "mana": 156.0,
+          "stones": 0.0
+        },
+        "graft": {
+          "count": 12,
+          "mana": 240.0,
+          "stones": 0.0
+        }
+      },
+      "final_classes": {
+        "focus": 2,
+        "nova": 2,
+        "sharpshooter": 2,
+        "siege": 2,
+        "trapper": 2,
+        "volley": 2
+      },
+      "final_equipped_passives": [
+        {
+          "passive": "swift_decay",
+          "tier": 3,
+          "tower_id": 3,
+          "tower_class": "trapper",
+          "slot": 0
+        },
+        {
+          "passive": "expanse",
+          "tier": 4,
+          "tower_id": 4,
+          "tower_class": "siege",
+          "slot": 0
+        },
+        {
+          "passive": "soul_tether",
+          "tier": 3,
+          "tower_id": 5,
+          "tower_class": "sharpshooter",
+          "slot": 0
+        },
+        {
+          "passive": "soul_tether",
+          "tier": 2,
+          "tower_id": 5,
+          "tower_class": "sharpshooter",
+          "slot": 1
+        },
+        {
+          "passive": "blood_oath",
+          "tier": 4,
+          "tower_id": 6,
+          "tower_class": "volley",
+          "slot": 0
+        },
+        {
+          "passive": "chain_master",
+          "tier": 2,
+          "tower_id": 9,
+          "tower_class": "trapper",
+          "slot": 0
+        }
+      ],
+      "final_equipped_passive_counts": {
+        "blood_oath T4": 1,
+        "chain_master T2": 1,
+        "expanse T4": 1,
+        "soul_tether T2": 1,
+        "soul_tether T3": 1,
+        "swift_decay T3": 1
+      },
+      "final_recipe_depth": {
+        "max": 1.0,
+        "mean": 1.0
+      },
+      "all_wave_recipe_depth": {
+        "max": 1.0,
+        "mean": 0.3888888888888889
+      },
+      "graft_trigger": 93111.0,
+      "graft_burst": 6901.0,
+      "status_counts": {
+        "status.burn": 9914.0,
+        "status.charge": 1011.0,
+        "status.cold": 34718.0,
+        "status.poison": 1225.0,
+        "status.slow": 34833.0,
+        "status.wet": 29943.0
+      },
+      "combat_counters": {
+        "attack.0": 1094.0,
+        "attack.1": 1.0,
+        "attack.10": 1635.0,
+        "attack.2": 1874.0,
+        "attack.3": 1316.0,
+        "attack.4": 1646.0,
+        "attack.5": 5860.0,
+        "attack.8": 3594.0,
+        "attack.9": 1617.0,
+        "dmg.electric": 108703.55241741537,
+        "dmg.fire": 73624.27528516632,
+        "dmg.ice": 79581.77805680592,
+        "dmg.physical": 18631.566502400707,
+        "dmg.poison": 17139.85550000038,
+        "dmg.water": 87363.86723838245,
+        "freeze": 9844.0,
+        "freeze_nova": 49805.0,
+        "graft_burst": 6901.0,
+        "graft_trigger": 93111.0,
+        "kill": 1007.0,
+        "kill_frozen": 432.0,
+        "prop.AreaImpact.run": 3664.0,
+        "prop.ChainTransfer.hit": 39326.0,
+        "prop.ChainTransfer.no_target": 2351.0,
+        "prop.ChainTransfer.run": 21559.0,
+        "push": 29600.0,
+        "push.without_bleed": 29600.0,
+        "real.electric": 108428.57106740965,
+        "real.fire": 73076.0872619573,
+        "real.ice": 79100.17782221288,
+        "real.physical": 18464.359231087965,
+        "real.poison": 16948.475419149145,
+        "real.water": 86916.17432249596,
+        "shard": 1032.0,
+        "shard_miss": 173.0,
+        "status.burn": 9914.0,
+        "status.charge": 1011.0,
+        "status.cold": 34718.0,
+        "status.poison": 1225.0,
+        "status.slow": 34833.0,
+        "status.wet": 29943.0,
+        "tower.0": 21527.05778246481,
+        "tower.1": 1.368,
+        "tower.10": 65015.65225499605,
+        "tower.2": 56480.67166831039,
+        "tower.3": 26744.31807444733,
+        "tower.4": 90577.20376297209,
+        "tower.5": 39080.39790356303,
+        "tower.8": 79653.81193938028,
+        "tower.9": 5964.413614031693
+      },
+      "policy_v2": {
+        "per_wave": [],
+        "final": null
+      },
+      "process_receipt": {
+        "valid_result": true,
+        "returncode": 0
+      },
+      "runtime_script_sha256": {
+        "res://data/rune_mechanics_v1.json": "82ab708c077e8a27a4da64d73011f6dfd4bf44cdf68bbc4bd211045b21c5550e",
+        "res://data/towers_v1.json": "513203528ab03c9dfe16a6214f827e936117c28322e2d74ee85ba85c1559987c",
+        "res://scripts/combat.gd": "9210c4df2972591e6f7ef6a54066c8d91e71a1af091f4e0639b6d0130057d8cd",
+        "res://scripts/economy.gd": "371648b508d1cd896bab4ef9ea413bbb23f38c14a7b53d95e5dfb2945ea26cb5",
+        "res://scripts/game.gd": "c60abe899efe5f30f3867e3619cd08b70cbc12e7d7a522ecab04d6de35432307",
+        "res://scripts/rune_lib.gd": "dc664199887f0f008f6887f0acf69374f8cfa45898251ea9411d18daf118f9dc",
+        "res://scripts/rune_store.gd": "842930727ac070268de639275a868acc044b147138d283975eb2d702fbef6164",
+        "res://scripts/tower.gd": "7a9481f192705efd9f76bacca95f56927a149e4b534fbc9f3202d3268267b79f",
+        "res://scripts/towers.gd": "d22684764e081340ec2909495cf6c25d8e79489015bcc1a0c11d3bee398dc50c",
+        "res://tools/econ_bot.gd": "e56f86d2a45ca03d8e481adf37f2b4b63dd8949c446b6084fcb980eee8ba48c0",
+        "res://tools/persona_bot.gd": "d2ca7e72ff80387294cb36ab076547d67db244188ccec4cb479ccb191a58b5fe"
+      },
+      "effective_spec_sha256": "a82230635d4b7aafb946c815415ba4a486a2cc6db227baa98ba220385d2bed33",
+      "effective_towers_sha256": "0c96951410d5562cd064b0a3ba9b2076be4db919b110590c94c01c99bb9ef684",
+      "max_abs_damage_residual": 1.1814699973911e-07,
+      "v2_crosscheck": {
+        "available": true,
+        "match": true,
+        "status": "MATCH",
+        "per_wave_deltas": {
+          "1": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "2": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "3": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "4": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "5": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "6": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "7": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "8": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "9": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "10": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "11": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "12": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "13": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "14": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "15": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "16": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "17": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "18": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "19": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "20": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "21": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "22": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "23": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "24": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "25": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          }
+        },
+        "mismatches": []
+      }
+    },
+    {
+      "persona": "builder",
+      "seed": 17,
+      "file": "v3-builder-s17.json",
+      "completed": 25,
+      "lost_wave": null,
+      "hp_remaining": 20,
+      "hp_lost": 0.0,
+      "kills": 1007.0,
+      "leaks": 0.0,
+      "real_damage": 382933.845124396,
+      "duration": 2651.2000000008793,
+      "real_dps": 144.43793192677617,
+      "mana_earned": 15290.749999999893,
+      "mana_spent": 14955.0,
+      "stones_earned": 1428.0,
+      "stones_spent": 103.0,
+      "spending_by_kind": {
+        "tower": {
+          "count": 12,
+          "mana": 0.0,
+          "stones": 103.0
+        },
+        "rune": {
+          "count": 192,
+          "mana": 10263.0,
+          "stones": 0.0
+        },
+        "combine": {
+          "count": 168,
+          "mana": 2700.0,
+          "stones": 0.0
+        },
+        "passive_pack": {
+          "count": 40,
+          "mana": 1600.0,
+          "stones": 0.0
+        },
+        "equip_passive": {
+          "count": 14,
+          "mana": 0.0,
+          "stones": 0.0
+        },
+        "passive_combine": {
+          "count": 24,
+          "mana": 152.0,
+          "stones": 0.0
+        },
+        "graft": {
+          "count": 12,
+          "mana": 240.0,
+          "stones": 0.0
+        }
+      },
+      "final_classes": {
+        "focus": 2,
+        "nova": 2,
+        "sharpshooter": 2,
+        "siege": 2,
+        "trapper": 2,
+        "volley": 2
+      },
+      "final_equipped_passives": [
+        {
+          "passive": "lingering",
+          "tier": 3,
+          "tower_id": 2,
+          "tower_class": "nova",
+          "slot": 0
+        },
+        {
+          "passive": "harvest",
+          "tier": 1,
+          "tower_id": 3,
+          "tower_class": "trapper",
+          "slot": 0
+        },
+        {
+          "passive": "harvest",
+          "tier": 3,
+          "tower_id": 5,
+          "tower_class": "sharpshooter",
+          "slot": 0
+        },
+        {
+          "passive": "blood_oath",
+          "tier": 3,
+          "tower_id": 6,
+          "tower_class": "volley",
+          "slot": 0
+        }
+      ],
+      "final_equipped_passive_counts": {
+        "blood_oath T3": 1,
+        "harvest T1": 1,
+        "harvest T3": 1,
+        "lingering T3": 1
+      },
+      "final_recipe_depth": {
+        "max": 1.0,
+        "mean": 1.0
+      },
+      "all_wave_recipe_depth": {
+        "max": 1.0,
+        "mean": 0.43776824034334766
+      },
+      "graft_trigger": 102946.0,
+      "graft_burst": 9265.0,
+      "status_counts": {
+        "status.blind": 13431.0,
+        "status.burn": 5362.0,
+        "status.charge": 4619.0,
+        "status.cold": 15775.0,
+        "status.lit": 5705.0,
+        "status.poison": 2465.0,
+        "status.slow": 15609.0,
+        "status.wet": 30195.0
+      },
+      "combat_counters": {
+        "attack.0": 1706.0,
+        "attack.1": 1568.0,
+        "attack.10": 773.0,
+        "attack.11": 1674.0,
+        "attack.2": 2236.0,
+        "attack.3": 566.0,
+        "attack.4": 1130.0,
+        "attack.5": 9903.0,
+        "attack.6": 96.0,
+        "attack.7": 4467.0,
+        "attack.8": 35.0,
+        "attack.9": 1470.0,
+        "dmg.electric": 115153.14468421967,
+        "dmg.fire": 39617.96588889476,
+        "dmg.ice": 46976.287088825644,
+        "dmg.lava": 5174.4905290975585,
+        "dmg.light": 54427.540878718224,
+        "dmg.physical": 30851.13815649755,
+        "dmg.poison": 21960.254224999895,
+        "dmg.water": 70977.04990913416,
+        "freeze": 3439.0,
+        "freeze_nova": 11513.0,
+        "graft_burst": 9265.0,
+        "graft_trigger": 102946.0,
+        "kill": 1007.0,
+        "kill_frozen": 459.0,
+        "prop.AreaImpact.run": 2771.0,
+        "prop.ChainTransfer.hit": 38884.0,
+        "prop.ChainTransfer.no_target": 4292.0,
+        "prop.ChainTransfer.run": 22870.0,
+        "prop.Pierce.run": 4467.0,
+        "push": 30024.0,
+        "push.without_bleed": 30024.0,
+        "real.electric": 114824.82573334551,
+        "real.fire": 39276.75109097662,
+        "real.ice": 46508.94831976983,
+        "real.lava": 5165.693020150585,
+        "real.light": 53987.93996191565,
+        "real.physical": 30711.260690491217,
+        "real.poison": 21670.129415105534,
+        "real.water": 70788.29689259882,
+        "shard": 993.0,
+        "shard_miss": 234.0,
+        "status.blind": 13431.0,
+        "status.burn": 5362.0,
+        "status.charge": 4619.0,
+        "status.cold": 15775.0,
+        "status.lit": 5705.0,
+        "status.poison": 2465.0,
+        "status.slow": 15609.0,
+        "status.wet": 30195.0,
+        "tower.0": 42960.96615246579,
+        "tower.1": 30395.861600811662,
+        "tower.10": 25262.321404262508,
+        "tower.11": 20481.507902141795,
+        "tower.2": 71292.23872510609,
+        "tower.3": 7676.6231349671725,
+        "tower.4": 48588.09780451443,
+        "tower.5": 57671.96989994305,
+        "tower.6": 5878.072639473994,
+        "tower.7": 69901.1475098381,
+        "tower.8": 1440.063626215671,
+        "tower.9": 3589.000960631997
+      },
+      "policy_v2": {
+        "per_wave": [],
+        "final": null
+      },
+      "process_receipt": {
+        "valid_result": true,
+        "returncode": 0
+      },
+      "runtime_script_sha256": {
+        "res://data/rune_mechanics_v1.json": "82ab708c077e8a27a4da64d73011f6dfd4bf44cdf68bbc4bd211045b21c5550e",
+        "res://data/towers_v1.json": "513203528ab03c9dfe16a6214f827e936117c28322e2d74ee85ba85c1559987c",
+        "res://scripts/combat.gd": "9210c4df2972591e6f7ef6a54066c8d91e71a1af091f4e0639b6d0130057d8cd",
+        "res://scripts/economy.gd": "371648b508d1cd896bab4ef9ea413bbb23f38c14a7b53d95e5dfb2945ea26cb5",
+        "res://scripts/game.gd": "c60abe899efe5f30f3867e3619cd08b70cbc12e7d7a522ecab04d6de35432307",
+        "res://scripts/rune_lib.gd": "dc664199887f0f008f6887f0acf69374f8cfa45898251ea9411d18daf118f9dc",
+        "res://scripts/rune_store.gd": "842930727ac070268de639275a868acc044b147138d283975eb2d702fbef6164",
+        "res://scripts/tower.gd": "7a9481f192705efd9f76bacca95f56927a149e4b534fbc9f3202d3268267b79f",
+        "res://scripts/towers.gd": "d22684764e081340ec2909495cf6c25d8e79489015bcc1a0c11d3bee398dc50c",
+        "res://tools/econ_bot.gd": "e56f86d2a45ca03d8e481adf37f2b4b63dd8949c446b6084fcb980eee8ba48c0",
+        "res://tools/persona_bot.gd": "d2ca7e72ff80387294cb36ab076547d67db244188ccec4cb479ccb191a58b5fe"
+      },
+      "effective_spec_sha256": "a82230635d4b7aafb946c815415ba4a486a2cc6db227baa98ba220385d2bed33",
+      "effective_towers_sha256": "0c96951410d5562cd064b0a3ba9b2076be4db919b110590c94c01c99bb9ef684",
+      "max_abs_damage_residual": 1.55050656758249e-08,
+      "v2_crosscheck": {
+        "available": true,
+        "match": true,
+        "status": "MATCH",
+        "per_wave_deltas": {
+          "1": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "2": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "3": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "4": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "5": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "6": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "7": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "8": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "9": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "10": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "11": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "12": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "13": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "14": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "15": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "16": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "17": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "18": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "19": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "20": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "21": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "22": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "23": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "24": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "25": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          }
+        },
+        "mismatches": []
+      }
+    },
+    {
+      "persona": "builder",
+      "seed": 42,
+      "file": "v3-builder-s42.json",
+      "completed": 25,
+      "lost_wave": null,
+      "hp_remaining": 20,
+      "hp_lost": 0.0,
+      "kills": 1007.0,
+      "leaks": 0.0,
+      "real_damage": 382933.84512440953,
+      "duration": 3471.000000003861,
+      "real_dps": 110.32378136674838,
+      "mana_earned": 16266.049999999923,
+      "mana_spent": 15833.0,
+      "stones_earned": 1428.0,
+      "stones_spent": 103.0,
+      "spending_by_kind": {
+        "tower": {
+          "count": 12,
+          "mana": 0.0,
+          "stones": 103.0
+        },
+        "rune": {
+          "count": 200,
+          "mana": 10951.0,
+          "stones": 0.0
+        },
+        "combine": {
+          "count": 176,
+          "mana": 2850.0,
+          "stones": 0.0
+        },
+        "passive_pack": {
+          "count": 40,
+          "mana": 1600.0,
+          "stones": 0.0
+        },
+        "equip_passive": {
+          "count": 7,
+          "mana": 0.0,
+          "stones": 0.0
+        },
+        "passive_combine": {
+          "count": 28,
+          "mana": 192.0,
+          "stones": 0.0
+        },
+        "graft": {
+          "count": 12,
+          "mana": 240.0,
+          "stones": 0.0
+        }
+      },
+      "final_classes": {
+        "focus": 2,
+        "nova": 2,
+        "sharpshooter": 2,
+        "siege": 2,
+        "trapper": 2,
+        "volley": 2
+      },
+      "final_equipped_passives": [
+        {
+          "passive": "blood_oath",
+          "tier": 1,
+          "tower_id": 4,
+          "tower_class": "siege",
+          "slot": 0
+        },
+        {
+          "passive": "momentum",
+          "tier": 4,
+          "tower_id": 6,
+          "tower_class": "volley",
+          "slot": 0
+        },
+        {
+          "passive": "momentum",
+          "tier": 1,
+          "tower_id": 8,
+          "tower_class": "nova",
+          "slot": 0
+        }
+      ],
+      "final_equipped_passive_counts": {
+        "blood_oath T1": 1,
+        "momentum T1": 1,
+        "momentum T4": 1
+      },
+      "final_recipe_depth": {
+        "max": 1.0,
+        "mean": 1.0
+      },
+      "all_wave_recipe_depth": {
+        "max": 1.0,
+        "mean": 0.43829787234042555
+      },
+      "graft_trigger": 102004.0,
+      "graft_burst": 8918.0,
+      "status_counts": {
+        "status.blind": 1895.0,
+        "status.burn": 5497.0,
+        "status.charge": 1942.0,
+        "status.cold": 21266.0,
+        "status.lit": 1658.0,
+        "status.poison": 2872.0,
+        "status.slow": 21048.0,
+        "status.wet": 34098.0
+      },
+      "combat_counters": {
+        "attack.0": 3031.0,
+        "attack.1": 709.0,
+        "attack.10": 1223.0,
+        "attack.11": 2322.0,
+        "attack.2": 1952.0,
+        "attack.3": 119.0,
+        "attack.4": 1092.0,
+        "attack.5": 12887.0,
+        "attack.6": 251.0,
+        "attack.7": 510.0,
+        "attack.8": 117.0,
+        "attack.9": 225.0,
+        "dmg.electric": 119386.07243340186,
+        "dmg.fire": 56405.58405600092,
+        "dmg.ice": 51299.22300835635,
+        "dmg.lava": 7683.372322111987,
+        "dmg.light": 8572.658167055744,
+        "dmg.physical": 34847.95861849064,
+        "dmg.poison": 22146.53781249965,
+        "dmg.water": 84807.38046703415,
+        "freeze": 5767.0,
+        "freeze_nova": 18360.0,
+        "graft_burst": 8918.0,
+        "graft_trigger": 102004.0,
+        "kill": 1007.0,
+        "kill_frozen": 434.0,
+        "prop.AreaImpact.run": 3345.0,
+        "prop.ChainTransfer.hit": 37299.0,
+        "prop.ChainTransfer.no_target": 4338.0,
+        "prop.ChainTransfer.run": 22184.0,
+        "prop.Pierce.run": 510.0,
+        "push": 33868.0,
+        "push.without_bleed": 33868.0,
+        "real.electric": 119112.07042183954,
+        "real.fire": 55821.72451736318,
+        "real.ice": 50780.38914397156,
+        "real.lava": 7616.226667451005,
+        "real.light": 8534.030930151133,
+        "real.physical": 34680.30704152516,
+        "real.poison": 21958.930405744173,
+        "real.water": 84430.16599627626,
+        "shard": 1023.0,
+        "shard_miss": 263.0,
+        "status.blind": 1895.0,
+        "status.burn": 5497.0,
+        "status.charge": 1942.0,
+        "status.cold": 21266.0,
+        "status.lit": 1658.0,
+        "status.poison": 2872.0,
+        "status.slow": 21048.0,
+        "status.wet": 34098.0,
+        "tower.0": 59986.940918015156,
+        "tower.1": 12838.787483198128,
+        "tower.10": 55557.47236031761,
+        "tower.11": 27853.18436389665,
+        "tower.2": 62914.15950327546,
+        "tower.3": 1704.5143238072042,
+        "tower.4": 71531.57546332871,
+        "tower.5": 68089.49012994452,
+        "tower.6": 8774.282618969644,
+        "tower.7": 11530.566974737652,
+        "tower.8": 3683.96701707081,
+        "tower.9": 683.8457284
+      },
+      "policy_v2": {
+        "per_wave": [],
+        "final": null
+      },
+      "process_receipt": {
+        "valid_result": true,
+        "returncode": 0
+      },
+      "runtime_script_sha256": {
+        "res://data/rune_mechanics_v1.json": "82ab708c077e8a27a4da64d73011f6dfd4bf44cdf68bbc4bd211045b21c5550e",
+        "res://data/towers_v1.json": "513203528ab03c9dfe16a6214f827e936117c28322e2d74ee85ba85c1559987c",
+        "res://scripts/combat.gd": "9210c4df2972591e6f7ef6a54066c8d91e71a1af091f4e0639b6d0130057d8cd",
+        "res://scripts/economy.gd": "371648b508d1cd896bab4ef9ea413bbb23f38c14a7b53d95e5dfb2945ea26cb5",
+        "res://scripts/game.gd": "c60abe899efe5f30f3867e3619cd08b70cbc12e7d7a522ecab04d6de35432307",
+        "res://scripts/rune_lib.gd": "dc664199887f0f008f6887f0acf69374f8cfa45898251ea9411d18daf118f9dc",
+        "res://scripts/rune_store.gd": "842930727ac070268de639275a868acc044b147138d283975eb2d702fbef6164",
+        "res://scripts/tower.gd": "7a9481f192705efd9f76bacca95f56927a149e4b534fbc9f3202d3268267b79f",
+        "res://scripts/towers.gd": "d22684764e081340ec2909495cf6c25d8e79489015bcc1a0c11d3bee398dc50c",
+        "res://tools/econ_bot.gd": "e56f86d2a45ca03d8e481adf37f2b4b63dd8949c446b6084fcb980eee8ba48c0",
+        "res://tools/persona_bot.gd": "d2ca7e72ff80387294cb36ab076547d67db244188ccec4cb479ccb191a58b5fe"
+      },
+      "effective_spec_sha256": "a82230635d4b7aafb946c815415ba4a486a2cc6db227baa98ba220385d2bed33",
+      "effective_towers_sha256": "0c96951410d5562cd064b0a3ba9b2076be4db919b110590c94c01c99bb9ef684",
+      "max_abs_damage_residual": 3.65798769053072e-08,
+      "v2_crosscheck": {
+        "available": true,
+        "match": true,
+        "status": "MATCH",
+        "per_wave_deltas": {
+          "1": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "2": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "3": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "4": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "5": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "6": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "7": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "8": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "9": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "10": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "11": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "12": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "13": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "14": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "15": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "16": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "17": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "18": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "19": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "20": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "21": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "22": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "23": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "24": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "25": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          }
+        },
+        "mismatches": []
+      }
+    },
+    {
+      "persona": "greedy",
+      "seed": 3,
+      "file": "v3-greedy-s3.json",
+      "completed": 23,
+      "lost_wave": 24,
+      "hp_remaining": 0,
+      "hp_lost": 20.0,
+      "kills": 907.0,
+      "leaks": 20.0,
+      "real_damage": 264486.2279882429,
+      "duration": 2179.6499999991643,
+      "real_dps": 121.34343953769842,
+      "mana_earned": 26917.98688794645,
+      "mana_spent": 12968.0,
+      "stones_earned": 1642.0,
+      "stones_spent": 67.0,
+      "spending_by_kind": {
+        "tower": {
+          "count": 9,
+          "mana": 0.0,
+          "stones": 67.0
+        },
+        "rune": {
+          "count": 144,
+          "mana": 8872.0,
+          "stones": 0.0
+        },
+        "combine": {
+          "count": 135,
+          "mana": 2340.0,
+          "stones": 0.0
+        },
+        "passive_pack": {
+          "count": 40,
+          "mana": 1600.0,
+          "stones": 0.0
+        },
+        "equip_passive": {
+          "count": 13,
+          "mana": 0.0,
+          "stones": 0.0
+        },
+        "passive_combine": {
+          "count": 22,
+          "mana": 156.0,
+          "stones": 0.0
+        }
+      },
+      "final_classes": {
+        "focus": 1,
+        "nova": 1,
+        "sharpshooter": 1,
+        "siege": 1,
+        "trapper": 1,
+        "volley": 4
+      },
+      "final_equipped_passives": [
+        {
+          "passive": "harvest",
+          "tier": 4,
+          "tower_id": 3,
+          "tower_class": "trapper",
+          "slot": 0
+        },
+        {
+          "passive": "swift_decay",
+          "tier": 3,
+          "tower_id": 4,
+          "tower_class": "siege",
+          "slot": 0
+        },
+        {
+          "passive": "soul_tether",
+          "tier": 3,
+          "tower_id": 5,
+          "tower_class": "sharpshooter",
+          "slot": 0
+        },
+        {
+          "passive": "blood_oath",
+          "tier": 4,
+          "tower_id": 5,
+          "tower_class": "sharpshooter",
+          "slot": 1
+        },
+        {
+          "passive": "soul_tether",
+          "tier": 2,
+          "tower_id": 6,
+          "tower_class": "volley",
+          "slot": 0
+        }
+      ],
+      "final_equipped_passive_counts": {
+        "blood_oath T4": 1,
+        "harvest T4": 1,
+        "soul_tether T2": 1,
+        "soul_tether T3": 1,
+        "swift_decay T3": 1
+      },
+      "final_recipe_depth": {
+        "max": 0.0,
+        "mean": 0.0
+      },
+      "all_wave_recipe_depth": {
+        "max": 0.0,
+        "mean": 0.0
+      },
+      "graft_trigger": 0,
+      "graft_burst": 0,
+      "status_counts": {
+        "status.blind": 5661.0,
+        "status.burn": 3192.0,
+        "status.charge": 8583.0,
+        "status.cold": 3280.0,
+        "status.lit": 5661.0,
+        "status.mana_mark": 9864.0,
+        "status.poison": 1377.0,
+        "status.slow": 3267.0
+      },
+      "combat_counters": {
+        "attack.0": 2028.0,
+        "attack.1": 2034.0,
+        "attack.2": 973.0,
+        "attack.3": 1288.0,
+        "attack.4": 982.0,
+        "attack.5": 14169.0,
+        "attack.6": 441.0,
+        "attack.7": 2295.0,
+        "attack.8": 608.0,
+        "conv.hp": 94065.7305592357,
+        "dmg.arcane": 35682.97999999751,
+        "dmg.electric": 30585.854718750103,
+        "dmg.fire": 43959.96716684318,
+        "dmg.ice": 17868.850400000192,
+        "dmg.lava": 20470.64220000046,
+        "dmg.light": 34023.25200400085,
+        "dmg.physical": 70310.39533000263,
+        "dmg.poison": 14202.230675000003,
+        "freeze": 727.0,
+        "freeze_nova": 5096.0,
+        "kill": 907.0,
+        "kill_frozen": 102.0,
+        "leak": 20.0,
+        "prop.AreaImpact.run": 1737.0,
+        "prop.ChainTransfer.hit": 6177.0,
+        "prop.ChainTransfer.no_target": 587.0,
+        "prop.ChainTransfer.run": 2424.0,
+        "prop.Pierce.run": 2295.0,
+        "real.arcane": 35370.54086501711,
+        "real.electric": 30457.921377960236,
+        "real.fire": 43487.4788480124,
+        "real.ice": 17803.129085211483,
+        "real.lava": 20422.22133908712,
+        "real.light": 33645.31899566736,
+        "real.physical": 69549.30138788727,
+        "real.poison": 13750.316089392732,
+        "shard": 306.0,
+        "shard_miss": 70.0,
+        "status.blind": 5661.0,
+        "status.burn": 3192.0,
+        "status.charge": 8583.0,
+        "status.cold": 3280.0,
+        "status.lit": 5661.0,
+        "status.mana_mark": 9864.0,
+        "status.poison": 1377.0,
+        "status.slow": 3267.0,
+        "tower.0": 18156.03999999838,
+        "tower.1": 17526.939999998365,
+        "tower.2": 30585.854718750103,
+        "tower.3": 14202.230675000003,
+        "tower.4": 43959.96716684318,
+        "tower.5": 70310.39533000263,
+        "tower.6": 20470.64220000046,
+        "tower.7": 34023.25200400085,
+        "tower.8": 17868.850400000192
+      },
+      "policy_v2": {
+        "per_wave": [],
+        "final": null
+      },
+      "process_receipt": {
+        "valid_result": true,
+        "returncode": 0
+      },
+      "runtime_script_sha256": {
+        "res://data/rune_mechanics_v1.json": "82ab708c077e8a27a4da64d73011f6dfd4bf44cdf68bbc4bd211045b21c5550e",
+        "res://data/towers_v1.json": "513203528ab03c9dfe16a6214f827e936117c28322e2d74ee85ba85c1559987c",
+        "res://scripts/combat.gd": "9210c4df2972591e6f7ef6a54066c8d91e71a1af091f4e0639b6d0130057d8cd",
+        "res://scripts/economy.gd": "371648b508d1cd896bab4ef9ea413bbb23f38c14a7b53d95e5dfb2945ea26cb5",
+        "res://scripts/game.gd": "c60abe899efe5f30f3867e3619cd08b70cbc12e7d7a522ecab04d6de35432307",
+        "res://scripts/rune_lib.gd": "dc664199887f0f008f6887f0acf69374f8cfa45898251ea9411d18daf118f9dc",
+        "res://scripts/rune_store.gd": "842930727ac070268de639275a868acc044b147138d283975eb2d702fbef6164",
+        "res://scripts/tower.gd": "7a9481f192705efd9f76bacca95f56927a149e4b534fbc9f3202d3268267b79f",
+        "res://scripts/towers.gd": "d22684764e081340ec2909495cf6c25d8e79489015bcc1a0c11d3bee398dc50c",
+        "res://tools/econ_bot.gd": "e56f86d2a45ca03d8e481adf37f2b4b63dd8949c446b6084fcb980eee8ba48c0",
+        "res://tools/persona_bot.gd": "d2ca7e72ff80387294cb36ab076547d67db244188ccec4cb479ccb191a58b5fe"
+      },
+      "effective_spec_sha256": "a82230635d4b7aafb946c815415ba4a486a2cc6db227baa98ba220385d2bed33",
+      "effective_towers_sha256": "0c96951410d5562cd064b0a3ba9b2076be4db919b110590c94c01c99bb9ef684",
+      "max_abs_damage_residual": 7.64339347369969e-09,
+      "v2_crosscheck": {
+        "available": true,
+        "match": true,
+        "status": "MATCH",
+        "per_wave_deltas": {
+          "1": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "2": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "3": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "4": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "5": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "6": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "7": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "8": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "9": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "10": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "11": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "12": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "13": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "14": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "15": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "16": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "17": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "18": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "19": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "20": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "21": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "22": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "23": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "24": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          }
+        },
+        "mismatches": []
+      }
+    },
+    {
+      "persona": "greedy",
+      "seed": 17,
+      "file": "v3-greedy-s17.json",
+      "completed": 20,
+      "lost_wave": 21,
+      "hp_remaining": 0,
+      "hp_lost": 20.0,
+      "kills": 780.0,
+      "leaks": 20.0,
+      "real_damage": 161852.08949006864,
+      "duration": 1970.3999999987539,
+      "real_dps": 82.14174253459754,
+      "mana_earned": 21226.403458000063,
+      "mana_spent": 12914.0,
+      "stones_earned": 1312.0,
+      "stones_spent": 67.0,
+      "spending_by_kind": {
+        "tower": {
+          "count": 9,
+          "mana": 0.0,
+          "stones": 67.0
+        },
+        "rune": {
+          "count": 144,
+          "mana": 8822.0,
+          "stones": 0.0
+        },
+        "combine": {
+          "count": 135,
+          "mana": 2340.0,
+          "stones": 0.0
+        },
+        "passive_pack": {
+          "count": 40,
+          "mana": 1600.0,
+          "stones": 0.0
+        },
+        "equip_passive": {
+          "count": 10,
+          "mana": 0.0,
+          "stones": 0.0
+        },
+        "passive_combine": {
+          "count": 24,
+          "mana": 152.0,
+          "stones": 0.0
+        }
+      },
+      "final_classes": {
+        "focus": 1,
+        "nova": 1,
+        "sharpshooter": 1,
+        "siege": 1,
+        "trapper": 1,
+        "volley": 4
+      },
+      "final_equipped_passives": [
+        {
+          "passive": "lingering",
+          "tier": 3,
+          "tower_id": 2,
+          "tower_class": "volley",
+          "slot": 0
+        },
+        {
+          "passive": "harvest",
+          "tier": 3,
+          "tower_id": 3,
+          "tower_class": "trapper",
+          "slot": 0
+        },
+        {
+          "passive": "blood_oath",
+          "tier": 2,
+          "tower_id": 5,
+          "tower_class": "sharpshooter",
+          "slot": 0
+        },
+        {
+          "passive": "blood_oath",
+          "tier": 3,
+          "tower_id": 6,
+          "tower_class": "volley",
+          "slot": 0
+        }
+      ],
+      "final_equipped_passive_counts": {
+        "blood_oath T2": 1,
+        "blood_oath T3": 1,
+        "harvest T3": 1,
+        "lingering T3": 1
+      },
+      "final_recipe_depth": {
+        "max": 0.0,
+        "mean": 0.0
+      },
+      "all_wave_recipe_depth": {
+        "max": 0.0,
+        "mean": 0.0
+      },
+      "graft_trigger": 0,
+      "graft_burst": 0,
+      "status_counts": {
+        "status.blind": 1861.0,
+        "status.burn": 920.0,
+        "status.charge": 10724.0,
+        "status.cold": 2926.0,
+        "status.lit": 1861.0,
+        "status.mana_mark": 8666.0,
+        "status.poison": 740.0,
+        "status.slow": 2919.0
+      },
+      "combat_counters": {
+        "attack.0": 1812.0,
+        "attack.1": 1771.0,
+        "attack.2": 1296.0,
+        "attack.3": 878.0,
+        "attack.4": 172.0,
+        "attack.5": 8618.0,
+        "attack.6": 468.0,
+        "attack.7": 753.0,
+        "attack.8": 429.0,
+        "conv.hp": 51489.3567977857,
+        "dmg.arcane": 30314.859999996872,
+        "dmg.electric": 36328.84099874995,
+        "dmg.fire": 10549.465280000008,
+        "dmg.ice": 13477.060000000401,
+        "dmg.lava": 26031.420258480837,
+        "dmg.light": 10078.07285800008,
+        "dmg.physical": 29946.297849639945,
+        "dmg.poison": 7098.185649999922,
+        "freeze": 627.0,
+        "freeze_nova": 5680.0,
+        "kill": 780.0,
+        "kill_frozen": 41.0,
+        "leak": 20.0,
+        "prop.AreaImpact.run": 907.0,
+        "prop.ChainTransfer.hit": 7725.0,
+        "prop.ChainTransfer.no_target": 675.0,
+        "prop.ChainTransfer.run": 3074.0,
+        "prop.Pierce.run": 753.0,
+        "real.arcane": 30006.559119271617,
+        "real.electric": 35720.102709290535,
+        "real.fire": 10476.623084333112,
+        "real.ice": 13431.64479066325,
+        "real.lava": 25816.19142348855,
+        "real.light": 9901.14252887604,
+        "real.physical": 29624.49533738183,
+        "real.poison": 6875.330496767299,
+        "shard": 123.0,
+        "shard_miss": 11.0,
+        "status.blind": 1861.0,
+        "status.burn": 920.0,
+        "status.charge": 10724.0,
+        "status.cold": 2926.0,
+        "status.lit": 1861.0,
+        "status.mana_mark": 8666.0,
+        "status.poison": 740.0,
+        "status.slow": 2919.0,
+        "tower.0": 15880.61999999867,
+        "tower.1": 14434.239999998863,
+        "tower.2": 36328.84099874995,
+        "tower.3": 7098.185649999922,
+        "tower.4": 10549.465280000008,
+        "tower.5": 29946.297849639945,
+        "tower.6": 26031.420258480837,
+        "tower.7": 10078.07285800008,
+        "tower.8": 13477.060000000401
+      },
+      "policy_v2": {
+        "per_wave": [],
+        "final": null
+      },
+      "process_receipt": {
+        "valid_result": true,
+        "returncode": 0
+      },
+      "runtime_script_sha256": {
+        "res://data/rune_mechanics_v1.json": "82ab708c077e8a27a4da64d73011f6dfd4bf44cdf68bbc4bd211045b21c5550e",
+        "res://data/towers_v1.json": "513203528ab03c9dfe16a6214f827e936117c28322e2d74ee85ba85c1559987c",
+        "res://scripts/combat.gd": "9210c4df2972591e6f7ef6a54066c8d91e71a1af091f4e0639b6d0130057d8cd",
+        "res://scripts/economy.gd": "371648b508d1cd896bab4ef9ea413bbb23f38c14a7b53d95e5dfb2945ea26cb5",
+        "res://scripts/game.gd": "c60abe899efe5f30f3867e3619cd08b70cbc12e7d7a522ecab04d6de35432307",
+        "res://scripts/rune_lib.gd": "dc664199887f0f008f6887f0acf69374f8cfa45898251ea9411d18daf118f9dc",
+        "res://scripts/rune_store.gd": "842930727ac070268de639275a868acc044b147138d283975eb2d702fbef6164",
+        "res://scripts/tower.gd": "7a9481f192705efd9f76bacca95f56927a149e4b534fbc9f3202d3268267b79f",
+        "res://scripts/towers.gd": "d22684764e081340ec2909495cf6c25d8e79489015bcc1a0c11d3bee398dc50c",
+        "res://tools/econ_bot.gd": "e56f86d2a45ca03d8e481adf37f2b4b63dd8949c446b6084fcb980eee8ba48c0",
+        "res://tools/persona_bot.gd": "d2ca7e72ff80387294cb36ab076547d67db244188ccec4cb479ccb191a58b5fe"
+      },
+      "effective_spec_sha256": "a82230635d4b7aafb946c815415ba4a486a2cc6db227baa98ba220385d2bed33",
+      "effective_towers_sha256": "0c96951410d5562cd064b0a3ba9b2076be4db919b110590c94c01c99bb9ef684",
+      "max_abs_damage_residual": 4.17639967054129e-09,
+      "v2_crosscheck": {
+        "available": true,
+        "match": true,
+        "status": "MATCH",
+        "per_wave_deltas": {
+          "1": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "2": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "3": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "4": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "5": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "6": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "7": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "8": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "9": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "10": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "11": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "12": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "13": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "14": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "15": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "16": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "17": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "18": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "19": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "20": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "21": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          }
+        },
+        "mismatches": []
+      }
+    },
+    {
+      "persona": "greedy",
+      "seed": 42,
+      "file": "v3-greedy-s42.json",
+      "completed": 20,
+      "lost_wave": 21,
+      "hp_remaining": 0,
+      "hp_lost": 20.0,
+      "kills": 782.0,
+      "leaks": 19.0,
+      "real_damage": 161599.21606114495,
+      "duration": 2391.4499999999334,
+      "real_dps": 67.57373813424887,
+      "mana_earned": 21511.977204031726,
+      "mana_spent": 13067.0,
+      "stones_earned": 1384.0,
+      "stones_spent": 67.0,
+      "spending_by_kind": {
+        "tower": {
+          "count": 9,
+          "mana": 0.0,
+          "stones": 67.0
+        },
+        "rune": {
+          "count": 144,
+          "mana": 8935.0,
+          "stones": 0.0
+        },
+        "combine": {
+          "count": 135,
+          "mana": 2340.0,
+          "stones": 0.0
+        },
+        "passive_pack": {
+          "count": 40,
+          "mana": 1600.0,
+          "stones": 0.0
+        },
+        "equip_passive": {
+          "count": 5,
+          "mana": 0.0,
+          "stones": 0.0
+        },
+        "passive_combine": {
+          "count": 28,
+          "mana": 192.0,
+          "stones": 0.0
+        }
+      },
+      "final_classes": {
+        "focus": 1,
+        "nova": 1,
+        "sharpshooter": 1,
+        "siege": 1,
+        "trapper": 1,
+        "volley": 4
+      },
+      "final_equipped_passives": [
+        {
+          "passive": "blood_oath",
+          "tier": 1,
+          "tower_id": 4,
+          "tower_class": "siege",
+          "slot": 0
+        },
+        {
+          "passive": "momentum",
+          "tier": 4,
+          "tower_id": 6,
+          "tower_class": "volley",
+          "slot": 0
+        }
+      ],
+      "final_equipped_passive_counts": {
+        "blood_oath T1": 1,
+        "momentum T4": 1
+      },
+      "final_recipe_depth": {
+        "max": 0.0,
+        "mean": 0.0
+      },
+      "all_wave_recipe_depth": {
+        "max": 0.0,
+        "mean": 0.0
+      },
+      "graft_trigger": 0,
+      "graft_burst": 0,
+      "status_counts": {
+        "status.blind": 1960.0,
+        "status.burn": 3213.0,
+        "status.charge": 12133.0,
+        "status.cold": 2315.0,
+        "status.lit": 1960.0,
+        "status.mana_mark": 7597.0,
+        "status.poison": 220.0,
+        "status.slow": 2293.0
+      },
+      "combat_counters": {
+        "attack.0": 1699.0,
+        "attack.1": 1585.0,
+        "attack.2": 1593.0,
+        "attack.3": 335.0,
+        "attack.4": 848.0,
+        "attack.5": 4705.0,
+        "attack.6": 458.0,
+        "attack.7": 924.0,
+        "attack.8": 446.0,
+        "conv.hp": 54499.20211239952,
+        "dmg.arcane": 27264.419999997273,
+        "dmg.electric": 38984.28044999978,
+        "dmg.fire": 40210.5235961737,
+        "dmg.ice": 12160.28039899992,
+        "dmg.lava": 17917.34669999973,
+        "dmg.light": 11052.07895400004,
+        "dmg.physical": 14123.346999999969,
+        "dmg.poison": 2048.9614125,
+        "freeze": 500.0,
+        "freeze_nova": 2650.0,
+        "kill": 782.0,
+        "kill_frozen": 72.0,
+        "leak": 19.0,
+        "prop.AreaImpact.run": 1598.0,
+        "prop.ChainTransfer.hit": 8602.0,
+        "prop.ChainTransfer.no_target": 1033.0,
+        "prop.ChainTransfer.run": 3680.0,
+        "prop.Pierce.run": 924.0,
+        "real.arcane": 26995.24020382088,
+        "real.electric": 38464.432916778554,
+        "real.fire": 39482.10490478692,
+        "real.ice": 11978.02008346299,
+        "real.lava": 17833.232662839404,
+        "real.light": 10854.902304124194,
+        "real.physical": 13994.196623373635,
+        "real.poison": 1997.0863619545557,
+        "shard": 216.0,
+        "shard_miss": 55.0,
+        "status.blind": 1960.0,
+        "status.burn": 3213.0,
+        "status.charge": 12133.0,
+        "status.cold": 2315.0,
+        "status.lit": 1960.0,
+        "status.mana_mark": 7597.0,
+        "status.poison": 220.0,
+        "status.slow": 2293.0,
+        "tower.0": 14304.47999999898,
+        "tower.1": 12959.939999999191,
+        "tower.2": 38984.28044999978,
+        "tower.3": 2048.9614125,
+        "tower.4": 40210.5235961737,
+        "tower.5": 14123.346999999969,
+        "tower.6": 17917.34669999973,
+        "tower.7": 11052.07895400004,
+        "tower.8": 12160.28039899992
+      },
+      "policy_v2": {
+        "per_wave": [],
+        "final": null
+      },
+      "process_receipt": {
+        "valid_result": true,
+        "returncode": 0
+      },
+      "runtime_script_sha256": {
+        "res://data/rune_mechanics_v1.json": "82ab708c077e8a27a4da64d73011f6dfd4bf44cdf68bbc4bd211045b21c5550e",
+        "res://data/towers_v1.json": "513203528ab03c9dfe16a6214f827e936117c28322e2d74ee85ba85c1559987c",
+        "res://scripts/combat.gd": "9210c4df2972591e6f7ef6a54066c8d91e71a1af091f4e0639b6d0130057d8cd",
+        "res://scripts/economy.gd": "371648b508d1cd896bab4ef9ea413bbb23f38c14a7b53d95e5dfb2945ea26cb5",
+        "res://scripts/game.gd": "c60abe899efe5f30f3867e3619cd08b70cbc12e7d7a522ecab04d6de35432307",
+        "res://scripts/rune_lib.gd": "dc664199887f0f008f6887f0acf69374f8cfa45898251ea9411d18daf118f9dc",
+        "res://scripts/rune_store.gd": "842930727ac070268de639275a868acc044b147138d283975eb2d702fbef6164",
+        "res://scripts/tower.gd": "7a9481f192705efd9f76bacca95f56927a149e4b534fbc9f3202d3268267b79f",
+        "res://scripts/towers.gd": "d22684764e081340ec2909495cf6c25d8e79489015bcc1a0c11d3bee398dc50c",
+        "res://tools/econ_bot.gd": "e56f86d2a45ca03d8e481adf37f2b4b63dd8949c446b6084fcb980eee8ba48c0",
+        "res://tools/persona_bot.gd": "d2ca7e72ff80387294cb36ab076547d67db244188ccec4cb479ccb191a58b5fe"
+      },
+      "effective_spec_sha256": "a82230635d4b7aafb946c815415ba4a486a2cc6db227baa98ba220385d2bed33",
+      "effective_towers_sha256": "0c96951410d5562cd064b0a3ba9b2076be4db919b110590c94c01c99bb9ef684",
+      "max_abs_damage_residual": 3.59432306140661e-09,
+      "v2_crosscheck": {
+        "available": true,
+        "match": true,
+        "status": "MATCH",
+        "per_wave_deltas": {
+          "1": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "2": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "3": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "4": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "5": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "6": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "7": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "8": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "9": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "10": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "11": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "12": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "13": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "14": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "15": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "16": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "17": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "18": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "19": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "20": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "21": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          }
+        },
+        "mismatches": []
+      }
+    },
+    {
+      "persona": "novice",
+      "seed": 3,
+      "file": "v3-novice-s3.json",
+      "completed": 19,
+      "lost_wave": 20,
+      "hp_remaining": 0,
+      "hp_lost": 20.0,
+      "kills": 725.0,
+      "leaks": 21.0,
+      "real_damage": 125758.66290700514,
+      "duration": 1811.5499999988992,
+      "real_dps": 69.42047578431816,
+      "mana_earned": 10550.57500000002,
+      "mana_spent": 9521.0,
+      "stones_earned": 1010.0,
+      "stones_spent": 55.0,
+      "spending_by_kind": {
+        "tower": {
+          "count": 8,
+          "mana": 0.0,
+          "stones": 55.0
+        },
+        "rune": {
+          "count": 143,
+          "mana": 7441.0,
+          "stones": 0.0
+        },
+        "combine": {
+          "count": 120,
+          "mana": 2080.0,
+          "stones": 0.0
+        }
+      },
+      "final_classes": {
+        "focus": 1,
+        "sharpshooter": 2,
+        "siege": 1,
+        "trapper": 1,
+        "volley": 3
+      },
+      "final_equipped_passives": [],
+      "final_equipped_passive_counts": {},
+      "final_recipe_depth": {
+        "max": 0.0,
+        "mean": 0.0
+      },
+      "all_wave_recipe_depth": {
+        "max": 0.0,
+        "mean": 0.0
+      },
+      "graft_trigger": 0,
+      "graft_burst": 0,
+      "status_counts": {
+        "status.burn": 2647.0,
+        "status.charge": 4695.0,
+        "status.cold": 772.0,
+        "status.poison": 1879.0,
+        "status.shred": 6102.0,
+        "status.slow": 744.0,
+        "status.stun": 5043.0,
+        "status.wet": 2825.0
+      },
+      "combat_counters": {
+        "attack.0": 812.0,
+        "attack.1": 2187.0,
+        "attack.2": 1025.0,
+        "attack.3": 1180.0,
+        "attack.4": 1889.0,
+        "attack.5": 688.0,
+        "attack.6": 497.0,
+        "attack.7": 320.0,
+        "dmg.electric": 30938.74128000068,
+        "dmg.fire": 24364.078400000184,
+        "dmg.ice": 6345.105760000071,
+        "dmg.physical": 31376.54108000097,
+        "dmg.poison": 20255.864499999952,
+        "dmg.water": 15386.477359999912,
+        "freeze": 10.0,
+        "freeze_nova": 2.0,
+        "kill": 725.0,
+        "kill_frozen": 1.0,
+        "leak": 21.0,
+        "prop.AreaImpact.run": 1978.0,
+        "prop.ChainTransfer.hit": 1666.0,
+        "prop.ChainTransfer.no_target": 387.0,
+        "prop.ChainTransfer.run": 980.0,
+        "prop.SpawnFragments.run": 1963.0,
+        "push": 2825.0,
+        "push.without_bleed": 2825.0,
+        "real.electric": 30432.844283064354,
+        "real.fire": 23863.108944460433,
+        "real.ice": 6222.930729951944,
+        "real.physical": 30851.059273915766,
+        "real.poison": 19419.25004040986,
+        "real.water": 14969.469635202857,
+        "shard": 3.0,
+        "shard_miss": 2.0,
+        "status.burn": 2647.0,
+        "status.charge": 4695.0,
+        "status.cold": 772.0,
+        "status.poison": 1879.0,
+        "status.shred": 6102.0,
+        "status.slow": 744.0,
+        "status.stun": 5043.0,
+        "status.wet": 2825.0,
+        "tower.0": 17012.08099999979,
+        "tower.1": 17320.034900000195,
+        "tower.2": 30938.74128000068,
+        "tower.3": 6345.105760000071,
+        "tower.4": 15386.477359999912,
+        "tower.5": 20255.864499999952,
+        "tower.6": 14364.460079999753,
+        "tower.7": 7044.04350000028
+      },
+      "policy_v2": {
+        "per_wave": [],
+        "final": null
+      },
+      "process_receipt": {
+        "valid_result": true,
+        "returncode": 0
+      },
+      "runtime_script_sha256": {
+        "res://data/rune_mechanics_v1.json": "82ab708c077e8a27a4da64d73011f6dfd4bf44cdf68bbc4bd211045b21c5550e",
+        "res://data/towers_v1.json": "513203528ab03c9dfe16a6214f827e936117c28322e2d74ee85ba85c1559987c",
+        "res://scripts/combat.gd": "9210c4df2972591e6f7ef6a54066c8d91e71a1af091f4e0639b6d0130057d8cd",
+        "res://scripts/economy.gd": "371648b508d1cd896bab4ef9ea413bbb23f38c14a7b53d95e5dfb2945ea26cb5",
+        "res://scripts/game.gd": "c60abe899efe5f30f3867e3619cd08b70cbc12e7d7a522ecab04d6de35432307",
+        "res://scripts/rune_lib.gd": "dc664199887f0f008f6887f0acf69374f8cfa45898251ea9411d18daf118f9dc",
+        "res://scripts/rune_store.gd": "842930727ac070268de639275a868acc044b147138d283975eb2d702fbef6164",
+        "res://scripts/tower.gd": "7a9481f192705efd9f76bacca95f56927a149e4b534fbc9f3202d3268267b79f",
+        "res://scripts/towers.gd": "d22684764e081340ec2909495cf6c25d8e79489015bcc1a0c11d3bee398dc50c",
+        "res://tools/econ_bot.gd": "e56f86d2a45ca03d8e481adf37f2b4b63dd8949c446b6084fcb980eee8ba48c0",
+        "res://tools/persona_bot.gd": "d2ca7e72ff80387294cb36ab076547d67db244188ccec4cb479ccb191a58b5fe"
+      },
+      "effective_spec_sha256": "a82230635d4b7aafb946c815415ba4a486a2cc6db227baa98ba220385d2bed33",
+      "effective_towers_sha256": "0c96951410d5562cd064b0a3ba9b2076be4db919b110590c94c01c99bb9ef684",
+      "max_abs_damage_residual": 1.94631866179407e-09,
+      "v2_crosscheck": {
+        "available": true,
+        "match": true,
+        "status": "MATCH",
+        "per_wave_deltas": {
+          "1": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "2": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "3": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "4": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "5": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "6": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "7": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "8": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "9": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "10": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "11": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "12": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "13": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "14": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "15": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "16": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "17": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "18": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "19": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "20": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          }
+        },
+        "mismatches": []
+      }
+    },
+    {
+      "persona": "novice",
+      "seed": 17,
+      "file": "v3-novice-s17.json",
+      "completed": 23,
+      "lost_wave": 24,
+      "hp_remaining": 0,
+      "hp_lost": 20.0,
+      "kills": 911.0,
+      "leaks": 20.0,
+      "real_damage": 269112.8753099874,
+      "duration": 2594.000000000671,
+      "real_dps": 103.74436210868072,
+      "mana_earned": 13867.19999999954,
+      "mana_spent": 10794.0,
+      "stones_earned": 1267.0,
+      "stones_spent": 67.0,
+      "spending_by_kind": {
+        "tower": {
+          "count": 9,
+          "mana": 0.0,
+          "stones": 67.0
+        },
+        "rune": {
+          "count": 159,
+          "mana": 8454.0,
+          "stones": 0.0
+        },
+        "combine": {
+          "count": 135,
+          "mana": 2340.0,
+          "stones": 0.0
+        }
+      },
+      "final_classes": {
+        "focus": 1,
+        "nova": 3,
+        "sharpshooter": 1,
+        "volley": 4
+      },
+      "final_equipped_passives": [],
+      "final_equipped_passive_counts": {},
+      "final_recipe_depth": {
+        "max": 0.0,
+        "mean": 0.0
+      },
+      "all_wave_recipe_depth": {
+        "max": 0.0,
+        "mean": 0.0
+      },
+      "graft_trigger": 0,
+      "graft_burst": 0,
+      "status_counts": {
+        "status.burn": 6704.0,
+        "status.charge": 38098.0,
+        "status.cold": 3197.0,
+        "status.poison": 1570.0,
+        "status.shred": 12056.0,
+        "status.slow": 3180.0,
+        "status.stun": 11739.0,
+        "status.wet": 4534.0
+      },
+      "combat_counters": {
+        "attack.0": 812.0,
+        "attack.1": 1411.0,
+        "attack.2": 1939.0,
+        "attack.3": 591.0,
+        "attack.4": 1886.0,
+        "attack.5": 1465.0,
+        "attack.6": 943.0,
+        "attack.7": 802.0,
+        "attack.8": 484.0,
+        "dmg.electric": 127189.00708274958,
+        "dmg.fire": 46777.140799990004,
+        "dmg.ice": 19612.73927999968,
+        "dmg.physical": 48773.370879999784,
+        "dmg.poison": 9934.40299999999,
+        "dmg.water": 19597.024000000405,
+        "freeze": 860.0,
+        "freeze_nova": 6979.0,
+        "kill": 911.0,
+        "kill_frozen": 122.0,
+        "leak": 20.0,
+        "prop.AreaImpact.run": 1541.0,
+        "prop.ChainTransfer.hit": 28147.0,
+        "prop.ChainTransfer.no_target": 1726.0,
+        "prop.ChainTransfer.run": 11383.0,
+        "prop.SpawnFragments.run": 3870.0,
+        "push": 4534.0,
+        "push.without_bleed": 4534.0,
+        "real.electric": 125928.85254961943,
+        "real.fire": 46618.53389637294,
+        "real.ice": 19416.00712108161,
+        "real.physical": 48434.19849504839,
+        "real.poison": 9414.59562846875,
+        "real.water": 19300.687619323733,
+        "shard": 366.0,
+        "shard_miss": 67.0,
+        "status.burn": 6704.0,
+        "status.charge": 38098.0,
+        "status.cold": 3197.0,
+        "status.poison": 1570.0,
+        "status.shred": 12056.0,
+        "status.slow": 3180.0,
+        "status.stun": 11739.0,
+        "status.wet": 4534.0,
+        "tower.0": 21188.512000000104,
+        "tower.1": 30122.921799999458,
+        "tower.2": 108953.23805775202,
+        "tower.3": 19612.73927999968,
+        "tower.4": 19597.024000000405,
+        "tower.5": 9934.40299999999,
+        "tower.6": 27584.858880001917,
+        "tower.7": 16654.218999999943,
+        "tower.8": 18235.76902499988
+      },
+      "policy_v2": {
+        "per_wave": [],
+        "final": null
+      },
+      "process_receipt": {
+        "valid_result": true,
+        "returncode": 0
+      },
+      "runtime_script_sha256": {
+        "res://data/rune_mechanics_v1.json": "82ab708c077e8a27a4da64d73011f6dfd4bf44cdf68bbc4bd211045b21c5550e",
+        "res://data/towers_v1.json": "513203528ab03c9dfe16a6214f827e936117c28322e2d74ee85ba85c1559987c",
+        "res://scripts/combat.gd": "9210c4df2972591e6f7ef6a54066c8d91e71a1af091f4e0639b6d0130057d8cd",
+        "res://scripts/economy.gd": "371648b508d1cd896bab4ef9ea413bbb23f38c14a7b53d95e5dfb2945ea26cb5",
+        "res://scripts/game.gd": "c60abe899efe5f30f3867e3619cd08b70cbc12e7d7a522ecab04d6de35432307",
+        "res://scripts/rune_lib.gd": "dc664199887f0f008f6887f0acf69374f8cfa45898251ea9411d18daf118f9dc",
+        "res://scripts/rune_store.gd": "842930727ac070268de639275a868acc044b147138d283975eb2d702fbef6164",
+        "res://scripts/tower.gd": "7a9481f192705efd9f76bacca95f56927a149e4b534fbc9f3202d3268267b79f",
+        "res://scripts/towers.gd": "d22684764e081340ec2909495cf6c25d8e79489015bcc1a0c11d3bee398dc50c",
+        "res://tools/econ_bot.gd": "e56f86d2a45ca03d8e481adf37f2b4b63dd8949c446b6084fcb980eee8ba48c0",
+        "res://tools/persona_bot.gd": "d2ca7e72ff80387294cb36ab076547d67db244188ccec4cb479ccb191a58b5fe"
+      },
+      "effective_spec_sha256": "a82230635d4b7aafb946c815415ba4a486a2cc6db227baa98ba220385d2bed33",
+      "effective_towers_sha256": "0c96951410d5562cd064b0a3ba9b2076be4db919b110590c94c01c99bb9ef684",
+      "max_abs_damage_residual": 2.18933564610779e-08,
+      "v2_crosscheck": {
+        "available": true,
+        "match": true,
+        "status": "MATCH",
+        "per_wave_deltas": {
+          "1": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "2": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "3": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "4": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "5": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "6": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "7": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "8": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "9": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "10": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "11": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "12": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "13": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "14": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "15": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "16": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "17": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "18": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "19": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "20": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "21": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "22": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "23": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "24": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          }
+        },
+        "mismatches": []
+      }
+    },
+    {
+      "persona": "novice",
+      "seed": 42,
+      "file": "v3-novice-s42.json",
+      "completed": 19,
+      "lost_wave": 20,
+      "hp_remaining": 0,
+      "hp_lost": 20.0,
+      "kills": 715.0,
+      "leaks": 20.0,
+      "real_damage": 114517.94498306257,
+      "duration": 2189.5999999992005,
+      "real_dps": 52.30085174602868,
+      "mana_earned": 11011.62500000016,
+      "mana_spent": 9715.0,
+      "stones_earned": 994.0,
+      "stones_spent": 55.0,
+      "spending_by_kind": {
+        "tower": {
+          "count": 8,
+          "mana": 0.0,
+          "stones": 55.0
+        },
+        "rune": {
+          "count": 143,
+          "mana": 7635.0,
+          "stones": 0.0
+        },
+        "combine": {
+          "count": 120,
+          "mana": 2080.0,
+          "stones": 0.0
+        }
+      },
+      "final_classes": {
+        "focus": 1,
+        "sharpshooter": 1,
+        "siege": 1,
+        "trapper": 2,
+        "volley": 3
+      },
+      "final_equipped_passives": [],
+      "final_equipped_passive_counts": {},
+      "final_recipe_depth": {
+        "max": 0.0,
+        "mean": 0.0
+      },
+      "all_wave_recipe_depth": {
+        "max": 0.0,
+        "mean": 0.0
+      },
+      "graft_trigger": 0,
+      "graft_burst": 0,
+      "status_counts": {
+        "status.burn": 1055.0,
+        "status.charge": 591.0,
+        "status.cold": 395.0,
+        "status.poison": 2720.0,
+        "status.shred": 8913.0,
+        "status.slow": 363.0,
+        "status.stun": 7803.0,
+        "status.wet": 3391.0
+      },
+      "combat_counters": {
+        "attack.0": 1164.0,
+        "attack.1": 311.0,
+        "attack.2": 302.0,
+        "attack.3": 395.0,
+        "attack.4": 728.0,
+        "attack.5": 965.0,
+        "attack.6": 140.0,
+        "attack.7": 380.0,
+        "dmg.electric": 2949.244675000001,
+        "dmg.fire": 8483.709000000239,
+        "dmg.ice": 4483.006000000001,
+        "dmg.physical": 36033.989999998994,
+        "dmg.poison": 39135.510500000484,
+        "dmg.water": 26615.401560000122,
+        "freeze": 79.0,
+        "freeze_nova": 155.0,
+        "kill": 715.0,
+        "kill_frozen": 29.0,
+        "leak": 20.0,
+        "prop.AreaImpact.run": 1126.0,
+        "prop.ChainTransfer.hit": 426.0,
+        "prop.ChainTransfer.no_target": 58.0,
+        "prop.ChainTransfer.run": 185.0,
+        "prop.SpawnFragments.run": 2855.0,
+        "push": 3391.0,
+        "push.without_bleed": 3391.0,
+        "real.electric": 2879.4486093387454,
+        "real.fire": 8439.089083048832,
+        "real.ice": 4309.007243532011,
+        "real.physical": 35310.61278673314,
+        "real.poison": 38097.67781554663,
+        "real.water": 25482.10944486332,
+        "shard": 87.0,
+        "shard_miss": 39.0,
+        "status.burn": 1055.0,
+        "status.charge": 591.0,
+        "status.cold": 395.0,
+        "status.poison": 2720.0,
+        "status.shred": 8913.0,
+        "status.slow": 363.0,
+        "status.stun": 7803.0,
+        "status.wet": 3391.0,
+        "tower.0": 33469.22999999928,
+        "tower.1": 4751.956000000086,
+        "tower.2": 2949.244675000001,
+        "tower.3": 4483.006000000001,
+        "tower.4": 26615.401560000122,
+        "tower.5": 39135.510500000484,
+        "tower.6": 2564.760000000006,
+        "tower.7": 3731.75300000003
+      },
+      "policy_v2": {
+        "per_wave": [],
+        "final": null
+      },
+      "process_receipt": {
+        "valid_result": true,
+        "returncode": 0
+      },
+      "runtime_script_sha256": {
+        "res://data/rune_mechanics_v1.json": "82ab708c077e8a27a4da64d73011f6dfd4bf44cdf68bbc4bd211045b21c5550e",
+        "res://data/towers_v1.json": "513203528ab03c9dfe16a6214f827e936117c28322e2d74ee85ba85c1559987c",
+        "res://scripts/combat.gd": "9210c4df2972591e6f7ef6a54066c8d91e71a1af091f4e0639b6d0130057d8cd",
+        "res://scripts/economy.gd": "371648b508d1cd896bab4ef9ea413bbb23f38c14a7b53d95e5dfb2945ea26cb5",
+        "res://scripts/game.gd": "c60abe899efe5f30f3867e3619cd08b70cbc12e7d7a522ecab04d6de35432307",
+        "res://scripts/rune_lib.gd": "dc664199887f0f008f6887f0acf69374f8cfa45898251ea9411d18daf118f9dc",
+        "res://scripts/rune_store.gd": "842930727ac070268de639275a868acc044b147138d283975eb2d702fbef6164",
+        "res://scripts/tower.gd": "7a9481f192705efd9f76bacca95f56927a149e4b534fbc9f3202d3268267b79f",
+        "res://scripts/towers.gd": "d22684764e081340ec2909495cf6c25d8e79489015bcc1a0c11d3bee398dc50c",
+        "res://tools/econ_bot.gd": "e56f86d2a45ca03d8e481adf37f2b4b63dd8949c446b6084fcb980eee8ba48c0",
+        "res://tools/persona_bot.gd": "d2ca7e72ff80387294cb36ab076547d67db244188ccec4cb479ccb191a58b5fe"
+      },
+      "effective_spec_sha256": "a82230635d4b7aafb946c815415ba4a486a2cc6db227baa98ba220385d2bed33",
+      "effective_towers_sha256": "0c96951410d5562cd064b0a3ba9b2076be4db919b110590c94c01c99bb9ef684",
+      "max_abs_damage_residual": 1.08775566332042e-09,
+      "v2_crosscheck": {
+        "available": true,
+        "match": true,
+        "status": "MATCH",
+        "per_wave_deltas": {
+          "1": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "2": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "3": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "4": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "5": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "6": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "7": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "8": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "9": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "10": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "11": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "12": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "13": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "14": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "15": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "16": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "17": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "18": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "19": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          },
+          "20": {
+            "hp_lost": 0.0,
+            "kills": 0.0,
+            "leaks": 0.0,
+            "real_damage": 0.0,
+            "duration": 0.0,
+            "spending": 0.0,
+            "stones_gained": 0.0,
+            "stone_spending": 0.0,
+            "gross_mana": 0.0
+          }
+        },
+        "mismatches": []
+      }
+    },
+    {
+      "persona": "crafter_v2",
+      "seed": 3,
+      "file": "v3-crafter_v2-s3.json",
+      "completed": 21,
+      "lost_wave": 22,
+      "hp_remaining": 0,
+      "hp_lost": 20.0,
+      "kills": 816.0,
+      "leaks": 20.0,
+      "real_damage": 182130.13806569827,
+      "duration": 2123.149999998959,
+      "real_dps": 85.78298192110192,
+      "mana_earned": 12063.0749999988,
+      "mana_spent": 8169.0,
+      "stones_earned": 1121.0,
+      "stones_spent": 27.0,
+      "spending_by_kind": {
+        "tower": {
+          "count": 5,
+          "mana": 0.0,
+          "stones": 27.0
+        },
+        "rune": {
+          "count": 109,
+          "mana": 6243.0,
+          "stones": 0.0
+        },
+        "combine": {
+          "count": 96,
+          "mana": 1590.0,
+          "stones": 0.0
+        },
+        "reuse": {
+          "count": 3,
+          "mana": 0.0,
+          "stones": 0.0
+        },
+        "graft": {
+          "count": 8,
+          "mana": 216.0,
+          "stones": 0.0
+        },
+        "passive_pack": {
+          "count": 3,
+          "mana": 120.0,
+          "stones": 0.0
+        },
+        "equip_passive": {
+          "count": 2,
+          "mana": 0.0,
+          "stones": 0.0
+        }
+      },
+      "final_classes": {
+        "focus": 1,
+        "nova": 1,
+        "siege": 1,
+        "trapper": 1,
+        "volley": 1
+      },
+      "final_equipped_passives": [
+        {
+          "passive": "momentum",
+          "tier": 1,
+          "tower_id": 3,
+          "tower_class": "trapper",
+          "slot": 0
+        },
+        {
+          "passive": "blood_oath",
+          "tier": 1,
+          "tower_id": 4,
+          "tower_class": "siege",
+          "slot": 0
+        }
+      ],
+      "final_equipped_passive_counts": {
+        "blood_oath T1": 1,
+        "momentum T1": 1
+      },
+      "final_recipe_depth": {
+        "max": 3.0,
+        "mean": 1.4
+      },
+      "all_wave_recipe_depth": {
+        "max": 3.0,
+        "mean": 0.98
+      },
+      "graft_trigger": 59556.0,
+      "graft_burst": 3738.0,
+      "status_counts": {
+        "status.burn": 25534.0,
+        "status.charge": 974.0,
+        "status.cold": 8912.0,
+        "status.poison": 712.0,
+        "status.slow": 9430.0,
+        "status.wet": 5564.0
+      },
+      "combat_counters": {
+        "attack.0": 1699.0,
+        "attack.1": 426.0,
+        "attack.2": 1673.0,
+        "attack.3": 1339.0,
+        "attack.4": 877.0,
+        "dmg.electric": 9377.498191463328,
+        "dmg.fire": 78866.36503973957,
+        "dmg.ice": 26504.835040362203,
+        "dmg.lava": 57211.473692164196,
+        "dmg.poison": 5385.9602499999155,
+        "dmg.water": 6924.344449013732,
+        "freeze": 1922.0,
+        "freeze_nova": 2452.0,
+        "graft_burst": 3738.0,
+        "graft_trigger": 59556.0,
+        "kill": 816.0,
+        "kill_frozen": 345.0,
+        "leak": 20.0,
+        "mini_payload.attack": 239.0,
+        "prop.AreaImpact.run": 5969.0,
+        "prop.ChainTransfer.hit": 1379.0,
+        "prop.ChainTransfer.no_target": 319.0,
+        "prop.ChainTransfer.run": 871.0,
+        "real.electric": 9201.250547339892,
+        "real.fire": 78526.92456873436,
+        "real.ice": 25280.428655680007,
+        "real.lava": 56988.87484912315,
+        "real.poison": 5242.632675716969,
+        "real.water": 6890.0267691066165,
+        "shard": 651.0,
+        "shard_miss": 206.0,
+        "status.burn": 25534.0,
+        "status.charge": 974.0,
+        "status.cold": 8912.0,
+        "status.poison": 712.0,
+        "status.slow": 9430.0,
+        "status.wet": 5564.0,
+        "tower.0": 26016.227198796663,
+        "tower.1": 7733.351242043351,
+        "tower.2": 112315.66448814589,
+        "tower.3": 5385.9602499999155,
+        "tower.4": 32819.27348375916
+      },
+      "policy_v2": {
+        "per_wave": [
+          {
+            "compacted": 0,
+            "inventory_used": 0,
+            "pack_skips": 0,
+            "peak_inventory": 1,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 0
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 0,
+            "pack_skips": 0,
+            "peak_inventory": 2,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 0
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 0,
+            "pack_skips": 0,
+            "peak_inventory": 2,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 0
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 0,
+            "pack_skips": 0,
+            "peak_inventory": 2,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 0
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 0,
+            "pack_skips": 0,
+            "peak_inventory": 2,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 0
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 0,
+            "pack_skips": 0,
+            "peak_inventory": 2,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 0
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 0,
+            "pack_skips": 0,
+            "peak_inventory": 5,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 1
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 0,
+            "pack_skips": 0,
+            "peak_inventory": 5,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 1
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 0,
+            "pack_skips": 0,
+            "peak_inventory": 5,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 2
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 0,
+            "pack_skips": 0,
+            "peak_inventory": 5,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 2
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 0,
+            "pack_skips": 0,
+            "peak_inventory": 5,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 2
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 1,
+            "pack_skips": 4,
+            "peak_inventory": 6,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 3
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 1,
+            "pack_skips": 9,
+            "peak_inventory": 6,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 3
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 1,
+            "pack_skips": 13,
+            "peak_inventory": 6,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 3
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 1,
+            "pack_skips": 22,
+            "peak_inventory": 6,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 3
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 1,
+            "pack_skips": 27,
+            "peak_inventory": 6,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 3
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 1,
+            "pack_skips": 35,
+            "peak_inventory": 6,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 3
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 1,
+            "pack_skips": 40,
+            "peak_inventory": 6,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 3
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 1,
+            "pack_skips": 47,
+            "peak_inventory": 6,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 3
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 1,
+            "pack_skips": 65,
+            "peak_inventory": 6,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 3
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 1,
+            "pack_skips": 79,
+            "peak_inventory": 6,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 3
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 1,
+            "pack_skips": 82,
+            "peak_inventory": 6,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 3
+          }
+        ],
+        "final": {
+          "compacted": 0,
+          "inventory_used": 1,
+          "pack_skips": 82,
+          "peak_inventory": 6,
+          "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+          "reused": 3
+        }
+      },
+      "process_receipt": {
+        "valid_result": true,
+        "returncode": 0
+      },
+      "runtime_script_sha256": {
+        "res://data/rune_mechanics_v1.json": "82ab708c077e8a27a4da64d73011f6dfd4bf44cdf68bbc4bd211045b21c5550e",
+        "res://data/towers_v1.json": "513203528ab03c9dfe16a6214f827e936117c28322e2d74ee85ba85c1559987c",
+        "res://scripts/combat.gd": "9210c4df2972591e6f7ef6a54066c8d91e71a1af091f4e0639b6d0130057d8cd",
+        "res://scripts/economy.gd": "371648b508d1cd896bab4ef9ea413bbb23f38c14a7b53d95e5dfb2945ea26cb5",
+        "res://scripts/game.gd": "c60abe899efe5f30f3867e3619cd08b70cbc12e7d7a522ecab04d6de35432307",
+        "res://scripts/rune_lib.gd": "dc664199887f0f008f6887f0acf69374f8cfa45898251ea9411d18daf118f9dc",
+        "res://scripts/rune_store.gd": "842930727ac070268de639275a868acc044b147138d283975eb2d702fbef6164",
+        "res://scripts/tower.gd": "7a9481f192705efd9f76bacca95f56927a149e4b534fbc9f3202d3268267b79f",
+        "res://scripts/towers.gd": "d22684764e081340ec2909495cf6c25d8e79489015bcc1a0c11d3bee398dc50c",
+        "res://tools/econ_bot.gd": "e56f86d2a45ca03d8e481adf37f2b4b63dd8949c446b6084fcb980eee8ba48c0",
+        "res://tools/persona_bot.gd": "d2ca7e72ff80387294cb36ab076547d67db244188ccec4cb479ccb191a58b5fe"
+      },
+      "effective_spec_sha256": "a82230635d4b7aafb946c815415ba4a486a2cc6db227baa98ba220385d2bed33",
+      "effective_towers_sha256": "0c96951410d5562cd064b0a3ba9b2076be4db919b110590c94c01c99bb9ef684",
+      "max_abs_damage_residual": 3.57613316737115e-09,
+      "v2_crosscheck": {
+        "available": false,
+        "match": null,
+        "reason": "new fixed crafter persona"
+      }
+    },
+    {
+      "persona": "crafter_v2",
+      "seed": 17,
+      "file": "v3-crafter_v2-s17.json",
+      "completed": 22,
+      "lost_wave": 23,
+      "hp_remaining": 0,
+      "hp_lost": 20.0,
+      "kills": 876.0,
+      "leaks": 20.0,
+      "real_damage": 237590.2139862206,
+      "duration": 2563.950000000562,
+      "real_dps": 92.665697063581,
+      "mana_earned": 13356.974999998,
+      "mana_spent": 8329.0,
+      "stones_earned": 1230.0,
+      "stones_spent": 27.0,
+      "spending_by_kind": {
+        "tower": {
+          "count": 5,
+          "mana": 0.0,
+          "stones": 27.0
+        },
+        "rune": {
+          "count": 111,
+          "mana": 6373.0,
+          "stones": 0.0
+        },
+        "combine": {
+          "count": 98,
+          "mana": 1620.0,
+          "stones": 0.0
+        },
+        "reuse": {
+          "count": 3,
+          "mana": 0.0,
+          "stones": 0.0
+        },
+        "graft": {
+          "count": 8,
+          "mana": 216.0,
+          "stones": 0.0
+        },
+        "passive_pack": {
+          "count": 3,
+          "mana": 120.0,
+          "stones": 0.0
+        },
+        "equip_passive": {
+          "count": 2,
+          "mana": 0.0,
+          "stones": 0.0
+        }
+      },
+      "final_classes": {
+        "focus": 1,
+        "nova": 1,
+        "siege": 1,
+        "trapper": 1,
+        "volley": 1
+      },
+      "final_equipped_passives": [
+        {
+          "passive": "momentum",
+          "tier": 2,
+          "tower_id": 2,
+          "tower_class": "nova",
+          "slot": 0
+        },
+        {
+          "passive": "breaking_point",
+          "tier": 1,
+          "tower_id": 3,
+          "tower_class": "trapper",
+          "slot": 0
+        }
+      ],
+      "final_equipped_passive_counts": {
+        "breaking_point T1": 1,
+        "momentum T2": 1
+      },
+      "final_recipe_depth": {
+        "max": 3.0,
+        "mean": 1.4
+      },
+      "all_wave_recipe_depth": {
+        "max": 3.0,
+        "mean": 1.0096153846153846
+      },
+      "graft_trigger": 88512.0,
+      "graft_burst": 6217.0,
+      "status_counts": {
+        "status.burn": 31511.0,
+        "status.charge": 5055.0,
+        "status.cold": 12850.0,
+        "status.poison": 222.0,
+        "status.slow": 12648.0,
+        "status.wet": 8609.0
+      },
+      "combat_counters": {
+        "attack.0": 1399.0,
+        "attack.1": 1691.0,
+        "attack.2": 1940.0,
+        "attack.3": 553.0,
+        "attack.4": 613.0,
+        "dmg.electric": 35880.160081506896,
+        "dmg.fire": 84684.67376199289,
+        "dmg.ice": 25715.979806160398,
+        "dmg.lava": 78468.52432149144,
+        "dmg.poison": 2766.711499999988,
+        "dmg.water": 11847.454037663436,
+        "freeze": 3064.0,
+        "freeze_nova": 2859.0,
+        "graft_burst": 6217.0,
+        "graft_trigger": 88512.0,
+        "kill": 876.0,
+        "kill_frozen": 282.0,
+        "leak": 20.0,
+        "mini_payload.attack": 315.0,
+        "prop.AreaImpact.run": 7696.0,
+        "prop.ChainTransfer.hit": 3802.0,
+        "prop.ChainTransfer.no_target": 549.0,
+        "prop.ChainTransfer.run": 1851.0,
+        "push": 5041.0,
+        "push.without_bleed": 5041.0,
+        "real.electric": 35463.51776845885,
+        "real.fire": 84373.03358362678,
+        "real.ice": 25103.7264852147,
+        "real.lava": 78162.06937069129,
+        "real.poison": 2744.65158928604,
+        "real.water": 11743.215188937575,
+        "shard": 321.0,
+        "shard_miss": 133.0,
+        "status.burn": 31511.0,
+        "status.charge": 5055.0,
+        "status.cold": 12850.0,
+        "status.poison": 222.0,
+        "status.slow": 12648.0,
+        "status.wet": 8609.0,
+        "tower.0": 20300.051837607178,
+        "tower.1": 40366.86906372401,
+        "tower.2": 153396.26910750024,
+        "tower.3": 2766.711499999988,
+        "tower.4": 22533.601999999366
+      },
+      "policy_v2": {
+        "per_wave": [
+          {
+            "compacted": 0,
+            "inventory_used": 0,
+            "pack_skips": 0,
+            "peak_inventory": 1,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 0
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 0,
+            "pack_skips": 0,
+            "peak_inventory": 2,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 0
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 0,
+            "pack_skips": 0,
+            "peak_inventory": 2,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 0
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 0,
+            "pack_skips": 0,
+            "peak_inventory": 2,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 0
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 0,
+            "pack_skips": 0,
+            "peak_inventory": 2,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 0
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 0,
+            "pack_skips": 0,
+            "peak_inventory": 2,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 0
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 0,
+            "pack_skips": 0,
+            "peak_inventory": 5,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 1
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 0,
+            "pack_skips": 0,
+            "peak_inventory": 5,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 1
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 0,
+            "pack_skips": 0,
+            "peak_inventory": 5,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 2
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 0,
+            "pack_skips": 0,
+            "peak_inventory": 5,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 2
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 0,
+            "pack_skips": 0,
+            "peak_inventory": 5,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 2
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 1,
+            "pack_skips": 1,
+            "peak_inventory": 6,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 3
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 1,
+            "pack_skips": 8,
+            "peak_inventory": 6,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 3
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 1,
+            "pack_skips": 15,
+            "peak_inventory": 6,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 3
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 1,
+            "pack_skips": 25,
+            "peak_inventory": 6,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 3
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 1,
+            "pack_skips": 32,
+            "peak_inventory": 6,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 3
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 1,
+            "pack_skips": 36,
+            "peak_inventory": 6,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 3
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 1,
+            "pack_skips": 42,
+            "peak_inventory": 6,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 3
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 1,
+            "pack_skips": 51,
+            "peak_inventory": 6,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 3
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 1,
+            "pack_skips": 70,
+            "peak_inventory": 6,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 3
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 1,
+            "pack_skips": 79,
+            "peak_inventory": 6,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 3
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 1,
+            "pack_skips": 86,
+            "peak_inventory": 6,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 3
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 1,
+            "pack_skips": 96,
+            "peak_inventory": 6,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 3
+          }
+        ],
+        "final": {
+          "compacted": 0,
+          "inventory_used": 1,
+          "pack_skips": 96,
+          "peak_inventory": 6,
+          "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+          "reused": 3
+        }
+      },
+      "process_receipt": {
+        "valid_result": true,
+        "returncode": 0
+      },
+      "runtime_script_sha256": {
+        "res://data/rune_mechanics_v1.json": "82ab708c077e8a27a4da64d73011f6dfd4bf44cdf68bbc4bd211045b21c5550e",
+        "res://data/towers_v1.json": "513203528ab03c9dfe16a6214f827e936117c28322e2d74ee85ba85c1559987c",
+        "res://scripts/combat.gd": "9210c4df2972591e6f7ef6a54066c8d91e71a1af091f4e0639b6d0130057d8cd",
+        "res://scripts/economy.gd": "371648b508d1cd896bab4ef9ea413bbb23f38c14a7b53d95e5dfb2945ea26cb5",
+        "res://scripts/game.gd": "c60abe899efe5f30f3867e3619cd08b70cbc12e7d7a522ecab04d6de35432307",
+        "res://scripts/rune_lib.gd": "dc664199887f0f008f6887f0acf69374f8cfa45898251ea9411d18daf118f9dc",
+        "res://scripts/rune_store.gd": "842930727ac070268de639275a868acc044b147138d283975eb2d702fbef6164",
+        "res://scripts/tower.gd": "7a9481f192705efd9f76bacca95f56927a149e4b534fbc9f3202d3268267b79f",
+        "res://scripts/towers.gd": "d22684764e081340ec2909495cf6c25d8e79489015bcc1a0c11d3bee398dc50c",
+        "res://tools/econ_bot.gd": "e56f86d2a45ca03d8e481adf37f2b4b63dd8949c446b6084fcb980eee8ba48c0",
+        "res://tools/persona_bot.gd": "d2ca7e72ff80387294cb36ab076547d67db244188ccec4cb479ccb191a58b5fe"
+      },
+      "effective_spec_sha256": "a82230635d4b7aafb946c815415ba4a486a2cc6db227baa98ba220385d2bed33",
+      "effective_towers_sha256": "0c96951410d5562cd064b0a3ba9b2076be4db919b110590c94c01c99bb9ef684",
+      "max_abs_damage_residual": 1.38716131914407e-08,
+      "v2_crosscheck": {
+        "available": false,
+        "match": null,
+        "reason": "new fixed crafter persona"
+      }
+    },
+    {
+      "persona": "crafter_v2",
+      "seed": 42,
+      "file": "v3-crafter_v2-s42.json",
+      "completed": 21,
+      "lost_wave": 22,
+      "hp_remaining": 0,
+      "hp_lost": 20.0,
+      "kills": 812.0,
+      "leaks": 19.0,
+      "real_damage": 180527.9950651448,
+      "duration": 2619.2500000007612,
+      "real_dps": 68.92354493274499,
+      "mana_earned": 12763.149999998497,
+      "mana_spent": 8094.0,
+      "stones_earned": 1125.0,
+      "stones_spent": 27.0,
+      "spending_by_kind": {
+        "tower": {
+          "count": 5,
+          "mana": 0.0,
+          "stones": 27.0
+        },
+        "rune": {
+          "count": 109,
+          "mana": 6248.0,
+          "stones": 0.0
+        },
+        "combine": {
+          "count": 96,
+          "mana": 1590.0,
+          "stones": 0.0
+        },
+        "reuse": {
+          "count": 3,
+          "mana": 0.0,
+          "stones": 0.0
+        },
+        "graft": {
+          "count": 8,
+          "mana": 216.0,
+          "stones": 0.0
+        },
+        "passive_pack": {
+          "count": 1,
+          "mana": 40.0,
+          "stones": 0.0
+        },
+        "equip_passive": {
+          "count": 1,
+          "mana": 0.0,
+          "stones": 0.0
+        }
+      },
+      "final_classes": {
+        "focus": 1,
+        "nova": 1,
+        "siege": 1,
+        "trapper": 1,
+        "volley": 1
+      },
+      "final_equipped_passives": [
+        {
+          "passive": "momentum",
+          "tier": 1,
+          "tower_id": 4,
+          "tower_class": "siege",
+          "slot": 0
+        }
+      ],
+      "final_equipped_passive_counts": {
+        "momentum T1": 1
+      },
+      "final_recipe_depth": {
+        "max": 3.0,
+        "mean": 1.4
+      },
+      "all_wave_recipe_depth": {
+        "max": 3.0,
+        "mean": 1.02
+      },
+      "graft_trigger": 62032.0,
+      "graft_burst": 4118.0,
+      "status_counts": {
+        "status.burn": 24957.0,
+        "status.charge": 1769.0,
+        "status.cold": 9893.0,
+        "status.poison": 111.0,
+        "status.slow": 9655.0,
+        "status.wet": 5418.0
+      },
+      "combat_counters": {
+        "attack.0": 1555.0,
+        "attack.1": 661.0,
+        "attack.2": 1619.0,
+        "attack.3": 164.0,
+        "attack.4": 828.0,
+        "dmg.electric": 13298.701937542171,
+        "dmg.fire": 78260.2057319798,
+        "dmg.ice": 25871.595803721822,
+        "dmg.lava": 57812.535509760964,
+        "dmg.poison": 1358.842499999999,
+        "dmg.water": 6205.924505728208,
+        "freeze": 2229.0,
+        "freeze_nova": 2739.0,
+        "graft_burst": 4118.0,
+        "graft_trigger": 62032.0,
+        "kill": 812.0,
+        "kill_frozen": 406.0,
+        "leak": 19.0,
+        "mini_payload.attack": 289.0,
+        "prop.AreaImpact.run": 6454.0,
+        "prop.ChainTransfer.hit": 1753.0,
+        "prop.ChainTransfer.no_target": 427.0,
+        "prop.ChainTransfer.run": 1061.0,
+        "real.electric": 13000.66007876749,
+        "real.fire": 77751.20077656077,
+        "real.ice": 24658.99905338962,
+        "real.lava": 57607.37056142171,
+        "real.poison": 1321.7083407011119,
+        "real.water": 6188.056254308441,
+        "shard": 681.0,
+        "shard_miss": 270.0,
+        "status.burn": 24957.0,
+        "status.charge": 1769.0,
+        "status.cold": 9893.0,
+        "status.poison": 111.0,
+        "status.slow": 9655.0,
+        "status.wet": 5418.0,
+        "tower.0": 24079.970698021785,
+        "tower.1": 12852.674172970132,
+        "tower.2": 113785.89813774695,
+        "tower.3": 1358.842499999999,
+        "tower.4": 30730.420480000088
+      },
+      "policy_v2": {
+        "per_wave": [
+          {
+            "compacted": 0,
+            "inventory_used": 0,
+            "pack_skips": 0,
+            "peak_inventory": 1,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 0
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 0,
+            "pack_skips": 0,
+            "peak_inventory": 2,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 0
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 0,
+            "pack_skips": 0,
+            "peak_inventory": 2,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 0
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 0,
+            "pack_skips": 0,
+            "peak_inventory": 2,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 0
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 0,
+            "pack_skips": 0,
+            "peak_inventory": 2,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 0
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 0,
+            "pack_skips": 0,
+            "peak_inventory": 2,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 0
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 0,
+            "pack_skips": 0,
+            "peak_inventory": 5,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 1
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 0,
+            "pack_skips": 0,
+            "peak_inventory": 5,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 2
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 0,
+            "pack_skips": 0,
+            "peak_inventory": 5,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 2
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 0,
+            "pack_skips": 0,
+            "peak_inventory": 5,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 2
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 0,
+            "pack_skips": 1,
+            "peak_inventory": 6,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 3
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 0,
+            "pack_skips": 10,
+            "peak_inventory": 6,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 3
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 0,
+            "pack_skips": 18,
+            "peak_inventory": 6,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 3
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 0,
+            "pack_skips": 27,
+            "peak_inventory": 6,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 3
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 0,
+            "pack_skips": 45,
+            "peak_inventory": 6,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 3
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 0,
+            "pack_skips": 52,
+            "peak_inventory": 6,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 3
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 0,
+            "pack_skips": 63,
+            "peak_inventory": 6,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 3
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 0,
+            "pack_skips": 75,
+            "peak_inventory": 6,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 3
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 0,
+            "pack_skips": 81,
+            "peak_inventory": 6,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 3
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 0,
+            "pack_skips": 94,
+            "peak_inventory": 6,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 3
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 0,
+            "pack_skips": 106,
+            "peak_inventory": 6,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 3
+          },
+          {
+            "compacted": 0,
+            "inventory_used": 0,
+            "pack_skips": 111,
+            "peak_inventory": 6,
+            "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+            "reused": 3
+          }
+        ],
+        "final": {
+          "compacted": 0,
+          "inventory_used": 0,
+          "pack_skips": 111,
+          "peak_inventory": 6,
+          "policy_sha256": "e7b255d9c1d0ff4092b2371371ba7554f9da2f3ae61e2712e3256e9b8dffac7d",
+          "reused": 3
+        }
+      },
+      "process_receipt": {
+        "valid_result": true,
+        "returncode": 0
+      },
+      "runtime_script_sha256": {
+        "res://data/rune_mechanics_v1.json": "82ab708c077e8a27a4da64d73011f6dfd4bf44cdf68bbc4bd211045b21c5550e",
+        "res://data/towers_v1.json": "513203528ab03c9dfe16a6214f827e936117c28322e2d74ee85ba85c1559987c",
+        "res://scripts/combat.gd": "9210c4df2972591e6f7ef6a54066c8d91e71a1af091f4e0639b6d0130057d8cd",
+        "res://scripts/economy.gd": "371648b508d1cd896bab4ef9ea413bbb23f38c14a7b53d95e5dfb2945ea26cb5",
+        "res://scripts/game.gd": "c60abe899efe5f30f3867e3619cd08b70cbc12e7d7a522ecab04d6de35432307",
+        "res://scripts/rune_lib.gd": "dc664199887f0f008f6887f0acf69374f8cfa45898251ea9411d18daf118f9dc",
+        "res://scripts/rune_store.gd": "842930727ac070268de639275a868acc044b147138d283975eb2d702fbef6164",
+        "res://scripts/tower.gd": "7a9481f192705efd9f76bacca95f56927a149e4b534fbc9f3202d3268267b79f",
+        "res://scripts/towers.gd": "d22684764e081340ec2909495cf6c25d8e79489015bcc1a0c11d3bee398dc50c",
+        "res://tools/econ_bot.gd": "e56f86d2a45ca03d8e481adf37f2b4b63dd8949c446b6084fcb980eee8ba48c0",
+        "res://tools/persona_bot.gd": "d2ca7e72ff80387294cb36ab076547d67db244188ccec4cb479ccb191a58b5fe"
+      },
+      "effective_spec_sha256": "a82230635d4b7aafb946c815415ba4a486a2cc6db227baa98ba220385d2bed33",
+      "effective_towers_sha256": "0c96951410d5562cd064b0a3ba9b2076be4db919b110590c94c01c99bb9ef684",
+      "max_abs_damage_residual": 4.52564563602209e-09,
+      "v2_crosscheck": {
+        "available": false,
+        "match": null,
+        "reason": "new fixed crafter persona"
+      }
+    }
+  ]
+}

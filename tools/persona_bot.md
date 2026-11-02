@@ -119,3 +119,49 @@ maruziyet gibi gösterilmez. Sıfır fark tüm oyunda etkisizliği kanıtlamaz.
 Kabul betiği `persona_acceptance.sh` altı proje kontrolünü süreli çalıştırır, her
 kontrolün sonucunu kaydeder ve herhangi bir başarısızlıkta hata kodu döndürür. GPU,
 editör socket'i veya eksik kaynak dosyası kapısı başarı sayılmaz.
+
+
+## Bot v3 — sürümlü crafter politikası
+
+`crafter` v2 davranışı korunur. `--persona crafter_v2` çalıştırıcısı
+`persona_crafter_v2.gd` alt sınıfını seçer. Eski dört profil v2 dalga CSV'siyle
+karşılaştırılır; script seçimi etiket metnine değil persona argümanına bağlıdır.
+
+Yeni politika, envanterin bir kopyasında işlem planı çıkarır: sahip olunan eş
+tarifleri ve çıplak rün derecelerini ayırır, gereken eksik dereceleri satın
+alıp birleştirir. Tarif değişiminden önce eski kule kökü de plana girer.
+Malzeme rezervasyonu aynı rünün iki kere tüketilmesini önler. Gerçek işlem
+sırasında her alım/birleştirme/aşı bedeli planla eşleşmek zorundadır.
+Hedef tarifler tamamlandığında kalan eski kökler ücretli aşı donörüne dönüşür.
+
+Her düşünmede çıplak eş rünler ve eş tier pasifler `combine` ile toplanır;
+yazılmış aşı ağaçları korunup tam tarif eşleşmesinde yeniden kullanılır.
+Pasifler gerçek uygun yuvalara takılır. Paket için boş pasif yuvası, iki
+adetten az takılmamış pasif ve en az sekiz boş envanter yuvası gerekir.
+Bu sayılar bot tercihidir; oyun fiyatı veya mekaniği değildir. Oyun rün/pasif
+satma/çöpe atma API'si sağlamadığından bot eşya silmez. Tam envanterde mevcut
+donörü aşılamak, socket takası → eski kökü masaya alma → donörü çıkarıp
+ekleme → üretim ile yer açabilir; genel tarif planı yine çalışma yuvası
+gerektirir. Salt kullanılamaz benzersiz pasiflerle doldurulmuş keyfi bir
+kaydın her koşulda kurtarılması garanti edilmez; yeni koşularda bu stok önlenir.
+
+Tohumlu tam tekrar desteklenir. `crafter_v2` için komut listesinden `--replay`
+kabul kanıtı değildir: düşünme bakımındaki birleştirme/takma işlemleri
+`purchases` defterinde olsa da `commands` listesinde ayrı komut değildir.
+Eski persona replay akışı değiştirilmedi.
+
+```bash
+bash tools/bg.sh start bot-v3 1800 -- env PYTHONDONTWRITEBYTECODE=1 python3 tools/run_personas.py --tag v3 --personas simple builder greedy novice crafter_v2 --jobs 3
+bash tools/bg.sh wait bot-v3 1800
+python3 tools/analyze_bot_v3.py
+```
+
+Kontrollü deney: `run_graft_control.py` tek ortak, gerçek satın alınmış W10
+kaydından aşısız kök derecesi / sığ / derin kolları açar. Sığ ve derin
+malzemeler, gövdeler, konumlar, sınıflar, rarity/stat rolları birebirdir.
+Pasif yoktur; her kola aynı 1.600 mana yatırım hakkı verilir, gerçek cüzdandan
+ödenir, kaynak eklenmez. W11 ve sonrasında yeni yatırım hakkı sıfırdır.
+Sığ/derin gerçek harcama eşitliği ve kök kolunun bölünemeyen yükseltmelerden
+kalan farkı ayrıca doğrulanır. Kayıt/kurulum/tetik/status/gerçek hasar ve
+maliyet incelemesi `analyze_graft_control.py` içindedir. Sonuç ve tam
+komutlar görev kökündeki Türkçe `REPORT.md` içindedir.

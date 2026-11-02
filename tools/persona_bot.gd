@@ -50,7 +50,7 @@ func _initialize() -> void:
 				replay = d.commands
 				replay_enabled = true
 		i += 2
-	if persona not in ["simple", "builder", "crafter", "greedy", "novice"] or max_waves < 1 or max_waves > 25 or out == "":
+	if persona not in ["simple", "builder", "crafter", "crafter_v2", "greedy", "novice"] or max_waves < 1 or max_waves > 25 or out == "":
 		_require(false, "invalid persona/waves/output")
 		return
 	policy.seed = bot_seed * 1009 + 20261102
@@ -216,7 +216,7 @@ func _goal() -> int:
 	match persona:
 		"simple": return mini(8, 3 + game.wave / 3)
 		"builder": return mini(12, 4 + game.wave / 2)
-		"crafter": return 4 if game.wave < 10 else 5
+		"crafter", "crafter_v2": return 4 if game.wave < 10 else 5
 		"greedy": return mini(9, 3 + game.wave / 3)
 	return mini(9, 2 + game.wave / 3)
 
@@ -244,14 +244,14 @@ func _shop() -> void:
 		var cls := "volley" if persona == "simple" else str(class_cycle[n % 6])
 		if persona == "novice": cls = str(class_cycle[policy.randi_range(0,5)])
 		c = {"kind":"build", "rune":str(elements[n % elements.size()]), "class":cls, "mana_position":-1}
-	elif persona == "crafter" and game.wave >= 3:
+	elif persona in ["crafter", "crafter_v2"] and game.wave >= 3:
 		# Save for one complete recipe; grade buying, fees and nesting are real.
 		for j in mini(3,n):
 			var target = game.towers[j]
 			if not target.has_meta("deep_done"):
 				c = {"kind":"recipe", "tower":target.tid, "recipe":_creative(j)}
 				break
-	if c.is_empty() and persona in ["builder", "greedy", "crafter"] and game.wave >= 4 and policy.randf() < (0.32 if persona == "builder" else 0.15):
+	if c.is_empty() and persona in ["builder", "greedy", "crafter", "crafter_v2"] and game.wave >= 4 and policy.randf() < (0.32 if persona == "builder" else 0.15):
 		c = {"kind":"passive"}
 	if c.is_empty() and persona == "builder" and game.wave >= 7 and policy.randf() < 0.18:
 		for t in game.towers:
