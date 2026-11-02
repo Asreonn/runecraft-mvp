@@ -51,6 +51,55 @@ def snowflake(cx=12, cy=12, r=8, w=2):
     return '<path d="%s" fill="none" stroke="{c}" stroke-width="%s" stroke-linecap="round"/>' % (" ".join(out), w)
 
 
+BOLT = '<path d="M14 1.5 L5.5 13.5 H11 L9 22.5 L18.5 9.5 H13 Z" {fc}/>'
+POISON_DROP = ('<path d="M12 2 C15 6.2 18 9.2 18 12.8 A6 6 0 0 1 6 12.8 C6 9.2 9 6.2 12 2 Z" {fc}/>'
+               '<circle cx="18.5" cy="4" r="1.5" {fc}/><circle cx="21" cy="8" r="1" {fc}/>'
+               '<circle cx="10" cy="13.5" r="1.8" fill="#000" fill-opacity="0.45"/>')
+BLOOD_DROP = '<path d="M12 1.5 C15.4 6.4 18.6 9.8 18.6 13.4 A6.6 6.6 0 0 1 5.4 13.4 C5.4 9.8 8.6 6.4 12 1.5 Z" {fc}/>'
+WAVE = '<path d="M3 15 C5 9 9 5 14 5 C18 5 21 7.5 21 11 C18.5 9 15.5 9.5 15 12.5 C14.5 15.5 17 17 21 16 C19 19.5 15.5 21 11.5 21 C7.5 21 4 19 3 15 Z" {fc}/>'
+WAVE_SMALL = '<path d="M3 13 C4.5 8.5 8 5.5 11.5 5.5 C14.5 5.5 16.5 7.3 16.5 9.8 C14.6 8.4 12.4 8.8 12 11 C11.7 12.6 12.4 13.6 13.6 14 C9 15.2 4.6 15 3 13 Z" {fc}/>'
+ROCK = '<path d="M7 5 L16 3.5 L21.5 9 L20 17 L12 20 L5 16.5 L4 9 Z" {fc}/><path d="M9.5 9 L13 8 L14.5 12" stroke="#000" stroke-opacity="0.4" stroke-width="1.6" fill="none"/>'
+EYE = '<path d="M1.5 12 C4.5 6.5 8 4.5 12 4.5 C16 4.5 19.5 6.5 22.5 12 C19.5 17.5 16 19.5 12 19.5 C8 19.5 4.5 17.5 1.5 12 Z" ' + st(2) + '/><circle cx="12" cy="12" r="3.4" {fc}/>'
+FIST = ('<path d="M7 5.5 H17.5 A3 3 0 0 1 20.5 8.5 V15 C20.5 18 18.5 20 15.5 20 H10 C8 20 6.5 18.5 6.5 16.5 V13 L5 11.5 V8 Z" {fc}/>'
+        '<path d="M10.5 5.8 V10.5 M14 5.8 V10.5 M17.5 6 V10.5 M6.5 13 H11" stroke="#000" stroke-opacity="0.45" stroke-width="1.5" fill="none"/>')
+BEETLE = ('<ellipse cx="12" cy="14" rx="6" ry="7.6" {fc}/><circle cx="12" cy="5.2" r="3" {fc}/>'
+          '<path d="M12 7.5 V21.5" stroke="#000" stroke-opacity="0.45" stroke-width="1.4"/>'
+          '<path d="M6.5 10 L2.5 8 M6 14 L1.5 14 M6.5 18 L2.5 20.5 M17.5 10 L21.5 8 M18 14 L22.5 14 M17.5 18 L21.5 20.5 M10 3 L8 0.8 M14 3 L16 0.8" ' + st(1.6) + '/>')
+VOLCANO = '<path d="M1 22.5 L8 10 H16 L23 22.5 Z" {fc}/><path d="M9 10 L10.5 13 L12 11 L13.5 13 L15 10" stroke="#000" stroke-opacity="0.45" stroke-width="1.4" fill="none"/>'
+
+
+def STAR(cx, cy, r):
+    import math
+    pts = []
+    for i in range(8):
+        a = -math.pi / 2 + i * math.pi / 4
+        rr = r if i % 2 == 0 else r * 0.42
+        pts.append("%.2f %.2f" % (cx + math.cos(a) * rr, cy + math.sin(a) * rr))
+    return '<path d="M%s Z" {fc}/>' % " L".join(pts)
+
+
+def SUN(cx, cy, r, r0, r1):
+    import math
+    rays = " ".join("M%.2f %.2f L%.2f %.2f" % (cx + math.cos(a) * r0, cy + math.sin(a) * r0, cx + math.cos(a) * r1, cy + math.sin(a) * r1)
+                    for a in [i * math.pi / 4 for i in range(8)])
+    return '<circle cx="%s" cy="%s" r="%s" {fc}/><path d="%s" %s/>' % (cx, cy, r, rays, st(2))
+
+
+def METEOR(cx, cy, r):
+    """A rock flying down-left with three trailing streaks to its upper right."""
+    k = r / 5.2
+    tail = "M%.2f %.2f L%.2f %.2f M%.2f %.2f L%.2f %.2f M%.2f %.2f L%.2f %.2f" % (
+        cx + 2.6 * k, cy - 4.4 * k, cx + 8.5 * k, cy - 10 * k, cx + 4.4 * k, cy - 1.2 * k, cx + 9.5 * k, cy - 5.8 * k,
+        cx - 0.6 * k, cy - 4.8 * k, cx + 3.5 * k, cy - 9 * k)
+    return '<circle cx="%.2f" cy="%.2f" r="%.2f" {fc}/><path d="%s" %s/>' % (cx - 1 * k, cy + 1 * k, r * 0.9, tail, st(max(1.4, 2 * min(1.0, k))))
+
+
+def CRYSTAL(cx, top, h):
+    w = h * 0.42
+    return '<path d="M%.2f %.2f L%.2f %.2f L%.2f %.2f L%.2f %.2f L%.2f %.2f Z" {fc}/>' % (
+        cx, top, cx + w, top + h * 0.32, cx + w * 0.7, top + h, cx - w * 0.7, top + h, cx - w, top + h * 0.32)
+
+
 ICONS = {
     # ---- Fire
     "ability/fire_hit": flame(13.5, 1.5, 0.95) + HIT,
@@ -63,13 +112,142 @@ ICONS = {
     "ability/chill": snowflake(12, 10, 8) + '<path d="M8 21 L12 23 L16 21" ' + S + '/>',
     "ability/freeze": '<path d="M5 3 H19 L21 5 V19 L19 21 H5 L3 19 V5 Z" ' + S + '/>' + snowflake(12, 12, 5.2, 1.8),
     # a cracked block (bottom left) bursting into three flying shards
-    "ability/ice_shards": '<path d="M3 13 H11 V21 H3 Z" ' + st(1.8) + '/><path d="M5.5 15 L7 17 L6 19.5 M7 17 L9 16.5" ' + st(1.4) + '/>'
-        + '<path d="M13 9.5 L16.5 2.5 L17.5 8 Z M15 13 L22.5 10.5 L18.5 15 Z M12 6.5 L11 1.5 L14 4.5 Z" ' + F + '/>',
+    "ability/ice_shards": '<path d="M2.5 11.5 H13.5 V22.5 H2.5 Z" ' + st(2) + '/><path d="M6 14 L8 17 L6.5 20.5 M8 17 L11 16" ' + st(1.6) + '/>'
+        + '<path d="M14.5 9.5 L21.5 1.5 L19.5 11 Z M16.5 14.5 L23 12.5 L19.5 18.5 Z M9.5 8.5 L10.5 0.8 L13.8 6.5 Z" ' + F + '/>',
     # a snowflake with two broken rings expanding from it
     "ability/frost_nova": snowflake(12, 12, 4.4, 1.7)
         + '<path d="M12 4.2 A7.8 7.8 0 0 1 19.8 12 M12 19.8 A7.8 7.8 0 0 1 4.2 12" ' + st(1.8) + '/>'
         + '<path d="M21.5 9 A10 10 0 0 1 15 21.5 M2.5 15 A10 10 0 0 1 9 2.5" ' + st(1.5) + ' stroke-opacity="0.7"/>',
+    # ---- Electric
+    "ability/electric_hit": BOLT + HIT,
+    "ability/chain": '<circle cx="3.5" cy="18.5" r="2.8" {fc}/><circle cx="20.5" cy="18.5" r="2.8" {fc}/><circle cx="12" cy="4" r="2.8" {fc}/>'
+        + '<path d="M5.2 15.8 L9.2 12.4 L8 10.8 L10.6 7 M13.4 7 L16 10.8 L14.8 12.4 L18.8 15.8" ' + st(2.4) + '/>',
+    "ability/overload": '<circle cx="12" cy="12" r="9.5" ' + st(1.8) + '/>' + '<path d="M13.5 4.5 L7.5 13 H11.5 L10 19.5 L16.5 10.5 H12.5 Z" {fc}/>'
+        + '<path d="M12 0.6 V2 M12 22 V23.4 M0.6 12 H2 M22 12 H23.4" ' + st(1.6) + '/>',
+    # ---- Poison (drop + rising bubbles; water drops have no bubbles)
+    "ability/poison_tick": POISON_DROP + TICKS,
+    "ability/toxic_stack": '<path d="M12 1.5 C14 4.5 16 6.6 16 8.6 A4 4 0 0 1 8 8.6 C8 6.6 10 4.5 12 1.5 Z" {fc}/>'
+        + '<path d="M6.5 11.5 C8.3 14.2 10.2 16.1 10.2 18 A3.7 3.7 0 0 1 2.8 18 C2.8 16.1 4.7 14.2 6.5 11.5 Z" {fc}/>'
+        + '<path d="M17.5 11.5 C19.3 14.2 21.2 16.1 21.2 18 A3.7 3.7 0 0 1 13.8 18 C13.8 16.1 15.7 14.2 17.5 11.5 Z" {fc}/>',
+    "ability/heal_suppression": '<path d="M12 21 C5 16 2 12.5 2 8.6 A4.8 4.8 0 0 1 12 6.3 A4.8 4.8 0 0 1 22 8.6 C22 12.5 19 16 12 21 Z" ' + st(2) + '/>'
+        + '<path d="M9 11 H15 M12 8 V14" ' + st(2) + ' stroke-opacity="0.45"/><path d="M3 21 L21 3" ' + st(2.4) + '/>',
+    "ability/contagion": '<path d="M12 3 C14.2 6.2 16.4 8.4 16.4 10.6 A4.4 4.4 0 0 1 7.6 10.6 C7.6 8.4 9.8 6.2 12 3 Z" {fc}/>'
+        + '<circle cx="4" cy="20" r="2.4" {fc}/><circle cx="20" cy="20" r="2.4" {fc}/>'
+        + '<path d="M9 16.5 L6 18.5 M15 16.5 L18 18.5" ' + st(1.8) + ' stroke-dasharray="1.6 2"/>',
+    # ---- Water
+    "ability/water_hit": WAVE + HIT,
+    "ability/wet": '<path d="M12 2 C14.5 5.6 17 8.2 17 10.8 A5 5 0 0 1 7 10.8 C7 8.2 9.5 5.6 12 2 Z" {fc}/>'
+        + '<path d="M6 18 V20 M12 19 V22.5 M18 18 V20" ' + st(2) + '/>',
+    "ability/push": WAVE_SMALL + '<path d="M3 19 H20 M15.5 14.5 L20 19 L15.5 23.5" ' + st(2.2) + '/>',
+    "ability/wave": '<path d="M1.5 19 C4 19 5 15 7.5 11 C10.5 6.5 15.5 3.5 20 6 C16 6 14.5 9 15.5 11.5 C16.5 14 19.5 14 22.5 12.5 V22.5 H1.5 Z" {fc}/>',
+    # ---- Stone
+    "ability/stone_hit": ROCK + HIT,
+    "ability/armor_shred": '<path d="M12 2 L20.5 5 V11 C20.5 16 17 19.6 12 22 C7 19.6 3.5 16 3.5 11 V5 Z" ' + st(2) + '/>'
+        + '<path d="M13.5 3.5 L10.5 9.5 L14 12 L10 20" ' + st(2) + '/>',
+    "ability/fragments": '<path d="M8.5 9 L14.5 7.5 L17 12.5 L13.5 16.5 L7.5 15 Z" {fc}/>'
+        + '<path d="M2 4.5 L6 3 L6.5 7 Z M18.5 2 L22.5 4.5 L19 7 Z M18 19 L22 17.5 L21.5 22 Z M3 18 L6.5 20.5 L2.5 22.5 Z" {fc}/>',
+    "ability/concussion": STAR(6, 10.5, 3.6) + STAR(13.5, 6, 4.2) + STAR(19, 13, 3.4) + '<path d="M2 19 C8 23 16 23 22 19" ' + st(2.2) + '/>',
+    "ability/light_beam": '<path d="M2.5 21.5 L18 6" ' + st(4) + '/>' + '<circle cx="19.5" cy="4.5" r="3" {fc}/>'
+        + '<path d="M19.5 -0.2 V0.2 M23.8 4.5 H23.4 M22.6 1.4 L22.3 1.7" ' + st(1.6) + '/>',
+    "ability/dazzle": EYE + '<path d="M3 3 L21 21" ' + st(2.2) + '/>',
+    "ability/pierce": '<path d="M7 4 V20 M13 4 V20" ' + st(2) + ' stroke-opacity="0.55"/>' + '<path d="M1.5 12 H20 M16 7.5 L21 12 L16 16.5" ' + st(2.2) + '/>',
+    "ability/illuminate": SUN(12, 12, 4.4, 8.8, 10.8),
+    # ---- Blood
+    "ability/bleed": BLOOD_DROP + '<path d="M3.5 21 H6.5 M10.5 21 H13.5 M17.5 21 H20.5" ' + st(2) + '/>',
+    "ability/intensity": '<path d="M4 14 C5 15.6 6.2 16.8 6.2 18 A2.2 2.2 0 0 1 1.8 18 C1.8 16.8 3 15.6 4 14 Z" {fc}/>'
+        + '<path d="M10.5 9.5 C12 11.8 13.6 13.6 13.6 15.4 A3.1 3.1 0 0 1 7.4 15.4 C7.4 13.6 9 11.8 10.5 9.5 Z" {fc}/>'
+        + '<path d="M18.5 3 C20.6 6.2 22.6 8.6 22.6 11 A4.1 4.1 0 0 1 14.4 11 C14.4 8.6 16.4 6.2 18.5 3 Z" {fc}/>',
+    "ability/rupture": '<path d="M12 6 C13.8 8.7 15.6 10.7 15.6 12.6 A3.6 3.6 0 0 1 8.4 12.6 C8.4 10.7 10.2 8.7 12 6 Z" {fc}/>'
+        + '<path d="M12 1 V3.5 M20.5 4.5 L18.6 6.4 M23 13 H20.5 M3.5 4.5 L5.4 6.4 M1 13 H3.5 M6 21 L7.6 19 M18 21 L16.4 19" ' + st(2) + '/>',
+    # ---- Meteor
+    "ability/meteor_strike": '<circle cx="10.5" cy="13.5" r="6.6" {fc}/>'
+        + '<path d="M15.2 6.8 L21.5 0.8 M17.6 10.6 L23 5.6 M11.2 5.8 L15.6 1.4" ' + st(2) + '/>',
+    "ability/meteor_area": '<ellipse cx="12" cy="17" rx="10" ry="4.5" ' + st(2) + '/>' + '<ellipse cx="12" cy="17" rx="4.5" ry="1.8" {fc}/>'
+        + '<path d="M12 2.5 V9 M5.5 5.5 L8 10 M18.5 5.5 L16 10" ' + st(2) + '/>',
+    "ability/meteor_fragments": '<circle cx="12" cy="12" r="4.6" {fc}/>'
+        + '<path d="M2 3 L6.5 4 L4 7.5 Z M22 3 L20 7.5 L17.5 4 Z M2.5 21 L4 16.5 L7 19.5 Z M21.5 21 L17 19.5 L20 16.5 Z" {fc}/>',
+    "ability/meteor_shower": METEOR(8, 6.5, 2.6) + METEOR(18.5, 9, 2.6) + METEOR(12, 17, 2.8),
+    # ---- Volcano
+    "ability/lava_blob": VOLCANO + '<circle cx="18.5" cy="4" r="2.6" {fc}/><path d="M12 7.5 C13.5 4.5 15 3.8 16 3.8" ' + st(1.6) + ' stroke-dasharray="1.4 1.8"/>',
+    "ability/splash": '<path d="M12 4 C13.8 6.6 15.4 8.4 15.4 10.2 A3.4 3.4 0 0 1 8.6 10.2 C8.6 8.4 10.2 6.6 12 4 Z" {fc}/>'
+        + '<path d="M2 21 H22 M4.5 17 L2.5 13.5 M8 16.5 L7 12.5 M16 16.5 L17 12.5 M19.5 17 L21.5 13.5" ' + st(2) + '/>',
+    "ability/wide_eruption": VOLCANO + '<circle cx="5" cy="4" r="2" {fc}/><circle cx="12" cy="2.6" r="2" {fc}/><circle cx="19" cy="4" r="2" {fc}/>',
+    "ability/lava_pool": '<path d="M2 17 C2 13.8 6.5 12.5 12 12.5 C17.5 12.5 22 13.8 22 17 C22 20.2 17.5 21.5 12 21.5 C6.5 21.5 2 20.2 2 17 Z" {fc}/>'
+        + '<circle cx="8" cy="8" r="2" ' + st(1.6) + '/><circle cx="15" cy="5" r="1.4" ' + st(1.5) + '/><circle cx="17" cy="9.5" r="1" {fc}/>',
+    # ---- Golem
+    "ability/golem_punch": FIST + '<path d="M1.5 9 H4.5 M1.5 13 H4 M1.5 17 H4.5" ' + st(1.8) + '/>',
+    "ability/stone_skin": '<path d="M12 1.8 L21 5 V11 C21 16.6 17.3 20.3 12 22.6 C6.7 20.3 3 16.6 3 11 V5 Z" {fc}/>'
+        + '<path d="M7 9 L11 7.5 L12.5 11 L9 13 Z M13.5 13.5 L17 12.5 L16 16.5 L12.5 17 Z" fill="#000" fill-opacity="0.45"/>',
+    "ability/ground_slam": '<path d="M6 1.5 H18 A2 2 0 0 1 20 3.5 V10 L17.5 12.5 H6.5 L4 10 V3.5 A2 2 0 0 1 6 1.5 Z" {fc}/>'
+        + '<path d="M9 1.8 V6.5 M12.5 1.8 V6.5 M16 1.8 V6.5" stroke="#000" stroke-opacity="0.45" stroke-width="1.4"/>'
+        + '<path d="M1 18 H23 M12 14.5 V18 L9 22.5 M12 18 L16 22 M5.5 18 L3 22 M18.5 18 L21 22" ' + st(2) + '/>',
+    "ability/beetle_bite": BEETLE,
+    "ability/brood": '<ellipse cx="7" cy="14.5" rx="4" ry="5.4" {fc}/><ellipse cx="17" cy="14.5" rx="4" ry="5.4" {fc}/><ellipse cx="12" cy="7.5" rx="4" ry="5.4" {fc}/>',
+    "ability/swarm_focus": '<circle cx="12" cy="12" r="8" ' + st(2) + '/><path d="M12 1 V6 M12 18 V23 M1 12 H6 M18 12 H23" ' + st(2) + '/>'
+        + '<circle cx="12" cy="12" r="2.6" {fc}/>',
+    # ---- Mana
+    "ability/mana_siphon": CRYSTAL(12, 3, 8.5) + '<path d="M1.5 20 H7 M4.5 17 L7.5 20 L4.5 23 M22.5 20 H17 M19.5 17 L16.5 20 L19.5 23" ' + st(1.8) + '/>',
+    "ability/mana_mark": '<circle cx="12" cy="12" r="9.5" ' + st(1.8) + '/>' + '<path d="M12 5.5 L17 12 L12 18.5 L7 12 Z" {fc}/>',
+    "ability/crystallize": CRYSTAL(12, 2, 9) + CRYSTAL(5.5, 9, 5.5) + CRYSTAL(18.5, 9, 5.5),
+    # ---- Statuses (shown on enemies / tooltips)
+    "status/burn": flame(12, 2, 0.95),
+    "status/poison": POISON_DROP,
+    "status/bleed": BLOOD_DROP,
+    "status/slow": '<path d="M2 4 L7 9 L2 14 M8.5 4 L13.5 9 L8.5 14" ' + st(2.2) + ' stroke-opacity="0.45"/>'
+        + '<path d="M19 5 V20 M15.5 16.5 L19 20 L22.5 16.5" ' + st(2.2) + '/><path d="M2 20 H13.5" ' + st(2.2) + '/>',
+    "status/cold": snowflake(12, 12, 9.5),
+    "status/wet": '<path d="M7 3 C8.6 5.4 10.2 7.2 10.2 9 A3.2 3.2 0 0 1 3.8 9 C3.8 7.2 5.4 5.4 7 3 Z" {fc}/>'
+        + '<path d="M16.5 9 C18.4 11.8 20.2 13.8 20.2 15.8 A3.7 3.7 0 0 1 12.8 15.8 C12.8 13.8 14.6 11.8 16.5 9 Z" {fc}/>'
+        + '<path d="M6 16 V18 M9 19 V22" ' + st(2) + '/>',
+    "status/shred": '<path d="M12 2 L20.5 5 V11 C20.5 16 17 19.6 12 22 C7 19.6 3.5 16 3.5 11 V5 Z" {fc}/>'
+        + '<path d="M13.6 2.6 L10.4 9.4 L13.8 12 L10.2 21.4" stroke="#000" stroke-width="2.2" stroke-opacity="0.75" fill="none"/>',
+    "status/blind": EYE + '<path d="M3 3 L21 21" ' + st(2.2) + '/>',
+    "status/lit": SUN(12, 12, 4.6, 8.6, 11),
+    "status/stun": STAR(6, 10, 3) + STAR(14, 6.5, 3.6) + STAR(18.5, 14, 3) + '<path d="M2.5 19 C8 22 16 22 21.5 19" ' + st(1.8) + '/>',
+    "status/charge": BOLT,
+    "status/mana_mark": '<circle cx="12" cy="12" r="9.5" ' + st(1.8) + '/>' + '<path d="M12 5.5 L17 12 L12 18.5 L7 12 Z" {fc}/>',
+    # ---- Passives (tier shown by a I-V badge, never inside the glyph)
+    "passive/swift_decay": '<path d="M5 2 H19 M5 22 H19 M7 2 C7 8 12 9.5 12 12 C12 14.5 7 16 7 22 M17 2 C17 8 12 9.5 12 12 C12 14.5 17 16 17 22" ' + st(2) + '/>'
+        + '<path d="M9 20 L12 16.5 L15 20 Z" {fc}/><path d="M21.5 6 L23 4.5 M21.5 10 H23.5" ' + st(1.6) + '/>',
+    "passive/chain_master": '<rect x="1.5" y="8" width="10" height="8" rx="4" ' + st(2.2) + '/><rect x="12.5" y="8" width="10" height="8" rx="4" ' + st(2.2) + '/>'
+        + '<path d="M8.5 12 H15.5" ' + st(2.2) + '/>',
+    "passive/lingering": '<circle cx="11" cy="13" r="8.5" ' + st(2) + '/><path d="M11 8 V13 L14.5 15" ' + st(2) + '/>'
+        + '<path d="M17 3.5 H23 M20 0.5 V6.5" ' + st(2) + '/>',
+    "passive/breaking_point": '<path d="M2 18 H22" ' + st(2) + ' stroke-opacity="0.5"/><path d="M4 18 V13 M9 18 V10 M14 18 V7" ' + st(3) + '/>'
+        + '<path d="M19 18 V3" ' + st(3) + '/><path d="M16.5 7 L19 3 L21.5 7" ' + st(2) + '/>',
+    "passive/expanse": '<circle cx="12" cy="12" r="3" {fc}/><path d="M12 1.5 V7 M9.5 4 L12 1.5 L14.5 4 M12 22.5 V17 M9.5 20 L12 22.5 L14.5 20 M1.5 12 H7 M4 9.5 L1.5 12 L4 14.5 M22.5 12 H17 M20 9.5 L22.5 12 L20 14.5" ' + st(2) + '/>',
+    "passive/soul_tether": '<circle cx="6" cy="16" r="4" {fc}/><circle cx="18" cy="8" r="4" ' + st(2) + '/><path d="M9.5 13.5 C11 11 12.5 10.5 14.5 10" ' + st(2) + ' stroke-dasharray="1.8 2"/>',
+    "passive/echo": '<circle cx="5" cy="12" r="3" {fc}/><path d="M10 6 A8 8 0 0 1 10 18 M14.5 3 A12 12 0 0 1 14.5 21 M19 0.5 A15.5 15.5 0 0 1 19 23.5" ' + st(2) + '/>',
+    "passive/blood_oath": '<path d="M19.5 1.5 L22.5 4.5 L10 17 L7 14 Z" {fc}/><path d="M5 12 L12 19 M6 18 L3 21" ' + st(2.2) + '/>'
+        + '<path d="M18 15 C19.4 17 20.6 18.4 20.6 19.8 A2.6 2.6 0 0 1 15.4 19.8 C15.4 18.4 16.6 17 18 15 Z" {fc}/>',
+    "passive/momentum": '<path d="M2 5 L9 12 L2 19 M9 5 L16 12 L9 19 M16 5 L23 12 L16 19" ' + st(2.4) + '/>',
+    "passive/harvest": '<path d="M3 22 L11 14" ' + st(2.6) + '/><path d="M10 15 C6.5 8.5 9 2.5 16 1.5 C20.5 1 23.5 4 22.5 7.5 C20 4.5 15 4.5 13 8.5 C12 10.6 11.6 12.8 10 15 Z" {fc}/>',
 }
+
+
+# user, 2026-11-02: single-colour glyphs, each tinted with its family's colour (rune.* tokens) for recognition;
+# passives stay bone (icon.fg). The tint is applied by the context in Penpot / Godot, the glyph stays one colour.
+TINT = {"fire": "#FF9A3C", "ice": "#A6E2F7", "electric": "#B79BFF", "poison": "#A6E35C", "water": "#5AA8F0", "stone": "#C9B796",
+        "light": "#F6E08A", "blood": "#E4505E", "meteor": "#FF74DA", "volcano": "#FF6A1A", "golem": "#6FF0D0", "hive": "#F7C452",
+        "mana": "#D6FFF4"}
+FAMILY = {"fire_hit": "fire", "burn": "fire", "fire_trail": "fire", "ice_hit": "ice", "chill": "ice", "freeze": "ice",
+          "ice_shards": "ice", "frost_nova": "ice", "electric_hit": "electric", "chain": "electric", "overload": "electric",
+          "poison_tick": "poison", "toxic_stack": "poison", "heal_suppression": "poison", "contagion": "poison",
+          "water_hit": "water", "wet": "water", "push": "water", "wave": "water", "stone_hit": "stone", "armor_shred": "stone",
+          "fragments": "stone", "concussion": "stone", "light_beam": "light", "dazzle": "light", "pierce": "light",
+          "illuminate": "light", "bleed": "blood", "intensity": "blood", "rupture": "blood", "meteor_strike": "meteor",
+          "meteor_area": "meteor", "meteor_fragments": "meteor", "meteor_shower": "meteor", "lava_blob": "volcano",
+          "splash": "volcano", "wide_eruption": "volcano", "lava_pool": "volcano", "golem_punch": "golem",
+          "stone_skin": "golem", "ground_slam": "golem", "beetle_bite": "hive", "brood": "hive", "swarm_focus": "hive",
+          "mana_siphon": "mana", "mana_mark": "mana", "crystallize": "mana",
+          "status/burn": "fire", "status/poison": "poison", "status/bleed": "blood", "status/slow": "ice", "status/cold": "ice",
+          "status/wet": "water", "status/shred": "stone", "status/blind": "light", "status/lit": "light", "status/stun": "stone",
+          "status/charge": "electric", "status/mana_mark": "mana"}
+
+
+def tint(name: str) -> str:
+    key = name if name.startswith("status/") else name.split("/")[-1]
+    return TINT.get(FAMILY.get(key, ""), FG)
 
 
 def svg(body: str, c: str = FG) -> str:
@@ -84,6 +262,8 @@ def preview(out: Path) -> None:
     for name, body in ICONS.items():
         f = tmp / (name.replace("/", "__") + ".svg")
         f.write_text(svg(body))
+        (tmp / (f.stem + "_tint.svg")).write_text(svg(body, tint(name)))
+        subprocess.run(["rsvg-convert", "-w", "24", "-h", "24", str(tmp / (f.stem + "_tint.svg")), "-o", str(tmp / (f.stem + "_tint24.png"))], check=True)
         for px in (24, 48):
             png = tmp / ("%s_%d.png" % (f.stem, px))
             subprocess.run(["rsvg-convert", "-w", str(px), "-h", str(px), str(f), "-o", str(png)], check=True)
@@ -93,9 +273,10 @@ def preview(out: Path) -> None:
     for name in ICONS:
         stem = name.replace("/", "__")
         cell = tmp / ("cell_" + stem + ".png")
-        subprocess.run(["magick", "-size", "120x96", "xc:#141418",
+        subprocess.run(["magick", "-size", "124x96", "xc:#141418",
                         str(tmp / (stem + "_24.png")), "-geometry", "+12+20", "-composite",
-                        str(tmp / (stem + "_48.png")), "-geometry", "+50+8", "-composite",
+                        str(tmp / (stem + "_48.png")), "-geometry", "+44+8", "-composite",
+                        str(tmp / (stem + "_tint24.png")), "-geometry", "+92+20", "-composite",
                         "-fill", "#8C877D", "-pointsize", "10", "-annotate", "+6+88", name.split("/")[-1], str(cell)], check=True)
         cells.append(str(cell))
     subprocess.run(["magick", "montage", *cells, "-tile", "8x", "-geometry", "+2+2", "-background", "#0C0C0F", str(out)], check=True)
