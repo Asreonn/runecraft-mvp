@@ -25,7 +25,7 @@ var spin_speed := 0.18
 var charge := 0.0                # 0..1 craft animation
 var flash := 0.0
 var sparks: Array = []
-const CIRCLE_C := Vector2(112, 116)
+const CIRCLE_C := Vector2(116, 126)
 const DISC_D := 226.0
 const SLOT_R := 84.0
 const AB := 46.0                 # ability socket size
@@ -35,7 +35,7 @@ const COL_X := 250.0             # output column
 func _init(g, h) -> void:
 	game = g
 	hud = h
-	custom_minimum_size = Vector2(388, 236)
+	custom_minimum_size = Vector2(388, 254)
 	mouse_filter = Control.MOUSE_FILTER_PASS
 	base_slot = Slot.new(game, "base", -1, Vector2(64, 64))
 	base_slot.hint = "+"
@@ -280,6 +280,54 @@ func _craft() -> void:
 	)
 
 
+const NEST_R := [0.0, 27.0, 12.0]      # circle radius per nesting level (1: donor around its socket, 2: its grafts)
+const NEST_BOX := [0.0, 11.0, 7.0]
+
+
+## Draws `node`'s rune circle around `c` (level 1 = a donor in a base socket, 2 = a graft of that donor).
+func _nested(c: Vector2, node: Dictionary, level: int, out_ang: float) -> void:
+	if level >= NEST_R.size() or not game.spec.runes.has(node.rune):
+		return
+	var abilities: Array = game.spec.runes[node.rune].abilities
+	var col := _rune_col(node)
+	var r: float = NEST_R[level]
+	var bs: float = NEST_BOX[level]
+	var turn := spin * (0.6 if level == 1 else -1.1)
+	draw_arc(c, r, 0.0, TAU, 40, Color(col, 0.22), 1.0, true)
+	draw_arc(c, r + 2.5, turn, turn + PI * 0.6, 12, Color(col, 0.35), 1.0, true)
+	var pick := str(node.get("pick", ""))
+	var n := abilities.size()
+	for i in n:
+		var ab: Dictionary = abilities[i]
+		# the boxes fan out away from the parent, so nested circles do not run back into the centre
+		var ang: float = out_ang + PI + TAU * (float(i) + 0.5) / float(n) + turn * 0.15
+		var p := c + Vector2(cos(ang), sin(ang)) * r
+		var rect := Rect2(p - Vector2(bs, bs) * 0.5, Vector2(bs, bs))
+		var locked: bool = int(ab.grade) > int(node.grade)
+		var lit: bool = pick == "" or pick == ab.id          # legacy nodes export every open ability
+		var fill := Color(0.07, 0.07, 0.09, 0.95)
+		draw_rect(rect, fill)
+		if locked:
+			draw_rect(rect, Color(S.TRIM_DARK, 0.6), false, 1.0)
+			continue
+		draw_rect(rect.grow(-2.0), Color(col, 0.85 if lit else 0.18))
+		draw_rect(rect, Color(col if lit else S.TRIM_DARK, 0.9), false, 1.0)
+		var kids: Array = node.get("grafts", {}).get(ab.id, [])
+		if lit and not kids.is_empty():
+			draw_line(c.lerp(p, 0.2), p, Color(col, 0.35), 1.0, true)
+			for k in kids.size():
+				var kid = kids[k]
+				if not (kid is Dictionary):
+					continue
+				_nested(p, kid, level + 1, ang)
+				if level + 1 < NEST_R.size():
+					# the graft itself: a tiny rune icon on the small circle, toward the outside
+					var ka: float = ang + (float(k) - (kids.size() - 1) * 0.5) * 0.7
+					var kp: Vector2 = p + Vector2(cos(ka), sin(ka)) * (NEST_R[level + 1] + 5.0)
+					var ks := 9.0
+					draw_texture_rect(UISkin.tex("rune_%s_g%d" % [kid.rune, clampi(int(kid.grade), 1, 5)]), Rect2(kp - Vector2(ks, ks) * 0.5, Vector2(ks, ks)), false)
+
+
 func _rune_col(node) -> Color:
 	if node == null:
 		return S.TRIM_LIGHT
@@ -332,6 +380,14 @@ func _draw() -> void:
 	draw_line(Vector2(ax - 8, ay + 1), Vector2(ax + 12, ay + 1), Color(0, 0, 0, 0.6), 4.0, true)
 	draw_line(Vector2(ax - 8, ay), Vector2(ax + 12, ay), ac, 3.0, true)
 	draw_colored_polygon(tri, ac)
+	# nested rune circles (user, 2026-11-02: "the deeper it goes, the more magic circles"): around every filled
+	# socket the donor's own circle with its abilities as small boxes, the picked one lit; that ability's grafts sit
+	# on an even smaller circle around it. Visual only: the big sockets stay the interactive parts.
+	if picker == null or not picker.visible:
+		for a in ab_slots:
+			if a.locked or a.slot.node == null:
+				continue
+			_nested(a.slot.position + Vector2(AB, AB) * 0.5, a.slot.node, 1, a.ang)
 	# crafting flash (only while the craft plays)
 	if charge > 0.0 or flash > 0.0:
 		draw_texture_rect(UISkin.tex("vfx_ring"), Rect2(c - Vector2(60, 60) * (1.0 + charge), Vector2(120, 120) * (1.0 + charge)), false, Color(rune, 0.5 * (charge + flash)))
