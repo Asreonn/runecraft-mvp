@@ -44,6 +44,15 @@ var _last_wave_state := ""
 var tabs := {}
 var pages := {}
 var current_tab := "craft"
+var right_panel: Control
+var panel_handle: Button
+var panel_collapsed := false
+var craft_scroll: ScrollContainer
+var rune_shop_scroll: ScrollContainer
+var _panel_slide: Tween
+var tip_layer: CanvasLayer
+var fx_canvas: CanvasLayer
+var _tab_flashes := {}
 var table
 var struct_tree
 var struct_cap: RichTextLabel
@@ -77,7 +86,6 @@ var tower_card: Control
 var tower_ring: Control                 # the selected tower's options, around the tower in the world (tower_ring.gd)
 var counters: Dictionary = {}           # top-left stock counters: key -> [number label, small label]
 var castle_bar: Control                 # castle HP bar above the castle (castle_bar.gd)
-var graft_badges: Control               # which donor families fire, above each tower's rune (graft_badges.gd)
 var sock_slot
 var tower_name: Label
 var tower_info: Label
@@ -133,7 +141,10 @@ func setup(g) -> void:
 	fx_layer.set_anchors_preset(Control.PRESET_FULL_RECT)
 	fx_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	fx_layer.draw.connect(_draw_fx)
-	root.add_child(fx_layer)
+	fx_canvas = CanvasLayer.new()
+	fx_canvas.layer = 90
+	add_child(fx_canvas)
+	fx_canvas.add_child(fx_layer)
 	shown_mana = game.mana
 	shown_stones = game.stones
 	game.changed.connect(func(): _dirty = true)     # coalesced: at most one refresh per frame
@@ -146,6 +157,7 @@ func setup(g) -> void:
 	pack_stage.setup(self)
 	refresh()
 	_intro()
+	set_panel_collapsed(bool(game.settings.get("panel_collapsed", false)), false, false)
 
 
 # ------------------------------------------------------------------ helpers
@@ -172,13 +184,18 @@ func _veil() -> void:
 
 func _right_panel() -> void:
 	var holder := Control.new()
+	right_panel = holder
 	holder.name = "RightPanel"
 	# anchored to the right edge so wider / narrower screens keep the panel flush (1920×1080 is the reference)
 	holder.anchor_left = 1.0; holder.anchor_right = 1.0; holder.anchor_top = 0.0; holder.anchor_bottom = 1.0
 	holder.offset_left = -PANEL_W - 16; holder.offset_right = -16; holder.offset_top = 16; holder.offset_bottom = -16
 	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	holder.set_meta("slide", Vector2(48, 0))
 	root.add_child(holder)
+	panel_handle = HW.btn("", "btn", Vector2(32, 64), "", func(): set_panel_collapsed(not panel_collapsed))
+	panel_handle.name = "PanelHandle"
+	panel_handle.position = Vector2(-32, 84)
+	panel_handle.focus_mode = Control.FOCUS_NONE
+	holder.add_child(panel_handle)
 	var panel := Panel.new()                  # Penpot panel art as a 9-slice, so the panel follows the screen height
 	panel.add_theme_stylebox_override("panel", UISkin.box("panel_right", Vector4(40, 40, 40, 40)))
 	panel.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -238,6 +255,7 @@ func _page(content: Rect2) -> VBoxContainer:
 
 
 func select_tab(key: String, animate := true) -> void:
+	set_panel_collapsed(false, animate)
 	if merchant_panel != null and merchant_panel.is_open:
 		close_merchant()
 	var prev := current_tab
@@ -267,6 +285,37 @@ func select_tab(key: String, animate := true) -> void:
 	_dirty = true
 
 
+## Only the right panel moves; world/camera/centre anchors always use the whole viewport.
+func set_panel_collapsed(value: bool, animate := true, persist := true) -> void:
+	var changed_state := panel_collapsed != value
+	panel_collapsed = value
+	if right_panel == null:
+		return
+	if _panel_slide != null and _panel_slide.is_running():
+		_panel_slide.kill()
+	var left := 0.0 if value else -float(PANEL_W) - 16.0
+	var right := float(PANEL_W) if value else -16.0
+	if animate and changed_state:
+		_panel_slide = create_tween().set_parallel(true)
+		_panel_slide.tween_property(right_panel, "offset_left", left, 0.24).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		_panel_slide.tween_property(right_panel, "offset_right", right, 0.24).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	else:
+		right_panel.offset_left = left
+		right_panel.offset_right = right
+	panel_handle.text = "‹" if value else "›"
+	panel_handle.tooltip_text = T.t("panel_expand" if value else "panel_collapse")
+	if value:
+		close_merchant()
+		hide_tip(tip_owner)
+		if table != null and table.picker.visible:
+			table.picker.cancel()
+	if current_tab == "menu":
+		game.set_menu_pause(not value)
+		veil.visible = not value
+	if persist and changed_state:
+		game.apply_setting("panel_collapsed", value)
+
+
 func _intro() -> void:
 	var i := 0
 	for c in root.get_children():
@@ -289,7 +338,9 @@ func _intro() -> void:
 
 # ------------------------------------------------------------------ interactions
 
-func on_drag_start() -> void:
+func on_drag_start(source_kind := "") -> void:
+	if source_kind == "socket":
+		select_tab("craft")
 	drag_hint = ""
 	drag_hint_owner = null
 
@@ -438,7 +489,14 @@ func show_banner(t: String, c := S.TRIM_LIGHT) -> void:
 
 
 func show_structure_of(which: String, ability := "") -> void:
+	set_panel_collapsed(false)
+	select_tab("craft")
 	craft_ui.show_structure_of(which, ability)
+	# the structure tree sits under the rune table in the craft scroll: bring it into view (AF7 layout)
+	if craft_scroll != null and struct_tree != null:
+		await get_tree().process_frame
+		if is_instance_valid(struct_tree):
+			craft_scroll.ensure_control_visible(struct_tree)
 
 
 func show_tip(text: String, owner: Control) -> void:
@@ -455,6 +513,7 @@ func _shop_entry_page(content: Rect2) -> Control:
 	return v
 
 func open_merchant(id := "castle") -> void:
+	set_panel_collapsed(false)
 	if merchant_panel == null:
 		return
 	if current_tab == "menu":
@@ -466,6 +525,14 @@ func close_merchant() -> void:
 		merchant_panel.close_panel()
 
 func _input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_TAB:
+		if inspector != null and inspector.visible:
+			return
+		if pack_stage != null and pack_stage.visible:
+			return
+		set_panel_collapsed(not panel_collapsed)
+		get_viewport().set_input_as_handled()
+		return
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
 		if pack_stage != null and pack_stage.visible:
 			pack_stage.request_close()
@@ -473,3 +540,53 @@ func _input(event: InputEvent) -> void:
 		elif merchant_panel != null and merchant_panel.is_open:
 			close_merchant()
 			get_viewport().set_input_as_handled()
+
+
+## Animate an already delivered item. Storage changes happen synchronously before this cosmetic feedback.
+func animate_purchase(item: Dictionary, source: Control) -> void:
+	var armory: bool = item.has("tower") or item.has("passive")
+	var key := "shop" if armory else "craft"
+	var bag: Array = game.armory if armory else game.inventory
+	var slots: Array = armory_slots if armory else inv_slots
+	var index := -1
+	for i in bag.size():
+		if is_same(bag[i], item):
+			index = i
+			break
+	if index < 0:
+		index = bag.find(item)
+	var start: Vector2 = source.get_global_rect().get_center()
+	var target: Control = panel_handle if panel_collapsed else tabs[key]
+	var shown: bool = not panel_collapsed and current_tab == key and (merchant_panel == null or not merchant_panel.is_open) and (pack_stage == null or not pack_stage.visible)
+	if shown and index >= 0 and index < slots.size():
+		target = slots[index]
+		if key == "shop":
+			var parent := target.get_parent()
+			while parent != null and not parent is ScrollContainer:
+				parent = parent.get_parent()
+			if parent is ScrollContainer:
+				parent.ensure_control_visible(target)
+	else:
+		flash_tab(key)
+	var ghost = Slot.new(game, "flight", -1, Vector2(52, 52))
+	ghost.set_node(item.duplicate(true))
+	ghost.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ghost.position = start - Vector2(26, 26)
+	ghost.size = Vector2(52, 52)
+	fx_layer.add_child(ghost)
+	var dest: Vector2 = target.get_global_rect().get_center() - Vector2(26, 26)
+	var tw := create_tween().set_parallel(true)
+	tw.tween_property(ghost, "position", dest, 0.34).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tw.tween_property(ghost, "scale", Vector2(0.65, 0.65), 0.34)
+	tw.chain().tween_callback(ghost.queue_free)
+
+
+func flash_tab(key: String) -> void:
+	if _tab_flashes.has(key) and _tab_flashes[key].is_valid():
+		_tab_flashes[key].kill()
+	var button: Control = tabs[key]
+	var tw := create_tween()
+	_tab_flashes[key] = tw
+	for i in 2:
+		tw.tween_property(button, "modulate", Color(1.7, 1.45, 1.9), 0.12)
+		tw.tween_property(button, "modulate", Color.WHITE, 0.2)

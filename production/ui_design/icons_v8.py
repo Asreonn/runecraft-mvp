@@ -279,6 +279,46 @@ ICONS = {
     "pack/tower_focus": tower_pack("focus"),
     "pack/tower_trapper": tower_pack("trapper"),
     "pack/tower_any": tower_pack(None),
+    # ---- UI / menu glyphs (AF11, user 2026-11-03: "menu icons should fit the new icon system")
+    "ui/castle": '<path d="M2 22.5 V9 H5 V11 H7.5 V9 H10.5 V11 H13.5 V9 H16.5 V11 H19 V9 H22 V22.5 Z" {fc}/>'
+        + '<path d="M9.5 22.5 V17.5 A2.5 2.5 0 0 1 14.5 17.5 V22.5" fill="#000" fill-opacity="0.55"/>'
+        + '<path d="M10 2 V7 M10 2 L15 3.5 L10 5" ' + S + '/>',
+    "ui/tower": '<path d="M5 2 H8.5 V4.5 H10.5 V2 H13.5 V4.5 H15.5 V2 H19 V8 L17.5 9.5 V22.5 H6.5 V9.5 L5 8 Z" {fc}/>'
+        + '<path d="M10.5 22.5 V18 A1.5 1.5 0 0 1 13.5 18 V22.5 M12 11.5 V14" stroke="#000" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
+    "ui/craft": '<circle cx="12" cy="12" r="10" ' + st(1.8) + '/><path d="M12 4 L19 16 H5 Z M12 20 L5 8 H19 Z" ' + st(1.6) + '/><circle cx="12" cy="12" r="2.2" {fc}/>',
+    "ui/enemy": '<path d="M12 2 C6.5 2 3 5.8 3 10.6 C3 13.6 4.4 15.6 6.5 16.8 V20.5 A1.5 1.5 0 0 0 8 22 H16 A1.5 1.5 0 0 0 17.5 20.5 V16.8 C19.6 15.6 21 13.6 21 10.6 C21 5.8 17.5 2 12 2 Z" {fc}/>'
+        + '<circle cx="8.6" cy="11" r="2.4" fill="#000" fill-opacity="0.6"/><circle cx="15.4" cy="11" r="2.4" fill="#000" fill-opacity="0.6"/>'
+        + '<path d="M10 17.5 V22 M14 17.5 V22" stroke="#000" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
+    "ui/exit": '<path d="M3 2 H14 V22 H3 Z" {fc}/><circle cx="11" cy="12.5" r="1.3" fill="#000" fill-opacity="0.6"/>'
+        + '<path d="M16 12 H22.5 M19.5 9 L22.5 12 L19.5 15" ' + S + '/>',
+    "ui/save": '<path d="M3 3 A1 1 0 0 1 4 2 H17.5 L22 6.5 V21 A1 1 0 0 1 21 22 H4 A1 1 0 0 1 3 21 Z" {fc}/>'
+        + '<path d="M7 2.8 H16 V8 H7 Z" fill="#000" fill-opacity="0.5"/><path d="M6.5 13 H17.5 V21 H6.5 Z" fill="#000" fill-opacity="0.35"/>',
+    "ui/load": '<path d="M2 5 A1 1 0 0 1 3 4 H9 L11 6.5 H21 A1 1 0 0 1 22 7.5 V20 A1 1 0 0 1 21 21 H3 A1 1 0 0 1 2 20 Z" {fc}/>'
+        + '<path d="M12 9.5 V17 M8.8 14 L12 17.2 L15.2 14" stroke="#000" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
+    "ui/shop": '<path d="M2 8 L4 2.5 H20 L22 8 C22 9.8 20.6 11 19 11 C17.4 11 16 9.8 16 8 C16 9.8 14.6 11 13 11 H11 C9.4 11 8 9.8 8 8 C8 9.8 6.6 11 5 11 C3.4 11 2 9.8 2 8 Z" {fc}/>'
+        + '<path d="M4 12.5 V22 H20 V12.5" ' + st(2) + '/><path d="M9 22 V16.5 H15 V22" ' + st(2) + '/>',
+    "ui/warn": '<path d="M12 2 L23 21.5 H1 Z" {fc}/><path d="M12 9 V14.5 M12 17.8 V18" stroke="#000" stroke-opacity="0.6" stroke-width="2.6" stroke-linecap="round" fill="none"/>',
+    "ui/link": '<path d="M10 14 L14 10 M8.5 10.5 L5.5 13.5 A3.5 3.5 0 0 0 10.5 18.5 L13.5 15.5 M15.5 13.5 L18.5 10.5 A3.5 3.5 0 0 0 13.5 5.5 L10.5 8.5" ' + st(2.4) + '/>',
+    "ui/gear": '<path d="M10.2 1.5 H13.8 L14.4 4.4 L16.6 5.3 L19 3.6 L21.4 6 L19.7 8.4 L20.6 10.6 L23.5 11.2 V14.8 L20.6 15.4 L19.7 17.6 L21.4 20 L19 22.4 L16.6 20.7 L14.4 21.6 L13.8 24 H10.2 L9.6 21.6 L7.4 20.7 L5 22.4 L2.6 20 L4.3 17.6 L3.4 15.4 L0.5 14.8 V11.2 L3.4 10.6 L4.3 8.4 L2.6 6 L5 3.6 L7.4 5.3 L9.6 4.4 Z" {fc} transform="translate(12 12) scale(0.9) translate(-12 -12.75)"/>'
+        + '<circle cx="12" cy="12" r="3.6" fill="#000" fill-opacity="0.6"/>',
+    "ui/hourglass": '<path d="M5 2 H19 M5 22 H19" ' + st(2.2) + '/><path d="M6.5 2.5 C6.5 8 11 9.5 11 12 C11 14.5 6.5 16 6.5 21.5 M17.5 2.5 C17.5 8 13 9.5 13 12 C13 14.5 17.5 16 17.5 21.5" ' + st(1.8) + '/>'
+        + '<path d="M8.5 7 H15.5 C14.5 9 12.5 10 12 11 C11.5 10 9.5 9 8.5 7 Z M7.6 21 C8 18.4 10.4 16.4 12 15.6 C13.6 16.4 16 18.4 16.4 21 Z" {fc}/>',
+    "ui/lock": '<path d="M7 10.5 V7.5 A5 5 0 0 1 17 7.5 V10.5" ' + st(2.4) + '/><rect x="4" y="10" width="16" height="12.5" rx="2" {fc}/>'
+        + '<path d="M12 14.5 V18" stroke="#000" stroke-opacity="0.6" stroke-width="2.6" stroke-linecap="round"/>',
+    "ui/mana": '<path d="M12 1.5 C15.6 6.4 19 10 19 14 A7 7 0 0 1 5 14 C5 10 8.4 6.4 12 1.5 Z" {fc}/><path d="M8.6 14.5 A3.5 3.5 0 0 0 11.5 18" stroke="#000" stroke-opacity="0.4" stroke-width="1.8" stroke-linecap="round" fill="none"/>',
+    "ui/stone": '<path d="M12 1.5 L19.5 9 L12 22.5 L4.5 9 Z" {fc}/><path d="M4.5 9 H19.5 M9 9 L12 22.5 L15 9 M8 5 L9 9 L12 1.5 L15 9 L16 5" stroke="#000" stroke-opacity="0.35" stroke-width="1.2" stroke-linejoin="round" fill="none"/>',
+    "ui/expand": '<path d="M2.5 8.5 V2.5 H8.5 M15.5 2.5 H21.5 V8.5 M21.5 15.5 V21.5 H15.5 M8.5 21.5 H2.5 V15.5" ' + st(2.6) + '/>',
+    "ui/menu": '<path d="M3 6 H21 M3 12 H21 M3 18 H21" ' + st(2.6) + '/>',
+    "ui/close": '<path d="M5 5 L19 19 M19 5 L5 19" ' + st(3) + '/>',
+    "ui/chev_down": '<path d="M4.5 8.5 L12 16 L19.5 8.5" ' + st(3) + '/>',
+    "ui/chev_right": '<path d="M8.5 4.5 L16 12 L8.5 19.5" ' + st(3) + '/>',
+    "ui/collapse": '<path d="M5 4.5 L12.5 12 L5 19.5 M12 4.5 L19.5 12 L12 19.5" ' + st(2.8) + '/>',
+    "ui/pause": '<rect x="5" y="3" width="5" height="18" rx="1" {fc}/><rect x="14" y="3" width="5" height="18" rx="1" {fc}/>',
+    "ui/play": '<path d="M6 3 L20.5 12 L6 21 Z" {fc}/>',
+    "ui/speed": '<path d="M2 4 L11.5 12 L2 20 Z M12 4 L21.5 12 L12 20 Z" {fc}/>',
+    "ui/act_inspect": '<circle cx="10" cy="10" r="7" ' + st(2.6) + '/><path d="M15 15 L22 22" ' + st(3.4) + '/><circle cx="10" cy="10" r="3" {fc}/>',
+    "ui/act_remove": '<path d="M2.5 15 V21.5 H21.5 V15" ' + st(2.4) + '/><path d="M12 16.5 V3 M6.5 8.5 L12 3 L17.5 8.5" ' + st(2.6) + '/>',
+    "ui/act_sell": '<path d="M9 2 L14.5 7.5 L9 17.5 L3.5 7.5 Z" {fc}/><path d="M13.5 20.5 A7 7 0 0 0 20.5 9.5 M17.5 9.5 H20.5 V6.5" ' + st(2.2) + '/>',
 }
 
 
@@ -286,7 +326,7 @@ ICONS = {
 # passives stay bone (icon.fg). The tint is applied by the context in Penpot / Godot, the glyph stays one colour.
 TINT = {"fire": "#FF9A3C", "ice": "#A6E2F7", "electric": "#B79BFF", "poison": "#A6E35C", "water": "#5AA8F0", "stone": "#C9B796",
         "light": "#F6E08A", "blood": "#E4505E", "meteor": "#FF74DA", "volcano": "#FF6A1A", "golem": "#6FF0D0", "hive": "#F7C452",
-        "mana": "#D6FFF4"}
+        "mana": "#D6FFF4", "ui_mana": "#5CB9FF", "ui_stone": "#C69CFF"}
 FAMILY = {"fire_hit": "fire", "burn": "fire", "fire_trail": "fire", "ice_hit": "ice", "chill": "ice", "freeze": "ice",
           "ice_shards": "ice", "frost_nova": "ice", "electric_hit": "electric", "chain": "electric", "overload": "electric",
           "poison_tick": "poison", "toxic_stack": "poison", "heal_suppression": "poison", "contagion": "poison",
@@ -299,11 +339,11 @@ FAMILY = {"fire_hit": "fire", "burn": "fire", "fire_trail": "fire", "ice_hit": "
           "mana_siphon": "mana", "mana_mark": "mana", "crystallize": "mana",
           "status/burn": "fire", "status/poison": "poison", "status/bleed": "blood", "status/slow": "ice", "status/cold": "ice",
           "status/wet": "water", "status/shred": "stone", "status/blind": "light", "status/lit": "light", "status/stun": "stone",
-          "status/charge": "electric", "status/mana_mark": "mana"}
+          "status/charge": "electric", "status/mana_mark": "mana", "ui/mana": "ui_mana", "ui/stone": "ui_stone"}
 
 
 def tint(name: str) -> str:
-    key = name if name.startswith("status/") else name.split("/")[-1]
+    key = name if name.startswith(("status/", "ui/")) else name.split("/")[-1]
     return TINT.get(FAMILY.get(key, ""), FG)
 
 

@@ -25,7 +25,13 @@ func _init(h) -> void:
 
 func _shop_page(content: Rect2) -> Control:
 	var v = hud._page(content)
-	preload("res://ui/hud_towers.gd").shop(hud, v)
+	v.add_child(rune_shop())
+	return v
+
+
+func rune_shop() -> VBoxContainer:
+	var v := VBoxContainer.new()
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v.add_child(HW.title(T.t("runes")))
 	var grid := GridContainer.new()
 	grid.columns = 4
@@ -38,11 +44,9 @@ func _shop_page(content: Rect2) -> Control:
 		sl.set_node({"rune": rid, "grade": 1, "grafts": {}})
 		hud.shop_slots[rid] = sl
 		sl.on_click = func(_dbl):
+			var destination: int = hud.game.inventory.find(null)
 			if not sl.dim and hud.game.buy_rune(rid):
-				if Input.is_key_pressed(KEY_SHIFT):
-					hud.game.buy_rune(rid)
-				HW.pop(sl)
-				hud.burst_at(sl.get_global_rect().get_center(), S.MANA)
+				hud.animate_purchase(hud.game.inventory[destination], sl)
 		sl.tooltip_fn = func():
 			var reason := "merchant_full" if hud.game.inv_free_slots() < 1 else ("merchant_mana" if hud.game.mana < hud.game.rune_cost(rid) else "")
 			return "[b]%s[/b]  %s\n%s\n%s" % [hud.game.rl.rune_name(rid), T.t("merchant_price", {"n": hud.game.rune_cost(rid), "currency": T.t("merchant_currency_mana")}), hud.game.rl.rune_identity(rid), T.t(reason) if reason != "" else T.t("tip_shop")]

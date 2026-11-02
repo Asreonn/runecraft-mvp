@@ -35,6 +35,12 @@ static func btn(text: String, kind := "btn", sz := Vector2(0, 44), icon := "", c
 		b.expand_icon = true                     # scale the 2x icon to the button, never inflate its height
 		b.add_theme_constant_override("icon_max_width", 22)
 		b.add_theme_constant_override("h_separation", 8)
+		if icon not in ["mana", "stone"]:
+			# monochrome glyphs (icons_v8 "ui/*") take the button's ink colour, like its text (AF11);
+			# the currencies keep their own colour
+			for k in ["icon_normal_color", "icon_hover_color", "icon_pressed_color", "icon_hover_pressed_color", "icon_focus_color"]:
+				b.add_theme_color_override(k, Color("#1E1D24") if kind != "btn_bad" else Color("#2A1214"))
+			b.add_theme_color_override("icon_disabled_color", Color("#3E3C44"))
 	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	if cb.is_valid():
 		b.pressed.connect(cb)

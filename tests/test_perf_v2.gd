@@ -79,13 +79,13 @@ func run(g, t) -> void:
 		var changes_craft: bool = scenario in ["socket_output", "set_base", "clear_table", "add_pending", "remove_pending", "ungraft", "craft", "take_output", "output_to_slot"]
 		var changes_armory: bool = scenario in ["equip_passive", "remove_passive"]
 		t.check((g.store.armory_version > av) == changes_armory, "armory revision is scoped to armory mutations")
-		t.check((g.store.inventory_version > iv) == (scenario != "craft" and not changes_armory), "rune inventory revision is scoped to rune mutations")
+		t.check((g.store.inventory_version > iv) == (not changes_armory), "rune inventory revision is scoped to rune mutations")
 		t.check((g.store.craft_version > cv) == changes_craft, "craft revision is scoped to table mutations")
 		if scenario == "craft":
-			t.check(g.store.inventory_version == iv, "crafting changes table without invalidating inventory")
+			t.check(g.store.inventory_version > iv, "crafting invalidates destination inventory")
 		h._process(0.0)
 		if scenario == "craft":
-			t.check(h.refresh_ui.counts.inventory == old_inventory_refreshes, "craft output preserves inventory widgets")
+			t.check(h.refresh_ui.counts.inventory == old_inventory_refreshes + 1, "craft refreshes destination inventory once")
 		t.check(h.refresh_ui.inventory_version == g.store.inventory_version and h.refresh_ui.craft_version == g.store.craft_version, "HUD consumes revisions without notification")
 		iv = g.store.inventory_version
 		cv = g.store.craft_version

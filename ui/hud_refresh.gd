@@ -69,6 +69,8 @@ func refresh(force := false) -> void:
 	elif money_changed and craft_affordable != (g.mana >= craft_fee):
 		craft_affordable = g.mana >= craft_fee
 		hud.table.update_cost()
+	if inv_changed and not craft_changed:
+		hud.table.update_cost()
 	if craft_changed or inv_changed or selection_changed or settings_changed:
 		hud.craft_ui._struct_update()
 	if craft_changed or inv_changed or tower_changed or owned_changed or settings_changed:

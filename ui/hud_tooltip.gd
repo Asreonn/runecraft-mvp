@@ -40,7 +40,11 @@ func _tooltip() -> void:
 	hud.tip_text.add_theme_color_override("default_color", S.TEXT_DIM)
 	hud.tip_text.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud.tip.add_child(hud.tip_text)
-	hud.root.add_child(hud.tip)
+	hud.tip_layer = CanvasLayer.new()
+	hud.tip_layer.layer = 100
+	hud.add_child(hud.tip_layer)
+	hud.tip.theme = hud.root.theme
+	hud.tip_layer.add_child(hud.tip)
 
 
 func tip_for(node) -> String:
@@ -78,31 +82,38 @@ func tip_for(node) -> String:
 
 
 func show_tip(text: String, owner: Control) -> void:
-	if text == "" or hud.inspector.visible:
+	if text == "" or not is_instance_valid(owner) or hud.inspector.visible:
 		return
 	hud.tip_owner = owner
+	hud.tip_text.fit_content = true
+	hud.tip_text.custom_minimum_size = Vector2(312, 0)
 	hud.tip_text.text = text
 	hud.tip.visible = true
-	hud.tip.modulate.a = 0.0
-	hud.create_tween().tween_property(hud.tip, "modulate:a", 1.0, 0.12)
+	hud.tip.modulate.a = 1.0
+	_place_tip(owner)
+	# Containers finish text wrapping on the next frame; re-clamp the final rect as well.
+	await hud.get_tree().process_frame
+	if is_instance_valid(hud) and hud.tip_owner == owner and is_instance_valid(owner):
+		_place_tip(owner)
+
+
+func _place_tip(owner: Control) -> void:
 	var vp: Vector2 = hud.root.get_viewport_rect().size
-	# never taller than the screen: the text scrolls inside (it is short by construction anyway)
-	hud.tip_text.custom_minimum_size = Vector2(312, 0)
+	var width := minf(348.0, vp.x - 16.0)
+	hud.tip.custom_minimum_size = Vector2(width, 0)
+	hud.tip_text.custom_minimum_size.x = width - 36.0
 	hud.tip.reset_size()
-	var max_h := vp.y * 0.6
+	var max_h := minf(vp.y - 16.0, vp.y * 0.6)
 	if hud.tip.size.y > max_h:
 		hud.tip_text.fit_content = false
-		hud.tip_text.custom_minimum_size = Vector2(312, max_h - 28)
-		hud.tip.size = Vector2(hud.tip.size.x, max_h)
-	else:
-		hud.tip_text.fit_content = true
+		hud.tip_text.custom_minimum_size.y = max_h - 28.0
+		hud.tip.size.y = max_h
 	var r := owner.get_global_rect()
-	var p = Vector2(r.position.x - hud.tip.size.x - 12, r.position.y)
-	if p.x < 8:
-		p.x = r.end.x + 12
-	if p.x + hud.tip.size.x > vp.x - 8:
-		p.x = vp.x - 8 - hud.tip.size.x
-	p.y = clampf(p.y, 8, maxf(8.0, vp.y - hud.tip.size.y - 8))
+	var p := Vector2(r.position.x - hud.tip.size.x - 12.0, r.position.y)
+	if p.x < 8.0:
+		p.x = r.end.x + 12.0
+	p.x = clampf(p.x, 8.0, maxf(8.0, vp.x - hud.tip.size.x - 8.0))
+	p.y = clampf(p.y, 8.0, maxf(8.0, vp.y - hud.tip.size.y - 8.0))
 	hud.tip.position = p.round()
 
 

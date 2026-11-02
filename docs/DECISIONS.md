@@ -1,6 +1,6 @@
 # RuneCraft — current decisions (authoritative)
 
-Last update: 2026-11-02 (Mechanics v3; "Rune Mechanics v2 + Large World & Cubic Fog v1"; before: Craft UI / Rune Inspector / UX-QA revision and "Hata Düzeltme, Mekanik Revizyon ve Dokümantasyon Senkronizasyonu", 2026-10-31).
+Last update: 2026-11-03 (playtest QoL AF1 / AF3–AF10, CPU verified; GPU acceptance pending; Mechanics v3; "Rune Mechanics v2 + Large World & Cubic Fog v1"; before: Craft UI / Rune Inspector / UX-QA revision and "Hata Düzeltme, Mekanik Revizyon ve Dokümantasyon Senkronizasyonu", 2026-10-31).
 
 **Precedence.** This file wins over every other document: `RUNE_MECHANICS.md`, the reports, the GDD and briefs in
 `source_package/`, and older TODO wording. Older documents are kept for history. Where they disagree, the
@@ -282,3 +282,39 @@ seçimleri teslim edilebilir. Taşan yuvalar UI'da kaydırılarak erişilir.
 **Kabul sınırı:** CPU/Python sonuçları görev `REPORT.md` dosyasındadır. Beş
 viewport için UI/world senaryoları güncellendi; kullanıcı talimatıyla GPU,
 rendered ve gamescope çalıştırılmadı. Görsel kabul Claude'a aittir.
+
+
+## Oyun testi QoL — AF1, AF3–AF10 (2026-11-03, görev kopyası)
+
+**Kullanıcı kararı:** Sağ panel Tab / kenar tutamacıyla kapanır; kamera hedefi ve
+merkez yazıları tüm viewport'a göre kalır. Panel tercihi ayarlarda saklanır,
+oyun kaydına yazılmaz. F / T ilgili sayfayı açar ve paneli genişletir.
+
+Craft tamamlanınca sonuç ilk boş rün yuvasına doğrudan gider. Yer yoksa ücret ve
+bütün girdiler korunarak reddedilir. Açık İptal düğmesi bütün masayı atomik iade
+eder; masanın taban rününü çantaya sürüklemek aynı işlemdir. Bekleyen donörü
+sürüklemek yalnız onu iade eder; kökteki seçim etiketi kaldırılır, iç seçilmiş
+dallar korunur (karar 21). Takılmış donörü sürüklemek mevcut sökme kuralını kullanır.
+Eski kaydın çıktı rünü geri alma düğmesiyle erişilebilir. Botların eski çıktı
+API'leri son üretilen eşyanın kimliğini izleyen uyumluluk yolu üzerinden çalışır;
+eşya zaten çantadadır, kopyalanmaz.
+
+Mana ile rün tekleri Craft sayfasındadır; mana taşı ile kule, gövde, pasif ve
+paketler tüccardadır. Tek ürün doğrudan doğru çantaya teslim edilir. Paket,
+tutulacak sayıda açılmış kart seçilince otomatik teslim edilir; kalan tek onay
+akışı hiçbirini tutmadan vazgeçme sorusudur. Açılmamış/yarım seçim ve kapanış
+ödenmiş paket kaydını tüketmez; rezervasyon ve kayıt formatı korunur.
+
+**Uygulama:** Rün çantası sabit; craft ayrıntıları ile alttaki rün rafı ayrı
+kaydırılır. Tüccar tekleri ortak OfferCard, paketler PackView kullanır; görünür
+tür yazısı, ayrı tür rengi ve mevcut Penpot görselleri korunur. İpuçları ayrı
+CanvasLayer 100, kozmetik uçuşlar 90, ana HUD 10 katmanındadır. Tetik rozeti
+çizimi kaldırıldı; savaş olay verisi araçlara açık kaldı. Roll değerleri değişmedi:
+attack saldırı hızını, power hasarı çarpar; range_add karo menziline eklenir
+(sonra mevcut sınıf menzil çarpanı uygulanır). EN/TR aynı bilgiyi ve TR ondalık
+virgülünü kullanır.
+
+**Kabul sınırı:** Görev raporunda CPU/Python sonuçları verilir. Beş viewport'ta
+GPU UI/world kontrolleri kodlandı; kullanıcı talimatıyla bu görevde çalıştırılmaz.
+Görsel kalite/kart kırpılması ve gerçek fare hissi Claude'un host kabul kapısıdır.
+Mekanik dosyası, Python referansı, fiyat/roll/kapasite sayıları değiştirilmedi.

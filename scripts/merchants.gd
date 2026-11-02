@@ -129,7 +129,7 @@ func buy_offer(id: String, offer_id: String) -> bool:
 	var options: Array = Packs.generate(game.seed_value, serial, o.pack, game.towers) if o.type == "pack" else []
 	if o.type == "pack" and options.is_empty():
 		return false
-	if o.type == "body" and not game.store.put_armory(o.item.duplicate(true)):
+	if o.type in ["body", "passive"] and not game.store.put_armory(o.item.duplicate(true)):
 		return false
 	game.stones -= int(o.price)
 	o.sold = true
@@ -242,8 +242,11 @@ static func check_blob(blob, inventory: Array) -> String:
 			if offer.get("type") == "pack":
 				if not Packs.valid(offer.get("pack")):
 					return "bad merchant pack"
-			elif offer.get("type") != "body" or not Towers.body_ok(offer.get("item")):
-				return "bad merchant body"
+			elif offer.get("type") == "body":
+				if not Towers.body_ok(offer.get("item")):
+					return "bad merchant body"
+			elif offer.get("type") != "passive" or not Towers.passive_ok(offer.get("item")):
+				return "bad merchant item"
 	var p: Dictionary = blob.pending
 	if not p.is_empty():
 		if not Packs.valid(p.get("pack")) or not p.get("options") is Array or not _integer(p.get("kept")):

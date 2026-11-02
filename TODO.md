@@ -505,21 +505,21 @@ Kullanıcı: seçim penceresi ekranın ortasında açılmasın; rünün etrafın
 Kullanıcı: "UI geliştirmeleri çok önemli, QoL özellikleri çok önemli; hepsini TODO'ya liste olarak ekle, görev patlatması yap; bu konularda detaylıca çalış."
 
 ### AF-A Mekanik / sinyal
-- [ ] AF1 Kulenin üstünde hangi rünün tetiklendiğini gösteren rozet sistemi (`ui/graft_badges.gd`) kaldırılsın (kullanıcı: "gerek yok")
+- [x] AF1 Kulenin üstünde hangi rünün tetiklendiğini gösteren rozet sistemi (`ui/graft_badges.gd`) kaldırılsın (kullanıcı: "gerek yok")
 - [!] AF2 Kullanıcının kaydı (v7, seed 54776, dalga 5): `ice4{freeze:[fire3:fire_trail{fire_trail:[ice2:chill]}]}` — hedef: "birini dondur → donunca ateş izi → ize değen yavaşlar → tekrar eder, ilerleyemeden yanarak grup halinde ölür"; yapılamadı. Sandbox ölçümü (52 sn, paket 4): Ice G4 tek başına 2 öldürme / 14 kaçak; kombo 2 / 14 — **fark yok**: 2 donma, 2 iz, 16 iz tiki, toplam 3,47 ateş hasarı. Nedenler: donma aynı düşmana 4 soğuk ister (kalabalıkta dakikada 1–2 donma); iz 1 sn, r 0,35 karo, 0,2 ateş/sn, karo dışı ICD 2 sn; izdeki yavaşlatma %18 / 1,8 sn ve soğuk eklemez (döngü kapanmaz). Denge / mekanik değişikliği kullanıcı onayı bekliyor (seçenekler raporda)
 
 ### AF-B Sağ menü, craft, envanter akışı (QoL)
-- [ ] AF3 Sağ panel kapatılabilir / açılabilir olsun (kısayol + buton); kapalıyken tüm ekran dünya, kamera kaydırılmaz
-- [ ] AF4 Craft çıktısı doğrudan envantere düşsün (ayrı "Craft" tıklaması / çıktı yuvası kaldırılır ya da otomatik)
-- [ ] AF5 Craft iptali: X ikonu yerine açık "İptal" butonu; masadaki rünü / aşıyı envantere sürükleyince de söküp geri koysun (sürükle = iptal)
-- [ ] AF6 Tüccardan alınan şey tek tıkla doğru envantere (rün → rün çantası, kule / pasif → cephanelik); şu an "envantere kadar bir sürü tık"
-- [ ] AF7 Mana dükkânı ile mana taşı dükkânı ayrı: rünler (mana) eskisi gibi craft sayfasında; kuleyle ilgili her şey (kule, gövde, pasif, paket; mana taşı) tüccarlarda
+- [x] AF3 Sağ panel kapatılabilir / açılabilir olsun (kısayol + buton); kapalıyken tüm ekran dünya, kamera kaydırılmaz
+- [x] AF4 Craft çıktısı doğrudan envantere düşsün (ayrı "Craft" tıklaması / çıktı yuvası kaldırılır ya da otomatik)
+- [x] AF5 Craft iptali: X ikonu yerine açık "İptal" butonu; masadaki rünü / aşıyı envantere sürükleyince de söküp geri koysun (sürükle = iptal)
+- [x] AF6 Tüccardan alınan şey tek tıkla doğru envantere (rün → rün çantası, kule / pasif → cephanelik); şu an "envantere kadar bir sürü tık"
+- [x] AF7 Mana dükkânı ile mana taşı dükkânı ayrı: rünler (mana) eskisi gibi craft sayfasında; kuleyle ilgili her şey (kule, gövde, pasif, paket; mana taşı) tüccarlarda
 
 ### AF-C Kartlar, ipuçları, okunabilirlik
-- [ ] AF8 Kart / ipucu katman sıralama hatası: açıklamalar başka öğelerin altında kalıyor, okunmuyor (z-order / overlay)
-- [ ] AF9 Kule statları anlaşılır olsun: "attack" / "power" → "Saldırı hızı ×1,05", "Hasar ×1,02", "Menzil +0,36" (birim ve anlamıyla, EN/TR)
-- [ ] AF10 Tüccar ürünlerinde tür hemen anlaşılsın: kule mi, pasif rün mü, paket mi (tür rozeti / çerçeve / başlık); gezgin tüccardaki yatay butonlar ile kale tüccarındaki kare butonlar tek ortak "ürün kartı" bileşenine
-- [ ] AF11 Menü ikonları da yeni tek renk ikon sistemine (icons_v8 / Penpot "02 Icons") uysun: sekmeler, butonlar, ayarlar, hız, kapat vb.
+- [x] AF8 Kart / ipucu katman sıralama hatası: açıklamalar başka öğelerin altında kalıyor, okunmuyor (z-order / overlay)
+- [x] AF9 Kule statları anlaşılır olsun: "attack" / "power" → "Saldırı hızı ×1,05", "Hasar ×1,02", "Menzil +0,36" (birim ve anlamıyla, EN/TR)
+- [x] AF10 Tüccar ürünlerinde tür hemen anlaşılsın: kule mi, pasif rün mü, paket mi (tür rozeti / çerçeve / başlık); gezgin tüccardaki yatay butonlar ile kale tüccarındaki kare butonlar tek ortak "ürün kartı" bileşenine
+- [x] AF11 Menü ikonları da yeni tek renk ikon sistemine (icons_v8 / Penpot "02 Icons") uysun: sekmeler, butonlar, ayarlar, hız, kapat vb. — 27 tek renk UI glifi (`icons_v8.py` "ui/*": kale, kule, craft, düşman, çıkış, kaydet, yükle, dükkân, uyarı, bağ, dişli, kum saati, kilit, mana, mana taşı, genişlet, menü, kapat, oklar, daralt, duraklat, oynat, hız, incele, sök, sat) → Penpot "02 Icons" `icon / ui / *` (token: icon.fg, mana / manastone) → `rcuisheet__ui8` → `assets/ui/icon_*.png` (48 px tasarım); buton glifleri buton mürekkep rengini alır; GPU doğrulaması Codex birleşmesinden sonra
 
 ### AF-D Kamera, dünya
 - [ ] AF12 Daha çok uzaklaşabilme (zoom-out sınırı artsın; performans ölçülsün)
@@ -531,3 +531,14 @@ Kullanıcı: "UI geliştirmeleri çok önemli, QoL özellikleri çok önemli; he
 - [ ] AF16 Paketler kötü duruyor: paket tableti, açılış kartları (ikon ile zemin aynı renk, okunmuyor) yeniden tasarım
 - [ ] AF17 Gerilmiş çerçeveler: 9-slice olmayan / yanlış gerilen çerçeveleri bul ve düzelt (tüccar paneli taş blokları, kartlar)
 - [ ] AF18 Çok daha fazla UI elemanı tasarla: ürün kartı, fiyat etiketi, tür rozeti, ipucu, buton durumları, sekme, panel başlığı, boş yuva, kapat / iptal, bildirim
+
+- [x] Codex c1 QoL görevi: AF1 ve AF3–AF10 görev kopyasında uygulandı; Git komutu kullanılmadı. Godot 4263/4263 (QoL dosyası 84/84); Python 12 + 202 + 10 + 13, monotonluk 403/403, eşlik 2185 + 171 + 29 geçti. Yeni CPU kontrolleri doğrudan craft, atomik dolu çanta reddi, İptal/sürükleme, tek alış hedefleri, gerçek animasyonla tut-1/tut-2 otomatik paket, ödenmiş paket koruması, ayar ve yerleşimi kapsıyor.
+- [!] QoL görsel kabulü Claude’da: beş viewport EN/TR UI/world, gerçek fare sürüklemesi, uçuş/parlama ve tooltip üst katman kontrolleri GPU’da çalıştırılmadı. Sandbox 52 sn gerçek ölçüm üretti; import TCP editör soketinde rc=1, dizin denetimi görev kopyasında work/ yokluğunda rc=1. İnceleme: work/qol/REPORT.md ve qol.diff.
+- [x] AF-QoL birleşmesi (Codex c1, 2026-11-03): headless 4263/4263, GPU UI 170/170 ×5, world 51/51 (2560: 50/50 + INFO); Claude düzeltmesi: yapı ağacı gösterilince craft kaydırması ağaca iner (5 GPU hatası)
+
+### AF-F Kullanıcı düzeltmeleri (2026-11-03, QoL sonrası)
+- [ ] AF19 Tüccardaki X (kapat) gereksiz → kaldır
+- [ ] AF20 Üstte kenar boşluğu: bazı öğeler üst dekoratif çerçeveyle (yosun / taş) çakışıyor
+- [ ] AF21 Tüccar sağ paneldeki sekmelerden biri olsun (kayan ayrı panel yerine sekme); gezgin tüccara tıklayınca da aynı sekme o tüccarın stoğuyla açılır
+- [ ] AF22 Menü sekmesi kalksın; menü ekranın sağ üstünde bir buton (zaten oyunu durduruyor)
+- [ ] AF23 Kule envanteri (cephanelik) rün envanterinin altına, envanter bölümüne; "Kuleler" sekmesi "Tüccar" sekmesine dönüşür; rün tek satışları (mana) da tüccar sekmesine taşınır

@@ -114,7 +114,7 @@ var drop_ghost: Node3D
 var drop_ghost_key := ""
 var args := {}
 var settings := {"lang": "en", "numbers": true, "fullscreen": false, "cam_speed": 1.0, "edge_pan": false,
-	"max_fps": "vsync", "show_fps": false}
+	"max_fps": "vsync", "show_fps": false, "panel_collapsed": false}
 ## Frame-rate limit choices (Menu → Settings): "vsync" = the monitor's rate; a number = that cap with vsync off
 ## (lower input delay); "0" = unlimited.
 const FPS_LIMITS := ["vsync", "30", "60", "120", "144", "240", "0"]
@@ -1013,6 +1013,10 @@ func _unhandled_input(ev: InputEvent) -> void:
 				start_wave()
 			KEY_C, KEY_HOME:
 				center_on_castle()
+			KEY_F:
+				hud.select_tab("craft")
+			KEY_T:
+				hud.select_tab("shop")
 			KEY_1:
 				set_speed(1.0)
 			KEY_2:
@@ -1073,6 +1077,8 @@ func apply_setting(key: String, value) -> void:
 
 
 func _apply_settings() -> void:
+	if hud != null and hud.right_panel != null and hud.panel_collapsed != bool(settings.get("panel_collapsed", false)):
+		hud.set_panel_collapsed(bool(settings.get("panel_collapsed", false)), true, false)
 	if cam_rig:
 		cam_rig.pan_speed = 1.15 * float(settings.get("cam_speed", 1.0))
 		cam_rig.edge_margin = 24.0 if settings.get("edge_pan", false) else 0.0

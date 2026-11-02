@@ -98,11 +98,11 @@ func open_for(slot: String, idx: int, from_pos = null) -> bool:
 		add_child(l)
 		rows.append({"ability": id, "slot": s, "label": l, "locked": locked, "ang": -PI * 0.5 + TAU * float(i) / maxf(all.size(), 1)})
 	close_btn = Button.new()
-	close_btn.flat = true
-	close_btn.icon = UISkin.tex("icon_close")
-	close_btn.expand_icon = true
-	close_btn.custom_minimum_size = Vector2(22, 22)
-	close_btn.size = Vector2(22, 22)
+	UISkin.button(close_btn, "btn_bad")
+	close_btn.text = T.t("cancel")
+	close_btn.add_theme_font_size_override("font_size", 13)
+	close_btn.custom_minimum_size = Vector2(96, 34)
+	close_btn.size = Vector2(96, 34)
 	close_btn.tooltip_text = T.t("pick_cancel")
 	close_btn.pressed.connect(cancel)
 	add_child(close_btn)
@@ -230,7 +230,7 @@ func _layout() -> void:
 		r.label.position = lp.round()
 		r.label.modulate.a = ki
 	if is_instance_valid(close_btn):
-		close_btn.position = centre + Vector2(-R - 18, -R - 18)
+		close_btn.position = Vector2(centre.x - 48, centre.y + R + 26)
 		close_btn.modulate.a = k
 
 

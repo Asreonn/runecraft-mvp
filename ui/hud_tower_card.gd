@@ -29,7 +29,7 @@ func _tower_card() -> void:
 	# Everything sits in containers inside the 9-slice, so long names or big numbers never leave the card.
 	hud.tower_card = Control.new()
 	hud.tower_card.anchor_top = 1.0; hud.tower_card.anchor_bottom = 1.0
-	hud.tower_card.offset_left = 16; hud.tower_card.offset_right = 456; hud.tower_card.offset_top = -144; hud.tower_card.offset_bottom = -16
+	hud.tower_card.offset_left = 16; hud.tower_card.offset_right = 456; hud.tower_card.offset_top = -196; hud.tower_card.offset_bottom = -16
 	hud.root.add_child(hud.tower_card)
 	var bg := Panel.new()
 	bg.add_theme_stylebox_override("panel", UISkin.box("card_tower", Vector4(34, 34, 34, 34)))
@@ -49,6 +49,7 @@ func _tower_card() -> void:
 	m.add_child(h)
 	hud.sock_slot = Slot.new(hud.game, "socket", -1, Vector2(80, 80))
 	hud.sock_slot.hint = "+"
+	hud.sock_slot.on_click = func(_dbl): hud.show_structure_of("tower")
 	hud.sock_slot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	hud.sock_slot.can_drop = func(d):
 		var t = hud.game.selected_tower
@@ -92,17 +93,31 @@ func _tower_card() -> void:
 	hud.tower_mana = S.label("", 14, S.MANA.lightened(0.25), "bold")
 	sh.add_child(hud.tower_dps); sh.add_child(hud.tower_mana)
 	v.add_child(sh)
-	hud.tower_info = S.label("", 10, S.TEXT_MUTED)
-	hud.tower_info.clip_text = true
+	hud.tower_info = S.label("", 12, S.TEXT_MUTED)
+	hud.tower_info.clip_text = false
 	hud.tower_info.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	hud.tower_info.custom_minimum_size = Vector2(200, 0)
+	hud.tower_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	hud.tower_info.mouse_filter = Control.MOUSE_FILTER_STOP
+	hud.tower_info.mouse_entered.connect(func():
+		var t = hud.game.selected_tower
+		if t != null: hud.show_tip(_tower_tip(t), hud.tower_info))
+	hud.tower_info.mouse_exited.connect(func(): hud.hide_tip(hud.tower_info))
+	hud.tower_card.visibility_changed.connect(func():
+		if not hud.tower_card.visible: hud.hide_tip(hud.tower_info))
 	v.add_child(hud.tower_info)
 	h.add_child(v)
 
 
 func refresh(t) -> void:
-	hud.tower_info.text = preload("res://ui/hud_towers.gd").card_line(t)
+	hud.tower_info.text = "%s · %s\n%s" % [T.t("class_" + t.tower_class), T.t("rarity_" + t.rarity), preload("res://ui/merchant_skin.gd").body_stats({"rolls": t.rolls})]
 	hud.tower_info.visible = true
-	hud.tower_info.tooltip_text = T.t("class_desc_" + t.tower_class)
+	hud.tower_info.tooltip_text = ""
+	if hud.tip_owner == hud.tower_info:
+		hud.show_tip(_tower_tip(t), hud.tower_info)
+
+func _tower_tip(t) -> String:
+	var text: String = preload("res://ui/merchant_skin.gd").body_stats({"rolls": t.rolls}) + "\n" + T.t("class_desc_" + t.tower_class)
 	if t.kind in ["volcano", "golem", "hive", "meteor"]:
-		hud.tower_info.tooltip_text += "\n" + T.t("summon_class_note")
+		text += "\n" + T.t("summon_class_note")
+	return text

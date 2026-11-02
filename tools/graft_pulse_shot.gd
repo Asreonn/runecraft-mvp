@@ -1,6 +1,6 @@
 extends SceneTree
-## Readability check of the graft trigger cue (badges above the tower's rune, ui/graft_badges.gd): four towers with
-## many grafts on the classic map fight a real wave; captures frames while several towers show badges.
+## Combat readability probe: four heavily grafted towers fight a real wave.
+## Family event data selects active frames; AF1 removed the badge drawing.
 ##   gamescope --backend headless -w 1920 -h 1080 -- godot --path . --resolution 1920x1080 --script res://tools/graft_pulse_shot.gd -- --world classic --seed 3 --shot DIR
 
 const RECIPES := ["fire5{fire_hit:[electric3, ice3], burn:[poison3]}", "electric5{electric_hit:[water2], chain:[ice3, fire3]}",
@@ -53,7 +53,7 @@ func _run() -> void:
 	while taken < 6 and Time.get_ticks_msec() - t1 < 40000:
 		await process_frame
 		if game.combat.graft_recent.size() < 2:
-			continue                              # capture while at least two towers show graft badges
+			continue                              # capture while at least two towers have recorded graft events
 		var mid := Vector3.ZERO
 		for c in built:
 			mid += game.cell_world(c)
@@ -63,31 +63,9 @@ func _run() -> void:
 		var k := taken
 		taken += 1
 		await RenderingServer.frame_post_draw
-		root.get_texture().get_image().save_png("%s/badges_%d.png" % [shot, k])
+		root.get_texture().get_image().save_png("%s/combat_%d.png" % [shot, k])
 		for _f in 12:
 			await process_frame
-	# dense fight: how much of the time does each tower show badges, how many icons, any overlapping plates?
-	var gb = game.hud.graft_badges
-	var on := {}
-	var icons := 0.0
-	var overlaps := 0
-	var n_frames := 0
-	var t3 := Time.get_ticks_msec()
-	while Time.get_ticks_msec() - t3 < 20000:
-		await process_frame
-		n_frames += 1
-		var plates: Array = gb.last_plates
-		for p in plates:
-			on[p.tid] = int(on.get(p.tid, 0)) + 1
-			icons += float(p.shown)
-		for i in plates.size():
-			for j in range(i + 1, plates.size()):
-				if plates[i].rect.intersects(plates[j].rect):
-					overlaps += 1
-	var duty := {}
-	for k in on:
-		duty[k] = snappedf(float(on[k]) / maxf(1.0, n_frames), 0.01)
-	print("BADGE_DUTY frames=%d duty_per_tower=%s mean_icons_when_shown=%.2f overlapping_plate_frames=%d" % [n_frames, duty, icons / maxf(1.0, float(on.values().reduce(func(a, b): return a + b, 0))), overlaps])
 	# ground fields (fire trail, lava pool) under walking enemies: do the cell highlights hide the enemies?
 	var fields := 0
 	var t2 := Time.get_ticks_msec()
@@ -104,6 +82,6 @@ func _run() -> void:
 		fields += 1
 		for _f in 20:
 			await process_frame
-	print("GRAFT_BADGES towers=%d graft_triggers=%d bursts=%d shots=%d field_shots=%d" % [built.size(), int(game.combat.stats.get("graft_trigger", 0)), int(game.combat.stats.get("graft_burst", 0)), taken, fields])
+	print("GRAFT_COMBAT towers=%d graft_triggers=%d bursts=%d shots=%d field_shots=%d" % [built.size(), int(game.combat.stats.get("graft_trigger", 0)), int(game.combat.stats.get("graft_burst", 0)), taken, fields])
 	quit(0)
 

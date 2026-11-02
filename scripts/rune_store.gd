@@ -11,6 +11,18 @@ var game
 var inventory_version := 0
 var craft_version := 0
 var armory_version := 0
+# Compatibility cursor: only the exact last delivered object can satisfy old output callers.
+var last_crafted = null
+
+
+func _last_crafted_index() -> int:
+	if last_crafted == null:
+		return -1
+	for i in _inv().size():
+		if is_same(_inv()[i], last_crafted):
+			return i
+	last_crafted = null
+	return -1
 
 
 func invalidate_armory() -> void:
@@ -159,8 +171,14 @@ func socket(t, idx: int) -> bool:
 
 ## Put the craft output into tower `t`. The old tower rune needs a free inventory slot, otherwise nothing changes.
 func socket_output(t) -> bool:
-	if t == null or game.craft.output == null:
+	if t == null:
 		return false
+	if game.craft.output == null:
+		var idx := _last_crafted_index()
+		if idx < 0 or not socket(t, idx):
+			return false
+		last_crafted = null
+		return true
 	var old = t.rune
 	if old != null and free_slots() == 0:
 		return _full()
@@ -244,14 +262,31 @@ func set_base(idx: int) -> bool:
 	game.craft.pending = {}
 	if back.size() <= free_slots():
 		for x in back:               # returned runes take other free slots; the source slot just empties
-			put(x)
+			put(_plain_return(x))
 		inv[idx] = null
 	else:
 		inv[idx] = null
 		for x in back:
-			put(x)
+			put(_plain_return(x))
 	game.craft.base = r
 	return _moved()
+
+
+func can_clear_table() -> bool:
+	var back := _table_items()
+	return not back.is_empty() and back.size() <= free_slots()
+
+
+func can_remove_pending(ability: String, i: int) -> bool:
+	var lst: Array = game.craft.pending.get(ability, [])
+	return i >= 0 and i < lst.size() and free_slots() > 0
+
+
+## Returning a donor removes its outer selection marker; selections inside its subtree remain intact.
+func _plain_return(node: Dictionary) -> Dictionary:
+	var out := node.duplicate(true)
+	out.erase("pick")
+	return out
 
 
 ## Return the base and every pending donor to the inventory (all or nothing).
@@ -264,7 +299,7 @@ func clear_table() -> bool:
 	game.craft.base = null
 	game.craft.pending = {}
 	for x in back:
-		put(x)
+		put(_plain_return(x))
 	return _moved()
 
 
@@ -359,7 +394,7 @@ func remove_pending(ability: String, i: int) -> bool:
 		return false
 	if free_slots() == 0:
 		return _full()
-	put(lst[i])
+	put(_plain_return(lst[i]))
 	lst.remove_at(i)
 	if lst.is_empty():
 		game.craft.pending.erase(ability)
@@ -376,7 +411,7 @@ func ungraft(ability: String, i: int) -> bool:
 		return false
 	if free_slots() == 0:
 		return _full()
-	put(lst[i])
+	put(_plain_return(lst[i]))
 	lst.remove_at(i)
 	if lst.is_empty():
 		b.grafts.erase(ability)
@@ -406,17 +441,21 @@ func craft() -> bool:
 	if game.mana < fee:
 		game.notify(T.t("status_need_mana", {"n": fee}))
 		return false
+	if free_slots() == 0:
+		return _full()
+	var result := merged()
 	game.mana -= fee
-	c.output = merged()
+	put(result)
+	last_crafted = result
 	c.base = null
 	c.pending = {}
 	game.notify(T.t("msg_crafted"))
-	return _moved(false, true)
+	return _moved(false, true) # put() revisions the inventory
 
 
 func take_output() -> bool:
 	if game.craft.output == null:
-		return false
+		return _last_crafted_index() >= 0
 	if free_slots() == 0:
 		return _full()
 	put(game.craft.output)
@@ -427,8 +466,17 @@ func take_output() -> bool:
 ## Drop the output into a specific empty inventory slot (drag & drop).
 func output_to_slot(i: int) -> bool:
 	var inv := _inv()
-	if game.craft.output == null or i < 0 or i >= inv.size():
+	if i < 0 or i >= inv.size():
 		return false
+	if game.craft.output == null:
+		var idx := _last_crafted_index()
+		if idx < 0:
+			return false
+		if inv[i] != null:
+			return true
+		inv[i] = inv[idx]
+		inv[idx] = null
+		return _moved(true, false)
 	if inv[i] != null:
 		return take_output()
 	inv[i] = game.craft.output

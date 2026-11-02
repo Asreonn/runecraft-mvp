@@ -190,12 +190,7 @@ func run(game, t) -> void:
 	cb2.graft_trigger({"depth": 0, "rune": "fire", "grade": 5}, null, {"tower": 7})
 	t.check(cb2.graft_recent[7].size() == 2, "families are grouped; root ops (depth 0) are not grafts", str(cb2.graft_recent[7].keys()))
 	t.check(game.vfx.get_child_count() >= 0 and not "graft_pool" in game.vfx, "no per-target graft ring remains in the VFX layer")
-	var badges = preload("res://ui/graft_badges.gd").new()
-	badges.setup(game)
-	t.check(badges.badges(7).size() == 2, "badge layer lists both families of the tower")
-	game.now += badges.LINGER + 0.1
-	t.check(badges.badges(7).is_empty() and not cb2.graft_recent.has(7), "families expire after LINGER and the record is dropped")
-	badges.free()
+	t.check(not FileAccess.file_exists("res://ui/graft_badges.gd"), "graft family drawing removed; combat events remain available")
 	# T01 readability (user, 2026-11-02): one ice shell per frozen enemy, removed the frame the freeze ends
 	var fz = _enemy(game)
 	var vf = game.vfx

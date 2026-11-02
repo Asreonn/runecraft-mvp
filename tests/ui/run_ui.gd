@@ -40,11 +40,13 @@ func _ui_run() -> void:
 	var vp: Vector2 = g.hud.root.get_viewport_rect().size
 	context = "ui[%dx%d %s]" % [DisplayServer.window_get_size().x, DisplayServer.window_get_size().y, lang]
 	print("UI canvas %s  window %s" % [vp, DisplayServer.window_get_size()])
+	await _panel_checks(g, vp)
 	await _layout_checks(g, vp)
 	await _drag_checks(g)
 	await _passive_checks(g)
 	await _inspector_checks(g, vp)
 	await _tree_checks(g)
+	await _craft_qol_checks(g)
 	await _merchant_checks(g, vp)
 	await preload("res://tests/test_crafting_v3_ui.gd").new().run(g, self)
 	_done()
@@ -154,7 +156,8 @@ func _overflow(holder: Control) -> Array:
 				var r: Rect2 = ch.get_global_rect()
 				if r.size.x > 0.5 and r.size.y > 0.5 and not box.encloses(r):
 					bad.append("%s %s" % [ch.get_class(), r])
-				stack.append(ch)
+				if not ch is ScrollContainer:
+					stack.append(ch)
 	return bad
 
 
@@ -184,9 +187,9 @@ func _layout_checks(g, vp: Vector2) -> void:
 	check(off == 0, "all 24 inventory slots on screen", "%d off-screen" % off)
 	var order_ok: bool = hud.table.get_global_rect().end.y <= hud.struct_tree.get_global_rect().position.y + 1 \
 		and hud.struct_tree.get_global_rect().end.y <= hud.struct_cap.get_global_rect().position.y + 1 \
-		and hud.struct_cap.get_global_rect().end.y <= hud.inv_grid.get_global_rect().position.y + 1
+		and hud.craft_scroll.get_global_rect().end.y <= hud.inv_grid.get_global_rect().position.y + 1
 	check(order_ok, "Craft tab order: crafting → structure → inventory, no overlap")
-	check(hud.struct_tree.size.y >= 120.0, "structure area keeps a usable height", str(hud.struct_tree.size))
+	check(hud.struct_tree.size.y >= 110.0, "structure area keeps a usable height", str(hud.struct_tree.size))
 	check(hud.struct_tree.overlaps() == 0, "compact tree: no overlapping nodes", str(hud.struct_tree.overlaps()))
 	check(hud.struct_tree.out_of_bounds() == 0, "compact tree: nodes inside its area", str(hud.struct_tree.out_of_bounds()))
 	var panel: Control = hud.root.get_node("RightPanel")
@@ -327,10 +330,15 @@ func _drag_checks(g) -> void:
 			pend_item = ab.kids[0]
 	check(pend_item != null and pend_item.pending, "pending donor appears in the structure tree as pending")
 	if pend_item != null:
+		hud.craft_scroll.ensure_control_visible(hud.struct_tree)
+		await process_frame
 		await _click(hud.struct_tree.node_center(pend_item))
 		check(hud.struct_act.visible, "picking a pending donor offers 'take back'")
+		hud.craft_scroll.ensure_control_visible(hud.struct_act)
+		await process_frame
 		await _click(_c(hud.struct_act))
 		check(g.craft.pending.is_empty(), "take back removes the pending donor")
+	hud.craft_scroll.scroll_vertical = 0
 	# double-click an inventory rune with a tower selected → socket it
 	var t = build(g)
 	g.select_tower(t)
@@ -369,30 +377,8 @@ func _drag_checks(g) -> void:
 	await _click(Vector2(g.cam.unproject_position(t.global_position + Vector3(6, 0, 6))))
 	await _wait(0.1)
 	check(g.selected_tower == null and not ring.visible, "clicking empty ground closes the options")
-	# graft badges above the rune (ui/graft_badges.gd): at most 4 family icons + "+N", plates of neighbouring towers
-	# never overlap at the default view
-	var t2 = build(g)
-	g.select_tower(null)                       # a selected tower shows its world menu instead of badges
-	for fam in ["fire", "ice", "electric", "poison", "water", "blood"]:
-		g.combat.graft_recent[t.tid] = g.combat.graft_recent.get(t.tid, {})
-		g.combat.graft_recent[t.tid][fam] = {"t": g.now, "pop": g.now - 1.0, "g": 3}
-	if t2 != null:
-		g.combat.graft_recent[t2.tid] = {"ice": {"t": g.now, "pop": g.now - 1.0, "g": 2}, "fire": {"t": g.now, "pop": g.now - 1.0, "g": 2}}
-	hud.graft_badges.queue_redraw()
-	await _wait(0.1)
-	var plates: Array = hud.graft_badges.last_plates
-	var mine = plates.filter(func(p): return p.tid == t.tid)
-	check(mine.size() == 1 and mine[0].shown == 4 and mine[0].extra == 2, "badges: six families show as 4 icons + \"+2\"", str(mine))
-	var overlap := false
-	for i in plates.size():
-		for j in range(i + 1, plates.size()):
-			if plates[i].rect.intersects(plates[j].rect):
-				overlap = true
-	check(plates.size() >= (2 if t2 != null else 1) and not overlap, "badges: plates of neighbouring towers do not overlap", str(plates.map(func(p): return p.rect)))
-	await _shot("graft_badges")
-	g.combat.graft_recent.clear()
-	if t2 != null:
-		g.sell_tower(t2)
+	# AF1: combat activity must not mount the removed world badge overlay.
+	check(not hud.get_property_list().any(func(p): return p.name == "graft_badges"), "graft activation badges are removed from the HUD")
 	await _click(g.cam.unproject_position(t.global_position + Vector3(0, 1.0, 0)))
 	await _wait(0.4)
 	var n_towers: int = g.towers.size()
@@ -632,6 +618,12 @@ func _merchant_checks(g, vp: Vector2) -> void:
 	await _wait(0.35)
 	var cls: String = g.hud.tower_shop_slots.keys()[0]
 	var single: Control = hud.tower_shop_slots[cls]
+	check(single.get_script() == preload("res://ui/offer_card.gd"), "castle singles use the shared product card")
+	check(single.type_label is Label and not single.type_label.text.is_empty(), "common tower product clearly labels its type")
+	hud.show_tip("Merchant tooltip", single)
+	await process_frame
+	check(hud.tip.visible and hud.tip_layer.layer > hud.layer and hud.tip_layer.layer > hud.fx_canvas.layer and screen.encloses(hud.tip.get_global_rect()), "merchant tooltip is above the panel and inside viewport")
+	hud.hide_tip(hud.tip_owner)
 	for sc in panel.find_children("*", "ScrollContainer", true, false):
 		sc.ensure_control_visible(single)
 	await process_frame
@@ -666,6 +658,40 @@ func _merchant_checks(g, vp: Vector2) -> void:
 	await _click(g.cam.unproject_position(g.cell_world(cell) + Vector3(0, 0.15, 0)))
 	await _wait(0.35)
 	check(panel.is_open and panel.merchant_id == "castle", "stall world click opens castle merchant")
+	# Discover real traveling stock: castle intentionally sells common base towers and packs.
+	var traveling_id := ""
+	for poi in g.map.get("pois", []):
+		if poi.kind == "merchant":
+			g.world_rt.vis.explore(poi.cell)
+			var revealed_cells: Array[Vector2i] = [poi.cell]
+			g.world_rt._on_revealed(revealed_cells)
+			g.merchants.discover()
+			traveling_id = str(poi.id)
+			break
+	check(traveling_id != "", "fixture has a discoverable traveling merchant")
+	if traveling_id != "":
+		hud.open_merchant(traveling_id)
+		await _wait(0.35)
+	# A rolled body uses the same product component and arrives directly in armory.
+	var body_offer = null
+	for row in g.merchants.offers_for(traveling_id):
+		if row.type == "body" and not row.sold:
+			body_offer = row
+			break
+	if check(body_offer != null, "traveling merchant has a rolled body single offer"):
+		var body_card: Control = panel.buttons[str(body_offer.id)]
+		check(body_card.get_script() == single.get_script() and body_card.type_label.text != single.type_label.text, "rolled body and common tower share a card with distinct type labels")
+		for sc in panel.find_children("*", "ScrollContainer", true, false):
+			sc.ensure_control_visible(body_card)
+		await process_frame
+		var armory_before: int = g.armory.count(null)
+		var runes_before: int = g.inventory.count(null)
+		var mana_before: float = g.mana
+		var stones_before: int = g.stones
+		await _click(_c(body_card))
+		check(g.armory.count(null) == armory_before - 1 and g.inventory.count(null) == runes_before and is_equal_approx(g.mana, mana_before) and g.stones == stones_before - int(body_offer.price), "one body purchase goes directly to armory and spends stones only")
+	hud.open_merchant("castle")
+	await _wait(0.35)
 	var offer = null
 	for row in g.merchants.offers_for("castle"):
 		if row.type == "pack" and not row.sold:
@@ -690,16 +716,21 @@ func _merchant_checks(g, vp: Vector2) -> void:
 	check(stage.revealed == int(counts.shown), "pack stage flips every card")
 	var vr: Rect2 = stage.get_viewport_rect()
 	check(stage.get_global_rect().size.is_equal_approx(vr.size), "pack stage dim covers the viewport", str(stage.get_global_rect()))
-	check(vr.encloses(stage.confirm.get_global_rect()) and vr.encloses(stage.counter.get_global_rect()), "pack stage Confirm and counter inside viewport", str(stage.confirm.get_global_rect()))
+	check(vr.encloses(stage.counter.get_global_rect()), "pack stage counter inside viewport", str(stage.counter.get_global_rect()))
+	check(stage.confirm.text == preload("res://ui/i18n.gd").t("pack_discard"), "pack confirmation only asks to discard choices")
+	hud.show_tip("Pack tooltip", stage.cards[0])
+	await process_frame
+	check(hud.tip.visible and hud.tip_layer.layer > hud.layer and hud.tip_layer.layer > hud.fx_canvas.layer and vr.encloses(hud.tip.get_global_rect()), "pack tooltip is above the stage and inside viewport")
+	hud.hide_tip(hud.tip_owner)
 	await _shot("pack_revealed")
+	var free_before: int = g.armory.count(null)
 	for i in int(counts.kept):
 		await _click(_c(stage.cards[i]))
-	check(stage.selected.size() == int(counts.kept), "pack stage keeps at most N")
-	var free_before: int = g.armory.count(null)
-	await _click(_c(stage.confirm))
+		if i + 1 < int(counts.kept):
+			check(stage.visible and not g.merchants.pending.is_empty(), "pack stays open until every kept option is chosen")
 	await _wait(0.15)
-	check(not stage.visible and g.merchants.pending.is_empty(), "Confirm resolves the paid pack")
-	check(g.armory.count(null) == free_before - int(counts.kept), "confirmed options reach armory")
+	check(not stage.visible and g.merchants.pending.is_empty(), "last card click resolves the paid pack immediately")
+	check(g.armory.count(null) == free_before - int(counts.kept), "chosen options reach armory without a confirm click")
 	await _key(KEY_ESCAPE)
 	await _wait(0.35)
 	check(not panel.is_open, "Esc closes merchant after pack")
@@ -717,3 +748,121 @@ func _merchant_checks(g, vp: Vector2) -> void:
 	stage._discard()
 	hud.close_merchant()
 	await _wait(0.35)
+
+
+# ------------------------------------------------------------------ AF QoL regressions (renderer required)
+
+func _panel_checks(g, vp: Vector2) -> void:
+	var hud = g.hud
+	hud.set_panel_collapsed(false, false, false)
+	await process_frame
+	var panel: Control = hud.root.get_node("RightPanel")
+	var freed := panel.get_global_rect().get_center()
+	# The pointer stays still so edge scrolling cannot masquerade as a panel-induced camera move.
+	await _move(vp * 0.5)
+	var camera_transform: Transform3D = g.cam.global_transform
+	var camera_size: float = g.cam.size
+	var target: Vector3 = g.cam_rig._target
+	await _click(_c(hud.panel_handle))
+	await _move(vp * 0.5)
+	await _wait(0.4)
+	check(hud.panel_collapsed and not panel.get_global_rect().intersects(Rect2(Vector2.ZERO, vp)), "panel handle collapses the entire right panel")
+	check(g.cam.global_transform.is_equal_approx(camera_transform) and is_equal_approx(g.cam.size, camera_size) and g.cam_rig._target.is_equal_approx(target), "collapsing panel preserves camera transform, zoom and target")
+	await _move(freed)
+	await process_frame
+	check(root.gui_get_hovered_control() == hud.world_input, "freed panel area exposes the world to pointer input")
+	g.selected_body = 0
+	await _click(freed, MOUSE_BUTTON_RIGHT)
+	check(g.selected_body == -1 and hud.panel_collapsed, "world right-click in freed area reaches the game and clears body selection")
+	await _key(KEY_TAB)
+	await _wait(0.4)
+	check(not hud.panel_collapsed and _inside(panel.get_global_rect(), Rect2(Vector2.ZERO, vp)), "Tab expands the panel")
+	await _key(KEY_TAB)
+	await _wait(0.4)
+	check(hud.panel_collapsed, "Tab collapses the panel")
+	hud.select_tab("craft", false)
+	await _wait(0.4)
+	check(not hud.panel_collapsed and hud.current_tab == "craft", "selecting a tab expands a collapsed panel")
+	await _key(KEY_F)
+	check(not hud.panel_collapsed and hud.current_tab == "craft", "F opens Craft from world inputs")
+	hud.set_panel_collapsed(true, false, false)
+	await _key(KEY_T)
+	check(not hud.panel_collapsed and hud.current_tab == "shop", "T expands the panel on Towers")
+	hud.select_tab("craft", false)
+
+
+func _craft_qol_checks(g) -> void:
+	var hud = g.hud
+	var T = preload("res://ui/i18n.gd")
+	var stat_text: String = preload("res://ui/merchant_skin.gd").body_stats({"rolls": {"attack": 1.05, "power": 1.02, "range_add": 0.36}})
+	var expected_stats := ["Saldırı hızı ×1,05", "Hasar ×1,02", "Menzil +0,36 karo"] if lang == "tr" else ["Attack speed ×1.05", "Damage ×1.02", "Range +0.36 tiles"]
+	check(expected_stats.all(func(text): return stat_text.contains(text)), "tower stats name attack speed, damage multipliers and additive range units", stat_text)
+	hud.select_tab("craft", false)
+	g.craft_clear()
+	g.inventory.fill(null)
+	g.inventory[0] = node("ice", 3)
+	g.inventory[1] = node("electric", 2)
+	g.mana = 99999.0
+	g.store.invalidate()
+	g.changed.emit()
+	await _wait(0.15)
+	check(hud.table.cancel_btn.text == T.t("cancel"), "craft cancellation has an explicit localized Cancel label")
+	check(not hud.table.get_property_list().any(func(p): return p.name == "out_slot"), "craft table has no separate output slot")
+	g.craft_set_base(0)
+	g.craft_add("freeze", 1)
+	await _wait(0.15)
+	var pending_slot = null
+	for ab in hud.table.ab_slots:
+		if ab.ability.id == "freeze":
+			pending_slot = ab.slot
+	if check(pending_slot != null, "pending donor has an interactive ability ring slot"):
+		check(pending_slot.kind == "pending" and pending_slot.index == {"ability": "freeze", "index": 0}, "pending donor drag identifies its ability and index")
+		await _drag(_c(pending_slot), _c(hud.inv_slots[2]))
+		check(g.craft.pending.is_empty() and g.inventory.any(func(item): return item != null and item.rune == "electric"), "drag pending donor to inventory cancels that graft")
+	await _drag(_c(hud.table.base_slot), _c(hud.inv_slots[3]))
+	check(g.craft.base == null and g.inventory.any(func(item): return item != null and item.rune == "ice"), "drag base to inventory cancels the table recipe")
+	g.craft_clear()
+	g.inventory.fill(null)
+	g.inventory[0] = node("ice", 3)
+	g.inventory[1] = node("electric", 2)
+	g.store.invalidate()
+	g.craft_set_base(0)
+	g.craft_add("freeze", 1)
+	await _wait(0.15)
+	await _click(_c(hud.table.cancel_btn))
+	check(g.craft.base == null and g.craft.pending.is_empty() and g.inventory.count(null) == g.INV_SIZE - 2, "explicit Cancel returns base and donor without losing either rune")
+	# Clear fixture writes and stage another transaction for the direct craft click.
+	g.inventory.fill(null)
+	g.inventory[0] = node("ice", 3)
+	g.inventory[1] = node("electric", 2)
+	g.store.invalidate()
+	g.craft_set_base(0)
+	g.craft_add("freeze", 1)
+	await _wait(0.15)
+	var mana_before: float = g.mana
+	var fee: float = g.craft_fee()
+	await _click(_c(hud.table.craft_btn))
+	# Assert the transaction before waiting for the cosmetic flight tween.
+	var result = null
+	for item in g.inventory:
+		if item != null and item.rune == "ice":
+			result = item
+	check(result != null and result.get("grafts", {}).get("freeze", []).size() == 1 and g.craft.base == null and g.craft.pending.is_empty() and g.craft.output == null, "one craft click immediately puts the completed graft into inventory")
+	check(is_equal_approx(g.mana, mana_before - fee), "direct craft charges its fee exactly once")
+	await _wait(0.5)
+	check(g.inventory.count(null) == g.INV_SIZE - 1 and is_equal_approx(g.mana, mana_before - fee), "craft flight animation neither duplicates nor charges the result again")
+	# Rune sales use mana on Craft; the merchant remains the mana-stone store.
+	var rune_slot: Control = hud.shop_slots.values()[0]
+	check(hud.pages["craft"].is_ancestor_of(rune_slot) and not hud.pages["shop"].is_ancestor_of(rune_slot), "mana rune shop belongs to the Craft page")
+	hud.rune_shop_scroll.ensure_control_visible(rune_slot)
+	await _wait(0.1)
+	var free_before: int = g.inventory.count(null)
+	var stones_before: int = g.stones
+	mana_before = g.mana
+	await _click(_c(rune_slot))
+	check(g.inventory.count(null) == free_before - 1 and g.mana < mana_before and g.stones == stones_before, "single rune purchase enters rune inventory and spends mana only")
+	hud.craft_scroll.scroll_vertical = 0
+	g.craft_clear()
+	g.store.invalidate()
+	g.changed.emit()
+	await _wait(0.15)

@@ -60,10 +60,6 @@ func _top_left() -> void:
 	hud.root.add_child(hud.castle_bar)
 	hud.root.move_child(hud.castle_bar, 1)            # under the panels, above the world catcher
 	hud.castle_bar.setup(hud.game)
-	hud.graft_badges = preload("res://ui/graft_badges.gd").new()
-	hud.root.add_child(hud.graft_badges)
-	hud.root.move_child(hud.graft_badges, 1)          # world-anchored, under the panels
-	hud.graft_badges.setup(hud.game)
 	hud.bars["hp"] = hud.castle_bar.bar
 
 

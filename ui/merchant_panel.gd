@@ -6,6 +6,8 @@ const HW := preload("res://ui/hud_widgets.gd")
 const M := preload("res://ui/merchant_skin.gd")
 const T := preload("res://ui/i18n.gd")
 const Packs := preload("res://scripts/packs.gd")
+const OfferCard := preload("res://ui/offer_card.gd")
+const Towers := preload("res://scripts/towers.gd")
 const PackView := preload("res://ui/pack_view.gd")
 var hud
 var merchant_id := "castle"
@@ -25,7 +27,7 @@ func setup(h) -> void:
 	anchor_left = 1.0; anchor_right = 1.0
 	anchor_top = 0.0; anchor_bottom = 1.0
 	offset_left = 16; offset_right = M.WIDTH + 16
-	offset_top = 16; offset_bottom = -16
+	offset_top = 68; offset_bottom = -16
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	var art := PanelContainer.new()
 	art.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -58,12 +60,30 @@ func setup(h) -> void:
 	list.add_theme_constant_override("separation", 10)
 	scroll.add_child(list)
 	list.add_child(M.section(T.t("merchant_singles")))
-	# Move the old Shop content into this scrolling overlay; public HUD controls remain available to bots/tests.
-	singles = hud.pages_ui._shop_page(Rect2(Vector2.ZERO, Vector2(388, 0)))
-	singles.set_anchors_preset(Control.PRESET_TOP_LEFT)
-	singles.offset_left = 0; singles.offset_top = 0; singles.offset_right = 0; singles.offset_bottom = 0
+	singles = VBoxContainer.new()
 	singles.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	list.add_child(singles)
+	for cls in Towers.data().classes:
+		var item := {"tower": cls, "rarity": "common", "rolls": {"attack": 1.0, "power": 1.0, "range_add": 0.0}}
+		var card := OfferCard.new()
+		card.name = "class_" + str(cls)
+		card.hud = hud
+		card.setup(item, hud.game.tower_cost(), true)
+		card.on_click = func(_dbl):
+			var before: Array = hud.game.armory.duplicate()
+			if hud.game.buy_base_tower(cls):
+				var bought: Dictionary = item
+				for i in hud.game.armory.size():
+					if before[i] == null and hud.game.armory[i] != null:
+						bought = hud.game.armory[i]
+						break
+				hud.animate_purchase(bought, card)
+		card.tooltip_fn = func():
+			var reason: String = hud.game.buy_base_tower_reason(cls)
+			return M.body_tip(item) + ("\n" + T.t(reason) if reason != "" else "")
+		hud.tower_shop_slots[cls] = card
+		hud.tower_shop_prices[cls] = card.price_label
+		singles.add_child(card)
 	body_offers = VBoxContainer.new()
 	list.add_child(body_offers)
 	list.add_child(M.section(T.t("merchant_packs")))
@@ -117,25 +137,22 @@ func refresh() -> void:
 			var b: Button
 			if offer.type == "pack":
 				var tablet := PackView.new()
+				tablet.hud = hud
 				tablet.setup(offer.pack, int(offer.price), Packs.data().sizes[offer.pack.size])
 				tablet.currency = str(offer.currency)
 				b = tablet
 				offers.add_child(b)
 			else:
-				b = HW.btn(M.body_name(offer.item), "btn", Vector2(0, 64), "cl_" + str(offer.item.tower))
-				b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-				b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-				var row := HBoxContainer.new()
-				row.add_child(b)
-				var stone := HW.tex_rect("icon_stone", Vector2(20, 20))
-				stone.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-				row.add_child(stone)
-				var price := S.label(str(int(offer.price)), 16, M.STONE, "bold")
-				price.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-				row.add_child(price)
-				body_offers.add_child(row)
+				var card := OfferCard.new()
+				card.hud = hud
+				card.setup(offer.item, int(offer.price))
+				b = card
+				body_offers.add_child(card)
 			b.pressed.connect(func():
+				var destination: int = hud.game.armory.find(null)
 				if ms.buy_offer(merchant_id, id):
+					if offer.type != "pack":
+						hud.animate_purchase(hud.game.armory[destination], b)
 					hud.pack_stage.sync()
 					refresh())
 			buttons[id] = b
@@ -143,8 +160,9 @@ func refresh() -> void:
 		var b: Button = buttons[str(offer.id)]
 		var reason: String = ms.offer_reason(merchant_id, str(offer.id))
 		b.disabled = reason != ""
-		var tip := M.pack_name(offer.pack) if offer.type == "pack" else M.body_tip(offer.item)
+		var tip := M.pack_name(offer.pack) if offer.type == "pack" else (M.body_tip(offer.item) if offer.item.has("tower") else preload("res://ui/hud_towers.gd").passive_tip(offer.item))
 		tip += "\n" + T.t("merchant_price", {"n": int(offer.price), "currency": T.t("merchant_currency_" + str(offer.currency))})
 		if reason != "":
 			tip += "\n" + T.t(reason)
-		b.tooltip_text = tip.replace("[b]", "").replace("[/b]", "")
+		b.set("tooltip_fn", func(): return tip)
+		b.tooltip_text = ""

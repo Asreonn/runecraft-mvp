@@ -12,6 +12,8 @@ var kind := "inv"
 var index: Variant = -1
 var node = null
 var selected := false
+var _table_click := false
+var _table_double := false
 var hover := false
 var hint: String = "":
 	set(value):
@@ -203,9 +205,18 @@ func _box(st: String) -> StyleBox:
 
 func _gui_input(ev: InputEvent) -> void:
 	if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
-		if on_click.is_valid():
+		if kind in ["base", "pending", "graft"] and node != null:
+			_table_click = true
+			_table_double = ev.double_click
+			accept_event()
+		elif on_click.is_valid():
 			on_click.call(ev.double_click)
 			accept_event()
+	elif ev is InputEventMouseButton and not ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT and _table_click:
+		_table_click = false
+		if on_click.is_valid():
+			on_click.call(_table_double)
+		accept_event()
 	elif ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_RIGHT and node != null:
 		if node.has("passive") or node.has("tower"):
 			_tip(true)
@@ -216,6 +227,7 @@ func _gui_input(ev: InputEvent) -> void:
 
 
 func _get_drag_data(_p: Vector2) -> Variant:
+	_table_click = false
 	if node == null or kind in ["shop", "pick"]:
 		return null
 	if kind == "armory" and game.selected_body >= 0:
@@ -231,7 +243,7 @@ func _get_drag_data(_p: Vector2) -> Variant:
 	holder.position = Vector2(-30, -30)
 	prev.add_child(holder)
 	set_drag_preview(prev)
-	game.hud.on_drag_start()
+	game.hud.on_drag_start(kind)
 	return {"src": kind, "idx": index, "node": node, "from": self, "tower": game.selected_tower if kind == "passive" else null}
 
 

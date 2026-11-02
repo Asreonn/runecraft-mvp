@@ -254,9 +254,8 @@ func strongest_siphon(payload: Array):
 	return best
 
 
-## Grafted ops that just ran, grouped per tower and donor rune family, for the badges above the tower's rune
-## (ui/graft_badges.gd). Triggers closer than GRAFT_GROUP_S merge into one pop; the target itself shows only real
-## results (freeze, death, chain), never a cue per trigger (user, 2026-11-02).
+## Grafted ops that just ran, grouped per tower and donor rune family for diagnostics/tools.
+## Triggers closer than GRAFT_GROUP_S merge into one recorded burst; no HUD badge drawing (AF1).
 const GRAFT_GROUP_S := 0.25
 var graft_recent: Dictionary = {}     # tower id -> {rune id: {"t": last trigger, "pop": start of the merged pop, "g": grade}}
 

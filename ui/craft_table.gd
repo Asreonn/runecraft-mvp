@@ -1,7 +1,7 @@
 extends Control
 ## Crafting area (top of the Craft tab): the engraved magic circle with the base rune in the middle and one graft
-## socket per ability of the base on the circle (locked abilities are shown sealed with their unlock grade), an
-## output column on the right (output socket, Craft button with the fee, one status line). The circle slowly turns;
+## socket per ability of the base on the circle (locked abilities are shown sealed with their unlock grade), a
+## Craft / Cancel row with the fee and a status line. Results go directly to inventory. The circle slowly turns;
 ## conduits light up for pending donors; crafting plays the converge + flash animation.
 ## Sockets are square Penpot exports; nothing round is drawn behind them (the circle is the only round element).
 
@@ -14,9 +14,9 @@ var picker                       # graft choice ring (ui/graft_ring.gd), opened 
 var game
 var hud
 var base_slot
-var out_slot
 var craft_btn: Button
-var out_title: Label
+var cancel_btn: Button
+var legacy_take_btn: Button
 var status: Label
 var ab_slots: Array = []         # [{slot, ability, label, ang, locked}]
 var selected_ability := ""
@@ -39,7 +39,7 @@ const ROW_Y := 320.0             # output / Craft / status row
 func _init(g, h) -> void:
 	game = g
 	hud = h
-	custom_minimum_size = Vector2(388, 372)
+	custom_minimum_size = Vector2(360, 410)
 	mouse_filter = Control.MOUSE_FILTER_PASS
 	base_slot = Slot.new(game, "base", -1, Vector2(58, 58))
 	base_slot.hint = "+"
@@ -52,14 +52,21 @@ func _init(g, h) -> void:
 	base_slot.tooltip_fn = func(): return hud.tip_for(game.craft.base) if game.craft.base != null else T.t("tip_base_empty")
 	base_slot.drop_hint = func(_d): return T.t("drop_set_base") if game.craft.base == null else T.t("drop_replace_base")
 	add_child(base_slot)
-	out_title = S.label(T.t("output"), 12, S.TEXT_MUTED, "bold")
-	out_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	add_child(out_title)
-	out_slot = Slot.new(game, "output", -1, Vector2(52, 52))
-	out_slot.hint = "?"
-	out_slot.on_click = func(_dbl): hud.show_structure_of("output")
-	out_slot.tooltip_fn = func(): return hud.tip_for(game.craft.output) + ("\n[color=#8C877D]%s[/color]" % T.t("tip_output_take") if game.craft.output != null else "") if game.craft.output != null else T.t("tip_output_empty")
-	add_child(out_slot)
+	cancel_btn = Button.new()
+	UISkin.button(cancel_btn, "btn_bad")
+	cancel_btn.text = T.t("cancel")
+	cancel_btn.add_theme_font_override("font", S.font("bold"))
+	cancel_btn.pressed.connect(func():
+		if picker.visible:
+			picker.cancel()
+		game.craft_clear())
+	add_child(cancel_btn)
+	# Only old saves may still contain an output. Keep it recoverable without an output socket.
+	legacy_take_btn = Button.new()
+	UISkin.button(legacy_take_btn, "btn")
+	legacy_take_btn.text = T.t("take_back")
+	legacy_take_btn.pressed.connect(func(): game.take_output())
+	add_child(legacy_take_btn)
 	craft_btn = Button.new()
 	UISkin.button(craft_btn, "btn_gold")
 	craft_btn.add_theme_font_override("font", S.font("bold"))
@@ -88,7 +95,6 @@ func rebuild() -> void:
 	ab_slots.clear()
 	var b = game.craft.base
 	base_slot.set_node(b)
-	out_slot.set_node(game.craft.output)
 	if b == null:
 		selected_ability = ""
 	else:
@@ -101,6 +107,12 @@ func rebuild() -> void:
 			var s = Slot.new(game, "graft_add", i, Vector2(AB, AB))
 			var existing: Array = b.grafts.get(a.id, [])
 			var pend: Array = game.craft.pending.get(a.id, [])
+			if not pend.is_empty():
+				s.kind = "pending"
+				s.index = {"ability": a.id, "index": pend.size() - 1}
+			elif not existing.is_empty():
+				s.kind = "graft"
+				s.index = {"ability": a.id, "index": existing.size() - 1}
 			s.locked = locked
 			s.stack_existing = existing.size()
 			s.stack_pending = pend.size()
@@ -172,6 +184,10 @@ func update_cost() -> void:
 	var fee: int = game.craft_fee()
 	craft_btn.text = (T.t("craft") + "  %d" % fee) if fee > 0 else T.t("craft")
 	craft_btn.icon = UISkin.tex("icon_mana") if fee > 0 else null
+	cancel_btn.disabled = not game.store.can_clear_table()
+	cancel_btn.tooltip_text = T.t("msg_inv_full") if b != null and cancel_btn.disabled else T.t("drop_clear_table")
+	legacy_take_btn.visible = game.craft.output != null
+	legacy_take_btn.disabled = game.inv_free_slots() == 0
 	var why := ""
 	if picker != null and picker.visible:
 		status.text = picker.status_text()
@@ -184,6 +200,8 @@ func update_cost() -> void:
 		why = T.t("status_need_base")
 	elif game.craft.pending.is_empty():
 		why = T.t("status_need_graft")
+	elif game.inv_free_slots() == 0:
+		why = T.t("msg_inv_full")
 	elif game.mana < fee:
 		why = T.t("status_need_mana", {"n": fee})
 	else:
@@ -193,7 +211,7 @@ func update_cost() -> void:
 		why = T.t("status_ready", {"n": k})
 	status.text = why
 	status.add_theme_color_override("font_color", S.BAD if game.mana < fee and b != null and not game.craft.pending.is_empty() else S.TEXT_MUTED)
-	craft_btn.disabled = b == null or game.craft.pending.is_empty() or game.craft.output != null
+	craft_btn.disabled = b == null or game.craft.pending.is_empty() or game.craft.output != null or game.inv_free_slots() == 0 or game.mana < fee
 	craft_btn.tooltip_text = why if craft_btn.disabled else ""
 
 
@@ -238,12 +256,14 @@ func _layout() -> void:
 			lp = p + Vector2(-46, AB * 0.5 + 1.0 if below else -AB * 0.5 - 17.0)
 		lp.x = clampf(lp.x, 0.0, size.x - 92.0 if size.x > 0.0 else 296.0)
 		a.label.position = lp.round()
-	out_title.visible = false
-	out_slot.position = Vector2(8, ROW_Y)
-	craft_btn.position = Vector2(70, ROW_Y + 5)
-	craft_btn.size = Vector2(132, 42)
-	status.position = Vector2(210, ROW_Y)
-	status.size = Vector2(maxf(120.0, (size.x if size.x > 0.0 else 388.0) - 214.0), 52)
+	craft_btn.position = Vector2(4, ROW_Y + 4)
+	craft_btn.size = Vector2(174, 42)
+	cancel_btn.position = Vector2(186, ROW_Y + 4)
+	cancel_btn.size = Vector2(108, 42)
+	legacy_take_btn.position = Vector2(298, ROW_Y + 4)
+	legacy_take_btn.size = Vector2(86, 42)
+	status.position = Vector2(4, ROW_Y + 52)
+	status.size = Vector2(maxf(120.0, (size.x if size.x > 0.0 else 388.0) - 8.0), 36)
 	status.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 
 
@@ -262,33 +282,19 @@ func _pop(c: Control) -> void:
 
 
 func _craft() -> void:
-	if game.craft.base == null or game.craft.pending.is_empty():
-		game.do_craft()
+	# Commit first; an animation must never hold the paid inputs or apply to a later recipe.
+	var destination: int = game.inventory.find(null)
+	if not game.do_craft():
+		update_cost()
 		return
-	var fee: int = game.craft_fee()
-	if game.mana < fee:
-		game.do_craft()          # shows the message
-		return
-	# converge animation, then the real craft
-	for a in ab_slots:
-		if a.slot.stack_pending > 0:
-			for k in 6:
-				sparks.append({"from": a.slot.position + Vector2(AB, AB) * 0.5, "to": CIRCLE_C, "t": -k * 0.05, "c": _rune_col(a.slot.node)})
-	charge = 0.001
-	craft_btn.disabled = true
-	var tw := create_tween()
-	tw.tween_method(func(v): charge = v; spin_speed = 0.18 + v * 6.0, 0.0, 1.0, 0.75).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	tw.tween_callback(func():
-		game.do_craft()
-		flash = 1.0
-		charge = 0.0
-		spin_speed = 0.18
-		for k in 10:
-			sparks.append({"from": CIRCLE_C, "to": out_slot.position + out_slot.size * 0.5, "t": -k * 0.03, "c": S.RUNE})
-		_pop(out_slot)
-		hud.burst_at(out_slot.get_global_rect().get_center(), S.RUNE)
-		hud.show_structure_of("output")
-	)
+	flash = 1.0
+	charge = 0.0
+	spin_speed = 0.18
+	hud.sel_inv = destination
+	hud.struct_src = "inv"
+	hud._struct_sig = ""
+	hud.animate_purchase(game.inventory[destination], base_slot)
+	hud.burst_at(base_slot.get_global_rect().get_center(), S.RUNE)
 
 
 const NEST_R := [0.0, 23.0, 9.0]      # circle radius per nesting level (1: donor around its socket, 2: its grafts)
@@ -407,7 +413,7 @@ func _draw() -> void:
 		draw_line(p0, p1, Color(S.BEVEL_DARK, 0.9), 4.0, true)
 		draw_line(p0, p1, Color(col, 0.25 + (0.5 if has_p else 0.0) + charge * 0.4), 2.0 if has_p else 1.0, true)
 		if has_p:
-			var u := fmod(spin * 2.0 + float(a.slot.index) * 0.3, 1.0)
+			var u := fmod(spin * 2.0 + float(ab_slots.find(a)) * 0.3, 1.0)
 			var q := p0.lerp(p1, u)
 			draw_rect(Rect2(q - Vector2(2, 2), Vector2(4, 4)), Color(col, 0.9))
 	# nested rune circles (user, 2026-11-02: "the deeper it goes, the more magic circles"): around every filled

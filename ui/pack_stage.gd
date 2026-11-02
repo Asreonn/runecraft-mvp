@@ -13,6 +13,7 @@ var confirm: Button
 var counter: Label
 var discard_question: PanelContainer
 var revealed := 0
+var _revealed_indices := {}
 var _signature := ""
 var _animations: Array[Tween] = []
 var _card_row: Control
@@ -40,7 +41,7 @@ func setup(h) -> void:
 	counter.anchor_top = 0.13; counter.anchor_bottom = 0.13
 	counter.offset_bottom = 40
 	add_child(counter)
-	confirm = HW.btn(T.t("pack_confirm"), "btn_rune", Vector2(200, 48), "", _confirm)
+	confirm = HW.btn(T.t("pack_discard"), "btn_bad", Vector2(200, 48), "", _confirm)
 	confirm.anchor_left = 0.5; confirm.anchor_right = 0.5
 	confirm.anchor_top = 0.83; confirm.anchor_bottom = 0.83
 	confirm.offset_left = -100; confirm.offset_right = 100; confirm.offset_bottom = 48
@@ -79,6 +80,7 @@ func sync() -> void:
 	selected.clear()
 	cards.clear()
 	revealed = 0
+	_revealed_indices.clear()
 	for old in _card_row.get_children():
 		old.queue_free()
 	var options: Array = pending.options
@@ -136,6 +138,7 @@ func sync() -> void:
 			front.show()
 			_reveal(card, item)
 			revealed += 1
+			_revealed_indices[i] = true
 			_update_selection())
 		flip.tween_property(card, "scale:x", 1.0, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	_update_selection()
@@ -152,17 +155,23 @@ func _front(item: Dictionary, card_size: Vector2) -> Control:
 	icon.position = Vector2(card_size.x * 0.225, card_size.y * 0.16)
 	icon.modulate = M.colour(quality)
 	front.add_child(icon)
+	var type_label := S.label(T.t("offer_type_body" if item.has("tower") else "offer_type_passive"), 12, M.type_colour("body" if item.has("tower") else "passive"), "bold")
+	type_label.name = "TypeLabel"
+	type_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	type_label.position = Vector2(10, card_size.y * 0.50)
+	type_label.size = Vector2(card_size.x - 20, 20)
+	front.add_child(type_label)
 	var title := S.label(M.body_name(item) if item.has("tower") else T.t("passive_" + str(item.passive)), 15, S.TEXT, "head")
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.position = Vector2(12, card_size.y * 0.57)
 	title.size = Vector2(card_size.x - 24, card_size.y * 0.17)
 	front.add_child(title)
-	var detail := S.label(T.t("body_stats", {"a": "%.2f" % float(item.rolls.attack), "p": "%.2f" % float(item.rolls.power), "r": "%+.2f" % float(item.rolls.range_add)}) if item.has("tower") else ["I", "II", "III", "IV", "V"][clampi(int(item.tier) - 1, 0, 4)], 13, S.TEXT_DIM)
+	var detail := S.label(M.body_stats(item) if item.has("tower") else ["I", "II", "III", "IV", "V"][clampi(int(item.tier) - 1, 0, 4)], 13, S.TEXT_DIM)
 	detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	detail.position = Vector2(12, card_size.y * 0.75)
-	detail.size = Vector2(card_size.x - 24, card_size.y * 0.2)
+	detail.position = Vector2(12, card_size.y * 0.73)
+	detail.size = Vector2(card_size.x - 24, card_size.y * 0.25)
 	front.add_child(detail)
 	return front
 
@@ -187,6 +196,8 @@ func _reveal(card: Control, item: Dictionary) -> void:
 			shake.tween_property(card, "rotation", deg_to_rad(x), 0.045)
 
 func _select(index: int) -> void:
+	if hud.game.merchants.pending.is_empty() or not _revealed_indices.has(index):
+		return
 	if discard_question.visible:
 		cards[index].button_pressed = selected.has(index)
 		return
@@ -195,6 +206,8 @@ func _select(index: int) -> void:
 	elif selected.size() < int(hud.game.merchants.pending.kept):
 		selected.append(index)
 	_update_selection()
+	if selected.size() == int(hud.game.merchants.pending.kept):
+		_resolve_selected()
 
 func _update_selection() -> void:
 	if hud.game.merchants.pending.is_empty():
@@ -203,17 +216,31 @@ func _update_selection() -> void:
 	for i in cards.size():
 		cards[i].button_pressed = selected.has(i)
 		cards[i].modulate = Color.WHITE if selected.is_empty() or selected.has(i) else Color(0.7, 0.7, 0.75)
-		cards[i].disabled = revealed < cards.size() or (selected.size() >= maximum and not selected.has(i))
+		cards[i].disabled = not _revealed_indices.has(i) or (selected.size() >= maximum and not selected.has(i))
 	counter.text = T.t("pack_choose", {"n": maximum, "selected": selected.size()})
+	confirm.visible = selected.is_empty()
 	confirm.disabled = revealed < cards.size()
 
 func _confirm() -> void:
-	if selected.is_empty():
-		request_close()
+	request_close()
+
+func _resolve_selected() -> void:
+	var pending: Dictionary = hud.game.merchants.pending
+	if pending.is_empty():
 		return
-	if hud.game.merchants.confirm_pack(selected):
+	var kept := selected.duplicate()
+	var items := []
+	for i in kept:
+		items.append(pending.options[i].duplicate(true))
+	if hud.game.merchants.confirm_pack(kept):
 		hud.hide_tip(hud.tip_owner)
+		for i in kept.size():
+			hud.animate_purchase(items[i], cards[kept[i]])
 		sync()
+	else:
+		# Escrow remains owned by merchants, including on capacity failures and save/load.
+		selected.clear()
+		_update_selection()
 
 func _discard() -> void:
 	if hud.game.merchants.confirm_pack([]):

@@ -66,13 +66,14 @@ func run(game, t) -> void:
 						for item in state.craft.pending[ability]:
 							inputs.append(item)
 							merged.grafts[ability].append(item.duplicate(true))
-					var expected: Array = t.expected_items(game, inputs, [merged], before)
-					t.operation(game, "do_craft", [], true)
+					var expected: Array = before if full else t.expected_items(game, inputs, [merged], before)
+					t.operation(game, "do_craft", [], not full)
 					t.check(t.items(game) == expected, "craft appends every donor subtree to base")
-					t.check(game.craft.base == null and game.craft.pending.is_empty() and t.rune_recipe(game, game.craft.output) == t.rune_recipe(game, merged), "crafted output and consumed inputs")
+					if not full:
+						t.check(game.craft.base == null and game.craft.pending.is_empty() and game.craft.output == null and game.inventory.has(merged), "crafted rune reaches inventory and consumes inputs")
 			if scenario not in ["ungraft", "combine", "craft"]:
 				t.conserved(game, before)
-			if scenario in ["combine", "craft"]:
+			if scenario == "combine" or (scenario == "craft" and not full):
 				t.check(game.mana < state.mana and game.stones == state.stones, "successful transformation charges mana only")
 			else:
 				t.wallet_same(game, state)

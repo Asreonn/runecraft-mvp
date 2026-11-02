@@ -12,14 +12,28 @@ const SLIDE_SECONDS := 0.26
 static func colour(quality: String) -> Color:
 	return LIGHTS[maxi(0, QUALITIES.find(quality))]
 
+static func type_colour(kind: String) -> Color:
+	return {"tower": Color("#E4BE78"), "body": Color("#7FC8E5"), "passive": Color("#C69CFF"), "pack": Color("#86D49C")}.get(kind, S.TEXT_MUTED)
+
 static func pack_name(pack: Dictionary) -> String:
 	return T.t("pack_name", {"quality": T.t("rarity_" + str(pack.quality)), "size": T.t("pack_size_" + str(pack.size)), "kind": T.t("pack_kind_" + str(pack.kind))})
 
 static func body_name(item: Dictionary) -> String:
 	return T.t("body_name", {"quality": T.t("rarity_" + str(item.rarity)), "class": T.t("class_" + str(item.tower))})
 
+static func number(value: float, signed := false) -> String:
+	var text := ("%+.2f" if signed else "%.2f") % value
+	return text.replace(".", ",") if T.lang == "tr" else text
+
+static func body_stats(item: Dictionary) -> String:
+	var rolls: Dictionary = item.get("rolls", {})
+	return T.t("body_stats", {"a": number(float(rolls.get("attack", 1.0))), "p": number(float(rolls.get("power", 1.0))), "r": number(float(rolls.get("range_add", 0.0)), true)})
+
 static func body_tip(item: Dictionary) -> String:
-	return "[b]%s[/b]\n%s\n%s" % [body_name(item), T.t("body_stats", {"a": "%.2f" % float(item.rolls.attack), "p": "%.2f" % float(item.rolls.power), "r": "%+.2f" % float(item.rolls.range_add)}), T.t("body_use")]
+	return "[b]%s[/b]\n%s\n%s" % [body_name(item), body_stats(item), T.t("body_use")]
+
+static func offer_box() -> StyleBox:
+	return UI.box("chip", Vector4(-1, -1, -1, -1), Vector4(14, 10, 14, 10))
 
 ## Penpot "Merchant / panel": block stone frame, moss on top, glowing rune stones in the corners (sheet merchant8).
 static func panel_box() -> StyleBox:

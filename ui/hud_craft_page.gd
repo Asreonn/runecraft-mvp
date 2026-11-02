@@ -26,7 +26,16 @@ func _init(h) -> void:
 
 func _craft_page(content: Rect2) -> Control:
 	# Crafting area (top) → rune structure (middle, takes the free height) → inventory (bottom, always fully visible)
-	var v = hud._page(content)
+	var page = hud._page(content)
+	hud.craft_scroll = ScrollContainer.new()
+	hud.craft_scroll.name = "CraftScroll"
+	hud.craft_scroll.custom_minimum_size = Vector2(0, 280)
+	hud.craft_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	hud.craft_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	page.add_child(hud.craft_scroll)
+	var v := VBoxContainer.new()
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hud.craft_scroll.add_child(v)
 	v.add_theme_constant_override("separation", 6)
 	v.add_child(HW.title(T.t("rune_table")))
 	hud.table = CraftTable.new(hud.game, hud)
@@ -45,7 +54,7 @@ func _craft_page(content: Rect2) -> Control:
 	v.add_child(sh)
 	hud.struct_tree = RuneTree.new(hud.game)
 	hud.struct_tree.compact = true
-	hud.struct_tree.custom_minimum_size = Vector2(0, 110)
+	hud.struct_tree.custom_minimum_size = Vector2(0, 140)
 	hud.struct_tree.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	hud.struct_tree.picked.connect(func(it): hud.struct_pick = it; _struct_caption(it))
 	hud.struct_tree.hovered.connect(func(it): _struct_caption(it if it != null else hud.struct_pick))
@@ -83,25 +92,57 @@ func _craft_page(content: Rect2) -> Control:
 	hud.inv_bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hud.inv_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	ih.add_child(hud.inv_bar)
-	v.add_child(ih)
+	page.add_child(ih)
 	hud.inv_grid = GridContainer.new()
 	hud.inv_grid.columns = 6
 	hud.inv_grid.add_theme_constant_override("h_separation", 8)
 	hud.inv_grid.add_theme_constant_override("v_separation", 8)
 	for i in hud.game.INV_SIZE:
 		var sl = Slot.new(hud.game, "inv", i, Vector2(56, 56))
-		sl.can_drop = func(d): return d.src in ["inv", "output", "socket", "pending", "base"] and d.node.has("rune")
+		sl.can_drop = func(d): return _can_drop_on_inv(d)
 		sl.on_drop = func(d): _drop_on_inv(i, d)
 		sl.on_click = func(dbl): _click_inv(i, dbl)
 		sl.drop_hint = func(d): return _inv_hint(i, d)
 		sl.tooltip_fn = func(): return hud.tips.tip_for(hud.game.inventory[i]) + ("\n[color=#8C877D]%s[/color]" % T.t("tip_inv_actions") if hud.game.inventory[i] != null else "")
 		hud.inv_slots.append(sl)
 		hud.inv_grid.add_child(sl)
-	v.add_child(hud.inv_grid)
-	return v
+	page.add_child(hud.inv_grid)
+	hud.rune_shop_scroll = ScrollContainer.new()
+	hud.rune_shop_scroll.name = "RuneShopScroll"
+	hud.rune_shop_scroll.custom_minimum_size = Vector2(0, 152)
+	hud.rune_shop_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	hud.rune_shop_scroll.add_child(hud.pages_ui.rune_shop())
+	page.add_child(hud.rune_shop_scroll)
+	return page
+
+
+func _can_drop_on_inv(d: Dictionary) -> bool:
+	if not d.get("node", {}).has("rune"):
+		return false
+	match d.get("src", ""):
+		"inv", "output", "socket":
+			return true
+		"base":
+			return is_same(d.node, hud.game.craft.base) and hud.game.store.can_clear_table()
+		"pending":
+			var idx = d.get("idx", {})
+			if not idx is Dictionary:
+				return false
+			var donors: Array = hud.game.craft.pending.get(idx.get("ability", ""), [])
+			var n := int(idx.get("index", -1))
+			return n >= 0 and n < donors.size() and is_same(d.node, donors[n]) and hud.game.store.can_remove_pending(str(idx.ability), n)
+		"graft":
+			if hud.game.craft.base == null or not d.get("idx") is Dictionary:
+				return false
+			var donors: Array = hud.game.craft.base.grafts.get(d.idx.get("ability", ""), [])
+			var n := int(d.idx.get("index", -1))
+			return n >= 0 and n < donors.size() and is_same(d.node, donors[n]) and hud.game.inv_free_slots() > 0
+	return false
 
 
 func _drop_on_inv(i: int, d: Dictionary) -> void:
+	if not _can_drop_on_inv(d):
+		return
 	match d.src:
 		"inv":
 			var a: int = d.idx
@@ -122,6 +163,10 @@ func _drop_on_inv(i: int, d: Dictionary) -> void:
 			hud.game.unsocket(hud.game.selected_tower)
 		"base":
 			hud.game.craft_clear()
+		"pending":
+			hud.game.craft_remove_pending(str(d.idx.ability), int(d.idx.index))
+		"graft":
+			hud.game.craft_ungraft(str(d.idx.ability), int(d.idx.index))
 
 
 func _inv_hint(i: int, d: Dictionary) -> String:
@@ -137,7 +182,9 @@ func _inv_hint(i: int, d: Dictionary) -> String:
 		"socket":
 			return T.t("drop_unsocket")
 		"base":
-			return T.t("drop_clear_table")
+			return T.t("drop_clear_table") if _can_drop_on_inv(d) else T.t("msg_inv_full")
+		"pending", "graft":
+			return T.t("take_back") if _can_drop_on_inv(d) else T.t("msg_inv_full")
 	return ""
 
 
@@ -180,6 +227,9 @@ func _struct_rune():
 		"output":
 			if hud.game.craft.output != null:
 				return hud.game.craft.output
+		"tower":
+			if is_instance_valid(hud.game.selected_tower):
+				return hud.game.selected_tower.rune
 		"inv":
 			if hud.sel_inv >= 0 and hud.game.inventory[hud.sel_inv] != null:
 				return hud.game.inventory[hud.sel_inv]

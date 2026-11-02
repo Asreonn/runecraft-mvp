@@ -144,7 +144,7 @@ func _process(_dt: float) -> void:
 	# anchor: just above the rune; keep the whole ring inside the free screen (left of the right panel)
 	var a: Vector2 = game.cam.unproject_position(_tower.global_position + Vector3(0, _tower.RUNE_Y + 0.75, 0))
 	var vp := get_viewport_rect().size
-	var free_right: float = vp.x - hud.PANEL_W - 16.0             # left edge of the right panel
+	var free_right: float = vp.x - (32.0 if hud.panel_collapsed else hud.PANEL_W + 16.0)             # left edge of the right panel
 	a.x = clampf(a.x, 110.0, free_right - 110.0)
 	a.y = clampf(a.y, 150.0, vp.y - 74.0)
 	for i in buttons.size():

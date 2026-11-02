@@ -43,8 +43,7 @@ static func shop(hud, parent: Control) -> void:
 
 
 static func card_line(t) -> String:
-	return T.t("tower_rolls", {"cls": T.t("class_" + t.tower_class), "rarity": T.t("rarity_" + t.rarity),
-		"a": "%.2f" % float(t.rolls.get("attack", 1.0)), "p": "%.2f" % float(t.rolls.get("power", 1.0)), "r": "%.2f" % float(t.rolls.get("range_add", 0.0))})
+	return "%s · %s\n%s" % [T.t("class_" + t.tower_class), T.t("rarity_" + t.rarity), preload("res://ui/merchant_skin.gd").body_stats({"rolls": t.rolls})]
 
 
 static func passive_tip(item: Dictionary, tower = null) -> String:
