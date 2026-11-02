@@ -25,7 +25,8 @@ func serialize() -> Dictionary:
 	for t in game.towers:
 		tw.append({"cell": [t.cell.x, t.cell.y], "rune": t.rune.duplicate(true) if t.rune != null else null,
 			"paid": int(t.get_meta("paid", 0)), "serial": t.tid, "class": t.tower_class,
-			"rarity": t.rarity, "rolls": t.rolls.duplicate(true), "passives": t.passives.duplicate(true), "blood_oath": t.blood_oath})
+			"rarity": t.rarity, "rolls": t.rolls.duplicate(true), "passives": t.passives.duplicate(true), "blood_oath": t.blood_oath,
+			"attacks": t.attacks})
 	var mid_wave: bool = game.wave_state in ["spawning", "fighting"]
 	return {"version": VERSION, "game": "runecraft-mvp", "seed": game.seed_value,
 		"wave": game.wave - 1 if mid_wave else game.wave,
@@ -273,6 +274,7 @@ func restore(d: Dictionary) -> bool:
 			tw.blood_oath = float(t.blood_oath)
 		if t.rune != null:
 			tw.set_rune(t.rune)
+		tw.attacks = maxi(0, int(t.get("attacks", 0)))   # Echo rhythm continues; older saves start at 0 (never earlier)
 	game.next_tid = maxi(game.next_tid, int(d.get("next_tid", game.next_tid)))
 	if game.economy.tower_buys < 0:                  # saves before tower_buys existed: one purchase per tower
 		game.economy.tower_buys = game.towers.size()

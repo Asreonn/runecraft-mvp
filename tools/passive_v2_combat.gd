@@ -1,5 +1,6 @@
 extends "res://scripts/combat.gd"
-## Research-only adapter. A delegates every application to shipped combat.
+## ARCHIVED research adapter (passive v2). Since decision 20 (2026-11-02) the game itself behaves like arm B, so
+## arm A here no longer reproduces the old penalty. A delegates every application to shipped combat.
 ## B splits poison's existing threshold from its pre-passive stack cap.
 ## Nothing in the shipped scene loads this script.
 var penalty_removed := false

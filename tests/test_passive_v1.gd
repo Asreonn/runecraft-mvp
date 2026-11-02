@@ -59,7 +59,7 @@ func run(g: Node, t: SceneTree) -> void:
 	var tip_bp: String = HT.passive_tip({"passive": "breaking_point", "tier": 5})
 	var tip_cm: String = HT.passive_tip({"passive": "chain_master", "tier": 5})
 	t.check(tip_sd.contains("×1.6") and not tip_sd.contains("{"), "Agony tooltip explains the distance-based bleed with its multiplier", tip_sd)
-	t.check(tip_bp.contains("1") and tip_bp.to_lower().contains("poison") and not tip_bp.contains("{"), "Fracture tooltip names its poison stack-cap cost", tip_bp)
+	t.check(tip_bp.contains("1") and tip_bp.to_lower().contains("poison") and not tip_bp.contains("{"), "Fracture tooltip says the poison threshold is earlier and the cap stays", tip_bp)
 	t.check(not tip_cm.contains("[color=#C4BEB0]"), "passives without a note get no extra line")
 	t.finish()
 

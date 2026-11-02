@@ -77,7 +77,10 @@ func _data_and_passives(g, t) -> void:
 		var key: String = {"poison": "max_stacks", "blood": "max_int", "electric": "max"}[rid]
 		var before := _first(c, "ApplyStatus", status)
 		var after := _first(Towers.apply(c, [_passive("breaking_point", 3)]), "ApplyStatus", status)
-		t.check(int(after.params[key]) == maxi(1, int(before.params[key]) - 1), rid + " threshold reduced")
+		if rid == "poison":            # user, 2026-11-02: the poison stack cap stays, only its threshold is earlier
+			t.check(int(after.params[key]) == int(before.params[key]) and int(after.params.stack_threshold) == maxi(1, int(before.params[key]) - 1), rid + " threshold reduced, cap kept")
+		else:
+			t.check(int(after.params[key]) == maxi(1, int(before.params[key]) - 1), rid + " threshold reduced")
 	var control := Towers.apply(ice, [_passive("lingering", 5)])
 	t.check(is_equal_approx(float(_first(control, "ApplyStatus", "slow").params.pct), float(_first(ice, "ApplyStatus", "slow").params.pct) * 1.5), "slow magnitude")
 	t.check(is_equal_approx(float(_first(control, "ApplyStatus", "cold").params.freeze), float(_first(ice, "ApplyStatus", "cold").params.freeze) * 1.5), "freeze duration")

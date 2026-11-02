@@ -643,6 +643,8 @@
     "passive_abbr_echo": "YK",
     "passive_family_echo": "aşılanmış işlemler",
     "passive_value_echo": "Her {n}. saldırıda aşılar tekrarlanır",
+    "passive_note_echo": "Yanma, zehir ve kanama: Yankı saldırısı statüyü ikiye katlamaz; statünün sonraki tikinde (kanamada sonraki karoda, ateş izinde sonraki izin ilk tesliminde) aşılar bir kez daha çalışır. Bu hak birikmez ve o uygulamanın süresiyle biter.",
+    "passive_value_echo_cycle": "Sırayla her {a}. ve {b}. saldırıda aşılar tekrarlanır",
     "passive_blood_oath": "Kan Yemini",
     "passive_abbr_blood_oath": "KY",
     "passive_family_blood_oath": "öldürme gücü",
@@ -656,7 +658,7 @@
     "passive_family_harvest": "öldürme başına mana",
     "passive_value_harvest": "Öldürme başına +{n} mana",
     "passive_note_swift_decay": "Kanama zamana değil yürünen mesafeye bağlı: karo başına hasar ×{x}, kanama aşıları her {d} karoda. Duran düşman kanamaz.",
-    "passive_note_breaking_point": "Zehir: eşiği yığın tavanıdır; tavan da {n} düşer (en yüksek zehir hasarı azalır).",
+    "passive_note_breaking_point": "Zehir: eşik {n} yığın erken dolar; yığın tavanı değişmez.",
     "msg_wave_cleared_reward": "{n}. dalga temizlendi: +{reward} mana."
   }
 }

@@ -267,6 +267,10 @@ func _run() -> void:
 		if file.begins_with("test_") and file.ends_with(".gd"):
 			files.append(file)
 	files.sort()
+	var args := OS.get_cmdline_user_args()          # `-- --only passive_v2` runs the matching test files only
+	var only := args.find("--only")
+	if only >= 0 and only + 1 < args.size():
+		files = files.filter(func(f): return f.contains(args[only + 1]))
 	check(not files.is_empty(), "test discovery")
 	for file in files:
 		var start_checks := checks

@@ -53,7 +53,10 @@ static func passive_tip(item: Dictionary, tower = null) -> String:
 	var id := str(item.passive)
 	var ps := [item]
 	var text := "[b]%s · %s[/b]\n" % [T.t("passive_" + id), T.t("passive_tier", {"n": int(item.tier)})]
-	text += T.t("passive_value_" + id, {"x": Towers.value(ps, id, "x") + 1.0} if id == "swift_decay" else _values(ps, id))
+	var vkey := "passive_value_" + id
+	if id == "echo" and _values(ps, id).has("a"):
+		vkey = "passive_value_echo_cycle"
+	text += T.t(vkey, {"x": Towers.value(ps, id, "x") + 1.0} if id == "swift_decay" else _values(ps, id))
 	text += "\n" + T.t("passive_boosts", {"family": T.t("passive_family_" + id)})
 	if T.has("passive_note_" + id):          # how it really works where that is not obvious (user, 2026-11-02)
 		var nv := _values(ps, id)
@@ -75,7 +78,9 @@ static func _values(ps: Array, id: String) -> Dictionary:
 		"control", "life": out = {"m": def.mult[i]}
 		"threshold": out = {"n": def.minus[i], "m": 1.0 + float(def.bonus[i])}
 		"area": out = {"r": def.radius[i], "n": def.fragments[i]}
-		"echo": out = {"n": def.every[i]}
+		"echo":
+			var cyc: Array = def.get("cycle", {}).get(str(i + 1), [])
+			out = {"n": def.every[i]} if cyc.is_empty() else {"n": "/".join(cyc.map(func(x): return str(int(x)))), "a": int(cyc[0]), "b": int(cyc[1])}
 		"blood": out = {"p": float(def.per_kill[i]) * 100.0, "c": float(def.cap[i]) * 100.0}
 		"momentum": out = {"m": def.mult[i], "s": def.ramp_s}
 		"harvest": out = {"n": def.mana[i]}

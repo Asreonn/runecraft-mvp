@@ -66,6 +66,8 @@ func tick_rate(tower: int, op: Dictionary) -> float:
 
 
 ## Echo repeats graft subtrees once, without multiplying repeats again at every nested slot.
+## A host op copy remembers its canonical op (`echo_canon`): a damage-over-time status stores the canonical program
+## and only keeps one deferred Echo right (user, 2026-11-02), never the doubled program for its whole life.
 func _echo_ops(ops: Array) -> Array:
 	var out := []
 	for o in ops:
@@ -74,10 +76,35 @@ func _echo_ops(ops: Array) -> Array:
 			out.append(o)
 		else:
 			var copy: Dictionary = o.duplicate(true)
+			copy.erase("echo_canon")
 			for key in copy.get("slots", {}):
 				copy.slots[key] = _echo_ops(copy.slots[key])
+			copy["echo_canon"] = o.get("echo_canon", o)
 			out.append(copy)
 	return out
+
+
+## Echo on a DoT application (user, 2026-11-02): one right per status instance for the NEXT natural carrier event
+## (burn / poison tick, bleed distance step, the next burn trail drop), alive until this application's own natural
+## end. A pending right is not stacked or extended by another Echo application; normal refreshes neither extend nor
+## clear it. ICD / budget rejections still use it up.
+func _echo_grant(rec: Dictionary, dur: float, trail: bool) -> void:
+	var until: float = game.now + dur
+	if float(rec.get("echo_until", -1.0)) < game.now:
+		rec["echo_until"] = until
+		count("echo.deferred_granted")
+	if trail and float(rec.get("echo_trail_until", -1.0)) < game.now:
+		rec["echo_trail_until"] = until
+
+
+## Takes the pending right of `key` (a deferred Echo) if it is still alive; expired rights are dropped.
+func _echo_take(rec: Dictionary, key := "echo_until") -> bool:
+	if not rec.has(key):
+		return false
+	var ok: bool = game.now <= float(rec[key]) + 1e-6
+	rec.erase(key)
+	count("echo.deferred_used" if ok else "echo.deferred_expired")
+	return ok
 
 
 func alive() -> Array:
@@ -431,6 +458,11 @@ func apply_status(e, o: Dictionary, ctx: Dictionary, stacks := 1) -> void:
 		key = "%s|t%d|%s" % [s, int(ctx.tower), o.uid]
 	var cur = e.st.get(key)
 	var now: float = game.now
+	# DoT statuses keep the canonical program; an Echo application leaves one deferred right instead (_echo_grant).
+	# Immediate events of this application (threshold, rupture) still run the Echo copy `o`.
+	var echoed: bool = s in ["burn", "poison", "bleed"] and o.has("echo_canon")
+	var canon: Dictionary = o.get("echo_canon", o) if echoed else o
+	var app_dur := float(p.get("dur", 0.0))
 	match s:
 		"burn":
 			var dur := float(p.dur)
@@ -440,12 +472,13 @@ func apply_status(e, o: Dictionary, ctx: Dictionary, stacks := 1) -> void:
 					if k.begins_with("wet|"):
 						e.st.erase(k)
 				game.vfx.puff(e.global_position, Color(0.9, 0.95, 1.0))
+			app_dur = dur
 			if cur:
 				cur.left = maxf(cur.left, dur)
 				cur.dps = maxf(cur.dps, float(p.dps))
 				cur.gen = mini(cur.gen, int(ctx.gen))
 			else:
-				e.st[key] = {"op": o, "dps": float(p.dps), "left": dur, "rate": tick_rate(int(ctx.tower), o), "next": 1.0 / tick_rate(int(ctx.tower), o), "gen": int(ctx.gen),
+				e.st[key] = {"op": canon, "dps": float(p.dps), "left": dur, "rate": tick_rate(int(ctx.tower), o), "next": 1.0 / tick_rate(int(ctx.tower), o), "gen": int(ctx.gen),
 					"last_drop": _cellv(e.tile_pos()), "tower": ctx.tower, "spread": false}
 		"slow", "wet", "shred", "blind", "lit":
 			e.st[key] = {"op": o, "pct": float(p.get("pct", 0.0)), "left": float(p.dur)}
@@ -504,19 +537,20 @@ func apply_status(e, o: Dictionary, ctx: Dictionary, stacks := 1) -> void:
 					run_event(ds, e, e.tile_pos(), child_ctx(ctx, ctx.gen, 1.0))
 		"poison":
 			var mx := int(p.get("max_stacks", 1))
+			var th := mini(mx, int(p.get("stack_threshold", mx)))      # Breaking Point lowers only the threshold
 			if cur:
 				var was: int = cur.stacks
 				cur.stacks = mini(mx, cur.stacks + stacks)
 				cur.left = float(p.dur)
-				if (mx > 1 and was < mx and cur.stacks >= mx) or (mx == 1 and p.get("threshold_modified", false)):
+				if (th > 1 and was < th and cur.stacks >= th) or (th == 1 and p.get("threshold_modified", false)):
 					count("threshold.poison")
 					var ts: Array = o.slots.get("threshold", [])
 					if not ts.is_empty():
 						run_event(ts, e, e.tile_pos(), child_ctx(ctx, ctx.gen, 1.0))
 			else:
-				e.st[key] = {"op": o, "stacks": mini(mx, stacks), "left": float(p.dur), "rate": tick_rate(int(ctx.tower), o), "next": 1.0 / tick_rate(int(ctx.tower), o),
+				e.st[key] = {"op": canon, "stacks": mini(mx, stacks), "left": float(p.dur), "rate": tick_rate(int(ctx.tower), o), "next": 1.0 / tick_rate(int(ctx.tower), o),
 					"gen": int(ctx.gen), "tower": ctx.tower, "spread": false}
-				if p.get("threshold_modified", false) and mini(mx, stacks) >= mx:
+				if p.get("threshold_modified", false) and mini(mx, stacks) >= th:
 					count("threshold.poison")
 					var ts: Array = o.slots.get("threshold", [])
 					if not ts.is_empty():
@@ -540,7 +574,7 @@ func apply_status(e, o: Dictionary, ctx: Dictionary, stacks := 1) -> void:
 						if not rs.is_empty() and e.alive:
 							run_event(rs, e, e.tile_pos(), child_ctx(ctx, ctx.gen, 1.0))
 			else:
-				e.st[key] = {"op": o, "int": 1, "left": float(p.dur), "acc": 0.0, "gen": int(ctx.gen), "tower": ctx.tower}
+				e.st[key] = {"op": canon, "int": 1, "left": float(p.dur), "acc": 0.0, "gen": int(ctx.gen), "tower": ctx.tower}
 
 				if mi == 1 and p.get("threshold_modified", false):
 					count("threshold.bleed")
@@ -553,6 +587,8 @@ func apply_status(e, o: Dictionary, ctx: Dictionary, stacks := 1) -> void:
 						var rs: Array = o.slots.get("rupture", [])
 						if not rs.is_empty() and e.alive:
 							run_event(rs, e, e.tile_pos(), child_ctx(ctx, ctx.gen, 1.0))
+	if echoed and e.st.has(key):
+		_echo_grant(e.st[key], app_dur, s == "burn" and float(p.get("trail_dps", 0)) > 0)
 
 
 func freeze(e, o: Dictionary, dur: float, ctx: Dictionary, nova: bool) -> void:
@@ -599,6 +635,8 @@ func tick_statuses(e, dt: float) -> void:
 				root["conv"] = {"real": 0.0}
 				root["converters"] = op.slots.get("tick", []).filter(func(o): return o.family == "ManaSiphon")
 				var subs: Array = op.slots.get("tick", [])
+				if _echo_take(v) and not subs.is_empty():
+					subs = _echo_ops(subs)                 # the deferred Echo right: this tick's grafts once more
 				var pre := phase_ops(subs, "pre_tick_damage", true)
 				var post := phase_ops(subs, "pre_tick_damage", false)
 				var real0 := damage_real
@@ -644,6 +682,8 @@ func move(e, dist: float, forced: bool, event_budget = null) -> void:
 				v.acc -= 1.0
 				game.vfx.tick(e, "blood")
 				var subs: Array = v.op.slots.get("move", [])
+				if _echo_take(v) and not subs.is_empty():
+					subs = _echo_ops(subs)
 				if not subs.is_empty():
 					run_event(subs, e, e.tile_pos(), c)
 		elif key.begins_with("burn|") and not forced:
@@ -651,9 +691,17 @@ func move(e, dist: float, forced: bool, event_budget = null) -> void:
 			if float(bp.get("trail_dps", 0)) > 0 and _cellv(e.tile_pos()) != v.last_drop:
 				v.last_drop = _cellv(e.tile_pos())
 				var nat := [{"family": "Damage", "uid": "native.trail", "params": {"amount": float(bp.trail_dps), "element": "fire"}, "slots": {}}]
-				add_field({"pos": e.tile_pos(), "r": float(bp.trail_r), "left": float(bp.trail_dur), "dur": float(bp.trail_dur),
+				var tf := {"pos": e.tile_pos(), "r": float(bp.trail_r), "left": float(bp.trail_dur), "dur": float(bp.trail_dur),
 					"native": nat, "subs": v.op.slots.get("trail", []), "gen": v.gen, "kind": "fire_trail",
-					"tower": v.tower, "expand": float(bp.get("expanded", 0.0)), "next_tick": game.now + 0.3}.merged(field_event_data(v.op)), event_budget)
+					"tower": v.tower, "expand": float(bp.get("expanded", 0.0)), "next_tick": game.now + 0.3}.merged(field_event_data(v.op))
+				if v.has("echo_trail_until"):                 # this drop's first field delivery runs its grafts once more
+					var until: float = float(v.echo_trail_until)
+					v.erase("echo_trail_until")
+					if game.now <= until + 1e-6:
+						tf["echo_once_until"] = until
+					else:
+						count("echo.deferred_expired")
+				add_field(tf, event_budget)
 
 
 func push(e, o: Dictionary, ctx: Dictionary) -> void:
@@ -721,6 +769,8 @@ func add_field(f: Dictionary, event_budget = null) -> void:
 		if x.tower == f.tower and x.kind == f.kind and x.pos == f.pos:
 			x.left = maxf(x.left, f.left)
 			x.dur = maxf(x.dur, f.dur)
+			if f.has("echo_once_until") and not x.has("echo_once_until"):
+				x["echo_once_until"] = f.echo_once_until
 			return
 	var mine := fields.filter(func(x): return x.tower == f.tower)
 	while mine.size() >= int(BUD.fields_per_tower):
@@ -754,12 +804,26 @@ func update_fields(dt: float) -> void:
 			continue
 		if game.now + 0.0001 >= f.next_tick:
 			f.next_tick = game.now + 1.0
+			var subs: Array = f.subs
+			var echo_once := false
+			if f.has("echo_once_until"):              # deferred Echo right of a trail drop: its first delivery only
+				if game.now > float(f.echo_once_until) + 1e-6:
+					f.erase("echo_once_until")
+					count("echo.deferred_expired")
+				elif not subs.is_empty():
+					subs = _echo_ops(subs)
+					echo_once = true
+			var delivered := false
 			for e in alive():
 				var k := "%d|%s|%d" % [e.eid, f.kind, f.tower]
 				if (_cellv(e.tile_pos()) == f.pos or (float(f.get("expand", 0.0)) > 0.0 and (e.tile_pos() - f.pos).length() <= float(f.r))) and not touched.has(k):
 					touched[k] = true
+					delivered = true
 					count("field.hit")
-					run_event(f.native + f.subs, e, e.tile_pos(), ctx_new(f.tower, f.gen))
+					run_event(f.native + subs, e, e.tile_pos(), ctx_new(f.tower, f.gen))
+			if echo_once and delivered:
+				f.erase("echo_once_until")
+				count("echo.deferred_used")
 
 
 # ------------------------------------------------------------------ propagators

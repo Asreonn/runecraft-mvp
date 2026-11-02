@@ -84,6 +84,33 @@ static func value(passives: Array, id: String, key: String, fallback := 0.0) -> 
 	return float(v[int(tiers[id]) - 1]) if v is Array else float(v)
 
 
+## Echo boundaries: the attack counts between two Echo attacks for the equipped tier (T3: 5, 4, 5, 4 …; others
+## every[tier]). Deterministic from the tower's attack count, which is saved, so a load never yields an early Echo.
+static func echo_cycle(passives: Array) -> Array:
+	var tiers := effective(passives)
+	if not tiers.has("echo"):
+		return []
+	var def: Dictionary = data().passives.echo
+	var tier := int(tiers.echo)
+	return def.get("cycle", {}).get(str(tier), [int(def.every[tier - 1])])
+
+
+static func echo_due(passives: Array, attacks: int) -> bool:
+	var cyc := echo_cycle(passives)
+	if cyc.is_empty() or attacks <= 0:
+		return false
+	var total := 0
+	for n in cyc:
+		total += int(n)
+	var r := attacks % total
+	var acc := 0
+	for n in cyc:
+		acc += int(n)
+		if r == acc % total:
+			return true
+	return false
+
+
 static func walk(ops: Array) -> Array:
 	var out := []
 	for o in ops:
@@ -141,8 +168,14 @@ static func _modify(o: Dictionary, d: Dictionary, i: int) -> void:
 				var key: String = {"cold": "threshold", "charge": "max", "poison": "max_stacks", "bleed": "max_int"}[status]
 				if p.has(key):
 					var old := int(p[key])
-					p[key] = maxi(1, old - int(d.minus[i]))
-					if int(p[key]) != old:
+					var lowered := maxi(1, old - int(d.minus[i]))
+					if status == "poison":
+						# user, 2026-11-02: Breaking Point keeps the early poison threshold but no longer lowers the stack
+						# cap (the cap stays the compiled max_stacks; the threshold event fires at stack_threshold)
+						p["stack_threshold"] = lowered
+					else:
+						p[key] = lowered
+					if lowered != old:
 						p["threshold_modified"] = true
 				var mult := 1.0 + float(d.bonus[i])
 				for k in ["burst", "rupture", "shard_dmg"]:

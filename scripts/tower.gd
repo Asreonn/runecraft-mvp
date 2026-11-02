@@ -244,8 +244,7 @@ func pick():
 func root_ctx() -> Dictionary:
 	var power: float = game.pace("hit_damage") * power_mult()
 	var ctx: Dictionary = game.combat.ctx_new(tid, 0, null, power)
-	var every := int(Towers.value(passives, "echo", "every"))
-	ctx["echo"] = every > 0 and attacks > 0 and attacks % every == 0
+	ctx["echo"] = Towers.echo_due(passives, attacks)
 	return ctx
 
 

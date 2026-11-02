@@ -232,7 +232,14 @@
         5,
         4,
         3
-      ]
+      ],
+      "cycle": {
+        "note": "user, 2026-11-02: T3 alternates 5 / 4 attacks (twice in 9 attacks); other tiers repeat every[tier]",
+        "3": [
+          5,
+          4
+        ]
+      }
     },
     "blood_oath": {
       "kind": "blood",

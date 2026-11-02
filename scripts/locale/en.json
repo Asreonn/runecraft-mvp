@@ -643,6 +643,8 @@
     "passive_abbr_echo": "EC",
     "passive_family_echo": "grafted operations",
     "passive_value_echo": "Every {n}th attack repeats grafts",
+    "passive_note_echo": "Burn, poison and bleed: an Echo attack does not double the status; its next tick (bleed: next tile, fire trail: the next trail's first delivery) runs the grafts once more. This right does not stack and ends with that application.",
+    "passive_value_echo_cycle": "Grafts repeat on every {a}th, then {b}th attack, alternating",
     "passive_blood_oath": "Blood Oath",
     "passive_abbr_blood_oath": "BO",
     "passive_family_blood_oath": "kill power",
@@ -656,7 +658,7 @@
     "passive_family_harvest": "mana per kill",
     "passive_value_harvest": "+{n} mana / kill",
     "passive_note_swift_decay": "Bleed counts tiles walked, not time: damage per tile ×{x}, bleed grafts every {d} tile. A standing enemy does not bleed.",
-    "passive_note_breaking_point": "Poison: its threshold is the stack cap, so the cap also drops by {n} (lower top poison damage).",
+    "passive_note_breaking_point": "Poison: the threshold fills {n} stack earlier; the stack cap stays the same.",
     "msg_wave_cleared_reward": "Wave {n} cleared: +{reward} mana."
   }
 }
