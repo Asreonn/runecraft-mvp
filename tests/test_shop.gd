@@ -30,6 +30,7 @@ func run(game, t) -> void:
 		game = await t.fresh_game()
 		for cycle in 4:
 			t.context = "shop/tower_cycle=" + str(cycle)
+			var buys0: int = game.economy.tower_buys
 			var paid = t.invoke(game, "tower_cost")
 			if not t.check(paid is int and paid > 0, "tower_cost positive int", str(paid)):
 				break
@@ -41,13 +42,14 @@ func run(game, t) -> void:
 				continue
 			t.check(stones - game.stones == paid and game.mana == mana, "build charges exact quoted stones")
 			var after_build = t.invoke(game, "tower_cost")
-			t.check(after_build is int and after_build > paid, "building increases next tower price")
+			t.check(after_build is int and after_build >= paid and game.economy.tower_buys == buys0 + 1, "building counts one purchase and never lowers the next tower price", "%s -> %s, buys %d -> %d" % [paid, after_build, buys0, game.economy.tower_buys])
 			var after_payment: int = game.stones
 			t.operation(game, "sell_tower", [tower], true)
 			var refund: int = game.stones - after_payment
 			t.check(refund >= 0 and refund < paid and game.stones < stones, "refund below purchase; buy/sell loses stones", "paid=%s refund=%s" % [paid, refund])
 			var after_sale = t.invoke(game, "tower_cost")
 			t.check(after_sale is int and after_sale >= paid, "selling never makes next tower cheaper than price paid", "%s -> %s" % [paid, after_sale])
+			t.check(after_sale == after_build, "selling does not lower the next tower price (it follows purchases, not towers owned)", "%s -> %s" % [after_build, after_sale])
 			t.conserved(game, before)
 		await _sale_order(t)
 	t.finish()

@@ -714,6 +714,7 @@ func try_build(c: Vector2i) -> bool:
 		notify(T.t("msg_need_stones", {"n": cost}))
 		return false
 	stones -= cost
+	economy.tower_buys += 1
 	var t = place_tower(c, cost)
 	var quality := Towers.roll_rarity(seed_value, t.tid)
 	t.configure(chosen_class, quality, Towers.roll_stats(seed_value, t.tid, quality))
@@ -915,6 +916,12 @@ func world_click(button: int, screen_pos: Vector2) -> void:
 			world_rt.send_probe(c)
 
 
+## C / Home: put the castle in the middle of the screen (the camera may pass the map edges to do it).
+func center_on_castle() -> void:
+	if cam_rig != null and wb != null:
+		cam_rig.focus(wb.castle_pos)
+
+
 func _unhandled_input(ev: InputEvent) -> void:
 	if ev is InputEventMouseButton and ev.pressed:
 		if ev.button_index in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT]:
@@ -930,6 +937,8 @@ func _unhandled_input(ev: InputEvent) -> void:
 				select_tower(null)
 			KEY_N:
 				start_wave()
+			KEY_C, KEY_HOME:
+				center_on_castle()
 			KEY_1:
 				set_speed(1.0)
 			KEY_2:

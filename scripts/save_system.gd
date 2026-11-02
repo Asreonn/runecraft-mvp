@@ -274,6 +274,8 @@ func restore(d: Dictionary) -> bool:
 		if t.rune != null:
 			tw.set_rune(t.rune)
 	game.next_tid = maxi(game.next_tid, int(d.get("next_tid", game.next_tid)))
+	if game.economy.tower_buys < 0:                  # saves before tower_buys existed: one purchase per tower
+		game.economy.tower_buys = game.towers.size()
 	game.build_mode = false
 	game.wave_state = "build"
 	game.countdown = float(d.get("countdown", 20.0))      # restored too: reloading must not refill the early-call bonus

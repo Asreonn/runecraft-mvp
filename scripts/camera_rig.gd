@@ -20,6 +20,7 @@ const YAW_OFFSET := PI * 0.25
 
 var _cam: Camera3D
 var _bounds: Rect2
+var overscroll := 1.0                   # how far past the map edges the view may go (0: none, 1: map fully off screen)
 var _target: Vector3 = Vector3.ZERO
 var _focus_target: Vector3 = Vector3.ZERO
 var _focusing: bool = false
@@ -297,15 +298,19 @@ func _write_camera() -> void:
 	_cam.global_transform = Transform3D(view_basis, _target + view_basis.z * distance)
 
 
+## The look-at point may pass every map edge (user, 2026-11-02: "the map can leave the screen on any side"):
+## overscroll 0 keeps the whole view inside the bounds (old behaviour), 1 lets the map just leave the screen.
 func _clamp_point(point: Vector3, view_size: float) -> Vector3:
 	var a: float = _aspect() * view_size * 0.5
 	var b: float = view_size / (2.0 * sin(_pitch()))
 	var hx: float = a * absf(cos(_yaw)) + b * absf(sin(_yaw))
 	var hz: float = a * absf(sin(_yaw)) + b * absf(cos(_yaw))
-	var low_x: float = _bounds.position.x + hx
-	var high_x: float = _bounds.end.x - hx
-	var low_z: float = _bounds.position.y + hz
-	var high_z: float = _bounds.end.y - hz
+	var ox: float = hx * (1.0 - 2.0 * overscroll)
+	var oz: float = hz * (1.0 - 2.0 * overscroll)
+	var low_x: float = _bounds.position.x + ox
+	var high_x: float = _bounds.end.x - ox
+	var low_z: float = _bounds.position.y + oz
+	var high_z: float = _bounds.end.y - oz
 	return Vector3(
 		clampf(point.x, low_x, high_x) if low_x <= high_x else _bounds.get_center().x,
 		0.0,

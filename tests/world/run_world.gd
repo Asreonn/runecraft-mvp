@@ -150,19 +150,32 @@ func _camera_checks(g, rt) -> void:
 		g.world_rt.process(0.1, 0.1)
 	check(rt.vis.explored_count == before, "camera movement never explores", "%d → %d" % [before, rt.vis.explored_count])
 	await _shot("overview_far")
-	# the view never leaves the world: the four screen corners hit the ground inside the tiled bounds
+	# the camera may pass every map edge (user, 2026-11-02) but stays bounded: looking far away clamps the look-at
+	# point so that the map is at most just off screen, and C / Home puts the castle back in the middle
 	var vp: Vector2 = g.get_viewport().get_visible_rect().size
-	var inside := true
+	var passes := 0
+	var bounded := true
 	for zoom in [g.cam_rig.min_size, g.cam_rig.max_size]:
-		for p in [g.cell_world(g.map.castle), g.cell_world(g.map.spawn), Vector3(b.position.x, 0, b.position.y)]:
+		for p in [Vector3(b.position.x, 0, b.position.y), Vector3(b.end.x, 0, b.end.y), Vector3(b.position.x, 0, b.end.y), Vector3(b.end.x, 0, b.position.y)]:
 			g.cam_rig.focus(p, zoom)
 			g.cam_rig.snap_now()
 			await process_frame
-			for s in [Vector2.ZERO, Vector2(vp.x, 0), Vector2(0, vp.y), vp]:
-				var hit = g.cam_rig.screen_to_ground(s)
-				if hit != null and not b.grow(0.05).has_point(Vector2(hit.x, hit.z)):
-					inside = false
-	check(inside, "camera view stays inside the world at min / max zoom")
+			var c = g.cam_rig.screen_to_ground(vp * 0.5)
+			if c != null and Rect2(b.position - Vector2(0.5, 0.5), b.size + Vector2.ONE).has_point(Vector2(c.x, c.z)) and (absf(c.x - p.x) < 1.0 and absf(c.z - p.z) < 1.0):
+				passes += 1          # the very corner of the map can sit in the middle of the screen
+		g.cam_rig.focus(Vector3(b.end.x + 1000.0, 0, b.end.y + 1000.0), zoom)
+		g.cam_rig.snap_now()
+		await process_frame
+		var far = g.cam_rig.screen_to_ground(vp * 0.5)
+		if far == null or (Vector2(far.x, far.z) - b.get_center()).length() > b.size.length() + zoom * 3.0:
+			bounded = false
+	check(passes == 8, "the camera can centre every map corner at min / max zoom (passes the edges)", str(passes))
+	check(bounded, "looking far outside the map is clamped near it")
+	g.center_on_castle()
+	g.cam_rig.snap_now()
+	await process_frame
+	var cs: Vector2 = g.cam.unproject_position(g.wb.castle_pos)
+	check(cs.distance_to(vp * 0.5) < vp.y * 0.05, "C / Home centres the castle on screen", str(cs))
 	g.cam_rig.focus(g.wb.castle_pos, 24.0)
 	g.cam_rig.snap_now()
 	await process_frame

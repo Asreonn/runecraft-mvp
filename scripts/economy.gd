@@ -3,14 +3,15 @@ extends RefCounted
 ## Shop (spec economy.shop — user-approved growth and caps, 2026-11-02):
 ##  - rune price = base × growth^k, k = recent purchases of that rune, capped at max_mult; every cleared wave
 ##    halves k (the market cools down), so prices recover and late waves stay affordable.
-##  - tower price = base × min(growth^n, max_mult), n = towers currently owned; selling refunds a share of min(price paid,
-##    price to rebuild), so buy/sell loops always lose stones.
+##  - tower price = base × min(growth^n, max_mult), n = towers BOUGHT this run (user, 2026-11-02: selling must not make
+##    the next tower cheaper); selling refunds a share of min(price paid, next price), so buy/sell loops lose stones.
 ## Mana income (spec runes.mana.grades[g].income_cap): mana from siphon / mana marks is attributed to the Mana
 ## rune node that produced it, with a bounded diminishing budget and sublinear shared capacity.
 ## Overkill damage never becomes mana. The HUD shows the real income rate (regen + recent rune income).
 
 var game
 var rune_buys: Dictionary = {}          # rune id -> float purchase count (decays per cleared wave)
+var tower_buys := 0                     # towers bought this run; never decreases on a sale
 var _bucket: Dictionary = {}            # source key -> {t, amt} income within the current second
 var _income_log: Array = []             # [time, amount] of rune mana income (for the displayed rate)
 var tower_income: Dictionary = {}       # tower id -> Array[[time, amount]] (last 10 s, for display)
@@ -49,15 +50,15 @@ func on_wave_cleared() -> void:
 			rune_buys[rid] = k
 
 
-func tower_cost(owned: int = -1) -> int:
+func tower_cost(bought: int = -1) -> int:
 	var s := _shop()
-	var n: int = owned if owned >= 0 else game.towers.size()
+	var n: int = bought if bought >= 0 else tower_buys
 	return roundi(float(s.get("tower_cost_base", 4)) * minf(pow(float(s.get("tower_cost_growth", 1.0)), n), float(s.get("tower_price_max_mult", 3.0))))
 
 
 ## Refund = share of min(price paid, price to rebuild after the sale), so a sell -> rebuy cycle always costs stones.
 func tower_refund(t) -> int:
-	var rebuild := tower_cost(maxi(0, game.towers.size() - 1))
+	var rebuild := tower_cost()
 	var paid := int(t.get_meta("paid", rebuild))
 	return int(floor(mini(paid, rebuild) * float(_shop().get("tower_sell_refund", 0.5))))
 
@@ -145,10 +146,11 @@ func tower_mana_rate(t) -> float:
 
 
 func serialize() -> Dictionary:
-	return {"rune_buys": rune_buys.duplicate()}
+	return {"rune_buys": rune_buys.duplicate(), "tower_buys": tower_buys}
 
 
 func restore(d: Dictionary) -> void:
+	tower_buys = int(d.get("tower_buys", -1))      # -1: older save, set from its tower count after the towers load
 	rune_buys = {}
 	for k in d.get("rune_buys", {}):
 		rune_buys[k] = float(d.rune_buys[k])
