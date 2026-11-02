@@ -25,19 +25,23 @@ var spin_speed := 0.18
 var charge := 0.0                # 0..1 craft animation
 var flash := 0.0
 var sparks: Array = []
-const CIRCLE_C := Vector2(116, 126)
-const DISC_D := 226.0
-const SLOT_R := 84.0
-const AB := 46.0                 # ability socket size
-const COL_X := 250.0             # output column
+# Rune arena (user, 2026-11-02: "the craft area is a runic arena; the deeper it goes, the more magic circles"):
+# the circle uses the whole width; every filled socket gets its donor's own satellite circle outside it; the output,
+# the Craft button and the status sit in one row under the circle.
+const CIRCLE_C := Vector2(194, 168)
+const DISC_D := 196.0
+const SLOT_R := 76.0
+const AB := 42.0                 # ability socket size
+const SAT_D := 124.0             # satellite circle centre distance from the arena centre
+const ROW_Y := 320.0             # output / Craft / status row
 
 
 func _init(g, h) -> void:
 	game = g
 	hud = h
-	custom_minimum_size = Vector2(388, 254)
+	custom_minimum_size = Vector2(388, 372)
 	mouse_filter = Control.MOUSE_FILTER_PASS
-	base_slot = Slot.new(game, "base", -1, Vector2(64, 64))
+	base_slot = Slot.new(game, "base", -1, Vector2(58, 58))
 	base_slot.hint = "+"
 	base_slot.can_drop = func(d): return d.src == "inv" and not d.node.has("passive")
 	base_slot.on_drop = func(d): game.craft_set_base(d.idx); _pop(base_slot)
@@ -51,7 +55,7 @@ func _init(g, h) -> void:
 	out_title = S.label(T.t("output"), 12, S.TEXT_MUTED, "bold")
 	out_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(out_title)
-	out_slot = Slot.new(game, "output", -1, Vector2(64, 64))
+	out_slot = Slot.new(game, "output", -1, Vector2(52, 52))
 	out_slot.hint = "?"
 	out_slot.on_click = func(_dbl): hud.show_structure_of("output")
 	out_slot.tooltip_fn = func(): return hud.tip_for(game.craft.output) + ("\n[color=#8C877D]%s[/color]" % T.t("tip_output_take") if game.craft.output != null else "") if game.craft.output != null else T.t("tip_output_empty")
@@ -214,26 +218,33 @@ func _slot_tip(a: Dictionary, locked: bool) -> String:
 
 func _layout() -> void:
 	if picker != null:
-		picker.position = Vector2.ZERO
-		picker.size = Vector2(COL_X - 4.0, size.y if size.y > 0.0 else custom_minimum_size.y)
+		picker.position = Vector2(CIRCLE_C.x - 150.0, 0.0)
+		picker.size = Vector2(300.0, ROW_Y - 4.0)
+		picker.centre = CIRCLE_C - picker.position
 	base_slot.position = (CIRCLE_C - base_slot.size * 0.5).round()
 	for a in ab_slots:
 		var p: Vector2 = CIRCLE_C + Vector2(cos(a.ang), sin(a.ang)) * SLOT_R
 		a.slot.position = (p - Vector2(AB, AB) * 0.5).round()
-		# labels sit outside the socket: under it on the lower half, above it on the upper half
-		var below: bool = sin(a.ang) > -0.2
+		# the label goes beside the socket, on the side away from its satellite circle
 		a.label.size = Vector2(92, 16)
-		var lp := p + Vector2(-46, AB * 0.5 + 1.0 if below else -AB * 0.5 - 17.0)
-		lp.x = clampf(lp.x, 0.0, COL_X - 96.0)
+		var below: bool = sin(a.ang) > -0.2
+		var filled: bool = a.slot.node != null and not a.locked
+		var lp: Vector2
+		if filled:                                          # under the donor's satellite circle
+			var q: Vector2 = CIRCLE_C + Vector2(cos(a.ang), sin(a.ang)) * SAT_D
+			# upper satellites: label beside them (their grafts grow upward); lower ones: label underneath
+			lp = q + (Vector2(-NEST_R[1] - 96.0, -8.0) if sin(a.ang) < -0.6 else Vector2(-46, NEST_R[1] + 4.0))
+		else:
+			lp = p + Vector2(-46, AB * 0.5 + 1.0 if below else -AB * 0.5 - 17.0)
+		lp.x = clampf(lp.x, 0.0, size.x - 92.0 if size.x > 0.0 else 296.0)
 		a.label.position = lp.round()
-	var cx := COL_X + 69.0
-	out_title.position = Vector2(COL_X, 14)
-	out_title.size = Vector2(138, 16)
-	out_slot.position = Vector2(cx - 32, 34)
-	craft_btn.position = Vector2(COL_X + 3, 112)
+	out_title.visible = false
+	out_slot.position = Vector2(8, ROW_Y)
+	craft_btn.position = Vector2(70, ROW_Y + 5)
 	craft_btn.size = Vector2(132, 42)
-	status.position = Vector2(COL_X, 160)
-	status.size = Vector2(138, 60)
+	status.position = Vector2(210, ROW_Y)
+	status.size = Vector2(maxf(120.0, (size.x if size.x > 0.0 else 388.0) - 214.0), 52)
+	status.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 
 
 func _notification(what: int) -> void:
@@ -273,18 +284,20 @@ func _craft() -> void:
 		charge = 0.0
 		spin_speed = 0.18
 		for k in 10:
-			sparks.append({"from": CIRCLE_C, "to": out_slot.position + Vector2(32, 32), "t": -k * 0.03, "c": S.RUNE})
+			sparks.append({"from": CIRCLE_C, "to": out_slot.position + out_slot.size * 0.5, "t": -k * 0.03, "c": S.RUNE})
 		_pop(out_slot)
 		hud.burst_at(out_slot.get_global_rect().get_center(), S.RUNE)
 		hud.show_structure_of("output")
 	)
 
 
-const NEST_R := [0.0, 27.0, 12.0]      # circle radius per nesting level (1: donor around its socket, 2: its grafts)
-const NEST_BOX := [0.0, 11.0, 7.0]
+const NEST_R := [0.0, 23.0, 9.0]      # circle radius per nesting level (1: donor around its socket, 2: its grafts)
+const NEST_BOX := [0.0, 12.0, 4.0]
 
 
-## Draws `node`'s rune circle around `c` (level 1 = a donor in a base socket, 2 = a graft of that donor).
+## Draws `node`'s rune circle around `c`: level 1 = the donor in a base socket (a satellite circle with its abilities
+## as boxes, the picked one lit, locked ones dark); level 2 = a graft of that donor (a small circle with its rune icon
+## and its abilities as dots). Visual only.
 func _nested(c: Vector2, node: Dictionary, level: int, out_ang: float) -> void:
 	if level >= NEST_R.size() or not game.spec.runes.has(node.rune):
 		return
@@ -292,40 +305,65 @@ func _nested(c: Vector2, node: Dictionary, level: int, out_ang: float) -> void:
 	var col := _rune_col(node)
 	var r: float = NEST_R[level]
 	var bs: float = NEST_BOX[level]
-	var turn := spin * (0.6 if level == 1 else -1.1)
-	draw_arc(c, r, 0.0, TAU, 40, Color(col, 0.22), 1.0, true)
-	draw_arc(c, r + 2.5, turn, turn + PI * 0.6, 12, Color(col, 0.35), 1.0, true)
+	var turn := spin * (0.5 if level == 1 else -0.9)
+	# the same magic circle as the arena (dark stone disc, rim, ring of rune ticks, inner circle, hexagram), drawn as
+	# vectors so it stays crisp when small, lit in the donor colour (user, 2026-11-02: "keep the middle circle's style")
+	var R0 := r + 7.0
+	draw_circle(c, R0, Color(0.09, 0.09, 0.11, 0.97))
+	draw_arc(c, R0, 0.0, TAU, 48, Color(S.BEVEL_DARK, 1.0), 3.0, true)
+	draw_arc(c, R0 - 1.5, 0.0, TAU, 48, Color(0.35, 0.35, 0.4, 0.9), 1.0, true)
+	var glow := Color(col, 0.75)
+	var ticks := 16 if level == 1 else 10
+	for t in ticks:
+		var ta := turn + TAU * float(t) / float(ticks)
+		var u := Vector2(cos(ta), sin(ta))
+		var w := Vector2(-u.y, u.x) * (1.4 if t % 2 == 0 else -1.0)
+		draw_line(c + u * (R0 - 5.0), c + u * (R0 - 2.5) + w, glow, 1.0, true)
+	draw_arc(c, R0 - 6.5, 0.0, TAU, 40, Color(col, 0.4), 1.0, true)
+	draw_arc(c, r * 0.55, 0.0, TAU, 32, Color(col, 0.35), 1.0, true)
+	for k in 2:                                              # hexagram: two triangles turning against the ring
+		var pts := PackedVector2Array()
+		for j in 4:
+			var aa := -turn * 0.7 + PI * float(k) / 3.0 + TAU * float(j) / 3.0 - PI * 0.5
+			pts.append(c + Vector2(cos(aa), sin(aa)) * (R0 - 7.0))
+		draw_polyline(pts, Color(col, 0.3), 1.0, true)
+	var icon := 18.0 if level == 1 else 12.0
+	draw_texture_rect(UISkin.tex("rune_%s_g%d" % [node.rune, clampi(int(node.grade), 1, 5)]), Rect2(c - Vector2(icon, icon) * 0.5, Vector2(icon, icon)), false)
 	var pick := str(node.get("pick", ""))
 	var n := abilities.size()
+	var pi := 0                                              # the picked ability faces outward: the chain grows away
+	for i in n:
+		if abilities[i].id == pick:
+			pi = i
 	for i in n:
 		var ab: Dictionary = abilities[i]
-		# the boxes fan out away from the parent, so nested circles do not run back into the centre
-		var ang: float = out_ang + PI + TAU * (float(i) + 0.5) / float(n) + turn * 0.15
+		var ang: float = out_ang + TAU * float(i - pi) / float(n)
 		var p := c + Vector2(cos(ang), sin(ang)) * r
-		var rect := Rect2(p - Vector2(bs, bs) * 0.5, Vector2(bs, bs))
 		var locked: bool = int(ab.grade) > int(node.grade)
 		var lit: bool = pick == "" or pick == ab.id          # legacy nodes export every open ability
-		var fill := Color(0.07, 0.07, 0.09, 0.95)
-		draw_rect(rect, fill)
-		if locked:
-			draw_rect(rect, Color(S.TRIM_DARK, 0.6), false, 1.0)
+		if level >= 2:                                       # small circle: abilities are dots
+			draw_circle(p, bs * 0.5, Color(col, 0.9) if lit and not locked else Color(S.TRIM_DARK, 0.7))
 			continue
-		draw_rect(rect.grow(-2.0), Color(col, 0.85 if lit else 0.18))
-		draw_rect(rect, Color(col if lit else S.TRIM_DARK, 0.9), false, 1.0)
+		var rect := Rect2(p - Vector2(bs, bs) * 0.5, Vector2(bs, bs))
+		draw_rect(rect, Color(0.07, 0.07, 0.09, 0.95))
+		if locked:
+			draw_rect(rect, Color(S.TRIM_DARK, 0.7), false, 1.0)
+			continue
+		draw_rect(rect.grow(-2.0), Color(col, 0.9 if lit else 0.16))
+		draw_rect(rect, Color(col if lit else S.TRIM_DARK, 0.95), false, 1.0)
 		var kids: Array = node.get("grafts", {}).get(ab.id, [])
-		if lit and not kids.is_empty():
-			draw_line(c.lerp(p, 0.2), p, Color(col, 0.35), 1.0, true)
-			for k in kids.size():
-				var kid = kids[k]
-				if not (kid is Dictionary):
-					continue
-				_nested(p, kid, level + 1, ang)
-				if level + 1 < NEST_R.size():
-					# the graft itself: a tiny rune icon on the small circle, toward the outside
-					var ka: float = ang + (float(k) - (kids.size() - 1) * 0.5) * 0.7
-					var kp: Vector2 = p + Vector2(cos(ka), sin(ka)) * (NEST_R[level + 1] + 5.0)
-					var ks := 9.0
-					draw_texture_rect(UISkin.tex("rune_%s_g%d" % [kid.rune, clampi(int(kid.grade), 1, 5)]), Rect2(kp - Vector2(ks, ks) * 0.5, Vector2(ks, ks)), false)
+		if not lit or kids.is_empty():
+			continue
+		# this ability's grafts: one small circle each, further out from the box
+		var dir := (p - c).normalized()
+		for k in kids.size():
+			var kid = kids[k]
+			if not (kid is Dictionary):
+				continue
+			var ka := dir.angle() + (float(k) - (kids.size() - 1) * 0.5) * 0.55
+			var kc: Vector2 = p + Vector2(cos(ka), sin(ka)) * (bs * 0.5 + NEST_R[level + 1] + 5.0)
+			draw_line(p + (kc - p).normalized() * bs * 0.5, kc - (kc - p).normalized() * NEST_R[level + 1], Color(col, 0.55), 1.0, true)
+			_nested(kc, kid, level + 1, ka)
 
 
 func _rune_col(node) -> Color:
@@ -372,14 +410,6 @@ func _draw() -> void:
 			var u := fmod(spin * 2.0 + float(a.slot.index) * 0.3, 1.0)
 			var q := p0.lerp(p1, u)
 			draw_rect(Rect2(q - Vector2(2, 2), Vector2(4, 4)), Color(col, 0.9))
-	# chiselled arrow to the output column
-	var ax := COL_X - 22.0
-	var ay := 66.0
-	var ac := Color(S.GOLD, 0.5 + 0.4 * glow) if game.craft.base != null else Color(S.TRIM_DARK, 0.9)
-	var tri := PackedVector2Array([Vector2(ax + 18, ay), Vector2(ax + 9, ay - 7), Vector2(ax + 9, ay + 7)])
-	draw_line(Vector2(ax - 8, ay + 1), Vector2(ax + 12, ay + 1), Color(0, 0, 0, 0.6), 4.0, true)
-	draw_line(Vector2(ax - 8, ay), Vector2(ax + 12, ay), ac, 3.0, true)
-	draw_colored_polygon(tri, ac)
 	# nested rune circles (user, 2026-11-02: "the deeper it goes, the more magic circles"): around every filled
 	# socket the donor's own circle with its abilities as small boxes, the picked one lit; that ability's grafts sit
 	# on an even smaller circle around it. Visual only: the big sockets stay the interactive parts.
@@ -387,7 +417,11 @@ func _draw() -> void:
 		for a in ab_slots:
 			if a.locked or a.slot.node == null:
 				continue
-			_nested(a.slot.position + Vector2(AB, AB) * 0.5, a.slot.node, 1, a.ang)
+			var sp: Vector2 = a.slot.position + Vector2(AB, AB) * 0.5
+			var q: Vector2 = CIRCLE_C + Vector2(cos(a.ang), sin(a.ang)) * SAT_D
+			var col := _rune_col(a.slot.node)
+			draw_line(sp + (q - sp).normalized() * AB * 0.5, q - (q - sp).normalized() * NEST_R[1], Color(col, 0.45), 1.5, true)
+			_nested(q, a.slot.node, 1, a.ang)
 	# crafting flash (only while the craft plays)
 	if charge > 0.0 or flash > 0.0:
 		draw_texture_rect(UISkin.tex("vfx_ring"), Rect2(c - Vector2(60, 60) * (1.0 + charge), Vector2(120, 120) * (1.0 + charge)), false, Color(rune, 0.5 * (charge + flash)))

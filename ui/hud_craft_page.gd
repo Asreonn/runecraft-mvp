@@ -45,14 +45,14 @@ func _craft_page(content: Rect2) -> Control:
 	v.add_child(sh)
 	hud.struct_tree = RuneTree.new(hud.game)
 	hud.struct_tree.compact = true
-	hud.struct_tree.custom_minimum_size = Vector2(0, 150)
+	hud.struct_tree.custom_minimum_size = Vector2(0, 110)
 	hud.struct_tree.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	hud.struct_tree.picked.connect(func(it): hud.struct_pick = it; _struct_caption(it))
 	hud.struct_tree.hovered.connect(func(it): _struct_caption(it if it != null else hud.struct_pick))
 	v.add_child(hud.struct_tree)
 	var cap := PanelContainer.new()
 	cap.add_theme_stylebox_override("panel", UISkin.box("plaque", Vector4(22, 22, 22, 22), Vector4(16, 12, 16, 12)))
-	cap.custom_minimum_size = Vector2(0, 132)
+	cap.custom_minimum_size = Vector2(0, 104)
 	var ch := HBoxContainer.new()
 	ch.add_theme_constant_override("separation", 8)
 	hud.struct_cap = RichTextLabel.new()
