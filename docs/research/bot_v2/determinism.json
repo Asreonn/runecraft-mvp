@@ -1,0 +1,8 @@
+{
+  "exact_json_equal": true,
+  "same_bot_sha256": true,
+  "compared": [
+    "accepted-novice-s3.json",
+    "repeat-novice-s3.json"
+  ]
+}

@@ -1,0 +1,39 @@
+[
+  {
+    "seed": 3,
+    "target": 3998,
+    "common_targets": [
+      3998,
+      4097
+    ],
+    "base_spending": [
+      3705.0,
+      3657.0,
+      3561.0
+    ]
+  },
+  {
+    "seed": 17,
+    "target": 4551,
+    "common_targets": [
+      4551
+    ],
+    "base_spending": [
+      3712.0,
+      3869.0,
+      3615.0
+    ]
+  },
+  {
+    "seed": 42,
+    "target": 4750,
+    "common_targets": [
+      4750
+    ],
+    "base_spending": [
+      3862.0,
+      4082.0,
+      3671.0
+    ]
+  }
+]
