@@ -207,7 +207,7 @@ func _gui_input(ev: InputEvent) -> void:
 
 
 func _get_drag_data(_p: Vector2) -> Variant:
-	if node == null or kind == "shop":
+	if node == null or kind in ["shop", "pick"]:
 		return null
 	var prev := Control.new()
 	prev.mouse_filter = Control.MOUSE_FILTER_IGNORE

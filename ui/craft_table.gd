@@ -10,7 +10,7 @@ const Slot := preload("res://ui/slot.gd")
 const UISkin := preload("res://ui/skin.gd")
 const T := preload("res://ui/i18n.gd")
 
-var picker
+var picker                       # graft choice ring (ui/graft_ring.gd), opened on the circle when a donor lands
 var game
 var hud
 var base_slot
@@ -34,8 +34,6 @@ const COL_X := 250.0             # output column
 
 func _init(g, h) -> void:
 	game = g
-	picker = preload("res://ui/graft_picker.gd").new(game)
-	add_child(picker)
 	hud = h
 	custom_minimum_size = Vector2(388, 236)
 	mouse_filter = Control.MOUSE_FILTER_PASS
@@ -74,6 +72,9 @@ func _init(g, h) -> void:
 	status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	add_child(status)
+	picker = preload("res://ui/graft_ring.gd").new(game, self)
+	picker.centre = CIRCLE_C
+	add_child(picker)
 
 
 func rebuild() -> void:
@@ -103,12 +104,12 @@ func rebuild() -> void:
 			s.dim = pend.is_empty() and not existing.is_empty()
 			s.hint = "" if locked else "+"
 			s.can_drop = func(d): return not locked and d.src == "inv" and game.graft_check(a.id, d.node)[0]
-			s.on_drop = func(d): picker.open_for(a.id, d.idx); selected_ability = a.id; _pop(s)
+			s.on_drop = func(d): selected_ability = a.id; picker.open_for(a.id, d.idx, s.position + Vector2(AB, AB) * 0.5)
 			s.on_click = func(_dbl):
 				if locked:
 					return
 				if hud.sel_inv >= 0:
-					picker.open_for(a.id, hud.sel_inv); hud.sel_inv = -1
+					picker.open_for(a.id, hud.sel_inv, s.position + Vector2(AB, AB) * 0.5); hud.sel_inv = -1
 				selected_ability = a.id if selected_ability != a.id else ""
 				hud.show_structure_of("base", a.id)
 			s.tooltip_fn = func(): return _slot_tip(a, locked)
@@ -130,9 +131,35 @@ func rebuild() -> void:
 			l.add_theme_color_override("font_outline_color", Color(0.06, 0.06, 0.08, 0.9))
 			add_child(l)
 			ab_slots.append({"slot": s, "ability": a, "label": l, "ang": ang, "locked": locked})
+	move_child(picker, get_child_count() - 1)
+	_ring_visibility()
 	update_cost()
 	_layout()
 	queue_redraw()
+
+
+## The choice ring replaces the ability ring while it is open (the base rune and its sockets step back).
+func ring_changed() -> void:
+	_ring_visibility()
+	update_cost()
+	queue_redraw()
+
+
+func _ring_visibility() -> void:
+	var open: bool = picker != null and picker.visible
+	base_slot.visible = not open
+	for a in ab_slots:
+		a.slot.visible = not open
+		a.label.visible = not open
+
+
+## A choice was grafted: the socket it went to pops and sparks fly from the ring centre to it.
+func ring_grafted(ability_id: String, at: Vector2) -> void:
+	for a in ab_slots:
+		if a.ability.id == ability_id:
+			_pop(a.slot)
+	for k in 8:
+		sparks.append({"from": CIRCLE_C, "to": at, "t": -k * 0.03, "c": S.RUNE})
 
 
 ## Mana crossing the cached fee changes the status only, never recreates ability slots.
@@ -142,6 +169,11 @@ func update_cost() -> void:
 	craft_btn.text = (T.t("craft") + "  %d" % fee) if fee > 0 else T.t("craft")
 	craft_btn.icon = UISkin.tex("icon_mana") if fee > 0 else null
 	var why := ""
+	if picker != null and picker.visible:
+		status.text = picker.status_text()
+		status.add_theme_color_override("font_color", S.TEXT_DIM)
+		craft_btn.disabled = true
+		return
 	if game.craft.output != null:
 		why = T.t("status_take_output")
 	elif b == null:
@@ -181,6 +213,9 @@ func _slot_tip(a: Dictionary, locked: bool) -> String:
 
 
 func _layout() -> void:
+	if picker != null:
+		picker.position = Vector2.ZERO
+		picker.size = Vector2(COL_X - 4.0, size.y if size.y > 0.0 else custom_minimum_size.y)
 	base_slot.position = (CIRCLE_C - base_slot.size * 0.5).round()
 	for a in ab_slots:
 		var p: Vector2 = CIRCLE_C + Vector2(cos(a.ang), sin(a.ang)) * SLOT_R

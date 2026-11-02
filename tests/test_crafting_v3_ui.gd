@@ -7,29 +7,28 @@ func run(g, t) -> void:
 	var original = t.node("fire", 3, {"fire_hit": [t.node("water", 3, {"push": [t.node("blood", 2)]})],
 		"burn": [t.node("stone", 3, {"fragments": [t.node("light", 2)]})], "fire_trail": [t.node("ice", 2).merged({"pick": "chill"})]})   # a picked (v5) child travels; legacy ones return
 	g.inventory[0] = original
-	var picker = preload("res://ui/graft_picker.gd").new(g)
-	g.add_child(picker)
+	var picker = g.hud.table.picker                    # the choice ring on the craft circle (no popup window)
 	t.check(not picker.open_for("frost_nova", 0), "locked host slot rejected")
 	t.check(not picker.open_for("missing_slot", 0), "unknown host slot rejected")
-	t.check(picker.open_for("freeze", 0), "drop opens picker")
+	t.check(picker.open_for("freeze", 0), "drop opens the choice ring")
 	t.check(g.inventory[0] == original and g.craft.pending.is_empty(), "opening keeps inventory intact")
 	picker.select_pick("fire_trail")
 	t.check(picker.selected_pick == "fire_trail", "open ability selectable")
-	picker.hide()
+	picker.cancel()
 	t.check(g.inventory[0] == original, "cancel keeps donor")
 	var locked = t.node("ice", 1)
 	g.inventory[1] = locked
 	picker.open_for("freeze", 1)
 	picker.select_pick("freeze")
 	t.check(picker.selected_pick == "", "locked pick rejected")
-	picker.hide()
+	picker.cancel()
 	picker.open_for("freeze", 0)
 	picker.select_pick("fire_trail")
 	picker.confirmed.emit()
 	t.check(g.craft.pending.freeze[0].pick == "fire_trail", "picker confirmation applies selected recipe")
 	picker._confirm_pick()
 	t.check(g.craft.pending.freeze.size() == 1, "stale confirm cannot consume replacement inventory item")
-	picker.hide()
+	picker.cancel()
 	g.craft.pending = {}
 	g.inventory.fill(t.node("stone"))
 	g.inventory[0] = t.node("fire", 3, {"fire_hit": [t.node("water"), t.node("blood")]})
@@ -56,7 +55,6 @@ func run(g, t) -> void:
 	_erase_picks(blob.craft.pending.freeze[0])            # a v4 save has no picks anywhere in the tree
 	blob.version = 4
 	t.check(g.saves.check(blob) == "", "v4 legacy remains loadable")
-	picker.free()
 	var restored = await t.fresh_game()
 	t.check(restored.restore(picked_blob), "v5 JSON restore succeeds")
 	t.check(restored.craft.pending.freeze[0].pick == "fire_trail", "v5 JSON round trip preserves pick")

@@ -462,3 +462,13 @@ Kullanıcı: kamera, kule fiyatı ve yeniden boyutlandırma düzeltmeleri onayl�
 - [!] AC13 21:9 (2560×1080) kamera: W/A/S/D kaydırmada kale ve yol dört yönde de ekrandan çıkıyor, ama iki tuşla çapraz kaydırmada (dünya kuzey ekseni) kale üst kenarda görünür kalıyor (y ≈ 100 px). Düzeltmek ~28 karoluk kuşak ister; kullanıcı "24 kalsın" dediği için değiştirilmedi, test bunu ultrawide'da bilgi olarak yazıyor — karar bekliyor
 - [ ] AC14 Seçim penceresi cilası: başlık çubuğu Godot varsayılanı (Penpot taş değil), soket ipucu pencerenin arkasında açık kalıyor
 - [x] AC15 Kabul (birleştirilmiş son hâl): **GPU 5 çözünürlük** UI 115/115 ×5, dünya 51/51 ×4 + 2560×1080 50/50 (çapraz kaydırma 3/4 bilgi, AC13); headless 3385/3385; Python 202/202, eşlik 2185 / 171 / 29, monotonluk 0 düşüş; sandbox gerçek sonuç (709,3 gerçek hasar, 13,64 DPS, 71 doğum / 8 ölüm / 0 kaçak); import ve layout temiz
+
+## AD. Seçimi rünün etrafında yap + kapsamlı Penpot tasarım yenilemesi (kullanıcı, 2026-11-02)
+Kullanıcı: seçim penceresi ekranın ortasında açılmasın; rünün etrafındaki aşı yuvasına rün sürüklenince **rünün etrafında yeni bir halka** belirsin, seçim oradan yapılsın, craft masasından çıkılmasın. Oyundaki ipuçları, yeni pazar ekranları, paketler vb. için **Penpot'ta kapsamlı tasarım yenilemesi**; Penpot artık düzenli kullanılsın: sayfalar, bol component, token'lar. Loot grade / tier efektleri daha çok hissedilsin, ikonlar daha iyi ve anlaşılır, daha fazla UI VFX.
+- [x] AD1 Radyal seçim halkası (`ui/graft_ring.gd`): rün yuvaya bırakılınca masa dairesinin üstünde halka açılır (bırakılan yuvadan büyür), ortada donör, çevresinde yetenekleri (kilitliler mühürlü + G{g}), üzerine gelince ipucu (tetik, katkı, dönecek rünler, ücret), tek tıkla aşılanır; Esc / sağ tık / ✕ / dışarı tıklama iptal, ←/→ + Enter klavye. Merkez pencere (`graft_picker.gd`) kaldırıldı. UI 1080p 116/116, headless 3385/3385. Eksik: her seçenek aynı rün küpünü gösteriyor → yetenek ikonları (AD4)
+- [ ] AD2 Penpot envanteri + yenileme planı (sayfa düzeni, token setleri, component listesi) — onaya sunulacak
+- [ ] AD3 Token'lar (renk / grade / tier / boşluk / tip / efekt) — öneri → onay → uygulama
+- [ ] AD4 Component kütüphanesi (ipucu, kart, buton, yuva, grade çerçeveleri, paket, pazar paneli, rozet, ikonlar)
+- [ ] AD5 Ekranlar: ipucu, sağdan kayan pazar paneli (kale / gezgin tüccar), paket açma (Balatro tarzı), radyal seçim halkası
+- [ ] AD6 Grade / tier hissi: loot ışıması, kenar efektleri, açılış VFX'i (UI shader / animasyon), daha anlaşılır ikonlar
+- [ ] AD7 Oyuna aktarım (pull script) + GPU UI testleri

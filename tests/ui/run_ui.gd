@@ -275,23 +275,26 @@ func _drag_checks(g) -> void:
 	if ab_freeze == null or ab_locked == null:
 		return
 	await _drag(_c(hud.inv_slots[1]), _c(ab_freeze))
-	check(hud.table.picker.visible and g.inventory[1] != null, "drag donor opens picker without consuming donor")
+	check(hud.table.picker.visible and g.inventory[1] != null, "drag donor opens the choice ring without consuming donor")
+	var ring_rect: Rect2 = hud.table.picker.get_global_rect()
+	check(hud.table.get_global_rect().encloses(ring_rect.grow(-1)), "the choice ring stays inside the craft table (no popup)", str(ring_rect))
+	await _wait(0.3)
+	await _shot("graft_ring")
 	await _key(KEY_ESCAPE)
-	check(g.inventory[1] != null and g.craft.pending.is_empty(), "Esc cancels picker and keeps donor")
+	check(g.inventory[1] != null and g.craft.pending.is_empty() and not hud.table.picker.visible, "Esc cancels the ring and keeps donor")
 	await _wait(0.1)
 	for a in hud.table.ab_slots:                       # the table may rebuild its sockets after the cancel
 		if a.ability.id == "freeze":
 			ab_freeze = a.slot
 	await _drag(_c(hud.inv_slots[1]), _c(ab_freeze))
-	await _wait(0.1)
-	await _shot("graft_picker")
+	await _wait(0.35)
 	var picker = hud.table.picker
 	for row in picker.rows:
-		if not row.button.disabled:
-			await _click(_c(row.button))
+		if not row.locked:
+			await _click(_c(row.slot))                 # one click on an open ability grafts it
 			break
-	await _key(KEY_ENTER)
-	check(g.craft.pending.get("freeze", []).size() == 1 and g.inventory[1] == null, "Enter confirms picked graft")
+	await _wait(0.1)
+	check(g.craft.pending.get("freeze", []).size() == 1 and g.inventory[1] == null and not picker.visible, "clicking an ability on the ring grafts it")
 	await _wait(0.1)
 	for a in hud.table.ab_slots:                       # the table rebuilt its sockets after the drop
 		if a.locked:
