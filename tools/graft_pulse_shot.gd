@@ -66,6 +66,28 @@ func _run() -> void:
 		root.get_texture().get_image().save_png("%s/badges_%d.png" % [shot, k])
 		for _f in 12:
 			await process_frame
+	# dense fight: how much of the time does each tower show badges, how many icons, any overlapping plates?
+	var gb = game.hud.graft_badges
+	var on := {}
+	var icons := 0.0
+	var overlaps := 0
+	var n_frames := 0
+	var t3 := Time.get_ticks_msec()
+	while Time.get_ticks_msec() - t3 < 20000:
+		await process_frame
+		n_frames += 1
+		var plates: Array = gb.last_plates
+		for p in plates:
+			on[p.tid] = int(on.get(p.tid, 0)) + 1
+			icons += float(p.shown)
+		for i in plates.size():
+			for j in range(i + 1, plates.size()):
+				if plates[i].rect.intersects(plates[j].rect):
+					overlaps += 1
+	var duty := {}
+	for k in on:
+		duty[k] = snappedf(float(on[k]) / maxf(1.0, n_frames), 0.01)
+	print("BADGE_DUTY frames=%d duty_per_tower=%s mean_icons_when_shown=%.2f overlapping_plate_frames=%d" % [n_frames, duty, icons / maxf(1.0, float(on.values().reduce(func(a, b): return a + b, 0))), overlaps])
 	# ground fields (fire trail, lava pool) under walking enemies: do the cell highlights hide the enemies?
 	var fields := 0
 	var t2 := Time.get_ticks_msec()

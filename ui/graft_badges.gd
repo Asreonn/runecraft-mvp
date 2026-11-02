@@ -16,6 +16,7 @@ const FADE := 0.6           # last part of LINGER fades out
 const POP := 0.22           # s of the pop at the start of a burst
 
 var game
+var last_plates: Array = []  # what the last draw showed: {tid, rect, shown, extra} (tests / capture tools)
 var _was_drawing := false
 var _chip: StyleBox         # Penpot rcui / chip: the row reads as a sign, not as the 3D donor cubes orbiting the rune
 
@@ -66,6 +67,7 @@ func _draw() -> void:
 		return
 	var vp := get_viewport_rect()
 	var font := S.font("bold")
+	last_plates.clear()
 	for t in game.towers:
 		if not is_instance_valid(t) or t == game.selected_tower:      # the selected tower shows its world menu instead
 			continue
@@ -86,7 +88,9 @@ func _draw() -> void:
 			fade = maxf(fade, clampf((LINGER - float(b.age)) / FADE, 0.0, 1.0))
 		if _chip is StyleBoxTexture:
 			(_chip as StyleBoxTexture).modulate_color = Color(1, 1, 1, 0.95 * fade)
-		draw_style_box(_chip, Rect2(x0 - 7, c.y - SIZE * 0.5 - 4, w + 14, SIZE + 8))
+		var plate := Rect2(x0 - 7, c.y - SIZE * 0.5 - 4, w + 14, SIZE + 8)
+		draw_style_box(_chip, plate)
+		last_plates.append({"tid": int(t.tid), "rect": plate, "shown": n, "extra": maxi(0, list.size() - MAX)})
 		for i in n:
 			var b: Dictionary = list[i]
 			var a := clampf((LINGER - float(b.age)) / FADE, 0.0, 1.0)

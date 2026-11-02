@@ -349,6 +349,30 @@ func _drag_checks(g) -> void:
 	await _click(Vector2(g.cam.unproject_position(t.global_position + Vector3(6, 0, 6))))
 	await _wait(0.1)
 	check(g.selected_tower == null and not ring.visible, "clicking empty ground closes the options")
+	# graft badges above the rune (ui/graft_badges.gd): at most 4 family icons + "+N", plates of neighbouring towers
+	# never overlap at the default view
+	var t2 = build(g)
+	g.select_tower(null)                       # a selected tower shows its world menu instead of badges
+	for fam in ["fire", "ice", "electric", "poison", "water", "blood"]:
+		g.combat.graft_recent[t.tid] = g.combat.graft_recent.get(t.tid, {})
+		g.combat.graft_recent[t.tid][fam] = {"t": g.now, "pop": g.now - 1.0, "g": 3}
+	if t2 != null:
+		g.combat.graft_recent[t2.tid] = {"ice": {"t": g.now, "pop": g.now - 1.0, "g": 2}, "fire": {"t": g.now, "pop": g.now - 1.0, "g": 2}}
+	hud.graft_badges.queue_redraw()
+	await _wait(0.1)
+	var plates: Array = hud.graft_badges.last_plates
+	var mine = plates.filter(func(p): return p.tid == t.tid)
+	check(mine.size() == 1 and mine[0].shown == 4 and mine[0].extra == 2, "badges: six families show as 4 icons + \"+2\"", str(mine))
+	var overlap := false
+	for i in plates.size():
+		for j in range(i + 1, plates.size()):
+			if plates[i].rect.intersects(plates[j].rect):
+				overlap = true
+	check(plates.size() >= (2 if t2 != null else 1) and not overlap, "badges: plates of neighbouring towers do not overlap", str(plates.map(func(p): return p.rect)))
+	await _shot("graft_badges")
+	g.combat.graft_recent.clear()
+	if t2 != null:
+		g.sell_tower(t2)
 	await _click(g.cam.unproject_position(t.global_position + Vector3(0, 1.0, 0)))
 	await _wait(0.4)
 	var n_towers: int = g.towers.size()
