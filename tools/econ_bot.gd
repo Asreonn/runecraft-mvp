@@ -365,7 +365,7 @@ func _buy_passive() -> bool:
 			if game.stones < game.passive_pack_cost(): return false
 			var before: float = game.mana
 			var stones_before: int = game.stones
-			var idx: int = game.inventory.find(null)
+			var idx: int = game.armory.find(null)
 			_require(idx >= 0, "passive inventory space")
 			_require(game.buy_passive_pack(), "passive pack")
 			_require(game.equip_passive(t, slot, idx), "passive equip")

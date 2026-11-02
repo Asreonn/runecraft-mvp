@@ -26,17 +26,6 @@ func _init(h) -> void:
 func _shop_page(content: Rect2) -> Control:
 	var v = hud._page(content)
 	preload("res://ui/hud_towers.gd").shop(hud, v)
-	v.add_child(HW.title(T.t("build")))
-	hud.build_btn = HW.btn(T.t("build_tower"), "btn_rune", Vector2(0, 56), "tower", func():
-		hud.game.toggle_build()
-		hud.close_merchant())
-	hud.build_btn.toggle_mode = true
-	hud.build_btn.add_theme_font_size_override("font_size", 17)
-	v.add_child(hud.build_btn)
-	var hint := S.label(T.t("build_hint"), 13, S.TEXT_MUTED)
-	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	v.add_child(hint)
-	var gap := Control.new(); gap.custom_minimum_size = Vector2(0, 10); v.add_child(gap)
 	v.add_child(HW.title(T.t("runes")))
 	var grid := GridContainer.new()
 	grid.columns = 4

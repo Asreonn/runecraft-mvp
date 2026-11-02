@@ -247,3 +247,38 @@ pasif eklenmez. Uyabilen bir kule varsa üretilen seçeneklerden en az biri uygu
 paket görselleri ve kart açılışı için GPU testleri eklendi; bu makinede kullanıcı
 isteğiyle çalıştırılmadı. Görsel kabul ve fiyat botlarının denge ölçümü Claude’a
 kalır. Godot/Python mekanik dosyaları ve önceki denge sayıları değiştirilmedi.
+
+## Ayrı kule/pasif cephaneliği, UI inşa modu yok — 2026-11-03
+
+**Kullanıcı kararı (AD16):** paneldeki inşa düğmesi, inşa modu ve sınıf seçicinin
+inşa rolü kaldırılır. Kale tüccarının tekler rafında altı sınıfın Common kule
+ürünü bulunur. Alışveriş mevcut `tower_cost()` kadar mana taşı alır ve
+`economy.tower_buys` sayacını bir artırır; fiyat eğrisi ve Common roll dağılımı
+değişmez. Alınan gövde cephaneliğe girer; yerleştirme ayrıca ücret almaz.
+
+**Uygulama:** `inventory` 24 yuvalı, yalnız rün çantasıdır. `armory` kule gövdesi
+ve pasif tutar; `data/shop_v1.json` içindeki `armory.size = 12` **geçici kapasite**
+(`placeholder: true`), denge ölçümü değildir. Paket rezervasyonu, sözleşme,
+pasif paketi, sökme, satıştan dönen pasifler ve gövde yükseltme taşmaları yalnız
+cephaneliği kullanır. Çantalar arası sürükleme reddedilir. Sağ panelde
+Towers/Kuleler sekmesi cephaneliği ve tüccarı açma düğmesini içerir.
+
+Gövde seçip hücreye tıklamak veya sürüklemek ücretsiz yerleştirir; kuleye
+uygulamak mevcut eşit/yüksek nadirlik kuralını korur. Önizleme gövdenin gerçek
+sınıf/roll menzilini kullanır. Bot API'si `try_build(cell)` UI'dan erişilmez;
+eski doğrudan satın al/yerleştir, fiyat, sayaç ve `next_tid` roll davranışını
+korur. Yeni `buy_base_tower(cls)` için kayıtlı `base_tower_serial` ile
+`max(next_tid, base_tower_serial)` kullanılır; alınan gövdenin roll'ları yerleştirme
+sırasından bağımsız kalır. Temel gövdedeki `paid` satış iadesinin eski maliyetini
+korur. Rune mekaniği ve Python referansı değişmez.
+
+**Kayıt v7:** `armory` ve `base_tower_serial` saklanır. v6 ve önceki geçerli
+kayıtlardaki envanter/kurtarma listesinin gövde ve pasifleri cephaneliğe taşınır;
+rünlerin yuva indeksleri korunur. Gerekirse 12 üzerinde yuva tutulur, eşya
+kaybolmaz. Sahip olunan eşya sayısı rezervasyonla birlikte kapasiteye ulaşınca
+yeni ekleme reddedilir. Eski ödenmiş paket rezervasyonu taşsa da korunur ve
+seçimleri teslim edilebilir. Taşan yuvalar UI'da kaydırılarak erişilir.
+
+**Kabul sınırı:** CPU/Python sonuçları görev `REPORT.md` dosyasındadır. Beş
+viewport için UI/world senaryoları güncellendi; kullanıcı talimatıyla GPU,
+rendered ve gamescope çalıştırılmadı. Görsel kabul Claude'a aittir.

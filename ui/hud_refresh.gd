@@ -5,6 +5,8 @@ const RV := preload("res://ui/rune_view.gd")
 const T := preload("res://ui/i18n.gd")
 var hud
 var inventory_version := -1
+var armory_version := -1
+var selected_body := -2
 var craft_version := -1
 var money_version := -1
 var settings_version := -1
@@ -28,7 +30,7 @@ func _init(h) -> void:
 func needed() -> bool:
 	var g = hud.game
 	var t = g.selected_tower
-	return (g.ui_money_version != money_version or g.ui_settings_version != settings_version
+	return (g.store.armory_version != armory_version or g.selected_body != selected_body or g.ui_money_version != money_version or g.ui_settings_version != settings_version
 		or g.store.inventory_version != inventory_version or g.store.craft_version != craft_version
 		or g.towers.size() != tower_count or g.wave != wave or g.wave_state != wave_state
 		or hud.table.selected_ability != ability or hud.sel_inv != sel_inv
@@ -46,6 +48,8 @@ func refresh(force := false) -> void:
 	var t = g.selected_tower
 	var tv: int = t.ui_version if is_instance_valid(t) else -1
 	var tower_changed: bool = force or not is_same(t, tower) or tv != tower_version
+	armory_version = g.store.armory_version
+	selected_body = g.selected_body
 	inventory_version = g.store.inventory_version
 	craft_version = g.store.craft_version
 	money_version = g.ui_money_version
@@ -115,11 +119,4 @@ func refresh(force := false) -> void:
 				hud.tower_name.text = T.t("empty_tower")
 				hud.tower_name.add_theme_color_override("font_color", S.TRIM_LIGHT)
 			hud.card_ui.refresh(t)
-	if owned_changed:
-		hud._shown_cost = g.tower_cost()
-		hud.build_btn.text = T.t("build_tower_cost", {"n": hud._shown_cost})
-	hud.build_btn.disabled = g.stones < g.tower_cost()
-	hud.build_btn.tooltip_text = T.t("merchant_stones") if hud.build_btn.disabled else T.t("build_hint")
-	if hud.build_btn.button_pressed != g.build_mode:
-		hud.build_btn.button_pressed = g.build_mode
-
+	preload("res://ui/hud_armory.gd").refresh(hud)

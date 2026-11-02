@@ -219,15 +219,10 @@ func _layout_checks(g, vp: Vector2) -> void:
 		if tab == "menu":
 			hud.settings_box.visible = true
 		await _wait(0.1)
-		var o := _overflow(hud.pages[tab]) if tab != "shop" else []
+		var o := _overflow(hud.pages[tab])
 		check(o.is_empty(), "%s page: nothing overflows" % tab, str(o.slice(0, 3)))
-		if tab == "shop":                       # tower class buttons show their Penpot icon, no letters
-			var icons := 0
-			for cls in preload("res://scripts/towers.gd").data().classes:
-				var cb = hud.merchant_panel.find_child("class_" + cls, true, false)
-				if cb != null and cb.icon != null and cb.icon.get_width() > 8 and cb.text == "":
-					icons += 1
-			check(icons == preload("res://scripts/towers.gd").data().classes.size(), "shop: every tower class button has its icon", str(icons))
+		if tab == "shop":
+			check(hud.armory_slots.size() == g.ARMORY_SIZE, "Towers tab has every armory slot")
 		await _shot(tab)
 	hud.settings_box.visible = false
 	hud.select_tab("craft", false)
@@ -415,6 +410,7 @@ func _drag_checks(g) -> void:
 # ------------------------------------------------------------------ inspector
 
 func _inspector_checks(g, vp: Vector2) -> void:
+	g.hud.select_tab("craft", false)
 	var hud = g.hud
 	var ins = hud.inspector
 	var screen := Rect2(Vector2.ZERO, vp)
@@ -448,10 +444,10 @@ func _inspector_checks(g, vp: Vector2) -> void:
 		await _click(ins.tree.node_center(nested))
 		check(ins.picked_item == nested and ins.detail.get_parsed_text().contains(g.rl.rune_name(nested.rune)), "clicking a nested donor shows its details")
 		await _shot("inspector_nested")
-	# world is blocked: B does not enter build mode, a click in the world does not reach the game
-	var bm: bool = g.build_mode
+	# world is blocked: B does not open the merchant, a click in the world does not reach the game
+	var body_before: int = g.selected_body
 	await _key(KEY_B)
-	check(g.build_mode == bm, "hotkey B is swallowed while the inspector is open")
+	check(g.selected_body == body_before and not hud.merchant_panel.is_open, "hotkey B is swallowed while the inspector is open")
 	# a click inside the panel keeps it open
 	await _click(ins.panel.get_global_rect().position + Vector2(40, ins.panel.size.y - 30))
 	check(ins.visible, "clicking inside the panel keeps it open")
@@ -560,29 +556,43 @@ func _passive_checks(g) -> void:
 	var tower = build(g)
 	tower.configure("volley", "rare", preload("res://scripts/towers.gd").roll_stats(g.seed_value, tower.tid, "rare"))
 	tower.set_rune(node("light", 1))
-	g.inventory[20] = {"passive": "expanse", "tier": 3}
-	g.inventory[21] = null
+	g.armory[0] = {"passive": "expanse", "tier": 3}
+	g.armory[1] = null
 	g.select_tower(tower)
 	g.cam_rig.focus(tower.global_position)
 	g.cam_rig.snap_now()
 	await _wait(0.2)
+	hud.select_tab("shop", false)
+	g.store.invalidate_armory()
+	hud.refresh()
+	await _wait(0.1)
 	var ring = hud.tower_ring
 	check(ring.passive_slots.size() == 1, "rare tower has one passive drop slot")
-	await _move(_c(hud.inv_slots[20]))
+	await _move(_c(hud.armory_slots[0]))
 	await _wait(0.1)
 	check(hud.tip.visible and hud.tip_text.text.contains(preload("res://ui/i18n.gd").t("passive_expanse")), "passive inventory tooltip names its family and tier")
-	await _drag(_c(hud.inv_slots[20]), _c(ring.passive_slots[0]))
+	await _drag(_c(hud.armory_slots[0]), _c(ring.passive_slots[0]))
 	await _wait(0.1)
-	check(tower.passives[0] != null and tower.passives[0].passive == "expanse" and g.inventory[20] == null, "drag passive inventory → ring slot")
+	check(tower.passives[0] != null and tower.passives[0].passive == "expanse" and g.armory[0] == null, "drag passive inventory → ring slot")
 	check(ring.passive_slots[0].no_effect, "unmatched passive has invalid rim")
 	await _move(_c(ring.passive_slots[0]))
 	await _wait(0.1)
 	check(hud.tip.visible and hud.tip_text.text.contains(preload("res://ui/i18n.gd").t("passive_no_effect")), "no-effect tooltip explains the mismatch")
 	await _shot("passive_ring")
-	await _drag(_c(ring.passive_slots[0]), _c(hud.inv_slots[21]))
+	await _drag(_c(ring.passive_slots[0]), _c(hud.armory_slots[1]))
 	await _wait(0.1)
-	check(tower.passives[0] == null and g.inventory[21] != null and g.inventory[21].passive == "expanse", "drag passive ring slot → inventory")
-	g.inventory[21] = null
+	check(tower.passives[0] == null and g.armory[1] != null and g.armory[1].passive == "expanse", "drag passive ring slot → inventory")
+	await _drag(_c(hud.armory_slots[1]), _c(hud.sock_slot))
+	await _wait(0.1)
+	check(tower.passives[0] != null and g.armory[1] == null, "passive armory drag equips through tower card")
+	check(g.remove_passive(tower, 0, 1), "prepare passive world drag")
+	g.select_tower(null)
+	await _wait(0.1)
+	await _drag(_c(hud.armory_slots[1]), g.cam.unproject_position(tower.global_position + Vector3(0, 0.7, 0)))
+	await _wait(0.1)
+	check(tower.passives[0] != null and tower.passives[0].passive == "expanse" and g.armory[1] == null, "passive armory drag equips on the world tower")
+	check(not hud.inv_slots[0].can_drop.call({"src": "armory", "node": {"passive": "expanse", "tier": 3}}), "rune grid rejects armory passives")
+	check(not hud.armory_slots[0].can_drop.call({"src": "inv", "node": node("fire", 1)}), "armory rejects runes")
 	g.sell_tower(tower)
 	g.store.invalidate() # fixture writes bypass rune_store operations
 	g.changed.emit()
@@ -594,13 +604,15 @@ func _merchant_checks(g, vp: Vector2) -> void:
 	var hud = g.hud
 	hud.select_tab("craft", false)
 	g.set("selected_body", -1)
-	g.build_mode = false
+	g.armory.fill(null)
+	g.store.invalidate_armory()
 	fill(g, false)
 	g.store.invalidate()
 	g.mana = 99999.0
 	g.stones = 99999
 	g.changed.emit()
 	await _wait(0.35)
+	check(not hud.get_property_list().any(func(p): return p.name == "build_btn") and not g.has_method("toggle_build"), "Build button and UI build mode are removed")
 	var panel = hud.merchant_panel
 	var screen := Rect2(Vector2.ZERO, vp)
 	check(not panel.is_open and panel.get_global_rect().position.x >= vp.x, "merchant closed: panel fully off-screen", str(panel.get_global_rect()))
@@ -615,6 +627,37 @@ func _merchant_checks(g, vp: Vector2) -> void:
 	await _wait(0.35)
 	check(not panel.is_open and panel.get_global_rect().position.x >= vp.x, "Esc closes merchant fully off-screen")
 	check(g.cam_rig._target.is_equal_approx(target), "closing merchant preserves camera target")
+	# Purchase a common chassis through the visible merchant single, then drag it into the world.
+	hud.open_merchant()
+	await _wait(0.35)
+	var cls: String = g.hud.tower_shop_slots.keys()[0]
+	var single: Control = hud.tower_shop_slots[cls]
+	for sc in panel.find_children("*", "ScrollContainer", true, false):
+		sc.ensure_control_visible(single)
+	await process_frame
+	var free: int = g.armory_free_slots()
+	await _click(_c(single))
+	check(g.armory_free_slots() == free - 1, "merchant common tower purchase enters armory")
+	hud.close_merchant()
+	hud.select_tab("shop", false)
+	await _wait(0.35)
+	var body_idx := -1
+	for i in g.ARMORY_SIZE:
+		if g.armory[i] != null and g.armory[i].has("tower"):
+			body_idx = i
+			break
+	var place = null
+	for c in g.wb.buildable:
+		if g.can_use_tower_body(body_idx, c):
+			place = c
+			break
+	if check(body_idx >= 0 and place != null, "bought chassis has a placement cell"):
+		g.cam_rig.focus(g.cell_world(place))
+		g.cam_rig.snap_now()
+		await _wait(0.15)
+		var before: int = g.towers.size()
+		await _drag(_c(hud.armory_slots[body_idx]), g.cam.unproject_position(g.cell_world(place)))
+		check(g.towers.size() == before + 1 and g.armory[body_idx] == null, "armory body drag places tower")
 	var stall: Array = g.merchants.castle.cell
 	var cell := Vector2i(int(stall[0]), int(stall[1]))
 	g.cam_rig.focus(g.cell_world(cell))
@@ -652,11 +695,11 @@ func _merchant_checks(g, vp: Vector2) -> void:
 	for i in int(counts.kept):
 		await _click(_c(stage.cards[i]))
 	check(stage.selected.size() == int(counts.kept), "pack stage keeps at most N")
-	var free_before: int = g.inventory.count(null)
+	var free_before: int = g.armory.count(null)
 	await _click(_c(stage.confirm))
 	await _wait(0.15)
 	check(not stage.visible and g.merchants.pending.is_empty(), "Confirm resolves the paid pack")
-	check(g.inventory.count(null) == free_before - int(counts.kept), "confirmed options reach inventory")
+	check(g.armory.count(null) == free_before - int(counts.kept), "confirmed options reach armory")
 	await _key(KEY_ESCAPE)
 	await _wait(0.35)
 	check(not panel.is_open, "Esc closes merchant after pack")

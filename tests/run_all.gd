@@ -96,6 +96,14 @@ func fill(g: Object, full: bool) -> void:
 	for i in inv.size():
 		inv[i] = node("mana") if full else null
 
+func fill_armory(g: Object, full: bool) -> void:
+	g.armory.clear()
+	g.armory.resize(g.ARMORY_SIZE)
+	if full:
+		g.armory.fill({"passive": "echo", "tier": 1})
+	g.store.invalidate_armory()
+
+
 func craft_fixture(g: Object) -> void:
 	g.set("craft", {"base": node("fire", 3, {"fire_hit": [node("water")]}),
 		"pending": {"fire_hit": [nested(), node("stone")], "burn": [node("poison")]},
@@ -134,7 +142,7 @@ func census(g: Object) -> Array:
 	var unplaced = g.get("unplaced_runes")
 	if unplaced is Array:
 		out.append_array(unplaced)
-	var inv = g.get("inventory")
+	var inv: Array = g.inventory + g.armory
 	if inv is Array:
 		for item in inv:
 			if item is Dictionary:
@@ -150,6 +158,9 @@ func census(g: Object) -> Array:
 	var towers = g.get("towers")
 	if towers is Array:
 		for tower in towers:
+			for p in tower.passives:
+				if p != null:
+					out.append(p)
 			if is_instance_valid(tower) and tower.get("rune") is Dictionary:
 				out.append(tower.get("rune"))
 	return out
@@ -210,7 +221,7 @@ func prices(g: Object) -> Dictionary:
 
 func snapshot(g: Object) -> Dictionary:
 	var wb = g.get("wb")
-	return {"inventory": g.get("inventory").duplicate(true), "craft": g.get("craft").duplicate(true),
+	return {"armory": g.armory.duplicate(true), "inventory": g.get("inventory").duplicate(true), "craft": g.get("craft").duplicate(true),
 		"towers": tower_rows(g), "mana": g.get("mana"), "stones": g.get("stones"),
 		"castle_hp": g.get("castle_hp"), "wave": g.get("wave"), "wave_state": g.get("wave_state"),
 		"prices": prices(g), "next_tid": g.get("next_tid"),

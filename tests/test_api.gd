@@ -1,7 +1,7 @@
 extends RefCounted
 
 func run(game, t) -> void:
-	for method in ["all_items", "inv_free_slots", "inv_put", "buy_rune", "combine", "socket", "socket_output",
+	for method in ["buy_base_tower", "armory_put", "armory_free_slots", "use_tower_body", "all_items", "inv_free_slots", "inv_put", "buy_rune", "combine", "socket", "socket_output",
 		"unsocket", "sell_tower", "craft_set_base", "craft_add", "craft_remove_pending", "craft_ungraft",
 		"craft_clear", "do_craft", "take_output", "try_build", "rune_cost", "tower_cost", "serialize", "restore", "save_game", "load_game"]:
 		t.check(game.has_method(method), "API " + method, "missing API: " + method)

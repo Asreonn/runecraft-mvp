@@ -53,7 +53,7 @@ static func is_passive(item) -> bool:
 
 
 static func passive_ok(item) -> bool:
-	if not is_passive(item) or item.has("rune") or not data().passives.has(str(item.passive)):
+	if not is_passive(item) or item.has("rune") or item.has("tower") or not data().passives.has(str(item.passive)):
 		return false
 	var tier = item.get("tier", 0)
 	return (tier is int or tier is float) and is_finite(float(tier)) and float(tier) == floorf(float(tier)) and int(tier) >= 1 and int(tier) <= 5
@@ -231,6 +231,10 @@ static func is_body(item) -> bool:
 static func body_ok(item) -> bool:
 	if not is_body(item) or item.has("rune") or item.has("passive") or not data().classes.has(str(item.tower)) or not data().rarities.has(str(item.get("rarity", ""))):
 		return false
+	if item.has("paid"):
+		var paid = item.paid
+		if not (paid is int or paid is float) or not is_finite(float(paid)) or float(paid) < 0 or floorf(float(paid)) != float(paid):
+			return false
 	var r = item.get("rolls")
 	if not r is Dictionary:
 		return false

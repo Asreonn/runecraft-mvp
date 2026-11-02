@@ -50,14 +50,32 @@ func _tower_card() -> void:
 	hud.sock_slot = Slot.new(hud.game, "socket", -1, Vector2(80, 80))
 	hud.sock_slot.hint = "+"
 	hud.sock_slot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	hud.sock_slot.can_drop = func(d): return d.src in ["inv", "output"] and not d.node.has("passive") and not d.node.has("tower") and hud.game.selected_tower != null
+	hud.sock_slot.can_drop = func(d):
+		var t = hud.game.selected_tower
+		if t == null:
+			return false
+		if d.src == "armory":
+			return hud.game.can_use_tower_body(int(d.idx), t.cell) if d.node.has("tower") else preload("res://ui/hud_armory.gd").passive_slot(t) >= 0
+		return d.src in ["inv", "output"] and d.node.has("rune")
 	hud.sock_slot.on_drop = func(d):
+		if d.src == "armory":
+			var t = hud.game.selected_tower
+			if d.node.has("tower"):
+				hud.game.use_tower_body(int(d.idx), t.cell)
+			else:
+				hud.game.equip_passive(t, preload("res://ui/hud_armory.gd").passive_slot(t), int(d.idx))
+			return
 		if d.src == "output":
 			hud.game.socket_output(hud.game.selected_tower)
 			return
 		hud.game.socket(hud.game.selected_tower, d.idx)
 		HW.pop(hud.sock_slot)
-	hud.sock_slot.drop_hint = func(_d): return T.t("drop_socket") if hud.game.selected_tower and hud.game.selected_tower.rune == null else T.t("drop_swap")
+	hud.sock_slot.drop_hint = func(d):
+		if d.node.has("tower"):
+			return T.t("body_place_hint")
+		if d.node.has("passive"):
+			return T.t("passive_equip")
+		return T.t("drop_socket") if hud.game.selected_tower and hud.game.selected_tower.rune == null else T.t("drop_swap")
 	hud.sock_slot.tooltip_fn = func(): return hud.tips.tip_for(hud.game.selected_tower.rune if hud.game.selected_tower else null)
 	h.add_child(hud.sock_slot)
 	var v := VBoxContainer.new()

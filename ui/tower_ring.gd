@@ -165,7 +165,7 @@ func _passives() -> void:
 			var sl := Slot.new(game, "passive", i, Vector2(44, 44))
 			sl.size = Vector2(44, 44)
 			sl.hint = "+"
-			sl.can_drop = func(d): return d.src == "inv" and Towers.passive_ok(d.node)
+			sl.can_drop = func(d): return d.src == "armory" and Towers.passive_ok(d.node)
 			sl.on_drop = func(d): game.equip_passive(_tower, i, int(d.idx))
 			sl.drop_hint = func(_d): return T.t("passive_equip")
 			sl.tooltip_fn = func(): return HT.passive_tip(_tower.passives[i], _tower) if _tower.passives[i] != null else T.t("passive_empty")

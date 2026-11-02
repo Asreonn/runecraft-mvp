@@ -30,6 +30,8 @@ const COLOR_ID := {"fire": "ates", "ice": "buz", "electric": "elektrik", "poison
 const ELEMENT_RUNE := {"fire": "fire", "ice": "ice", "electric": "electric", "poison": "poison", "water": "water",
 	"physical": "stone", "light": "light", "blood": "blood", "impact": "meteor", "lava": "volcano", "arcane": "mana"}
 const INV_SIZE := 24
+# Placeholder capacity comes from shop data, independently of the rune inventory.
+var ARMORY_SIZE: int = int(Packs.data().get("armory", {}).get("size", 12))
 
 signal changed
 
@@ -87,11 +89,12 @@ var sandbox_hp := -1.0                   # sandbox: base HP of every spawned ene
 var towers: Array = []
 var chosen_class := "sharpshooter"
 var passive_pack_serial := 0
+var base_tower_serial := 0
 var merchants
 var selected_body := -1
 var selected_tower = null
-var build_mode := false
 var ghost: Node3D
+var armory: Array = []                 # bodies and passives only; legacy overflow is retained
 var inventory: Array = []               # INV_SIZE entries: node dict or null
 var craft := {"base": null, "pending": {}, "output": null}
 var unplaced_runes: Array = []         # runes a load could not place anywhere (never dropped; inventory takes them back)
@@ -137,6 +140,7 @@ func _ready() -> void:
 	castle_max = castle_hp
 	mana_regen = float(e.mana_regen_per_s)
 	inventory.resize(INV_SIZE)
+	armory.resize(ARMORY_SIZE)
 	store = RuneStore.new(self)
 	economy = Economy.new(self)
 	saves = SaveSystem.new(self)
@@ -658,14 +662,6 @@ func tower_cost() -> int:
 	return economy.tower_cost()
 
 
-func toggle_build() -> void:
-	build_mode = not build_mode
-	if build_mode:
-		select_tower(null)
-	ghost.visible = false
-	changed.emit()
-
-
 func mouse_cell() -> Variant:
 	return mouse_cell_at(get_viewport().get_mouse_position())
 
@@ -685,33 +681,76 @@ func mouse_cell_at(mp: Vector2) -> Variant:
 	return WorldBuilder.world_to_cell(hit)
 
 
+## Active paid body, from an armory drag or click selection.
+func preview_body_index() -> int:
+	var vp := get_viewport()
+	if vp.gui_is_dragging():
+		var dd = vp.gui_get_drag_data()
+		if dd is Dictionary and dd.get("src") == "armory" and Towers.body_ok(dd.get("node")):
+			return int(dd.idx)
+		return -1
+	return selected_body
+
+
 func _update_ghost() -> void:
-	if not build_mode:
+	var idx := preview_body_index()
+	var over_world: bool = hud != null and get_viewport().gui_get_hovered_control() == hud.world_input
+	if idx < 0 or idx >= armory.size() or not Towers.body_ok(armory[idx]) or not over_world:
 		ghost.visible = false
 		return
 	var c = mouse_cell()
+	var target = tower_under(get_viewport().get_mouse_position())
+	if target != null:
+		c = target.cell
 	if c == null:
 		ghost.visible = false
 		return
 	ghost.visible = true
 	ghost.position = cell_world(c)
-	var ok := can_place(c)
+	var ok := can_use_tower_body(idx, c)
 	for mi in ghost.find_children("*", "MeshInstance3D", true, false):
 		var m := (mi as MeshInstance3D).material_override as StandardMaterial3D
 		m.albedo_color = Color(0.55, 1.0, 0.65, 0.45) if ok else Color(1.0, 0.45, 0.4, 0.45)
 
 
-## Preview the next seeded build without consuming either item stream.
 func build_range(c: Vector2i) -> float:
-	var cls: Dictionary = Towers.data().classes[chosen_class]
-	var quality := "common"
-	var rolled := Towers.roll_stats(seed_value, next_tid, quality)
-	return (tower_range(cell_level(c)) + float(cls.get("range_add", 0.0)) + float(rolled.range_add)) * float(cls.get("range_mult", 1.0))
+	return body_range({"tower": chosen_class, "rolls": Towers.roll_stats(seed_value, next_tid, "common")}, c)
 
 
-## The one build predicate (ghost colour, range preview and try_build agree).
+func body_range(item: Dictionary, c: Vector2i) -> float:
+	var cls: Dictionary = Towers.data().classes[item.tower]
+	return (tower_range(cell_level(c)) + float(cls.get("range_add", 0.0)) + float(item.rolls.range_add)) * float(cls.get("range_mult", 1.0))
+
+
+## Compatibility predicate for bot builds; paid body placement does not need stones.
 func can_place(c: Vector2i) -> bool:
 	return wb.buildable.has(c) and cell_visible(c) and merchants.at_cell(c) == "" and stones >= tower_cost()
+
+
+func buy_base_tower_reason(cls: String) -> String:
+	if not Towers.data().classes.has(cls):
+		return "merchant_invalid"
+	if armory_free_slots() < 1:
+		return "merchant_full"
+	if stones < tower_cost():
+		return "merchant_stones"
+	return ""
+
+
+func buy_base_tower(cls: String) -> bool:
+	var reason := buy_base_tower_reason(cls)
+	if reason != "":
+		notify(T.t(reason))
+		return false
+	var cost := tower_cost()
+	var serial := maxi(next_tid, base_tower_serial)
+	var item := {"tower": cls, "rarity": "common", "rolls": Towers.roll_stats(seed_value, serial, "common"), "paid": cost}
+	if not store.put_armory(item):
+		return false
+	stones -= cost
+	economy.tower_buys += 1
+	base_tower_serial = serial + 1
+	return _done(true)
 
 
 func try_build(c: Vector2i) -> bool:
@@ -731,8 +770,7 @@ func try_build(c: Vector2i) -> bool:
 	vfx.ring(t.position, Color("#EECB8E"), 2.2, 0.5)
 	vfx.particles(t.position + Vector3(0, 0.3, 0), Color(1, 0.95, 0.8), Color(0.7, 0.6, 0.45), 16, 2.0, 0.1, 0.5)
 	select_tower(t)
-	if not Input.is_key_pressed(KEY_SHIFT):
-		build_mode = false
+	base_tower_serial = maxi(base_tower_serial, next_tid)
 	changed.emit()
 	return true
 
@@ -766,17 +804,19 @@ func _update_indicators() -> void:
 	var vp := get_viewport()
 	var over_world: bool = hud != null and vp.gui_get_hovered_control() == hud.world_input
 	var dragging := vp.gui_is_dragging()
+	var body_idx := preview_body_index()
+	var has_body := body_idx >= 0 and body_idx < armory.size() and Towers.body_ok(armory[body_idx])
 	hovered_tower = null
-	if over_world and not build_mode:
+	if over_world:
 		hovered_tower = tower_under(vp.get_mouse_position())
 	if not dragging:
 		drop_tower = null
 	var hf := func(cc): return cell_height(cc)
-	if build_mode and over_world:
-		var c = mouse_cell()
+	if has_body and over_world:
+		var c = hovered_tower.cell if hovered_tower != null else mouse_cell()
 		if c != null and in_map(c):
-			var ok := can_place(c)
-			range_ov.show_cells(range_cells(c, build_range(c)), hf,
+			var ok := can_use_tower_body(body_idx, c)
+			range_ov.show_cells(range_cells(c, body_range(armory[body_idx], c)), hf,
 				Color(0.55, 1.0, 0.65, 0.16) if ok else Color(1.0, 0.45, 0.4, 0.12),
 				Color(0.75, 1.0, 0.8, 0.85) if ok else Color(1.0, 0.55, 0.5, 0.7))
 		else:
@@ -801,7 +841,24 @@ func _update_indicators() -> void:
 			range_ov.clear()
 	# rune drag: every tower is a target (outlined); the one under the cursor shows the incoming rune
 	var dd = vp.gui_get_drag_data() if dragging else null
-	if dd is Dictionary and dd.get("src", "") in ["inv", "output"] and not Towers.is_passive(dd.get("node")) and not Towers.is_body(dd.get("node")) and not towers.is_empty():
+	if has_body:
+		var cells := []
+		for c in wb.buildable:
+			if can_use_tower_body(body_idx, c):
+				cells.append(c)
+		for t in towers:
+			if can_use_tower_body(body_idx, t.cell):
+				cells.append(t.cell)
+		drop_ov.show_cells(cells, hf, Color(0.5, 0.9, 0.95, 0.10), Color(0.5, 0.9, 0.95, 0.9))
+		_drop_ghost(null)
+	elif dd is Dictionary and dd.get("src") == "armory" and Towers.passive_ok(dd.get("node")):
+		var cells := []
+		for t in towers:
+			if t.passives.has(null):
+				cells.append(t.cell)
+		drop_ov.show_cells(cells, hf, Color(0.5, 0.9, 0.95, 0.10), Color(0.5, 0.9, 0.95, 0.9))
+		_drop_ghost(null)
+	elif dd is Dictionary and dd.get("src", "") in ["inv", "output"] and not Towers.is_passive(dd.get("node")) and not Towers.is_body(dd.get("node")) and not towers.is_empty():
 		var cells := []
 		for t in towers:
 			cells.append(t.cell)
@@ -882,13 +939,16 @@ func tower_at_cell(c: Vector2i):
 func sell_tower(t) -> bool:
 	if t == null or not t in towers:
 		return false
-	var returns: int = t.passives.filter(func(p): return p != null).size() + (1 if t.rune != null else 0)
-	if store.free_slots() < returns:
+	var returns: int = t.passives.filter(func(p): return p != null).size()
+	if store.free_slots() < (1 if t.rune != null else 0):
 		notify(T.t("msg_inv_full"))
+		return false
+	if armory_free_slots() < returns:
+		notify(T.t("merchant_full"))
 		return false
 	for p in t.passives:
 		if p != null:
-			inv_put(p)
+			armory_put(p)
 	t.passives.fill(null)
 	var refund: int = economy.tower_refund(t)
 	if t.rune != null:
@@ -916,17 +976,15 @@ func world_click(button: int, screen_pos: Vector2) -> void:
 		if c == null:
 			return
 		if selected_body >= 0:
-			use_tower_body(selected_body, c)
+			var target = tower_under(screen_pos)
+			use_tower_body(selected_body, target.cell if target != null else c)
 		elif merchants.at_cell(c) != "":
 			open_merchant(merchants.at_cell(c))
-		elif build_mode:
-			try_build(c)
 		else:
 			select_tower(tower_under(screen_pos))
 	elif button == MOUSE_BUTTON_RIGHT:
-		var had := build_mode or selected_tower != null or selected_body >= 0
+		var had := selected_tower != null or selected_body >= 0
 		selected_body = -1
-		build_mode = false
 		select_tower(null)
 		if not had and world_rt != null and c != null:
 			world_rt.send_probe(c)
@@ -950,7 +1008,6 @@ func _unhandled_input(ev: InputEvent) -> void:
 				open_merchant()
 			KEY_ESCAPE:
 				selected_body = -1
-				build_mode = false
 				select_tower(null)
 			KEY_N:
 				start_wave()
@@ -1088,12 +1145,15 @@ func _clear_run() -> void:
 	combat.minis.clear()
 	for i in INV_SIZE:
 		inventory[i] = null
+	armory.clear()
+	armory.resize(ARMORY_SIZE)
+	store.invalidate_armory()
+	base_tower_serial = 0
 	craft = {"base": null, "pending": {}, "output": null}
 	unplaced_runes.clear()
 	dmg_log.clear()
 	economy = Economy.new(self)
 	selected_tower = null
-	build_mode = false
 	wave_state = "build"
 
 
@@ -1110,6 +1170,14 @@ func inv_put(node) -> bool:
 	if ok:
 		changed.emit()
 	return ok
+
+
+func armory_put(item) -> bool:
+	return _done(store.put_armory(item))
+
+
+func armory_free_slots() -> int:
+	return store.free_armory_slots()
 
 
 func inv_free_slots() -> int:
@@ -1250,11 +1318,11 @@ func passive_pack_cost() -> int:
 func buy_passive_pack() -> bool:
 	# Public bot API: a small common wild pack, with its first choice kept automatically.
 	var cost := passive_pack_cost()
-	if stones < cost or inv_free_slots() < 1 or not merchants.pending.is_empty():
+	if stones < cost or armory_free_slots() < 1 or not merchants.pending.is_empty():
 		return false
 	var pack := {"kind": "passive_wild", "size": "small", "quality": "common"}
 	var options := Packs.generate(seed_value, passive_pack_serial, pack, towers)
-	if not store.put(options[0]):
+	if not store.put_armory(options[0]):
 		return false
 	passive_pack_serial += 1
 	stones -= cost
@@ -1266,33 +1334,45 @@ func open_merchant(id := "castle") -> void:
 		hud.open_merchant(id)
 
 
-func use_tower_body(idx: int, c: Vector2i) -> bool:
-	if idx < 0 or idx >= inventory.size() or not Towers.body_ok(inventory[idx]) or not cell_visible(c):
+func can_use_tower_body(idx: int, c: Vector2i) -> bool:
+	if idx < 0 or idx >= armory.size() or not Towers.body_ok(armory[idx]) or not cell_visible(c):
 		return false
-	var item: Dictionary = inventory[idx]
+	var item: Dictionary = armory[idx]
+	var t = tower_at_cell(c)
+	if t == null:
+		return wb.buildable.has(c) and merchants.at_cell(c) == ""
+	if int(Towers.data().rarities[item.rarity].grade) < int(Towers.data().rarities[t.rarity].grade):
+		return false
+	var slots := int(Towers.data().rarities[item.rarity].slots)
+	var back := 0
+	for i in range(slots, t.passives.size()):
+		if t.passives[i] != null:
+			back += 1
+	var used: int = armory.size() - armory.count(null)
+	var reserved: int = merchants.reserved_slots()
+	return back == 0 or used - 1 + back + reserved <= ARMORY_SIZE
+
+
+func use_tower_body(idx: int, c: Vector2i) -> bool:
+	if not can_use_tower_body(idx, c):
+		return false
+	var item: Dictionary = armory[idx]
 	var t = tower_at_cell(c)
 	var back := []
-	if t == null:
-		if not wb.buildable.has(c) or merchants.at_cell(c) != "":
-			return false
-	else:
-		if int(Towers.data().rarities[item.rarity].grade) < int(Towers.data().rarities[t.rarity].grade):
-			return false
+	if t != null:
 		var slots := int(Towers.data().rarities[item.rarity].slots)
 		for i in range(slots, t.passives.size()):
 			if t.passives[i] != null:
 				back.append(t.passives[i])
-		if back.size() > inv_free_slots() + 1:
-			return false
-	# All checks precede inventory / tower mutations. The consumed body frees one slot.
-	inventory[idx] = null
+	# The consumed body frees a slot before overflow passives return.
+	armory[idx] = null
 	if t == null:
-		t = place_tower(c, 0)
+		t = place_tower(c, int(item.get("paid", 0)))
 		t.pop_in()
 	t.configure(str(item.tower), str(item.rarity), item.rolls)
 	for passive in back:
-		store.put(passive)
-	store.invalidate(true, false)
+		store.put_armory(passive)
+	store.invalidate_armory()
 	selected_body = -1
 	select_tower(t)
 	return _done(true)

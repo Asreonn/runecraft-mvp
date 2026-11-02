@@ -9,37 +9,36 @@ const RV := preload("res://ui/rune_view.gd")
 
 static func shop(hud, parent: Control) -> void:
 	parent.add_child(HW.title(T.t("towers")))
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 4)
-	var group := ButtonGroup.new()
+	var grid := GridContainer.new()
+	grid.columns = 3
 	for cls in Towers.data().classes:
-		var b := HW.btn("", "btn", Vector2(0, 44), "cl_" + cls, func():    # Approved monochrome Penpot class emblem
-			hud.game.chosen_class = cls
-			hud.game.changed.emit())
-		b.add_theme_constant_override("icon_max_width", 30)
-		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		b.name = "class_" + cls
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.toggle_mode = true
-		b.button_group = group
-		b.button_pressed = hud.game.chosen_class == cls
-		b.tooltip_text = T.t("class_" + cls) + "\n" + T.t("class_desc_" + cls) + "\n" + T.t("summon_class_note")
-		row.add_child(b)
-	parent.add_child(row)
-	var chosen := S.label(T.t("class_" + hud.game.chosen_class), 13, S.TEXT_DIM)
-	parent.add_child(chosen)
-	var game = hud.game
-	chosen.set_meta("class", game.chosen_class)
-	var ids: Array = Towers.data().classes.keys()
-	var refresh := func():
-		if chosen.get_meta("class") == game.chosen_class:
-			return
-		chosen.set_meta("class", game.chosen_class)
-		chosen.text = T.t("class_" + game.chosen_class)
-		for i in row.get_child_count():
-			row.get_child(i).button_pressed = ids[i] == game.chosen_class
-	game.changed.connect(refresh)
-	hud.tree_exiting.connect(func(): game.changed.disconnect(refresh))
+		var cell := VBoxContainer.new()
+		var sl := preload("res://ui/slot.gd").new(hud.game, "shop", -1, Vector2(84, 76))
+		sl.name = "class_" + cls
+		var body := {"tower": cls, "rarity": "common", "rolls": {"attack": 1.0, "power": 1.0, "range_add": 0.0}}
+		sl.set_node(body)
+		sl.on_click = func(_dbl): hud.game.buy_base_tower(cls)
+		sl.tooltip_fn = func():
+			var reason: String = hud.game.buy_base_tower_reason(cls)
+			return preload("res://ui/merchant_skin.gd").body_tip(body) + "\n" + T.t("merchant_price", {"n": hud.game.tower_cost(), "currency": T.t("merchant_currency_stones")}) + ("\n" + T.t(reason) if reason != "" else "")
+		hud.tower_shop_slots[cls] = sl
+		cell.add_child(sl)
+		# price chip like the rune singles: mana stone icon + amount, right under the slot
+		var ch := HBoxContainer.new()
+		ch.alignment = BoxContainer.ALIGNMENT_CENTER
+		ch.add_theme_constant_override("separation", 3)
+		ch.add_child(HW.icon("stone", 14))
+		var price := S.label(str(hud.game.tower_cost()), 13, preload("res://ui/merchant_skin.gd").STONE, "bold")
+		hud.tower_shop_prices[cls] = price
+		ch.add_child(price)
+		cell.add_child(ch)
+		var title := S.label(T.t("tower_single_name", {"quality": T.t("rarity_common"), "class": T.t("class_" + cls)}), 12, S.TEXT_DIM)
+		title.custom_minimum_size = Vector2(84, 32)
+		title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		cell.add_child(title)
+		grid.add_child(cell)
+	parent.add_child(grid)
 
 
 

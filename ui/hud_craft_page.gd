@@ -90,11 +90,11 @@ func _craft_page(content: Rect2) -> Control:
 	hud.inv_grid.add_theme_constant_override("v_separation", 8)
 	for i in hud.game.INV_SIZE:
 		var sl = Slot.new(hud.game, "inv", i, Vector2(56, 56))
-		sl.can_drop = func(d): return d.src in ["inv", "output", "socket", "pending", "base", "passive"]
+		sl.can_drop = func(d): return d.src in ["inv", "output", "socket", "pending", "base"] and d.node.has("rune")
 		sl.on_drop = func(d): _drop_on_inv(i, d)
 		sl.on_click = func(dbl): _click_inv(i, dbl)
 		sl.drop_hint = func(d): return _inv_hint(i, d)
-		sl.tooltip_fn = func(): return hud.tips.tip_for(hud.game.inventory[i]) + ("\n[color=#8C877D]%s[/color]" % T.t("body_tip_inv" if hud.game.inventory[i].has("tower") else ("passive_tip_inv" if Towers.is_passive(hud.game.inventory[i]) else "tip_inv_actions")) if hud.game.inventory[i] != null else "")
+		sl.tooltip_fn = func(): return hud.tips.tip_for(hud.game.inventory[i]) + ("\n[color=#8C877D]%s[/color]" % T.t("tip_inv_actions") if hud.game.inventory[i] != null else "")
 		hud.inv_slots.append(sl)
 		hud.inv_grid.add_child(sl)
 	v.add_child(hud.inv_grid)
@@ -103,8 +103,6 @@ func _craft_page(content: Rect2) -> Control:
 
 func _drop_on_inv(i: int, d: Dictionary) -> void:
 	match d.src:
-		"passive":
-			hud.game.remove_passive(d.tower, int(d.idx), i)
 		"inv":
 			var a: int = d.idx
 			if a == i:
@@ -131,15 +129,12 @@ func _inv_hint(i: int, d: Dictionary) -> String:
 	match d.src:
 		"inv":
 			var a = hud.game.inventory[d.idx]
-			if Towers.same_item(a, here) and Towers.is_passive(a):
-				var tier := int(a.tier)
-				return T.t("passive_combine", {"g": tier + 1, "n": Towers.data().passive_combine_mana[tier - 1]}) if tier < 5 else T.t("drop_max_grade")
 			if Towers.same_item(a, here):
 				return T.t("drop_combine", {"g": int(a.grade) + 1, "n": hud.game.combine_fee(int(a.grade))}) if int(a.grade) < 5 else T.t("drop_max_grade")
 			return T.t("drop_swap") if here != null else T.t("drop_move")
 		"output":
 			return T.t("drop_take")
-		"socket", "passive":
+		"socket":
 			return T.t("drop_unsocket")
 		"base":
 			return T.t("drop_clear_table")
@@ -147,22 +142,10 @@ func _inv_hint(i: int, d: Dictionary) -> String:
 
 
 func _click_inv(i: int, dbl: bool) -> void:
-	if hud.game.inventory[i] is Dictionary and hud.game.inventory[i].has("tower"):
-		hud.sel_inv = i
-		hud.game.selected_body = i
-		hud.game.build_mode = false
-		hud.struct_src = "inv"
-		hud._struct_sig = ""
-		hud.refresh(false)
-		return
 	if hud.game.selected_body >= 0:
 		hud.game.selected_body = -1
 	if hud.game.inventory[i] == null:
 		hud.sel_inv = -1
-		hud.refresh(false)
-		return
-	if dbl and Towers.is_passive(hud.game.inventory[i]):
-		hud.sel_inv = i
 		hud.refresh(false)
 		return
 	if dbl:
@@ -223,22 +206,6 @@ func _struct_update(ability := "") -> void:
 		hud.struct_name.text = ""
 		hud.struct_pick = null
 		hud.struct_cap.text = "[color=#8C877D]%s[/color]" % T.t("structure_empty")
-		hud.struct_act.visible = false
-		return
-	if n.has("tower"):
-		hud.struct_tree.set_item(null)
-		hud.struct_pick = null
-		hud.struct_name.text = preload("res://ui/merchant_skin.gd").body_name(n)
-		hud.struct_cap.text = preload("res://ui/merchant_skin.gd").body_tip(n)
-		hud.details_btn.disabled = true
-		hud.struct_act.visible = false
-		return
-	if Towers.is_passive(n):
-		hud.struct_tree.set_item(null)
-		hud.struct_pick = null
-		hud.struct_name.text = T.t("passive_" + str(n.passive))
-		hud.struct_cap.text = preload("res://ui/hud_towers.gd").passive_tip(n) + "\n" + T.t("passive_tip_inv")
-		hud.details_btn.disabled = true
 		hud.struct_act.visible = false
 		return
 	var it = RV.build(hud.game, n, hud.game.craft.pending if is_base else {})

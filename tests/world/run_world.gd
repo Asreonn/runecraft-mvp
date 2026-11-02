@@ -269,7 +269,7 @@ func _mouse_checks(g) -> void:
 			fogged = c
 			break
 	if check(fogged != null, "a fogged cell is on screen for the click test"):
-		g.build_mode = false
+		g.selected_body = -1
 		g.select_tower(null)
 		var sp: Vector2 = cam.unproject_position(g.cell_world(fogged))
 		for pressed in [true, false]:

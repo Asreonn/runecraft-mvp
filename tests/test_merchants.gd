@@ -28,13 +28,13 @@ func run(g, t) -> void:
 	t.check(m.castle == initial, "refreshed castle stock deterministic")
 	# Controlled stock tests transactions independently from which offers a seed rolls.
 	m.castle.offers = [_offer()]
-	t.fill(g, true)
+	t.fill_armory(g, true)
 	var before: Dictionary = g.serialize()
 	t.check(not m.buy_offer("castle", "fixture") and g.serialize() == before, "full pack purchase atomic before payment and stock consumption")
-	g.inventory[0] = null
+	g.armory[0] = null
 	before = g.serialize()
 	t.check(not m.buy_offer("castle", "fixture") and g.serialize() == before, "mega needs room for both kept options before payment")
-	g.inventory[1] = null
+	g.armory[1] = null
 	var rich: int = g.stones
 	g.stones = 0
 	before = g.serialize()
@@ -46,7 +46,7 @@ func run(g, t) -> void:
 	t.check(m.pending.options.size() == 4 and int(m.pending.kept) == 2, "mega stage owns four choices and two keeps")
 	before = g.serialize()
 	t.check(not m.buy_offer("castle", "fixture") and g.serialize() == before, "second purchase refused while paid opening is unresolved")
-	t.check(not g.buy_rune("fire") and g.serialize() == before, "paid opening reserves inventory capacity from other purchases")
+	t.check(g.buy_rune("fire"), "paid armory escrow leaves rune inventory independent")
 	var chosen: Array = [m.pending.options[0].duplicate(true), m.pending.options[2].duplicate(true)]
 	before = g.serialize()
 	t.check(not m.confirm_pack([0, 1, 2]) and g.serialize() == before, "cannot keep more than limit")
@@ -54,14 +54,14 @@ func run(g, t) -> void:
 	t.check(not m.confirm_pack([-1]) and g.serialize() == before, "negative selection refused atomically")
 	t.check(not m.confirm_pack([4]) and g.serialize() == before, "out of range selection refused atomically")
 	t.check(m.confirm_pack([0, 2]), "keep selected cards and confirm")
-	t.check(g.inventory[0] == chosen[0] and g.inventory[1] == chosen[1] and m.pending.is_empty(), "exact selected items reach inventory once")
+	t.check(g.armory[0] == chosen[0] and g.armory[1] == chosen[1] and m.pending.is_empty(), "exact selected items reach inventory once")
 	before = g.serialize()
 	t.check(not m.confirm_pack([0]) and g.serialize() == before, "cannot confirm a paid pack twice")
-	t.fill(g, false)
+	t.fill_armory(g, false)
 	m.castle.offers = [_offer("save_pack", "small")]
 	t.check(m.buy_offer("castle", "save_pack"), "open paid pack for save fixture")
 	var d: Dictionary = g.serialize()
-	t.check(int(d.version) == 6 and g.saves.check(d) == "", "v6 save including paid unopened pack validates")
+	t.check(int(d.version) == 7 and g.saves.check(d) == "", "v6 save including paid unopened pack validates")
 	_corrupt_saves(g, t, d)
 	var pending: Dictionary = m.pending.duplicate(true)
 	var merchant_state: Dictionary = m.serialize().duplicate(true)
@@ -116,12 +116,12 @@ func _traveling(g, t) -> void:
 			allowed = allowed and offer.item.rarity in ["epic", "legendary"] and Towers.data().classes.has(offer.item.tower)
 			body = offer
 	t.check(allowed and not body.is_empty(), "traveling merchant stocks quality packs and stated rare body contracts")
-	t.fill(g, false)
+	t.fill_armory(g, false)
 	if not body.is_empty():
 		g.stones = 99999
 		g.mana = 99999.0
-		var count: int = g.inv_free_slots()
-		t.check(m.buy_offer(id, body.id) and g.inv_free_slots() == count - 1, "body contract purchase gives one inventory body")
+		var count: int = g.armory_free_slots()
+		t.check(m.buy_offer(id, body.id) and g.armory_free_slots() == count - 1, "body contract purchase gives one inventory body")
 		var before: Dictionary = g.serialize()
 		t.check(not m.buy_offer(id, body.id) and g.serialize() == before, "limited traveling offer buys only once")
 	var saved: Dictionary = g.serialize()
@@ -155,7 +155,7 @@ func _corrupt_saves(g, t, valid: Dictionary) -> void:
 		"paid pack kept count": func(d): d.merchants.pending.kept = 2,
 		"paid pack shown count": func(d): d.merchants.pending.options.pop_back(),
 		"paid pack invalid passive": func(d): d.merchants.pending.options[0].tier = 6,
-		"paid pack missing capacity": func(d): d.inventory.fill(t.node()),
+		"paid pack missing capacity": func(d): d.armory.fill({"passive": "echo", "tier": 1}),
 	}
 	for label in mutations:
 		var bad: Dictionary = valid.duplicate(true)
@@ -163,16 +163,16 @@ func _corrupt_saves(g, t, valid: Dictionary) -> void:
 		_reject_save(g, t, bad, label)
 	var body := {"tower": "volley", "rarity": "epic", "rolls": Towers.roll_stats(17, 3, "epic")}
 	var with_body := valid.duplicate(true)
-	with_body.inventory[0] = body
+	with_body.armory[0] = body
 	t.check(g.saves.check(with_body) == "", "v6 paid pack and body inventory fixture validates")
 	var body_mutations := {
-		"unknown class": func(d): d.inventory[0].tower = "missing",
-		"unknown rarity": func(d): d.inventory[0].rarity = "mythic",
-		"missing rolls": func(d): d.inventory[0].erase("rolls"),
-		"out of bounds roll": func(d): d.inventory[0].rolls.power = 999,
-		"unrounded roll": func(d): d.inventory[0].rolls.power = 1.151,
-		"rune body hybrid": func(d): d.inventory[0].rune = "fire",
-		"passive body hybrid": func(d): d.inventory[0].passive = "echo",
+		"unknown class": func(d): d.armory[0].tower = "missing",
+		"unknown rarity": func(d): d.armory[0].rarity = "mythic",
+		"missing rolls": func(d): d.armory[0].erase("rolls"),
+		"out of bounds roll": func(d): d.armory[0].rolls.power = 999,
+		"unrounded roll": func(d): d.armory[0].rolls.power = 1.151,
+		"rune body hybrid": func(d): d.armory[0].rune = "fire",
+		"passive body hybrid": func(d): d.armory[0].passive = "echo",
 	}
 	for label in body_mutations:
 		var bad: Dictionary = with_body.duplicate(true)
@@ -180,6 +180,8 @@ func _corrupt_saves(g, t, valid: Dictionary) -> void:
 		_reject_save(g, t, bad, "body " + label)
 	var bad_legacy := with_body.duplicate(true)
 	bad_legacy.version = 5
+	bad_legacy.inventory[0] = body
+	bad_legacy.erase("armory")
 	_reject_save(g, t, bad_legacy, "v5 cannot contain v6 body")
 
 func _reject_save(g, t, bad: Dictionary, label: String) -> void:

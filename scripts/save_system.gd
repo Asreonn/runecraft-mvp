@@ -5,6 +5,7 @@ const T := preload("res://ui/i18n.gd")
 ## seed. Saving is only allowed between waves (build phase), so a load always resumes at a clean "next wave"
 ## point — no wave can be skipped or replayed for extra resources. `serialize()` itself works at any time: during
 ## a wave it records the last completed wave (the interrupted wave would be played again).
+## Format version 7 separates rune inventory and armory; migrated overflow is preserved.
 ## Format version 6 adds merchant stock, lifetime, paid pack escrow and tower body inventory.
 ## Format version 5 preserves selected donor ability (`pick`); absent picks remain legacy.
 ## Format version 4 adds class/rarity/rolls, passive items, blood progress and the two seeded item serials.
@@ -12,7 +13,7 @@ const T := preload("res://ui/i18n.gd")
 ## block: they were made on the classic 22×14 map and load on it (explicit migration). Corrupt / unknown / incomplete files are
 ## rejected without touching the running game.
 
-const VERSION := 6
+const VERSION := 7
 const REQUIRED := ["seed", "wave", "mana", "stones", "castle_hp", "inventory", "towers"]
 
 var game
@@ -34,9 +35,9 @@ func serialize() -> Dictionary:
 		"wave": game.wave - 1 if mid_wave else game.wave,
 		"mana": game.mana, "stones": game.stones, "castle_hp": game.castle_hp,
 		"countdown": game.countdown if not mid_wave else 20.0,
-		"inventory": game.inventory.duplicate(true), "towers": tw, "craft": game.craft.duplicate(true),
+		"inventory": game.inventory.duplicate(true), "armory": game.armory.duplicate(true), "towers": tw, "craft": game.craft.duplicate(true),
 		"economy": game.economy.serialize(), "next_tid": game.next_tid, "chosen_class": game.chosen_class,
-		"passive_pack_serial": game.passive_pack_serial, "unplaced_items": game.unplaced_runes.duplicate(true),
+		"passive_pack_serial": game.passive_pack_serial, "base_tower_serial": game.base_tower_serial, "unplaced_items": game.unplaced_runes.duplicate(true),
 		"merchants": game.merchants.serialize(),
 		"world": game.world_rt.serialize() if game.world_rt != null else {"kind": "classic"}}
 
@@ -61,6 +62,17 @@ func check(d) -> String:
 			return why
 	if d.inventory.size() > game.INV_SIZE:
 		return "inventory too large"
+	if v >= 7:
+		if not d.get("armory") is Array:
+			return "damaged armory"
+		if not _integer(d.get("base_tower_serial"), 0):
+			return "bad base tower serial"
+		for item in d.armory:
+			if item != null and not (Towers.body_ok(item) if Towers.is_body(item) else Towers.passive_ok(item)):
+				return "unknown armory data"
+		for item in d.inventory:
+			if Towers.is_body(item) or Towers.is_passive(item):
+				return "non-rune in rune inventory"
 	if v >= 4:
 		if not Towers.data().classes.has(str(d.get("chosen_class", ""))):
 			return "unknown chosen class"
@@ -70,7 +82,7 @@ func check(d) -> String:
 		if not d.get("unplaced_items", []) is Array:
 			return "damaged unplaced items"
 	if v >= 6:
-		var why: String = preload("res://scripts/merchants.gd").check_blob(d.get("merchants"), d.inventory)
+		var why: String = preload("res://scripts/merchants.gd").check_blob(d.get("merchants"), d.armory if v >= 7 else d.inventory)
 		if why != "":
 			return why
 	var serials := {}
@@ -91,6 +103,10 @@ func check(d) -> String:
 			serials[int(t.serial)] = true
 	if d.has("craft") and not d.craft is Dictionary:
 		return "damaged craft table"
+	if v >= 7:
+		for item in d.get("unplaced_items", []):
+			if Towers.is_body(item) or Towers.is_passive(item):
+				return "non-rune in rune recovery"
 	for item in d.inventory + d.get("unplaced_items", []):
 		if Towers.is_body(item):
 			if v < 6 or not Towers.body_ok(item):
@@ -194,7 +210,7 @@ static func ints(v):
 	if v is Dictionary:
 		var o := {}
 		for k in v:
-			o[k] = int(v[k]) if k in ["grade", "tier", "price", "kept", "serial", "wave", "discovered_wave", "expires_wave"] and v[k] != null else ints(v[k])
+			o[k] = int(v[k]) if k in ["grade", "tier", "price", "paid", "kept", "serial", "wave", "discovered_wave", "expires_wave"] and v[k] != null else ints(v[k])
 			if k == "cell" and v[k] is Array:
 				o[k] = v[k].map(func(x): return int(x))
 			if k == "rolls" and v[k] is Dictionary:
@@ -255,14 +271,28 @@ func restore(d: Dictionary) -> bool:
 	game.mana = float(d.mana)
 	game.stones = int(d.stones)
 	game.castle_hp = int(d.castle_hp)
+	game.armory = d.armory.duplicate(true) if int(d.version) >= 7 else []
+	while game.armory.size() < game.ARMORY_SIZE:
+		game.armory.append(null)
 	for i in game.INV_SIZE:
-		game.inventory[i] = d.inventory[i] if i < d.inventory.size() else null
+		var item = d.inventory[i] if i < d.inventory.size() else null
+		if Towers.is_body(item) or Towers.is_passive(item):
+			_restore_armory_item(item)
+			game.inventory[i] = null
+		else:
+			game.inventory[i] = item
 	var c = d.get("craft", {})
 	game.craft = {"base": c.get("base"), "pending": c.get("pending", {}) if c.get("pending") is Dictionary else {}, "output": c.get("output")}
 	game.economy.restore(d.get("economy", {}))
 	game.chosen_class = str(d.get("chosen_class", "sharpshooter"))
 	game.passive_pack_serial = int(d.get("passive_pack_serial", 0))
-	game.unplaced_runes = d.get("unplaced_items", []).duplicate(true)
+	game.base_tower_serial = int(d.get("base_tower_serial", 0))
+	game.unplaced_runes = []
+	for item in d.get("unplaced_items", []):
+		if Towers.is_body(item) or Towers.is_passive(item):
+			_restore_armory_item(item)
+		else:
+			game.unplaced_runes.append(item)
 	if game.world_rt != null and d.get("world") is Dictionary and str(d.world.get("kind", "")) == "large":
 		game.world_rt.restore(d.world)          # exploration first: towers stand on explored cells
 	for t in d.towers:
@@ -271,9 +301,16 @@ func restore(d: Dictionary) -> bool:
 		if cell == null:
 			# no buildable cell left: the rune is never dropped (inventory, then the craft output / base slot,
 			# then the unplaced list that all_items() counts and the next free inventory slot takes)
+			# Recovery bypasses normal capacity admission: owned items must never disappear.
 			for item in t.get("passives", []):
-				if item != null and not game.inv_put(item):
-					game.unplaced_runes.append(item)
+				if item != null:
+					_restore_armory_item(item)
+			var cls := str(t.get("class", "sharpshooter"))
+			var rarity := str(t.get("rarity", "common"))
+			var rolls: Dictionary = t.get("rolls", {}).duplicate(true)
+			if rolls.is_empty():
+				rolls = {"attack": 1.0, "power": 1.0, "range_add": 0.0}
+			_restore_armory_item({"tower": cls, "rarity": rarity, "rolls": rolls, "paid": maxi(0, int(t.get("paid", 0)))})
 			if t.rune != null and not game.inv_put(t.rune):
 				if game.craft.output == null:
 					game.craft.output = t.rune
@@ -296,13 +333,18 @@ func restore(d: Dictionary) -> bool:
 	game.next_tid = maxi(game.next_tid, int(d.get("next_tid", game.next_tid)))
 	if game.economy.tower_buys < 0:                  # saves before tower_buys existed: one purchase per tower
 		game.economy.tower_buys = game.towers.size()
+	# Old paid packs reserved rune-inventory slots; transfer their reservation losslessly.
+	if int(d.version) == 6:
+		var reserved := int(d.get("merchants", {}).get("pending", {}).get("kept", 0))
+		while game.armory.count(null) < reserved:
+			game.armory.append(null)
 	game.merchants.restore(d.get("merchants", {}), int(d.version) < 6)
 	game.selected_body = -1
-	game.build_mode = false
 	game.wave_state = "build"
 	game.countdown = float(d.get("countdown", 20.0))      # restored too: reloading must not refill the early-call bonus
 	game.selected_tower = null
 	game.store.invalidate()
+	game.store.invalidate_armory()
 	game.notify(T.t("msg_loaded", {"n": game.wave + 1}))
 	game.changed.emit()
 	return true
@@ -317,3 +359,12 @@ func _nearest_buildable(c: Vector2i):
 			bd = d
 			best = k
 	return best
+
+
+## Only migration/recovery can exceed capacity. New acquisitions use game.armory_put().
+func _restore_armory_item(item: Dictionary) -> void:
+	var free: int = game.armory.find(null)
+	if free >= 0:
+		game.armory[free] = item.duplicate(true)
+	else:
+		game.armory.append(item.duplicate(true))

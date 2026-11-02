@@ -247,5 +247,10 @@
       "epic",
       "legendary"
     ]
+  },
+  "armory": {
+    "size": 12,
+    "placeholder": true,
+    "note": "Initial capacity; not balance-proven."
   }
 }

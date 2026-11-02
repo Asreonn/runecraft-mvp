@@ -116,7 +116,7 @@ func offer_reason(id: String, offer_id: String) -> String:
 	if o.type == "pack" and str(o.pack.kind).begins_with("passive_") and o.pack.quality in ["rare", "epic", "legendary"] and not game.towers.is_empty() and Packs.useful_options(o.pack, game.towers).is_empty():
 		return "merchant_no_effect"
 	var need: int = int(Packs.data().sizes[o.pack.size].kept) if o.type == "pack" else 1
-	if game.inv_free_slots() < need:
+	if game.armory_free_slots() < need:
 		return "merchant_full"
 	if game.stones < int(o.price):
 		return "merchant_stones"
@@ -129,7 +129,7 @@ func buy_offer(id: String, offer_id: String) -> bool:
 	var options: Array = Packs.generate(game.seed_value, serial, o.pack, game.towers) if o.type == "pack" else []
 	if o.type == "pack" and options.is_empty():
 		return false
-	if o.type == "body" and not game.store.put(o.item.duplicate(true)):
+	if o.type == "body" and not game.store.put_armory(o.item.duplicate(true)):
 		return false
 	game.stones -= int(o.price)
 	o.sold = true
@@ -148,12 +148,13 @@ func confirm_pack(indices: Array) -> bool:
 			return false
 		seen[i] = true
 	# Physical capacity includes escrow; release only after validation.
-	if game.inventory.count(null) < indices.size():
+	if game.armory.count(null) < indices.size():
 		return false
 	var options: Array = pending.options
 	pending = {}
 	for i in indices:
-		game.store.put(options[i].duplicate(true))
+		game.armory[game.armory.find(null)] = options[i].duplicate(true)
+	game.store.invalidate_armory()
 	game.changed.emit()
 	return true
 

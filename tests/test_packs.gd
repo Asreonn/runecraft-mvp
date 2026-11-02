@@ -56,15 +56,15 @@ func run(g, t) -> void:
 		g.merchants.castle.offers = [{"id": "no_carrier", "type": "pack", "pack": _pack("passive_duration", "small", "rare"), "price": 4, "currency": "stones", "sold": false}]
 		var before_no_carrier: Dictionary = g.serialize()
 		t.check(g.merchants.offer_reason("castle", "no_carrier") == "merchant_no_effect" and not g.merchants.buy_offer("castle", "no_carrier") and g.serialize() == before_no_carrier, "impossible themed guarantee disables offer before payment")
-	t.fill(g, false)
+	t.fill_armory(g, false)
 	var pack := _pack()
 	var expected: Array = Packs.generate(g.seed_value, g.passive_pack_serial, pack)
 	var mana: float = g.mana
 	var stones: int = g.stones
 	var stone_cost: int = g.passive_pack_cost()
-	t.check(g.buy_passive_pack() and g.inventory[0] == expected[0], "bot API keeps first castle small wild option")
+	t.check(g.buy_passive_pack() and g.armory[0] == expected[0], "bot API keeps first castle small wild option")
 	t.check(g.mana == mana and stones - g.stones == stone_cost, "compatibility pack charges only mana stone")
-	t.fill(g, true)
+	t.fill_armory(g, true)
 	var before: Dictionary = g.serialize()
 	t.check(not g.buy_passive_pack() and g.serialize() == before, "full bot purchase atomic including serial")
 	t.finish()

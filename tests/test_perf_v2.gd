@@ -48,13 +48,14 @@ func run(g, t) -> void:
 			g.craft.output = null
 		if scenario in ["equip_passive", "remove_passive"]:
 			tower.passives.resize(1)
-			g.inventory[0] = {"passive": "echo", "tier": 1}
+			g.armory[0] = {"passive": "echo", "tier": 1}
 			if scenario == "remove_passive":
-				tower.passives[0] = g.inventory[0]
+				tower.passives[0] = g.armory[0]
 		g.store.invalidate()
 		h.refresh()
 		var iv: int = g.store.inventory_version
 		var cv: int = g.store.craft_version
+		var av: int = g.store.armory_version
 		var old_inventory_refreshes: int = h.refresh_ui.counts.inventory
 		var ok := true
 		match scenario:
@@ -76,7 +77,9 @@ func run(g, t) -> void:
 			"swap_inventory": g.store.swap_inventory(0, 1)
 		t.check(ok, "mutation succeeds")
 		var changes_craft: bool = scenario in ["socket_output", "set_base", "clear_table", "add_pending", "remove_pending", "ungraft", "craft", "take_output", "output_to_slot"]
-		t.check(g.store.inventory_version > iv or scenario == "craft", "inventory mutation advances revision")
+		var changes_armory: bool = scenario in ["equip_passive", "remove_passive"]
+		t.check((g.store.armory_version > av) == changes_armory, "armory revision is scoped to armory mutations")
+		t.check((g.store.inventory_version > iv) == (scenario != "craft" and not changes_armory), "rune inventory revision is scoped to rune mutations")
 		t.check((g.store.craft_version > cv) == changes_craft, "craft revision is scoped to table mutations")
 		if scenario == "craft":
 			t.check(g.store.inventory_version == iv, "crafting changes table without invalidating inventory")

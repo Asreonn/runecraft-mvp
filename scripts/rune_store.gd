@@ -10,6 +10,11 @@ var game
 # Monotonic UI revisions. Only successful mutations invalidate their consumers.
 var inventory_version := 0
 var craft_version := 0
+var armory_version := 0
+
+
+func invalidate_armory() -> void:
+	armory_version += 1
 
 
 func invalidate(inventory_changed := true, craft_changed := true) -> void:
@@ -44,10 +49,12 @@ func free_slots() -> int:
 	for x in _inv():
 		if x == null:
 			n += 1
-	return maxi(0, n - (game.merchants.reserved_slots() if game.merchants != null else 0))
+	return n
 
 
 func put(node) -> bool:
+	if not node is Dictionary or not node.has("rune") or Towers.is_passive(node) or Towers.is_body(node):
+		return false
 	if free_slots() <= 0:
 		return false
 	var inv := _inv()
@@ -58,10 +65,60 @@ func put(node) -> bool:
 	return false
 
 
+func free_armory_slots() -> int:
+	var used: int = game.armory.size() - game.armory.count(null)
+	var reserved: int = game.merchants.reserved_slots() if game.merchants != null else 0
+	return maxi(0, game.ARMORY_SIZE - used - reserved)
+
+
+func put_armory(item) -> bool:
+	if not (Towers.body_ok(item) or Towers.passive_ok(item)) or free_armory_slots() < 1:
+		return false
+	for i in game.armory.size():
+		if game.armory[i] == null:
+			game.armory[i] = item
+			invalidate_armory()
+			return true
+	return false
+
+
+func swap_armory(a: int, b: int) -> bool:
+	if a < 0 or b < 0 or a >= game.armory.size() or b >= game.armory.size() or a == b:
+		return false
+	var old = game.armory[a]
+	game.armory[a] = game.armory[b]
+	game.armory[b] = old
+	if game.selected_body == a:
+		game.selected_body = b
+	elif game.selected_body == b:
+		game.selected_body = a
+	invalidate_armory()
+	return true
+
+
+func combine_armory(a: int, b: int) -> bool:
+	var inv: Array = game.armory
+	if a == b or a < 0 or b < 0 or a >= inv.size() or b >= inv.size():
+		return false
+	var ra = inv[a]
+	var rb = inv[b]
+	if not Towers.passive_ok(ra) or not Towers.passive_ok(rb) or not Towers.same_item(ra, rb) or int(ra.tier) >= 5:
+		return false
+	var cost := int(Towers.data().passive_combine_mana[int(ra.tier) - 1])
+	if game.mana < cost:
+		game.notify(T.t("msg_combine_cost", {"n": cost}))
+		return false
+	game.mana -= cost
+	inv[a] = {"passive": ra.passive, "tier": int(ra.tier) + 1}
+	inv[b] = null
+	invalidate_armory()
+	return true
+
+
 ## Every top-level rune the player owns (inventory, craft table, outputs, towers).
 func all_items() -> Array:
 	var out: Array = game.unplaced_runes.duplicate()
-	for x in _inv():
+	for x in _inv() + game.armory:
 		if x != null:
 			out.append(x)
 	var c: Dictionary = game.craft
@@ -137,18 +194,8 @@ func combine(a: int, b: int) -> bool:
 	if not Towers.same_item(ra, rb):
 		game.notify(T.t("msg_combine_same"))
 		return false
-	if Towers.is_passive(ra):
-		var tier := int(ra.tier)
-		if tier >= 5:
-			return false
-		var cost := int(Towers.data().passive_combine_mana[tier - 1])
-		if game.mana < cost:
-			game.notify(T.t("msg_combine_cost", {"n": cost}))
-			return false
-		game.mana -= cost
-		inv[a] = {"passive": ra.passive, "tier": tier + 1}
-		inv[b] = null
-		return _moved(true, false)
+	if Towers.is_passive(ra) or Towers.is_passive(rb) or Towers.is_body(ra) or Towers.is_body(rb):
+		return false
 	if int(ra.grade) >= 5:
 		game.notify(T.t("drop_max_grade"))
 		return false
@@ -391,26 +438,29 @@ func output_to_slot(i: int) -> bool:
 
 ## Swap with the source slot, so equipping works even when the inventory is full.
 func equip_passive(t, slot: int, idx: int) -> bool:
-	if t == null or not t in game.towers or slot < 0 or slot >= t.passives.size() or idx < 0 or idx >= _inv().size():
+	if t == null or not t in game.towers or slot < 0 or slot >= t.passives.size() or idx < 0 or idx >= game.armory.size():
 		return false
-	if not Towers.passive_ok(_inv()[idx]):
+	if not Towers.passive_ok(game.armory[idx]):
 		return false
-	var item = _inv()[idx]
-	_inv()[idx] = t.passives[slot]
+	var item = game.armory[idx]
+	game.armory[idx] = t.passives[slot]
 	t.passives[slot] = item
 	t.refresh_program()
-	return _moved(true, false)
+	invalidate_armory()
+	return true
 
 
 func remove_passive(t, slot: int, idx := -1) -> bool:
 	if t == null or not t in game.towers or slot < 0 or slot >= t.passives.size() or t.passives[slot] == null:
 		return false
-	if free_slots() == 0:
-		return _full()
-	if idx >= 0 and idx < _inv().size() and _inv()[idx] == null:
-		_inv()[idx] = t.passives[slot]
+	if free_armory_slots() == 0:
+		game.notify(T.t("merchant_full"))
+		return false
+	if idx >= 0 and idx < game.armory.size() and game.armory[idx] == null:
+		game.armory[idx] = t.passives[slot]
 	else:
-		put(t.passives[slot])
+		put_armory(t.passives[slot])
 	t.passives[slot] = null
 	t.refresh_program()
-	return _moved(true, false)
+	invalidate_armory()
+	return true

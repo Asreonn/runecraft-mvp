@@ -74,37 +74,37 @@ func _acquisition(g: Node, tower: Node, t: SceneTree) -> void:
 	t.check(counts.size() == 10 and absf(float(counts.echo) / 100000 - 0.1) < 0.01, "Echo obtainable at uniform ten-id rate", str(counts))
 	t.check(tiers.size() == 5, "Echo obtainable at every tier", str(tiers))
 	rows.append({"case": "pack-rolls", "n": 100000, "ids": counts, "echo_tiers": tiers})
-	g.inventory.fill(null)
+	g.armory.fill(null)
 	var spent: float = 0.0
 	var acquired: bool = false
 	for serial: int in 100:
-		var idx: int = g.inventory.find(null)
+		var idx: int = g.armory.find(null)
 		var before: int = g.stones
 		t.check(g.buy_passive_pack(), "pack purchase %d" % serial)
 		spent += before - g.stones
-		var p: Dictionary = g.inventory[idx]
+		var p: Dictionary = g.armory[idx]
 		if p.passive == "echo":
 			acquired = true
 			t.check(g.equip_passive(tower, 0, idx), "obtained Echo equips via actual inventory")
 			break
-		g.inventory[idx] = null
+		g.armory[idx] = null
 	t.check(acquired and spent > 0 and fmod(spent, g.passive_pack_cost()) == 0, "pack costs use placeholder mana stone price")
 	var grafted: Dictionary = g.rl.compile_recipe(tower.rune)
 	t.check(Towers.has_effect(grafted, _item("echo")), "grafted real recipe has Echo effect")
 	tower.set_rune(g.rl.parse("light1"))
 	t.check(not Towers.has_effect(g.rl.compile_recipe(tower.rune), _item("echo")), "bare real recipe reports no Echo effect")
-	g.inventory[0] = _item("echo")
+	g.armory[0] = _item("echo")
 	t.check(g.equip_passive(tower, 0, 0), "no-effect Echo is allowed to equip")
 	for rarity: String in Towers.data().rarities:
 		tower.configure("sharpshooter", rarity)
-		g.inventory[0] = _item("echo")
+		g.armory[0] = _item("echo")
 		t.check(g.equip_passive(tower, 0, 0) == (rarity != "common"), rarity + " obeys slot availability")
 		t.check(not g.equip_passive(tower, tower.passives.size(), 0), rarity + " rejects out-of-range slot")
 	tower.configure("sharpshooter", "epic", {"attack": 1.0, "power": 1.0, "range_add": 0.0})
 	for invalid: Dictionary in [{"passive": "echo", "tier": 0}, {"passive": "echo", "tier": 2.5}, {"passive": "echo", "tier": 6}, {"passive": "unknown", "tier": 1}, {"rune": "fire", "grade": 1, "grafts": {}}]:
-		g.inventory[0] = invalid
+		g.armory[0] = invalid
 		t.check(not g.equip_passive(tower, 0, 0), "invalid passive refused " + str(invalid))
-	g.inventory.fill(null)
+	g.armory.fill(null)
 
 func _echo(g: Node, tower: Node, t: SceneTree) -> void:
 	tower.set_rune(g.rl.parse("light1{light_beam:[fire1]}"))

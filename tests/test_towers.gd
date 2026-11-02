@@ -253,42 +253,43 @@ func _runtime(g, t) -> void:
 
 func _items(g, t) -> void:
 	t.context = "towers/items"
-	for i in g.INV_SIZE:
-		g.inventory[i] = null
+	g.inventory.fill(null)
+	for i in g.ARMORY_SIZE:
+		g.armory[i] = null
 	var tower = _tower(g)
 	tower.configure("volley", "rare", Towers.roll_stats(g.seed_value, tower.tid, "rare"))
-	g.inventory[0] = _passive("expanse", 2)
-	g.inventory[1] = _passive("expanse", 2)
+	g.armory[0] = _passive("expanse", 2)
+	g.armory[1] = _passive("expanse", 2)
 	var mana: float = g.mana
-	t.check(g.combine(0, 1) and g.inventory[0] == _passive("expanse", 3) and g.inventory[1] == null, "passives combine id + tier")
+	t.check(g.store.combine_armory(0, 1) and g.armory[0] == _passive("expanse", 3) and g.armory[1] == null, "passives combine id + tier")
 	t.check(is_equal_approx(mana - g.mana, 8.0), "passive combine data price")
 	t.check(not g.socket(tower, 0) and not g.craft_set_base(0), "passive rejected as rune and craft base")
-	t.check(not g.graft_check("light_hit", g.inventory[0])[0], "passive rejected as graft")
-	t.check(g.equip_passive(tower, 0, 0) and g.inventory[0] == null, "equip passive")
-	g.inventory[1] = {"rune": "fire", "grade": 1, "grafts": {}}
+	t.check(not g.graft_check("light_hit", g.armory[0])[0], "passive rejected as graft")
+	t.check(g.equip_passive(tower, 0, 0) and g.armory[0] == null, "equip passive")
+	g.armory[1] = {"rune": "fire", "grade": 1, "grafts": {}}
 	t.check(not g.equip_passive(tower, 0, 1), "normal rune rejected by passive slot")
-	for i in g.INV_SIZE:
-		g.inventory[i] = _passive("echo", 1)
+	for i in g.ARMORY_SIZE:
+		g.armory[i] = _passive("echo", 1)
 	var before: Dictionary = g.serialize()
 	t.check(not g.remove_passive(tower, 0) and g.serialize() == before, "full inventory removal is atomic")
 	t.check(not g.sell_tower(tower) and g.serialize() == before, "full inventory sale is atomic")
-	t.check(g.equip_passive(tower, 0, 0) and g.inventory[0] == _passive("expanse", 3), "full inventory equip swaps")
-	g.inventory[3] = null
-	t.check(g.remove_passive(tower, 0, 3) and g.inventory[3] == _passive("echo", 1), "drag out returns to requested empty slot")
+	t.check(g.equip_passive(tower, 0, 0) and g.armory[0] == _passive("expanse", 3), "full inventory equip swaps")
+	g.armory[3] = null
+	t.check(g.remove_passive(tower, 0, 3) and g.armory[3] == _passive("echo", 1), "drag out returns to requested empty slot")
 	before = g.serialize()
 	t.check(not g.buy_passive_pack() and g.serialize() == before, "full inventory pack failure preserves serial and money")
-	g.inventory[3] = null
+	g.armory[3] = null
 	var expected: Dictionary = preload("res://scripts/packs.gd").generate(g.seed_value, g.passive_pack_serial, {"kind": "passive_wild", "size": "small", "quality": "common"})[0]
-	t.check(g.buy_passive_pack() and g.inventory[3] == expected, "shop buys deterministic pack")
-	g.inventory[0] = _passive("echo", 5)
-	g.inventory[1] = _passive("echo", 5)
+	t.check(g.buy_passive_pack() and g.armory[3] == expected, "shop buys deterministic pack")
+	g.armory[0] = _passive("echo", 5)
+	g.armory[1] = _passive("echo", 5)
 	before = g.serialize()
-	t.check(not g.combine(0, 1) and before == g.serialize(), "max tier does not combine")
-	g.inventory[1] = _passive("echo", 4)
+	t.check(not g.store.combine_armory(0, 1) and before == g.serialize(), "max tier does not combine")
+	g.armory[1] = _passive("echo", 4)
 	before = g.serialize()
-	t.check(not g.combine(0, 1) and before == g.serialize(), "different tiers do not combine")
-	for i in g.INV_SIZE:
-		g.inventory[i] = null
+	t.check(not g.store.combine_armory(0, 1) and before == g.serialize(), "different tiers do not combine")
+	for i in g.ARMORY_SIZE:
+		g.armory[i] = null
 	g.sell_tower(tower)
 
 
@@ -299,13 +300,15 @@ func _saves(g, t) -> void:
 	tower.passives = [_passive("blood_oath", 5), _passive("harvest", 3)]
 	tower.blood_oath = 0.24
 	tower.refresh_program()
-	g.inventory[2] = _passive("chain_master", 4)
+	g.armory[2] = _passive("chain_master", 4)
 	g.chosen_class = "focus"
 	g.passive_pack_serial = 14
 	var d: Dictionary = g.serialize()
 	t.check(d.version == preload("res://scripts/save_system.gd").VERSION and g.saves.check(d) == "", "current save validates")
 	var legacy: Dictionary = d.duplicate(true)
 	legacy.version = 4
+	legacy.inventory[2] = legacy.armory[2]
+	legacy.erase("armory")
 	t.check(g.saves.check(legacy) == "", "v4 tower fixture validates")
 	var expect := Towers.roll_pack(g.seed_value, g.passive_pack_serial)
 	var next: int = g.next_tid
@@ -313,8 +316,8 @@ func _saves(g, t) -> void:
 		"class": func(b): b.towers[0]["class"] = "missing",
 		"rarity": func(b): b.towers[0].rarity = "missing",
 		"passive": func(b): b.towers[0].passives[0].passive = "missing",
-		"tier": func(b): b.inventory[2].tier = 6,
-		"fractional tier": func(b): b.inventory[2].tier = 2.5,
+		"tier": func(b): b.armory[2].tier = 6,
+		"fractional tier": func(b): b.armory[2].tier = 2.5,
 		"roll": func(b): b.towers[0].rolls.power = 900,
 		"blood": func(b): b.towers[0].blood_oath = -1,
 		"slots": func(b): b.towers[0].passives.append(_passive("echo")),

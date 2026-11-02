@@ -16,6 +16,8 @@ func run(game, t) -> void:
 	if can_serialize and can_restore and versioned:
 		for phase in ["spawning", "fighting"]:
 			await _interrupted_wave(t, phase)
+	if can_serialize and can_restore:
+		await _armory_saves(t)
 	if can_load:
 		await _bad_loads(t, can_serialize, versioned)
 	t.finish()
@@ -138,3 +140,95 @@ func _bad_loads(t, can_serialize: bool, versioned: bool) -> void:
 		t.check(t.snapshot(game) == before, "bad load leaves all state unchanged")
 		if can_serialize:
 			t.check(t.invoke(game, "serialize") == serialized_before, "bad load preserves complete serialized state")
+
+
+func _armory_saves(t) -> void:
+	const Towers = preload("res://scripts/towers.gd")
+	t.context = "save/armory-v7"
+	var game = await t.fresh_game()
+	var body := {"tower": "sharpshooter", "rarity": "common", "rolls": Towers.roll_stats(42, 9, "common"), "paid": 27}
+	var passive := {"passive": "echo", "tier": 3}
+	game.armory[1] = body.duplicate(true)
+	game.armory[3] = passive.duplicate(true)
+	game.base_tower_serial = 19
+	var raw: Dictionary = game.serialize()
+	t.check(int(raw.version) == 7, "armory saves use v7")
+	var expected: Array = game.armory.duplicate(true)
+	game = await t.fresh_game()
+	t.check(game.restore(JSON.parse_string(JSON.stringify(raw))), "v7 armory JSON restore")
+	t.check(game.armory == expected, "v7 armory preserves slots, body rolls and passive tier")
+	t.check(game.base_tower_serial == 19, "v7 base body serial persists")
+	var before: Dictionary = game.serialize()
+	var bad: Dictionary = before.duplicate(true)
+	bad.armory[0] = {"passive": "unknown", "tier": 1}
+	t.check(not game.restore(bad), "invalid armory rejected")
+	t.check(game.serialize() == before, "invalid armory restore is atomic")
+	bad = before.duplicate(true)
+	bad.unplaced_items = [passive.duplicate(true)]
+	t.check(not game.restore(bad), "v7 rune recovery rejects non-runes")
+	t.check(game.serialize() == before, "invalid recovery restore is atomic")
+	t.context = "save/armory-v6-migration"
+	var legacy: Dictionary = raw.duplicate(true)
+	legacy.version = 6
+	legacy.erase("armory")
+	legacy.erase("base_tower_serial")
+	legacy.inventory.fill(null)
+	legacy.inventory[0] = body.duplicate(true)
+	legacy.inventory[1] = passive.duplicate(true)
+	legacy.inventory[2] = t.node("fire")
+	legacy.unplaced_items = []
+	for i in game.ARMORY_SIZE + 3:
+		legacy.unplaced_items.append(passive.duplicate(true))
+	legacy.unplaced_items.append(t.node("ice"))
+	game = await t.fresh_game()
+	t.check(game.restore(JSON.parse_string(JSON.stringify(legacy))), "v6 mixed inventory migration")
+	t.check(game.armory.size() == game.ARMORY_SIZE + 5, "v6 preserves armory overflow")
+	t.check(game.armory.count(passive) == game.ARMORY_SIZE + 4 and game.armory.count(body) == 1, "v6 migrates every body and passive once")
+	t.check(game.inventory[0] == null and game.inventory[1] == null and game.inventory[2] == t.node("fire"), "v6 rune placements retained")
+	t.check(game.unplaced_runes == [t.node("ice")], "v6 pending non-runes migrate out of rune recovery")
+	before = game.serialize()
+	t.check(not game.armory_put(passive), "overflow armory refuses new acquisitions")
+	t.check(game.serialize() == before, "overflow refusal preserves owned items")
+	var migrated: Dictionary = game.serialize()
+	game = await t.fresh_game()
+	t.check(game.restore(JSON.parse_string(JSON.stringify(migrated))), "migrated overflow loads again as v7")
+	t.check(game.armory == migrated.armory, "v7 overflow remains lossless")
+
+	t.context = "save/unplaceable-tower-recovery"
+	var recovery: Dictionary = migrated.duplicate(true)
+	recovery.towers = [{"cell": [1, 1], "rune": t.node("stone"), "paid": 43, "serial": 0,
+		"class": "sharpshooter", "rarity": "uncommon", "rolls": Towers.roll_stats(42, 0, "uncommon"),
+		"passives": [passive.duplicate(true)], "blood_oath": 0, "attacks": 7}]
+	recovery.next_tid = 1
+	game = await t.fresh_game()
+	# Large-world restore recomputes buildable cells from exploration; bypass it
+	# to exercise the no-cell recovery branch deterministically.
+	recovery.world = {"kind": "classic"}
+	game.wb.buildable.clear()
+	t.check(game.restore(recovery), "unplaceable tower save restores")
+	t.check(game.towers.is_empty(), "no tower placed without buildable cells")
+	t.check(game.armory.count(passive) == game.ARMORY_SIZE + 5, "unplaceable tower passive retained beyond capacity")
+	var recovered_body := {"tower": "sharpshooter", "rarity": "uncommon", "rolls": recovery.towers[0].rolls, "paid": 43}
+	t.check(game.armory.count(recovered_body) == 1, "unplaceable tower body and paid value retained")
+	t.check(game.inventory.has(t.node("stone")), "unplaceable tower rune retained")
+
+
+	t.context = "save/v6-paid-pack-overflow"
+	var escrow: Dictionary = legacy.duplicate(true)
+	escrow.merchants.pending = {"pack": {"kind": "passive_tempo", "size": "small", "quality": "common"},
+		"options": [passive.duplicate(true), {"passive": "momentum", "tier": 1}], "kept": 1}
+	game = await t.fresh_game()
+	t.check(game.restore(JSON.parse_string(JSON.stringify(escrow))), "v6 overflow paid escrow migrates")
+	t.check(game.armory.size() == game.ARMORY_SIZE + 6 and game.armory.count(null) == 1, "v6 escrow transfers one reserved physical slot beyond capacity")
+	t.check(game.armory_free_slots() == 0, "migrated escrow blocks new acquisitions")
+	var escrow_v7: Dictionary = game.serialize()
+	game = await t.fresh_game()
+	t.check(game.restore(JSON.parse_string(JSON.stringify(escrow_v7))), "v7 reload preserves migrated escrow")
+	t.check(game.merchants.pending == escrow_v7.merchants.pending, "paid options and keep count survive v7 reload")
+	t.check(game.merchants.confirm_pack([0]), "migrated overflow escrow confirmation succeeds")
+	t.check(game.armory.count(null) == 0 and game.armory.count(passive) == game.ARMORY_SIZE + 5, "confirmation keeps chosen passive exactly once")
+	t.check(game.merchants.pending.is_empty(), "confirmed escrow clears")
+	var confirmed: Dictionary = game.serialize()
+	game = await t.fresh_game()
+	t.check(game.restore(JSON.parse_string(JSON.stringify(confirmed))), "confirmed overcapacity armory reloads as v7")
+	t.check(game.armory == confirmed.armory, "confirmed overflow ownership remains stable")

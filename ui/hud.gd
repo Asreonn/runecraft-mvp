@@ -3,7 +3,7 @@ extends CanvasLayer
 ##  top-left   : naked bars (castle HP, mana, mana stone) — no panel behind them
 ##  top-centre : big wave counter "W3" + enemies-left chip + naked pause / 1× 2× 3× stones;
 ##               between waves a small row underneath: "Remaining 12s" + "Start now"
-##  right      : tabbed stone panel — CRAFT (rune table + inventory) · SHOP (build tower + runes) ·
+##  right      : tabbed stone panel — CRAFT (rune table + inventory) · TOWERS (armory + merchant) ·
 ##               MENU (pauses the game: resume, settings, save, load, quit)
 ##  bottom-left: selected tower card
 ## All UI motion runs in real time (game speed only scales the simulation).
@@ -60,7 +60,11 @@ var inv_count: Label
 var inv_bar
 var inv_slots: Array = []
 var sel_inv := -1
-var build_btn: Button
+var armory_slots: Array = []
+var armory_grid: GridContainer
+var tower_shop_slots := {}
+var tower_shop_prices := {}
+var armory_count: Label
 var shop_count: Label
 var shop_slots := {}
 var shop_prices := {}                   # rune id -> Label (live price)
@@ -183,7 +187,7 @@ func _right_panel() -> void:
 	holder.add_child(panel)
 	var group := ButtonGroup.new()
 	var i := 0
-	for k in [["craft", T.t("tab_craft"), "craft"], ["shop", T.t("tab_shop"), "shop"], ["menu", T.t("tab_menu"), "menu"]]:
+	for k in [["craft", T.t("tab_craft"), "craft"], ["shop", T.t("tab_towers"), "shop"], ["menu", T.t("tab_menu"), "menu"]]:
 		var b := Button.new()
 		b.toggle_mode = true
 		b.button_group = group
@@ -234,9 +238,6 @@ func _page(content: Rect2) -> VBoxContainer:
 
 
 func select_tab(key: String, animate := true) -> void:
-	if key == "shop":
-		open_merchant("castle")
-		return
 	if merchant_panel != null and merchant_panel.is_open:
 		close_merchant()
 	var prev := current_tab
@@ -340,7 +341,7 @@ func _draw_fx() -> void:
 
 ## Explicit callers may have edited fixtures in place; runtime notifications use revision gating.
 func refresh(force := true) -> void:
-	if game == null or shop_count == null or build_btn == null:
+	if game == null or shop_count == null:
 		return
 	_dirty = false
 	refresh_ui.refresh(force)
@@ -355,7 +356,6 @@ func refresh(force := true) -> void:
 const C_SPEED_ON := Color("#8A6420")
 const C_SPEED_OFF := Color("#1E1D24")
 var _fx_dirty := false
-var _shown_cost := -1
 var _shown_paused := false
 var _shown_speed := -1.0
 
@@ -451,7 +451,7 @@ func tip_for(node) -> String:
 
 func _shop_entry_page(content: Rect2) -> Control:
 	var v := _page(content)
-	v.add_child(HW.btn(T.t("merchant_open"), "btn_rune", Vector2(0, 52), "shop", func(): open_merchant()))
+	preload("res://ui/hud_armory.gd").build(self, v)
 	return v
 
 func open_merchant(id := "castle") -> void:

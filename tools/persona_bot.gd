@@ -415,31 +415,31 @@ func _make_recipe(node: Dictionary, depth: int) -> int:
 	return host_i
 
 func _passive_action(c: Dictionary) -> bool:
-	if game.store.free_slots() < 5: return false
+	if game.armory_free_slots() < 5: return false
 	# An equipped equal-tier duplicate is also a legal combine ingredient.
-	for a in game.inventory.size():
-		var p = game.inventory[a]
+	for a in game.armory.size():
+		var p = game.armory[a]
 		if not Towers.is_passive(p) or int(p.tier) >= 5: continue
 		for t in game.towers:
 			for slot in t.passives.size():
 				if Towers.same_item(p,t.passives[slot]) and _can_pay(float(Towers.data().passive_combine_mana[int(p.tier)-1])):
-					var b: int = game.inventory.find(null)
+					var b: int = game.armory.find(null)
 					_require(game.remove_passive(t,slot,b), "remove equal passive")
 					var before: float = game.mana
-					_require(game.combine(a,b), "combine equipped passive")
+					_require(game.store.combine_armory(a,b), "combine equipped passive")
 					_record("passive_combine",before,game.stones,str(p.passive)+str(int(p.tier)+1))
 					_equip_passives()
 					return true
 	# Combine loose duplicates first, then buy a pack when a real socket exists.
-	for a in game.inventory.size():
-		var p = game.inventory[a]
+	for a in game.armory.size():
+		var p = game.armory[a]
 		if not Towers.is_passive(p) or int(p.tier) >= 5: continue
-		for b in range(a+1,game.inventory.size()):
-			if Towers.same_item(p,game.inventory[b]):
+		for b in range(a+1,game.armory.size()):
+			if Towers.same_item(p,game.armory[b]):
 				var cost: int = Towers.data().passive_combine_mana[int(p.tier)-1]
 				if not _can_pay(cost): return false
 				var before: float = game.mana
-				_require(game.combine(a,b), "passive combine")
+				_require(game.store.combine_armory(a,b), "passive combine")
 				_record("passive_combine",before,game.stones,str(p.passive)+str(int(p.tier)+1))
 				_equip_passives()
 				return true
@@ -447,18 +447,18 @@ func _passive_action(c: Dictionary) -> bool:
 	for t in game.towers: slots += t.passives.size()
 	if slots == 0 or game.stones < game.passive_pack_cost(): return false
 	if game.passive_pack_serial >= 40: return false
-	var idx: int = game.inventory.find(null)
+	var idx: int = game.armory.find(null)
 	var before: float = game.mana
 	var stones_before: int = game.stones
 	_require(game.buy_passive_pack(), "passive pack")
-	_record("passive_pack",before,stones_before,JSON.stringify(game.inventory[idx]))
+	_record("passive_pack",before,stones_before,JSON.stringify(game.armory[idx]))
 	_equip_passives()
 	return true
 
 func _equip_passives() -> void:
 	# Only real equip/remove calls; ablation leaves paid items in inventory.
-	for i in game.inventory.size():
-		var p = game.inventory[i]
+	for i in game.armory.size():
+		var p = game.armory[i]
 		if not Towers.is_passive(p) or str(p.passive) == ablate or ablate == "all": continue
 		var best = null
 		var best_slot := -1

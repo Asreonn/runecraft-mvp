@@ -67,6 +67,8 @@ func run(g, t) -> void:
 func census(items: Array) -> Dictionary:
 	var out := {}
 	for n in items:
+		if not n is Dictionary or not n.has("rune"):
+			continue                                   # armory items (tower bodies, passives) carry no rune
 		var key := "%s:%d" % [n.rune, int(n.grade)]
 		out[key] = int(out.get(key, 0)) + 1
 		for children in n.get("grafts", {}).values():

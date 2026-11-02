@@ -76,7 +76,7 @@ var _content_version := -1
 
 func set_node(n, sel := false) -> void:
 	var changed: bool = not is_same(n, node)
-	var version: int = game.store.inventory_version + game.store.craft_version if game and game.store else 0
+	var version: int = game.store.inventory_version + game.store.craft_version + game.store.armory_version if game and game.store else 0
 	var content_changed: bool = _content_version != version
 	if not changed and selected == sel and not content_changed:
 		return
@@ -218,6 +218,9 @@ func _gui_input(ev: InputEvent) -> void:
 func _get_drag_data(_p: Vector2) -> Variant:
 	if node == null or kind in ["shop", "pick"]:
 		return null
+	if kind == "armory" and game.selected_body >= 0:
+		game.selected_body = -1
+		game.changed.emit()
 	var prev := Control.new()
 	prev.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var holder := Control.new()
