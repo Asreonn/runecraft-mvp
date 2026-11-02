@@ -2,7 +2,7 @@
   "schema": "runecraft.world.v1",
   "note": "Large world + exploration tuning. Provisional numbers, measured in docs/WORLD_FOG.md.",
   "size": 64,
-  "apron": 6,
+  "apron": 24,
   "start_reveal_radius": 7.5,
   "probe": {"speed_tiles_s": 5.0, "sight_radius": 3.5, "height": 1.9, "reveal_step_tiles": 0.5},
   "entry": {

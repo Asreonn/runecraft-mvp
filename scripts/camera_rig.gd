@@ -20,7 +20,7 @@ const YAW_OFFSET := PI * 0.25
 
 var _cam: Camera3D
 var _bounds: Rect2
-var overscroll := 1.0                   # how far past the map edges the view may go (0: none, 1: map fully off screen)
+var overscroll := 0.0                   # how far past the world edges the view may go (0: never — user, 2026-11-02: the camera never shows outside the world; the 24-tile apron lets castle and path leave the screen)
 var _target: Vector3 = Vector3.ZERO
 var _focus_target: Vector3 = Vector3.ZERO
 var _focusing: bool = false
@@ -298,7 +298,7 @@ func _write_camera() -> void:
 	_cam.global_transform = Transform3D(view_basis, _target + view_basis.z * distance)
 
 
-## The look-at point may pass every map edge (user, 2026-11-02: "the map can leave the screen on any side"):
+## The view stays inside the world bounds (map + apron); overscroll > 0 would let it pass the edges:
 ## overscroll 0 keeps the whole view inside the bounds (old behaviour), 1 lets the map just leave the screen.
 func _clamp_point(point: Vector3, view_size: float) -> Vector3:
 	var a: float = _aspect() * view_size * 0.5

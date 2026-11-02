@@ -150,27 +150,28 @@ func _camera_checks(g, rt) -> void:
 		g.world_rt.process(0.1, 0.1)
 	check(rt.vis.explored_count == before, "camera movement never explores", "%d → %d" % [before, rt.vis.explored_count])
 	await _shot("overview_far")
-	# the camera may pass every map edge (user, 2026-11-02) but stays bounded: looking far away clamps the look-at
-	# point so that the map is at most just off screen, and C / Home puts the castle back in the middle
+	# the view never leaves the world (map + 24-tile apron), yet at the default zoom the camera can go so far that
+	# neither the castle nor any path cell is on screen (user, 2026-11-02)
 	var vp: Vector2 = g.get_viewport().get_visible_rect().size
-	var passes := 0
-	var bounded := true
-	for zoom in [g.cam_rig.min_size, g.cam_rig.max_size]:
-		for p in [Vector3(b.position.x, 0, b.position.y), Vector3(b.end.x, 0, b.end.y), Vector3(b.position.x, 0, b.end.y), Vector3(b.end.x, 0, b.position.y)]:
-			g.cam_rig.focus(p, zoom)
+	var inside := true
+	var gone := 0
+	for zoom in [g.cam_rig.min_size, 24.0, g.cam_rig.max_size]:
+		for d in [Vector3(-1, 0, 0), Vector3(1, 0, 0), Vector3(0, 0, -1), Vector3(0, 0, 1)]:
+			g.cam_rig.focus(g.wb.castle_pos + d * 1000.0, zoom)
 			g.cam_rig.snap_now()
 			await process_frame
-			var c = g.cam_rig.screen_to_ground(vp * 0.5)
-			if c != null and Rect2(b.position - Vector2(0.5, 0.5), b.size + Vector2.ONE).has_point(Vector2(c.x, c.z)) and (absf(c.x - p.x) < 1.0 and absf(c.z - p.z) < 1.0):
-				passes += 1          # the very corner of the map can sit in the middle of the screen
-		g.cam_rig.focus(Vector3(b.end.x + 1000.0, 0, b.end.y + 1000.0), zoom)
-		g.cam_rig.snap_now()
-		await process_frame
-		var far = g.cam_rig.screen_to_ground(vp * 0.5)
-		if far == null or (Vector2(far.x, far.z) - b.get_center()).length() > b.size.length() + zoom * 3.0:
-			bounded = false
-	check(passes == 8, "the camera can centre every map corner at min / max zoom (passes the edges)", str(passes))
-	check(bounded, "looking far outside the map is clamped near it")
+			for s in [Vector2.ZERO, Vector2(vp.x, 0), Vector2(0, vp.y), vp]:
+				var hit = g.cam_rig.screen_to_ground(s)
+				if hit != null and not b.grow(0.05).has_point(Vector2(hit.x, hit.z)):
+					inside = false
+			if zoom == 24.0:
+				var seen := Rect2(Vector2.ZERO, vp).has_point(g.cam.unproject_position(g.wb.castle_pos))
+				for c in g.map.path:
+					seen = seen or Rect2(Vector2.ZERO, vp).has_point(g.cam.unproject_position(g.cell_world(c)))
+				if not seen:
+					gone += 1
+	check(inside, "camera view stays inside the world at min / default / max zoom")
+	check(gone == 4, "at the default zoom the camera can move until castle and path are off screen on every side", str(gone))
 	g.center_on_castle()
 	g.cam_rig.snap_now()
 	await process_frame

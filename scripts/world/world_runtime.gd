@@ -182,7 +182,7 @@ static func check_blob(w: Variant) -> String:
 	if str(w.kind) == KIND:
 		var s := int(w.get("size", 0))
 		var ap := int(w.get("apron", -1))
-		if s < 24 or s > 256 or ap < 0 or ap > 16:
+		if s < 24 or s > 256 or ap < 0 or ap > 64:
 			return "bad world size"
 		var probe_vis = Visibility.new()
 		probe_vis.setup(Rect2i(-ap, -ap, s + 2 * ap, s + 2 * ap))
@@ -193,7 +193,18 @@ static func check_blob(w: Variant) -> String:
 
 ## Applies the saved exploration (replacing the current one) and the wisp position.
 func restore(w: Dictionary) -> void:
-	vis.deserialize(w.explored)
+	var ap := int(w.get("apron", apron))
+	if ap == apron:
+		vis.deserialize(w.explored)
+	else:
+		# a save made with another apron width (6 before 2026-11-02): carry its explored cells over by coordinates
+		var old_vis = Visibility.new()
+		old_vis.setup(Rect2i(-ap, -ap, size + 2 * ap, size + 2 * ap))
+		if old_vis.deserialize(w.explored):
+			for y in range(old_vis.rect.position.y, old_vis.rect.end.y):
+				for x in range(old_vis.rect.position.x, old_vis.rect.end.x):
+					if old_vis.is_explored(Vector2i(x, y)):
+						vis.explore(Vector2i(x, y))
 	game.wb.refresh_buildable(func(c: Vector2i) -> bool: return game.tower_at_cell(c) != null)
 	probe.restore(w.get("probe"))
 	content = w.get("content", {}).duplicate(true) if w.get("content") is Dictionary else {}
