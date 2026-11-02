@@ -916,7 +916,7 @@ func world_click(button: int, screen_pos: Vector2) -> void:
 			world_rt.send_probe(c)
 
 
-## C / Home: put the castle in the middle of the screen (the camera may pass the map edges to do it).
+## C / Home: put the castle in the middle of the screen (as far as the camera bounds allow; the apron keeps it inside).
 func center_on_castle() -> void:
 	if cam_rig != null and wb != null:
 		cam_rig.focus(wb.castle_pos)

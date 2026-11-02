@@ -235,13 +235,23 @@ func _mouse_checks(g) -> void:
 	# the real player path: a right-click pushed through the viewport (HUD world catcher → game.world_click)
 	var rt = g.world_rt
 	var fogged = null
+	var cands := []
 	for dy in range(-12, 13):
 		for dx in range(-12, 13):
 			var c: Vector2i = castle + Vector2i(dx, dy)
-			if fogged == null and g.in_map(c) and not rt.vis.is_explored(c):
+			if g.in_map(c) and not rt.vis.is_explored(c):
 				var p: Vector2 = cam.unproject_position(g.cell_world(c))
 				if p.x > 8 and p.y > 8 and p.x < vp.x * 0.65 and p.y < vp.y - 8:
-					fogged = c
+					cands.append(c)
+	for c in cands:                      # the point must reach the world, not a HUD button above it (wave row)
+		var m := InputEventMouseMotion.new()
+		m.position = cam.unproject_position(g.cell_world(c))
+		m.global_position = m.position
+		root.push_input(m, true)
+		await process_frame
+		if root.gui_get_hovered_control() == g.hud.world_input:
+			fogged = c
+			break
 	if check(fogged != null, "a fogged cell is on screen for the click test"):
 		g.build_mode = false
 		g.select_tower(null)
