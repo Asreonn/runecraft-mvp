@@ -1,0 +1,791 @@
+--- /dev/null
++++ repo/tests/test_passive_v2.gd
+@@ -0,0 +1,77 @@
++extends RefCounted
++## Controlled dose timeline and expiry/re-application against the REAL compiler/runtime.
++const Towers = preload("res://scripts/towers.gd")
++const ProbeCombat = preload("res://tools/passive_v2_combat.gd")
++
++func run(g: Node, t: SceneTree) -> void:
++	t.context = "passive-v2"
++	var tower: Node = g.place_tower(g.wb.buildable.keys()[0], 0)
++	tower.configure("sharpshooter", "epic", {})
++	tower.passives = [{"passive": "breaking_point", "tier": 5}, null]
++	var original = g.combat
++	var start: float = g.now
++	var rows: Array = []
++	for grade: int in range(1, 6):
++		var pair: Array = []
++		for arm: String in ["A", "B"]:
++			g.now = 0.0
++			g.combat = ProbeCombat.new(g, g.spec)
++			g.combat.penalty_removed = arm == "B"
++			var recipe := "poison%d" % grade
++			if grade >= 2:
++				recipe += "{toxic_stack:[light1]}"
++			var base: Dictionary = g.rl.compile_recipe(recipe)
++			var compiled: Dictionary = Towers.apply(base, tower.passives)
++			ProbeCombat.annotate_caps(compiled, base)
++			var op: Dictionary = {}
++			for o: Dictionary in compiled.ops:
++				if o.family == "ApplyStatus" and o.params.get("status", "") == "poison":
++					op = o
++			t.check(not op.is_empty(), "G%d %s poison compiled" % [grade, arm])
++			g._spawn("normal")
++			var e: Node = g.enemies.back()
++			e.hp = 1000000.0
++			e.armor = 0.0
++			var trace: Array = []
++			for dose: int in range(1, 13):
++				g.combat.apply_status(e, op, g.combat.ctx_new(tower.tid))
++				trace.append({"dose": dose, "time": g.now, "stacks": e.get_all("poison")[0].stacks,
++					"thresholds": g.combat.stats.get("threshold.poison", 0)})
++				_advance(g, e, 0.25)
++			# At t=3 all arms have received 12 equal doses. Measure another 2s at cap.
++			var sustained0: float = g.combat.damage_real
++			_advance(g, e, 2.0)
++			var sustained: float = g.combat.damage_real - sustained0
++			# Let it expire without refresh, then prove a new crossing is admitted.
++			_advance(g, e, float(op.params.dur) + 0.1)
++			t.check(not e.has("poison"), "G%d %s expires" % [grade, arm])
++			var pre: float = g.combat.stats.get("threshold.poison", 0)
++			for dose: int in int(op.params.max_stacks):
++				g.combat.apply_status(e, op, g.combat.ctx_new(tower.tid))
++			t.check(float(g.combat.stats.get("threshold.poison", 0)) > pre, "G%d %s threshold after expiry" % [grade, arm])
++			var row := {"grade": grade, "recipe": recipe, "arm": arm, "threshold": op.params.max_stacks,
++				"native_cap": op.params._v2_cap, "effective_cap": op.params._v2_cap if arm == "B" else op.params.max_stacks,
++				"timeline": trace, "sustained_2s_damage": sustained, "total_real_damage": g.combat.damage_real,
++				"events": g.combat.stats.duplicate(true), "threshold_trace": g.combat.threshold_trace.duplicate(true)}
++			rows.append(row)
++			pair.append(row)
++			g.enemies.erase(e)
++			e.free()
++		var a: Dictionary = pair[0]
++		var b: Dictionary = pair[1]
++		t.check(a.threshold == b.threshold and a.native_cap == b.native_cap, "G%d only cap differs" % grade)
++		var times_a: Array = a.threshold_trace.map(func(x): return x.time)
++		var times_b: Array = b.threshold_trace.map(func(x): return x.time)
++		t.check(times_a == times_b, "G%d identical threshold timing" % grade, str([times_a, times_b]))
++		t.check(float(b.sustained_2s_damage) > float(a.sustained_2s_damage), "G%d restored cap increases sustained DoT" % grade)
++	var f := FileAccess.open("res://tests/artifacts/passive-v2-controlled.json", FileAccess.WRITE)
++	f.store_string(JSON.stringify(rows, "  "))
++	g.combat = original
++	g.now = start
++	g.sell_tower(tower)
++	t.finish()
++
++func _advance(g: Node, e: Node, duration: float) -> void:
++	for i: int in roundi(duration * 100):
++		g.now += 0.01
++		g.combat.tick_statuses(e, 0.01)
+--- /dev/null
++++ repo/tools/passive_v2_acceptance.py
+@@ -0,0 +1,51 @@
++#!/usr/bin/env python3
++"""Run all project acceptance gates, retaining failures and concrete timeout PIDs."""
++import json
++import os
++from pathlib import Path
++import shutil
++import subprocess
++import time
++
++ROOT = Path(__file__).resolve().parents[1]
++COMMANDS = [
++    ("godot", 240, ["bash", "tests/run.sh"]),
++    ("python", 240, ["bash", "tests/python/run.sh"]),
++    ("rendered", 300, ["bash", "tests/rendered.sh"]),
++    ("sandbox", 120, ["bash", "tools/sandbox.sh", "docs/sandbox/user_combo.json", "tests/artifacts/sandbox-smoke.json"]),
++    ("import", 120, ["bash", "tools/import_check.sh"]),
++    ("layout", 60, ["python3", "tools/verify_layout.py"]),
++]
++
++
++def main():
++    directory = ROOT.parent / "runs/acceptance"
++    directory.mkdir(parents=True, exist_ok=True)
++    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", GODOT_SILENCE_ROOT_WARNING="1")
++    for kind in ["DATA", "CONFIG", "CACHE"]:
++        p = ROOT / "tests/artifacts" / ("xdg-" + kind.lower())
++        p.mkdir(parents=True, exist_ok=True)
++        env["XDG_" + kind + "_HOME"] = str(p)
++    temp = ROOT / "tests/artifacts/tmp"
++    temp.mkdir(parents=True, exist_ok=True)
++    env["TMPDIR"] = str(temp)
++    receipt = []
++    for name, limit, command in COMMANDS:
++        start = time.monotonic()
++        with (directory / (name + ".log")).open("w") as output:
++            proc = subprocess.Popen(["timeout", "--kill-after=5", str(limit), *command],
++                                    cwd=ROOT, env=env, stdout=output, stderr=subprocess.STDOUT)
++            pid = proc.pid
++            rc = proc.wait()
++        receipt.append(dict(name=name, command=command, pid=pid, timeout_seconds=limit,
++                            returncode=rc, wall_seconds=round(time.monotonic() - start, 3)))
++        (directory / "manifest.json").write_text(json.dumps(receipt, indent=2) + "\n")
++        print(name, rc, flush=True)
++    for name in ["sandbox-smoke.json", "layout.json", "passive-v2-controlled.json", "ui-1920x1080.log", "import.log"]:
++        path = ROOT / "tests/artifacts" / name
++        if path.is_file():
++            shutil.copy2(path, directory / name)
++
++
++if __name__ == "__main__":
++    main()
+--- /dev/null
++++ repo/tools/passive_v2_analyze.py
+@@ -0,0 +1,92 @@
++#!/usr/bin/env python3
++"""Reject unmatched inputs and check the A instrumentation against native combat."""
++import argparse
++from collections import defaultdict
++from copy import deepcopy
++import json
++from pathlib import Path
++
++
++def load(directory, name):
++    return json.loads((directory / (name + ".json")).read_text())
++
++
++def gameplay(result):
++    result = deepcopy(result)
++    result["events"] = {k: v for k, v in result["events"].items() if not k.startswith("v2.")}
++    return result
++
++
++def metrics(result):
++    ev = result["events"]
++    return dict(damage=result["damage"]["real_total"], poison_damage=ev.get("real.poison", 0),
++                threshold_damage=ev.get("real.light", 0), thresholds=ev.get("threshold.poison", 0),
++                kills=result["enemies"]["killed"], leaks=result["enemies"]["leaked"],
++                spawned=result["enemies"]["spawned"], alive_end=result["enemies"]["alive_end"],
++                wave=result["enemies"]["wave_reached"], ticks=ev.get("tick.poison", 0),
++                uptime_s=ev.get("v2.poison_enemy_seconds", 0), enemy_s=ev.get("v2.enemy_seconds", 0),
++                instance_s=ev.get("v2.poison_instance_seconds", 0), stack_s=ev.get("v2.poison_stack_seconds", 0))
++
++
++def main():
++    ap = argparse.ArgumentParser()
++    ap.add_argument("--runs", type=Path, required=True)
++    args = ap.parse_args()
++    directory = args.runs.resolve()
++    manifest = load(directory, "manifest")
++    assert len({x["name"] for x in manifest}) == len(manifest)
++    assert all(x["returncode"] == 0 and x["valid_result"] and not x["script_error"] for x in manifest)
++    native_checks, repeat_checks, pairs = [], [], []
++    for entry in manifest:
++        name = entry["name"]
++        if name.endswith("-native"):
++            assert gameplay(load(directory, name)) == gameplay(load(directory, name[:-7])), name
++            native_checks.append(name)
++        elif name.endswith("-repeat"):
++            assert load(directory, name) == load(directory, name[:-7]), name
++            repeat_checks.append(name)
++        elif name.endswith("-A"):
++            a, b = [load(directory, name[:-1] + arm) for arm in ["A", "B"]]
++            configs = [deepcopy(x["experiment"]) for x in [a, b]]
++            assert [x.pop("fracture_arm") for x in configs] == ["A", "B"]
++            assert configs[0] == configs[1], name
++            assert a["measured_s"] == b["measured_s"]
++            for key in ["cell", "rolls", "recipe", "class", "rarity", "passives"]:
++                assert a["towers"][0][key] == b["towers"][0][key], (name, key)
++            assert a["enemies"]["spawned"] == b["enemies"]["spawned"], name
++            case_mode, seed = name[:-2].rsplit("-s", 1)
++            ma, mb = metrics(a), metrics(b)
++            assert 0 <= ma["uptime_s"] <= ma["enemy_s"] + 0.02
++            assert 0 <= mb["uptime_s"] <= mb["enemy_s"] + 0.02
++            pairs.append(dict(case=case_mode, seed=int(seed), measured_s=a["measured_s"], A=ma, B=mb,
++                              damage_change_pct=100 * (mb["damage"] / ma["damage"] - 1)))
++    grouped = defaultdict(list)
++    for pair in pairs:
++        grouped[pair["case"]].append(pair)
++    aggregates = []
++    for case, members in sorted(grouped.items()):
++        row = dict(case=case, seeds=sorted(x["seed"] for x in members))
++        for arm in ["A", "B"]:
++            totals = {key: sum(x[arm][key] for x in members) for key in members[0][arm]
++                      if key not in ["wave"]}
++            totals["uptime_pct"] = 100 * totals["uptime_s"] / totals["enemy_s"]
++            totals["mean_stacks_when_poisoned"] = totals["stack_s"] / totals["instance_s"]
++            row[arm] = totals
++        row["damage_change_pct"] = 100 * (row["B"]["damage"] / row["A"]["damage"] - 1)
++        aggregates.append(row)
++    result = dict(valid_runs=len(manifest), matched_pairs=len(pairs), native_exact_matches=native_checks,
++                  deterministic_exact_repeats=repeat_checks, pairs=pairs, aggregates=aggregates)
++    (directory / "analysis.json").write_text(json.dumps(result, indent=2) + "\n")
++    lines = ["| Senaryo (3 tohum toplamı) | HP hasarı A→B | Değişim | Eşik A→B | Ölüm A→B | Sızma A→B | Zehir aktifliği A→B |",
++             "|---|---:|---:|---:|---:|---:|---:|"]
++    for x in aggregates:
++        a, b = x["A"], x["B"]
++        lines.append(f'| {x["case"]} | {a["damage"]:.2f}→{b["damage"]:.2f} | %{x["damage_change_pct"]:+.2f} | '
++                     f'{a["thresholds"]:g}→{b["thresholds"]:g} | {a["kills"]}→{b["kills"]} | '
++                     f'{a["leaks"]}→{b["leaks"]} | %{a["uptime_pct"]:.2f}→%{b["uptime_pct"]:.2f} |')
++    (directory / "table.md").write_text("\n".join(lines) + "\n")
++    print(f'PASS: {len(manifest)} runs, {len(pairs)} pairs, {len(native_checks)} native exact matches, {len(repeat_checks)} exact repeats')
++
++
++if __name__ == "__main__":
++    main()
+--- /dev/null
++++ repo/tools/passive_v2_combat.gd
+@@ -0,0 +1,63 @@
++extends "res://scripts/combat.gd"
++## Research-only adapter. A delegates every application to shipped combat.
++## B splits poison's existing threshold from its pre-passive stack cap.
++## Nothing in the shipped scene loads this script.
++var penalty_removed := false
++var threshold_trace: Array = []
++
++func apply_status(e, o: Dictionary, ctx: Dictionary, stacks := 1) -> void:
++	var before := float(stats.get("threshold.poison", 0.0))
++	if penalty_removed and str(o.params.get("status", "")) == "poison" and o.params.has("_v2_cap"):
++		_poison_without_penalty(e, o, ctx, stacks)
++	else:
++		super.apply_status(e, o, ctx, stacks)
++	if float(stats.get("threshold.poison", 0.0)) > before:
++		threshold_trace.append({"time": game.now, "eid": e.eid, "tower": ctx.tower, "uid": o.uid})
++
++func _poison_without_penalty(e, o: Dictionary, ctx: Dictionary, stacks: int) -> void:
++	var p: Dictionary = o.params
++	var threshold := int(p.max_stacks) # Still the shipped Fracture threshold: native - 1.
++	var cap := int(p._v2_cap) # Taken from the same compiler output before passive modification.
++	count("status.poison")
++	if ctx.get("mini_attack", false):
++		count("mini_payload.status.poison")
++	var key := "poison|t%d|%s" % [int(ctx.tower), o.uid]
++	var cur = e.st.get(key)
++	var fire := false
++	if cur:
++		var was := int(cur.stacks)
++		cur.stacks = mini(cap, was + stacks)
++		cur.left = float(p.dur)
++		fire = (threshold > 1 and was < threshold and cur.stacks >= threshold) or (threshold == 1 and p.get("threshold_modified", false))
++	else:
++		e.st[key] = {"op": o, "stacks": mini(cap, stacks), "left": float(p.dur), "rate": tick_rate(int(ctx.tower), o),
++			"next": 1.0 / tick_rate(int(ctx.tower), o), "gen": int(ctx.gen), "tower": ctx.tower, "spread": false}
++		fire = p.get("threshold_modified", false) and mini(cap, stacks) >= threshold
++	if fire:
++		count("threshold.poison")
++		var subs: Array = o.slots.get("threshold", [])
++		if not subs.is_empty():
++			run_event(subs, e, e.tile_pos(), child_ctx(ctx, ctx.gen, 1.0))
++
++func tick_statuses(e, dt: float) -> void:
++	# Integrate at the real simulation step, not at sandbox's sparse sampling cadence.
++	# Uptime = live-enemy time carrying at least one poison, divided by live-enemy time.
++	if e.alive and not e.leaked:
++		count("v2.enemy_seconds", dt)
++		var active := 0.0
++		for v: Dictionary in e.get_all("poison"):
++			var covered := minf(dt, maxf(0.0, float(v.left)))
++			active = maxf(active, covered)
++			count("v2.poison_instance_seconds", covered)
++			count("v2.poison_stack_seconds", covered * int(v.stacks))
++		count("v2.poison_enemy_seconds", active)
++	super.tick_statuses(e, dt)
++
++static func annotate_caps(compiled: Dictionary, unmodified: Dictionary) -> void:
++	var caps := {}
++	for o: Dictionary in Towers.walk(unmodified.ops):
++		if o.family == "ApplyStatus" and o.params.get("status", "") == "poison":
++			caps[o.uid] = int(o.params.get("max_stacks", 1))
++	for o: Dictionary in Towers.walk(compiled.ops):
++		if o.family == "ApplyStatus" and o.params.get("status", "") == "poison" and o.params.get("threshold_modified", false):
++			o.params["_v2_cap"] = int(caps[o.uid])
+--- /dev/null
++++ repo/tools/passive_v2_controlled.gd
+@@ -0,0 +1,13 @@
++extends "res://tests/run_all.gd"
++
++func _run() -> void:
++	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(fixture_dir))
++	var fresh: Node = await fresh_game()
++	var probe: RefCounted = load("res://tests/test_passive_v2.gd").new()
++	await probe.run(fresh, self)
++	check(completed, "test completed")
++	root.remove_child(scene)
++	scene.free()
++	await process_frame
++	print("%d/%d checks passed" % [passed, checks])
++	quit(0 if passed == checks else 1)
+--- /dev/null
++++ repo/tools/passive_v2_delivery.py
+@@ -0,0 +1,64 @@
++#!/usr/bin/env python3
++"""Create a complete non-git diff and assert that all shipped files remain byte-identical."""
++import argparse
++import difflib
++import hashlib
++import json
++import os
++from pathlib import Path
++
++
++def inventory(root):
++    found = {}
++    for current, dirs, files in os.walk(root, followlinks=False):
++        relative = Path(current).relative_to(root)
++        dirs[:] = sorted(d for d in dirs if d not in {".git", ".godot", "__pycache__"}
++                         and (relative / d).as_posix() != "tests/artifacts")
++        for name in [*files, *(d for d in dirs if (Path(current) / d).is_symlink())]:
++            p = Path(current) / name
++            key = (relative / name).as_posix()
++            if name.endswith(".uid"):
++                continue
++            found[key] = ("symlink", os.readlink(p).encode()) if p.is_symlink() else ("file", p.read_bytes())
++    return found
++
++
++def main():
++    ap = argparse.ArgumentParser()
++    ap.add_argument("--base", type=Path, required=True)
++    ap.add_argument("--candidate", type=Path, required=True)
++    ap.add_argument("--patch", type=Path, required=True)
++    ap.add_argument("--receipt", type=Path, required=True)
++    args = ap.parse_args()
++    base, candidate = inventory(args.base), inventory(args.candidate)
++    changed = sorted(key for key in base.keys() | candidate.keys() if base.get(key) != candidate.get(key))
++    assert changed and all(key.startswith(("tools/", "tests/")) for key in changed), changed
++    chunks = []
++    rows = []
++    for key in changed:
++        a, b = base.get(key, ("file", b"")), candidate.get(key, ("file", b""))
++        assert a[0] == b[0] == "file", key
++        chunks.extend(difflib.unified_diff(a[1].decode().splitlines(keepends=True), b[1].decode().splitlines(keepends=True),
++                                          fromfile="repo_base/" + key if key in base else "/dev/null",
++                                          tofile="repo/" + key if key in candidate else "/dev/null"))
++        rows.append(dict(path=key, status="added" if key not in base else "modified",
++                         sha256=hashlib.sha256(b[1]).hexdigest(), bytes=len(b[1])))
++    patch = "".join(chunks)
++    args.patch.write_text(patch)
++    contracts = ["scripts/combat.gd", "scripts/towers.gd", "scripts/tower.gd", "scripts/minis.gd",
++                 "data/towers_v1.json", "data/rune_mechanics_v1.json", "docs/DECISIONS.md", "TODO.md"]
++    assert all(base[key] == candidate[key] for key in contracts)
++    g5 = json.loads(candidate["data/rune_mechanics_v1.json"][1])["runes"]["poison"]["grades"]["5"]["max_stacks"]
++    receipt = dict(compared_base_entries=len(base), compared_candidate_entries=len(candidate),
++                   unchanged_existing_entries=sum(base.get(key) == candidate.get(key) for key in base),
++                   changed=rows, shipped_behavior_unchanged=True,
++                   existing_g5_spec_max_stacks=g5,
++                   contract_sha256={key: hashlib.sha256(candidate[key][1]).hexdigest() for key in contracts},
++                   patch_sha256=hashlib.sha256(patch.encode()).hexdigest(),
++                   exclusions=[".git", ".godot", "tests/artifacts", "*.uid", "__pycache__"])
++    args.receipt.write_text(json.dumps(receipt, indent=2) + "\n")
++    print(f"PASS: {len(changed)} tools/tests files; {receipt['unchanged_existing_entries']} existing entries unchanged")
++
++
++if __name__ == "__main__":
++    main()
+--- /dev/null
++++ repo/tools/passive_v2_echo.gd
+@@ -0,0 +1,232 @@
++extends "res://tests/run_all.gd"
++## Read-only runtime observations for the pending Echo v2 design. Never changes game programs.
++const Towers = preload("res://scripts/towers.gd")
++var rows: Array = []
++var subject: Node
++var out_path := "res://tests/artifacts/passive-v2-echo.json"
++
++func _run() -> void:
++	for arg: String in OS.get_cmdline_user_args():
++		if arg.begins_with("--out="):
++			out_path = arg.trim_prefix("--out=")
++	var g: Node = await fresh_game()
++	context = "passive-v2-echo"
++	subject = g.place_tower(g.wb.buildable.keys()[0], 0)
++	subject.configure("sharpshooter", "epic", {"attack": 1.0, "power": 1.0, "range_add": 0.0})
++	_tiers(g)
++	for fixture: Array in [["fire3{burn:[light1]}", "burn", "tick"], ["poison3{poison_tick:[light1]}", "poison", "tick"], ["blood3{bleed:[light1]}", "bleed", "move"]]:
++		_status_orders(g, fixture)
++		_natural_life(g, fixture)
++		_extended_refresh(g, fixture)
++		_expiry(g, fixture)
++	_thresholds(g)
++	_trails(g)
++	_minis(g)
++	var f := FileAccess.open(out_path, FileAccess.WRITE)
++	if check(f != null, "result file opens", out_path):
++		f.store_string(JSON.stringify({"checks": checks, "passed": passed, "rows": rows}, "  ") + "\n")
++		f.close()
++	g.sell_tower(subject)
++	_clear(g)
++	root.remove_child(scene)
++	scene.free()
++	await process_frame
++	print("%d/%d checks passed" % [passed, checks])
++	quit(0 if passed == checks else 1)
++
++func _clear(g: Node) -> void:
++	g.combat.minis.clear()
++	g.combat.minis.spawned.clear()
++	g.combat.fields.clear()
++	g.combat.membership.clear()
++	for e: Node in g.enemies:
++		e.free()
++	g.enemies.clear()
++	g.combat.stats.clear()
++	g.now = 0.0
++
++func _enemy(g: Node) -> Node:
++	g._spawn("normal")
++	var e: Node = g.enemies.back()
++	e.hp = 1000000.0
++	e.armor = 0.0
++	e.s = 8.0
++	e.sync_position()
++	return e
++
++func _setup(g: Node, recipe: String) -> Node:
++	_clear(g)
++	subject.passives = [{"passive": "echo", "tier": 5}, null]
++	subject.set_rune(g.rl.parse(recipe))
++	return _enemy(g)
++
++func _hit(g: Node, e: Node, echo: bool) -> void:
++	subject.attacks = 3 if echo else 1
++	g.combat.run_event(subject.hit_ops, e, e.tile_pos(), subject.root_ctx())
++
++func _status(e: Node, name: String) -> Dictionary:
++	for key: String in e.st:
++		if key.begins_with(name + "|"):
++			return e.st[key]
++	return {}
++
++func _snapshot(e: Node, name: String) -> Dictionary:
++	var v := _status(e, name)
++	if v.is_empty():
++		return {}
++	var counts: Dictionary = {}
++	for key: String in v.op.slots:
++		counts[key] = v.op.slots[key].size()
++	return {"slots": counts, "params": v.op.params.duplicate(true), "left": v.left,
++		"stacks": v.get("stacks", v.get("int", 1)), "next": v.get("next", 0.0), "spread": v.get("spread", false)}
++
++func _advance(g: Node, e: Node, name: String, seconds: float) -> void:
++	for i: int in roundi(seconds * 100):
++		g.now += 0.01
++		if name == "bleed":
++			# Do not add movement after numerical residue at the exact lifetime boundary.
++			var v := _status(e, name)
++			if not v.is_empty() and float(v.left) > 1e-9:
++				g.combat.move(e, 0.01, false)
++		g.combat.tick_statuses(e, 0.01)
++
++func _record(g: Node, name: String, e: Node, hp0: float, details: Dictionary = {}) -> void:
++	rows.append({"case": name, "damage": hp0 - e.hp, "events": g.combat.stats.duplicate(true), "details": details})
++
++func _tiers(g: Node) -> void:
++	var results: Array = []
++	for tier: int in [2, 3]:
++		var e := _setup(g, "light1{light_beam:[fire1]}")
++		subject.passives = [{"passive": "echo", "tier": tier}, null]
++		var boundaries: Array = []
++		for n: int in range(1, 31):
++			subject.attacks = n - 1
++			subject._begin_attack()
++			if subject.root_ctx().echo:
++				boundaries.append(n)
++			g.combat.run_event(subject.hit_ops, e, e.tile_pos(), subject.root_ctx())
++		var result := {"every": Towers.value(subject.passives, "echo", "every"), "boundaries": boundaries, "damage": 1000000.0 - e.hp,
++			"events": g.combat.stats.duplicate(true), "has_effect": Towers.has_effect(subject.compiled, subject.passives[0])}
++		# Cosmetic donor pulses have a separate wall-clock cache, unrelated to combat equality.
++		result.events.erase("graft_burst")
++		results.append(result)
++		rows.append({"case": "tier-%d" % tier, "result": result})
++	check(results[0] == results[1], "T2 and T3 exactly equal across thirty attacks", str(results))
++	check(Towers.effective([{"passive": "echo", "tier": 2}, {"passive": "echo", "tier": 3}]).echo == 3, "duplicate Echo selects T3 without stacking")
++
++func _status_orders(g: Node, fixture: Array) -> void:
++	var doubled: Dictionary = {}
++	for order: String in ["N", "E", "NE", "EN", "NEN", "ENE"]:
++		var e := _setup(g, fixture[0])
++		for flag: String in order:
++			_hit(g, e, flag == "E")
++		var snap := _snapshot(e, fixture[1])
++		g.combat.stats.clear()
++		var hp0: float = e.hp
++		_advance(g, e, fixture[1], 2.0)
++		var tick_count: int = int(g.combat.stats.get("tick." + str(fixture[1]), 0))
++		var graft_count: int = int(g.combat.stats.get("graft_trigger", 0))
++		doubled[order] = graft_count
++		check(tick_count == 2 and graft_count == (4 if order.begins_with("E") else 2), str(fixture[1]) + " latches first program " + order)
++		_record(g, str(fixture[1]) + "-order-" + order, e, hp0, {"before": snap, "after": _snapshot(e, fixture[1]), "seconds": 2, "tiles_if_bleed": 2})
++	check(doubled.N == doubled.NE and doubled.NE == doubled.NEN and doubled.E == doubled.EN and doubled.EN == doubled.ENE,
++		str(fixture[1]) + " later Echo and normal refresh never replace first op")
++
++func _natural_life(g: Node, fixture: Array) -> void:
++	for echo: bool in [false, true]:
++		var e := _setup(g, fixture[0])
++		_hit(g, e, echo)
++		var duration: float = _status(e, fixture[1]).left
++		g.combat.stats.clear()
++		var hp0: float = e.hp
++		_advance(g, e, fixture[1], duration + 0.1)
++		check(_status(e, fixture[1]).is_empty(), str(fixture[1]) + " natural lifetime ends")
++		_record(g, str(fixture[1]) + "-natural-" + ("E" if echo else "N"), e, hp0,
++			{"duration": duration, "elapsed": duration + 0.1, "movement_tiles_per_second_if_bleed": 1})
++
++func _extended_refresh(g: Node, fixture: Array) -> void:
++	for echo: bool in [false, true]:
++		var e := _setup(g, fixture[0])
++		_hit(g, e, echo)
++		g.combat.stats.clear()
++		var hp0: float = e.hp
++		var refreshes: Array = []
++		for period: int in 5:
++			_advance(g, e, fixture[1], 2.0)
++			if period < 4:
++				_hit(g, e, false)
++				refreshes.append({"at": g.now, "snapshot": _snapshot(e, fixture[1])})
++		check(not _status(e, fixture[1]).is_empty(), str(fixture[1]) + " normal refresh keeps status alive ten seconds")
++		check(int(g.combat.stats.get("graft_trigger", 0)) == (20 if echo else 10), str(fixture[1]) + " first op persists past original expiry")
++		_record(g, str(fixture[1]) + "-extended-" + ("E" if echo else "N"), e, hp0,
++			{"refreshes": refreshes, "seconds": 10, "normal_refresh_every_s": 2, "snapshot": _snapshot(e, fixture[1])})
++
++func _expiry(g: Node, fixture: Array) -> void:
++	for first_echo: bool in [false, true]:
++		var e := _setup(g, fixture[0])
++		_hit(g, e, first_echo)
++		var duration: float = _status(e, fixture[1]).left
++		_advance(g, e, fixture[1], duration + 0.1)
++		check(_status(e, fixture[1]).is_empty(), str(fixture[1]) + " expiry removes prior program")
++		_hit(g, e, not first_echo)
++		var snap := _snapshot(e, fixture[1])
++		g.combat.stats.clear()
++		var hp0: float = e.hp
++		_advance(g, e, fixture[1], 2.0)
++		check(int(g.combat.stats.get("graft_trigger", 0)) == (2 if first_echo else 4), str(fixture[1]) + " recreation takes fresh attack program")
++		_record(g, str(fixture[1]) + "-expiry-" + ("E-to-N" if first_echo else "N-to-E"), e, hp0,
++			{"old_duration": duration, "recreated": snap, "seconds": 2})
++
++func _thresholds(g: Node) -> void:
++	for echo: bool in [false, true]:
++		var e := _setup(g, "poison3{poison_tick:[light1],toxic_stack:[light1]}")
++		_hit(g, e, false)
++		var mx: int = int(_status(e, "poison").op.params.max_stacks)
++		for n: int in range(1, mx - 1):
++			_hit(g, e, false)
++		g.combat.stats.clear()
++		var hp0: float = e.hp
++		_hit(g, e, echo)
++		check(int(g.combat.stats.get("threshold.poison", 0)) == 1 and int(g.combat.stats.get("graft_trigger", 0)) == (2 if echo else 1), "poison threshold uses current attack program")
++		_record(g, "poison-threshold-final-" + ("E" if echo else "N"), e, hp0, {"max_stacks": mx, "saved": _snapshot(e, "poison")})
++
++func _trails(g: Node) -> void:
++	for order: String in ["NE", "EN"]:
++		var e := _setup(g, "fire3{fire_trail:[light1]}")
++		for flag: String in order:
++			_hit(g, e, flag == "E")
++		g.combat.stats.clear()
++		g.combat.move(e, 1.0, false)
++		check(g.combat.fields.size() == 1, "trail is created for " + order)
++		var field: Dictionary = g.combat.fields[0]
++		check(field.subs.size() == (2 if order.begins_with("E") else 1), "trail inherits first status program " + order)
++		rows.append({"case": "burn-trail-" + order, "details": {"field_subs": field.subs.size(), "duration": field.left}, "events": g.combat.stats.duplicate(true)})
++
++func _minis(g: Node) -> void:
++	var compared: Array = []
++	for echo: bool in [false, true]:
++		var e := _setup(g, "light1{light_beam:[golem1{golem_punch:[fire3{burn:[light1]}]}]}")
++		_hit(g, e, echo)
++		check(g.combat.minis.list.size() == 1, "mini ICD admits one golem even on Echo")
++		var m: Dictionary = g.combat.minis.list[0]
++		var saved := Towers.walk(m.nat).size()
++		var ctx: Dictionary = g.combat.minis.attack_ctx(subject.tid, m.power)
++		check(not ctx.get("echo", false), "mini attacks carry no tower Echo flag")
++		rows.append({"case": "mini-admission-" + ("E" if echo else "N"), "events": g.combat.stats.duplicate(true),
++			"details": {"spawned": g.combat.minis.spawned.duplicate(true), "life": m.left, "params": m.P.duplicate(true)}})
++		# Admission may also carry companion payload; isolate the mini's own newly created status.
++		e.st.clear()
++		g.combat.stats.clear()
++		var hp0: float = e.hp
++		g.combat.run_event(m.nat, e, e.tile_pos(), ctx)
++		compared.append({"saved_attack_op_count": saved, "damage": hp0 - e.hp, "burn": _snapshot(e, "burn"), "events": g.combat.stats.duplicate(true)})
++		_record(g, "mini-attack-from-" + ("E" if echo else "N"), e, hp0,
++			{"saved_attack_op_count": saved, "ctx_has_echo": ctx.get("echo", false), "mini_count": g.combat.minis.list.size(), "burn": _snapshot(e, "burn")})
++		g.combat.stats.clear()
++		hp0 = e.hp
++		_advance(g, e, "burn", 2.0)
++		_record(g, "mini-burn-from-" + ("E" if echo else "N"), e, hp0, {"seconds": 2})
++	# Ignore cosmetic pulse count; real payload and inherited status must be exactly equal.
++	for result: Dictionary in compared:
++		result.events.erase("graft_burst")
++	check(compared[0] == compared[1], "mini attack payload and created burn equal for normal and Echo birth")
+--- /dev/null
++++ repo/tools/passive_v2_echo_run.py
+@@ -0,0 +1,62 @@
++#!/usr/bin/env python3
++"""Finite read-only Echo probe with a tracked bg.sh process and retained receipts."""
++import argparse
++import hashlib
++import json
++import os
++from pathlib import Path
++import shutil
++import subprocess
++import time
++
++ROOT = Path(__file__).resolve().parents[1]
++
++
++def main():
++    parser = argparse.ArgumentParser()
++    parser.add_argument('--out-dir', type=Path, default=ROOT.parent / 'runs/echo')
++    args = parser.parse_args()
++    out = args.out_dir.resolve()
++    out.mkdir(parents=True, exist_ok=True)
++    env = dict(os.environ)
++    for name in ('DATA', 'CONFIG', 'CACHE'):
++        target = out / ('xdg-' + name.lower())
++        target.mkdir(exist_ok=True)
++        env['XDG_' + name + '_HOME'] = str(target)
++    name = 'passive-v2-echo-' + str(os.getpid())
++    engine_command = [os.environ.get('GODOT_BIN', 'godot'), '--headless', '--path', str(ROOT),
++                      '--log-file', str(out / 'engine.log'), '--script',
++                      'res://tools/passive_v2_echo.gd', '--', '--out=' + str(out / 'controlled.json')]
++    start = time.monotonic()
++    started = subprocess.run(['bash', str(ROOT / 'tools/bg.sh'), 'start', name, '90', '--',
++                              *engine_command], cwd=ROOT, env=env, text=True,
++                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=10)
++    assert started.returncode == 0, started.stdout
++    bg = ROOT / 'tests/artifacts/bg'
++    pid = int((bg / (name + '.pid')).read_text())
++    waited = subprocess.run(['bash', str(ROOT / 'tools/bg.sh'), 'wait', name, '95'],
++                            cwd=ROOT, text=True, stdout=subprocess.PIPE,
++                            stderr=subprocess.STDOUT, timeout=100)
++    shutil.copyfile(bg / (name + '.log'), out / 'run.log')
++    result = json.loads((out / 'controlled.json').read_text())
++    log = (out / 'run.log').read_text()
++    errors = [line for line in log.splitlines()
++              if 'SCRIPT ERROR:' in line or 'Parse Error:' in line or line.startswith('FAIL ')]
++    files = ['tools/passive_v2_echo.gd', 'scripts/combat.gd', 'scripts/tower.gd',
++             'scripts/towers.gd', 'scripts/minis.gd', 'data/towers_v1.json',
++             'data/rune_mechanics_v1.json']
++    receipt = {'command': engine_command, 'timeout_seconds': 90, 'tracked_bg_pid': pid,
++               'start': started.stdout, 'wait': waited.stdout, 'returncode': waited.returncode,
++               'wall_seconds': round(time.monotonic() - start, 3), 'errors': errors,
++               'checks': result['checks'], 'passed': result['passed'], 'rows': len(result['rows']),
++               'renderer_shutdown_lines': [line for line in log.splitlines()
++                                           if line.startswith(('ERROR:', 'WARNING:'))],
++               'source_sha256': {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
++                                 for name in files}}
++    (out / 'manifest.json').write_text(json.dumps(receipt, indent=2) + '\n')
++    assert waited.returncode == 0 and not errors and result['checks'] == result['passed']
++    print(f"PASS: {result['passed']}/{result['checks']} checks, {len(result['rows'])} observation rows; PID {pid}")
++
++
++if __name__ == '__main__':
++    main()
+--- /dev/null
++++ repo/tools/passive_v2_experiments.py
+@@ -0,0 +1,95 @@
++#!/usr/bin/env python3
++"""Finite Fracture pairs; no mutation of the shipped spec or combat source."""
++import argparse
++from concurrent.futures import ThreadPoolExecutor, as_completed
++from copy import deepcopy
++import hashlib
++import json
++import os
++from pathlib import Path
++import subprocess
++import time
++
++ROOT = Path(__file__).resolve().parents[1]
++CASES = [
++    ("g3-pure-t5", "poison3", 5),
++    ("g3-threshold-t1", "poison3{toxic_stack:[light1]}", 1),
++    ("g3-threshold-t5", "poison3{toxic_stack:[light1]}", 5),
++    ("g5-threshold-t5", "poison5{toxic_stack:[light1]}", 5),
++]
++
++
++def execute(directory, name, cfg, native=False):
++    exp, out, log, engine = [directory / (name + suffix) for suffix in
++                             [".exp.json", ".json", ".log", ".engine.log"]]
++    exp.write_text(json.dumps(cfg, indent=2) + "\n")
++    env = dict(os.environ, GODOT_SILENCE_ROOT_WARNING="1", PYTHONDONTWRITEBYTECODE="1")
++    for kind in ["DATA", "CONFIG", "CACHE"]:
++        target = ROOT / "tests/artifacts" / ("xdg-" + kind.lower())
++        target.mkdir(parents=True, exist_ok=True)
++        env["XDG_" + kind + "_HOME"] = str(target)
++    command = ["timeout", "--kill-after=5", "80", os.environ.get("GODOT_BIN", "godot"),
++               "--headless", "--fixed-fps", "60", "--path", str(ROOT), "--log-file", str(engine),
++               "--script", "res://tools/sandbox.gd" if native else "res://tools/passive_v2_sandbox.gd",
++               "--", "--exp", str(exp), "--world", "classic", "--seed", str(cfg["seed"]), "--out", str(out)]
++    start = time.monotonic()
++    with log.open("w") as handle:
++        proc = subprocess.Popen(command, cwd=ROOT, env=env, stdout=handle, stderr=subprocess.STDOUT)
++        pid = proc.pid
++        rc = proc.wait()
++    diagnostic = log.read_text()
++    valid = False
++    if rc == 0 and out.is_file():
++        result = json.loads(out.read_text())
++        valid = bool(result.get("towers")) and result.get("measured_s", 0) > 0
++    bad = any(x in diagnostic for x in ["SCRIPT ERROR:", "Parse Error:", "SANDBOX_ERROR", "Assertion failed"])
++    row = dict(name=name, pid=pid, command=command, timeout_seconds=80, returncode=rc,
++               wall_seconds=round(time.monotonic() - start, 3), valid_result=valid, script_error=bad)
++    print(name, "OK" if rc == 0 and valid and not bad else "FAILED", flush=True)
++    return row
++
++
++def main():
++    ap = argparse.ArgumentParser()
++    ap.add_argument("--out-dir", type=Path, default=ROOT / "tests/artifacts/passive-v2")
++    ap.add_argument("--jobs", type=int, default=2)
++    ap.add_argument("--seeds", nargs="+", type=int, default=[3, 7, 19])
++    args = ap.parse_args()
++    directory = args.out_dir.resolve()
++    directory.mkdir(parents=True, exist_ok=True)
++    jobs = []
++    for seed in args.seeds:
++        for case, recipe, tier in CASES:
++            for mode in ["stream", "waves"]:
++                cfg = dict(world="classic", seed=seed, duration=40 if mode == "stream" else 100,
++                           warmup=0, speed=3,
++                           enemies=(dict(interval=1.5, pack=3, pack_gap=0.15, hp=800, speed_mult=0.5)
++                                    if mode == "stream" else dict(mode="waves", **{"from": 12, "break": 0})),
++                           towers=[dict(recipe=recipe, at=6, **{"class": "sharpshooter"}, rarity="epic",
++                                        passives=[["breaking_point", tier]])])
++                for arm in ["A", "B"]:
++                    variant = deepcopy(cfg)
++                    variant["fracture_arm"] = arm
++                    name = f"{case}-{mode}-s{seed}-{arm}"
++                    jobs.append((directory, name, variant, False))
++                    if seed == args.seeds[0] and arm == "A" and case in ["g3-pure-t5", "g5-threshold-t5"]:
++                        jobs.append((directory, name + "-native", variant, True))
++                    if seed == args.seeds[0] and mode == "stream" and case == "g3-threshold-t5":
++                        jobs.append((directory, name + "-repeat", variant, False))
++    manifest = []
++    with ThreadPoolExecutor(max_workers=args.jobs) as pool:
++        futures = [pool.submit(execute, *job) for job in jobs]
++        for future in as_completed(futures):
++            manifest.append(future.result())
++            (directory / "manifest.json").write_text(json.dumps(sorted(manifest, key=lambda x: x["name"]), indent=2) + "\n")
++    sources = ["scripts/combat.gd", "scripts/towers.gd", "scripts/tower.gd", "scripts/minis.gd",
++               "scripts/rune_lib.gd", "data/towers_v1.json", "data/rune_mechanics_v1.json",
++               "tools/sandbox.gd", "tools/passive_v2_combat.gd", "tools/passive_v2_sandbox.gd",
++               "tools/passive_v2_experiments.py"]
++    (directory / "source-hashes.json").write_text(json.dumps({p: hashlib.sha256((ROOT / p).read_bytes()).hexdigest()
++                                                           for p in sources}, indent=2) + "\n")
++    assert len(manifest) == len(jobs) and all(x["returncode"] == 0 and x["valid_result"] and not x["script_error"] for x in manifest)
++
++
++if __name__ == "__main__":
++    main()
+--- /dev/null
++++ repo/tools/passive_v2_sandbox.gd
+@@ -0,0 +1,12 @@
++extends "res://tools/sandbox.gd"
++## Finite sandbox A/B using the existing real-wave/stream runner unchanged.
++const ProbeCombat = preload("res://tools/passive_v2_combat.gd")
++
++func _place_towers(list: Array) -> Array:
++	assert(game.combat.damage_real == 0.0 and game.combat.fields.is_empty())
++	game.combat = ProbeCombat.new(game, game.spec)
++	game.combat.penalty_removed = str(exp_cfg.get("fracture_arm", "A")) == "B"
++	var placed := super._place_towers(list)
++	for tower: Node in placed:
++		ProbeCombat.annotate_caps(tower.compiled, game.rl.compile_recipe(tower.rune))
++	return placed
