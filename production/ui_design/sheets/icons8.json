@@ -481,5 +481,138 @@
 "y": 142,
 "w": 24,
 "h": 24
+},
+{
+"n": "icon_cl_focus",
+"x": 254,
+"y": 142,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_cl_nova",
+"x": 282,
+"y": 142,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_cl_sharpshooter",
+"x": 310,
+"y": 142,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_cl_siege",
+"x": 2,
+"y": 170,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_cl_trapper",
+"x": 30,
+"y": 170,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_cl_volley",
+"x": 58,
+"y": 170,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_pk_passive_affliction",
+"x": 86,
+"y": 170,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_pk_passive_duration",
+"x": 114,
+"y": 170,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_pk_passive_harvest",
+"x": 142,
+"y": 170,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_pk_passive_spread",
+"x": 170,
+"y": 170,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_pk_passive_tempo",
+"x": 198,
+"y": 170,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_pk_passive_wild",
+"x": 226,
+"y": 170,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_pk_tower_any",
+"x": 254,
+"y": 170,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_pk_tower_focus",
+"x": 282,
+"y": 170,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_pk_tower_nova",
+"x": 310,
+"y": 170,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_pk_tower_sharpshooter",
+"x": 2,
+"y": 198,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_pk_tower_siege",
+"x": 30,
+"y": 198,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_pk_tower_trapper",
+"x": 58,
+"y": 198,
+"w": 24,
+"h": 24
+},
+{
+"n": "icon_pk_tower_volley",
+"x": 86,
+"y": 198,
+"w": 24,
+"h": 24
 }
 ]

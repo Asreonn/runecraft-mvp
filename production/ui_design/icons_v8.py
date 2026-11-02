@@ -100,6 +100,34 @@ def CRYSTAL(cx, top, h):
         cx, top, cx + w, top + h * 0.32, cx + w * 0.7, top + h, cx - w * 0.7, top + h, cx - w, top + h * 0.32)
 
 
+# Tower class emblems on the 24 grid (monochrome)
+CLASS = {
+    "sharpshooter": '<circle cx="12" cy="12" r="8" ' + st(2) + '/><path d="M12 1.5 V7 M12 17 V22.5 M1.5 12 H7 M17 12 H22.5" ' + st(2) + '/><circle cx="12" cy="12" r="2.4" {fc}/>',
+    "volley": '<path d="M3 21 L10.5 7.5 M3 21 L16.5 13.5 M3 21 L13.5 11" ' + st(2) + '/>'
+              + '<path d="M10.5 3 L13 8.5 L8 7.5 Z M20.5 13 L15 15.5 L16.5 10.5 Z M17.5 6.5 L15.5 12.5 L12.5 9 Z" {fc}/>',
+    "siege": '<circle cx="11" cy="13" r="8.5" {fc}/><path d="M8 8.5 L11 12 L9 15.5 M11 12 L14.5 11.5" stroke="#000" stroke-opacity="0.5" stroke-width="1.6" fill="none"/>'
+             + '<path d="M18.5 2 L19.4 4.6 L22 5.5 L19.4 6.4 L18.5 9 L17.6 6.4 L15 5.5 L17.6 4.6 Z" {fc}/>',
+    "nova": '<circle cx="12" cy="12" r="3.6" {fc}/><circle cx="12" cy="12" r="7.4" ' + st(1.8) + ' stroke-dasharray="3 2.4"/>'
+            + '<path d="M12 0.8 V3.2 M12 20.8 V23.2 M0.8 12 H3.2 M20.8 12 H23.2 M4.1 4.1 L5.8 5.8 M18.2 18.2 L19.9 19.9 M19.9 4.1 L18.2 5.8 M5.8 18.2 L4.1 19.9" ' + st(1.8) + '/>',
+    "focus": '<path d="M2 22 L17 7" ' + st(3.4) + '/><path d="M2 22 L17 7" stroke="#000" stroke-opacity="0.35" stroke-width="1.2"/>'
+             + '<circle cx="18.5" cy="5.5" r="3.6" {fc}/><path d="M22.5 1.5 L21 3 M23 6.5 H21.8 M17.5 0.8 V2" ' + st(1.5) + '/>',
+    # an open bear trap: two jaws with teeth on a base plate
+    "trapper": '<path d="M2.5 13 A9.5 9.5 0 0 1 21.5 13" ' + st(2.2) + '/><path d="M2.5 13 A9.5 6 0 0 0 21.5 13" ' + st(2.2) + '/>'
+               + '<path d="M5.5 9.5 L7 12.2 L8.5 8 L10 11.6 L12 7.4 L14 11.6 L15.5 8 L17 12.2 L18.5 9.5" ' + st(1.6) + '/>'
+               + '<path d="M6 21.5 H18 M12 18.6 V21.5" ' + st(2.2) + '/>',
+}
+
+
+def tower_pack(cls):
+    """A crenellated turret with the class emblem carved (dark) into its body."""
+    body = ('<path d="M4 2 H8 V4.5 H10.5 V2 H13.5 V4.5 H16 V2 H20 V8 L18.5 9.5 V22.5 H5.5 V9.5 L4 8 Z" {fc}/>'
+            '<path d="M5.5 9.5 H18.5" stroke="#000" stroke-opacity="0.35" stroke-width="1.2"/>')
+    if cls is None:
+        return body + '<path d="M10 13 A2.2 2.2 0 1 1 13.2 15 C12.4 15.5 12 16 12 17 M12 19.4 V19.6" stroke="#000" stroke-opacity="0.6" stroke-width="2" stroke-linecap="round" fill="none"/>'
+    emb = CLASS[cls].replace("{c}", "#000").replace("{fc}", 'fill="#000"')
+    return body + '<g transform="translate(12 16) scale(0.36) translate(-12 -12)" opacity="0.62">%s</g>' % emb
+
+
 ICONS = {
     # ---- Fire
     "ability/fire_hit": flame(13.5, 1.5, 0.95) + HIT,
@@ -222,6 +250,35 @@ ICONS = {
         + '<path d="M18 15 C19.4 17 20.6 18.4 20.6 19.8 A2.6 2.6 0 0 1 15.4 19.8 C15.4 18.4 16.6 17 18 15 Z" {fc}/>',
     "passive/momentum": '<path d="M2 5 L9 12 L2 19 M9 5 L16 12 L9 19 M16 5 L23 12 L16 19" ' + st(2.4) + '/>',
     "passive/harvest": '<path d="M3 22 L11 14" ' + st(2.6) + '/><path d="M10 15 C6.5 8.5 9 2.5 16 1.5 C20.5 1 23.5 4 22.5 7.5 C20 4.5 15 4.5 13 8.5 C12 10.6 11.6 12.8 10 15 Z" {fc}/>',
+    # ---- Tower classes (monochrome emblems; also carved into the tower pack icons)
+    "class/sharpshooter": CLASS["sharpshooter"],
+    "class/volley": CLASS["volley"],
+    "class/siege": CLASS["siege"],
+    "class/nova": CLASS["nova"],
+    "class/focus": CLASS["focus"],
+    "class/trapper": CLASS["trapper"],
+    # ---- Pack sigils (user, 2026-11-02: every pack its own icon by kind; the tablet behind it is shared)
+    # passive packs by theme (real passive families): tempo, affliction, spread, duration, harvest, wild
+    "pack/passive_tempo": '<circle cx="12" cy="12" r="10" ' + st(2) + '/><path d="M7 7.5 L11.5 12 L7 16.5 M12.5 7.5 L17 12 L12.5 16.5" ' + st(2.4) + '/>',
+    "pack/passive_affliction": '<path d="M12 2 C6.5 2 3 5.6 3 10.4 C3 13.4 4.5 15.4 6.5 16.4 V19.5 H17.5 V16.4 C19.5 15.4 21 13.4 21 10.4 C21 5.6 17.5 2 12 2 Z" {fc}/>'
+        + '<circle cx="8.6" cy="10.6" r="2.4" fill="#000" fill-opacity="0.6"/><circle cx="15.4" cy="10.6" r="2.4" fill="#000" fill-opacity="0.6"/>'
+        + '<path d="M12 13 L10.8 15.4 H13.2 Z" fill="#000" fill-opacity="0.6"/><path d="M9 19.5 V22 M12 19.5 V22.5 M15 19.5 V22" ' + st(1.6) + '/>',
+    "pack/passive_spread": '<circle cx="12" cy="13" r="3.2" {fc}/><circle cx="3.5" cy="5" r="2.2" {fc}/><circle cx="20.5" cy="5" r="2.2" {fc}/><circle cx="12" cy="22" r="1.8" {fc}/>'
+        + '<path d="M9.6 10.8 L5.2 6.6 M14.4 10.8 L18.8 6.6 M12 16.3 V19.8" ' + st(1.8) + '/>',
+    "pack/passive_duration": '<path d="M6 2 H18 M6 22 H18 M7.5 2 C7.5 8 12 9.5 12 12 C12 14.5 7.5 16 7.5 22 M16.5 2 C16.5 8 12 9.5 12 12 C12 14.5 16.5 16 16.5 22" ' + st(2) + '/>'
+        + '<path d="M9.5 20 C9.5 18 12 16.5 12 16.5 C12 16.5 14.5 18 14.5 20 Z" {fc}/><path d="M1.5 9 A10.5 10.5 0 0 0 1.5 15 M22.5 9 A10.5 10.5 0 0 1 22.5 15" ' + st(1.6) + '/>',
+    "pack/passive_harvest": '<path d="M4 22 L12 14" ' + st(2.6) + '/><path d="M11 15 C7.5 8.5 10 2.5 17 1.5 C21.5 1 24 4 23 7.5 C20.5 4.5 16 4.5 14 8.5 C13 10.6 12.6 12.8 11 15 Z" {fc}/>'
+        + '<path d="M5 6 C6.4 8 7.6 9.4 7.6 10.8 A2.6 2.6 0 0 1 2.4 10.8 C2.4 9.4 3.6 8 5 6 Z" {fc}/>',
+    "pack/passive_wild": '<path d="M12 1.5 L14.2 9.8 L22.5 12 L14.2 14.2 L12 22.5 L9.8 14.2 L1.5 12 L9.8 9.8 Z" {fc}/>'
+        + '<path d="M19 2 L19.8 4.2 L22 5 L19.8 5.8 L19 8 L18.2 5.8 L16 5 L18.2 4.2 Z M5 16 L5.7 17.8 L7.5 18.5 L5.7 19.2 L5 21 L4.3 19.2 L2.5 18.5 L4.3 17.8 Z" {fc}/>',
+    # tower packs: a turret silhouette with the class emblem carved into it
+    "pack/tower_sharpshooter": tower_pack("sharpshooter"),
+    "pack/tower_volley": tower_pack("volley"),
+    "pack/tower_siege": tower_pack("siege"),
+    "pack/tower_nova": tower_pack("nova"),
+    "pack/tower_focus": tower_pack("focus"),
+    "pack/tower_trapper": tower_pack("trapper"),
+    "pack/tower_any": tower_pack(None),
 }
 
 
