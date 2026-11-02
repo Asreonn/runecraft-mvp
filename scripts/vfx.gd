@@ -16,60 +16,6 @@ var numbers: Dictionary = {}    # enemy id -> {amount, el, t}
 var floaters: Array = []
 var field_nodes: Dictionary = {}
 var rng := RandomNumberGenerator.new()
-const GRAFT_POOL_SIZE := 8
-const GRAFT_LIFE := 0.22
-var graft_pool: Array = []
-var graft_next := -1.0
-
-
-## Reuse Penpot ring meshes/materials. Global <= 12.5 pulses/s, per target <= 4/s.
-func graft_pulse(e, rune_id: String) -> void:
-	if game.now < graft_next or game.now < float(e.get_meta("graft_pulse_next", -1.0)):
-		return
-	if not game.cell_visible(e.cell()):
-		return
-	var record = null
-	for r in graft_pool:
-		if float(r.age) >= GRAFT_LIFE:
-			record = r
-			break
-	if record == null:
-		if graft_pool.size() >= GRAFT_POOL_SIZE:
-			return
-		var mesh := MeshInstance3D.new()
-		var quad := QuadMesh.new()
-		quad.size = Vector2.ONE
-		mesh.mesh = quad
-		var mat := StandardMaterial3D.new()
-		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
-		mat.albedo_texture = _vfx_tex("vfx_ring")
-		mat.cull_mode = BaseMaterial3D.CULL_DISABLED
-		mesh.material_override = mat
-		mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		mesh.rotation.x = -PI * 0.5
-		add_child(mesh)
-		record = {"node": mesh, "mat": mat, "age": GRAFT_LIFE}
-		graft_pool.append(record)
-	graft_next = game.now + 0.08
-	e.set_meta("graft_pulse_next", game.now + 0.25)
-	record.age = 0.0
-	record.mat.albedo_color = Color(game.rune_colors(rune_id).glow)
-	record.node.position = e.global_position + Vector3(0, 0.12, 0)
-	record.node.scale = Vector3.ONE * 0.5
-	record.node.visible = true
-
-
-func _update_graft_pulses(dt: float) -> void:
-	for r in graft_pool:
-		if float(r.age) >= GRAFT_LIFE:
-			continue
-		r.age += dt
-		var a := clampf(float(r.age) / GRAFT_LIFE, 0.0, 1.0)
-		r.node.scale = Vector3.ONE * lerpf(0.5, 1.1, a)
-		r.mat.albedo_color.a = (1.0 - a) * 0.65
-		r.node.visible = a < 1.0
 
 
 func setup(g, camera: Camera3D) -> void:
@@ -275,7 +221,7 @@ func area(at: Vector3, r: float, el: String) -> void:
 			var c := c0 + Vector2i(dx, dy)
 			var q := Vector2(clampf(tp.x, c.x - 0.5, c.x + 0.5), clampf(tp.y, c.y - 0.5, c.y + 0.5))
 			if (q - tp).length() <= r or c == c0:
-				cell_flash(c, col(el, "hot"), 0.45, 0.04 * (absi(dx) + absi(dy)))
+				cell_flash(c, col(el), 0.45, 0.04 * (absi(dx) + absi(dy)))   # mid tone: "hot" ice is near-white
 	particles(at + Vector3(0, 0.2, 0), col(el, "hot"), col(el), 18, 3.0, 0.09, 0.5, -6.0, 70.0)
 
 
@@ -425,6 +371,8 @@ func focus(e) -> void:
 
 
 ## Ground fields fill exactly one grid cell: a glowing square slab with a brighter rim, on the cell's level.
+## Kept dim enough that enemies standing on it stay readable (user, 2026-11-02: cell highlights must not hide enemies;
+## the old emission 1.2 + additive rim 0.85 bloomed to near-white).
 func field_start(f: Dictionary) -> void:
 	var c: Color = {"fire_trail": col("fire"), "lava_pool": col("lava"), "crater": Color(0.45, 0.32, 0.22)}.get(f.kind, col("arcane"))
 	var cell := Vector2i(roundi(f.pos.x), roundi(-f.pos.y))
@@ -434,7 +382,7 @@ func field_start(f: Dictionary) -> void:
 	var m := add_mat(c, 0.5, false).duplicate() as StandardMaterial3D
 	m.emission_enabled = true
 	m.emission = c
-	m.emission_energy_multiplier = 1.2
+	m.emission_energy_multiplier = 0.45
 	var slab := MeshInstance3D.new()
 	var bm := BoxMesh.new()
 	bm.size = Vector3(1.72, 0.03, 1.72)
@@ -442,11 +390,11 @@ func field_start(f: Dictionary) -> void:
 	slab.material_override = m
 	slab.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	root.add_child(slab)
-	var rim_m := add_mat(col(_el_of(f.kind), "hot"), 0.85, true)
+	var rim_m := add_mat(col(_el_of(f.kind), "hot"), 0.45, true)
 	for k in 4:
 		var rim := MeshInstance3D.new()
 		var rb := BoxMesh.new()
-		rb.size = Vector3(1.84, 0.05, 0.08) if k < 2 else Vector3(0.08, 0.05, 1.84)
+		rb.size = Vector3(1.84, 0.04, 0.05) if k < 2 else Vector3(0.05, 0.04, 1.84)
 		rim.mesh = rb
 		rim.material_override = rim_m
 		rim.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -502,19 +450,11 @@ func float_text(at: Vector3, text: String, c: Color, size := 34) -> void:
 
 # ------------------------------------------------------------------ update
 
-func _has_active_graft_pulses() -> bool:
-	for record: Dictionary in graft_pool:
-		if float(record.age) < GRAFT_LIFE:
-			return true
-	return false
-
-
 func _process(dt: float) -> void:
 	# No timers or callbacks exist without records; retain the last ribbon clear.
-	if movers.is_empty() and links.is_empty() and fx.is_empty() and numbers.is_empty() and floaters.is_empty() and field_nodes.is_empty() and link_mesh.get_surface_count() == 0 and not _has_active_graft_pulses():
+	if movers.is_empty() and links.is_empty() and fx.is_empty() and numbers.is_empty() and floaters.is_empty() and field_nodes.is_empty() and link_mesh.get_surface_count() == 0:
 		return
 	var sdt: float = dt * game.time_mult()   # world VFX follow the simulation speed (paused -> frozen)
-	_update_graft_pulses(sdt)
 	_update_movers(sdt)
 	_update_fx(sdt)
 	_draw_links(sdt)
@@ -538,7 +478,7 @@ func _process(dt: float) -> void:
 		var fn: Dictionary = field_nodes[id]
 		var f: Dictionary = fn.f
 		var a := clampf(float(f.left) / maxf(float(f.dur), 0.01), 0.0, 1.0)
-		(fn.mat as StandardMaterial3D).albedo_color.a = 0.55 * minf(1.0, a * 3.0)
+		(fn.mat as StandardMaterial3D).albedo_color.a = 0.4 * minf(1.0, a * 3.0)
 
 
 func _update_movers(dt: float) -> void:
@@ -596,7 +536,8 @@ func _update_fx(dt: float) -> void:
 			"spin":
 				n.rotation.y += dt * 5.0
 			"cell":
-				f.mat.albedo_color.a = 0.0 if t < 0.0 else 0.75 * (1.0 - t) * minf(1.0, t * 8.0 + 0.3)
+				# additive cell tint stays under enemies (user, 2026-11-02: area cells must not hide them; was 0.75)
+				f.mat.albedo_color.a = 0.0 if t < 0.0 else 0.35 * (1.0 - t) * minf(1.0, t * 8.0 + 0.3)
 		if f.age >= f.life:
 			fx.erase(f)
 			n.queue_free()

@@ -206,12 +206,32 @@ func strongest_siphon(payload: Array):
 	return best
 
 
+## Grafted ops that just ran, grouped per tower and donor rune family, for the badges above the tower's rune
+## (ui/graft_badges.gd). Triggers closer than GRAFT_GROUP_S merge into one pop; the target itself shows only real
+## results (freeze, death, chain), never a cue per trigger (user, 2026-11-02).
+const GRAFT_GROUP_S := 0.25
+var graft_recent: Dictionary = {}     # tower id -> {rune id: {"t": last trigger, "pop": start of the merged pop, "g": grade}}
+
+
 func graft_trigger(o: Dictionary, e, ctx: Dictionary) -> void:
 	if int(o.get("depth", 0)) <= 0:
 		return
 	count("graft_trigger")
-	if e != null:
-		game.vfx.graft_pulse(e, str(o.get("rune", "mana")))
+	var tower := int(ctx.get("tower", -1))
+	if tower < 0:
+		return
+	var rid := str(o.get("rune", "mana"))
+	var per: Dictionary = graft_recent.get(tower, {})
+	var rec = per.get(rid)
+	if rec == null:
+		rec = {"t": -INF, "pop": -INF, "g": int(o.get("grade", 1))}
+		per[rid] = rec
+	if game.now - float(rec.t) > GRAFT_GROUP_S:
+		rec.pop = game.now                       # a new burst; triggers inside one burst share this pop
+		count("graft_burst")
+	rec.t = game.now
+	rec.g = maxi(int(rec.g), int(o.get("grade", 1)))
+	graft_recent[tower] = per
 
 
 ## Every reaction runs at most once; a held queue is owned by the enclosing tick/hit event.

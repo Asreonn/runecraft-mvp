@@ -72,6 +72,7 @@ var tower_card: Control
 var tower_ring: Control                 # the selected tower's options, around the tower in the world (tower_ring.gd)
 var counters: Dictionary = {}           # top-left stock counters: key -> [number label, small label]
 var castle_bar: Control                 # castle HP bar above the castle (castle_bar.gd)
+var graft_badges: Control               # which donor families fire, above each tower's rune (graft_badges.gd)
 var sock_slot
 var tower_name: Label
 var tower_info: Label

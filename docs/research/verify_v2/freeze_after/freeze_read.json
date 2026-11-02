@@ -1,0 +1,16 @@
+{
+ "1": {
+  "episodes": 21,
+  "frames_median": 37,
+  "real_ms_max": 990.437,
+  "real_ms_median": 656.809,
+  "real_ms_min": 604.895
+ },
+ "3": {
+  "episodes": 42,
+  "frames_median": 15,
+  "real_ms_max": 496.011,
+  "real_ms_median": 356.881,
+  "real_ms_min": 191.59
+ }
+}

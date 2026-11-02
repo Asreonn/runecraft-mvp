@@ -169,26 +169,31 @@ func run(game, t) -> void:
 			t.check(cb.gen_limit({"depth": 40}) == int(game.spec.budgets.max_generation_hard), "mini graft generation cap remains bounded")
 			cb.minis.clear_owner(int(ctx.tower))
 			t.check(cb.minis.list.is_empty(), "clearing owner drops mini units and pending records")
-	# Burst pressure cannot allocate beyond the cue pool; timers advance without animations expiring.
-	var cue = _enemy(game)
-	if tower != null:
-		cue.position = tower.position
-	var fx = game.vfx
+	# Graft cue (user, 2026-11-02): triggers are grouped per tower and donor family for the badges above the
+	# tower's rune; a burst inside GRAFT_GROUP_S is one pop; the target gets no per-trigger cue.
+	var cb2 = game.combat
+	cb2.graft_recent.clear()
+	var g_op := {"depth": 1, "rune": "ice", "grade": 3}
 	game.now += 1.0
-	fx.graft_pulse(cue, "ice")
-	var next: float = fx.graft_next
-	var pool_size: int = fx.graft_pool.size()
-	fx.graft_pulse(cue, "ice")
-	t.check(fx.graft_next == next and fx.graft_pool.size() == pool_size, "graft cue global rate limit suppresses immediate repeat")
-	game.now += 0.09
-	fx.graft_pulse(cue, "ice")
-	t.check(fx.graft_next == next, "graft cue per-target cooldown suppresses repeat after global interval")
-	for i in 20:
-		var other = _enemy(game)
-		other.position = cue.position
-		game.now += 0.09
-		fx.graft_pulse(other, "fire")
-	t.check(fx.graft_pool.size() <= fx.GRAFT_POOL_SIZE, "graft cue pool remains bounded under burst pressure", str(fx.graft_pool.size()))
-	fx._update_graft_pulses(1.0)
-	t.check(fx.graft_pool.all(func(record): return not record.node.visible), "expired graft cues are hidden for reuse")
+	var bursts0: float = cb2.stats.get("graft_burst", 0)
+	for i in 30:
+		cb2.graft_trigger(g_op, null, {"tower": 7})
+	t.check(cb2.stats.get("graft_burst", 0) - bursts0 == 1, "30 triggers in one instant are one burst", str(cb2.stats.get("graft_burst", 0) - bursts0))
+	var pop0: float = cb2.graft_recent[7]["ice"].pop
+	game.now += cb2.GRAFT_GROUP_S * 0.5
+	cb2.graft_trigger(g_op, null, {"tower": 7})
+	t.check(cb2.graft_recent[7]["ice"].pop == pop0, "a trigger inside the group window keeps the same pop")
+	game.now += cb2.GRAFT_GROUP_S * 2.0
+	cb2.graft_trigger(g_op, null, {"tower": 7})
+	t.check(cb2.graft_recent[7]["ice"].pop > pop0, "a later trigger starts a new pop")
+	cb2.graft_trigger({"depth": 2, "rune": "electric", "grade": 3}, null, {"tower": 7})
+	cb2.graft_trigger({"depth": 0, "rune": "fire", "grade": 5}, null, {"tower": 7})
+	t.check(cb2.graft_recent[7].size() == 2, "families are grouped; root ops (depth 0) are not grafts", str(cb2.graft_recent[7].keys()))
+	t.check(game.vfx.get_child_count() >= 0 and not "graft_pool" in game.vfx, "no per-target graft ring remains in the VFX layer")
+	var badges = preload("res://ui/graft_badges.gd").new()
+	badges.setup(game)
+	t.check(badges.badges(7).size() == 2, "badge layer lists both families of the tower")
+	game.now += badges.LINGER + 0.1
+	t.check(badges.badges(7).is_empty() and not cb2.graft_recent.has(7), "families expire after LINGER and the record is dropped")
+	badges.free()
 	t.finish()

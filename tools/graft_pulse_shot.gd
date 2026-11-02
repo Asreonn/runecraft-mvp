@@ -1,6 +1,6 @@
 extends SceneTree
-## Readability check of the in-game graft trigger cue (mechanics v3): four towers with many grafts on the classic
-## map fight a real wave; captures a burst of frames at the normal camera so many pulses at once can be judged.
+## Readability check of the graft trigger cue (badges above the tower's rune, ui/graft_badges.gd): four towers with
+## many grafts on the classic map fight a real wave; captures frames while several towers show badges.
 ##   gamescope --backend headless -w 1920 -h 1080 -- godot --path . --resolution 1920x1080 --script res://tools/graft_pulse_shot.gd -- --world classic --seed 3 --shot DIR
 
 const RECIPES := ["fire5{fire_hit:[electric3, ice3], burn:[poison3]}", "electric5{electric_hit:[water2], chain:[ice3, fire3]}",
@@ -52,27 +52,36 @@ func _run() -> void:
 	var t1 := Time.get_ticks_msec()
 	while taken < 6 and Time.get_ticks_msec() - t1 < 40000:
 		await process_frame
-		var live := 0
-		for r in game.vfx.graft_pool:
-			if float(r.age) < 0.1:
-				live += 1
-		if live == 0:
-			continue                              # capture only frames that show a fresh trigger cue
-		var at: Vector3 = Vector3.ZERO
-		for r in game.vfx.graft_pool:
-			if float(r.age) < 0.1:
-				at = r.node.position
-		var cell: Vector2i = game.wb.world_to_cell(at)
-		print("PULSE_AT cell=%s on_path=%s" % [cell, cell in game.map.path])
-		game.cam_rig.focus(at, 10.0)
+		if game.combat.graft_recent.size() < 2:
+			continue                              # capture while at least two towers show graft badges
+		var mid := Vector3.ZERO
+		for c in built:
+			mid += game.cell_world(c)
+		game.cam_rig.focus(mid / maxf(1.0, built.size()), 12.0)
 		game.cam_rig.snap_now()
 		await process_frame
 		var k := taken
 		taken += 1
 		await RenderingServer.frame_post_draw
-		root.get_texture().get_image().save_png("%s/pulse_%d.png" % [shot, k])
-		for _f in 4:
+		root.get_texture().get_image().save_png("%s/badges_%d.png" % [shot, k])
+		for _f in 12:
 			await process_frame
-	print("GRAFT_PULSE towers=%d graft_triggers=%d pulses_pool=%d" % [built.size(), int(game.combat.stats.get("graft_trigger", 0)), game.vfx.graft_pool.size()])
+	# ground fields (fire trail, lava pool) under walking enemies: do the cell highlights hide the enemies?
+	var fields := 0
+	var t2 := Time.get_ticks_msec()
+	while fields < 3 and Time.get_ticks_msec() - t2 < 30000:
+		await process_frame
+		if game.vfx.field_nodes.is_empty():
+			continue
+		var fn: Dictionary = game.vfx.field_nodes.values()[0]
+		game.cam_rig.focus(fn.node.position, 7.0)
+		game.cam_rig.snap_now()
+		await process_frame
+		await RenderingServer.frame_post_draw
+		root.get_texture().get_image().save_png("%s/fields_%d.png" % [shot, fields])
+		fields += 1
+		for _f in 20:
+			await process_frame
+	print("GRAFT_BADGES towers=%d graft_triggers=%d bursts=%d shots=%d field_shots=%d" % [built.size(), int(game.combat.stats.get("graft_trigger", 0)), int(game.combat.stats.get("graft_burst", 0)), taken, fields])
 	quit(0)
 
