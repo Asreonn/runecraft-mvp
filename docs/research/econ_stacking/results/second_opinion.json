@@ -1,0 +1,1995 @@
+{
+  "rows": [
+    {
+      "status": "burn",
+      "case": "identical",
+      "mode": "single_a",
+      "stagger": 0.5,
+      "python_damage": 8.100000000000001,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 9.000000000000002,
+      "godot_damage": 9.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 9.0,
+        "rule": "independent one-second DoTs, one stack per application"
+      }
+    },
+    {
+      "status": "burn",
+      "case": "identical",
+      "mode": "single_b",
+      "stagger": 0.5,
+      "python_damage": 8.100000000000001,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 9.000000000000002,
+      "godot_damage": 9.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 9.0,
+        "rule": "independent one-second DoTs, one stack per application"
+      }
+    },
+    {
+      "status": "burn",
+      "case": "identical",
+      "mode": "pair",
+      "stagger": 0.5,
+      "python_damage": 8.100000000000001,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 9.000000000000002,
+      "godot_damage": 9.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 18.0,
+        "rule": "independent one-second DoTs, one stack per application"
+      }
+    },
+    {
+      "status": "burn",
+      "case": "identical",
+      "mode": "reversed",
+      "stagger": 0.5,
+      "python_damage": 8.100000000000001,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 9.000000000000002,
+      "godot_damage": 9.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 18.0,
+        "rule": "independent one-second DoTs, one stack per application"
+      }
+    },
+    {
+      "status": "burn",
+      "case": "different_grade",
+      "mode": "single_a",
+      "stagger": 0.5,
+      "python_damage": 6.75,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 7.5,
+      "godot_damage": 7.5,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 7.5,
+        "rule": "independent one-second DoTs, one stack per application"
+      }
+    },
+    {
+      "status": "burn",
+      "case": "different_grade",
+      "mode": "single_b",
+      "stagger": 0.5,
+      "python_damage": 8.100000000000001,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 9.000000000000002,
+      "godot_damage": 9.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 9.0,
+        "rule": "independent one-second DoTs, one stack per application"
+      }
+    },
+    {
+      "status": "burn",
+      "case": "different_grade",
+      "mode": "pair",
+      "stagger": 0.5,
+      "python_damage": 14.850000000000001,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 16.5,
+      "godot_damage": 16.5,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 16.5,
+        "rule": "independent one-second DoTs, one stack per application"
+      }
+    },
+    {
+      "status": "burn",
+      "case": "different_grade",
+      "mode": "reversed",
+      "stagger": 0.5,
+      "python_damage": 14.850000000000001,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 16.5,
+      "godot_damage": 16.5,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 16.5,
+        "rule": "independent one-second DoTs, one stack per application"
+      }
+    },
+    {
+      "status": "burn",
+      "case": "different_hosts",
+      "mode": "single_a",
+      "stagger": 0.5,
+      "python_damage": 5.669999999999999,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 6.299999999999999,
+      "godot_damage": 6.3,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 6.300000000000001,
+        "rule": "independent one-second DoTs, one stack per application"
+      }
+    },
+    {
+      "status": "burn",
+      "case": "different_hosts",
+      "mode": "single_b",
+      "stagger": 0.5,
+      "python_damage": 5.669999999999999,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 6.299999999999999,
+      "godot_damage": 6.3,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 6.300000000000001,
+        "rule": "independent one-second DoTs, one stack per application"
+      }
+    },
+    {
+      "status": "burn",
+      "case": "different_hosts",
+      "mode": "pair",
+      "stagger": 0.5,
+      "python_damage": 11.34,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 12.6,
+      "godot_damage": 12.6,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 12.600000000000001,
+        "rule": "independent one-second DoTs, one stack per application"
+      }
+    },
+    {
+      "status": "burn",
+      "case": "different_hosts",
+      "mode": "reversed",
+      "stagger": 0.5,
+      "python_damage": 11.34,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 12.6,
+      "godot_damage": 12.6,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 12.600000000000001,
+        "rule": "independent one-second DoTs, one stack per application"
+      }
+    },
+    {
+      "status": "burn",
+      "case": "simultaneous_identical",
+      "mode": "pair",
+      "stagger": 0.0,
+      "python_damage": 8.100000000000001,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 9.000000000000002,
+      "godot_damage": 9.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 18.0,
+        "rule": "independent one-second DoTs, one stack per application"
+      }
+    },
+    {
+      "status": "poison",
+      "case": "identical",
+      "mode": "single_a",
+      "stagger": 0.5,
+      "python_damage": 25.2,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 28.0,
+      "godot_damage": 28.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 28.0,
+        "rule": "independent one-second DoTs, one stack per application"
+      }
+    },
+    {
+      "status": "poison",
+      "case": "identical",
+      "mode": "single_b",
+      "stagger": 0.5,
+      "python_damage": 25.2,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 28.0,
+      "godot_damage": 28.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 28.0,
+        "rule": "independent one-second DoTs, one stack per application"
+      }
+    },
+    {
+      "status": "poison",
+      "case": "identical",
+      "mode": "pair",
+      "stagger": 0.5,
+      "python_damage": 37.800000000000004,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 42.00000000000001,
+      "godot_damage": 42.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 56.0,
+        "rule": "independent one-second DoTs, one stack per application"
+      }
+    },
+    {
+      "status": "poison",
+      "case": "identical",
+      "mode": "reversed",
+      "stagger": 0.5,
+      "python_damage": 37.800000000000004,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 42.00000000000001,
+      "godot_damage": 42.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 56.0,
+        "rule": "independent one-second DoTs, one stack per application"
+      }
+    },
+    {
+      "status": "poison",
+      "case": "different_grade",
+      "mode": "single_a",
+      "stagger": 0.5,
+      "python_damage": 19.8,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 22.0,
+      "godot_damage": 22.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 22.0,
+        "rule": "independent one-second DoTs, one stack per application"
+      }
+    },
+    {
+      "status": "poison",
+      "case": "different_grade",
+      "mode": "single_b",
+      "stagger": 0.5,
+      "python_damage": 25.2,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 28.0,
+      "godot_damage": 28.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 28.0,
+        "rule": "independent one-second DoTs, one stack per application"
+      }
+    },
+    {
+      "status": "poison",
+      "case": "different_grade",
+      "mode": "pair",
+      "stagger": 0.5,
+      "python_damage": 45.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 50.0,
+      "godot_damage": 50.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 50.0,
+        "rule": "independent one-second DoTs, one stack per application"
+      }
+    },
+    {
+      "status": "poison",
+      "case": "different_grade",
+      "mode": "reversed",
+      "stagger": 0.5,
+      "python_damage": 45.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 50.0,
+      "godot_damage": 50.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 50.0,
+        "rule": "independent one-second DoTs, one stack per application"
+      }
+    },
+    {
+      "status": "poison",
+      "case": "different_hosts",
+      "mode": "single_a",
+      "stagger": 0.5,
+      "python_damage": 17.639999999999997,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 19.599999999999998,
+      "godot_damage": 19.6,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 19.6,
+        "rule": "independent one-second DoTs, one stack per application"
+      }
+    },
+    {
+      "status": "poison",
+      "case": "different_hosts",
+      "mode": "single_b",
+      "stagger": 0.5,
+      "python_damage": 17.639999999999997,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 19.599999999999998,
+      "godot_damage": 19.6,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 19.6,
+        "rule": "independent one-second DoTs, one stack per application"
+      }
+    },
+    {
+      "status": "poison",
+      "case": "different_hosts",
+      "mode": "pair",
+      "stagger": 0.5,
+      "python_damage": 35.279999999999994,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 39.199999999999996,
+      "godot_damage": 39.2,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 39.2,
+        "rule": "independent one-second DoTs, one stack per application"
+      }
+    },
+    {
+      "status": "poison",
+      "case": "different_hosts",
+      "mode": "reversed",
+      "stagger": 0.5,
+      "python_damage": 35.279999999999994,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 39.199999999999996,
+      "godot_damage": 39.2,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 39.2,
+        "rule": "independent one-second DoTs, one stack per application"
+      }
+    },
+    {
+      "status": "poison",
+      "case": "simultaneous_identical",
+      "mode": "pair",
+      "stagger": 0.0,
+      "python_damage": 37.800000000000004,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 42.00000000000001,
+      "godot_damage": 42.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 56.0,
+        "rule": "independent one-second DoTs, one stack per application"
+      }
+    },
+    {
+      "status": "slow",
+      "case": "identical",
+      "mode": "single_a",
+      "stagger": 0.5,
+      "python_damage": 0.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 0.0,
+      "godot_damage": 0.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 0,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)",
+        "distance_tiles": 4.7
+      }
+    },
+    {
+      "status": "slow",
+      "case": "identical",
+      "mode": "single_b",
+      "stagger": 0.5,
+      "python_damage": 0.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 0.0,
+      "godot_damage": 0.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 0,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)",
+        "distance_tiles": 4.7
+      }
+    },
+    {
+      "status": "slow",
+      "case": "identical",
+      "mode": "pair",
+      "stagger": 0.5,
+      "python_damage": 0.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 0.0,
+      "godot_damage": 0.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 0,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)",
+        "distance_tiles": 4.4675
+      }
+    },
+    {
+      "status": "slow",
+      "case": "identical",
+      "mode": "reversed",
+      "stagger": 0.5,
+      "python_damage": 0.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 0.0,
+      "godot_damage": 0.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 0,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)",
+        "distance_tiles": 4.4675
+      }
+    },
+    {
+      "status": "slow",
+      "case": "different_grade",
+      "mode": "single_a",
+      "stagger": 0.5,
+      "python_damage": 0.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 0.0,
+      "godot_damage": 0.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 0,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)",
+        "distance_tiles": 4.7749999999999995
+      }
+    },
+    {
+      "status": "slow",
+      "case": "different_grade",
+      "mode": "single_b",
+      "stagger": 0.5,
+      "python_damage": 0.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 0.0,
+      "godot_damage": 0.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 0,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)",
+        "distance_tiles": 4.7
+      }
+    },
+    {
+      "status": "slow",
+      "case": "different_grade",
+      "mode": "pair",
+      "stagger": 0.5,
+      "python_damage": 0.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 0.0,
+      "godot_damage": 0.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 0,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)",
+        "distance_tiles": 4.52375
+      }
+    },
+    {
+      "status": "slow",
+      "case": "different_grade",
+      "mode": "reversed",
+      "stagger": 0.5,
+      "python_damage": 0.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 0.0,
+      "godot_damage": 0.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 0,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)",
+        "distance_tiles": 4.53125
+      }
+    },
+    {
+      "status": "slow",
+      "case": "different_hosts",
+      "mode": "single_a",
+      "stagger": 0.5,
+      "python_damage": 0.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 0.0,
+      "godot_damage": 0.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 0,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)",
+        "distance_tiles": 4.745
+      }
+    },
+    {
+      "status": "slow",
+      "case": "different_hosts",
+      "mode": "single_b",
+      "stagger": 0.5,
+      "python_damage": 0.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 0.0,
+      "godot_damage": 0.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 0,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)",
+        "distance_tiles": 4.745
+      }
+    },
+    {
+      "status": "slow",
+      "case": "different_hosts",
+      "mode": "pair",
+      "stagger": 0.5,
+      "python_damage": 0.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 0.0,
+      "godot_damage": 0.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 0,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)",
+        "distance_tiles": 4.53876875
+      }
+    },
+    {
+      "status": "slow",
+      "case": "different_hosts",
+      "mode": "reversed",
+      "stagger": 0.5,
+      "python_damage": 0.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 0.0,
+      "godot_damage": 0.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 0,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)",
+        "distance_tiles": 4.53876875
+      }
+    },
+    {
+      "status": "slow",
+      "case": "simultaneous_identical",
+      "mode": "pair",
+      "stagger": 0.0,
+      "python_damage": 0.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 0.0,
+      "godot_damage": 0.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 0,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)",
+        "distance_tiles": 4.49
+      }
+    },
+    {
+      "status": "cold",
+      "case": "identical",
+      "mode": "single_a",
+      "stagger": 0.5,
+      "python_damage": 0.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 0.0,
+      "godot_damage": 0.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 0,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "cold",
+      "case": "identical",
+      "mode": "single_b",
+      "stagger": 0.5,
+      "python_damage": 0.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 0.0,
+      "godot_damage": 0.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 0,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "cold",
+      "case": "identical",
+      "mode": "pair",
+      "stagger": 0.5,
+      "python_damage": 0.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 0.0,
+      "godot_damage": 0.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 0,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "cold",
+      "case": "identical",
+      "mode": "reversed",
+      "stagger": 0.5,
+      "python_damage": 0.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 0.0,
+      "godot_damage": 0.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 0,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "cold",
+      "case": "different_grade",
+      "mode": "single_a",
+      "stagger": 0.5,
+      "python_damage": 0.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 0.0,
+      "godot_damage": 0.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 0,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "cold",
+      "case": "different_grade",
+      "mode": "single_b",
+      "stagger": 0.5,
+      "python_damage": 0.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 0.0,
+      "godot_damage": 0.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 0,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "cold",
+      "case": "different_grade",
+      "mode": "pair",
+      "stagger": 0.5,
+      "python_damage": 0.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 0.0,
+      "godot_damage": 0.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 0,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "cold",
+      "case": "different_grade",
+      "mode": "reversed",
+      "stagger": 0.5,
+      "python_damage": 0.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 0.0,
+      "godot_damage": 0.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 0,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "cold",
+      "case": "different_hosts",
+      "mode": "single_a",
+      "stagger": 0.5,
+      "python_damage": 0.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 0.0,
+      "godot_damage": 0.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 0,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "cold",
+      "case": "different_hosts",
+      "mode": "single_b",
+      "stagger": 0.5,
+      "python_damage": 0.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 0.0,
+      "godot_damage": 0.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 0,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "cold",
+      "case": "different_hosts",
+      "mode": "pair",
+      "stagger": 0.5,
+      "python_damage": 0.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 0.0,
+      "godot_damage": 0.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 0,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "cold",
+      "case": "different_hosts",
+      "mode": "reversed",
+      "stagger": 0.5,
+      "python_damage": 0.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 0.0,
+      "godot_damage": 0.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 0,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "cold",
+      "case": "simultaneous_identical",
+      "mode": "pair",
+      "stagger": 0.0,
+      "python_damage": 0.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 0.0,
+      "godot_damage": 0.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 0,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "bleed",
+      "case": "identical",
+      "mode": "single_a",
+      "stagger": 0.5,
+      "python_damage": 13.500000000000055,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 15.00000000000006,
+      "godot_damage": 15.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 15.0,
+        "rule": "independent per-tile bleed at 0.5 tiles/s"
+      }
+    },
+    {
+      "status": "bleed",
+      "case": "identical",
+      "mode": "single_b",
+      "stagger": 0.5,
+      "python_damage": 13.500000000000055,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 15.00000000000006,
+      "godot_damage": 15.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 15.0,
+        "rule": "independent per-tile bleed at 0.5 tiles/s"
+      }
+    },
+    {
+      "status": "bleed",
+      "case": "identical",
+      "mode": "pair",
+      "stagger": 0.5,
+      "python_damage": 18.5625,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 20.625,
+      "godot_damage": 20.625,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 30.0,
+        "rule": "independent per-tile bleed at 0.5 tiles/s"
+      }
+    },
+    {
+      "status": "bleed",
+      "case": "identical",
+      "mode": "reversed",
+      "stagger": 0.5,
+      "python_damage": 18.5625,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 20.625,
+      "godot_damage": 20.625,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 30.0,
+        "rule": "independent per-tile bleed at 0.5 tiles/s"
+      }
+    },
+    {
+      "status": "bleed",
+      "case": "different_grade",
+      "mode": "single_a",
+      "stagger": 0.5,
+      "python_damage": 9.89999999999996,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 10.999999999999956,
+      "godot_damage": 11.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 11.0,
+        "rule": "independent per-tile bleed at 0.5 tiles/s"
+      }
+    },
+    {
+      "status": "bleed",
+      "case": "different_grade",
+      "mode": "single_b",
+      "stagger": 0.5,
+      "python_damage": 13.500000000000055,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 15.00000000000006,
+      "godot_damage": 15.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 15.0,
+        "rule": "independent per-tile bleed at 0.5 tiles/s"
+      }
+    },
+    {
+      "status": "bleed",
+      "case": "different_grade",
+      "mode": "pair",
+      "stagger": 0.5,
+      "python_damage": 23.399999999999977,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 25.999999999999975,
+      "godot_damage": 26.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 26.0,
+        "rule": "independent per-tile bleed at 0.5 tiles/s"
+      }
+    },
+    {
+      "status": "bleed",
+      "case": "different_grade",
+      "mode": "reversed",
+      "stagger": 0.5,
+      "python_damage": 23.400000000000066,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 26.00000000000007,
+      "godot_damage": 26.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 26.0,
+        "rule": "independent per-tile bleed at 0.5 tiles/s"
+      }
+    },
+    {
+      "status": "bleed",
+      "case": "different_hosts",
+      "mode": "single_a",
+      "stagger": 0.5,
+      "python_damage": 9.449999999999969,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 10.499999999999966,
+      "godot_damage": 10.5,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 10.5,
+        "rule": "independent per-tile bleed at 0.5 tiles/s"
+      }
+    },
+    {
+      "status": "bleed",
+      "case": "different_hosts",
+      "mode": "single_b",
+      "stagger": 0.5,
+      "python_damage": 9.449999999999969,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 10.499999999999966,
+      "godot_damage": 10.5,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 10.5,
+        "rule": "independent per-tile bleed at 0.5 tiles/s"
+      }
+    },
+    {
+      "status": "bleed",
+      "case": "different_hosts",
+      "mode": "pair",
+      "stagger": 0.5,
+      "python_damage": 18.899999999999903,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 20.99999999999989,
+      "godot_damage": 20.9999999999998,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 21.0,
+        "rule": "independent per-tile bleed at 0.5 tiles/s"
+      }
+    },
+    {
+      "status": "bleed",
+      "case": "different_hosts",
+      "mode": "reversed",
+      "stagger": 0.5,
+      "python_damage": 18.899999999999903,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 20.99999999999989,
+      "godot_damage": 20.9999999999998,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 21.0,
+        "rule": "independent per-tile bleed at 0.5 tiles/s"
+      }
+    },
+    {
+      "status": "bleed",
+      "case": "simultaneous_identical",
+      "mode": "pair",
+      "stagger": 0.0,
+      "python_damage": 16.875,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 18.75,
+      "godot_damage": 18.75,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 30.0,
+        "rule": "independent per-tile bleed at 0.5 tiles/s"
+      }
+    },
+    {
+      "status": "wet",
+      "case": "identical",
+      "mode": "single_a",
+      "stagger": 0.5,
+      "python_damage": 58.5,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 65.0,
+      "godot_damage": 65.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 65.0,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "wet",
+      "case": "identical",
+      "mode": "single_b",
+      "stagger": 0.5,
+      "python_damage": 58.5,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 65.0,
+      "godot_damage": 65.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 65.0,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "wet",
+      "case": "identical",
+      "mode": "pair",
+      "stagger": 0.5,
+      "python_damage": 58.5,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 65.0,
+      "godot_damage": 65.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 87.5,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "wet",
+      "case": "identical",
+      "mode": "reversed",
+      "stagger": 0.5,
+      "python_damage": 58.5,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 65.0,
+      "godot_damage": 65.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 87.5,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "wet",
+      "case": "different_grade",
+      "mode": "single_a",
+      "stagger": 0.5,
+      "python_damage": 58.5,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 65.0,
+      "godot_damage": 65.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 65.0,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "wet",
+      "case": "different_grade",
+      "mode": "single_b",
+      "stagger": 0.5,
+      "python_damage": 58.5,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 65.0,
+      "godot_damage": 65.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 65.0,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "wet",
+      "case": "different_grade",
+      "mode": "pair",
+      "stagger": 0.5,
+      "python_damage": 58.5,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 65.0,
+      "godot_damage": 65.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 87.5,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "wet",
+      "case": "different_grade",
+      "mode": "reversed",
+      "stagger": 0.5,
+      "python_damage": 58.5,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 65.0,
+      "godot_damage": 65.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 87.5,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "wet",
+      "case": "different_hosts",
+      "mode": "single_a",
+      "stagger": 0.5,
+      "python_damage": 58.5,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 65.0,
+      "godot_damage": 65.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 65.0,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "wet",
+      "case": "different_hosts",
+      "mode": "single_b",
+      "stagger": 0.5,
+      "python_damage": 58.5,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 65.0,
+      "godot_damage": 65.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 65.0,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "wet",
+      "case": "different_hosts",
+      "mode": "pair",
+      "stagger": 0.5,
+      "python_damage": 58.5,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 65.0,
+      "godot_damage": 65.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 87.5,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "wet",
+      "case": "different_hosts",
+      "mode": "reversed",
+      "stagger": 0.5,
+      "python_damage": 58.5,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 65.0,
+      "godot_damage": 65.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 87.5,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "wet",
+      "case": "simultaneous_identical",
+      "mode": "pair",
+      "stagger": 0.0,
+      "python_damage": 58.5,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 65.0,
+      "godot_damage": 65.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 87.5,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "shred",
+      "case": "identical",
+      "mode": "single_a",
+      "stagger": 0.5,
+      "python_damage": 48.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": null,
+      "godot_damage": 33.6,
+      "normalized_agrees": null,
+      "independent_analytic": {
+        "damage": 33.599999999999994,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "shred",
+      "case": "identical",
+      "mode": "single_b",
+      "stagger": 0.5,
+      "python_damage": 48.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": null,
+      "godot_damage": 33.6,
+      "normalized_agrees": null,
+      "independent_analytic": {
+        "damage": 33.599999999999994,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "shred",
+      "case": "identical",
+      "mode": "pair",
+      "stagger": 0.5,
+      "python_damage": 48.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": null,
+      "godot_damage": 33.6,
+      "normalized_agrees": null,
+      "independent_analytic": {
+        "damage": 37.2,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "shred",
+      "case": "identical",
+      "mode": "reversed",
+      "stagger": 0.5,
+      "python_damage": 48.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": null,
+      "godot_damage": 33.6,
+      "normalized_agrees": null,
+      "independent_analytic": {
+        "damage": 37.2,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "shred",
+      "case": "different_grade",
+      "mode": "single_a",
+      "stagger": 0.5,
+      "python_damage": 47.400000000000006,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": null,
+      "godot_damage": 32.4,
+      "normalized_agrees": null,
+      "independent_analytic": {
+        "damage": 32.4,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "shred",
+      "case": "different_grade",
+      "mode": "single_b",
+      "stagger": 0.5,
+      "python_damage": 48.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": null,
+      "godot_damage": 33.6,
+      "normalized_agrees": null,
+      "independent_analytic": {
+        "damage": 33.599999999999994,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "shred",
+      "case": "different_grade",
+      "mode": "pair",
+      "stagger": 0.5,
+      "python_damage": 48.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": null,
+      "godot_damage": 36.0,
+      "normalized_agrees": null,
+      "independent_analytic": {
+        "damage": 36.0,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "shred",
+      "case": "different_grade",
+      "mode": "reversed",
+      "stagger": 0.5,
+      "python_damage": 48.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": null,
+      "godot_damage": 36.0,
+      "normalized_agrees": null,
+      "independent_analytic": {
+        "damage": 36.0,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "shred",
+      "case": "different_hosts",
+      "mode": "single_a",
+      "stagger": 0.5,
+      "python_damage": 48.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": null,
+      "godot_damage": 33.06,
+      "normalized_agrees": null,
+      "independent_analytic": {
+        "damage": 33.06,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "shred",
+      "case": "different_hosts",
+      "mode": "single_b",
+      "stagger": 0.5,
+      "python_damage": 48.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": null,
+      "godot_damage": 33.06,
+      "normalized_agrees": null,
+      "independent_analytic": {
+        "damage": 33.06,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "shred",
+      "case": "different_hosts",
+      "mode": "pair",
+      "stagger": 0.5,
+      "python_damage": 48.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": null,
+      "godot_damage": 36.12,
+      "normalized_agrees": null,
+      "independent_analytic": {
+        "damage": 36.12,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "shred",
+      "case": "different_hosts",
+      "mode": "reversed",
+      "stagger": 0.5,
+      "python_damage": 48.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": null,
+      "godot_damage": 36.12,
+      "normalized_agrees": null,
+      "independent_analytic": {
+        "damage": 36.12,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "shred",
+      "case": "simultaneous_identical",
+      "mode": "pair",
+      "stagger": 0.0,
+      "python_damage": 48.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": null,
+      "godot_damage": 33.6,
+      "normalized_agrees": null,
+      "independent_analytic": {
+        "damage": 37.2,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "blind",
+      "case": "identical",
+      "mode": "single_a",
+      "stagger": 0.5,
+      "python_damage": 45.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 50.0,
+      "godot_damage": 50.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 50.0,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "blind",
+      "case": "identical",
+      "mode": "single_b",
+      "stagger": 0.5,
+      "python_damage": 45.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 50.0,
+      "godot_damage": 50.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 50.0,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "blind",
+      "case": "identical",
+      "mode": "pair",
+      "stagger": 0.5,
+      "python_damage": 45.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 50.0,
+      "godot_damage": 50.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 50.0,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "blind",
+      "case": "identical",
+      "mode": "reversed",
+      "stagger": 0.5,
+      "python_damage": 45.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 50.0,
+      "godot_damage": 50.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 50.0,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "blind",
+      "case": "different_grade",
+      "mode": "single_a",
+      "stagger": 0.5,
+      "python_damage": 45.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 50.0,
+      "godot_damage": 50.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 50.0,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "blind",
+      "case": "different_grade",
+      "mode": "single_b",
+      "stagger": 0.5,
+      "python_damage": 45.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 50.0,
+      "godot_damage": 50.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 50.0,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "blind",
+      "case": "different_grade",
+      "mode": "pair",
+      "stagger": 0.5,
+      "python_damage": 45.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 50.0,
+      "godot_damage": 50.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 50.0,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "blind",
+      "case": "different_grade",
+      "mode": "reversed",
+      "stagger": 0.5,
+      "python_damage": 45.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 50.0,
+      "godot_damage": 50.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 50.0,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "blind",
+      "case": "different_hosts",
+      "mode": "single_a",
+      "stagger": 0.5,
+      "python_damage": 45.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 50.0,
+      "godot_damage": 50.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 50.0,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "blind",
+      "case": "different_hosts",
+      "mode": "single_b",
+      "stagger": 0.5,
+      "python_damage": 45.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 50.0,
+      "godot_damage": 50.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 50.0,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "blind",
+      "case": "different_hosts",
+      "mode": "pair",
+      "stagger": 0.5,
+      "python_damage": 45.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 50.0,
+      "godot_damage": 50.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 50.0,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "blind",
+      "case": "different_hosts",
+      "mode": "reversed",
+      "stagger": 0.5,
+      "python_damage": 45.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 50.0,
+      "godot_damage": 50.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 50.0,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "blind",
+      "case": "simultaneous_identical",
+      "mode": "pair",
+      "stagger": 0.0,
+      "python_damage": 45.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 50.0,
+      "godot_damage": 50.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 50.0,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "mana_mark",
+      "case": "identical",
+      "mode": "single_a",
+      "stagger": 0.5,
+      "python_damage": 45.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 50.0,
+      "godot_damage": 50.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 50.0,
+        "mana": 8.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "mana_mark",
+      "case": "identical",
+      "mode": "single_b",
+      "stagger": 0.5,
+      "python_damage": 45.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 50.0,
+      "godot_damage": 50.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 50.0,
+        "mana": 8.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "mana_mark",
+      "case": "identical",
+      "mode": "pair",
+      "stagger": 0.5,
+      "python_damage": 45.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 50.0,
+      "godot_damage": 50.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 50.0,
+        "mana": 16.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "mana_mark",
+      "case": "identical",
+      "mode": "reversed",
+      "stagger": 0.5,
+      "python_damage": 45.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 50.0,
+      "godot_damage": 50.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 50.0,
+        "mana": 16.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "mana_mark",
+      "case": "different_grade",
+      "mode": "single_a",
+      "stagger": 0.5,
+      "python_damage": 45.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 50.0,
+      "godot_damage": 50.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 50.0,
+        "mana": 8.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "mana_mark",
+      "case": "different_grade",
+      "mode": "single_b",
+      "stagger": 0.5,
+      "python_damage": 45.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 50.0,
+      "godot_damage": 50.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 50.0,
+        "mana": 10.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "mana_mark",
+      "case": "different_grade",
+      "mode": "pair",
+      "stagger": 0.5,
+      "python_damage": 45.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 50.0,
+      "godot_damage": 50.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 50.0,
+        "mana": 18.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "mana_mark",
+      "case": "different_grade",
+      "mode": "reversed",
+      "stagger": 0.5,
+      "python_damage": 45.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 50.0,
+      "godot_damage": 50.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 50.0,
+        "mana": 18.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "mana_mark",
+      "case": "different_hosts",
+      "mode": "single_a",
+      "stagger": 0.5,
+      "python_damage": 45.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 50.0,
+      "godot_damage": 50.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 50.0,
+        "mana": 5.6000000000000005,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "mana_mark",
+      "case": "different_hosts",
+      "mode": "single_b",
+      "stagger": 0.5,
+      "python_damage": 45.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 50.0,
+      "godot_damage": 50.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 50.0,
+        "mana": 5.6000000000000005,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "mana_mark",
+      "case": "different_hosts",
+      "mode": "pair",
+      "stagger": 0.5,
+      "python_damage": 45.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 50.0,
+      "godot_damage": 50.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 50.0,
+        "mana": 11.200000000000001,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "mana_mark",
+      "case": "different_hosts",
+      "mode": "reversed",
+      "stagger": 0.5,
+      "python_damage": 45.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 50.0,
+      "godot_damage": 50.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 50.0,
+        "mana": 11.200000000000001,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "mana_mark",
+      "case": "simultaneous_identical",
+      "mode": "pair",
+      "stagger": 0.0,
+      "python_damage": 45.0,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 50.0,
+      "godot_damage": 50.0,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 50.0,
+        "mana": 16.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "lit",
+      "case": "identical",
+      "mode": "single_a",
+      "stagger": 0.5,
+      "python_damage": 49.05,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 54.49999999999999,
+      "godot_damage": 54.5,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 54.5,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "lit",
+      "case": "identical",
+      "mode": "single_b",
+      "stagger": 0.5,
+      "python_damage": 49.05,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 54.49999999999999,
+      "godot_damage": 54.5,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 54.5,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "lit",
+      "case": "identical",
+      "mode": "pair",
+      "stagger": 0.5,
+      "python_damage": 49.05,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 54.49999999999999,
+      "godot_damage": 54.5,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 59.675,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "lit",
+      "case": "identical",
+      "mode": "reversed",
+      "stagger": 0.5,
+      "python_damage": 49.05,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 54.49999999999999,
+      "godot_damage": 54.5,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 59.675,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "lit",
+      "case": "different_hosts",
+      "mode": "single_a",
+      "stagger": 0.5,
+      "python_damage": 48.442499999999995,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 53.824999999999996,
+      "godot_damage": 53.825,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 53.824999999999996,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "lit",
+      "case": "different_hosts",
+      "mode": "single_b",
+      "stagger": 0.5,
+      "python_damage": 48.442499999999995,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 53.824999999999996,
+      "godot_damage": 53.825,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 53.824999999999996,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "lit",
+      "case": "different_hosts",
+      "mode": "pair",
+      "stagger": 0.5,
+      "python_damage": 52.32391875,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 58.1376875,
+      "godot_damage": 58.1376875,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 58.1376875,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "lit",
+      "case": "different_hosts",
+      "mode": "reversed",
+      "stagger": 0.5,
+      "python_damage": 52.32391875,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 58.1376875,
+      "godot_damage": 58.1376875,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 58.1376875,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    },
+    {
+      "status": "lit",
+      "case": "simultaneous_identical",
+      "mode": "pair",
+      "stagger": 0.0,
+      "python_damage": 49.05,
+      "python_base_armor": 0.1,
+      "python_damage_normalized_zero_armor": 54.49999999999999,
+      "godot_damage": 54.5,
+      "normalized_agrees": true,
+      "independent_analytic": {
+        "damage": 59.675,
+        "mana": 0.0,
+        "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+      }
+    }
+  ],
+  "note": "Python uses a fixed armor from SPEC reference.wave; normalized for zero-armor Godot fixtures except shred. Tick/movement geometry and fractional endpoint differences are retained, Godot is authoritative."
+}

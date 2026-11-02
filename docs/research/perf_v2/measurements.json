@@ -1,0 +1,680 @@
+[
+  {
+    "side": "before",
+    "repeat": 0,
+    "hud": {
+      "median_us": 631024,
+      "nodes": 416,
+      "notifications": 2000,
+      "objects": 3049,
+      "samples_us": [
+        621977,
+        628298,
+        631024,
+        642551,
+        673569
+      ]
+    },
+    "world": {
+      "buffer_equal": true,
+      "chunk_reused": false,
+      "fog_geometry_sha256": [
+        "a7b134d882e0f50d8be7dbd333e3356e9502aaea3147e918bbb5bf484b2827e9",
+        "f7f7ede2934d10f9233da8591a34dcd223c7c29d1f67bbadf3bd716afbc7e339",
+        "f7f7ede2934d10f9233da8591a34dcd223c7c29d1f67bbadf3bd716afbc7e339"
+      ],
+      "fog_idle_20000_us": 21325,
+      "geometry_sha256": "9825f6e1b290069b0591be8ac0f9342c1a8e8f22d54988860b1cc1549915d1ee",
+      "node_growth_before_flush": 400,
+      "terrain_200_us": 141971,
+      "terrain_idle_20000_us": 11374
+    },
+    "vfx": {
+      "idle_100000_us_median": 115566,
+      "object_growth": 0,
+      "rng_state": -675120422737357875,
+      "samples_us": [
+        112363,
+        113199,
+        114438,
+        115489,
+        115566,
+        115853,
+        116199,
+        116913,
+        119742
+      ],
+      "surfaces": 0,
+      "dormant": {
+        "idle_100000_us_median": 183410,
+        "object_growth": 0,
+        "samples_us": [
+          179420,
+          179484,
+          181054,
+          181364,
+          183410,
+          183562,
+          184048,
+          190615,
+          253077
+        ]
+      }
+    },
+    "perf": {
+      "adapter": "",
+      "build_ms": 580.8,
+      "close": {
+        "cpu_process_ms": 1.09,
+        "draw_calls": 0,
+        "fps": 144.9,
+        "frame_ms_avg": 6.9,
+        "frame_ms_p95": 7.05,
+        "frames": 870,
+        "objects": 0,
+        "primitives": 0
+      },
+      "enemies": 12,
+      "fog_instances": 1130,
+      "map": [
+        64,
+        64
+      ],
+      "nodes": 558,
+      "renderer": "gl_compatibility",
+      "static_mem_mb": 98.5,
+      "terrain_multimeshes": 78,
+      "video_mem_mb": 0.0,
+      "world": "large",
+      "zoomed_out": {
+        "cpu_process_ms": 1.14,
+        "draw_calls": 0,
+        "fps": 144.9,
+        "frame_ms_avg": 6.9,
+        "frame_ms_p95": 7.05,
+        "frames": 870,
+        "objects": 0,
+        "primitives": 0
+      }
+    },
+    "stress": {
+      "draw_calls": 0,
+      "enemies_max": 24,
+      "enemies_peak": 15,
+      "fps": 144.9,
+      "frame_ms_avg": 6.9,
+      "frame_ms_max": 10.29,
+      "frame_ms_p95": 7.04,
+      "frames": 1450,
+      "primitives": 0,
+      "process_ms": 6.37,
+      "recipe_nodes": 7,
+      "towers": 14
+    }
+  },
+  {
+    "side": "after",
+    "repeat": 0,
+    "hud": {
+      "median_us": 25467,
+      "nodes": 416,
+      "notifications": 2000,
+      "objects": 3051,
+      "samples_us": [
+        19141,
+        24319,
+        25467,
+        25943,
+        27164
+      ]
+    },
+    "world": {
+      "buffer_equal": true,
+      "chunk_reused": true,
+      "fog_geometry_sha256": [
+        "a7b134d882e0f50d8be7dbd333e3356e9502aaea3147e918bbb5bf484b2827e9",
+        "f7f7ede2934d10f9233da8591a34dcd223c7c29d1f67bbadf3bd716afbc7e339",
+        "f7f7ede2934d10f9233da8591a34dcd223c7c29d1f67bbadf3bd716afbc7e339"
+      ],
+      "fog_idle_20000_us": 14023,
+      "geometry_sha256": "9825f6e1b290069b0591be8ac0f9342c1a8e8f22d54988860b1cc1549915d1ee",
+      "node_growth_before_flush": 0,
+      "terrain_200_us": 170479,
+      "terrain_idle_20000_us": 8254
+    },
+    "vfx": {
+      "idle_100000_us_median": 32025,
+      "object_growth": 0,
+      "rng_state": -675120422737357875,
+      "samples_us": [
+        29587,
+        30045,
+        30247,
+        31599,
+        32025,
+        32249,
+        33910,
+        34919,
+        35990
+      ],
+      "surfaces": 0,
+      "dormant": {
+        "idle_100000_us_median": 100545,
+        "object_growth": 0,
+        "samples_us": [
+          99400,
+          100013,
+          100166,
+          100299,
+          100545,
+          100657,
+          102347,
+          103624,
+          104846
+        ]
+      }
+    },
+    "perf": {
+      "adapter": "",
+      "build_ms": 557.2,
+      "close": {
+        "cpu_process_ms": 1.37,
+        "draw_calls": 0,
+        "fps": 144.9,
+        "frame_ms_avg": 6.9,
+        "frame_ms_p95": 7.05,
+        "frames": 870,
+        "objects": 0,
+        "primitives": 0
+      },
+      "enemies": 12,
+      "fog_instances": 1130,
+      "map": [
+        64,
+        64
+      ],
+      "nodes": 557,
+      "renderer": "gl_compatibility",
+      "static_mem_mb": 98.6,
+      "terrain_multimeshes": 78,
+      "video_mem_mb": 0.0,
+      "world": "large",
+      "zoomed_out": {
+        "cpu_process_ms": 1.35,
+        "draw_calls": 0,
+        "fps": 144.9,
+        "frame_ms_avg": 6.9,
+        "frame_ms_p95": 7.05,
+        "frames": 870,
+        "objects": 0,
+        "primitives": 0
+      }
+    },
+    "stress": {
+      "draw_calls": 0,
+      "enemies_max": 21,
+      "enemies_peak": 15,
+      "fps": 144.9,
+      "frame_ms_avg": 6.9,
+      "frame_ms_max": 9.68,
+      "frame_ms_p95": 7.05,
+      "frames": 1450,
+      "primitives": 0,
+      "process_ms": 4.58,
+      "recipe_nodes": 7,
+      "towers": 14
+    }
+  },
+  {
+    "side": "after",
+    "repeat": 1,
+    "hud": {
+      "median_us": 18904,
+      "nodes": 416,
+      "notifications": 2000,
+      "objects": 3051,
+      "samples_us": [
+        18790,
+        18818,
+        18904,
+        18910,
+        19041
+      ]
+    },
+    "world": {
+      "buffer_equal": true,
+      "chunk_reused": true,
+      "fog_geometry_sha256": [
+        "a7b134d882e0f50d8be7dbd333e3356e9502aaea3147e918bbb5bf484b2827e9",
+        "f7f7ede2934d10f9233da8591a34dcd223c7c29d1f67bbadf3bd716afbc7e339",
+        "f7f7ede2934d10f9233da8591a34dcd223c7c29d1f67bbadf3bd716afbc7e339"
+      ],
+      "fog_idle_20000_us": 14038,
+      "geometry_sha256": "9825f6e1b290069b0591be8ac0f9342c1a8e8f22d54988860b1cc1549915d1ee",
+      "node_growth_before_flush": 0,
+      "terrain_200_us": 146200,
+      "terrain_idle_20000_us": 6478
+    },
+    "vfx": {
+      "idle_100000_us_median": 29752,
+      "object_growth": 0,
+      "rng_state": -675120422737357875,
+      "samples_us": [
+        27425,
+        29696,
+        29734,
+        29738,
+        29752,
+        29755,
+        29760,
+        30776,
+        33143
+      ],
+      "surfaces": 0,
+      "dormant": {
+        "idle_100000_us_median": 102432,
+        "object_growth": 0,
+        "samples_us": [
+          100908,
+          101443,
+          101987,
+          102256,
+          102432,
+          103831,
+          105051,
+          105721,
+          109168
+        ]
+      }
+    },
+    "perf": {
+      "adapter": "",
+      "build_ms": 552.2,
+      "close": {
+        "cpu_process_ms": 1.16,
+        "draw_calls": 0,
+        "fps": 144.9,
+        "frame_ms_avg": 6.9,
+        "frame_ms_p95": 7.06,
+        "frames": 870,
+        "objects": 0,
+        "primitives": 0
+      },
+      "enemies": 12,
+      "fog_instances": 1130,
+      "map": [
+        64,
+        64
+      ],
+      "nodes": 558,
+      "renderer": "gl_compatibility",
+      "static_mem_mb": 98.6,
+      "terrain_multimeshes": 78,
+      "video_mem_mb": 0.0,
+      "world": "large",
+      "zoomed_out": {
+        "cpu_process_ms": 1.16,
+        "draw_calls": 0,
+        "fps": 144.9,
+        "frame_ms_avg": 6.9,
+        "frame_ms_p95": 7.04,
+        "frames": 870,
+        "objects": 0,
+        "primitives": 0
+      }
+    },
+    "stress": {
+      "draw_calls": 0,
+      "enemies_max": 22,
+      "enemies_peak": 15,
+      "fps": 144.9,
+      "frame_ms_avg": 6.9,
+      "frame_ms_max": 10.01,
+      "frame_ms_p95": 7.05,
+      "frames": 1450,
+      "primitives": 0,
+      "process_ms": 5.39,
+      "recipe_nodes": 7,
+      "towers": 14
+    }
+  },
+  {
+    "side": "before",
+    "repeat": 1,
+    "hud": {
+      "median_us": 665404,
+      "nodes": 416,
+      "notifications": 2000,
+      "objects": 3049,
+      "samples_us": [
+        628402,
+        642093,
+        665404,
+        721037,
+        794364
+      ]
+    },
+    "world": {
+      "buffer_equal": true,
+      "chunk_reused": false,
+      "fog_geometry_sha256": [
+        "a7b134d882e0f50d8be7dbd333e3356e9502aaea3147e918bbb5bf484b2827e9",
+        "f7f7ede2934d10f9233da8591a34dcd223c7c29d1f67bbadf3bd716afbc7e339",
+        "f7f7ede2934d10f9233da8591a34dcd223c7c29d1f67bbadf3bd716afbc7e339"
+      ],
+      "fog_idle_20000_us": 22135,
+      "geometry_sha256": "9825f6e1b290069b0591be8ac0f9342c1a8e8f22d54988860b1cc1549915d1ee",
+      "node_growth_before_flush": 400,
+      "terrain_200_us": 154401,
+      "terrain_idle_20000_us": 12157
+    },
+    "vfx": {
+      "idle_100000_us_median": 116158,
+      "object_growth": 0,
+      "rng_state": -675120422737357875,
+      "samples_us": [
+        114863,
+        115148,
+        115332,
+        115456,
+        116158,
+        116311,
+        117080,
+        117940,
+        120767
+      ],
+      "surfaces": 0,
+      "dormant": {
+        "idle_100000_us_median": 180384,
+        "object_growth": 0,
+        "samples_us": [
+          179637,
+          180185,
+          180301,
+          180366,
+          180384,
+          181181,
+          183659,
+          183894,
+          239014
+        ]
+      }
+    },
+    "perf": {
+      "adapter": "",
+      "build_ms": 621.3,
+      "close": {
+        "cpu_process_ms": 1.23,
+        "draw_calls": 0,
+        "fps": 144.9,
+        "frame_ms_avg": 6.9,
+        "frame_ms_p95": 7.05,
+        "frames": 870,
+        "objects": 0,
+        "primitives": 0
+      },
+      "enemies": 12,
+      "fog_instances": 1130,
+      "map": [
+        64,
+        64
+      ],
+      "nodes": 557,
+      "renderer": "gl_compatibility",
+      "static_mem_mb": 98.5,
+      "terrain_multimeshes": 78,
+      "video_mem_mb": 0.0,
+      "world": "large",
+      "zoomed_out": {
+        "cpu_process_ms": 1.38,
+        "draw_calls": 0,
+        "fps": 144.9,
+        "frame_ms_avg": 6.9,
+        "frame_ms_p95": 7.04,
+        "frames": 870,
+        "objects": 0,
+        "primitives": 0
+      }
+    },
+    "stress": {
+      "draw_calls": 0,
+      "enemies_max": 22,
+      "enemies_peak": 15,
+      "fps": 144.9,
+      "frame_ms_avg": 6.9,
+      "frame_ms_max": 9.9,
+      "frame_ms_p95": 7.05,
+      "frames": 1450,
+      "primitives": 0,
+      "process_ms": 5.93,
+      "recipe_nodes": 7,
+      "towers": 14
+    }
+  },
+  {
+    "side": "before",
+    "repeat": 2,
+    "hud": {
+      "median_us": 642245,
+      "nodes": 416,
+      "notifications": 2000,
+      "objects": 3049,
+      "samples_us": [
+        622771,
+        635998,
+        642245,
+        687138,
+        709452
+      ]
+    },
+    "world": {
+      "buffer_equal": true,
+      "chunk_reused": false,
+      "fog_geometry_sha256": [
+        "a7b134d882e0f50d8be7dbd333e3356e9502aaea3147e918bbb5bf484b2827e9",
+        "f7f7ede2934d10f9233da8591a34dcd223c7c29d1f67bbadf3bd716afbc7e339",
+        "f7f7ede2934d10f9233da8591a34dcd223c7c29d1f67bbadf3bd716afbc7e339"
+      ],
+      "fog_idle_20000_us": 21710,
+      "geometry_sha256": "9825f6e1b290069b0591be8ac0f9342c1a8e8f22d54988860b1cc1549915d1ee",
+      "node_growth_before_flush": 400,
+      "terrain_200_us": 150620,
+      "terrain_idle_20000_us": 11586
+    },
+    "vfx": {
+      "idle_100000_us_median": 115841,
+      "object_growth": 0,
+      "rng_state": -675120422737357875,
+      "samples_us": [
+        115292,
+        115372,
+        115766,
+        115809,
+        115841,
+        117138,
+        117657,
+        118054,
+        121534
+      ],
+      "surfaces": 0,
+      "dormant": {
+        "idle_100000_us_median": 185242,
+        "object_growth": 0,
+        "samples_us": [
+          180200,
+          180770,
+          180844,
+          182078,
+          185242,
+          189442,
+          199644,
+          201873,
+          206018
+        ]
+      }
+    },
+    "perf": {
+      "adapter": "",
+      "build_ms": 622.7,
+      "close": {
+        "cpu_process_ms": 1.28,
+        "draw_calls": 0,
+        "fps": 144.9,
+        "frame_ms_avg": 6.9,
+        "frame_ms_p95": 7.05,
+        "frames": 870,
+        "objects": 0,
+        "primitives": 0
+      },
+      "enemies": 12,
+      "fog_instances": 1130,
+      "map": [
+        64,
+        64
+      ],
+      "nodes": 557,
+      "renderer": "gl_compatibility",
+      "static_mem_mb": 98.5,
+      "terrain_multimeshes": 78,
+      "video_mem_mb": 0.0,
+      "world": "large",
+      "zoomed_out": {
+        "cpu_process_ms": 1.41,
+        "draw_calls": 0,
+        "fps": 144.8,
+        "frame_ms_avg": 6.9,
+        "frame_ms_p95": 7.05,
+        "frames": 869,
+        "objects": 0,
+        "primitives": 0
+      }
+    },
+    "stress": {
+      "draw_calls": 0,
+      "enemies_max": 22,
+      "enemies_peak": 15,
+      "fps": 144.9,
+      "frame_ms_avg": 6.9,
+      "frame_ms_max": 7.63,
+      "frame_ms_p95": 7.05,
+      "frames": 1450,
+      "primitives": 0,
+      "process_ms": 5.29,
+      "recipe_nodes": 7,
+      "towers": 14
+    }
+  },
+  {
+    "side": "after",
+    "repeat": 2,
+    "hud": {
+      "median_us": 19333,
+      "nodes": 416,
+      "notifications": 2000,
+      "objects": 3051,
+      "samples_us": [
+        18990,
+        18995,
+        19333,
+        19404,
+        19528
+      ]
+    },
+    "world": {
+      "buffer_equal": true,
+      "chunk_reused": true,
+      "fog_geometry_sha256": [
+        "a7b134d882e0f50d8be7dbd333e3356e9502aaea3147e918bbb5bf484b2827e9",
+        "f7f7ede2934d10f9233da8591a34dcd223c7c29d1f67bbadf3bd716afbc7e339",
+        "f7f7ede2934d10f9233da8591a34dcd223c7c29d1f67bbadf3bd716afbc7e339"
+      ],
+      "fog_idle_20000_us": 13374,
+      "geometry_sha256": "9825f6e1b290069b0591be8ac0f9342c1a8e8f22d54988860b1cc1549915d1ee",
+      "node_growth_before_flush": 0,
+      "terrain_200_us": 155382,
+      "terrain_idle_20000_us": 6219
+    },
+    "vfx": {
+      "idle_100000_us_median": 32791,
+      "object_growth": 0,
+      "rng_state": -675120422737357875,
+      "samples_us": [
+        32518,
+        32600,
+        32763,
+        32768,
+        32791,
+        32817,
+        32896,
+        32939,
+        33143
+      ],
+      "surfaces": 0,
+      "dormant": {
+        "idle_100000_us_median": 104113,
+        "object_growth": 0,
+        "samples_us": [
+          102544,
+          103388,
+          103910,
+          103988,
+          104113,
+          106727,
+          106821,
+          108158,
+          153089
+        ]
+      }
+    },
+    "perf": {
+      "adapter": "",
+      "build_ms": 534.7,
+      "close": {
+        "cpu_process_ms": 1.06,
+        "draw_calls": 0,
+        "fps": 144.9,
+        "frame_ms_avg": 6.9,
+        "frame_ms_p95": 7.05,
+        "frames": 870,
+        "objects": 0,
+        "primitives": 0
+      },
+      "enemies": 12,
+      "fog_instances": 1130,
+      "map": [
+        64,
+        64
+      ],
+      "nodes": 558,
+      "renderer": "gl_compatibility",
+      "static_mem_mb": 98.6,
+      "terrain_multimeshes": 78,
+      "video_mem_mb": 0.0,
+      "world": "large",
+      "zoomed_out": {
+        "cpu_process_ms": 1.27,
+        "draw_calls": 0,
+        "fps": 144.9,
+        "frame_ms_avg": 6.9,
+        "frame_ms_p95": 7.04,
+        "frames": 870,
+        "objects": 0,
+        "primitives": 0
+      }
+    },
+    "stress": {
+      "draw_calls": 0,
+      "enemies_max": 21,
+      "enemies_peak": 15,
+      "fps": 144.9,
+      "frame_ms_avg": 6.9,
+      "frame_ms_max": 11.23,
+      "frame_ms_p95": 7.05,
+      "frames": 1450,
+      "primitives": 0,
+      "process_ms": 5.18,
+      "recipe_nodes": 7,
+      "towers": 14
+    }
+  }
+]

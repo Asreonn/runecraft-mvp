@@ -1,0 +1,159 @@
+{
+ "conversion_audit": {
+  "enemies": 46,
+  "max_converted_share": 1.0,
+  "violations": []
+ },
+ "damage": {
+  "dps": 38.72,
+  "real_dps": 36.67,
+  "real_total": 2016.7,
+  "total": 2129.4
+ },
+ "density": {
+  "alive_avg": 8.01,
+  "enemies_in_tower_range_avg": 2.62,
+  "gap_tiles_avg": 0.56,
+  "neighbours_within_chain_range_avg": 4.54
+ },
+ "enemies": {
+  "alive_end": 12,
+  "hp_base": -1.0,
+  "kill_rate_per_s": 0.82,
+  "killed": 45,
+  "leaked": 0,
+  "spawned": 57,
+  "wave_reached": 9
+ },
+ "events": {
+  "attack.0": 65.0,
+  "attack.1": 57.0,
+  "attack.2": 21.0,
+  "attack.3": 12.0,
+  "conv.hp": 1824.84,
+  "dmg.arcane": 818.47,
+  "dmg.fire": 228.07,
+  "dmg.lava": 426.42,
+  "dmg.physical": 656.4,
+  "graft_trigger": 578.0,
+  "kill": 45.0,
+  "mini_payload.attack": 23.0,
+  "mini_payload.status.mana_mark": 20.0,
+  "prop.AreaImpact.run": 31.0,
+  "real.arcane": 750.09,
+  "real.fire": 207.02,
+  "real.lava": 418.7,
+  "real.physical": 640.87,
+  "status.burn": 31.0,
+  "status.mana_mark": 151.0,
+  "tower.0": 681.7,
+  "tower.1": 671.01,
+  "tower.2": 701.85,
+  "tower.3": 74.8
+ },
+ "experiment": {
+  "audit_conversion": true,
+  "duration": 60.0,
+  "enemies": {
+   "break": 2.0,
+   "from": 8.0,
+   "mode": "waves"
+  },
+  "seed": 3.0,
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 6.0,
+    "recipe": "golem3{golem_punch:[mana5]}"
+   },
+   {
+    "at": 9.0,
+    "recipe": "fire3{fire_hit:[golem3{golem_punch:[mana5]}]}"
+   },
+   {
+    "at": 12.0,
+    "recipe": "volcano3{lava_blob:[mana5]}"
+   },
+   {
+    "at": 15.0,
+    "recipe": "mana5"
+   }
+  ],
+  "warmup": 5.0,
+  "world": "classic"
+ },
+ "measured_s": 55.0,
+ "mini_summons": {
+  "golem": 7
+ },
+ "towers": [
+  {
+   "cell": [
+    0,
+    10
+   ],
+   "class": "sharpshooter",
+   "cost_mana": 1200,
+   "cost_rune_nodes": 2,
+   "damage": 681.7,
+   "dps": 12.39,
+   "passives": [],
+   "path_s": 6.5,
+   "rarity": "common",
+   "recipe": "golem3{golem_punch:[mana5]}",
+   "rolls": {},
+   "tower_stones": 4
+  },
+  {
+   "cell": [
+    0,
+    7
+   ],
+   "class": "sharpshooter",
+   "cost_mana": 1426,
+   "cost_rune_nodes": 3,
+   "damage": 671.0,
+   "dps": 12.2,
+   "passives": [],
+   "path_s": 9.5,
+   "rarity": "common",
+   "recipe": "fire3{fire_hit:[golem3{golem_punch:[mana5]}]}",
+   "rolls": {},
+   "tower_stones": 5
+  },
+  {
+   "cell": [
+    0,
+    5
+   ],
+   "class": "sharpshooter",
+   "cost_mana": 1200,
+   "cost_rune_nodes": 2,
+   "damage": 701.9,
+   "dps": 12.76,
+   "passives": [],
+   "path_s": 11.4,
+   "rarity": "common",
+   "recipe": "volcano3{lava_blob:[mana5]}",
+   "rolls": {},
+   "tower_stones": 5
+  },
+  {
+   "cell": [
+    3,
+    3
+   ],
+   "class": "sharpshooter",
+   "cost_mana": 900,
+   "cost_rune_nodes": 1,
+   "damage": 74.8,
+   "dps": 1.36,
+   "passives": [],
+   "path_s": 15.4,
+   "rarity": "common",
+   "recipe": "mana5",
+   "rolls": {},
+   "tower_stones": 6
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "damage": {
+  "dps": 31.51,
+  "total": 2522.5
+ },
+ "density": {
+  "alive_avg": 17.12,
+  "enemies_in_tower_range_avg": 8.59,
+  "gap_tiles_avg": 0.97,
+  "neighbours_within_chain_range_avg": 1.9
+ },
+ "enemies": {
+  "alive_end": 32,
+  "hp_base": 31.0,
+  "kill_rate_per_s": 0.87,
+  "killed": 70,
+  "leaked": 0,
+  "spawned": 106
+ },
+ "events": {
+  "discharge": 66.0,
+  "dmg.arcane": 34.99,
+  "dmg.electric": 2487.54,
+  "kill": 70.0,
+  "mana_income.siphon": 8.86,
+  "prop.ChainTransfer.hit": 177.0,
+  "prop.ChainTransfer.no_target": 3.0,
+  "prop.ChainTransfer.payload_hit": 177.0,
+  "prop.ChainTransfer.run": 62.0,
+  "real_damage": 2323.56,
+  "real_damage.arcane": 20.52,
+  "real_damage.electric": 2303.04,
+  "status.charge": 233.0,
+  "tower.0": 2522.54
+ },
+ "experiment": {
+  "_research": {
+   "intent": "Eşik olayı gerçekleşiyor mu? Mana1 tanık aşısı yalnız eşikten sonra çalışır.",
+   "prototype": "00_telemetry"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 31.0,
+   "interval": 0.85,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 1.0,
+   "pack_gap": 0.25
+  },
+  "seed": 3.0,
+  "spec": {},
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "electric5{overload:[mana1]}"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {},
+ "real_damage_dps": 29.03,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "damage": 2522.5,
+   "dps": 31.51,
+   "path_s": 8.5,
+   "recipe": "electric5{overload:[mana1]}"
+  }
+ ]
+}

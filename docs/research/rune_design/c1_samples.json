@@ -1,0 +1,1036 @@
+[
+ {
+  "recipe": "fire1",
+  "canonical": "fire1",
+  "describe": "Ateş G1\n• Ateş isabeti: 10 ateş hasarlı mermi.\n  🔒 Yanma (G2'de açılır)\n  🔒 Ateş izi (G3'te açılır)",
+  "cost": {
+   "runes_mana": 40,
+   "graft_fees_mana": 0,
+   "total_mana": 40,
+   "mana_stone": 0,
+   "nodes": 1,
+   "graft_steps": 0,
+   "note": "Rünler mana ile alınır ve birleştirilir; kuleler mana taşıyla kurulur."
+  },
+  "compiled": {
+   "canonical": "fire1",
+   "ops": [
+    {
+     "uid": "r.fire1.hit",
+     "family": "Damage",
+     "params": {
+      "element": "fire",
+      "amount": 10.0
+     },
+     "src": "fire1",
+     "depth": 0,
+     "abilities": [
+      "fire_hit"
+     ],
+     "carrier": "",
+     "slots": {}
+    }
+   ],
+   "rejected": [],
+   "notes": []
+  }
+ },
+ {
+  "recipe": "ice5",
+  "canonical": "ice5",
+  "describe": "Buz G5\n• Buz isabeti: 26 buz hasarı.\n• Yavaşlatma: %40 yavaşlatır (2,5 sn).\n• Donma: Her isabet 1 soğuk; 3 soğukta 1,2 sn donar.\n• Buz parçaları: Donmuşken ölen düşman 3 parçaya ayrılır; yakındakilere 17 buz hasarı.\n• Çevreyi dondurma: Bir düşman donunca 0,7 karo içindekiler de yarı süre donar.",
+  "cost": {
+   "runes_mana": 900,
+   "graft_fees_mana": 0,
+   "total_mana": 900,
+   "mana_stone": 0,
+   "nodes": 1,
+   "graft_steps": 0,
+   "note": "Rünler mana ile alınır ve birleştirilir; kuleler mana taşıyla kurulur."
+  },
+  "compiled": {
+   "canonical": "ice5",
+   "ops": [
+    {
+     "uid": "r.ice5.hit",
+     "family": "Damage",
+     "params": {
+      "element": "ice",
+      "amount": 26.0
+     },
+     "src": "ice5",
+     "depth": 0,
+     "abilities": [
+      "ice_hit"
+     ],
+     "carrier": "",
+     "slots": {}
+    },
+    {
+     "uid": "r.ice5.slow",
+     "family": "ApplyStatus",
+     "params": {
+      "status": "slow",
+      "pct": 0.4,
+      "dur": 2.5
+     },
+     "src": "ice5",
+     "depth": 0,
+     "abilities": [
+      "chill"
+     ],
+     "carrier": "",
+     "slots": {}
+    },
+    {
+     "uid": "r.ice5.cold",
+     "family": "ApplyStatus",
+     "params": {
+      "status": "cold",
+      "per_hit": 1,
+      "threshold": 3,
+      "freeze": 1.2,
+      "shards": 3,
+      "shard_dmg": 17.0,
+      "nova_r": 0.7
+     },
+     "src": "ice5",
+     "depth": 0,
+     "abilities": [
+      "freeze",
+      "ice_shards",
+      "frost_nova"
+     ],
+     "carrier": "",
+     "slots": {}
+    }
+   ],
+   "rejected": [],
+   "notes": []
+  }
+ },
+ {
+  "recipe": "fire3{burn:[electric3{chain:[ice2]}]}",
+  "canonical": "fire3{burn:[electric3{chain:[ice2]}]}",
+  "describe": "Ateş G3  · 2 aşı, derinlik 2\n• Ateş isabeti: 12 ateş hasarlı mermi.\n• Yanma: İsabet yakar: 3/sn × 3 sn.\n    ↳ Elektrik G3 — her tikte: 2,4 elektrik hasarı; durum yandakine atlayarak: 2 hedef (her sekmede ×0,5)\n        ✗ Elektrik G3: 'Aşırı yük' yok (Elektrik G4'te açılır)\n        [Elektrik · Sekme]\n        ↳ Buz G2 — ulaşılan her yeni hedefte: 2,6 buz hasarı; %18,1 yavaşlatma (1,8 sn)\n            ✗ Buz G2: 'Donma' yok (Buz G3'te açılır)\n• Ateş izi: Yanan düşman arkasında 1 sn yanan iz bırakır; izdeki düşmanlar 1/sn ateş hasarı alır.",
+  "cost": {
+   "runes_mana": 490,
+   "graft_fees_mana": 46,
+   "total_mana": 536,
+   "mana_stone": 0,
+   "nodes": 3,
+   "graft_steps": 2,
+   "note": "Rünler mana ile alınır ve birleştirilir; kuleler mana taşıyla kurulur."
+  },
+  "compiled": {
+   "canonical": "fire3{burn:[electric3{chain:[ice2]}]}",
+   "ops": [
+    {
+     "uid": "r.fire3.hit",
+     "family": "Damage",
+     "params": {
+      "element": "fire",
+      "amount": 12.0
+     },
+     "src": "fire3",
+     "depth": 0,
+     "abilities": [
+      "fire_hit"
+     ],
+     "carrier": "",
+     "slots": {}
+    },
+    {
+     "uid": "r.fire3.burn",
+     "family": "ApplyStatus",
+     "params": {
+      "status": "burn",
+      "dps": 3.0,
+      "dur": 3,
+      "trail_dps": 1.0,
+      "trail_dur": 1.0,
+      "trail_r": 0.35
+     },
+     "src": "fire3",
+     "depth": 0,
+     "abilities": [
+      "burn",
+      "fire_trail"
+     ],
+     "carrier": "",
+     "slots": {
+      "tick": [
+       {
+        "uid": "r.burn0.electric3.hit",
+        "family": "Damage",
+        "params": {
+         "element": "electric",
+         "amount": 2.45
+        },
+        "src": "electric3",
+        "depth": 1,
+        "abilities": [
+         "electric_hit"
+        ],
+        "carrier": "dot_tick",
+        "slots": {}
+       },
+       {
+        "uid": "r.burn0.electric3.chain",
+        "family": "ChainTransfer",
+        "params": {
+         "hops": 2,
+         "power": 0.455
+        },
+        "src": "electric3",
+        "depth": 1,
+        "abilities": [
+         "chain"
+        ],
+        "carrier": "dot_tick",
+        "slots": {
+         "jump": [
+          {
+           "uid": "r.burn0.chain0.ice2.hit",
+           "family": "Damage",
+           "params": {
+            "element": "ice",
+            "amount": 2.646
+           },
+           "src": "ice2",
+           "depth": 2,
+           "abilities": [
+            "ice_hit"
+           ],
+           "carrier": "retarget",
+           "slots": {}
+          },
+          {
+           "uid": "r.burn0.chain0.ice2.slow",
+           "family": "ApplyStatus",
+           "params": {
+            "status": "slow",
+            "pct": 0.181,
+            "dur": 1.8
+           },
+           "src": "ice2",
+           "depth": 2,
+           "abilities": [
+            "chill"
+           ],
+           "carrier": "retarget",
+           "slots": {}
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "rejected": [],
+   "notes": [
+    {
+     "path": "r.burn0",
+     "text": "✗ Elektrik G3: 'Aşırı yük' yok (Elektrik G4'te açılır)"
+    },
+    {
+     "path": "r.burn0.chain0",
+     "text": "✗ Buz G2: 'Donma' yok (Buz G3'te açılır)"
+    }
+   ]
+  }
+ },
+ {
+  "recipe": "volcano3{lava_blob:[electric3,ice2]}",
+  "canonical": "volcano3{lava_blob:[ice2,electric3]}",
+  "describe": "Volkan G3  · 2 aşı, derinlik 1\n• Lav topu: Yol kenarına 8 sn'lik volkan çağırır; her 2 sn kraterden 1,5 karo içine lav topu fışkırır: 23 lav hasarı.\n    ↳ Buz G2 — çağrının her vuruşunda: 6,3 buz hasarı; %21,2 yavaşlatma (1,8 sn)\n        ✗ Buz G2: 'Donma' yok (Buz G3'te açılır)\n    ↳ Elektrik G3 — çağrının her vuruşunda: 7 elektrik hasarı; lav topu düşmandan düşmana zıplayarak: 2 hedef (her sekmede ×0,5)\n        ✗ Elektrik G3: 'Aşırı yük' yok (Elektrik G4'te açılır)\n• Lav sıçraması: Top düştüğü yerde 0,3 karo sıçrar (%60).\n• Geniş püskürme: Her fışkırmada 2 top farklı hedeflere.\n  🔒 Lav birikintisi (G4'te açılır)",
+  "cost": {
+   "runes_mana": 570,
+   "graft_fees_mana": 46,
+   "total_mana": 616,
+   "mana_stone": 0,
+   "nodes": 3,
+   "graft_steps": 2,
+   "note": "Rünler mana ile alınır ve birleştirilir; kuleler mana taşıyla kurulur."
+  },
+  "compiled": {
+   "canonical": "volcano3{lava_blob:[ice2,electric3]}",
+   "ops": [
+    {
+     "uid": "r.volcano3.summon",
+     "family": "SummonVolcano",
+     "params": {
+      "life": 8,
+      "period": 2.0,
+      "blobs": 2,
+      "reach": 1.5,
+      "flight": 0.6
+     },
+     "src": "volcano3",
+     "depth": 0,
+     "abilities": [
+      "lava_blob",
+      "wide_eruption"
+     ],
+     "carrier": "",
+     "slots": {}
+    },
+    {
+     "uid": "r.volcano3.lava",
+     "family": "Damage",
+     "params": {
+      "element": "lava",
+      "amount": 23.0
+     },
+     "src": "volcano3",
+     "depth": 0,
+     "abilities": [
+      "lava_blob"
+     ],
+     "carrier": "",
+     "slots": {}
+    },
+    {
+     "uid": "r.volcano3.splash",
+     "family": "AreaImpact",
+     "params": {
+      "r": 0.3,
+      "frac": 0.6
+     },
+     "src": "volcano3",
+     "depth": 0,
+     "abilities": [
+      "splash"
+     ],
+     "carrier": "",
+     "slots": {}
+    },
+    {
+     "uid": "r.lava_blob0.ice2.hit",
+     "family": "Damage",
+     "params": {
+      "element": "ice",
+      "amount": 6.3
+     },
+     "src": "ice2",
+     "depth": 1,
+     "abilities": [
+      "ice_hit"
+     ],
+     "carrier": "entity_attack",
+     "slots": {}
+    },
+    {
+     "uid": "r.lava_blob0.ice2.slow",
+     "family": "ApplyStatus",
+     "params": {
+      "status": "slow",
+      "pct": 0.212,
+      "dur": 1.8
+     },
+     "src": "ice2",
+     "depth": 1,
+     "abilities": [
+      "chill"
+     ],
+     "carrier": "entity_attack",
+     "slots": {}
+    },
+    {
+     "uid": "r.lava_blob1.electric3.hit",
+     "family": "Damage",
+     "params": {
+      "element": "electric",
+      "amount": 7.0
+     },
+     "src": "electric3",
+     "depth": 1,
+     "abilities": [
+      "electric_hit"
+     ],
+     "carrier": "entity_attack",
+     "slots": {}
+    },
+    {
+     "uid": "r.lava_blob1.electric3.chain",
+     "family": "ChainTransfer",
+     "params": {
+      "hops": 2,
+      "power": 0.455
+     },
+     "src": "electric3",
+     "depth": 1,
+     "abilities": [
+      "chain"
+     ],
+     "carrier": "entity_attack",
+     "slots": {}
+    }
+   ],
+   "rejected": [],
+   "notes": [
+    {
+     "path": "r.lava_blob0",
+     "text": "✗ Buz G2: 'Donma' yok (Buz G3'te açılır)"
+    },
+    {
+     "path": "r.lava_blob1",
+     "text": "✗ Elektrik G3: 'Aşırı yük' yok (Elektrik G4'te açılır)"
+    }
+   ]
+  }
+ },
+ {
+  "recipe": "golem2{stone_skin:[electric3]}",
+  "canonical": "golem2{stone_skin:[electric3]}",
+  "describe": "Golem G2  · 1 aşı, derinlik 1\n• Golem yumruğu: 11 sn'lik golem çağırır; en yakın düşmana yürür, saniyede bir 10 fiziksel vurur.\n• Taş deri: Golem %10 az hasar alır.\n    ↳ Elektrik G3 — golem hasar aldığında: katkı yok\n        ✗ hasar taşınmadı: hasar 'golem hasar aldığında' taşıyıcısında anlamsız (uyumsuz)\n        ✗ sekme taşınmadı: sekme 'golem hasar aldığında' taşıyıcısında anlamsız (uyumsuz)\n        ✗ Elektrik G3: 'Aşırı yük' yok (Elektrik G4'te açılır)\n  🔒 Zemin darbesi (G3'te açılır)",
+  "cost": {
+   "runes_mana": 330,
+   "graft_fees_mana": 20,
+   "total_mana": 350,
+   "mana_stone": 0,
+   "nodes": 2,
+   "graft_steps": 1,
+   "note": "Rünler mana ile alınır ve birleştirilir; kuleler mana taşıyla kurulur."
+  },
+  "compiled": {
+   "canonical": "golem2{stone_skin:[electric3]}",
+   "ops": [
+    {
+     "uid": "r.golem2.summon",
+     "family": "SummonGolem",
+     "params": {
+      "hp": 75,
+      "life": 11,
+      "attack_s": 1.0,
+      "speed": 1.5,
+      "slam_r": 0,
+      "slam_every": 0
+     },
+     "src": "golem2",
+     "depth": 0,
+     "abilities": [
+      "golem_punch"
+     ],
+     "carrier": "",
+     "slots": {}
+    },
+    {
+     "uid": "r.golem2.punch",
+     "family": "Damage",
+     "params": {
+      "element": "physical",
+      "amount": 10.0
+     },
+     "src": "golem2",
+     "depth": 0,
+     "abilities": [
+      "golem_punch"
+     ],
+     "carrier": "",
+     "slots": {}
+    },
+    {
+     "uid": "r.golem2.armor",
+     "family": "ModifyIncomingDamage",
+     "params": {
+      "pct": 0.1
+     },
+     "src": "golem2",
+     "depth": 0,
+     "abilities": [
+      "stone_skin"
+     ],
+     "carrier": "",
+     "slots": {
+      "defense": []
+     }
+    }
+   ],
+   "rejected": [
+    {
+     "path": "r.stone_skin0",
+     "donor": "Elektrik G3",
+     "family": "Damage",
+     "reason": "hasar 'golem hasar aldığında' taşıyıcısında anlamsız (uyumsuz)"
+    },
+    {
+     "path": "r.stone_skin0",
+     "donor": "Elektrik G3",
+     "family": "ChainTransfer",
+     "reason": "sekme 'golem hasar aldığında' taşıyıcısında anlamsız (uyumsuz)"
+    }
+   ],
+   "notes": [
+    {
+     "path": "r.stone_skin0",
+     "text": "✗ Elektrik G3: 'Aşırı yük' yok (Elektrik G4'te açılır)"
+    }
+   ]
+  }
+ },
+ {
+  "recipe": "fire3{burn:[mana1]}",
+  "canonical": "fire3{burn:[mana1]}",
+  "describe": "Ateş G3  · 1 aşı, derinlik 1\n• Ateş isabeti: 12 ateş hasarlı mermi.\n• Yanma: İsabet yakar: 3/sn × 3 sn.\n    ↳ Mana G1 — her tikte: 1,1 mana hasarı; bu olaydaki hasarın %42'i mana\n        ✗ Mana G1: 'Mana işareti' yok (Mana G3'te açılır)\n• Ateş izi: Yanan düşman arkasında 1 sn yanan iz bırakır; izdeki düşmanlar 1/sn ateş hasarı alır.",
+  "cost": {
+   "runes_mana": 240,
+   "graft_fees_mana": 20,
+   "total_mana": 260,
+   "mana_stone": 0,
+   "nodes": 2,
+   "graft_steps": 1,
+   "note": "Rünler mana ile alınır ve birleştirilir; kuleler mana taşıyla kurulur."
+  },
+  "compiled": {
+   "canonical": "fire3{burn:[mana1]}",
+   "ops": [
+    {
+     "uid": "r.fire3.hit",
+     "family": "Damage",
+     "params": {
+      "element": "fire",
+      "amount": 12.0
+     },
+     "src": "fire3",
+     "depth": 0,
+     "abilities": [
+      "fire_hit"
+     ],
+     "carrier": "",
+     "slots": {}
+    },
+    {
+     "uid": "r.fire3.burn",
+     "family": "ApplyStatus",
+     "params": {
+      "status": "burn",
+      "dps": 3.0,
+      "dur": 3,
+      "trail_dps": 1.0,
+      "trail_dur": 1.0,
+      "trail_r": 0.35
+     },
+     "src": "fire3",
+     "depth": 0,
+     "abilities": [
+      "burn",
+      "fire_trail"
+     ],
+     "carrier": "",
+     "slots": {
+      "tick": [
+       {
+        "uid": "r.burn0.mana1.hit",
+        "family": "Damage",
+        "params": {
+         "element": "arcane",
+         "amount": 1.102
+        },
+        "src": "mana1",
+        "depth": 1,
+        "abilities": [
+         "mana_siphon"
+        ],
+        "carrier": "dot_tick",
+        "slots": {}
+       },
+       {
+        "uid": "r.burn0.mana1.siphon",
+        "family": "ManaSiphon",
+        "params": {
+         "siphon": 0.42
+        },
+        "src": "mana1",
+        "depth": 1,
+        "abilities": [
+         "mana_siphon"
+        ],
+        "carrier": "dot_tick",
+        "slots": {}
+       }
+      ]
+     }
+    }
+   ],
+   "rejected": [],
+   "notes": [
+    {
+     "path": "r.burn0",
+     "text": "✗ Mana G1: 'Mana işareti' yok (Mana G3'te açılır)"
+    }
+   ]
+  }
+ },
+ {
+  "recipe": "water3{water_hit:[blood1]}",
+  "canonical": "water3{water_hit:[blood1]}",
+  "describe": "Su G3  · 1 aşı, derinlik 1\n• Su isabeti: 13 su hasarı.\n    ↳ Kan G1 — her isabette: kanama 3,5/karo (3 sn)\n        ✗ Kan G1: 'Yoğunluk' yok (Kan G2'de açılır)\n• Islatma: 3 sn ıslatır (ıslak: elektrikten ×1,5, daha çabuk donar, yanma kısalır).\n• Geri itiş: Hedefi yol boyunca 0,3 karo geri iter (yanan hedef ×1,5).\n  🔒 Dalga (G5'te açılır)",
+  "cost": {
+   "runes_mana": 240,
+   "graft_fees_mana": 20,
+   "total_mana": 260,
+   "mana_stone": 0,
+   "nodes": 2,
+   "graft_steps": 1,
+   "note": "Rünler mana ile alınır ve birleştirilir; kuleler mana taşıyla kurulur."
+  },
+  "compiled": {
+   "canonical": "water3{water_hit:[blood1]}",
+   "ops": [
+    {
+     "uid": "r.water3.hit",
+     "family": "Damage",
+     "params": {
+      "element": "water",
+      "amount": 13.0
+     },
+     "src": "water3",
+     "depth": 0,
+     "abilities": [
+      "water_hit"
+     ],
+     "carrier": "",
+     "slots": {}
+    },
+    {
+     "uid": "r.water3.wet",
+     "family": "ApplyStatus",
+     "params": {
+      "status": "wet",
+      "dur": 3
+     },
+     "src": "water3",
+     "depth": 0,
+     "abilities": [
+      "wet"
+     ],
+     "carrier": "",
+     "slots": {}
+    },
+    {
+     "uid": "r.water3.push",
+     "family": "ForceMove",
+     "params": {
+      "dist": 0.35
+     },
+     "src": "water3",
+     "depth": 0,
+     "abilities": [
+      "push"
+     ],
+     "carrier": "",
+     "slots": {}
+    },
+    {
+     "uid": "r.water_hit0.blood1.bleed",
+     "family": "ApplyStatus",
+     "params": {
+      "status": "bleed",
+      "per_tile": 3.5,
+      "dur": 3,
+      "max_int": 1,
+      "int_step": 0.25,
+      "rupture": 0.0
+     },
+     "src": "blood1",
+     "depth": 1,
+     "abilities": [
+      "bleed"
+     ],
+     "carrier": "projectile_hit",
+     "slots": {}
+    }
+   ],
+   "rejected": [],
+   "notes": [
+    {
+     "path": "r.water_hit0",
+     "text": "✗ Kan G1: 'Yoğunluk' yok (Kan G2'de açılır)"
+    }
+   ]
+  }
+ },
+ {
+  "recipe": "meteor5{meteor_area:[poison2],meteor_fragments:[electric3]}",
+  "canonical": "meteor5{meteor_area:[poison2],meteor_fragments:[electric3]}",
+  "describe": "Meteor G5  · 2 aşı, derinlik 1\n• Meteor çarpması: Her 2,6 sn hedefe gökten meteor düşer: 32 çarpma hasarı.\n• Alan darbesi: Çarpma 0,8 karo içindekilere %60 hasar verir.\n    ↳ Zehir G2 — alandaki her hedefte: zehir 3,8/sn × 4 sn, 3 yığına kadar\n        ✗ Zehir G2: 'İyileşme baskısı' yok (Zehir G3'te açılır)\n• Çarpma parçaları: 3 parça yakındakilere %50 taşır.\n    ↳ Elektrik G3 — ulaşılan her yeni hedefte: 4,2 elektrik hasarı; parça sekerek: 2 hedef (her sekmede ×0,5)\n        ✗ Elektrik G3: 'Aşırı yük' yok (Elektrik G4'te açılır)\n• Meteor yağmuru: Ana meteorun çevresine 2 küçük meteor düşer (%40).",
+  "cost": {
+   "runes_mana": 1510,
+   "graft_fees_mana": 46,
+   "total_mana": 1556,
+   "mana_stone": 0,
+   "nodes": 3,
+   "graft_steps": 2,
+   "note": "Rünler mana ile alınır ve birleştirilir; kuleler mana taşıyla kurulur."
+  },
+  "compiled": {
+   "canonical": "meteor5{meteor_area:[poison2],meteor_fragments:[electric3]}",
+   "ops": [
+    {
+     "uid": "r.meteor5.call",
+     "family": "MeteorCall",
+     "params": {
+      "period": 2.6,
+      "delay": 0.8
+     },
+     "src": "meteor5",
+     "depth": 0,
+     "abilities": [
+      "meteor_strike"
+     ],
+     "carrier": "",
+     "slots": {}
+    },
+    {
+     "uid": "r.meteor5.hit",
+     "family": "Damage",
+     "params": {
+      "element": "impact",
+      "amount": 32.0
+     },
+     "src": "meteor5",
+     "depth": 0,
+     "abilities": [
+      "meteor_strike"
+     ],
+     "carrier": "",
+     "slots": {}
+    },
+    {
+     "uid": "r.meteor5.area",
+     "family": "AreaImpact",
+     "params": {
+      "r": 0.75,
+      "frac": 0.6
+     },
+     "src": "meteor5",
+     "depth": 0,
+     "abilities": [
+      "meteor_area"
+     ],
+     "carrier": "",
+     "slots": {
+      "area": [
+       {
+        "uid": "r.meteor_area0.poison2.poison",
+        "family": "ApplyStatus",
+        "params": {
+         "status": "poison",
+         "dps": 3.85,
+         "dur": 4,
+         "max_stacks": 3,
+         "stack_bonus": 0.5,
+         "heal_supp": 0,
+         "contagion": 0
+        },
+        "src": "poison2",
+        "depth": 1,
+        "abilities": [
+         "poison_tick",
+         "toxic_stack"
+        ],
+        "carrier": "impact_area",
+        "slots": {}
+       }
+      ]
+     }
+    },
+    {
+     "uid": "r.meteor5.frags",
+     "family": "SpawnFragments",
+     "params": {
+      "n": 3,
+      "frac": 0.5
+     },
+     "src": "meteor5",
+     "depth": 0,
+     "abilities": [
+      "meteor_fragments"
+     ],
+     "carrier": "",
+     "slots": {
+      "fragment": [
+       {
+        "uid": "r.meteor_fragments0.electric3.hit",
+        "family": "Damage",
+        "params": {
+         "element": "electric",
+         "amount": 4.2
+        },
+        "src": "electric3",
+        "depth": 1,
+        "abilities": [
+         "electric_hit"
+        ],
+        "carrier": "retarget",
+        "slots": {}
+       },
+       {
+        "uid": "r.meteor_fragments0.electric3.chain",
+        "family": "ChainTransfer",
+        "params": {
+         "hops": 2,
+         "power": 0.455
+        },
+        "src": "electric3",
+        "depth": 1,
+        "abilities": [
+         "chain"
+        ],
+        "carrier": "retarget",
+        "slots": {}
+       }
+      ]
+     }
+    },
+    {
+     "uid": "r.meteor5.shower",
+     "family": "MultiImpact",
+     "params": {
+      "n": 2,
+      "frac": 0.4,
+      "spread": 0.6
+     },
+     "src": "meteor5",
+     "depth": 0,
+     "abilities": [
+      "meteor_shower"
+     ],
+     "carrier": "",
+     "slots": {}
+    }
+   ],
+   "rejected": [],
+   "notes": [
+    {
+     "path": "r.meteor_area0",
+     "text": "✗ Zehir G2: 'İyileşme baskısı' yok (Zehir G3'te açılır)"
+    },
+    {
+     "path": "r.meteor_fragments0",
+     "text": "✗ Elektrik G3: 'Aşırı yük' yok (Elektrik G4'te açılır)"
+    }
+   ]
+  }
+ },
+ {
+  "recipe": "fire3{burn:[light3]}",
+  "canonical": "fire3{burn:[light3]}",
+  "describe": "Ateş G3  · 1 aşı, derinlik 1\n• Ateş isabeti: 12 ateş hasarlı mermi.\n• Yanma: İsabet yakar: 3/sn × 3 sn.\n    ↳ Işık G3 — her tikte: 3,2 ışık hasarı; kamaşma 1,5 sn\n        ✗ delme taşınmadı: delme 'her tikte' taşıyıcısında anlamsız (uyumsuz)\n        ✗ Işık G3: 'Aydınlatma' yok (Işık G5'te açılır)\n• Ateş izi: Yanan düşman arkasında 1 sn yanan iz bırakır; izdeki düşmanlar 1/sn ateş hasarı alır.",
+  "cost": {
+   "runes_mana": 400,
+   "graft_fees_mana": 20,
+   "total_mana": 420,
+   "mana_stone": 0,
+   "nodes": 2,
+   "graft_steps": 1,
+   "note": "Rünler mana ile alınır ve birleştirilir; kuleler mana taşıyla kurulur."
+  },
+  "compiled": {
+   "canonical": "fire3{burn:[light3]}",
+   "ops": [
+    {
+     "uid": "r.fire3.hit",
+     "family": "Damage",
+     "params": {
+      "element": "fire",
+      "amount": 12.0
+     },
+     "src": "fire3",
+     "depth": 0,
+     "abilities": [
+      "fire_hit"
+     ],
+     "carrier": "",
+     "slots": {}
+    },
+    {
+     "uid": "r.fire3.burn",
+     "family": "ApplyStatus",
+     "params": {
+      "status": "burn",
+      "dps": 3.0,
+      "dur": 3,
+      "trail_dps": 1.0,
+      "trail_dur": 1.0,
+      "trail_r": 0.35
+     },
+     "src": "fire3",
+     "depth": 0,
+     "abilities": [
+      "burn",
+      "fire_trail"
+     ],
+     "carrier": "",
+     "slots": {
+      "tick": [
+       {
+        "uid": "r.burn0.light3.hit",
+        "family": "Damage",
+        "params": {
+         "element": "light",
+         "amount": 3.185
+        },
+        "src": "light3",
+        "depth": 1,
+        "abilities": [
+         "light_beam"
+        ],
+        "carrier": "dot_tick",
+        "slots": {}
+       },
+       {
+        "uid": "r.burn0.light3.blind",
+        "family": "ApplyStatus",
+        "params": {
+         "status": "blind",
+         "pct": 0.255,
+         "dur": 1.5
+        },
+        "src": "light3",
+        "depth": 1,
+        "abilities": [
+         "dazzle"
+        ],
+        "carrier": "dot_tick",
+        "slots": {}
+       }
+      ]
+     }
+    }
+   ],
+   "rejected": [
+    {
+     "path": "r.burn0",
+     "donor": "Işık G3",
+     "family": "Pierce",
+     "reason": "delme 'her tikte' taşıyıcısında anlamsız (uyumsuz)"
+    }
+   ],
+   "notes": [
+    {
+     "path": "r.burn0",
+     "text": "✗ Işık G3: 'Aydınlatma' yok (Işık G5'te açılır)"
+    }
+   ]
+  }
+ },
+ {
+  "recipe": "hive3{beetle_bite:[poison2]}",
+  "canonical": "hive3{beetle_bite:[poison2]}",
+  "describe": "Kovan G3  · 1 aşı, derinlik 1\n• Böcek ısırığı: 12 sn'lik kovan kurar; en çok 3 böcek, ısırık başına 5 hasar.\n    ↳ Zehir G2 — çağrının her vuruşunda: zehir 3,8/sn × 4 sn, 3 yığına kadar\n        ✗ Zehir G2: 'İyileşme baskısı' yok (Zehir G3'te açılır)\n• Üreme: Öldüren böcek yeni böcek doğurur (en çok +2).\n• Sürü odağı: Böcekler işaretlenen tek hedefe birlikte saldırır.",
+  "cost": {
+   "runes_mana": 370,
+   "graft_fees_mana": 20,
+   "total_mana": 390,
+   "mana_stone": 0,
+   "nodes": 2,
+   "graft_steps": 1,
+   "note": "Rünler mana ile alınır ve birleştirilir; kuleler mana taşıyla kurulur."
+  },
+  "compiled": {
+   "canonical": "hive3{beetle_bite:[poison2]}",
+   "ops": [
+    {
+     "uid": "r.hive3.summon",
+     "family": "SummonHive",
+     "params": {
+      "life": 12,
+      "beetles": 3,
+      "spawn_s": 1.5,
+      "bite_s": 1.0,
+      "speed": 2.5,
+      "brood": 1,
+      "focus": 1
+     },
+     "src": "hive3",
+     "depth": 0,
+     "abilities": [
+      "beetle_bite",
+      "brood",
+      "swarm_focus"
+     ],
+     "carrier": "",
+     "slots": {}
+    },
+    {
+     "uid": "r.hive3.bite",
+     "family": "Damage",
+     "params": {
+      "element": "physical",
+      "amount": 5.0
+     },
+     "src": "hive3",
+     "depth": 0,
+     "abilities": [
+      "beetle_bite"
+     ],
+     "carrier": "",
+     "slots": {}
+    },
+    {
+     "uid": "r.beetle_bite0.poison2.poison",
+     "family": "ApplyStatus",
+     "params": {
+      "status": "poison",
+      "dps": 3.85,
+      "dur": 4,
+      "max_stacks": 3,
+      "stack_bonus": 0.5,
+      "heal_supp": 0,
+      "contagion": 0
+     },
+     "src": "poison2",
+     "depth": 1,
+     "abilities": [
+      "poison_tick",
+      "toxic_stack"
+     ],
+     "carrier": "entity_attack",
+     "slots": {}
+    }
+   ],
+   "rejected": [],
+   "notes": [
+    {
+     "path": "r.beetle_bite0",
+     "text": "✗ Zehir G2: 'İyileşme baskısı' yok (Zehir G3'te açılır)"
+    }
+   ]
+  }
+ },
+ {
+  "check_graft": [
+   "golem2",
+   "stone_skin",
+   "electric3"
+  ],
+  "result": [
+   false,
+   [
+    "uyumsuz: hasar 'golem hasar aldığında' taşıyıcısında anlamsız (uyumsuz)",
+    "uyumsuz: sekme 'golem hasar aldığında' taşıyıcısında anlamsız (uyumsuz)"
+   ]
+  ]
+ },
+ {
+  "check_graft": [
+   "fire3",
+   "burn",
+   "electric3"
+  ],
+  "result": [
+   true,
+   []
+  ]
+ },
+ {
+  "recipe": "ice3{ice_shards:[electric3]}",
+  "error": {
+   "code": "locked_on_receiver",
+   "message": "locked_on_receiver: Buz G3: 'Buz parçaları' G4'te açılır"
+  }
+ }
+]

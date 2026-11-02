@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.arch_linux.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+
+Volcano G5  · 1 grafts, depth 1
+• Lava Blob: Summons a volcano for 12 s; every 1.6 s it spits a lava blob within 1.5 tiles: 39 lava damage.
+• Lava Splash: Blobs splash within 0.3 tiles on impact (60%).
+• Wide Eruption: Each eruption sends 2 blobs at different targets.
+• Lava Pool: Blobs leave a lava pool lasting 1.5 s: 3.5/s.
+    ↳ Ice G5 — inside the field (every second): 3.7 ice damage; 34% slow (2.5 s); freeze for 1.2 s at 3 cold, on frozen death: 3 shards × 12.2, on freeze: also freezes enemies within 0.7 tiles
+COST 2140 mana (runes 2120 + graft fees 20), 2 runes, 1 graft steps

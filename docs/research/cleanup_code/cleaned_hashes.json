@@ -1,0 +1,23 @@
+{
+  "scripts/camera_rig.gd": "133ba7ffb3013d314e9379e3a5c8b7e8066af13fe3896a463980a8c46ed0fb8b",
+  "scripts/combat.gd": "db9811ab6e64f86370e9e165a33068bf582172727d6d77bc80ec9a17099fe6d4",
+  "scripts/enemy.gd": "01cee9bb01137b88d785f3a28ec6bf9e70d87f6fb99f37d619f8b52bff33ee55",
+  "scripts/game.gd": "ffc5251436851bc4e4834937f95c74b28d3176121e4e783d6409572d5f30b7aa",
+  "scripts/glb.gd": "72a6df421c833d611d1286d2d32bedfd4d7e294e485621a50bfaa0801bc4b8b6",
+  "scripts/grid_overlay.gd": "4426d5cc48b2d9e697717f7b9b9938a07cca194df27b0bc8826b6568054ece3b",
+  "scripts/map_gen.gd": "a290e41c3fffd48ec102e77a10cff195bd89fe9845b8704f456d02ad065a37e2",
+  "scripts/rune_lib.gd": "5225ed180fe8efa929d94333483d9b106dab74eb117f13c33b2f53d6074ce4ec",
+  "scripts/tower.gd": "682c9db8e04b55fd3b67e7a579845e11f082ac86534d80f2f2315df1912e39a2",
+  "scripts/vfx.gd": "32d8c0081d0436428c7ac8059f6aca775b427c2382560eda4449e173853ddd64",
+  "scripts/world_builder.gd": "31d7c352746a46f2c84dff82bb97f5bd4ccb755d7d5368c80ba4386ce2d5c069",
+  "ui/bar.gd": "08416b2738e9c038c6f36ec1e9932bf59cc796943f6a08f850f64bf4633386a5",
+  "ui/craft_table.gd": "32d65ffc620cb3f50d5acc3e8607d831f1f7b73f1ffec7a95eeaaacd405f169b",
+  "ui/drag_preview.gd": "94e2f7a451f0e88706deafc724c2302955cf76d08c6c4feba46a1594a19255a2",
+  "ui/hud.gd": "ef646e0e7a1dc3ffbbced21efab489a380b5f3afa2328466697f5ec18e651099",
+  "ui/rune_icon.gd": "0af72338010429fd311d0c0d7757e9fe1504dbc22d51eb02cabe20154a0d1707",
+  "ui/skin.gd": "1cd09b7f7872c2550acdb9d347b7144a3afc63f0999153a085f26ffe74a0d981",
+  "ui/slot.gd": "edf504559deb01529a0c8b5163a21c5186dda52b14dcbc1d6a987bde2c041532",
+  "ui/style.gd": "a3a2b677c22815f69142c9785d61aaaff64aa7c899108c2d5655eb74ae0c6ad4",
+  "ui/tex_box.gd": "e5214c259bc8d769a0fad9cb3c7f2d1737357c96296e9a27865f9ab0cb576f01",
+  "ui/world_input.gd": "bfe7ebc7bf4dacd7de39b6850124f06d684b2bc25176cf3f9df9e13b83ab731a"
+}

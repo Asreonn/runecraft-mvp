@@ -1,0 +1,126 @@
+{
+ "damage": {
+  "dps": 30.34,
+  "total": 2428.7
+ },
+ "density": {
+  "alive_avg": 29.52,
+  "enemies_in_tower_range_avg": 10.24,
+  "gap_tiles_avg": 1.11,
+  "neighbours_within_chain_range_avg": 3.81
+ },
+ "enemies": {
+  "alive_end": 43,
+  "hp_base": 31.0147,
+  "kill_rate_per_s": 0.67,
+  "killed": 54,
+  "leaked": 9,
+  "spawned": 108
+ },
+ "events": {
+  "dmg.electric": 1058.02,
+  "dmg.fire": 809.1,
+  "dmg.ice": 561.6,
+  "field_hit.fire_trail": 140.0,
+  "freeze": 15.0,
+  "freeze.depth0": 15.0,
+  "kill": 54.0,
+  "kill_frozen": 14.0,
+  "leak": 9.0,
+  "prop.ChainTransfer.hit": 105.0,
+  "prop.ChainTransfer.no_target": 13.0,
+  "prop.ChainTransfer.payload_hit": 105.0,
+  "prop.ChainTransfer.run": 60.0,
+  "real_damage": 2258.71,
+  "real_damage.electric": 954.51,
+  "real_damage.fire": 767.85,
+  "real_damage.ice": 536.36,
+  "status.burn": 41.0,
+  "status.burn.depth0": 41.0,
+  "status.cold": 38.0,
+  "status.cold.depth0": 38.0,
+  "status.slow": 38.0,
+  "status.slow.depth0": 38.0,
+  "tower.0": 561.6,
+  "tower.1": 809.1,
+  "tower.2": 1058.02
+ },
+ "experiment": {
+  "_research": {
+   "intent": "Sabit 3 kule ile 18×1.20^(n−1) can adayı; ekonomik ilerleme ispatı değil.",
+   "prototype": "00+00b+01+02+03+04; only spec-enabled behaviors active"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 31.0147,
+   "interval": 5.1,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 6.0,
+   "pack_gap": 0.18
+  },
+  "seed": 3.0,
+  "spec": {
+   "runes.ice.grades.3.cold_threshold": 2.0,
+   "runes.ice.grades.3.freeze": 1.6,
+   "runes.ice.grades.4.cold_threshold": 2.0,
+   "runes.ice.grades.4.freeze": 1.7,
+   "runes.ice.grades.5.cold_threshold": 2.0,
+   "runes.ice.grades.5.freeze": 1.8
+  },
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "ice3"
+   },
+   {
+    "at": 11.0,
+    "recipe": "fire3"
+   },
+   {
+    "at": 14.0,
+    "recipe": "electric3"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {},
+ "real_damage_dps": 28.22,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "damage": 561.6,
+   "dps": 7.02,
+   "path_s": 8.5,
+   "recipe": "ice3"
+  },
+  {
+   "cell": [
+    0,
+    5
+   ],
+   "damage": 809.1,
+   "dps": 10.11,
+   "path_s": 11.4,
+   "recipe": "fire3"
+  },
+  {
+   "cell": [
+    2,
+    3
+   ],
+   "damage": 1058.0,
+   "dps": 13.22,
+   "path_s": 14.4,
+   "recipe": "electric3"
+  }
+ ]
+}

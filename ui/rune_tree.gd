@@ -9,6 +9,7 @@ extends Control
 signal picked(item)
 signal hovered(item)
 
+const W := preload("res://ui/widgets.gd")
 const UISkin := preload("res://ui/skin.gd")
 const S := preload("res://ui/style.gd")
 const RV := preload("res://ui/rune_view.gd")
@@ -33,10 +34,9 @@ func _init(g = null) -> void:
 	clip_contents = true
 
 
-func set_item(it, keep_selection := false) -> void:
+func set_item(it) -> void:
 	root_item = it
-	if not keep_selection or it == null:
-		selected = it
+	selected = it
 	_dirty = true
 	queue_redraw()
 
@@ -289,7 +289,7 @@ func _rune_node(n: Dictionary) -> void:
 	if compact and it.depth >= 1:
 		var nested := RV.count_runes(it)
 		if nested > 0:
-			_badge("+%d" % nested, Vector2(r.end.x + 2, r.end.y - 14))
+			W.badge(self, "+%d" % nested, Vector2(r.end.x + 2, r.end.y - 14), "badge_rune")
 
 
 func _ability_node(n: Dictionary) -> void:
@@ -347,12 +347,6 @@ func _ability_label(n: Dictionary) -> void:
 	draw_string(f, Vector2(x, y).round(), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, col)
 
 
-func _badge(text: String, at: Vector2) -> void:
-	var f := S.font("bold")
-	var w := f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x + 10.0
-	var rr := Rect2(at - Vector2(w, 0), Vector2(w, 16))
-	draw_style_box(UISkin.box("badge_rune", Vector4(5, 5, 5, 5)), rr)
-	draw_string(f, rr.position + Vector2(5, 12), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color.WHITE)
 
 
 ## Screen-space centre of the node showing `it` (tests and the drag hints use it).

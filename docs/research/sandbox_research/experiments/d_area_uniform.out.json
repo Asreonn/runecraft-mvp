@@ -1,0 +1,74 @@
+{
+ "damage": {
+  "dps": 26.76,
+  "total": 2142.0
+ },
+ "density": {
+  "alive_avg": 119.18,
+  "enemies_in_tower_range_avg": 28.48,
+  "gap_tiles_avg": 0.35,
+  "neighbours_within_chain_range_avg": 8.44
+ },
+ "enemies": {
+  "alive_end": 161,
+  "hp_base": 100.0,
+  "kill_rate_per_s": 0.0,
+  "killed": 0,
+  "leaked": 97,
+  "spawned": 258
+ },
+ "events": {
+  "dmg.impact": 2142.0,
+  "leak": 97.0,
+  "prop.AreaImpact.payload_hit": 55.0,
+  "prop.AreaImpact.run": 26.0,
+  "prop.SpawnFragments.payload_hit": 52.0,
+  "prop.SpawnFragments.run": 26.0,
+  "real_damage": 2142.0,
+  "real_damage.impact": 2142.0,
+  "tower.0": 2142.0
+ },
+ "experiment": {
+  "_research": {
+   "intent": "Yoğunluk karşılaştırması; eşit akışlı paketler ve yoğun akış.",
+   "prototype": "00_telemetry"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 100.0,
+   "interval": 0.35,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 1.0,
+   "pack_gap": 0.25
+  },
+  "seed": 3.0,
+  "spec": {},
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "meteor3"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {},
+ "real_damage_dps": 26.76,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "damage": 2142.0,
+   "dps": 26.76,
+   "path_s": 8.5,
+   "recipe": "meteor3"
+  }
+ ]
+}

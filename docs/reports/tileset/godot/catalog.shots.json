@@ -1,0 +1,3362 @@
+[
+ {
+  "name": "grass_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/grass_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   0,
+   0
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "grass_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/grass_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   0,
+   0
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "grass_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/grass_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   0,
+   0
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "path_straight_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/path_straight_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   4,
+   0
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "path_straight_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/path_straight_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   4,
+   0
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "path_straight_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/path_straight_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   4,
+   0
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "path_straight_specks_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/path_straight_specks_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   8,
+   0
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "path_straight_specks_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/path_straight_specks_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   8,
+   0
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "path_straight_specks_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/path_straight_specks_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   8,
+   0
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "path_corner_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/path_corner_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   12,
+   0
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "path_corner_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/path_corner_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   12,
+   0
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "path_corner_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/path_corner_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   12,
+   0
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "path_t_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/path_t_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   16,
+   0
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "path_t_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/path_t_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   16,
+   0
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "path_t_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/path_t_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   16,
+   0
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "path_cross_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/path_cross_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   20,
+   0
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "path_cross_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/path_cross_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   20,
+   0
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "path_cross_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/path_cross_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   20,
+   0
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "path_end_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/path_end_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   24,
+   0
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "path_end_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/path_end_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   24,
+   0
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "path_end_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/path_end_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   24,
+   0
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "river_straight_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/river_straight_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   28,
+   0
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "river_straight_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/river_straight_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   28,
+   0
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "river_straight_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/river_straight_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   28,
+   0
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "river_corner_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/river_corner_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   0,
+   4
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "river_corner_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/river_corner_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   0,
+   4
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "river_corner_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/river_corner_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   0,
+   4
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "river_t_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/river_t_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   4,
+   4
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "river_t_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/river_t_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   4,
+   4
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "river_t_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/river_t_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   4,
+   4
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "river_cross_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/river_cross_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   8,
+   4
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "river_cross_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/river_cross_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   8,
+   4
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "river_cross_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/river_cross_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   8,
+   4
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "river_end_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/river_end_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   12,
+   4
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "river_end_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/river_end_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   12,
+   4
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "river_end_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/river_end_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   12,
+   4
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "bridge_crossing_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/bridge_crossing_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   16,
+   4
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "bridge_crossing_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/bridge_crossing_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   16,
+   4
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "bridge_crossing_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/bridge_crossing_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   16,
+   4
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "bridge_crossing_posts_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/bridge_crossing_posts_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   20,
+   4
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "bridge_crossing_posts_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/bridge_crossing_posts_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   20,
+   4
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "bridge_crossing_posts_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/bridge_crossing_posts_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   20,
+   4
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "river_landing_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/river_landing_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   24,
+   4
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "river_landing_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/river_landing_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   24,
+   4
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "river_landing_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/river_landing_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   24,
+   4
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "plateau_grass_l1_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/plateau_grass_l1_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   28,
+   4
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "plateau_grass_l1_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/plateau_grass_l1_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   28,
+   4
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "plateau_grass_l1_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/plateau_grass_l1_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   28,
+   4
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "stairs_stone_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/stairs_stone_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   0,
+   8
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "stairs_stone_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/stairs_stone_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   0,
+   8
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "stairs_stone_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/stairs_stone_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   0,
+   8
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_bush_single_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_bush_single_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   4,
+   8
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_bush_single_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_bush_single_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   4,
+   8
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_bush_single_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_bush_single_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   4,
+   8
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_bush_stack_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_bush_stack_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   8,
+   8
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_bush_stack_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_bush_stack_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   8,
+   8
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_bush_stack_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_bush_stack_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   8,
+   8
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_bush_cluster_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_bush_cluster_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   12,
+   8
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_bush_cluster_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_bush_cluster_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   12,
+   8
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_bush_cluster_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_bush_cluster_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   12,
+   8
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_flower_single_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_flower_single_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   16,
+   8
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_flower_single_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_flower_single_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   16,
+   8
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_flower_single_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_flower_single_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   16,
+   8
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_flower_pair_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_flower_pair_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   20,
+   8
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_flower_pair_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_flower_pair_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   20,
+   8
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_flower_pair_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_flower_pair_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   20,
+   8
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_stone_cube_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_stone_cube_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   24,
+   8
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_stone_cube_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_stone_cube_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   24,
+   8
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_stone_cube_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_stone_cube_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   24,
+   8
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_stone_pair_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_stone_pair_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   28,
+   8
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_stone_pair_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_stone_pair_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   28,
+   8
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_stone_pair_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_stone_pair_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   28,
+   8
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_grass_cube_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_grass_cube_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   0,
+   12
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_grass_cube_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_grass_cube_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   0,
+   12
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_grass_cube_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_grass_cube_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   0,
+   12
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_reeds_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_reeds_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   4,
+   12
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_reeds_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_reeds_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   4,
+   12
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_reeds_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_reeds_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   4,
+   12
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_wood_marker_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_wood_marker_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   8,
+   12
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_wood_marker_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_wood_marker_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   8,
+   12
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_wood_marker_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_wood_marker_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   8,
+   12
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_log_short_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_log_short_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   12,
+   12
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_log_short_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_log_short_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   12,
+   12
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_log_short_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_log_short_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   12,
+   12
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_round_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_round_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   16,
+   12
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_round_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_round_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   16,
+   12
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_round_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_round_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   16,
+   12
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_boulder_large_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_boulder_large_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   20,
+   12
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_boulder_large_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_boulder_large_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   20,
+   12
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_boulder_large_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_boulder_large_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   20,
+   12
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_fence_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_fence_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   24,
+   12
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_fence_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_fence_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   24,
+   12
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_fence_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_fence_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   24,
+   12
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_crate_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_crate_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   28,
+   12
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_crate_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_crate_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   28,
+   12
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_crate_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_crate_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   28,
+   12
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_box_tall_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_box_tall_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   0,
+   16
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_box_tall_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_box_tall_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   0,
+   16
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_box_tall_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_box_tall_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   0,
+   16
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_box_side_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_box_side_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   4,
+   16
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_box_side_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_box_side_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   4,
+   16
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_box_side_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_box_side_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   4,
+   16
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_box_big_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_box_big_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   8,
+   16
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_box_big_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_box_big_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   8,
+   16
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_box_big_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_box_big_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   8,
+   16
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_box_small_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_box_small_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   12,
+   16
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_box_small_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_box_small_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   12,
+   16
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_box_small_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_box_small_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   12,
+   16
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_rock_block_a_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_rock_block_a_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   16,
+   16
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_rock_block_a_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_rock_block_a_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   16,
+   16
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_rock_block_a_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_rock_block_a_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   16,
+   16
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_rock_block_b_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_rock_block_b_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   20,
+   16
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_rock_block_b_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_rock_block_b_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   20,
+   16
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_rock_block_b_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_rock_block_b_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   20,
+   16
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_rock_block_c_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_rock_block_c_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   24,
+   16
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_rock_block_c_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_rock_block_c_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   24,
+   16
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_rock_block_c_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_rock_block_c_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   24,
+   16
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_bush_block_a_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_bush_block_a_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   28,
+   16
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_bush_block_a_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_bush_block_a_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   28,
+   16
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_bush_block_a_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_bush_block_a_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   28,
+   16
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_bush_block_b_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_bush_block_b_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   0,
+   20
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_bush_block_b_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_bush_block_b_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   0,
+   20
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_bush_block_b_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_bush_block_b_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   0,
+   20
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_bush_block_c_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_bush_block_c_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   4,
+   20
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_bush_block_c_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_bush_block_c_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   4,
+   20
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_bush_block_c_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_bush_block_c_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   4,
+   20
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_flower_clover_white_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_flower_clover_white_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   8,
+   20
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_flower_clover_white_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_flower_clover_white_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   8,
+   20
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_flower_clover_white_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_flower_clover_white_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   8,
+   20
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_flower_clover_blue_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_flower_clover_blue_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   12,
+   20
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_flower_clover_blue_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_flower_clover_blue_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   12,
+   20
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_flower_clover_blue_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_flower_clover_blue_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   12,
+   20
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_flower_clover_red_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_flower_clover_red_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   16,
+   20
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_flower_clover_red_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_flower_clover_red_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   16,
+   20
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_flower_clover_red_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_flower_clover_red_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   16,
+   20
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_cubes_a_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_cubes_a_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   20,
+   20
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_cubes_a_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_cubes_a_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   20,
+   20
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_cubes_a_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_cubes_a_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   20,
+   20
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_cubes_b_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_cubes_b_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   24,
+   20
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_cubes_b_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_cubes_b_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   24,
+   20
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_cubes_b_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_cubes_b_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   24,
+   20
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_cubes_c_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_cubes_c_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   28,
+   20
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_cubes_c_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_cubes_c_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   28,
+   20
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_cubes_c_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_cubes_c_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   28,
+   20
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_rock_mountain_a_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_rock_mountain_a_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   0,
+   24
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_rock_mountain_a_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_rock_mountain_a_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   0,
+   24
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_rock_mountain_a_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_rock_mountain_a_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   0,
+   24
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_rock_mountain_b_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_rock_mountain_b_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   4,
+   24
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_rock_mountain_b_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_rock_mountain_b_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   4,
+   24
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_rock_mountain_b_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_rock_mountain_b_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   4,
+   24
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_rock_outcrop_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_rock_outcrop_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   8,
+   24
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_rock_outcrop_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_rock_outcrop_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   8,
+   24
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_rock_outcrop_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_rock_outcrop_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   8,
+   24
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_grass_tiny_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_grass_tiny_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   12,
+   24
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_grass_tiny_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_grass_tiny_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   12,
+   24
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_grass_tiny_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_grass_tiny_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   12,
+   24
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_flower_tiny_white_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_flower_tiny_white_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   16,
+   24
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_flower_tiny_white_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_flower_tiny_white_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   16,
+   24
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_flower_tiny_white_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_flower_tiny_white_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   16,
+   24
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_flower_tiny_yellow_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_flower_tiny_yellow_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   20,
+   24
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_flower_tiny_yellow_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_flower_tiny_yellow_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   20,
+   24
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_flower_tiny_yellow_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_flower_tiny_yellow_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   20,
+   24
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_box_tall_warm_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_box_tall_warm_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   24,
+   24
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_box_tall_warm_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_box_tall_warm_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   24,
+   24
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_box_tall_warm_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_box_tall_warm_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   24,
+   24
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_box_tall_cool_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_box_tall_cool_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   28,
+   24
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_box_tall_cool_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_box_tall_cool_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   28,
+   24
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_box_tall_cool_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_box_tall_cool_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   28,
+   24
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_box_side_warm_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_box_side_warm_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   0,
+   28
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_box_side_warm_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_box_side_warm_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   0,
+   28
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_box_side_warm_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_box_side_warm_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   0,
+   28
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_box_side_cool_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_box_side_cool_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   4,
+   28
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_box_side_cool_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_box_side_cool_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   4,
+   28
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_box_side_cool_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_box_side_cool_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   4,
+   28
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_box_big_warm_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_box_big_warm_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   8,
+   28
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_box_big_warm_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_box_big_warm_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   8,
+   28
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_box_big_warm_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_box_big_warm_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   8,
+   28
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_box_big_cool_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_box_big_cool_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   12,
+   28
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_box_big_cool_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_box_big_cool_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   12,
+   28
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_box_big_cool_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_box_big_cool_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   12,
+   28
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_box_small_warm_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_box_small_warm_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   16,
+   28
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_box_small_warm_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_box_small_warm_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   16,
+   28
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_box_small_warm_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_box_small_warm_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   16,
+   28
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_box_small_cool_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_box_small_cool_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   20,
+   28
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_box_small_cool_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_box_small_cool_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   20,
+   28
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_box_small_cool_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_box_small_cool_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   20,
+   28
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_round_warm_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_round_warm_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   24,
+   28
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_round_warm_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_round_warm_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   24,
+   28
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_round_warm_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_round_warm_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   24,
+   28
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_round_cool_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_round_cool_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   28,
+   28
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_round_cool_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_round_cool_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   28,
+   28
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_round_cool_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_round_cool_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   28,
+   28
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_cubes_a_warm_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_cubes_a_warm_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   0,
+   32
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_cubes_a_warm_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_cubes_a_warm_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   0,
+   32
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_cubes_a_warm_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_cubes_a_warm_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   0,
+   32
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_cubes_a_cool_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_cubes_a_cool_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   4,
+   32
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_cubes_a_cool_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_cubes_a_cool_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   4,
+   32
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_cubes_a_cool_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_cubes_a_cool_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   4,
+   32
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_cubes_b_warm_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_cubes_b_warm_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   8,
+   32
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_cubes_b_warm_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_cubes_b_warm_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   8,
+   32
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_cubes_b_warm_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_cubes_b_warm_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   8,
+   32
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_cubes_b_cool_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_cubes_b_cool_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   12,
+   32
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_cubes_b_cool_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_cubes_b_cool_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   12,
+   32
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_cubes_b_cool_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_cubes_b_cool_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   12,
+   32
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_cubes_c_warm_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_cubes_c_warm_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   16,
+   32
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_cubes_c_warm_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_cubes_c_warm_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   16,
+   32
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_cubes_c_warm_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_cubes_c_warm_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   16,
+   32
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_cubes_c_cool_inspect",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_cubes_c_cool_inspect.png",
+  "res": [
+   640,
+   480
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   20,
+   32
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_cubes_c_cool_top",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_cubes_c_cool_top.png",
+  "res": [
+   480,
+   480
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 300,
+  "center": [
+   20,
+   32
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "deco_tree_cubes_c_cool_game",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/individual/deco_tree_cubes_c_cool_game80px.png",
+  "res": [
+   200,
+   160
+  ],
+  "pitch": 50,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   20,
+   32
+  ],
+  "lighting": "balanced"
+ }
+]

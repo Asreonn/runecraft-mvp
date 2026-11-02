@@ -1,0 +1,74 @@
+{
+ "damage": {
+  "dps": 23.17,
+  "total": 1854.7
+ },
+ "density": {
+  "alive_avg": 48.21,
+  "enemies_in_tower_range_avg": 11.7,
+  "gap_tiles_avg": 0.85,
+  "neighbours_within_chain_range_avg": 2.5
+ },
+ "enemies": {
+  "alive_end": 66,
+  "hp_base": 100.0,
+  "kill_rate_per_s": 0.02,
+  "killed": 2,
+  "leaked": 38,
+  "spawned": 106
+ },
+ "events": {
+  "dmg.light": 1854.72,
+  "kill": 2.0,
+  "leak": 38.0,
+  "prop.Pierce.payload_hit": 127.0,
+  "prop.Pierce.run": 67.0,
+  "real_damage": 1845.06,
+  "real_damage.light": 1845.06,
+  "status.blind": 192.0,
+  "tower.0": 1854.72
+ },
+ "experiment": {
+  "_research": {
+   "intent": "Yoğunluk karşılaştırması; eşit akışlı paketler ve yoğun akış.",
+   "prototype": "00_telemetry"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 100.0,
+   "interval": 0.85,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 1.0,
+   "pack_gap": 0.25
+  },
+  "seed": 3.0,
+  "spec": {},
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "light4"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {},
+ "real_damage_dps": 23.05,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "damage": 1854.7,
+   "dps": 23.17,
+   "path_s": 8.5,
+   "recipe": "light4"
+  }
+ ]
+}

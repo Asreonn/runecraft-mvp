@@ -1,0 +1,83 @@
+{
+ "damage": {
+  "dps": 12.27,
+  "total": 981.9
+ },
+ "density": {
+  "alive_avg": 51.94,
+  "enemies_in_tower_range_avg": 6.83,
+  "gap_tiles_avg": 0.84,
+  "neighbours_within_chain_range_avg": 4.68
+ },
+ "enemies": {
+  "alive_end": 73,
+  "hp_base": 84.0,
+  "kill_rate_per_s": 0.12,
+  "killed": 10,
+  "leaked": 25,
+  "spawned": 108
+ },
+ "events": {
+  "birth_first_attack": 25.0,
+  "dmg.ice": 194.4,
+  "dmg.physical": 787.5,
+  "freeze": 5.0,
+  "freeze.depth1": 5.0,
+  "kill": 10.0,
+  "kill_after_thaw": 5.0,
+  "leak": 25.0,
+  "real_damage": 968.88,
+  "real_damage.ice": 194.4,
+  "real_damage.physical": 774.48,
+  "status.cold": 25.0,
+  "status.cold.depth1": 25.0,
+  "status.slow": 25.0,
+  "status.slow.depth1": 25.0,
+  "tower.0": 981.9
+ },
+ "experiment": {
+  "_research": {
+   "intent": "Doğuş aşısını yeni böceğin ilk geçerli saldırısına taşı.",
+   "prototype": "00_telemetry+00b+01+02+03 (flags select behavior)"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 84.0,
+   "interval": 5.1,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 6.0,
+   "pack_gap": 0.18
+  },
+  "seed": 42.0,
+  "spec": {
+   "budgets.birth_on_first_attack": 1.0
+  },
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "hive3{brood:[ice3]}"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {},
+ "real_damage_dps": 12.1,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    2,
+    13
+   ],
+   "damage": 981.9,
+   "dps": 12.27,
+   "path_s": 23.4,
+   "recipe": "hive3{brood:[ice3]}"
+  }
+ ]
+}

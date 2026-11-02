@@ -1,0 +1,85 @@
+{
+ "damage": {
+  "dps": 26.24,
+  "total": 2100.8
+ },
+ "density": {
+  "alive_avg": 46.48,
+  "enemies_in_tower_range_avg": 10.73,
+  "gap_tiles_avg": 0.93,
+  "neighbours_within_chain_range_avg": 2.93
+ },
+ "enemies": {
+  "alive_end": 60,
+  "hp_base": 100.0,
+  "kill_rate_per_s": 0.0,
+  "killed": 0,
+  "leaked": 48,
+  "spawned": 108
+ },
+ "events": {
+  "dmg.impact": 2100.84,
+  "leak": 48.0,
+  "prop.AreaImpact.payload_hit": 52.0,
+  "prop.AreaImpact.run": 26.0,
+  "prop.SpawnFragments.payload_hit": 52.0,
+  "prop.SpawnFragments.run": 26.0,
+  "real_damage": 2100.84,
+  "real_damage.impact": 2100.84,
+  "tower.0": 2100.84
+ },
+ "experiment": {
+  "_research": {
+   "intent": "Önerilen aşama paketlerinin karma türlerle geometri testi; kazanılabilirlik testi değil.",
+   "prototype": "00+00b+01+02+03+04; only spec-enabled behaviors active"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 100.0,
+   "interval": 2.55,
+   "kinds": [
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "fast",
+    "fast",
+    "fast"
+   ],
+   "pack": 3.0,
+   "pack_gap": 0.22
+  },
+  "seed": 3.0,
+  "spec": {},
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "meteor3"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {},
+ "real_damage_dps": 26.24,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "damage": 2100.8,
+   "dps": 26.24,
+   "path_s": 8.5,
+   "recipe": "meteor3"
+  }
+ ]
+}

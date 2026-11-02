@@ -1,0 +1,15 @@
+bash tests/run.sh
+2660/2660 checks passed
+GODOT_EXIT=0
+
+bash tests/python/run.sh
+178/178 passed
+monotone (v2): 403 additions, 0 drops > 2%, worst 0.00%
+compiler parity: 2174/2174 recipes passed
+PYTHON_EXIT=0
+
+SANDBOX_RESULT_OK: /home/asreonn/uwu/Scripts/games/godot/project-TD/work/economy_v2/repo/tests/artifacts/sandbox-smoke.json
+SANDBOX_EXIT=0
+IMPORT_EXIT=1
+LAYOUT_EXIT=1
+tests/rendered.sh: SKIPPED (TASK.md: no GPU; Claude host gate)

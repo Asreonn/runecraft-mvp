@@ -1,0 +1,70 @@
+{
+ "damage": {
+  "dps": 23.35,
+  "total": 3385.8
+ },
+ "density": {
+  "alive_avg": 14.3,
+  "enemies_in_tower_range_avg": 4.11,
+  "gap_tiles_avg": 1.18,
+  "neighbours_within_chain_range_avg": 5.46
+ },
+ "enemies": {
+  "alive_end": 28,
+  "hp_base": -1.0,
+  "kill_rate_per_s": 0.1,
+  "killed": 14,
+  "leaked": 23,
+  "spawned": 65,
+  "wave_reached": 14
+ },
+ "events": {
+  "dmg.ice": 812.02,
+  "dmg.physical": 2573.75,
+  "freeze": 10.0,
+  "freeze_nova": 19.0,
+  "kill": 14.0,
+  "kill_frozen": 4.0,
+  "leak": 23.0,
+  "shard": 12.0,
+  "shard_miss": 10.0,
+  "status.cold": 43.0,
+  "status.slow": 43.0,
+  "tower.0": 3385.77
+ },
+ "experiment": {
+  "duration": 150.0,
+  "enemies": {
+   "break": 3.0,
+   "from": 13.0,
+   "mode": "waves"
+  },
+  "seed": 3.0,
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "golem5{golem_punch:[ice5]}"
+   }
+  ],
+  "warmup": 5.0,
+  "world": "classic"
+ },
+ "measured_s": 145.0,
+ "mini_summons": {},
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "cost_mana": 2140,
+   "cost_rune_nodes": 2,
+   "damage": 3385.8,
+   "dps": 23.35,
+   "path_s": 8.5,
+   "recipe": "golem5{golem_punch:[ice5]}",
+   "tower_stones": 4
+  }
+ ]
+}

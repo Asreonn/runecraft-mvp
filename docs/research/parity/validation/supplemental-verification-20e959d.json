@@ -1,0 +1,272 @@
+{
+  "cases": 5,
+  "root_controls": 3,
+  "checks": [
+    {
+      "name": "Python/5 cases",
+      "pass_": true
+    },
+    {
+      "name": "Python/mixed-shards-poison-saturated/values",
+      "pass_": true
+    },
+    {
+      "name": "Python/mixed-shards-poison-saturated/owner credit",
+      "pass_": true
+    },
+    {
+      "name": "Python/mixed-shards-poison-saturated/bounds",
+      "pass_": true
+    },
+    {
+      "name": "Python/mixed-shards-poison-control/values",
+      "pass_": true
+    },
+    {
+      "name": "Python/mixed-shards-poison-control/owner credit",
+      "pass_": true
+    },
+    {
+      "name": "Python/mixed-shards-poison-control/bounds",
+      "pass_": true
+    },
+    {
+      "name": "Python/shard-owner-root-label/values",
+      "pass_": true
+    },
+    {
+      "name": "Python/shard-owner-root-label/owner credit",
+      "pass_": true
+    },
+    {
+      "name": "Python/shard-owner-root-label/bounds",
+      "pass_": true
+    },
+    {
+      "name": "Python/shard-radius-0.6/values",
+      "pass_": true
+    },
+    {
+      "name": "Python/shard-radius-0.6/owner credit",
+      "pass_": true
+    },
+    {
+      "name": "Python/shard-radius-0.6/bounds",
+      "pass_": true
+    },
+    {
+      "name": "Python/shard-radius-0.5/values",
+      "pass_": true
+    },
+    {
+      "name": "Python/shard-radius-0.5/owner credit",
+      "pass_": true
+    },
+    {
+      "name": "Python/shard-radius-0.5/bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/5 cases",
+      "pass_": true
+    },
+    {
+      "name": "grid/mixed-shards-poison-saturated/values",
+      "pass_": true
+    },
+    {
+      "name": "grid/mixed-shards-poison-saturated/owner credit",
+      "pass_": true
+    },
+    {
+      "name": "grid/mixed-shards-poison-saturated/bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/mixed-shards-poison-control/values",
+      "pass_": true
+    },
+    {
+      "name": "grid/mixed-shards-poison-control/owner credit",
+      "pass_": true
+    },
+    {
+      "name": "grid/mixed-shards-poison-control/bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/shard-owner-root-label/values",
+      "pass_": true
+    },
+    {
+      "name": "grid/shard-owner-root-label/owner credit",
+      "pass_": true
+    },
+    {
+      "name": "grid/shard-owner-root-label/bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/shard-radius-0.6/values",
+      "pass_": true
+    },
+    {
+      "name": "grid/shard-radius-0.6/owner credit",
+      "pass_": true
+    },
+    {
+      "name": "grid/shard-radius-0.6/bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/shard-radius-0.5/values",
+      "pass_": true
+    },
+    {
+      "name": "grid/shard-radius-0.5/owner credit",
+      "pass_": true
+    },
+    {
+      "name": "grid/shard-radius-0.5/bounds",
+      "pass_": true
+    },
+    {
+      "name": "replay/5 cases",
+      "pass_": true
+    },
+    {
+      "name": "replay/mixed-shards-poison-saturated/values",
+      "pass_": true
+    },
+    {
+      "name": "replay/mixed-shards-poison-saturated/owner credit",
+      "pass_": true
+    },
+    {
+      "name": "replay/mixed-shards-poison-saturated/bounds",
+      "pass_": true
+    },
+    {
+      "name": "replay/mixed-shards-poison-control/values",
+      "pass_": true
+    },
+    {
+      "name": "replay/mixed-shards-poison-control/owner credit",
+      "pass_": true
+    },
+    {
+      "name": "replay/mixed-shards-poison-control/bounds",
+      "pass_": true
+    },
+    {
+      "name": "replay/shard-owner-root-label/values",
+      "pass_": true
+    },
+    {
+      "name": "replay/shard-owner-root-label/owner credit",
+      "pass_": true
+    },
+    {
+      "name": "replay/shard-owner-root-label/bounds",
+      "pass_": true
+    },
+    {
+      "name": "replay/shard-radius-0.6/values",
+      "pass_": true
+    },
+    {
+      "name": "replay/shard-radius-0.6/owner credit",
+      "pass_": true
+    },
+    {
+      "name": "replay/shard-radius-0.6/bounds",
+      "pass_": true
+    },
+    {
+      "name": "replay/shard-radius-0.5/values",
+      "pass_": true
+    },
+    {
+      "name": "replay/shard-radius-0.5/owner credit",
+      "pass_": true
+    },
+    {
+      "name": "replay/shard-radius-0.5/bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/mixed-shards-poison-saturated/all metrics",
+      "pass_": true
+    },
+    {
+      "name": "grid/mixed-shards-poison-control/all metrics",
+      "pass_": true
+    },
+    {
+      "name": "grid/shard-owner-root-label/all metrics",
+      "pass_": true
+    },
+    {
+      "name": "grid/shard-radius-0.6/all metrics",
+      "pass_": true
+    },
+    {
+      "name": "grid/shard-radius-0.5/all metrics",
+      "pass_": true
+    },
+    {
+      "name": "grid/root-hist-0/trimmed control",
+      "pass_": true
+    },
+    {
+      "name": "grid/root-hist-1/trimmed control",
+      "pass_": true
+    },
+    {
+      "name": "grid/root-hist-2/reproduced",
+      "pass_": true
+    },
+    {
+      "name": "grid/metadata label reproduced",
+      "pass_": true
+    },
+    {
+      "name": "replay/mixed-shards-poison-saturated/all metrics",
+      "pass_": true
+    },
+    {
+      "name": "replay/mixed-shards-poison-control/all metrics",
+      "pass_": true
+    },
+    {
+      "name": "replay/shard-owner-root-label/all metrics",
+      "pass_": true
+    },
+    {
+      "name": "replay/shard-radius-0.6/all metrics",
+      "pass_": true
+    },
+    {
+      "name": "replay/shard-radius-0.5/all metrics",
+      "pass_": true
+    },
+    {
+      "name": "replay/root-hist-0/trimmed control",
+      "pass_": true
+    },
+    {
+      "name": "replay/root-hist-1/trimmed control",
+      "pass_": true
+    },
+    {
+      "name": "replay/root-hist-2/reproduced",
+      "pass_": true
+    },
+    {
+      "name": "replay/metadata label reproduced",
+      "pass_": true
+    }
+  ],
+  "passed": 66,
+  "limits": "Root label is first registration metadata, not damage owner; root-hist-2 is a coupled field/tick repro, not isolated descendant causality."
+}

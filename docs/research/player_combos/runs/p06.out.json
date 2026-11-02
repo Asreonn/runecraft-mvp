@@ -1,0 +1,64 @@
+{
+ "damage": {
+  "dps": 9.13,
+  "total": 1323.3
+ },
+ "density": {
+  "alive_avg": 13.89,
+  "enemies_in_tower_range_avg": 3.16,
+  "gap_tiles_avg": 1.22,
+  "neighbours_within_chain_range_avg": 4.74
+ },
+ "enemies": {
+  "alive_end": 18,
+  "hp_base": -1.0,
+  "kill_rate_per_s": 0.03,
+  "killed": 5,
+  "leaked": 23,
+  "spawned": 46,
+  "wave_reached": 9
+ },
+ "events": {
+  "dmg.physical": 1323.3,
+  "kill": 5.0,
+  "leak": 23.0,
+  "prop.SpawnFragments.run": 35.0,
+  "status.shred": 92.0,
+  "tower.0": 1323.3
+ },
+ "experiment": {
+  "duration": 150.0,
+  "enemies": {
+   "break": 3.0,
+   "from": 8.0,
+   "mode": "waves"
+  },
+  "seed": 3.0,
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "stone3"
+   }
+  ],
+  "warmup": 5.0,
+  "world": "classic"
+ },
+ "measured_s": 145.0,
+ "mini_summons": {},
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "cost_mana": 200,
+   "cost_rune_nodes": 1,
+   "damage": 1323.3,
+   "dps": 9.13,
+   "path_s": 8.5,
+   "recipe": "stone3",
+   "tower_stones": 4
+  }
+ ]
+}

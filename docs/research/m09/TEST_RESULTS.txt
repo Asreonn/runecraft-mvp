@@ -1,0 +1,17 @@
+Godot: runs/godot-final.log
+FILE_RESULT test_field_events.gd 37/37
+2942/2942 checks passed
+SUITE_EXIT_CODE=0
+
+Python: runs/python-final.log
+202/202 passed
+Ran 10 tests in 0.016s
+OK
+Ran 12 tests in 0.002s
+OK
+monotone (v2): 403 additions, 0 drops > 2%, worst 0.00%
+compiler parity: 2185/2185 recipes passed
+field compiler parity (test-only spec): 27/27 recipes passed
+
+SANDBOX_BYTE_IDENTICAL: 5/5
+SHIPPED_RUNES_AND_EXISTING_BUDGETS_CARRIERS_UNCHANGED

@@ -1,0 +1,74 @@
+{
+ "damage": {
+  "dps": 25.56,
+  "total": 2046.2
+ },
+ "density": {
+  "alive_avg": 51.44,
+  "enemies_in_tower_range_avg": 9.0,
+  "gap_tiles_avg": 0.79,
+  "neighbours_within_chain_range_avg": 4.97
+ },
+ "enemies": {
+  "alive_end": 66,
+  "hp_base": 100.0,
+  "kill_rate_per_s": 0.0,
+  "killed": 0,
+  "leaked": 42,
+  "spawned": 108
+ },
+ "events": {
+  "dmg.impact": 2046.24,
+  "leak": 42.0,
+  "prop.AreaImpact.payload_hit": 57.0,
+  "prop.AreaImpact.run": 26.0,
+  "prop.SpawnFragments.payload_hit": 52.0,
+  "prop.SpawnFragments.run": 26.0,
+  "real_damage": 2046.24,
+  "real_damage.impact": 2046.24,
+  "tower.0": 2046.24
+ },
+ "experiment": {
+  "_research": {
+   "intent": "Önemli yoğunluk sonucunu diğer 2 tohumda tekrarla.",
+   "prototype": "00+00b+01+02+03+04; only spec-enabled behaviors active"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 100.0,
+   "interval": 5.1,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 6.0,
+   "pack_gap": 0.18
+  },
+  "seed": 17.0,
+  "spec": {},
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "meteor3"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {},
+ "real_damage_dps": 25.56,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    10
+   ],
+   "damage": 2046.2,
+   "dps": 25.56,
+   "path_s": 6.5,
+   "recipe": "meteor3"
+  }
+ ]
+}

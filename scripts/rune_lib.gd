@@ -9,6 +9,8 @@ var locale_keys_used: Dictionary = {}
 var _verb_keys: Dictionary = {"": "default"}
 
 var spec: Dictionary
+## Summon families: the host runtime at depth 0, mini summons when grafted (decision 16).
+const SUMMONS := ["SummonVolcano", "SummonGolem", "SummonHive", "MeteorCall"]
 var _token := RegEx.new()
 var _node_token := RegEx.new()
 var _whitespace := RegEx.new()
@@ -231,9 +233,14 @@ func _resolve(v: Variant, stats: Dictionary) -> Variant:
 		return out
 	return v
 
+## "v2" (current) or "v1" (old graft model, kept selectable for measurements).
+func model() -> String:
+	return str(spec.coefficients.get("model", "v1"))
+
 func _scale(params: Dictionary, depth: int) -> Dictionary:
 	var c: Dictionary = spec.coefficients
-	var kd := pow(c.depth_damage, depth)
+	var dd: float = c.v1.depth_damage if model() == "v1" and c.has("v1") else c.depth_damage
+	var kd := pow(dd, depth)
 	var kc := pow(c.depth_control, depth)
 	var out: Dictionary = {}
 	for k in params:
@@ -251,6 +258,47 @@ func _scale(params: Dictionary, depth: int) -> Dictionary:
 		out[k] = v
 	return out
 
+## Damage- and control-class numbers × k (off-carrier power), natives included (twin of resolver._mul).
+func _mul(params: Dictionary, k: float) -> Dictionary:
+	var c: Dictionary = spec.coefficients
+	var out: Dictionary = {}
+	for n in params:
+		var v = params[n]
+		if (v is int or v is float) and (n in c.damage_params or n in c.control_params):
+			v = v * k
+		elif n == "native" and v is Array:
+			var nat: Array = []
+			for o in v:
+				nat.append(_mul(o, k))
+			v = nat
+		out[n] = v
+	return out
+
+## Decision 16: a grafted summon becomes a mini summon (twin of resolver._make_mini).
+func _make_mini(op: Dictionary, built: Dictionary, order: Array) -> void:
+	var ms: Dictionary = spec.graft_everywhere.mini_summon
+	var p: Dictionary = op.params
+	p["mini"] = 1
+	var nat: Array = []
+	for d in order:                         # Python iterates built.values(): insertion order = `order`
+		if d.family != "Damage":
+			continue
+		var shared := false
+		for a in d.abilities:
+			if a in op.abilities:
+				shared = true
+		if shared:
+			nat.append({"family": "Damage", "element": d.params.element, "amount": d.params.amount * float(ms.power)})
+	p["native"] = nat
+	var fixed: Dictionary = ms.set.get(op.family, {})
+	for k in fixed:
+		p[k] = fixed[k]
+	if op.family == "MeteorCall":
+		p["icd"] = p.period * float(ms.meteor_icd_periods)
+	else:
+		p["life"] = p.life * float(ms.life)
+		p["icd"] = p.life + float(ms.icd_after_s)
+
 func compile_recipe(text_or_node: Variant) -> Dictionary:
 	var root: Dictionary = parse(text_or_node) if text_or_node is String else text_or_node
 	if root.has("error"):
@@ -258,6 +306,9 @@ func compile_recipe(text_or_node: Variant) -> Dictionary:
 	var rejected: Array = []
 	var notes: Array = []
 	var ops := _compile_node(root, 0, 1.0, "", "", "r", rejected, notes)
+	if model() == "v2":
+		_widen(ops)
+	_plan_event(ops)
 	if ops.is_empty():
 		return _error("empty", canonical(root))
 	return {"canonical": canonical(root), "ops": ops, "rejected": rejected, "notes": notes, "root": root}
@@ -296,14 +347,16 @@ func _compile_node(n: Dictionary, depth: int, coef: float, carrier: String,
 			built[key].abilities.append(a.id)
 	var out: Array = []
 	var kept: Dictionary = {}
+	# grafted contributions are never rejected (decision 16): summons become mini summons, families the carrier
+	# does not allow run off-carrier (reduced power, rate-limited)
 	for op in order:
 		if depth > 0:
-			var reason: String = _text("never_exported", op.family) if spec.never_exported.has(op.family) else ""
-			if reason.is_empty() and op.family not in spec.carriers[carrier].allows:
-				reason = _t("incompatible", {"family": family_name(op.family), "carrier": carrier_name(carrier)})
-			if not reason.is_empty():
-				rejected.append({"path": path, "donor": _t("rune_grade", {"rune": rune_name(n.rune), "grade": n.grade}), "family": op.family, "reason": reason})
-				continue
+			if op.family in SUMMONS:
+				_make_mini(op, built, order)
+			elif op.family not in spec.carriers[carrier].allows:
+				var oc: Dictionary = spec.graft_everywhere.off_carrier
+				op.params = _mul(op.params, float(oc.power))
+				op.params["off_carrier"] = oc.icd_s
 		out.append(op)
 		# UID membership is equivalent to Python's id(o) membership: one dict
 		# per op key is built, and both arrays retain that very same dictionary.
@@ -323,7 +376,8 @@ func _compile_node(n: Dictionary, depth: int, coef: float, carrier: String,
 			children.append_array(_compile_node(ordered[i], depth + 1,
 				ccoef if a.slot != "event" or depth == 0 else coef,
 				car, cverb, "%s.%s%d" % [path, a.id, i], rejected, notes))
-		_diminish(children, depth + 1)
+		if model() == "v1":
+			_diminish(children, depth + 1)
 		if a.slot == "event":
 			out.append_array(children)
 		else:
@@ -339,7 +393,63 @@ func _compile_node(n: Dictionary, depth: int, coef: float, carrier: String,
 				tgt.slots[a.slot] = []
 			tgt.slots[a.slot].append_array(children)
 			tgt.slot_meta[a.slot] = {"carrier": car, "ability": a.id, "verb": cverb}
+			for option in ["exit_reasons", "allow_dead"]:
+				if a.has(option):
+					tgt.slot_meta[a.slot][option] = a[option]
+	for op in order:
+		if op.params.get("mini", 0):
+			op.slots["attack"] = _mini_attack(out)
+			op.slot_meta["attack"] = {"carrier": "entity_attack"}
+			var delivery: Dictionary = spec.event_delivery.get("spawn", {})
+			if op.slots.has("birth"):
+				op.params["birth_delivery"] = delivery.duplicate(true)
 	return out
+
+## Copy allowed attack effects only. Summons are excluded at EVERY level, including future nested donors.
+func _mini_attack(ops: Array) -> Array:
+	var out: Array = []
+	var ms: Dictionary = spec.graft_everywhere.mini_summon
+	for op in ops:
+		if op.family not in ms.attack_families:
+			continue
+		var copy: Dictionary = op.duplicate(true)
+		copy.params = _mul(copy.params, float(ms.power))
+		for slot in op.slots:
+			copy.slots[slot] = _mini_attack(op.slots[slot])
+		out.append(copy)
+	return out
+
+## Compile the stable execution order once; combat never makes family/status scheduling decisions.
+func _plan_event(ops: Array, carrier := "") -> void:
+	var phases: Dictionary = spec.event_phases
+	var consumers: Array = []
+	for op in ops:
+		consumers.append(op.family + ":" + str(op.params.get("element", op.params.get("status", ""))))
+	for op in ops:
+		var key: String = op.family + (":" + str(op.params.status) if op.params.has("status") else "")
+		var phase: String = phases.families.get(op.family, "after_effect")
+		if op.family == "ApplyStatus":
+			var rule = phases.statuses.get(op.params.status, phase)
+			if rule is Dictionary:
+				if rule.before.any(func(key): return key in consumers):
+					phase = rule.phase
+			else:
+				phase = rule
+		phase = phases.carriers.get(carrier, {}).get(key, phase)
+		op.params["event_phase"] = phase
+		op.params["event_order"] = int(phases.order[phase]) * 100 + (int(phases.status_priority.get(op.params.get("status", ""), 50)) if phase in ["pre_damage", "pre_tick_damage"] else 50)
+		for slot in op.slots:
+			_plan_event(op.slots[slot], str(op.slot_meta.get(slot, {}).get("carrier", "")))
+		if op.slots.has("birth"):
+			op.params["birth_delivery"] = spec.event_delivery.spawn.duplicate(true)
+	# Insertion sort is stable, including equal-family siblings. No rune-pair logic.
+	for i in range(1, ops.size()):
+		var j := i
+		while j > 0 and int(ops[j].params.event_order) < int(ops[j - 1].params.event_order):
+			var prev = ops[j - 1]
+			ops[j - 1] = ops[j]
+			ops[j] = prev
+			j -= 1
 
 func _diminish(ops: Array, depth: int) -> void:
 	var mult: Array = spec.coefficients.sibling_same_damage
@@ -358,6 +468,78 @@ func _diminish(ops: Array, depth: int) -> void:
 		)
 		for i in range(lst.size()):
 			lst[i].params.amount *= mult[mini(i, mult.size() - 1)]
+
+## (family key, scaled param names) of a grafted op; an empty key = width never scales it.
+func _width_family(o: Dictionary) -> Array:
+	var wp: Dictionary = spec.coefficients.width_params
+	var f: String = o.family
+	var p: Dictionary = o.params
+	if f == "Damage":
+		return ["Damage|" + str(p.element), wp.Damage]
+	if f == "ApplyStatus":
+		var k := "ApplyStatus:" + str(p.status)
+		return [k, wp[k]] if wp.has(k) else ["", []]
+	if f == "CreateGroundField":
+		return [f + "|" + str(p.kind), wp[f]]
+	if wp.has(f):
+		return [f, wp[f]]
+	return ["", []]
+
+func _width_value(o: Dictionary, names: Array) -> float:
+	var n: String = names[0]
+	if n.begins_with("native."):
+		var t := 0.0
+		for x in o.params.get("native", []):
+			t += float(x.get(n.substr(7), 0))
+		return t
+	return float(o.params.get(n, 0))
+
+## Rune Mechanics v2 width rule (twin of resolver._widen): in every op list (one event or one sub-event slot),
+## grafted ops of one effect family are ranked strongest first and rank r is scaled by width_decay^r.
+func _widen(ops: Array) -> void:
+	var decay: float = spec.coefficients.width_decay
+	var groups: Dictionary = {}
+	var order: Array = []
+	for o in ops:
+		if int(o.depth) == 0:
+			continue
+		var wf := _width_family(o)
+		if wf[0] == "":
+			continue
+		if not groups.has(wf[0]):
+			groups[wf[0]] = [wf[1], []]
+			order.append(wf[0])
+		groups[wf[0]][1].append(o)
+	for key in order:
+		var names: Array = groups[key][0]
+		var lst: Array = groups[key][1]
+		lst.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+			var va := _width_value(a, names)
+			var vb := _width_value(b, names)
+			if va != vb:
+				return va > vb
+			return a.uid < b.uid
+		)
+		for r in range(lst.size()):
+			var m := pow(decay, r)
+			if m == 1.0:
+				continue
+			var o: Dictionary = lst[r]
+			for n in names:
+				if n.begins_with("native."):
+					var nk: String = n.substr(7)
+					var nat: Array = []
+					for x in o.params.get("native", []):
+						var y: Dictionary = x.duplicate()
+						if y.has(nk):
+							y[nk] = y[nk] * m
+						nat.append(y)
+					o.params.native = nat
+				elif o.params.has(n):
+					o.params[n] = o.params[n] * m
+	for o in ops:
+		for slot in o.slots.values():
+			_widen(slot)
 
 ## Preorder traversal, following slot INSERTION order (serialization sorts slots).
 func walk(ops: Array) -> Array:
@@ -448,7 +630,19 @@ func _pct(x: float) -> String:
 	return _f(x * 100)
 
 func op_text(o: Dictionary) -> String:
+	var t := _op_text(o)
+	if o.params.get("off_carrier", 0):
+		t += _t("op_off_carrier", {"icd": _f(o.params.off_carrier)})
+	return t
+
+func _op_text(o: Dictionary) -> String:
 	var p: Dictionary = o.params
+	if p.get("mini", 0):
+		var nat: Array[String] = []
+		for x in p.get("native", []):
+			nat.append(_op_text({"family": x.family, "params": x, "rune": o.rune, "grade": o.grade, "depth": o.depth, "verb": ""}))
+		return _t("op_mini", {"kind": _text("mini_kind", o.family), "life": _t("op_mini_life", {"life": _f(p.life)}) if p.has("life") else "",
+			"effects": ", ".join(nat), "icd": _f(p.icd)})
 	match o.family:
 		"Damage":
 			return _t("op_damage", {"amount": _f(p.amount), "element": element_name(p.element)})
@@ -519,7 +713,7 @@ func op_text(o: Dictionary) -> String:
 		"CreateGroundField":
 			var native_texts: Array[String] = []
 			for x in p.get("native", []):
-				native_texts.append(op_text({"family": x.family, "params": x, "rune": o.rune, "grade": o.grade, "depth": o.depth, "verb": ""}))
+				native_texts.append(_op_text({"family": x.family, "params": x, "rune": o.rune, "grade": o.grade, "depth": o.depth, "verb": ""}))
 			var kind: String = _t("lava_pool") if p.kind == "lava_pool" else p.kind
 			return _t("op_field", {"kind": kind, "dur": _f(p.dur), "effects": ", ".join(native_texts)})
 		"ModifyIncomingDamage":
@@ -537,7 +731,12 @@ func describe(text_or_compiled: Variant) -> String:
 	var n: Dictionary = c.root
 	var r: Dictionary = spec.runes[n.rune]
 	var by_path: Dictionary = {}
+	var presented_uids: Dictionary = {}
 	for o in walk(c.ops):
+		# Mini attack payloads copy recipe ops; present each authored op once.
+		if presented_uids.has(o.uid):
+			continue
+		presented_uids[o.uid] = true
 		# Python uid.rsplit('.', 2)[0]; rune and op key are the last two parts.
 		var parts: PackedStringArray = o.uid.rsplit(".", true, 2)
 		var path: String = parts[0]
@@ -561,6 +760,7 @@ func describe(text_or_compiled: Variant) -> String:
 			lines.append(_t("ability_locked", {"ability": ability_name(n.rune, a.id), "unlock": gde(a.grade)}))
 			continue
 		lines.append(_t("ability_line", {"ability": ability_name(n.rune, a.id), "desc": ability_desc(n.rune, a.id, n.grade)}))
+		lines.append(slot_trigger(n.rune, a.id))
 		lines.append_array(_kid_lines(n, a, "r", 0, by_path, rej, notes))
 	return "\n".join(lines)
 
@@ -610,6 +810,7 @@ func _kid_lines(n: Dictionary, a: Dictionary, path: String, depth: int,
 		for ka in kr.abilities:
 			if ka.grade <= k.grade and not k.grafts.get(ka.id, []).is_empty():
 				out.append(_t("nested_heading", {"indent": ind, "rune": rune_name(k.rune), "ability": ability_name(k.rune, ka.id)}))
+				out.append(ind + "    " + slot_trigger(k.rune, ka.id))
 				out.append_array(_kid_lines(k, ka, kp, depth + 1, by_path, rej, notes))
 	return out
 
@@ -621,7 +822,8 @@ func rune_value(rune_id: String, grade: int) -> float:
 	return v
 
 func graft_fee(n: int) -> float:
-	return 20 * pow(1.3, n - 2)
+	var fee: Dictionary = spec.economy.graft_fee
+	return float(fee.get("base_mana", 20)) * pow(float(fee.get("growth", 1.3)), n - 2)
 
 func _build_cost(n: Dictionary) -> Array:
 	var runes := rune_value(n.rune, n.grade)
@@ -715,6 +917,13 @@ func ability_name(rune_id: String, ability_id: String) -> String:
 
 func ability_desc(rune_id: String, ability_id: String, grade: int) -> String:
 	return _format_template(_lookup(["runes", rune_id, "abilities", ability_id, "desc"]), _tmpl(spec.runes[rune_id], grade))
+
+## Presentation only: the event carrier defines when this graft socket fires.
+## Authored trigger_key metadata may override a carrier's default without rune-pair rules.
+func slot_trigger(rune_id: String, ability_id: String) -> String:
+	var ability: Dictionary = spec.runes[rune_id].ability_by_id[ability_id]
+	var key: String = ability.get("trigger_key", "slot_trigger_" + str(ability.carrier))
+	return _t(key, {"ability": ability_name(rune_id, ability_id)})
 
 func carrier_name(carrier_id: String) -> String:
 	return _text("carriers", carrier_id)

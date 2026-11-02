@@ -1,0 +1,97 @@
+{
+ "damage": {
+  "dps": 17.36,
+  "total": 1389.8
+ },
+ "density": {
+  "alive_avg": 53.88,
+  "enemies_in_tower_range_avg": 7.54,
+  "gap_tiles_avg": 0.8,
+  "neighbours_within_chain_range_avg": 4.75
+ },
+ "enemies": {
+  "alive_end": 77,
+  "hp_base": 120.0,
+  "kill_rate_per_s": 0.05,
+  "killed": 4,
+  "leaked": 27,
+  "spawned": 108
+ },
+ "events": {
+  "dmg.electric": 78.71,
+  "dmg.ice": 1311.09,
+  "freeze": 21.0,
+  "freeze.depth0": 59.0,
+  "freeze.depth2": 5.0,
+  "freeze_nova": 43.0,
+  "kill": 4.0,
+  "kill_frozen": 4.0,
+  "leak": 27.0,
+  "prop.ChainTransfer.hit": 24.0,
+  "prop.ChainTransfer.payload_hit": 24.0,
+  "prop.ChainTransfer.run": 12.0,
+  "real_damage": 1308.2,
+  "real_damage.electric": 78.71,
+  "real_damage.ice": 1229.49,
+  "shard": 12.0,
+  "shard_hit": 12.0,
+  "status.cold": 71.0,
+  "status.cold.depth0": 47.0,
+  "status.cold.depth2": 24.0,
+  "status.slow": 67.0,
+  "status.slow.depth0": 43.0,
+  "status.slow.depth2": 24.0,
+  "tower.0": 1389.8
+ },
+ "experiment": {
+  "_research": {
+   "intent": "Son öneri: öldürücü soğuk isabetini say + 2 soğuk + atıştan uzun donma.",
+   "prototype": "00+00b+00c+01 enabled; 02/03/04 disabled unless explicit"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 120.0,
+   "interval": 5.1,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 6.0,
+   "pack_gap": 0.18
+  },
+  "seed": 42.0,
+  "spec": {
+   "budgets.cold_before_damage": 1.0,
+   "runes.ice.grades.3.cold_threshold": 2.0,
+   "runes.ice.grades.3.freeze": 1.6,
+   "runes.ice.grades.4.cold_threshold": 2.0,
+   "runes.ice.grades.4.freeze": 1.7,
+   "runes.ice.grades.5.cold_threshold": 2.0,
+   "runes.ice.grades.5.freeze": 1.8
+  },
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "ice5{ice_shards:[electric3{chain:[ice3]}]}"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {},
+ "real_damage_dps": 16.34,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    2,
+    13
+   ],
+   "damage": 1389.8,
+   "dps": 17.36,
+   "path_s": 23.4,
+   "recipe": "ice5{ice_shards:[electric3{chain:[ice3]}]}"
+  }
+ ]
+}

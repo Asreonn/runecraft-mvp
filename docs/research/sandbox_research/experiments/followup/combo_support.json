@@ -1,0 +1,658 @@
+{
+  "baseline": "prototype behavior flags OFF; original numeric stats",
+  "rows": {
+    "C01": {
+      "status": "evet",
+      "reason": "Önceki deneyde tarif edilen olay zinciri gerçekleşti; düşük verim tek başına mekanik eksikliği değildir.",
+      "required": "Yeni mekanik gerekmiyor; mevcut olay, grade, cooldown ve bütçe sınırlarıyla niyet gerçekleşiyor.",
+      "mechanics": []
+    },
+    "C02": {
+      "status": "evet",
+      "reason": "İlk tikten yayılma ve iç Buz çalışıyor; bütün tiklerin yeniden sekmesi bu satırın niyeti değil.",
+      "required": "Yeni mekanik gerekmiyor; mevcut olay, grade, cooldown ve bütçe sınırlarıyla niyet gerçekleşiyor.",
+      "mechanics": []
+    },
+    "C03": {
+      "status": "evet",
+      "reason": "Önceki deneyde tarif edilen olay zinciri gerçekleşti; düşük verim tek başına mekanik eksikliği değildir.",
+      "required": "Yeni mekanik gerekmiyor; mevcut olay, grade, cooldown ve bütçe sınırlarıyla niyet gerçekleşiyor.",
+      "mechanics": []
+    },
+    "C04": {
+      "status": "evet",
+      "reason": "Önceki deneyde tarif edilen olay zinciri gerçekleşti; düşük verim tek başına mekanik eksikliği değildir.",
+      "required": "Yeni mekanik gerekmiyor; mevcut olay, grade, cooldown ve bütçe sınırlarıyla niyet gerçekleşiyor.",
+      "mechanics": []
+    },
+    "C05": {
+      "status": "evet",
+      "reason": "33 itiş ve 4 yırtılma; taşıyıcı dışı 2 sn kapısı niyetin mevcut sınırı, kayıp tetik değil.",
+      "required": "Yeni mekanik gerekmiyor; mevcut olay, grade, cooldown ve bütçe sınırlarıyla niyet gerçekleşiyor.",
+      "mechanics": []
+    },
+    "C06": {
+      "status": "evet",
+      "reason": "Islak paket sonraki elektrik hasarını güçlendiriyor; aynı isabeti önce ıslatma niyeti ayrıca C41.",
+      "required": "Yeni mekanik gerekmiyor; mevcut olay, grade, cooldown ve bütçe sınırlarıyla niyet gerçekleşiyor.",
+      "mechanics": []
+    },
+    "C07": {
+      "status": "evet",
+      "reason": "Önceki deneyde tarif edilen olay zinciri gerçekleşti; düşük verim tek başına mekanik eksikliği değildir.",
+      "required": "Yeni mekanik gerekmiyor; mevcut olay, grade, cooldown ve bütçe sınırlarıyla niyet gerçekleşiyor.",
+      "mechanics": []
+    },
+    "C08": {
+      "status": "evet",
+      "reason": "Önceki deneyde tarif edilen olay zinciri gerçekleşti; düşük verim tek başına mekanik eksikliği değildir.",
+      "required": "Yeni mekanik gerekmiyor; mevcut olay, grade, cooldown ve bütçe sınırlarıyla niyet gerçekleşiyor.",
+      "mechanics": []
+    },
+    "C09": {
+      "status": "evet",
+      "reason": "Önceki deneyde tarif edilen olay zinciri gerçekleşti; düşük verim tek başına mekanik eksikliği değildir.",
+      "required": "Yeni mekanik gerekmiyor; mevcut olay, grade, cooldown ve bütçe sınırlarıyla niyet gerçekleşiyor.",
+      "mechanics": []
+    },
+    "C10": {
+      "status": "evet",
+      "reason": "Önceki deneyde tarif edilen olay zinciri gerçekleşti; düşük verim tek başına mekanik eksikliği değildir.",
+      "required": "Yeni mekanik gerekmiyor; mevcut olay, grade, cooldown ve bütçe sınırlarıyla niyet gerçekleşiyor.",
+      "mechanics": []
+    },
+    "C11": {
+      "status": "evet",
+      "reason": "Önceki deneyde tarif edilen olay zinciri gerçekleşti; düşük verim tek başına mekanik eksikliği değildir.",
+      "required": "Yeni mekanik gerekmiyor; mevcut olay, grade, cooldown ve bütçe sınırlarıyla niyet gerçekleşiyor.",
+      "mechanics": []
+    },
+    "C12": {
+      "status": "evet",
+      "reason": "Önceki deneyde tarif edilen olay zinciri gerçekleşti; düşük verim tek başına mekanik eksikliği değildir.",
+      "required": "Yeni mekanik gerekmiyor; mevcut olay, grade, cooldown ve bütçe sınırlarıyla niyet gerçekleşiyor.",
+      "mechanics": []
+    },
+    "C13": {
+      "status": "evet",
+      "reason": "5 donma, 3 mini kovan: mini cooldown sırasında her donmada yeni kovan garantisi yok; çağırma niyeti gerçekleşiyor.",
+      "required": "Yeni mekanik gerekmiyor; mevcut olay, grade, cooldown ve bütçe sınırlarıyla niyet gerçekleşiyor.",
+      "mechanics": []
+    },
+    "C14": {
+      "status": "evet",
+      "reason": "Önceki deneyde tarif edilen olay zinciri gerçekleşti; düşük verim tek başına mekanik eksikliği değildir.",
+      "required": "Yeni mekanik gerekmiyor; mevcut olay, grade, cooldown ve bütçe sınırlarıyla niyet gerçekleşiyor.",
+      "mechanics": []
+    },
+    "C15": {
+      "status": "evet",
+      "reason": "Önceki deneyde tarif edilen olay zinciri gerçekleşti; düşük verim tek başına mekanik eksikliği değildir.",
+      "required": "Yeni mekanik gerekmiyor; mevcut olay, grade, cooldown ve bütçe sınırlarıyla niyet gerçekleşiyor.",
+      "mechanics": []
+    },
+    "C16": {
+      "status": "kısmen",
+      "reason": "Derleyici savunma aşısını saklıyor; düşmanlar golemi vurmadığından defense olayı üretilmiyor.",
+      "required": "M06: dost çağrı HP/hasar alma olayları ve defense alt olayına gerçek gelen darbenin teslimi. Hemen kullanılabilir alternatif C27; savunma yerine yumruk yuvasına taşı.",
+      "mechanics": [
+        "M06"
+      ]
+    },
+    "C17": {
+      "status": "kısmen",
+      "reason": "Doğuş olayı var; yol dışındaki yuvanın 0,3 karosuna hedef arandığı için 2 cold, 0 donma.",
+      "required": "M03: doğuş yükünü yeni birimin ilk geçerli temasında bir kez teslim et; P3 bu dar durumu prototipledi.",
+      "mechanics": [
+        "M03"
+      ]
+    },
+    "C18": {
+      "status": "evet",
+      "reason": "Önceki deneyde tarif edilen olay zinciri gerçekleşti; düşük verim tek başına mekanik eksikliği değildir.",
+      "required": "Yeni mekanik gerekmiyor; mevcut olay, grade, cooldown ve bütçe sınırlarıyla niyet gerçekleşiyor.",
+      "mechanics": []
+    },
+    "C19": {
+      "status": "kısmen",
+      "reason": "İtiş alt olayı hareketten sonra geliyor; 53 itişin 27’sinde henüz kanama yok.",
+      "required": "Yeni mekanik zorunlu değil: C04 gibi water_hit yuvasını kullan. Aynı push yuvası korunacaksa M01 before_force_move fazı gerekir.",
+      "mechanics": [
+        "M01"
+      ]
+    },
+    "C20": {
+      "status": "evet",
+      "reason": "Önceki deneyde tarif edilen olay zinciri gerçekleşti; düşük verim tek başına mekanik eksikliği değildir.",
+      "required": "Yeni mekanik gerekmiyor; mevcut olay, grade, cooldown ve bütçe sınırlarıyla niyet gerçekleşiyor.",
+      "mechanics": []
+    },
+    "C21": {
+      "status": "evet",
+      "reason": "3 zehir tavanı ve 6 sekme gerçekleşti; seyrek eşik bir kapasite sorunu. G5/84 HP’de erişilemeyen tavan C29’da ayrı.",
+      "required": "Yeni mekanik gerekmiyor; mevcut olay, grade, cooldown ve bütçe sınırlarıyla niyet gerçekleşiyor.",
+      "mechanics": []
+    },
+    "C22": {
+      "status": "evet",
+      "reason": "Önceki deneyde tarif edilen olay zinciri gerçekleşti; düşük verim tek başına mekanik eksikliği değildir.",
+      "required": "Yeni mekanik gerekmiyor; mevcut olay, grade, cooldown ve bütçe sınırlarıyla niyet gerçekleşiyor.",
+      "mechanics": []
+    },
+    "C23": {
+      "status": "kısmen",
+      "reason": "Başlangıç donma/ölüm halkası ve sonraki kuşağın ölüm olayının sahipliği kırılıyor.",
+      "required": "M01 + T01 + W01 ilk hattı açar; katı tekrar ölüm niyeti için M02 (P5) de gerekir.",
+      "mechanics": [
+        "M01",
+        "M02"
+      ]
+    },
+    "C24": {
+      "status": "evet",
+      "reason": "İç Buz donma ve zincir mevcut; kilitli kırık bilerek üretilmiyor.",
+      "required": "Yeni mekanik gerekmiyor; mevcut kurallarla ifade ediliyor.",
+      "mechanics": []
+    },
+    "C25": {
+      "status": "evet",
+      "reason": "İstenen olay/etki mevcut ve sayaçta gerçekleşiyor.",
+      "required": "Yeni mekanik gerekmiyor; mevcut kurallarla ifade ediliyor.",
+      "mechanics": []
+    },
+    "C26": {
+      "status": "evet",
+      "reason": "İstenen olay/etki mevcut ve sayaçta gerçekleşiyor.",
+      "required": "Yeni mekanik gerekmiyor; mevcut kurallarla ifade ediliyor.",
+      "mechanics": []
+    },
+    "C27": {
+      "status": "evet",
+      "reason": "İstenen olay/etki mevcut ve sayaçta gerçekleşiyor.",
+      "required": "Yeni mekanik gerekmiyor; mevcut kurallarla ifade ediliyor.",
+      "mechanics": []
+    },
+    "C29": {
+      "status": "kısmen",
+      "reason": "Eşik hedef ölmeden erişilemiyor.",
+      "required": "T02: mevcut max_stacks5→3 erişilebilirlik ayarı; yeni mekanik zorunlu değil. Aynı tarifte 0→7 tavan, 0→14 sekme.",
+      "mechanics": []
+    },
+    "C30": {
+      "status": "evet",
+      "reason": "İstenen olay/etki mevcut ve sayaçta gerçekleşiyor.",
+      "required": "Yeni mekanik gerekmiyor; mevcut kurallarla ifade ediliyor.",
+      "mechanics": []
+    },
+    "C31": {
+      "status": "kısmen",
+      "reason": "Eşik hedef ölmeden erişilemiyor.",
+      "required": "M01 öldürücü isabet katkısı + T01 eşik/süre ayarı. Salt hasar veya gelir katsayısını artırmak tetik üretmez.",
+      "mechanics": [
+        "M01"
+      ]
+    },
+    "C32": {
+      "status": "evet",
+      "reason": "İstenen olay/etki mevcut ve sayaçta gerçekleşiyor.",
+      "required": "Yeni mekanik gerekmiyor; mevcut kurallarla ifade ediliyor.",
+      "mechanics": []
+    },
+    "C33": {
+      "status": "kısmen",
+      "reason": "Eşik hedef ölmeden erişilemiyor.",
+      "required": "T02 sayı ayarı veya daha dayanıklı hedef; tavan yuvası zaten var. Elektrik vericili tavan3 testi ölçüldü, Mana1+tavan3 ayrıca ölçülmedi.",
+      "mechanics": []
+    },
+    "C34": {
+      "status": "evet",
+      "reason": "İstenen olay/etki mevcut ve sayaçta gerçekleşiyor.",
+      "required": "Yeni mekanik gerekmiyor; mevcut kurallarla ifade ediliyor.",
+      "mechanics": []
+    },
+    "C28": {
+      "status": "evet",
+      "reason": "İki kule de kendi kurallarıyla hasar veriyor.",
+      "required": "Yeni mekanik gerekmiyor; mevcut kurallarla ifade ediliyor.",
+      "mechanics": []
+    },
+    "C35": {
+      "status": "evet",
+      "reason": "Temel saldırı ve mevcut durumlar çalışıyor; yüksek kaçan sayısı ifade eksikliği değil.",
+      "required": "Yeni mekanik gerekmiyor; mevcut kurallarla ifade ediliyor.",
+      "mechanics": []
+    },
+    "C36": {
+      "status": "evet",
+      "reason": "Temel saldırı ve mevcut durumlar çalışıyor; yüksek kaçan sayısı ifade eksikliği değil.",
+      "required": "Yeni mekanik gerekmiyor; mevcut kurallarla ifade ediliyor.",
+      "mechanics": []
+    },
+    "C37": {
+      "status": "evet",
+      "reason": "Temel saldırı ve mevcut durumlar çalışıyor; yüksek kaçan sayısı ifade eksikliği değil.",
+      "required": "Yeni mekanik gerekmiyor; mevcut kurallarla ifade ediliyor.",
+      "mechanics": []
+    },
+    "C38": {
+      "status": "evet",
+      "reason": "Temel saldırı ve mevcut durumlar çalışıyor; yüksek kaçan sayısı ifade eksikliği değil.",
+      "required": "Yeni mekanik gerekmiyor; mevcut kurallarla ifade ediliyor.",
+      "mechanics": []
+    },
+    "C39": {
+      "status": "evet",
+      "reason": "Tarif çalışıyor; daha fazla katkının her birine sınırsız hedef garantisi verilmez.",
+      "required": "Yeni mekanik gerekmiyor; mevcut kurallarla ifade ediliyor.",
+      "mechanics": []
+    },
+    "C40": {
+      "status": "kısmen",
+      "reason": "tick_statuses önce DoT hasarını verir; hedef ölürse tick alt olayını atlar. Toplam donma, öldürücü tikte çalıştığını kanıtlamaz.",
+      "required": "M01: pre_tick_damage fazında eşik katkısını teslim et. Mevcut P1 yalnız apply_payload içindeki soğuğu öne alır; bu DoT yolu ayrıca değiştirilmelidir.",
+      "mechanics": [
+        "M01"
+      ]
+    },
+    "C41": {
+      "status": "kısmen",
+      "reason": "Damage, ApplyStatus öncesinde; önceden ıslak hedefler zaten güçlenebilir. Toplam elektrik DPS’i ilk isabetin ıslaklandığını ayırmaz.",
+      "required": "M01: wet için veriyle seçilen pre_damage fazı; her durumu körlemesine hasar önüne taşıma.",
+      "mechanics": [
+        "M01"
+      ]
+    },
+    "C44": {
+      "status": "kısmen",
+      "reason": "Alan tikleri elektrik uygular; update_fields içinde üyelikten çıkış olayı yok.",
+      "required": "M09: field_enter/field_exit üyelik olayları ve çıkış yuvasına bağlanan yük; ölüm/despawn çıkış sayılmamalı.",
+      "mechanics": [
+        "M09"
+      ]
+    },
+    "C45": {
+      "status": "kısmen",
+      "reason": "İç aşı kök olayda çalışabilir, fakat mini saldırıları yalnız nat Damage listesini oynatır; toplam cold, mini yumruğundan geldiğinin kanıtı değil.",
+      "required": "M08: mini saldırıya derlenmiş saldırı yükü/alt olaylarını aktar; kendi çağrısını tekrar doğurma ve ortak node ICD kurallarını koru.",
+      "mechanics": [
+        "M08"
+      ]
+    },
+    "C46": {
+      "status": "kısmen",
+      "reason": "Her durum örneği yalnız ilk tikinde yayılabilir; sonraki tiklere no_spread_gen atanır. Birçok durum örneği toplamda çok sekebilir.",
+      "required": "M10: açık spread_policy=each_tick, yaşam süresi boyunca sınırlı hedef/olay sayacı; varsayılan once korunmalı.",
+      "mechanics": [
+        "M10"
+      ]
+    },
+    "C47": {
+      "status": "kısmen",
+      "reason": "heal_supp ve heal yuvası derleniyor; düşman iyileşmesi ve before_heal teslimi bu oyunda yok.",
+      "required": "M13: gerçek iyileşme girişimi ve before_heal olayı; baskı oranını uygula, olayın sahibinin alt yükünü bir kez çalıştır.",
+      "mechanics": [
+        "M13"
+      ]
+    },
+    "C48": {
+      "status": "kısmen",
+      "reason": "Mevcut dazzle graftı status_apply anında Buz uygular; düşman saldırı/isabet/ıskalama döngüsü yok.",
+      "required": "M06: düşman saldırı çözümü, blind etkili isabet ve on_attack_missed olayı; Buz yükünü status_apply yerine bu olaya veriyle bağla.",
+      "mechanics": [
+        "M06"
+      ]
+    },
+    "C42": {
+      "status": "hayır",
+      "reason": "ManaSiphon mana üretir; dost hedef seçip HP aktaran Heal/ResourceTransfer ailesi ve mini HP hasar döngüsü yok.",
+      "required": "M11 dost hedefe sınırlandırılmış gerçek hasar→HP aktarımı; M06 dost çağrı HP/hasar modeli önkoşul.",
+      "mechanics": [
+        "M11",
+        "M06"
+      ]
+    },
+    "C43": {
+      "status": "hayır",
+      "reason": "Düşman charge durumu var; tarif düğümünde olaylar arasında saklanan ve sonraki saldırıda tüketilen genel güç deposu yok.",
+      "required": "M12: tower+node anahtarlı sınırlı EventAccumulator ve ConsumeStoredPower; rune değişiminde/bitiminde sıfırla.",
+      "mechanics": [
+        "M12"
+      ]
+    },
+    "C49": {
+      "status": "hayır",
+      "reason": "lit ek hasar durumudur; dünya keşfi var ama derlenebilir RevealArea/SightEmitter etki ailesi yok.",
+      "required": "M14: genel görünürlük yayıcı etki ailesi ve world visibility bağlantısı; keşif ile geçici görüş veriyle ayrılmalı.",
+      "mechanics": [
+        "M14"
+      ]
+    }
+  },
+  "supplemental": [
+    {
+      "id": "C23",
+      "intent": "Oyuncu: donma → donmuş ölüm → kırık → elektrik → iç Buz; bütün donmuş ölümler döngüyü sürdürsün",
+      "result": "status.cold=32; freeze=0; kill_frozen=0; shard=0; prop.ChainTransfer.hit=0",
+      "why": "Öldürücü isabet cold eklemiyor; donma sonraki atıştan kısa; iç G3’ün kendi kırık yeteneği yok.",
+      "fix": "Önce M01+T01+W01; her iç donmuş ölüm de kökte açık kırığı çağırsın deniyorsa M02.",
+      "evidence": [
+        "e001_user_baseline_s3",
+        "a_final_hp60_s3",
+        "bub_hp60_s3"
+      ],
+      "recipe": "ice5{ice_shards:[electric3{chain:[ice3]}]}",
+      "kind": "ölçüldü"
+    },
+    {
+      "id": "C24",
+      "intent": "Buz3 isabeti → Elektrik3 zinciri → iç Buz3; iç donma, G4 kırık kilidini açmadan çalışsın",
+      "result": "freeze=20; prop.ChainTransfer.hit=106; shard=0",
+      "why": "Kök G3’te kırık yok; bu bir hata veya eksik mekanik değil.",
+      "fix": "Grade kilidini koru.",
+      "evidence": [
+        "fu_c24_root_ice3",
+        "bub_root_locked"
+      ],
+      "recipe": "ice3{ice_hit:[electric3{chain:[ice3]}]}",
+      "kind": "ölçüldü"
+    },
+    {
+      "id": "C25",
+      "intent": "Zehir4 bulaşması → Buz2; bulaşan komşu yavaşlasın",
+      "result": "contagion=4; status.slow=4",
+      "why": "infect alt olayı yeni hedefte Buz2 uygular; donma G2’de açık değil.",
+      "fix": "Mevcut mekanik yeterli; yeni aile ekleme.",
+      "evidence": [
+        "d_contagion_pack6"
+      ],
+      "recipe": "poison4{contagion:[ice2]}",
+      "kind": "ölçüldü"
+    },
+    {
+      "id": "C26",
+      "intent": "Buz5 isabetinde Su2; ıslak hedef daha erken donup nova üretsin",
+      "result": "freeze=16; freeze_nova=76; status.wet=47",
+      "why": "wet sonraki cold eşiğini bir azaltır; kökün nova yeteneği açık.",
+      "fix": "Mevcut mekanik yeterli; yeni aile ekleme.",
+      "evidence": [
+        "d_nova_pack6"
+      ],
+      "recipe": "ice5{ice_hit:[water2]}",
+      "kind": "ölçüldü"
+    },
+    {
+      "id": "C27",
+      "intent": "Golem3 yumruğu → Elektrik3; mevcut düşmanlara sekme",
+      "result": "prop.ChainTransfer.hit=96; kill=13",
+      "why": "entity_attack olayı gerçekten üretiliyor; C16’nın bugün kullanılabilir yuva alternatifi.",
+      "fix": "Mevcut mekanik yeterli; yeni aile ekleme.",
+      "evidence": [
+        "f_defense_alternative"
+      ],
+      "recipe": "golem3{golem_punch:[electric3]}",
+      "kind": "ölçüldü"
+    },
+    {
+      "id": "C28",
+      "intent": "Ateş3 ve Meteor3 iki ayrı kulede aynı paketi hasarlasın",
+      "result": "kill=15; gerçek DPS=40.12",
+      "why": "İki bağımsız saldırı hattı aynı canlı hedef kümesini kullanır; graft birleşik yükü kadar güçlü olmak ayrı niyet değil.",
+      "fix": "Mevcut düzen; ekonomi testi ayrıca gerekir.",
+      "evidence": [
+        "f_meteor_two_towers"
+      ],
+      "recipe": "fire3; meteor3",
+      "kind": "ölçüldü"
+    },
+    {
+      "id": "C29",
+      "intent": "Zehir5 tavanı → Elektrik3; 84 HP paketinde tavan yayılımı erişilebilir olsun",
+      "result": "poison_max=0; prop.ChainTransfer.hit=0",
+      "why": "Düşmanlar max_stacks5’e varamadan ölebiliyor; aynı tarif max3 kolunda çalışıyor.",
+      "fix": "T02: mevcut max_stacks5→3 erişilebilirlik ayarı; yeni mekanik zorunlu değil. Aynı tarifte 0→7 tavan, 0→14 sekme.",
+      "evidence": [
+        "f_poisoncontrol_84",
+        "f_poisoncap3_84"
+      ],
+      "recipe": "poison5{toxic_stack:[electric3]}",
+      "kind": "ölçüldü"
+    },
+    {
+      "id": "C30",
+      "intent": "Buz3 donması → Mana1; donma olayının hasarı mana üretsin",
+      "result": "freeze=9; mana_income.siphon=11.34",
+      "why": "Mana1 tanık hasarı ve sifonu yalnız freeze alt olayında çalışır.",
+      "fix": "Mevcut mekanik yeterli; yeni aile ekleme.",
+      "evidence": [
+        "q_ice3_60"
+      ],
+      "recipe": "ice3{freeze:[mana1]}",
+      "kind": "ölçüldü"
+    },
+    {
+      "id": "C31",
+      "intent": "Buz5 donması → Mana1; 60 HP hedefte donma ödülü de alınsın",
+      "result": "freeze=0; mana_income.siphon=0",
+      "why": "G5’in üçüncü isabeti cold eklenmeden öldürüyor; donma alt olayı yok.",
+      "fix": "M01 öldürücü isabet katkısı + T01 eşik/süre ayarı. Salt hasar veya gelir katsayısını artırmak tetik üretmez.",
+      "evidence": [
+        "q_ice5_60",
+        "a_final_hp60_s3"
+      ],
+      "recipe": "ice5{freeze:[mana1]}",
+      "kind": "ölçüldü"
+    },
+    {
+      "id": "C32",
+      "intent": "Elektrik5 aşırı yük → Mana1; deşarjda mana kazan",
+      "result": "discharge=10; mana_income.siphon=12.6",
+      "why": "discharge alt olayı erişiliyor; sifon gerçek hasarı esas alıyor.",
+      "fix": "Mevcut mekanik yeterli; yeni aile ekleme.",
+      "evidence": [
+        "q_electric5_60"
+      ],
+      "recipe": "electric5{overload:[mana1]}",
+      "kind": "ölçüldü"
+    },
+    {
+      "id": "C33",
+      "intent": "Zehir5 tavanı → Mana1; 84 HP hedefte tavan ödülü alınsın",
+      "result": "poison_max=0; mana_income.siphon=0",
+      "why": "Tavan 5 uygulama istiyor; hedef daha önce ölüyor. HP120 kontrolünde erişiliyor.",
+      "fix": "T02 sayı ayarı veya daha dayanıklı hedef; tavan yuvası zaten var. Elektrik vericili tavan3 testi ölçüldü, Mana1+tavan3 ayrıca ölçülmedi.",
+      "evidence": [
+        "q_poison5_84",
+        "q_poison5_120",
+        "f_poisoncap3_84"
+      ],
+      "recipe": "poison5{toxic_stack:[mana1]}",
+      "kind": "ölçüldü"
+    },
+    {
+      "id": "C34",
+      "intent": "Kan4 yırtılma → Mana1; yırtılma alt olayında mana kazan",
+      "result": "rupture=10; mana_income.siphon=12.6",
+      "why": "rupture olayı ve kendi tanık hasarı mevcut; aşırı vuruş gelir yazılmaz.",
+      "fix": "Mevcut mekanik yeterli; yeni aile ekleme.",
+      "evidence": [
+        "q_blood4_60"
+      ],
+      "recipe": "blood4{rupture:[mana1]}",
+      "kind": "ölçüldü"
+    },
+    {
+      "id": "C35",
+      "intent": "HP eğrisi örneği W1: Buz+Ateş+Elektrik üç kule birlikte savunsun",
+      "result": "kill=62; freeze=0; prop.ChainTransfer.hit=0",
+      "why": "Bunlar üç kuleli yük kontrolleridir; bir kule diğerine yeni yetenek vermez.",
+      "fix": "Kazanılabilir dalga/ekonomi kabulü olarak kullanma.",
+      "evidence": [
+        "v_curve_w1_old"
+      ],
+      "recipe": "ice1; fire1; electric1",
+      "kind": "ölçüldü"
+    },
+    {
+      "id": "C36",
+      "intent": "HP eğrisi örneği W5: Buz+Ateş+Elektrik üç kule birlikte savunsun",
+      "result": "kill=54; freeze=15; prop.ChainTransfer.hit=105",
+      "why": "Bunlar üç kuleli yük kontrolleridir; bir kule diğerine yeni yetenek vermez.",
+      "fix": "Kazanılabilir dalga/ekonomi kabulü olarak kullanma.",
+      "evidence": [
+        "v_curve_w5_old"
+      ],
+      "recipe": "ice3; fire3; electric3",
+      "kind": "ölçüldü"
+    },
+    {
+      "id": "C37",
+      "intent": "HP eğrisi örneği W10: Buz+Ateş+Elektrik üç kule birlikte savunsun",
+      "result": "kill=20; freeze=16; prop.ChainTransfer.hit=115",
+      "why": "Bunlar üç kuleli yük kontrolleridir; bir kule diğerine yeni yetenek vermez.",
+      "fix": "Kazanılabilir dalga/ekonomi kabulü olarak kullanma.",
+      "evidence": [
+        "v_curve_w10_old"
+      ],
+      "recipe": "ice4; fire4; electric4",
+      "kind": "ölçüldü"
+    },
+    {
+      "id": "C38",
+      "intent": "HP eğrisi örneği W15: Buz+Ateş+Elektrik üç kule birlikte savunsun",
+      "result": "kill=3; freeze=19; prop.ChainTransfer.hit=180",
+      "why": "Bunlar üç kuleli yük kontrolleridir; bir kule diğerine yeni yetenek vermez.",
+      "fix": "Kazanılabilir dalga/ekonomi kabulü olarak kullanma.",
+      "evidence": [
+        "v_curve_w15_old"
+      ],
+      "recipe": "ice5; fire5; electric5",
+      "kind": "ölçüldü"
+    },
+    {
+      "id": "C39",
+      "intent": "Ateş3 isabetine altı Elektrik3 ve altı Zehir4; geniş tarif bütçe içinde yayılsın",
+      "result": "kill=248; prop.ChainTransfer.hit=576; status.poison=5214",
+      "why": "Genişlik azalması ve kök olay bütçesi var; hasarın yüksek olması bunların eksik olduğu anlamına gelmez.",
+      "fix": "M07 denge için düşünülebilir; bu niyeti açmak için zorunlu değil.",
+      "evidence": [
+        "x_stress_wide"
+      ],
+      "recipe": "fire3{fire_hit:[electric3,electric3,electric3,electric3,electric3,electric3,poison4,poison4,poison4,poison4,poison4,poison4]}",
+      "kind": "ölçüldü"
+    },
+    {
+      "id": "C40",
+      "intent": "Öldürücü yanma tikine Buz3: o tik de soğuğunu ekleyip donma olayını doğurabilsin",
+      "result": "freeze=36; kill_frozen=1; özel olayın varlığı kaynak incelemesiyle ayrıldı",
+      "why": "tick_statuses önce DoT hasarını verir; hedef ölürse tick alt olayını atlar. Toplam donma, öldürücü tikte çalıştığını kanıtlamaz.",
+      "fix": "M01: pre_tick_damage fazında eşik katkısını teslim et. Mevcut P1 yalnız apply_payload içindeki soğuğu öne alır; bu DoT yolu ayrıca değiştirilmelidir.",
+      "evidence": [
+        "fu_c40_lethal_tick"
+      ],
+      "recipe": "fire3{burn:[ice3]}",
+      "kind": "ölçüldü"
+    },
+    {
+      "id": "C41",
+      "intent": "Elektrik5 isabetine Su2: ilk elektrik darbesi aynı isabetin ıslaklığından güçlensin",
+      "result": "status.wet=230; prop.ChainTransfer.hit=180; özel olayın varlığı kaynak incelemesiyle ayrıldı",
+      "why": "Damage, ApplyStatus öncesinde; önceden ıslak hedefler zaten güçlenebilir. Toplam elektrik DPS’i ilk isabetin ıslaklandığını ayırmaz.",
+      "fix": "M01: wet için veriyle seçilen pre_damage fazı; her durumu körlemesine hasar önüne taşıma.",
+      "evidence": [
+        "fu_c41_same_hit_wet"
+      ],
+      "recipe": "electric5{electric_hit:[water2]}",
+      "kind": "ölçüldü"
+    },
+    {
+      "id": "C42",
+      "intent": "Mana sifonu → en yakın dost mini golemin kaybettiği canı geri doldur",
+      "result": "Tasarım adayı; tam niyetin çalıştırılabilir tarifi yok. Uydurma sıfır sayaç veya geçersiz tarif koşusu üretilmedi.",
+      "why": "ManaSiphon mana üretir; dost hedef seçip HP aktaran Heal/ResourceTransfer ailesi ve mini HP hasar döngüsü yok.",
+      "fix": "M11 dost hedefe sınırlandırılmış gerçek hasar→HP aktarımı; M06 dost çağrı HP/hasar modeli önkoşul.",
+      "evidence": [],
+      "recipe": null,
+      "kind": "kaynak incelemesi; oynanış ölçülmedi"
+    },
+    {
+      "id": "C43",
+      "intent": "Zehir tavanında kuleye güç depola; aynı kulenin sonraki Meteor darbesinde harca",
+      "result": "Tasarım adayı; tam niyetin çalıştırılabilir tarifi yok. Uydurma sıfır sayaç veya geçersiz tarif koşusu üretilmedi.",
+      "why": "Düşman charge durumu var; tarif düğümünde olaylar arasında saklanan ve sonraki saldırıda tüketilen genel güç deposu yok.",
+      "fix": "M12: tower+node anahtarlı sınırlı EventAccumulator ve ConsumeStoredPower; rune değişiminde/bitiminde sıfırla.",
+      "evidence": [],
+      "recipe": null,
+      "kind": "kaynak incelemesi; oynanış ölçülmedi"
+    },
+    {
+      "id": "C44",
+      "intent": "Volkan4 lav alanına Elektrik4: çıkışta bir elektrik yükü uygula; eşik dolarsa boşalsın",
+      "result": "field_hit.lava_pool=188; discharge=156; prop.ChainTransfer.hit=373; özel olayın varlığı kaynak incelemesiyle ayrıldı",
+      "why": "Alan tikleri elektrik uygular; update_fields içinde üyelikten çıkış olayı yok.",
+      "fix": "M09: field_enter/field_exit üyelik olayları ve çıkış yuvasına bağlanan yük; ölüm/despawn çıkış sayılmamalı.",
+      "evidence": [
+        "fu_c44_exit_field"
+      ],
+      "recipe": "volcano4{lava_pool:[electric4]}",
+      "kind": "ölçüldü"
+    },
+    {
+      "id": "C45",
+      "intent": "Ateş isabetine mini Golem3, onun yumruğuna Buz3: mini her yumrukta Buzu taşısın",
+      "result": "mini_spawn.golem=9; status.cold=49; freeze=8; özel olayın varlığı kaynak incelemesiyle ayrıldı",
+      "why": "İç aşı kök olayda çalışabilir, fakat mini saldırıları yalnız nat Damage listesini oynatır; toplam cold, mini yumruğundan geldiğinin kanıtı değil.",
+      "fix": "M08: mini saldırıya derlenmiş saldırı yükü/alt olaylarını aktar; kendi çağrısını tekrar doğurma ve ortak node ICD kurallarını koru.",
+      "evidence": [
+        "fu_c45_mini_payload"
+      ],
+      "recipe": "fire3{fire_hit:[golem3{golem_punch:[ice3]}]}",
+      "kind": "ölçüldü"
+    },
+    {
+      "id": "C46",
+      "intent": "Yanma tikine Elektrik3: her yanma tiki yeniden komşuya sekebilsin",
+      "result": "prop.ChainTransfer.hit=200; status.burn=252; özel olayın varlığı kaynak incelemesiyle ayrıldı",
+      "why": "Her durum örneği yalnız ilk tikinde yayılabilir; sonraki tiklere no_spread_gen atanır. Birçok durum örneği toplamda çok sekebilir.",
+      "fix": "M10: açık spread_policy=each_tick, yaşam süresi boyunca sınırlı hedef/olay sayacı; varsayılan once korunmalı.",
+      "evidence": [
+        "fu_c46_repeat_tick"
+      ],
+      "recipe": "fire3{burn:[electric3]}",
+      "kind": "ölçüldü"
+    },
+    {
+      "id": "C47",
+      "intent": "Zehir3 iyileşme baskısına Elektrik3: düşman iyileşmeye çalışınca sekme tetiklensin",
+      "result": "dmg.electric=0; prop.ChainTransfer.hit=0; özel olayın varlığı kaynak incelemesiyle ayrıldı",
+      "why": "heal_supp ve heal yuvası derleniyor; düşman iyileşmesi ve before_heal teslimi bu oyunda yok.",
+      "fix": "M13: gerçek iyileşme girişimi ve before_heal olayı; baskı oranını uygula, olayın sahibinin alt yükünü bir kez çalıştır.",
+      "evidence": [
+        "fu_c47_heal_interrupt"
+      ],
+      "recipe": "poison3{heal_suppression:[electric3]}",
+      "kind": "ölçüldü"
+    },
+    {
+      "id": "C48",
+      "intent": "Işık2 kamaşmasına Buz3: düşman golemi ıskaladıkça cold/yavaş biriksin; tekrarla donabilsin",
+      "result": "status.blind=62; status.cold=62; freeze=8; özel olayın varlığı kaynak incelemesiyle ayrıldı",
+      "why": "Mevcut dazzle graftı status_apply anında Buz uygular; düşman saldırı/isabet/ıskalama döngüsü yok.",
+      "fix": "M06: düşman saldırı çözümü, blind etkili isabet ve on_attack_missed olayı; Buz yükünü status_apply yerine bu olaya veriyle bağla.",
+      "evidence": [
+        "fu_c48_blind_miss"
+      ],
+      "recipe": "light2{dazzle:[ice3]}",
+      "kind": "ölçüldü"
+    },
+    {
+      "id": "C49",
+      "intent": "Işık aydınlatmasına alan aşılama: sis altındaki hedefleri kulelerin görmesine aç",
+      "result": "Tasarım adayı; tam niyetin çalıştırılabilir tarifi yok. Uydurma sıfır sayaç veya geçersiz tarif koşusu üretilmedi.",
+      "why": "lit ek hasar durumudur; dünya keşfi var ama derlenebilir RevealArea/SightEmitter etki ailesi yok.",
+      "fix": "M14: genel görünürlük yayıcı etki ailesi ve world visibility bağlantısı; keşif ile geçici görüş veriyle ayrılmalı.",
+      "evidence": [],
+      "recipe": null,
+      "kind": "kaynak incelemesi; oynanış ölçülmedi"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "world": "classic",
+  "seed": 3,
+  "duration": 150,
+  "warmup": 5,
+  "speed": 3,
+  "enemies": {
+    "mode": "waves",
+    "from": 15,
+    "break": 3
+  },
+  "towers": [
+    {
+      "recipe": "fire5{burn:[poison4{contagion:[electric4{chain:[ice3]}]}]}",
+      "at": 8
+    }
+  ]
+}

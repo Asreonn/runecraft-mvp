@@ -1,0 +1,82 @@
+[
+ {
+  "base_ms": 15.2,
+  "delta_ms": -3.53,
+  "draws": 231,
+  "fps": 84.6,
+  "ms": 11.67,
+  "prims": 107453,
+  "variant": "no_shadows",
+  "view": "start"
+ },
+ {
+  "base_ms": 13.11,
+  "delta_ms": -2.84,
+  "draws": 541,
+  "fps": 95.8,
+  "ms": 10.27,
+  "prims": 326057,
+  "variant": "msaa_off",
+  "view": "start"
+ },
+ {
+  "base_ms": 13.22,
+  "delta_ms": -1.13,
+  "draws": 541,
+  "fps": 56.6,
+  "ms": 12.09,
+  "prims": 326057,
+  "variant": "glow_off",
+  "view": "start"
+ },
+ {
+  "base_ms": 13.02,
+  "delta_ms": -0.77,
+  "draws": 540,
+  "fps": 81.7,
+  "ms": 12.25,
+  "prims": 326055,
+  "variant": "post_off",
+  "view": "start"
+ },
+ {
+  "base_ms": 13.79,
+  "delta_ms": -3.82,
+  "draws": 287,
+  "fps": 100.3,
+  "ms": 9.97,
+  "prims": 155309,
+  "variant": "no_shadows",
+  "view": "far"
+ },
+ {
+  "base_ms": 14.34,
+  "delta_ms": -3.47,
+  "draws": 805,
+  "fps": 93.4,
+  "ms": 10.87,
+  "prims": 484576,
+  "variant": "msaa_off",
+  "view": "far"
+ },
+ {
+  "base_ms": 14.0,
+  "delta_ms": -0.85,
+  "draws": 805,
+  "fps": 77.6,
+  "ms": 13.15,
+  "prims": 484576,
+  "variant": "glow_off",
+  "view": "far"
+ },
+ {
+  "base_ms": 13.98,
+  "delta_ms": -0.76,
+  "draws": 804,
+  "fps": 77.4,
+  "ms": 13.22,
+  "prims": 484575,
+  "variant": "post_off",
+  "view": "far"
+ }
+]

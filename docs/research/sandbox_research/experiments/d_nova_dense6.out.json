@@ -1,0 +1,80 @@
+{
+ "damage": {
+  "dps": 19.21,
+  "total": 1537.6
+ },
+ "density": {
+  "alive_avg": 62.66,
+  "enemies_in_tower_range_avg": 15.61,
+  "gap_tiles_avg": 0.63,
+  "neighbours_within_chain_range_avg": 4.75
+ },
+ "enemies": {
+  "alive_end": 85,
+  "hp_base": 100.0,
+  "kill_rate_per_s": 0.02,
+  "killed": 2,
+  "leaked": 50,
+  "spawned": 138
+ },
+ "events": {
+  "dmg.ice": 1240.2,
+  "dmg.water": 297.43,
+  "freeze": 13.0,
+  "freeze.depth0": 76.0,
+  "freeze_nova": 63.0,
+  "kill": 2.0,
+  "kill_after_thaw": 2.0,
+  "leak": 50.0,
+  "real_damage": 1515.44,
+  "real_damage.ice": 1218.01,
+  "real_damage.water": 297.43,
+  "status.cold": 51.0,
+  "status.slow": 51.0,
+  "status.wet": 51.0,
+  "tower.0": 1537.63
+ },
+ "experiment": {
+  "_research": {
+   "intent": "Yoğunluk karşılaştırması; eşit akışlı paketler ve yoğun akış.",
+   "prototype": "00_telemetry"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 100.0,
+   "interval": 4.0,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 6.0,
+   "pack_gap": 0.18
+  },
+  "seed": 3.0,
+  "spec": {},
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "ice5{ice_hit:[water2]}"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {},
+ "real_damage_dps": 18.93,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "damage": 1537.6,
+   "dps": 19.21,
+   "path_s": 8.5,
+   "recipe": "ice5{ice_hit:[water2]}"
+  }
+ ]
+}

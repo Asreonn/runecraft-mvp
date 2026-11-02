@@ -1,0 +1,74 @@
+{
+ "damage": {
+  "dps": 22.09,
+  "total": 1768.5
+ },
+ "density": {
+  "alive_avg": 46.62,
+  "enemies_in_tower_range_avg": 11.8,
+  "gap_tiles_avg": 0.85,
+  "neighbours_within_chain_range_avg": 4.61
+ },
+ "enemies": {
+  "alive_end": 61,
+  "hp_base": 84.0,
+  "kill_rate_per_s": 0.14,
+  "killed": 11,
+  "leaked": 36,
+  "spawned": 108
+ },
+ "events": {
+  "bleed_max": 4.0,
+  "dmg.blood": 1768.5,
+  "kill": 11.0,
+  "leak": 36.0,
+  "real_damage": 1745.03,
+  "real_damage.blood": 1745.03,
+  "rupture": 4.0,
+  "status.bleed": 53.0,
+  "tower.0": 1768.5
+ },
+ "experiment": {
+  "_research": {
+   "intent": "Kombo için saf taşıyıcı kontrolü",
+   "prototype": "00_telemetry"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 84.0,
+   "interval": 5.1,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 6.0,
+   "pack_gap": 0.18
+  },
+  "seed": 3.0,
+  "spec": {},
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "blood4"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {},
+ "real_damage_dps": 21.8,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "damage": 1768.5,
+   "dps": 22.09,
+   "path_s": 8.5,
+   "recipe": "blood4"
+  }
+ ]
+}

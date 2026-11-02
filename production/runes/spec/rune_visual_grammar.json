@@ -1,0 +1,632 @@
+{
+ "schema": "runecraft.rune_visual_grammar",
+ "version": 3,
+ "status": "candidate (not approved)",
+ "direction": "Cubic rune cage: shared frame per grade + per-rune 12x12 two-tone glyph floating inside, glyph faces the camera; grafts orbit as small cages with glowing gems",
+ "scale": {
+  "voxel_world_units": 0.04,
+  "core_box_voxels": [
+   15,
+   15,
+   17
+  ],
+  "mini_box_voxels": [
+   7,
+   7,
+   8
+  ],
+  "tower_top_world_y": 1.6,
+  "core_center_world_y": 2.28,
+  "bob_amplitude_world": 0.04,
+  "bob_period_s": 3.2
+ },
+ "palette_slots": {
+  "rune_parts": {
+   "1": "frame top faces",
+   "2": "frame body",
+   "3": "frame dark / bars",
+   "4": "glyph outer glow / gems",
+   "5": "deep accent (bottom faces)",
+   "6": "glyph core (near white)"
+  },
+  "neutral_parts": {
+   "1": "light",
+   "2": "mid",
+   "3": "dark",
+   "4": "glow"
+  },
+  "cluster_bands": {
+   "1": "band A",
+   "2": "band B",
+   "3": "band C",
+   "4": "band D"
+  }
+ },
+ "neutral_palette": {
+  "1": "#F2F2F2",
+  "2": "#CACACA",
+  "3": "#9C9C9C",
+  "4": "#FFFFFF"
+ },
+ "runes": {
+  "ates": {
+   "name": "Ateş",
+   "order": 1,
+   "spin_deg_s": 18,
+   "face_camera": false,
+   "palette": {
+    "1": "#F58A3C",
+    "2": "#E8642C",
+    "3": "#A23A1E",
+    "4": "#FFD25A",
+    "5": "#6E2214",
+    "6": "#FFEDBD"
+   },
+   "features": [
+    [
+     "ates_isabeti",
+     "ateş isabeti",
+     1
+    ],
+    [
+     "isi_yuku",
+     "ısı yükü",
+     2
+    ],
+    [
+     "yanma",
+     "yanma/tik",
+     3
+    ],
+    [
+     "ates_izi",
+     "ateş izi",
+     5
+    ]
+   ]
+  },
+  "buz": {
+   "name": "Buz",
+   "order": 2,
+   "spin_deg_s": 12,
+   "face_camera": false,
+   "palette": {
+    "1": "#E2F7FF",
+    "2": "#9ADCF5",
+    "3": "#4F9CC8",
+    "4": "#F0FFFF",
+    "5": "#2E6A96",
+    "6": "#F9FFFF"
+   },
+   "features": [
+    [
+     "buz_isabeti",
+     "buz isabeti",
+     1
+    ],
+    [
+     "yavaslatma",
+     "yavaşlatma",
+     1
+    ],
+    [
+     "soguk_yuku",
+     "soğuk yükü",
+     2
+    ],
+    [
+     "donma",
+     "donma",
+     3
+    ],
+    [
+     "buz_parcalari",
+     "donmuş ölümde buz parçaları",
+     5
+    ]
+   ]
+  },
+  "elektrik": {
+   "name": "Elektrik",
+   "order": 3,
+   "spin_deg_s": 0,
+   "face_camera": true,
+   "palette": {
+    "1": "#B898FF",
+    "2": "#8A5CF0",
+    "3": "#5734B0",
+    "4": "#EEE4FF",
+    "5": "#3A2080",
+    "6": "#F8F4FF"
+   },
+   "features": [
+    [
+     "elektrik_isabeti",
+     "elektrik isabeti",
+     1
+    ],
+    [
+     "yuk",
+     "yük",
+     2
+    ],
+    [
+     "sekme",
+     "sekme/aktarılma",
+     3
+    ]
+   ]
+  },
+  "zehir": {
+   "name": "Zehir",
+   "order": 4,
+   "spin_deg_s": 10,
+   "face_camera": false,
+   "palette": {
+    "1": "#9BE05A",
+    "2": "#63B83A",
+    "3": "#3A7A26",
+    "4": "#DCFF6A",
+    "5": "#24501A",
+    "6": "#F1FFC3"
+   },
+   "features": [
+    [
+     "zehir_uygulamasi",
+     "zehir uygulaması",
+     1
+    ],
+    [
+     "zehir_tiki",
+     "zehir tiki",
+     1
+    ],
+    [
+     "yuk_birikimi",
+     "yük birikimi",
+     2
+    ],
+    [
+     "iyilesme_baskisi",
+     "iyileşme baskısı",
+     3
+    ]
+   ]
+  },
+  "su": {
+   "name": "Su",
+   "order": 5,
+   "spin_deg_s": 14,
+   "face_camera": false,
+   "palette": {
+    "1": "#7CBCFF",
+    "2": "#3A86E8",
+    "3": "#2257A8",
+    "4": "#C4F2FF",
+    "5": "#163C78",
+    "6": "#E7FAFF"
+   },
+   "features": [
+    [
+     "su_isabeti",
+     "su isabeti",
+     1
+    ],
+    [
+     "islatma",
+     "ıslatma",
+     2
+    ],
+    [
+     "geri_itme",
+     "geri itme",
+     3
+    ],
+    [
+     "yanana_guclu_itme",
+     "yanan hedefe güçlü itme",
+     4
+    ]
+   ]
+  },
+  "tas": {
+   "name": "Taş",
+   "order": 6,
+   "spin_deg_s": 6,
+   "face_camera": false,
+   "palette": {
+    "1": "#BCAA8E",
+    "2": "#96836A",
+    "3": "#6A5A48",
+    "4": "#FFC870",
+    "5": "#4A3E32",
+    "6": "#FFE9C6"
+   },
+   "features": [
+    [
+     "agir_carpma",
+     "ağır çarpma",
+     1
+    ],
+    [
+     "zirh_asindirma",
+     "zırh aşındırma",
+     2
+    ],
+    [
+     "tas_parcalari",
+     "taş parçaları",
+     3
+    ]
+   ]
+  },
+  "isik": {
+   "name": "Işık",
+   "order": 7,
+   "spin_deg_s": 20,
+   "face_camera": false,
+   "palette": {
+    "1": "#FFF6D0",
+    "2": "#F4D45E",
+    "3": "#C29A30",
+    "4": "#FFFFFF",
+    "5": "#8E6E18",
+    "6": "#FFFFFF"
+   },
+   "features": [
+    [
+     "isin",
+     "ışın",
+     1
+    ],
+    [
+     "kamasma",
+     "kamaşma",
+     2
+    ],
+    [
+     "delme",
+     "delme",
+     3
+    ]
+   ]
+  },
+  "kan": {
+   "name": "Kan",
+   "order": 8,
+   "spin_deg_s": 10,
+   "face_camera": false,
+   "palette": {
+    "1": "#E4505E",
+    "2": "#C02238",
+    "3": "#7E1424",
+    "4": "#FF9090",
+    "5": "#4E0C16",
+    "6": "#FFD3D3"
+   },
+   "features": [
+    [
+     "kanama_uygulamasi",
+     "kanama uygulaması",
+     1
+    ],
+    [
+     "hareket_hasari",
+     "hareket mesafesi hasarı",
+     1
+    ],
+    [
+     "kanama_yogunlugu",
+     "kanama yoğunluğu",
+     2
+    ]
+   ]
+  },
+  "meteor": {
+   "name": "Meteor",
+   "order": 9,
+   "spin_deg_s": 16,
+   "face_camera": false,
+   "palette": {
+    "1": "#8E84A4",
+    "2": "#625A78",
+    "3": "#423C54",
+    "4": "#FF74DA",
+    "5": "#2C2838",
+    "6": "#FFC7F0"
+   },
+   "features": [
+    [
+     "gokten_cisim",
+     "gökten düşen cisim",
+     1
+    ],
+    [
+     "carpma",
+     "çarpma",
+     1
+    ],
+    [
+     "alan_darbesi",
+     "alan darbesi",
+     2
+    ],
+    [
+     "carpma_parcalari",
+     "çarpma parçaları",
+     3
+    ]
+   ]
+  },
+  "volkan": {
+   "name": "Volkan",
+   "order": 10,
+   "spin_deg_s": 6,
+   "face_camera": false,
+   "palette": {
+    "1": "#625456",
+    "2": "#433A3C",
+    "3": "#2A2426",
+    "4": "#FF6A1A",
+    "5": "#FFB040",
+    "6": "#FFC3A3"
+   },
+   "features": [
+    [
+     "volkan_olusturma",
+     "volkanın oluşturulması",
+     1
+    ],
+    [
+     "periyodik_lav",
+     "periyodik lav atımı",
+     1
+    ],
+    [
+     "lav_isabeti",
+     "lav isabeti",
+     1
+    ],
+    [
+     "kucuk_sicrama",
+     "küçük sıçrama",
+     2
+    ],
+    [
+     "genis_puskurme",
+     "geniş püskürme",
+     3
+    ]
+   ]
+  },
+  "golem": {
+   "name": "Golem",
+   "order": 11,
+   "spin_deg_s": 0,
+   "face_camera": true,
+   "palette": {
+    "1": "#AABAA6",
+    "2": "#84967E",
+    "3": "#5C6C58",
+    "4": "#6FF0D0",
+    "5": "#3E4A3C",
+    "6": "#C5F9EC"
+   },
+   "features": [
+    [
+     "golem_cagirma",
+     "golem çağırma",
+     1
+    ],
+    [
+     "golem_vurusu",
+     "golem vuruşu",
+     1
+    ],
+    [
+     "zirhli_govde",
+     "zırhlı gövde",
+     2
+    ],
+    [
+     "zemin_darbesi",
+     "zemin darbesi",
+     3
+    ]
+   ]
+  },
+  "kovan": {
+   "name": "Kovan",
+   "order": 12,
+   "spin_deg_s": 8,
+   "face_camera": false,
+   "palette": {
+    "1": "#F7C452",
+    "2": "#E39B1F",
+    "3": "#A86A10",
+    "4": "#FFE9A0",
+    "5": "#4A2E0C",
+    "6": "#FFF6D9"
+   },
+   "features": [
+    [
+     "kovan_olusturma",
+     "kovan oluşturma",
+     1
+    ],
+    [
+     "bocek_uretimi",
+     "böcek üretimi",
+     1
+    ],
+    [
+     "bocek_vurusu",
+     "böceğin normal vuruşu",
+     1
+    ],
+    [
+     "suru_hedefleme",
+     "sürü hedefleme",
+     3
+    ]
+   ]
+  }
+ },
+ "grade_layers": {
+  "1": {
+   "collar": false,
+   "core_glow": "dormant",
+   "halo": false,
+   "crown": 0,
+   "pulse": false
+  },
+  "2": {
+   "collar": true,
+   "core_glow": "dormant",
+   "halo": false,
+   "crown": 0,
+   "pulse": false
+  },
+  "3": {
+   "collar": true,
+   "core_glow": "awake",
+   "halo": false,
+   "crown": 0,
+   "pulse": false
+  },
+  "4": {
+   "collar": true,
+   "core_glow": "awake",
+   "halo": true,
+   "crown": 0,
+   "pulse": false
+  },
+  "5": {
+   "collar": true,
+   "core_glow": "awake",
+   "halo": true,
+   "crown": 4,
+   "pulse": true
+  },
+  "dormant_glow_albedo_mix": 0.35,
+  "awake_emission_energy": 1.6,
+  "pulse_energy_range": [
+   1.2,
+   2.4
+  ],
+  "pulse_period_s": 1.6
+ },
+ "satellite_grade": {
+  "1": {
+   "glow": "dormant",
+   "mini_halo": false,
+   "scale": 1.0
+  },
+  "2": {
+   "glow": "dormant",
+   "mini_halo": false,
+   "scale": 1.0
+  },
+  "3": {
+   "glow": "awake",
+   "mini_halo": false,
+   "scale": 1.0
+  },
+  "4": {
+   "glow": "awake",
+   "mini_halo": true,
+   "scale": 1.0
+  },
+  "5": {
+   "glow": "awake",
+   "mini_halo": true,
+   "scale": 1.15
+  }
+ },
+ "lanes": {
+  "comment": "One lane per grafted feature of the MAIN rune. Radius slot = rank among grafted features in unlock order (inner = earliest). Tilt = the feature's index in the rune's feature list, so a given feature always tilts the same way.",
+  "radius_voxels": [
+   12,
+   15,
+   18,
+   21
+  ],
+  "models": [
+   "lane_r12",
+   "lane_r15",
+   "lane_r18",
+   "lane_r21"
+  ],
+  "tilt_by_feature_index_deg": [
+   [
+    14,
+    0
+   ],
+   [
+    14,
+    72
+   ],
+   [
+    14,
+    144
+   ],
+   [
+    14,
+    216
+   ],
+   [
+    14,
+    288
+   ]
+  ],
+  "period_s_by_slot": [
+   5.0,
+   6.5,
+   8.0,
+   9.5
+  ],
+  "tint_mix_with_grey": 0.45,
+  "max_lanes": 4
+ },
+ "tower_view_budget": {
+  "max_satellites": 6,
+  "max_per_lane_before_cluster": 3,
+  "max_moons_per_satellite": 3,
+  "moon_overflow": "thicken satellite mini_halo (overflow ring)",
+  "depth_folding": "depth>=2 descendants of a satellite become its moons, ordered by depth then canonical order",
+  "cluster": "a lane above its limit (or the lane with most donors while total > max_satellites) shows ONE cluster satellite whose 4 bands take the top-4 donor colours by subtree weight"
+ },
+ "inspect_view": {
+  "radius_scale": 1.7,
+  "budget": "none",
+  "recursion": "depth1 = mini core on lane, depth2 = mini core (scale 0.6) orbiting its parent, depth>=3 = moon pips"
+ },
+ "determinism": {
+  "sibling_order": "sort donors by (rune.order, grade desc, canonical subtree string)",
+  "phase": "lane phase = (djb2(canonical recipe string + feature id) % 360) degrees; siblings evenly spaced",
+  "animation": "pure function of time t; no random numbers"
+ },
+ "parts": {
+  "cores": "generated/cores/core_<rune>.vox (15x15x17, rune palette slots 1-5)",
+  "minis": "generated/minis/mini_<rune>.vox (7x7x8, rune palette slots 1-5)",
+  "grade": [
+   "generated/grade/collar.vox",
+   "generated/grade/halo.vox",
+   "generated/grade/crown_shard.vox"
+  ],
+  "graft": [
+   "generated/graft/lane_r12.vox",
+   "generated/graft/lane_r15.vox",
+   "generated/graft/lane_r18.vox",
+   "generated/graft/lane_r21.vox",
+   "generated/graft/moon_pip.vox",
+   "generated/graft/mini_halo.vox",
+   "generated/graft/cluster_satellite.vox"
+  ]
+ },
+ "preview_camera": {
+  "pitch_deg": 45,
+  "yaw_deg": 45,
+  "note": "User: game is played with a lower camera than world_stage.tscn (65). All rune previews/captures use this; glyphs tilt to face it."
+ }
+}

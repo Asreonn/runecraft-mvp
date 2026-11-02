@@ -1,0 +1,78 @@
+{
+ "damage": {
+  "dps": 21.67,
+  "total": 1734.9
+ },
+ "density": {
+  "alive_avg": 48.19,
+  "enemies_in_tower_range_avg": 11.84,
+  "gap_tiles_avg": 0.83,
+  "neighbours_within_chain_range_avg": 4.75
+ },
+ "enemies": {
+  "alive_end": 65,
+  "hp_base": 84.0,
+  "kill_rate_per_s": 0.05,
+  "killed": 4,
+  "leaked": 38,
+  "spawned": 108
+ },
+ "events": {
+  "dmg.fire": 1171.8,
+  "dmg.physical": 563.11,
+  "field_hit.fire_trail": 318.0,
+  "kill": 4.0,
+  "leak": 38.0,
+  "mini_spawn.golem": 9.0,
+  "real_damage": 1722.9,
+  "real_damage.fire": 1166.26,
+  "real_damage.physical": 556.64,
+  "status.burn": 51.0,
+  "tower.0": 1734.91
+ },
+ "experiment": {
+  "_research": {
+   "intent": "c11_mini_golem",
+   "prototype": "00_telemetry"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 84.0,
+   "interval": 5.1,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 6.0,
+   "pack_gap": 0.18
+  },
+  "seed": 3.0,
+  "spec": {},
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "fire3{fire_hit:[golem3]}"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {
+  "golem": 10
+ },
+ "real_damage_dps": 21.52,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "damage": 1734.9,
+   "dps": 21.67,
+   "path_s": 8.5,
+   "recipe": "fire3{fire_hit:[golem3]}"
+  }
+ ]
+}

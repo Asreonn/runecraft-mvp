@@ -1,0 +1,175 @@
+[
+  {
+    "id": "mixed-shards-poison-saturated",
+    "recipes": [],
+    "group": "direct",
+    "hp": 10000,
+    "count": 4,
+    "spacing": 0,
+    "actions": [
+      {
+        "kind": "status",
+        "recipe": "ice4{ice_shards:[meteor3]}",
+        "status": "cold",
+        "tower": 3,
+        "repeat": 3
+      },
+      {
+        "kind": "status",
+        "recipe": "poison4{contagion:[meteor3]}",
+        "status": "poison",
+        "tower": 0,
+        "repeat": 1
+      },
+      {
+        "kind": "status",
+        "recipe": "poison4{contagion:[meteor3]}",
+        "status": "poison",
+        "tower": 1,
+        "repeat": 1
+      },
+      {
+        "kind": "hp",
+        "target": 0,
+        "value": 90
+      },
+      {
+        "kind": "damage",
+        "target": 0,
+        "amount": 100,
+        "element": "physical",
+        "tower": 9
+      }
+    ]
+  },
+  {
+    "id": "mixed-shards-poison-control",
+    "recipes": [],
+    "group": "direct",
+    "hp": 10000,
+    "count": 4,
+    "spacing": 0.125,
+    "actions": [
+      {
+        "kind": "status",
+        "recipe": "ice4{ice_shards:[mana1]}",
+        "status": "cold",
+        "tower": 3,
+        "repeat": 3
+      },
+      {
+        "kind": "status",
+        "recipe": "poison4{contagion:[mana1]}",
+        "status": "poison",
+        "tower": 0,
+        "repeat": 1
+      },
+      {
+        "kind": "status",
+        "recipe": "poison4{contagion:[mana1]}",
+        "status": "poison",
+        "tower": 1,
+        "repeat": 1
+      },
+      {
+        "kind": "hp",
+        "target": 0,
+        "value": 90
+      },
+      {
+        "kind": "damage",
+        "target": 0,
+        "amount": 100,
+        "element": "physical",
+        "tower": 9
+      }
+    ]
+  },
+  {
+    "id": "shard-owner-root-label",
+    "recipes": [],
+    "group": "direct",
+    "hp": 10000,
+    "count": 2,
+    "spacing": 0.5,
+    "actions": [
+      {
+        "kind": "status",
+        "recipe": "ice4{ice_shards:[mana1]}",
+        "status": "cold",
+        "tower": 3,
+        "repeat": 3
+      },
+      {
+        "kind": "hp",
+        "target": 0,
+        "value": 90
+      },
+      {
+        "kind": "damage",
+        "target": 0,
+        "amount": 100,
+        "element": "physical",
+        "tower": 9
+      }
+    ]
+  },
+  {
+    "id": "shard-radius-0.6",
+    "recipes": [],
+    "group": "direct",
+    "hp": 10000,
+    "count": 2,
+    "spacing": 0.6,
+    "actions": [
+      {
+        "kind": "status",
+        "recipe": "ice4",
+        "status": "cold",
+        "tower": 3,
+        "repeat": 3
+      },
+      {
+        "kind": "hp",
+        "target": 0,
+        "value": 90
+      },
+      {
+        "kind": "damage",
+        "target": 0,
+        "amount": 100,
+        "element": "physical",
+        "tower": 9
+      }
+    ]
+  },
+  {
+    "id": "shard-radius-0.5",
+    "recipes": [],
+    "group": "direct",
+    "hp": 10000,
+    "count": 2,
+    "spacing": 0.5,
+    "actions": [
+      {
+        "kind": "status",
+        "recipe": "ice4",
+        "status": "cold",
+        "tower": 3,
+        "repeat": 3
+      },
+      {
+        "kind": "hp",
+        "target": 0,
+        "value": 90
+      },
+      {
+        "kind": "damage",
+        "target": 0,
+        "amount": 100,
+        "element": "physical",
+        "tower": 9
+      }
+    ]
+  }
+]

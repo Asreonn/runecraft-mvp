@@ -1,0 +1,73 @@
+{
+ "damage": {
+  "dps": 14.45,
+  "total": 1156.5
+ },
+ "density": {
+  "alive_avg": 119.18,
+  "enemies_in_tower_range_avg": 28.48,
+  "gap_tiles_avg": 0.35,
+  "neighbours_within_chain_range_avg": 8.44
+ },
+ "enemies": {
+  "alive_end": 161,
+  "hp_base": 100.0,
+  "kill_rate_per_s": 0.0,
+  "killed": 0,
+  "leaked": 97,
+  "spawned": 258
+ },
+ "events": {
+  "dmg.electric": 1156.46,
+  "leak": 97.0,
+  "prop.ChainTransfer.hit": 124.0,
+  "prop.ChainTransfer.payload_hit": 124.0,
+  "prop.ChainTransfer.run": 62.0,
+  "real_damage": 1156.46,
+  "real_damage.electric": 1156.46,
+  "tower.0": 1156.46
+ },
+ "experiment": {
+  "_research": {
+   "intent": "Yoğunluk karşılaştırması; eşit akışlı paketler ve yoğun akış.",
+   "prototype": "00_telemetry"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 100.0,
+   "interval": 0.35,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 1.0,
+   "pack_gap": 0.25
+  },
+  "seed": 3.0,
+  "spec": {},
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "electric3"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {},
+ "real_damage_dps": 14.45,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "damage": 1156.5,
+   "dps": 14.45,
+   "path_s": 8.5,
+   "recipe": "electric3"
+  }
+ ]
+}

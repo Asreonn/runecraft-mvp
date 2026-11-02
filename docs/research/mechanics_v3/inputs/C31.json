@@ -1,0 +1,23 @@
+{
+  "duration": 90.0,
+  "enemies": {
+    "hp": 60.0,
+    "interval": 8.0,
+    "kinds": [
+      "normal"
+    ],
+    "pack": 1.0,
+    "pack_gap": 0.25
+  },
+  "seed": 3.0,
+  "spec": {},
+  "speed": 3.0,
+  "towers": [
+    {
+      "at": 8.0,
+      "recipe": "ice5{freeze:[mana1]}"
+    }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+}

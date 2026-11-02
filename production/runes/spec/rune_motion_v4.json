@@ -1,0 +1,10 @@
+{
+ "comment": "Moving parts per grade (v4.1). Units: voxels from the core centre, seconds. Rings orbit the core; a tilted ring is rotated tilt_deg about the X axis. The Godot composer and the GIF preview read this same file.",
+ "part": "generated/parts/orbit_crystal.vox",
+ "grades": {
+  "4": [{"count": 4, "radius": 19, "height": 0, "period_s": 6.0, "direction": 1, "tilt_deg": 0, "phase_deg": 45, "bob_voxels": 1.0}],
+  "5": [{"count": 4, "radius": 19, "height": 0, "period_s": 6.0, "direction": 1, "tilt_deg": 0, "phase_deg": 45, "bob_voxels": 1.0},
+        {"count": 4, "radius": 15, "height": 0, "period_s": 3.0, "direction": -1, "tilt_deg": 38, "phase_deg": 0, "bob_voxels": 0.0}]
+ },
+ "loop_s": 6.0
+}

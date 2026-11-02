@@ -1,0 +1,83 @@
+{
+ "damage": {
+  "dps": 72.85,
+  "total": 5832.0
+ },
+ "density": {
+  "alive_avg": 31.67,
+  "enemies_in_tower_range_avg": 11.12,
+  "gap_tiles_avg": 1.17,
+  "neighbours_within_chain_range_avg": 3.66
+ },
+ "enemies": {
+  "alive_end": 40,
+  "hp_base": 84.0,
+  "kill_rate_per_s": 0.61,
+  "killed": 49,
+  "leaked": 16,
+  "spawned": 108
+ },
+ "events": {
+  "dmg.fire": 3053.26,
+  "dmg.impact": 2778.72,
+  "field_hit.fire_trail": 529.0,
+  "kill": 49.0,
+  "leak": 16.0,
+  "mini_spawn.meteor": 12.0,
+  "prop.AreaImpact.payload_hit": 148.0,
+  "prop.AreaImpact.run": 53.0,
+  "prop.SpawnFragments.payload_hit": 104.0,
+  "prop.SpawnFragments.run": 53.0,
+  "real_damage": 5636.42,
+  "real_damage.fire": 2999.97,
+  "real_damage.impact": 2636.45,
+  "status.burn": 273.0,
+  "status.burn.depth0": 273.0,
+  "tower.0": 5831.98
+ },
+ "experiment": {
+  "_research": {
+   "intent": "Güç mini çağrıdan mı, taşınan birleşik yükten mi?",
+   "prototype": "00+00b+01+02+03+04; behavior selected by spec"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 84.0,
+   "interval": 5.1,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 6.0,
+   "pack_gap": 0.18
+  },
+  "seed": 3.0,
+  "spec": {},
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "fire3{fire_hit:[meteor3]}"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {
+  "meteor": 13
+ },
+ "real_damage_dps": 70.41,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "damage": 5832.0,
+   "dps": 72.85,
+   "path_s": 8.5,
+   "recipe": "fire3{fire_hit:[meteor3]}"
+  }
+ ]
+}

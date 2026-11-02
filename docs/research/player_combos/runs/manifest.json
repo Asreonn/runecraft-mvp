@@ -1,0 +1,686 @@
+[
+  {
+    "id": 1,
+    "key": "p01",
+    "idea": "Tek ucuz ateşle başlasam?",
+    "recipes": [
+      "fire1"
+    ],
+    "baseline": "b_w3_6305ab6ec2",
+    "baseline_recipes": [
+      "stone1"
+    ],
+    "wave": 3
+  },
+  {
+    "id": 2,
+    "key": "p02",
+    "idea": "Saf buz üç vuruşu bekleyebilir mi?",
+    "recipes": [
+      "ice3"
+    ],
+    "baseline": "b_w3_fcc5ad8b86",
+    "baseline_recipes": [
+      "fire3"
+    ],
+    "wave": 3
+  },
+  {
+    "id": 3,
+    "key": "p03",
+    "idea": "Paketleri sade yıldırımla zincirlesem?",
+    "recipes": [
+      "electric3"
+    ],
+    "baseline": "b_w3_fcc5ad8b86",
+    "baseline_recipes": [
+      "fire3"
+    ],
+    "wave": 3
+  },
+  {
+    "id": 4,
+    "key": "p04",
+    "idea": "Zehri üst üste koyup beklesem?",
+    "recipes": [
+      "poison3"
+    ],
+    "baseline": "b_w8_fcc5ad8b86",
+    "baseline_recipes": [
+      "fire3"
+    ],
+    "wave": 8
+  },
+  {
+    "id": 5,
+    "key": "p05",
+    "idea": "Suyla düşmanı geri yollasam?",
+    "recipes": [
+      "water3"
+    ],
+    "baseline": "b_w3_fcc5ad8b86",
+    "baseline_recipes": [
+      "fire3"
+    ],
+    "wave": 3
+  },
+  {
+    "id": 6,
+    "key": "p06",
+    "idea": "Taşı parçalatıp zırh kırsam?",
+    "recipes": [
+      "stone3"
+    ],
+    "baseline": "b_w8_fcc5ad8b86",
+    "baseline_recipes": [
+      "fire3"
+    ],
+    "wave": 8
+  },
+  {
+    "id": 7,
+    "key": "p07",
+    "idea": "Işıkla paketi delip herkesi aydınlatsam?",
+    "recipes": [
+      "light5"
+    ],
+    "baseline": "b_w8_45000d5557",
+    "baseline_recipes": [
+      "stone5"
+    ],
+    "wave": 8
+  },
+  {
+    "id": 8,
+    "key": "p08",
+    "idea": "Kanama, yürüdükçe öldürse?",
+    "recipes": [
+      "blood5"
+    ],
+    "baseline": "b_w8_45000d5557",
+    "baseline_recipes": [
+      "stone5"
+    ],
+    "wave": 8
+  },
+  {
+    "id": 9,
+    "key": "p09",
+    "idea": "Tek büyük meteor yeter mi?",
+    "recipes": [
+      "meteor5"
+    ],
+    "baseline": "b_w8_45000d5557",
+    "baseline_recipes": [
+      "stone5"
+    ],
+    "wave": 8
+  },
+  {
+    "id": 10,
+    "key": "p10",
+    "idea": "Yolu yanardağlara bıraksam?",
+    "recipes": [
+      "volcano5"
+    ],
+    "baseline": "b_w8_3aa6e4f149",
+    "baseline_recipes": [
+      "golem5"
+    ],
+    "wave": 8
+  },
+  {
+    "id": 11,
+    "key": "p11",
+    "idea": "Golem yumruğu ve üçüncü vuruş şoku?",
+    "recipes": [
+      "golem5"
+    ],
+    "baseline": "b_w8_45000d5557",
+    "baseline_recipes": [
+      "stone5"
+    ],
+    "wave": 8
+  },
+  {
+    "id": 12,
+    "key": "p12",
+    "idea": "Böcek ordusu kendini çoğaltsa?",
+    "recipes": [
+      "hive5"
+    ],
+    "baseline": "b_w8_3aa6e4f149",
+    "baseline_recipes": [
+      "golem5"
+    ],
+    "wave": 8
+  },
+  {
+    "id": 13,
+    "key": "p13",
+    "idea": "Mana kazanırken savunabilir miyim?",
+    "recipes": [
+      "mana5"
+    ],
+    "baseline": "b_w8_45000d5557",
+    "baseline_recipes": [
+      "stone5"
+    ],
+    "wave": 8
+  },
+  {
+    "id": 14,
+    "key": "p14",
+    "idea": "Yanan adama bir de zehir damlasa?",
+    "recipes": [
+      "fire3{burn:[poison3]}"
+    ],
+    "baseline": "b_w8_fcc5ad8b86",
+    "baseline_recipes": [
+      "fire3"
+    ],
+    "wave": 8
+  },
+  {
+    "id": 15,
+    "key": "p15",
+    "idea": "Zehir yığını her eşiğinde ateş saçsa?",
+    "recipes": [
+      "poison5{toxic_stack:[fire3]}"
+    ],
+    "baseline": "b_w8_d6f75ab7f0",
+    "baseline_recipes": [
+      "poison5"
+    ],
+    "wave": 8
+  },
+  {
+    "id": 16,
+    "key": "p16",
+    "idea": "Buzun donmasına su taksam?",
+    "recipes": [
+      "ice5{freeze:[water3]}"
+    ],
+    "baseline": "b_w8_e81b470d6f",
+    "baseline_recipes": [
+      "ice5"
+    ],
+    "wave": 8
+  },
+  {
+    "id": 17,
+    "key": "p17",
+    "idea": "Ölen buzdan yıldırım, yıldırımdan tekrar buz?",
+    "recipes": [
+      "ice5{ice_shards:[electric3{chain:[ice3]}]}"
+    ],
+    "baseline": "b_w13_e81b470d6f",
+    "baseline_recipes": [
+      "ice5"
+    ],
+    "wave": 13
+  },
+  {
+    "id": 18,
+    "key": "p18",
+    "idea": "Zincir yıldırım önce hedefleri ıslatsa?",
+    "recipes": [
+      "electric5{chain:[water3]}"
+    ],
+    "baseline": "b_w8_5b7ff4a61c",
+    "baseline_recipes": [
+      "electric5"
+    ],
+    "wave": 8
+  },
+  {
+    "id": 19,
+    "key": "p19",
+    "idea": "Islatma olayının içine yıldırım koysam?",
+    "recipes": [
+      "water5{wet:[electric5]}"
+    ],
+    "baseline": "b_w8_629d474b1f",
+    "baseline_recipes": [
+      "water5"
+    ],
+    "wave": 8
+  },
+  {
+    "id": 20,
+    "key": "p20",
+    "idea": "Suyun ittiği düşman kanasa?",
+    "recipes": [
+      "water5{push:[blood5]}"
+    ],
+    "baseline": "b_w8_629d474b1f",
+    "baseline_recipes": [
+      "water5"
+    ],
+    "wave": 8
+  },
+  {
+    "id": 21,
+    "key": "p21",
+    "idea": "Kanayanı kendi kanaması geri itse?",
+    "recipes": [
+      "blood5{bleed:[water5]}"
+    ],
+    "baseline": "b_w8_5903b76437",
+    "baseline_recipes": [
+      "blood5"
+    ],
+    "wave": 8
+  },
+  {
+    "id": 22,
+    "key": "p22",
+    "idea": "Yanmaya su takmak ateşi söndürür mü?",
+    "recipes": [
+      "fire5{burn:[water3]}"
+    ],
+    "baseline": "b_w8_22d22dff26",
+    "baseline_recipes": [
+      "fire5"
+    ],
+    "wave": 8
+  },
+  {
+    "id": 23,
+    "key": "p23",
+    "idea": "Yanan hedefi suyla daha sert geri itsem?",
+    "recipes": [
+      "water5{push:[fire5]}"
+    ],
+    "baseline": "b_w13_629d474b1f",
+    "baseline_recipes": [
+      "water5"
+    ],
+    "wave": 13
+  },
+  {
+    "id": 24,
+    "key": "p24",
+    "idea": "Lav havuzu düşmanı içeride geri itse?",
+    "recipes": [
+      "volcano5{lava_pool:[water5]}"
+    ],
+    "baseline": "b_w13_ba8a85a548",
+    "baseline_recipes": [
+      "volcano5"
+    ],
+    "wave": 13
+  },
+  {
+    "id": 25,
+    "key": "p25",
+    "idea": "Meteor bütün paketi zehirlese?",
+    "recipes": [
+      "meteor5{meteor_area:[poison5]}"
+    ],
+    "baseline": "b_w13_852cca8369",
+    "baseline_recipes": [
+      "meteor5"
+    ],
+    "wave": 13
+  },
+  {
+    "id": 26,
+    "key": "p26",
+    "idea": "Bulaşan zehir ölümde meteor yağdırsa?",
+    "recipes": [
+      "poison5{contagion:[meteor5]}"
+    ],
+    "baseline": "b_w13_d6f75ab7f0",
+    "baseline_recipes": [
+      "poison5"
+    ],
+    "wave": 13
+  },
+  {
+    "id": 27,
+    "key": "p27",
+    "idea": "Elektrik aşırı yüklenince paket donsa?",
+    "recipes": [
+      "electric5{overload:[ice5]}"
+    ],
+    "baseline": "b_w13_5b7ff4a61c",
+    "baseline_recipes": [
+      "electric5"
+    ],
+    "wave": 13
+  },
+  {
+    "id": 28,
+    "key": "p28",
+    "idea": "Donma halkası zehri etrafa yaysa?",
+    "recipes": [
+      "ice5{frost_nova:[poison5]}"
+    ],
+    "baseline": "b_w13_e81b470d6f",
+    "baseline_recipes": [
+      "ice5"
+    ],
+    "wave": 13
+  },
+  {
+    "id": 29,
+    "key": "p29",
+    "idea": "Taş parçaları yıldırım taşısa?",
+    "recipes": [
+      "stone5{fragments:[electric5]}"
+    ],
+    "baseline": "b_w13_45000d5557",
+    "baseline_recipes": [
+      "stone5"
+    ],
+    "wave": 13
+  },
+  {
+    "id": 30,
+    "key": "p30",
+    "idea": "Delen ışık herkese zehir sürse?",
+    "recipes": [
+      "light5{pierce:[poison5]}"
+    ],
+    "baseline": "b_w13_fd87191f88",
+    "baseline_recipes": [
+      "light5"
+    ],
+    "wave": 13
+  },
+  {
+    "id": 31,
+    "key": "p31",
+    "idea": "Golem yumrukları düşmanı dondursa?",
+    "recipes": [
+      "golem5{golem_punch:[ice5]}"
+    ],
+    "baseline": "b_w13_3aa6e4f149",
+    "baseline_recipes": [
+      "golem5"
+    ],
+    "wave": 13
+  },
+  {
+    "id": 32,
+    "key": "p32",
+    "idea": "Her böcek zehir enjekte etse?",
+    "recipes": [
+      "hive5{beetle_bite:[poison5]}"
+    ],
+    "baseline": "b_w13_96583f92f3",
+    "baseline_recipes": [
+      "hive5"
+    ],
+    "wave": 13
+  },
+  {
+    "id": 33,
+    "key": "p33",
+    "idea": "Ateş mermisinden küçük golem çıksa?",
+    "recipes": [
+      "fire5{fire_hit:[golem3]}"
+    ],
+    "baseline": "b_w8_22d22dff26",
+    "baseline_recipes": [
+      "fire5"
+    ],
+    "wave": 8
+  },
+  {
+    "id": 34,
+    "key": "p34",
+    "idea": "Dondurduğum yerden böcekler çıksa?",
+    "recipes": [
+      "ice5{freeze:[hive3]}"
+    ],
+    "baseline": "b_w8_e81b470d6f",
+    "baseline_recipes": [
+      "ice5"
+    ],
+    "wave": 8
+  },
+  {
+    "id": 35,
+    "key": "p35",
+    "idea": "Meteor yağmuruna minik yanardağlar eklesem?",
+    "recipes": [
+      "meteor5{meteor_shower:[volcano5]}"
+    ],
+    "baseline": "b_w15_852cca8369",
+    "baseline_recipes": [
+      "meteor5"
+    ],
+    "wave": 15
+  },
+  {
+    "id": 36,
+    "key": "p36",
+    "idea": "Donma suyu itsin, su kanatsın?",
+    "recipes": [
+      "ice5{freeze:[water3{push:[blood3]}]}"
+    ],
+    "baseline": "b_w13_e81b470d6f",
+    "baseline_recipes": [
+      "ice5"
+    ],
+    "wave": 13
+  },
+  {
+    "id": 37,
+    "key": "p37",
+    "idea": "Yanma zehri, ölüm yıldırımı, zincir buzu doğursa?",
+    "recipes": [
+      "fire5{burn:[poison4{contagion:[electric4{chain:[ice3]}]}]}"
+    ],
+    "baseline": "b_w15_22d22dff26",
+    "baseline_recipes": [
+      "fire5"
+    ],
+    "wave": 15
+  },
+  {
+    "id": 38,
+    "key": "p38",
+    "idea": "Zincirden dalga, dalgadan kan, yırtılmadan zehir?",
+    "recipes": [
+      "electric5{chain:[water5{wave:[blood5{rupture:[poison5]}]}]}"
+    ],
+    "baseline": "b_w15_5b7ff4a61c",
+    "baseline_recipes": [
+      "electric5"
+    ],
+    "wave": 15
+  },
+  {
+    "id": 39,
+    "key": "p39",
+    "idea": "Aynı mermiye üç elektrik kardeş taksam?",
+    "recipes": [
+      "fire5{fire_hit:[electric3,electric3,electric3]}"
+    ],
+    "baseline": "b_w8_22d22dff26",
+    "baseline_recipes": [
+      "fire5"
+    ],
+    "wave": 8
+  },
+  {
+    "id": 40,
+    "key": "p40",
+    "idea": "G1 elektrik donma eşiğinde iş görür mü?",
+    "recipes": [
+      "ice3{freeze:[electric1]}"
+    ],
+    "baseline": "b_w8_480018ae0f",
+    "baseline_recipes": [
+      "ice3"
+    ],
+    "wave": 8
+  },
+  {
+    "id": 41,
+    "key": "p41",
+    "idea": "Önde su, arkada yıldırım birlikte çalışsa?",
+    "recipes": [
+      "water5",
+      "electric5"
+    ],
+    "baseline": "b_w13_bf53e18d9e",
+    "baseline_recipes": [
+      "electric5",
+      "electric5"
+    ],
+    "wave": 13
+  },
+  {
+    "id": 42,
+    "key": "p42",
+    "idea": "Buz paketi tutsun meteor bitirsin?",
+    "recipes": [
+      "ice5",
+      "meteor5"
+    ],
+    "baseline": "b_w15_6daadc9cc6",
+    "baseline_recipes": [
+      "meteor5",
+      "meteor5"
+    ],
+    "wave": 15
+  },
+  {
+    "id": 43,
+    "key": "p43",
+    "idea": "Işık ve taş böcek ordusunu desteklese?",
+    "recipes": [
+      "light5",
+      "stone5",
+      "hive5"
+    ],
+    "baseline": "b_w15_f8a07c7536",
+    "baseline_recipes": [
+      "stone5",
+      "stone5",
+      "stone5"
+    ],
+    "wave": 15
+  },
+  {
+    "id": 44,
+    "key": "p44",
+    "idea": "Kanatan su, donduran lav havuzuyla çalışsa?",
+    "recipes": [
+      "water5{push:[blood5]}",
+      "volcano5{lava_pool:[ice5]}"
+    ],
+    "baseline": "b_w20_ea59443571",
+    "baseline_recipes": [
+      "water5",
+      "volcano5"
+    ],
+    "wave": 20
+  },
+  {
+    "id": 45,
+    "key": "p45",
+    "idea": "Buz-yıldırım-su, zehirli meteor ve ışık birleşse?",
+    "recipes": [
+      "ice5{ice_shards:[electric5{chain:[water5]}]}",
+      "meteor5{meteor_area:[poison5]}",
+      "light5"
+    ],
+    "baseline": "b_w20_2f963bc39d",
+    "baseline_recipes": [
+      "ice5",
+      "meteor5",
+      "light5"
+    ],
+    "wave": 20
+  },
+  {
+    "id": 46,
+    "key": "p46",
+    "idea": "Islatan elektrikli böcekler, zehirli golem ve mana?",
+    "recipes": [
+      "hive5{beetle_bite:[electric5{chain:[water5]}]}",
+      "golem5{ground_slam:[poison5]}",
+      "mana5"
+    ],
+    "baseline": "b_w25_415f2a82c3",
+    "baseline_recipes": [
+      "hive5",
+      "golem5",
+      "mana5"
+    ],
+    "wave": 25
+  },
+  {
+    "id": 47,
+    "key": "p47",
+    "idea": "Üç zehirli meteorla boss dalgasını silebilir miyim?",
+    "recipes": [
+      "meteor5{meteor_area:[poison5]}",
+      "meteor5{meteor_area:[poison5]}",
+      "meteor5{meteor_area:[poison5]}"
+    ],
+    "baseline": "b_w15_5ac5ecc4f4",
+    "baseline_recipes": [
+      "meteor5",
+      "meteor5",
+      "meteor5"
+    ],
+    "wave": 15
+  },
+  {
+    "id": 48,
+    "key": "p48",
+    "idea": "Para sınırı olmasa bütün mekanikleri üç kulede yığsam?",
+    "recipes": [
+      "meteor5{meteor_area:[poison5],meteor_fragments:[electric5{chain:[water5]}],meteor_shower:[volcano5]}",
+      "meteor5{meteor_area:[poison5],meteor_fragments:[electric5{chain:[water5]}],meteor_shower:[volcano5]}",
+      "hive5{beetle_bite:[water5{wave:[blood5]},light5,stone5]}"
+    ],
+    "baseline": "b_w25_fac975622b",
+    "baseline_recipes": [
+      "meteor5",
+      "meteor5",
+      "hive5"
+    ],
+    "wave": 25
+  },
+  {
+    "id": 49,
+    "key": "p49",
+    "idea": "Asıl işi kovan yapıyorsa üç süper kovan kursam?",
+    "recipes": [
+      "hive5{beetle_bite:[water5{wave:[blood5]},light5,stone5]}",
+      "hive5{beetle_bite:[water5{wave:[blood5]},light5,stone5]}",
+      "hive5{beetle_bite:[water5{wave:[blood5]},light5,stone5]}"
+    ],
+    "baseline": "b_w25_745fb9507b",
+    "baseline_recipes": [
+      "hive5",
+      "hive5",
+      "hive5"
+    ],
+    "wave": 25
+  },
+  {
+    "id": 50,
+    "key": "p50",
+    "idea": "Süper kovanda su ve kanı G3 alıp tasarruf etsem?",
+    "recipes": [
+      "hive5{beetle_bite:[water3{push:[blood3]},light5,stone5]}",
+      "hive5{beetle_bite:[water3{push:[blood3]},light5,stone5]}",
+      "hive5{beetle_bite:[water3{push:[blood3]},light5,stone5]}"
+    ],
+    "baseline": "b_w25_745fb9507b",
+    "baseline_recipes": [
+      "hive5",
+      "hive5",
+      "hive5"
+    ],
+    "wave": 25
+  }
+]

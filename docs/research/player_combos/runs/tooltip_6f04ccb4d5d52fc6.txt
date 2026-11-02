@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.arch_linux.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+
+Fire G5  · 3 grafts, depth 1
+• Fire Hit: Projectile dealing 17 fire damage.
+    ↳ Electric G3 — on every hit: 7.2 electric damage; projectile bounces: targets hit 2 (×0.5 per bounce)
+        ✗ Electric G3: 'Overload' unavailable (Electric unlocks it at G4)
+    ↳ Electric G3 — on every hit: 5.4 electric damage; projectile bounces: targets hit 2 (×0.4 per bounce)
+        ✗ Electric G3: 'Overload' unavailable (Electric unlocks it at G4)
+    ↳ Electric G3 — on every hit: 4.0 electric damage; projectile bounces: targets hit 2 (×0.3 per bounce)
+        ✗ Electric G3: 'Overload' unavailable (Electric unlocks it at G4)
+• Burn: Hits burn: 4.5/s × 4 s.
+• Fire Trail: Burning enemies leave a trail lasting 2 s; enemies in it take 2 fire damage/s.
+COST 1580 mana (runes 1500 + graft fees 80), 4 runes, 3 graft steps

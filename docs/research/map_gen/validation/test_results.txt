@@ -1,0 +1,5 @@
+Godot Engine v4.7.2.stable.arch_linux.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+
+300/300 passed
+Unique routes: 300; specks: 23.76%; small props: 12.10%; border/interior large: 52.51% / 9.74%
+Auxiliary rotation, fallback, dimensions and signed-seed checks passed.

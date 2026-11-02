@@ -1,0 +1,81 @@
+{
+ "damage": {
+  "dps": 52.63,
+  "total": 4213.3
+ },
+ "density": {
+  "alive_avg": 38.15,
+  "enemies_in_tower_range_avg": 11.16,
+  "gap_tiles_avg": 0.98,
+  "neighbours_within_chain_range_avg": 4.06
+ },
+ "enemies": {
+  "alive_end": 51,
+  "hp_base": 84.0,
+  "kill_rate_per_s": 0.36,
+  "killed": 29,
+  "leaked": 25,
+  "spawned": 108
+ },
+ "events": {
+  "crystal_stones": 36.0,
+  "dmg.arcane": 1590.26,
+  "dmg.light": 2623.02,
+  "kill": 29.0,
+  "leak": 25.0,
+  "mana_income.mark": 437.83,
+  "mana_income.siphon": 544.1,
+  "prop.Pierce.payload_hit": 129.0,
+  "prop.Pierce.run": 67.0,
+  "real_damage": 4085.65,
+  "real_damage.arcane": 1483.63,
+  "real_damage.light": 2602.02,
+  "status.blind": 194.0,
+  "status.lit": 194.0,
+  "status.mana_mark": 167.0,
+  "tower.0": 4213.27
+ },
+ "experiment": {
+  "_research": {
+   "intent": "c22_lit_mana",
+   "prototype": "00_telemetry"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 84.0,
+   "interval": 5.1,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 6.0,
+   "pack_gap": 0.18
+  },
+  "seed": 3.0,
+  "spec": {},
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "light5{illuminate:[mana5]}"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {},
+ "real_damage_dps": 51.04,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "damage": 4213.3,
+   "dps": 52.63,
+   "path_s": 8.5,
+   "recipe": "light5{illuminate:[mana5]}"
+  }
+ ]
+}

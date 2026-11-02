@@ -1,0 +1,18 @@
+{
+  "primary_complete_wave_cases": 1984,
+  "primary_profiles": 22,
+  "stream_control_cases": 20,
+  "deterministic_replays": 3,
+  "all_counts_and_dps_valid": true,
+  "source_changes": {
+    "repo": [],
+    "runs/copies/pristine": [],
+    "runs/copies/candidate": [
+      "data/rune_mechanics_v1.json"
+    ]
+  },
+  "problems": [],
+  "render_gpu_measurement_available": false,
+  "cpu_stress_pairs": 3,
+  "cpu_telemetry_runs": 2
+}

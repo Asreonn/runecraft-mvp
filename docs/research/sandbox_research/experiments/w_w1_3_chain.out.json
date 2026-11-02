@@ -1,0 +1,84 @@
+{
+ "damage": {
+  "dps": 14.56,
+  "total": 1165.7
+ },
+ "density": {
+  "alive_avg": 46.48,
+  "enemies_in_tower_range_avg": 10.73,
+  "gap_tiles_avg": 0.93,
+  "neighbours_within_chain_range_avg": 2.93
+ },
+ "enemies": {
+  "alive_end": 60,
+  "hp_base": 100.0,
+  "kill_rate_per_s": 0.0,
+  "killed": 0,
+  "leaked": 48,
+  "spawned": 108
+ },
+ "events": {
+  "dmg.electric": 1165.65,
+  "leak": 48.0,
+  "prop.ChainTransfer.hit": 124.0,
+  "prop.ChainTransfer.payload_hit": 124.0,
+  "prop.ChainTransfer.run": 62.0,
+  "real_damage": 1165.65,
+  "real_damage.electric": 1165.65,
+  "tower.0": 1165.65
+ },
+ "experiment": {
+  "_research": {
+   "intent": "Önerilen aşama paketlerinin karma türlerle geometri testi; kazanılabilirlik testi değil.",
+   "prototype": "00+00b+01+02+03+04; only spec-enabled behaviors active"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 100.0,
+   "interval": 2.55,
+   "kinds": [
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "fast",
+    "fast",
+    "fast"
+   ],
+   "pack": 3.0,
+   "pack_gap": 0.22
+  },
+  "seed": 3.0,
+  "spec": {},
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "electric3"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {},
+ "real_damage_dps": 14.56,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "damage": 1165.7,
+   "dps": 14.56,
+   "path_s": 8.5,
+   "recipe": "electric3"
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.arch_linux.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+
+Meteor G5  · 1 grafts, depth 1
+• Meteor Strike: A meteor falls on the target every 2.6 s: 32 impact damage.
+• Area Impact: Impacts deal 60% damage within 0.8 tiles.
+    ↳ Poison G5 — on each target in the area: poison 7.9/s × 5 s, up to 5 stacks, healing −40%, spreads 50% on death
+• Impact Fragments: 3 fragments carry 50% damage to nearby enemies.
+• Meteor Shower: 2 small meteors land around the main impact (40%).
+COST 2140 mana (runes 2120 + graft fees 20), 2 runes, 1 graft steps

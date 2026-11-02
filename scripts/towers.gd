@@ -1,0 +1,192 @@
+extends RefCounted
+## Runtime layer over the immutable rune compiler. Rolls use independent streams, never the world's RNG.
+
+static var _data: Dictionary = {}
+
+
+static func data() -> Dictionary:
+	if _data.is_empty():
+		_data = JSON.parse_string(FileAccess.get_file_as_string("res://data/towers_v1.json"))
+	return _data
+
+
+static func rng_for(run_seed: int, serial: int, stream := 0) -> RandomNumberGenerator:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = run_seed + serial * 104729 + stream * 1000003
+	return rng
+
+
+static func weighted(rng: RandomNumberGenerator, weights: Array) -> int:
+	var total := 0.0
+	for w in weights:
+		total += float(w)
+	var x := rng.randf() * total
+	for i in weights.size():
+		x -= float(weights[i])
+		if x < 0.0:
+			return i
+	return weights.size() - 1
+
+
+static func roll_rarity(run_seed: int, serial: int) -> String:
+	return str(data().rarities.keys()[weighted(rng_for(run_seed, serial, 1), data().rarity_weights)])
+
+
+static func roll_stats(run_seed: int, serial: int, rarity: String) -> Dictionary:
+	var rng := rng_for(run_seed, serial, 2)
+	var r: Dictionary = data().rarities[rarity]
+	var out := {}
+	for k in ["attack", "power", "range_add"]:
+		out[k] = snappedf(rng.randf_range(float(r[k][0]), float(r[k][1])), 0.01)
+	return out
+
+
+static func roll_pack(run_seed: int, serial: int) -> Dictionary:
+	var rng := rng_for(run_seed, serial, 3)
+	var ids: Array = data().passives.keys()
+	return {"passive": ids[rng.randi_range(0, ids.size() - 1)],
+		"tier": weighted(rng, data().passive_tier_weights) + 1}
+
+
+static func is_passive(item) -> bool:
+	return item is Dictionary and item.has("passive")
+
+
+static func passive_ok(item) -> bool:
+	if not is_passive(item) or item.has("rune") or not data().passives.has(str(item.passive)):
+		return false
+	var tier = item.get("tier", 0)
+	return (tier is int or tier is float) and is_finite(float(tier)) and float(tier) == floorf(float(tier)) and int(tier) >= 1 and int(tier) <= 5
+
+
+static func same_item(a, b) -> bool:
+	if a == null or b == null or is_passive(a) != is_passive(b):
+		return false
+	if is_passive(a):
+		return a.passive == b.passive and int(a.tier) == int(b.tier)
+	return a.rune == b.rune and int(a.grade) == int(b.grade)
+
+
+## Duplicate sockets select the strongest tier. Empty slots preserve their index in saves.
+static func effective(passives: Array) -> Dictionary:
+	var out := {}
+	for p in passives:
+		if passive_ok(p):
+			out[p.passive] = maxi(int(out.get(p.passive, 0)), int(p.tier))
+	return out
+
+
+static func value(passives: Array, id: String, key: String, fallback := 0.0) -> float:
+	var tiers := effective(passives)
+	if not tiers.has(id):
+		return fallback
+	var v = data().passives[id][key]
+	return float(v[int(tiers[id]) - 1]) if v is Array else float(v)
+
+
+static func walk(ops: Array) -> Array:
+	var out := []
+	for o in ops:
+		out.append(o)
+		for children in o.get("slots", {}).values():
+			out.append_array(walk(children))
+	return out
+
+
+static func apply(compiled: Dictionary, passives: Array, _cls := "sharpshooter") -> Dictionary:
+	var out := compiled.duplicate(true)
+	var tiers := effective(passives)
+	for id in tiers:
+		var tier: int = tiers[id] - 1
+		var def: Dictionary = data().passives[id]
+		for o in walk(out.get("ops", [])):
+			_modify(o, def, tier)
+	for o in walk(out.get("ops", [])):
+		o.params.erase("_threshold_scaled")
+	return out
+
+
+static func _mul(p: Dictionary, key: String, mult: float) -> void:
+	if p.has(key):
+		p[key] = float(p[key]) * mult
+
+
+static func _modify(o: Dictionary, d: Dictionary, i: int) -> void:
+	var p: Dictionary = o.params
+	var status := str(p.get("status", ""))
+	match d.kind:
+		"tick":
+			if o.family == "ApplyStatus" and status in ["burn", "poison", "bleed"]:
+				p["tick_rate"] = 1.0 + float(d.x[i])
+		"propagator":
+			if o.family in ["ChainTransfer", "Pierce"]:
+				var key := "hops" if o.family == "ChainTransfer" else "n"
+				p[key] = int(p[key]) + int(d.targets[i])
+				_mul(p, "power", float(d.power[i]))
+		"control":
+			var mult := float(d.mult[i])
+			if o.family == "ForceMove":
+				_mul(p, "dist", mult)
+			if o.family == "ApplyStatus":
+				if status in ["slow", "stun"]:
+					_mul(p, "dur", mult)
+				if status == "slow":
+					_mul(p, "pct", mult)
+				if status == "cold":
+					_mul(p, "freeze", mult)
+				if status == "charge":
+					_mul(p, "stun", mult)
+		"threshold":
+			if o.family == "ApplyStatus" and status in ["cold", "charge", "poison", "bleed"]:
+				var key: String = {"cold": "threshold", "charge": "max", "poison": "max_stacks", "bleed": "max_int"}[status]
+				if p.has(key):
+					var old := int(p[key])
+					p[key] = maxi(1, old - int(d.minus[i]))
+					if int(p[key]) != old:
+						p["threshold_modified"] = true
+				var mult := 1.0 + float(d.bonus[i])
+				for k in ["burst", "rupture", "shard_dmg"]:
+					_mul(p, k, mult)
+				for slot in ["freeze", "nova", "shards", "discharge", "threshold", "rupture"]:
+					for child in walk(o.get("slots", {}).get(slot, [])):
+						if child.params.get("_threshold_scaled", false):
+							continue
+						child.params["_threshold_scaled"] = true
+						if child.family == "Damage":
+							_mul(child.params, "amount", mult)
+						for native in child.params.get("native", []):
+							if native.family == "Damage":
+								_mul(native, "amount", mult)
+		"area":
+			if o.family in ["AreaImpact", "CreateGroundField"]:
+				p.r = float(p.r) + float(d.radius[i])
+				if o.family == "CreateGroundField":
+					p["expanded"] = float(d.radius[i])
+			if o.family == "ApplyStatus" and float(p.get("trail_dps", 0.0)) > 0.0:
+				p.trail_r = float(p.trail_r) + float(d.radius[i])
+				p["expanded"] = float(d.radius[i])
+			if o.family == "SpawnFragments":
+				p.n = int(p.n) + int(d.fragments[i])
+		"life":
+			if p.has("life"):
+				var old := float(p.life)
+				_mul(p, "life", float(d.mult[i]))
+				if p.get("mini", 0) and p.has("icd"):
+					p.icd = float(p.icd) + float(p.life) - old
+
+
+static func has_effect(compiled: Dictionary, item: Dictionary) -> bool:
+	if not passive_ok(item):
+		return false
+	var def: Dictionary = data().passives[item.passive]
+	var ops := walk(compiled.get("ops", []))
+	match def.kind:
+		"echo":
+			return ops.any(func(o): return int(o.get("depth", 0)) > 0)
+		"blood":
+			return ops.any(func(o): return o.family == "Damage" or o.params.has("native"))
+		"harvest":
+			return ops.any(func(o): return o.family == "Damage" or o.params.has("native") or str(o.params.get("status", "")) in ["burn", "poison", "bleed", "charge"])
+		"momentum":
+			return not ops.is_empty()
+	return apply(compiled, [item]) != compiled

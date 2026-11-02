@@ -1,0 +1,79 @@
+{
+ "damage": {
+  "dps": 16.04,
+  "total": 1283.9
+ },
+ "density": {
+  "alive_avg": 4.36,
+  "enemies_in_tower_range_avg": 1.57,
+  "gap_tiles_avg": 8.77,
+  "neighbours_within_chain_range_avg": 0.27
+ },
+ "enemies": {
+  "alive_end": 5,
+  "hp_base": 228.0,
+  "kill_rate_per_s": 0.05,
+  "killed": 4,
+  "leaked": 3,
+  "spawned": 12
+ },
+ "events": {
+  "dmg.arcane": 43.74,
+  "dmg.ice": 1240.2,
+  "freeze": 15.0,
+  "freeze.depth0": 15.0,
+  "kill": 4.0,
+  "kill_after_thaw": 4.0,
+  "leak": 3.0,
+  "mana_income.siphon": 18.9,
+  "real_damage": 1224.95,
+  "real_damage.arcane": 43.74,
+  "real_damage.ice": 1181.21,
+  "status.cold": 49.0,
+  "status.slow": 49.0,
+  "tower.0": 1283.94
+ },
+ "experiment": {
+  "_research": {
+   "intent": "Seyrek hedefte hasardan ölme ile menzil/yük sorununu ayır.",
+   "prototype": "00_telemetry"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 228.0,
+   "interval": 8.0,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 1.0,
+   "pack_gap": 0.25
+  },
+  "seed": 3.0,
+  "spec": {},
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "ice5{freeze:[mana1]}"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {},
+ "real_damage_dps": 15.3,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "damage": 1283.9,
+   "dps": 16.04,
+   "path_s": 8.5,
+   "recipe": "ice5{freeze:[mana1]}"
+  }
+ ]
+}

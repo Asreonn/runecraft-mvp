@@ -1,0 +1,258 @@
+[
+ {
+  "name": "gameplay_45deg_far_1920x1080",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/gameplay/gameplay_45deg_far_1920x1080.png",
+  "res": [
+   1920,
+   1080
+  ],
+  "pitch": 45,
+  "yaw": 45,
+  "px_per_tile": 48,
+  "center": [
+   11.5,
+   7.5
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "gameplay_45deg_medium_1920x1080",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/gameplay/gameplay_45deg_medium_1920x1080.png",
+  "res": [
+   1920,
+   1080
+  ],
+  "pitch": 45,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   11.5,
+   7.5
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "gameplay_45deg_close_1920x1080",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/gameplay/gameplay_45deg_close_1920x1080.png",
+  "res": [
+   1920,
+   1080
+  ],
+  "pitch": 45,
+  "yaw": 45,
+  "px_per_tile": 120,
+  "center": [
+   11.5,
+   7.5
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "gameplay_55deg_far_1920x1080",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/gameplay/gameplay_55deg_far_1920x1080.png",
+  "res": [
+   1920,
+   1080
+  ],
+  "pitch": 55,
+  "yaw": 45,
+  "px_per_tile": 48,
+  "center": [
+   11.5,
+   7.5
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "gameplay_55deg_medium_1920x1080",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/gameplay/gameplay_55deg_medium_1920x1080.png",
+  "res": [
+   1920,
+   1080
+  ],
+  "pitch": 55,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   11.5,
+   7.5
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "gameplay_55deg_close_1920x1080",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/gameplay/gameplay_55deg_close_1920x1080.png",
+  "res": [
+   1920,
+   1080
+  ],
+  "pitch": 55,
+  "yaw": 45,
+  "px_per_tile": 120,
+  "center": [
+   11.5,
+   7.5
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "gameplay_65deg_far_1920x1080",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/gameplay/gameplay_65deg_far_1920x1080.png",
+  "res": [
+   1920,
+   1080
+  ],
+  "pitch": 65,
+  "yaw": 45,
+  "px_per_tile": 48,
+  "center": [
+   11.5,
+   7.5
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "gameplay_65deg_medium_1920x1080",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/gameplay/gameplay_65deg_medium_1920x1080.png",
+  "res": [
+   1920,
+   1080
+  ],
+  "pitch": 65,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   11.5,
+   7.5
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "gameplay_65deg_close_1920x1080",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/gameplay/gameplay_65deg_close_1920x1080.png",
+  "res": [
+   1920,
+   1080
+  ],
+  "pitch": 65,
+  "yaw": 45,
+  "px_per_tile": 120,
+  "center": [
+   11.5,
+   7.5
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "gameplay_80deg_far_1920x1080",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/gameplay/gameplay_80deg_far_1920x1080.png",
+  "res": [
+   1920,
+   1080
+  ],
+  "pitch": 80,
+  "yaw": 45,
+  "px_per_tile": 48,
+  "center": [
+   11.5,
+   7.5
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "gameplay_80deg_medium_1920x1080",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/gameplay/gameplay_80deg_medium_1920x1080.png",
+  "res": [
+   1920,
+   1080
+  ],
+  "pitch": 80,
+  "yaw": 45,
+  "px_per_tile": 80,
+  "center": [
+   11.5,
+   7.5
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "gameplay_80deg_close_1920x1080",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/gameplay/gameplay_80deg_close_1920x1080.png",
+  "res": [
+   1920,
+   1080
+  ],
+  "pitch": 80,
+  "yaw": 45,
+  "px_per_tile": 120,
+  "center": [
+   11.5,
+   7.5
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "gameplay_full_65deg_1536x864",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/gameplay/gameplay_full_65deg_1536x864.png",
+  "res": [
+   1536,
+   864
+  ],
+  "pitch": 65,
+  "yaw": 45,
+  "px_per_tile": 64,
+  "center": [
+   11.5,
+   7.5
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "gameplay_full_80deg_1536x864",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/gameplay/gameplay_full_80deg_1536x864.png",
+  "res": [
+   1536,
+   864
+  ],
+  "pitch": 80,
+  "yaw": 45,
+  "px_per_tile": 64,
+  "center": [
+   11.5,
+   7.5
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "gameplay_80deg_yaw0_medium_1920x1080",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/gameplay/gameplay_80deg_yaw0_medium_1920x1080.png",
+  "res": [
+   1920,
+   1080
+  ],
+  "pitch": 80,
+  "yaw": 0,
+  "px_per_tile": 80,
+  "center": [
+   11.5,
+   7.5
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "gameplay_45deg_far_1920x1080_SHARED_STAGE_LIGHT_comparison",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/comparisons/gameplay_45deg_far_1920x1080_SHARED_STAGE_LIGHT_comparison.png",
+  "res": [
+   1920,
+   1080
+  ],
+  "pitch": 45,
+  "yaw": 45,
+  "px_per_tile": 48,
+  "center": [
+   11.5,
+   7.5
+  ],
+  "lighting": "stage"
+ }
+]

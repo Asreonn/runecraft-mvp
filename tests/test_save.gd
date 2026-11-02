@@ -56,7 +56,7 @@ func _round_trip(t, disk: bool) -> void:
 	var parsed = JSON.parse_string(JSON.stringify(raw))
 	if not t.check(parsed is Dictionary, "serialized data survives JSON stringify/parse"):
 		return
-	var path := "res://tests/fixtures/roundtrip.json"
+	var path := "res://tests/artifacts/fixtures/roundtrip.json"
 	if disk:
 		var saved = t.invoke(game, "save_game", [path])
 		t.check(saved is bool and saved == true, "save_game(path) returns true", str(saved))
@@ -107,7 +107,7 @@ func _bad_loads(t, can_serialize: bool, versioned: bool) -> void:
 	for kind in ["corrupt", "missing", "wrong_version"]:
 		t.context = "save/reject/" + kind
 		var game = await _populate(t)
-		var path: String = "res://tests/fixtures/" + kind + ".json"
+		var path: String = "res://tests/artifacts/fixtures/" + kind + ".json"
 		if kind == "corrupt":
 			path = t.write_fixture("corrupt.json", "{not valid JSON\n")
 		elif kind == "missing":
@@ -115,7 +115,7 @@ func _bad_loads(t, can_serialize: bool, versioned: bool) -> void:
 			var suffix := 0
 			while FileAccess.file_exists(path):
 				suffix += 1
-				path = "res://tests/fixtures/missing_%d.json" % suffix
+				path = "res://tests/artifacts/fixtures/missing_%d.json" % suffix
 		elif kind == "wrong_version":
 			if not can_serialize or not versioned:
 				t.check(false, "wrong version fixture", "missing API: serialize / SAVE_VERSION")

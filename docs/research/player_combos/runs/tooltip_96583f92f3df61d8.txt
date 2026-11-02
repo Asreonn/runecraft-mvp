@@ -1,0 +1,7 @@
+Godot Engine v4.7.2.stable.arch_linux.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+
+Hive G5
+• Beetle Bite: Creates a hive for 16 s; up to 5 beetles, 9 damage per bite.
+• Brood: Beetles that kill spawn another beetle (up to +2).
+• Swarm Focus: Beetles attack a single marked target together.
+COST 1220 mana (runes 1220 + graft fees 0), 1 runes, 0 graft steps

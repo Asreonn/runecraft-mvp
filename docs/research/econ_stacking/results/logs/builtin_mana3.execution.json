@@ -1,0 +1,32 @@
+{
+  "command": [
+    "godot",
+    "--headless",
+    "--fixed-fps",
+    "60",
+    "--path",
+    "/home/asreonn/uwu/Scripts/games/godot/project-TD/docs/research/econ_stacking/repo",
+    "--log-file",
+    "/home/asreonn/uwu/Scripts/games/godot/project-TD/docs/research/econ_stacking/results/logs/builtin_mana3.engine.log",
+    "--",
+    "--econ",
+    "mana3",
+    "--front",
+    "--seed",
+    "3",
+    "--waves",
+    "8"
+  ],
+  "returncode": 0,
+  "wall_seconds": 7.362367391586304,
+  "completed": true,
+  "unexpected_errors": [],
+  "all_errors": [
+    "ERROR: Lambda capture at index 0 was freed. Passed \"null\" instead.",
+    "ERROR: Pages in use exist at exit in PagedAllocator: N20RasterizerSceneDummy21GeometryInstanceDummyE",
+    "ERROR: 328 RID allocations of type 'N13RendererDummy15MaterialStorage13DummyMaterialE' were leaked at exit.",
+    "ERROR: 1 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.",
+    "ERROR: 67 RID allocations of type 'N13RendererDummy9DummyMeshE' were leaked at exit.",
+    "ERROR: 67 RID allocations of type 'N17RendererSceneCull8InstanceE' were leaked at exit."
+  ]
+}

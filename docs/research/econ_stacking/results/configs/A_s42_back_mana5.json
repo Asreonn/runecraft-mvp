@@ -1,0 +1,10 @@
+{
+  "id": "A_s42_back_mana5",
+  "section": "A",
+  "seed": 42,
+  "placement": "back",
+  "recipe": "mana5",
+  "count": 1,
+  "waves": 8,
+  "output": "/home/asreonn/uwu/Scripts/games/godot/project-TD/docs/research/econ_stacking/results/A_s42_back_mana5.json"
+}

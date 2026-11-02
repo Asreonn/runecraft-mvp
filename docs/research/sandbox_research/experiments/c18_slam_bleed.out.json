@@ -1,0 +1,75 @@
+{
+ "damage": {
+  "dps": 31.73,
+  "total": 2540.3
+ },
+ "density": {
+  "alive_avg": 41.12,
+  "enemies_in_tower_range_avg": 11.6,
+  "gap_tiles_avg": 0.96,
+  "neighbours_within_chain_range_avg": 4.62
+ },
+ "enemies": {
+  "alive_end": 54,
+  "hp_base": 84.0,
+  "kill_rate_per_s": 0.3,
+  "killed": 24,
+  "leaked": 30,
+  "spawned": 108
+ },
+ "events": {
+  "bleed_max": 18.0,
+  "dmg.blood": 1283.04,
+  "dmg.physical": 1257.3,
+  "kill": 24.0,
+  "leak": 30.0,
+  "real_damage": 2464.96,
+  "real_damage.blood": 1282.94,
+  "real_damage.physical": 1182.03,
+  "status.bleed": 79.0,
+  "tower.0": 2540.34
+ },
+ "experiment": {
+  "_research": {
+   "intent": "c18_slam_bleed",
+   "prototype": "00_telemetry"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 84.0,
+   "interval": 5.1,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 6.0,
+   "pack_gap": 0.18
+  },
+  "seed": 3.0,
+  "spec": {},
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "golem3{ground_slam:[blood3]}"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {},
+ "real_damage_dps": 30.79,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "damage": 2540.3,
+   "dps": 31.73,
+   "path_s": 8.5,
+   "recipe": "golem3{ground_slam:[blood3]}"
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "adapter": "Mesa Intel(R) Graphics (RPL-S)",
+ "build_ms": 888.1,
+ "close": {
+  "cpu_process_ms": 52.05,
+  "draw_calls": 971,
+  "fps": 23.3,
+  "frame_ms_avg": 42.98,
+  "frame_ms_p95": 51.23,
+  "frames": 140,
+  "objects": 2126,
+  "primitives": 4889708
+ },
+ "enemies": 8,
+ "fog_instances": 825,
+ "map": [
+  64,
+  64
+ ],
+ "nodes": 501,
+ "renderer": "gl_compatibility",
+ "static_mem_mb": 77.0,
+ "terrain_multimeshes": 78,
+ "video_mem_mb": 160.8,
+ "world": "large",
+ "zoomed_out": {
+  "cpu_process_ms": 72.43,
+  "draw_calls": 1015,
+  "fps": 23.7,
+  "frame_ms_avg": 42.26,
+  "frame_ms_p95": 52.0,
+  "frames": 142,
+  "objects": 2152,
+  "primitives": 5019113
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "world": "classic",
+ "seed": 3,
+ "duration": 60,
+ "warmup": 5,
+ "speed": 3,
+ "audit_conversion": true,
+ "enemies": {
+  "mode": "waves",
+  "from": 8,
+  "break": 2
+ },
+ "towers": [
+  {
+   "recipe": "fire3{fire_hit:[mana5]}",
+   "at": 6.0
+  },
+  {
+   "recipe": "mana5",
+   "at": 9.0
+  },
+  {
+   "recipe": "electric5{electric_hit:[mana5, mana3]}",
+   "at": 12.0
+  }
+ ]
+}

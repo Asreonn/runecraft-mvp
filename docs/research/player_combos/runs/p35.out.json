@@ -1,0 +1,67 @@
+{
+ "damage": {
+  "dps": 17.17,
+  "total": 2489.3
+ },
+ "density": {
+  "alive_avg": 13.37,
+  "enemies_in_tower_range_avg": 2.58,
+  "gap_tiles_avg": 1.41,
+  "neighbours_within_chain_range_avg": 6.33
+ },
+ "enemies": {
+  "alive_end": 8,
+  "hp_base": -1.0,
+  "kill_rate_per_s": 0.0,
+  "killed": 0,
+  "leaked": 35,
+  "spawned": 43,
+  "wave_reached": 16
+ },
+ "events": {
+  "dmg.impact": 2391.36,
+  "dmg.lava": 97.94,
+  "leak": 35.0,
+  "prop.AreaImpact.run": 27.0,
+  "prop.MultiImpact.run": 11.0,
+  "prop.SpawnFragments.run": 22.0,
+  "tower.0": 2489.3
+ },
+ "experiment": {
+  "duration": 150.0,
+  "enemies": {
+   "break": 3.0,
+   "from": 15.0,
+   "mode": "waves"
+  },
+  "seed": 3.0,
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "meteor5{meteor_shower:[volcano5]}"
+   }
+  ],
+  "warmup": 5.0,
+  "world": "classic"
+ },
+ "measured_s": 145.0,
+ "mini_summons": {
+  "volcano": 2
+ },
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "cost_mana": 2460,
+   "cost_rune_nodes": 2,
+   "damage": 2489.3,
+   "dps": 17.17,
+   "path_s": 8.5,
+   "recipe": "meteor5{meteor_shower:[volcano5]}",
+   "tower_stones": 4
+  }
+ ]
+}

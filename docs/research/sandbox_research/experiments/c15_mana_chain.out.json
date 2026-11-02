@@ -1,0 +1,80 @@
+{
+ "damage": {
+  "dps": 31.0,
+  "total": 2481.7
+ },
+ "density": {
+  "alive_avg": 47.24,
+  "enemies_in_tower_range_avg": 11.8,
+  "gap_tiles_avg": 0.84,
+  "neighbours_within_chain_range_avg": 4.69
+ },
+ "enemies": {
+  "alive_end": 63,
+  "hp_base": 84.0,
+  "kill_rate_per_s": 0.09,
+  "killed": 7,
+  "leaked": 37,
+  "spawned": 108
+ },
+ "events": {
+  "crystal_stones": 2.0,
+  "dmg.arcane": 1903.98,
+  "dmg.electric": 577.76,
+  "kill": 7.0,
+  "leak": 37.0,
+  "mana_income.mark": 287.08,
+  "mana_income.siphon": 905.57,
+  "prop.ChainTransfer.hit": 114.0,
+  "prop.ChainTransfer.payload_hit": 114.0,
+  "prop.ChainTransfer.run": 57.0,
+  "real_damage": 2387.56,
+  "real_damage.arcane": 1809.8,
+  "real_damage.electric": 577.76,
+  "status.mana_mark": 164.0,
+  "tower.0": 2481.73
+ },
+ "experiment": {
+  "_research": {
+   "intent": "c15_mana_chain",
+   "prototype": "00_telemetry"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 84.0,
+   "interval": 5.1,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 6.0,
+   "pack_gap": 0.18
+  },
+  "seed": 3.0,
+  "spec": {},
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "mana5{mana_siphon:[electric3]}"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {},
+ "real_damage_dps": 29.83,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "damage": 2481.7,
+   "dps": 31.0,
+   "path_s": 8.5,
+   "recipe": "mana5{mana_siphon:[electric3]}"
+  }
+ ]
+}

@@ -1,0 +1,5391 @@
+{
+  "palette": "runecraft_terrain_v2",
+  "tile_footprint_voxels": [
+    50,
+    50
+  ],
+  "voxel_world_units": 0.04,
+  "connection_bits": {
+    "north": 1,
+    "east": 2,
+    "south": 4,
+    "west": 8
+  },
+  "assets": [
+    {
+      "id": "grass",
+      "family": "grass",
+      "kind": "tile",
+      "file": "generated/grass/grass.vox",
+      "sha256": "3bd379098acaf5a86dc75f30d1c1550673017570e115211463a9545d973bf0ea",
+      "dimensions_voxels": [
+        50,
+        50,
+        4
+      ],
+      "occupied_voxels": 10000,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        1,
+        4
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": "a",
+      "tone_of": "grass",
+      "generator": "production/tileset/pipeline/generator/catalog.py:b_grass",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "Plain grass. Pair with grass_b in a checkerboard.",
+      "footprint_cells": [
+        1,
+        1
+      ],
+      "pivot": "horizontal centre, source Z=4 (ground surface = world y 0)",
+      "land_mask": 0,
+      "water_mask": 0,
+      "path_connections": {
+        "north": false,
+        "east": false,
+        "south": false,
+        "west": false
+      },
+      "water_connections": {
+        "north": false,
+        "east": false,
+        "south": false,
+        "west": false
+      },
+      "path_width_voxels": 0,
+      "water_width_voxels": 0,
+      "ground_height_voxels": 4,
+      "level": 0,
+      "surface_height_voxels": 4,
+      "level_step_voxels": 24,
+      "edge_levels": null,
+      "path_surface_height_voxels": null,
+      "water_surface_height_voxels": null,
+      "bridge_deck_height_voxels": null,
+      "ground_walkable": false,
+      "water_traversable": false,
+      "buildable": true,
+      "decoration_clearance": "path/water channel and 2 voxels around it stay free",
+      "derived_rotations": [
+        {
+          "rotation_degrees": 90,
+          "note": "visual variety only"
+        },
+        {
+          "rotation_degrees": 180,
+          "note": "visual variety only"
+        },
+        {
+          "rotation_degrees": 270,
+          "note": "visual variety only"
+        }
+      ]
+    },
+    {
+      "id": "grass_b",
+      "family": "grass",
+      "kind": "tile",
+      "file": "generated/grass/grass_b.vox",
+      "sha256": "c0b43b48ba58a682fa9a7653c97557b99013a69daa13b4ecc8b7f1ce328f7fa1",
+      "dimensions_voxels": [
+        50,
+        50,
+        4
+      ],
+      "occupied_voxels": 10000,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        2,
+        4
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": "b",
+      "tone_of": "grass",
+      "generator": "production/tileset/pipeline/generator/catalog.py:b_grass",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "Plain grass. Pair with grass_b in a checkerboard.",
+      "footprint_cells": [
+        1,
+        1
+      ],
+      "pivot": "horizontal centre, source Z=4 (ground surface = world y 0)",
+      "land_mask": 0,
+      "water_mask": 0,
+      "path_connections": {
+        "north": false,
+        "east": false,
+        "south": false,
+        "west": false
+      },
+      "water_connections": {
+        "north": false,
+        "east": false,
+        "south": false,
+        "west": false
+      },
+      "path_width_voxels": 0,
+      "water_width_voxels": 0,
+      "ground_height_voxels": 4,
+      "level": 0,
+      "surface_height_voxels": 4,
+      "level_step_voxels": 24,
+      "edge_levels": null,
+      "path_surface_height_voxels": null,
+      "water_surface_height_voxels": null,
+      "bridge_deck_height_voxels": null,
+      "ground_walkable": false,
+      "water_traversable": false,
+      "buildable": true,
+      "decoration_clearance": "path/water channel and 2 voxels around it stay free",
+      "derived_rotations": [
+        {
+          "rotation_degrees": 90,
+          "note": "visual variety only"
+        },
+        {
+          "rotation_degrees": 180,
+          "note": "visual variety only"
+        },
+        {
+          "rotation_degrees": 270,
+          "note": "visual variety only"
+        }
+      ]
+    },
+    {
+      "id": "path_straight",
+      "family": "paths",
+      "kind": "tile",
+      "file": "generated/paths/path_straight.vox",
+      "sha256": "fb5aacd2ecf96e6291db30c2027b052febc053e946b2edbd8e4814cfcb6be664",
+      "dimensions_voxels": [
+        50,
+        50,
+        4
+      ],
+      "occupied_voxels": 8500,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        1,
+        4,
+        5,
+        7
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": "a",
+      "tone_of": "path_straight",
+      "generator": "production/tileset/pipeline/generator/catalog.py:b_path",
+      "generator_params": {
+        "mask": 5
+      },
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "footprint_cells": [
+        1,
+        1
+      ],
+      "pivot": "horizontal centre, source Z=4 (ground surface = world y 0)",
+      "land_mask": 5,
+      "water_mask": 0,
+      "path_connections": {
+        "north": true,
+        "east": false,
+        "south": true,
+        "west": false
+      },
+      "water_connections": {
+        "north": false,
+        "east": false,
+        "south": false,
+        "west": false
+      },
+      "path_width_voxels": 20,
+      "water_width_voxels": 0,
+      "ground_height_voxels": 4,
+      "level": 0,
+      "surface_height_voxels": 4,
+      "level_step_voxels": 24,
+      "edge_levels": null,
+      "path_surface_height_voxels": 3,
+      "water_surface_height_voxels": null,
+      "bridge_deck_height_voxels": null,
+      "ground_walkable": true,
+      "water_traversable": false,
+      "buildable": false,
+      "decoration_clearance": "path/water channel and 2 voxels around it stay free",
+      "derived_rotations": [
+        {
+          "rotation_degrees": 90,
+          "land_mask": 10,
+          "water_mask": 0,
+          "path_connections": {
+            "north": false,
+            "east": true,
+            "south": false,
+            "west": true
+          },
+          "water_connections": {
+            "north": false,
+            "east": false,
+            "south": false,
+            "west": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "path_straight_b",
+      "family": "paths",
+      "kind": "tile",
+      "file": "generated/paths/path_straight_b.vox",
+      "sha256": "f78941aa1c6236fab14419732a0a0dcd399bdfd0afa2141b4bc92c0597fa5922",
+      "dimensions_voxels": [
+        50,
+        50,
+        4
+      ],
+      "occupied_voxels": 8500,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        2,
+        4,
+        6,
+        7
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": "b",
+      "tone_of": "path_straight",
+      "generator": "production/tileset/pipeline/generator/catalog.py:b_path",
+      "generator_params": {
+        "mask": 5
+      },
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "footprint_cells": [
+        1,
+        1
+      ],
+      "pivot": "horizontal centre, source Z=4 (ground surface = world y 0)",
+      "land_mask": 5,
+      "water_mask": 0,
+      "path_connections": {
+        "north": true,
+        "east": false,
+        "south": true,
+        "west": false
+      },
+      "water_connections": {
+        "north": false,
+        "east": false,
+        "south": false,
+        "west": false
+      },
+      "path_width_voxels": 20,
+      "water_width_voxels": 0,
+      "ground_height_voxels": 4,
+      "level": 0,
+      "surface_height_voxels": 4,
+      "level_step_voxels": 24,
+      "edge_levels": null,
+      "path_surface_height_voxels": 3,
+      "water_surface_height_voxels": null,
+      "bridge_deck_height_voxels": null,
+      "ground_walkable": true,
+      "water_traversable": false,
+      "buildable": false,
+      "decoration_clearance": "path/water channel and 2 voxels around it stay free",
+      "derived_rotations": [
+        {
+          "rotation_degrees": 90,
+          "land_mask": 10,
+          "water_mask": 0,
+          "path_connections": {
+            "north": false,
+            "east": true,
+            "south": false,
+            "west": true
+          },
+          "water_connections": {
+            "north": false,
+            "east": false,
+            "south": false,
+            "west": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "path_straight_specks",
+      "family": "paths",
+      "kind": "tile",
+      "file": "generated/paths/path_straight_specks.vox",
+      "sha256": "0a5497cbfe75c2f311ddaf535fc99c6ef6565faefd272789768d2cc3398663c4",
+      "dimensions_voxels": [
+        50,
+        50,
+        4
+      ],
+      "occupied_voxels": 8500,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        1,
+        4,
+        5,
+        6,
+        7
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 211,
+      "checker_tone": "a",
+      "tone_of": "path_straight_specks",
+      "generator": "production/tileset/pipeline/generator/catalog.py:b_path",
+      "generator_params": {
+        "mask": 5,
+        "specks_seed": 211
+      },
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "Few grid-aligned light squares.",
+      "footprint_cells": [
+        1,
+        1
+      ],
+      "pivot": "horizontal centre, source Z=4 (ground surface = world y 0)",
+      "land_mask": 5,
+      "water_mask": 0,
+      "path_connections": {
+        "north": true,
+        "east": false,
+        "south": true,
+        "west": false
+      },
+      "water_connections": {
+        "north": false,
+        "east": false,
+        "south": false,
+        "west": false
+      },
+      "path_width_voxels": 20,
+      "water_width_voxels": 0,
+      "ground_height_voxels": 4,
+      "level": 0,
+      "surface_height_voxels": 4,
+      "level_step_voxels": 24,
+      "edge_levels": null,
+      "path_surface_height_voxels": 3,
+      "water_surface_height_voxels": null,
+      "bridge_deck_height_voxels": null,
+      "ground_walkable": true,
+      "water_traversable": false,
+      "buildable": false,
+      "decoration_clearance": "path/water channel and 2 voxels around it stay free",
+      "derived_rotations": [
+        {
+          "rotation_degrees": 90,
+          "land_mask": 10,
+          "water_mask": 0,
+          "path_connections": {
+            "north": false,
+            "east": true,
+            "south": false,
+            "west": true
+          },
+          "water_connections": {
+            "north": false,
+            "east": false,
+            "south": false,
+            "west": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "path_straight_specks_b",
+      "family": "paths",
+      "kind": "tile",
+      "file": "generated/paths/path_straight_specks_b.vox",
+      "sha256": "cd31510617b8505f45b5d4cf31f3e5bb4eb309aabe8ec57a58ec5ef7bd561976",
+      "dimensions_voxels": [
+        50,
+        50,
+        4
+      ],
+      "occupied_voxels": 8500,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        2,
+        4,
+        5,
+        6,
+        7
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 211,
+      "checker_tone": "b",
+      "tone_of": "path_straight_specks",
+      "generator": "production/tileset/pipeline/generator/catalog.py:b_path",
+      "generator_params": {
+        "mask": 5,
+        "specks_seed": 211
+      },
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "Few grid-aligned light squares.",
+      "footprint_cells": [
+        1,
+        1
+      ],
+      "pivot": "horizontal centre, source Z=4 (ground surface = world y 0)",
+      "land_mask": 5,
+      "water_mask": 0,
+      "path_connections": {
+        "north": true,
+        "east": false,
+        "south": true,
+        "west": false
+      },
+      "water_connections": {
+        "north": false,
+        "east": false,
+        "south": false,
+        "west": false
+      },
+      "path_width_voxels": 20,
+      "water_width_voxels": 0,
+      "ground_height_voxels": 4,
+      "level": 0,
+      "surface_height_voxels": 4,
+      "level_step_voxels": 24,
+      "edge_levels": null,
+      "path_surface_height_voxels": 3,
+      "water_surface_height_voxels": null,
+      "bridge_deck_height_voxels": null,
+      "ground_walkable": true,
+      "water_traversable": false,
+      "buildable": false,
+      "decoration_clearance": "path/water channel and 2 voxels around it stay free",
+      "derived_rotations": [
+        {
+          "rotation_degrees": 90,
+          "land_mask": 10,
+          "water_mask": 0,
+          "path_connections": {
+            "north": false,
+            "east": true,
+            "south": false,
+            "west": true
+          },
+          "water_connections": {
+            "north": false,
+            "east": false,
+            "south": false,
+            "west": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "path_corner",
+      "family": "paths",
+      "kind": "tile",
+      "file": "generated/paths/path_corner.vox",
+      "sha256": "990d320098ce40c9b7290f0be9baf123986289c5cee9ce815f2c2045271eaa78",
+      "dimensions_voxels": [
+        50,
+        50,
+        4
+      ],
+      "occupied_voxels": 8500,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        1,
+        4,
+        5,
+        7
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": "a",
+      "tone_of": "path_corner",
+      "generator": "production/tileset/pipeline/generator/catalog.py:b_path",
+      "generator_params": {
+        "mask": 3
+      },
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "Square 90-degree corner.",
+      "footprint_cells": [
+        1,
+        1
+      ],
+      "pivot": "horizontal centre, source Z=4 (ground surface = world y 0)",
+      "land_mask": 3,
+      "water_mask": 0,
+      "path_connections": {
+        "north": true,
+        "east": true,
+        "south": false,
+        "west": false
+      },
+      "water_connections": {
+        "north": false,
+        "east": false,
+        "south": false,
+        "west": false
+      },
+      "path_width_voxels": 20,
+      "water_width_voxels": 0,
+      "ground_height_voxels": 4,
+      "level": 0,
+      "surface_height_voxels": 4,
+      "level_step_voxels": 24,
+      "edge_levels": null,
+      "path_surface_height_voxels": 3,
+      "water_surface_height_voxels": null,
+      "bridge_deck_height_voxels": null,
+      "ground_walkable": true,
+      "water_traversable": false,
+      "buildable": false,
+      "decoration_clearance": "path/water channel and 2 voxels around it stay free",
+      "derived_rotations": [
+        {
+          "rotation_degrees": 90,
+          "land_mask": 9,
+          "water_mask": 0,
+          "path_connections": {
+            "north": true,
+            "east": false,
+            "south": false,
+            "west": true
+          },
+          "water_connections": {
+            "north": false,
+            "east": false,
+            "south": false,
+            "west": false
+          }
+        },
+        {
+          "rotation_degrees": 180,
+          "land_mask": 12,
+          "water_mask": 0,
+          "path_connections": {
+            "north": false,
+            "east": false,
+            "south": true,
+            "west": true
+          },
+          "water_connections": {
+            "north": false,
+            "east": false,
+            "south": false,
+            "west": false
+          }
+        },
+        {
+          "rotation_degrees": 270,
+          "land_mask": 6,
+          "water_mask": 0,
+          "path_connections": {
+            "north": false,
+            "east": true,
+            "south": true,
+            "west": false
+          },
+          "water_connections": {
+            "north": false,
+            "east": false,
+            "south": false,
+            "west": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "path_corner_b",
+      "family": "paths",
+      "kind": "tile",
+      "file": "generated/paths/path_corner_b.vox",
+      "sha256": "8bf4d56438a63f092b02cd400e5d054ba4e2641066b0f3d2caad586fa6cbf73b",
+      "dimensions_voxels": [
+        50,
+        50,
+        4
+      ],
+      "occupied_voxels": 8500,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        2,
+        4,
+        6,
+        7
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": "b",
+      "tone_of": "path_corner",
+      "generator": "production/tileset/pipeline/generator/catalog.py:b_path",
+      "generator_params": {
+        "mask": 3
+      },
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "Square 90-degree corner.",
+      "footprint_cells": [
+        1,
+        1
+      ],
+      "pivot": "horizontal centre, source Z=4 (ground surface = world y 0)",
+      "land_mask": 3,
+      "water_mask": 0,
+      "path_connections": {
+        "north": true,
+        "east": true,
+        "south": false,
+        "west": false
+      },
+      "water_connections": {
+        "north": false,
+        "east": false,
+        "south": false,
+        "west": false
+      },
+      "path_width_voxels": 20,
+      "water_width_voxels": 0,
+      "ground_height_voxels": 4,
+      "level": 0,
+      "surface_height_voxels": 4,
+      "level_step_voxels": 24,
+      "edge_levels": null,
+      "path_surface_height_voxels": 3,
+      "water_surface_height_voxels": null,
+      "bridge_deck_height_voxels": null,
+      "ground_walkable": true,
+      "water_traversable": false,
+      "buildable": false,
+      "decoration_clearance": "path/water channel and 2 voxels around it stay free",
+      "derived_rotations": [
+        {
+          "rotation_degrees": 90,
+          "land_mask": 9,
+          "water_mask": 0,
+          "path_connections": {
+            "north": true,
+            "east": false,
+            "south": false,
+            "west": true
+          },
+          "water_connections": {
+            "north": false,
+            "east": false,
+            "south": false,
+            "west": false
+          }
+        },
+        {
+          "rotation_degrees": 180,
+          "land_mask": 12,
+          "water_mask": 0,
+          "path_connections": {
+            "north": false,
+            "east": false,
+            "south": true,
+            "west": true
+          },
+          "water_connections": {
+            "north": false,
+            "east": false,
+            "south": false,
+            "west": false
+          }
+        },
+        {
+          "rotation_degrees": 270,
+          "land_mask": 6,
+          "water_mask": 0,
+          "path_connections": {
+            "north": false,
+            "east": true,
+            "south": true,
+            "west": false
+          },
+          "water_connections": {
+            "north": false,
+            "east": false,
+            "south": false,
+            "west": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "path_t",
+      "family": "paths",
+      "kind": "tile",
+      "file": "generated/paths/path_t.vox",
+      "sha256": "d90aec32f76d3bbff4c0f3def266296da608b3789f715a8deb6ef60c5b46909d",
+      "dimensions_voxels": [
+        50,
+        50,
+        4
+      ],
+      "occupied_voxels": 8200,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        1,
+        4,
+        5,
+        7
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": "a",
+      "tone_of": "path_t",
+      "generator": "production/tileset/pipeline/generator/catalog.py:b_path",
+      "generator_params": {
+        "mask": 7
+      },
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "footprint_cells": [
+        1,
+        1
+      ],
+      "pivot": "horizontal centre, source Z=4 (ground surface = world y 0)",
+      "land_mask": 7,
+      "water_mask": 0,
+      "path_connections": {
+        "north": true,
+        "east": true,
+        "south": true,
+        "west": false
+      },
+      "water_connections": {
+        "north": false,
+        "east": false,
+        "south": false,
+        "west": false
+      },
+      "path_width_voxels": 20,
+      "water_width_voxels": 0,
+      "ground_height_voxels": 4,
+      "level": 0,
+      "surface_height_voxels": 4,
+      "level_step_voxels": 24,
+      "edge_levels": null,
+      "path_surface_height_voxels": 3,
+      "water_surface_height_voxels": null,
+      "bridge_deck_height_voxels": null,
+      "ground_walkable": true,
+      "water_traversable": false,
+      "buildable": false,
+      "decoration_clearance": "path/water channel and 2 voxels around it stay free",
+      "derived_rotations": [
+        {
+          "rotation_degrees": 90,
+          "land_mask": 11,
+          "water_mask": 0,
+          "path_connections": {
+            "north": true,
+            "east": true,
+            "south": false,
+            "west": true
+          },
+          "water_connections": {
+            "north": false,
+            "east": false,
+            "south": false,
+            "west": false
+          }
+        },
+        {
+          "rotation_degrees": 180,
+          "land_mask": 13,
+          "water_mask": 0,
+          "path_connections": {
+            "north": true,
+            "east": false,
+            "south": true,
+            "west": true
+          },
+          "water_connections": {
+            "north": false,
+            "east": false,
+            "south": false,
+            "west": false
+          }
+        },
+        {
+          "rotation_degrees": 270,
+          "land_mask": 14,
+          "water_mask": 0,
+          "path_connections": {
+            "north": false,
+            "east": true,
+            "south": true,
+            "west": true
+          },
+          "water_connections": {
+            "north": false,
+            "east": false,
+            "south": false,
+            "west": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "path_t_b",
+      "family": "paths",
+      "kind": "tile",
+      "file": "generated/paths/path_t_b.vox",
+      "sha256": "1f45d0f416278259914717bf492de0f64a60c2666ed4e0f0b5992953838573a3",
+      "dimensions_voxels": [
+        50,
+        50,
+        4
+      ],
+      "occupied_voxels": 8200,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        2,
+        4,
+        6,
+        7
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": "b",
+      "tone_of": "path_t",
+      "generator": "production/tileset/pipeline/generator/catalog.py:b_path",
+      "generator_params": {
+        "mask": 7
+      },
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "footprint_cells": [
+        1,
+        1
+      ],
+      "pivot": "horizontal centre, source Z=4 (ground surface = world y 0)",
+      "land_mask": 7,
+      "water_mask": 0,
+      "path_connections": {
+        "north": true,
+        "east": true,
+        "south": true,
+        "west": false
+      },
+      "water_connections": {
+        "north": false,
+        "east": false,
+        "south": false,
+        "west": false
+      },
+      "path_width_voxels": 20,
+      "water_width_voxels": 0,
+      "ground_height_voxels": 4,
+      "level": 0,
+      "surface_height_voxels": 4,
+      "level_step_voxels": 24,
+      "edge_levels": null,
+      "path_surface_height_voxels": 3,
+      "water_surface_height_voxels": null,
+      "bridge_deck_height_voxels": null,
+      "ground_walkable": true,
+      "water_traversable": false,
+      "buildable": false,
+      "decoration_clearance": "path/water channel and 2 voxels around it stay free",
+      "derived_rotations": [
+        {
+          "rotation_degrees": 90,
+          "land_mask": 11,
+          "water_mask": 0,
+          "path_connections": {
+            "north": true,
+            "east": true,
+            "south": false,
+            "west": true
+          },
+          "water_connections": {
+            "north": false,
+            "east": false,
+            "south": false,
+            "west": false
+          }
+        },
+        {
+          "rotation_degrees": 180,
+          "land_mask": 13,
+          "water_mask": 0,
+          "path_connections": {
+            "north": true,
+            "east": false,
+            "south": true,
+            "west": true
+          },
+          "water_connections": {
+            "north": false,
+            "east": false,
+            "south": false,
+            "west": false
+          }
+        },
+        {
+          "rotation_degrees": 270,
+          "land_mask": 14,
+          "water_mask": 0,
+          "path_connections": {
+            "north": false,
+            "east": true,
+            "south": true,
+            "west": true
+          },
+          "water_connections": {
+            "north": false,
+            "east": false,
+            "south": false,
+            "west": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "path_cross",
+      "family": "paths",
+      "kind": "tile",
+      "file": "generated/paths/path_cross.vox",
+      "sha256": "429aa90a2a77fd7c9b2b1caf37f261804e2704d922f893dc7a041731926e7a75",
+      "dimensions_voxels": [
+        50,
+        50,
+        4
+      ],
+      "occupied_voxels": 7900,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        1,
+        4,
+        5,
+        7
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": "a",
+      "tone_of": "path_cross",
+      "generator": "production/tileset/pipeline/generator/catalog.py:b_path",
+      "generator_params": {
+        "mask": 15
+      },
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "footprint_cells": [
+        1,
+        1
+      ],
+      "pivot": "horizontal centre, source Z=4 (ground surface = world y 0)",
+      "land_mask": 15,
+      "water_mask": 0,
+      "path_connections": {
+        "north": true,
+        "east": true,
+        "south": true,
+        "west": true
+      },
+      "water_connections": {
+        "north": false,
+        "east": false,
+        "south": false,
+        "west": false
+      },
+      "path_width_voxels": 20,
+      "water_width_voxels": 0,
+      "ground_height_voxels": 4,
+      "level": 0,
+      "surface_height_voxels": 4,
+      "level_step_voxels": 24,
+      "edge_levels": null,
+      "path_surface_height_voxels": 3,
+      "water_surface_height_voxels": null,
+      "bridge_deck_height_voxels": null,
+      "ground_walkable": true,
+      "water_traversable": false,
+      "buildable": false,
+      "decoration_clearance": "path/water channel and 2 voxels around it stay free",
+      "derived_rotations": []
+    },
+    {
+      "id": "path_cross_b",
+      "family": "paths",
+      "kind": "tile",
+      "file": "generated/paths/path_cross_b.vox",
+      "sha256": "dd9aaba37b5551e9bc188c7ca3942f1778363463d3efe49fa716877959947ed2",
+      "dimensions_voxels": [
+        50,
+        50,
+        4
+      ],
+      "occupied_voxels": 7900,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        2,
+        4,
+        6,
+        7
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": "b",
+      "tone_of": "path_cross",
+      "generator": "production/tileset/pipeline/generator/catalog.py:b_path",
+      "generator_params": {
+        "mask": 15
+      },
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "footprint_cells": [
+        1,
+        1
+      ],
+      "pivot": "horizontal centre, source Z=4 (ground surface = world y 0)",
+      "land_mask": 15,
+      "water_mask": 0,
+      "path_connections": {
+        "north": true,
+        "east": true,
+        "south": true,
+        "west": true
+      },
+      "water_connections": {
+        "north": false,
+        "east": false,
+        "south": false,
+        "west": false
+      },
+      "path_width_voxels": 20,
+      "water_width_voxels": 0,
+      "ground_height_voxels": 4,
+      "level": 0,
+      "surface_height_voxels": 4,
+      "level_step_voxels": 24,
+      "edge_levels": null,
+      "path_surface_height_voxels": 3,
+      "water_surface_height_voxels": null,
+      "bridge_deck_height_voxels": null,
+      "ground_walkable": true,
+      "water_traversable": false,
+      "buildable": false,
+      "decoration_clearance": "path/water channel and 2 voxels around it stay free",
+      "derived_rotations": []
+    },
+    {
+      "id": "path_end",
+      "family": "paths",
+      "kind": "tile",
+      "file": "generated/paths/path_end.vox",
+      "sha256": "d2df0efdc7ee2a1e09586f0ed75b35fe3fac2820252c0a50b2912fc2adbf2063",
+      "dimensions_voxels": [
+        50,
+        50,
+        4
+      ],
+      "occupied_voxels": 8800,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        1,
+        4,
+        5,
+        7
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": "a",
+      "tone_of": "path_end",
+      "generator": "production/tileset/pipeline/generator/catalog.py:b_path",
+      "generator_params": {
+        "mask": 4
+      },
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "Square dead end (spawn/goal).",
+      "footprint_cells": [
+        1,
+        1
+      ],
+      "pivot": "horizontal centre, source Z=4 (ground surface = world y 0)",
+      "land_mask": 4,
+      "water_mask": 0,
+      "path_connections": {
+        "north": false,
+        "east": false,
+        "south": true,
+        "west": false
+      },
+      "water_connections": {
+        "north": false,
+        "east": false,
+        "south": false,
+        "west": false
+      },
+      "path_width_voxels": 20,
+      "water_width_voxels": 0,
+      "ground_height_voxels": 4,
+      "level": 0,
+      "surface_height_voxels": 4,
+      "level_step_voxels": 24,
+      "edge_levels": null,
+      "path_surface_height_voxels": 3,
+      "water_surface_height_voxels": null,
+      "bridge_deck_height_voxels": null,
+      "ground_walkable": true,
+      "water_traversable": false,
+      "buildable": false,
+      "decoration_clearance": "path/water channel and 2 voxels around it stay free",
+      "derived_rotations": [
+        {
+          "rotation_degrees": 90,
+          "land_mask": 2,
+          "water_mask": 0,
+          "path_connections": {
+            "north": false,
+            "east": true,
+            "south": false,
+            "west": false
+          },
+          "water_connections": {
+            "north": false,
+            "east": false,
+            "south": false,
+            "west": false
+          }
+        },
+        {
+          "rotation_degrees": 180,
+          "land_mask": 1,
+          "water_mask": 0,
+          "path_connections": {
+            "north": true,
+            "east": false,
+            "south": false,
+            "west": false
+          },
+          "water_connections": {
+            "north": false,
+            "east": false,
+            "south": false,
+            "west": false
+          }
+        },
+        {
+          "rotation_degrees": 270,
+          "land_mask": 8,
+          "water_mask": 0,
+          "path_connections": {
+            "north": false,
+            "east": false,
+            "south": false,
+            "west": true
+          },
+          "water_connections": {
+            "north": false,
+            "east": false,
+            "south": false,
+            "west": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "path_end_b",
+      "family": "paths",
+      "kind": "tile",
+      "file": "generated/paths/path_end_b.vox",
+      "sha256": "16884020b259ba9b25aa20297eb2b3a3ef89a53f3656dfb188ffe0c220347524",
+      "dimensions_voxels": [
+        50,
+        50,
+        4
+      ],
+      "occupied_voxels": 8800,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        2,
+        4,
+        6,
+        7
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": "b",
+      "tone_of": "path_end",
+      "generator": "production/tileset/pipeline/generator/catalog.py:b_path",
+      "generator_params": {
+        "mask": 4
+      },
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "Square dead end (spawn/goal).",
+      "footprint_cells": [
+        1,
+        1
+      ],
+      "pivot": "horizontal centre, source Z=4 (ground surface = world y 0)",
+      "land_mask": 4,
+      "water_mask": 0,
+      "path_connections": {
+        "north": false,
+        "east": false,
+        "south": true,
+        "west": false
+      },
+      "water_connections": {
+        "north": false,
+        "east": false,
+        "south": false,
+        "west": false
+      },
+      "path_width_voxels": 20,
+      "water_width_voxels": 0,
+      "ground_height_voxels": 4,
+      "level": 0,
+      "surface_height_voxels": 4,
+      "level_step_voxels": 24,
+      "edge_levels": null,
+      "path_surface_height_voxels": 3,
+      "water_surface_height_voxels": null,
+      "bridge_deck_height_voxels": null,
+      "ground_walkable": true,
+      "water_traversable": false,
+      "buildable": false,
+      "decoration_clearance": "path/water channel and 2 voxels around it stay free",
+      "derived_rotations": [
+        {
+          "rotation_degrees": 90,
+          "land_mask": 2,
+          "water_mask": 0,
+          "path_connections": {
+            "north": false,
+            "east": true,
+            "south": false,
+            "west": false
+          },
+          "water_connections": {
+            "north": false,
+            "east": false,
+            "south": false,
+            "west": false
+          }
+        },
+        {
+          "rotation_degrees": 180,
+          "land_mask": 1,
+          "water_mask": 0,
+          "path_connections": {
+            "north": true,
+            "east": false,
+            "south": false,
+            "west": false
+          },
+          "water_connections": {
+            "north": false,
+            "east": false,
+            "south": false,
+            "west": false
+          }
+        },
+        {
+          "rotation_degrees": 270,
+          "land_mask": 8,
+          "water_mask": 0,
+          "path_connections": {
+            "north": false,
+            "east": false,
+            "south": false,
+            "west": true
+          },
+          "water_connections": {
+            "north": false,
+            "east": false,
+            "south": false,
+            "west": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "river_straight",
+      "family": "rivers",
+      "kind": "tile",
+      "file": "generated/rivers/river_straight.vox",
+      "sha256": "68a5f2dd8b3c895b063c05c44ff5c1384cac43539114ffeebe47aea4e5a486da",
+      "dimensions_voxels": [
+        50,
+        50,
+        4
+      ],
+      "occupied_voxels": 6100,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        1,
+        4,
+        8,
+        9,
+        10,
+        12,
+        50,
+        51
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": "a",
+      "tone_of": "river_straight",
+      "generator": "production/tileset/pipeline/generator/catalog.py:b_river",
+      "generator_params": {
+        "mask": 10
+      },
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "footprint_cells": [
+        1,
+        1
+      ],
+      "pivot": "horizontal centre, source Z=4 (ground surface = world y 0)",
+      "land_mask": 0,
+      "water_mask": 10,
+      "path_connections": {
+        "north": false,
+        "east": false,
+        "south": false,
+        "west": false
+      },
+      "water_connections": {
+        "north": false,
+        "east": true,
+        "south": false,
+        "west": true
+      },
+      "path_width_voxels": 0,
+      "water_width_voxels": 20,
+      "ground_height_voxels": 4,
+      "level": 0,
+      "surface_height_voxels": 4,
+      "level_step_voxels": 24,
+      "edge_levels": null,
+      "path_surface_height_voxels": null,
+      "water_surface_height_voxels": 2,
+      "bridge_deck_height_voxels": null,
+      "ground_walkable": false,
+      "water_traversable": true,
+      "buildable": false,
+      "decoration_clearance": "path/water channel and 2 voxels around it stay free",
+      "derived_rotations": [
+        {
+          "rotation_degrees": 90,
+          "land_mask": 0,
+          "water_mask": 5,
+          "path_connections": {
+            "north": false,
+            "east": false,
+            "south": false,
+            "west": false
+          },
+          "water_connections": {
+            "north": true,
+            "east": false,
+            "south": true,
+            "west": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "river_straight_b",
+      "family": "rivers",
+      "kind": "tile",
+      "file": "generated/rivers/river_straight_b.vox",
+      "sha256": "77e9b29adcf37236358c83f6ed1dd96cbaeae111db1f841e8f6af628d029d731",
+      "dimensions_voxels": [
+        50,
+        50,
+        4
+      ],
+      "occupied_voxels": 6100,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        2,
+        4,
+        8,
+        9,
+        10,
+        12,
+        50,
+        51
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": "b",
+      "tone_of": "river_straight",
+      "generator": "production/tileset/pipeline/generator/catalog.py:b_river",
+      "generator_params": {
+        "mask": 10
+      },
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "footprint_cells": [
+        1,
+        1
+      ],
+      "pivot": "horizontal centre, source Z=4 (ground surface = world y 0)",
+      "land_mask": 0,
+      "water_mask": 10,
+      "path_connections": {
+        "north": false,
+        "east": false,
+        "south": false,
+        "west": false
+      },
+      "water_connections": {
+        "north": false,
+        "east": true,
+        "south": false,
+        "west": true
+      },
+      "path_width_voxels": 0,
+      "water_width_voxels": 20,
+      "ground_height_voxels": 4,
+      "level": 0,
+      "surface_height_voxels": 4,
+      "level_step_voxels": 24,
+      "edge_levels": null,
+      "path_surface_height_voxels": null,
+      "water_surface_height_voxels": 2,
+      "bridge_deck_height_voxels": null,
+      "ground_walkable": false,
+      "water_traversable": true,
+      "buildable": false,
+      "decoration_clearance": "path/water channel and 2 voxels around it stay free",
+      "derived_rotations": [
+        {
+          "rotation_degrees": 90,
+          "land_mask": 0,
+          "water_mask": 5,
+          "path_connections": {
+            "north": false,
+            "east": false,
+            "south": false,
+            "west": false
+          },
+          "water_connections": {
+            "north": true,
+            "east": false,
+            "south": true,
+            "west": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "river_corner",
+      "family": "rivers",
+      "kind": "tile",
+      "file": "generated/rivers/river_corner.vox",
+      "sha256": "61dfe1cf68d2d99f31fc6197c100b077ed1edebba4204634bc4d0716facde4dd",
+      "dimensions_voxels": [
+        50,
+        50,
+        4
+      ],
+      "occupied_voxels": 6100,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        1,
+        4,
+        8,
+        9,
+        10,
+        12,
+        50,
+        51
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": "a",
+      "tone_of": "river_corner",
+      "generator": "production/tileset/pipeline/generator/catalog.py:b_river",
+      "generator_params": {
+        "mask": 3
+      },
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "Square 90-degree bend.",
+      "footprint_cells": [
+        1,
+        1
+      ],
+      "pivot": "horizontal centre, source Z=4 (ground surface = world y 0)",
+      "land_mask": 0,
+      "water_mask": 3,
+      "path_connections": {
+        "north": false,
+        "east": false,
+        "south": false,
+        "west": false
+      },
+      "water_connections": {
+        "north": true,
+        "east": true,
+        "south": false,
+        "west": false
+      },
+      "path_width_voxels": 0,
+      "water_width_voxels": 20,
+      "ground_height_voxels": 4,
+      "level": 0,
+      "surface_height_voxels": 4,
+      "level_step_voxels": 24,
+      "edge_levels": null,
+      "path_surface_height_voxels": null,
+      "water_surface_height_voxels": 2,
+      "bridge_deck_height_voxels": null,
+      "ground_walkable": false,
+      "water_traversable": true,
+      "buildable": false,
+      "decoration_clearance": "path/water channel and 2 voxels around it stay free",
+      "derived_rotations": [
+        {
+          "rotation_degrees": 90,
+          "land_mask": 0,
+          "water_mask": 9,
+          "path_connections": {
+            "north": false,
+            "east": false,
+            "south": false,
+            "west": false
+          },
+          "water_connections": {
+            "north": true,
+            "east": false,
+            "south": false,
+            "west": true
+          }
+        },
+        {
+          "rotation_degrees": 180,
+          "land_mask": 0,
+          "water_mask": 12,
+          "path_connections": {
+            "north": false,
+            "east": false,
+            "south": false,
+            "west": false
+          },
+          "water_connections": {
+            "north": false,
+            "east": false,
+            "south": true,
+            "west": true
+          }
+        },
+        {
+          "rotation_degrees": 270,
+          "land_mask": 0,
+          "water_mask": 6,
+          "path_connections": {
+            "north": false,
+            "east": false,
+            "south": false,
+            "west": false
+          },
+          "water_connections": {
+            "north": false,
+            "east": true,
+            "south": true,
+            "west": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "river_corner_b",
+      "family": "rivers",
+      "kind": "tile",
+      "file": "generated/rivers/river_corner_b.vox",
+      "sha256": "5406735849d4b9ec3c350ee2888bc122aa892efe8c4f2afa65da3cc2e674de91",
+      "dimensions_voxels": [
+        50,
+        50,
+        4
+      ],
+      "occupied_voxels": 6100,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        2,
+        4,
+        8,
+        9,
+        10,
+        12,
+        50,
+        51
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": "b",
+      "tone_of": "river_corner",
+      "generator": "production/tileset/pipeline/generator/catalog.py:b_river",
+      "generator_params": {
+        "mask": 3
+      },
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "Square 90-degree bend.",
+      "footprint_cells": [
+        1,
+        1
+      ],
+      "pivot": "horizontal centre, source Z=4 (ground surface = world y 0)",
+      "land_mask": 0,
+      "water_mask": 3,
+      "path_connections": {
+        "north": false,
+        "east": false,
+        "south": false,
+        "west": false
+      },
+      "water_connections": {
+        "north": true,
+        "east": true,
+        "south": false,
+        "west": false
+      },
+      "path_width_voxels": 0,
+      "water_width_voxels": 20,
+      "ground_height_voxels": 4,
+      "level": 0,
+      "surface_height_voxels": 4,
+      "level_step_voxels": 24,
+      "edge_levels": null,
+      "path_surface_height_voxels": null,
+      "water_surface_height_voxels": 2,
+      "bridge_deck_height_voxels": null,
+      "ground_walkable": false,
+      "water_traversable": true,
+      "buildable": false,
+      "decoration_clearance": "path/water channel and 2 voxels around it stay free",
+      "derived_rotations": [
+        {
+          "rotation_degrees": 90,
+          "land_mask": 0,
+          "water_mask": 9,
+          "path_connections": {
+            "north": false,
+            "east": false,
+            "south": false,
+            "west": false
+          },
+          "water_connections": {
+            "north": true,
+            "east": false,
+            "south": false,
+            "west": true
+          }
+        },
+        {
+          "rotation_degrees": 180,
+          "land_mask": 0,
+          "water_mask": 12,
+          "path_connections": {
+            "north": false,
+            "east": false,
+            "south": false,
+            "west": false
+          },
+          "water_connections": {
+            "north": false,
+            "east": false,
+            "south": true,
+            "west": true
+          }
+        },
+        {
+          "rotation_degrees": 270,
+          "land_mask": 0,
+          "water_mask": 6,
+          "path_connections": {
+            "north": false,
+            "east": false,
+            "south": false,
+            "west": false
+          },
+          "water_connections": {
+            "north": false,
+            "east": true,
+            "south": true,
+            "west": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "river_t",
+      "family": "rivers",
+      "kind": "tile",
+      "file": "generated/rivers/river_t.vox",
+      "sha256": "2e4ff095a74fae60ea20b623a625c710c44d25095193273b2f01d8e129123062",
+      "dimensions_voxels": [
+        50,
+        50,
+        4
+      ],
+      "occupied_voxels": 5164,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        1,
+        4,
+        8,
+        9,
+        10,
+        12,
+        50,
+        51
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": "a",
+      "tone_of": "river_t",
+      "generator": "production/tileset/pipeline/generator/catalog.py:b_river",
+      "generator_params": {
+        "mask": 11
+      },
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "footprint_cells": [
+        1,
+        1
+      ],
+      "pivot": "horizontal centre, source Z=4 (ground surface = world y 0)",
+      "land_mask": 0,
+      "water_mask": 11,
+      "path_connections": {
+        "north": false,
+        "east": false,
+        "south": false,
+        "west": false
+      },
+      "water_connections": {
+        "north": true,
+        "east": true,
+        "south": false,
+        "west": true
+      },
+      "path_width_voxels": 0,
+      "water_width_voxels": 20,
+      "ground_height_voxels": 4,
+      "level": 0,
+      "surface_height_voxels": 4,
+      "level_step_voxels": 24,
+      "edge_levels": null,
+      "path_surface_height_voxels": null,
+      "water_surface_height_voxels": 2,
+      "bridge_deck_height_voxels": null,
+      "ground_walkable": false,
+      "water_traversable": true,
+      "buildable": false,
+      "decoration_clearance": "path/water channel and 2 voxels around it stay free",
+      "derived_rotations": [
+        {
+          "rotation_degrees": 90,
+          "land_mask": 0,
+          "water_mask": 13,
+          "path_connections": {
+            "north": false,
+            "east": false,
+            "south": false,
+            "west": false
+          },
+          "water_connections": {
+            "north": true,
+            "east": false,
+            "south": true,
+            "west": true
+          }
+        },
+        {
+          "rotation_degrees": 180,
+          "land_mask": 0,
+          "water_mask": 14,
+          "path_connections": {
+            "north": false,
+            "east": false,
+            "south": false,
+            "west": false
+          },
+          "water_connections": {
+            "north": false,
+            "east": true,
+            "south": true,
+            "west": true
+          }
+        },
+        {
+          "rotation_degrees": 270,
+          "land_mask": 0,
+          "water_mask": 7,
+          "path_connections": {
+            "north": false,
+            "east": false,
+            "south": false,
+            "west": false
+          },
+          "water_connections": {
+            "north": true,
+            "east": true,
+            "south": true,
+            "west": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "river_t_b",
+      "family": "rivers",
+      "kind": "tile",
+      "file": "generated/rivers/river_t_b.vox",
+      "sha256": "6a70053380e23eadf7852f28e75242ce619aea741c4d0d21e291fdde1b39f0f7",
+      "dimensions_voxels": [
+        50,
+        50,
+        4
+      ],
+      "occupied_voxels": 5164,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        2,
+        4,
+        8,
+        9,
+        10,
+        12,
+        50,
+        51
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": "b",
+      "tone_of": "river_t",
+      "generator": "production/tileset/pipeline/generator/catalog.py:b_river",
+      "generator_params": {
+        "mask": 11
+      },
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "footprint_cells": [
+        1,
+        1
+      ],
+      "pivot": "horizontal centre, source Z=4 (ground surface = world y 0)",
+      "land_mask": 0,
+      "water_mask": 11,
+      "path_connections": {
+        "north": false,
+        "east": false,
+        "south": false,
+        "west": false
+      },
+      "water_connections": {
+        "north": true,
+        "east": true,
+        "south": false,
+        "west": true
+      },
+      "path_width_voxels": 0,
+      "water_width_voxels": 20,
+      "ground_height_voxels": 4,
+      "level": 0,
+      "surface_height_voxels": 4,
+      "level_step_voxels": 24,
+      "edge_levels": null,
+      "path_surface_height_voxels": null,
+      "water_surface_height_voxels": 2,
+      "bridge_deck_height_voxels": null,
+      "ground_walkable": false,
+      "water_traversable": true,
+      "buildable": false,
+      "decoration_clearance": "path/water channel and 2 voxels around it stay free",
+      "derived_rotations": [
+        {
+          "rotation_degrees": 90,
+          "land_mask": 0,
+          "water_mask": 13,
+          "path_connections": {
+            "north": false,
+            "east": false,
+            "south": false,
+            "west": false
+          },
+          "water_connections": {
+            "north": true,
+            "east": false,
+            "south": true,
+            "west": true
+          }
+        },
+        {
+          "rotation_degrees": 180,
+          "land_mask": 0,
+          "water_mask": 14,
+          "path_connections": {
+            "north": false,
+            "east": false,
+            "south": false,
+            "west": false
+          },
+          "water_connections": {
+            "north": false,
+            "east": true,
+            "south": true,
+            "west": true
+          }
+        },
+        {
+          "rotation_degrees": 270,
+          "land_mask": 0,
+          "water_mask": 7,
+          "path_connections": {
+            "north": false,
+            "east": false,
+            "south": false,
+            "west": false
+          },
+          "water_connections": {
+            "north": true,
+            "east": true,
+            "south": true,
+            "west": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "river_cross",
+      "family": "rivers",
+      "kind": "tile",
+      "file": "generated/rivers/river_cross.vox",
+      "sha256": "16d129e49c91d95212cb57c633189f1a831b834e70d70cfac891b040baea096a",
+      "dimensions_voxels": [
+        50,
+        50,
+        4
+      ],
+      "occupied_voxels": 4228,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        1,
+        4,
+        8,
+        9,
+        10,
+        12,
+        50,
+        51
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": "a",
+      "tone_of": "river_cross",
+      "generator": "production/tileset/pipeline/generator/catalog.py:b_river",
+      "generator_params": {
+        "mask": 15
+      },
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "footprint_cells": [
+        1,
+        1
+      ],
+      "pivot": "horizontal centre, source Z=4 (ground surface = world y 0)",
+      "land_mask": 0,
+      "water_mask": 15,
+      "path_connections": {
+        "north": false,
+        "east": false,
+        "south": false,
+        "west": false
+      },
+      "water_connections": {
+        "north": true,
+        "east": true,
+        "south": true,
+        "west": true
+      },
+      "path_width_voxels": 0,
+      "water_width_voxels": 20,
+      "ground_height_voxels": 4,
+      "level": 0,
+      "surface_height_voxels": 4,
+      "level_step_voxels": 24,
+      "edge_levels": null,
+      "path_surface_height_voxels": null,
+      "water_surface_height_voxels": 2,
+      "bridge_deck_height_voxels": null,
+      "ground_walkable": false,
+      "water_traversable": true,
+      "buildable": false,
+      "decoration_clearance": "path/water channel and 2 voxels around it stay free",
+      "derived_rotations": []
+    },
+    {
+      "id": "river_cross_b",
+      "family": "rivers",
+      "kind": "tile",
+      "file": "generated/rivers/river_cross_b.vox",
+      "sha256": "6d2b3d87f9590809b0184db31fde06c529d9c3f3be888459b5a660c85a579372",
+      "dimensions_voxels": [
+        50,
+        50,
+        4
+      ],
+      "occupied_voxels": 4228,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        2,
+        4,
+        8,
+        9,
+        10,
+        12,
+        50,
+        51
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": "b",
+      "tone_of": "river_cross",
+      "generator": "production/tileset/pipeline/generator/catalog.py:b_river",
+      "generator_params": {
+        "mask": 15
+      },
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "footprint_cells": [
+        1,
+        1
+      ],
+      "pivot": "horizontal centre, source Z=4 (ground surface = world y 0)",
+      "land_mask": 0,
+      "water_mask": 15,
+      "path_connections": {
+        "north": false,
+        "east": false,
+        "south": false,
+        "west": false
+      },
+      "water_connections": {
+        "north": true,
+        "east": true,
+        "south": true,
+        "west": true
+      },
+      "path_width_voxels": 0,
+      "water_width_voxels": 20,
+      "ground_height_voxels": 4,
+      "level": 0,
+      "surface_height_voxels": 4,
+      "level_step_voxels": 24,
+      "edge_levels": null,
+      "path_surface_height_voxels": null,
+      "water_surface_height_voxels": 2,
+      "bridge_deck_height_voxels": null,
+      "ground_walkable": false,
+      "water_traversable": true,
+      "buildable": false,
+      "decoration_clearance": "path/water channel and 2 voxels around it stay free",
+      "derived_rotations": []
+    },
+    {
+      "id": "river_end",
+      "family": "rivers",
+      "kind": "tile",
+      "file": "generated/rivers/river_end.vox",
+      "sha256": "71b3bc24bca8650d17b5b6b6a5392106caeaa027d7c38592b648254d2cf90031",
+      "dimensions_voxels": [
+        50,
+        50,
+        4
+      ],
+      "occupied_voxels": 7036,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        1,
+        4,
+        8,
+        9,
+        10,
+        12,
+        50,
+        51
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": "a",
+      "tone_of": "river_end",
+      "generator": "production/tileset/pipeline/generator/catalog.py:b_river",
+      "generator_params": {
+        "mask": 4
+      },
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "Square pool end.",
+      "footprint_cells": [
+        1,
+        1
+      ],
+      "pivot": "horizontal centre, source Z=4 (ground surface = world y 0)",
+      "land_mask": 0,
+      "water_mask": 4,
+      "path_connections": {
+        "north": false,
+        "east": false,
+        "south": false,
+        "west": false
+      },
+      "water_connections": {
+        "north": false,
+        "east": false,
+        "south": true,
+        "west": false
+      },
+      "path_width_voxels": 0,
+      "water_width_voxels": 20,
+      "ground_height_voxels": 4,
+      "level": 0,
+      "surface_height_voxels": 4,
+      "level_step_voxels": 24,
+      "edge_levels": null,
+      "path_surface_height_voxels": null,
+      "water_surface_height_voxels": 2,
+      "bridge_deck_height_voxels": null,
+      "ground_walkable": false,
+      "water_traversable": true,
+      "buildable": false,
+      "decoration_clearance": "path/water channel and 2 voxels around it stay free",
+      "derived_rotations": [
+        {
+          "rotation_degrees": 90,
+          "land_mask": 0,
+          "water_mask": 2,
+          "path_connections": {
+            "north": false,
+            "east": false,
+            "south": false,
+            "west": false
+          },
+          "water_connections": {
+            "north": false,
+            "east": true,
+            "south": false,
+            "west": false
+          }
+        },
+        {
+          "rotation_degrees": 180,
+          "land_mask": 0,
+          "water_mask": 1,
+          "path_connections": {
+            "north": false,
+            "east": false,
+            "south": false,
+            "west": false
+          },
+          "water_connections": {
+            "north": true,
+            "east": false,
+            "south": false,
+            "west": false
+          }
+        },
+        {
+          "rotation_degrees": 270,
+          "land_mask": 0,
+          "water_mask": 8,
+          "path_connections": {
+            "north": false,
+            "east": false,
+            "south": false,
+            "west": false
+          },
+          "water_connections": {
+            "north": false,
+            "east": false,
+            "south": false,
+            "west": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "river_end_b",
+      "family": "rivers",
+      "kind": "tile",
+      "file": "generated/rivers/river_end_b.vox",
+      "sha256": "07c1970e980211658cd813988bd04856955a04e3311b8aab0cc9be5b55caa3d1",
+      "dimensions_voxels": [
+        50,
+        50,
+        4
+      ],
+      "occupied_voxels": 7036,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        2,
+        4,
+        8,
+        9,
+        10,
+        12,
+        50,
+        51
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": "b",
+      "tone_of": "river_end",
+      "generator": "production/tileset/pipeline/generator/catalog.py:b_river",
+      "generator_params": {
+        "mask": 4
+      },
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "Square pool end.",
+      "footprint_cells": [
+        1,
+        1
+      ],
+      "pivot": "horizontal centre, source Z=4 (ground surface = world y 0)",
+      "land_mask": 0,
+      "water_mask": 4,
+      "path_connections": {
+        "north": false,
+        "east": false,
+        "south": false,
+        "west": false
+      },
+      "water_connections": {
+        "north": false,
+        "east": false,
+        "south": true,
+        "west": false
+      },
+      "path_width_voxels": 0,
+      "water_width_voxels": 20,
+      "ground_height_voxels": 4,
+      "level": 0,
+      "surface_height_voxels": 4,
+      "level_step_voxels": 24,
+      "edge_levels": null,
+      "path_surface_height_voxels": null,
+      "water_surface_height_voxels": 2,
+      "bridge_deck_height_voxels": null,
+      "ground_walkable": false,
+      "water_traversable": true,
+      "buildable": false,
+      "decoration_clearance": "path/water channel and 2 voxels around it stay free",
+      "derived_rotations": [
+        {
+          "rotation_degrees": 90,
+          "land_mask": 0,
+          "water_mask": 2,
+          "path_connections": {
+            "north": false,
+            "east": false,
+            "south": false,
+            "west": false
+          },
+          "water_connections": {
+            "north": false,
+            "east": true,
+            "south": false,
+            "west": false
+          }
+        },
+        {
+          "rotation_degrees": 180,
+          "land_mask": 0,
+          "water_mask": 1,
+          "path_connections": {
+            "north": false,
+            "east": false,
+            "south": false,
+            "west": false
+          },
+          "water_connections": {
+            "north": true,
+            "east": false,
+            "south": false,
+            "west": false
+          }
+        },
+        {
+          "rotation_degrees": 270,
+          "land_mask": 0,
+          "water_mask": 8,
+          "path_connections": {
+            "north": false,
+            "east": false,
+            "south": false,
+            "west": false
+          },
+          "water_connections": {
+            "north": false,
+            "east": false,
+            "south": false,
+            "west": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "bridge_crossing",
+      "family": "bridges",
+      "kind": "tile",
+      "file": "generated/bridges/bridge_crossing.vox",
+      "sha256": "884baefebaa1b4453a05a8a6272e599835a15b9f1a82afd7a055c61b3e0a3e82",
+      "dimensions_voxels": [
+        50,
+        50,
+        7
+      ],
+      "occupied_voxels": 7256,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        1,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10,
+        12,
+        14,
+        15,
+        16,
+        50,
+        51
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": "a",
+      "tone_of": "bridge_crossing",
+      "generator": "production/tileset/pipeline/generator/catalog.py:b_bridge",
+      "generator_params": {
+        "rails": false
+      },
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "Path N-S on a deck 3 voxels above water; river E-W continues underneath.",
+      "footprint_cells": [
+        1,
+        1
+      ],
+      "pivot": "horizontal centre, source Z=4 (ground surface = world y 0)",
+      "land_mask": 5,
+      "water_mask": 10,
+      "path_connections": {
+        "north": true,
+        "east": false,
+        "south": true,
+        "west": false
+      },
+      "water_connections": {
+        "north": false,
+        "east": true,
+        "south": false,
+        "west": true
+      },
+      "path_width_voxels": 20,
+      "water_width_voxels": 20,
+      "ground_height_voxels": 4,
+      "level": 0,
+      "surface_height_voxels": 4,
+      "level_step_voxels": 24,
+      "edge_levels": null,
+      "path_surface_height_voxels": 3,
+      "water_surface_height_voxels": 2,
+      "bridge_deck_height_voxels": 6,
+      "ground_walkable": true,
+      "water_traversable": true,
+      "buildable": false,
+      "decoration_clearance": "path/water channel and 2 voxels around it stay free",
+      "derived_rotations": [
+        {
+          "rotation_degrees": 90,
+          "land_mask": 10,
+          "water_mask": 5,
+          "path_connections": {
+            "north": false,
+            "east": true,
+            "south": false,
+            "west": true
+          },
+          "water_connections": {
+            "north": true,
+            "east": false,
+            "south": true,
+            "west": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "bridge_crossing_b",
+      "family": "bridges",
+      "kind": "tile",
+      "file": "generated/bridges/bridge_crossing_b.vox",
+      "sha256": "af774d845b928a3b237790eb1a4a5ee31c5e027c98bebb7c0c9adf6766791070",
+      "dimensions_voxels": [
+        50,
+        50,
+        7
+      ],
+      "occupied_voxels": 7256,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        2,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        14,
+        15,
+        16,
+        50,
+        51
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": "b",
+      "tone_of": "bridge_crossing",
+      "generator": "production/tileset/pipeline/generator/catalog.py:b_bridge",
+      "generator_params": {
+        "rails": false
+      },
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "Path N-S on a deck 3 voxels above water; river E-W continues underneath.",
+      "footprint_cells": [
+        1,
+        1
+      ],
+      "pivot": "horizontal centre, source Z=4 (ground surface = world y 0)",
+      "land_mask": 5,
+      "water_mask": 10,
+      "path_connections": {
+        "north": true,
+        "east": false,
+        "south": true,
+        "west": false
+      },
+      "water_connections": {
+        "north": false,
+        "east": true,
+        "south": false,
+        "west": true
+      },
+      "path_width_voxels": 20,
+      "water_width_voxels": 20,
+      "ground_height_voxels": 4,
+      "level": 0,
+      "surface_height_voxels": 4,
+      "level_step_voxels": 24,
+      "edge_levels": null,
+      "path_surface_height_voxels": 3,
+      "water_surface_height_voxels": 2,
+      "bridge_deck_height_voxels": 6,
+      "ground_walkable": true,
+      "water_traversable": true,
+      "buildable": false,
+      "decoration_clearance": "path/water channel and 2 voxels around it stay free",
+      "derived_rotations": [
+        {
+          "rotation_degrees": 90,
+          "land_mask": 10,
+          "water_mask": 5,
+          "path_connections": {
+            "north": false,
+            "east": true,
+            "south": false,
+            "west": true
+          },
+          "water_connections": {
+            "north": true,
+            "east": false,
+            "south": true,
+            "west": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "bridge_crossing_posts",
+      "family": "bridges",
+      "kind": "tile",
+      "file": "generated/bridges/bridge_crossing_posts.vox",
+      "sha256": "c16ccb8faa98aa03ddf14d3d42e1bf4a365f7cbf0f4650408226008a949df9d3",
+      "dimensions_voxels": [
+        50,
+        50,
+        9
+      ],
+      "occupied_voxels": 7304,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        1,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10,
+        12,
+        14,
+        15,
+        16,
+        50,
+        51
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": "a",
+      "tone_of": "bridge_crossing_posts",
+      "generator": "production/tileset/pipeline/generator/catalog.py:b_bridge",
+      "generator_params": {
+        "rails": true
+      },
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "footprint_cells": [
+        1,
+        1
+      ],
+      "pivot": "horizontal centre, source Z=4 (ground surface = world y 0)",
+      "land_mask": 5,
+      "water_mask": 10,
+      "path_connections": {
+        "north": true,
+        "east": false,
+        "south": true,
+        "west": false
+      },
+      "water_connections": {
+        "north": false,
+        "east": true,
+        "south": false,
+        "west": true
+      },
+      "path_width_voxels": 20,
+      "water_width_voxels": 20,
+      "ground_height_voxels": 4,
+      "level": 0,
+      "surface_height_voxels": 4,
+      "level_step_voxels": 24,
+      "edge_levels": null,
+      "path_surface_height_voxels": 3,
+      "water_surface_height_voxels": 2,
+      "bridge_deck_height_voxels": 6,
+      "ground_walkable": true,
+      "water_traversable": true,
+      "buildable": false,
+      "decoration_clearance": "path/water channel and 2 voxels around it stay free",
+      "derived_rotations": [
+        {
+          "rotation_degrees": 90,
+          "land_mask": 10,
+          "water_mask": 5,
+          "path_connections": {
+            "north": false,
+            "east": true,
+            "south": false,
+            "west": true
+          },
+          "water_connections": {
+            "north": true,
+            "east": false,
+            "south": true,
+            "west": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "bridge_crossing_posts_b",
+      "family": "bridges",
+      "kind": "tile",
+      "file": "generated/bridges/bridge_crossing_posts_b.vox",
+      "sha256": "96a9cd85f62a2798788b75d4fcd38f71015d88b3006e014c09410576179a5df4",
+      "dimensions_voxels": [
+        50,
+        50,
+        9
+      ],
+      "occupied_voxels": 7304,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        2,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        14,
+        15,
+        16,
+        50,
+        51
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": "b",
+      "tone_of": "bridge_crossing_posts",
+      "generator": "production/tileset/pipeline/generator/catalog.py:b_bridge",
+      "generator_params": {
+        "rails": true
+      },
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "footprint_cells": [
+        1,
+        1
+      ],
+      "pivot": "horizontal centre, source Z=4 (ground surface = world y 0)",
+      "land_mask": 5,
+      "water_mask": 10,
+      "path_connections": {
+        "north": true,
+        "east": false,
+        "south": true,
+        "west": false
+      },
+      "water_connections": {
+        "north": false,
+        "east": true,
+        "south": false,
+        "west": true
+      },
+      "path_width_voxels": 20,
+      "water_width_voxels": 20,
+      "ground_height_voxels": 4,
+      "level": 0,
+      "surface_height_voxels": 4,
+      "level_step_voxels": 24,
+      "edge_levels": null,
+      "path_surface_height_voxels": 3,
+      "water_surface_height_voxels": 2,
+      "bridge_deck_height_voxels": 6,
+      "ground_walkable": true,
+      "water_traversable": true,
+      "buildable": false,
+      "decoration_clearance": "path/water channel and 2 voxels around it stay free",
+      "derived_rotations": [
+        {
+          "rotation_degrees": 90,
+          "land_mask": 10,
+          "water_mask": 5,
+          "path_connections": {
+            "north": false,
+            "east": true,
+            "south": false,
+            "west": true
+          },
+          "water_connections": {
+            "north": true,
+            "east": false,
+            "south": true,
+            "west": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "river_landing",
+      "family": "bridges",
+      "kind": "tile",
+      "file": "generated/bridges/river_landing.vox",
+      "sha256": "5bfae7b4a7445c4fec14a95272d0e2375c17e76cdcb68e9b20c1813fed2cff95",
+      "dimensions_voxels": [
+        50,
+        50,
+        7
+      ],
+      "occupied_voxels": 6500,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        1,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10,
+        12,
+        14,
+        15,
+        16,
+        50,
+        51
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": "a",
+      "tone_of": "river_landing",
+      "generator": "production/tileset/pipeline/generator/catalog.py:b_landing",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "Path ends on a jetty; land and water routes independent.",
+      "footprint_cells": [
+        1,
+        1
+      ],
+      "pivot": "horizontal centre, source Z=4 (ground surface = world y 0)",
+      "land_mask": 4,
+      "water_mask": 10,
+      "path_connections": {
+        "north": false,
+        "east": false,
+        "south": true,
+        "west": false
+      },
+      "water_connections": {
+        "north": false,
+        "east": true,
+        "south": false,
+        "west": true
+      },
+      "path_width_voxels": 20,
+      "water_width_voxels": 20,
+      "ground_height_voxels": 4,
+      "level": 0,
+      "surface_height_voxels": 4,
+      "level_step_voxels": 24,
+      "edge_levels": null,
+      "path_surface_height_voxels": 3,
+      "water_surface_height_voxels": 2,
+      "bridge_deck_height_voxels": 6,
+      "ground_walkable": true,
+      "water_traversable": true,
+      "buildable": false,
+      "decoration_clearance": "path/water channel and 2 voxels around it stay free",
+      "derived_rotations": [
+        {
+          "rotation_degrees": 90,
+          "land_mask": 2,
+          "water_mask": 5,
+          "path_connections": {
+            "north": false,
+            "east": true,
+            "south": false,
+            "west": false
+          },
+          "water_connections": {
+            "north": true,
+            "east": false,
+            "south": true,
+            "west": false
+          }
+        },
+        {
+          "rotation_degrees": 180,
+          "land_mask": 1,
+          "water_mask": 10,
+          "path_connections": {
+            "north": true,
+            "east": false,
+            "south": false,
+            "west": false
+          },
+          "water_connections": {
+            "north": false,
+            "east": true,
+            "south": false,
+            "west": true
+          }
+        },
+        {
+          "rotation_degrees": 270,
+          "land_mask": 8,
+          "water_mask": 5,
+          "path_connections": {
+            "north": false,
+            "east": false,
+            "south": false,
+            "west": true
+          },
+          "water_connections": {
+            "north": true,
+            "east": false,
+            "south": true,
+            "west": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "river_landing_b",
+      "family": "bridges",
+      "kind": "tile",
+      "file": "generated/bridges/river_landing_b.vox",
+      "sha256": "af798f626fd34387924f8773646914a69b7e428a2ead2d276b9906d0c72ae9bb",
+      "dimensions_voxels": [
+        50,
+        50,
+        7
+      ],
+      "occupied_voxels": 6500,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        2,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        14,
+        15,
+        16,
+        50,
+        51
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": "b",
+      "tone_of": "river_landing",
+      "generator": "production/tileset/pipeline/generator/catalog.py:b_landing",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "Path ends on a jetty; land and water routes independent.",
+      "footprint_cells": [
+        1,
+        1
+      ],
+      "pivot": "horizontal centre, source Z=4 (ground surface = world y 0)",
+      "land_mask": 4,
+      "water_mask": 10,
+      "path_connections": {
+        "north": false,
+        "east": false,
+        "south": true,
+        "west": false
+      },
+      "water_connections": {
+        "north": false,
+        "east": true,
+        "south": false,
+        "west": true
+      },
+      "path_width_voxels": 20,
+      "water_width_voxels": 20,
+      "ground_height_voxels": 4,
+      "level": 0,
+      "surface_height_voxels": 4,
+      "level_step_voxels": 24,
+      "edge_levels": null,
+      "path_surface_height_voxels": 3,
+      "water_surface_height_voxels": 2,
+      "bridge_deck_height_voxels": 6,
+      "ground_walkable": true,
+      "water_traversable": true,
+      "buildable": false,
+      "decoration_clearance": "path/water channel and 2 voxels around it stay free",
+      "derived_rotations": [
+        {
+          "rotation_degrees": 90,
+          "land_mask": 2,
+          "water_mask": 5,
+          "path_connections": {
+            "north": false,
+            "east": true,
+            "south": false,
+            "west": false
+          },
+          "water_connections": {
+            "north": true,
+            "east": false,
+            "south": true,
+            "west": false
+          }
+        },
+        {
+          "rotation_degrees": 180,
+          "land_mask": 1,
+          "water_mask": 10,
+          "path_connections": {
+            "north": true,
+            "east": false,
+            "south": false,
+            "west": false
+          },
+          "water_connections": {
+            "north": false,
+            "east": true,
+            "south": false,
+            "west": true
+          }
+        },
+        {
+          "rotation_degrees": 270,
+          "land_mask": 8,
+          "water_mask": 5,
+          "path_connections": {
+            "north": false,
+            "east": false,
+            "south": false,
+            "west": true
+          },
+          "water_connections": {
+            "north": true,
+            "east": false,
+            "south": true,
+            "west": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "plateau_grass_l1",
+      "family": "levels",
+      "kind": "tile",
+      "file": "generated/levels/plateau_grass_l1.vox",
+      "sha256": "7d7b8d10bce319c8127301b3c815f6558a4f39b5f3567b707cf1005a81dbfc2b",
+      "dimensions_voxels": [
+        50,
+        50,
+        28
+      ],
+      "occupied_voxels": 70000,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        1,
+        4,
+        18,
+        33,
+        36
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": "a",
+      "tone_of": "plateau_grass_l1",
+      "generator": "production/tileset/pipeline/generator/catalog.py:b_plateau",
+      "generator_params": {
+        "level": 1,
+        "material": "grass"
+      },
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "Raised block +24 voxels; sides show grass lip, earth, stone strata.",
+      "footprint_cells": [
+        1,
+        1
+      ],
+      "pivot": "horizontal centre, source Z=4 (ground surface = world y 0)",
+      "land_mask": 0,
+      "water_mask": 0,
+      "path_connections": {
+        "north": false,
+        "east": false,
+        "south": false,
+        "west": false
+      },
+      "water_connections": {
+        "north": false,
+        "east": false,
+        "south": false,
+        "west": false
+      },
+      "path_width_voxels": 0,
+      "water_width_voxels": 0,
+      "ground_height_voxels": 4,
+      "level": 1,
+      "surface_height_voxels": 28,
+      "level_step_voxels": 24,
+      "edge_levels": null,
+      "path_surface_height_voxels": null,
+      "water_surface_height_voxels": null,
+      "bridge_deck_height_voxels": null,
+      "ground_walkable": false,
+      "water_traversable": false,
+      "buildable": true,
+      "decoration_clearance": "path/water channel and 2 voxels around it stay free",
+      "derived_rotations": [
+        {
+          "rotation_degrees": 90,
+          "note": "visual variety only"
+        },
+        {
+          "rotation_degrees": 180,
+          "note": "visual variety only"
+        },
+        {
+          "rotation_degrees": 270,
+          "note": "visual variety only"
+        }
+      ]
+    },
+    {
+      "id": "plateau_grass_l1_b",
+      "family": "levels",
+      "kind": "tile",
+      "file": "generated/levels/plateau_grass_l1_b.vox",
+      "sha256": "94f283aa483cb5b8b49e459da0dbacbbb1815f956fa33c0843e9039fb00fc4cb",
+      "dimensions_voxels": [
+        50,
+        50,
+        28
+      ],
+      "occupied_voxels": 70000,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        2,
+        4,
+        18,
+        33,
+        36
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": "b",
+      "tone_of": "plateau_grass_l1",
+      "generator": "production/tileset/pipeline/generator/catalog.py:b_plateau",
+      "generator_params": {
+        "level": 1,
+        "material": "grass"
+      },
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "Raised block +24 voxels; sides show grass lip, earth, stone strata.",
+      "footprint_cells": [
+        1,
+        1
+      ],
+      "pivot": "horizontal centre, source Z=4 (ground surface = world y 0)",
+      "land_mask": 0,
+      "water_mask": 0,
+      "path_connections": {
+        "north": false,
+        "east": false,
+        "south": false,
+        "west": false
+      },
+      "water_connections": {
+        "north": false,
+        "east": false,
+        "south": false,
+        "west": false
+      },
+      "path_width_voxels": 0,
+      "water_width_voxels": 0,
+      "ground_height_voxels": 4,
+      "level": 1,
+      "surface_height_voxels": 28,
+      "level_step_voxels": 24,
+      "edge_levels": null,
+      "path_surface_height_voxels": null,
+      "water_surface_height_voxels": null,
+      "bridge_deck_height_voxels": null,
+      "ground_walkable": false,
+      "water_traversable": false,
+      "buildable": true,
+      "decoration_clearance": "path/water channel and 2 voxels around it stay free",
+      "derived_rotations": [
+        {
+          "rotation_degrees": 90,
+          "note": "visual variety only"
+        },
+        {
+          "rotation_degrees": 180,
+          "note": "visual variety only"
+        },
+        {
+          "rotation_degrees": 270,
+          "note": "visual variety only"
+        }
+      ]
+    },
+    {
+      "id": "stairs_stone",
+      "family": "levels",
+      "kind": "tile",
+      "file": "generated/levels/stairs_stone.vox",
+      "sha256": "daffd553278edcfd251134cd39bf00239050d01d0d1907f8123383a0e068ad5b",
+      "dimensions_voxels": [
+        50,
+        50,
+        28
+      ],
+      "occupied_voxels": 43600,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        1,
+        4,
+        18,
+        33,
+        34,
+        36
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": "a",
+      "tone_of": "stairs_stone",
+      "generator": "production/tileset/pipeline/generator/catalog.py:b_stairs",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "Climbs one level S->N; E/W sides are stepped.",
+      "footprint_cells": [
+        1,
+        1
+      ],
+      "pivot": "horizontal centre, source Z=4 (ground surface = world y 0)",
+      "land_mask": 0,
+      "water_mask": 0,
+      "path_connections": {
+        "north": false,
+        "east": false,
+        "south": false,
+        "west": false
+      },
+      "water_connections": {
+        "north": false,
+        "east": false,
+        "south": false,
+        "west": false
+      },
+      "path_width_voxels": 0,
+      "water_width_voxels": 0,
+      "ground_height_voxels": 4,
+      "level": 0,
+      "surface_height_voxels": 4,
+      "level_step_voxels": 24,
+      "edge_levels": {
+        "north": 1,
+        "east": null,
+        "south": 0,
+        "west": null
+      },
+      "path_surface_height_voxels": null,
+      "water_surface_height_voxels": null,
+      "bridge_deck_height_voxels": null,
+      "ground_walkable": false,
+      "water_traversable": false,
+      "buildable": false,
+      "decoration_clearance": "path/water channel and 2 voxels around it stay free",
+      "derived_rotations": [
+        {
+          "rotation_degrees": 90,
+          "note": "visual variety only"
+        },
+        {
+          "rotation_degrees": 180,
+          "note": "visual variety only"
+        },
+        {
+          "rotation_degrees": 270,
+          "note": "visual variety only"
+        }
+      ]
+    },
+    {
+      "id": "stairs_stone_b",
+      "family": "levels",
+      "kind": "tile",
+      "file": "generated/levels/stairs_stone_b.vox",
+      "sha256": "ce0a4da07bee782d73fb354b1b508b54fa649183df77147f0b8c48b7b8301d2e",
+      "dimensions_voxels": [
+        50,
+        50,
+        28
+      ],
+      "occupied_voxels": 43600,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        2,
+        4,
+        18,
+        33,
+        35,
+        36
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": "b",
+      "tone_of": "stairs_stone",
+      "generator": "production/tileset/pipeline/generator/catalog.py:b_stairs",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "Climbs one level S->N; E/W sides are stepped.",
+      "footprint_cells": [
+        1,
+        1
+      ],
+      "pivot": "horizontal centre, source Z=4 (ground surface = world y 0)",
+      "land_mask": 0,
+      "water_mask": 0,
+      "path_connections": {
+        "north": false,
+        "east": false,
+        "south": false,
+        "west": false
+      },
+      "water_connections": {
+        "north": false,
+        "east": false,
+        "south": false,
+        "west": false
+      },
+      "path_width_voxels": 0,
+      "water_width_voxels": 0,
+      "ground_height_voxels": 4,
+      "level": 0,
+      "surface_height_voxels": 4,
+      "level_step_voxels": 24,
+      "edge_levels": {
+        "north": 1,
+        "east": null,
+        "south": 0,
+        "west": null
+      },
+      "path_surface_height_voxels": null,
+      "water_surface_height_voxels": null,
+      "bridge_deck_height_voxels": null,
+      "ground_walkable": false,
+      "water_traversable": false,
+      "buildable": false,
+      "decoration_clearance": "path/water channel and 2 voxels around it stay free",
+      "derived_rotations": [
+        {
+          "rotation_degrees": 90,
+          "note": "visual variety only"
+        },
+        {
+          "rotation_degrees": 180,
+          "note": "visual variety only"
+        },
+        {
+          "rotation_degrees": 270,
+          "note": "visual variety only"
+        }
+      ]
+    },
+    {
+      "id": "deco_bush_single",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/deco_bush_single.vox",
+      "sha256": "c7194c0ecf628be93744739a3f643376daf8da3cc70387e4a20d8c140a352be0",
+      "dimensions_voxels": [
+        11,
+        11,
+        11
+      ],
+      "occupied_voxels": 1331,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        19,
+        26
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "deco_bush_single",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_bush_single",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        11,
+        11
+      ],
+      "placement": "grass"
+    },
+    {
+      "id": "deco_bush_stack",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/deco_bush_stack.vox",
+      "sha256": "fc24e8029c7cf6cb6935f0eb3d7aa0b108adb9d6f81ac069d2259b1f33c8e214",
+      "dimensions_voxels": [
+        17,
+        15,
+        19
+      ],
+      "occupied_voxels": 2437,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        19,
+        26
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "deco_bush_stack",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_bush_stack",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        17,
+        15
+      ],
+      "placement": "grass"
+    },
+    {
+      "id": "deco_bush_cluster",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/deco_bush_cluster.vox",
+      "sha256": "2864f57489bc4de363db27829514035754e93d77ebc28dd8a52c6345880565ac",
+      "dimensions_voxels": [
+        22,
+        20,
+        21
+      ],
+      "occupied_voxels": 4325,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        19,
+        26
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "deco_bush_cluster",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_bush_cluster",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        22,
+        20
+      ],
+      "placement": "grass, open areas only"
+    },
+    {
+      "id": "deco_flower_single",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/deco_flower_single.vox",
+      "sha256": "bebdd153b37935c6b6287c7a6d7186e36b88eae1159e6f48889d33c2f8dddec4",
+      "dimensions_voxels": [
+        7,
+        7,
+        3
+      ],
+      "occupied_voxels": 35,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        19,
+        20,
+        21
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "deco_flower_single",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_flower_single",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        7,
+        7
+      ],
+      "placement": "grass"
+    },
+    {
+      "id": "deco_flower_pair",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/deco_flower_pair.vox",
+      "sha256": "bd9a18edb96979b3e58207cb340579764a3616182d5aa655928bd0497d0391f4",
+      "dimensions_voxels": [
+        16,
+        13,
+        4
+      ],
+      "occupied_voxels": 71,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        19,
+        20,
+        21
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "deco_flower_pair",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_flower_pair",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        16,
+        13
+      ],
+      "placement": "grass"
+    },
+    {
+      "id": "deco_stone_cube",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/deco_stone_cube.vox",
+      "sha256": "4b10b9a98df46268d4e9f0da5c562c383fc3c2159af1e81acd49988f61e4048f",
+      "dimensions_voxels": [
+        8,
+        8,
+        8
+      ],
+      "occupied_voxels": 512,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        17,
+        18
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "deco_stone_cube",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_stone_cube",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        8,
+        8
+      ],
+      "placement": "grass"
+    },
+    {
+      "id": "deco_stone_pair",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/deco_stone_pair.vox",
+      "sha256": "237925b1397658da33a8f46f7c045910931e52a96bfc2c2bbdfba1a449104c37",
+      "dimensions_voxels": [
+        13,
+        12,
+        8
+      ],
+      "occupied_voxels": 637,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        17,
+        18
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "deco_stone_pair",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_stone_pair",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        13,
+        12
+      ],
+      "placement": "grass"
+    },
+    {
+      "id": "deco_grass_cube",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/deco_grass_cube.vox",
+      "sha256": "8f45c9eb25c27d7f3d32e08ebcb2c41022af61f271a356994abd30294dcdaa94",
+      "dimensions_voxels": [
+        6,
+        6,
+        6
+      ],
+      "occupied_voxels": 216,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        27
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "deco_grass_cube",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_grass_cube",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        6,
+        6
+      ],
+      "placement": "grass"
+    },
+    {
+      "id": "deco_reeds",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/deco_reeds.vox",
+      "sha256": "6632961fe7694f9b9707e16a1274cc86839d0ab66288f8c9ebf8406039f439bb",
+      "dimensions_voxels": [
+        7,
+        5,
+        12
+      ],
+      "occupied_voxels": 68,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        19,
+        24
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "deco_reeds",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_reeds",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        7,
+        5
+      ],
+      "placement": "sand bank only, never in water"
+    },
+    {
+      "id": "deco_wood_marker",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/deco_wood_marker.vox",
+      "sha256": "b697ff0c53520fde2e3c278ad024ff9f844063a1882f4fef7919a794235dc6cf",
+      "dimensions_voxels": [
+        6,
+        3,
+        14
+      ],
+      "occupied_voxels": 106,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        14,
+        16,
+        25
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "deco_wood_marker",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_wood_marker",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        6,
+        3
+      ],
+      "placement": "beside paths"
+    },
+    {
+      "id": "deco_log_short",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/deco_log_short.vox",
+      "sha256": "2ef8e074975142efc1be11ff1f4624da5a5ae6a29fb75633ed8108a6b0be2cac",
+      "dimensions_voxels": [
+        14,
+        5,
+        5
+      ],
+      "occupied_voxels": 294,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        14,
+        15
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "deco_log_short",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_log_short",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        14,
+        5
+      ],
+      "placement": "grass"
+    },
+    {
+      "id": "deco_tree_round",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/deco_tree_round.vox",
+      "sha256": "c85a21f775cd50c2f067586f8a60b1b0bc4601a67dcb915aa96aaa04e6cb443f",
+      "dimensions_voxels": [
+        42,
+        42,
+        49
+      ],
+      "occupied_voxels": 44836,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        16,
+        19,
+        30
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "deco_tree_round",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_tree_round_x1.3",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        42,
+        42
+      ],
+      "placement": "forest cells; 1 per cell"
+    },
+    {
+      "id": "deco_boulder_large",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/deco_boulder_large.vox",
+      "sha256": "16b1f84d527c22b6f12ceb5977fdf76808220c9e70cfe68c373e238b5d5cab79",
+      "dimensions_voxels": [
+        18,
+        15,
+        13
+      ],
+      "occupied_voxels": 2376,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        17,
+        18,
+        29
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "deco_boulder_large",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_boulder_large",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        18,
+        15
+      ],
+      "placement": "open grass, map edges"
+    },
+    {
+      "id": "deco_fence",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/deco_fence.vox",
+      "sha256": "94ec03468da85d98f8ae8f2c70a06dc45b115be0caed57393edf04e9304b1f43",
+      "dimensions_voxels": [
+        30,
+        3,
+        10
+      ],
+      "occupied_voxels": 354,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        14,
+        16
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "deco_fence",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_fence",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        30,
+        3
+      ],
+      "placement": "grass beside paths"
+    },
+    {
+      "id": "deco_crate",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/deco_crate.vox",
+      "sha256": "2472a73e5065e2a608362f8f92d2b54d36e576edef8d01670dbddc7f2680450d",
+      "dimensions_voxels": [
+        10,
+        10,
+        10
+      ],
+      "occupied_voxels": 1000,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        14,
+        15,
+        16
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "deco_crate",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_crate",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        10,
+        10
+      ],
+      "placement": "grass beside paths"
+    },
+    {
+      "id": "deco_tree_box_tall",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/deco_tree_box_tall.vox",
+      "sha256": "d3323327afed44254c40f325726bdc4ccc4aa80c5942ca779da0a4efd0b4d0ca",
+      "dimensions_voxels": [
+        21,
+        21,
+        60
+      ],
+      "occupied_voxels": 18556,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        37,
+        38,
+        39,
+        40
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "deco_tree_box_tall",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_tree_box_tall_x1.3",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        21,
+        21
+      ],
+      "placement": "grass/earth; forest cells"
+    },
+    {
+      "id": "deco_tree_box_side",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/deco_tree_box_side.vox",
+      "sha256": "bed93018935f863c32c419f558dc6539f988ce9a273d96a45db445c00ca563db",
+      "dimensions_voxels": [
+        31,
+        23,
+        52
+      ],
+      "occupied_voxels": 17768,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        37,
+        38,
+        39,
+        40
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "deco_tree_box_side",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_tree_box_side_x1.3",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        31,
+        23
+      ],
+      "placement": "grass/earth; forest cells"
+    },
+    {
+      "id": "deco_tree_box_big",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/deco_tree_box_big.vox",
+      "sha256": "35c3ac50d972733c33e7a527b6308ec06b19508f3fbeea43c0b7fbc0fafd14f7",
+      "dimensions_voxels": [
+        44,
+        39,
+        55
+      ],
+      "occupied_voxels": 29513,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        37,
+        38,
+        39,
+        40
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "deco_tree_box_big",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_tree_box_big_x1.3",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        44,
+        39
+      ],
+      "placement": "grass; open forest cells, 1 per cell"
+    },
+    {
+      "id": "deco_tree_box_small",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/deco_tree_box_small.vox",
+      "sha256": "53a0bb08b1b4d13f483a3077ddd352eecb9430a4d0491c029b3b12cdf193639d",
+      "dimensions_voxels": [
+        13,
+        13,
+        34
+      ],
+      "occupied_voxels": 3295,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        37,
+        38,
+        39,
+        40
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "deco_tree_box_small",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_tree_box_small_x1.3",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        13,
+        13
+      ],
+      "placement": "grass/earth"
+    },
+    {
+      "id": "deco_rock_block_a",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/deco_rock_block_a.vox",
+      "sha256": "efc22ca07e3fb4e915ab694f6d880058fab1fc05a7edf6a3a7521457374b3abb",
+      "dimensions_voxels": [
+        26,
+        24,
+        18
+      ],
+      "occupied_voxels": 5496,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        18,
+        34,
+        36
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "deco_rock_block_a",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_rock_block_a",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        26,
+        24
+      ],
+      "placement": "stone/earth ground, plateaus, mountains"
+    },
+    {
+      "id": "deco_rock_block_b",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/deco_rock_block_b.vox",
+      "sha256": "b36f78e40f871e97ab61d0a3b42bb6142b7b02cab7e75ab256374e0cfc777955",
+      "dimensions_voxels": [
+        22,
+        22,
+        24
+      ],
+      "occupied_voxels": 4016,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        18,
+        34,
+        36
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "deco_rock_block_b",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_rock_block_b",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        22,
+        22
+      ],
+      "placement": "stone ground, mountains"
+    },
+    {
+      "id": "deco_rock_block_c",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/deco_rock_block_c.vox",
+      "sha256": "688c93bd55dab717567d334c87a5a529dc32647dcebf63d150b0243d1657f20d",
+      "dimensions_voxels": [
+        36,
+        28,
+        16
+      ],
+      "occupied_voxels": 7332,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        18,
+        34,
+        36
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "deco_rock_block_c",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_rock_block_c",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        36,
+        28
+      ],
+      "placement": "stone/earth ground, plateaus"
+    },
+    {
+      "id": "deco_bush_block_a",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/deco_bush_block_a.vox",
+      "sha256": "993e9ae0c8ece9aaac4b3cb619169075b03a02a76d8abd49db531b5a2287851b",
+      "dimensions_voxels": [
+        19,
+        16,
+        14
+      ],
+      "occupied_voxels": 3052,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        42,
+        43
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "deco_bush_block_a",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_bush_block_a",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        19,
+        16
+      ],
+      "placement": "grass"
+    },
+    {
+      "id": "deco_bush_block_b",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/deco_bush_block_b.vox",
+      "sha256": "360dd973032733d94c886a4171b5c0446e5fc1a967fdca442aa4b3ba31f67c1d",
+      "dimensions_voxels": [
+        24,
+        15,
+        10
+      ],
+      "occupied_voxels": 2616,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        42,
+        43
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "deco_bush_block_b",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_bush_block_b",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        24,
+        15
+      ],
+      "placement": "grass"
+    },
+    {
+      "id": "deco_bush_block_c",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/deco_bush_block_c.vox",
+      "sha256": "7653d4fcfcb1a316cbb7dc20b27dcc8976035d9f728ee70495bb592ab940294d",
+      "dimensions_voxels": [
+        14,
+        14,
+        20
+      ],
+      "occupied_voxels": 2360,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        42,
+        43
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "deco_bush_block_c",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_bush_block_c",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        14,
+        14
+      ],
+      "placement": "grass"
+    },
+    {
+      "id": "deco_flower_clover_white",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/deco_flower_clover_white.vox",
+      "sha256": "4df67843c687ff8e52668d581e90990da1ff8a6d25676c5fa31331bbbd2b650f",
+      "dimensions_voxels": [
+        8,
+        8,
+        9
+      ],
+      "occupied_voxels": 296,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        20,
+        21,
+        43
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "deco_flower_clover_white",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_flower_clover_white",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        8,
+        8
+      ],
+      "placement": "grass"
+    },
+    {
+      "id": "deco_flower_clover_blue",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/deco_flower_clover_blue.vox",
+      "sha256": "2b8b5dd6c31bf89bbdffa6222cdfc9f8f843b6fae718dc737a63ea16adcc9ee1",
+      "dimensions_voxels": [
+        8,
+        8,
+        9
+      ],
+      "occupied_voxels": 296,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        20,
+        23,
+        43
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "deco_flower_clover_blue",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_flower_clover_blue",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        8,
+        8
+      ],
+      "placement": "grass"
+    },
+    {
+      "id": "deco_flower_clover_red",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/deco_flower_clover_red.vox",
+      "sha256": "341e1fb431302230aca461310c7723004064bafe4bf33a99512e5d4bbf86c54f",
+      "dimensions_voxels": [
+        8,
+        8,
+        9
+      ],
+      "occupied_voxels": 296,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        21,
+        41,
+        43
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "deco_flower_clover_red",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_flower_clover_red",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        8,
+        8
+      ],
+      "placement": "grass"
+    },
+    {
+      "id": "deco_tree_cubes_a",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/deco_tree_cubes_a.vox",
+      "sha256": "dfd8cc302582a2513ee1c7d347691cac9dcc318fe1fbdc94688a4933bf8f4098",
+      "dimensions_voxels": [
+        40,
+        40,
+        38
+      ],
+      "occupied_voxels": 17604,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        37,
+        38,
+        39,
+        40
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "deco_tree_cubes_a",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_tree_cubes_a",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        40,
+        40
+      ],
+      "placement": "grass; dense forest cells"
+    },
+    {
+      "id": "deco_tree_cubes_b",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/deco_tree_cubes_b.vox",
+      "sha256": "c1436126b1ba8e3a69b544d99fc0c18f6ce6bb7de5b4dc5a398f164b32e8141f",
+      "dimensions_voxels": [
+        36,
+        36,
+        37
+      ],
+      "occupied_voxels": 17895,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        37,
+        38,
+        39,
+        40
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "deco_tree_cubes_b",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_tree_cubes_b",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        36,
+        36
+      ],
+      "placement": "grass; dense forest cells"
+    },
+    {
+      "id": "deco_tree_cubes_c",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/deco_tree_cubes_c.vox",
+      "sha256": "e671bbdbbdfa2547c2037d7f65558103f3c4d3fc98cbbb494f2e1c441f5bd0dd",
+      "dimensions_voxels": [
+        30,
+        30,
+        33
+      ],
+      "occupied_voxels": 15563,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        37,
+        38,
+        39,
+        40
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "deco_tree_cubes_c",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_tree_cubes_c",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        30,
+        30
+      ],
+      "placement": "grass; dense forest cells"
+    },
+    {
+      "id": "deco_rock_mountain_a",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/deco_rock_mountain_a.vox",
+      "sha256": "11377a2a6c6a443c152a6a665dcfa334856d2c640158baa341153609d867008c",
+      "dimensions_voxels": [
+        48,
+        48,
+        49
+      ],
+      "occupied_voxels": 50704,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        18,
+        34,
+        36,
+        52
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "deco_rock_mountain_a",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_rock_mountain_a",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        48,
+        48
+      ],
+      "placement": "plateau tops / map edges; 1 per cell; replaces stone tiles"
+    },
+    {
+      "id": "deco_rock_mountain_b",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/deco_rock_mountain_b.vox",
+      "sha256": "c58647153c71ef8a687e0816c466a0e6eee5d37452cad931ffe3c5c559ae80e3",
+      "dimensions_voxels": [
+        46,
+        46,
+        47
+      ],
+      "occupied_voxels": 43334,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        18,
+        34,
+        36,
+        52
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "deco_rock_mountain_b",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_rock_mountain_b",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        46,
+        46
+      ],
+      "placement": "plateau tops / map edges; 1 per cell"
+    },
+    {
+      "id": "deco_rock_outcrop",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/deco_rock_outcrop.vox",
+      "sha256": "18b5c12e6bd6a8a72cc58a7fce762d9d7088dd7e536880b9ced966583aadca33",
+      "dimensions_voxels": [
+        26,
+        26,
+        23
+      ],
+      "occupied_voxels": 6428,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        18,
+        34,
+        36,
+        52
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "deco_rock_outcrop",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_rock_outcrop",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        26,
+        26
+      ],
+      "placement": "grass or plateau; open areas"
+    },
+    {
+      "id": "deco_grass_tiny",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/deco_grass_tiny.vox",
+      "sha256": "466f77b8ec0a868335460e25147a823292f4127b9f6c56dac8cedb492c743261",
+      "dimensions_voxels": [
+        5,
+        4,
+        4
+      ],
+      "occupied_voxels": 11,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        53
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "deco_grass_tiny",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_grass_tiny",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        5,
+        4
+      ],
+      "placement": "open grass, scattered"
+    },
+    {
+      "id": "deco_flower_tiny_white",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/deco_flower_tiny_white.vox",
+      "sha256": "3d9264ee93e6a238560d0f18d1b5f1444abb385cc986c2396e3eb443dd2b8825",
+      "dimensions_voxels": [
+        3,
+        3,
+        4
+      ],
+      "occupied_voxels": 8,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        19,
+        20,
+        21
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "deco_flower_tiny_white",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_flower_tiny_white",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        3,
+        3
+      ],
+      "placement": "open grass, scattered"
+    },
+    {
+      "id": "deco_flower_tiny_yellow",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/deco_flower_tiny_yellow.vox",
+      "sha256": "031cbe342920910e823501d075b55e441c2c1d5b63a3221635210b3c1e43b963",
+      "dimensions_voxels": [
+        3,
+        3,
+        3
+      ],
+      "occupied_voxels": 7,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        19,
+        21
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "deco_flower_tiny_yellow",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_flower_tiny_yellow",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        3,
+        3
+      ],
+      "placement": "open grass, scattered"
+    },
+    {
+      "id": "deco_tree_box_tall_warm",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/deco_tree_box_tall_warm.vox",
+      "sha256": "c541415f5c832c1316001cc04f68fa83add22522ec68c4b454e68de85b3e8d43",
+      "dimensions_voxels": [
+        21,
+        21,
+        60
+      ],
+      "occupied_voxels": 18556,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        40,
+        44,
+        45,
+        46
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "deco_tree_box_tall_warm",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_tree_box_tall_x1.3_recolour",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        21,
+        21
+      ],
+      "placement": "grass/earth; forest cells; warm green variant"
+    },
+    {
+      "id": "deco_tree_box_tall_cool",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/deco_tree_box_tall_cool.vox",
+      "sha256": "cf9024e9b6e28acd219ed80af38c2c3606e828c558bbb801e0977b2264a592ba",
+      "dimensions_voxels": [
+        21,
+        21,
+        60
+      ],
+      "occupied_voxels": 18556,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        40,
+        47,
+        48,
+        49
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "deco_tree_box_tall_cool",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_tree_box_tall_x1.3_recolour",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        21,
+        21
+      ],
+      "placement": "grass/earth; forest cells; cool green variant"
+    },
+    {
+      "id": "deco_tree_box_side_warm",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/deco_tree_box_side_warm.vox",
+      "sha256": "8a955ea4ef6a0033d224edb00a71d855cff63a719d6ea0af39c383757ff8c8a1",
+      "dimensions_voxels": [
+        31,
+        23,
+        52
+      ],
+      "occupied_voxels": 17768,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        40,
+        44,
+        45,
+        46
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "deco_tree_box_side_warm",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_tree_box_side_x1.3_recolour",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        31,
+        23
+      ],
+      "placement": "grass/earth; forest cells; warm green variant"
+    },
+    {
+      "id": "deco_tree_box_side_cool",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/deco_tree_box_side_cool.vox",
+      "sha256": "90eb77129616d87b1ae5e320009eed39eaa5e0961bbec59fae5137f0ed95f380",
+      "dimensions_voxels": [
+        31,
+        23,
+        52
+      ],
+      "occupied_voxels": 17768,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        40,
+        47,
+        48,
+        49
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "deco_tree_box_side_cool",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_tree_box_side_x1.3_recolour",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        31,
+        23
+      ],
+      "placement": "grass/earth; forest cells; cool green variant"
+    },
+    {
+      "id": "deco_tree_box_big_warm",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/deco_tree_box_big_warm.vox",
+      "sha256": "50e30d9591563d7f5726e7a1ec48e9545a810de93883da22740b29ff5b850eef",
+      "dimensions_voxels": [
+        44,
+        39,
+        55
+      ],
+      "occupied_voxels": 29513,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        40,
+        44,
+        45,
+        46
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "deco_tree_box_big_warm",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_tree_box_big_x1.3_recolour",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        44,
+        39
+      ],
+      "placement": "grass; open forest cells, 1 per cell; warm green variant"
+    },
+    {
+      "id": "deco_tree_box_big_cool",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/deco_tree_box_big_cool.vox",
+      "sha256": "20ccdfc0b9db14b83028d43000df7f335b6c85842b6a2d4115defd158e9ad0cb",
+      "dimensions_voxels": [
+        44,
+        39,
+        55
+      ],
+      "occupied_voxels": 29513,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        40,
+        47,
+        48,
+        49
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "deco_tree_box_big_cool",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_tree_box_big_x1.3_recolour",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        44,
+        39
+      ],
+      "placement": "grass; open forest cells, 1 per cell; cool green variant"
+    },
+    {
+      "id": "deco_tree_box_small_warm",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/deco_tree_box_small_warm.vox",
+      "sha256": "2fb3a8a1b3009156c4b22f56d88dccc1244b4cc586e523d29f79bcc00424c139",
+      "dimensions_voxels": [
+        13,
+        13,
+        34
+      ],
+      "occupied_voxels": 3295,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        40,
+        44,
+        45,
+        46
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "deco_tree_box_small_warm",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_tree_box_small_x1.3_recolour",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        13,
+        13
+      ],
+      "placement": "grass/earth; warm green variant"
+    },
+    {
+      "id": "deco_tree_box_small_cool",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/deco_tree_box_small_cool.vox",
+      "sha256": "90520b13ce9b4a927183fd4d88eb8d63ccac377b4c62f1d5c1c106a3ed5cfd35",
+      "dimensions_voxels": [
+        13,
+        13,
+        34
+      ],
+      "occupied_voxels": 3295,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        40,
+        47,
+        48,
+        49
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "deco_tree_box_small_cool",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_tree_box_small_x1.3_recolour",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        13,
+        13
+      ],
+      "placement": "grass/earth; cool green variant"
+    },
+    {
+      "id": "deco_tree_round_warm",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/deco_tree_round_warm.vox",
+      "sha256": "a4fb8965c29af15111493c6bc22adbed30388341b047f54253cde57f122e79f0",
+      "dimensions_voxels": [
+        42,
+        42,
+        49
+      ],
+      "occupied_voxels": 44836,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        16,
+        44,
+        45
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "deco_tree_round_warm",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_tree_round_x1.3_recolour",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        42,
+        42
+      ],
+      "placement": "forest cells; 1 per cell; warm green variant"
+    },
+    {
+      "id": "deco_tree_round_cool",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/deco_tree_round_cool.vox",
+      "sha256": "ba05a8a6952c286ec013aeed9186d5220e1662633e87806186741945ce791746",
+      "dimensions_voxels": [
+        42,
+        42,
+        49
+      ],
+      "occupied_voxels": 44836,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        16,
+        47,
+        48
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "deco_tree_round_cool",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_tree_round_x1.3_recolour",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        42,
+        42
+      ],
+      "placement": "forest cells; 1 per cell; cool green variant"
+    },
+    {
+      "id": "deco_tree_cubes_a_warm",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/deco_tree_cubes_a_warm.vox",
+      "sha256": "6ca93c190e955017a0fe73a191744bc1ac31c71d29a663f5f93b89e637063ef7",
+      "dimensions_voxels": [
+        40,
+        40,
+        38
+      ],
+      "occupied_voxels": 17604,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        40,
+        44,
+        45,
+        46
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "deco_tree_cubes_a_warm",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_tree_cubes_a_recolour",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        40,
+        40
+      ],
+      "placement": "grass; dense forest cells; warm green variant"
+    },
+    {
+      "id": "deco_tree_cubes_a_cool",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/deco_tree_cubes_a_cool.vox",
+      "sha256": "b38b6deb6a8f5ba8fececcef2b270e40238062deccf9adfba2fb8cd4fd7c549a",
+      "dimensions_voxels": [
+        40,
+        40,
+        38
+      ],
+      "occupied_voxels": 17604,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        40,
+        47,
+        48,
+        49
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "deco_tree_cubes_a_cool",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_tree_cubes_a_recolour",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        40,
+        40
+      ],
+      "placement": "grass; dense forest cells; cool green variant"
+    },
+    {
+      "id": "deco_tree_cubes_b_warm",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/deco_tree_cubes_b_warm.vox",
+      "sha256": "736191a3c9abfcfa913224e65346283ad75b77029147697dae85c984a3e2fdc2",
+      "dimensions_voxels": [
+        36,
+        36,
+        37
+      ],
+      "occupied_voxels": 17895,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        40,
+        44,
+        45,
+        46
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "deco_tree_cubes_b_warm",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_tree_cubes_b_recolour",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        36,
+        36
+      ],
+      "placement": "grass; dense forest cells; warm green variant"
+    },
+    {
+      "id": "deco_tree_cubes_b_cool",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/deco_tree_cubes_b_cool.vox",
+      "sha256": "21662b4766d87a468d11d4991d34f116eb0c11ae57e7f047b77846edee8d7388",
+      "dimensions_voxels": [
+        36,
+        36,
+        37
+      ],
+      "occupied_voxels": 17895,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        40,
+        47,
+        48,
+        49
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "deco_tree_cubes_b_cool",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_tree_cubes_b_recolour",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        36,
+        36
+      ],
+      "placement": "grass; dense forest cells; cool green variant"
+    },
+    {
+      "id": "deco_tree_cubes_c_warm",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/deco_tree_cubes_c_warm.vox",
+      "sha256": "059908a64f6bb1e2dad3f903c6718319bd7d5d94d5a75069bf6a7cebadfd4261",
+      "dimensions_voxels": [
+        30,
+        30,
+        33
+      ],
+      "occupied_voxels": 15563,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        40,
+        44,
+        45,
+        46
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "deco_tree_cubes_c_warm",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_tree_cubes_c_recolour",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        30,
+        30
+      ],
+      "placement": "grass; dense forest cells; warm green variant"
+    },
+    {
+      "id": "deco_tree_cubes_c_cool",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/deco_tree_cubes_c_cool.vox",
+      "sha256": "8f57f7e11cdedbc6f20a908fec5f8e996dd048a27377a5e3afefd9e42ecb0dd5",
+      "dimensions_voxels": [
+        30,
+        30,
+        33
+      ],
+      "occupied_voxels": 15563,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        40,
+        47,
+        48,
+        49
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "deco_tree_cubes_c_cool",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_tree_cubes_c_recolour",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        30,
+        30
+      ],
+      "placement": "grass; dense forest cells; cool green variant"
+    }
+  ],
+  "counts": {
+    "grass": 2,
+    "paths": 12,
+    "rivers": 10,
+    "bridges": 6,
+    "levels": 4,
+    "decorations": 53
+  }
+}

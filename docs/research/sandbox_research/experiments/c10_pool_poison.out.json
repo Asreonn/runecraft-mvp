@@ -1,0 +1,78 @@
+{
+ "damage": {
+  "dps": 73.74,
+  "total": 5902.7
+ },
+ "density": {
+  "alive_avg": 35.91,
+  "enemies_in_tower_range_avg": 11.6,
+  "gap_tiles_avg": 1.12,
+  "neighbours_within_chain_range_avg": 4.06
+ },
+ "enemies": {
+  "alive_end": 43,
+  "hp_base": 84.0,
+  "kill_rate_per_s": 0.51,
+  "killed": 41,
+  "leaked": 24,
+  "spawned": 108
+ },
+ "events": {
+  "dmg.lava": 4262.94,
+  "dmg.poison": 1639.76,
+  "field_hit.lava_pool": 135.0,
+  "kill": 41.0,
+  "leak": 24.0,
+  "poison_max": 13.0,
+  "prop.AreaImpact.payload_hit": 99.0,
+  "prop.AreaImpact.run": 68.0,
+  "real_damage": 5566.09,
+  "real_damage.lava": 3970.4,
+  "real_damage.poison": 1595.69,
+  "status.poison": 135.0,
+  "tower.0": 5902.7
+ },
+ "experiment": {
+  "_research": {
+   "intent": "c10_pool_poison",
+   "prototype": "00_telemetry"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 84.0,
+   "interval": 5.1,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 6.0,
+   "pack_gap": 0.18
+  },
+  "seed": 3.0,
+  "spec": {},
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "volcano4{lava_pool:[poison3]}"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {},
+ "real_damage_dps": 69.53,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "damage": 5902.7,
+   "dps": 73.74,
+   "path_s": 8.5,
+   "recipe": "volcano4{lava_pool:[poison3]}"
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "damage": {
+  "dps": 52.53,
+  "total": 4205.3
+ },
+ "density": {
+  "alive_avg": 47.76,
+  "enemies_in_tower_range_avg": 6.56,
+  "gap_tiles_avg": 0.91,
+  "neighbours_within_chain_range_avg": 4.52
+ },
+ "enemies": {
+  "alive_end": 65,
+  "hp_base": 84.0,
+  "kill_rate_per_s": 0.27,
+  "killed": 22,
+  "leaked": 21,
+  "spawned": 108
+ },
+ "events": {
+  "dmg.fire": 2303.13,
+  "dmg.impact": 1902.14,
+  "field_hit.fire_trail": 383.0,
+  "kill": 22.0,
+  "leak": 21.0,
+  "mini_spawn.meteor": 11.0,
+  "prop.AreaImpact.payload_hit": 141.0,
+  "prop.AreaImpact.run": 47.0,
+  "prop.SpawnFragments.payload_hit": 94.0,
+  "prop.SpawnFragments.run": 47.0,
+  "real_damage": 4047.41,
+  "real_damage.fire": 2284.19,
+  "real_damage.impact": 1763.22,
+  "status.burn": 265.0,
+  "status.burn.depth0": 265.0,
+  "tower.0": 4205.27
+ },
+ "experiment": {
+  "_research": {
+   "intent": "",
+   "prototype": "00+00b+01+02+03+04; behavior selected by spec"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 84.0,
+   "interval": 5.1,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 6.0,
+   "pack_gap": 0.18
+  },
+  "seed": 42.0,
+  "spec": {
+   "runes.meteor.ops.area.frac": 0.35,
+   "runes.meteor.ops.frags.frac": 0.3
+  },
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "fire3{fire_hit:[meteor3]}"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {
+  "meteor": 11
+ },
+ "real_damage_dps": 50.56,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    2,
+    13
+   ],
+   "damage": 4205.3,
+   "dps": 52.53,
+   "path_s": 23.4,
+   "recipe": "fire3{fire_hit:[meteor3]}"
+  }
+ ]
+}

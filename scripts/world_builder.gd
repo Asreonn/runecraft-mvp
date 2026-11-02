@@ -20,6 +20,9 @@ var castle_node: Node3D
 var castle_pos := Vector3.ZERO
 var bounds := Rect2()                 # XZ rectangle covered by tiles (map + apron)
 var _mm: Dictionary = {}              # "mesh_id" -> {mesh, xforms: Array[Transform3D]}
+var terrain                           # large world: terrain_view.gd (chunked, explored cells only)
+var vis                               # large world: visibility.gd
+var buildable_all: Dictionary = {}    # every buildable cell; `buildable` = the explored ones
 
 
 static func cell_to_world(c: Vector2i) -> Vector3:
@@ -47,7 +50,9 @@ static func prop_position(p: Dictionary) -> Vector3:
 	return Vector3(x, float(p.get("level", 0)) * LEVEL_H, z)
 
 
-func build(m: Dictionary, parent: Node3D) -> void:
+## `v` (visibility.gd) switches to the large-world mode: chunked MultiMesh terrain that only draws explored
+## cells, and `buildable` limited to explored cells (see on_explored).
+func build(m: Dictionary, parent: Node3D, v = null) -> void:
 	root = Node3D.new()
 	root.name = "World"
 	parent.add_child(root)
@@ -55,6 +60,9 @@ func build(m: Dictionary, parent: Node3D) -> void:
 		levels[t.cell] = int(t.get("level", 0))
 	for t in m.get("apron_tiles", []):
 		levels[t.cell] = int(t.get("level", 0))
+	if v != null:
+		_build_large(m, v)
+		return
 	var tiles := Node3D.new(); tiles.name = "Tiles"; root.add_child(tiles)
 	for t in m.tiles:
 		var n := GLB.instance("tiles/%s.glb" % t.id)
@@ -65,6 +73,7 @@ func build(m: Dictionary, parent: Node3D) -> void:
 		path_set[c] = true
 	for c in m.buildable:
 		buildable[c] = true
+		buildable_all[c] = true
 	var props := Node3D.new(); props.name = "Props"; root.add_child(props)
 	for p in m.props:
 		var n := GLB.instance("props/%s.glb" % p.id)
@@ -87,6 +96,53 @@ func build(m: Dictionary, parent: Node3D) -> void:
 	_build_curve(m.path)
 	_build_castle(m.path)
 	_add_skirt()
+
+
+func _build_large(m: Dictionary, v) -> void:
+	vis = v
+	for c in m.path:
+		path_set[c] = true
+	for c in m.buildable:
+		buildable_all[c] = true
+		if vis.is_explored(c):
+			buildable[c] = true
+	terrain = preload("res://scripts/world/terrain_view.gd").new()
+	terrain.name = "Terrain"
+	root.add_child(terrain)
+	terrain.setup(m, vis)
+	var ap: int = int(m.get("apron", 0))
+	var sz: Vector2i = m.size
+	bounds = Rect2(-ap * TILE - TILE * 0.5, -(sz.y + ap - 1) * TILE - TILE * 0.5, (sz.x + 2 * ap) * TILE, (sz.y + 2 * ap) * TILE)
+	curve.clear_points()
+	for c in m.path:                       # the route starts inside the map: no apron lead-in
+		curve.add_point(cell_to_world(c))
+	curve.bake_interval = 0.1
+	_build_castle(m.path)
+	_add_skirt()
+
+
+## `buildable` = generator-buildable ∩ explored (large world) ∖ occupied. These three are its only writers
+## besides take_cell(): newly explored cells, a cell released by a sale / cleared run, and a full rebuild (load).
+func base_buildable(c: Vector2i) -> bool:
+	return buildable_all.has(c) and (vis == null or vis.is_explored(c))
+
+
+func on_explored(cells: Array, occupied: Callable) -> void:
+	for c in cells:
+		if base_buildable(c) and not occupied.call(c):
+			buildable[c] = true
+
+
+func release_cell(c: Vector2i) -> void:
+	if base_buildable(c):
+		buildable[c] = true
+
+
+func refresh_buildable(occupied: Callable) -> void:
+	buildable.clear()
+	for c in buildable_all:
+		if base_buildable(c) and not occupied.call(c):
+			buildable[c] = true
 
 
 ## Collect every MeshInstance3D of a GLB (with its local transform) into per-mesh MultiMesh batches.
@@ -169,6 +225,8 @@ func _add_skirt() -> void:
 
 func take_cell(c: Vector2i) -> void:
 	buildable.erase(c)
+	if terrain != null:
+		terrain.remove_small(c)
 	if small_props.has(c):
 		for n in small_props[c]:
 			(n as Node3D).queue_free()

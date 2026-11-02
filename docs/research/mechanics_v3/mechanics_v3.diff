@@ -1,0 +1,2016 @@
+--- repo_base/TODO.md
++++ repo/TODO.md
+@@ -194,9 +194,9 @@
+ - [x] Codex oyuncu gözüyle kombo turu (yeni dalgalarla): `docs/research/player_combos/PLAYER_REPORT.md` — 50 kombo, 34 taban çizgisi, maliyet defteri, oyun sonu (15–25) denemeleri
+   - Kullanıcı eki: ilginç mekanik birikimlerini denesin; oyun sonuna doğru (dalga 15–25+) güç fantezisi kurulabiliyor mu baksın; her kombonun maliyetini (mana / taş) kaydetsin, güç ve maliyet dengeli mi incelesin
+ - [x] Deneme alanı maliyetleri raporluyor (`cost_mana`, `tower_stones`; `--describe` sonunda COST satırı)
+-- [ ] **M01 olay sıraları** — kullanıcı: "güzel". Kullanıcı notu: bir etkinin başka bir etkiyi beslediği durumlarda sıra ona göre olmalı. Örnek: yanan hedefte elektrik sekmesi etkili çalışıyor; o durumda yanma hasarının sekmeden sonra gelmesine gerek yok. Kural: besleyen durum (yanma, ıslaklık, soğuk) onu kullanan etkiden (sekme, donma) önce işlenir; öldürücü vuruşta da sayılır. Sıra, aile başına veriyle seçilir; her durum körlemesine hasarın önüne alınmaz
+-- [ ] **Aşının ne zaman tetiklendiği anlaşılır olsun** (kullanıcı: "bir rünü başka rüne aşıladım; o rünün özelliği tam olarak ne zaman tetiklenecek, bunu algılamakta zorlandım"): craft tablosu / inceleyici / ipucunda her yuvanın tetik anı tek, net cümleyle (örn. "her isabette", "düşman donduğu an", "yanma her tiklediğinde", "donmuş düşman öldüğünde"); oyunda aşı tetiklendiğinde küçük görsel işaret. M03 (doğuş aşısını ilk temasta uygulamak) bu başlık altında
+-- [ ] **M08 mini çağrı kendi aşılarını taşısın** — kullanıcı: "evet"
++- [x] **M01 olay sıraları** — kullanıcı: "güzel". Kullanıcı notu: bir etkinin başka bir etkiyi beslediği durumlarda sıra ona göre olmalı. Örnek: yanan hedefte elektrik sekmesi etkili çalışıyor; o durumda yanma hasarının sekmeden sonra gelmesine gerek yok. Kural: besleyen durum (yanma, ıslaklık, soğuk) onu kullanan etkiden (sekme, donma) önce işlenir; öldürücü vuruşta da sayılır. Sıra, aile başına veriyle seçilir; her durum körlemesine hasarın önüne alınmaz
++- [x] **Aşının ne zaman tetiklendiği anlaşılır olsun** (kullanıcı: "bir rünü başka rüne aşıladım; o rünün özelliği tam olarak ne zaman tetiklenecek, bunu algılamakta zorlandım"): craft tablosu / inceleyici / ipucunda her yuvanın tetik anı tek, net cümleyle (örn. "her isabette", "düşman donduğu an", "yanma her tiklediğinde", "donmuş düşman öldüğünde"); oyunda aşı tetiklendiğinde küçük görsel işaret. M03 (doğuş aşısını ilk temasta uygulamak) bu başlık altında
++- [x] **M08 mini çağrı kendi aşılarını taşısın** — kullanıcı: "evet"
+ - [ ] **M09 alan giriş/çıkış olayları** — kullanıcı: "olabilir"; ateş izi gibi alanlarda etkili olmaz, başka/farklı alanlarda olabilir. Kesin değil
+ - [ ] **M02 her donmuş ölüm zinciri sürdürsün** — kullanıcı: istiyor, ama "şu anki craft mantığımız böyle çalışmıyor". Mevcut mantıkta zincir yazılan derinlik kadar sürer: iç Buz G4+ olursa kendi parçasını getirir (ölçüm: iç Buz G3 → 27 parça / 54 sekme, G4 → 33 / 60). Sonsuz döngü bütçe kuralı gereği yok. Tartışılıyor
+ - [ ] **Buz sayıları T01** (eşik 3 → 2, donma 1,0/1,1/1,2 → 1,6/1,7/1,8 sn) — M01 ile birlikte değerlendirilecek; kullanıcı onayı bekliyor
+@@ -325,3 +325,13 @@
+ - [x] Eski oyun kopyaları, arşivler, v13 öncesi arazi dışa aktarımları ve referanssız eski görseller yeni ağaca alınmadı.
+ - [~] Yeni kökte doğrulama: güncel kanıt ve açık kapılar `_build/REPORT.md` içinde.
+ - [ ] Claude: eski oyundaki çalışmayı durdur, son eşitlemeyi ve testleri çalıştır, GPU arayüz/dünya kabulünü tamamla; sonra klasör değişimi ve bellek yolları.
++
++## U. Mechanics v3 — M01 / tetik okunabilirliği / M03 / M08 (2026-11-02)
++
++- [x] M01: aile/durum verisiyle olay fazları; öldürücü isabet, öldürücü tik ve itiş öncesi ayrı doğrulama.
++- [x] Her aşı yuvasında EN/TR tetik cümlesi ve sınırlı hedef işareti; M03 hedefsiz doğuş yükünü birimin ilk geçerli temasında bir kez teslim.
++- [x] M08: mini saldırı donorun derlenmiş izinli yükünü ve alt yuvalarını taşır; özyinelemeli çağrı yok, kule sahipliği ve bütçeler korunur.
++- [x] Godot/Python/parite testleri, C17/C19/C23/C31/C40/C41/C45 önce/sonra ölçümü ve Türkçe rapor/diff.
++
++- [x] Kullanıcı devam isteği: kesilen aktarım yamasını Godot/Python'da doğrula; son testleri, yedi sandbox ölçümünü ve Türkçe rapor/diff teslimini tamamla.
++- [!] Host doğrulama kapısı: GPU arayüz/dünya testleri Claude'da; editor import sandbox TCP soketine takılıyor; yerleşim denetimi bu görev kopyasında eksik `repo/work/` nedeniyle tamamlanamıyor. Bunlar geçiş sayılmadı.
+--- repo_base/data/rune_mechanics_v1.json
++++ repo/data/rune_mechanics_v1.json
+@@ -657,7 +657,8 @@
+      "slot": "tick",
+      "carrier": "dot_tick",
+      "source": "user",
+-     "desc_tr": "İsabet yakar: {burn_dps}/sn × {burn_dur} sn."
++     "desc_tr": "İsabet yakar: {burn_dps}/sn × {burn_dur} sn.",
++     "trigger_key": "slot_trigger_burn_tick"
+     },
+     {
+      "id": "fire_trail",
+@@ -781,7 +782,8 @@
+      "slot": "freeze",
+      "carrier": "threshold",
+      "source": "user",
+-     "desc_tr": "Her isabet 1 soğuk; {cold_threshold} soğukta {freeze} sn donar."
++     "desc_tr": "Her isabet 1 soğuk; {cold_threshold} soğukta {freeze} sn donar.",
++     "trigger_key": "slot_trigger_freeze"
+     },
+     {
+      "id": "ice_shards",
+@@ -793,7 +795,8 @@
+      "slot": "shards",
+      "carrier": "retarget",
+      "source": "user",
+-     "desc_tr": "Donmuşken ölen düşman {shards} parçaya ayrılır; yakındakilere {shard_dmg} buz hasarı."
++     "desc_tr": "Donmuşken ölen düşman {shards} parçaya ayrılır; yakındakilere {shard_dmg} buz hasarı.",
++     "trigger_key": "slot_trigger_frozen_death"
+     },
+     {
+      "id": "frost_nova",
+@@ -908,7 +911,8 @@
+      "slot": "discharge",
+      "carrier": "threshold",
+      "source": "v4+proposal",
+-     "desc_tr": "Her elektrik isabeti 1 yük; {charge_max} yükte boşalır: +{discharge} elektrik ve {shock} sn şok."
++     "desc_tr": "Her elektrik isabeti 1 yük; {charge_max} yükte boşalır: +{discharge} elektrik ve {shock} sn şok.",
++     "trigger_key": "slot_trigger_discharge"
+     }
+    ],
+    "balance": {
+@@ -982,7 +986,8 @@
+      "slot": "tick",
+      "carrier": "dot_tick",
+      "source": "v4",
+-     "desc_tr": "İsabet zehirler: {dps}/sn × {dur} sn."
++     "desc_tr": "İsabet zehirler: {dps}/sn × {dur} sn.",
++     "trigger_key": "slot_trigger_poison_tick"
+     },
+     {
+      "id": "toxic_stack",
+@@ -994,7 +999,8 @@
+      "slot": "threshold",
+      "carrier": "threshold",
+      "source": "v4",
+-     "desc_tr": "Zehir {max_stacks} yığına kadar birikir (yığın başına +%50)."
++     "desc_tr": "Zehir {max_stacks} yığına kadar birikir (yığın başına +%50).",
++     "trigger_key": "slot_trigger_poison_cap"
+     },
+     {
+      "id": "heal_suppression",
+@@ -1241,7 +1247,8 @@
+      "slot": "stun",
+      "carrier": "status_apply",
+      "source": "proposal",
+-     "desc_tr": "İsabet {stun} sn sersemletir (aynı hedefe 2 sn'de bir)."
++     "desc_tr": "İsabet {stun} sn sersemletir (aynı hedefe 2 sn'de bir).",
++     "trigger_key": "slot_trigger_stun"
+     }
+    ],
+    "balance": {
+@@ -1436,7 +1443,8 @@
+      "slot": "threshold",
+      "carrier": "threshold",
+      "source": "v4",
+-     "desc_tr": "Tekrar isabet yoğunluğu artırır (en çok {max_int}, her kat +%25)."
++     "desc_tr": "Tekrar isabet yoğunluğu artırır (en çok {max_int}, her kat +%25).",
++     "trigger_key": "slot_trigger_bleed_cap"
+     },
+     {
+      "id": "rupture",
+@@ -2050,7 +2058,8 @@
+      "slot": "crystal",
+      "carrier": "death",
+      "source": "proposal",
+-     "desc_tr": "İşaretli düşman ölünce +{crystal} mana taşı düşer."
++     "desc_tr": "İşaretli düşman ölünce +{crystal} mana taşı düşer.",
++     "trigger_key": "slot_trigger_crystal_death"
+     }
+    ]
+   }
+@@ -2090,7 +2099,19 @@
+      "focus": 0
+     }
+    },
+-   "note": "A grafted summon op keeps its family and gets params.mini = 1. Its attacks deal params.native: the donor node's own Damage ops of the same ability x power (after depth falloff and the carrier coefficient). Lifetime x life; volcano 1 blob, hive 1 beetle, golem without slam. Cooldown params.icd per tower and graft node: life + icd_after_s (meteor: period x meteor_icd_periods), so at most one mini summon of a graft node is alive. Mini summons spawn only at the event's own target (never carried by chains)."
++   "note": "A grafted summon keeps its family and params.mini. Attacks use slots.attack: allowed compiled donor effects and sub-slots at the existing mini power, with all summon families recursively excluded. params.native remains the native damage summary. Lifetime x life; volcano 1 blob, hive 1 beetle, golem without slam. Node ICD remains life + icd_after_s (meteor: period x meteor_icd_periods). Mini summons spawn only at the event's own target, never carried by chains.",
++   "attack_families": [
++    "Damage",
++    "ApplyStatus",
++    "ForceMove",
++    "CreateGroundField",
++    "ManaSiphon",
++    "ChainTransfer",
++    "Pierce",
++    "AreaImpact",
++    "SpawnFragments",
++    "MultiImpact"
++   ]
+   },
+   "off_carrier": {
+    "power": 0.5,
+@@ -2140,5 +2161,58 @@
+   "hit_damage": 0.4,
+   "enemy_count": 1.5,
+   "enemy_hp": 0.67
++ },
++ "event_phases": {
++  "order": {
++   "pre_tick_damage": 0,
++   "before_force_move": 0,
++   "pre_damage": 1,
++   "damage": 10,
++   "status": 20,
++   "field": 30,
++   "force_move": 40,
++   "after_effect": 50,
++   "setup": -1
++  },
++  "families": {
++   "Damage": "damage",
++   "ApplyStatus": "status",
++   "CreateGroundField": "field",
++   "ForceMove": "force_move",
++   "SummonVolcano": "setup",
++   "SummonGolem": "setup",
++   "SummonHive": "setup",
++   "MeteorCall": "setup"
++  },
++  "statuses": {
++   "wet": {
++    "phase": "pre_damage",
++    "before": [
++     "Damage:electric",
++     "ApplyStatus:cold"
++    ]
++   },
++   "cold": "pre_damage"
++  },
++  "status_priority": {
++   "wet": 0,
++   "cold": 1
++  },
++  "carriers": {
++   "dot_tick": {
++    "ApplyStatus:cold": "pre_tick_damage"
++   },
++   "forced_move": {
++    "ApplyStatus:bleed": "before_force_move"
++   }
++  },
++  "note": "Compiler selects phases and stable order. Only selected enablers precede damage; other statuses retain family order. Early cold threshold reactions settle after payload damage, with that event damage for siphon."
++ },
++ "event_delivery": {
++  "spawn": {
++   "target_policy": "first_contact",
++   "once_per_entity": true,
++   "radius": 0.3
++  }
+  }
+ }
+--- repo_base/docs/DECISIONS.md
++++ repo/docs/DECISIONS.md
+@@ -1,6 +1,6 @@
+ # RuneCraft — current decisions (authoritative)
+ 
+-Last update: 2026-11-01 ("Rune Mechanics v2 + Large World & Cubic Fog v1"; before: Craft UI / Rune Inspector / UX-QA revision and "Hata Düzeltme, Mekanik Revizyon ve Dokümantasyon Senkronizasyonu", 2026-10-31).
++Last update: 2026-11-02 (Mechanics v3; "Rune Mechanics v2 + Large World & Cubic Fog v1"; before: Craft UI / Rune Inspector / UX-QA revision and "Hata Düzeltme, Mekanik Revizyon ve Dokümantasyon Senkronizasyonu", 2026-10-31).
+ 
+ **Precedence.** This file wins over every other document: `RUNE_MECHANICS.md`, the reports, the GDD and briefs in
+ `source_package/`, and older TODO wording. Older documents are kept for history. Where they disagree, the
+@@ -39,6 +39,17 @@
+ | 16 | **Every graft works** (user, 2026-11-01: "summons can't be grafted … make everything possible, but not too strong"). Nothing is rejected for compatibility any more. **Grafted summons** (Volcano, Golem, Hive, Meteor) arrive as **mini summons** at the event's target: half lifetime, half damage (the donor's own Damage of that ability after depth / carrier falloff), volcano 1 blob, hive 1 beetle, golem without slam; one per graft node at a time (cooldown = life + 2 s, meteor 2 × period). A family the carrier does not natively allow (push on a burn tick, pierce on a tick, chain on stone skin, …) runs **off-carrier**: damage / control numbers ×0.5 and at most once every 2 s per tower and graft node. Measured (Python, no-kill wave): a G5 mini summon on Fire G3 adds +1.5 … +4.6 DPS, 7–21 % of the same rune as a native host. Principle 3 ("the vehicle never travels") now has this one exception. Spec: `graft_everywhere`. | decided by the user; implemented in Godot and the Python reference, compiler parity 714/714, tested |
+ | 17 | **Faster, more crowded pace** (user, 2026-11-02: "more enemies, faster towers, higher stack requirements, the same balance, more to look at"). In data `scale`: tower attack ×2, power of each attack ×0.40, enemies per wave ×1.5, enemy HP ×0.67. Thresholds ×1.5, except Ice: Ice cold threshold 3 → **4** (the research's 5 broke freeze combos); Electric charge 3 → 5; Poison stacks and Blood intensity ×1.5. Burn, poison and bleed damage per second are compensated. Waves arrive in packs of one kind (decision W01). Research: `docs/research/scale_v1/REPORT.md`, 1,984 waves. Balance stays close on average (kill rate within 3.8 points), not per setup. Frame rate in the late-game stress test: iGPU 65 → 45 fps (accepted "for now"), NVIDIA 260 → 287 fps. The Python reference does not model `scale`; it is a Godot runtime layer. | decided by the user; implemented; tested |
+ | 18 | **Economy principle** (user, 2026-11-02): investing in Mana is a strong strategic choice, never a tax required to reach the end. A player without Mana can still build strong setups; a Mana player gives up early combat power for more combinations later. The economy exists to force interesting decisions on the way to the late-game power fantasy, not to block it. Targets: income multiplier versus a no-Mana player of ×1.7 / ×2.1 / ×2.5 for 1 / 2 / 3 Mana investments; a no-Mana player earns roughly 12,000–15,000 mana by wave 25 (first target). Mana marks keep converting other towers' damage, limited by the damage dealt to the marked enemy and by an income budget, with diminishing returns; several Mana grafts never convert the same damage twice. Kills and wave completion pay more, passive income less; early wave calls are never penalised. Measurements use a real purchase flow with a castle that can fall. | decided; in progress (TODO §R) |
++
++## Mechanics v3 — event timing and mini payload delivery (2026-11-02)
++
++**Decided by the user; implemented in Godot and Python, headless acceptance.**
++
++- M01 uses `event_phases` in the shared spec. The compiler schedules selected enablers rather than moving every status before damage: cold before damage, wet before same-event electric damage/cold, tick cold before tick damage, and push-slot bleed before forced movement. Other statuses retain stable family order. This refines decision 12: a propagated target receives its compiled pre-phase together with the carried payload, for one target application; remaining nested sub-events stay breadth-first. Lethal hits and ticks contribute thresholds. Freeze reactions settle once after the enclosing payload, using its actual removed HP for a siphon reaction; ownership, budgets and generation caps remain.
++- Graft slots show one localized trigger sentence, selected by ability metadata or carrier, in crafting, inspector and tooltips. Grafted operations have a pooled, rate-limited donor-color pulse using the existing Penpot ring. GPU appearance/performance acceptance remains with Claude on the host.
++- M03: if a birth slot has no target at birth, one pending record belongs to the new unit and is consumed on its first valid contact. Expiry/removal drops the record.
++- M08 extends decision 16: mini attacks carry the donor node's allowed compiled attack effects and sub-slots at the existing mini power. Summon families are recursively excluded from this attack payload; node ICD, owner and propagation caps remain. `mini_payload.status.*` identifies statuses actually delivered by mini attacks.
++
++No balance values changed. T01 and M02 are outside this revision. Existing deliberate differences remain: Godot uses cell targeting and runtime `scale` (decision 17); Python uses continuous targeting and unscaled reference numbers. UI/VFX exist only in Godot.
+ 
+ ## Implemented numbers (approved baseline per decision 9, in `data/rune_mechanics_v1.json`)
+ 
+--- repo_base/docs/RUNE_MECHANICS.md
++++ repo/docs/RUNE_MECHANICS.md
+@@ -299,3 +299,12 @@
+   - Referans 1B yol ve sürekli yarıçap kullanır; oyun grid hücreleriyle hedefler ve alanlar tek hücredir.
+   - Farklar eşdeğerlik raporunda sınıflandırıldı.
+   - Gerçek denge oyun içinde ölçülmeli.
++
++
++## Mechanics v3 — olay fazları ve teslim (2026-11-02)
++
++Güncel sözleşme `DECISIONS.md` Mechanics v3 bölümündedir. `event_phases` derleyicide çözülür: soğuk hasardan önce; ıslaklık aynı olaydaki elektrik/soğuk için önce; tik soğuğu tik hasarından önce; itiş yuvasındaki kanama zorla hareketten önce gelir. Diğer durumların kararlı sırası korunur. Yayılımdaki ön faz ve taşınan yük aynı hedef uygulamasını paylaşır; kalan alt olaylar yüzeyden derine işlenir. Öldürücü isabet/tik de eşik katkısını verir; donma tepkileri isabet sonuçlandıktan sonra bir kez teslim edilir.
++
++Doğuşta hedef yoksa yeni birim tek bir bekleyen yük tutar; ilk geçerli temasında bir kez teslim eder, birim önce kalkarsa kayıt silinir. Miniler izinli derlenmiş saldırı yükünü ve alt yuvalarını taşır; bu yükte çağrı aileleri her derinlikte çıkarılır. Mevcut mini güç/ömür/ICD katsayıları, hedef bütçeleri ve kule sahipliği korunur.
++
++Craft, inceleyici ve ipuçları yuvanın veri kaynaklı EN/TR tetik cümlesini gösterir. Oyundaki aşı işareti mevcut Penpot halkasını en çok sekiz öğelik havuzla kullanır; küresel 0,08 sn ve hedef başına 0,25 sn aralıkla sınırlıdır. Yeni çizilmiş UI varlığı yoktur.
+--- repo_base/rules/python/resolver.py
++++ repo/rules/python/resolver.py
+@@ -266,6 +266,7 @@
+     ops = _compile_node(root, 0, 1.0, None, "", "r", rejected, notes, spec)
+     if model(spec) == "v2":
+         _widen(ops, spec)
++    _plan_event(ops, spec)
+     return Compiled(root, canonical(root, spec), ops, rejected, notes)
+ 
+ 
+@@ -337,7 +338,49 @@
+         raise RecipeError("empty", canonical(n, spec))
+     if depth > 0 and not out and n.grafts:
+         pass
++    for op in order:
++        if op.params.get("mini"):
++            op.slots["attack"] = _mini_attack(out, spec)
++            op.slot_meta["attack"] = {"carrier": "entity_attack"}
+     return out
++
++
++def _mini_attack(ops, spec):
++    from copy import deepcopy
++    ms = spec["graft_everywhere"]["mini_summon"]
++    out = []
++    for op in ops:
++        if op.family not in ms["attack_families"]:
++            continue
++        copy = deepcopy(op)
++        copy.params = _mul(copy.params, ms["power"], spec)
++        copy.slots = {slot: _mini_attack(kids, spec) for slot, kids in op.slots.items()}
++        out.append(copy)
++    return out
++
++
++def _plan_event(ops, spec, carrier=""):
++    phases = spec["event_phases"]
++    consumers = {op.family + ":" + op.params.get("element", op.params.get("status", "")) for op in ops}
++    for op in ops:
++        status = op.params.get("status", "")
++        key = op.family + (":" + status if status else "")
++        phase = phases["families"].get(op.family, "after_effect")
++        if op.family == "ApplyStatus":
++            rule = phases["statuses"].get(status, phase)
++            if isinstance(rule, dict):
++                if consumers.intersection(rule["before"]):
++                    phase = rule["phase"]
++            else:
++                phase = rule
++        phase = phases["carriers"].get(carrier, {}).get(key, phase)
++        op.params["event_phase"] = phase
++        op.params["event_order"] = phases["order"][phase] * 100 + (phases["status_priority"].get(status, 50) if phase in ("pre_damage", "pre_tick_damage") else 50)
++        for slot, kids in op.slots.items():
++            _plan_event(kids, spec, op.slot_meta.get(slot, {}).get("carrier", ""))
++        if "birth" in op.slots:
++            op.params["birth_delivery"] = dict(spec["event_delivery"]["spawn"])
++    ops.sort(key=lambda op: op.params["event_order"])
+ 
+ 
+ def _diminish(ops: list, depth: int, spec: dict) -> None:
+--- repo_base/rules/python/scenarios.json
++++ repo/rules/python/scenarios.json
+@@ -584,6 +584,130 @@
+      "summons.mini_hive"
+     ]
+    }
++  },
++  {
++   "id": "mechanics-v3-C17",
++   "recipe": "hive3{brood:[ice3]}",
++   "towers": [
++    "hive3{brood:[ice3]}"
++   ],
++   "expect": {
++    "compile_slot_has": {
++     "slot": "birth",
++     "family": "ApplyStatus"
++    },
++    "sim_pos": [
++     "birth.pending",
++     "birth.delivered_at_birth",
++     "birth.delivered_first_contact",
++     "statuses.cold"
++    ]
++   }
++  },
++  {
++   "id": "mechanics-v3-C19",
++   "recipe": "water3{push:[blood3]}",
++   "towers": [
++    "water3{push:[blood3]}"
++   ],
++   "expect": {
++    "compile_slot_has": {
++     "slot": "push",
++     "family": "ApplyStatus"
++    },
++    "sim_pos": [
++     "push.with_bleed",
++     "phase.before_force_move",
++     "bleed_forced"
++    ]
++   }
++  },
++  {
++   "id": "mechanics-v3-C23",
++   "recipe": "ice5{ice_shards:[electric3{chain:[ice3]}]}",
++   "towers": [
++    "ice5{ice_shards:[electric3{chain:[ice3]}]}"
++   ],
++   "expect": {
++    "compile_slot_has": {
++     "slot": "shards",
++     "family": "ChainTransfer"
++    },
++    "sim_pos": [
++     "statuses.cold"
++    ]
++   }
++  },
++  {
++   "id": "mechanics-v3-C31",
++   "recipe": "ice5{freeze:[mana1]}",
++   "towers": [
++    "ice5{freeze:[mana1]}"
++   ],
++   "expect": {
++    "compile_slot_has": {
++     "slot": "freeze",
++     "family": "ManaSiphon"
++    },
++    "sim_pos": [
++     "mana_siphon",
++     "statuses.cold"
++    ]
++   }
++  },
++  {
++   "id": "mechanics-v3-C40",
++   "recipe": "fire3{burn:[ice3]}",
++   "towers": [
++    "fire3{burn:[ice3]}"
++   ],
++   "expect": {
++    "compile_slot_has": {
++     "slot": "tick",
++     "family": "ApplyStatus"
++    },
++    "sim_pos": [
++     "phase.pre_tick_damage",
++     "statuses.cold"
++    ]
++   }
++  },
++  {
++   "id": "mechanics-v3-C41",
++   "recipe": "electric5{electric_hit:[water2]}",
++   "towers": [
++    "electric5{electric_hit:[water2]}"
++   ],
++   "expect": {
++    "sim_pos": [
++     "statuses.wet",
++     "by_element.electric"
++    ],
++    "compile_has": [
++     "ApplyStatus"
++    ]
++   }
++  },
++  {
++   "id": "mechanics-v3-C45",
++   "recipe": "fire3{fire_hit:[golem3{golem_punch:[ice3]}]}",
++   "towers": [
++    "fire3{fire_hit:[golem3{golem_punch:[ice3]}]}"
++   ],
++   "expect": {
++    "compile_slot_has": {
++     "slot": "attack",
++     "family": "ApplyStatus"
++    },
++    "sim_pos": [
++     "mini_payload.attack",
++     "mini_payload.status.cold"
++    ],
++    "compile_lacks_under": {
++     "slot": "attack",
++     "family": "SummonGolem"
++    }
++   }
+   }
+  ]
+ }
+--- repo_base/rules/python/sim.py
++++ repo/rules/python/sim.py
+@@ -62,6 +62,8 @@
+     carried: list = field(default_factory=list)   # payload carried by propagation (e.g. the ticking status)
+     tag: str = "hit"
+     tower: int = 0
++    mini_attack: bool = False
++    reaction_queue: object = None
+     event_damage: float = 0.0     # damage the event itself already dealt (e.g. a DoT tick) - siphon converts it too
+ 
+ 
+@@ -92,6 +94,9 @@
+             "statuses": {}, "summons": {}, "shards": 0, "contagion": 0, "discharges": 0,
+             "ruptures": 0, "max_beetles": 0, "spread_status": 0, "rejected_events": 0,
+             "mana": 0.0, "mana_siphon": 0.0, "mana_mark": 0.0, "stones": 0,
++            "mini_payload.attack": 0, "mini_payload.status.cold": 0, "birth.pending": 0,
++            "birth.delivered_at_birth": 0, "birth.delivered_first_contact": 0,
++            "push.with_bleed": 0, "push.without_bleed": 0, "phase.pre_tick_damage": 0, "phase.before_force_move": 0,
+         }
+         s["first_kill"] = None
+         s["clear_time"] = None
+@@ -225,28 +230,32 @@
+     def spawn_mini(self, o, target, pos, ctx: Ctx):
+         p = o.params
+         x = target.x if target is not None else pos
+-        nat = [_inline_op(d, o) for d in p.get("native", [])]
++        nat = o.slots.get("attack", [])
+         kind = {"SummonVolcano": "volcano", "SummonGolem": "golem", "SummonHive": "hive", "MeteorCall": "meteor"}[o.family]
+         self.stats["summons"]["mini_" + kind] = self.stats["summons"].get("mini_" + kind, 0) + 1
+         if kind == "meteor":
+             land = x + REF["wave"]["speed_tiles_s"] * p["delay"] * 0.9
+ 
+-            def impact(land=land, nat=nat, tower=ctx.tower):
++            def impact(land=land, nat=nat, tower=ctx.tower, mini_attack=ctx.mini_attack):
+                 n = self.nearest(land, within=0.35)
+                 self.run_event(nat, n, land, self.mini_ctx(tower), carrier="impact_hit")
+             self.later(p["delay"], impact)
+             return
+         self.minis.append({"o": o, "kind": kind, "x": x + (0.5 if kind == "volcano" else 0.0), "left": p["life"],
+-                           "cd": 0.4, "t": None, "nat": nat, "tower": ctx.tower})
++                           "cd": 0.4, "t": None, "nat": nat, "tower": ctx.tower,
++                           "pending_birth": self.birth_pending(o, x, Ctx(0, {"left": BUD["applications_per_root_event"]}, tower=ctx.tower, mini_attack=ctx.mini_attack))})
+ 
+     def mini_ctx(self, tower):
+-        return Ctx(gen=0, budget={"left": BUD["applications_per_root_event"]}, tag="mini", tower=tower)
++        self.stats["mini_payload.attack"] += 1
++        return Ctx(gen=0, budget={"left": BUD["applications_per_root_event"]}, tag="mini", tower=tower, mini_attack=True)
+ 
+     def update_minis(self, dt):
+         for m in list(self.minis):
+             m["left"] -= dt
+             m["cd"] -= dt
+             if m["left"] <= 0:
++                m["alive"] = False
++                m["pending_birth"] = []
+                 self.minis.remove(m)
+                 continue
+             P = m["o"].params
+@@ -272,18 +281,21 @@
+                 m["x"] += math.copysign(min(abs(dx) - reach * 0.5, P["speed"] * dt), dx)
+             if abs(t.x - m["x"]) <= reach and m["cd"] <= 0:
+                 m["cd"] = P["attack_s"] if golem else P["bite_s"]
++                self.first_contact(m, t, Ctx(0, {"left": BUD["applications_per_root_event"]}, tower=m["tower"]))
+                 self.run_event(m["nat"], t, t.x, self.mini_ctx(m["tower"]), carrier="entity_attack")
+ 
+     def apply_payload(self, payload, e: Enemy, ctx: Ctx, carried_status_ops=()):
+-        if not e.alive or ctx.budget["left"] <= 0:
++        if (not e.alive and ctx.event_damage <= 0) or ctx.budget["left"] <= 0:
+             if ctx.budget["left"] <= 0:
+                 self.stats["rejected_events"] += 1
+             return
+         ctx.budget["left"] -= 1
+         self.stats["applications"] += 1
+-        order = {"Damage": 0, "ApplyStatus": 1, "CreateGroundField": 2, "ForceMove": 3, "ModifyIncomingDamage": 4, "ManaSiphon": 5}
++        from dataclasses import replace
++        owns_queue = ctx.reaction_queue is None
++        ctx = replace(ctx, reaction_queue=[] if owns_queue else ctx.reaction_queue)
+         before = self.stats["damage_capped"]
+-        for o in sorted(payload, key=lambda o: order[o.family]):
++        for o in payload:
+             if not e.alive:
+                 break          # a lethal hit still pays its siphon below (matches the Godot runtime)
+             f = o.family
+@@ -302,6 +314,56 @@
+                 gained = self.mana_income(dealt * o.params["siphon"], mana_node_key(ctx.tower, o.uid), o.grade)
+                 self.stats["mana"] += gained
+                 self.stats["mana_siphon"] += gained
++
++        if owns_queue:
++            self.settle_reactions(ctx, self.stats["damage_capped"] - before + ctx.event_damage)
++
++    def effect_event(self, ops, e, ctx):
++        if not ops:
++            return
++        child = Ctx(ctx.gen, ctx.budget, tower=ctx.tower, mini_attack=ctx.mini_attack)
++        if ctx.reaction_queue is not None:
++            ctx.reaction_queue.append((ops, e, child))
++        else:
++            self.run_event(ops, e, e.x, child)
++
++    def settle_reactions(self, ctx, damage):
++        pending = list(ctx.reaction_queue or [])
++        if ctx.reaction_queue is not None:
++            ctx.reaction_queue.clear()
++        for ops, e, child in pending:
++            child.event_damage = damage
++            self.run_event(ops, e, e.x, child)
++
++    @staticmethod
++    def phase_ops(ops, phase, before):
++        return [o for o in ops if (o.params.get("event_phase") == phase) == before]
++
++    def birth_pending(self, op, pos, ctx):
++        ops = op.slots.get("birth", [])
++        if not ops:
++            return []
++        delivery = op.params.get("birth_delivery", {})
++        target = self.nearest(pos, within=delivery.get("radius", 0.3))
++        if target is not None:
++            self.stats["birth.delivered_at_birth"] += 1
++            self.run_event(ops, target, target.x, ctx)
++            return []
++        if delivery.get("target_policy") == "first_contact":
++            self.stats["birth.pending"] += 1
++            return ops
++        return []
++
++    def first_contact(self, unit, target, ctx):
++        if not unit.get("alive", True) or unit.get("left", 1.0) <= 0:
++            unit["pending_birth"] = []
++            return
++        pending = unit.get("pending_birth", [])
++        if not pending or target is None or not target.alive or target.leaked:
++            return
++        unit["pending_birth"] = []
++        self.stats["birth.delivered_first_contact"] += 1
++        self.run_event(pending, target, target.x, ctx)
+ 
+     def mana_income(self, amount, src, grade):
+         """Soft cap per producing Mana node: above income_cap mana/s only over_cap_eff of the excess counts."""
+@@ -363,7 +425,7 @@
+                 self.run_event(subs, tgt, tgt.x, Ctx(gen=1, budget={"left": BUD["applications_per_root_event"]}, tower=v.get("tower", ctx.tower)), carrier="death")
+         if self.stats["first_kill"] is None:
+             self.stats["first_kill"] = round(self.t, 2)
+-        root = Ctx(gen=0, budget={"left": BUD["applications_per_root_event"]}, tag="death", tower=ctx.tower)
++        root = Ctx(gen=0, budget={"left": BUD["applications_per_root_event"]}, tag="death", tower=ctx.tower, mini_attack=ctx.mini_attack)
+         # frozen death shards (source authority: the freezing op must carry shards)
+         if self.t < e.frozen_until and e.frozen_by is not None and e.frozen_by.params.get("shards"):
+             op = e.frozen_by
+@@ -394,6 +456,9 @@
+     # -- statuses
+     def apply_status(self, e: Enemy, o, ctx: Ctx, stacks=1):
+         p, s = o.params, o.params["status"]
++        if ctx.mini_attack:
++            key = "mini_payload.status." + s
++            self.stats[key] = self.stats.get(key, 0) + 1
+         key = (s, o.uid)
+         if s in ("burn", "poison", "bleed"):   # damage-over-time: one instance per tower
+             key = (s, ctx.tower, o.uid)
+@@ -418,19 +483,19 @@
+             e.st[key] = {"op": o, "left": p["dur"], "tower": ctx.tower}
+             subs = o.slots.get("mark", [])
+             if subs:
+-                self.run_event(subs, e, e.x, Ctx(gen=ctx.gen, budget=ctx.budget, tag="apply", tower=ctx.tower), carrier="status_apply")
++                self.run_event(subs, e, e.x, Ctx(gen=ctx.gen, budget=ctx.budget, tag="apply", tower=ctx.tower, mini_attack=ctx.mini_attack), carrier="status_apply")
+         elif s in ("slow", "wet", "shred", "blind", "lit"):
+             e.st[key] = {"op": o, "pct": p.get("pct", 0.0), "left": p["dur"]}
+             subs = o.slots.get("apply", []) + o.slots.get("lit", [])
+             if subs:
+-                self.run_event(subs, e, e.x, Ctx(gen=ctx.gen, budget=ctx.budget, tag="apply", tower=ctx.tower), carrier="status_apply")
++                self.run_event(subs, e, e.x, Ctx(gen=ctx.gen, budget=ctx.budget, tag="apply", tower=ctx.tower, mini_attack=ctx.mini_attack), carrier="status_apply")
+         elif s == "stun":
+             if self.t >= e.stun_icd.get(o.uid, -1):
+                 e.stun_until = max(e.stun_until, self.t + p["dur"])
+                 e.stun_icd[o.uid] = self.t + p.get("icd", 0)
+                 subs = o.slots.get("stun", [])
+                 if subs:
+-                    self.run_event(subs, e, e.x, Ctx(gen=ctx.gen, budget=ctx.budget, tower=ctx.tower), carrier="status_apply")
++                    self.run_event(subs, e, e.x, Ctx(gen=ctx.gen, budget=ctx.budget, tower=ctx.tower, mini_attack=ctx.mini_attack), carrier="status_apply")
+         elif s == "cold":
+             v = cur or e.st.setdefault(key, {"op": o, "stacks": 0, "left": 4.0})
+             v["stacks"] += p["per_hit"]
+@@ -446,7 +511,7 @@
+                             self.freeze(n, o, p["freeze"] * 0.5, ctx, nova=True)
+                             nsubs = o.slots.get("nova", [])
+                             if nsubs:
+-                                self.run_event(nsubs, n, n.x, Ctx(gen=ctx.gen, budget=ctx.budget, tower=ctx.tower), carrier="impact_area")
++                                self.run_event(nsubs, n, n.x, Ctx(gen=ctx.gen, budget=ctx.budget, tower=ctx.tower, mini_attack=ctx.mini_attack), carrier="impact_area")
+         elif s == "charge":
+             v = cur or e.st.setdefault(key, {"op": o, "stacks": 0, "left": 4.0})
+             v["stacks"] += 1
+@@ -459,7 +524,7 @@
+                     e.stun_until = max(e.stun_until, self.t + p["stun"])
+                 subs = o.slots.get("discharge", [])
+                 if subs and e.alive:
+-                    self.run_event(subs, e, e.x, Ctx(gen=ctx.gen, budget=ctx.budget, tower=ctx.tower), carrier="threshold")
++                    self.run_event(subs, e, e.x, Ctx(gen=ctx.gen, budget=ctx.budget, tower=ctx.tower, mini_attack=ctx.mini_attack), carrier="threshold")
+         elif s == "poison":
+             mx = int(p.get("max_stacks", 1))
+             if cur:
+@@ -469,7 +534,7 @@
+                 if mx > 1 and was < mx <= cur["stacks"]:
+                     subs = o.slots.get("threshold", [])
+                     if subs:
+-                        self.run_event(subs, e, e.x, Ctx(gen=ctx.gen, budget=ctx.budget, tower=ctx.tower), carrier="threshold")
++                        self.run_event(subs, e, e.x, Ctx(gen=ctx.gen, budget=ctx.budget, tower=ctx.tower, mini_attack=ctx.mini_attack), carrier="threshold")
+             else:
+                 e.st[key] = {"op": o, "stacks": min(mx, stacks), "left": p["dur"], "next": 1.0, "gen": ctx.gen, "tower": ctx.tower}
+         elif s == "bleed":
+@@ -481,14 +546,14 @@
+                 if mx > 1 and was < mx <= cur["int"]:
+                     subs = o.slots.get("threshold", [])
+                     if subs:
+-                        self.run_event(subs, e, e.x, Ctx(gen=ctx.gen, budget=ctx.budget, tower=ctx.tower), carrier="threshold")
++                        self.run_event(subs, e, e.x, Ctx(gen=ctx.gen, budget=ctx.budget, tower=ctx.tower, mini_attack=ctx.mini_attack), carrier="threshold")
+                     if p.get("rupture"):
+                         self.stats["ruptures"] += 1
+                         cur["int"] = 1
+                         self.deal(e, p["rupture"], "blood", ctx, cause="rupture")
+                         rs = o.slots.get("rupture", [])
+                         if rs and e.alive:
+-                            self.run_event(rs, e, e.x, Ctx(gen=ctx.gen, budget=ctx.budget, tower=ctx.tower), carrier="impact_hit")
++                            self.run_event(rs, e, e.x, Ctx(gen=ctx.gen, budget=ctx.budget, tower=ctx.tower, mini_attack=ctx.mini_attack), carrier="impact_hit")
+             else:
+                 e.st[key] = {"op": o, "int": 1, "left": p["dur"], "acc": 0.0, "gen": ctx.gen, "tower": ctx.tower}
+ 
+@@ -499,7 +564,7 @@
+         self.stats["frozen"] += 1
+         subs = o.slots.get("freeze", [])
+         if subs and not nova:
+-            self.run_event(subs, e, e.x, Ctx(gen=ctx.gen, budget=ctx.budget, tag="freeze", tower=ctx.tower), carrier="threshold")
++            self.effect_event(subs, e, ctx)
+ 
+     def tick_statuses(self, e: Enemy, dt):
+         for key in list(e.st.keys()):
+@@ -522,11 +587,20 @@
+                     v["spread"] = True
+                     root = Ctx(gen=gen, budget={"left": BUD["applications_per_root_event"]}, tag="tick",
+                                carried=[op], tower=v["tower"])
++                    root.reaction_queue = []
++                    subs = op.slots.get("tick", [])
++                    pre = self.phase_ops(subs, "pre_tick_damage", True)
++                    post = self.phase_ops(subs, "pre_tick_damage", False)
++                    real0 = self.stats["damage_capped"]
++                    if pre:
++                        self.stats["phase.pre_tick_damage"] += len(pre)
++                        self.run_event(pre, e, e.x, root, carrier="dot_tick")
+                     d0 = self.stats["damage"]
+                     self.deal(e, dmg, el, root, cause=f"{s}_tick")
+                     root.event_damage = self.stats["damage"] - d0
+-                    if e.alive:
+-                        self.run_event(op.slots.get("tick", []), e, e.x, root, carrier="dot_tick")
++                    if e.alive and post:
++                        self.run_event(post, e, e.x, root, carrier="dot_tick")
++                    self.settle_reactions(root, self.stats["damage_capped"] - real0)
+                     if not e.alive:
+                         return
+             if v["left"] <= 0 and key in e.st:
+@@ -557,16 +631,24 @@
+                                          v["gen"], "fire_trail", v["tower"], next_tick=self.t + 0.3), "burn")
+ 
+     def push(self, e: Enemy, o, ctx: Ctx):
++        subs = o.slots.get("push", [])
++        pre = self.phase_ops(subs, "before_force_move", True)
++        if pre:
++            self.stats["phase.before_force_move"] += len(pre)
++            self.run_event(pre, e, e.x, Ctx(ctx.gen, ctx.budget, tower=ctx.tower, mini_attack=ctx.mini_attack))
++        if not e.alive:
++            return
+         d = o.params["dist"] * min(1.0, ctx.power)
+         if e.has("burn"):
+             d *= INTER["burning_push"]["effect"]["dist_mult"]
+         if self.t < e.frozen_until:
+             d *= INTER["frozen_pushed_short"]["effect"]["dist_mult"]
++        self.stats["push.with_bleed" if e.has("bleed") else "push.without_bleed"] += 1
+         self.stats["pushed_tiles"] += d
+         self.move(e, d, forced=True, ctx=ctx)
+-        subs = o.slots.get("push", [])
+-        if subs and e.alive:
+-            self.run_event(subs, e, e.x, Ctx(gen=ctx.gen, budget=ctx.budget, tower=ctx.tower), carrier="forced_move")
++        post = self.phase_ops(subs, "before_force_move", False)
++        if post and e.alive:
++            self.run_event(post, e, e.x, Ctx(gen=ctx.gen, budget=ctx.budget, tower=ctx.tower, mini_attack=ctx.mini_attack), carrier="forced_move")
+ 
+     # -- fields
+     def make_field(self, x, o, ctx: Ctx):
+@@ -587,9 +669,8 @@
+     def propagate(self, p, carry, target, pos, ctx: Ctx):
+         fam, P = p.family, p.params
+         visited = {target.id} if target else set()
+-        # v2: every hop / fragment / area target of THIS propagator receives the carried payload first; their own
+-        # sub-events (nested grafts, weaker by depth) run afterwards, so deep grafts never starve the stronger
+-        # shallow hops of the root event budget. v1 ran each sub-event right after its hop.
++        # v2: selected enablers merge with the carried payload for one target application.
++        # Remaining nested sub-events stay breadth-first. v1 delivers those after each hop.
+         deferred = [] if resolver.model(SPEC) == "v2" else None
+ 
+         def sub(ops, n, c, carrier):
+@@ -598,9 +679,24 @@
+             else:
+                 deferred.append((ops, n, c, carrier))
+ 
++        def transfer(carry, ops, n, c, carrier):
++            pre = self.gate(self.phase_ops(ops, "pre_damage", True), c)
++            post = self.phase_ops(ops, "pre_damage", False)
++            # Stable merge of compiler order, with carried ops winning equal priority like Godot.
++            merged, i, j = [], 0, 0
++            while i < len(carry) or j < len(pre):
++                if j >= len(pre) or (i < len(carry) and carry[i].params.get("event_order", 1050) <= pre[j].params["event_order"]):
++                    merged.append(carry[i])
++                    i += 1
++                else:
++                    merged.append(pre[j])
++                    j += 1
++            self.apply_payload(merged, n, c)
++            sub(post, n, c, carrier)
++
+         def nxt(power):
+             self.diag["prop_targets"][p.depth] = self.diag["prop_targets"].get(p.depth, 0) + 1
+-            return Ctx(gen=ctx.gen + 1, budget=ctx.budget, power=power, tower=ctx.tower)
++            return Ctx(gen=ctx.gen + 1, budget=ctx.budget, power=power, tower=ctx.tower, mini_attack=ctx.mini_attack)
+         if fam == "ChainTransfer":
+             cur = target
+             for k in range(1, int(P["hops"]) + 1):
+@@ -612,8 +708,7 @@
+                     break
+                 visited.add(n.id)
+                 c = nxt(ctx.power * P["power"] ** k)
+-                self.apply_payload(carry, n, c)
+-                sub(p.slots.get("jump", []), n, c, "retarget")
++                transfer(carry, p.slots.get("jump", []), n, c, "retarget")
+                 self._hop(p.verb or "seker")
+                 cur = n
+         elif fam == "Pierce":
+@@ -623,8 +718,7 @@
+                     break
+                 visited.add(n.id)
+                 c = nxt(ctx.power * P["power"] ** k)
+-                self.apply_payload(carry, n, c)
+-                sub(p.slots.get("pierce", []), n, c, "retarget")
++                transfer(carry, p.slots.get("pierce", []), n, c, "retarget")
+                 self._hop("ışın deler")
+         elif fam == "AreaImpact":
+             # carried payload hits the others; the area's own grafts hit everyone inside (main target too)
+@@ -633,8 +727,9 @@
+                 if abs(n.x - pos) > P["r"] and n.id not in visited:
+                     continue
+                 if n.id not in visited:
+-                    self.apply_payload(carry, n, c)
+-                sub(p.slots.get("area", []), n, c, "impact_area")
++                    transfer(carry, p.slots.get("area", []), n, c, "impact_area")
++                else:
++                    sub(p.slots.get("area", []), n, c, "impact_area")
+         elif fam == "SpawnFragments":
+             for i in range(int(P["n"])):
+                 n = self.nearest(pos, exclude=visited, within=1.0)
+@@ -642,8 +737,7 @@
+                     break
+                 visited.add(n.id)
+                 c = nxt(ctx.power * P["frac"])
+-                self.apply_payload(carry, n, c)
+-                sub(p.slots.get("fragment", []), n, c, "retarget")
++                transfer(carry, p.slots.get("fragment", []), n, c, "retarget")
+                 self._hop("parça")
+         elif fam == "MultiImpact":
+             for i in range(int(P["n"])):
+@@ -653,8 +747,7 @@
+                     continue
+                 visited.add(n.id)
+                 c = nxt(ctx.power * P["frac"])
+-                self.apply_payload(carry, n, c)
+-                sub(p.slots.get("mini", []), n, c, "impact_hit")
++                transfer(carry, p.slots.get("mini", []), n, c, "impact_hit")
+         for ops, n, c, carrier in deferred or []:
+             self.run_event(ops, n, n.x, c, carrier=carrier)
+ 
+@@ -865,6 +958,7 @@
+                 b["x"] += math.copysign(min(abs(dx) - 0.1, P["speed"] * dt), dx)
+             if abs(t.x - b["x"]) <= 0.3 and b["cd"] <= 0:
+                 b["cd"] = P["bite_s"]
++                w.first_contact(b, t, self.root_ctx("birth"))
+                 was = t.alive
+                 w.run_event(self.hit_ops, t, t.x, self.root_ctx("bite"), carrier="entity_attack")
+                 if was and not t.alive and P.get("brood") and h["extra"] < BUD["extra_beetles_from_brood"]:
+@@ -873,11 +967,10 @@
+ 
+     def spawn_beetle(self, h):
+         w = self.w
+-        self.beetles.append({"x": h["x"], "cd": 0.0, "t": None})
+-        subs = self.summon.slots.get("birth", [])
+-        if subs:
+-            for e in [e for e in w.alive() if abs(e.x - h["x"]) <= 0.3]:
+-                w.run_event(subs, e, e.x, self.root_ctx("birth"), carrier="spawn")
++        b = {"x": h["x"], "cd": 0.0, "t": None}
++        b["pending_birth"] = w.birth_pending(self.summon, h["x"], self.root_ctx("birth"))
++        self.beetles.append(b)
++
+ 
+ 
+ def simulate(recipes, **kw) -> dict:
+--- repo_base/scripts/combat.gd
++++ repo/scripts/combat.gd
+@@ -7,7 +7,6 @@
+ const Towers := preload("res://scripts/towers.gd")
+ const PAYLOAD := ["Damage", "ApplyStatus", "ForceMove", "CreateGroundField", "ModifyIncomingDamage", "ManaSiphon"]
+ const PROPAGATORS := ["ChainTransfer", "Pierce", "AreaImpact", "SpawnFragments", "MultiImpact"]
+-const ORDER := {"Damage": 0, "ApplyStatus": 1, "CreateGroundField": 2, "ForceMove": 3, "ModifyIncomingDamage": 4, "ManaSiphon": 5}
+ 
+ var game                      # game.gd (now, enemies, add_mana, add_stones, vfx)
+ var BUD: Dictionary
+@@ -43,7 +42,7 @@
+ 
+ 
+ func child_ctx(ctx: Dictionary, gen: int, power: float) -> Dictionary:
+-	return {"gen": gen, "budget": ctx.budget, "power": power, "carried": [], "tower": ctx.tower, "event_damage": 0.0}
++	return {"gen": gen, "budget": ctx.budget, "power": power, "carried": [], "tower": ctx.tower, "event_damage": 0.0, "mini_attack": ctx.get("mini_attack", false)}
+ 
+ 
+ func tower_owner(id: int):
+@@ -126,6 +125,7 @@
+ 		elif o.family in PROPAGATORS:
+ 			props.append(o)
+ 		elif o.params.get("mini", 0):
++			graft_trigger(o, target, ctx)
+ 			minis.spawn(o, target, pos, ctx)
+ 	if target != null:
+ 		apply_payload(payload, target, ctx)
+@@ -134,25 +134,25 @@
+ 		if v2 and int(ctx.budget.left) <= 0:
+ 			break                      # the root event budget is spent: nothing downstream could apply anything
+ 		if int(ctx.gen) < gen_limit(p):
++			graft_trigger(p, target, ctx)
+ 			propagate(p, carry, target, pos, ctx)
+ 
+ 
+ func apply_payload(payload: Array, e, ctx: Dictionary) -> void:
+-	if not e.alive or int(ctx.budget.left) <= 0:
++	if (not e.alive and float(ctx.event_damage) <= 0.0) or int(ctx.budget.left) <= 0:
+ 		return
+ 	ctx.budget.left = int(ctx.budget.left) - 1
+-	# stable by family priority: equal priorities keep the compiled order, like Python's sorted() (parity C1:
+-	# an unstable sort could run Wet before Burn and douse it)
+-	var buckets := [[], [], [], [], [], []]
++	# The compiler already scheduled this event. A local reaction queue lets a pre-damage threshold
++	# emit after the enclosing hit settles, including its actual damage on a lethal hit.
++	ctx = ctx.duplicate(false)
++	var owns_queue := not ctx.has("reaction_queue")
++	if owns_queue:
++		ctx["reaction_queue"] = []
++	var before := damage_real
+ 	for o in payload:
+-		buckets[ORDER[o.family]].append(o)
+-	var sorted := []
+-	for b in buckets:
+-		sorted.append_array(b)
+-	var before := damage_real
+-	for o in sorted:
+-		if not e.alive:
+-			break
++		if not e.alive and o.family != "ManaSiphon":
++			continue
++		graft_trigger(o, e, ctx)
+ 		match o.family:
+ 			"Damage":
+ 				deal(e, float(o.params.amount) * float(ctx.power), o.params.element, ctx)
+@@ -167,6 +167,71 @@
+ 	for o in payload:
+ 		if o.family == "ManaSiphon":
+ 			game.economy.rune_income(dealt * float(o.params.siphon), mana_node_key(int(ctx.tower), o.uid), int(o.grade), int(ctx.tower), e.global_position, "siphon")
++
++	if owns_queue:
++		settle_reactions(ctx, damage_real - before + float(ctx.event_damage))
++
++
++func graft_trigger(o: Dictionary, e, ctx: Dictionary) -> void:
++	if int(o.get("depth", 0)) <= 0:
++		return
++	count("graft_trigger")
++	if e != null:
++		game.vfx.graft_pulse(e, str(o.get("rune", "mana")))
++
++
++## Every reaction runs at most once; a held queue is owned by the enclosing tick/hit event.
++func effect_event(ops: Array, e, ctx: Dictionary) -> void:
++	if ops.is_empty():
++		return
++	if ctx.has("reaction_queue"):
++		ctx.reaction_queue.append({"ops": ops, "target": e, "ctx": child_ctx(ctx, ctx.gen, 1.0)})
++	else:
++		run_event(ops, e, e.tile_pos(), child_ctx(ctx, ctx.gen, 1.0))
++
++
++func settle_reactions(ctx: Dictionary, damage: float) -> void:
++	var pending: Array = ctx.get("reaction_queue", [])
++	# Clear before dispatch: child events cannot redeliver this record.
++	var events := pending.duplicate(false)
++	pending.clear()
++	for record in events:
++		record.ctx.event_damage = damage
++		run_event(record.ops, record.target, record.target.tile_pos(), record.ctx)
++
++
++## A slot is split by its COMPILED phase; no status/family lookup in runtime scheduling.
++func phase_ops(ops: Array, phase: String, before: bool) -> Array:
++	return ops.filter(func(o): return (str(o.params.get("event_phase", "")) == phase) == before)
++
++
++## M03: one record per entity. Consume before dispatch, so even a lethal first contact cannot replay it.
++func birth_pending(op: Dictionary, pos: Vector2, ctx: Dictionary) -> Array:
++	var ops: Array = op.slots.get("birth", [])
++	if ops.is_empty():
++		return []
++	var delivery: Dictionary = op.params.get("birth_delivery", {})
++	var target = nearest(pos, {}, float(delivery.get("radius", 0.3)))
++	if target != null:
++		count("birth.delivered_at_birth")
++		run_event(ops, target, target.tile_pos(), ctx)
++		return []
++	if delivery.get("target_policy", "") == "first_contact":
++		count("birth.pending")
++		return ops
++	return []
++
++
++func first_contact(unit: Dictionary, target, ctx: Dictionary) -> void:
++	if not unit.get("alive", true) or float(unit.get("left", 1.0)) <= 0.0:
++		unit["pending_birth"] = []
++		return
++	var pending: Array = unit.get("pending_birth", [])
++	if pending.is_empty() or target == null or not target.alive or target.leaked:
++		return
++	unit["pending_birth"] = []
++	count("birth.delivered_first_contact")
++	run_event(pending, target, target.tile_pos(), ctx)
+ 
+ 
+ ## One income cap per producing Mana rune node: tower + the node's path in the recipe (uid without the op key),
+@@ -273,6 +338,8 @@
+ 	var p: Dictionary = o.params
+ 	var s: String = p.status
+ 	count("status." + s)
++	if ctx.get("mini_attack", false):
++		count("mini_payload.status." + s)
+ 	# Damage-over-time statuses are one instance PER TOWER (two towers with the same recipe both burn / poison /
+ 	# bleed, each with its own clock and credit); utility statuses (slow, wet, shred, blind, lit, mark) keep one
+ 	# instance per recipe node and the strongest wins, so they never multiply.
+@@ -408,7 +475,7 @@
+ 	game.vfx.freeze(e, dur)
+ 	var subs: Array = o.slots.get("freeze", [])
+ 	if not subs.is_empty() and not nova:
+-		run_event(subs, e, e.tile_pos(), child_ctx(ctx, ctx.gen, 1.0))
++		effect_event(subs, e, ctx)
+ 
+ 
+ func tick_statuses(e, dt: float) -> void:
+@@ -439,12 +506,21 @@
+ 				v.spread = true
+ 				var root := ctx_new(v.tower, gen)
+ 				root.carried = [op]
++				root["reaction_queue"] = []
++				var subs: Array = op.slots.get("tick", [])
++				var pre := phase_ops(subs, "pre_tick_damage", true)
++				var post := phase_ops(subs, "pre_tick_damage", false)
++				var real0 := damage_real
++				if not pre.is_empty():
++					count("phase.pre_tick_damage", pre.size())
++					run_event(pre, e, e.tile_pos(), root)
+ 				var d0 := damage_total
+ 				deal(e, dmg, el, root)
+ 				root.event_damage = damage_total - d0
+ 				game.vfx.tick(e, el)
+-				if e.alive:
+-					run_event(op.slots.get("tick", []), e, e.tile_pos(), root)
++				if e.alive and not post.is_empty():
++					run_event(post, e, e.tile_pos(), root)
++				settle_reactions(root, damage_real - real0)
+ 				if not e.alive:
+ 					return
+ 				if rate == 1.0:
+@@ -488,17 +564,25 @@
+ 
+ 
+ func push(e, o: Dictionary, ctx: Dictionary) -> void:
++	var subs: Array = o.slots.get("push", [])
++	var pre := phase_ops(subs, "before_force_move", true)
++	if not pre.is_empty():
++		count("phase.before_force_move", pre.size())
++		run_event(pre, e, e.tile_pos(), child_ctx(ctx, ctx.gen, 1.0))
++	if not e.alive:
++		return
+ 	var d := float(o.params.dist) * minf(1.0, float(ctx.power))
+ 	if e.has("burn"):
+ 		d *= float(INTER.burning_push.effect.dist_mult)
+ 	if game.now < e.frozen_until:
+ 		d *= float(INTER.frozen_pushed_short.effect.dist_mult)
+ 	count("push")
++	count("push.with_bleed" if e.has("bleed") else "push.without_bleed")
+ 	game.vfx.push(e)
+ 	move(e, d, true)
+-	var subs: Array = o.slots.get("push", [])
+-	if not subs.is_empty() and e.alive:
+-		run_event(subs, e, e.tile_pos(), child_ctx(ctx, ctx.gen, 1.0))
++	var post := phase_ops(subs, "before_force_move", false)
++	if not post.is_empty() and e.alive:
++		run_event(post, e, e.tile_pos(), child_ctx(ctx, ctx.gen, 1.0))
+ 
+ 
+ # ------------------------------------------------------------------ fields
+@@ -564,8 +648,8 @@
+ 	if target != null:
+ 		visited[target.eid] = true
+ 	var origin = target
+-	# v2: every target of THIS propagator gets the carried payload first; their own sub-events (nested grafts,
+-	# weaker by depth) run afterwards, so deep grafts never starve the stronger hops of the root event budget.
++	# v2: selected enablers merge with each target's carried payload. Remaining nested sub-events
++	# run breadth-first, so deep grafts do not consume the stronger hops' budget first.
+ 	var deferred: Array = []
+ 	match p.family:
+ 		"ChainTransfer":
+@@ -582,8 +666,7 @@
+ 				visited[n.eid] = true
+ 				var c := child_ctx(ctx, ctx.gen + 1, float(ctx.power) * pow(float(P.power), k))
+ 				game.vfx.link(cur.global_position, n.global_position, _carry_element(carry), (str(p.get("verb", "")) if str(p.get("verb", "")) != "" else "seker"))
+-				apply_payload(carry, n, c)
+-				_sub(deferred, p.slots.get("jump", []), n, c)
++				_transfer(deferred, carry, p.slots.get("jump", []), n, c)
+ 				cur = n
+ 		"Pierce":
+ 			for k in range(1, int(P.n) + 1):
+@@ -593,8 +676,7 @@
+ 				visited[n.eid] = true
+ 				var c := child_ctx(ctx, ctx.gen + 1, float(ctx.power) * pow(float(P.power), k))
+ 				game.vfx.link(origin.global_position if origin else Vector3(pos.x * 2, 0.6, pos.y * 2), n.global_position, "light", "ışın deler")
+-				apply_payload(carry, n, c)
+-				_sub(deferred, p.slots.get("pierce", []), n, c)
++				_transfer(deferred, carry, p.slots.get("pierce", []), n, c)
+ 		"AreaImpact":
+ 			var c := child_ctx(ctx, ctx.gen + 1, float(ctx.power) * float(P.frac))
+ 			game.vfx.area(Vector3(pos.x * 2.0, 0.05, pos.y * 2.0), float(P.r), _carry_element(carry))
+@@ -603,8 +685,9 @@
+ 				if not inside and not visited.has(n.eid):
+ 					continue
+ 				if not visited.has(n.eid):
+-					apply_payload(carry, n, c)
+-				_sub(deferred, p.slots.get("area", []), n, c)
++					_transfer(deferred, carry, p.slots.get("area", []), n, c)
++				else:
++					_sub(deferred, p.slots.get("area", []), n, c)
+ 		"SpawnFragments":
+ 			for i in int(P.n):
+ 				var n = nearest(pos, visited, 1.0)
+@@ -613,8 +696,7 @@
+ 				visited[n.eid] = true
+ 				var c := child_ctx(ctx, ctx.gen + 1, float(ctx.power) * float(P.frac))
+ 				game.vfx.shard(Vector3(pos.x * 2.0, 0.3, pos.y * 2.0), n, i, _carry_element(carry))
+-				apply_payload(carry, n, c)
+-				_sub(deferred, p.slots.get("fragment", []), n, c)
++				_transfer(deferred, carry, p.slots.get("fragment", []), n, c)
+ 		"MultiImpact":
+ 			for i in int(P.n):
+ 				var sgn := 1.0 if i % 2 == 0 else -1.0
+@@ -626,10 +708,28 @@
+ 					continue
+ 				visited[n.eid] = true
+ 				var c := child_ctx(ctx, ctx.gen + 1, float(ctx.power) * float(P.frac))
+-				apply_payload(carry, n, c)
+-				_sub(deferred, p.slots.get("mini", []), n, c)
++				_transfer(deferred, carry, p.slots.get("mini", []), n, c)
+ 	for d in deferred:
+ 		run_event(d[0], d[1], d[1].tile_pos(), d[2])
++
++
++## A propagated target receives its slot's compiled enablers in the SAME payload application as the
++## transferred hit. Other sub-events stay breadth-first; the target still costs one application.
++func _transfer(deferred: Array, carry: Array, ops: Array, n, c: Dictionary) -> void:
++	var pre: Array = minis.gate(phase_ops(ops, "pre_damage", true), c)
++	var post := phase_ops(ops, "pre_damage", false)
++	var merged: Array = []
++	var i := 0
++	var j := 0
++	while i < carry.size() or j < pre.size():
++		if j >= pre.size() or (i < carry.size() and int(carry[i].params.get("event_order", 1050)) <= int(pre[j].params.event_order)):
++			merged.append(carry[i])
++			i += 1
++		else:
++			merged.append(pre[j])
++			j += 1
++	apply_payload(merged, n, c)
++	_sub(deferred, post, n, c)
+ 
+ 
+ func _sub(deferred: Array, ops: Array, n, c: Dictionary) -> void:
+--- repo_base/scripts/locale/en.json
++++ repo/scripts/locale/en.json
+@@ -366,6 +366,31 @@
+     "default": "bounces"
+   },
+   "templates": {
++    "slot_trigger_freeze": "Grafts trigger on the enemy when it freezes.",
++    "slot_trigger_burn_tick": "Grafts trigger on the burning enemy on every burn tick.",
++    "slot_trigger_frozen_death": "When a frozen enemy dies, grafts trigger on enemies hit by its shards.",
++    "slot_trigger_discharge": "Grafts trigger on the charged enemy when its charge discharges.",
++    "slot_trigger_poison_tick": "Grafts trigger on the poisoned enemy on every poison tick.",
++    "slot_trigger_poison_cap": "Grafts trigger on the poisoned enemy when its poison stacks reach the cap.",
++    "slot_trigger_bleed_cap": "Grafts trigger on the bleeding enemy when its bleed intensity reaches the cap.",
++    "slot_trigger_stun": "Grafts trigger on the enemy when this ability stuns it.",
++    "slot_trigger_crystal_death": "When the marked enemy dies and crystallizes, grafts trigger on a nearby enemy.",
++    "slot_trigger_projectile_hit": "Grafts trigger on every hit, on the enemy hit.",
++    "slot_trigger_dot_tick": "Grafts trigger on the affected enemy on every damage tick.",
++    "slot_trigger_status_apply": "Grafts trigger on the enemy when this status is applied.",
++    "slot_trigger_threshold": "Grafts trigger on the affected enemy when this ability reaches its threshold.",
++    "slot_trigger_retarget": "Grafts trigger on each new enemy reached by this effect.",
++    "slot_trigger_impact_area": "Grafts trigger on every enemy hit by this area effect.",
++    "slot_trigger_movement": "Grafts trigger on the bleeding enemy whenever it moves one tile.",
++    "slot_trigger_impact_hit": "Grafts trigger on each enemy hit by this impact.",
++    "slot_trigger_entity_attack": "Grafts trigger on the enemy hit by each summon attack.",
++    "slot_trigger_field": "Grafts trigger on enemies affected by each ground-field tick.",
++    "slot_trigger_defense": "Grafts trigger on the attacking enemy when the summon takes a hit.",
++    "slot_trigger_spawn": "Grafts trigger on the target when a summon is born, or on its first attack if no target exists at birth.",
++    "slot_trigger_mark": "Grafts trigger on the enemy when the swarm selects its focus target.",
++    "slot_trigger_death": "Grafts trigger when an enemy affected by this ability dies.",
++    "slot_trigger_heal": "Grafts trigger on the affected enemy when it receives healing.",
++    "slot_trigger_forced_move": "Grafts trigger on the enemy when this ability pushes it.",
+     "spec_load": "Cannot load rune mechanics: {path}",
+     "error": "{code}: {message}",
+     "parse_unparsable": "unparsable recipe: {text}",
+--- repo_base/scripts/locale/tr.json
++++ repo/scripts/locale/tr.json
+@@ -366,6 +366,31 @@
+     "default": "seker"
+   },
+   "templates": {
++    "slot_trigger_freeze": "Aşılar, düşman donduğu anda o düşmanda tetiklenir.",
++    "slot_trigger_burn_tick": "Aşılar, yanmanın her tikinde yanan düşmanda tetiklenir.",
++    "slot_trigger_frozen_death": "Donmuş bir düşman öldüğünde aşılar, parçalarının vurduğu düşmanlarda tetiklenir.",
++    "slot_trigger_discharge": "Aşılar, yük boşaldığında yüklü düşmanda tetiklenir.",
++    "slot_trigger_poison_tick": "Aşılar, zehrin her tikinde zehirli düşmanda tetiklenir.",
++    "slot_trigger_poison_cap": "Aşılar, zehir yığınları sınıra ulaştığında zehirli düşmanda tetiklenir.",
++    "slot_trigger_bleed_cap": "Aşılar, kanama yoğunluğu sınıra ulaştığında kanayan düşmanda tetiklenir.",
++    "slot_trigger_stun": "Aşılar, bu yetenek düşmanı sersemlettiğinde o düşmanda tetiklenir.",
++    "slot_trigger_crystal_death": "İşaretli düşman ölüp kristalleştiğinde aşılar yakındaki bir düşmanda tetiklenir.",
++    "slot_trigger_projectile_hit": "Aşılar, her isabette vurulan düşmanda tetiklenir.",
++    "slot_trigger_dot_tick": "Aşılar, her hasar tikinde etkilenen düşmanda tetiklenir.",
++    "slot_trigger_status_apply": "Aşılar, bu durum uygulandığında etkilenen düşmanda tetiklenir.",
++    "slot_trigger_threshold": "Aşılar, bu yetenek eşiğine ulaştığında etkilenen düşmanda tetiklenir.",
++    "slot_trigger_retarget": "Aşılar, bu etkinin ulaştığı her yeni düşmanda tetiklenir.",
++    "slot_trigger_impact_area": "Aşılar, bu alan etkisinin vurduğu her düşmanda tetiklenir.",
++    "slot_trigger_movement": "Aşılar, kanayan düşman her bir karo ilerlediğinde o düşmanda tetiklenir.",
++    "slot_trigger_impact_hit": "Aşılar, bu darbenin vurduğu her düşmanda tetiklenir.",
++    "slot_trigger_entity_attack": "Aşılar, çağrılanın her saldırısında vurulan düşmanda tetiklenir.",
++    "slot_trigger_field": "Aşılar, zemin alanının her tikinde etkilenen düşmanlarda tetiklenir.",
++    "slot_trigger_defense": "Aşılar, çağrılan darbe aldığında saldıran düşmanda tetiklenir.",
++    "slot_trigger_spawn": "Aşılar, çağrılan doğduğunda hedefte; doğumda hedef yoksa ilk saldırısında tetiklenir.",
++    "slot_trigger_mark": "Aşılar, sürü odak hedefini seçtiğinde o düşmanda tetiklenir.",
++    "slot_trigger_death": "Aşılar, bu yeteneğin etkilediği düşman öldüğünde tetiklenir.",
++    "slot_trigger_heal": "Aşılar, etkilenen düşman iyileşme aldığında o düşmanda tetiklenir.",
++    "slot_trigger_forced_move": "Aşılar, bu yetenek düşmanı ittiğinde o düşmanda tetiklenir.",
+     "spec_load": "Cannot load rune mechanics: {path}",
+     "error": "{code}: {message}",
+     "parse_unparsable": "unparsable recipe: {text}",
+--- repo_base/scripts/minis.gd
++++ repo/scripts/minis.gd
+@@ -1,7 +1,7 @@
+ extends RefCounted
+ ## Decision 16 runtime (twin of sim.World.gate / spawn_mini / update_minis): rate-limited grafts and mini summons.
+-## A grafted summon op (params.mini) spawns a small, short-lived summon at the event's target; its attacks deal
+-## params.native (the donor's own Damage × power) as fresh root events owned by the tower. Off-carrier ops
++## A grafted summon op (params.mini) spawns a small, short-lived summon at the event's target; its attacks run
++## slots.attack (allowed compiled donor effects + grafts) as fresh root events owned by the tower. Off-carrier ops
+ ## (params.off_carrier) and mini summons run at most once per cooldown per tower and graft node.
+ 
+ const KINDS := {"SummonVolcano": "volcano", "SummonGolem": "golem", "SummonHive": "hive", "MeteorCall": "meteor"}
+@@ -46,10 +46,7 @@
+ 	var P: Dictionary = o.params
+ 	var kind: String = KINDS[o.family]
+ 	spawned[kind] = int(spawned.get(kind, 0)) + 1
+-	var nat: Array = []
+-	for d in P.get("native", []):
+-		nat.append({"family": d.family, "uid": o.uid + ".native." + d.family, "params": {"amount": float(d.amount), "element": d.element},
+-			"slots": {}, "rune": o.rune, "grade": o.grade, "depth": o.depth})
++	var nat: Array = o.slots.get("attack", [])
+ 	var tower := int(ctx.tower)
+ 	var owner = combat.tower_owner(tower)
+ 	var source_power: float = owner.power_mult() if owner != null else 1.0
+@@ -61,7 +58,7 @@
+ 		lead = game.cell_world(game.wb.world_to_cell(lead))
+ 		game.vfx.meteor(lead, float(P.delay), func():
+ 			var tp := Vector2(lead.x, lead.z) * 0.5
+-			combat.run_event(nat, combat.nearest(tp, {}, 0.45), tp, combat.ctx_new(tower, 0, null, source_power))
++			combat.run_event(nat, combat.nearest(tp, {}, 0.45), tp, attack_ctx(tower, source_power))
+ 		)
+ 		return
+ 	var m := {"power": source_power, "kind": kind, "tower": tower, "left": float(P.life), "cd": 0.4, "t": null, "nat": nat, "P": P, "bug": null}
+@@ -74,6 +71,7 @@
+ 		if kind == "hive":
+ 			m.bpos = m.pos + Vector3(0, 0.6, 0)
+ 			m.bug = game.vfx.summon("summons/bug.glb", m.bpos, 0.8 * SCALE, tower)
++	m["pending_birth"] = combat.birth_pending(o, Vector2(m.pos.x, m.pos.z) * 0.5, combat.ctx_new(tower, 0, null, source_power))
+ 	list.append(m)
+ 
+ 
+@@ -100,7 +98,7 @@
+ 						game.vfx.lava_blob(m.pos + Vector3(0, 0.6, 0), t, float(P.flight), func():
+ 							var tt = instance_from_id(tid)
+ 							if tt != null and tt.alive and not tt.leaked:
+-								combat.run_event(nat, tt, tt.tile_pos(), combat.ctx_new(tower, 0, null, power))
++								combat.run_event(nat, tt, tt.tile_pos(), attack_ctx(tower, power))
+ 						)
+ 			"golem":
+ 				_melee(m, m.pos, 4.0, 0.5, float(P.attack_s), dt)
+@@ -132,10 +130,13 @@
+ 	if d.length() <= reach_w and m.cd <= 0.0:
+ 		m.cd = every / _speed(int(m.tower))
+ 		game.vfx.punch(m.node if m.kind == "golem" else m.bug)
+-		combat.run_event(m.nat, t, t.tile_pos(), combat.ctx_new(m.tower, 0, null, float(m.power)))
++		combat.first_contact(m, t, combat.ctx_new(m.tower, 0, null, float(m.power)))
++		combat.run_event(m.nat, t, t.tile_pos(), attack_ctx(m.tower, float(m.power)))
+ 
+ 
+ func _remove(m: Dictionary) -> void:
++	m["alive"] = false
++	m["pending_birth"] = []
+ 	game.vfx.unsummon(m.node)
+ 	if m.bug != null:
+ 		game.vfx.unsummon(m.bug)
+@@ -158,3 +159,10 @@
+ func _speed(tower: int) -> float:
+ 	var owner = combat.tower_owner(tower)
+ 	return owner.attack_speed() if owner != null else 1.0
++
++
++func attack_ctx(tower: int, power: float) -> Dictionary:
++	var ctx: Dictionary = combat.ctx_new(tower, 0, null, power)
++	ctx["mini_attack"] = true
++	combat.count("mini_payload.attack")
++	return ctx
+--- repo_base/scripts/rune_lib.gd
++++ repo/scripts/rune_lib.gd
+@@ -308,6 +308,7 @@
+ 	var ops := _compile_node(root, 0, 1.0, "", "", "r", rejected, notes)
+ 	if model() == "v2":
+ 		_widen(ops)
++	_plan_event(ops)
+ 	if ops.is_empty():
+ 		return _error("empty", canonical(root))
+ 	return {"canonical": canonical(root), "ops": ops, "rejected": rejected, "notes": notes, "root": root}
+@@ -392,7 +393,60 @@
+ 				tgt.slots[a.slot] = []
+ 			tgt.slots[a.slot].append_array(children)
+ 			tgt.slot_meta[a.slot] = {"carrier": car, "ability": a.id, "verb": cverb}
++	for op in order:
++		if op.params.get("mini", 0):
++			op.slots["attack"] = _mini_attack(out)
++			op.slot_meta["attack"] = {"carrier": "entity_attack"}
++			var delivery: Dictionary = spec.event_delivery.get("spawn", {})
++			if op.slots.has("birth"):
++				op.params["birth_delivery"] = delivery.duplicate(true)
+ 	return out
++
++## Copy allowed attack effects only. Summons are excluded at EVERY level, including future nested donors.
++func _mini_attack(ops: Array) -> Array:
++	var out: Array = []
++	var ms: Dictionary = spec.graft_everywhere.mini_summon
++	for op in ops:
++		if op.family not in ms.attack_families:
++			continue
++		var copy: Dictionary = op.duplicate(true)
++		copy.params = _mul(copy.params, float(ms.power))
++		for slot in op.slots:
++			copy.slots[slot] = _mini_attack(op.slots[slot])
++		out.append(copy)
++	return out
++
++## Compile the stable execution order once; combat never makes family/status scheduling decisions.
++func _plan_event(ops: Array, carrier := "") -> void:
++	var phases: Dictionary = spec.event_phases
++	var consumers: Array = []
++	for op in ops:
++		consumers.append(op.family + ":" + str(op.params.get("element", op.params.get("status", ""))))
++	for op in ops:
++		var key: String = op.family + (":" + str(op.params.status) if op.params.has("status") else "")
++		var phase: String = phases.families.get(op.family, "after_effect")
++		if op.family == "ApplyStatus":
++			var rule = phases.statuses.get(op.params.status, phase)
++			if rule is Dictionary:
++				if rule.before.any(func(key): return key in consumers):
++					phase = rule.phase
++			else:
++				phase = rule
++		phase = phases.carriers.get(carrier, {}).get(key, phase)
++		op.params["event_phase"] = phase
++		op.params["event_order"] = int(phases.order[phase]) * 100 + (int(phases.status_priority.get(op.params.get("status", ""), 50)) if phase in ["pre_damage", "pre_tick_damage"] else 50)
++		for slot in op.slots:
++			_plan_event(op.slots[slot], str(op.slot_meta.get(slot, {}).get("carrier", "")))
++		if op.slots.has("birth"):
++			op.params["birth_delivery"] = spec.event_delivery.spawn.duplicate(true)
++	# Insertion sort is stable, including equal-family siblings. No rune-pair logic.
++	for i in range(1, ops.size()):
++		var j := i
++		while j > 0 and int(ops[j].params.event_order) < int(ops[j - 1].params.event_order):
++			var prev = ops[j - 1]
++			ops[j - 1] = ops[j]
++			ops[j] = prev
++			j -= 1
+ 
+ func _diminish(ops: Array, depth: int) -> void:
+ 	var mult: Array = spec.coefficients.sibling_same_damage
+@@ -674,7 +728,12 @@
+ 	var n: Dictionary = c.root
+ 	var r: Dictionary = spec.runes[n.rune]
+ 	var by_path: Dictionary = {}
++	var presented_uids: Dictionary = {}
+ 	for o in walk(c.ops):
++		# Mini attack payloads copy recipe ops; present each authored op once.
++		if presented_uids.has(o.uid):
++			continue
++		presented_uids[o.uid] = true
+ 		# Python uid.rsplit('.', 2)[0]; rune and op key are the last two parts.
+ 		var parts: PackedStringArray = o.uid.rsplit(".", true, 2)
+ 		var path: String = parts[0]
+@@ -698,6 +757,7 @@
+ 			lines.append(_t("ability_locked", {"ability": ability_name(n.rune, a.id), "unlock": gde(a.grade)}))
+ 			continue
+ 		lines.append(_t("ability_line", {"ability": ability_name(n.rune, a.id), "desc": ability_desc(n.rune, a.id, n.grade)}))
++		lines.append(slot_trigger(n.rune, a.id))
+ 		lines.append_array(_kid_lines(n, a, "r", 0, by_path, rej, notes))
+ 	return "\n".join(lines)
+ 
+@@ -747,6 +807,7 @@
+ 		for ka in kr.abilities:
+ 			if ka.grade <= k.grade and not k.grafts.get(ka.id, []).is_empty():
+ 				out.append(_t("nested_heading", {"indent": ind, "rune": rune_name(k.rune), "ability": ability_name(k.rune, ka.id)}))
++				out.append(ind + "    " + slot_trigger(k.rune, ka.id))
+ 				out.append_array(_kid_lines(k, ka, kp, depth + 1, by_path, rej, notes))
+ 	return out
+ 
+@@ -853,6 +914,13 @@
+ func ability_desc(rune_id: String, ability_id: String, grade: int) -> String:
+ 	return _format_template(_lookup(["runes", rune_id, "abilities", ability_id, "desc"]), _tmpl(spec.runes[rune_id], grade))
+ 
++## Presentation only: the event carrier defines when this graft socket fires.
++## Authored trigger_key metadata may override a carrier's default without rune-pair rules.
++func slot_trigger(rune_id: String, ability_id: String) -> String:
++	var ability: Dictionary = spec.runes[rune_id].ability_by_id[ability_id]
++	var key: String = ability.get("trigger_key", "slot_trigger_" + str(ability.carrier))
++	return _t(key, {"ability": ability_name(rune_id, ability_id)})
++
+ func carrier_name(carrier_id: String) -> String:
+ 	return _text("carriers", carrier_id)
+ 
+--- repo_base/scripts/tower.gd
++++ repo/scripts/tower.gd
+@@ -540,6 +540,7 @@
+ 			if d.length() <= 0.6 and b.cd <= 0.0:
+ 				_begin_attack()
+ 				b.cd = float(P.bite_s) / (game.pace("attack_speed") * attack_speed())
++				game.combat.first_contact(b, t, root_ctx())
+ 				var was: bool = t.alive
+ 				game.combat.run_event(hit_ops, t, t.tile_pos(), root_ctx())
+ 				if was and not t.alive and float(P.get("brood", 0)) > 0 and int(entity.extra) < int(game.spec.budgets.extra_beetles_from_brood):
+@@ -553,13 +554,9 @@
+ 
+ func _spawn_beetle() -> void:
+ 	var pos: Vector3 = entity.pos + Vector3(0, 0.9, 0)
+-	beetles.append({"pos": pos, "cd": 0.0, "t": null, "ph": randf() * 6.0, "node": game.vfx.summon("summons/bug.glb", pos, 0.8, tid)})
+-	var subs: Array = summon.slots.get("birth", [])
+-	if not subs.is_empty():
+-		var hp := Vector2(entity.pos.x, entity.pos.z) * 0.5
+-		for e in game.combat.alive():
+-			if (e.tile_pos() - hp).length() <= 0.3:
+-				game.combat.run_event(subs, e, e.tile_pos(), root_ctx())
++	var b := {"pos": pos, "cd": 0.0, "t": null, "ph": randf() * 6.0, "node": game.vfx.summon("summons/bug.glb", pos, 0.8, tid)}
++	b["pending_birth"] = game.combat.birth_pending(summon, Vector2(pos.x, pos.z) * 0.5, root_ctx())
++	beetles.append(b)
+ 
+ 
+ ## Remove every summon this tower owns (rune change, sell, unsocket). Safe to call repeatedly.
+--- repo_base/scripts/vfx.gd
++++ repo/scripts/vfx.gd
+@@ -16,6 +16,60 @@
+ var floaters: Array = []
+ var field_nodes: Dictionary = {}
+ var rng := RandomNumberGenerator.new()
++const GRAFT_POOL_SIZE := 8
++const GRAFT_LIFE := 0.22
++var graft_pool: Array = []
++var graft_next := -1.0
++
++
++## Reuse Penpot ring meshes/materials. Global <= 12.5 pulses/s, per target <= 4/s.
++func graft_pulse(e, rune_id: String) -> void:
++	if game.now < graft_next or game.now < float(e.get_meta("graft_pulse_next", -1.0)):
++		return
++	if not game.cell_visible(e.cell()):
++		return
++	var record = null
++	for r in graft_pool:
++		if float(r.age) >= GRAFT_LIFE:
++			record = r
++			break
++	if record == null:
++		if graft_pool.size() >= GRAFT_POOL_SIZE:
++			return
++		var mesh := MeshInstance3D.new()
++		var quad := QuadMesh.new()
++		quad.size = Vector2.ONE
++		mesh.mesh = quad
++		var mat := StandardMaterial3D.new()
++		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
++		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
++		mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
++		mat.albedo_texture = _vfx_tex("vfx_ring")
++		mat.cull_mode = BaseMaterial3D.CULL_DISABLED
++		mesh.material_override = mat
++		mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
++		mesh.rotation.x = -PI * 0.5
++		add_child(mesh)
++		record = {"node": mesh, "mat": mat, "age": GRAFT_LIFE}
++		graft_pool.append(record)
++	graft_next = game.now + 0.08
++	e.set_meta("graft_pulse_next", game.now + 0.25)
++	record.age = 0.0
++	record.mat.albedo_color = Color(game.rune_colors(rune_id).glow)
++	record.node.position = e.global_position + Vector3(0, 0.12, 0)
++	record.node.scale = Vector3.ONE * 0.5
++	record.node.visible = true
++
++
++func _update_graft_pulses(dt: float) -> void:
++	for r in graft_pool:
++		if float(r.age) >= GRAFT_LIFE:
++			continue
++		r.age += dt
++		var a := clampf(float(r.age) / GRAFT_LIFE, 0.0, 1.0)
++		r.node.scale = Vector3.ONE * lerpf(0.5, 1.1, a)
++		r.mat.albedo_color.a = (1.0 - a) * 0.65
++		r.node.visible = a < 1.0
+ 
+ 
+ func setup(g, camera: Camera3D) -> void:
+@@ -450,6 +504,7 @@
+ 
+ func _process(dt: float) -> void:
+ 	var sdt: float = dt * game.time_mult()   # world VFX follow the simulation speed (paused -> frozen)
++	_update_graft_pulses(sdt)
+ 	_update_movers(sdt)
+ 	_update_fx(sdt)
+ 	_draw_links(sdt)
+--- repo_base/tests/python/compiler_parity.py
++++ repo/tests/python/compiler_parity.py
+@@ -34,7 +34,19 @@
+                     recipes.add(f'{rid}{grade}'+'{'+ability['id']+':['+donor+'1]}')
+     recipes.update(['fire3{burn:[electric3{chain:[ice1]}]}',
+                     'ice5{ice_shards:[electric3{chain:[ice2]}]}',
+-                    'fire3{fire_hit:[mana5,mana1,mana3]}'])
++                    'fire3{fire_hit:[mana5,mana1,mana3]}',
++                    'hive3{brood:[ice3]}',
++                    'water3{push:[blood3]}',
++                    'ice5{ice_shards:[electric3{chain:[ice3]}]}',
++                    'ice5{freeze:[mana1]}',
++                    'fire3{burn:[ice3]}',
++                    'electric5{electric_hit:[water2]}',
++                    'fire3{fire_hit:[golem3{golem_punch:[ice3]}]}',
++                    'fire3{burn:[volcano4{lava_blob:[electric3{chain:[ice3]}]}]}',
++                    'fire3{fire_hit:[hive3{beetle_bite:[ice3],brood:[water3]}]}',
++                    'fire3{fire_hit:[meteor3{meteor_strike:[ice3]}]}',
++                    'fire3{fire_hit:[golem3{golem_punch:[hive3{beetle_bite:[ice3]}]}]}',
++                    'fire3{fire_hit:[water3,water3,water3,water3,water3]}'])
+     recipes = sorted(recipes)
+     artifacts = ROOT/'tests/artifacts'
+     artifacts.mkdir(parents=True, exist_ok=True)
+--- repo_base/tests/python/run.sh
++++ repo/tests/python/run.sh
+@@ -4,5 +4,6 @@
+ mkdir -p tests/artifacts
+ export PYTHONDONTWRITEBYTECODE=1
+ python3 tests/python/test_mechanics.py | tee tests/artifacts/python-mechanics.log
++python3 tests/python/test_mechanics_v3.py 2>&1 | tee tests/artifacts/python-mechanics-v3.log
+ python3 tests/python/test_monotone_v2.py | tee tests/artifacts/python-monotone.log
+ python3 tests/python/compiler_parity.py | tee tests/artifacts/python-parity.log
+--- repo_base/tests/python/test_mechanics.py
++++ repo/tests/python/test_mechanics.py
+@@ -23,6 +23,9 @@
+ 
+ 
+ def stat(s: dict, key: str):
++    if key in s:                       # flat event-stat names may themselves contain dots
++        cur = s[key]
++        return sum(cur.values()) if isinstance(cur, dict) else (cur or 0)
+     if "~" in key:                       # hops~substring
+         k, sub = key.split("~", 1)
+         return sum(v for kk, v in s.get(k, {}).items() if sub in kk)
+--- /dev/null
++++ repo/tests/python/test_mechanics_v3.py
+@@ -0,0 +1,226 @@
++"""Focused event-local regressions for the mechanics-v3 runtime contract."""
++from __future__ import annotations
++
++import sys
++import unittest
++from pathlib import Path
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "rules" / "python"))
++import resolver
++import sim
++
++
++def find_op(ops, *, family=None, status=None, element=None, predicate=None):
++    for op in resolver._walk(ops):
++        p = op.params
++        if family is not None and op.family != family:
++            continue
++        if status is not None and p.get("status") != status:
++            continue
++        if element is not None and p.get("element") != element:
++            continue
++        if predicate is not None and not predicate(op):
++            continue
++        return op
++    raise AssertionError(f"missing op family={family} status={status} element={element}")
++
++
++def target(world, *, hp=1_000_000.0, x=0.0):
++    e = world.enemies[0]
++    e.x = x
++    e.hp = e.max_hp = hp
++    e.alive = True
++    e.leaked = False
++    return e
++
++
++def prime_cold(e, op):
++    e.st[("cold", op.uid)] = {
++        "op": op,
++        "stacks": int(op.params["threshold"]) - 1,
++        "left": 4.0,
++    }
++
++
++class MechanicsV3Tests(unittest.TestCase):
++    def test_c23_lethal_chain_hit_includes_nested_cold_once(self):
++        recipe = "ice5{ice_shards:[electric3{chain:[ice3]}]}"
++        world = sim.World([recipe], count=2)
++        compiled = resolver.compile_recipe(recipe)
++        chain = find_op(compiled.ops, family="ChainTransfer")
++        cold = find_op(chain.slots["jump"], family="ApplyStatus", status="cold")
++        shard_owner = find_op(compiled.ops, family="ApplyStatus", status="cold")
++        carry = [op for op in shard_owner.slots["shards"] if op.family in resolver.PAYLOAD]
++        origin, victim = world.enemies
++        origin.x, origin.hp = 0.0, 1000000.0
++        victim.x, victim.hp, victim.armor = 0.4, 1.0, 0.0
++        prime_cold(victim, cold)
++        ctx = world.towers[0].root_ctx()
++        world.propagate(chain, carry, origin, origin.x, ctx)
++        self.assertFalse(victim.alive)
++        self.assertGreater(victim.frozen_until, world.t)
++        self.assertEqual(world.stats["statuses"]["cold"], 1)
++        self.assertEqual(world.stats["applications"], 1, "pre-phase and carried damage share one target application")
++        self.assertEqual(ctx.budget["left"], resolver.SPEC["budgets"]["applications_per_root_event"] - 1)
++
++    def test_c31_lethal_hit_freezes_and_resolves_mana_once(self):
++        compiled = resolver.compile_recipe("ice5{freeze:[mana1]}")
++        cold = find_op(compiled.ops, family="ApplyStatus", status="cold")
++        mana = find_op(compiled.ops, family="ManaSiphon")
++        self.assertEqual(cold.params.get("event_phase"), "pre_damage")
++        world = sim.World(["ice5{freeze:[mana1]}"], hp=1.0, count=1)
++        e = target(world, hp=1.0)
++        prime_cold(e, cold)
++        world.run_event(compiled.ops, e, e.x, world.towers[0].root_ctx())
++        self.assertFalse(e.alive)
++        self.assertGreater(e.frozen_until, world.t)
++        self.assertEqual(world.stats["statuses"]["cold"], 1)
++        self.assertGreater(world.stats["mana_siphon"], 0.0, f"{mana.uid}: {world.stats}")
++        self.assertEqual(world.stats["applications"], 2, "one root payload and one freeze reward")
++
++    def test_c40_lethal_burn_tick_applies_cold_before_damage(self):
++        recipe = "fire3{burn:[ice3]}"
++        compiled = resolver.compile_recipe(recipe)
++        burn = find_op(compiled.ops, family="ApplyStatus", status="burn")
++        cold = find_op(burn.slots["tick"], family="ApplyStatus", status="cold")
++        self.assertEqual(cold.params.get("event_phase"), "pre_tick_damage")
++        world = sim.World([recipe], hp=1.0, count=1)
++        e = target(world, hp=1.0)
++        world.apply_status(e, burn, world.towers[0].root_ctx())
++        prime_cold(e, cold)
++        world.tick_statuses(e, 1.0)
++        self.assertFalse(e.alive)
++        self.assertGreater(e.frozen_until, world.t)
++        self.assertEqual(world.stats["phase.pre_tick_damage"], 1)
++        self.assertEqual(world.stats["statuses"]["cold"], 1)
++
++    def test_c19_first_push_applies_bleed_before_forced_motion(self):
++        recipe = "water3{push:[blood3]}"
++        compiled = resolver.compile_recipe(recipe)
++        push = find_op(compiled.ops, family="ForceMove")
++        world = sim.World([recipe], count=1)
++        e = target(world, hp=1_000_000.0, x=8.0)
++        world.run_event([push], e, e.x, world.towers[0].root_ctx())
++        self.assertEqual(world.stats["push.with_bleed"], 1)
++        self.assertEqual(world.stats["push.without_bleed"], 0)
++        self.assertGreater(world.stats["phase.before_force_move"], 0)
++        self.assertGreater(world.stats["bleed_forced"], 0.0)
++
++    def test_c41_same_hit_wet_amplifies_electric_by_authored_multiplier(self):
++        recipe = "electric5{electric_hit:[water2]}"
++        compiled = resolver.compile_recipe(recipe)
++        wet = find_op(compiled.ops, family="ApplyStatus", status="wet")
++        electric = find_op(compiled.ops, family="Damage", element="electric")
++        self.assertEqual(wet.params.get("event_phase"), "pre_damage")
++        dry_world = sim.World([recipe], count=1)
++        wet_world = sim.World([recipe], count=1)
++        dry_enemy, wet_enemy = target(dry_world), target(wet_world)
++        dry_world.run_event([electric], dry_enemy, dry_enemy.x, dry_world.towers[0].root_ctx())
++        wet_world.run_event([wet, electric], wet_enemy, wet_enemy.x, wet_world.towers[0].root_ctx())
++        dry = dry_world.stats["damage_capped"]
++        amplified = wet_world.stats["damage_capped"]
++        expected = sim.INTER["wet_conducts"]["effect"]["damage_mult"]
++        self.assertAlmostEqual(amplified / dry, expected, places=6)
++
++    def test_shred_is_not_promoted_to_pre_damage(self):
++        shred = find_op(resolver.compile_recipe("stone3").ops, family="ApplyStatus", status="shred")
++        self.assertNotEqual(shred.params.get("event_phase"), "pre_damage")
++
++    def test_c17_birth_pending_waits_for_first_valid_contact_once(self):
++        recipe = "hive3{brood:[ice3]}"
++        compiled = resolver.compile_recipe(recipe)
++        hive = find_op(compiled.ops, family="SummonHive")
++        world = sim.World([recipe], count=1)
++        ops = world.birth_pending(hive, -1000.0, world.towers[0].root_ctx("birth"))
++        self.assertTrue(ops)
++        unit = {"pending_birth": ops}
++        world.first_contact(unit, None, world.towers[0].root_ctx("birth"))
++        self.assertTrue(unit["pending_birth"])
++        e = target(world)
++        world.first_contact(unit, e, world.towers[0].root_ctx("birth"))
++        world.first_contact(unit, e, world.towers[0].root_ctx("birth"))
++        self.assertFalse(unit["pending_birth"])
++        self.assertEqual(world.stats["birth.delivered_first_contact"], 1)
++        self.assertEqual(world.stats["statuses"]["cold"], 1)
++
++    def test_abandoned_birth_payload_drops_for_dead_native_and_expired_mini(self):
++        recipe = "fire3{fire_hit:[hive3{brood:[ice3]}]}"
++        compiled = resolver.compile_recipe(recipe)
++        mini = find_op(compiled.ops, family="SummonHive", predicate=lambda op: op.params.get("mini"))
++        # Native Hive birth payload is separately exercised through C17; model death is explicit here.
++        hive_recipe = "hive3{brood:[ice3]}"
++        hive = find_op(resolver.compile_recipe(hive_recipe).ops, family="SummonHive")
++        world = sim.World([hive_recipe], count=1)
++        pending = world.birth_pending(hive, -1000.0, world.towers[0].root_ctx("birth"))
++        dead_native = {"pending_birth": pending, "alive": False}
++        e = target(world)
++        world.first_contact(dead_native, e, world.towers[0].root_ctx("birth"))
++        self.assertFalse(dead_native["pending_birth"], "dead native unit must discard pending birth payload")
++        self.assertEqual(world.stats["birth.delivered_first_contact"], 0)
++
++        mini_recipe = "fire3{fire_hit:[hive3{brood:[ice3]}]}"
++        world = sim.World([mini_recipe], count=1)
++        mini_hive = find_op(world.towers[0].hit_ops, family="SummonHive", predicate=lambda op: op.params.get("mini"))
++        world.spawn_mini(mini_hive, None, -10.0, world.towers[0].root_ctx())
++        record = world.minis[0]
++        self.assertTrue(record["pending_birth"])
++        record["left"] = 0.0
++        world.update_minis(0.01)
++        self.assertNotIn(record, world.minis)
++        self.assertFalse(record["pending_birth"], "expired mini must discard its pending birth payload")
++        self.assertEqual(world.stats["birth.delivered_first_contact"], 0)
++
++    def test_c45_mini_attack_owns_cold_and_keeps_caps(self):
++        recipe = "fire3{fire_hit:[golem3{golem_punch:[ice3]}]}"
++        world = sim.World([recipe], count=1)
++        tower = world.towers[0]
++        mini = find_op(tower.hit_ops, family="SummonGolem", predicate=lambda op: op.params.get("mini"))
++        attack = mini.slots.get("attack", [])
++        self.assertTrue(any(op.family == "ApplyStatus" and op.params.get("status") == "cold"
++                            for op in resolver._walk(attack)))
++        self.assertFalse(any(op.family in resolver.HOST_ONLY for op in resolver._walk(attack)),
++                         "mini attack cannot recursively summon")
++        nested_world = sim.World(["fire3{fire_hit:[golem3{golem_punch:[hive3]}]}"], count=1)
++        nested_mini = find_op(nested_world.towers[0].hit_ops, family="SummonGolem",
++                              predicate=lambda op: op.params.get("mini"))
++        self.assertFalse(any(op.family in resolver.HOST_ONLY
++                             for op in resolver._walk(nested_mini.slots.get("attack", []))),
++                         "nested mini attack graft cannot recursively summon")
++        e = target(world, x=0.0)
++        ctx = tower.root_ctx()
++        world.run_event([mini], e, e.x, ctx)
++        self.assertEqual(world.stats.get("mini_payload.status.cold", 0), 0,
++                         "summon birth alone is not an attack payload")
++        world.run_event([mini], e, e.x, ctx)
++        self.assertEqual(world.stats["summons"].get("mini_golem", 0), 1, "node ICD blocks a duplicate summon")
++        for _ in range(80):
++            world.update_minis(0.05)
++        self.assertGreater(world.stats["mini_payload.attack"], 0)
++        self.assertGreater(world.stats["mini_payload.status.cold"], 0)
++        self.assertEqual(set(world.stats["by_tower"]), {tower.id})
++        exhausted = tower.root_ctx()
++        exhausted.budget["left"] = 0
++        before = world.stats["mini_payload.status.cold"]
++        world.run_event(attack, e, e.x, exhausted)
++        self.assertEqual(world.stats["mini_payload.status.cold"], before)
++
++    def test_nested_propagators_respect_generation_and_budget_caps(self):
++        recipe = "fire3{burn:[electric5{chain:[electric5{chain:[ice3]}]}]}"
++        compiled = resolver.compile_recipe(recipe)
++        chains = [op for op in resolver._walk(compiled.ops) if op.family == "ChainTransfer"]
++        self.assertTrue(chains)
++        self.assertTrue(all(sim.gen_limit(op) <= resolver.SPEC["budgets"]["max_generation_hard"] for op in chains))
++        result = sim.simulate(recipe)
++        self.assertLessEqual(result["max_gen"], resolver.SPEC["budgets"]["max_generation_hard"])
++        world = sim.World([recipe], count=1)
++        e = target(world)
++        cold = find_op(compiled.ops, family="ApplyStatus", status="cold")
++        ctx = world.towers[0].root_ctx()
++        ctx.budget["left"] = 0
++        world.run_event([cold], e, e.x, ctx)
++        self.assertEqual(world.stats["statuses"].get("cold", 0), 0)
++        self.assertGreater(world.stats["rejected_events"], 0)
++
++
++if __name__ == "__main__":
++    unittest.main(verbosity=2)
+--- /dev/null
++++ repo/tests/test_mechanics_v3.gd
+@@ -0,0 +1,194 @@
++extends RefCounted
++## Event-local evidence: lethal thresholds, first movement, held births and isolated mini attacks.
++
++func _status(rl, ops: Array, name: String) -> Dictionary:
++	for op in rl.walk(ops):
++		if op.family == "ApplyStatus" and op.params.status == name:
++			return op
++	return {}
++
++func _enemy(game):
++	game._spawn("normal")
++	var e = game.enemies.back()
++	e.hp = 1000000.0
++	e.armor = 0.0
++	return e
++
++func _prime(e, cold: Dictionary) -> void:
++	e.st["cold|" + cold.uid] = {"op": cold, "stacks": int(cold.params.threshold) - 1, "left": 4.0}
++
++func run(game, t) -> void:
++	var rl = game.rl
++	var cb = game.combat
++	game.start_wave()
++	var lethal: Dictionary = rl.compile_recipe("ice5{freeze:[mana1]}")
++	var cold := _status(rl, lethal.ops, "cold")
++	t.check(cold.params.get("event_phase") == "pre_damage", "cold has compiled pre_damage phase")
++	var e = _enemy(game)
++	_prime(e, cold)
++	e.hp = 1.0
++	cb.stats.clear()
++	var mana_before: float = game.economy.total_rune_income
++	cb.run_event(lethal.ops, e, e.tile_pos(), cb.ctx_new(31))
++	t.check(not e.alive and cb.stats.get("freeze", 0) == 1 and cb.stats.get("kill_frozen", 0) == 1, "C31 lethal hit contributes threshold and kills frozen", str(cb.stats))
++	t.check(cb.stats.get("status.cold", 0) == 1, "C31 cold executes once")
++	t.check(game.economy.total_rune_income > mana_before, "C31 lethal freeze reaction pays mana")
++
++	var tick: Dictionary = rl.compile_recipe("fire3{burn:[ice3]}")
++	var burn := _status(rl, tick.ops, "burn")
++	var tick_cold := _status(rl, burn.slots.tick, "cold")
++	t.check(tick_cold.params.get("event_phase") == "pre_tick_damage", "tick cold has compiled pre_tick_damage phase")
++	e = _enemy(game)
++	cb.apply_status(e, burn, cb.ctx_new(40))
++	_prime(e, tick_cold)
++	e.hp = 1.0
++	cb.stats.clear()
++	cb.tick_statuses(e, 1.0)
++	t.check(not e.alive and cb.stats.get("freeze", 0) == 1 and cb.stats.get("kill_frozen", 0) == 1, "C40 lethal burn tick contributes cold before death", str(cb.stats))
++	t.check(cb.stats.get("status.cold", 0) == 1 and cb.stats.get("phase.pre_tick_damage", 0) > 0, "C40 cold tick delivered once")
++
++	var push_prog: Dictionary = rl.compile_recipe("water3{push:[blood3]}")
++	var push_op: Dictionary = {}
++	for op in push_prog.ops:
++		if op.family == "ForceMove":
++			push_op = op
++	e = _enemy(game)
++	e.s = 8.0
++	e.sync_position()
++	var hp0: float = e.hp
++	cb.stats.clear()
++	cb.run_event([push_op], e, e.tile_pos(), cb.ctx_new(19))
++	t.check(cb.stats.get("push.with_bleed", 0) == 1 and cb.stats.get("push.without_bleed", 0) == 0, "C19 first push already has bleed", str(cb.stats))
++	t.check(e.hp < hp0 and cb.stats.get("phase.before_force_move", 0) > 0, "C19 first forced movement deals bleed damage")
++
++	var wet_prog: Dictionary = rl.compile_recipe("electric5{electric_hit:[water2]}")
++	var wet := _status(rl, wet_prog.ops, "wet")
++	t.check(wet.params.get("event_phase") == "pre_damage", "wet has compiled pre_damage phase")
++	var electric: Dictionary = {}
++	for op in wet_prog.ops:
++		if op.family == "Damage" and op.params.element == "electric":
++			electric = op
++	e = _enemy(game)
++	cb.run_event([electric], e, e.tile_pos(), cb.ctx_new(41))
++	var dry: float = 1000000.0 - e.hp
++	e = _enemy(game)
++	var first_hit: Array = wet_prog.ops.filter(func(op): return op == wet or op == electric)
++	cb.run_event(first_hit, e, e.tile_pos(), cb.ctx_new(41))
++	var amplified: float = 1000000.0 - e.hp
++	t.check(amplified > dry, "C41 first electric hit uses same-event wet", "dry=%f wet=%f" % [dry, amplified])
++	var shred := _status(rl, rl.compile_recipe("stone3").ops, "shred")
++	t.check(shred.params.get("event_phase") != "pre_damage", "shred stays outside pre_damage; statuses are not globally promoted")
++
++	# C23: the inner cold must precede a lethal transferred chain payload as well.
++	for old in game.enemies:
++		old.alive = false
++	var shard_prog: Dictionary = rl.compile_recipe("ice5{ice_shards:[electric3{chain:[ice3]}]}")
++	var shard_cold := _status(rl, shard_prog.ops, "cold")
++	var chain: Dictionary = {}
++	for op in shard_cold.slots.shards:
++		if op.family == "ChainTransfer":
++			chain = op
++	var nested_cold := _status(rl, chain.slots.jump, "cold")
++	var carry: Array = shard_cold.slots.shards.filter(func(op): return op.family in cb.PAYLOAD)
++	var origin = _enemy(game)
++	origin.s = 6.0
++	origin.sync_position()
++	e = _enemy(game)
++	e.s = 6.4
++	e.sync_position()
++	e.hp = 1.0
++	_prime(e, nested_cold)
++	cb.stats.clear()
++	var chain_ctx: Dictionary = cb.ctx_new(23)
++	cb.propagate(chain, carry, origin, origin.tile_pos(), chain_ctx)
++	t.check(not e.alive and cb.stats.get("freeze", 0) == 1 and cb.stats.get("kill_frozen", 0) == 1, "C23 lethal chain hit includes nested cold before transferred damage", str(cb.stats))
++	t.check(cb.stats.get("status.cold", 0) == 1, "C23 nested cold executes once")
++	t.check(int(chain_ctx.budget.left) == int(game.spec.budgets.applications_per_root_event) - 1, "C23 pre-phase shares one target application with carried payload")
++
++	# Birth records are delivered once, retained on invalid contact, and owned by the unit.
++	var birth_prog: Dictionary = rl.compile_recipe("hive3{brood:[ice3]}")
++	var summon: Dictionary = {}
++	for op in birth_prog.ops:
++		if op.family == "SummonHive":
++			summon = op
++	var pending: Array = cb.birth_pending(summon, Vector2(-1000, -1000), cb.ctx_new(17))
++	t.check(not pending.is_empty(), "C17 no birth target creates pending record")
++	var unit := {"pending_birth": pending}
++	cb.stats.clear()
++	cb.first_contact(unit, null, cb.ctx_new(17))
++	t.check(not unit.pending_birth.is_empty() and cb.stats.get("birth.delivered_first_contact", 0) == 0, "invalid first contact does not consume birth")
++	e = _enemy(game)
++	cb.first_contact(unit, e, cb.ctx_new(17))
++	cb.first_contact(unit, e, cb.ctx_new(17))
++	t.check(unit.pending_birth.is_empty() and cb.stats.get("birth.delivered_first_contact", 0) == 1, "C17 first valid contact delivers exactly once", str(cb.stats))
++	t.check(cb.stats.get("status.cold", 0) == 1, "C17 birth cold is delivered once")
++	var dead = _enemy(game)
++	dead.alive = false
++	unit = {"pending_birth": pending.duplicate()}
++	cb.first_contact(unit, dead, cb.ctx_new(17))
++	t.check(not unit.pending_birth.is_empty(), "dead target cannot consume pending birth")
++
++	# Fresh scene prevents root attacks or another mini from supplying C45's cold.
++	game = await t.fresh_game()
++	t.fill(game, false)
++	var tower = t.build(game)
++	if tower != null:
++		rl = game.rl
++		cb = game.combat
++		tower.set_rune(rl.parse("fire3{fire_hit:[golem3{golem_punch:[ice3]}]}"))
++		game.start_wave()
++		e = _enemy(game)
++		e.position = tower.position + Vector3(0, 0, 2)
++		var minis: Array = tower.hit_ops.filter(func(op): return op.params.get("mini", 0))
++		if t.check(minis.size() == 1, "C45 compiles one mini golem"):
++			var mini: Dictionary = minis[0]
++			var attack: Array = mini.slots.get("attack", [])
++			var shown: Dictionary = preload("res://ui/rune_view.gd").build(game, tower.rune)
++			var shown_ice: Dictionary = shown.kids[0].kids[0].kids[0].kids[0]
++			t.check(shown_ice.ops.size() == 3, "C45 inspector presents each authored ice op once", str(shown_ice.ops))
++			var cold_text: String = rl.op_text(_status(rl, attack, "cold"))
++			t.check(rl.describe(rl.compile_recipe(tower.rune)).count(cold_text) == 1, "C45 plain description presents copied mini cold once")
++			t.check(not _status(rl, attack, "cold").is_empty(), "C45 mini attack carries grafted cold")
++			t.check(rl.walk(attack).all(func(op): return op.family not in rl.SUMMONS), "mini attack recursively excludes summon families")
++			var ctx: Dictionary = tower.root_ctx()
++			var gated: Array = cb.minis.gate([mini], ctx)
++			cb.stats.clear()
++			cb.minis.spawn(gated[0], e, e.tile_pos(), ctx)
++			t.check(cb.stats.get("mini_payload.status.cold", 0) == 0 and not e.has("cold"), "C45 spawn alone supplies no attack cold")
++			t.check(cb.minis.gate([mini], ctx).is_empty(), "mini node ICD still blocks second spawn")
++			for i in 120:
++				cb.minis.step(1.0 / 30.0)
++				game.now += 1.0 / 30.0
++			t.check(cb.stats.get("mini_payload.attack", 0) > 0 and cb.stats.get("mini_payload.status.cold", 0) > 0, "C45 isolated actual mini step delivers attack cold", str(cb.stats))
++			t.check(game.dmg_log.has(int(ctx.tower)) and game.dmg_log.size() == 1, "mini attack damage belongs only to owning tower", str(game.dmg_log.keys()))
++			var exhausted: Dictionary = cb.ctx_new(int(ctx.tower))
++			exhausted.budget.left = 0
++			var cold_before: float = cb.stats.get("status.cold", 0)
++			cb.run_event(attack, e, e.tile_pos(), exhausted)
++			t.check(cb.stats.get("status.cold", 0) == cold_before, "mini attack payload honors exhausted event budget")
++			t.check(cb.gen_limit({"depth": 40}) == int(game.spec.budgets.max_generation_hard), "mini graft generation cap remains bounded")
++			cb.minis.clear_owner(int(ctx.tower))
++			t.check(cb.minis.list.is_empty(), "clearing owner drops mini units and pending records")
++	# Burst pressure cannot allocate beyond the cue pool; timers advance without animations expiring.
++	var cue = _enemy(game)
++	if tower != null:
++		cue.position = tower.position
++	var fx = game.vfx
++	game.now += 1.0
++	fx.graft_pulse(cue, "ice")
++	var next: float = fx.graft_next
++	var pool_size: int = fx.graft_pool.size()
++	fx.graft_pulse(cue, "ice")
++	t.check(fx.graft_next == next and fx.graft_pool.size() == pool_size, "graft cue global rate limit suppresses immediate repeat")
++	game.now += 0.09
++	fx.graft_pulse(cue, "ice")
++	t.check(fx.graft_next == next, "graft cue per-target cooldown suppresses repeat after global interval")
++	for i in 20:
++		var other = _enemy(game)
++		other.position = cue.position
++		game.now += 0.09
++		fx.graft_pulse(other, "fire")
++	t.check(fx.graft_pool.size() <= fx.GRAFT_POOL_SIZE, "graft cue pool remains bounded under burst pressure", str(fx.graft_pool.size()))
++	fx._update_graft_pulses(1.0)
++	t.check(fx.graft_pool.all(func(record): return not record.node.visible), "expired graft cues are hidden for reuse")
++	t.finish()
+--- repo_base/ui/craft_table.gd
++++ repo/ui/craft_table.gd
+@@ -155,6 +155,7 @@
+ func _slot_tip(a: Dictionary, locked: bool) -> String:
+ 	var b = game.craft.base
+ 	var t := "[b][color=#ECE6D6]%s[/color][/b]\n" % game.rl.ability_name(b.rune, a.id)
++	t += "[color=#C4BEB0]%s[/color]\n" % game.rl.slot_trigger(b.rune, a.id)
+ 	if locked:
+ 		return t + "[color=#8C877D]%s[/color]" % T.t("tip_ability_locked", {"g": int(a.grade)})
+ 	t += "[color=#8C877D]%s[/color]\n" % game.rl.carrier_name(a.carrier)
+--- repo_base/ui/hud_tooltip.gd
++++ repo/ui/hud_tooltip.gd
+@@ -64,7 +64,7 @@
+ 		var names := []
+ 		for k in rl.sorted_kids(kids):
+ 			names.append("%s G%d" % [rl.rune_name(k.rune), int(k.grade)])
+-		lines.append("[color=#7FE3F0]◆[/color] %s [color=#8C877D]←[/color] [color=#9FD3FF]%s[/color]" % [rl.ability_name(node.rune, a.id), ", ".join(names)])
++		lines.append("[color=#7FE3F0]◆[/color] %s [color=#8C877D]←[/color] [color=#9FD3FF]%s[/color]" % [rl.ability_name(node.rune, a.id), ", ".join(names)] + "\n[color=#C4BEB0]%s[/color]" % rl.slot_trigger(node.rune, a.id))
+ 	if not lines.is_empty():
+ 		out += "\n" + "\n".join(lines.slice(0, 4))
+ 		if lines.size() > 4:
+--- repo_base/ui/rune_view.gd
++++ repo/ui/rune_view.gd
+@@ -14,7 +14,12 @@
+ 	var rl = game.rl
+ 	var c: Dictionary = rl.compile_recipe(node)
+ 	var by_path := {}
++	var presented_uids := {}
+ 	for o in rl.walk(c.get("ops", [])):
++		# Internal mini attack copies share their authored op UID.
++		if presented_uids.has(o.uid):
++			continue
++		presented_uids[o.uid] = true
+ 		var p: String = o.uid.rsplit(".", true, 2)[0]
+ 		if not by_path.has(p):
+ 			by_path[p] = []
+@@ -97,6 +102,7 @@
+ 	if it.kind == "ability":
+ 		var name: String = rl.ability_name(it.rune, it.ability)
+ 		t += "[b][color=#ECE6D6]%s[/color][/b]  [color=#8C877D]%s[/color]\n" % [name, rl.carrier_name(it.carrier)]
++		t += "[color=#C4BEB0]%s[/color]\n" % rl.slot_trigger(it.rune, it.ability)
+ 		if it.state == "locked":
+ 			return t + "[color=#8C877D]%s[/color]" % T.t("ability_locked_at", {"g": it.locked_at})
+ 		t += "[color=#C4BEB0]%s[/color]\n" % rl.ability_desc(it.rune, it.ability, int(it.grade))
+@@ -121,6 +127,7 @@
+ 				for d in ab.kids:
+ 					names.append("%s G%d" % [rl.rune_name(d.rune), d.grade])
+ 				t += "[color=#7FE3F0]◆[/color] [color=#ECE6D6]%s[/color] [color=#8C877D]←[/color] [color=#9FD3FF]%s[/color]\n" % [an, ", ".join(names)]
++			t += "[color=#8C877D]%s[/color]\n" % rl.slot_trigger(it.rune, ab.ability)
+ 		return t.strip_edges()
+ 	return (_donor_lines(game, it)).strip_edges()
+ 
+@@ -141,7 +148,7 @@
+ 		var names := []
+ 		for k in ab.kids:
+ 			names.append("%s G%d" % [rl.rune_name(k.rune), k.grade])
+-		nested.append("%s ← %s" % [rl.ability_name(d.rune, ab.ability), ", ".join(names)])
++		nested.append("%s ← %s\n%s" % [rl.ability_name(d.rune, ab.ability), ", ".join(names), rl.slot_trigger(d.rune, ab.ability)])
+ 	if not nested.is_empty():
+ 		t += "   [color=#8C877D]%s[/color]\n" % "; ".join(nested)
+ 	return t + "\n"

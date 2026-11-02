@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.arch_linux.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+
+Fire G5  · 1 grafts, depth 1
+• Fire Hit: Projectile dealing 17 fire damage.
+• Burn: Hits burn: 4.5/s × 4 s.
+    ↳ Water G3 — on every tick: 3.3 water damage; wet for 3 s; push back 0.1 tiles (off-carrier: at most once every 2 s)
+        ✗ Water G3: 'Wave' unavailable (Water unlocks it at G5)
+• Fire Trail: Burning enemies leave a trail lasting 2 s; enemies in it take 2 fire damage/s.
+COST 1120 mana (runes 1100 + graft fees 20), 2 runes, 1 graft steps

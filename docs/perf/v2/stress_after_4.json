@@ -1,0 +1,14 @@
+{
+ "draw_calls": 595,
+ "enemies_max": 10,
+ "enemies_peak": 6,
+ "fps": 66.6,
+ "frame_ms_avg": 15.03,
+ "frame_ms_max": 107.76,
+ "frame_ms_p95": 17.09,
+ "frames": 666,
+ "primitives": 372357,
+ "process_ms": 28.75,
+ "recipe_nodes": 7,
+ "towers": 14
+}

@@ -1,4 +1,5 @@
 extends Node3D
+const Towers := preload("res://scripts/towers.gd")
 const T := preload("res://ui/i18n.gd")
 ## RuneCraft MVP hub: random map, economy (mana / mana stone), waves, castle HP, tower
 ## building, rune inventory, combine (grade up), craft table (graft / ungraft) and the HUD.
@@ -17,6 +18,8 @@ const CameraRig := preload("res://scripts/camera_rig.gd")
 const RuneStore := preload("res://scripts/rune_store.gd")
 const Economy := preload("res://scripts/economy.gd")
 const SaveSystem := preload("res://scripts/save_system.gd")
+const WorldRuntime := preload("res://scripts/world/world_runtime.gd")
+const SessionModes := preload("res://scripts/dev/session_modes.gd")
 const LEVEL_H := 0.96                    # one terrain level (24 voxels)
 
 const COLOR_ID := {"fire": "ates", "ice": "buz", "electric": "elektrik", "poison": "zehir", "water": "su",
@@ -37,6 +40,9 @@ var saves                               # save_system.gd
 var seed_value := 0
 var map: Dictionary
 var wb
+var world_kind := "large"               # "large" (64×64, fog, scout wisp) or "classic" (22×14, no fog)
+var world_size := 0                      # 0 = data/world_v1.json
+var world_rt = null                      # world_runtime.gd in the large world
 var combat
 var vfx
 var hud
@@ -46,29 +52,45 @@ var font_bold: Font
 var now := 0.0
 
 # economy
-var mana := 0.0
-var stones := 0
+var ui_money_version := 0
+var ui_settings_version := 0
+var mana := 0.0:
+	set(value):
+		if mana != value:
+			mana = value
+			ui_money_version += 1
+var stones := 0:
+	set(value):
+		if stones != value:
+			stones = value
+			ui_money_version += 1
 var castle_hp := 20
 var castle_max := 20
-var mana_regen := 3.0
+var mana_regen := 1.5
 
 # waves
 var wave := 0
 var wave_state := "build"               # build | spawning | fighting | lost
 var countdown := 20.0
 var to_spawn: Array = []
+var spawn_gaps: Array = []               # seconds to wait after each to_spawn entry (packs: short inside, long between)
 var spawn_timer := 0.0
 var next_eid := 0
 var next_tid := 0
 var enemies: Array = []
+var sandbox := false                     # tools/sandbox.gd: endless enemies, unkillable castle, no economy
+var sandbox_hp := -1.0                   # sandbox: base HP of every spawned enemy (before the kind multiplier)
 
 # towers / runes
 var towers: Array = []
+var chosen_class := "sharpshooter"
+var passive_pack_serial := 0
 var selected_tower = null
 var build_mode := false
 var ghost: Node3D
 var inventory: Array = []               # INV_SIZE entries: node dict or null
 var craft := {"base": null, "pending": {}, "output": null}
+var unplaced_runes: Array = []         # runes a load could not place anywhere (never dropped; inventory takes them back)
 var message := ""
 var message_t := 0.0
 var speed := 1.0
@@ -84,19 +106,18 @@ var drop_tower = null                   # tower under the cursor while a rune is
 var drop_ghost: Node3D
 var drop_ghost_key := ""
 var args := {}
-var settings := {"lang": "en", "numbers": true, "fullscreen": false, "cam_speed": 1.0, "edge_pan": false, "cam_angle": "45"}
-## Camera angle is NOT final: 45° (default), 30° and a zoom-dependent angle are offered for evaluation only.
-const CAM_ANGLES := {"45": [45.0, 45.0], "30": [30.0, 30.0], "dynamic": [32.0, 52.0]}
+var settings := {"lang": "en", "numbers": true, "fullscreen": false, "cam_speed": 1.0, "edge_pan": false,
+	"max_fps": "vsync", "show_fps": false}
+## Frame-rate limit choices (Menu → Settings): "vsync" = the monitor's rate; a number = that cap with vsync off
+## (lower input delay); "0" = unlimited.
+const FPS_LIMITS := ["vsync", "30", "60", "120", "144", "240", "0"]
 const SETTINGS_PATH := "user://runecraft_settings.json"
 const SAVE_PATH := "user://runecraft_save.json"
-var _shot_i := 0
 
 
 func _ready() -> void:
 	args = _parse_args(OS.get_cmdline_user_args())
 	_load_settings()
-	if args.has("cam"):
-		settings["cam_angle"] = str(args["cam"])
 	if args.has("lang"):
 		settings["lang"] = str(args["lang"])
 	spec = JSON.parse_string(FileAccess.get_file_as_string("res://data/rune_mechanics_v1.json"))
@@ -118,24 +139,39 @@ func _ready() -> void:
 	seed_value = int(args.get("seed", randi() % 100000))
 	var loaded = pending_load
 	pending_load = null
+	if args.has("econ") and not args.has("world"):
+		world_kind = "classic"            # the economy probe is defined on the classic map (comparable measurements)
+	if args.has("world"):
+		var wk := str(args["world"])
+		world_kind = "classic" if wk == "classic" else "large"
+		if wk.is_valid_int():
+			world_size = int(wk)
 	if loaded != null:
 		seed_value = int(loaded.seed)
+		var lw: Dictionary = loaded.get("world", {}) if loaded.get("world") is Dictionary else {}
+		world_kind = str(lw.get("kind", "classic"))     # v1/v2 saves were made on the classic map
+		world_size = int(lw.get("size", 0))
 	_build_world()
 	hud = HudScript.new()
 	add_child(hud)
 	hud.setup(self)
-	notify(T.t("msg_intro"))
+	notify(T.t("msg_intro_wisp" if world_rt != null else "msg_intro"))
 	_apply_settings()
 	if loaded != null:
 		saves.restore(loaded)
-	if args.has("demo") and loaded == null:
-		_demo()
-	if args.has("econ") and loaded == null:
-		_econ_mode()
-	if args.has("auto"):
-		changed.connect(_auto_log)
-	if args.has("savetest"):
-		_savetest.call_deferred(loaded != null)
+	if args.has("demo") or args.has("econ") or args.has("auto") or args.has("savetest"):
+		var dev := SessionModes.new()          # developer / verification modes (scripts/dev/session_modes.gd)
+		dev.name = "SessionModes"
+		add_child(dev)
+		dev.setup(self)
+		if args.has("demo") and loaded == null:
+			dev._demo()
+		if args.has("econ") and loaded == null:
+			dev._econ_mode()
+		if args.has("auto"):
+			changed.connect(dev._auto_log)
+		if args.has("savetest"):
+			dev._savetest.call_deferred(loaded != null)
 	if args.has("quit-after") and not args.has("shots"):
 		var secs := float(args["quit-after"]) if str(args["quit-after"]).is_valid_float() else 3.0
 		get_tree().create_timer(secs, true, false, true).timeout.connect(get_tree().quit)
@@ -158,15 +194,24 @@ func _parse_args(a: PackedStringArray) -> Dictionary:
 # ------------------------------------------------------------------ world
 
 func _build_world() -> void:
-	map = MapGen.generate(seed_value, 22, 14)
 	wb = WorldBuilder.new()
-	wb.build(map, self)
+	if world_kind == "large":
+		world_rt = WorldRuntime.new(self, world_size)
+		world_size = world_rt.size
+		map = world_rt.generate(seed_value)
+		world_rt.make_visibility(map)
+		wb.build(map, self, world_rt.vis)
+	else:
+		map = MapGen.generate(seed_value, 22, 14)
+		wb.build(map, self)
 	_setup_env()
 	vfx = VfxScript.new()
 	vfx.name = "Vfx"
 	add_child(vfx)
 	vfx.setup(self, cam)
 	combat = Combat.new(self, spec)
+	if world_rt != null:
+		world_rt.attach()
 	ghost = GLB.instance("units/tower.glb")
 	for mi in ghost.find_children("*", "MeshInstance3D", true, false):
 		var m := StandardMaterial3D.new()
@@ -234,8 +279,8 @@ func _setup_env() -> void:
 	post.add_child(rect)
 
 
-## Camera rig: WASD/arrows arcade pan, wheel zoom at the
-## cursor, middle-drag grab, Q/E snappy 90° turns. It never shows anything outside the tiled area
+## Camera rig: fixed 45° pitch, diagonal view (never along a map axis), WASD/arrows arcade pan, wheel zoom at the
+## cursor, middle-drag grab, Q/E smooth 90° turns to the next corner. It never shows anything outside the tiled area
 ## (map + apron), even fully zoomed out or mid-rotation.
 func _frame_camera() -> void:
 	var w: float = map.size.x * 2.0
@@ -245,14 +290,23 @@ func _frame_camera() -> void:
 	var aspect := vp.x / vp.y
 	var free_w := 0.74                    # the right panel covers the rest
 	var size := maxf(h * sin(deg_to_rad(45.0)) + 3.0, (w + 2.0) / (aspect * free_w))
-	var shift := (size * aspect) * (1.0 - free_w) * 0.5
 	cam_rig = CameraRig.new()
 	cam_rig.name = "CameraRig"
 	add_child(cam_rig)
 	cam_rig.min_size = 8.0
 	cam_rig.max_size = size * 1.25
 	var b: Rect2 = wb.bounds.grow(-0.6)
-	cam_rig.setup(cam, b, centre + Vector3(shift, 0, 0.8), size)
+	var focus := centre
+	if world_rt != null:
+		# large world: start close to the castle, looking from the castle's side of the map so the path runs
+		# away from the viewer; zooming out may show the whole (fogged) world
+		size = 24.0
+		cam_rig.max_size = clampf(cam_rig.max_size * 0.84, size, 40.0)      # zoom-out cap: bounds the worst case
+		cam_rig.yaw_index = cam_rig.corner_facing(wb.castle_pos - centre)
+		focus = wb.castle_pos + cam_rig.screen_up() * 1.0
+	# keep the focus in the part of the screen the right panel leaves free
+	var shift := (size * aspect) * (1.0 - free_w) * 0.5
+	cam_rig.setup(cam, b, focus + cam_rig.screen_right() * shift, size)
 
 
 # ------------------------------------------------------------------ grid helpers
@@ -280,6 +334,11 @@ func range_cells(c: Vector2i, r: float) -> Array:
 				if in_map(cc):
 					out.append(cc)
 	return out
+
+
+## Large world: towers only see (and target) explored cells. Always true on the classic map.
+func cell_visible(c: Vector2i) -> bool:
+	return world_rt == null or world_rt.cell_visible(c)
 
 
 func tower_range(level: int) -> float:
@@ -344,13 +403,15 @@ func time_mult() -> float:
 func _process(real_dt: float) -> void:
 	message_t -= real_dt
 	_update_indicators()
-	_camera_angle()
-	if paused or wave_state == "lost":
+	var dt := real_dt * time_mult()           # 0 while paused or lost (the one predicate)
+	if world_rt != null:
+		world_rt.process(real_dt, dt)
+	if dt == 0.0:
 		_update_ghost()
 		return
-	var dt := real_dt * speed
 	now += dt
-	mana += mana_regen * dt
+	# Preparation income ends with the countdown. Early calls pay its unused part.
+	mana += mana_regen * (minf(dt, maxf(0.0, countdown)) if wave_state == "build" else dt)
 	_waves(dt)
 	for e in enemies.duplicate():
 		if not e.alive:
@@ -362,27 +423,22 @@ func _process(real_dt: float) -> void:
 		if sp > 0.0:
 			combat.move(e, sp * dt, false)
 		e.refresh_visual(now, dt)
+		if world_rt != null:
+			world_rt.update_enemy(e)
 		if e.s * 2.0 >= wb.curve.get_baked_length() - 0.4 and e.alive:
 			_leak(e)
 	combat.update_fields(dt)
+	combat.minis.step(dt)
 	for t in towers:
 		t.step(dt)
 	_cleanup_dead()
 	_update_ghost()
 
 
-## Zoom-dependent camera angle (evaluation option): lower angle when zoomed in, steeper when zoomed out.
-func _camera_angle() -> void:
-	var ang: Array = CAM_ANGLES.get(str(settings.get("cam_angle", "45")), CAM_ANGLES["45"])
-	if cam_rig == null or ang[0] == ang[1]:
-		return
-	var t := clampf((cam.size - cam_rig.min_size) / maxf(cam_rig.max_size - cam_rig.min_size, 0.001), 0.0, 1.0)
-	cam_rig.pitch_deg = lerpf(float(ang[0]), float(ang[1]), t)
-
-
 func _cleanup_dead() -> void:
 	for e in enemies.duplicate():
 		if not e.alive or e.leaked:
+			combat.remove_field_enemy(e, "leaked" if e.leaked else "died")
 			enemies.erase(e)
 			if not e.leaked:
 				vfx.particles(e.global_position + Vector3(0, 0.4, 0), Color(1, 0.9, 0.8), Color(0.6, 0.25, 0.25), 18, 2.6, 0.1, 0.5)
@@ -395,6 +451,10 @@ func _cleanup_dead() -> void:
 
 func _leak(e) -> void:
 	e.leaked = true
+	combat.remove_field_enemy(e, "leaked")
+	combat.count("leak")
+	if sandbox:                               # tools/sandbox.gd: the castle never falls
+		return
 	castle_hp -= 2 if e.kind == "boss" else 1
 	vfx.particles(wb.castle_pos + Vector3(0, 1.2, 0), Color(1, 0.6, 0.5), Color(0.8, 0.2, 0.2), 20, 3.0, 0.1, 0.6)
 	if castle_hp <= 0:
@@ -417,7 +477,7 @@ func _waves(dt: float) -> void:
 			if spawn_timer <= 0.0 and not to_spawn.is_empty():
 				var k: String = to_spawn.pop_front()
 				_spawn(k)
-				spawn_timer = 0.55 if k == "fast" else 0.85
+				spawn_timer = float(spawn_gaps.pop_front()) if not spawn_gaps.is_empty() else 0.85
 			if to_spawn.is_empty():
 				wave_state = "fighting"
 		"fighting":
@@ -425,46 +485,102 @@ func _waves(dt: float) -> void:
 				wave_state = "build"
 				countdown = 15.0
 				economy.on_wave_cleared()
-				notify(T.t("msg_wave_cleared", {"n": wave}))
+				var reward := wave_clear_reward(wave)
+				add_mana(reward, wb.castle_pos, "wave_clear")
+				if world_rt != null:
+					world_rt.update_rift()
+				notify(T.t("msg_wave_cleared_reward", {"n": wave, "reward": reward}))
 				changed.emit()
+
+
+func wave_clear_reward(n: int) -> float:
+	var reward: Dictionary = spec.economy.wave_clear_mana
+	return float(reward.base) + float(reward.per_wave) * n
 
 
 func start_wave() -> void:
 	if wave_state != "build":
 		return
 	wave += 1
-	to_spawn = wave_plan(wave)
+	var sched := wave_schedule(wave)
+	to_spawn = sched[0]
+	spawn_gaps = sched[1]
 	wave_state = "spawning"
 	spawn_timer = 0.0
-	if countdown > 1.0:
-		var bonus := roundi(countdown)
+	if countdown > 0.0:
+		var bonus := countdown * mana_regen
 		mana += bonus
-		notify(T.t("msg_early_call", {"n": bonus}))
+		notify(T.t("msg_early_call", {"n": snappedf(bonus, 0.01)}))
 	countdown = 0.0
+	if world_rt != null:
+		world_rt.update_rift()
 	changed.emit()
 
 
 func wave_plan(n: int) -> Array:
-	var count := mini(6 + n * 2, 34)
-	var plan := []
+	return wave_schedule(n)[0]
+
+
+## The wave's enemies (same counts as always) and the gap after each one: packs of one kind (data/... "waves").
+func wave_schedule(n: int) -> Array:
+	var count := roundi(mini(6 + n * 2, 34) * pace("enemy_count"))
+	var left := {"normal": 0, "fast": 0, "brute": 0}
 	for i in count:
 		var k := "normal"
 		if n >= 2 and i % 3 == 2:
 			k = "fast"
 		if n >= 3 and i % 5 == 4:
 			k = "brute"
-		plan.append(k)
+		left[k] += 1
+	var rule: Array = spec.waves.packs[0]
+	for r in spec.waves.packs:
+		if n >= int(r[0]):
+			rule = r
+	var size := int(rule[1])
+	var inner := float(rule[2])
+	var period := float(rule[3])
+	var kinds := []
+	var gaps := []
+	var pi := 0
+	var pattern: Array = spec.waves.pattern
+	while kinds.size() < count:
+		var k: String = pattern[pi % pattern.size()]
+		pi += 1
+		var take := mini(size, int(left.get(k, 0)))
+		if take <= 0:
+			continue
+		left[k] -= take
+		for j in take:
+			kinds.append(k)
+			gaps.append(inner if j < take - 1 else maxf(inner, period - inner * (take - 1)))
 	if n % 5 == 0:
-		plan.append("boss")
-	return plan
+		kinds.append("boss")
+		gaps.append(0.85)
+	return [kinds, gaps]
 
 
 func wave_hp(n: int) -> float:
-	return 14.0 * pow(1.22, n - 1)
+	if sandbox_hp > 0.0:
+		return sandbox_hp * pace("enemy_hp")
+	return 14.0 * pow(1.22, n - 1) * pace("enemy_hp")
+
+
+## Global pace multipliers (spec "scale"; 1.0 = the classic pace).
+func pace(key: String) -> float:
+	return float(spec.get("scale", {}).get(key, 1.0))
 
 
 func remaining() -> int:
-	return to_spawn.size() + enemies.filter(func(e): return e.alive and not e.leaked).size()
+	var n := to_spawn.size()
+	for e in enemies:                        # no filtered copy (the HUD reads this every frame)
+		if e.alive and not e.leaked:
+			n += 1
+	return n
+
+
+## Same count as wave_plan(n).size(), without building the list.
+func wave_plan_count(n: int) -> int:
+	return roundi(mini(6 + n * 2, 34) * pace("enemy_count")) + (1 if n % 5 == 0 else 0)
 
 
 func _spawn(kind: String) -> void:
@@ -473,8 +589,10 @@ func _spawn(kind: String) -> void:
 	add_child(e)
 	e.setup(next_eid, kind, wave_hp(wave), wb.curve)
 	next_eid += 1
-	e.s = 0.0
+	e.s = world_rt.entry_s(wave) if world_rt != null else 0.0   # large world: the wave's entry on the route
 	e.refresh_visual(now, 0.0)
+	if world_rt != null:
+		world_rt.on_spawn(e)
 	enemies.append(e)
 
 
@@ -495,20 +613,28 @@ func add_stones(n: int, at: Vector3) -> void:
 	changed.emit()
 
 
+const DPS_WINDOW := 8.0
+
+
+## Pruned at the writer: every tower's log stays a DPS_WINDOW-second window (it used to grow for the whole
+## session for towers that were never selected).
 func record_damage(tower_id: int, amount: float) -> void:
 	if not dmg_log.has(tower_id):
 		dmg_log[tower_id] = []
-	dmg_log[tower_id].append([now, amount])
+	var lst: Array = dmg_log[tower_id]
+	lst.append([now, amount])
+	while lst[0][0] < now - DPS_WINDOW:
+		lst.pop_front()
 
 
 func tower_dps(t) -> float:
 	var lst: Array = dmg_log.get(t.tid, [])
-	while not lst.is_empty() and lst[0][0] < now - 8.0:
+	while not lst.is_empty() and lst[0][0] < now - DPS_WINDOW:
 		lst.pop_front()
 	var tot := 0.0
 	for x in lst:
 		tot += x[1]
-	return tot / 8.0
+	return tot / DPS_WINDOW
 
 
 func notify(t: String) -> void:
@@ -532,7 +658,11 @@ func toggle_build() -> void:
 
 
 func mouse_cell() -> Variant:
-	var mp := get_viewport().get_mouse_position()
+	return mouse_cell_at(get_viewport().get_mouse_position())
+
+
+## Screen (viewport pixels) → grid cell, plateau tops first. Independent of aspect ratio and camera angle.
+func mouse_cell_at(mp: Vector2) -> Variant:
 	var from := cam.project_ray_origin(mp)
 	var dir := cam.project_ray_normal(mp)
 	if absf(dir.y) < 1e-4:
@@ -556,10 +686,23 @@ func _update_ghost() -> void:
 		return
 	ghost.visible = true
 	ghost.position = cell_world(c)
-	var ok: bool = wb.buildable.has(c) and stones >= tower_cost()
+	var ok := can_place(c)
 	for mi in ghost.find_children("*", "MeshInstance3D", true, false):
 		var m := (mi as MeshInstance3D).material_override as StandardMaterial3D
 		m.albedo_color = Color(0.55, 1.0, 0.65, 0.45) if ok else Color(1.0, 0.45, 0.4, 0.45)
+
+
+## Preview the next seeded build without consuming either item stream.
+func build_range(c: Vector2i) -> float:
+	var cls: Dictionary = Towers.data().classes[chosen_class]
+	var quality := Towers.roll_rarity(seed_value, next_tid)
+	var rolled := Towers.roll_stats(seed_value, next_tid, quality)
+	return (tower_range(cell_level(c)) + float(cls.get("range_add", 0.0)) + float(rolled.range_add)) * float(cls.get("range_mult", 1.0))
+
+
+## The one build predicate (ghost colour, range preview and try_build agree).
+func can_place(c: Vector2i) -> bool:
+	return wb.buildable.has(c) and stones >= tower_cost()
 
 
 func try_build(c: Vector2i) -> bool:
@@ -572,6 +715,8 @@ func try_build(c: Vector2i) -> bool:
 		return false
 	stones -= cost
 	var t = place_tower(c, cost)
+	var quality := Towers.roll_rarity(seed_value, t.tid)
+	t.configure(chosen_class, quality, Towers.roll_stats(seed_value, t.tid, quality))
 	t.pop_in()
 	vfx.ring(t.position, Color("#EECB8E"), 2.2, 0.5)
 	vfx.particles(t.position + Vector3(0, 0.3, 0), Color(1, 0.95, 0.8), Color(0.7, 0.6, 0.45), 16, 2.0, 0.1, 0.5)
@@ -603,32 +748,40 @@ func select_tower(t) -> void:
 
 ## Grid indicators, every frame in real time: range of the hovered tower or of the build ghost,
 ## faint coverage of all towers while building, and the rune drop target while dragging.
+var _cover_sig := -1
+var _cover_cells: Array = []
+
+
 func _update_indicators() -> void:
 	var vp := get_viewport()
 	var over_world: bool = hud != null and vp.gui_get_hovered_control() == hud.world_input
 	var dragging := vp.gui_is_dragging()
 	hovered_tower = null
 	if over_world and not build_mode:
-		var c = mouse_cell()
-		if c != null:
-			hovered_tower = tower_at_cell(c)
+		hovered_tower = tower_under(vp.get_mouse_position())
 	if not dragging:
 		drop_tower = null
 	var hf := func(cc): return cell_height(cc)
 	if build_mode and over_world:
 		var c = mouse_cell()
 		if c != null and in_map(c):
-			var ok: bool = wb.buildable.has(c) and stones >= tower_cost()
-			range_ov.show_cells(range_cells(c, tower_range(cell_level(c))), hf,
+			var ok := can_place(c)
+			range_ov.show_cells(range_cells(c, build_range(c)), hf,
 				Color(0.55, 1.0, 0.65, 0.16) if ok else Color(1.0, 0.45, 0.4, 0.12),
 				Color(0.75, 1.0, 0.8, 0.85) if ok else Color(1.0, 0.55, 0.5, 0.7))
 		else:
 			range_ov.clear()
-		var cover := {}
+		var sig := towers.size()                 # coverage changes only when a tower or its range changes
 		for t in towers:
-			for cc in range_cells(t.cell, t.range_tiles()):
-				cover[cc] = true
-		cover_ov.show_cells(cover.keys(), hf, Color(1.0, 0.95, 0.8, 0.07), Color(1.0, 0.95, 0.8, 0.28))
+			sig = hash([sig, t.cell, t.range_tiles()])
+		if sig != _cover_sig:
+			_cover_sig = sig
+			var cover := {}
+			for t in towers:
+				for cc in range_cells(t.cell, t.range_tiles()):
+					cover[cc] = true
+			_cover_cells = cover.keys()
+		cover_ov.show_cells(_cover_cells, hf, Color(1.0, 0.95, 0.8, 0.07), Color(1.0, 0.95, 0.8, 0.28), sig)
 	else:
 		cover_ov.clear()
 		var show = drop_tower if drop_tower != null else hovered_tower
@@ -638,7 +791,7 @@ func _update_indicators() -> void:
 			range_ov.clear()
 	# rune drag: every tower is a target (outlined); the one under the cursor shows the incoming rune
 	var dd = vp.gui_get_drag_data() if dragging else null
-	if dd is Dictionary and dd.get("src", "") in ["inv", "output"] and not towers.is_empty():
+	if dd is Dictionary and dd.get("src", "") in ["inv", "output"] and not Towers.is_passive(dd.get("node")) and not towers.is_empty():
 		var cells := []
 		for t in towers:
 			cells.append(t.cell)
@@ -655,8 +808,10 @@ func _drop_ghost(node) -> void:
 			drop_ghost.queue_free()
 			drop_ghost = null
 			drop_ghost_key = ""
-		if drop_tower != null:
-			drop_tower.preview_hide()
+			# drop_tower is already null after a drop or when the cursor left the tower: unhide every rune,
+			# not only the current target (that left the dropped-on tower's rune invisible for good)
+			for t in towers:
+				t.preview_hide()
 		return
 	var key := "%s%d|%d" % [node.rune, int(node.grade), drop_tower.tid]
 	if key != drop_ghost_key:
@@ -675,6 +830,36 @@ func _drop_ghost(node) -> void:
 	drop_ghost.rotation.y = t * 2.5
 
 
+## The tower drawn under a screen point. With the 45° diagonal camera a tower covers screen pixels well above its
+## own cell (its body and the rune on top), so picking by the ground cell under the cursor missed most clicks.
+## Each tower is tested as a screen-space capsule from its base to its rune; the one nearest the camera wins.
+func tower_at_screen(mp: Vector2):
+	if cam == null:
+		return null
+	var px_per_unit: float = get_viewport().get_visible_rect().size.y / maxf(cam.size, 0.001)
+	var r := 0.85 * px_per_unit                       # tower half width (1.6 units) + a little slack
+	var best = null
+	var best_y := -INF
+	for t in towers:
+		var a: Vector2 = cam.unproject_position(t.global_position)
+		var b: Vector2 = cam.unproject_position(t.global_position + Vector3(0, t.RUNE_Y + 0.45, 0))
+		var ab := b - a
+		var k := clampf((mp - a).dot(ab) / maxf(ab.length_squared(), 0.001), 0.0, 1.0)
+		if mp.distance_to(a + ab * k) <= r and a.y > best_y:     # lower base on screen = nearer the camera
+			best = t
+			best_y = a.y
+	return best
+
+
+## Tower under the cursor: its drawn body first, then the ground cell.
+func tower_under(mp: Vector2):
+	var t = tower_at_screen(mp)
+	if t != null:
+		return t
+	var c = mouse_cell_at(mp)
+	return tower_at_cell(c) if c != null else null
+
+
 func tower_at_cell(c: Vector2i):
 	for t in towers:
 		if t.cell == c:
@@ -687,9 +872,14 @@ func tower_at_cell(c: Vector2i):
 func sell_tower(t) -> bool:
 	if t == null or not t in towers:
 		return false
-	if t.rune != null and store.free_slots() == 0:
+	var returns: int = t.passives.filter(func(p): return p != null).size() + (1 if t.rune != null else 0)
+	if store.free_slots() < returns:
 		notify(T.t("msg_inv_full"))
 		return false
+	for p in t.passives:
+		if p != null:
+			inv_put(p)
+	t.passives.fill(null)
 	var refund: int = economy.tower_refund(t)
 	if t.rune != null:
 		inv_put(t.rune)
@@ -697,7 +887,8 @@ func sell_tower(t) -> bool:
 	stones += refund
 	t.cleanup()
 	towers.erase(t)
-	wb.buildable[t.cell] = true
+	wb.release_cell(t.cell)
+	dmg_log.erase(t.tid)
 	if selected_tower == t:
 		selected_tower = null
 	t.queue_free()
@@ -705,19 +896,29 @@ func sell_tower(t) -> bool:
 	return true
 
 
+## One owner for world clicks (the HUD's full-screen world_input and _unhandled_input both call it).
+## Left: build / select. Right: cancel the build mode or selection; with nothing to cancel, send the scout wisp.
+func world_click(button: int, screen_pos: Vector2) -> void:
+	var c = mouse_cell_at(screen_pos)
+	if button == MOUSE_BUTTON_LEFT:
+		if c == null:
+			return
+		if build_mode:
+			try_build(c)
+		else:
+			select_tower(tower_under(screen_pos))
+	elif button == MOUSE_BUTTON_RIGHT:
+		var had := build_mode or selected_tower != null
+		build_mode = false
+		select_tower(null)
+		if not had and world_rt != null and c != null:
+			world_rt.send_probe(c)
+
+
 func _unhandled_input(ev: InputEvent) -> void:
 	if ev is InputEventMouseButton and ev.pressed:
-		if ev.button_index == MOUSE_BUTTON_LEFT:
-			var c = mouse_cell()
-			if c == null:
-				return
-			if build_mode:
-				try_build(c)
-			else:
-				select_tower(tower_at_cell(c))
-		elif ev.button_index == MOUSE_BUTTON_RIGHT:
-			build_mode = false
-			select_tower(null)
+		if ev.button_index in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT]:
+			world_click(ev.button_index, ev.position)
 	elif ev is InputEventKey and ev.pressed and not ev.echo:
 		match ev.keycode:
 			KEY_SPACE:
@@ -739,15 +940,19 @@ func _unhandled_input(ev: InputEvent) -> void:
 
 # ------------------------------------------------------------------ speed
 
+## While the Menu tab owns the pause (_menu_paused), speed keys only change the speed and Space does nothing:
+## the simulation must not run behind the menu. Leaving the tab resumes (set_menu_pause).
 func set_speed(x: float) -> void:
 	speed = x
-	paused = false
+	if not _menu_paused:
+		paused = false
 	changed.emit()
 
 
 func toggle_pause() -> void:
+	if _menu_paused:
+		return
 	paused = not paused
-	_menu_paused = false
 	changed.emit()
 
 
@@ -776,6 +981,8 @@ func _load_settings() -> void:
 
 func apply_setting(key: String, value) -> void:
 	settings[key] = value
+	ui_settings_version += 1
+	changed.emit()
 	_apply_settings()
 	var f := FileAccess.open(SETTINGS_PATH, FileAccess.WRITE)
 	if f:
@@ -785,9 +992,11 @@ func apply_setting(key: String, value) -> void:
 func _apply_settings() -> void:
 	if cam_rig:
 		cam_rig.pan_speed = 1.15 * float(settings.get("cam_speed", 1.0))
-		var ang: Array = CAM_ANGLES.get(str(settings.get("cam_angle", "45")), CAM_ANGLES["45"])
-		cam_rig.pitch_deg = float(ang[0])
 		cam_rig.edge_margin = 24.0 if settings.get("edge_pan", false) else 0.0
+	if DisplayServer.get_name() != "headless" and not args.has("shots"):
+		var mf := str(settings.get("max_fps", "vsync"))
+		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if mf == "vsync" else DisplayServer.VSYNC_DISABLED)
+		Engine.max_fps = 0 if mf == "vsync" else int(mf)
 	if not args.has("shots"):
 		var fs: bool = settings.get("fullscreen", false)
 		var want := DisplayServer.WINDOW_MODE_FULLSCREEN if fs else DisplayServer.WINDOW_MODE_WINDOWED
@@ -805,7 +1014,7 @@ func serialize() -> Dictionary:
 
 ## Apply a save Dictionary to this (freshly built, same seed) game.
 func restore(d: Dictionary) -> bool:
-	return saves.restore(SaveSystem.ints(d))
+	return saves.restore(SaveSystem.ints(d)) if saves.check(d) == "" else false
 
 
 func save_game(path := SAVE_PATH) -> bool:
@@ -818,31 +1027,42 @@ func load_game(path := SAVE_PATH) -> bool:
 	var d = saves.read(path)
 	if d == null:
 		return false
-	if int(d.seed) == seed_value:
+	var dw: Dictionary = d.get("world", {}) if d.get("world") is Dictionary else {}
+	var same_world: bool = str(dw.get("kind", "classic")) == world_kind and (world_rt == null or int(dw.get("size", 0)) == world_rt.size)
+	if int(d.seed) == seed_value and same_world:
 		_clear_run()
 		return saves.restore(d)
 	pending_load = d
-	get_tree().reload_current_scene()
+	if get_tree().reload_current_scene() != OK:
+		pending_load = null                  # a static: never let it hijack a later scene
+		notify(T.t("msg_load_failed", {"why": "reload"}))
+		return false
 	return true
 
 
 ## Remove everything a run owns (towers, summons, enemies, fields, items, prices) — the map stays.
 func _clear_run() -> void:
+	store.invalidate()
 	for t in towers.duplicate():
 		t.cleanup()
-		wb.buildable[t.cell] = true
+		wb.release_cell(t.cell)
 		t.queue_free()
 	towers.clear()
 	for e in enemies:
 		e.queue_free()
 	enemies.clear()
 	to_spawn.clear()
+	spawn_gaps.clear()
 	for f in combat.fields:
 		vfx.field_end(f)
 	combat.fields.clear()
+	combat.membership.clear()
+	combat.minis.clear()
 	for i in INV_SIZE:
 		inventory[i] = null
 	craft = {"base": null, "pending": {}, "output": null}
+	unplaced_runes.clear()
+	dmg_log.clear()
 	economy = Economy.new(self)
 	selected_tower = null
 	build_mode = false
@@ -924,17 +1144,7 @@ func unsocket(t) -> bool:
 
 
 func recipe(node) -> String:
-	return rl.canonical(node)
-
-
-var _describe_cache: Dictionary = {}
-
-
-func describe(node) -> String:
-	var key := recipe(node)
-	if not _describe_cache.has(key):
-		_describe_cache[key] = rl.describe(rl.compile_recipe(node))
-	return _describe_cache[key]
+	return "%s T%d" % [node.passive, int(node.tier)] if Towers.is_passive(node) else rl.canonical(node)
 
 
 # ------------------------------------------------------------------ craft table
@@ -957,6 +1167,8 @@ var _graft_cache: Dictionary = {}
 
 ## [ok, reasons] for grafting `donor` onto the current base's `ability` (cached; used every frame while dragging).
 func graft_check(ability: String, donor) -> Array:
+	if Towers.is_passive(donor):
+		return [false, [T.t("passive_only")]]
 	if craft.base == null or donor == null:
 		return [false, ["no base rune"]]
 	var key := "%s|%s|%s" % [recipe(craft.base), ability, recipe(donor)]
@@ -1001,256 +1213,22 @@ func output_to_slot(i: int) -> bool:
 	return _done(store.output_to_slot(i))
 
 
-# ------------------------------------------------------------------ demo / screenshots
-
-func _demo() -> void:
-	# scripted session for headless verification captures
-	mana = 4000.0
-	stones = 60
-	for rid in ["fire", "fire", "electric", "electric", "ice", "ice", "volcano", "mana", "water", "blood", "stone", "light"]:
-		buy_rune(rid)
-	combine(0, 1)
-	combine(2, 3)
-	combine(4, 5)
-	var spots: Array = []
-	for c in map.buildable:
-		var near := false
-		for p in map.path:
-			if absi(p.x - c.x) <= 1 and absi(p.y - c.y) <= 1:
-				near = true
-		if near:
-			spots.append(c)
-	var picks := [spots[4], spots[spots.size() / 3], spots[spots.size() / 2], spots[(spots.size() * 2) / 3], spots[spots.size() - 6]]
-	for c in picks:
-		try_build(c)
-	# craft: Fire G2 . burn <- Electric G2
-	craft_set_base(0)
-	craft_add("burn", 2)
-	do_craft()
-	take_output()
-	socket(towers[0], _inv_find("fire"))
-	socket(towers[1], _inv_find("volcano"))
-	socket(towers[2], _inv_find("ice"))
-	socket(towers[3], _inv_find("mana"))
-	socket(towers[4], _inv_find("light"))
-	# craft table showcase: Ice G3 base (3 ability slots), pending donors on two slots
-	for i in 4:
-		buy_rune("ice")
-	var ices := []
-	for i in INV_SIZE:
-		if inventory[i] != null and inventory[i].rune == "ice" and int(inventory[i].grade) == 1:
-			ices.append(i)
-	combine(ices[0], ices[1])
-	combine(ices[2], ices[3])
-	combine(ices[0], ices[2])
-	craft_set_base(ices[0])
-	buy_rune("electric")
-	craft_add("freeze", _inv_find("electric"))
-	buy_rune("poison")
-	craft_add("chill", _inv_find("poison"))
-	hud.table.selected_ability = "freeze"
-	select_tower(towers[0])
-	var dir: String = args.get("shots", "")
-	if dir != "":
-		_shots(dir)
-	if args.has("uishots"):
-		_ui_shots(str(args.uishots))
+func buy_passive_pack() -> bool:
+	var cost := int(Towers.data().passive_pack_mana)
+	if mana < cost:
+		notify(T.t("msg_need_mana", {"n": cost}))
+		return false
+	if not store.put(Towers.roll_pack(seed_value, passive_pack_serial)):
+		notify(T.t("msg_inv_full"))
+		return false
+	passive_pack_serial += 1
+	mana -= cost
+	return _done(true)
 
 
-## UI captures for the Craft tab / rune structure / inspector / tooltip / tower card (--demo --uishots DIR).
-func _ui_shots(dir: String) -> void:
-	DirAccess.make_dir_recursive_absolute(dir)
-	# table: a crafted Fire G4 with nested grafts as the base, plus one pending donor
-	store.clear_table()
-	var base := {"rune": "ice", "grade": 3, "grafts": {
-		"freeze": [{"rune": "electric", "grade": 3, "grafts": {"chain": [{"rune": "poison", "grade": 1, "grafts": {}}]}}],
-		"chill": [{"rune": "water", "grade": 2, "grafts": {}}, {"rune": "mana", "grade": 1, "grafts": {}}]}}
-	craft.base = base
-	craft.pending = {"ice_hit": [{"rune": "stone", "grade": 1, "grafts": {}}]}
-	for i in INV_SIZE:
-		if inventory[i] == null:
-			inventory[i] = {"rune": ["water", "golem", "hive", "meteor", "blood", "light"][i % 6], "grade": 1 + (i % 5), "grafts": {}}
-			if i > 14:
-				break
-	towers[0].set_rune(base.duplicate(true))
-	select_tower(towers[0])
-	hud.show_structure_of("base")
-	changed.emit()
-	await get_tree().create_timer(1.2).timeout
-	await _snap(dir, "01_craft")
-	var it = hud.struct_tree.root_item
-	hud.struct_tree.selected = it.kids[2]
-	hud.struct_tree.picked.emit(it.kids[2])
-	await get_tree().create_timer(0.3).timeout
-	await _snap(dir, "02_craft_ability")
-	var donor = it.kids[2].kids[0]
-	hud.struct_tree.selected = donor
-	hud.struct_tree.picked.emit(donor)
-	await get_tree().create_timer(0.2).timeout
-	hud.show_tip(hud.tip_for(base), hud.inv_slots[20])
-	await get_tree().create_timer(0.3).timeout
-	await _snap(dir, "03_tooltip")
-	hud.hide_tip(hud.tip_owner)
-	var deep := {"rune": "fire", "grade": 4, "grafts": {
-		"fire_hit": [{"rune": "electric", "grade": 3, "grafts": {"chain": [{"rune": "ice", "grade": 2, "grafts": {}}, {"rune": "poison", "grade": 1, "grafts": {}}]}},
-			{"rune": "water", "grade": 3, "grafts": {"push": [{"rune": "blood", "grade": 1, "grafts": {}}]}}],
-		"burn": [{"rune": "mana", "grade": 3, "grafts": {}}, {"rune": "stone", "grade": 2, "grafts": {"armor_shred": [{"rune": "light", "grade": 1, "grafts": {}}]}}],
-		"fire_trail": [{"rune": "ice", "grade": 3, "grafts": {"freeze": [{"rune": "electric", "grade": 2, "grafts": {}}]}}, {"rune": "golem", "grade": 1, "grafts": {}}]}}
-	towers[1].set_rune(deep)
-	select_tower(towers[1])
-	hud.inspect(deep, {"kind": "tower", "tower": towers[1]})
-	await get_tree().create_timer(0.6).timeout
-	await _snap(dir, "04_inspector")
-	var itd = hud.inspector.item
-	hud.inspector.tree.selected = itd.kids[0].kids[0]
-	hud.inspector.tree.picked.emit(itd.kids[0].kids[0])
-	await get_tree().create_timer(0.3).timeout
-	await _snap(dir, "05_inspector_donor")
-	hud.inspector.hide_inspector()
-	hud.select_tab("shop")
-	await get_tree().create_timer(0.4).timeout
-	await _snap(dir, "06_shop")
-	hud.select_tab("menu")
-	hud.settings_box.visible = true
-	await get_tree().create_timer(0.4).timeout
-	await _snap(dir, "07_menu")
-	get_tree().quit()
+func equip_passive(t, slot: int, idx: int) -> bool:
+	return _done(store.equip_passive(t, slot, idx))
 
 
-## Headless check: --savetest saves, reloads the scene from the save and prints both states.
-func _savetest(after_load: bool) -> void:
-	await get_tree().create_timer(1.0).timeout
-	var state := "seed=%d wave=%d mana=%d stones=%d towers=%d inv=%d" % [seed_value, wave, int(mana), stones, towers.size(), inventory.filter(func(x): return x != null).size()]
-	if after_load:
-		print("SAVETEST loaded ", state)
-		get_tree().quit()
-		return
-	print("SAVETEST saved  ", state)
-	save_game()
-	load_game()
-
-
-## Headless economy probe: --econ <variant> builds the same 3 towers + one variant tower and plays waves at 3×,
-## printing per-wave rune mana income. Variants: none, mana1, mana3, mana5, fire3+mana5 (Mana grafted on Fire).
-func _econ_mode() -> void:
-	mana = 0.0
-	stones = 999
-	var fixed := [{"rune": "fire", "grade": 3, "grafts": {}}, {"rune": "ice", "grade": 3, "grafts": {}}, {"rune": "electric", "grade": 3, "grafts": {}}]
-	var v := str(args.econ)
-	var extra = {"none": null, "mana1": {"rune": "mana", "grade": 1, "grafts": {}}, "mana3": {"rune": "mana", "grade": 3, "grafts": {}},
-		"mana5": {"rune": "mana", "grade": 5, "grafts": {}},
-		"fire3+mana5": {"rune": "fire", "grade": 3, "grafts": {"fire_hit": [{"rune": "mana", "grade": 5, "grafts": {}}]}}}.get(v, null)
-	var spots: Array = []
-	for c in map.buildable:
-		for p in map.path:
-			if absi(p.x - c.x) <= 1 and absi(p.y - c.y) <= 1:
-				spots.append(c)
-				break
-	var picks := [spots[2], spots[spots.size() / 4], spots[spots.size() / 2], spots[(spots.size() * 3) / 4]]
-	if args.has("front"):        # variant tower first on the path (it meets every enemy)
-		picks = [picks[3], picks[1], picks[2], picks[0]]
-	for i in 4:
-		var t = place_tower(picks[i], 0)
-		var r = fixed[i] if i < 3 else extra
-		if r != null:
-			t.set_rune(r)
-	set_speed(3.0)
-	var last_mana := 0.0
-	var last_income := 0.0
-	var waves := int(args.get("waves", "8"))
-	start_wave()
-	while wave <= waves and wave_state != "lost":
-		await get_tree().process_frame
-		if wave_state == "build":
-			var inc: float = economy.total_rune_income
-			print("ECON %s wave=%d rune_mana=%.1f total_mana_gain=%.1f hp=%d dmg=%.0f" % [v, wave, inc - last_income, mana - last_mana, castle_hp, combat.damage_real])
-			last_income = inc
-			last_mana = mana
-			if wave >= waves:
-				break
-			start_wave()
-	get_tree().quit()
-
-
-var _auto_last := -1
-
-
-func _auto_log() -> void:
-	if wave != _auto_last and wave_state == "build" and wave > 0:
-		_auto_last = wave
-		print("AUTO wave=%d hp=%d mana=%d stones=%d towers=%d dmg=%.0f t=%.1f" % [wave, castle_hp, int(mana), stones, towers.size(), combat.damage_total, now])
-	if wave_state == "build":
-		start_wave.call_deferred()
-
-
-func _inv_find(rid: String) -> int:
-	for i in INV_SIZE:
-		if inventory[i] != null and inventory[i].rune == rid:
-			return i
-	return -1
-
-
-func _shots(dir: String) -> void:
-	await get_tree().create_timer(1.0).timeout
-	await _snap(dir, "00_build")
-	if args.has("inspect"):
-		# a 14-rune recipe with nested grafts, as an inspector readability check
-		var deep := {"rune": "fire", "grade": 4, "grafts": {
-			"fire_hit": [{"rune": "electric", "grade": 3, "grafts": {"chain": [{"rune": "ice", "grade": 2, "grafts": {}}, {"rune": "poison", "grade": 1, "grafts": {}}]}},
-				{"rune": "water", "grade": 3, "grafts": {"push": [{"rune": "blood", "grade": 1, "grafts": {}}]}}],
-			"burn": [{"rune": "mana", "grade": 3, "grafts": {}}, {"rune": "stone", "grade": 2, "grafts": {"armor_shred": [{"rune": "light", "grade": 1, "grafts": {}}]}}],
-			"fire_trail": [{"rune": "ice", "grade": 3, "grafts": {"freeze": [{"rune": "electric", "grade": 2, "grafts": {}}]}}, {"rune": "golem", "grade": 1, "grafts": {}}]}}
-		towers[0].set_rune(deep)
-		select_tower(towers[0])
-		hud.inspect(deep)
-		await get_tree().create_timer(0.5).timeout
-		await _snap(dir, "00_inspect")
-		hud.inspector.hide_inspector()
-	if args.has("tabs"):
-		hud.select_tab("shop")
-		await get_tree().create_timer(0.4).timeout
-		await _snap(dir, "00_shop")
-		hud.select_tab("menu")
-		hud.settings_box.visible = true
-		await get_tree().create_timer(0.4).timeout
-		await _snap(dir, "00_menu")
-		hud.select_tab("craft")
-		await get_tree().create_timer(0.3).timeout
-	start_wave()
-	if args.has("burst"):
-		await get_tree().create_timer(float(args.get("burst_at", "9"))).timeout
-		var keep_pos: Vector3 = cam_rig.global_position
-		var keep_size := cam.size
-		for i in 12:
-			await get_tree().create_timer(0.12).timeout
-			if not enemies.is_empty():
-				cam_rig.focus(enemies[0].global_position + Vector3(1.5, 0, -0.5), 12.0)
-				cam_rig.snap_now()
-			await RenderingServer.frame_post_draw
-			get_viewport().get_texture().get_image().save_png("%s/burst_%02d.png" % [dir, i])
-		cam_rig.focus(keep_pos, keep_size)
-		cam_rig.snap_now()
-	for t in [3.0, 4.0, 4.0, 5.0]:
-		await get_tree().create_timer(t).timeout
-		await _snap(dir, "%02d_wave" % (_shot_i))
-	if args.has("quit-after"):
-		get_tree().quit()
-
-
-func _snap(dir: String, name: String) -> void:
-	print("vfx movers=%d links=%d fx=%d floaters=%d fields=%d enemies=%d dmg=%.0f" % [vfx.movers.size(), vfx.links.size(), vfx.fx.size(), vfx.floaters.size(), combat.fields.size(), enemies.size(), combat.damage_total])
-	if args.has("closeup") and not enemies.is_empty():
-		var keep_pos: Vector3 = cam_rig.global_position
-		var keep_size := cam.size
-		cam_rig.focus(enemies[0].global_position + Vector3(2.5, 0, 0), 11.0)
-		cam_rig.snap_now()
-		await RenderingServer.frame_post_draw
-		var img2 := get_viewport().get_texture().get_image()
-		img2.save_png("%s/%s_close.png" % [dir, name])
-		cam_rig.focus(keep_pos, keep_size)
-		cam_rig.snap_now()
-	await RenderingServer.frame_post_draw
-	var img := get_viewport().get_texture().get_image()
-	_shot_i += 1
-	img.save_png("%s/%s.png" % [dir, name])
-	print("shot ", name)
+func remove_passive(t, slot: int, idx := -1) -> bool:
+	return _done(store.remove_passive(t, slot, idx))

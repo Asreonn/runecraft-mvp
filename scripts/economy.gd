@@ -1,12 +1,12 @@
 extends RefCounted
 ## Shop pricing and mana income.
-## Shop (spec economy.shop — PROVISIONAL values, not balance-proven):
+## Shop (spec economy.shop — user-approved growth and caps, 2026-11-02):
 ##  - rune price = base × growth^k, k = recent purchases of that rune, capped at max_mult; every cleared wave
 ##    halves k (the market cools down), so prices recover and late waves stay affordable.
-##  - tower price = base × growth^n, n = towers currently owned; selling refunds a share of min(price paid,
+##  - tower price = base × min(growth^n, max_mult), n = towers currently owned; selling refunds a share of min(price paid,
 ##    price to rebuild), so buy/sell loops always lose stones.
 ## Mana income (spec runes.mana.grades[g].income_cap): mana from siphon / mana marks is attributed to the Mana
-## rune node that produced it; above that node's per-second cap only `over_cap_eff` of the excess is gained.
+## rune node that produced it, with a bounded diminishing budget and sublinear shared capacity.
 ## Overkill damage never becomes mana. The HUD shows the real income rate (regen + recent rune income).
 
 var game
@@ -14,6 +14,8 @@ var rune_buys: Dictionary = {}          # rune id -> float purchase count (decay
 var _bucket: Dictionary = {}            # source key -> {t, amt} income within the current second
 var _income_log: Array = []             # [time, amount] of rune mana income (for the displayed rate)
 var tower_income: Dictionary = {}       # tower id -> Array[[time, amount]] (last 10 s, for display)
+var _global_bucket := {"t": -1.0, "amt": 0.0}
+var source_income: Dictionary = {}        # exact lifetime income by producing tower + Mana recipe node
 var total_rune_income := 0.0            # cumulative mana from siphon / marks (reports, tests)
 
 
@@ -50,7 +52,7 @@ func on_wave_cleared() -> void:
 func tower_cost(owned: int = -1) -> int:
 	var s := _shop()
 	var n: int = owned if owned >= 0 else game.towers.size()
-	return roundi(float(s.get("tower_cost_base", 4)) * pow(float(s.get("tower_cost_growth", 1.0)), n))
+	return roundi(float(s.get("tower_cost_base", 4)) * minf(pow(float(s.get("tower_cost_growth", 1.0)), n), float(s.get("tower_price_max_mult", 3.0))))
 
 
 ## Refund = share of min(price paid, price to rebuild after the sale), so a sell -> rebuy cycle always costs stones.
@@ -68,7 +70,15 @@ func _cap(grade: int) -> float:
 
 
 ## Rune mana income (siphon / mark). `src` identifies the producing Mana node (tower + op uid), `grade` its grade.
-## Returns the mana actually gained after the soft cap.
+## Normalized current-second raw use; read-only arbitration among equally strong converters.
+func converter_load(src: String, grade: int) -> float:
+	var b: Dictionary = _bucket.get(src, {})
+	if b.is_empty() or float(b.t) != floorf(game.now):
+		return 0.0
+	return float(b.amt) / _cap(grade)
+
+
+## Returns the mana actually gained after the node and shared budgets.
 func rune_income(amount: float, src: String, grade: int, tower_id: int, at: Vector3, why: String) -> float:
 	if amount <= 0.0:
 		return 0.0
@@ -77,10 +87,27 @@ func rune_income(amount: float, src: String, grade: int, tower_id: int, at: Vect
 	if b.t != floorf(now):
 		b = {"t": floorf(now), "amt": 0.0}
 	var cap := _cap(grade)
-	var room := maxf(0.0, cap - float(b.amt))
-	var gained := minf(amount, room) + maxf(0.0, amount - room) * float(game.spec.economy.get("mana_income", {}).get("over_cap_eff", 0.25))
+	# Integral budget: one large hit and the same HP split into hits earn equally.
+	var gained := cap * (exp(-float(b.amt) / cap) - exp(-(float(b.amt) + amount) / cap))
 	b.amt = float(b.amt) + amount
 	_bucket[src] = b
+	var caps: Array = []
+	for tower in game.towers:
+		if tower.rune != null:
+			_mana_caps(tower.rune, caps)
+	var strongest := cap
+	var total := 0.0
+	for c in caps:
+		strongest = maxf(strongest, float(c))
+		total += float(c)
+	# Isolated contexts also have the current producing node's capacity.
+	total = maxf(total, strongest)
+	var shared := strongest * pow(total / strongest, float(game.spec.economy.mana_income.global_cap_exponent))
+	if _global_bucket.t != floorf(now):
+		_global_bucket = {"t": floorf(now), "amt": 0.0}
+	gained = minf(gained, maxf(0.0, shared - float(_global_bucket.amt)))
+	_global_bucket.amt = float(_global_bucket.amt) + gained
+	source_income[src] = float(source_income.get(src, 0.0)) + gained
 	_income_log.append([now, gained])
 	total_rune_income += gained
 	if not tower_income.has(tower_id):
@@ -88,6 +115,14 @@ func rune_income(amount: float, src: String, grade: int, tower_id: int, at: Vect
 	tower_income[tower_id].append([now, gained])
 	game.add_mana(gained, at, why)
 	return gained
+
+
+func _mana_caps(node: Dictionary, caps: Array) -> void:
+	if node.rune == "mana":
+		caps.append(_cap(int(node.grade)))
+	for kids in node.grafts.values():
+		for kid in kids:
+			_mana_caps(kid, caps)
 
 
 func _rate(lst: Array, window := 10.0) -> float:

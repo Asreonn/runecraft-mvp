@@ -1,0 +1,3 @@
+{"world": "large", "seed": 3, "duration": 30, "warmup": 3, "speed": 3,
+ "enemies": {"interval": 0.5, "kinds": ["normal", "fast"], "hp": 40, "start_s": 0},
+ "towers": [{"recipe": "volcano3{lava_blob:[golem3]}", "at": 10}, {"recipe": "fire3{fire_hit:[meteor3]}", "at": 14}]}

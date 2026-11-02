@@ -1,0 +1,70 @@
+{
+ "damage": {
+  "dps": 5.28,
+  "total": 423.0
+ },
+ "density": {
+  "alive_avg": 55.03,
+  "enemies_in_tower_range_avg": 6.81,
+  "gap_tiles_avg": 0.8,
+  "neighbours_within_chain_range_avg": 4.97
+ },
+ "enemies": {
+  "alive_end": 78,
+  "hp_base": 100.0,
+  "kill_rate_per_s": 0.0,
+  "killed": 0,
+  "leaked": 30,
+  "spawned": 108
+ },
+ "events": {
+  "dmg.fire": 423.0,
+  "leak": 30.0,
+  "real_damage": 423.0,
+  "real_damage.fire": 423.0,
+  "tower.0": 423.0
+ },
+ "experiment": {
+  "_research": {
+   "intent": "Önemli yoğunluk sonucunu diğer 2 tohumda tekrarla.",
+   "prototype": "00+00b+01+02+03+04; only spec-enabled behaviors active"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 100.0,
+   "interval": 5.1,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 6.0,
+   "pack_gap": 0.18
+  },
+  "seed": 42.0,
+  "spec": {},
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "fire1"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {},
+ "real_damage_dps": 5.28,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    2,
+    13
+   ],
+   "damage": 423.0,
+   "dps": 5.28,
+   "path_s": 23.4,
+   "recipe": "fire1"
+  }
+ ]
+}

@@ -1,0 +1,382 @@
+{
+  "C17": {
+    "enemies": {
+      "alive_end": 64,
+      "hp_base": 84.0,
+      "kill_rate_per_s": 0.09,
+      "killed": 7,
+      "leaked": 37,
+      "spawned": 108,
+      "wave_reached": 1
+    },
+    "damage": {
+      "dps": 7.68,
+      "real_dps": 7.57,
+      "real_total": 605.9,
+      "total": 614.6
+    },
+    "events": {
+      "attack.0": 341.0,
+      "dmg.ice": 6.22,
+      "dmg.physical": 608.4,
+      "kill": 7.0,
+      "leak": 37.0,
+      "real.ice": 6.22,
+      "real.physical": 599.65,
+      "status.cold": 2.0,
+      "status.slow": 2.0,
+      "tower.0": 614.62
+    },
+    "experiment": {
+      "duration": 90.0,
+      "enemies": {
+        "hp": 84.0,
+        "interval": 5.1,
+        "kinds": [
+          "normal"
+        ],
+        "pack": 6.0,
+        "pack_gap": 0.18
+      },
+      "seed": 3.0,
+      "spec": {},
+      "speed": 3.0,
+      "towers": [
+        {
+          "at": 8.0,
+          "recipe": "hive3{brood:[ice3]}"
+        }
+      ],
+      "warmup": 10.0,
+      "world": "classic"
+    }
+  },
+  "C19": {
+    "enemies": {
+      "alive_end": 63,
+      "hp_base": 84.0,
+      "kill_rate_per_s": 0.07,
+      "killed": 6,
+      "leaked": 39,
+      "spawned": 108,
+      "wave_reached": 1
+    },
+    "damage": {
+      "dps": 14.85,
+      "real_dps": 14.79,
+      "real_total": 1183.8,
+      "total": 1188.8
+    },
+    "events": {
+      "attack.0": 106.0,
+      "dmg.blood": 688.0,
+      "dmg.water": 500.76,
+      "kill": 6.0,
+      "leak": 39.0,
+      "push": 106.0,
+      "real.blood": 687.22,
+      "real.water": 496.59,
+      "status.bleed": 106.0,
+      "status.wet": 106.0,
+      "tower.0": 1188.76
+    },
+    "experiment": {
+      "duration": 90.0,
+      "enemies": {
+        "hp": 84.0,
+        "interval": 5.1,
+        "kinds": [
+          "normal"
+        ],
+        "pack": 6.0,
+        "pack_gap": 0.18
+      },
+      "seed": 3.0,
+      "spec": {},
+      "speed": 3.0,
+      "towers": [
+        {
+          "at": 8.0,
+          "recipe": "water3{push:[blood3]}"
+        }
+      ],
+      "warmup": 10.0,
+      "world": "classic"
+    }
+  },
+  "C23": {
+    "enemies": {
+      "alive_end": 62,
+      "hp_base": 60.0,
+      "kill_rate_per_s": 0.15,
+      "killed": 8,
+      "leaked": 0,
+      "spawned": 71,
+      "wave_reached": 1
+    },
+    "damage": {
+      "dps": 13.78,
+      "real_dps": 13.47,
+      "real_total": 700.4,
+      "total": 716.8
+    },
+    "events": {
+      "attack.0": 69.0,
+      "dmg.electric": 19.68,
+      "dmg.ice": 697.09,
+      "freeze": 2.0,
+      "freeze_nova": 4.0,
+      "kill": 8.0,
+      "kill_frozen": 1.0,
+      "prop.ChainTransfer.hit": 6.0,
+      "prop.ChainTransfer.run": 3.0,
+      "real.electric": 19.03,
+      "real.ice": 681.4,
+      "shard": 3.0,
+      "status.cold": 67.0,
+      "status.slow": 67.0,
+      "tower.0": 716.77
+    },
+    "experiment": {
+      "duration": 60.0,
+      "enemies": {
+        "hp": 60.0,
+        "interval": 0.85,
+        "kinds": [
+          "normal"
+        ]
+      },
+      "seed": 3.0,
+      "speed": 3.0,
+      "towers": [
+        {
+          "at": 8.0,
+          "recipe": "ice5{ice_shards:[electric3{chain:[ice3]}]}"
+        }
+      ],
+      "warmup": 8.0,
+      "world": "classic"
+    }
+  },
+  "C31": {
+    "enemies": {
+      "alive_end": 1,
+      "hp_base": 60.0,
+      "kill_rate_per_s": 0.12,
+      "killed": 10,
+      "leaked": 0,
+      "spawned": 12,
+      "wave_reached": 1
+    },
+    "damage": {
+      "dps": 5.04,
+      "real_dps": 5.02,
+      "real_total": 402.0,
+      "total": 403.6
+    },
+    "events": {
+      "attack.0": 40.0,
+      "dmg.arcane": 29.16,
+      "dmg.ice": 374.4,
+      "freeze": 10.0,
+      "kill": 10.0,
+      "kill_frozen": 10.0,
+      "real.arcane": 27.6,
+      "real.ice": 374.4,
+      "shard": 30.0,
+      "shard_miss": 30.0,
+      "status.cold": 40.0,
+      "status.slow": 40.0,
+      "tower.0": 403.56
+    },
+    "experiment": {
+      "duration": 90.0,
+      "enemies": {
+        "hp": 60.0,
+        "interval": 8.0,
+        "kinds": [
+          "normal"
+        ],
+        "pack": 1.0,
+        "pack_gap": 0.25
+      },
+      "seed": 3.0,
+      "spec": {},
+      "speed": 3.0,
+      "towers": [
+        {
+          "at": 8.0,
+          "recipe": "ice5{freeze:[mana1]}"
+        }
+      ],
+      "warmup": 10.0,
+      "world": "classic"
+    }
+  },
+  "C40": {
+    "enemies": {
+      "alive_end": 61,
+      "hp_base": 84.0,
+      "kill_rate_per_s": 0.14,
+      "killed": 11,
+      "leaked": 36,
+      "spawned": 108,
+      "wave_reached": 1
+    },
+    "damage": {
+      "dps": 18.17,
+      "real_dps": 18.04,
+      "real_total": 1443.9,
+      "total": 1454.9
+    },
+    "events": {
+      "attack.0": 106.0,
+      "dmg.fire": 986.75,
+      "dmg.ice": 468.12,
+      "freeze": 14.0,
+      "kill": 11.0,
+      "leak": 36.0,
+      "real.fire": 978.44,
+      "real.ice": 465.41,
+      "status.burn": 105.0,
+      "status.cold": 166.0,
+      "status.slow": 166.0,
+      "tower.0": 1454.87
+    },
+    "experiment": {
+      "duration": 90.0,
+      "enemies": {
+        "hp": 84.0,
+        "interval": 5.1,
+        "kinds": [
+          "normal"
+        ],
+        "pack": 6.0,
+        "pack_gap": 0.18
+      },
+      "seed": 3.0,
+      "spec": {},
+      "speed": 3.0,
+      "towers": [
+        {
+          "at": 8.0,
+          "recipe": "fire3{burn:[ice3]}"
+        }
+      ],
+      "warmup": 10.0,
+      "world": "classic"
+    }
+  },
+  "C41": {
+    "enemies": {
+      "alive_end": 54,
+      "hp_base": 84.0,
+      "kill_rate_per_s": 0.36,
+      "killed": 29,
+      "leaked": 22,
+      "spawned": 108,
+      "wave_reached": 1
+    },
+    "damage": {
+      "dps": 40.59,
+      "real_dps": 39.47,
+      "real_total": 3159.2,
+      "total": 3249.3
+    },
+    "events": {
+      "attack.0": 115.0,
+      "dmg.electric": 2564.02,
+      "dmg.water": 685.33,
+      "kill": 29.0,
+      "leak": 22.0,
+      "prop.ChainTransfer.hit": 328.0,
+      "prop.ChainTransfer.no_target": 8.0,
+      "prop.ChainTransfer.run": 114.0,
+      "real.electric": 2478.74,
+      "real.water": 680.45,
+      "status.charge": 426.0,
+      "status.wet": 413.0,
+      "tower.0": 3249.35
+    },
+    "experiment": {
+      "duration": 90.0,
+      "enemies": {
+        "hp": 84.0,
+        "interval": 5.1,
+        "kinds": [
+          "normal"
+        ],
+        "pack": 6.0,
+        "pack_gap": 0.18
+      },
+      "seed": 3.0,
+      "spec": {},
+      "speed": 3.0,
+      "towers": [
+        {
+          "at": 8.0,
+          "recipe": "electric5{electric_hit:[water2]}"
+        }
+      ],
+      "warmup": 10.0,
+      "world": "classic"
+    }
+  },
+  "C45": {
+    "enemies": {
+      "alive_end": 58,
+      "hp_base": 84.0,
+      "kill_rate_per_s": 0.2,
+      "killed": 16,
+      "leaked": 33,
+      "spawned": 108,
+      "wave_reached": 1
+    },
+    "damage": {
+      "dps": 18.57,
+      "real_dps": 17.97,
+      "real_total": 1438.4,
+      "total": 1486.7
+    },
+    "events": {
+      "attack.0": 106.0,
+      "dmg.fire": 808.77,
+      "dmg.ice": 206.03,
+      "dmg.physical": 471.87,
+      "freeze": 16.0,
+      "kill": 16.0,
+      "kill_frozen": 3.0,
+      "leak": 33.0,
+      "real.fire": 763.75,
+      "real.ice": 206.03,
+      "real.physical": 468.61,
+      "status.burn": 92.0,
+      "status.cold": 92.0,
+      "status.slow": 92.0,
+      "tower.0": 1486.67
+    },
+    "experiment": {
+      "duration": 90.0,
+      "enemies": {
+        "hp": 84.0,
+        "interval": 5.1,
+        "kinds": [
+          "normal"
+        ],
+        "pack": 6.0,
+        "pack_gap": 0.18
+      },
+      "seed": 3.0,
+      "spec": {},
+      "speed": 3.0,
+      "towers": [
+        {
+          "at": 8.0,
+          "recipe": "fire3{fire_hit:[golem3{golem_punch:[ice3]}]}"
+        }
+      ],
+      "warmup": 10.0,
+      "world": "classic"
+    }
+  }
+}

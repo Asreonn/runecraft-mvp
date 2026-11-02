@@ -1,0 +1,14 @@
+Godot Engine v4.7.2.stable.arch_linux.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+
+Ice G5  · 2 grafts, depth 2
+• Ice Hit: 26 ice damage.
+• Chill: Slows by 40% for 2.5 s.
+• Freeze: Every hit adds 1 cold; at 3 cold it freezes for 1.2 s.
+• Ice Shards: Enemies killed while frozen split into 3 shards, dealing 17 ice damage to nearby enemies.
+    ↳ Electric G3 — on each new target: 4.3 electric damage; fragment bounces: targets hit 2 (×0.5 per bounce)
+        ✗ Electric G3: 'Overload' unavailable (Electric unlocks it at G4)
+        [Electric · Bounce]
+        ↳ Ice G3 — on each new target: 3.7 ice damage; 21.7% slow (2 s); freeze for 1 s at 3 cold
+            ✗ Ice G3: 'Ice Shards' unavailable (Ice unlocks it at G4)
+• Frost Nova: When an enemy freezes, enemies within 0.7 tiles also freeze for half the duration.
+COST 1346 mana (runes 1300 + graft fees 46), 3 runes, 2 graft steps

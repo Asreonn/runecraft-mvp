@@ -1,0 +1,8 @@
+Godot Engine v4.7.2.stable.arch_linux.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+
+Stone G5
+• Heavy Hit: 30 physical damage.
+• Armor Shred: Reduces armor by 20% for 3 s.
+• Stone Fragments: On impact, 3 fragments carry 50% of the hit to nearby enemies.
+• Concussion: Hits stun for 0.4 s (once per target every 2 s).
+COST 900 mana (runes 900 + graft fees 0), 1 runes, 0 graft steps

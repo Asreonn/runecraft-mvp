@@ -1,0 +1,8 @@
+Godot Engine v4.7.2.stable.arch_linux.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+
+Golem G5  · 1 grafts, depth 1
+• Golem Punch: Summons a golem for 15 s; it walks to the nearest enemy and deals 25 physical damage every second.
+    ↳ Ice G5 — on each summon attack: 18.7 ice damage; 34% slow (2.5 s); freeze for 1.2 s at 3 cold, on frozen death: 3 shards × 12.2, on freeze: also freezes enemies within 0.7 tiles
+• Stone Skin: Golems take 10% less damage.
+• Ground Slam: Every 3 hits, slams the ground within 0.7 tiles.
+COST 2140 mana (runes 2120 + graft fees 20), 2 runes, 1 graft steps

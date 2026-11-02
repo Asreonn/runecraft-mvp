@@ -1,0 +1,84 @@
+{
+ "damage": {
+  "dps": 31.96,
+  "total": 4633.7
+ },
+ "density": {
+  "alive_avg": 17.13,
+  "enemies_in_tower_range_avg": 4.58,
+  "gap_tiles_avg": 0.95,
+  "neighbours_within_chain_range_avg": 6.34
+ },
+ "enemies": {
+  "alive_end": 33,
+  "hp_base": -1.0,
+  "kill_rate_per_s": 0.01,
+  "killed": 2,
+  "leaked": 31,
+  "spawned": 66,
+  "wave_reached": 14
+ },
+ "events": {
+  "dmg.electric": 4633.68,
+  "kill": 2.0,
+  "leak": 31.0,
+  "prop.ChainTransfer.hit": 337.0,
+  "prop.ChainTransfer.no_target": 9.0,
+  "prop.ChainTransfer.run": 117.0,
+  "status.charge": 452.0,
+  "tower.0": 2296.65,
+  "tower.1": 2337.03
+ },
+ "experiment": {
+  "duration": 150.0,
+  "enemies": {
+   "break": 3.0,
+   "from": 13.0,
+   "mode": "waves"
+  },
+  "seed": 3.0,
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "electric5"
+   },
+   {
+    "at": 11.0,
+    "recipe": "electric5"
+   }
+  ],
+  "warmup": 5.0,
+  "world": "classic"
+ },
+ "measured_s": 145.0,
+ "mini_summons": {},
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "cost_mana": 900,
+   "cost_rune_nodes": 1,
+   "damage": 2296.7,
+   "dps": 15.84,
+   "path_s": 8.5,
+   "recipe": "electric5",
+   "tower_stones": 4
+  },
+  {
+   "cell": [
+    0,
+    5
+   ],
+   "cost_mana": 900,
+   "cost_rune_nodes": 1,
+   "damage": 2337.0,
+   "dps": 16.12,
+   "path_s": 11.4,
+   "recipe": "electric5",
+   "tower_stones": 5
+  }
+ ]
+}

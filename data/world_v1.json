@@ -1,0 +1,13 @@
+{
+  "schema": "runecraft.world.v1",
+  "note": "Large world + exploration tuning. Provisional numbers, measured in docs/WORLD_FOG.md.",
+  "size": 64,
+  "apron": 6,
+  "start_reveal_radius": 7.5,
+  "probe": {"speed_tiles_s": 5.0, "sight_radius": 3.5, "height": 1.9, "reveal_step_tiles": 0.5},
+  "entry": {
+    "note": "Distance (path tiles, measured back from the castle) where enemies of a wave enter. Exploration never changes it; only the wave number (progress) does.",
+    "stages": [[1, 24], [4, 34], [7, 46], [10, 60], [14, 76], [18, 96]]
+  },
+  "fog": {"towers_target_explored_only": true}
+}

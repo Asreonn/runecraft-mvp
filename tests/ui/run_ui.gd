@@ -42,6 +42,7 @@ func _ui_run() -> void:
 	print("UI canvas %s  window %s" % [vp, DisplayServer.window_get_size()])
 	await _layout_checks(g, vp)
 	await _drag_checks(g)
+	await _passive_checks(g)
 	await _inspector_checks(g, vp)
 	await _tree_checks(g)
 	_done()
@@ -71,6 +72,7 @@ func _shot(name: String) -> void:
 # ------------------------------------------------------------------ synthetic mouse
 
 func _move(p: Vector2, held := false) -> void:
+	root.warp_mouse(p)                      # Godot reads the drop position from the real pointer (viewport coords)
 	var e := InputEventMouseMotion.new()
 	e.position = p
 	e.global_position = p
@@ -166,6 +168,7 @@ func _layout_checks(g, vp: Vector2) -> void:
 	g.craft.base = _deep()
 	g.craft.pending = {"fire_hit": [node("stone")]}
 	hud.show_structure_of("base")
+	g.store.invalidate() # fixture writes bypass rune_store operations
 	g.changed.emit()
 	await _wait(0.3)
 	var off := 0
@@ -188,6 +191,7 @@ func _layout_checks(g, vp: Vector2) -> void:
 	var t = build(g)
 	t.set_rune(_deep())
 	g.select_tower(t)
+	g.store.invalidate() # fixture writes bypass rune_store operations
 	g.changed.emit()
 	await _wait(0.2)
 	check(_inside(hud.tower_card.get_global_rect(), screen), "tower card on screen")
@@ -211,6 +215,13 @@ func _layout_checks(g, vp: Vector2) -> void:
 		await _wait(0.1)
 		var o := _overflow(hud.pages[tab])
 		check(o.is_empty(), "%s page: nothing overflows" % tab, str(o.slice(0, 3)))
+		if tab == "shop":                       # tower class buttons show their Penpot icon, no letters
+			var icons := 0
+			for cls in preload("res://scripts/towers.gd").data().classes:
+				var cb = hud.pages[tab].find_child("class_" + cls, true, false)
+				if cb != null and cb.icon != null and cb.icon.get_width() > 8 and cb.text == "":
+					icons += 1
+			check(icons == preload("res://scripts/towers.gd").data().classes.size(), "shop: every tower class button has its icon", str(icons))
 		await _shot(tab)
 	hud.settings_box.visible = false
 	hud.select_tab("craft", false)
@@ -219,6 +230,7 @@ func _layout_checks(g, vp: Vector2) -> void:
 	g.craft.pending = {}
 	for i in g.INV_SIZE:
 		g.inventory[i] = null
+	g.store.invalidate() # fixture writes bypass rune_store operations
 	g.changed.emit()
 	await _wait(0.2)
 
@@ -233,6 +245,7 @@ func _drag_checks(g) -> void:
 	g.inventory[3] = node("golem", 1)
 	g.inventory[4] = node("fire", 1)
 	g.inventory[5] = node("fire", 1)
+	g.store.invalidate() # fixture writes bypass rune_store operations
 	g.changed.emit()
 	await _wait(0.1)
 	# hover → tooltip; leave → gone
@@ -306,8 +319,46 @@ func _drag_checks(g) -> void:
 	await _button(_c(hud.inv_slots[5]), MOUSE_BUTTON_LEFT, true, true)
 	await _button(_c(hud.inv_slots[5]), MOUSE_BUTTON_LEFT, false)
 	check(t.rune != null and t.rune.rune == "fire", "double-click with a tower selected sockets the rune")
-	g.sell_tower(t)
+	# drag a rune from the inventory onto the tower in the world: the tower shows the new rune afterwards
+	# (regression: the drop preview hid the tower's own rune and never showed it again)
+	g.inventory[6] = node("ice", 2)
+	g.store.invalidate() # fixture writes bypass rune_store operations
+	g.changed.emit()
+	g.cam_rig.focus(t.global_position)
+	g.cam_rig.snap_now()
+	await _wait(0.1)
+	var tp: Vector2 = g.cam.unproject_position(t.global_position + Vector3(0, 0.3, 0))
+	await _drag(_c(hud.inv_slots[6]), tp)
+	await _wait(0.2)
+	check(t.rune != null and t.rune.rune == "ice", "drag inventory → tower in the world sockets the rune")
+	check(t.orbit.visible and t.rune_node != null and t.rune_node.is_visible_in_tree(), "the tower shows its rune after a drop")
+	# click the tower where it is DRAWN (its rune, high above its cell on the diagonal camera): it gets selected and
+	# its options open around it in the world
+	g.select_tower(null)
+	await _wait(0.1)
+	var rune_pt: Vector2 = g.cam.unproject_position(t.global_position + Vector3(0, t.RUNE_Y, 0))
+	check(g.mouse_cell_at(rune_pt) != t.cell, "fixture: the rune is drawn over another ground cell")
+	await _click(rune_pt)
+	await _wait(0.1)
+	check(g.selected_tower == t, "clicking the tower's rune selects the tower")
+	var ring = hud.tower_ring
+	check(ring.visible and ring.buttons.size() == 3, "the tower's options open in the world")
+	var ring_c: Vector2 = ring.buttons[1].get_global_rect().get_center()
+	check(ring_c.distance_to(rune_pt) < 160.0, "the options sit around the tower on screen", str(ring_c.distance_to(rune_pt)))
+	await _shot("tower_ring")
+	await _click(Vector2(g.cam.unproject_position(t.global_position + Vector3(6, 0, 6))))
+	await _wait(0.1)
+	check(g.selected_tower == null and not ring.visible, "clicking empty ground closes the options")
+	await _click(g.cam.unproject_position(t.global_position + Vector3(0, 1.0, 0)))
+	await _wait(0.4)
+	var n_towers: int = g.towers.size()
+	await _click(ring.buttons[2].get_global_rect().get_center())
+	await _wait(0.1)
+	check(g.towers.size() == n_towers - 1 and not ring.visible, "Sell in the world options sells the tower")
+	if t in g.towers:
+		g.sell_tower(t)
 	g.craft_clear()
+	g.store.invalidate() # fixture writes bypass rune_store operations
 	g.changed.emit()
 	await _wait(0.1)
 
@@ -319,6 +370,7 @@ func _inspector_checks(g, vp: Vector2) -> void:
 	var ins = hud.inspector
 	var screen := Rect2(Vector2.ZERO, vp)
 	g.inventory[6] = _deep()
+	g.store.invalidate() # fixture writes bypass rune_store operations
 	g.changed.emit()
 	await process_frame
 	# right-click opens it, tooltip goes away, panel fits the screen, the full tree does not overlap
@@ -365,6 +417,7 @@ func _inspector_checks(g, vp: Vector2) -> void:
 	# rune consumed by a combine → closes
 	g.inventory[7] = node("water", 2)
 	g.inventory[8] = node("water", 2)
+	g.store.invalidate() # fixture writes bypass rune_store operations
 	g.changed.emit()
 	hud.inspect(g.inventory[7])
 	await _wait(0.1)
@@ -375,11 +428,13 @@ func _inspector_checks(g, vp: Vector2) -> void:
 	var t = build(g)
 	t.set_rune(node("fire", 2))
 	g.select_tower(t)
+	g.store.invalidate() # fixture writes bypass rune_store operations
 	g.changed.emit()
 	await _wait(0.1)
-	await _click(_c(hud.inspect_btn))
+	await _wait(0.4)                                   # the world options pop in
+	await _click(_c(hud.tower_ring.buttons[0]))
 	await _wait(0.2)
-	check(ins.visible and is_same(ins.node, t.rune), "Inspect on the tower card opens the tower's rune")
+	check(ins.visible and is_same(ins.node, t.rune), "Inspect in the tower's world options opens its rune")
 	g.inventory[9] = node("electric", 3)
 	g.socket(t, 9)
 	await _wait(0.1)
@@ -449,3 +504,37 @@ func _tree_checks(g) -> void:
 	await _wait(0.2)
 	check(hud.inspector.visible and is_same(hud.inspector.node, g.craft.base), "Details opens the inspector for the shown rune")
 	await _key(KEY_ESCAPE)
+
+
+func _passive_checks(g) -> void:
+	var hud = g.hud
+	var tower = build(g)
+	tower.configure("volley", "rare", preload("res://scripts/towers.gd").roll_stats(g.seed_value, tower.tid, "rare"))
+	tower.set_rune(node("light", 1))
+	g.inventory[20] = {"passive": "expanse", "tier": 3}
+	g.inventory[21] = null
+	g.select_tower(tower)
+	g.cam_rig.focus(tower.global_position)
+	g.cam_rig.snap_now()
+	await _wait(0.2)
+	var ring = hud.tower_ring
+	check(ring.passive_slots.size() == 1, "rare tower has one passive drop slot")
+	await _move(_c(hud.inv_slots[20]))
+	await _wait(0.1)
+	check(hud.tip.visible and hud.tip_text.text.contains(preload("res://ui/i18n.gd").t("passive_expanse")), "passive inventory tooltip names its family and tier")
+	await _drag(_c(hud.inv_slots[20]), _c(ring.passive_slots[0]))
+	await _wait(0.1)
+	check(tower.passives[0] != null and tower.passives[0].passive == "expanse" and g.inventory[20] == null, "drag passive inventory → ring slot")
+	check(ring.passive_slots[0].no_effect, "unmatched passive has invalid rim")
+	await _move(_c(ring.passive_slots[0]))
+	await _wait(0.1)
+	check(hud.tip.visible and hud.tip_text.text.contains(preload("res://ui/i18n.gd").t("passive_no_effect")), "no-effect tooltip explains the mismatch")
+	await _shot("passive_ring")
+	await _drag(_c(ring.passive_slots[0]), _c(hud.inv_slots[21]))
+	await _wait(0.1)
+	check(tower.passives[0] == null and g.inventory[21] != null and g.inventory[21].passive == "expanse", "drag passive ring slot → inventory")
+	g.inventory[21] = null
+	g.sell_tower(tower)
+	g.store.invalidate() # fixture writes bypass rune_store operations
+	g.changed.emit()
+	await _wait(0.1)

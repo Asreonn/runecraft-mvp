@@ -1,0 +1,27 @@
+{
+ "world": "classic",
+ "seed": 3,
+ "duration": 60,
+ "warmup": 5,
+ "speed": 3,
+ "audit_conversion": true,
+ "enemies": {
+  "mode": "waves",
+  "from": 8,
+  "break": 2
+ },
+ "towers": [
+  {
+   "recipe": "ice5{freeze:[mana3], ice_shards:[mana5]}",
+   "at": 6.0
+  },
+  {
+   "recipe": "ice5{freeze:[mana5]}",
+   "at": 9.0
+  },
+  {
+   "recipe": "mana5",
+   "at": 12.0
+  }
+ ]
+}

@@ -1,0 +1,111 @@
+{
+ "damage": {
+  "dps": 114.53,
+  "total": 16606.7
+ },
+ "density": {
+  "alive_avg": 13.27,
+  "enemies_in_tower_range_avg": 3.2,
+  "gap_tiles_avg": 1.44,
+  "neighbours_within_chain_range_avg": 6.64
+ },
+ "enemies": {
+  "alive_end": 1,
+  "hp_base": -1.0,
+  "kill_rate_per_s": 0.02,
+  "killed": 3,
+  "leaked": 31,
+  "spawned": 35,
+  "wave_reached": 25
+ },
+ "events": {
+  "dmg.arcane": 993.3,
+  "dmg.electric": 5846.9,
+  "dmg.physical": 5852.44,
+  "dmg.poison": 3190.18,
+  "dmg.water": 723.92,
+  "kill": 3.0,
+  "leak": 31.0,
+  "prop.AreaImpact.run": 17.0,
+  "prop.ChainTransfer.hit": 363.0,
+  "prop.ChainTransfer.no_target": 159.0,
+  "prop.ChainTransfer.run": 279.0,
+  "push": 437.0,
+  "status.charge": 640.0,
+  "status.mana_mark": 53.0,
+  "status.poison": 80.0,
+  "status.wet": 437.0,
+  "tower.0": 9708.26,
+  "tower.1": 5905.18,
+  "tower.2": 993.3
+ },
+ "experiment": {
+  "duration": 150.0,
+  "enemies": {
+   "break": 3.0,
+   "from": 25.0,
+   "mode": "waves"
+  },
+  "seed": 3.0,
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "hive5{beetle_bite:[electric5{chain:[water5]}]}"
+   },
+   {
+    "at": 11.0,
+    "recipe": "golem5{ground_slam:[poison5]}"
+   },
+   {
+    "at": 14.0,
+    "recipe": "mana5"
+   }
+  ],
+  "warmup": 5.0,
+  "world": "classic"
+ },
+ "measured_s": 145.0,
+ "mini_summons": {},
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "cost_mana": 3066,
+   "cost_rune_nodes": 3,
+   "damage": 9708.3,
+   "dps": 66.95,
+   "path_s": 8.5,
+   "recipe": "hive5{beetle_bite:[electric5{chain:[water5]}]}",
+   "tower_stones": 4
+  },
+  {
+   "cell": [
+    0,
+    5
+   ],
+   "cost_mana": 2140,
+   "cost_rune_nodes": 2,
+   "damage": 5905.2,
+   "dps": 40.73,
+   "path_s": 11.4,
+   "recipe": "golem5{ground_slam:[poison5]}",
+   "tower_stones": 5
+  },
+  {
+   "cell": [
+    2,
+    3
+   ],
+   "cost_mana": 900,
+   "cost_rune_nodes": 1,
+   "damage": 993.3,
+   "dps": 6.85,
+   "path_s": 14.4,
+   "recipe": "mana5",
+   "tower_stones": 6
+  }
+ ]
+}

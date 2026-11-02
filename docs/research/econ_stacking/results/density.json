@@ -1,0 +1,6150 @@
+{
+	"description": "Controlled density fixtures; real game/tower/combat/VFX manually stepped in production order at 3x and 60 fps; no shop spending or support towers.",
+	"dt": 0.05,
+	"enemy_base_speed": 0.06,
+	"enemy_hp": 1000000,
+	"enemy_start_s": 33.35,
+	"engine": "4.7.2-stable (arch_linux)",
+	"rows": [
+		{
+			"count": 1,
+			"damage_real": 126.0,
+			"enemy_count": 1,
+			"income_by_source": {
+				"0|r.mana3": 92.475
+			},
+			"income_by_tower": {
+				"0": 92.475
+			},
+			"label": "mana3",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 0
+				}
+			],
+			"recipe": "mana3",
+			"rune_mana": 92.475,
+			"windows": [
+				{
+					"rune_mana": 26.1,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 19.9125,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 26.55,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 19.9125,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 1,
+			"damage_real": 126.0,
+			"enemy_count": 4,
+			"income_by_source": {
+				"1|r.mana3": 92.475
+			},
+			"income_by_tower": {
+				"1": 92.475
+			},
+			"label": "mana3",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 1
+				}
+			],
+			"recipe": "mana3",
+			"rune_mana": 92.475,
+			"windows": [
+				{
+					"rune_mana": 26.1,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 19.9125,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 26.55,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 19.9125,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 1,
+			"damage_real": 126.0,
+			"enemy_count": 16,
+			"income_by_source": {
+				"2|r.mana3": 92.475
+			},
+			"income_by_tower": {
+				"2": 92.475
+			},
+			"label": "mana3",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 2
+				}
+			],
+			"recipe": "mana3",
+			"rune_mana": 92.475,
+			"windows": [
+				{
+					"rune_mana": 26.1,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 19.9125,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 26.55,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 19.9125,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 1,
+			"damage_real": 126.0,
+			"enemy_count": 64,
+			"income_by_source": {
+				"3|r.mana3": 92.475
+			},
+			"income_by_tower": {
+				"3": 92.475
+			},
+			"label": "mana3",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 3
+				}
+			],
+			"recipe": "mana3",
+			"rune_mana": 92.475,
+			"windows": [
+				{
+					"rune_mana": 26.1,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 19.9125,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 26.55,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 19.9125,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 2,
+			"damage_real": 252.0,
+			"enemy_count": 1,
+			"income_by_source": {
+				"4|r.mana3": 95.625,
+				"5|r.mana3": 95.175
+			},
+			"income_by_tower": {
+				"4": 95.625,
+				"5": 95.175
+			},
+			"label": "mana3",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 4
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 5
+				}
+			],
+			"recipe": "mana3",
+			"rune_mana": 190.8,
+			"windows": [
+				{
+					"rune_mana": 55.35,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 42.525,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 53.1,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 39.825,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 2,
+			"damage_real": 252.0,
+			"enemy_count": 4,
+			"income_by_source": {
+				"6|r.mana3": 96.975,
+				"7|r.mana3": 96.525
+			},
+			"income_by_tower": {
+				"6": 96.975,
+				"7": 96.525
+			},
+			"label": "mana3",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 6
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 7
+				}
+			],
+			"recipe": "mana3",
+			"rune_mana": 193.5,
+			"windows": [
+				{
+					"rune_mana": 55.35,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 42.525,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 53.1,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 42.525,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 2,
+			"damage_real": 252.0,
+			"enemy_count": 16,
+			"income_by_source": {
+				"8|r.mana3": 96.975,
+				"9|r.mana3": 96.525
+			},
+			"income_by_tower": {
+				"8": 96.975,
+				"9": 96.525
+			},
+			"label": "mana3",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 8
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 9
+				}
+			],
+			"recipe": "mana3",
+			"rune_mana": 193.5,
+			"windows": [
+				{
+					"rune_mana": 55.35,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 42.525,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 53.1,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 42.525,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 2,
+			"damage_real": 252.0,
+			"enemy_count": 64,
+			"income_by_source": {
+				"10|r.mana3": 96.975,
+				"11|r.mana3": 96.525
+			},
+			"income_by_tower": {
+				"10": 96.975,
+				"11": 96.525
+			},
+			"label": "mana3",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 10
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 11
+				}
+			],
+			"recipe": "mana3",
+			"rune_mana": 193.5,
+			"windows": [
+				{
+					"rune_mana": 55.35,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 42.525,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 53.1,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 42.525,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 4,
+			"damage_real": 504.0,
+			"enemy_count": 1,
+			"income_by_source": {
+				"12|r.mana3": 92.925,
+				"13|r.mana3": 95.175,
+				"14|r.mana3": 92.925,
+				"15|r.mana3": 95.625
+			},
+			"income_by_tower": {
+				"12": 92.925,
+				"13": 95.175,
+				"14": 92.925,
+				"15": 95.625
+			},
+			"label": "mana3",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 12
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 13
+				},
+				{
+					"cell": [
+						7,
+						6
+					],
+					"range": 4.0,
+					"tid": 14
+				},
+				{
+					"cell": [
+						7,
+						8
+					],
+					"range": 4.0,
+					"tid": 15
+				}
+			],
+			"recipe": "mana3",
+			"rune_mana": 376.65,
+			"windows": [
+				{
+					"rune_mana": 108.45,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 82.35,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 106.2,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 79.6499999999999,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 4,
+			"damage_real": 504.0,
+			"enemy_count": 4,
+			"income_by_source": {
+				"16|r.mana3": 95.625,
+				"17|r.mana3": 96.525,
+				"18|r.mana3": 92.925,
+				"19|r.mana3": 94.275
+			},
+			"income_by_tower": {
+				"16": 95.625,
+				"17": 96.525,
+				"18": 92.925,
+				"19": 94.275
+			},
+			"label": "mana3",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 16
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 17
+				},
+				{
+					"cell": [
+						7,
+						6
+					],
+					"range": 4.0,
+					"tid": 18
+				},
+				{
+					"cell": [
+						7,
+						8
+					],
+					"range": 4.0,
+					"tid": 19
+				}
+			],
+			"recipe": "mana3",
+			"rune_mana": 379.35,
+			"windows": [
+				{
+					"rune_mana": 108.45,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 82.35,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 106.2,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 82.3499999999999,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 4,
+			"damage_real": 504.0,
+			"enemy_count": 16,
+			"income_by_source": {
+				"20|r.mana3": 95.625,
+				"21|r.mana3": 96.525,
+				"22|r.mana3": 92.925,
+				"23|r.mana3": 94.275
+			},
+			"income_by_tower": {
+				"20": 95.625,
+				"21": 96.525,
+				"22": 92.925,
+				"23": 94.275
+			},
+			"label": "mana3",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 20
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 21
+				},
+				{
+					"cell": [
+						7,
+						6
+					],
+					"range": 4.0,
+					"tid": 22
+				},
+				{
+					"cell": [
+						7,
+						8
+					],
+					"range": 4.0,
+					"tid": 23
+				}
+			],
+			"recipe": "mana3",
+			"rune_mana": 379.35,
+			"windows": [
+				{
+					"rune_mana": 108.45,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 82.35,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 106.2,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 82.3499999999999,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 4,
+			"damage_real": 504.0,
+			"enemy_count": 64,
+			"income_by_source": {
+				"24|r.mana3": 95.625,
+				"25|r.mana3": 96.525,
+				"26|r.mana3": 92.925,
+				"27|r.mana3": 94.275
+			},
+			"income_by_tower": {
+				"24": 95.625,
+				"25": 96.525,
+				"26": 92.925,
+				"27": 94.275
+			},
+			"label": "mana3",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 24
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 25
+				},
+				{
+					"cell": [
+						7,
+						6
+					],
+					"range": 4.0,
+					"tid": 26
+				},
+				{
+					"cell": [
+						7,
+						8
+					],
+					"range": 4.0,
+					"tid": 27
+				}
+			],
+			"recipe": "mana3",
+			"rune_mana": 379.35,
+			"windows": [
+				{
+					"rune_mana": 108.45,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 82.35,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 106.2,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 82.3499999999999,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 6,
+			"damage_real": 756.0,
+			"enemy_count": 1,
+			"income_by_source": {
+				"28|r.mana3": 92.925,
+				"29|r.mana3": 94.275,
+				"30|r.mana3": 92.925,
+				"31|r.mana3": 95.625,
+				"32|r.mana3": 92.925,
+				"33|r.mana3": 96.525
+			},
+			"income_by_tower": {
+				"28": 92.925,
+				"29": 94.275,
+				"30": 92.925,
+				"31": 95.625,
+				"32": 92.925,
+				"33": 96.525
+			},
+			"label": "mana3",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 28
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 29
+				},
+				{
+					"cell": [
+						7,
+						6
+					],
+					"range": 4.0,
+					"tid": 30
+				},
+				{
+					"cell": [
+						7,
+						8
+					],
+					"range": 4.0,
+					"tid": 31
+				},
+				{
+					"cell": [
+						6,
+						6
+					],
+					"range": 4.0,
+					"tid": 32
+				},
+				{
+					"cell": [
+						6,
+						8
+					],
+					"range": 4.0,
+					"tid": 33
+				}
+			],
+			"recipe": "mana3",
+			"rune_mana": 565.2,
+			"windows": [
+				{
+					"rune_mana": 161.55,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 122.175,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 159.3,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 122.175,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 6,
+			"damage_real": 756.0,
+			"enemy_count": 4,
+			"income_by_source": {
+				"34|r.mana3": 95.625,
+				"35|r.mana3": 94.275,
+				"36|r.mana3": 92.925,
+				"37|r.mana3": 94.275,
+				"38|r.mana3": 92.925,
+				"39|r.mana3": 97.875
+			},
+			"income_by_tower": {
+				"34": 95.625,
+				"35": 94.275,
+				"36": 92.925,
+				"37": 94.275,
+				"38": 92.925,
+				"39": 97.875
+			},
+			"label": "mana3",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 34
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 35
+				},
+				{
+					"cell": [
+						7,
+						6
+					],
+					"range": 4.0,
+					"tid": 36
+				},
+				{
+					"cell": [
+						7,
+						8
+					],
+					"range": 4.0,
+					"tid": 37
+				},
+				{
+					"cell": [
+						6,
+						6
+					],
+					"range": 4.0,
+					"tid": 38
+				},
+				{
+					"cell": [
+						6,
+						8
+					],
+					"range": 4.0,
+					"tid": 39
+				}
+			],
+			"recipe": "mana3",
+			"rune_mana": 567.9,
+			"windows": [
+				{
+					"rune_mana": 161.55,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 122.175,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 162.0,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 122.175,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 6,
+			"damage_real": 756.0,
+			"enemy_count": 16,
+			"income_by_source": {
+				"40|r.mana3": 95.625,
+				"41|r.mana3": 94.275,
+				"42|r.mana3": 92.925,
+				"43|r.mana3": 94.275,
+				"44|r.mana3": 92.925,
+				"45|r.mana3": 97.875
+			},
+			"income_by_tower": {
+				"40": 95.625,
+				"41": 94.275,
+				"42": 92.925,
+				"43": 94.275,
+				"44": 92.925,
+				"45": 97.875
+			},
+			"label": "mana3",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 40
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 41
+				},
+				{
+					"cell": [
+						7,
+						6
+					],
+					"range": 4.0,
+					"tid": 42
+				},
+				{
+					"cell": [
+						7,
+						8
+					],
+					"range": 4.0,
+					"tid": 43
+				},
+				{
+					"cell": [
+						6,
+						6
+					],
+					"range": 4.0,
+					"tid": 44
+				},
+				{
+					"cell": [
+						6,
+						8
+					],
+					"range": 4.0,
+					"tid": 45
+				}
+			],
+			"recipe": "mana3",
+			"rune_mana": 567.9,
+			"windows": [
+				{
+					"rune_mana": 161.55,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 122.175,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 162.0,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 122.175,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 6,
+			"damage_real": 756.0,
+			"enemy_count": 64,
+			"income_by_source": {
+				"46|r.mana3": 95.625,
+				"47|r.mana3": 94.275,
+				"48|r.mana3": 92.925,
+				"49|r.mana3": 94.275,
+				"50|r.mana3": 92.925,
+				"51|r.mana3": 97.875
+			},
+			"income_by_tower": {
+				"46": 95.625,
+				"47": 94.275,
+				"48": 92.925,
+				"49": 94.275,
+				"50": 92.925,
+				"51": 97.875
+			},
+			"label": "mana3",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 46
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 47
+				},
+				{
+					"cell": [
+						7,
+						6
+					],
+					"range": 4.0,
+					"tid": 48
+				},
+				{
+					"cell": [
+						7,
+						8
+					],
+					"range": 4.0,
+					"tid": 49
+				},
+				{
+					"cell": [
+						6,
+						6
+					],
+					"range": 4.0,
+					"tid": 50
+				},
+				{
+					"cell": [
+						6,
+						8
+					],
+					"range": 4.0,
+					"tid": 51
+				}
+			],
+			"recipe": "mana3",
+			"rune_mana": 567.9,
+			"windows": [
+				{
+					"rune_mana": 161.55,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 122.175,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 162.0,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 122.175,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 1,
+			"damage_real": 315.45,
+			"enemy_count": 1,
+			"income_by_source": {
+				"52|r.fire_hit0.mana3": 105.3680625,
+				"52|r.fire_hit1.mana3": 93.0515625
+			},
+			"income_by_tower": {
+				"52": 198.419625
+			},
+			"label": "two_donors",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 52
+				}
+			],
+			"recipe": "fire3{fire_hit:[mana3,mana3]}",
+			"rune_mana": 198.419625,
+			"windows": [
+				{
+					"rune_mana": 45.309375,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 60.885,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 46.112625,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 46.112625,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 1,
+			"damage_real": 316.35,
+			"enemy_count": 4,
+			"income_by_source": {
+				"53|r.fire_hit0.mana3": 105.4940625,
+				"53|r.fire_hit1.mana3": 93.0515625
+			},
+			"income_by_tower": {
+				"53": 198.545625
+			},
+			"label": "two_donors",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 53
+				}
+			],
+			"recipe": "fire3{fire_hit:[mana3,mana3]}",
+			"rune_mana": 198.545625,
+			"windows": [
+				{
+					"rune_mana": 45.435375,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 60.8535,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 46.1126250000001,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 46.144125,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 1,
+			"damage_real": 321.75,
+			"enemy_count": 16,
+			"income_by_source": {
+				"54|r.fire_hit0.mana3": 105.9665625,
+				"54|r.fire_hit1.mana3": 93.0515625
+			},
+			"income_by_tower": {
+				"54": 199.018125
+			},
+			"label": "two_donors",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 54
+				}
+			],
+			"recipe": "fire3{fire_hit:[mana3,mana3]}",
+			"rune_mana": 199.018125,
+			"windows": [
+				{
+					"rune_mana": 45.813375,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 60.8535,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 46.1126250000001,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 46.238625,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 1,
+			"damage_real": 343.35,
+			"enemy_count": 64,
+			"income_by_source": {
+				"55|r.fire_hit0.mana3": 107.8565625,
+				"55|r.fire_hit1.mana3": 93.0515625
+			},
+			"income_by_tower": {
+				"55": 200.908125
+			},
+			"label": "two_donors",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 55
+				}
+			],
+			"recipe": "fire3{fire_hit:[mana3,mana3]}",
+			"rune_mana": 200.908125,
+			"windows": [
+				{
+					"rune_mana": 47.325375,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 60.8535,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 46.1126250000001,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 46.6166250000001,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 2,
+			"damage_real": 578.7,
+			"enemy_count": 1,
+			"income_by_source": {
+				"56|r.fire_hit0.mana3": 102.2653125,
+				"56|r.fire_hit1.mana3": 93.0515625,
+				"57|r.fire_hit0.mana3": 105.3680625,
+				"57|r.fire_hit1.mana3": 93.0515625
+			},
+			"income_by_tower": {
+				"56": 195.316875,
+				"57": 198.419625
+			},
+			"label": "two_donors",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 56
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 57
+				}
+			],
+			"recipe": "fire3{fire_hit:[mana3,mana3]}",
+			"rune_mana": 393.7365,
+			"windows": [
+				{
+					"rune_mana": 90.3825,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 120.9825,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 91.1857499999999,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 91.1857499999997,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 2,
+			"damage_real": 579.6,
+			"enemy_count": 4,
+			"income_by_source": {
+				"58|r.fire_hit0.mana3": 102.2653125,
+				"58|r.fire_hit1.mana3": 93.0515625,
+				"59|r.fire_hit0.mana3": 105.4940625,
+				"59|r.fire_hit1.mana3": 93.0515625
+			},
+			"income_by_tower": {
+				"58": 195.316875,
+				"59": 198.545625
+			},
+			"label": "two_donors",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 58
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 59
+				}
+			],
+			"recipe": "fire3{fire_hit:[mana3,mana3]}",
+			"rune_mana": 393.8625,
+			"windows": [
+				{
+					"rune_mana": 90.5085,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 120.951,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 91.1857499999999,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 91.2172499999996,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 2,
+			"damage_real": 585.0,
+			"enemy_count": 16,
+			"income_by_source": {
+				"60|r.fire_hit0.mana3": 102.2653125,
+				"60|r.fire_hit1.mana3": 93.0515625,
+				"61|r.fire_hit0.mana3": 105.9665625,
+				"61|r.fire_hit1.mana3": 93.0515625
+			},
+			"income_by_tower": {
+				"60": 195.316875,
+				"61": 199.018125
+			},
+			"label": "two_donors",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 60
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 61
+				}
+			],
+			"recipe": "fire3{fire_hit:[mana3,mana3]}",
+			"rune_mana": 394.335,
+			"windows": [
+				{
+					"rune_mana": 90.8865,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 120.951,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 91.1857499999999,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 91.3117499999997,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 2,
+			"damage_real": 606.599999999999,
+			"enemy_count": 64,
+			"income_by_source": {
+				"62|r.fire_hit0.mana3": 102.2653125,
+				"62|r.fire_hit1.mana3": 93.0515625,
+				"63|r.fire_hit0.mana3": 107.8565625,
+				"63|r.fire_hit1.mana3": 93.0515625
+			},
+			"income_by_tower": {
+				"62": 195.316875,
+				"63": 200.908125
+			},
+			"label": "two_donors",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 62
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 63
+				}
+			],
+			"recipe": "fire3{fire_hit:[mana3,mana3]}",
+			"rune_mana": 396.224999999999,
+			"windows": [
+				{
+					"rune_mana": 92.3985,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 120.951,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 91.1857499999999,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 91.6897499999993,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 4,
+			"damage_real": 1105.2,
+			"enemy_count": 1,
+			"income_by_source": {
+				"64|r.fire_hit0.mana3": 102.2653125,
+				"64|r.fire_hit1.mana3": 93.0515624999999,
+				"65|r.fire_hit0.mana3": 105.3680625,
+				"65|r.fire_hit1.mana3": 93.0515624999999,
+				"66|r.fire_hit0.mana3": 102.2653125,
+				"66|r.fire_hit1.mana3": 93.0515624999999,
+				"67|r.fire_hit0.mana3": 102.2653125,
+				"67|r.fire_hit1.mana3": 93.0515624999999
+			},
+			"income_by_tower": {
+				"64": 195.316875,
+				"65": 198.419625,
+				"66": 195.316875,
+				"67": 195.316875
+			},
+			"label": "two_donors",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 64
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 65
+				},
+				{
+					"cell": [
+						7,
+						6
+					],
+					"range": 4.0,
+					"tid": 66
+				},
+				{
+					"cell": [
+						7,
+						8
+					],
+					"range": 4.0,
+					"tid": 67
+				}
+			],
+			"recipe": "fire3{fire_hit:[mana3,mana3]}",
+			"rune_mana": 784.370249999998,
+			"windows": [
+				{
+					"rune_mana": 180.52875,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 241.1775,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 181.331999999999,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 181.331999999999,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 4,
+			"damage_real": 1106.1,
+			"enemy_count": 4,
+			"income_by_source": {
+				"68|r.fire_hit0.mana3": 102.2653125,
+				"68|r.fire_hit1.mana3": 93.0515624999999,
+				"69|r.fire_hit0.mana3": 105.4940625,
+				"69|r.fire_hit1.mana3": 93.0515624999999,
+				"70|r.fire_hit0.mana3": 102.2653125,
+				"70|r.fire_hit1.mana3": 93.0515624999999,
+				"71|r.fire_hit0.mana3": 102.2653125,
+				"71|r.fire_hit1.mana3": 93.0515624999999
+			},
+			"income_by_tower": {
+				"68": 195.316875,
+				"69": 198.545625,
+				"70": 195.316875,
+				"71": 195.316875
+			},
+			"label": "two_donors",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 68
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 69
+				},
+				{
+					"cell": [
+						7,
+						6
+					],
+					"range": 4.0,
+					"tid": 70
+				},
+				{
+					"cell": [
+						7,
+						8
+					],
+					"range": 4.0,
+					"tid": 71
+				}
+			],
+			"recipe": "fire3{fire_hit:[mana3,mana3]}",
+			"rune_mana": 784.496249999998,
+			"windows": [
+				{
+					"rune_mana": 180.65475,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 241.146,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 181.331999999999,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 181.363499999999,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 4,
+			"damage_real": 1111.5,
+			"enemy_count": 16,
+			"income_by_source": {
+				"72|r.fire_hit0.mana3": 102.2653125,
+				"72|r.fire_hit1.mana3": 93.0515624999999,
+				"73|r.fire_hit0.mana3": 105.9665625,
+				"73|r.fire_hit1.mana3": 93.0515624999999,
+				"74|r.fire_hit0.mana3": 102.2653125,
+				"74|r.fire_hit1.mana3": 93.0515624999999,
+				"75|r.fire_hit0.mana3": 102.2653125,
+				"75|r.fire_hit1.mana3": 93.0515624999999
+			},
+			"income_by_tower": {
+				"72": 195.316875,
+				"73": 199.018125,
+				"74": 195.316875,
+				"75": 195.316875
+			},
+			"label": "two_donors",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 72
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 73
+				},
+				{
+					"cell": [
+						7,
+						6
+					],
+					"range": 4.0,
+					"tid": 74
+				},
+				{
+					"cell": [
+						7,
+						8
+					],
+					"range": 4.0,
+					"tid": 75
+				}
+			],
+			"recipe": "fire3{fire_hit:[mana3,mana3]}",
+			"rune_mana": 784.968749999998,
+			"windows": [
+				{
+					"rune_mana": 181.03275,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 241.146,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 181.331999999999,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 181.457999999999,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 4,
+			"damage_real": 1133.1,
+			"enemy_count": 64,
+			"income_by_source": {
+				"76|r.fire_hit0.mana3": 102.2653125,
+				"76|r.fire_hit1.mana3": 93.0515624999999,
+				"77|r.fire_hit0.mana3": 107.8565625,
+				"77|r.fire_hit1.mana3": 93.0515624999999,
+				"78|r.fire_hit0.mana3": 102.2653125,
+				"78|r.fire_hit1.mana3": 93.0515624999999,
+				"79|r.fire_hit0.mana3": 102.2653125,
+				"79|r.fire_hit1.mana3": 93.0515624999999
+			},
+			"income_by_tower": {
+				"76": 195.316875,
+				"77": 200.908125,
+				"78": 195.316875,
+				"79": 195.316875
+			},
+			"label": "two_donors",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 76
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 77
+				},
+				{
+					"cell": [
+						7,
+						6
+					],
+					"range": 4.0,
+					"tid": 78
+				},
+				{
+					"cell": [
+						7,
+						8
+					],
+					"range": 4.0,
+					"tid": 79
+				}
+			],
+			"recipe": "fire3{fire_hit:[mana3,mana3]}",
+			"rune_mana": 786.858749999998,
+			"windows": [
+				{
+					"rune_mana": 182.54475,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 241.146,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 181.331999999999,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 181.835999999999,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 6,
+			"damage_real": 1631.7,
+			"enemy_count": 1,
+			"income_by_source": {
+				"80|r.fire_hit0.mana3": 102.2653125,
+				"80|r.fire_hit1.mana3": 93.0515625,
+				"81|r.fire_hit0.mana3": 102.2653125,
+				"81|r.fire_hit1.mana3": 93.0515625,
+				"82|r.fire_hit0.mana3": 102.2653125,
+				"82|r.fire_hit1.mana3": 93.0515625,
+				"83|r.fire_hit0.mana3": 102.2653125,
+				"83|r.fire_hit1.mana3": 93.0515625,
+				"84|r.fire_hit0.mana3": 102.2653125,
+				"84|r.fire_hit1.mana3": 93.0515625,
+				"85|r.fire_hit0.mana3": 105.3680625,
+				"85|r.fire_hit1.mana3": 93.0515625
+			},
+			"income_by_tower": {
+				"80": 195.316875,
+				"81": 195.316875,
+				"82": 195.316875,
+				"83": 195.316875,
+				"84": 195.316875,
+				"85": 198.419625
+			},
+			"label": "two_donors",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 80
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 81
+				},
+				{
+					"cell": [
+						7,
+						6
+					],
+					"range": 4.0,
+					"tid": 82
+				},
+				{
+					"cell": [
+						7,
+						8
+					],
+					"range": 4.0,
+					"tid": 83
+				},
+				{
+					"cell": [
+						6,
+						6
+					],
+					"range": 4.0,
+					"tid": 84
+				},
+				{
+					"cell": [
+						6,
+						8
+					],
+					"range": 4.0,
+					"tid": 85
+				}
+			],
+			"recipe": "fire3{fire_hit:[mana3,mana3]}",
+			"rune_mana": 1175.004,
+			"windows": [
+				{
+					"rune_mana": 270.675,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 361.372499999999,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 271.478249999999,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 271.478249999999,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 6,
+			"damage_real": 1635.3,
+			"enemy_count": 4,
+			"income_by_source": {
+				"86|r.fire_hit0.mana3": 102.2653125,
+				"86|r.fire_hit1.mana3": 93.0515625,
+				"87|r.fire_hit0.mana3": 102.2653125,
+				"87|r.fire_hit1.mana3": 93.0515625,
+				"88|r.fire_hit0.mana3": 102.2653125,
+				"88|r.fire_hit1.mana3": 93.0515625,
+				"89|r.fire_hit0.mana3": 102.2653125,
+				"89|r.fire_hit1.mana3": 93.0515625,
+				"90|r.fire_hit0.mana3": 102.2653125,
+				"90|r.fire_hit1.mana3": 93.0515625,
+				"91|r.fire_hit0.mana3": 105.8720625,
+				"91|r.fire_hit1.mana3": 93.0515625
+			},
+			"income_by_tower": {
+				"86": 195.316875,
+				"87": 195.316875,
+				"88": 195.316875,
+				"89": 195.316875,
+				"90": 195.316875,
+				"91": 198.923625
+			},
+			"label": "two_donors",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 86
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 87
+				},
+				{
+					"cell": [
+						7,
+						6
+					],
+					"range": 4.0,
+					"tid": 88
+				},
+				{
+					"cell": [
+						7,
+						8
+					],
+					"range": 4.0,
+					"tid": 89
+				},
+				{
+					"cell": [
+						6,
+						6
+					],
+					"range": 4.0,
+					"tid": 90
+				},
+				{
+					"cell": [
+						6,
+						8
+					],
+					"range": 4.0,
+					"tid": 91
+				}
+			],
+			"recipe": "fire3{fire_hit:[mana3,mana3]}",
+			"rune_mana": 1175.508,
+			"windows": [
+				{
+					"rune_mana": 270.801,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 361.340999999999,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 271.478249999999,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 271.887749999999,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 6,
+			"damage_real": 1640.7,
+			"enemy_count": 16,
+			"income_by_source": {
+				"92|r.fire_hit0.mana3": 102.2653125,
+				"92|r.fire_hit1.mana3": 93.0515625,
+				"93|r.fire_hit0.mana3": 102.2653125,
+				"93|r.fire_hit1.mana3": 93.0515625,
+				"94|r.fire_hit0.mana3": 102.2653125,
+				"94|r.fire_hit1.mana3": 93.0515625,
+				"95|r.fire_hit0.mana3": 102.2653125,
+				"95|r.fire_hit1.mana3": 93.0515625,
+				"96|r.fire_hit0.mana3": 102.2653125,
+				"96|r.fire_hit1.mana3": 93.0515625,
+				"97|r.fire_hit0.mana3": 106.3445625,
+				"97|r.fire_hit1.mana3": 93.0515625
+			},
+			"income_by_tower": {
+				"92": 195.316875,
+				"93": 195.316875,
+				"94": 195.316875,
+				"95": 195.316875,
+				"96": 195.316875,
+				"97": 199.396125
+			},
+			"label": "two_donors",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 92
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 93
+				},
+				{
+					"cell": [
+						7,
+						6
+					],
+					"range": 4.0,
+					"tid": 94
+				},
+				{
+					"cell": [
+						7,
+						8
+					],
+					"range": 4.0,
+					"tid": 95
+				},
+				{
+					"cell": [
+						6,
+						6
+					],
+					"range": 4.0,
+					"tid": 96
+				},
+				{
+					"cell": [
+						6,
+						8
+					],
+					"range": 4.0,
+					"tid": 97
+				}
+			],
+			"recipe": "fire3{fire_hit:[mana3,mana3]}",
+			"rune_mana": 1175.9805,
+			"windows": [
+				{
+					"rune_mana": 271.179,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 361.340999999999,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 271.478249999999,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 271.982249999999,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 6,
+			"damage_real": 1662.3,
+			"enemy_count": 64,
+			"income_by_source": {
+				"100|r.fire_hit0.mana3": 102.2653125,
+				"100|r.fire_hit1.mana3": 93.0515625,
+				"101|r.fire_hit0.mana3": 102.2653125,
+				"101|r.fire_hit1.mana3": 93.0515625,
+				"102|r.fire_hit0.mana3": 102.2653125,
+				"102|r.fire_hit1.mana3": 93.0515625,
+				"103|r.fire_hit0.mana3": 108.2345625,
+				"103|r.fire_hit1.mana3": 93.0515625,
+				"98|r.fire_hit0.mana3": 102.2653125,
+				"98|r.fire_hit1.mana3": 93.0515625,
+				"99|r.fire_hit0.mana3": 102.2653125,
+				"99|r.fire_hit1.mana3": 93.0515625
+			},
+			"income_by_tower": {
+				"100": 195.316875,
+				"101": 195.316875,
+				"102": 195.316875,
+				"103": 201.286125,
+				"98": 195.316875,
+				"99": 195.316875
+			},
+			"label": "two_donors",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 98
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 99
+				},
+				{
+					"cell": [
+						7,
+						6
+					],
+					"range": 4.0,
+					"tid": 100
+				},
+				{
+					"cell": [
+						7,
+						8
+					],
+					"range": 4.0,
+					"tid": 101
+				},
+				{
+					"cell": [
+						6,
+						6
+					],
+					"range": 4.0,
+					"tid": 102
+				},
+				{
+					"cell": [
+						6,
+						8
+					],
+					"range": 4.0,
+					"tid": 103
+				}
+			],
+			"recipe": "fire3{fire_hit:[mana3,mana3]}",
+			"rune_mana": 1177.8705,
+			"windows": [
+				{
+					"rune_mana": 272.691,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 361.340999999999,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 271.478249999999,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 272.360249999999,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 1,
+			"damage_real": 274.5,
+			"enemy_count": 1,
+			"income_by_source": {},
+			"income_by_tower": {},
+			"label": "nested_chain",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 104
+				}
+			],
+			"recipe": "fire3{fire_hit:[electric3{chain:[mana3]}]}",
+			"rune_mana": 0.0,
+			"windows": [
+				{
+					"rune_mana": 0.0,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 0.0,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 0.0,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 0.0,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 1,
+			"damage_real": 552.440493449999,
+			"enemy_count": 4,
+			"income_by_source": {
+				"105|r.fire_hit0.chain0.mana3": 59.9517276797251
+			},
+			"income_by_tower": {
+				"105": 59.9517276797251
+			},
+			"label": "nested_chain",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 105
+				}
+			],
+			"recipe": "fire3{fire_hit:[electric3{chain:[mana3]}]}",
+			"rune_mana": 59.9517276797251,
+			"windows": [
+				{
+					"rune_mana": 11.685464741475,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 18.6361851753,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 14.770938881475,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 14.859138881475,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 1,
+			"damage_real": 553.340493449999,
+			"enemy_count": 16,
+			"income_by_source": {
+				"106|r.fire_hit0.chain0.mana3": 60.0399276797251
+			},
+			"income_by_tower": {
+				"106": 60.0399276797251
+			},
+			"label": "nested_chain",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 106
+				}
+			],
+			"recipe": "fire3{fire_hit:[electric3{chain:[mana3]}]}",
+			"rune_mana": 60.0399276797251,
+			"windows": [
+				{
+					"rune_mana": 11.773664741475,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 18.3715851753,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 14.770938881475,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 15.123738881475,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 1,
+			"damage_real": 574.940493449999,
+			"enemy_count": 64,
+			"income_by_source": {
+				"107|r.fire_hit0.chain0.mana3": 62.1567276797251
+			},
+			"income_by_tower": {
+				"107": 62.1567276797251
+			},
+			"label": "nested_chain",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 107
+				}
+			],
+			"recipe": "fire3{fire_hit:[electric3{chain:[mana3]}]}",
+			"rune_mana": 62.1567276797251,
+			"windows": [
+				{
+					"rune_mana": 12.832064741475,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 18.3715851753,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 14.770938881475,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 16.1821388814751,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 2,
+			"damage_real": 496.8,
+			"enemy_count": 1,
+			"income_by_source": {},
+			"income_by_tower": {},
+			"label": "nested_chain",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 108
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 109
+				}
+			],
+			"recipe": "fire3{fire_hit:[electric3{chain:[mana3]}]}",
+			"rune_mana": 0.0,
+			"windows": [
+				{
+					"rune_mana": 0.0,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 0.0,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 0.0,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 0.0,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 2,
+			"damage_real": 944.680986899998,
+			"enemy_count": 4,
+			"income_by_source": {
+				"110|r.fire_hit0.chain0.mana3": 47.209017553425,
+				"111|r.fire_hit0.chain0.mana3": 59.5511119460251
+			},
+			"income_by_tower": {
+				"110": 47.209017553425,
+				"111": 59.5511119460251
+			},
+			"label": "nested_chain",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 110
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 111
+				}
+			],
+			"recipe": "fire3{fire_hit:[electric3{chain:[mana3]}]}",
+			"rune_mana": 106.76012949945,
+			"windows": [
+				{
+					"rune_mana": 22.48740362295,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 33.0387703506001,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 25.57287776295,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 25.66107776295,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 2,
+			"damage_real": 945.580986899998,
+			"enemy_count": 16,
+			"income_by_source": {
+				"112|r.fire_hit0.chain0.mana3": 46.808401819725,
+				"113|r.fire_hit0.chain0.mana3": 60.0399276797251
+			},
+			"income_by_tower": {
+				"112": 46.808401819725,
+				"113": 60.0399276797251
+			},
+			"label": "nested_chain",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 112
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 113
+				}
+			],
+			"recipe": "fire3{fire_hit:[electric3{chain:[mana3]}]}",
+			"rune_mana": 106.84832949945,
+			"windows": [
+				{
+					"rune_mana": 22.57560362295,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 32.7741703506,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 25.57287776295,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 25.92567776295,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 2,
+			"damage_real": 967.180986899998,
+			"enemy_count": 64,
+			"income_by_source": {
+				"114|r.fire_hit0.chain0.mana3": 46.808401819725,
+				"115|r.fire_hit0.chain0.mana3": 62.1567276797251
+			},
+			"income_by_tower": {
+				"114": 46.808401819725,
+				"115": 62.1567276797251
+			},
+			"label": "nested_chain",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 114
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 115
+				}
+			],
+			"recipe": "fire3{fire_hit:[electric3{chain:[mana3]}]}",
+			"rune_mana": 108.96512949945,
+			"windows": [
+				{
+					"rune_mana": 23.63400362295,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 32.7741703506,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 25.57287776295,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 26.98407776295,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 4,
+			"damage_real": 941.399999999999,
+			"enemy_count": 1,
+			"income_by_source": {},
+			"income_by_tower": {},
+			"label": "nested_chain",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 116
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 117
+				},
+				{
+					"cell": [
+						7,
+						6
+					],
+					"range": 4.0,
+					"tid": 118
+				},
+				{
+					"cell": [
+						7,
+						8
+					],
+					"range": 4.0,
+					"tid": 119
+				}
+			],
+			"recipe": "fire3{fire_hit:[electric3{chain:[mana3]}]}",
+			"rune_mana": 0.0,
+			"windows": [
+				{
+					"rune_mana": 0.0,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 0.0,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 0.0,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 0.0,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 4,
+			"damage_real": 1729.1619738,
+			"enemy_count": 4,
+			"income_by_source": {
+				"120|r.fire_hit0.chain0.mana3": 47.209017553425,
+				"121|r.fire_hit0.chain0.mana3": 59.5511119460251,
+				"122|r.fire_hit0.chain0.mana3": 46.808401819725,
+				"123|r.fire_hit0.chain0.mana3": 46.808401819725
+			},
+			"income_by_tower": {
+				"120": 47.209017553425,
+				"121": 59.5511119460251,
+				"122": 46.808401819725,
+				"123": 46.808401819725
+			},
+			"label": "nested_chain",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 120
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 121
+				},
+				{
+					"cell": [
+						7,
+						6
+					],
+					"range": 4.0,
+					"tid": 122
+				},
+				{
+					"cell": [
+						7,
+						8
+					],
+					"range": 4.0,
+					"tid": 123
+				}
+			],
+			"recipe": "fire3{fire_hit:[electric3{chain:[mana3]}]}",
+			"rune_mana": 200.3769331389,
+			"windows": [
+				{
+					"rune_mana": 44.0912813859,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 61.8439407012,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 47.1767555258998,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 47.2649555258998,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 4,
+			"damage_real": 1730.0619738,
+			"enemy_count": 16,
+			"income_by_source": {
+				"124|r.fire_hit0.chain0.mana3": 46.808401819725,
+				"125|r.fire_hit0.chain0.mana3": 60.0399276797251,
+				"126|r.fire_hit0.chain0.mana3": 46.808401819725,
+				"127|r.fire_hit0.chain0.mana3": 46.808401819725
+			},
+			"income_by_tower": {
+				"124": 46.808401819725,
+				"125": 60.0399276797251,
+				"126": 46.808401819725,
+				"127": 46.808401819725
+			},
+			"label": "nested_chain",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 124
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 125
+				},
+				{
+					"cell": [
+						7,
+						6
+					],
+					"range": 4.0,
+					"tid": 126
+				},
+				{
+					"cell": [
+						7,
+						8
+					],
+					"range": 4.0,
+					"tid": 127
+				}
+			],
+			"recipe": "fire3{fire_hit:[electric3{chain:[mana3]}]}",
+			"rune_mana": 200.4651331389,
+			"windows": [
+				{
+					"rune_mana": 44.1794813859,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 61.5793407012,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 47.1767555258999,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 47.5295555258998,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 4,
+			"damage_real": 1751.6619738,
+			"enemy_count": 64,
+			"income_by_source": {
+				"128|r.fire_hit0.chain0.mana3": 46.808401819725,
+				"129|r.fire_hit0.chain0.mana3": 62.1567276797251,
+				"130|r.fire_hit0.chain0.mana3": 46.808401819725,
+				"131|r.fire_hit0.chain0.mana3": 46.808401819725
+			},
+			"income_by_tower": {
+				"128": 46.808401819725,
+				"129": 62.1567276797251,
+				"130": 46.808401819725,
+				"131": 46.808401819725
+			},
+			"label": "nested_chain",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 128
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 129
+				},
+				{
+					"cell": [
+						7,
+						6
+					],
+					"range": 4.0,
+					"tid": 130
+				},
+				{
+					"cell": [
+						7,
+						8
+					],
+					"range": 4.0,
+					"tid": 131
+				}
+			],
+			"recipe": "fire3{fire_hit:[electric3{chain:[mana3]}]}",
+			"rune_mana": 202.5819331389,
+			"windows": [
+				{
+					"rune_mana": 45.2378813859,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 61.5793407012,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 47.1767555258998,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 48.5879555258998,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 6,
+			"damage_real": 1386.0,
+			"enemy_count": 1,
+			"income_by_source": {},
+			"income_by_tower": {},
+			"label": "nested_chain",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 132
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 133
+				},
+				{
+					"cell": [
+						7,
+						6
+					],
+					"range": 4.0,
+					"tid": 134
+				},
+				{
+					"cell": [
+						7,
+						8
+					],
+					"range": 4.0,
+					"tid": 135
+				},
+				{
+					"cell": [
+						6,
+						6
+					],
+					"range": 4.0,
+					"tid": 136
+				},
+				{
+					"cell": [
+						6,
+						8
+					],
+					"range": 4.0,
+					"tid": 137
+				}
+			],
+			"recipe": "fire3{fire_hit:[electric3{chain:[mana3]}]}",
+			"rune_mana": 0.0,
+			"windows": [
+				{
+					"rune_mana": 0.0,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 0.0,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 0.0,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 0.0,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 6,
+			"damage_real": 2516.3429607,
+			"enemy_count": 4,
+			"income_by_source": {
+				"138|r.fire_hit0.chain0.mana3": 47.2090175534252,
+				"139|r.fire_hit0.chain0.mana3": 46.4077860860252,
+				"140|r.fire_hit0.chain0.mana3": 46.8084018197252,
+				"141|r.fire_hit0.chain0.mana3": 46.8084018197251,
+				"142|r.fire_hit0.chain0.mana3": 47.2090175534253,
+				"143|r.fire_hit0.chain0.mana3": 59.8157119460253
+			},
+			"income_by_tower": {
+				"138": 47.2090175534252,
+				"139": 46.4077860860252,
+				"140": 46.8084018197252,
+				"141": 46.8084018197251,
+				"142": 47.2090175534253,
+				"143": 59.8157119460253
+			},
+			"label": "nested_chain",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 138
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 139
+				},
+				{
+					"cell": [
+						7,
+						6
+					],
+					"range": 4.0,
+					"tid": 140
+				},
+				{
+					"cell": [
+						7,
+						8
+					],
+					"range": 4.0,
+					"tid": 141
+				},
+				{
+					"cell": [
+						6,
+						6
+					],
+					"range": 4.0,
+					"tid": 142
+				},
+				{
+					"cell": [
+						6,
+						8
+					],
+					"range": 4.0,
+					"tid": 143
+				}
+			],
+			"recipe": "fire3{fire_hit:[electric3{chain:[mana3]}]}",
+			"rune_mana": 294.25833677835,
+			"windows": [
+				{
+					"rune_mana": 65.6951591488501,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 90.6491110517998,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 68.7806332888497,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 69.1334332888509,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 6,
+			"damage_real": 2522.6429607,
+			"enemy_count": 16,
+			"income_by_source": {
+				"144|r.fire_hit0.chain0.mana3": 46.8084018197251,
+				"145|r.fire_hit0.chain0.mana3": 46.8084018197252,
+				"146|r.fire_hit0.chain0.mana3": 46.8084018197252,
+				"147|r.fire_hit0.chain0.mana3": 46.8084018197251,
+				"148|r.fire_hit0.chain0.mana3": 46.8084018197252,
+				"149|r.fire_hit0.chain0.mana3": 60.8337276797253
+			},
+			"income_by_tower": {
+				"144": 46.8084018197251,
+				"145": 46.8084018197252,
+				"146": 46.8084018197252,
+				"147": 46.8084018197251,
+				"148": 46.8084018197252,
+				"149": 60.8337276797253
+			},
+			"label": "nested_chain",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 144
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 145
+				},
+				{
+					"cell": [
+						7,
+						6
+					],
+					"range": 4.0,
+					"tid": 146
+				},
+				{
+					"cell": [
+						7,
+						8
+					],
+					"range": 4.0,
+					"tid": 147
+				},
+				{
+					"cell": [
+						6,
+						6
+					],
+					"range": 4.0,
+					"tid": 148
+				},
+				{
+					"cell": [
+						6,
+						8
+					],
+					"range": 4.0,
+					"tid": 149
+				}
+			],
+			"recipe": "fire3{fire_hit:[electric3{chain:[mana3]}]}",
+			"rune_mana": 294.87573677835,
+			"windows": [
+				{
+					"rune_mana": 65.78335914885,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 90.3845110517998,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 68.7806332888497,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 69.9272332888507,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 6,
+			"damage_real": 2544.24296070001,
+			"enemy_count": 64,
+			"income_by_source": {
+				"150|r.fire_hit0.chain0.mana3": 46.8084018197251,
+				"151|r.fire_hit0.chain0.mana3": 46.8084018197252,
+				"152|r.fire_hit0.chain0.mana3": 46.8084018197251,
+				"153|r.fire_hit0.chain0.mana3": 46.8084018197251,
+				"154|r.fire_hit0.chain0.mana3": 46.8084018197252,
+				"155|r.fire_hit0.chain0.mana3": 62.9505276797253
+			},
+			"income_by_tower": {
+				"150": 46.8084018197251,
+				"151": 46.8084018197252,
+				"152": 46.8084018197251,
+				"153": 46.8084018197251,
+				"154": 46.8084018197252,
+				"155": 62.9505276797253
+			},
+			"label": "nested_chain",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 150
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 151
+				},
+				{
+					"cell": [
+						7,
+						6
+					],
+					"range": 4.0,
+					"tid": 152
+				},
+				{
+					"cell": [
+						7,
+						8
+					],
+					"range": 4.0,
+					"tid": 153
+				},
+				{
+					"cell": [
+						6,
+						6
+					],
+					"range": 4.0,
+					"tid": 154
+				},
+				{
+					"cell": [
+						6,
+						8
+					],
+					"range": 4.0,
+					"tid": 155
+				}
+			],
+			"recipe": "fire3{fire_hit:[electric3{chain:[mana3]}]}",
+			"rune_mana": 296.99253677835,
+			"windows": [
+				{
+					"rune_mana": 66.84175914885,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 90.3845110517997,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 68.7806332888497,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 70.9856332888505,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 1,
+			"damage_real": 217.17,
+			"enemy_count": 1,
+			"income_by_source": {
+				"156|r.fire_trail0.mana3": 10.2249
+			},
+			"income_by_tower": {
+				"156": 10.2249
+			},
+			"label": "fire_trail",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 156
+				}
+			],
+			"recipe": "fire4{fire_trail:[mana3]}",
+			"rune_mana": 10.2249,
+			"windows": [
+				{
+					"rune_mana": 0.0,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 5.1849,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 5.04,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 0.0,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 1,
+			"damage_real": 222.39,
+			"enemy_count": 4,
+			"income_by_source": {
+				"157|r.fire_trail0.mana3": 16.2918
+			},
+			"income_by_tower": {
+				"157": 16.2918
+			},
+			"label": "fire_trail",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 157
+				}
+			],
+			"recipe": "fire4{fire_trail:[mana3]}",
+			"rune_mana": 16.2918,
+			"windows": [
+				{
+					"rune_mana": 8.1459,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 2.52,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 0.0,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 5.62589999999998,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 1,
+			"damage_real": 253.71,
+			"enemy_count": 16,
+			"income_by_source": {
+				"158|r.fire_trail0.mana3": 31.0599
+			},
+			"income_by_tower": {
+				"158": 31.0599
+			},
+			"label": "fire_trail",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 158
+				}
+			],
+			"recipe": "fire4{fire_trail:[mana3]}",
+			"rune_mana": 31.0599,
+			"windows": [
+				{
+					"rune_mana": 15.52995,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 2.52,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 0.0,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 13.00995,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 1,
+			"damage_real": 378.99,
+			"enemy_count": 64,
+			"income_by_source": {
+				"159|r.fire_trail0.mana3": 51.8877
+			},
+			"income_by_tower": {
+				"159": 51.8877
+			},
+			"label": "fire_trail",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 159
+				}
+			],
+			"recipe": "fire4{fire_trail:[mana3]}",
+			"rune_mana": 51.8877,
+			"windows": [
+				{
+					"rune_mana": 25.94385,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 2.52,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 0.0,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 23.42385,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 2,
+			"damage_real": 369.27,
+			"enemy_count": 1,
+			"income_by_source": {
+				"160|r.fire_trail0.mana3": 15.1389
+			},
+			"income_by_tower": {
+				"160": 15.1389
+			},
+			"label": "fire_trail",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 160
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 161
+				}
+			],
+			"recipe": "fire4{fire_trail:[mana3]}",
+			"rune_mana": 15.1389,
+			"windows": [
+				{
+					"rune_mana": 0.0,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 6.82289999999998,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 8.316,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 0.0,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 2,
+			"damage_real": 374.49,
+			"enemy_count": 4,
+			"income_by_source": {
+				"162|r.fire_trail0.mana3": 22.8438
+			},
+			"income_by_tower": {
+				"162": 22.8438
+			},
+			"label": "fire_trail",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 162
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 163
+				}
+			],
+			"recipe": "fire4{fire_trail:[mana3]}",
+			"rune_mana": 22.8438,
+			"windows": [
+				{
+					"rune_mana": 11.4219,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 4.158,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 0.0,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 7.26390000000001,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 2,
+			"damage_real": 405.81,
+			"enemy_count": 16,
+			"income_by_source": {
+				"164|r.fire_trail0.mana3": 35.1549
+			},
+			"income_by_tower": {
+				"164": 35.1549
+			},
+			"label": "fire_trail",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 164
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 165
+				}
+			],
+			"recipe": "fire4{fire_trail:[mana3]}",
+			"rune_mana": 35.1549,
+			"windows": [
+				{
+					"rune_mana": 17.57745,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 4.158,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 0.0,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 13.41945,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 2,
+			"damage_real": 531.09,
+			"enemy_count": 64,
+			"income_by_source": {
+				"166|r.fire_trail0.mana3": 55.9827
+			},
+			"income_by_tower": {
+				"166": 55.9827
+			},
+			"label": "fire_trail",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 166
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 167
+				}
+			],
+			"recipe": "fire4{fire_trail:[mana3]}",
+			"rune_mana": 55.9827,
+			"windows": [
+				{
+					"rune_mana": 27.99135,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 4.158,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 0.0,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 23.83335,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 4,
+			"damage_real": 673.47,
+			"enemy_count": 1,
+			"income_by_source": {
+				"168|r.fire_trail0.mana3": 22.73265
+			},
+			"income_by_tower": {
+				"168": 22.73265
+			},
+			"label": "fire_trail",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 168
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 169
+				},
+				{
+					"cell": [
+						7,
+						6
+					],
+					"range": 4.0,
+					"tid": 170
+				},
+				{
+					"cell": [
+						7,
+						8
+					],
+					"range": 4.0,
+					"tid": 171
+				}
+			],
+			"recipe": "fire4{fire_trail:[mana3]}",
+			"rune_mana": 22.73265,
+			"windows": [
+				{
+					"rune_mana": 0.0,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 9.35415000000001,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 13.3785,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 0.0,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 4,
+			"damage_real": 678.69,
+			"enemy_count": 4,
+			"income_by_source": {
+				"172|r.fire_trail0.mana3": 30.639375
+			},
+			"income_by_tower": {
+				"172": 30.639375
+			},
+			"label": "fire_trail",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 172
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 173
+				},
+				{
+					"cell": [
+						7,
+						6
+					],
+					"range": 4.0,
+					"tid": 174
+				},
+				{
+					"cell": [
+						7,
+						8
+					],
+					"range": 4.0,
+					"tid": 175
+				}
+			],
+			"recipe": "fire4{fire_trail:[mana3]}",
+			"rune_mana": 30.639375,
+			"windows": [
+				{
+					"rune_mana": 15.1826625,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 6.68925,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 0.0,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 8.76746250000001,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 4,
+			"damage_real": 710.01,
+			"enemy_count": 16,
+			"income_by_source": {
+				"176|r.fire_trail0.mana3": 41.8554
+			},
+			"income_by_tower": {
+				"176": 41.8554
+			},
+			"label": "fire_trail",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 176
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 177
+				},
+				{
+					"cell": [
+						7,
+						6
+					],
+					"range": 4.0,
+					"tid": 178
+				},
+				{
+					"cell": [
+						7,
+						8
+					],
+					"range": 4.0,
+					"tid": 179
+				}
+			],
+			"recipe": "fire4{fire_trail:[mana3]}",
+			"rune_mana": 41.8554,
+			"windows": [
+				{
+					"rune_mana": 20.9277,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 6.68925,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 0.0,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 14.23845,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 4,
+			"damage_real": 835.29,
+			"enemy_count": 64,
+			"income_by_source": {
+				"180|r.fire_trail0.mana3": 62.6831999999999
+			},
+			"income_by_tower": {
+				"180": 62.6831999999999
+			},
+			"label": "fire_trail",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 180
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 181
+				},
+				{
+					"cell": [
+						7,
+						6
+					],
+					"range": 4.0,
+					"tid": 182
+				},
+				{
+					"cell": [
+						7,
+						8
+					],
+					"range": 4.0,
+					"tid": 183
+				}
+			],
+			"recipe": "fire4{fire_trail:[mana3]}",
+			"rune_mana": 62.6831999999999,
+			"windows": [
+				{
+					"rune_mana": 31.3416,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 6.68925,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 0.0,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 24.65235,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 6,
+			"damage_real": 977.670000000001,
+			"enemy_count": 1,
+			"income_by_source": {
+				"184|r.fire_trail0.mana3": 25.18965
+			},
+			"income_by_tower": {
+				"184": 25.18965
+			},
+			"label": "fire_trail",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 184
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 185
+				},
+				{
+					"cell": [
+						7,
+						6
+					],
+					"range": 4.0,
+					"tid": 186
+				},
+				{
+					"cell": [
+						7,
+						8
+					],
+					"range": 4.0,
+					"tid": 187
+				},
+				{
+					"cell": [
+						6,
+						6
+					],
+					"range": 4.0,
+					"tid": 188
+				},
+				{
+					"cell": [
+						6,
+						8
+					],
+					"range": 4.0,
+					"tid": 189
+				}
+			],
+			"recipe": "fire4{fire_trail:[mana3]}",
+			"rune_mana": 25.18965,
+			"windows": [
+				{
+					"rune_mana": 0.0,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 10.17315,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 15.0165,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 0.0,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 6,
+			"damage_real": 986.040000000001,
+			"enemy_count": 4,
+			"income_by_source": {
+				"190|r.fire_trail0.mana3": 34.356375
+			},
+			"income_by_tower": {
+				"190": 34.356375
+			},
+			"label": "fire_trail",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 190
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 191
+				},
+				{
+					"cell": [
+						7,
+						6
+					],
+					"range": 4.0,
+					"tid": 192
+				},
+				{
+					"cell": [
+						7,
+						8
+					],
+					"range": 4.0,
+					"tid": 193
+				},
+				{
+					"cell": [
+						6,
+						6
+					],
+					"range": 4.0,
+					"tid": 194
+				},
+				{
+					"cell": [
+						6,
+						8
+					],
+					"range": 4.0,
+					"tid": 195
+				}
+			],
+			"recipe": "fire4{fire_trail:[mana3]}",
+			"rune_mana": 34.356375,
+			"windows": [
+				{
+					"rune_mana": 16.8206625,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 7.50825,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 0.0,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 10.0274625,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 6,
+			"damage_real": 1017.36,
+			"enemy_count": 16,
+			"income_by_source": {
+				"196|r.fire_trail0.mana3": 45.24165
+			},
+			"income_by_tower": {
+				"196": 45.24165
+			},
+			"label": "fire_trail",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 196
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 197
+				},
+				{
+					"cell": [
+						7,
+						6
+					],
+					"range": 4.0,
+					"tid": 198
+				},
+				{
+					"cell": [
+						7,
+						8
+					],
+					"range": 4.0,
+					"tid": 199
+				},
+				{
+					"cell": [
+						6,
+						6
+					],
+					"range": 4.0,
+					"tid": 200
+				},
+				{
+					"cell": [
+						6,
+						8
+					],
+					"range": 4.0,
+					"tid": 201
+				}
+			],
+			"recipe": "fire4{fire_trail:[mana3]}",
+			"rune_mana": 45.24165,
+			"windows": [
+				{
+					"rune_mana": 22.5657,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 7.50825,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 0.0,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 15.1677,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 6,
+			"damage_real": 1142.64,
+			"enemy_count": 64,
+			"income_by_source": {
+				"202|r.fire_trail0.mana3": 66.0694499999997
+			},
+			"income_by_tower": {
+				"202": 66.0694499999997
+			},
+			"label": "fire_trail",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 202
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 203
+				},
+				{
+					"cell": [
+						7,
+						6
+					],
+					"range": 4.0,
+					"tid": 204
+				},
+				{
+					"cell": [
+						7,
+						8
+					],
+					"range": 4.0,
+					"tid": 205
+				},
+				{
+					"cell": [
+						6,
+						6
+					],
+					"range": 4.0,
+					"tid": 206
+				},
+				{
+					"cell": [
+						6,
+						8
+					],
+					"range": 4.0,
+					"tid": 207
+				}
+			],
+			"recipe": "fire4{fire_trail:[mana3]}",
+			"rune_mana": 66.0694499999997,
+			"windows": [
+				{
+					"rune_mana": 32.9796,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 7.50825,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 0.0,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 25.5815999999998,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 1,
+			"damage_real": 270.0,
+			"enemy_count": 1,
+			"income_by_source": {
+				"208|r.lava_blob0.mana3": 65.4975
+			},
+			"income_by_tower": {
+				"208": 65.4975
+			},
+			"label": "volcano",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 208
+				}
+			],
+			"recipe": "volcano3{lava_blob:[mana3]}",
+			"rune_mana": 65.4975,
+			"windows": [
+				{
+					"rune_mana": 26.01,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 26.955,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 0.0,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 12.5325,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 1,
+			"damage_real": 1166.4,
+			"enemy_count": 4,
+			"income_by_source": {
+				"209|r.lava_blob0.mana3": 233.469
+			},
+			"income_by_tower": {
+				"209": 233.469
+			},
+			"label": "volcano",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 209
+				}
+			],
+			"recipe": "volcano3{lava_blob:[mana3]}",
+			"rune_mana": 233.469,
+			"windows": [
+				{
+					"rune_mana": 50.24925,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 51.1942500000001,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 80.8312499999997,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 51.1942499999998,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 1,
+			"damage_real": 2527.20000000001,
+			"enemy_count": 16,
+			"income_by_source": {
+				"210|r.lava_blob0.mana3": 459.702000000001
+			},
+			"income_by_tower": {
+				"210": 459.702000000001
+			},
+			"label": "volcano",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 210
+				}
+			],
+			"recipe": "volcano3{lava_blob:[mana3]}",
+			"rune_mana": 459.702000000001,
+			"windows": [
+				{
+					"rune_mana": 101.421,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 102.365999999999,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 153.549000000001,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 102.366000000001,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 1,
+			"damage_real": 2818.80000000001,
+			"enemy_count": 64,
+			"income_by_source": {
+				"211|r.lava_blob0.mana3": 508.180500000002
+			},
+			"income_by_tower": {
+				"211": 508.180500000002
+			},
+			"label": "volcano",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 211
+				}
+			],
+			"recipe": "volcano3{lava_blob:[mana3]}",
+			"rune_mana": 508.180500000002,
+			"windows": [
+				{
+					"rune_mana": 112.194,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 113.138999999999,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 169.708500000001,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 113.139000000001,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 2,
+			"damage_real": 540.0,
+			"enemy_count": 1,
+			"income_by_source": {
+				"212|r.lava_blob0.mana3": 67.3875,
+				"213|r.lava_blob0.mana3": 65.4975
+			},
+			"income_by_tower": {
+				"212": 67.3875,
+				"213": 65.4975
+			},
+			"label": "volcano",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 212
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 213
+				}
+			],
+			"recipe": "volcano3{lava_blob:[mana3]}",
+			"rune_mana": 132.885,
+			"windows": [
+				{
+					"rune_mana": 52.965,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 53.91,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 0.0,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 26.01,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 2,
+			"damage_real": 2332.8,
+			"enemy_count": 4,
+			"income_by_source": {
+				"214|r.lava_blob0.mana3": 232.335,
+				"215|r.lava_blob0.mana3": 235.548
+			},
+			"income_by_tower": {
+				"214": 232.335,
+				"215": 235.548
+			},
+			"label": "volcano",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 214
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 215
+				}
+			],
+			"recipe": "volcano3{lava_blob:[mana3]}",
+			"rune_mana": 467.883000000001,
+			"windows": [
+				{
+					"rune_mana": 101.4435,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 102.3885,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 161.6625,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 102.388500000001,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 2,
+			"damage_real": 5054.40000000002,
+			"enemy_count": 16,
+			"income_by_source": {
+				"216|r.lava_blob0.mana3": 451.386,
+				"217|r.lava_blob0.mana3": 468.963
+			},
+			"income_by_tower": {
+				"216": 451.386,
+				"217": 468.963
+			},
+			"label": "volcano",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 216
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 217
+				}
+			],
+			"recipe": "volcano3{lava_blob:[mana3]}",
+			"rune_mana": 920.349000000006,
+			"windows": [
+				{
+					"rune_mana": 203.786999999999,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 204.732000000001,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 307.098000000003,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 204.732000000002,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 2,
+			"damage_real": 5637.60000000001,
+			"enemy_count": 64,
+			"income_by_source": {
+				"218|r.lava_blob0.mana3": 498.7305,
+				"219|r.lava_blob0.mana3": 518.5755
+			},
+			"income_by_tower": {
+				"218": 498.7305,
+				"219": 518.5755
+			},
+			"label": "volcano",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 218
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 219
+				}
+			],
+			"recipe": "volcano3{lava_blob:[mana3]}",
+			"rune_mana": 1017.30600000001,
+			"windows": [
+				{
+					"rune_mana": 225.332999999999,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 226.278000000002,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 339.417000000004,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 226.278000000003,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 4,
+			"damage_real": 1080.0,
+			"enemy_count": 1,
+			"income_by_source": {
+				"220|r.lava_blob0.mana3": 67.3875,
+				"221|r.lava_blob0.mana3": 67.3875,
+				"222|r.lava_blob0.mana3": 67.3875,
+				"223|r.lava_blob0.mana3": 65.4975
+			},
+			"income_by_tower": {
+				"220": 67.3875,
+				"221": 67.3875,
+				"222": 67.3875,
+				"223": 65.4975
+			},
+			"label": "volcano",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 220
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 221
+				},
+				{
+					"cell": [
+						7,
+						6
+					],
+					"range": 4.0,
+					"tid": 222
+				},
+				{
+					"cell": [
+						7,
+						8
+					],
+					"range": 4.0,
+					"tid": 223
+				}
+			],
+			"recipe": "volcano3{lava_blob:[mana3]}",
+			"rune_mana": 267.66,
+			"windows": [
+				{
+					"rune_mana": 106.875,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 107.82,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 0.0,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 52.9649999999999,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 4,
+			"damage_real": 4665.60000000002,
+			"enemy_count": 4,
+			"income_by_source": {
+				"224|r.lava_blob0.mana3": 232.335,
+				"225|r.lava_blob0.mana3": 230.256,
+				"226|r.lava_blob0.mana3": 230.256,
+				"227|r.lava_blob0.mana3": 243.864
+			},
+			"income_by_tower": {
+				"224": 232.335,
+				"225": 230.256,
+				"226": 230.256,
+				"227": 243.864
+			},
+			"label": "volcano",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 224
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 225
+				},
+				{
+					"cell": [
+						7,
+						6
+					],
+					"range": 4.0,
+					"tid": 226
+				},
+				{
+					"cell": [
+						7,
+						8
+					],
+					"range": 4.0,
+					"tid": 227
+				}
+			],
+			"recipe": "volcano3{lava_blob:[mana3]}",
+			"rune_mana": 936.711000000006,
+			"windows": [
+				{
+					"rune_mana": 203.832,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 204.777000000001,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 323.325000000003,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 204.777000000002,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 4,
+			"damage_real": 10108.8000000001,
+			"enemy_count": 16,
+			"income_by_source": {
+				"228|r.lava_blob0.mana3": 451.386,
+				"229|r.lava_blob0.mana3": 450.819000000001,
+				"230|r.lava_blob0.mana3": 450.819000000001,
+				"231|r.lava_blob0.mana3": 488.619000000002
+			},
+			"income_by_tower": {
+				"228": 451.386,
+				"229": 450.819000000001,
+				"230": 450.819000000001,
+				"231": 488.619000000002
+			},
+			"label": "volcano",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 228
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 229
+				},
+				{
+					"cell": [
+						7,
+						6
+					],
+					"range": 4.0,
+					"tid": 230
+				},
+				{
+					"cell": [
+						7,
+						8
+					],
+					"range": 4.0,
+					"tid": 231
+				}
+			],
+			"recipe": "volcano3{lava_blob:[mana3]}",
+			"rune_mana": 1841.64300000002,
+			"windows": [
+				{
+					"rune_mana": 408.519000000001,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 409.464000000005,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 614.196000000006,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 409.464000000004,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 4,
+			"damage_real": 11275.2000000001,
+			"enemy_count": 64,
+			"income_by_source": {
+				"232|r.lava_blob0.mana3": 498.730500000002,
+				"233|r.lava_blob0.mana3": 498.163500000001,
+				"234|r.lava_blob0.mana3": 498.163500000003,
+				"235|r.lava_blob0.mana3": 540.499500000005
+			},
+			"income_by_tower": {
+				"232": 498.730500000002,
+				"233": 498.163500000001,
+				"234": 498.163500000003,
+				"235": 540.499500000005
+			},
+			"label": "volcano",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 232
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 233
+				},
+				{
+					"cell": [
+						7,
+						6
+					],
+					"range": 4.0,
+					"tid": 234
+				},
+				{
+					"cell": [
+						7,
+						8
+					],
+					"range": 4.0,
+					"tid": 235
+				}
+			],
+			"recipe": "volcano3{lava_blob:[mana3]}",
+			"rune_mana": 2035.55700000002,
+			"windows": [
+				{
+					"rune_mana": 451.611000000001,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 452.556000000006,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 678.834000000007,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 452.556000000004,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 6,
+			"damage_real": 1620.0,
+			"enemy_count": 1,
+			"income_by_source": {
+				"236|r.lava_blob0.mana3": 67.3875,
+				"237|r.lava_blob0.mana3": 67.3875,
+				"238|r.lava_blob0.mana3": 67.3875,
+				"239|r.lava_blob0.mana3": 67.3875,
+				"240|r.lava_blob0.mana3": 67.3875,
+				"241|r.lava_blob0.mana3": 65.4975
+			},
+			"income_by_tower": {
+				"236": 67.3875,
+				"237": 67.3875,
+				"238": 67.3875,
+				"239": 67.3875,
+				"240": 67.3875,
+				"241": 65.4975
+			},
+			"label": "volcano",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 236
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 237
+				},
+				{
+					"cell": [
+						7,
+						6
+					],
+					"range": 4.0,
+					"tid": 238
+				},
+				{
+					"cell": [
+						7,
+						8
+					],
+					"range": 4.0,
+					"tid": 239
+				},
+				{
+					"cell": [
+						6,
+						6
+					],
+					"range": 4.0,
+					"tid": 240
+				},
+				{
+					"cell": [
+						6,
+						8
+					],
+					"range": 4.0,
+					"tid": 241
+				}
+			],
+			"recipe": "volcano3{lava_blob:[mana3]}",
+			"rune_mana": 402.434999999999,
+			"windows": [
+				{
+					"rune_mana": 160.785,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 161.73,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 0.0,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 79.9199999999998,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 6,
+			"damage_real": 6966.0,
+			"enemy_count": 4,
+			"income_by_source": {
+				"242|r.lava_blob0.mana3": 232.335,
+				"243|r.lava_blob0.mana3": 230.256,
+				"244|r.lava_blob0.mana3": 230.255999999999,
+				"245|r.lava_blob0.mana3": 237.626999999999,
+				"246|r.lava_blob0.mana3": 223.40475,
+				"247|r.lava_blob0.mana3": 246.27375
+			},
+			"income_by_tower": {
+				"242": 232.335,
+				"243": 230.256,
+				"244": 230.255999999999,
+				"245": 237.626999999999,
+				"246": 223.40475,
+				"247": 246.27375
+			},
+			"label": "volcano",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 242
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 243
+				},
+				{
+					"cell": [
+						7,
+						6
+					],
+					"range": 4.0,
+					"tid": 244
+				},
+				{
+					"cell": [
+						7,
+						8
+					],
+					"range": 4.0,
+					"tid": 245
+				},
+				{
+					"cell": [
+						6,
+						6
+					],
+					"range": 4.0,
+					"tid": 246
+				},
+				{
+					"cell": [
+						6,
+						8
+					],
+					"range": 4.0,
+					"tid": 247
+				}
+			],
+			"recipe": "volcano3{lava_blob:[mana3]}",
+			"rune_mana": 1400.15250000001,
+			"windows": [
+				{
+					"rune_mana": 306.2205,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 307.165500000002,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 484.987500000006,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 301.779000000001,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 6,
+			"damage_real": 15163.2000000002,
+			"enemy_count": 16,
+			"income_by_source": {
+				"248|r.lava_blob0.mana3": 451.386000000004,
+				"249|r.lava_blob0.mana3": 450.819000000004,
+				"250|r.lava_blob0.mana3": 450.819000000004,
+				"251|r.lava_blob0.mana3": 469.530000000004,
+				"252|r.lava_blob0.mana3": 440.991000000004,
+				"253|r.lava_blob0.mana3": 499.392000000006
+			},
+			"income_by_tower": {
+				"248": 451.386000000004,
+				"249": 450.819000000004,
+				"250": 450.819000000004,
+				"251": 469.530000000004,
+				"252": 440.991000000004,
+				"253": 499.392000000006
+			},
+			"label": "volcano",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 248
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 249
+				},
+				{
+					"cell": [
+						7,
+						6
+					],
+					"range": 4.0,
+					"tid": 250
+				},
+				{
+					"cell": [
+						7,
+						8
+					],
+					"range": 4.0,
+					"tid": 251
+				},
+				{
+					"cell": [
+						6,
+						6
+					],
+					"range": 4.0,
+					"tid": 252
+				},
+				{
+					"cell": [
+						6,
+						8
+					],
+					"range": 4.0,
+					"tid": 253
+				}
+			],
+			"recipe": "volcano3{lava_blob:[mana3]}",
+			"rune_mana": 2762.93700000006,
+			"windows": [
+				{
+					"rune_mana": 613.251000000003,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 614.196000000007,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 921.294000000013,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 614.196000000034,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 6,
+			"damage_real": 16848.0000000002,
+			"enemy_count": 64,
+			"income_by_source": {
+				"254|r.lava_blob0.mana3": 498.730500000005,
+				"255|r.lava_blob0.mana3": 498.163500000004,
+				"256|r.lava_blob0.mana3": 498.163500000006,
+				"257|r.lava_blob0.mana3": 516.307500000006,
+				"258|r.lava_blob0.mana3": 482.949000000001,
+				"259|r.lava_blob0.mana3": 548.721
+			},
+			"income_by_tower": {
+				"254": 498.730500000005,
+				"255": 498.163500000004,
+				"256": 498.163500000006,
+				"257": 516.307500000006,
+				"258": 482.949000000001,
+				"259": 548.721
+			},
+			"label": "volcano",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 254
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 255
+				},
+				{
+					"cell": [
+						7,
+						6
+					],
+					"range": 4.0,
+					"tid": 256
+				},
+				{
+					"cell": [
+						7,
+						8
+					],
+					"range": 4.0,
+					"tid": 257
+				},
+				{
+					"cell": [
+						6,
+						6
+					],
+					"range": 4.0,
+					"tid": 258
+				},
+				{
+					"cell": [
+						6,
+						8
+					],
+					"range": 4.0,
+					"tid": 259
+				}
+			],
+			"recipe": "volcano3{lava_blob:[mana3]}",
+			"rune_mana": 3043.03500000006,
+			"windows": [
+				{
+					"rune_mana": 677.889000000004,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 678.834000000007,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 1018.25100000003,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 668.061000000028,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 1,
+			"damage_real": 486.0,
+			"enemy_count": 1,
+			"income_by_source": {
+				"260|r.beetle_bite0.mana3": 161.172
+			},
+			"income_by_tower": {
+				"260": 161.172
+			},
+			"label": "hive",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 260
+				}
+			],
+			"recipe": "hive3{beetle_bite:[mana3]}",
+			"rune_mana": 161.172,
+			"windows": [
+				{
+					"rune_mana": 39.8295,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 49.4325000000001,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 26.0685,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 45.8414999999999,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 1,
+			"damage_real": 496.8,
+			"enemy_count": 4,
+			"income_by_source": {
+				"261|r.beetle_bite0.mana3": 167.4675
+			},
+			"income_by_tower": {
+				"261": 167.4675
+			},
+			"label": "hive",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 261
+				}
+			],
+			"recipe": "hive3{beetle_bite:[mana3]}",
+			"rune_mana": 167.4675,
+			"windows": [
+				{
+					"rune_mana": 39.8295,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 49.4325000000001,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 32.364,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 45.8414999999998,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 1,
+			"damage_real": 496.8,
+			"enemy_count": 16,
+			"income_by_source": {
+				"262|r.beetle_bite0.mana3": 167.4675
+			},
+			"income_by_tower": {
+				"262": 167.4675
+			},
+			"label": "hive",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 262
+				}
+			],
+			"recipe": "hive3{beetle_bite:[mana3]}",
+			"rune_mana": 167.4675,
+			"windows": [
+				{
+					"rune_mana": 39.8295,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 49.4325000000001,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 32.364,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 45.8414999999998,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 1,
+			"damage_real": 496.8,
+			"enemy_count": 64,
+			"income_by_source": {
+				"263|r.beetle_bite0.mana3": 167.4675
+			},
+			"income_by_tower": {
+				"263": 167.4675
+			},
+			"label": "hive",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 263
+				}
+			],
+			"recipe": "hive3{beetle_bite:[mana3]}",
+			"rune_mana": 167.4675,
+			"windows": [
+				{
+					"rune_mana": 39.8295,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 49.4325000000001,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 32.364,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 45.8414999999998,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 2,
+			"damage_real": 971.999999999998,
+			"enemy_count": 1,
+			"income_by_source": {
+				"264|r.beetle_bite0.mana3": 161.7975,
+				"265|r.beetle_bite0.mana3": 161.172
+			},
+			"income_by_tower": {
+				"264": 161.7975,
+				"265": 161.172
+			},
+			"label": "hive",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 264
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 265
+				}
+			],
+			"recipe": "hive3{beetle_bite:[mana3]}",
+			"rune_mana": 322.9695,
+			"windows": [
+				{
+					"rune_mana": 80.2845,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 98.8649999999998,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 52.1369999999998,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 91.6830000000008,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 2,
+			"damage_real": 993.599999999998,
+			"enemy_count": 4,
+			"income_by_source": {
+				"266|r.beetle_bite0.mana3": 168.093,
+				"267|r.beetle_bite0.mana3": 167.4675
+			},
+			"income_by_tower": {
+				"266": 168.093,
+				"267": 167.4675
+			},
+			"label": "hive",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 266
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 267
+				}
+			],
+			"recipe": "hive3{beetle_bite:[mana3]}",
+			"rune_mana": 335.560500000001,
+			"windows": [
+				{
+					"rune_mana": 80.2845,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 98.8649999999998,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 64.7279999999998,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 91.683000000001,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 2,
+			"damage_real": 993.599999999998,
+			"enemy_count": 16,
+			"income_by_source": {
+				"268|r.beetle_bite0.mana3": 168.093,
+				"269|r.beetle_bite0.mana3": 167.4675
+			},
+			"income_by_tower": {
+				"268": 168.093,
+				"269": 167.4675
+			},
+			"label": "hive",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 268
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 269
+				}
+			],
+			"recipe": "hive3{beetle_bite:[mana3]}",
+			"rune_mana": 335.560500000001,
+			"windows": [
+				{
+					"rune_mana": 80.2845,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 98.8649999999998,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 64.7279999999998,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 91.683000000001,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 2,
+			"damage_real": 993.599999999998,
+			"enemy_count": 64,
+			"income_by_source": {
+				"270|r.beetle_bite0.mana3": 168.093,
+				"271|r.beetle_bite0.mana3": 167.4675
+			},
+			"income_by_tower": {
+				"270": 168.093,
+				"271": 167.4675
+			},
+			"label": "hive",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 270
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 271
+				}
+			],
+			"recipe": "hive3{beetle_bite:[mana3]}",
+			"rune_mana": 335.560500000001,
+			"windows": [
+				{
+					"rune_mana": 80.2845,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 98.8649999999998,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 64.7279999999998,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 91.683000000001,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 4,
+			"damage_real": 1943.99999999999,
+			"enemy_count": 1,
+			"income_by_source": {
+				"272|r.beetle_bite0.mana3": 161.7975,
+				"273|r.beetle_bite0.mana3": 161.7975,
+				"274|r.beetle_bite0.mana3": 161.7975,
+				"275|r.beetle_bite0.mana3": 161.172
+			},
+			"income_by_tower": {
+				"272": 161.7975,
+				"273": 161.7975,
+				"274": 161.7975,
+				"275": 161.172
+			},
+			"label": "hive",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 272
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 273
+				},
+				{
+					"cell": [
+						7,
+						6
+					],
+					"range": 4.0,
+					"tid": 274
+				},
+				{
+					"cell": [
+						7,
+						8
+					],
+					"range": 4.0,
+					"tid": 275
+				}
+			],
+			"recipe": "hive3{beetle_bite:[mana3]}",
+			"rune_mana": 646.564500000003,
+			"windows": [
+				{
+					"rune_mana": 161.1945,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 197.730000000001,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 104.274000000001,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 183.366000000001,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 4,
+			"damage_real": 1987.19999999999,
+			"enemy_count": 4,
+			"income_by_source": {
+				"276|r.beetle_bite0.mana3": 168.093,
+				"277|r.beetle_bite0.mana3": 168.093,
+				"278|r.beetle_bite0.mana3": 168.093,
+				"279|r.beetle_bite0.mana3": 167.4675
+			},
+			"income_by_tower": {
+				"276": 168.093,
+				"277": 168.093,
+				"278": 168.093,
+				"279": 167.4675
+			},
+			"label": "hive",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 276
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 277
+				},
+				{
+					"cell": [
+						7,
+						6
+					],
+					"range": 4.0,
+					"tid": 278
+				},
+				{
+					"cell": [
+						7,
+						8
+					],
+					"range": 4.0,
+					"tid": 279
+				}
+			],
+			"recipe": "hive3{beetle_bite:[mana3]}",
+			"rune_mana": 671.746500000003,
+			"windows": [
+				{
+					"rune_mana": 161.1945,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 197.730000000001,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 129.456000000001,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 183.366000000001,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 4,
+			"damage_real": 1987.19999999999,
+			"enemy_count": 16,
+			"income_by_source": {
+				"280|r.beetle_bite0.mana3": 168.093,
+				"281|r.beetle_bite0.mana3": 168.093,
+				"282|r.beetle_bite0.mana3": 168.093,
+				"283|r.beetle_bite0.mana3": 167.4675
+			},
+			"income_by_tower": {
+				"280": 168.093,
+				"281": 168.093,
+				"282": 168.093,
+				"283": 167.4675
+			},
+			"label": "hive",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 280
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 281
+				},
+				{
+					"cell": [
+						7,
+						6
+					],
+					"range": 4.0,
+					"tid": 282
+				},
+				{
+					"cell": [
+						7,
+						8
+					],
+					"range": 4.0,
+					"tid": 283
+				}
+			],
+			"recipe": "hive3{beetle_bite:[mana3]}",
+			"rune_mana": 671.746500000003,
+			"windows": [
+				{
+					"rune_mana": 161.1945,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 197.730000000001,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 129.456000000001,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 183.366000000001,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 4,
+			"damage_real": 1987.19999999999,
+			"enemy_count": 64,
+			"income_by_source": {
+				"284|r.beetle_bite0.mana3": 168.093,
+				"285|r.beetle_bite0.mana3": 168.093,
+				"286|r.beetle_bite0.mana3": 168.093,
+				"287|r.beetle_bite0.mana3": 167.4675
+			},
+			"income_by_tower": {
+				"284": 168.093,
+				"285": 168.093,
+				"286": 168.093,
+				"287": 167.4675
+			},
+			"label": "hive",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 284
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 285
+				},
+				{
+					"cell": [
+						7,
+						6
+					],
+					"range": 4.0,
+					"tid": 286
+				},
+				{
+					"cell": [
+						7,
+						8
+					],
+					"range": 4.0,
+					"tid": 287
+				}
+			],
+			"recipe": "hive3{beetle_bite:[mana3]}",
+			"rune_mana": 671.746500000003,
+			"windows": [
+				{
+					"rune_mana": 161.1945,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 197.730000000001,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 129.456000000001,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 183.366000000001,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 6,
+			"damage_real": 2916.00000000001,
+			"enemy_count": 1,
+			"income_by_source": {
+				"288|r.beetle_bite0.mana3": 161.7975,
+				"289|r.beetle_bite0.mana3": 161.7975,
+				"290|r.beetle_bite0.mana3": 161.7975,
+				"291|r.beetle_bite0.mana3": 161.7975,
+				"292|r.beetle_bite0.mana3": 161.7975,
+				"293|r.beetle_bite0.mana3": 161.172
+			},
+			"income_by_tower": {
+				"288": 161.7975,
+				"289": 161.7975,
+				"290": 161.7975,
+				"291": 161.7975,
+				"292": 161.7975,
+				"293": 161.172
+			},
+			"label": "hive",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 288
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 289
+				},
+				{
+					"cell": [
+						7,
+						6
+					],
+					"range": 4.0,
+					"tid": 290
+				},
+				{
+					"cell": [
+						7,
+						8
+					],
+					"range": 4.0,
+					"tid": 291
+				},
+				{
+					"cell": [
+						6,
+						6
+					],
+					"range": 4.0,
+					"tid": 292
+				},
+				{
+					"cell": [
+						6,
+						8
+					],
+					"range": 4.0,
+					"tid": 293
+				}
+			],
+			"recipe": "hive3{beetle_bite:[mana3]}",
+			"rune_mana": 970.159500000008,
+			"windows": [
+				{
+					"rune_mana": 242.104499999999,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 296.595000000004,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 156.411000000001,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 275.049000000004,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 6,
+			"damage_real": 2980.80000000001,
+			"enemy_count": 4,
+			"income_by_source": {
+				"294|r.beetle_bite0.mana3": 168.093,
+				"295|r.beetle_bite0.mana3": 168.093,
+				"296|r.beetle_bite0.mana3": 168.093,
+				"297|r.beetle_bite0.mana3": 168.093,
+				"298|r.beetle_bite0.mana3": 168.093,
+				"299|r.beetle_bite0.mana3": 167.4675
+			},
+			"income_by_tower": {
+				"294": 168.093,
+				"295": 168.093,
+				"296": 168.093,
+				"297": 168.093,
+				"298": 168.093,
+				"299": 167.4675
+			},
+			"label": "hive",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 294
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 295
+				},
+				{
+					"cell": [
+						7,
+						6
+					],
+					"range": 4.0,
+					"tid": 296
+				},
+				{
+					"cell": [
+						7,
+						8
+					],
+					"range": 4.0,
+					"tid": 297
+				},
+				{
+					"cell": [
+						6,
+						6
+					],
+					"range": 4.0,
+					"tid": 298
+				},
+				{
+					"cell": [
+						6,
+						8
+					],
+					"range": 4.0,
+					"tid": 299
+				}
+			],
+			"recipe": "hive3{beetle_bite:[mana3]}",
+			"rune_mana": 1007.93250000001,
+			"windows": [
+				{
+					"rune_mana": 242.104499999999,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 296.595000000004,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 194.184000000001,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 275.049000000004,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 6,
+			"damage_real": 2980.80000000001,
+			"enemy_count": 16,
+			"income_by_source": {
+				"300|r.beetle_bite0.mana3": 168.093,
+				"301|r.beetle_bite0.mana3": 168.093,
+				"302|r.beetle_bite0.mana3": 168.093,
+				"303|r.beetle_bite0.mana3": 168.093,
+				"304|r.beetle_bite0.mana3": 168.093,
+				"305|r.beetle_bite0.mana3": 167.4675
+			},
+			"income_by_tower": {
+				"300": 168.093,
+				"301": 168.093,
+				"302": 168.093,
+				"303": 168.093,
+				"304": 168.093,
+				"305": 167.4675
+			},
+			"label": "hive",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 300
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 301
+				},
+				{
+					"cell": [
+						7,
+						6
+					],
+					"range": 4.0,
+					"tid": 302
+				},
+				{
+					"cell": [
+						7,
+						8
+					],
+					"range": 4.0,
+					"tid": 303
+				},
+				{
+					"cell": [
+						6,
+						6
+					],
+					"range": 4.0,
+					"tid": 304
+				},
+				{
+					"cell": [
+						6,
+						8
+					],
+					"range": 4.0,
+					"tid": 305
+				}
+			],
+			"recipe": "hive3{beetle_bite:[mana3]}",
+			"rune_mana": 1007.93250000001,
+			"windows": [
+				{
+					"rune_mana": 242.104499999999,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 296.595000000004,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 194.184000000001,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 275.049000000004,
+					"t": 20.0000000000001
+				}
+			]
+		},
+		{
+			"count": 6,
+			"damage_real": 2980.80000000001,
+			"enemy_count": 64,
+			"income_by_source": {
+				"306|r.beetle_bite0.mana3": 168.093,
+				"307|r.beetle_bite0.mana3": 168.093,
+				"308|r.beetle_bite0.mana3": 168.093,
+				"309|r.beetle_bite0.mana3": 168.093,
+				"310|r.beetle_bite0.mana3": 168.093,
+				"311|r.beetle_bite0.mana3": 167.4675
+			},
+			"income_by_tower": {
+				"306": 168.093,
+				"307": 168.093,
+				"308": 168.093,
+				"309": 168.093,
+				"310": 168.093,
+				"311": 167.4675
+			},
+			"label": "hive",
+			"placements": [
+				{
+					"cell": [
+						7,
+						7
+					],
+					"range": 4.0,
+					"tid": 306
+				},
+				{
+					"cell": [
+						6,
+						7
+					],
+					"range": 4.0,
+					"tid": 307
+				},
+				{
+					"cell": [
+						7,
+						6
+					],
+					"range": 4.0,
+					"tid": 308
+				},
+				{
+					"cell": [
+						7,
+						8
+					],
+					"range": 4.0,
+					"tid": 309
+				},
+				{
+					"cell": [
+						6,
+						6
+					],
+					"range": 4.0,
+					"tid": 310
+				},
+				{
+					"cell": [
+						6,
+						8
+					],
+					"range": 4.0,
+					"tid": 311
+				}
+			],
+			"recipe": "hive3{beetle_bite:[mana3]}",
+			"rune_mana": 1007.93250000001,
+			"windows": [
+				{
+					"rune_mana": 242.104499999999,
+					"t": 4.99999999999999
+				},
+				{
+					"rune_mana": 296.595000000004,
+					"t": 10.0
+				},
+				{
+					"rune_mana": 194.184000000001,
+					"t": 15.0000000000001
+				},
+				{
+					"rune_mana": 275.049000000004,
+					"t": 20.0000000000001
+				}
+			]
+		}
+	],
+	"seconds": 20,
+	"seed": 3
+}

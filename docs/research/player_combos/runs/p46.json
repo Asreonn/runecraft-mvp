@@ -1,0 +1,26 @@
+{
+  "world": "classic",
+  "seed": 3,
+  "duration": 150,
+  "warmup": 5,
+  "speed": 3,
+  "enemies": {
+    "mode": "waves",
+    "from": 25,
+    "break": 3
+  },
+  "towers": [
+    {
+      "recipe": "hive5{beetle_bite:[electric5{chain:[water5]}]}",
+      "at": 8
+    },
+    {
+      "recipe": "golem5{ground_slam:[poison5]}",
+      "at": 11
+    },
+    {
+      "recipe": "mana5",
+      "at": 14
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+Godot Engine v4.7.2.stable.arch_linux.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+
+Fire G5  · 1 grafts, depth 1
+• Fire Hit: Projectile dealing 17 fire damage.
+    ↳ Golem G3 — on every hit: mini golem for 6 s (4.0 physical damage; at most once every 8 s); 7.9 physical damage; golem takes 4.2% less damage (off-carrier: at most once every 2 s)
+• Burn: Hits burn: 4.5/s × 4 s.
+• Fire Trail: Burning enemies leave a trail lasting 2 s; enemies in it take 2 fire damage/s.
+COST 1200 mana (runes 1180 + graft fees 20), 2 runes, 1 graft steps

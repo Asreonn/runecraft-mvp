@@ -1,0 +1,28 @@
+{
+  "command": [
+    "godot",
+    "--headless",
+    "--fixed-fps",
+    "60",
+    "--path",
+    "/home/asreonn/uwu/Scripts/games/godot/project-TD/docs/research/econ_stacking/repo",
+    "--log-file",
+    "/home/asreonn/uwu/Scripts/games/godot/project-TD/docs/research/econ_stacking/results/logs/density.engine.log",
+    "--script",
+    "/home/asreonn/uwu/Scripts/games/godot/project-TD/docs/research/econ_stacking/probes/density.gd",
+    "--",
+    "--seed",
+    "3"
+  ],
+  "returncode": 0,
+  "wall_seconds": 13.960752964019775,
+  "completed": true,
+  "unexpected_errors": [],
+  "all_errors": [
+    "ERROR: Pages in use exist at exit in PagedAllocator: N20RasterizerSceneDummy21GeometryInstanceDummyE",
+    "ERROR: 363 RID allocations of type 'N13RendererDummy15MaterialStorage13DummyMaterialE' were leaked at exit.",
+    "ERROR: 1 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.",
+    "ERROR: 70 RID allocations of type 'N13RendererDummy9DummyMeshE' were leaked at exit.",
+    "ERROR: 70 RID allocations of type 'N17RendererSceneCull8InstanceE' were leaked at exit."
+  ]
+}

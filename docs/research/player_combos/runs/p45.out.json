@@ -1,0 +1,112 @@
+{
+ "damage": {
+  "dps": 56.25,
+  "total": 8155.8
+ },
+ "density": {
+  "alive_avg": 13.34,
+  "enemies_in_tower_range_avg": 2.99,
+  "gap_tiles_avg": 1.69,
+  "neighbours_within_chain_range_avg": 5.55
+ },
+ "enemies": {
+  "alive_end": 1,
+  "hp_base": -1.0,
+  "kill_rate_per_s": 0.01,
+  "killed": 1,
+  "leaked": 33,
+  "spawned": 35,
+  "wave_reached": 20
+ },
+ "events": {
+  "dmg.ice": 1056.57,
+  "dmg.impact": 2203.7,
+  "dmg.light": 1883.03,
+  "dmg.poison": 3012.51,
+  "freeze": 14.0,
+  "freeze_nova": 10.0,
+  "kill": 1.0,
+  "leak": 33.0,
+  "prop.AreaImpact.run": 30.0,
+  "prop.MultiImpact.run": 23.0,
+  "prop.Pierce.run": 66.0,
+  "prop.SpawnFragments.run": 29.0,
+  "status.blind": 127.0,
+  "status.cold": 48.0,
+  "status.lit": 127.0,
+  "status.poison": 74.0,
+  "status.slow": 48.0,
+  "tower.0": 1056.57,
+  "tower.1": 5216.21,
+  "tower.2": 1883.03
+ },
+ "experiment": {
+  "duration": 150.0,
+  "enemies": {
+   "break": 3.0,
+   "from": 20.0,
+   "mode": "waves"
+  },
+  "seed": 3.0,
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "ice5{ice_shards:[electric5{chain:[water5]}]}"
+   },
+   {
+    "at": 11.0,
+    "recipe": "meteor5{meteor_area:[poison5]}"
+   },
+   {
+    "at": 14.0,
+    "recipe": "light5"
+   }
+  ],
+  "warmup": 5.0,
+  "world": "classic"
+ },
+ "measured_s": 145.0,
+ "mini_summons": {},
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "cost_mana": 2746,
+   "cost_rune_nodes": 3,
+   "damage": 1056.6,
+   "dps": 7.29,
+   "path_s": 8.5,
+   "recipe": "ice5{ice_shards:[electric5{chain:[water5]}]}",
+   "tower_stones": 4
+  },
+  {
+   "cell": [
+    0,
+    5
+   ],
+   "cost_mana": 2140,
+   "cost_rune_nodes": 2,
+   "damage": 5216.2,
+   "dps": 35.97,
+   "path_s": 11.4,
+   "recipe": "meteor5{meteor_area:[poison5]}",
+   "tower_stones": 5
+  },
+  {
+   "cell": [
+    2,
+    3
+   ],
+   "cost_mana": 900,
+   "cost_rune_nodes": 1,
+   "damage": 1883.0,
+   "dps": 12.99,
+   "path_s": 14.4,
+   "recipe": "light5",
+   "tower_stones": 6
+  }
+ ]
+}

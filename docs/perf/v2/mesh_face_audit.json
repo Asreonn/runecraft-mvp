@@ -1,0 +1,1448 @@
+{
+ "bottom_share": 0.0923,
+ "files": [
+  {
+   "bottom_cells": 324,
+   "cells": 8970,
+   "file": "runes/ates_g5.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 2140
+  },
+  {
+   "bottom_cells": 144,
+   "cells": 4782,
+   "file": "runes/buz_g1.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1164
+  },
+  {
+   "bottom_cells": 196,
+   "cells": 5406,
+   "file": "runes/buz_g2.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1324
+  },
+  {
+   "bottom_cells": 196,
+   "cells": 5538,
+   "file": "runes/buz_g3.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1492
+  },
+  {
+   "bottom_cells": 360,
+   "cells": 7410,
+   "file": "runes/buz_g4.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1588
+  },
+  {
+   "bottom_cells": 324,
+   "cells": 8970,
+   "file": "runes/buz_g5.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 2140
+  },
+  {
+   "bottom_cells": 144,
+   "cells": 4782,
+   "file": "runes/elektrik_g1.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1164
+  },
+  {
+   "bottom_cells": 196,
+   "cells": 5406,
+   "file": "runes/elektrik_g2.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1324
+  },
+  {
+   "bottom_cells": 196,
+   "cells": 5538,
+   "file": "runes/elektrik_g3.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1492
+  },
+  {
+   "bottom_cells": 360,
+   "cells": 7410,
+   "file": "runes/elektrik_g4.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1588
+  },
+  {
+   "bottom_cells": 324,
+   "cells": 8970,
+   "file": "runes/elektrik_g5.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 2140
+  },
+  {
+   "bottom_cells": 144,
+   "cells": 4782,
+   "file": "runes/golem_g1.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1164
+  },
+  {
+   "bottom_cells": 196,
+   "cells": 5406,
+   "file": "runes/golem_g2.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1324
+  },
+  {
+   "bottom_cells": 196,
+   "cells": 5538,
+   "file": "runes/golem_g3.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1492
+  },
+  {
+   "bottom_cells": 360,
+   "cells": 7410,
+   "file": "runes/golem_g4.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1588
+  },
+  {
+   "bottom_cells": 324,
+   "cells": 8970,
+   "file": "runes/golem_g5.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 2140
+  },
+  {
+   "bottom_cells": 144,
+   "cells": 4782,
+   "file": "runes/isik_g1.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1164
+  },
+  {
+   "bottom_cells": 196,
+   "cells": 5406,
+   "file": "runes/isik_g2.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1324
+  },
+  {
+   "bottom_cells": 196,
+   "cells": 5538,
+   "file": "runes/isik_g3.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1492
+  },
+  {
+   "bottom_cells": 360,
+   "cells": 7410,
+   "file": "runes/isik_g4.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1588
+  },
+  {
+   "bottom_cells": 36,
+   "cells": 4210,
+   "file": "props/deco_tree_cubes_c_warm.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 214
+  },
+  {
+   "bottom_cells": 0,
+   "cells": 0,
+   "file": "props/deco_tree_round.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 1,
+   "tris": 100
+  },
+  {
+   "bottom_cells": 0,
+   "cells": 0,
+   "file": "props/deco_tree_round_cool.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 1,
+   "tris": 100
+  },
+  {
+   "bottom_cells": 0,
+   "cells": 0,
+   "file": "props/deco_tree_round_warm.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 1,
+   "tris": 100
+  },
+  {
+   "bottom_cells": 1,
+   "cells": 110,
+   "file": "props/deco_wood_marker.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 36
+  },
+  {
+   "bottom_cells": 5776,
+   "cells": 31252,
+   "file": "units/castle.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1984
+  },
+  {
+   "bottom_cells": 224,
+   "cells": 5644,
+   "file": "units/enemy_boss.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 218
+  },
+  {
+   "bottom_cells": 144,
+   "cells": 2952,
+   "file": "units/enemy_brute.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 186
+  },
+  {
+   "bottom_cells": 24,
+   "cells": 670,
+   "file": "units/enemy_fast.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 176
+  },
+  {
+   "bottom_cells": 48,
+   "cells": 1506,
+   "file": "units/enemy_normal.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 170
+  },
+  {
+   "bottom_cells": 1440,
+   "cells": 9580,
+   "file": "units/tower.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 528
+  },
+  {
+   "bottom_cells": 24,
+   "cells": 168,
+   "file": "summons/bug.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 102
+  },
+  {
+   "bottom_cells": 40,
+   "cells": 2018,
+   "file": "summons/golem.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 356
+  },
+  {
+   "bottom_cells": 64,
+   "cells": 2160,
+   "file": "summons/hive.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 242
+  },
+  {
+   "bottom_cells": 21,
+   "cells": 154,
+   "file": "summons/lava_blob.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 100
+  },
+  {
+   "bottom_cells": 122,
+   "cells": 1090,
+   "file": "summons/meteor_rock.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 294
+  },
+  {
+   "bottom_cells": 900,
+   "cells": 3576,
+   "file": "summons/volcano.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 472
+  },
+  {
+   "bottom_cells": 144,
+   "cells": 4782,
+   "file": "runes/ates_g1.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1164
+  },
+  {
+   "bottom_cells": 196,
+   "cells": 5406,
+   "file": "runes/ates_g2.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1324
+  },
+  {
+   "bottom_cells": 196,
+   "cells": 5538,
+   "file": "runes/ates_g3.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1492
+  },
+  {
+   "bottom_cells": 360,
+   "cells": 7410,
+   "file": "runes/ates_g4.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1588
+  },
+  {
+   "bottom_cells": 144,
+   "cells": 4782,
+   "file": "runes/su_g1.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1164
+  },
+  {
+   "bottom_cells": 196,
+   "cells": 5406,
+   "file": "runes/su_g2.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1324
+  },
+  {
+   "bottom_cells": 196,
+   "cells": 5538,
+   "file": "runes/su_g3.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1492
+  },
+  {
+   "bottom_cells": 360,
+   "cells": 7410,
+   "file": "runes/su_g4.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1588
+  },
+  {
+   "bottom_cells": 324,
+   "cells": 8970,
+   "file": "runes/su_g5.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 2140
+  },
+  {
+   "bottom_cells": 144,
+   "cells": 4782,
+   "file": "runes/tas_g1.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1164
+  },
+  {
+   "bottom_cells": 196,
+   "cells": 5406,
+   "file": "runes/tas_g2.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1324
+  },
+  {
+   "bottom_cells": 196,
+   "cells": 5538,
+   "file": "runes/tas_g3.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1492
+  },
+  {
+   "bottom_cells": 360,
+   "cells": 7410,
+   "file": "runes/tas_g4.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1588
+  },
+  {
+   "bottom_cells": 324,
+   "cells": 8970,
+   "file": "runes/tas_g5.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 2140
+  },
+  {
+   "bottom_cells": 144,
+   "cells": 4782,
+   "file": "runes/volkan_g1.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1164
+  },
+  {
+   "bottom_cells": 196,
+   "cells": 5406,
+   "file": "runes/volkan_g2.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1324
+  },
+  {
+   "bottom_cells": 196,
+   "cells": 5538,
+   "file": "runes/volkan_g3.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1492
+  },
+  {
+   "bottom_cells": 360,
+   "cells": 7410,
+   "file": "runes/volkan_g4.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1588
+  },
+  {
+   "bottom_cells": 324,
+   "cells": 8970,
+   "file": "runes/volkan_g5.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 2140
+  },
+  {
+   "bottom_cells": 144,
+   "cells": 4782,
+   "file": "runes/zehir_g1.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1164
+  },
+  {
+   "bottom_cells": 196,
+   "cells": 5406,
+   "file": "runes/zehir_g2.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1324
+  },
+  {
+   "bottom_cells": 196,
+   "cells": 5538,
+   "file": "runes/zehir_g3.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1492
+  },
+  {
+   "bottom_cells": 360,
+   "cells": 7410,
+   "file": "runes/zehir_g4.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1588
+  },
+  {
+   "bottom_cells": 324,
+   "cells": 8970,
+   "file": "runes/zehir_g5.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 2140
+  },
+  {
+   "bottom_cells": 324,
+   "cells": 8970,
+   "file": "runes/isik_g5.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 2140
+  },
+  {
+   "bottom_cells": 144,
+   "cells": 4782,
+   "file": "runes/kan_g1.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1164
+  },
+  {
+   "bottom_cells": 196,
+   "cells": 5406,
+   "file": "runes/kan_g2.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1324
+  },
+  {
+   "bottom_cells": 196,
+   "cells": 5538,
+   "file": "runes/kan_g3.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1492
+  },
+  {
+   "bottom_cells": 360,
+   "cells": 7410,
+   "file": "runes/kan_g4.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1588
+  },
+  {
+   "bottom_cells": 324,
+   "cells": 8970,
+   "file": "runes/kan_g5.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 2140
+  },
+  {
+   "bottom_cells": 144,
+   "cells": 4782,
+   "file": "runes/kovan_g1.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1164
+  },
+  {
+   "bottom_cells": 196,
+   "cells": 5406,
+   "file": "runes/kovan_g2.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1324
+  },
+  {
+   "bottom_cells": 196,
+   "cells": 5538,
+   "file": "runes/kovan_g3.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1492
+  },
+  {
+   "bottom_cells": 360,
+   "cells": 7410,
+   "file": "runes/kovan_g4.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1588
+  },
+  {
+   "bottom_cells": 324,
+   "cells": 8970,
+   "file": "runes/kovan_g5.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 2140
+  },
+  {
+   "bottom_cells": 144,
+   "cells": 4782,
+   "file": "runes/mana_g1.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1164
+  },
+  {
+   "bottom_cells": 196,
+   "cells": 5406,
+   "file": "runes/mana_g2.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1324
+  },
+  {
+   "bottom_cells": 196,
+   "cells": 5538,
+   "file": "runes/mana_g3.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1492
+  },
+  {
+   "bottom_cells": 360,
+   "cells": 7410,
+   "file": "runes/mana_g4.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1588
+  },
+  {
+   "bottom_cells": 324,
+   "cells": 8970,
+   "file": "runes/mana_g5.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 2140
+  },
+  {
+   "bottom_cells": 144,
+   "cells": 4782,
+   "file": "runes/meteor_g1.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1164
+  },
+  {
+   "bottom_cells": 196,
+   "cells": 5406,
+   "file": "runes/meteor_g2.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1324
+  },
+  {
+   "bottom_cells": 196,
+   "cells": 5538,
+   "file": "runes/meteor_g3.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1492
+  },
+  {
+   "bottom_cells": 360,
+   "cells": 7410,
+   "file": "runes/meteor_g4.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1588
+  },
+  {
+   "bottom_cells": 324,
+   "cells": 8970,
+   "file": "runes/meteor_g5.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 2140
+  },
+  {
+   "bottom_cells": 2500,
+   "cells": 5944,
+   "file": "tiles/river_corner_b.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 168
+  },
+  {
+   "bottom_cells": 2500,
+   "cells": 5776,
+   "file": "tiles/river_cross.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 288
+  },
+  {
+   "bottom_cells": 2500,
+   "cells": 5776,
+   "file": "tiles/river_cross_b.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 288
+  },
+  {
+   "bottom_cells": 0,
+   "cells": 0,
+   "file": "tiles/river_end.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 1,
+   "tris": 126
+  },
+  {
+   "bottom_cells": 0,
+   "cells": 0,
+   "file": "tiles/river_end_b.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 1,
+   "tris": 126
+  },
+  {
+   "bottom_cells": 2500,
+   "cells": 6894,
+   "file": "tiles/river_landing.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 312
+  },
+  {
+   "bottom_cells": 2500,
+   "cells": 6894,
+   "file": "tiles/river_landing_b.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 312
+  },
+  {
+   "bottom_cells": 2500,
+   "cells": 5944,
+   "file": "tiles/river_straight.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 132
+  },
+  {
+   "bottom_cells": 2500,
+   "cells": 5944,
+   "file": "tiles/river_straight_b.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 132
+  },
+  {
+   "bottom_cells": 2500,
+   "cells": 5860,
+   "file": "tiles/river_t.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 218
+  },
+  {
+   "bottom_cells": 2500,
+   "cells": 5860,
+   "file": "tiles/river_t_b.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 218
+  },
+  {
+   "bottom_cells": 0,
+   "cells": 0,
+   "file": "tiles/stairs_stone.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 1,
+   "tris": 152
+  },
+  {
+   "bottom_cells": 0,
+   "cells": 0,
+   "file": "tiles/stairs_stone_b.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 1,
+   "tris": 152
+  },
+  {
+   "bottom_cells": 0,
+   "cells": 0,
+   "file": "props/deco_boulder_large.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 1,
+   "tris": 80
+  },
+  {
+   "bottom_cells": 0,
+   "cells": 0,
+   "file": "props/deco_bush_block_a.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 1,
+   "tris": 48
+  },
+  {
+   "bottom_cells": 0,
+   "cells": 0,
+   "file": "props/deco_bush_block_b.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 1,
+   "tris": 64
+  },
+  {
+   "bottom_cells": 0,
+   "cells": 0,
+   "file": "props/deco_bush_block_c.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 1,
+   "tris": 48
+  },
+  {
+   "bottom_cells": 317,
+   "cells": 2040,
+   "file": "props/deco_bush_cluster.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 84
+  },
+  {
+   "bottom_cells": 1,
+   "cells": 46,
+   "file": "props/deco_bush_single.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 20
+  },
+  {
+   "bottom_cells": 187,
+   "cells": 1294,
+   "file": "props/deco_bush_stack.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 72
+  },
+  {
+   "bottom_cells": 2500,
+   "cells": 7816,
+   "file": "tiles/bridge_crossing.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 440
+  },
+  {
+   "bottom_cells": 2500,
+   "cells": 7816,
+   "file": "tiles/bridge_crossing_b.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 440
+  },
+  {
+   "bottom_cells": 0,
+   "cells": 0,
+   "file": "tiles/bridge_crossing_posts.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 1,
+   "tris": 490
+  },
+  {
+   "bottom_cells": 0,
+   "cells": 0,
+   "file": "tiles/bridge_crossing_posts_b.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 1,
+   "tris": 490
+  },
+  {
+   "bottom_cells": 1,
+   "cells": 18,
+   "file": "tiles/grass.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 20
+  },
+  {
+   "bottom_cells": 1,
+   "cells": 18,
+   "file": "tiles/grass_b.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 20
+  },
+  {
+   "bottom_cells": 625,
+   "cells": 1670,
+   "file": "tiles/path_corner.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 68
+  },
+  {
+   "bottom_cells": 625,
+   "cells": 1670,
+   "file": "tiles/path_corner_b.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 68
+  },
+  {
+   "bottom_cells": 625,
+   "cells": 1630,
+   "file": "tiles/path_cross.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 112
+  },
+  {
+   "bottom_cells": 625,
+   "cells": 1630,
+   "file": "tiles/path_cross_b.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 112
+  },
+  {
+   "bottom_cells": 625,
+   "cells": 1690,
+   "file": "tiles/path_end.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 50
+  },
+  {
+   "bottom_cells": 625,
+   "cells": 1690,
+   "file": "tiles/path_end_b.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 50
+  },
+  {
+   "bottom_cells": 25,
+   "cells": 230,
+   "file": "tiles/path_straight.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 56
+  },
+  {
+   "bottom_cells": 25,
+   "cells": 230,
+   "file": "tiles/path_straight_b.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 56
+  },
+  {
+   "bottom_cells": 0,
+   "cells": 0,
+   "file": "tiles/path_straight_specks.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 1,
+   "tris": 78
+  },
+  {
+   "bottom_cells": 0,
+   "cells": 0,
+   "file": "tiles/path_straight_specks_b.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 1,
+   "tris": 78
+  },
+  {
+   "bottom_cells": 625,
+   "cells": 1650,
+   "file": "tiles/path_t.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 84
+  },
+  {
+   "bottom_cells": 625,
+   "cells": 1650,
+   "file": "tiles/path_t_b.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 84
+  },
+  {
+   "bottom_cells": 1,
+   "cells": 114,
+   "file": "tiles/plateau_grass_l1.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 92
+  },
+  {
+   "bottom_cells": 1,
+   "cells": 114,
+   "file": "tiles/plateau_grass_l1_b.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 92
+  },
+  {
+   "bottom_cells": 2500,
+   "cells": 5944,
+   "file": "tiles/river_corner.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 168
+  },
+  {
+   "bottom_cells": 56,
+   "cells": 7574,
+   "file": "props/deco_tree_box_big.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 254
+  },
+  {
+   "bottom_cells": 56,
+   "cells": 7574,
+   "file": "props/deco_tree_box_big_cool.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 254
+  },
+  {
+   "bottom_cells": 56,
+   "cells": 7574,
+   "file": "props/deco_tree_box_big_warm.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 254
+  },
+  {
+   "bottom_cells": 25,
+   "cells": 4734,
+   "file": "props/deco_tree_box_side.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 114
+  },
+  {
+   "bottom_cells": 25,
+   "cells": 4734,
+   "file": "props/deco_tree_box_side_cool.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 114
+  },
+  {
+   "bottom_cells": 25,
+   "cells": 4734,
+   "file": "props/deco_tree_box_side_warm.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 114
+  },
+  {
+   "bottom_cells": 12,
+   "cells": 1486,
+   "file": "props/deco_tree_box_small.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 80
+  },
+  {
+   "bottom_cells": 12,
+   "cells": 1486,
+   "file": "props/deco_tree_box_small_cool.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 80
+  },
+  {
+   "bottom_cells": 12,
+   "cells": 1486,
+   "file": "props/deco_tree_box_small_warm.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 80
+  },
+  {
+   "bottom_cells": 25,
+   "cells": 4706,
+   "file": "props/deco_tree_box_tall.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 92
+  },
+  {
+   "bottom_cells": 25,
+   "cells": 4706,
+   "file": "props/deco_tree_box_tall_cool.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 92
+  },
+  {
+   "bottom_cells": 25,
+   "cells": 4706,
+   "file": "props/deco_tree_box_tall_warm.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 92
+  },
+  {
+   "bottom_cells": 18,
+   "cells": 3266,
+   "file": "props/deco_tree_cubes_a.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 208
+  },
+  {
+   "bottom_cells": 18,
+   "cells": 3266,
+   "file": "props/deco_tree_cubes_a_cool.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 208
+  },
+  {
+   "bottom_cells": 18,
+   "cells": 3266,
+   "file": "props/deco_tree_cubes_a_warm.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 208
+  },
+  {
+   "bottom_cells": 36,
+   "cells": 4876,
+   "file": "props/deco_tree_cubes_b.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 218
+  },
+  {
+   "bottom_cells": 36,
+   "cells": 4876,
+   "file": "props/deco_tree_cubes_b_cool.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 218
+  },
+  {
+   "bottom_cells": 36,
+   "cells": 4876,
+   "file": "props/deco_tree_cubes_b_warm.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 218
+  },
+  {
+   "bottom_cells": 36,
+   "cells": 4210,
+   "file": "props/deco_tree_cubes_c.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 214
+  },
+  {
+   "bottom_cells": 36,
+   "cells": 4210,
+   "file": "props/deco_tree_cubes_c_cool.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 214
+  },
+  {
+   "bottom_cells": 100,
+   "cells": 240,
+   "file": "props/deco_crate.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 28
+  },
+  {
+   "bottom_cells": 0,
+   "cells": 0,
+   "file": "props/deco_fence.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 1,
+   "tris": 136
+  },
+  {
+   "bottom_cells": 0,
+   "cells": 0,
+   "file": "props/deco_flower_clover_blue.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 1,
+   "tris": 66
+  },
+  {
+   "bottom_cells": 0,
+   "cells": 0,
+   "file": "props/deco_flower_clover_red.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 1,
+   "tris": 66
+  },
+  {
+   "bottom_cells": 0,
+   "cells": 0,
+   "file": "props/deco_flower_clover_white.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 1,
+   "tris": 66
+  },
+  {
+   "bottom_cells": 2,
+   "cells": 208,
+   "file": "props/deco_flower_pair.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 120
+  },
+  {
+   "bottom_cells": 1,
+   "cells": 102,
+   "file": "props/deco_flower_single.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 60
+  },
+  {
+   "bottom_cells": 1,
+   "cells": 34,
+   "file": "props/deco_flower_tiny_white.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 52
+  },
+  {
+   "bottom_cells": 1,
+   "cells": 30,
+   "file": "props/deco_flower_tiny_yellow.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 48
+  },
+  {
+   "bottom_cells": 1,
+   "cells": 6,
+   "file": "props/deco_grass_cube.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 12
+  },
+  {
+   "bottom_cells": 4,
+   "cells": 52,
+   "file": "props/deco_grass_tiny.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 48
+  },
+  {
+   "bottom_cells": 3,
+   "cells": 62,
+   "file": "props/deco_log_short.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 44
+  },
+  {
+   "bottom_cells": 35,
+   "cells": 226,
+   "file": "props/deco_reeds.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 92
+  },
+  {
+   "bottom_cells": 223,
+   "cells": 1570,
+   "file": "props/deco_rock_block_a.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 174
+  },
+  {
+   "bottom_cells": 293,
+   "cells": 1970,
+   "file": "props/deco_rock_block_b.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 204
+  },
+  {
+   "bottom_cells": 0,
+   "cells": 0,
+   "file": "props/deco_rock_block_c.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 1,
+   "tris": 160
+  },
+  {
+   "bottom_cells": 0,
+   "cells": 0,
+   "file": "props/deco_rock_mountain_a.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 1,
+   "tris": 114
+  },
+  {
+   "bottom_cells": 0,
+   "cells": 0,
+   "file": "props/deco_rock_mountain_b.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 1,
+   "tris": 116
+  },
+  {
+   "bottom_cells": 484,
+   "cells": 2430,
+   "file": "props/deco_rock_outcrop.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 136
+  },
+  {
+   "bottom_cells": 1,
+   "cells": 34,
+   "file": "props/deco_stone_cube.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 20
+  },
+  {
+   "bottom_cells": 0,
+   "cells": 0,
+   "file": "props/deco_stone_pair.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 1,
+   "tris": 42
+  }
+ ],
+ "internal_share": 0.0,
+ "total": {
+  "bottom_cells": 62020,
+  "cells": 671630,
+  "files": 164,
+  "internal_cells": 0,
+  "skipped_surfaces": 23,
+  "tris": 116900
+ },
+ "worst": [
+  {
+   "bottom_cells": 324,
+   "cells": 8970,
+   "file": "runes/ates_g5.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 2140
+  },
+  {
+   "bottom_cells": 144,
+   "cells": 4782,
+   "file": "runes/buz_g1.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1164
+  },
+  {
+   "bottom_cells": 196,
+   "cells": 5406,
+   "file": "runes/buz_g2.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1324
+  },
+  {
+   "bottom_cells": 196,
+   "cells": 5538,
+   "file": "runes/buz_g3.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1492
+  },
+  {
+   "bottom_cells": 360,
+   "cells": 7410,
+   "file": "runes/buz_g4.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1588
+  },
+  {
+   "bottom_cells": 324,
+   "cells": 8970,
+   "file": "runes/buz_g5.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 2140
+  },
+  {
+   "bottom_cells": 144,
+   "cells": 4782,
+   "file": "runes/elektrik_g1.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1164
+  },
+  {
+   "bottom_cells": 196,
+   "cells": 5406,
+   "file": "runes/elektrik_g2.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1324
+  },
+  {
+   "bottom_cells": 196,
+   "cells": 5538,
+   "file": "runes/elektrik_g3.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1492
+  },
+  {
+   "bottom_cells": 360,
+   "cells": 7410,
+   "file": "runes/elektrik_g4.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1588
+  },
+  {
+   "bottom_cells": 324,
+   "cells": 8970,
+   "file": "runes/elektrik_g5.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 2140
+  },
+  {
+   "bottom_cells": 144,
+   "cells": 4782,
+   "file": "runes/golem_g1.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1164
+  },
+  {
+   "bottom_cells": 196,
+   "cells": 5406,
+   "file": "runes/golem_g2.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1324
+  },
+  {
+   "bottom_cells": 196,
+   "cells": 5538,
+   "file": "runes/golem_g3.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1492
+  },
+  {
+   "bottom_cells": 360,
+   "cells": 7410,
+   "file": "runes/golem_g4.glb",
+   "internal_cells": 0,
+   "skipped_surfaces": 0,
+   "tris": 1588
+  }
+ ]
+}

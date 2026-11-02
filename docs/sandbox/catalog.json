@@ -1,0 +1,826 @@
+{
+ "blood": {
+  "abilities": [
+   {
+    "carrier": "movement",
+    "g5": "Bleeding enemies take 16 damage per tile moved for 5 s. Pushes count too.",
+    "id": "bleed",
+    "name": "Bleed",
+    "unlock_grade": 1.0
+   },
+   {
+    "carrier": "threshold",
+    "g5": "Repeated hits increase intensity (up to 4, +25% per level).",
+    "id": "intensity",
+    "name": "Intensity",
+    "unlock_grade": 2.0
+   },
+   {
+    "carrier": "impact_hit",
+    "g5": "At maximum intensity: 41 blood damage, then intensity resets.",
+    "id": "rupture",
+    "name": "Rupture",
+    "unlock_grade": 4.0
+   }
+  ],
+  "element": "blood",
+  "grades": {
+   "1": {
+    "dur": 3.0,
+    "max_int": 1.0,
+    "per_tile": 5.0
+   },
+   "2": {
+    "dur": 4.0,
+    "max_int": 3.0,
+    "per_tile": 5.5
+   },
+   "3": {
+    "dur": 4.0,
+    "max_int": 3.0,
+    "per_tile": 7.5
+   },
+   "4": {
+    "dur": 5.0,
+    "max_int": 3.0,
+    "per_tile": 10.0,
+    "rupture": 26.0
+   },
+   "5": {
+    "dur": 5.0,
+    "max_int": 4.0,
+    "per_tile": 16.0,
+    "rupture": 41.0
+   }
+  },
+  "kind": "projectile"
+ },
+ "electric": {
+  "abilities": [
+   {
+    "carrier": "projectile_hit",
+    "g5": "12 electric damage.",
+    "id": "electric_hit",
+    "name": "Electric Hit",
+    "unlock_grade": 1.0
+   },
+   {
+    "carrier": "retarget",
+    "g5": "Bounces to 3 nearby targets (power ×0.8 per bounce).",
+    "id": "chain",
+    "name": "Bounce",
+    "unlock_grade": 2.0
+   },
+   {
+    "carrier": "threshold",
+    "g5": "Each electric hit adds 1 charge; at 3 charges: +12 electric damage and 0.4 s shock.",
+    "id": "overload",
+    "name": "Overload",
+    "unlock_grade": 4.0
+   }
+  ],
+  "element": "electric",
+  "grades": {
+   "1": {
+    "hit": 9.0
+   },
+   "2": {
+    "chain": 1.0,
+    "chain_power": 0.6,
+    "hit": 9.5
+   },
+   "3": {
+    "chain": 2.0,
+    "chain_power": 0.65,
+    "hit": 10.0
+   },
+   "4": {
+    "chain": 2.0,
+    "chain_power": 0.7,
+    "charge_max": 3.0,
+    "discharge": 7.5,
+    "hit": 11.0,
+    "shock": 0.3
+   },
+   "5": {
+    "chain": 3.0,
+    "chain_power": 0.75,
+    "charge_max": 3.0,
+    "discharge": 12.0,
+    "hit": 12.0,
+    "shock": 0.4
+   }
+  },
+  "kind": "projectile"
+ },
+ "fire": {
+  "abilities": [
+   {
+    "carrier": "projectile_hit",
+    "g5": "Projectile dealing 17 fire damage.",
+    "id": "fire_hit",
+    "name": "Fire Hit",
+    "unlock_grade": 1.0
+   },
+   {
+    "carrier": "dot_tick",
+    "g5": "Hits burn: 4.5/s × 4 s.",
+    "id": "burn",
+    "name": "Burn",
+    "unlock_grade": 2.0
+   },
+   {
+    "carrier": "field",
+    "g5": "Burning enemies leave a trail lasting 2 s; enemies in it take 2 fire damage/s.",
+    "id": "fire_trail",
+    "name": "Fire Trail",
+    "unlock_grade": 3.0
+   }
+  ],
+  "element": "fire",
+  "grades": {
+   "1": {
+    "hit": 10.0
+   },
+   "2": {
+    "burn_dps": 2.5,
+    "burn_dur": 3.0,
+    "hit": 11.0
+   },
+   "3": {
+    "burn_dps": 3.0,
+    "burn_dur": 3.0,
+    "hit": 12.0,
+    "trail_dps": 1.0,
+    "trail_dur": 1.0
+   },
+   "4": {
+    "burn_dps": 3.5,
+    "burn_dur": 3.0,
+    "hit": 13.0,
+    "trail_dps": 1.5,
+    "trail_dur": 1.5
+   },
+   "5": {
+    "burn_dps": 4.5,
+    "burn_dur": 4.0,
+    "hit": 17.0,
+    "trail_dps": 2.0,
+    "trail_dur": 2.0
+   }
+  },
+  "kind": "projectile"
+ },
+ "golem": {
+  "abilities": [
+   {
+    "carrier": "entity_attack",
+    "g5": "Summons a golem for 15 s; it walks to the nearest enemy and deals 25 physical damage every second.",
+    "id": "golem_punch",
+    "name": "Golem Punch",
+    "unlock_grade": 1.0
+   },
+   {
+    "carrier": "defense",
+    "g5": "Golems take 10% less damage.",
+    "id": "stone_skin",
+    "name": "Stone Skin",
+    "unlock_grade": 2.0
+   },
+   {
+    "carrier": "impact_area",
+    "g5": "Every 3 hits, slams the ground within 0.7 tiles.",
+    "id": "ground_slam",
+    "name": "Ground Slam",
+    "unlock_grade": 3.0
+   }
+  ],
+  "element": "physical",
+  "grades": {
+   "1": {
+    "hp": 60.0,
+    "life": 10.0,
+    "punch": 8.0
+   },
+   "2": {
+    "armor": 0.1,
+    "hp": 75.0,
+    "life": 11.0,
+    "punch": 10.0
+   },
+   "3": {
+    "armor": 0.1,
+    "hp": 90.0,
+    "life": 12.0,
+    "punch": 11.0,
+    "slam_every": 3.0,
+    "slam_r": 0.6
+   },
+   "4": {
+    "armor": 0.1,
+    "hp": 110.0,
+    "life": 14.0,
+    "punch": 17.0,
+    "slam_every": 3.0,
+    "slam_r": 0.6
+   },
+   "5": {
+    "armor": 0.1,
+    "hp": 135.0,
+    "life": 15.0,
+    "punch": 25.0,
+    "slam_every": 3.0,
+    "slam_r": 0.7
+   }
+  },
+  "kind": "golem"
+ },
+ "hive": {
+  "abilities": [
+   {
+    "carrier": "entity_attack",
+    "g5": "Creates a hive for 16 s; up to 5 beetles, 9 damage per bite.",
+    "id": "beetle_bite",
+    "name": "Beetle Bite",
+    "unlock_grade": 1.0
+   },
+   {
+    "carrier": "spawn",
+    "g5": "Beetles that kill spawn another beetle (up to +2).",
+    "id": "brood",
+    "name": "Brood",
+    "unlock_grade": 2.0
+   },
+   {
+    "carrier": "mark",
+    "g5": "Beetles attack a single marked target together.",
+    "id": "swarm_focus",
+    "name": "Swarm Focus",
+    "unlock_grade": 3.0
+   }
+  ],
+  "element": "physical",
+  "grades": {
+   "1": {
+    "beetles": 2.0,
+    "bite": 3.5,
+    "life": 10.0
+   },
+   "2": {
+    "beetles": 3.0,
+    "bite": 4.0,
+    "brood": 1.0,
+    "life": 11.0
+   },
+   "3": {
+    "beetles": 3.0,
+    "bite": 5.0,
+    "brood": 1.0,
+    "focus": 1.0,
+    "life": 12.0
+   },
+   "4": {
+    "beetles": 4.0,
+    "bite": 6.5,
+    "brood": 1.0,
+    "focus": 1.0,
+    "life": 14.0
+   },
+   "5": {
+    "beetles": 5.0,
+    "bite": 9.0,
+    "brood": 1.0,
+    "focus": 1.0,
+    "life": 16.0
+   }
+  },
+  "kind": "hive"
+ },
+ "ice": {
+  "abilities": [
+   {
+    "carrier": "projectile_hit",
+    "g5": "26 ice damage.",
+    "id": "ice_hit",
+    "name": "Ice Hit",
+    "unlock_grade": 1.0
+   },
+   {
+    "carrier": "status_apply",
+    "g5": "Slows by 40% for 2.5 s.",
+    "id": "chill",
+    "name": "Chill",
+    "unlock_grade": 2.0
+   },
+   {
+    "carrier": "threshold",
+    "g5": "Every hit adds 1 cold; at 3 cold it freezes for 1.2 s.",
+    "id": "freeze",
+    "name": "Freeze",
+    "unlock_grade": 3.0
+   },
+   {
+    "carrier": "retarget",
+    "g5": "Enemies killed while frozen split into 3 shards, dealing 17 ice damage to nearby enemies.",
+    "id": "ice_shards",
+    "name": "Ice Shards",
+    "unlock_grade": 4.0
+   },
+   {
+    "carrier": "impact_area",
+    "g5": "When an enemy freezes, enemies within 0.7 tiles also freeze for half the duration.",
+    "id": "frost_nova",
+    "name": "Frost Nova",
+    "unlock_grade": 5.0
+   }
+  ],
+  "element": "ice",
+  "grades": {
+   "1": {
+    "hit": 6.0
+   },
+   "2": {
+    "hit": 9.0,
+    "slow": 0.25,
+    "slow_dur": 1.8
+   },
+   "3": {
+    "cold_threshold": 3.0,
+    "freeze": 1.0,
+    "hit": 12.0,
+    "slow": 0.3,
+    "slow_dur": 2.0
+   },
+   "4": {
+    "cold_threshold": 3.0,
+    "freeze": 1.1,
+    "hit": 18.0,
+    "shard_dmg": 10.0,
+    "shards": 3.0,
+    "slow": 0.35,
+    "slow_dur": 2.2
+   },
+   "5": {
+    "cold_threshold": 3.0,
+    "freeze": 1.2,
+    "hit": 26.0,
+    "nova_r": 0.7,
+    "shard_dmg": 17.0,
+    "shards": 3.0,
+    "slow": 0.4,
+    "slow_dur": 2.5
+   }
+  },
+  "kind": "projectile"
+ },
+ "light": {
+  "abilities": [
+   {
+    "carrier": "projectile_hit",
+    "g5": "Beam dealing 21 light damage.",
+    "id": "light_beam",
+    "name": "Beam",
+    "unlock_grade": 1.0
+   },
+   {
+    "carrier": "status_apply",
+    "g5": "Blinds for 2 s: enemy attack accuracy drops by 30%.",
+    "id": "dazzle",
+    "name": "Dazzle",
+    "unlock_grade": 2.0
+   },
+   {
+    "carrier": "retarget",
+    "g5": "Pierces extra targets: 2 (×0.6 per pierce).",
+    "id": "pierce",
+    "name": "Pierce",
+    "unlock_grade": 3.0
+   },
+   {
+    "carrier": "status_apply",
+    "g5": "Hits illuminate for 3 s: targets take +15% damage from all towers.",
+    "id": "illuminate",
+    "name": "Illuminate",
+    "unlock_grade": 5.0
+   }
+  ],
+  "element": "light",
+  "grades": {
+   "1": {
+    "hit": 8.0
+   },
+   "2": {
+    "blind_dur": 1.5,
+    "hit": 12.0
+   },
+   "3": {
+    "blind_dur": 1.5,
+    "hit": 13.0,
+    "pierce": 1.0
+   },
+   "4": {
+    "blind_dur": 2.0,
+    "hit": 16.0,
+    "pierce": 2.0
+   },
+   "5": {
+    "blind_dur": 2.0,
+    "hit": 21.0,
+    "lit": 0.15,
+    "pierce": 2.0
+   }
+  },
+  "kind": "beam"
+ },
+ "mana": {
+  "abilities": [
+   {
+    "carrier": "projectile_hit",
+    "g5": "22 mana damage; 100% of damage in this event becomes mana. When grafted, also converts the base rune's damage on that ability.",
+    "id": "mana_siphon",
+    "name": "Mana Siphon",
+    "unlock_grade": 1.0
+   },
+   {
+    "carrier": "status_apply",
+    "g5": "Hits mark for 5 s: 30% of all damage from any tower in a 1.4-tile radius becomes mana.",
+    "id": "mana_mark",
+    "name": "Mana Mark",
+    "unlock_grade": 3.0
+   },
+   {
+    "carrier": "death",
+    "g5": "Marked enemies drop +2 mana stones on death.",
+    "id": "crystallize",
+    "name": "Crystallize",
+    "unlock_grade": 5.0
+   }
+  ],
+  "element": "arcane",
+  "grades": {
+   "1": {
+    "hit": 4.5,
+    "income_cap": 2.5,
+    "siphon": 0.6
+   },
+   "2": {
+    "hit": 6.5,
+    "income_cap": 4.0,
+    "siphon": 0.7
+   },
+   "3": {
+    "hit": 10.0,
+    "income_cap": 6.0,
+    "mark_dur": 4.0,
+    "mark_pct": 0.2,
+    "mark_r": 1.0,
+    "siphon": 0.75
+   },
+   "4": {
+    "hit": 15.0,
+    "income_cap": 8.0,
+    "mark_dur": 4.0,
+    "mark_pct": 0.25,
+    "mark_r": 1.2,
+    "siphon": 0.85
+   },
+   "5": {
+    "crystal": 2.0,
+    "hit": 22.0,
+    "income_cap": 11.0,
+    "mark_dur": 5.0,
+    "mark_pct": 0.3,
+    "mark_r": 1.4,
+    "siphon": 1.0
+   }
+  },
+  "kind": "projectile"
+ },
+ "meteor": {
+  "abilities": [
+   {
+    "carrier": "impact_hit",
+    "g5": "A meteor falls on the target every 2.6 s: 32 impact damage.",
+    "id": "meteor_strike",
+    "name": "Meteor Strike",
+    "unlock_grade": 1.0
+   },
+   {
+    "carrier": "impact_area",
+    "g5": "Impacts deal 60% damage within 0.8 tiles.",
+    "id": "meteor_area",
+    "name": "Area Impact",
+    "unlock_grade": 2.0
+   },
+   {
+    "carrier": "retarget",
+    "g5": "3 fragments carry 50% damage to nearby enemies.",
+    "id": "meteor_fragments",
+    "name": "Impact Fragments",
+    "unlock_grade": 3.0
+   },
+   {
+    "carrier": "impact_hit",
+    "g5": "2 small meteors land around the main impact (40%).",
+    "id": "meteor_shower",
+    "name": "Meteor Shower",
+    "unlock_grade": 5.0
+   }
+  ],
+  "element": "impact",
+  "grades": {
+   "1": {
+    "delay": 0.8,
+    "hit": 18.0,
+    "period": 3.0
+   },
+   "2": {
+    "area_r": 0.45,
+    "delay": 0.8,
+    "hit": 26.0,
+    "period": 3.0
+   },
+   "3": {
+    "area_r": 0.55,
+    "delay": 0.8,
+    "frags": 2.0,
+    "hit": 28.0,
+    "period": 3.0
+   },
+   "4": {
+    "area_r": 0.65,
+    "delay": 0.8,
+    "frags": 2.0,
+    "hit": 30.0,
+    "period": 2.8
+   },
+   "5": {
+    "area_r": 0.75,
+    "delay": 0.8,
+    "frags": 3.0,
+    "hit": 32.0,
+    "minis": 2.0,
+    "period": 2.6
+   }
+  },
+  "kind": "meteor"
+ },
+ "poison": {
+  "abilities": [
+   {
+    "carrier": "dot_tick",
+    "g5": "Hits poison: 11/s × 5 s.",
+    "id": "poison_tick",
+    "name": "Poison Tick",
+    "unlock_grade": 1.0
+   },
+   {
+    "carrier": "threshold",
+    "g5": "Poison stacks up to 5 times (+50% per stack).",
+    "id": "toxic_stack",
+    "name": "Toxic Stacks",
+    "unlock_grade": 2.0
+   },
+   {
+    "carrier": "heal",
+    "g5": "Poisoned enemies receive 40% less healing.",
+    "id": "heal_suppression",
+    "name": "Healing Suppression",
+    "unlock_grade": 3.0
+   },
+   {
+    "carrier": "death",
+    "g5": "On poisoned death, 50% of stacks spread to the nearest enemy (no explosion).",
+    "id": "contagion",
+    "name": "Contagion",
+    "unlock_grade": 4.0
+   }
+  ],
+  "element": "poison",
+  "grades": {
+   "1": {
+    "dps": 5.0,
+    "dur": 3.0,
+    "max_stacks": 1.0
+   },
+   "2": {
+    "dps": 5.5,
+    "dur": 4.0,
+    "max_stacks": 3.0
+   },
+   "3": {
+    "dps": 7.0,
+    "dur": 4.0,
+    "heal_supp": 0.3,
+    "max_stacks": 3.0
+   },
+   "4": {
+    "contagion": 0.5,
+    "dps": 8.0,
+    "dur": 5.0,
+    "heal_supp": 0.3,
+    "max_stacks": 4.0
+   },
+   "5": {
+    "contagion": 0.5,
+    "dps": 11.0,
+    "dur": 5.0,
+    "heal_supp": 0.4,
+    "max_stacks": 5.0
+   }
+  },
+  "kind": "projectile"
+ },
+ "stone": {
+  "abilities": [
+   {
+    "carrier": "projectile_hit",
+    "g5": "30 physical damage.",
+    "id": "stone_hit",
+    "name": "Heavy Hit",
+    "unlock_grade": 1.0
+   },
+   {
+    "carrier": "status_apply",
+    "g5": "Reduces armor by 20% for 3 s.",
+    "id": "armor_shred",
+    "name": "Armor Shred",
+    "unlock_grade": 2.0
+   },
+   {
+    "carrier": "retarget",
+    "g5": "On impact, 3 fragments carry 50% of the hit to nearby enemies.",
+    "id": "fragments",
+    "name": "Stone Fragments",
+    "unlock_grade": 3.0
+   },
+   {
+    "carrier": "status_apply",
+    "g5": "Hits stun for 0.4 s (once per target every 2 s).",
+    "id": "concussion",
+    "name": "Concussion",
+    "unlock_grade": 5.0
+   }
+  ],
+  "element": "physical",
+  "grades": {
+   "1": {
+    "hit": 14.0
+   },
+   "2": {
+    "hit": 20.0,
+    "shred": 0.08
+   },
+   "3": {
+    "frags": 2.0,
+    "hit": 22.0,
+    "shred": 0.12
+   },
+   "4": {
+    "frags": 2.0,
+    "hit": 28.0,
+    "shred": 0.16
+   },
+   "5": {
+    "frags": 3.0,
+    "hit": 30.0,
+    "shred": 0.2,
+    "stun": 0.4
+   }
+  },
+  "kind": "projectile"
+ },
+ "volcano": {
+  "abilities": [
+   {
+    "carrier": "entity_attack",
+    "g5": "Summons a volcano for 12 s; every 1.6 s it spits a lava blob within 1.5 tiles: 39 lava damage.",
+    "id": "lava_blob",
+    "name": "Lava Blob",
+    "unlock_grade": 1.0
+   },
+   {
+    "carrier": "impact_area",
+    "g5": "Blobs splash within 0.3 tiles on impact (60%).",
+    "id": "splash",
+    "name": "Lava Splash",
+    "unlock_grade": 2.0
+   },
+   {
+    "carrier": "entity_attack",
+    "g5": "Each eruption sends 2 blobs at different targets.",
+    "id": "wide_eruption",
+    "name": "Wide Eruption",
+    "unlock_grade": 3.0
+   },
+   {
+    "carrier": "field",
+    "g5": "Blobs leave a lava pool lasting 1.5 s: 3.5/s.",
+    "id": "lava_pool",
+    "name": "Lava Pool",
+    "unlock_grade": 4.0
+   }
+  ],
+  "element": "lava",
+  "grades": {
+   "1": {
+    "blobs": 1.0,
+    "lava": 17.0,
+    "life": 6.0,
+    "period": 2.5
+   },
+   "2": {
+    "blobs": 1.0,
+    "lava": 21.0,
+    "life": 7.0,
+    "period": 2.2,
+    "splash_r": 0.3
+   },
+   "3": {
+    "blobs": 2.0,
+    "lava": 23.0,
+    "life": 8.0,
+    "period": 2.0,
+    "splash_r": 0.3
+   },
+   "4": {
+    "blobs": 2.0,
+    "lava": 34.0,
+    "life": 10.0,
+    "period": 1.8,
+    "pool_dps": 3.0,
+    "pool_dur": 1.5,
+    "splash_r": 0.3
+   },
+   "5": {
+    "blobs": 2.0,
+    "lava": 39.0,
+    "life": 12.0,
+    "period": 1.6,
+    "pool_dps": 3.5,
+    "pool_dur": 1.5,
+    "splash_r": 0.3
+   }
+  },
+  "kind": "volcano"
+ },
+ "water": {
+  "abilities": [
+   {
+    "carrier": "projectile_hit",
+    "g5": "22 water damage.",
+    "id": "water_hit",
+    "name": "Water Hit",
+    "unlock_grade": 1.0
+   },
+   {
+    "carrier": "status_apply",
+    "g5": "Wets for 4 s (wet: ×1.5 electric damage, freezes sooner, shorter burns).",
+    "id": "wet",
+    "name": "Soak",
+    "unlock_grade": 2.0
+   },
+   {
+    "carrier": "forced_move",
+    "g5": "Pushes the target back 0.6 tiles along the path (×1.5 against burning targets).",
+    "id": "push",
+    "name": "Push",
+    "unlock_grade": 3.0
+   },
+   {
+    "carrier": "impact_area",
+    "g5": "Water hits become waves: 25% damage, wet and push within 0.4 tiles.",
+    "id": "wave",
+    "name": "Wave",
+    "unlock_grade": 5.0
+   }
+  ],
+  "element": "water",
+  "grades": {
+   "1": {
+    "hit": 6.0
+   },
+   "2": {
+    "hit": 9.0,
+    "wet_dur": 3.0
+   },
+   "3": {
+    "hit": 13.0,
+    "push": 0.35,
+    "wet_dur": 3.0
+   },
+   "4": {
+    "hit": 20.0,
+    "push": 0.45,
+    "wet_dur": 3.0
+   },
+   "5": {
+    "hit": 22.0,
+    "push": 0.55,
+    "wave_r": 0.4,
+    "wet_dur": 4.0
+   }
+  },
+  "kind": "projectile"
+ }
+}

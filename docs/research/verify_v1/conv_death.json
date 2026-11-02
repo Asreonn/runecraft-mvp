@@ -1,0 +1,134 @@
+{
+ "conversion_audit": {
+  "enemies": 38,
+  "max_converted_share": 1.0,
+  "violations": []
+ },
+ "damage": {
+  "dps": 30.86,
+  "real_dps": 28.59,
+  "real_total": 1572.2,
+  "total": 1697.2
+ },
+ "density": {
+  "alive_avg": 5.93,
+  "enemies_in_tower_range_avg": 2.18,
+  "gap_tiles_avg": 0.42,
+  "neighbours_within_chain_range_avg": 4.38
+ },
+ "enemies": {
+  "alive_end": 11,
+  "hp_base": -1.0,
+  "kill_rate_per_s": 0.62,
+  "killed": 34,
+  "leaked": 0,
+  "spawned": 45,
+  "wave_reached": 9
+ },
+ "events": {
+  "attack.0": 52.0,
+  "attack.1": 40.0,
+  "attack.2": 32.0,
+  "conv.hp": 840.08,
+  "conv.late": 73.32,
+  "dmg.arcane": 432.69,
+  "dmg.ice": 1264.48,
+  "freeze": 15.0,
+  "freeze_nova": 51.0,
+  "graft_trigger": 88.0,
+  "kill": 34.0,
+  "kill_frozen": 23.0,
+  "real.arcane": 360.47,
+  "real.ice": 1211.73,
+  "shard": 69.0,
+  "shard_miss": 38.0,
+  "status.cold": 91.0,
+  "status.mana_mark": 46.0,
+  "status.slow": 79.0,
+  "tower.0": 1106.96,
+  "tower.1": 409.81,
+  "tower.2": 180.4
+ },
+ "experiment": {
+  "audit_conversion": true,
+  "duration": 60.0,
+  "enemies": {
+   "break": 2.0,
+   "from": 8.0,
+   "mode": "waves"
+  },
+  "seed": 3.0,
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 6.0,
+    "recipe": "ice5{freeze:[mana3], ice_shards:[mana5]}"
+   },
+   {
+    "at": 9.0,
+    "recipe": "ice5{freeze:[mana5]}"
+   },
+   {
+    "at": 12.0,
+    "recipe": "mana5"
+   }
+  ],
+  "warmup": 5.0,
+  "world": "classic"
+ },
+ "measured_s": 55.0,
+ "mini_summons": {},
+ "towers": [
+  {
+   "cell": [
+    0,
+    10
+   ],
+   "class": "sharpshooter",
+   "cost_mana": 2046,
+   "cost_rune_nodes": 3,
+   "damage": 1107.0,
+   "dps": 20.13,
+   "passives": [],
+   "path_s": 6.5,
+   "rarity": "common",
+   "recipe": "ice5{freeze:[mana3],ice_shards:[mana5]}",
+   "rolls": {},
+   "tower_stones": 4
+  },
+  {
+   "cell": [
+    0,
+    7
+   ],
+   "class": "sharpshooter",
+   "cost_mana": 1820,
+   "cost_rune_nodes": 2,
+   "damage": 409.8,
+   "dps": 7.45,
+   "passives": [],
+   "path_s": 9.5,
+   "rarity": "common",
+   "recipe": "ice5{freeze:[mana5]}",
+   "rolls": {},
+   "tower_stones": 5
+  },
+  {
+   "cell": [
+    0,
+    5
+   ],
+   "class": "sharpshooter",
+   "cost_mana": 900,
+   "cost_rune_nodes": 1,
+   "damage": 180.4,
+   "dps": 3.28,
+   "passives": [],
+   "path_s": 11.4,
+   "rarity": "common",
+   "recipe": "mana5",
+   "rolls": {},
+   "tower_stones": 5
+  }
+ ]
+}

@@ -1,0 +1,88 @@
+{
+ "damage": {
+  "dps": 24.24,
+  "total": 1940.3
+ },
+ "density": {
+  "alive_avg": 45.44,
+  "enemies_in_tower_range_avg": 11.72,
+  "gap_tiles_avg": 0.87,
+  "neighbours_within_chain_range_avg": 4.47
+ },
+ "enemies": {
+  "alive_end": 60,
+  "hp_base": 84.0,
+  "kill_rate_per_s": 0.15,
+  "killed": 12,
+  "leaked": 35,
+  "spawned": 108
+ },
+ "events": {
+  "dmg.fire": 1084.5,
+  "dmg.ice": 285.53,
+  "dmg.physical": 570.24,
+  "field_hit.fire_trail": 302.0,
+  "freeze": 8.0,
+  "freeze.depth2": 8.0,
+  "kill": 12.0,
+  "kill_frozen": 8.0,
+  "leak": 35.0,
+  "mini_spawn.golem": 9.0,
+  "real_damage": 1931.34,
+  "real_damage.fire": 1083.94,
+  "real_damage.ice": 285.37,
+  "real_damage.physical": 562.03,
+  "status.burn": 49.0,
+  "status.burn.depth0": 49.0,
+  "status.cold": 49.0,
+  "status.cold.depth2": 49.0,
+  "status.slow": 49.0,
+  "status.slow.depth2": 49.0,
+  "tower.0": 1940.27
+ },
+ "experiment": {
+  "_research": {
+   "intent": "Mekanik destek siniflandirmasi; tam niyet takip raporundaki C45 satirinda. Sayaç yokluğu tek başına semantik yokluğu ispatı değildir.",
+   "prototype": "00+00b+00c+01+02+03+04+05 loaded; all behavior flags off, original numeric spec"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 84.0,
+   "interval": 5.1,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 6.0,
+   "pack_gap": 0.18
+  },
+  "seed": 3.0,
+  "spec": {},
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "fire3{fire_hit:[golem3{golem_punch:[ice3]}]}"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {
+  "golem": 10
+ },
+ "real_damage_dps": 24.13,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "damage": 1940.3,
+   "dps": 24.24,
+   "path_s": 8.5,
+   "recipe": "fire3{fire_hit:[golem3{golem_punch:[ice3]}]}"
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "world": "classic",
+ "seed": 3,
+ "duration": 60,
+ "warmup": 5,
+ "speed": 3,
+ "enemies": {
+  "mode": "waves",
+  "from": 13,
+  "break": 2
+ },
+ "towers": [
+  {
+   "recipe": "ice5{freeze:[mana1]}",
+   "at": 7.0
+  }
+ ]
+}

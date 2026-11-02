@@ -1,0 +1,988 @@
+{
+  "engine": "4.7.2.stable.arch_linux.ed1daf0bf",
+  "gpu_available": false,
+  "runs": [
+    {
+      "side": "before",
+      "name": "hud-0",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo_base",
+        "--log-file",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/runs/before/verified/hud-0-engine.log",
+        "--script",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo/tools/perf_v2_hud_probe.gd",
+        "--",
+        "--seed",
+        "3"
+      ],
+      "elapsed_s": 3.982,
+      "exit_code": 0
+    },
+    {
+      "side": "before",
+      "name": "world-0",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo_base",
+        "--log-file",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/runs/before/verified/world-0-engine.log",
+        "--script",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo/tools/world_pool_probe.gd",
+        "--",
+        "--seed",
+        "3"
+      ],
+      "elapsed_s": 0.339,
+      "exit_code": 0
+    },
+    {
+      "side": "before",
+      "name": "vfx-0",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo_base",
+        "--log-file",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/runs/before/verified/vfx-0-engine.log",
+        "--script",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo/tools/vfx_idle_probe.gd",
+        "--",
+        "--seed",
+        "3"
+      ],
+      "elapsed_s": 2.934,
+      "exit_code": 0
+    },
+    {
+      "side": "before",
+      "name": "perf-0",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo_base",
+        "--log-file",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/runs/before/verified/perf-0-engine.log",
+        "--script",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo/tools/perf_probe.gd",
+        "--",
+        "--seed",
+        "3",
+        "--demo",
+        "--world",
+        "large"
+      ],
+      "elapsed_s": 15.209,
+      "exit_code": 0
+    },
+    {
+      "side": "before",
+      "name": "stress-0",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo_base",
+        "--log-file",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/runs/before/verified/stress-0-engine.log",
+        "--script",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo/tools/stress_probe.gd",
+        "--",
+        "--seed",
+        "3"
+      ],
+      "elapsed_s": 14.942,
+      "exit_code": 0
+    },
+    {
+      "side": "after",
+      "name": "hud-0",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo",
+        "--log-file",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/runs/after/verified/hud-0-engine.log",
+        "--script",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo/tools/perf_v2_hud_probe.gd",
+        "--",
+        "--seed",
+        "3"
+      ],
+      "elapsed_s": 0.921,
+      "exit_code": 0
+    },
+    {
+      "side": "after",
+      "name": "world-0",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo",
+        "--log-file",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/runs/after/verified/world-0-engine.log",
+        "--script",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo/tools/world_pool_probe.gd",
+        "--",
+        "--seed",
+        "3"
+      ],
+      "elapsed_s": 0.351,
+      "exit_code": 0
+    },
+    {
+      "side": "after",
+      "name": "vfx-0",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo",
+        "--log-file",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/runs/after/verified/vfx-0-engine.log",
+        "--script",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo/tools/vfx_idle_probe.gd",
+        "--",
+        "--seed",
+        "3"
+      ],
+      "elapsed_s": 1.361,
+      "exit_code": 0
+    },
+    {
+      "side": "after",
+      "name": "perf-0",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo",
+        "--log-file",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/runs/after/verified/perf-0-engine.log",
+        "--script",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo/tools/perf_probe.gd",
+        "--",
+        "--seed",
+        "3",
+        "--demo",
+        "--world",
+        "large"
+      ],
+      "elapsed_s": 15.215,
+      "exit_code": 0
+    },
+    {
+      "side": "after",
+      "name": "stress-0",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo",
+        "--log-file",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/runs/after/verified/stress-0-engine.log",
+        "--script",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo/tools/stress_probe.gd",
+        "--",
+        "--seed",
+        "3"
+      ],
+      "elapsed_s": 15.028,
+      "exit_code": 0
+    },
+    {
+      "side": "after",
+      "name": "hud-1",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo",
+        "--log-file",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/runs/after/verified/hud-1-engine.log",
+        "--script",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo/tools/perf_v2_hud_probe.gd",
+        "--",
+        "--seed",
+        "3"
+      ],
+      "elapsed_s": 0.828,
+      "exit_code": 0
+    },
+    {
+      "side": "after",
+      "name": "world-1",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo",
+        "--log-file",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/runs/after/verified/world-1-engine.log",
+        "--script",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo/tools/world_pool_probe.gd",
+        "--",
+        "--seed",
+        "3"
+      ],
+      "elapsed_s": 0.325,
+      "exit_code": 0
+    },
+    {
+      "side": "after",
+      "name": "vfx-1",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo",
+        "--log-file",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/runs/after/verified/vfx-1-engine.log",
+        "--script",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo/tools/vfx_idle_probe.gd",
+        "--",
+        "--seed",
+        "3"
+      ],
+      "elapsed_s": 1.348,
+      "exit_code": 0
+    },
+    {
+      "side": "after",
+      "name": "perf-1",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo",
+        "--log-file",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/runs/after/verified/perf-1-engine.log",
+        "--script",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo/tools/perf_probe.gd",
+        "--",
+        "--seed",
+        "3",
+        "--demo",
+        "--world",
+        "large"
+      ],
+      "elapsed_s": 15.217,
+      "exit_code": 0
+    },
+    {
+      "side": "after",
+      "name": "stress-1",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo",
+        "--log-file",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/runs/after/verified/stress-1-engine.log",
+        "--script",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo/tools/stress_probe.gd",
+        "--",
+        "--seed",
+        "3"
+      ],
+      "elapsed_s": 15.13,
+      "exit_code": 0
+    },
+    {
+      "side": "before",
+      "name": "hud-1",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo_base",
+        "--log-file",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/runs/before/verified/hud-1-engine.log",
+        "--script",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo/tools/perf_v2_hud_probe.gd",
+        "--",
+        "--seed",
+        "3"
+      ],
+      "elapsed_s": 4.237,
+      "exit_code": 0
+    },
+    {
+      "side": "before",
+      "name": "world-1",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo_base",
+        "--log-file",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/runs/before/verified/world-1-engine.log",
+        "--script",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo/tools/world_pool_probe.gd",
+        "--",
+        "--seed",
+        "3"
+      ],
+      "elapsed_s": 0.342,
+      "exit_code": 0
+    },
+    {
+      "side": "before",
+      "name": "vfx-1",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo_base",
+        "--log-file",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/runs/before/verified/vfx-1-engine.log",
+        "--script",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo/tools/vfx_idle_probe.gd",
+        "--",
+        "--seed",
+        "3"
+      ],
+      "elapsed_s": 2.934,
+      "exit_code": 0
+    },
+    {
+      "side": "before",
+      "name": "perf-1",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo_base",
+        "--log-file",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/runs/before/verified/perf-1-engine.log",
+        "--script",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo/tools/perf_probe.gd",
+        "--",
+        "--seed",
+        "3",
+        "--demo",
+        "--world",
+        "large"
+      ],
+      "elapsed_s": 15.344,
+      "exit_code": 0
+    },
+    {
+      "side": "before",
+      "name": "stress-1",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo_base",
+        "--log-file",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/runs/before/verified/stress-1-engine.log",
+        "--script",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo/tools/stress_probe.gd",
+        "--",
+        "--seed",
+        "3"
+      ],
+      "elapsed_s": 14.94,
+      "exit_code": 0
+    },
+    {
+      "side": "before",
+      "name": "hud-2",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo_base",
+        "--log-file",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/runs/before/verified/hud-2-engine.log",
+        "--script",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo/tools/perf_v2_hud_probe.gd",
+        "--",
+        "--seed",
+        "3"
+      ],
+      "elapsed_s": 4.105,
+      "exit_code": 0
+    },
+    {
+      "side": "before",
+      "name": "world-2",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo_base",
+        "--log-file",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/runs/before/verified/world-2-engine.log",
+        "--script",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo/tools/world_pool_probe.gd",
+        "--",
+        "--seed",
+        "3"
+      ],
+      "elapsed_s": 0.335,
+      "exit_code": 0
+    },
+    {
+      "side": "before",
+      "name": "vfx-2",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo_base",
+        "--log-file",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/runs/before/verified/vfx-2-engine.log",
+        "--script",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo/tools/vfx_idle_probe.gd",
+        "--",
+        "--seed",
+        "3"
+      ],
+      "elapsed_s": 2.934,
+      "exit_code": 0
+    },
+    {
+      "side": "before",
+      "name": "perf-2",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo_base",
+        "--log-file",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/runs/before/verified/perf-2-engine.log",
+        "--script",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo/tools/perf_probe.gd",
+        "--",
+        "--seed",
+        "3",
+        "--demo",
+        "--world",
+        "large"
+      ],
+      "elapsed_s": 15.34,
+      "exit_code": 0
+    },
+    {
+      "side": "before",
+      "name": "stress-2",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo_base",
+        "--log-file",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/runs/before/verified/stress-2-engine.log",
+        "--script",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo/tools/stress_probe.gd",
+        "--",
+        "--seed",
+        "3"
+      ],
+      "elapsed_s": 15.097,
+      "exit_code": 0
+    },
+    {
+      "side": "after",
+      "name": "hud-2",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo",
+        "--log-file",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/runs/after/verified/hud-2-engine.log",
+        "--script",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo/tools/perf_v2_hud_probe.gd",
+        "--",
+        "--seed",
+        "3"
+      ],
+      "elapsed_s": 1.046,
+      "exit_code": 0
+    },
+    {
+      "side": "after",
+      "name": "world-2",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo",
+        "--log-file",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/runs/after/verified/world-2-engine.log",
+        "--script",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo/tools/world_pool_probe.gd",
+        "--",
+        "--seed",
+        "3"
+      ],
+      "elapsed_s": 0.348,
+      "exit_code": 0
+    },
+    {
+      "side": "after",
+      "name": "vfx-2",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo",
+        "--log-file",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/runs/after/verified/vfx-2-engine.log",
+        "--script",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo/tools/vfx_idle_probe.gd",
+        "--",
+        "--seed",
+        "3"
+      ],
+      "elapsed_s": 1.451,
+      "exit_code": 0
+    },
+    {
+      "side": "after",
+      "name": "perf-2",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo",
+        "--log-file",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/runs/after/verified/perf-2-engine.log",
+        "--script",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo/tools/perf_probe.gd",
+        "--",
+        "--seed",
+        "3",
+        "--demo",
+        "--world",
+        "large"
+      ],
+      "elapsed_s": 15.228,
+      "exit_code": 0
+    },
+    {
+      "side": "after",
+      "name": "stress-2",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo",
+        "--log-file",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/runs/after/verified/stress-2-engine.log",
+        "--script",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo/tools/stress_probe.gd",
+        "--",
+        "--seed",
+        "3"
+      ],
+      "elapsed_s": 14.936,
+      "exit_code": 0
+    },
+    {
+      "side": "before",
+      "name": "combo",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo_base",
+        "--log-file",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/runs/before/verified/combo-engine.log",
+        "--fixed-fps",
+        "60",
+        "--script",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo/tools/perf_v2_sandbox_trace.gd",
+        "--",
+        "--seed",
+        "3",
+        "--exp",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/runs/combo-experiment.json",
+        "--world",
+        "classic",
+        "--seed",
+        "3",
+        "--out",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/runs/before/verified/combo.json"
+      ],
+      "elapsed_s": 2.469,
+      "exit_code": 0
+    },
+    {
+      "side": "after",
+      "name": "combo",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo",
+        "--log-file",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/runs/after/verified/combo-engine.log",
+        "--fixed-fps",
+        "60",
+        "--script",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo/tools/perf_v2_sandbox_trace.gd",
+        "--",
+        "--seed",
+        "3",
+        "--exp",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/runs/combo-experiment.json",
+        "--world",
+        "classic",
+        "--seed",
+        "3",
+        "--out",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/runs/after/verified/combo.json"
+      ],
+      "elapsed_s": 2.373,
+      "exit_code": 0
+    },
+    {
+      "side": "before",
+      "name": "waves",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo_base",
+        "--log-file",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/runs/before/verified/waves-engine.log",
+        "--fixed-fps",
+        "60",
+        "--script",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo/tools/perf_v2_sandbox_trace.gd",
+        "--",
+        "--seed",
+        "3",
+        "--exp",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/runs/waves-experiment.json",
+        "--world",
+        "classic",
+        "--seed",
+        "3",
+        "--out",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/runs/before/verified/waves.json"
+      ],
+      "elapsed_s": 2.79,
+      "exit_code": 0
+    },
+    {
+      "side": "after",
+      "name": "waves",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo",
+        "--log-file",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/runs/after/verified/waves-engine.log",
+        "--fixed-fps",
+        "60",
+        "--script",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo/tools/perf_v2_sandbox_trace.gd",
+        "--",
+        "--seed",
+        "3",
+        "--exp",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/runs/waves-experiment.json",
+        "--world",
+        "classic",
+        "--seed",
+        "3",
+        "--out",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/runs/after/verified/waves.json"
+      ],
+      "elapsed_s": 2.838,
+      "exit_code": 0
+    },
+    {
+      "side": "before",
+      "name": "mini-large",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo_base",
+        "--log-file",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/runs/before/verified/mini-large-engine.log",
+        "--fixed-fps",
+        "60",
+        "--script",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo/tools/perf_v2_sandbox_trace.gd",
+        "--",
+        "--seed",
+        "3",
+        "--exp",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/runs/mini-large-experiment.json",
+        "--world",
+        "large",
+        "--seed",
+        "17",
+        "--out",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/runs/before/verified/mini-large.json"
+      ],
+      "elapsed_s": 3.131,
+      "exit_code": 0
+    },
+    {
+      "side": "after",
+      "name": "mini-large",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo",
+        "--log-file",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/runs/after/verified/mini-large-engine.log",
+        "--fixed-fps",
+        "60",
+        "--script",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo/tools/perf_v2_sandbox_trace.gd",
+        "--",
+        "--seed",
+        "3",
+        "--exp",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/runs/mini-large-experiment.json",
+        "--world",
+        "large",
+        "--seed",
+        "17",
+        "--out",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/runs/after/verified/mini-large.json"
+      ],
+      "elapsed_s": 3.218,
+      "exit_code": 0
+    },
+    {
+      "side": "before",
+      "name": "perf-0-recheck",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo_base",
+        "--log-file",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/runs/before/verified/perf-0-recheck-engine.log",
+        "--script",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo/tools/perf_probe.gd",
+        "--",
+        "--seed",
+        "3",
+        "--demo",
+        "--world",
+        "large"
+      ],
+      "elapsed_s": 15.315,
+      "exit_code": 0
+    }
+  ],
+  "sandbox": {
+    "combo": {
+      "byte_identical": true,
+      "unrounded_trace_identical": true,
+      "before": {
+        "sha256": "d6e6bf223d737e66b1db0d388606c286ce404d415d2b945e16761fd6d6341d64",
+        "trace": {
+          "frames": 1201,
+          "last_sim_s": 60.0499999999987,
+          "sha256": "f6f87acf6c10d44020fde54c2ec9116c2cb31c25adffdaa3748c9320e57fb2e3"
+        },
+        "enemies": {
+          "alive_end": 62,
+          "hp_base": 60.0,
+          "kill_rate_per_s": 0.15,
+          "killed": 8,
+          "leaked": 0,
+          "spawned": 71,
+          "wave_reached": 1
+        },
+        "damage": {
+          "dps": 13.81,
+          "real_dps": 13.64,
+          "real_total": 709.3,
+          "total": 718.3
+        }
+      },
+      "after": {
+        "sha256": "d6e6bf223d737e66b1db0d388606c286ce404d415d2b945e16761fd6d6341d64",
+        "trace": {
+          "frames": 1201,
+          "last_sim_s": 60.0499999999987,
+          "sha256": "f6f87acf6c10d44020fde54c2ec9116c2cb31c25adffdaa3748c9320e57fb2e3"
+        },
+        "enemies": {
+          "alive_end": 62,
+          "hp_base": 60.0,
+          "kill_rate_per_s": 0.15,
+          "killed": 8,
+          "leaked": 0,
+          "spawned": 71,
+          "wave_reached": 1
+        },
+        "damage": {
+          "dps": 13.81,
+          "real_dps": 13.64,
+          "real_total": 709.3,
+          "total": 718.3
+        }
+      }
+    },
+    "waves": {
+      "byte_identical": true,
+      "unrounded_trace_identical": true,
+      "before": {
+        "sha256": "19882c20bbb836759584ec93ed1b5a963efaf73650381ef409e418b9efb4c1f1",
+        "trace": {
+          "frames": 2401,
+          "last_sim_s": 120.049999999995,
+          "sha256": "39443307da9abd351a1806617d1dfe6f143e0e4fe65d7b52e9094471bdd8e83a"
+        },
+        "enemies": {
+          "alive_end": 11,
+          "hp_base": -1.0,
+          "kill_rate_per_s": 0.29,
+          "killed": 33,
+          "leaked": 5,
+          "spawned": 49,
+          "wave_reached": 7
+        },
+        "damage": {
+          "dps": 10.29,
+          "real_dps": 9.03,
+          "real_total": 1038.0,
+          "total": 1183.8
+        }
+      },
+      "after": {
+        "sha256": "19882c20bbb836759584ec93ed1b5a963efaf73650381ef409e418b9efb4c1f1",
+        "trace": {
+          "frames": 2401,
+          "last_sim_s": 120.049999999995,
+          "sha256": "39443307da9abd351a1806617d1dfe6f143e0e4fe65d7b52e9094471bdd8e83a"
+        },
+        "enemies": {
+          "alive_end": 11,
+          "hp_base": -1.0,
+          "kill_rate_per_s": 0.29,
+          "killed": 33,
+          "leaked": 5,
+          "spawned": 49,
+          "wave_reached": 7
+        },
+        "damage": {
+          "dps": 10.29,
+          "real_dps": 9.03,
+          "real_total": 1038.0,
+          "total": 1183.8
+        }
+      }
+    },
+    "mini-large": {
+      "byte_identical": true,
+      "unrounded_trace_identical": true,
+      "before": {
+        "sha256": "c2b105bb7bf6b929ca09544de87c7497d00fea92ed00d162ba894e1b42fb710d",
+        "trace": {
+          "frames": 1201,
+          "last_sim_s": 60.0499999999987,
+          "sha256": "99d2e41c1780dc466cde13397a3dd80f6bd21e14e30d7137890ece2d27a37316"
+        },
+        "enemies": {
+          "alive_end": 21,
+          "hp_base": 120.0,
+          "kill_rate_per_s": 0.96,
+          "killed": 53,
+          "leaked": 0,
+          "spawned": 75,
+          "wave_reached": 1
+        },
+        "damage": {
+          "dps": 110.41,
+          "real_dps": 107.33,
+          "real_total": 5903.1,
+          "total": 6072.8
+        }
+      },
+      "after": {
+        "sha256": "c2b105bb7bf6b929ca09544de87c7497d00fea92ed00d162ba894e1b42fb710d",
+        "trace": {
+          "frames": 1201,
+          "last_sim_s": 60.0499999999987,
+          "sha256": "99d2e41c1780dc466cde13397a3dd80f6bd21e14e30d7137890ece2d27a37316"
+        },
+        "enemies": {
+          "alive_end": 21,
+          "hp_base": 120.0,
+          "kill_rate_per_s": 0.96,
+          "killed": 53,
+          "leaked": 0,
+          "spawned": 75,
+          "wave_reached": 1
+        },
+        "damage": {
+          "dps": 110.41,
+          "real_dps": 107.33,
+          "real_total": 5903.1,
+          "total": 6072.8
+        }
+      }
+    }
+  },
+  "world_buffers_identical": true,
+  "baseline_source_unchanged": true,
+  "excluded_measurements": [
+    {
+      "side": "before",
+      "name": "perf-0",
+      "reason": "Editor import and rendered capability checks overlapped 06:23:11-06:23:26; replaced by isolated rerun after all tests finished.",
+      "result": {
+        "adapter": "",
+        "build_ms": 525.8,
+        "close": {
+          "cpu_process_ms": 1.19,
+          "draw_calls": 0,
+          "fps": 144.9,
+          "frame_ms_avg": 6.9,
+          "frame_ms_p95": 7.03,
+          "frames": 870,
+          "objects": 0,
+          "primitives": 0
+        },
+        "enemies": 12,
+        "fog_instances": 1130,
+        "map": [
+          64,
+          64
+        ],
+        "nodes": 557,
+        "renderer": "gl_compatibility",
+        "static_mem_mb": 98.5,
+        "terrain_multimeshes": 78,
+        "video_mem_mb": 0.0,
+        "world": "large",
+        "zoomed_out": {
+          "cpu_process_ms": 1.9,
+          "draw_calls": 0,
+          "fps": 144.9,
+          "frame_ms_avg": 6.9,
+          "frame_ms_p95": 7.06,
+          "frames": 870,
+          "objects": 0,
+          "primitives": 0
+        }
+      }
+    }
+  ],
+  "corrected_initial_perf": true
+}

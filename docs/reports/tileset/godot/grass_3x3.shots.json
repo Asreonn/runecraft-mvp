@@ -1,0 +1,18 @@
+[
+ {
+  "name": "grass_3x3_65deg",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/assemblies/grass_3x3_65deg.png",
+  "res": [
+   1600,
+   1000
+  ],
+  "pitch": 65,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   1,
+   1
+  ],
+  "lighting": "balanced"
+ }
+]

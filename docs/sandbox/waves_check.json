@@ -1,0 +1,3 @@
+{"world": "classic", "seed": 3, "duration": 120, "warmup": 5, "speed": 3,
+ "enemies": {"mode": "waves", "from": 6, "break": 3},
+ "towers": [{"recipe": "ice5{ice_shards:[electric3{chain:[ice3]}]}", "at": 8}, {"recipe": "fire3", "at": 12}]}

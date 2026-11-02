@@ -1,0 +1,67 @@
+{
+  "scripts/combat.gd": {
+    "source_sha256": "6a311a54cb5e0f92a7d32e4422ed4a40c4876bd3bd340e96fe60efe161e76c9b",
+    "copy_sha256": "6a311a54cb5e0f92a7d32e4422ed4a40c4876bd3bd340e96fe60efe161e76c9b"
+  },
+  "scripts/rune_lib.gd": {
+    "source_sha256": "5225ed180fe8efa929d94333483d9b106dab74eb117f13c33b2f53d6074ce4ec",
+    "copy_sha256": "5225ed180fe8efa929d94333483d9b106dab74eb117f13c33b2f53d6074ce4ec"
+  },
+  "scripts/tower.gd": {
+    "source_sha256": "f4c69b36d6385c5db41ab14165bdfb49c4e5de2e2871a19b57b6d6eda905c238",
+    "copy_sha256": "f4c69b36d6385c5db41ab14165bdfb49c4e5de2e2871a19b57b6d6eda905c238"
+  },
+  "scripts/enemy.gd": {
+    "source_sha256": "595ae0cd23598fc435036d18bbbbc1d0c0e019f395c091815d9df68780443e48",
+    "copy_sha256": "595ae0cd23598fc435036d18bbbbc1d0c0e019f395c091815d9df68780443e48"
+  },
+  "scripts/glb.gd": {
+    "source_sha256": "72a6df421c833d611d1286d2d32bedfd4d7e294e485621a50bfaa0801bc4b8b6",
+    "copy_sha256": "72a6df421c833d611d1286d2d32bedfd4d7e294e485621a50bfaa0801bc4b8b6"
+  },
+  "scripts/economy.gd": {
+    "source_sha256": "bc0edeb57254dc43c69a674a66b66a0c6f3101d2e42d4178cdce34e6080bc51e",
+    "copy_sha256": "bc0edeb57254dc43c69a674a66b66a0c6f3101d2e42d4178cdce34e6080bc51e"
+  },
+  "scripts/vfx.gd": {
+    "source_sha256": "d256cfef38d7e8734a34f2c9a76c7c1faf6d2ad210f8a36d467ddf5eaebfebc0",
+    "copy_sha256": "d256cfef38d7e8734a34f2c9a76c7c1faf6d2ad210f8a36d467ddf5eaebfebc0"
+  },
+  "data/prop_meta.json": {
+    "source_sha256": "7389a9fa5a2dbe02637ea3b56278051e9c53ea52837695b0a8c8ff3b1a06b0fe",
+    "copy_sha256": "7389a9fa5a2dbe02637ea3b56278051e9c53ea52837695b0a8c8ff3b1a06b0fe"
+  },
+  "data/rune_colors_v4.json": {
+    "source_sha256": "d674df4768a3b3817f2e136128323001e12efc8dcb0076e29ad922b0efa47531",
+    "copy_sha256": "d674df4768a3b3817f2e136128323001e12efc8dcb0076e29ad922b0efa47531"
+  },
+  "data/rune_mechanics_v1.json": {
+    "source_sha256": "24b6274b579a8be6bc3683b1d33922c2b51e38d07ef1e6374ed761d600d2b7b9",
+    "copy_sha256": "24b6274b579a8be6bc3683b1d33922c2b51e38d07ef1e6374ed761d600d2b7b9"
+  },
+  "scripts/locale/tr.json": {
+    "source_sha256": "fadb0a9ffe08db225881626e7d91a04fd0872dc031ecbbd649dc4ac60fe9dfdf",
+    "copy_sha256": "fadb0a9ffe08db225881626e7d91a04fd0872dc031ecbbd649dc4ac60fe9dfdf"
+  },
+  "scripts/locale/en.json": {
+    "source_sha256": "69acfcce14c1d7ed46178a9be25282cf802a055cb74b3f587c22e86e8c591992",
+    "copy_sha256": "69acfcce14c1d7ed46178a9be25282cf802a055cb74b3f587c22e86e8c591992"
+  },
+  "spec_reference_sha256": "24b6274b579a8be6bc3683b1d33922c2b51e38d07ef1e6374ed761d600d2b7b9",
+  "spec_runtime_sha256": "24b6274b579a8be6bc3683b1d33922c2b51e38d07ef1e6374ed761d600d2b7b9",
+  "inputs_sha256": {
+    "design/DECISIONS.md": "81868b5e1c904834777829b08b2a02e3482fa2791fe19984eb4f58d626653962",
+    "scripts/rune_store.gd": "338ed3d8f6cd3814921e31d14f767d55dfcf322a068e9c1854fbc0c9a654fb26",
+    "scripts/save_system.gd": "26066571e0c19050d555557b1cb78d7c4d753ea5e60dc08d61e6bd56894bc25f",
+    "docs/PROJECT_OVERVIEW.md": "041b81dd9dce3fa4dce9735d9b46efeedd7f68f8a0580a4a6ba2e3779323117e",
+    "design/RUNE_MECHANICS.md": "a0593067b0d75bb1b587f0a7fa46a76165d0e813f7421b6f533220c95f1f00cb",
+    "rules/python/resolver.py": "240f71daa7dce114ac11f139a54c10eb6e393c35ac538fea8f28f2a39e10379e",
+    "rules/python/sim.py": "4eced0efe28b95721a33277033d61e535b995122367b08e89110aa1a25f2047b",
+    "rules/python/balance.py": "cfdf6d8fda23acaeed83ca277158b8f65494019cdc7d0c2668c0ad5f7d897bdb",
+    "rules/python/test_mechanics.py": "32313e9f5d7b65a187161fdc9481c7aa5e5342aa70af1e302a5c932a297941b7",
+    "rules/python/scenarios.json": "dc588281c26b17f0c4541585f4283d38987cb0b4f39e273e9a8d89b682f11ca7"
+  },
+  "commit": "20e959d28d1cca8c10d620188dc334c308afde27",
+  "godot": "4.7.2.stable.arch_linux.ed1daf0bf",
+  "python": "3.14.7 (main, Aug 14 2026, 06:38:32) [GCC 16.2.1 20260810]"
+}

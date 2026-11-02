@@ -1,0 +1,194 @@
+extends RefCounted
+## Event-local evidence: lethal thresholds, first movement, held births and isolated mini attacks.
+
+func _status(rl, ops: Array, name: String) -> Dictionary:
+	for op in rl.walk(ops):
+		if op.family == "ApplyStatus" and op.params.status == name:
+			return op
+	return {}
+
+func _enemy(game):
+	game._spawn("normal")
+	var e = game.enemies.back()
+	e.hp = 1000000.0
+	e.armor = 0.0
+	return e
+
+func _prime(e, cold: Dictionary) -> void:
+	e.st["cold|" + cold.uid] = {"op": cold, "stacks": int(cold.params.threshold) - 1, "left": 4.0}
+
+func run(game, t) -> void:
+	var rl = game.rl
+	var cb = game.combat
+	game.start_wave()
+	var lethal: Dictionary = rl.compile_recipe("ice5{freeze:[mana1]}")
+	var cold := _status(rl, lethal.ops, "cold")
+	t.check(cold.params.get("event_phase") == "pre_damage", "cold has compiled pre_damage phase")
+	var e = _enemy(game)
+	_prime(e, cold)
+	e.hp = 1.0
+	cb.stats.clear()
+	var mana_before: float = game.economy.total_rune_income
+	cb.run_event(lethal.ops, e, e.tile_pos(), cb.ctx_new(31))
+	t.check(not e.alive and cb.stats.get("freeze", 0) == 1 and cb.stats.get("kill_frozen", 0) == 1, "C31 lethal hit contributes threshold and kills frozen", str(cb.stats))
+	t.check(cb.stats.get("status.cold", 0) == 1, "C31 cold executes once")
+	t.check(game.economy.total_rune_income > mana_before, "C31 lethal freeze reaction pays mana")
+
+	var tick: Dictionary = rl.compile_recipe("fire3{burn:[ice3]}")
+	var burn := _status(rl, tick.ops, "burn")
+	var tick_cold := _status(rl, burn.slots.tick, "cold")
+	t.check(tick_cold.params.get("event_phase") == "pre_tick_damage", "tick cold has compiled pre_tick_damage phase")
+	e = _enemy(game)
+	cb.apply_status(e, burn, cb.ctx_new(40))
+	_prime(e, tick_cold)
+	e.hp = 1.0
+	cb.stats.clear()
+	cb.tick_statuses(e, 1.0)
+	t.check(not e.alive and cb.stats.get("freeze", 0) == 1 and cb.stats.get("kill_frozen", 0) == 1, "C40 lethal burn tick contributes cold before death", str(cb.stats))
+	t.check(cb.stats.get("status.cold", 0) == 1 and cb.stats.get("phase.pre_tick_damage", 0) > 0, "C40 cold tick delivered once")
+
+	var push_prog: Dictionary = rl.compile_recipe("water3{push:[blood3]}")
+	var push_op: Dictionary = {}
+	for op in push_prog.ops:
+		if op.family == "ForceMove":
+			push_op = op
+	e = _enemy(game)
+	e.s = 8.0
+	e.sync_position()
+	var hp0: float = e.hp
+	cb.stats.clear()
+	cb.run_event([push_op], e, e.tile_pos(), cb.ctx_new(19))
+	t.check(cb.stats.get("push.with_bleed", 0) == 1 and cb.stats.get("push.without_bleed", 0) == 0, "C19 first push already has bleed", str(cb.stats))
+	t.check(e.hp < hp0 and cb.stats.get("phase.before_force_move", 0) > 0, "C19 first forced movement deals bleed damage")
+
+	var wet_prog: Dictionary = rl.compile_recipe("electric5{electric_hit:[water2]}")
+	var wet := _status(rl, wet_prog.ops, "wet")
+	t.check(wet.params.get("event_phase") == "pre_damage", "wet has compiled pre_damage phase")
+	var electric: Dictionary = {}
+	for op in wet_prog.ops:
+		if op.family == "Damage" and op.params.element == "electric":
+			electric = op
+	e = _enemy(game)
+	cb.run_event([electric], e, e.tile_pos(), cb.ctx_new(41))
+	var dry: float = 1000000.0 - e.hp
+	e = _enemy(game)
+	var first_hit: Array = wet_prog.ops.filter(func(op): return op == wet or op == electric)
+	cb.run_event(first_hit, e, e.tile_pos(), cb.ctx_new(41))
+	var amplified: float = 1000000.0 - e.hp
+	t.check(amplified > dry, "C41 first electric hit uses same-event wet", "dry=%f wet=%f" % [dry, amplified])
+	var shred := _status(rl, rl.compile_recipe("stone3").ops, "shred")
+	t.check(shred.params.get("event_phase") != "pre_damage", "shred stays outside pre_damage; statuses are not globally promoted")
+
+	# C23: the inner cold must precede a lethal transferred chain payload as well.
+	for old in game.enemies:
+		old.alive = false
+	var shard_prog: Dictionary = rl.compile_recipe("ice5{ice_shards:[electric3{chain:[ice3]}]}")
+	var shard_cold := _status(rl, shard_prog.ops, "cold")
+	var chain: Dictionary = {}
+	for op in shard_cold.slots.shards:
+		if op.family == "ChainTransfer":
+			chain = op
+	var nested_cold := _status(rl, chain.slots.jump, "cold")
+	var carry: Array = shard_cold.slots.shards.filter(func(op): return op.family in cb.PAYLOAD)
+	var origin = _enemy(game)
+	origin.s = 6.0
+	origin.sync_position()
+	e = _enemy(game)
+	e.s = 6.4
+	e.sync_position()
+	e.hp = 1.0
+	_prime(e, nested_cold)
+	cb.stats.clear()
+	var chain_ctx: Dictionary = cb.ctx_new(23)
+	cb.propagate(chain, carry, origin, origin.tile_pos(), chain_ctx)
+	t.check(not e.alive and cb.stats.get("freeze", 0) == 1 and cb.stats.get("kill_frozen", 0) == 1, "C23 lethal chain hit includes nested cold before transferred damage", str(cb.stats))
+	t.check(cb.stats.get("status.cold", 0) == 1, "C23 nested cold executes once")
+	t.check(int(chain_ctx.budget.left) == int(game.spec.budgets.applications_per_root_event) - 1, "C23 pre-phase shares one target application with carried payload")
+
+	# Birth records are delivered once, retained on invalid contact, and owned by the unit.
+	var birth_prog: Dictionary = rl.compile_recipe("hive3{brood:[ice3]}")
+	var summon: Dictionary = {}
+	for op in birth_prog.ops:
+		if op.family == "SummonHive":
+			summon = op
+	var pending: Array = cb.birth_pending(summon, Vector2(-1000, -1000), cb.ctx_new(17))
+	t.check(not pending.is_empty(), "C17 no birth target creates pending record")
+	var unit := {"pending_birth": pending}
+	cb.stats.clear()
+	cb.first_contact(unit, null, cb.ctx_new(17))
+	t.check(not unit.pending_birth.is_empty() and cb.stats.get("birth.delivered_first_contact", 0) == 0, "invalid first contact does not consume birth")
+	e = _enemy(game)
+	cb.first_contact(unit, e, cb.ctx_new(17))
+	cb.first_contact(unit, e, cb.ctx_new(17))
+	t.check(unit.pending_birth.is_empty() and cb.stats.get("birth.delivered_first_contact", 0) == 1, "C17 first valid contact delivers exactly once", str(cb.stats))
+	t.check(cb.stats.get("status.cold", 0) == 1, "C17 birth cold is delivered once")
+	var dead = _enemy(game)
+	dead.alive = false
+	unit = {"pending_birth": pending.duplicate()}
+	cb.first_contact(unit, dead, cb.ctx_new(17))
+	t.check(not unit.pending_birth.is_empty(), "dead target cannot consume pending birth")
+
+	# Fresh scene prevents root attacks or another mini from supplying C45's cold.
+	game = await t.fresh_game()
+	t.fill(game, false)
+	var tower = t.build(game)
+	if tower != null:
+		rl = game.rl
+		cb = game.combat
+		tower.set_rune(rl.parse("fire3{fire_hit:[golem3{golem_punch:[ice3]}]}"))
+		game.start_wave()
+		e = _enemy(game)
+		e.position = tower.position + Vector3(0, 0, 2)
+		var minis: Array = tower.hit_ops.filter(func(op): return op.params.get("mini", 0))
+		if t.check(minis.size() == 1, "C45 compiles one mini golem"):
+			var mini: Dictionary = minis[0]
+			var attack: Array = mini.slots.get("attack", [])
+			var shown: Dictionary = preload("res://ui/rune_view.gd").build(game, tower.rune)
+			var shown_ice: Dictionary = shown.kids[0].kids[0].kids[0].kids[0]
+			t.check(shown_ice.ops.size() == 3, "C45 inspector presents each authored ice op once", str(shown_ice.ops))
+			var cold_text: String = rl.op_text(_status(rl, attack, "cold"))
+			t.check(rl.describe(rl.compile_recipe(tower.rune)).count(cold_text) == 1, "C45 plain description presents copied mini cold once")
+			t.check(not _status(rl, attack, "cold").is_empty(), "C45 mini attack carries grafted cold")
+			t.check(rl.walk(attack).all(func(op): return op.family not in rl.SUMMONS), "mini attack recursively excludes summon families")
+			var ctx: Dictionary = tower.root_ctx()
+			var gated: Array = cb.minis.gate([mini], ctx)
+			cb.stats.clear()
+			cb.minis.spawn(gated[0], e, e.tile_pos(), ctx)
+			t.check(cb.stats.get("mini_payload.status.cold", 0) == 0 and not e.has("cold"), "C45 spawn alone supplies no attack cold")
+			t.check(cb.minis.gate([mini], ctx).is_empty(), "mini node ICD still blocks second spawn")
+			for i in 120:
+				cb.minis.step(1.0 / 30.0)
+				game.now += 1.0 / 30.0
+			t.check(cb.stats.get("mini_payload.attack", 0) > 0 and cb.stats.get("mini_payload.status.cold", 0) > 0, "C45 isolated actual mini step delivers attack cold", str(cb.stats))
+			t.check(game.dmg_log.has(int(ctx.tower)) and game.dmg_log.size() == 1, "mini attack damage belongs only to owning tower", str(game.dmg_log.keys()))
+			var exhausted: Dictionary = cb.ctx_new(int(ctx.tower))
+			exhausted.budget.left = 0
+			var cold_before: float = cb.stats.get("status.cold", 0)
+			cb.run_event(attack, e, e.tile_pos(), exhausted)
+			t.check(cb.stats.get("status.cold", 0) == cold_before, "mini attack payload honors exhausted event budget")
+			t.check(cb.gen_limit({"depth": 40}) == int(game.spec.budgets.max_generation_hard), "mini graft generation cap remains bounded")
+			cb.minis.clear_owner(int(ctx.tower))
+			t.check(cb.minis.list.is_empty(), "clearing owner drops mini units and pending records")
+	# Burst pressure cannot allocate beyond the cue pool; timers advance without animations expiring.
+	var cue = _enemy(game)
+	if tower != null:
+		cue.position = tower.position
+	var fx = game.vfx
+	game.now += 1.0
+	fx.graft_pulse(cue, "ice")
+	var next: float = fx.graft_next
+	var pool_size: int = fx.graft_pool.size()
+	fx.graft_pulse(cue, "ice")
+	t.check(fx.graft_next == next and fx.graft_pool.size() == pool_size, "graft cue global rate limit suppresses immediate repeat")
+	game.now += 0.09
+	fx.graft_pulse(cue, "ice")
+	t.check(fx.graft_next == next, "graft cue per-target cooldown suppresses repeat after global interval")
+	for i in 20:
+		var other = _enemy(game)
+		other.position = cue.position
+		game.now += 0.09
+		fx.graft_pulse(other, "fire")
+	t.check(fx.graft_pool.size() <= fx.GRAFT_POOL_SIZE, "graft cue pool remains bounded under burst pressure", str(fx.graft_pool.size()))
+	fx._update_graft_pulses(1.0)
+	t.check(fx.graft_pool.all(func(record): return not record.node.visible), "expired graft cues are hidden for reuse")
+	t.finish()

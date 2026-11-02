@@ -1,0 +1,108 @@
+{
+  "ok": true,
+  "project_path": "/home/asreonn/uwu/Scripts/games/godot/project-TD/docs/research/camera_rig",
+  "static": {
+    "checked": 4,
+    "config_hint_count": 0,
+    "config_warning_count": 0,
+    "config_warnings": [],
+    "config_warnings_enabled": true,
+    "counts": {
+      "extensions": 0,
+      "plugins": 0,
+      "resources": 0,
+      "scenes": 1,
+      "scripts": 3,
+      "shaders": 0
+    },
+    "failed": [],
+    "failed_count": 0,
+    "instantiate": true,
+    "ok": 4,
+    "physics_layers": {
+      "2d": {
+        "layers": []
+      },
+      "3d": {
+        "layers": []
+      },
+      "finding_count": 0,
+      "findings": [],
+      "truncated": false
+    },
+    "project_path": "res://",
+    "scenes_instantiated": 1
+  },
+  "counts": {
+    "total": 0,
+    "errors": 0,
+    "parse_errors": 0,
+    "warnings": 0,
+    "info": 0
+  },
+  "diagnostics": [],
+  "lint": {
+    "ran": true,
+    "ok": true,
+    "counts": {
+      "total": 0,
+      "errors": 0,
+      "warnings": 0,
+      "parse_errors": 0
+    },
+    "categories": {
+      "godot3_api": 0,
+      "godot3_shader": 0,
+      "inference": 0,
+      "node_ref": 0,
+      "unique_name": 0,
+      "signal_target": 0,
+      "missing_resource": 0,
+      "input_action": 0,
+      "group_ref": 0,
+      "res_path": 0,
+      "animation_ref": 0
+    },
+    "scan_summary": {
+      "gd": 3,
+      "tscn": 1,
+      "tres": 0,
+      "shader": 0,
+      "project_godot": 1,
+      "scene_script_pairs": 2,
+      "node_paths_checked": 2,
+      "skipped_dynamic_paths": 0,
+      "skipped_gdignore_dirs": 0
+    }
+  },
+  "node_config": {
+    "ran": true,
+    "counts": {
+      "warnings": 0,
+      "hints": 0
+    },
+    "hints": [],
+    "physics_layers": {
+      "2d": {
+        "layers": []
+      },
+      "3d": {
+        "layers": []
+      },
+      "finding_count": 0,
+      "findings": [],
+      "truncated": false
+    }
+  },
+  "godot": {
+    "returncode": 0,
+    "stdout": "Godot Engine v4.7.2.stable.arch_linux.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org\n\n[INFO] Operation: check_project\n[INFO] Checking project resources under: res://\n[INFO] Check complete. Checked 4 files, 0 failed to load.\n{\"checked\":4,\"config_hint_count\":0,\"config_warning_count\":0,\"config_warnings\":[],\"config_warnings_enabled\":true,\"counts\":{\"extensions\":0,\"plugins\":0,\"resources\":0,\"scenes\":1,\"scripts\":3,\"shaders\":0},\"failed\":[],\"failed_count\":0,\"instantiate\":true,\"ok\":4,\"physics_layers\":{\"2d\":{\"layers\":[]},\"3d\":{\"layers\":[]},\"finding_count\":0,\"findings\":[],\"truncated\":false},\"project_path\":\"res://\",\"scenes_instantiated\":1}\n",
+    "stderr": ""
+  },
+  "csharp": {
+    "requested": false,
+    "ran": false,
+    "projects": [],
+    "ok": true
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "duration": 90.0,
+  "enemies": {
+    "hp": 84.0,
+    "interval": 5.1,
+    "kinds": [
+      "normal"
+    ],
+    "pack": 6.0,
+    "pack_gap": 0.18
+  },
+  "seed": 3.0,
+  "spec": {},
+  "speed": 3.0,
+  "towers": [
+    {
+      "at": 8.0,
+      "recipe": "water3{push:[blood3]}"
+    }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+}

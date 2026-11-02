@@ -1,0 +1,5910 @@
+[
+  {
+    "status": "burn",
+    "case": "identical",
+    "recipes": [
+      "fire3",
+      "fire3"
+    ],
+    "applications": [
+      {
+        "op": {
+          "abilities": [
+            "burn",
+            "fire_trail"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "dps": 3.0,
+            "dur": 3.0,
+            "status": "burn",
+            "trail_dps": 1.0,
+            "trail_dur": 1.0,
+            "trail_r": 0.35
+          },
+          "rune": "fire",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.fire3.burn",
+          "verb": ""
+        },
+        "time": 0.0,
+        "tower": 0
+      },
+      {
+        "op": {
+          "abilities": [
+            "burn",
+            "fire_trail"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "dps": 3.0,
+            "dur": 3.0,
+            "status": "burn",
+            "trail_dps": 1.0,
+            "trail_dur": 1.0,
+            "trail_r": 0.35
+          },
+          "rune": "fire",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.fire3.burn",
+          "verb": ""
+        },
+        "time": 0.5,
+        "tower": 1
+      }
+    ],
+    "final": {
+      "damage": 9.0,
+      "damage_credit": {
+        "0": 9.0
+      },
+      "frozen_until": -1.0,
+      "hp": 999991.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {},
+      "time": 9.98333333333333
+    },
+    "single": {
+      "single_a": {
+        "damage": 9.0,
+        "damage_credit": {
+          "0": 9.0
+        },
+        "frozen_until": -1.0,
+        "hp": 999991.0,
+        "mana": 0.0,
+        "mana_credit": {},
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      },
+      "single_b": {
+        "damage": 9.0,
+        "damage_credit": {
+          "1": 9.0
+        },
+        "frozen_until": -1.0,
+        "hp": 999991.0,
+        "mana": 0.0,
+        "mana_credit": {},
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      }
+    },
+    "analytic": {
+      "damage": 18.0,
+      "rule": "independent one-second DoTs, one stack per application"
+    },
+    "tick_events": 3,
+    "distance_tiles": 5.00000000000004,
+    "after_last_application": {
+      "damage": 0.0,
+      "damage_credit": {},
+      "frozen_until": -1.0,
+      "hp": 1000000.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {
+        "burn|r.fire3.burn": {
+          "dps": 3.0,
+          "gen": 0,
+          "last_drop": "(0.0, 0.0)",
+          "left": 3.0,
+          "next": 0.499999999999999,
+          "op": {
+            "abilities": [
+              "burn",
+              "fire_trail"
+            ],
+            "carrier": "",
+            "depth": 0,
+            "family": "ApplyStatus",
+            "grade": 3,
+            "params": {
+              "dps": 3.0,
+              "dur": 3.0,
+              "status": "burn",
+              "trail_dps": 1.0,
+              "trail_dur": 1.0,
+              "trail_r": 0.35
+            },
+            "rune": "fire",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.fire3.burn",
+            "verb": ""
+          },
+          "spread": false,
+          "tower": 0
+        }
+      },
+      "time": 0.5
+    }
+  },
+  {
+    "status": "burn",
+    "case": "different_grade",
+    "recipes": [
+      "fire2",
+      "fire3"
+    ],
+    "applications": [
+      {
+        "op": {
+          "abilities": [
+            "burn"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 2,
+          "params": {
+            "dps": 2.5,
+            "dur": 3.0,
+            "status": "burn",
+            "trail_dps": 0.0,
+            "trail_dur": 0,
+            "trail_r": 0.35
+          },
+          "rune": "fire",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.fire2.burn",
+          "verb": ""
+        },
+        "time": 0.0,
+        "tower": 0
+      },
+      {
+        "op": {
+          "abilities": [
+            "burn",
+            "fire_trail"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "dps": 3.0,
+            "dur": 3.0,
+            "status": "burn",
+            "trail_dps": 1.0,
+            "trail_dur": 1.0,
+            "trail_r": 0.35
+          },
+          "rune": "fire",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.fire3.burn",
+          "verb": ""
+        },
+        "time": 0.5,
+        "tower": 1
+      }
+    ],
+    "final": {
+      "damage": 16.5,
+      "damage_credit": {
+        "0": 7.5,
+        "1": 9.0
+      },
+      "frozen_until": -1.0,
+      "hp": 999983.5,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {},
+      "time": 9.98333333333333
+    },
+    "single": {
+      "single_a": {
+        "damage": 7.5,
+        "damage_credit": {
+          "0": 7.5
+        },
+        "frozen_until": -1.0,
+        "hp": 999992.5,
+        "mana": 0.0,
+        "mana_credit": {},
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      },
+      "single_b": {
+        "damage": 9.0,
+        "damage_credit": {
+          "1": 9.0
+        },
+        "frozen_until": -1.0,
+        "hp": 999991.0,
+        "mana": 0.0,
+        "mana_credit": {},
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      }
+    },
+    "analytic": {
+      "damage": 16.5,
+      "rule": "independent one-second DoTs, one stack per application"
+    },
+    "tick_events": 6,
+    "distance_tiles": 5.00000000000004,
+    "after_last_application": {
+      "damage": 0.0,
+      "damage_credit": {},
+      "frozen_until": -1.0,
+      "hp": 1000000.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {
+        "burn|r.fire2.burn": {
+          "dps": 2.5,
+          "gen": 0,
+          "last_drop": "(0.0, 0.0)",
+          "left": 2.5,
+          "next": 0.499999999999999,
+          "op": {
+            "abilities": [
+              "burn"
+            ],
+            "carrier": "",
+            "depth": 0,
+            "family": "ApplyStatus",
+            "grade": 2,
+            "params": {
+              "dps": 2.5,
+              "dur": 3.0,
+              "status": "burn",
+              "trail_dps": 0.0,
+              "trail_dur": 0,
+              "trail_r": 0.35
+            },
+            "rune": "fire",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.fire2.burn",
+            "verb": ""
+          },
+          "spread": false,
+          "tower": 0
+        },
+        "burn|r.fire3.burn": {
+          "dps": 3.0,
+          "gen": 0,
+          "last_drop": "(0.0, 0.0)",
+          "left": 3.0,
+          "next": 1.0,
+          "op": {
+            "abilities": [
+              "burn",
+              "fire_trail"
+            ],
+            "carrier": "",
+            "depth": 0,
+            "family": "ApplyStatus",
+            "grade": 3,
+            "params": {
+              "dps": 3.0,
+              "dur": 3.0,
+              "status": "burn",
+              "trail_dps": 1.0,
+              "trail_dur": 1.0,
+              "trail_r": 0.35
+            },
+            "rune": "fire",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.fire3.burn",
+            "verb": ""
+          },
+          "spread": false,
+          "tower": 1
+        }
+      },
+      "time": 0.5
+    }
+  },
+  {
+    "status": "burn",
+    "case": "different_hosts",
+    "recipes": [
+      "water3{water_hit:[fire3]}",
+      "stone3{stone_hit:[fire3]}"
+    ],
+    "applications": [
+      {
+        "op": {
+          "abilities": [
+            "burn",
+            "fire_trail"
+          ],
+          "carrier": "projectile_hit",
+          "depth": 1,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "dps": 2.1,
+            "dur": 3.0,
+            "status": "burn",
+            "trail_dps": 0.7,
+            "trail_dur": 1.0,
+            "trail_r": 0.35
+          },
+          "rune": "fire",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.water_hit0.fire3.burn",
+          "verb": "mermi sekerek"
+        },
+        "time": 0.0,
+        "tower": 0
+      },
+      {
+        "op": {
+          "abilities": [
+            "burn",
+            "fire_trail"
+          ],
+          "carrier": "projectile_hit",
+          "depth": 1,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "dps": 2.1,
+            "dur": 3.0,
+            "status": "burn",
+            "trail_dps": 0.7,
+            "trail_dur": 1.0,
+            "trail_r": 0.35
+          },
+          "rune": "fire",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.stone_hit0.fire3.burn",
+          "verb": "mermi sekerek"
+        },
+        "time": 0.5,
+        "tower": 1
+      }
+    ],
+    "final": {
+      "damage": 12.6,
+      "damage_credit": {
+        "0": 6.3,
+        "1": 6.3
+      },
+      "frozen_until": -1.0,
+      "hp": 999987.4,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {},
+      "time": 9.98333333333333
+    },
+    "single": {
+      "single_a": {
+        "damage": 6.3,
+        "damage_credit": {
+          "0": 6.3
+        },
+        "frozen_until": -1.0,
+        "hp": 999993.7,
+        "mana": 0.0,
+        "mana_credit": {},
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      },
+      "single_b": {
+        "damage": 6.3,
+        "damage_credit": {
+          "1": 6.3
+        },
+        "frozen_until": -1.0,
+        "hp": 999993.7,
+        "mana": 0.0,
+        "mana_credit": {},
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      }
+    },
+    "analytic": {
+      "damage": 12.600000000000001,
+      "rule": "independent one-second DoTs, one stack per application"
+    },
+    "tick_events": 6,
+    "distance_tiles": 5.00000000000004,
+    "after_last_application": {
+      "damage": 0.0,
+      "damage_credit": {},
+      "frozen_until": -1.0,
+      "hp": 1000000.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {
+        "burn|r.stone_hit0.fire3.burn": {
+          "dps": 2.1,
+          "gen": 0,
+          "last_drop": "(0.0, 0.0)",
+          "left": 3.0,
+          "next": 1.0,
+          "op": {
+            "abilities": [
+              "burn",
+              "fire_trail"
+            ],
+            "carrier": "projectile_hit",
+            "depth": 1,
+            "family": "ApplyStatus",
+            "grade": 3,
+            "params": {
+              "dps": 2.1,
+              "dur": 3.0,
+              "status": "burn",
+              "trail_dps": 0.7,
+              "trail_dur": 1.0,
+              "trail_r": 0.35
+            },
+            "rune": "fire",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.stone_hit0.fire3.burn",
+            "verb": "mermi sekerek"
+          },
+          "spread": false,
+          "tower": 1
+        },
+        "burn|r.water_hit0.fire3.burn": {
+          "dps": 2.1,
+          "gen": 0,
+          "last_drop": "(0.0, 0.0)",
+          "left": 2.5,
+          "next": 0.499999999999999,
+          "op": {
+            "abilities": [
+              "burn",
+              "fire_trail"
+            ],
+            "carrier": "projectile_hit",
+            "depth": 1,
+            "family": "ApplyStatus",
+            "grade": 3,
+            "params": {
+              "dps": 2.1,
+              "dur": 3.0,
+              "status": "burn",
+              "trail_dps": 0.7,
+              "trail_dur": 1.0,
+              "trail_r": 0.35
+            },
+            "rune": "fire",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.water_hit0.fire3.burn",
+            "verb": "mermi sekerek"
+          },
+          "spread": false,
+          "tower": 0
+        }
+      },
+      "time": 0.5
+    }
+  },
+  {
+    "status": "burn",
+    "case": "simultaneous_identical",
+    "recipes": [
+      "fire3",
+      "fire3"
+    ],
+    "applications": [
+      {
+        "op": {
+          "abilities": [
+            "burn",
+            "fire_trail"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "dps": 3.0,
+            "dur": 3.0,
+            "status": "burn",
+            "trail_dps": 1.0,
+            "trail_dur": 1.0,
+            "trail_r": 0.35
+          },
+          "rune": "fire",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.fire3.burn",
+          "verb": ""
+        },
+        "time": 0.0,
+        "tower": 0
+      },
+      {
+        "op": {
+          "abilities": [
+            "burn",
+            "fire_trail"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "dps": 3.0,
+            "dur": 3.0,
+            "status": "burn",
+            "trail_dps": 1.0,
+            "trail_dur": 1.0,
+            "trail_r": 0.35
+          },
+          "rune": "fire",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.fire3.burn",
+          "verb": ""
+        },
+        "time": 0.0,
+        "tower": 1
+      }
+    ],
+    "final": {
+      "damage": 9.0,
+      "damage_credit": {
+        "0": 9.0
+      },
+      "frozen_until": -1.0,
+      "hp": 999991.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {},
+      "time": 9.98333333333333
+    },
+    "single": {},
+    "analytic": {
+      "damage": 18.0,
+      "rule": "independent one-second DoTs, one stack per application"
+    },
+    "tick_events": 3,
+    "distance_tiles": 5.00000000000004,
+    "after_last_application": {
+      "damage": 0.0,
+      "damage_credit": {},
+      "frozen_until": -1.0,
+      "hp": 1000000.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {
+        "burn|r.fire3.burn": {
+          "dps": 3.0,
+          "gen": 0,
+          "last_drop": "(0.0, 0.0)",
+          "left": 3.0,
+          "next": 1.0,
+          "op": {
+            "abilities": [
+              "burn",
+              "fire_trail"
+            ],
+            "carrier": "",
+            "depth": 0,
+            "family": "ApplyStatus",
+            "grade": 3,
+            "params": {
+              "dps": 3.0,
+              "dur": 3.0,
+              "status": "burn",
+              "trail_dps": 1.0,
+              "trail_dur": 1.0,
+              "trail_r": 0.35
+            },
+            "rune": "fire",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.fire3.burn",
+            "verb": ""
+          },
+          "spread": false,
+          "tower": 0
+        }
+      },
+      "time": 0.0
+    }
+  },
+  {
+    "status": "poison",
+    "case": "identical",
+    "recipes": [
+      "poison3",
+      "poison3"
+    ],
+    "applications": [
+      {
+        "op": {
+          "abilities": [
+            "poison_tick",
+            "toxic_stack",
+            "heal_suppression"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "contagion": 0,
+            "dps": 7.0,
+            "dur": 4.0,
+            "heal_supp": 0.3,
+            "max_stacks": 3.0,
+            "stack_bonus": 0.5,
+            "status": "poison"
+          },
+          "rune": "poison",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.poison3.poison",
+          "verb": ""
+        },
+        "time": 0.0,
+        "tower": 0
+      },
+      {
+        "op": {
+          "abilities": [
+            "poison_tick",
+            "toxic_stack",
+            "heal_suppression"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "contagion": 0,
+            "dps": 7.0,
+            "dur": 4.0,
+            "heal_supp": 0.3,
+            "max_stacks": 3.0,
+            "stack_bonus": 0.5,
+            "status": "poison"
+          },
+          "rune": "poison",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.poison3.poison",
+          "verb": ""
+        },
+        "time": 0.5,
+        "tower": 1
+      }
+    ],
+    "final": {
+      "damage": 42.0,
+      "damage_credit": {
+        "0": 42.0
+      },
+      "frozen_until": -1.0,
+      "hp": 999958.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {},
+      "time": 9.98333333333333
+    },
+    "single": {
+      "single_a": {
+        "damage": 28.0,
+        "damage_credit": {
+          "0": 28.0
+        },
+        "frozen_until": -1.0,
+        "hp": 999972.0,
+        "mana": 0.0,
+        "mana_credit": {},
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      },
+      "single_b": {
+        "damage": 28.0,
+        "damage_credit": {
+          "1": 28.0
+        },
+        "frozen_until": -1.0,
+        "hp": 999972.0,
+        "mana": 0.0,
+        "mana_credit": {},
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      }
+    },
+    "analytic": {
+      "damage": 56.0,
+      "rule": "independent one-second DoTs, one stack per application"
+    },
+    "tick_events": 4,
+    "distance_tiles": 5.00000000000004,
+    "after_last_application": {
+      "damage": 0.0,
+      "damage_credit": {},
+      "frozen_until": -1.0,
+      "hp": 1000000.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {
+        "poison|r.poison3.poison": {
+          "gen": 0,
+          "left": 4.0,
+          "next": 0.499999999999999,
+          "op": {
+            "abilities": [
+              "poison_tick",
+              "toxic_stack",
+              "heal_suppression"
+            ],
+            "carrier": "",
+            "depth": 0,
+            "family": "ApplyStatus",
+            "grade": 3,
+            "params": {
+              "contagion": 0,
+              "dps": 7.0,
+              "dur": 4.0,
+              "heal_supp": 0.3,
+              "max_stacks": 3.0,
+              "stack_bonus": 0.5,
+              "status": "poison"
+            },
+            "rune": "poison",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.poison3.poison",
+            "verb": ""
+          },
+          "spread": false,
+          "stacks": 2,
+          "tower": 0
+        }
+      },
+      "time": 0.5
+    }
+  },
+  {
+    "status": "poison",
+    "case": "different_grade",
+    "recipes": [
+      "poison2",
+      "poison3"
+    ],
+    "applications": [
+      {
+        "op": {
+          "abilities": [
+            "poison_tick",
+            "toxic_stack"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 2,
+          "params": {
+            "contagion": 0,
+            "dps": 5.5,
+            "dur": 4.0,
+            "heal_supp": 0,
+            "max_stacks": 3.0,
+            "stack_bonus": 0.5,
+            "status": "poison"
+          },
+          "rune": "poison",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.poison2.poison",
+          "verb": ""
+        },
+        "time": 0.0,
+        "tower": 0
+      },
+      {
+        "op": {
+          "abilities": [
+            "poison_tick",
+            "toxic_stack",
+            "heal_suppression"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "contagion": 0,
+            "dps": 7.0,
+            "dur": 4.0,
+            "heal_supp": 0.3,
+            "max_stacks": 3.0,
+            "stack_bonus": 0.5,
+            "status": "poison"
+          },
+          "rune": "poison",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.poison3.poison",
+          "verb": ""
+        },
+        "time": 0.5,
+        "tower": 1
+      }
+    ],
+    "final": {
+      "damage": 50.0,
+      "damage_credit": {
+        "0": 22.0,
+        "1": 28.0
+      },
+      "frozen_until": -1.0,
+      "hp": 999950.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {},
+      "time": 9.98333333333333
+    },
+    "single": {
+      "single_a": {
+        "damage": 22.0,
+        "damage_credit": {
+          "0": 22.0
+        },
+        "frozen_until": -1.0,
+        "hp": 999978.0,
+        "mana": 0.0,
+        "mana_credit": {},
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      },
+      "single_b": {
+        "damage": 28.0,
+        "damage_credit": {
+          "1": 28.0
+        },
+        "frozen_until": -1.0,
+        "hp": 999972.0,
+        "mana": 0.0,
+        "mana_credit": {},
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      }
+    },
+    "analytic": {
+      "damage": 50.0,
+      "rule": "independent one-second DoTs, one stack per application"
+    },
+    "tick_events": 8,
+    "distance_tiles": 5.00000000000004,
+    "after_last_application": {
+      "damage": 0.0,
+      "damage_credit": {},
+      "frozen_until": -1.0,
+      "hp": 1000000.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {
+        "poison|r.poison2.poison": {
+          "gen": 0,
+          "left": 3.5,
+          "next": 0.499999999999999,
+          "op": {
+            "abilities": [
+              "poison_tick",
+              "toxic_stack"
+            ],
+            "carrier": "",
+            "depth": 0,
+            "family": "ApplyStatus",
+            "grade": 2,
+            "params": {
+              "contagion": 0,
+              "dps": 5.5,
+              "dur": 4.0,
+              "heal_supp": 0,
+              "max_stacks": 3.0,
+              "stack_bonus": 0.5,
+              "status": "poison"
+            },
+            "rune": "poison",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.poison2.poison",
+            "verb": ""
+          },
+          "spread": false,
+          "stacks": 1,
+          "tower": 0
+        },
+        "poison|r.poison3.poison": {
+          "gen": 0,
+          "left": 4.0,
+          "next": 1.0,
+          "op": {
+            "abilities": [
+              "poison_tick",
+              "toxic_stack",
+              "heal_suppression"
+            ],
+            "carrier": "",
+            "depth": 0,
+            "family": "ApplyStatus",
+            "grade": 3,
+            "params": {
+              "contagion": 0,
+              "dps": 7.0,
+              "dur": 4.0,
+              "heal_supp": 0.3,
+              "max_stacks": 3.0,
+              "stack_bonus": 0.5,
+              "status": "poison"
+            },
+            "rune": "poison",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.poison3.poison",
+            "verb": ""
+          },
+          "spread": false,
+          "stacks": 1,
+          "tower": 1
+        }
+      },
+      "time": 0.5
+    }
+  },
+  {
+    "status": "poison",
+    "case": "different_hosts",
+    "recipes": [
+      "fire3{fire_hit:[poison3]}",
+      "water3{water_hit:[poison3]}"
+    ],
+    "applications": [
+      {
+        "op": {
+          "abilities": [
+            "poison_tick",
+            "toxic_stack",
+            "heal_suppression"
+          ],
+          "carrier": "projectile_hit",
+          "depth": 1,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "contagion": 0,
+            "dps": 4.9,
+            "dur": 4.0,
+            "heal_supp": 0.3,
+            "max_stacks": 3.0,
+            "stack_bonus": 0.5,
+            "status": "poison"
+          },
+          "rune": "poison",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.fire_hit0.poison3.poison",
+          "verb": "mermi sekerek"
+        },
+        "time": 0.0,
+        "tower": 0
+      },
+      {
+        "op": {
+          "abilities": [
+            "poison_tick",
+            "toxic_stack",
+            "heal_suppression"
+          ],
+          "carrier": "projectile_hit",
+          "depth": 1,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "contagion": 0,
+            "dps": 4.9,
+            "dur": 4.0,
+            "heal_supp": 0.3,
+            "max_stacks": 3.0,
+            "stack_bonus": 0.5,
+            "status": "poison"
+          },
+          "rune": "poison",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.water_hit0.poison3.poison",
+          "verb": "mermi sekerek"
+        },
+        "time": 0.5,
+        "tower": 1
+      }
+    ],
+    "final": {
+      "damage": 39.2,
+      "damage_credit": {
+        "0": 19.6,
+        "1": 19.6
+      },
+      "frozen_until": -1.0,
+      "hp": 999960.8,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {},
+      "time": 9.98333333333333
+    },
+    "single": {
+      "single_a": {
+        "damage": 19.6,
+        "damage_credit": {
+          "0": 19.6
+        },
+        "frozen_until": -1.0,
+        "hp": 999980.4,
+        "mana": 0.0,
+        "mana_credit": {},
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      },
+      "single_b": {
+        "damage": 19.6,
+        "damage_credit": {
+          "1": 19.6
+        },
+        "frozen_until": -1.0,
+        "hp": 999980.4,
+        "mana": 0.0,
+        "mana_credit": {},
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      }
+    },
+    "analytic": {
+      "damage": 39.2,
+      "rule": "independent one-second DoTs, one stack per application"
+    },
+    "tick_events": 8,
+    "distance_tiles": 5.00000000000004,
+    "after_last_application": {
+      "damage": 0.0,
+      "damage_credit": {},
+      "frozen_until": -1.0,
+      "hp": 1000000.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {
+        "poison|r.fire_hit0.poison3.poison": {
+          "gen": 0,
+          "left": 3.5,
+          "next": 0.499999999999999,
+          "op": {
+            "abilities": [
+              "poison_tick",
+              "toxic_stack",
+              "heal_suppression"
+            ],
+            "carrier": "projectile_hit",
+            "depth": 1,
+            "family": "ApplyStatus",
+            "grade": 3,
+            "params": {
+              "contagion": 0,
+              "dps": 4.9,
+              "dur": 4.0,
+              "heal_supp": 0.3,
+              "max_stacks": 3.0,
+              "stack_bonus": 0.5,
+              "status": "poison"
+            },
+            "rune": "poison",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.fire_hit0.poison3.poison",
+            "verb": "mermi sekerek"
+          },
+          "spread": false,
+          "stacks": 1,
+          "tower": 0
+        },
+        "poison|r.water_hit0.poison3.poison": {
+          "gen": 0,
+          "left": 4.0,
+          "next": 1.0,
+          "op": {
+            "abilities": [
+              "poison_tick",
+              "toxic_stack",
+              "heal_suppression"
+            ],
+            "carrier": "projectile_hit",
+            "depth": 1,
+            "family": "ApplyStatus",
+            "grade": 3,
+            "params": {
+              "contagion": 0,
+              "dps": 4.9,
+              "dur": 4.0,
+              "heal_supp": 0.3,
+              "max_stacks": 3.0,
+              "stack_bonus": 0.5,
+              "status": "poison"
+            },
+            "rune": "poison",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.water_hit0.poison3.poison",
+            "verb": "mermi sekerek"
+          },
+          "spread": false,
+          "stacks": 1,
+          "tower": 1
+        }
+      },
+      "time": 0.5
+    }
+  },
+  {
+    "status": "poison",
+    "case": "simultaneous_identical",
+    "recipes": [
+      "poison3",
+      "poison3"
+    ],
+    "applications": [
+      {
+        "op": {
+          "abilities": [
+            "poison_tick",
+            "toxic_stack",
+            "heal_suppression"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "contagion": 0,
+            "dps": 7.0,
+            "dur": 4.0,
+            "heal_supp": 0.3,
+            "max_stacks": 3.0,
+            "stack_bonus": 0.5,
+            "status": "poison"
+          },
+          "rune": "poison",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.poison3.poison",
+          "verb": ""
+        },
+        "time": 0.0,
+        "tower": 0
+      },
+      {
+        "op": {
+          "abilities": [
+            "poison_tick",
+            "toxic_stack",
+            "heal_suppression"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "contagion": 0,
+            "dps": 7.0,
+            "dur": 4.0,
+            "heal_supp": 0.3,
+            "max_stacks": 3.0,
+            "stack_bonus": 0.5,
+            "status": "poison"
+          },
+          "rune": "poison",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.poison3.poison",
+          "verb": ""
+        },
+        "time": 0.0,
+        "tower": 1
+      }
+    ],
+    "final": {
+      "damage": 42.0,
+      "damage_credit": {
+        "0": 42.0
+      },
+      "frozen_until": -1.0,
+      "hp": 999958.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {},
+      "time": 9.98333333333333
+    },
+    "single": {},
+    "analytic": {
+      "damage": 56.0,
+      "rule": "independent one-second DoTs, one stack per application"
+    },
+    "tick_events": 4,
+    "distance_tiles": 5.00000000000004,
+    "after_last_application": {
+      "damage": 0.0,
+      "damage_credit": {},
+      "frozen_until": -1.0,
+      "hp": 1000000.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {
+        "poison|r.poison3.poison": {
+          "gen": 0,
+          "left": 4.0,
+          "next": 1.0,
+          "op": {
+            "abilities": [
+              "poison_tick",
+              "toxic_stack",
+              "heal_suppression"
+            ],
+            "carrier": "",
+            "depth": 0,
+            "family": "ApplyStatus",
+            "grade": 3,
+            "params": {
+              "contagion": 0,
+              "dps": 7.0,
+              "dur": 4.0,
+              "heal_supp": 0.3,
+              "max_stacks": 3.0,
+              "stack_bonus": 0.5,
+              "status": "poison"
+            },
+            "rune": "poison",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.poison3.poison",
+            "verb": ""
+          },
+          "spread": false,
+          "stacks": 2,
+          "tower": 0
+        }
+      },
+      "time": 0.0
+    }
+  },
+  {
+    "status": "slow",
+    "case": "identical",
+    "recipes": [
+      "ice3",
+      "ice3"
+    ],
+    "applications": [
+      {
+        "op": {
+          "abilities": [
+            "chill"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "dur": 2.0,
+            "pct": 0.3,
+            "status": "slow"
+          },
+          "rune": "ice",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.ice3.slow",
+          "verb": ""
+        },
+        "time": 0.0,
+        "tower": 0
+      },
+      {
+        "op": {
+          "abilities": [
+            "chill"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "dur": 2.0,
+            "pct": 0.3,
+            "status": "slow"
+          },
+          "rune": "ice",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.ice3.slow",
+          "verb": ""
+        },
+        "time": 0.5,
+        "tower": 1
+      }
+    ],
+    "final": {
+      "damage": 0.0,
+      "damage_credit": {},
+      "frozen_until": -1.0,
+      "hp": 1000000.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {},
+      "time": 9.98333333333333
+    },
+    "single": {
+      "single_a": {
+        "damage": 0.0,
+        "damage_credit": {},
+        "frozen_until": -1.0,
+        "hp": 1000000.0,
+        "mana": 0.0,
+        "mana_credit": {},
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      },
+      "single_b": {
+        "damage": 0.0,
+        "damage_credit": {},
+        "frozen_until": -1.0,
+        "hp": 1000000.0,
+        "mana": 0.0,
+        "mana_credit": {},
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      }
+    },
+    "analytic": {
+      "damage": 0,
+      "mana": 0.0,
+      "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)",
+      "distance_tiles": 4.4675
+    },
+    "tick_events": 0,
+    "distance_tiles": 4.62500000000002,
+    "after_last_application": {
+      "damage": 0.0,
+      "damage_credit": {},
+      "frozen_until": -1.0,
+      "hp": 1000000.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 0.7,
+      "states": {
+        "slow|r.ice3.slow": {
+          "left": 2.0,
+          "op": {
+            "abilities": [
+              "chill"
+            ],
+            "carrier": "",
+            "depth": 0,
+            "family": "ApplyStatus",
+            "grade": 3,
+            "params": {
+              "dur": 2.0,
+              "pct": 0.3,
+              "status": "slow"
+            },
+            "rune": "ice",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.ice3.slow",
+            "verb": ""
+          },
+          "pct": 0.3
+        }
+      },
+      "time": 0.5
+    }
+  },
+  {
+    "status": "slow",
+    "case": "different_grade",
+    "recipes": [
+      "ice2",
+      "ice3"
+    ],
+    "applications": [
+      {
+        "op": {
+          "abilities": [
+            "chill"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 2,
+          "params": {
+            "dur": 1.8,
+            "pct": 0.25,
+            "status": "slow"
+          },
+          "rune": "ice",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.ice2.slow",
+          "verb": ""
+        },
+        "time": 0.0,
+        "tower": 0
+      },
+      {
+        "op": {
+          "abilities": [
+            "chill"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "dur": 2.0,
+            "pct": 0.3,
+            "status": "slow"
+          },
+          "rune": "ice",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.ice3.slow",
+          "verb": ""
+        },
+        "time": 0.5,
+        "tower": 1
+      }
+    ],
+    "final": {
+      "damage": 0.0,
+      "damage_credit": {},
+      "frozen_until": -1.0,
+      "hp": 1000000.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {},
+      "time": 9.98333333333333
+    },
+    "single": {
+      "single_a": {
+        "damage": 0.0,
+        "damage_credit": {},
+        "frozen_until": -1.0,
+        "hp": 1000000.0,
+        "mana": 0.0,
+        "mana_credit": {},
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      },
+      "single_b": {
+        "damage": 0.0,
+        "damage_credit": {},
+        "frozen_until": -1.0,
+        "hp": 1000000.0,
+        "mana": 0.0,
+        "mana_credit": {},
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      }
+    },
+    "analytic": {
+      "damage": 0,
+      "mana": 0.0,
+      "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)",
+      "distance_tiles": 4.52375
+    },
+    "tick_events": 0,
+    "distance_tiles": 4.63750000000002,
+    "after_last_application": {
+      "damage": 0.0,
+      "damage_credit": {},
+      "frozen_until": -1.0,
+      "hp": 1000000.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 0.7,
+      "states": {
+        "slow|r.ice2.slow": {
+          "left": 1.3,
+          "op": {
+            "abilities": [
+              "chill"
+            ],
+            "carrier": "",
+            "depth": 0,
+            "family": "ApplyStatus",
+            "grade": 2,
+            "params": {
+              "dur": 1.8,
+              "pct": 0.25,
+              "status": "slow"
+            },
+            "rune": "ice",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.ice2.slow",
+            "verb": ""
+          },
+          "pct": 0.25
+        },
+        "slow|r.ice3.slow": {
+          "left": 2.0,
+          "op": {
+            "abilities": [
+              "chill"
+            ],
+            "carrier": "",
+            "depth": 0,
+            "family": "ApplyStatus",
+            "grade": 3,
+            "params": {
+              "dur": 2.0,
+              "pct": 0.3,
+              "status": "slow"
+            },
+            "rune": "ice",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.ice3.slow",
+            "verb": ""
+          },
+          "pct": 0.3
+        }
+      },
+      "time": 0.5
+    }
+  },
+  {
+    "status": "slow",
+    "case": "different_hosts",
+    "recipes": [
+      "fire3{fire_hit:[ice3]}",
+      "water3{water_hit:[ice3]}"
+    ],
+    "applications": [
+      {
+        "op": {
+          "abilities": [
+            "chill"
+          ],
+          "carrier": "projectile_hit",
+          "depth": 1,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "dur": 2.0,
+            "pct": 0.255,
+            "status": "slow"
+          },
+          "rune": "ice",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.fire_hit0.ice3.slow",
+          "verb": "mermi sekerek"
+        },
+        "time": 0.0,
+        "tower": 0
+      },
+      {
+        "op": {
+          "abilities": [
+            "chill"
+          ],
+          "carrier": "projectile_hit",
+          "depth": 1,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "dur": 2.0,
+            "pct": 0.255,
+            "status": "slow"
+          },
+          "rune": "ice",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.water_hit0.ice3.slow",
+          "verb": "mermi sekerek"
+        },
+        "time": 0.5,
+        "tower": 1
+      }
+    ],
+    "final": {
+      "damage": 0.0,
+      "damage_credit": {},
+      "frozen_until": -1.0,
+      "hp": 1000000.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {},
+      "time": 9.98333333333333
+    },
+    "single": {
+      "single_a": {
+        "damage": 0.0,
+        "damage_credit": {},
+        "frozen_until": -1.0,
+        "hp": 1000000.0,
+        "mana": 0.0,
+        "mana_credit": {},
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      },
+      "single_b": {
+        "damage": 0.0,
+        "damage_credit": {},
+        "frozen_until": -1.0,
+        "hp": 1000000.0,
+        "mana": 0.0,
+        "mana_credit": {},
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      }
+    },
+    "analytic": {
+      "damage": 0,
+      "mana": 0.0,
+      "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)",
+      "distance_tiles": 4.53876875
+    },
+    "tick_events": 0,
+    "distance_tiles": 4.68125000000003,
+    "after_last_application": {
+      "damage": 0.0,
+      "damage_credit": {},
+      "frozen_until": -1.0,
+      "hp": 1000000.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 0.745,
+      "states": {
+        "slow|r.fire_hit0.ice3.slow": {
+          "left": 1.5,
+          "op": {
+            "abilities": [
+              "chill"
+            ],
+            "carrier": "projectile_hit",
+            "depth": 1,
+            "family": "ApplyStatus",
+            "grade": 3,
+            "params": {
+              "dur": 2.0,
+              "pct": 0.255,
+              "status": "slow"
+            },
+            "rune": "ice",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.fire_hit0.ice3.slow",
+            "verb": "mermi sekerek"
+          },
+          "pct": 0.255
+        },
+        "slow|r.water_hit0.ice3.slow": {
+          "left": 2.0,
+          "op": {
+            "abilities": [
+              "chill"
+            ],
+            "carrier": "projectile_hit",
+            "depth": 1,
+            "family": "ApplyStatus",
+            "grade": 3,
+            "params": {
+              "dur": 2.0,
+              "pct": 0.255,
+              "status": "slow"
+            },
+            "rune": "ice",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.water_hit0.ice3.slow",
+            "verb": "mermi sekerek"
+          },
+          "pct": 0.255
+        }
+      },
+      "time": 0.5
+    }
+  },
+  {
+    "status": "slow",
+    "case": "simultaneous_identical",
+    "recipes": [
+      "ice3",
+      "ice3"
+    ],
+    "applications": [
+      {
+        "op": {
+          "abilities": [
+            "chill"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "dur": 2.0,
+            "pct": 0.3,
+            "status": "slow"
+          },
+          "rune": "ice",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.ice3.slow",
+          "verb": ""
+        },
+        "time": 0.0,
+        "tower": 0
+      },
+      {
+        "op": {
+          "abilities": [
+            "chill"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "dur": 2.0,
+            "pct": 0.3,
+            "status": "slow"
+          },
+          "rune": "ice",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.ice3.slow",
+          "verb": ""
+        },
+        "time": 0.0,
+        "tower": 1
+      }
+    ],
+    "final": {
+      "damage": 0.0,
+      "damage_credit": {},
+      "frozen_until": -1.0,
+      "hp": 1000000.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {},
+      "time": 9.98333333333333
+    },
+    "single": {},
+    "analytic": {
+      "damage": 0,
+      "mana": 0.0,
+      "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)",
+      "distance_tiles": 4.49
+    },
+    "tick_events": 0,
+    "distance_tiles": 4.70000000000003,
+    "after_last_application": {
+      "damage": 0.0,
+      "damage_credit": {},
+      "frozen_until": -1.0,
+      "hp": 1000000.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 0.7,
+      "states": {
+        "slow|r.ice3.slow": {
+          "left": 2.0,
+          "op": {
+            "abilities": [
+              "chill"
+            ],
+            "carrier": "",
+            "depth": 0,
+            "family": "ApplyStatus",
+            "grade": 3,
+            "params": {
+              "dur": 2.0,
+              "pct": 0.3,
+              "status": "slow"
+            },
+            "rune": "ice",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.ice3.slow",
+            "verb": ""
+          },
+          "pct": 0.3
+        }
+      },
+      "time": 0.0
+    }
+  },
+  {
+    "status": "cold",
+    "case": "identical",
+    "recipes": [
+      "ice3",
+      "ice3"
+    ],
+    "applications": [
+      {
+        "op": {
+          "abilities": [
+            "freeze"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "freeze": 1.0,
+            "nova_r": 0,
+            "per_hit": 1.0,
+            "shard_dmg": 0.0,
+            "shards": 0,
+            "status": "cold",
+            "threshold": 3.0
+          },
+          "rune": "ice",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.ice3.cold",
+          "verb": ""
+        },
+        "time": 0.0,
+        "tower": 0
+      },
+      {
+        "op": {
+          "abilities": [
+            "freeze"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "freeze": 1.0,
+            "nova_r": 0,
+            "per_hit": 1.0,
+            "shard_dmg": 0.0,
+            "shards": 0,
+            "status": "cold",
+            "threshold": 3.0
+          },
+          "rune": "ice",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.ice3.cold",
+          "verb": ""
+        },
+        "time": 0.5,
+        "tower": 1
+      }
+    ],
+    "final": {
+      "damage": 0.0,
+      "damage_credit": {},
+      "frozen_until": -1.0,
+      "hp": 1000000.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {},
+      "time": 9.98333333333333
+    },
+    "single": {
+      "single_a": {
+        "damage": 0.0,
+        "damage_credit": {},
+        "frozen_until": -1.0,
+        "hp": 1000000.0,
+        "mana": 0.0,
+        "mana_credit": {},
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      },
+      "single_b": {
+        "damage": 0.0,
+        "damage_credit": {},
+        "frozen_until": -1.0,
+        "hp": 1000000.0,
+        "mana": 0.0,
+        "mana_credit": {},
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      }
+    },
+    "analytic": {
+      "damage": 0,
+      "mana": 0.0,
+      "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+    },
+    "tick_events": 0,
+    "distance_tiles": 5.00000000000004,
+    "after_last_application": {
+      "damage": 0.0,
+      "damage_credit": {},
+      "frozen_until": -1.0,
+      "hp": 1000000.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {
+        "cold|r.ice3.cold": {
+          "left": 4.0,
+          "op": {
+            "abilities": [
+              "freeze"
+            ],
+            "carrier": "",
+            "depth": 0,
+            "family": "ApplyStatus",
+            "grade": 3,
+            "params": {
+              "freeze": 1.0,
+              "nova_r": 0,
+              "per_hit": 1.0,
+              "shard_dmg": 0.0,
+              "shards": 0,
+              "status": "cold",
+              "threshold": 3.0
+            },
+            "rune": "ice",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.ice3.cold",
+            "verb": ""
+          },
+          "stacks": 2
+        }
+      },
+      "time": 0.5
+    }
+  },
+  {
+    "status": "cold",
+    "case": "different_grade",
+    "recipes": [
+      "ice3",
+      "ice4"
+    ],
+    "applications": [
+      {
+        "op": {
+          "abilities": [
+            "freeze"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "freeze": 1.0,
+            "nova_r": 0,
+            "per_hit": 1.0,
+            "shard_dmg": 0.0,
+            "shards": 0,
+            "status": "cold",
+            "threshold": 3.0
+          },
+          "rune": "ice",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.ice3.cold",
+          "verb": ""
+        },
+        "time": 0.0,
+        "tower": 0
+      },
+      {
+        "op": {
+          "abilities": [
+            "freeze",
+            "ice_shards"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 4,
+          "params": {
+            "freeze": 1.1,
+            "nova_r": 0,
+            "per_hit": 1.0,
+            "shard_dmg": 10.0,
+            "shards": 3.0,
+            "status": "cold",
+            "threshold": 3.0
+          },
+          "rune": "ice",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.ice4.cold",
+          "verb": ""
+        },
+        "time": 0.5,
+        "tower": 1
+      }
+    ],
+    "final": {
+      "damage": 0.0,
+      "damage_credit": {},
+      "frozen_until": -1.0,
+      "hp": 1000000.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {},
+      "time": 9.98333333333333
+    },
+    "single": {
+      "single_a": {
+        "damage": 0.0,
+        "damage_credit": {},
+        "frozen_until": -1.0,
+        "hp": 1000000.0,
+        "mana": 0.0,
+        "mana_credit": {},
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      },
+      "single_b": {
+        "damage": 0.0,
+        "damage_credit": {},
+        "frozen_until": -1.0,
+        "hp": 1000000.0,
+        "mana": 0.0,
+        "mana_credit": {},
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      }
+    },
+    "analytic": {
+      "damage": 0,
+      "mana": 0.0,
+      "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+    },
+    "tick_events": 0,
+    "distance_tiles": 5.00000000000004,
+    "after_last_application": {
+      "damage": 0.0,
+      "damage_credit": {},
+      "frozen_until": -1.0,
+      "hp": 1000000.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {
+        "cold|r.ice3.cold": {
+          "left": 3.5,
+          "op": {
+            "abilities": [
+              "freeze"
+            ],
+            "carrier": "",
+            "depth": 0,
+            "family": "ApplyStatus",
+            "grade": 3,
+            "params": {
+              "freeze": 1.0,
+              "nova_r": 0,
+              "per_hit": 1.0,
+              "shard_dmg": 0.0,
+              "shards": 0,
+              "status": "cold",
+              "threshold": 3.0
+            },
+            "rune": "ice",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.ice3.cold",
+            "verb": ""
+          },
+          "stacks": 1
+        },
+        "cold|r.ice4.cold": {
+          "left": 4.0,
+          "op": {
+            "abilities": [
+              "freeze",
+              "ice_shards"
+            ],
+            "carrier": "",
+            "depth": 0,
+            "family": "ApplyStatus",
+            "grade": 4,
+            "params": {
+              "freeze": 1.1,
+              "nova_r": 0,
+              "per_hit": 1.0,
+              "shard_dmg": 10.0,
+              "shards": 3.0,
+              "status": "cold",
+              "threshold": 3.0
+            },
+            "rune": "ice",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.ice4.cold",
+            "verb": ""
+          },
+          "stacks": 1
+        }
+      },
+      "time": 0.5
+    }
+  },
+  {
+    "status": "cold",
+    "case": "different_hosts",
+    "recipes": [
+      "fire3{fire_hit:[ice3]}",
+      "water3{water_hit:[ice3]}"
+    ],
+    "applications": [
+      {
+        "op": {
+          "abilities": [
+            "freeze"
+          ],
+          "carrier": "projectile_hit",
+          "depth": 1,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "freeze": 1.0,
+            "nova_r": 0,
+            "per_hit": 1.0,
+            "shard_dmg": 0.0,
+            "shards": 0,
+            "status": "cold",
+            "threshold": 3.0
+          },
+          "rune": "ice",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.fire_hit0.ice3.cold",
+          "verb": "mermi sekerek"
+        },
+        "time": 0.0,
+        "tower": 0
+      },
+      {
+        "op": {
+          "abilities": [
+            "freeze"
+          ],
+          "carrier": "projectile_hit",
+          "depth": 1,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "freeze": 1.0,
+            "nova_r": 0,
+            "per_hit": 1.0,
+            "shard_dmg": 0.0,
+            "shards": 0,
+            "status": "cold",
+            "threshold": 3.0
+          },
+          "rune": "ice",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.water_hit0.ice3.cold",
+          "verb": "mermi sekerek"
+        },
+        "time": 0.5,
+        "tower": 1
+      }
+    ],
+    "final": {
+      "damage": 0.0,
+      "damage_credit": {},
+      "frozen_until": -1.0,
+      "hp": 1000000.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {},
+      "time": 9.98333333333333
+    },
+    "single": {
+      "single_a": {
+        "damage": 0.0,
+        "damage_credit": {},
+        "frozen_until": -1.0,
+        "hp": 1000000.0,
+        "mana": 0.0,
+        "mana_credit": {},
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      },
+      "single_b": {
+        "damage": 0.0,
+        "damage_credit": {},
+        "frozen_until": -1.0,
+        "hp": 1000000.0,
+        "mana": 0.0,
+        "mana_credit": {},
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      }
+    },
+    "analytic": {
+      "damage": 0,
+      "mana": 0.0,
+      "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+    },
+    "tick_events": 0,
+    "distance_tiles": 5.00000000000004,
+    "after_last_application": {
+      "damage": 0.0,
+      "damage_credit": {},
+      "frozen_until": -1.0,
+      "hp": 1000000.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {
+        "cold|r.fire_hit0.ice3.cold": {
+          "left": 3.5,
+          "op": {
+            "abilities": [
+              "freeze"
+            ],
+            "carrier": "projectile_hit",
+            "depth": 1,
+            "family": "ApplyStatus",
+            "grade": 3,
+            "params": {
+              "freeze": 1.0,
+              "nova_r": 0,
+              "per_hit": 1.0,
+              "shard_dmg": 0.0,
+              "shards": 0,
+              "status": "cold",
+              "threshold": 3.0
+            },
+            "rune": "ice",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.fire_hit0.ice3.cold",
+            "verb": "mermi sekerek"
+          },
+          "stacks": 1
+        },
+        "cold|r.water_hit0.ice3.cold": {
+          "left": 4.0,
+          "op": {
+            "abilities": [
+              "freeze"
+            ],
+            "carrier": "projectile_hit",
+            "depth": 1,
+            "family": "ApplyStatus",
+            "grade": 3,
+            "params": {
+              "freeze": 1.0,
+              "nova_r": 0,
+              "per_hit": 1.0,
+              "shard_dmg": 0.0,
+              "shards": 0,
+              "status": "cold",
+              "threshold": 3.0
+            },
+            "rune": "ice",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.water_hit0.ice3.cold",
+            "verb": "mermi sekerek"
+          },
+          "stacks": 1
+        }
+      },
+      "time": 0.5
+    }
+  },
+  {
+    "status": "cold",
+    "case": "simultaneous_identical",
+    "recipes": [
+      "ice3",
+      "ice3"
+    ],
+    "applications": [
+      {
+        "op": {
+          "abilities": [
+            "freeze"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "freeze": 1.0,
+            "nova_r": 0,
+            "per_hit": 1.0,
+            "shard_dmg": 0.0,
+            "shards": 0,
+            "status": "cold",
+            "threshold": 3.0
+          },
+          "rune": "ice",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.ice3.cold",
+          "verb": ""
+        },
+        "time": 0.0,
+        "tower": 0
+      },
+      {
+        "op": {
+          "abilities": [
+            "freeze"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "freeze": 1.0,
+            "nova_r": 0,
+            "per_hit": 1.0,
+            "shard_dmg": 0.0,
+            "shards": 0,
+            "status": "cold",
+            "threshold": 3.0
+          },
+          "rune": "ice",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.ice3.cold",
+          "verb": ""
+        },
+        "time": 0.0,
+        "tower": 1
+      }
+    ],
+    "final": {
+      "damage": 0.0,
+      "damage_credit": {},
+      "frozen_until": -1.0,
+      "hp": 1000000.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {},
+      "time": 9.98333333333333
+    },
+    "single": {},
+    "analytic": {
+      "damage": 0,
+      "mana": 0.0,
+      "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+    },
+    "tick_events": 0,
+    "distance_tiles": 5.00000000000004,
+    "after_last_application": {
+      "damage": 0.0,
+      "damage_credit": {},
+      "frozen_until": -1.0,
+      "hp": 1000000.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {
+        "cold|r.ice3.cold": {
+          "left": 4.0,
+          "op": {
+            "abilities": [
+              "freeze"
+            ],
+            "carrier": "",
+            "depth": 0,
+            "family": "ApplyStatus",
+            "grade": 3,
+            "params": {
+              "freeze": 1.0,
+              "nova_r": 0,
+              "per_hit": 1.0,
+              "shard_dmg": 0.0,
+              "shards": 0,
+              "status": "cold",
+              "threshold": 3.0
+            },
+            "rune": "ice",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.ice3.cold",
+            "verb": ""
+          },
+          "stacks": 2
+        }
+      },
+      "time": 0.0
+    }
+  },
+  {
+    "status": "bleed",
+    "case": "identical",
+    "recipes": [
+      "blood3",
+      "blood3"
+    ],
+    "applications": [
+      {
+        "op": {
+          "abilities": [
+            "bleed",
+            "intensity"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "dur": 4.0,
+            "int_step": 0.25,
+            "max_int": 3.0,
+            "per_tile": 7.5,
+            "rupture": 0.0,
+            "status": "bleed"
+          },
+          "rune": "blood",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.blood3.bleed",
+          "verb": ""
+        },
+        "time": 0.0,
+        "tower": 0
+      },
+      {
+        "op": {
+          "abilities": [
+            "bleed",
+            "intensity"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "dur": 4.0,
+            "int_step": 0.25,
+            "max_int": 3.0,
+            "per_tile": 7.5,
+            "rupture": 0.0,
+            "status": "bleed"
+          },
+          "rune": "blood",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.blood3.bleed",
+          "verb": ""
+        },
+        "time": 0.5,
+        "tower": 1
+      }
+    ],
+    "final": {
+      "damage": 20.625,
+      "damage_credit": {
+        "0": 20.625
+      },
+      "frozen_until": -1.0,
+      "hp": 999979.375,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {},
+      "time": 9.98333333333333
+    },
+    "single": {
+      "single_a": {
+        "damage": 15.0,
+        "damage_credit": {
+          "0": 15.0
+        },
+        "frozen_until": -1.0,
+        "hp": 999985.0,
+        "mana": 0.0,
+        "mana_credit": {},
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      },
+      "single_b": {
+        "damage": 15.0,
+        "damage_credit": {
+          "1": 15.0
+        },
+        "frozen_until": -1.0,
+        "hp": 999985.0,
+        "mana": 0.0,
+        "mana_credit": {},
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      }
+    },
+    "analytic": {
+      "damage": 30.0,
+      "rule": "independent per-tile bleed at 0.5 tiles/s"
+    },
+    "tick_events": 0,
+    "distance_tiles": 5.00000000000004,
+    "after_last_application": {
+      "damage": 1.875,
+      "damage_credit": {
+        "0": 1.875
+      },
+      "frozen_until": -1.0,
+      "hp": 999998.125,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {
+        "bleed|r.blood3.bleed": {
+          "acc": 0.25,
+          "gen": 0,
+          "int": 2,
+          "left": 4.0,
+          "op": {
+            "abilities": [
+              "bleed",
+              "intensity"
+            ],
+            "carrier": "",
+            "depth": 0,
+            "family": "ApplyStatus",
+            "grade": 3,
+            "params": {
+              "dur": 4.0,
+              "int_step": 0.25,
+              "max_int": 3.0,
+              "per_tile": 7.5,
+              "rupture": 0.0,
+              "status": "bleed"
+            },
+            "rune": "blood",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.blood3.bleed",
+            "verb": ""
+          },
+          "tower": 0
+        }
+      },
+      "time": 0.5
+    }
+  },
+  {
+    "status": "bleed",
+    "case": "different_grade",
+    "recipes": [
+      "blood2",
+      "blood3"
+    ],
+    "applications": [
+      {
+        "op": {
+          "abilities": [
+            "bleed",
+            "intensity"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 2,
+          "params": {
+            "dur": 4.0,
+            "int_step": 0.25,
+            "max_int": 3.0,
+            "per_tile": 5.5,
+            "rupture": 0.0,
+            "status": "bleed"
+          },
+          "rune": "blood",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.blood2.bleed",
+          "verb": ""
+        },
+        "time": 0.0,
+        "tower": 0
+      },
+      {
+        "op": {
+          "abilities": [
+            "bleed",
+            "intensity"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "dur": 4.0,
+            "int_step": 0.25,
+            "max_int": 3.0,
+            "per_tile": 7.5,
+            "rupture": 0.0,
+            "status": "bleed"
+          },
+          "rune": "blood",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.blood3.bleed",
+          "verb": ""
+        },
+        "time": 0.5,
+        "tower": 1
+      }
+    ],
+    "final": {
+      "damage": 26.0,
+      "damage_credit": {
+        "0": 11.0,
+        "1": 15.0
+      },
+      "frozen_until": -1.0,
+      "hp": 999974.000000013,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {},
+      "time": 9.98333333333333
+    },
+    "single": {
+      "single_a": {
+        "damage": 11.0,
+        "damage_credit": {
+          "0": 11.0
+        },
+        "frozen_until": -1.0,
+        "hp": 999989.000000013,
+        "mana": 0.0,
+        "mana_credit": {},
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      },
+      "single_b": {
+        "damage": 15.0,
+        "damage_credit": {
+          "1": 15.0
+        },
+        "frozen_until": -1.0,
+        "hp": 999985.0,
+        "mana": 0.0,
+        "mana_credit": {},
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      }
+    },
+    "analytic": {
+      "damage": 26.0,
+      "rule": "independent per-tile bleed at 0.5 tiles/s"
+    },
+    "tick_events": 0,
+    "distance_tiles": 5.00000000000004,
+    "after_last_application": {
+      "damage": 1.375,
+      "damage_credit": {
+        "0": 1.375
+      },
+      "frozen_until": -1.0,
+      "hp": 999998.625000002,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {
+        "bleed|r.blood2.bleed": {
+          "acc": 0.25,
+          "gen": 0,
+          "int": 1,
+          "left": 3.5,
+          "op": {
+            "abilities": [
+              "bleed",
+              "intensity"
+            ],
+            "carrier": "",
+            "depth": 0,
+            "family": "ApplyStatus",
+            "grade": 2,
+            "params": {
+              "dur": 4.0,
+              "int_step": 0.25,
+              "max_int": 3.0,
+              "per_tile": 5.5,
+              "rupture": 0.0,
+              "status": "bleed"
+            },
+            "rune": "blood",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.blood2.bleed",
+            "verb": ""
+          },
+          "tower": 0
+        },
+        "bleed|r.blood3.bleed": {
+          "acc": 0.0,
+          "gen": 0,
+          "int": 1,
+          "left": 4.0,
+          "op": {
+            "abilities": [
+              "bleed",
+              "intensity"
+            ],
+            "carrier": "",
+            "depth": 0,
+            "family": "ApplyStatus",
+            "grade": 3,
+            "params": {
+              "dur": 4.0,
+              "int_step": 0.25,
+              "max_int": 3.0,
+              "per_tile": 7.5,
+              "rupture": 0.0,
+              "status": "bleed"
+            },
+            "rune": "blood",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.blood3.bleed",
+            "verb": ""
+          },
+          "tower": 1
+        }
+      },
+      "time": 0.5
+    }
+  },
+  {
+    "status": "bleed",
+    "case": "different_hosts",
+    "recipes": [
+      "fire3{fire_hit:[blood3]}",
+      "water3{water_hit:[blood3]}"
+    ],
+    "applications": [
+      {
+        "op": {
+          "abilities": [
+            "bleed",
+            "intensity"
+          ],
+          "carrier": "projectile_hit",
+          "depth": 1,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "dur": 4.0,
+            "int_step": 0.25,
+            "max_int": 3.0,
+            "per_tile": 5.25,
+            "rupture": 0.0,
+            "status": "bleed"
+          },
+          "rune": "blood",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.fire_hit0.blood3.bleed",
+          "verb": "mermi sekerek"
+        },
+        "time": 0.0,
+        "tower": 0
+      },
+      {
+        "op": {
+          "abilities": [
+            "bleed",
+            "intensity"
+          ],
+          "carrier": "projectile_hit",
+          "depth": 1,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "dur": 4.0,
+            "int_step": 0.25,
+            "max_int": 3.0,
+            "per_tile": 5.25,
+            "rupture": 0.0,
+            "status": "bleed"
+          },
+          "rune": "blood",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.water_hit0.blood3.bleed",
+          "verb": "mermi sekerek"
+        },
+        "time": 0.5,
+        "tower": 1
+      }
+    ],
+    "final": {
+      "damage": 20.9999999999998,
+      "damage_credit": {
+        "0": 10.5,
+        "1": 10.5
+      },
+      "frozen_until": -1.0,
+      "hp": 999979.000000022,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {},
+      "time": 9.98333333333333
+    },
+    "single": {
+      "single_a": {
+        "damage": 10.5,
+        "damage_credit": {
+          "0": 10.5
+        },
+        "frozen_until": -1.0,
+        "hp": 999989.500000011,
+        "mana": 0.0,
+        "mana_credit": {},
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      },
+      "single_b": {
+        "damage": 10.5,
+        "damage_credit": {
+          "1": 10.5
+        },
+        "frozen_until": -1.0,
+        "hp": 999989.500000011,
+        "mana": 0.0,
+        "mana_credit": {},
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      }
+    },
+    "analytic": {
+      "damage": 21.0,
+      "rule": "independent per-tile bleed at 0.5 tiles/s"
+    },
+    "tick_events": 0,
+    "distance_tiles": 5.00000000000004,
+    "after_last_application": {
+      "damage": 1.3125,
+      "damage_credit": {
+        "0": 1.3125
+      },
+      "frozen_until": -1.0,
+      "hp": 999998.687500001,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {
+        "bleed|r.fire_hit0.blood3.bleed": {
+          "acc": 0.25,
+          "gen": 0,
+          "int": 1,
+          "left": 3.5,
+          "op": {
+            "abilities": [
+              "bleed",
+              "intensity"
+            ],
+            "carrier": "projectile_hit",
+            "depth": 1,
+            "family": "ApplyStatus",
+            "grade": 3,
+            "params": {
+              "dur": 4.0,
+              "int_step": 0.25,
+              "max_int": 3.0,
+              "per_tile": 5.25,
+              "rupture": 0.0,
+              "status": "bleed"
+            },
+            "rune": "blood",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.fire_hit0.blood3.bleed",
+            "verb": "mermi sekerek"
+          },
+          "tower": 0
+        },
+        "bleed|r.water_hit0.blood3.bleed": {
+          "acc": 0.0,
+          "gen": 0,
+          "int": 1,
+          "left": 4.0,
+          "op": {
+            "abilities": [
+              "bleed",
+              "intensity"
+            ],
+            "carrier": "projectile_hit",
+            "depth": 1,
+            "family": "ApplyStatus",
+            "grade": 3,
+            "params": {
+              "dur": 4.0,
+              "int_step": 0.25,
+              "max_int": 3.0,
+              "per_tile": 5.25,
+              "rupture": 0.0,
+              "status": "bleed"
+            },
+            "rune": "blood",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.water_hit0.blood3.bleed",
+            "verb": "mermi sekerek"
+          },
+          "tower": 1
+        }
+      },
+      "time": 0.5
+    }
+  },
+  {
+    "status": "bleed",
+    "case": "simultaneous_identical",
+    "recipes": [
+      "blood3",
+      "blood3"
+    ],
+    "applications": [
+      {
+        "op": {
+          "abilities": [
+            "bleed",
+            "intensity"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "dur": 4.0,
+            "int_step": 0.25,
+            "max_int": 3.0,
+            "per_tile": 7.5,
+            "rupture": 0.0,
+            "status": "bleed"
+          },
+          "rune": "blood",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.blood3.bleed",
+          "verb": ""
+        },
+        "time": 0.0,
+        "tower": 0
+      },
+      {
+        "op": {
+          "abilities": [
+            "bleed",
+            "intensity"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "dur": 4.0,
+            "int_step": 0.25,
+            "max_int": 3.0,
+            "per_tile": 7.5,
+            "rupture": 0.0,
+            "status": "bleed"
+          },
+          "rune": "blood",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.blood3.bleed",
+          "verb": ""
+        },
+        "time": 0.0,
+        "tower": 1
+      }
+    ],
+    "final": {
+      "damage": 18.75,
+      "damage_credit": {
+        "0": 18.75
+      },
+      "frozen_until": -1.0,
+      "hp": 999981.25,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {},
+      "time": 9.98333333333333
+    },
+    "single": {},
+    "analytic": {
+      "damage": 30.0,
+      "rule": "independent per-tile bleed at 0.5 tiles/s"
+    },
+    "tick_events": 0,
+    "distance_tiles": 5.00000000000004,
+    "after_last_application": {
+      "damage": 0.0,
+      "damage_credit": {},
+      "frozen_until": -1.0,
+      "hp": 1000000.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {
+        "bleed|r.blood3.bleed": {
+          "acc": 0.0,
+          "gen": 0,
+          "int": 2,
+          "left": 4.0,
+          "op": {
+            "abilities": [
+              "bleed",
+              "intensity"
+            ],
+            "carrier": "",
+            "depth": 0,
+            "family": "ApplyStatus",
+            "grade": 3,
+            "params": {
+              "dur": 4.0,
+              "int_step": 0.25,
+              "max_int": 3.0,
+              "per_tile": 7.5,
+              "rupture": 0.0,
+              "status": "bleed"
+            },
+            "rune": "blood",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.blood3.bleed",
+            "verb": ""
+          },
+          "tower": 0
+        }
+      },
+      "time": 0.0
+    }
+  },
+  {
+    "status": "wet",
+    "case": "identical",
+    "recipes": [
+      "water3",
+      "water3"
+    ],
+    "applications": [
+      {
+        "op": {
+          "abilities": [
+            "wet"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "dur": 3.0,
+            "status": "wet"
+          },
+          "rune": "water",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.water3.wet",
+          "verb": ""
+        },
+        "time": 0.0,
+        "tower": 0
+      },
+      {
+        "op": {
+          "abilities": [
+            "wet"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "dur": 3.0,
+            "status": "wet"
+          },
+          "rune": "water",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.water3.wet",
+          "verb": ""
+        },
+        "time": 0.5,
+        "tower": 1
+      }
+    ],
+    "final": {
+      "damage": 65.0,
+      "damage_credit": {
+        "9": 65.0
+      },
+      "frozen_until": -1.0,
+      "hp": 999935.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {},
+      "time": 9.98333333333333
+    },
+    "single": {
+      "single_a": {
+        "damage": 65.0,
+        "damage_credit": {
+          "9": 65.0
+        },
+        "frozen_until": -1.0,
+        "hp": 999935.0,
+        "mana": 0.0,
+        "mana_credit": {},
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      },
+      "single_b": {
+        "damage": 65.0,
+        "damage_credit": {
+          "9": 65.0
+        },
+        "frozen_until": -1.0,
+        "hp": 999935.0,
+        "mana": 0.0,
+        "mana_credit": {},
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      }
+    },
+    "analytic": {
+      "damage": 87.5,
+      "mana": 0.0,
+      "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+    },
+    "tick_events": 0,
+    "distance_tiles": 5.00000000000004,
+    "after_last_application": {
+      "damage": 0.0,
+      "damage_credit": {},
+      "frozen_until": -1.0,
+      "hp": 1000000.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {
+        "wet|r.water3.wet": {
+          "left": 3.0,
+          "op": {
+            "abilities": [
+              "wet"
+            ],
+            "carrier": "",
+            "depth": 0,
+            "family": "ApplyStatus",
+            "grade": 3,
+            "params": {
+              "dur": 3.0,
+              "status": "wet"
+            },
+            "rune": "water",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.water3.wet",
+            "verb": ""
+          },
+          "pct": 0.0
+        }
+      },
+      "time": 0.5
+    }
+  },
+  {
+    "status": "wet",
+    "case": "different_grade",
+    "recipes": [
+      "water2",
+      "water3"
+    ],
+    "applications": [
+      {
+        "op": {
+          "abilities": [
+            "wet"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 2,
+          "params": {
+            "dur": 3.0,
+            "status": "wet"
+          },
+          "rune": "water",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.water2.wet",
+          "verb": ""
+        },
+        "time": 0.0,
+        "tower": 0
+      },
+      {
+        "op": {
+          "abilities": [
+            "wet"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "dur": 3.0,
+            "status": "wet"
+          },
+          "rune": "water",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.water3.wet",
+          "verb": ""
+        },
+        "time": 0.5,
+        "tower": 1
+      }
+    ],
+    "final": {
+      "damage": 65.0,
+      "damage_credit": {
+        "9": 65.0
+      },
+      "frozen_until": -1.0,
+      "hp": 999935.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {},
+      "time": 9.98333333333333
+    },
+    "single": {
+      "single_a": {
+        "damage": 65.0,
+        "damage_credit": {
+          "9": 65.0
+        },
+        "frozen_until": -1.0,
+        "hp": 999935.0,
+        "mana": 0.0,
+        "mana_credit": {},
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      },
+      "single_b": {
+        "damage": 65.0,
+        "damage_credit": {
+          "9": 65.0
+        },
+        "frozen_until": -1.0,
+        "hp": 999935.0,
+        "mana": 0.0,
+        "mana_credit": {},
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      }
+    },
+    "analytic": {
+      "damage": 87.5,
+      "mana": 0.0,
+      "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+    },
+    "tick_events": 0,
+    "distance_tiles": 5.00000000000004,
+    "after_last_application": {
+      "damage": 0.0,
+      "damage_credit": {},
+      "frozen_until": -1.0,
+      "hp": 1000000.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {
+        "wet|r.water2.wet": {
+          "left": 2.5,
+          "op": {
+            "abilities": [
+              "wet"
+            ],
+            "carrier": "",
+            "depth": 0,
+            "family": "ApplyStatus",
+            "grade": 2,
+            "params": {
+              "dur": 3.0,
+              "status": "wet"
+            },
+            "rune": "water",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.water2.wet",
+            "verb": ""
+          },
+          "pct": 0.0
+        },
+        "wet|r.water3.wet": {
+          "left": 3.0,
+          "op": {
+            "abilities": [
+              "wet"
+            ],
+            "carrier": "",
+            "depth": 0,
+            "family": "ApplyStatus",
+            "grade": 3,
+            "params": {
+              "dur": 3.0,
+              "status": "wet"
+            },
+            "rune": "water",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.water3.wet",
+            "verb": ""
+          },
+          "pct": 0.0
+        }
+      },
+      "time": 0.5
+    }
+  },
+  {
+    "status": "wet",
+    "case": "different_hosts",
+    "recipes": [
+      "fire3{fire_hit:[water3]}",
+      "stone3{stone_hit:[water3]}"
+    ],
+    "applications": [
+      {
+        "op": {
+          "abilities": [
+            "wet"
+          ],
+          "carrier": "projectile_hit",
+          "depth": 1,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "dur": 3.0,
+            "status": "wet"
+          },
+          "rune": "water",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.fire_hit0.water3.wet",
+          "verb": "mermi sekerek"
+        },
+        "time": 0.0,
+        "tower": 0
+      },
+      {
+        "op": {
+          "abilities": [
+            "wet"
+          ],
+          "carrier": "projectile_hit",
+          "depth": 1,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "dur": 3.0,
+            "status": "wet"
+          },
+          "rune": "water",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.stone_hit0.water3.wet",
+          "verb": "mermi sekerek"
+        },
+        "time": 0.5,
+        "tower": 1
+      }
+    ],
+    "final": {
+      "damage": 65.0,
+      "damage_credit": {
+        "9": 65.0
+      },
+      "frozen_until": -1.0,
+      "hp": 999935.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {},
+      "time": 9.98333333333333
+    },
+    "single": {
+      "single_a": {
+        "damage": 65.0,
+        "damage_credit": {
+          "9": 65.0
+        },
+        "frozen_until": -1.0,
+        "hp": 999935.0,
+        "mana": 0.0,
+        "mana_credit": {},
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      },
+      "single_b": {
+        "damage": 65.0,
+        "damage_credit": {
+          "9": 65.0
+        },
+        "frozen_until": -1.0,
+        "hp": 999935.0,
+        "mana": 0.0,
+        "mana_credit": {},
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      }
+    },
+    "analytic": {
+      "damage": 87.5,
+      "mana": 0.0,
+      "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+    },
+    "tick_events": 0,
+    "distance_tiles": 5.00000000000004,
+    "after_last_application": {
+      "damage": 0.0,
+      "damage_credit": {},
+      "frozen_until": -1.0,
+      "hp": 1000000.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {
+        "wet|r.fire_hit0.water3.wet": {
+          "left": 2.5,
+          "op": {
+            "abilities": [
+              "wet"
+            ],
+            "carrier": "projectile_hit",
+            "depth": 1,
+            "family": "ApplyStatus",
+            "grade": 3,
+            "params": {
+              "dur": 3.0,
+              "status": "wet"
+            },
+            "rune": "water",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.fire_hit0.water3.wet",
+            "verb": "mermi sekerek"
+          },
+          "pct": 0.0
+        },
+        "wet|r.stone_hit0.water3.wet": {
+          "left": 3.0,
+          "op": {
+            "abilities": [
+              "wet"
+            ],
+            "carrier": "projectile_hit",
+            "depth": 1,
+            "family": "ApplyStatus",
+            "grade": 3,
+            "params": {
+              "dur": 3.0,
+              "status": "wet"
+            },
+            "rune": "water",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.stone_hit0.water3.wet",
+            "verb": "mermi sekerek"
+          },
+          "pct": 0.0
+        }
+      },
+      "time": 0.5
+    }
+  },
+  {
+    "status": "wet",
+    "case": "simultaneous_identical",
+    "recipes": [
+      "water3",
+      "water3"
+    ],
+    "applications": [
+      {
+        "op": {
+          "abilities": [
+            "wet"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "dur": 3.0,
+            "status": "wet"
+          },
+          "rune": "water",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.water3.wet",
+          "verb": ""
+        },
+        "time": 0.0,
+        "tower": 0
+      },
+      {
+        "op": {
+          "abilities": [
+            "wet"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "dur": 3.0,
+            "status": "wet"
+          },
+          "rune": "water",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.water3.wet",
+          "verb": ""
+        },
+        "time": 0.0,
+        "tower": 1
+      }
+    ],
+    "final": {
+      "damage": 65.0,
+      "damage_credit": {
+        "9": 65.0
+      },
+      "frozen_until": -1.0,
+      "hp": 999935.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {},
+      "time": 9.98333333333333
+    },
+    "single": {},
+    "analytic": {
+      "damage": 87.5,
+      "mana": 0.0,
+      "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+    },
+    "tick_events": 0,
+    "distance_tiles": 5.00000000000004,
+    "after_last_application": {
+      "damage": 0.0,
+      "damage_credit": {},
+      "frozen_until": -1.0,
+      "hp": 1000000.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {
+        "wet|r.water3.wet": {
+          "left": 3.0,
+          "op": {
+            "abilities": [
+              "wet"
+            ],
+            "carrier": "",
+            "depth": 0,
+            "family": "ApplyStatus",
+            "grade": 3,
+            "params": {
+              "dur": 3.0,
+              "status": "wet"
+            },
+            "rune": "water",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.water3.wet",
+            "verb": ""
+          },
+          "pct": 0.0
+        }
+      },
+      "time": 0.0
+    }
+  },
+  {
+    "status": "shred",
+    "case": "identical",
+    "recipes": [
+      "stone3",
+      "stone3"
+    ],
+    "applications": [
+      {
+        "op": {
+          "abilities": [
+            "armor_shred"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "dur": 3.0,
+            "pct": 0.12,
+            "status": "shred"
+          },
+          "rune": "stone",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.stone3.shred",
+          "verb": ""
+        },
+        "time": 0.0,
+        "tower": 0
+      },
+      {
+        "op": {
+          "abilities": [
+            "armor_shred"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "dur": 3.0,
+            "pct": 0.12,
+            "status": "shred"
+          },
+          "rune": "stone",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.stone3.shred",
+          "verb": ""
+        },
+        "time": 0.5,
+        "tower": 1
+      }
+    ],
+    "final": {
+      "damage": 33.6,
+      "damage_credit": {
+        "9": 33.6
+      },
+      "frozen_until": -1.0,
+      "hp": 999966.4,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {},
+      "time": 9.98333333333333
+    },
+    "single": {
+      "single_a": {
+        "damage": 33.6,
+        "damage_credit": {
+          "9": 33.6
+        },
+        "frozen_until": -1.0,
+        "hp": 999966.4,
+        "mana": 0.0,
+        "mana_credit": {},
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      },
+      "single_b": {
+        "damage": 33.6,
+        "damage_credit": {
+          "9": 33.6
+        },
+        "frozen_until": -1.0,
+        "hp": 999966.4,
+        "mana": 0.0,
+        "mana_credit": {},
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      }
+    },
+    "analytic": {
+      "damage": 37.2,
+      "mana": 0.0,
+      "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+    },
+    "tick_events": 0,
+    "distance_tiles": 5.00000000000004,
+    "after_last_application": {
+      "damage": 0.0,
+      "damage_credit": {},
+      "frozen_until": -1.0,
+      "hp": 1000000.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {
+        "shred|r.stone3.shred": {
+          "left": 3.0,
+          "op": {
+            "abilities": [
+              "armor_shred"
+            ],
+            "carrier": "",
+            "depth": 0,
+            "family": "ApplyStatus",
+            "grade": 3,
+            "params": {
+              "dur": 3.0,
+              "pct": 0.12,
+              "status": "shred"
+            },
+            "rune": "stone",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.stone3.shred",
+            "verb": ""
+          },
+          "pct": 0.12
+        }
+      },
+      "time": 0.5
+    }
+  },
+  {
+    "status": "shred",
+    "case": "different_grade",
+    "recipes": [
+      "stone2",
+      "stone3"
+    ],
+    "applications": [
+      {
+        "op": {
+          "abilities": [
+            "armor_shred"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 2,
+          "params": {
+            "dur": 3.0,
+            "pct": 0.08,
+            "status": "shred"
+          },
+          "rune": "stone",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.stone2.shred",
+          "verb": ""
+        },
+        "time": 0.0,
+        "tower": 0
+      },
+      {
+        "op": {
+          "abilities": [
+            "armor_shred"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "dur": 3.0,
+            "pct": 0.12,
+            "status": "shred"
+          },
+          "rune": "stone",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.stone3.shred",
+          "verb": ""
+        },
+        "time": 0.5,
+        "tower": 1
+      }
+    ],
+    "final": {
+      "damage": 36.0,
+      "damage_credit": {
+        "9": 36.0
+      },
+      "frozen_until": -1.0,
+      "hp": 999964.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {},
+      "time": 9.98333333333333
+    },
+    "single": {
+      "single_a": {
+        "damage": 32.4,
+        "damage_credit": {
+          "9": 32.4
+        },
+        "frozen_until": -1.0,
+        "hp": 999967.6,
+        "mana": 0.0,
+        "mana_credit": {},
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      },
+      "single_b": {
+        "damage": 33.6,
+        "damage_credit": {
+          "9": 33.6
+        },
+        "frozen_until": -1.0,
+        "hp": 999966.4,
+        "mana": 0.0,
+        "mana_credit": {},
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      }
+    },
+    "analytic": {
+      "damage": 36.0,
+      "mana": 0.0,
+      "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+    },
+    "tick_events": 0,
+    "distance_tiles": 5.00000000000004,
+    "after_last_application": {
+      "damage": 0.0,
+      "damage_credit": {},
+      "frozen_until": -1.0,
+      "hp": 1000000.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {
+        "shred|r.stone2.shred": {
+          "left": 2.5,
+          "op": {
+            "abilities": [
+              "armor_shred"
+            ],
+            "carrier": "",
+            "depth": 0,
+            "family": "ApplyStatus",
+            "grade": 2,
+            "params": {
+              "dur": 3.0,
+              "pct": 0.08,
+              "status": "shred"
+            },
+            "rune": "stone",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.stone2.shred",
+            "verb": ""
+          },
+          "pct": 0.08
+        },
+        "shred|r.stone3.shred": {
+          "left": 3.0,
+          "op": {
+            "abilities": [
+              "armor_shred"
+            ],
+            "carrier": "",
+            "depth": 0,
+            "family": "ApplyStatus",
+            "grade": 3,
+            "params": {
+              "dur": 3.0,
+              "pct": 0.12,
+              "status": "shred"
+            },
+            "rune": "stone",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.stone3.shred",
+            "verb": ""
+          },
+          "pct": 0.12
+        }
+      },
+      "time": 0.5
+    }
+  },
+  {
+    "status": "shred",
+    "case": "different_hosts",
+    "recipes": [
+      "fire3{fire_hit:[stone3]}",
+      "water3{water_hit:[stone3]}"
+    ],
+    "applications": [
+      {
+        "op": {
+          "abilities": [
+            "armor_shred"
+          ],
+          "carrier": "projectile_hit",
+          "depth": 1,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "dur": 3.0,
+            "pct": 0.102,
+            "status": "shred"
+          },
+          "rune": "stone",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.fire_hit0.stone3.shred",
+          "verb": "mermi sekerek"
+        },
+        "time": 0.0,
+        "tower": 0
+      },
+      {
+        "op": {
+          "abilities": [
+            "armor_shred"
+          ],
+          "carrier": "projectile_hit",
+          "depth": 1,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "dur": 3.0,
+            "pct": 0.102,
+            "status": "shred"
+          },
+          "rune": "stone",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.water_hit0.stone3.shred",
+          "verb": "mermi sekerek"
+        },
+        "time": 0.5,
+        "tower": 1
+      }
+    ],
+    "final": {
+      "damage": 36.12,
+      "damage_credit": {
+        "9": 36.12
+      },
+      "frozen_until": -1.0,
+      "hp": 999963.88,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {},
+      "time": 9.98333333333333
+    },
+    "single": {
+      "single_a": {
+        "damage": 33.06,
+        "damage_credit": {
+          "9": 33.06
+        },
+        "frozen_until": -1.0,
+        "hp": 999966.94,
+        "mana": 0.0,
+        "mana_credit": {},
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      },
+      "single_b": {
+        "damage": 33.06,
+        "damage_credit": {
+          "9": 33.06
+        },
+        "frozen_until": -1.0,
+        "hp": 999966.94,
+        "mana": 0.0,
+        "mana_credit": {},
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      }
+    },
+    "analytic": {
+      "damage": 36.12,
+      "mana": 0.0,
+      "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+    },
+    "tick_events": 0,
+    "distance_tiles": 5.00000000000004,
+    "after_last_application": {
+      "damage": 0.0,
+      "damage_credit": {},
+      "frozen_until": -1.0,
+      "hp": 1000000.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {
+        "shred|r.fire_hit0.stone3.shred": {
+          "left": 2.5,
+          "op": {
+            "abilities": [
+              "armor_shred"
+            ],
+            "carrier": "projectile_hit",
+            "depth": 1,
+            "family": "ApplyStatus",
+            "grade": 3,
+            "params": {
+              "dur": 3.0,
+              "pct": 0.102,
+              "status": "shred"
+            },
+            "rune": "stone",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.fire_hit0.stone3.shred",
+            "verb": "mermi sekerek"
+          },
+          "pct": 0.102
+        },
+        "shred|r.water_hit0.stone3.shred": {
+          "left": 3.0,
+          "op": {
+            "abilities": [
+              "armor_shred"
+            ],
+            "carrier": "projectile_hit",
+            "depth": 1,
+            "family": "ApplyStatus",
+            "grade": 3,
+            "params": {
+              "dur": 3.0,
+              "pct": 0.102,
+              "status": "shred"
+            },
+            "rune": "stone",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.water_hit0.stone3.shred",
+            "verb": "mermi sekerek"
+          },
+          "pct": 0.102
+        }
+      },
+      "time": 0.5
+    }
+  },
+  {
+    "status": "shred",
+    "case": "simultaneous_identical",
+    "recipes": [
+      "stone3",
+      "stone3"
+    ],
+    "applications": [
+      {
+        "op": {
+          "abilities": [
+            "armor_shred"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "dur": 3.0,
+            "pct": 0.12,
+            "status": "shred"
+          },
+          "rune": "stone",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.stone3.shred",
+          "verb": ""
+        },
+        "time": 0.0,
+        "tower": 0
+      },
+      {
+        "op": {
+          "abilities": [
+            "armor_shred"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "dur": 3.0,
+            "pct": 0.12,
+            "status": "shred"
+          },
+          "rune": "stone",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.stone3.shred",
+          "verb": ""
+        },
+        "time": 0.0,
+        "tower": 1
+      }
+    ],
+    "final": {
+      "damage": 33.6,
+      "damage_credit": {
+        "9": 33.6
+      },
+      "frozen_until": -1.0,
+      "hp": 999966.4,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {},
+      "time": 9.98333333333333
+    },
+    "single": {},
+    "analytic": {
+      "damage": 37.2,
+      "mana": 0.0,
+      "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+    },
+    "tick_events": 0,
+    "distance_tiles": 5.00000000000004,
+    "after_last_application": {
+      "damage": 0.0,
+      "damage_credit": {},
+      "frozen_until": -1.0,
+      "hp": 1000000.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {
+        "shred|r.stone3.shred": {
+          "left": 3.0,
+          "op": {
+            "abilities": [
+              "armor_shred"
+            ],
+            "carrier": "",
+            "depth": 0,
+            "family": "ApplyStatus",
+            "grade": 3,
+            "params": {
+              "dur": 3.0,
+              "pct": 0.12,
+              "status": "shred"
+            },
+            "rune": "stone",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.stone3.shred",
+            "verb": ""
+          },
+          "pct": 0.12
+        }
+      },
+      "time": 0.0
+    }
+  },
+  {
+    "status": "blind",
+    "case": "identical",
+    "recipes": [
+      "light3",
+      "light3"
+    ],
+    "applications": [
+      {
+        "op": {
+          "abilities": [
+            "dazzle"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "dur": 1.5,
+            "pct": 0.3,
+            "status": "blind"
+          },
+          "rune": "light",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.light3.blind",
+          "verb": ""
+        },
+        "time": 0.0,
+        "tower": 0
+      },
+      {
+        "op": {
+          "abilities": [
+            "dazzle"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "dur": 1.5,
+            "pct": 0.3,
+            "status": "blind"
+          },
+          "rune": "light",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.light3.blind",
+          "verb": ""
+        },
+        "time": 0.5,
+        "tower": 1
+      }
+    ],
+    "final": {
+      "damage": 50.0,
+      "damage_credit": {
+        "9": 50.0
+      },
+      "frozen_until": -1.0,
+      "hp": 999950.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {},
+      "time": 9.98333333333333
+    },
+    "single": {
+      "single_a": {
+        "damage": 50.0,
+        "damage_credit": {
+          "9": 50.0
+        },
+        "frozen_until": -1.0,
+        "hp": 999950.0,
+        "mana": 0.0,
+        "mana_credit": {},
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      },
+      "single_b": {
+        "damage": 50.0,
+        "damage_credit": {
+          "9": 50.0
+        },
+        "frozen_until": -1.0,
+        "hp": 999950.0,
+        "mana": 0.0,
+        "mana_credit": {},
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      }
+    },
+    "analytic": {
+      "damage": 50.0,
+      "mana": 0.0,
+      "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+    },
+    "tick_events": 0,
+    "distance_tiles": 5.00000000000004,
+    "after_last_application": {
+      "damage": 0.0,
+      "damage_credit": {},
+      "frozen_until": -1.0,
+      "hp": 1000000.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {
+        "blind|r.light3.blind": {
+          "left": 1.5,
+          "op": {
+            "abilities": [
+              "dazzle"
+            ],
+            "carrier": "",
+            "depth": 0,
+            "family": "ApplyStatus",
+            "grade": 3,
+            "params": {
+              "dur": 1.5,
+              "pct": 0.3,
+              "status": "blind"
+            },
+            "rune": "light",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.light3.blind",
+            "verb": ""
+          },
+          "pct": 0.3
+        }
+      },
+      "time": 0.5
+    }
+  },
+  {
+    "status": "blind",
+    "case": "different_grade",
+    "recipes": [
+      "light2",
+      "light3"
+    ],
+    "applications": [
+      {
+        "op": {
+          "abilities": [
+            "dazzle"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 2,
+          "params": {
+            "dur": 1.5,
+            "pct": 0.3,
+            "status": "blind"
+          },
+          "rune": "light",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.light2.blind",
+          "verb": ""
+        },
+        "time": 0.0,
+        "tower": 0
+      },
+      {
+        "op": {
+          "abilities": [
+            "dazzle"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "dur": 1.5,
+            "pct": 0.3,
+            "status": "blind"
+          },
+          "rune": "light",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.light3.blind",
+          "verb": ""
+        },
+        "time": 0.5,
+        "tower": 1
+      }
+    ],
+    "final": {
+      "damage": 50.0,
+      "damage_credit": {
+        "9": 50.0
+      },
+      "frozen_until": -1.0,
+      "hp": 999950.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {},
+      "time": 9.98333333333333
+    },
+    "single": {
+      "single_a": {
+        "damage": 50.0,
+        "damage_credit": {
+          "9": 50.0
+        },
+        "frozen_until": -1.0,
+        "hp": 999950.0,
+        "mana": 0.0,
+        "mana_credit": {},
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      },
+      "single_b": {
+        "damage": 50.0,
+        "damage_credit": {
+          "9": 50.0
+        },
+        "frozen_until": -1.0,
+        "hp": 999950.0,
+        "mana": 0.0,
+        "mana_credit": {},
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      }
+    },
+    "analytic": {
+      "damage": 50.0,
+      "mana": 0.0,
+      "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+    },
+    "tick_events": 0,
+    "distance_tiles": 5.00000000000004,
+    "after_last_application": {
+      "damage": 0.0,
+      "damage_credit": {},
+      "frozen_until": -1.0,
+      "hp": 1000000.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {
+        "blind|r.light2.blind": {
+          "left": 1.0,
+          "op": {
+            "abilities": [
+              "dazzle"
+            ],
+            "carrier": "",
+            "depth": 0,
+            "family": "ApplyStatus",
+            "grade": 2,
+            "params": {
+              "dur": 1.5,
+              "pct": 0.3,
+              "status": "blind"
+            },
+            "rune": "light",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.light2.blind",
+            "verb": ""
+          },
+          "pct": 0.3
+        },
+        "blind|r.light3.blind": {
+          "left": 1.5,
+          "op": {
+            "abilities": [
+              "dazzle"
+            ],
+            "carrier": "",
+            "depth": 0,
+            "family": "ApplyStatus",
+            "grade": 3,
+            "params": {
+              "dur": 1.5,
+              "pct": 0.3,
+              "status": "blind"
+            },
+            "rune": "light",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.light3.blind",
+            "verb": ""
+          },
+          "pct": 0.3
+        }
+      },
+      "time": 0.5
+    }
+  },
+  {
+    "status": "blind",
+    "case": "different_hosts",
+    "recipes": [
+      "fire3{fire_hit:[light3]}",
+      "water3{water_hit:[light3]}"
+    ],
+    "applications": [
+      {
+        "op": {
+          "abilities": [
+            "dazzle"
+          ],
+          "carrier": "projectile_hit",
+          "depth": 1,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "dur": 1.5,
+            "pct": 0.255,
+            "status": "blind"
+          },
+          "rune": "light",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.fire_hit0.light3.blind",
+          "verb": "mermi sekerek"
+        },
+        "time": 0.0,
+        "tower": 0
+      },
+      {
+        "op": {
+          "abilities": [
+            "dazzle"
+          ],
+          "carrier": "projectile_hit",
+          "depth": 1,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "dur": 1.5,
+            "pct": 0.255,
+            "status": "blind"
+          },
+          "rune": "light",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.water_hit0.light3.blind",
+          "verb": "mermi sekerek"
+        },
+        "time": 0.5,
+        "tower": 1
+      }
+    ],
+    "final": {
+      "damage": 50.0,
+      "damage_credit": {
+        "9": 50.0
+      },
+      "frozen_until": -1.0,
+      "hp": 999950.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {},
+      "time": 9.98333333333333
+    },
+    "single": {
+      "single_a": {
+        "damage": 50.0,
+        "damage_credit": {
+          "9": 50.0
+        },
+        "frozen_until": -1.0,
+        "hp": 999950.0,
+        "mana": 0.0,
+        "mana_credit": {},
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      },
+      "single_b": {
+        "damage": 50.0,
+        "damage_credit": {
+          "9": 50.0
+        },
+        "frozen_until": -1.0,
+        "hp": 999950.0,
+        "mana": 0.0,
+        "mana_credit": {},
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      }
+    },
+    "analytic": {
+      "damage": 50.0,
+      "mana": 0.0,
+      "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+    },
+    "tick_events": 0,
+    "distance_tiles": 5.00000000000004,
+    "after_last_application": {
+      "damage": 0.0,
+      "damage_credit": {},
+      "frozen_until": -1.0,
+      "hp": 1000000.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {
+        "blind|r.fire_hit0.light3.blind": {
+          "left": 1.0,
+          "op": {
+            "abilities": [
+              "dazzle"
+            ],
+            "carrier": "projectile_hit",
+            "depth": 1,
+            "family": "ApplyStatus",
+            "grade": 3,
+            "params": {
+              "dur": 1.5,
+              "pct": 0.255,
+              "status": "blind"
+            },
+            "rune": "light",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.fire_hit0.light3.blind",
+            "verb": "mermi sekerek"
+          },
+          "pct": 0.255
+        },
+        "blind|r.water_hit0.light3.blind": {
+          "left": 1.5,
+          "op": {
+            "abilities": [
+              "dazzle"
+            ],
+            "carrier": "projectile_hit",
+            "depth": 1,
+            "family": "ApplyStatus",
+            "grade": 3,
+            "params": {
+              "dur": 1.5,
+              "pct": 0.255,
+              "status": "blind"
+            },
+            "rune": "light",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.water_hit0.light3.blind",
+            "verb": "mermi sekerek"
+          },
+          "pct": 0.255
+        }
+      },
+      "time": 0.5
+    }
+  },
+  {
+    "status": "blind",
+    "case": "simultaneous_identical",
+    "recipes": [
+      "light3",
+      "light3"
+    ],
+    "applications": [
+      {
+        "op": {
+          "abilities": [
+            "dazzle"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "dur": 1.5,
+            "pct": 0.3,
+            "status": "blind"
+          },
+          "rune": "light",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.light3.blind",
+          "verb": ""
+        },
+        "time": 0.0,
+        "tower": 0
+      },
+      {
+        "op": {
+          "abilities": [
+            "dazzle"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "dur": 1.5,
+            "pct": 0.3,
+            "status": "blind"
+          },
+          "rune": "light",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.light3.blind",
+          "verb": ""
+        },
+        "time": 0.0,
+        "tower": 1
+      }
+    ],
+    "final": {
+      "damage": 50.0,
+      "damage_credit": {
+        "9": 50.0
+      },
+      "frozen_until": -1.0,
+      "hp": 999950.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {},
+      "time": 9.98333333333333
+    },
+    "single": {},
+    "analytic": {
+      "damage": 50.0,
+      "mana": 0.0,
+      "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+    },
+    "tick_events": 0,
+    "distance_tiles": 5.00000000000004,
+    "after_last_application": {
+      "damage": 0.0,
+      "damage_credit": {},
+      "frozen_until": -1.0,
+      "hp": 1000000.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {
+        "blind|r.light3.blind": {
+          "left": 1.5,
+          "op": {
+            "abilities": [
+              "dazzle"
+            ],
+            "carrier": "",
+            "depth": 0,
+            "family": "ApplyStatus",
+            "grade": 3,
+            "params": {
+              "dur": 1.5,
+              "pct": 0.3,
+              "status": "blind"
+            },
+            "rune": "light",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.light3.blind",
+            "verb": ""
+          },
+          "pct": 0.3
+        }
+      },
+      "time": 0.0
+    }
+  },
+  {
+    "status": "mana_mark",
+    "case": "identical",
+    "recipes": [
+      "mana3",
+      "mana3"
+    ],
+    "applications": [
+      {
+        "op": {
+          "abilities": [
+            "mana_mark"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "crystal": 0,
+            "dur": 4.0,
+            "mark_pct": 0.2,
+            "r": 1.0,
+            "status": "mana_mark"
+          },
+          "rune": "mana",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.mana3.mark",
+          "verb": ""
+        },
+        "time": 0.0,
+        "tower": 0
+      },
+      {
+        "op": {
+          "abilities": [
+            "mana_mark"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "crystal": 0,
+            "dur": 4.0,
+            "mark_pct": 0.2,
+            "r": 1.0,
+            "status": "mana_mark"
+          },
+          "rune": "mana",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.mana3.mark",
+          "verb": ""
+        },
+        "time": 0.5,
+        "tower": 1
+      }
+    ],
+    "final": {
+      "damage": 50.0,
+      "damage_credit": {
+        "9": 50.0
+      },
+      "frozen_until": -1.0,
+      "hp": 999950.0,
+      "mana": 8.0,
+      "mana_credit": {
+        "1": 8.0
+      },
+      "speed_factor": 1.0,
+      "states": {},
+      "time": 9.98333333333333
+    },
+    "single": {
+      "single_a": {
+        "damage": 50.0,
+        "damage_credit": {
+          "9": 50.0
+        },
+        "frozen_until": -1.0,
+        "hp": 999950.0,
+        "mana": 8.0,
+        "mana_credit": {
+          "0": 8.0
+        },
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      },
+      "single_b": {
+        "damage": 50.0,
+        "damage_credit": {
+          "9": 50.0
+        },
+        "frozen_until": -1.0,
+        "hp": 999950.0,
+        "mana": 8.0,
+        "mana_credit": {
+          "1": 8.0
+        },
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      }
+    },
+    "analytic": {
+      "damage": 50.0,
+      "mana": 16.0,
+      "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+    },
+    "tick_events": 0,
+    "distance_tiles": 5.00000000000004,
+    "after_last_application": {
+      "damage": 0.0,
+      "damage_credit": {},
+      "frozen_until": -1.0,
+      "hp": 1000000.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {
+        "mana_mark|r.mana3.mark": {
+          "left": 4.0,
+          "op": {
+            "abilities": [
+              "mana_mark"
+            ],
+            "carrier": "",
+            "depth": 0,
+            "family": "ApplyStatus",
+            "grade": 3,
+            "params": {
+              "crystal": 0,
+              "dur": 4.0,
+              "mark_pct": 0.2,
+              "r": 1.0,
+              "status": "mana_mark"
+            },
+            "rune": "mana",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.mana3.mark",
+            "verb": ""
+          },
+          "tower": 1
+        }
+      },
+      "time": 0.5
+    }
+  },
+  {
+    "status": "mana_mark",
+    "case": "different_grade",
+    "recipes": [
+      "mana3",
+      "mana4"
+    ],
+    "applications": [
+      {
+        "op": {
+          "abilities": [
+            "mana_mark"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "crystal": 0,
+            "dur": 4.0,
+            "mark_pct": 0.2,
+            "r": 1.0,
+            "status": "mana_mark"
+          },
+          "rune": "mana",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.mana3.mark",
+          "verb": ""
+        },
+        "time": 0.0,
+        "tower": 0
+      },
+      {
+        "op": {
+          "abilities": [
+            "mana_mark"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 4,
+          "params": {
+            "crystal": 0,
+            "dur": 4.0,
+            "mark_pct": 0.25,
+            "r": 1.2,
+            "status": "mana_mark"
+          },
+          "rune": "mana",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.mana4.mark",
+          "verb": ""
+        },
+        "time": 0.5,
+        "tower": 1
+      }
+    ],
+    "final": {
+      "damage": 50.0,
+      "damage_credit": {
+        "9": 50.0
+      },
+      "frozen_until": -1.0,
+      "hp": 999950.0,
+      "mana": 10.0,
+      "mana_credit": {
+        "1": 10.0
+      },
+      "speed_factor": 1.0,
+      "states": {},
+      "time": 9.98333333333333
+    },
+    "single": {
+      "single_a": {
+        "damage": 50.0,
+        "damage_credit": {
+          "9": 50.0
+        },
+        "frozen_until": -1.0,
+        "hp": 999950.0,
+        "mana": 8.0,
+        "mana_credit": {
+          "0": 8.0
+        },
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      },
+      "single_b": {
+        "damage": 50.0,
+        "damage_credit": {
+          "9": 50.0
+        },
+        "frozen_until": -1.0,
+        "hp": 999950.0,
+        "mana": 10.0,
+        "mana_credit": {
+          "1": 10.0
+        },
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      }
+    },
+    "analytic": {
+      "damage": 50.0,
+      "mana": 18.0,
+      "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+    },
+    "tick_events": 0,
+    "distance_tiles": 5.00000000000004,
+    "after_last_application": {
+      "damage": 0.0,
+      "damage_credit": {},
+      "frozen_until": -1.0,
+      "hp": 1000000.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {
+        "mana_mark|r.mana3.mark": {
+          "left": 3.5,
+          "op": {
+            "abilities": [
+              "mana_mark"
+            ],
+            "carrier": "",
+            "depth": 0,
+            "family": "ApplyStatus",
+            "grade": 3,
+            "params": {
+              "crystal": 0,
+              "dur": 4.0,
+              "mark_pct": 0.2,
+              "r": 1.0,
+              "status": "mana_mark"
+            },
+            "rune": "mana",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.mana3.mark",
+            "verb": ""
+          },
+          "tower": 0
+        },
+        "mana_mark|r.mana4.mark": {
+          "left": 4.0,
+          "op": {
+            "abilities": [
+              "mana_mark"
+            ],
+            "carrier": "",
+            "depth": 0,
+            "family": "ApplyStatus",
+            "grade": 4,
+            "params": {
+              "crystal": 0,
+              "dur": 4.0,
+              "mark_pct": 0.25,
+              "r": 1.2,
+              "status": "mana_mark"
+            },
+            "rune": "mana",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.mana4.mark",
+            "verb": ""
+          },
+          "tower": 1
+        }
+      },
+      "time": 0.5
+    }
+  },
+  {
+    "status": "mana_mark",
+    "case": "different_hosts",
+    "recipes": [
+      "fire3{fire_hit:[mana3]}",
+      "water3{water_hit:[mana3]}"
+    ],
+    "applications": [
+      {
+        "op": {
+          "abilities": [
+            "mana_mark"
+          ],
+          "carrier": "projectile_hit",
+          "depth": 1,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "crystal": 0,
+            "dur": 4.0,
+            "mark_pct": 0.14,
+            "r": 1.0,
+            "status": "mana_mark"
+          },
+          "rune": "mana",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.fire_hit0.mana3.mark",
+          "verb": "mermi sekerek"
+        },
+        "time": 0.0,
+        "tower": 0
+      },
+      {
+        "op": {
+          "abilities": [
+            "mana_mark"
+          ],
+          "carrier": "projectile_hit",
+          "depth": 1,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "crystal": 0,
+            "dur": 4.0,
+            "mark_pct": 0.14,
+            "r": 1.0,
+            "status": "mana_mark"
+          },
+          "rune": "mana",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.water_hit0.mana3.mark",
+          "verb": "mermi sekerek"
+        },
+        "time": 0.5,
+        "tower": 1
+      }
+    ],
+    "final": {
+      "damage": 50.0,
+      "damage_credit": {
+        "9": 50.0
+      },
+      "frozen_until": -1.0,
+      "hp": 999950.0,
+      "mana": 5.6,
+      "mana_credit": {
+        "0": 5.6
+      },
+      "speed_factor": 1.0,
+      "states": {},
+      "time": 9.98333333333333
+    },
+    "single": {
+      "single_a": {
+        "damage": 50.0,
+        "damage_credit": {
+          "9": 50.0
+        },
+        "frozen_until": -1.0,
+        "hp": 999950.0,
+        "mana": 5.6,
+        "mana_credit": {
+          "0": 5.6
+        },
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      },
+      "single_b": {
+        "damage": 50.0,
+        "damage_credit": {
+          "9": 50.0
+        },
+        "frozen_until": -1.0,
+        "hp": 999950.0,
+        "mana": 5.6,
+        "mana_credit": {
+          "1": 5.6
+        },
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      }
+    },
+    "analytic": {
+      "damage": 50.0,
+      "mana": 11.200000000000001,
+      "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+    },
+    "tick_events": 0,
+    "distance_tiles": 5.00000000000004,
+    "after_last_application": {
+      "damage": 0.0,
+      "damage_credit": {},
+      "frozen_until": -1.0,
+      "hp": 1000000.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {
+        "mana_mark|r.fire_hit0.mana3.mark": {
+          "left": 3.5,
+          "op": {
+            "abilities": [
+              "mana_mark"
+            ],
+            "carrier": "projectile_hit",
+            "depth": 1,
+            "family": "ApplyStatus",
+            "grade": 3,
+            "params": {
+              "crystal": 0,
+              "dur": 4.0,
+              "mark_pct": 0.14,
+              "r": 1.0,
+              "status": "mana_mark"
+            },
+            "rune": "mana",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.fire_hit0.mana3.mark",
+            "verb": "mermi sekerek"
+          },
+          "tower": 0
+        },
+        "mana_mark|r.water_hit0.mana3.mark": {
+          "left": 4.0,
+          "op": {
+            "abilities": [
+              "mana_mark"
+            ],
+            "carrier": "projectile_hit",
+            "depth": 1,
+            "family": "ApplyStatus",
+            "grade": 3,
+            "params": {
+              "crystal": 0,
+              "dur": 4.0,
+              "mark_pct": 0.14,
+              "r": 1.0,
+              "status": "mana_mark"
+            },
+            "rune": "mana",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.water_hit0.mana3.mark",
+            "verb": "mermi sekerek"
+          },
+          "tower": 1
+        }
+      },
+      "time": 0.5
+    }
+  },
+  {
+    "status": "mana_mark",
+    "case": "simultaneous_identical",
+    "recipes": [
+      "mana3",
+      "mana3"
+    ],
+    "applications": [
+      {
+        "op": {
+          "abilities": [
+            "mana_mark"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "crystal": 0,
+            "dur": 4.0,
+            "mark_pct": 0.2,
+            "r": 1.0,
+            "status": "mana_mark"
+          },
+          "rune": "mana",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.mana3.mark",
+          "verb": ""
+        },
+        "time": 0.0,
+        "tower": 0
+      },
+      {
+        "op": {
+          "abilities": [
+            "mana_mark"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 3,
+          "params": {
+            "crystal": 0,
+            "dur": 4.0,
+            "mark_pct": 0.2,
+            "r": 1.0,
+            "status": "mana_mark"
+          },
+          "rune": "mana",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.mana3.mark",
+          "verb": ""
+        },
+        "time": 0.0,
+        "tower": 1
+      }
+    ],
+    "final": {
+      "damage": 50.0,
+      "damage_credit": {
+        "9": 50.0
+      },
+      "frozen_until": -1.0,
+      "hp": 999950.0,
+      "mana": 8.0,
+      "mana_credit": {
+        "1": 8.0
+      },
+      "speed_factor": 1.0,
+      "states": {},
+      "time": 9.98333333333333
+    },
+    "single": {},
+    "analytic": {
+      "damage": 50.0,
+      "mana": 16.0,
+      "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+    },
+    "tick_events": 0,
+    "distance_tiles": 5.00000000000004,
+    "after_last_application": {
+      "damage": 0.0,
+      "damage_credit": {},
+      "frozen_until": -1.0,
+      "hp": 1000000.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {
+        "mana_mark|r.mana3.mark": {
+          "left": 4.0,
+          "op": {
+            "abilities": [
+              "mana_mark"
+            ],
+            "carrier": "",
+            "depth": 0,
+            "family": "ApplyStatus",
+            "grade": 3,
+            "params": {
+              "crystal": 0,
+              "dur": 4.0,
+              "mark_pct": 0.2,
+              "r": 1.0,
+              "status": "mana_mark"
+            },
+            "rune": "mana",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.mana3.mark",
+            "verb": ""
+          },
+          "tower": 1
+        }
+      },
+      "time": 0.0
+    }
+  },
+  {
+    "status": "lit",
+    "case": "identical",
+    "recipes": [
+      "light5",
+      "light5"
+    ],
+    "applications": [
+      {
+        "op": {
+          "abilities": [
+            "illuminate"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 5,
+          "params": {
+            "dur": 3.0,
+            "pct": 0.15,
+            "status": "lit"
+          },
+          "rune": "light",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.light5.lit",
+          "verb": ""
+        },
+        "time": 0.0,
+        "tower": 0
+      },
+      {
+        "op": {
+          "abilities": [
+            "illuminate"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 5,
+          "params": {
+            "dur": 3.0,
+            "pct": 0.15,
+            "status": "lit"
+          },
+          "rune": "light",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.light5.lit",
+          "verb": ""
+        },
+        "time": 0.5,
+        "tower": 1
+      }
+    ],
+    "final": {
+      "damage": 54.5,
+      "damage_credit": {
+        "9": 54.5
+      },
+      "frozen_until": -1.0,
+      "hp": 999945.5,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {},
+      "time": 9.98333333333333
+    },
+    "single": {
+      "single_a": {
+        "damage": 54.5,
+        "damage_credit": {
+          "9": 54.5
+        },
+        "frozen_until": -1.0,
+        "hp": 999945.5,
+        "mana": 0.0,
+        "mana_credit": {},
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      },
+      "single_b": {
+        "damage": 54.5,
+        "damage_credit": {
+          "9": 54.5
+        },
+        "frozen_until": -1.0,
+        "hp": 999945.5,
+        "mana": 0.0,
+        "mana_credit": {},
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      }
+    },
+    "analytic": {
+      "damage": 59.675,
+      "mana": 0.0,
+      "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+    },
+    "tick_events": 0,
+    "distance_tiles": 5.00000000000004,
+    "after_last_application": {
+      "damage": 0.0,
+      "damage_credit": {},
+      "frozen_until": -1.0,
+      "hp": 1000000.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {
+        "lit|r.light5.lit": {
+          "left": 3.0,
+          "op": {
+            "abilities": [
+              "illuminate"
+            ],
+            "carrier": "",
+            "depth": 0,
+            "family": "ApplyStatus",
+            "grade": 5,
+            "params": {
+              "dur": 3.0,
+              "pct": 0.15,
+              "status": "lit"
+            },
+            "rune": "light",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.light5.lit",
+            "verb": ""
+          },
+          "pct": 0.15
+        }
+      },
+      "time": 0.5
+    }
+  },
+  {
+    "status": "lit",
+    "case": "different_hosts",
+    "recipes": [
+      "fire3{fire_hit:[light5]}",
+      "water3{water_hit:[light5]}"
+    ],
+    "applications": [
+      {
+        "op": {
+          "abilities": [
+            "illuminate"
+          ],
+          "carrier": "projectile_hit",
+          "depth": 1,
+          "family": "ApplyStatus",
+          "grade": 5,
+          "params": {
+            "dur": 3.0,
+            "pct": 0.1275,
+            "status": "lit"
+          },
+          "rune": "light",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.fire_hit0.light5.lit",
+          "verb": "mermi sekerek"
+        },
+        "time": 0.0,
+        "tower": 0
+      },
+      {
+        "op": {
+          "abilities": [
+            "illuminate"
+          ],
+          "carrier": "projectile_hit",
+          "depth": 1,
+          "family": "ApplyStatus",
+          "grade": 5,
+          "params": {
+            "dur": 3.0,
+            "pct": 0.1275,
+            "status": "lit"
+          },
+          "rune": "light",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.water_hit0.light5.lit",
+          "verb": "mermi sekerek"
+        },
+        "time": 0.5,
+        "tower": 1
+      }
+    ],
+    "final": {
+      "damage": 58.1376875,
+      "damage_credit": {
+        "9": 58.1376875
+      },
+      "frozen_until": -1.0,
+      "hp": 999941.8623125,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {},
+      "time": 9.98333333333333
+    },
+    "single": {
+      "single_a": {
+        "damage": 53.825,
+        "damage_credit": {
+          "9": 53.825
+        },
+        "frozen_until": -1.0,
+        "hp": 999946.175,
+        "mana": 0.0,
+        "mana_credit": {},
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      },
+      "single_b": {
+        "damage": 53.825,
+        "damage_credit": {
+          "9": 53.825
+        },
+        "frozen_until": -1.0,
+        "hp": 999946.175,
+        "mana": 0.0,
+        "mana_credit": {},
+        "speed_factor": 1.0,
+        "states": {},
+        "time": 9.98333333333333
+      }
+    },
+    "analytic": {
+      "damage": 58.1376875,
+      "mana": 0.0,
+      "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+    },
+    "tick_events": 0,
+    "distance_tiles": 5.00000000000004,
+    "after_last_application": {
+      "damage": 0.0,
+      "damage_credit": {},
+      "frozen_until": -1.0,
+      "hp": 1000000.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {
+        "lit|r.fire_hit0.light5.lit": {
+          "left": 2.5,
+          "op": {
+            "abilities": [
+              "illuminate"
+            ],
+            "carrier": "projectile_hit",
+            "depth": 1,
+            "family": "ApplyStatus",
+            "grade": 5,
+            "params": {
+              "dur": 3.0,
+              "pct": 0.1275,
+              "status": "lit"
+            },
+            "rune": "light",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.fire_hit0.light5.lit",
+            "verb": "mermi sekerek"
+          },
+          "pct": 0.1275
+        },
+        "lit|r.water_hit0.light5.lit": {
+          "left": 3.0,
+          "op": {
+            "abilities": [
+              "illuminate"
+            ],
+            "carrier": "projectile_hit",
+            "depth": 1,
+            "family": "ApplyStatus",
+            "grade": 5,
+            "params": {
+              "dur": 3.0,
+              "pct": 0.1275,
+              "status": "lit"
+            },
+            "rune": "light",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.water_hit0.light5.lit",
+            "verb": "mermi sekerek"
+          },
+          "pct": 0.1275
+        }
+      },
+      "time": 0.5
+    }
+  },
+  {
+    "status": "lit",
+    "case": "simultaneous_identical",
+    "recipes": [
+      "light5",
+      "light5"
+    ],
+    "applications": [
+      {
+        "op": {
+          "abilities": [
+            "illuminate"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 5,
+          "params": {
+            "dur": 3.0,
+            "pct": 0.15,
+            "status": "lit"
+          },
+          "rune": "light",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.light5.lit",
+          "verb": ""
+        },
+        "time": 0.0,
+        "tower": 0
+      },
+      {
+        "op": {
+          "abilities": [
+            "illuminate"
+          ],
+          "carrier": "",
+          "depth": 0,
+          "family": "ApplyStatus",
+          "grade": 5,
+          "params": {
+            "dur": 3.0,
+            "pct": 0.15,
+            "status": "lit"
+          },
+          "rune": "light",
+          "slot_meta": {},
+          "slots": {},
+          "uid": "r.light5.lit",
+          "verb": ""
+        },
+        "time": 0.0,
+        "tower": 1
+      }
+    ],
+    "final": {
+      "damage": 54.5,
+      "damage_credit": {
+        "9": 54.5
+      },
+      "frozen_until": -1.0,
+      "hp": 999945.5,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {},
+      "time": 9.98333333333333
+    },
+    "single": {},
+    "analytic": {
+      "damage": 59.675,
+      "mana": 0.0,
+      "rule": "independent utility instances; wet/lit multiplicative, shred additive, all marks pay (below caps here)"
+    },
+    "tick_events": 0,
+    "distance_tiles": 5.00000000000004,
+    "after_last_application": {
+      "damage": 0.0,
+      "damage_credit": {},
+      "frozen_until": -1.0,
+      "hp": 1000000.0,
+      "mana": 0.0,
+      "mana_credit": {},
+      "speed_factor": 1.0,
+      "states": {
+        "lit|r.light5.lit": {
+          "left": 3.0,
+          "op": {
+            "abilities": [
+              "illuminate"
+            ],
+            "carrier": "",
+            "depth": 0,
+            "family": "ApplyStatus",
+            "grade": 5,
+            "params": {
+              "dur": 3.0,
+              "pct": 0.15,
+              "status": "lit"
+            },
+            "rune": "light",
+            "slot_meta": {},
+            "slots": {},
+            "uid": "r.light5.lit",
+            "verb": ""
+          },
+          "pct": 0.15
+        }
+      },
+      "time": 0.0
+    }
+  }
+]

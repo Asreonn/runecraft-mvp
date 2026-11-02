@@ -1,0 +1,1247 @@
+{
+  "cases": 49,
+  "counts": {
+    "grid": {
+      "damage": 48,
+      "all_metrics": 43
+    },
+    "replay": {
+      "damage": 48,
+      "all_metrics": 43
+    }
+  },
+  "checks": [
+    {
+      "name": "Python/R1 fallback",
+      "pass_": true
+    },
+    {
+      "name": "Python/R2 0.99995",
+      "pass_": true
+    },
+    {
+      "name": "Python/R2 1.0",
+      "pass_": true
+    },
+    {
+      "name": "Python/stack-burn-two-towers",
+      "pass_": true
+    },
+    {
+      "name": "Python/stack-burn-same-tower",
+      "pass_": true
+    },
+    {
+      "name": "Python/stack-poison-two-towers",
+      "pass_": true
+    },
+    {
+      "name": "Python/stack-bleed-two-towers",
+      "pass_": true
+    },
+    {
+      "name": "Python/utility-wet-two-towers",
+      "pass_": true
+    },
+    {
+      "name": "Python/credit-contagion",
+      "pass_": true
+    },
+    {
+      "name": "Python/credit-shards",
+      "pass_": true
+    },
+    {
+      "name": "Python/credit-crystal",
+      "pass_": true
+    },
+    {
+      "name": "Python/frozen owner recorded",
+      "pass_": true
+    },
+    {
+      "name": "Python/contagion owner stored",
+      "pass_": true
+    },
+    {
+      "name": "Python/chain-empty-verb/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "Python/pierce-edge/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "Python/pierce-inside/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "Python/pierce-outside/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "Python/dense-spacing-0.05-ticks-0/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "Python/dense-spacing-0.05-ticks-1/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "Python/dense-spacing-0.05-ticks-2/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "Python/dense-spacing-0.05-ticks-3/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "Python/dense-spacing-0.05-ticks-4/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "Python/dense-spacing-0.0625-ticks-0/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "Python/dense-spacing-0.0625-ticks-1/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "Python/dense-spacing-0.0625-ticks-2/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "Python/dense-spacing-0.0625-ticks-3/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "Python/dense-spacing-0.0625-ticks-4/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "Python/dense-spacing-0.125-ticks-0/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "Python/dense-spacing-0.125-ticks-1/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "Python/dense-spacing-0.125-ticks-2/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "Python/dense-spacing-0.125-ticks-3/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "Python/dense-spacing-0.125-ticks-4/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "Python/expiry-blood1-79/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "Python/expiry-blood1-80/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "Python/expiry-blood1-81/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "Python/expiry-blood1-99/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "Python/expiry-blood1-100/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "Python/expiry-blood1-101/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "Python/expiry-blood1-119/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "Python/expiry-blood1-120/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "Python/expiry-blood1-121/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "Python/expiry-poison1-79/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "Python/expiry-poison1-80/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "Python/expiry-poison1-81/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "Python/expiry-poison1-99/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "Python/expiry-poison1-100/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "Python/expiry-poison1-101/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "Python/expiry-poison1-119/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "Python/expiry-poison1-120/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "Python/expiry-poison1-121/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "Python/dot-tick-threshold-0.99995/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "Python/dot-tick-threshold-1.0/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "Python/stack-burn-two-towers/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "Python/credit-contagion/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "Python/credit-shards/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "Python/credit-crystal/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "Python/stack-burn-same-tower/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "Python/stack-poison-two-towers/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "Python/stack-bleed-two-towers/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "Python/utility-wet-two-towers/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "Python/death-budget-1-owners/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "Python/death-budget-2-owners/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/R1 fallback",
+      "pass_": true
+    },
+    {
+      "name": "grid/R2 0.99995",
+      "pass_": true
+    },
+    {
+      "name": "grid/R2 1.0",
+      "pass_": true
+    },
+    {
+      "name": "grid/stack-burn-two-towers",
+      "pass_": true
+    },
+    {
+      "name": "grid/stack-burn-same-tower",
+      "pass_": true
+    },
+    {
+      "name": "grid/stack-poison-two-towers",
+      "pass_": true
+    },
+    {
+      "name": "grid/stack-bleed-two-towers",
+      "pass_": true
+    },
+    {
+      "name": "grid/utility-wet-two-towers",
+      "pass_": true
+    },
+    {
+      "name": "grid/credit-contagion",
+      "pass_": true
+    },
+    {
+      "name": "grid/credit-shards",
+      "pass_": true
+    },
+    {
+      "name": "grid/credit-crystal",
+      "pass_": true
+    },
+    {
+      "name": "grid/frozen owner recorded",
+      "pass_": true
+    },
+    {
+      "name": "grid/contagion owner stored",
+      "pass_": true
+    },
+    {
+      "name": "grid/chain-empty-verb/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/credit-contagion/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/credit-crystal/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/credit-shards/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/death-budget-1-owners/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/death-budget-2-owners/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/dense-spacing-0.05-ticks-0/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/dense-spacing-0.05-ticks-1/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/dense-spacing-0.05-ticks-2/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/dense-spacing-0.05-ticks-3/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/dense-spacing-0.05-ticks-4/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/dense-spacing-0.0625-ticks-0/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/dense-spacing-0.0625-ticks-1/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/dense-spacing-0.0625-ticks-2/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/dense-spacing-0.0625-ticks-3/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/dense-spacing-0.0625-ticks-4/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/dense-spacing-0.125-ticks-0/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/dense-spacing-0.125-ticks-1/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/dense-spacing-0.125-ticks-2/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/dense-spacing-0.125-ticks-3/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/dense-spacing-0.125-ticks-4/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/dot-tick-threshold-0.99995/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/dot-tick-threshold-1.0/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/expiry-blood1-100/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/expiry-blood1-101/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/expiry-blood1-119/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/expiry-blood1-120/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/expiry-blood1-121/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/expiry-blood1-79/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/expiry-blood1-80/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/expiry-blood1-81/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/expiry-blood1-99/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/expiry-poison1-100/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/expiry-poison1-101/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/expiry-poison1-119/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/expiry-poison1-120/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/expiry-poison1-121/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/expiry-poison1-79/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/expiry-poison1-80/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/expiry-poison1-81/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/expiry-poison1-99/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/pierce-edge/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/pierce-inside/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/pierce-outside/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/stack-bleed-two-towers/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/stack-burn-same-tower/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/stack-burn-two-towers/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/stack-poison-two-towers/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/utility-wet-two-towers/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "replay/R1 fallback",
+      "pass_": true
+    },
+    {
+      "name": "replay/R2 0.99995",
+      "pass_": true
+    },
+    {
+      "name": "replay/R2 1.0",
+      "pass_": true
+    },
+    {
+      "name": "replay/stack-burn-two-towers",
+      "pass_": true
+    },
+    {
+      "name": "replay/stack-burn-same-tower",
+      "pass_": true
+    },
+    {
+      "name": "replay/stack-poison-two-towers",
+      "pass_": true
+    },
+    {
+      "name": "replay/stack-bleed-two-towers",
+      "pass_": true
+    },
+    {
+      "name": "replay/utility-wet-two-towers",
+      "pass_": true
+    },
+    {
+      "name": "replay/credit-contagion",
+      "pass_": true
+    },
+    {
+      "name": "replay/credit-shards",
+      "pass_": true
+    },
+    {
+      "name": "replay/credit-crystal",
+      "pass_": true
+    },
+    {
+      "name": "replay/frozen owner recorded",
+      "pass_": true
+    },
+    {
+      "name": "replay/contagion owner stored",
+      "pass_": true
+    },
+    {
+      "name": "replay/chain-empty-verb/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "replay/credit-contagion/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "replay/credit-crystal/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "replay/credit-shards/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "replay/death-budget-1-owners/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "replay/death-budget-2-owners/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "replay/dense-spacing-0.05-ticks-0/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "replay/dense-spacing-0.05-ticks-1/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "replay/dense-spacing-0.05-ticks-2/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "replay/dense-spacing-0.05-ticks-3/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "replay/dense-spacing-0.05-ticks-4/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "replay/dense-spacing-0.0625-ticks-0/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "replay/dense-spacing-0.0625-ticks-1/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "replay/dense-spacing-0.0625-ticks-2/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "replay/dense-spacing-0.0625-ticks-3/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "replay/dense-spacing-0.0625-ticks-4/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "replay/dense-spacing-0.125-ticks-0/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "replay/dense-spacing-0.125-ticks-1/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "replay/dense-spacing-0.125-ticks-2/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "replay/dense-spacing-0.125-ticks-3/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "replay/dense-spacing-0.125-ticks-4/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "replay/dot-tick-threshold-0.99995/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "replay/dot-tick-threshold-1.0/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "replay/expiry-blood1-100/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "replay/expiry-blood1-101/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "replay/expiry-blood1-119/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "replay/expiry-blood1-120/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "replay/expiry-blood1-121/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "replay/expiry-blood1-79/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "replay/expiry-blood1-80/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "replay/expiry-blood1-81/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "replay/expiry-blood1-99/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "replay/expiry-poison1-100/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "replay/expiry-poison1-101/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "replay/expiry-poison1-119/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "replay/expiry-poison1-120/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "replay/expiry-poison1-121/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "replay/expiry-poison1-79/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "replay/expiry-poison1-80/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "replay/expiry-poison1-81/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "replay/expiry-poison1-99/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "replay/pierce-edge/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "replay/pierce-inside/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "replay/pierce-outside/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "replay/stack-bleed-two-towers/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "replay/stack-burn-same-tower/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "replay/stack-burn-two-towers/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "replay/stack-poison-two-towers/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "replay/utility-wet-two-towers/root bounds",
+      "pass_": true
+    },
+    {
+      "name": "grid/stack-burn-two-towers/all compared metrics",
+      "pass_": true
+    },
+    {
+      "name": "grid/stack-burn-two-towers/per-tower credit",
+      "pass_": true
+    },
+    {
+      "name": "grid/credit-contagion/all compared metrics",
+      "pass_": true
+    },
+    {
+      "name": "grid/credit-contagion/per-tower credit",
+      "pass_": true
+    },
+    {
+      "name": "grid/credit-shards/all compared metrics",
+      "pass_": true
+    },
+    {
+      "name": "grid/credit-shards/per-tower credit",
+      "pass_": true
+    },
+    {
+      "name": "grid/credit-crystal/all compared metrics",
+      "pass_": true
+    },
+    {
+      "name": "grid/credit-crystal/per-tower credit",
+      "pass_": true
+    },
+    {
+      "name": "grid/stack-burn-same-tower/all compared metrics",
+      "pass_": true
+    },
+    {
+      "name": "grid/stack-burn-same-tower/per-tower credit",
+      "pass_": true
+    },
+    {
+      "name": "grid/stack-poison-two-towers/all compared metrics",
+      "pass_": true
+    },
+    {
+      "name": "grid/stack-poison-two-towers/per-tower credit",
+      "pass_": true
+    },
+    {
+      "name": "grid/stack-bleed-two-towers/all compared metrics",
+      "pass_": true
+    },
+    {
+      "name": "grid/stack-bleed-two-towers/per-tower credit",
+      "pass_": true
+    },
+    {
+      "name": "grid/utility-wet-two-towers/all compared metrics",
+      "pass_": true
+    },
+    {
+      "name": "grid/utility-wet-two-towers/per-tower credit",
+      "pass_": true
+    },
+    {
+      "name": "grid/R3 fixed all compared metrics",
+      "pass_": true
+    },
+    {
+      "name": "Python/R3 reference values",
+      "pass_": true
+    },
+    {
+      "name": "Python/R3 owner credit",
+      "pass_": true
+    },
+    {
+      "name": "grid/R3 reference values",
+      "pass_": true
+    },
+    {
+      "name": "grid/R3 owner credit",
+      "pass_": true
+    },
+    {
+      "name": "grid/R3 single-owner control",
+      "pass_": true
+    },
+    {
+      "name": "replay/stack-burn-two-towers/all compared metrics",
+      "pass_": true
+    },
+    {
+      "name": "replay/stack-burn-two-towers/per-tower credit",
+      "pass_": true
+    },
+    {
+      "name": "replay/credit-contagion/all compared metrics",
+      "pass_": true
+    },
+    {
+      "name": "replay/credit-contagion/per-tower credit",
+      "pass_": true
+    },
+    {
+      "name": "replay/credit-shards/all compared metrics",
+      "pass_": true
+    },
+    {
+      "name": "replay/credit-shards/per-tower credit",
+      "pass_": true
+    },
+    {
+      "name": "replay/credit-crystal/all compared metrics",
+      "pass_": true
+    },
+    {
+      "name": "replay/credit-crystal/per-tower credit",
+      "pass_": true
+    },
+    {
+      "name": "replay/stack-burn-same-tower/all compared metrics",
+      "pass_": true
+    },
+    {
+      "name": "replay/stack-burn-same-tower/per-tower credit",
+      "pass_": true
+    },
+    {
+      "name": "replay/stack-poison-two-towers/all compared metrics",
+      "pass_": true
+    },
+    {
+      "name": "replay/stack-poison-two-towers/per-tower credit",
+      "pass_": true
+    },
+    {
+      "name": "replay/stack-bleed-two-towers/all compared metrics",
+      "pass_": true
+    },
+    {
+      "name": "replay/stack-bleed-two-towers/per-tower credit",
+      "pass_": true
+    },
+    {
+      "name": "replay/utility-wet-two-towers/all compared metrics",
+      "pass_": true
+    },
+    {
+      "name": "replay/utility-wet-two-towers/per-tower credit",
+      "pass_": true
+    },
+    {
+      "name": "replay/R3 fixed all compared metrics",
+      "pass_": true
+    },
+    {
+      "name": "Python/R3 reference values",
+      "pass_": true
+    },
+    {
+      "name": "Python/R3 owner credit",
+      "pass_": true
+    },
+    {
+      "name": "replay/R3 reference values",
+      "pass_": true
+    },
+    {
+      "name": "replay/R3 owner credit",
+      "pass_": true
+    },
+    {
+      "name": "replay/R3 single-owner control",
+      "pass_": true
+    },
+    {
+      "name": "all isolation differences classified",
+      "pass_": true
+    }
+  ],
+  "passed": 231,
+  "differences": [
+    {
+      "mode": "grid",
+      "case": "pierce-edge",
+      "metric": "applications",
+      "python": 3,
+      "godot": 1,
+      "evidence": "E3"
+    },
+    {
+      "mode": "grid",
+      "case": "pierce-edge",
+      "metric": "by_element.light",
+      "python": 18.72,
+      "godot": 11.7,
+      "evidence": "E3"
+    },
+    {
+      "mode": "grid",
+      "case": "pierce-edge",
+      "metric": "damage",
+      "python": 18.72,
+      "godot": 11.7,
+      "evidence": "E3"
+    },
+    {
+      "mode": "grid",
+      "case": "pierce-edge",
+      "metric": "damage_capped",
+      "python": 18.72,
+      "godot": 11.7,
+      "evidence": "E3"
+    },
+    {
+      "mode": "grid",
+      "case": "pierce-edge",
+      "metric": "hops.total",
+      "python": 1,
+      "godot": 0,
+      "evidence": "E3"
+    },
+    {
+      "mode": "grid",
+      "case": "pierce-edge",
+      "metric": "hops.ışın deler",
+      "python": 1,
+      "godot": 0,
+      "evidence": "E3"
+    },
+    {
+      "mode": "grid",
+      "case": "pierce-edge",
+      "metric": "max_budget_used",
+      "python": 3,
+      "godot": 1,
+      "evidence": "E3"
+    },
+    {
+      "mode": "grid",
+      "case": "pierce-edge",
+      "metric": "max_gen",
+      "python": 1,
+      "godot": 0,
+      "evidence": "E3"
+    },
+    {
+      "mode": "grid",
+      "case": "pierce-edge",
+      "metric": "max_status_gen",
+      "python": 1,
+      "godot": 0,
+      "evidence": "E3"
+    },
+    {
+      "mode": "grid",
+      "case": "pierce-edge",
+      "metric": "roots.using_1_applications",
+      "python": 0,
+      "godot": 1,
+      "evidence": "E3"
+    },
+    {
+      "mode": "grid",
+      "case": "pierce-edge",
+      "metric": "roots.using_3_applications",
+      "python": 1,
+      "godot": 0,
+      "evidence": "E3"
+    },
+    {
+      "mode": "grid",
+      "case": "pierce-edge",
+      "metric": "spread_status",
+      "python": 1,
+      "godot": 0,
+      "evidence": "E3"
+    },
+    {
+      "mode": "grid",
+      "case": "pierce-edge",
+      "metric": "status_instances",
+      "python": 2,
+      "godot": 1,
+      "evidence": "E3"
+    },
+    {
+      "mode": "grid",
+      "case": "pierce-edge",
+      "metric": "statuses.blind",
+      "python": 2,
+      "godot": 1,
+      "evidence": "E3"
+    },
+    {
+      "mode": "grid",
+      "case": "dense-spacing-0.05-ticks-0",
+      "metric": "rejected_events",
+      "python": 21,
+      "godot": 19,
+      "evidence": "E3"
+    },
+    {
+      "mode": "grid",
+      "case": "dense-spacing-0.05-ticks-1",
+      "metric": "rejected_events",
+      "python": 21,
+      "godot": 19,
+      "evidence": "E3"
+    },
+    {
+      "mode": "grid",
+      "case": "dense-spacing-0.05-ticks-2",
+      "metric": "rejected_events",
+      "python": 21,
+      "godot": 19,
+      "evidence": "E3"
+    },
+    {
+      "mode": "grid",
+      "case": "dense-spacing-0.05-ticks-3",
+      "metric": "rejected_events",
+      "python": 21,
+      "godot": 19,
+      "evidence": "E3"
+    },
+    {
+      "mode": "grid",
+      "case": "dense-spacing-0.05-ticks-4",
+      "metric": "rejected_events",
+      "python": 21,
+      "godot": 19,
+      "evidence": "E3"
+    },
+    {
+      "mode": "replay",
+      "case": "pierce-edge",
+      "metric": "applications",
+      "python": 3,
+      "godot": 1,
+      "evidence": "E3"
+    },
+    {
+      "mode": "replay",
+      "case": "pierce-edge",
+      "metric": "by_element.light",
+      "python": 18.72,
+      "godot": 11.7,
+      "evidence": "E3"
+    },
+    {
+      "mode": "replay",
+      "case": "pierce-edge",
+      "metric": "damage",
+      "python": 18.72,
+      "godot": 11.7,
+      "evidence": "E3"
+    },
+    {
+      "mode": "replay",
+      "case": "pierce-edge",
+      "metric": "damage_capped",
+      "python": 18.72,
+      "godot": 11.7,
+      "evidence": "E3"
+    },
+    {
+      "mode": "replay",
+      "case": "pierce-edge",
+      "metric": "hops.total",
+      "python": 1,
+      "godot": 0,
+      "evidence": "E3"
+    },
+    {
+      "mode": "replay",
+      "case": "pierce-edge",
+      "metric": "hops.ışın deler",
+      "python": 1,
+      "godot": 0,
+      "evidence": "E3"
+    },
+    {
+      "mode": "replay",
+      "case": "pierce-edge",
+      "metric": "max_budget_used",
+      "python": 3,
+      "godot": 1,
+      "evidence": "E3"
+    },
+    {
+      "mode": "replay",
+      "case": "pierce-edge",
+      "metric": "max_gen",
+      "python": 1,
+      "godot": 0,
+      "evidence": "E3"
+    },
+    {
+      "mode": "replay",
+      "case": "pierce-edge",
+      "metric": "max_status_gen",
+      "python": 1,
+      "godot": 0,
+      "evidence": "E3"
+    },
+    {
+      "mode": "replay",
+      "case": "pierce-edge",
+      "metric": "roots.using_1_applications",
+      "python": 0,
+      "godot": 1,
+      "evidence": "E3"
+    },
+    {
+      "mode": "replay",
+      "case": "pierce-edge",
+      "metric": "roots.using_3_applications",
+      "python": 1,
+      "godot": 0,
+      "evidence": "E3"
+    },
+    {
+      "mode": "replay",
+      "case": "pierce-edge",
+      "metric": "spread_status",
+      "python": 1,
+      "godot": 0,
+      "evidence": "E3"
+    },
+    {
+      "mode": "replay",
+      "case": "pierce-edge",
+      "metric": "status_instances",
+      "python": 2,
+      "godot": 1,
+      "evidence": "E3"
+    },
+    {
+      "mode": "replay",
+      "case": "pierce-edge",
+      "metric": "statuses.blind",
+      "python": 2,
+      "godot": 1,
+      "evidence": "E3"
+    },
+    {
+      "mode": "replay",
+      "case": "dense-spacing-0.05-ticks-0",
+      "metric": "rejected_events",
+      "python": 21,
+      "godot": 19,
+      "evidence": "E3"
+    },
+    {
+      "mode": "replay",
+      "case": "dense-spacing-0.05-ticks-1",
+      "metric": "rejected_events",
+      "python": 21,
+      "godot": 19,
+      "evidence": "E3"
+    },
+    {
+      "mode": "replay",
+      "case": "dense-spacing-0.05-ticks-2",
+      "metric": "rejected_events",
+      "python": 21,
+      "godot": 19,
+      "evidence": "E3"
+    },
+    {
+      "mode": "replay",
+      "case": "dense-spacing-0.05-ticks-3",
+      "metric": "rejected_events",
+      "python": 21,
+      "godot": 19,
+      "evidence": "E3"
+    },
+    {
+      "mode": "replay",
+      "case": "dense-spacing-0.05-ticks-4",
+      "metric": "rejected_events",
+      "python": 21,
+      "godot": 19,
+      "evidence": "E3"
+    }
+  ],
+  "expected_divergence": "Only preserved E3 precision probes differ; R3 must match"
+}

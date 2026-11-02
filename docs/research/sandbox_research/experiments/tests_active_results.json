@@ -1,0 +1,52 @@
+{
+  "cold_before_damage": {
+    "exit_code": 1,
+    "spec": {
+      "budgets.cold_before_damage": 1
+    },
+    "summary": [
+      "1570/1570 checks passed"
+    ]
+  },
+  "birth_first_attack": {
+    "exit_code": 1,
+    "spec": {
+      "budgets.birth_on_first_attack": 1
+    },
+    "summary": [
+      "1570/1570 checks passed"
+    ]
+  },
+  "shared_cold": {
+    "exit_code": 1,
+    "spec": {
+      "budgets.shared_cold_stacks": 1
+    },
+    "summary": [
+      "1570/1570 checks passed"
+    ]
+  },
+  "brittle_window": {
+    "exit_code": 1,
+    "spec": {
+      "budgets.frozen_death_grace_s": 0.65
+    },
+    "summary": [
+      "1570/1570 checks passed"
+    ]
+  },
+  "numbers": {
+    "exit_code": 1,
+    "spec": {
+      "runes.ice.grades.3.cold_threshold": 2,
+      "runes.ice.grades.4.cold_threshold": 2,
+      "runes.ice.grades.5.cold_threshold": 2,
+      "runes.ice.grades.3.freeze": 1.6,
+      "runes.ice.grades.4.freeze": 1.7,
+      "runes.ice.grades.5.freeze": 1.8
+    },
+    "summary": [
+      "1570/1570 checks passed"
+    ]
+  }
+}

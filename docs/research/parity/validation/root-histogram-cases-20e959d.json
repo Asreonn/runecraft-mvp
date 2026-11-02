@@ -1,0 +1,4477 @@
+[
+  {
+    "id": "root-hist-0",
+    "recipes": [
+      "ice5{freeze:[poison4]}"
+    ],
+    "group": "diagnostic",
+    "trace": [
+      {
+        "step": 51,
+        "phase": "towers",
+        "target": 0,
+        "pos": 2.549999999999999,
+        "ops": [
+          {
+            "uid": "r.ice5.hit",
+            "family": "Damage",
+            "params": {
+              "element": "ice",
+              "amount": 26.0
+            },
+            "rune": "ice",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "ice_hit"
+            ],
+            "slots": {},
+            "slot_meta": {},
+            "carrier": "",
+            "verb": ""
+          },
+          {
+            "uid": "r.ice5.slow",
+            "family": "ApplyStatus",
+            "params": {
+              "status": "slow",
+              "pct": 0.4,
+              "dur": 2.5
+            },
+            "rune": "ice",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "chill"
+            ],
+            "slots": {},
+            "slot_meta": {},
+            "carrier": "",
+            "verb": ""
+          },
+          {
+            "uid": "r.ice5.cold",
+            "family": "ApplyStatus",
+            "params": {
+              "status": "cold",
+              "per_hit": 1,
+              "threshold": 3,
+              "freeze": 1.2,
+              "shards": 3,
+              "shard_dmg": 17.0,
+              "nova_r": 0.7
+            },
+            "rune": "ice",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "freeze",
+              "ice_shards",
+              "frost_nova"
+            ],
+            "slots": {
+              "freeze": [
+                {
+                  "uid": "r.freeze0.poison4.poison",
+                  "family": "ApplyStatus",
+                  "params": {
+                    "status": "poison",
+                    "dps": 5.6,
+                    "dur": 5,
+                    "max_stacks": 4,
+                    "stack_bonus": 0.5,
+                    "heal_supp": 0.3,
+                    "contagion": 0.5
+                  },
+                  "rune": "poison",
+                  "grade": 4,
+                  "depth": 1,
+                  "abilities": [
+                    "poison_tick",
+                    "toxic_stack",
+                    "heal_suppression",
+                    "contagion"
+                  ],
+                  "slots": {},
+                  "slot_meta": {},
+                  "carrier": "threshold",
+                  "verb": "etki yandakine ge\u00e7erek"
+                }
+              ]
+            },
+            "slot_meta": {
+              "freeze": {
+                "carrier": "threshold",
+                "ability": "freeze",
+                "verb": "etki yandakine ge\u00e7erek"
+              }
+            },
+            "carrier": "",
+            "verb": ""
+          }
+        ],
+        "tower": 0
+      },
+      {
+        "step": 81,
+        "phase": "towers",
+        "target": 0,
+        "pos": 3.449999999999993,
+        "ops": [
+          {
+            "uid": "r.ice5.hit",
+            "family": "Damage",
+            "params": {
+              "element": "ice",
+              "amount": 26.0
+            },
+            "rune": "ice",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "ice_hit"
+            ],
+            "slots": {},
+            "slot_meta": {},
+            "carrier": "",
+            "verb": ""
+          },
+          {
+            "uid": "r.ice5.slow",
+            "family": "ApplyStatus",
+            "params": {
+              "status": "slow",
+              "pct": 0.4,
+              "dur": 2.5
+            },
+            "rune": "ice",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "chill"
+            ],
+            "slots": {},
+            "slot_meta": {},
+            "carrier": "",
+            "verb": ""
+          },
+          {
+            "uid": "r.ice5.cold",
+            "family": "ApplyStatus",
+            "params": {
+              "status": "cold",
+              "per_hit": 1,
+              "threshold": 3,
+              "freeze": 1.2,
+              "shards": 3,
+              "shard_dmg": 17.0,
+              "nova_r": 0.7
+            },
+            "rune": "ice",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "freeze",
+              "ice_shards",
+              "frost_nova"
+            ],
+            "slots": {
+              "freeze": [
+                {
+                  "uid": "r.freeze0.poison4.poison",
+                  "family": "ApplyStatus",
+                  "params": {
+                    "status": "poison",
+                    "dps": 5.6,
+                    "dur": 5,
+                    "max_stacks": 4,
+                    "stack_bonus": 0.5,
+                    "heal_supp": 0.3,
+                    "contagion": 0.5
+                  },
+                  "rune": "poison",
+                  "grade": 4,
+                  "depth": 1,
+                  "abilities": [
+                    "poison_tick",
+                    "toxic_stack",
+                    "heal_suppression",
+                    "contagion"
+                  ],
+                  "slots": {},
+                  "slot_meta": {},
+                  "carrier": "threshold",
+                  "verb": "etki yandakine ge\u00e7erek"
+                }
+              ]
+            },
+            "slot_meta": {
+              "freeze": {
+                "carrier": "threshold",
+                "ability": "freeze",
+                "verb": "etki yandakine ge\u00e7erek"
+              }
+            },
+            "carrier": "",
+            "verb": ""
+          }
+        ],
+        "tower": 0
+      },
+      {
+        "step": 111,
+        "phase": "towers",
+        "target": 0,
+        "pos": 4.3499999999999925,
+        "ops": [
+          {
+            "uid": "r.ice5.hit",
+            "family": "Damage",
+            "params": {
+              "element": "ice",
+              "amount": 26.0
+            },
+            "rune": "ice",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "ice_hit"
+            ],
+            "slots": {},
+            "slot_meta": {},
+            "carrier": "",
+            "verb": ""
+          },
+          {
+            "uid": "r.ice5.slow",
+            "family": "ApplyStatus",
+            "params": {
+              "status": "slow",
+              "pct": 0.4,
+              "dur": 2.5
+            },
+            "rune": "ice",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "chill"
+            ],
+            "slots": {},
+            "slot_meta": {},
+            "carrier": "",
+            "verb": ""
+          },
+          {
+            "uid": "r.ice5.cold",
+            "family": "ApplyStatus",
+            "params": {
+              "status": "cold",
+              "per_hit": 1,
+              "threshold": 3,
+              "freeze": 1.2,
+              "shards": 3,
+              "shard_dmg": 17.0,
+              "nova_r": 0.7
+            },
+            "rune": "ice",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "freeze",
+              "ice_shards",
+              "frost_nova"
+            ],
+            "slots": {
+              "freeze": [
+                {
+                  "uid": "r.freeze0.poison4.poison",
+                  "family": "ApplyStatus",
+                  "params": {
+                    "status": "poison",
+                    "dps": 5.6,
+                    "dur": 5,
+                    "max_stacks": 4,
+                    "stack_bonus": 0.5,
+                    "heal_supp": 0.3,
+                    "contagion": 0.5
+                  },
+                  "rune": "poison",
+                  "grade": 4,
+                  "depth": 1,
+                  "abilities": [
+                    "poison_tick",
+                    "toxic_stack",
+                    "heal_suppression",
+                    "contagion"
+                  ],
+                  "slots": {},
+                  "slot_meta": {},
+                  "carrier": "threshold",
+                  "verb": "etki yandakine ge\u00e7erek"
+                }
+              ]
+            },
+            "slot_meta": {
+              "freeze": {
+                "carrier": "threshold",
+                "ability": "freeze",
+                "verb": "etki yandakine ge\u00e7erek"
+              }
+            },
+            "carrier": "",
+            "verb": ""
+          }
+        ],
+        "tower": 0
+      },
+      {
+        "step": 141,
+        "phase": "towers",
+        "target": 0,
+        "pos": 4.529999999999994,
+        "ops": [
+          {
+            "uid": "r.ice5.hit",
+            "family": "Damage",
+            "params": {
+              "element": "ice",
+              "amount": 26.0
+            },
+            "rune": "ice",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "ice_hit"
+            ],
+            "slots": {},
+            "slot_meta": {},
+            "carrier": "",
+            "verb": ""
+          },
+          {
+            "uid": "r.ice5.slow",
+            "family": "ApplyStatus",
+            "params": {
+              "status": "slow",
+              "pct": 0.4,
+              "dur": 2.5
+            },
+            "rune": "ice",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "chill"
+            ],
+            "slots": {},
+            "slot_meta": {},
+            "carrier": "",
+            "verb": ""
+          },
+          {
+            "uid": "r.ice5.cold",
+            "family": "ApplyStatus",
+            "params": {
+              "status": "cold",
+              "per_hit": 1,
+              "threshold": 3,
+              "freeze": 1.2,
+              "shards": 3,
+              "shard_dmg": 17.0,
+              "nova_r": 0.7
+            },
+            "rune": "ice",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "freeze",
+              "ice_shards",
+              "frost_nova"
+            ],
+            "slots": {
+              "freeze": [
+                {
+                  "uid": "r.freeze0.poison4.poison",
+                  "family": "ApplyStatus",
+                  "params": {
+                    "status": "poison",
+                    "dps": 5.6,
+                    "dur": 5,
+                    "max_stacks": 4,
+                    "stack_bonus": 0.5,
+                    "heal_supp": 0.3,
+                    "contagion": 0.5
+                  },
+                  "rune": "poison",
+                  "grade": 4,
+                  "depth": 1,
+                  "abilities": [
+                    "poison_tick",
+                    "toxic_stack",
+                    "heal_suppression",
+                    "contagion"
+                  ],
+                  "slots": {},
+                  "slot_meta": {},
+                  "carrier": "threshold",
+                  "verb": "etki yandakine ge\u00e7erek"
+                }
+              ]
+            },
+            "slot_meta": {
+              "freeze": {
+                "carrier": "threshold",
+                "ability": "freeze",
+                "verb": "etki yandakine ge\u00e7erek"
+              }
+            },
+            "carrier": "",
+            "verb": ""
+          }
+        ],
+        "tower": 0
+      },
+      {
+        "step": 171,
+        "phase": "towers",
+        "target": 0,
+        "pos": 5.4300000000000015,
+        "ops": [
+          {
+            "uid": "r.ice5.hit",
+            "family": "Damage",
+            "params": {
+              "element": "ice",
+              "amount": 26.0
+            },
+            "rune": "ice",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "ice_hit"
+            ],
+            "slots": {},
+            "slot_meta": {},
+            "carrier": "",
+            "verb": ""
+          },
+          {
+            "uid": "r.ice5.slow",
+            "family": "ApplyStatus",
+            "params": {
+              "status": "slow",
+              "pct": 0.4,
+              "dur": 2.5
+            },
+            "rune": "ice",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "chill"
+            ],
+            "slots": {},
+            "slot_meta": {},
+            "carrier": "",
+            "verb": ""
+          },
+          {
+            "uid": "r.ice5.cold",
+            "family": "ApplyStatus",
+            "params": {
+              "status": "cold",
+              "per_hit": 1,
+              "threshold": 3,
+              "freeze": 1.2,
+              "shards": 3,
+              "shard_dmg": 17.0,
+              "nova_r": 0.7
+            },
+            "rune": "ice",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "freeze",
+              "ice_shards",
+              "frost_nova"
+            ],
+            "slots": {
+              "freeze": [
+                {
+                  "uid": "r.freeze0.poison4.poison",
+                  "family": "ApplyStatus",
+                  "params": {
+                    "status": "poison",
+                    "dps": 5.6,
+                    "dur": 5,
+                    "max_stacks": 4,
+                    "stack_bonus": 0.5,
+                    "heal_supp": 0.3,
+                    "contagion": 0.5
+                  },
+                  "rune": "poison",
+                  "grade": 4,
+                  "depth": 1,
+                  "abilities": [
+                    "poison_tick",
+                    "toxic_stack",
+                    "heal_suppression",
+                    "contagion"
+                  ],
+                  "slots": {},
+                  "slot_meta": {},
+                  "carrier": "threshold",
+                  "verb": "etki yandakine ge\u00e7erek"
+                }
+              ]
+            },
+            "slot_meta": {
+              "freeze": {
+                "carrier": "threshold",
+                "ability": "freeze",
+                "verb": "etki yandakine ge\u00e7erek"
+              }
+            },
+            "carrier": "",
+            "verb": ""
+          }
+        ],
+        "tower": 0
+      },
+      {
+        "step": 201,
+        "phase": "towers",
+        "target": 1,
+        "pos": 8.84999999999999,
+        "ops": [
+          {
+            "uid": "r.ice5.hit",
+            "family": "Damage",
+            "params": {
+              "element": "ice",
+              "amount": 26.0
+            },
+            "rune": "ice",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "ice_hit"
+            ],
+            "slots": {},
+            "slot_meta": {},
+            "carrier": "",
+            "verb": ""
+          },
+          {
+            "uid": "r.ice5.slow",
+            "family": "ApplyStatus",
+            "params": {
+              "status": "slow",
+              "pct": 0.4,
+              "dur": 2.5
+            },
+            "rune": "ice",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "chill"
+            ],
+            "slots": {},
+            "slot_meta": {},
+            "carrier": "",
+            "verb": ""
+          },
+          {
+            "uid": "r.ice5.cold",
+            "family": "ApplyStatus",
+            "params": {
+              "status": "cold",
+              "per_hit": 1,
+              "threshold": 3,
+              "freeze": 1.2,
+              "shards": 3,
+              "shard_dmg": 17.0,
+              "nova_r": 0.7
+            },
+            "rune": "ice",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "freeze",
+              "ice_shards",
+              "frost_nova"
+            ],
+            "slots": {
+              "freeze": [
+                {
+                  "uid": "r.freeze0.poison4.poison",
+                  "family": "ApplyStatus",
+                  "params": {
+                    "status": "poison",
+                    "dps": 5.6,
+                    "dur": 5,
+                    "max_stacks": 4,
+                    "stack_bonus": 0.5,
+                    "heal_supp": 0.3,
+                    "contagion": 0.5
+                  },
+                  "rune": "poison",
+                  "grade": 4,
+                  "depth": 1,
+                  "abilities": [
+                    "poison_tick",
+                    "toxic_stack",
+                    "heal_suppression",
+                    "contagion"
+                  ],
+                  "slots": {},
+                  "slot_meta": {},
+                  "carrier": "threshold",
+                  "verb": "etki yandakine ge\u00e7erek"
+                }
+              ]
+            },
+            "slot_meta": {
+              "freeze": {
+                "carrier": "threshold",
+                "ability": "freeze",
+                "verb": "etki yandakine ge\u00e7erek"
+              }
+            },
+            "carrier": "",
+            "verb": ""
+          }
+        ],
+        "tower": 0
+      },
+      {
+        "step": 231,
+        "phase": "towers",
+        "target": 3,
+        "pos": 9.149999999999997,
+        "ops": [
+          {
+            "uid": "r.ice5.hit",
+            "family": "Damage",
+            "params": {
+              "element": "ice",
+              "amount": 26.0
+            },
+            "rune": "ice",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "ice_hit"
+            ],
+            "slots": {},
+            "slot_meta": {},
+            "carrier": "",
+            "verb": ""
+          },
+          {
+            "uid": "r.ice5.slow",
+            "family": "ApplyStatus",
+            "params": {
+              "status": "slow",
+              "pct": 0.4,
+              "dur": 2.5
+            },
+            "rune": "ice",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "chill"
+            ],
+            "slots": {},
+            "slot_meta": {},
+            "carrier": "",
+            "verb": ""
+          },
+          {
+            "uid": "r.ice5.cold",
+            "family": "ApplyStatus",
+            "params": {
+              "status": "cold",
+              "per_hit": 1,
+              "threshold": 3,
+              "freeze": 1.2,
+              "shards": 3,
+              "shard_dmg": 17.0,
+              "nova_r": 0.7
+            },
+            "rune": "ice",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "freeze",
+              "ice_shards",
+              "frost_nova"
+            ],
+            "slots": {
+              "freeze": [
+                {
+                  "uid": "r.freeze0.poison4.poison",
+                  "family": "ApplyStatus",
+                  "params": {
+                    "status": "poison",
+                    "dps": 5.6,
+                    "dur": 5,
+                    "max_stacks": 4,
+                    "stack_bonus": 0.5,
+                    "heal_supp": 0.3,
+                    "contagion": 0.5
+                  },
+                  "rune": "poison",
+                  "grade": 4,
+                  "depth": 1,
+                  "abilities": [
+                    "poison_tick",
+                    "toxic_stack",
+                    "heal_suppression",
+                    "contagion"
+                  ],
+                  "slots": {},
+                  "slot_meta": {},
+                  "carrier": "threshold",
+                  "verb": "etki yandakine ge\u00e7erek"
+                }
+              ]
+            },
+            "slot_meta": {
+              "freeze": {
+                "carrier": "threshold",
+                "ability": "freeze",
+                "verb": "etki yandakine ge\u00e7erek"
+              }
+            },
+            "carrier": "",
+            "verb": ""
+          }
+        ],
+        "tower": 0
+      }
+    ],
+    "compiled_python": [
+      {
+        "canonical": "ice5{freeze:[poison4]}",
+        "ops": [
+          {
+            "uid": "r.ice5.hit",
+            "family": "Damage",
+            "params": {
+              "element": "ice",
+              "amount": 26.0
+            },
+            "src": "ice5",
+            "depth": 0,
+            "abilities": [
+              "ice_hit"
+            ],
+            "carrier": "",
+            "slots": {}
+          },
+          {
+            "uid": "r.ice5.slow",
+            "family": "ApplyStatus",
+            "params": {
+              "status": "slow",
+              "pct": 0.4,
+              "dur": 2.5
+            },
+            "src": "ice5",
+            "depth": 0,
+            "abilities": [
+              "chill"
+            ],
+            "carrier": "",
+            "slots": {}
+          },
+          {
+            "uid": "r.ice5.cold",
+            "family": "ApplyStatus",
+            "params": {
+              "status": "cold",
+              "per_hit": 1,
+              "threshold": 3,
+              "freeze": 1.2,
+              "shards": 3,
+              "shard_dmg": 17.0,
+              "nova_r": 0.7
+            },
+            "src": "ice5",
+            "depth": 0,
+            "abilities": [
+              "freeze",
+              "ice_shards",
+              "frost_nova"
+            ],
+            "carrier": "",
+            "slots": {
+              "freeze": [
+                {
+                  "uid": "r.freeze0.poison4.poison",
+                  "family": "ApplyStatus",
+                  "params": {
+                    "status": "poison",
+                    "dps": 5.6,
+                    "dur": 5,
+                    "max_stacks": 4,
+                    "stack_bonus": 0.5,
+                    "heal_supp": 0.3,
+                    "contagion": 0.5
+                  },
+                  "src": "poison4",
+                  "depth": 1,
+                  "abilities": [
+                    "poison_tick",
+                    "toxic_stack",
+                    "heal_suppression",
+                    "contagion"
+                  ],
+                  "carrier": "threshold",
+                  "slots": {}
+                }
+              ]
+            }
+          }
+        ],
+        "rejected_families": []
+      }
+    ]
+  },
+  {
+    "id": "root-hist-1",
+    "recipes": [
+      "electric5{chain:[ice5{freeze:[poison4]}]}"
+    ],
+    "group": "diagnostic",
+    "trace": [
+      {
+        "step": 51,
+        "phase": "towers",
+        "target": 0,
+        "pos": 2.549999999999999,
+        "ops": [
+          {
+            "uid": "r.electric5.hit",
+            "family": "Damage",
+            "params": {
+              "element": "electric",
+              "amount": 12.0
+            },
+            "rune": "electric",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "electric_hit"
+            ],
+            "slots": {},
+            "slot_meta": {},
+            "carrier": "",
+            "verb": ""
+          },
+          {
+            "uid": "r.electric5.chain",
+            "family": "ChainTransfer",
+            "params": {
+              "hops": 3,
+              "power": 0.75
+            },
+            "rune": "electric",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "chain"
+            ],
+            "slots": {
+              "jump": [
+                {
+                  "uid": "r.chain0.ice5.hit",
+                  "family": "Damage",
+                  "params": {
+                    "element": "ice",
+                    "amount": 10.92
+                  },
+                  "rune": "ice",
+                  "grade": 5,
+                  "depth": 1,
+                  "abilities": [
+                    "ice_hit"
+                  ],
+                  "slots": {},
+                  "slot_meta": {},
+                  "carrier": "retarget",
+                  "verb": "par\u00e7a sekerek"
+                },
+                {
+                  "uid": "r.chain0.ice5.slow",
+                  "family": "ApplyStatus",
+                  "params": {
+                    "status": "slow",
+                    "pct": 0.34,
+                    "dur": 2.5
+                  },
+                  "rune": "ice",
+                  "grade": 5,
+                  "depth": 1,
+                  "abilities": [
+                    "chill"
+                  ],
+                  "slots": {},
+                  "slot_meta": {},
+                  "carrier": "retarget",
+                  "verb": "par\u00e7a sekerek"
+                },
+                {
+                  "uid": "r.chain0.ice5.cold",
+                  "family": "ApplyStatus",
+                  "params": {
+                    "status": "cold",
+                    "per_hit": 1,
+                    "threshold": 3,
+                    "freeze": 1.2,
+                    "shards": 3,
+                    "shard_dmg": 11.899999999999999,
+                    "nova_r": 0.7
+                  },
+                  "rune": "ice",
+                  "grade": 5,
+                  "depth": 1,
+                  "abilities": [
+                    "freeze",
+                    "ice_shards",
+                    "frost_nova"
+                  ],
+                  "slots": {
+                    "freeze": [
+                      {
+                        "uid": "r.chain0.freeze0.poison4.poison",
+                        "family": "ApplyStatus",
+                        "params": {
+                          "status": "poison",
+                          "dps": 3.9199999999999995,
+                          "dur": 5,
+                          "max_stacks": 4,
+                          "stack_bonus": 0.5,
+                          "heal_supp": 0.3,
+                          "contagion": 0.5
+                        },
+                        "rune": "poison",
+                        "grade": 4,
+                        "depth": 2,
+                        "abilities": [
+                          "poison_tick",
+                          "toxic_stack",
+                          "heal_suppression",
+                          "contagion"
+                        ],
+                        "slots": {},
+                        "slot_meta": {},
+                        "carrier": "threshold",
+                        "verb": "etki yandakine ge\u00e7erek"
+                      }
+                    ]
+                  },
+                  "slot_meta": {
+                    "freeze": {
+                      "carrier": "threshold",
+                      "ability": "freeze",
+                      "verb": "etki yandakine ge\u00e7erek"
+                    }
+                  },
+                  "carrier": "retarget",
+                  "verb": "par\u00e7a sekerek"
+                }
+              ]
+            },
+            "slot_meta": {
+              "jump": {
+                "carrier": "retarget",
+                "ability": "chain",
+                "verb": "par\u00e7a sekerek"
+              }
+            },
+            "carrier": "",
+            "verb": ""
+          },
+          {
+            "uid": "r.electric5.charge",
+            "family": "ApplyStatus",
+            "params": {
+              "status": "charge",
+              "max": 3,
+              "burst": 12.0,
+              "stun": 0.4
+            },
+            "rune": "electric",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "overload"
+            ],
+            "slots": {},
+            "slot_meta": {},
+            "carrier": "",
+            "verb": ""
+          }
+        ],
+        "tower": 0
+      },
+      {
+        "step": 77,
+        "phase": "towers",
+        "target": 0,
+        "pos": 3.8499999999999943,
+        "ops": [
+          {
+            "uid": "r.electric5.hit",
+            "family": "Damage",
+            "params": {
+              "element": "electric",
+              "amount": 12.0
+            },
+            "rune": "electric",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "electric_hit"
+            ],
+            "slots": {},
+            "slot_meta": {},
+            "carrier": "",
+            "verb": ""
+          },
+          {
+            "uid": "r.electric5.chain",
+            "family": "ChainTransfer",
+            "params": {
+              "hops": 3,
+              "power": 0.75
+            },
+            "rune": "electric",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "chain"
+            ],
+            "slots": {
+              "jump": [
+                {
+                  "uid": "r.chain0.ice5.hit",
+                  "family": "Damage",
+                  "params": {
+                    "element": "ice",
+                    "amount": 10.92
+                  },
+                  "rune": "ice",
+                  "grade": 5,
+                  "depth": 1,
+                  "abilities": [
+                    "ice_hit"
+                  ],
+                  "slots": {},
+                  "slot_meta": {},
+                  "carrier": "retarget",
+                  "verb": "par\u00e7a sekerek"
+                },
+                {
+                  "uid": "r.chain0.ice5.slow",
+                  "family": "ApplyStatus",
+                  "params": {
+                    "status": "slow",
+                    "pct": 0.34,
+                    "dur": 2.5
+                  },
+                  "rune": "ice",
+                  "grade": 5,
+                  "depth": 1,
+                  "abilities": [
+                    "chill"
+                  ],
+                  "slots": {},
+                  "slot_meta": {},
+                  "carrier": "retarget",
+                  "verb": "par\u00e7a sekerek"
+                },
+                {
+                  "uid": "r.chain0.ice5.cold",
+                  "family": "ApplyStatus",
+                  "params": {
+                    "status": "cold",
+                    "per_hit": 1,
+                    "threshold": 3,
+                    "freeze": 1.2,
+                    "shards": 3,
+                    "shard_dmg": 11.899999999999999,
+                    "nova_r": 0.7
+                  },
+                  "rune": "ice",
+                  "grade": 5,
+                  "depth": 1,
+                  "abilities": [
+                    "freeze",
+                    "ice_shards",
+                    "frost_nova"
+                  ],
+                  "slots": {
+                    "freeze": [
+                      {
+                        "uid": "r.chain0.freeze0.poison4.poison",
+                        "family": "ApplyStatus",
+                        "params": {
+                          "status": "poison",
+                          "dps": 3.9199999999999995,
+                          "dur": 5,
+                          "max_stacks": 4,
+                          "stack_bonus": 0.5,
+                          "heal_supp": 0.3,
+                          "contagion": 0.5
+                        },
+                        "rune": "poison",
+                        "grade": 4,
+                        "depth": 2,
+                        "abilities": [
+                          "poison_tick",
+                          "toxic_stack",
+                          "heal_suppression",
+                          "contagion"
+                        ],
+                        "slots": {},
+                        "slot_meta": {},
+                        "carrier": "threshold",
+                        "verb": "etki yandakine ge\u00e7erek"
+                      }
+                    ]
+                  },
+                  "slot_meta": {
+                    "freeze": {
+                      "carrier": "threshold",
+                      "ability": "freeze",
+                      "verb": "etki yandakine ge\u00e7erek"
+                    }
+                  },
+                  "carrier": "retarget",
+                  "verb": "par\u00e7a sekerek"
+                }
+              ]
+            },
+            "slot_meta": {
+              "jump": {
+                "carrier": "retarget",
+                "ability": "chain",
+                "verb": "par\u00e7a sekerek"
+              }
+            },
+            "carrier": "",
+            "verb": ""
+          },
+          {
+            "uid": "r.electric5.charge",
+            "family": "ApplyStatus",
+            "params": {
+              "status": "charge",
+              "max": 3,
+              "burst": 12.0,
+              "stun": 0.4
+            },
+            "rune": "electric",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "overload"
+            ],
+            "slots": {},
+            "slot_meta": {},
+            "carrier": "",
+            "verb": ""
+          }
+        ],
+        "tower": 0
+      },
+      {
+        "step": 103,
+        "phase": "towers",
+        "target": 0,
+        "pos": 5.14999999999999,
+        "ops": [
+          {
+            "uid": "r.electric5.hit",
+            "family": "Damage",
+            "params": {
+              "element": "electric",
+              "amount": 12.0
+            },
+            "rune": "electric",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "electric_hit"
+            ],
+            "slots": {},
+            "slot_meta": {},
+            "carrier": "",
+            "verb": ""
+          },
+          {
+            "uid": "r.electric5.chain",
+            "family": "ChainTransfer",
+            "params": {
+              "hops": 3,
+              "power": 0.75
+            },
+            "rune": "electric",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "chain"
+            ],
+            "slots": {
+              "jump": [
+                {
+                  "uid": "r.chain0.ice5.hit",
+                  "family": "Damage",
+                  "params": {
+                    "element": "ice",
+                    "amount": 10.92
+                  },
+                  "rune": "ice",
+                  "grade": 5,
+                  "depth": 1,
+                  "abilities": [
+                    "ice_hit"
+                  ],
+                  "slots": {},
+                  "slot_meta": {},
+                  "carrier": "retarget",
+                  "verb": "par\u00e7a sekerek"
+                },
+                {
+                  "uid": "r.chain0.ice5.slow",
+                  "family": "ApplyStatus",
+                  "params": {
+                    "status": "slow",
+                    "pct": 0.34,
+                    "dur": 2.5
+                  },
+                  "rune": "ice",
+                  "grade": 5,
+                  "depth": 1,
+                  "abilities": [
+                    "chill"
+                  ],
+                  "slots": {},
+                  "slot_meta": {},
+                  "carrier": "retarget",
+                  "verb": "par\u00e7a sekerek"
+                },
+                {
+                  "uid": "r.chain0.ice5.cold",
+                  "family": "ApplyStatus",
+                  "params": {
+                    "status": "cold",
+                    "per_hit": 1,
+                    "threshold": 3,
+                    "freeze": 1.2,
+                    "shards": 3,
+                    "shard_dmg": 11.899999999999999,
+                    "nova_r": 0.7
+                  },
+                  "rune": "ice",
+                  "grade": 5,
+                  "depth": 1,
+                  "abilities": [
+                    "freeze",
+                    "ice_shards",
+                    "frost_nova"
+                  ],
+                  "slots": {
+                    "freeze": [
+                      {
+                        "uid": "r.chain0.freeze0.poison4.poison",
+                        "family": "ApplyStatus",
+                        "params": {
+                          "status": "poison",
+                          "dps": 3.9199999999999995,
+                          "dur": 5,
+                          "max_stacks": 4,
+                          "stack_bonus": 0.5,
+                          "heal_supp": 0.3,
+                          "contagion": 0.5
+                        },
+                        "rune": "poison",
+                        "grade": 4,
+                        "depth": 2,
+                        "abilities": [
+                          "poison_tick",
+                          "toxic_stack",
+                          "heal_suppression",
+                          "contagion"
+                        ],
+                        "slots": {},
+                        "slot_meta": {},
+                        "carrier": "threshold",
+                        "verb": "etki yandakine ge\u00e7erek"
+                      }
+                    ]
+                  },
+                  "slot_meta": {
+                    "freeze": {
+                      "carrier": "threshold",
+                      "ability": "freeze",
+                      "verb": "etki yandakine ge\u00e7erek"
+                    }
+                  },
+                  "carrier": "retarget",
+                  "verb": "par\u00e7a sekerek"
+                }
+              ]
+            },
+            "slot_meta": {
+              "jump": {
+                "carrier": "retarget",
+                "ability": "chain",
+                "verb": "par\u00e7a sekerek"
+              }
+            },
+            "carrier": "",
+            "verb": ""
+          },
+          {
+            "uid": "r.electric5.charge",
+            "family": "ApplyStatus",
+            "params": {
+              "status": "charge",
+              "max": 3,
+              "burst": 12.0,
+              "stun": 0.4
+            },
+            "rune": "electric",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "overload"
+            ],
+            "slots": {},
+            "slot_meta": {},
+            "carrier": "",
+            "verb": ""
+          }
+        ],
+        "tower": 0
+      },
+      {
+        "step": 129,
+        "phase": "towers",
+        "target": 0,
+        "pos": 6.0499999999999865,
+        "ops": [
+          {
+            "uid": "r.electric5.hit",
+            "family": "Damage",
+            "params": {
+              "element": "electric",
+              "amount": 12.0
+            },
+            "rune": "electric",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "electric_hit"
+            ],
+            "slots": {},
+            "slot_meta": {},
+            "carrier": "",
+            "verb": ""
+          },
+          {
+            "uid": "r.electric5.chain",
+            "family": "ChainTransfer",
+            "params": {
+              "hops": 3,
+              "power": 0.75
+            },
+            "rune": "electric",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "chain"
+            ],
+            "slots": {
+              "jump": [
+                {
+                  "uid": "r.chain0.ice5.hit",
+                  "family": "Damage",
+                  "params": {
+                    "element": "ice",
+                    "amount": 10.92
+                  },
+                  "rune": "ice",
+                  "grade": 5,
+                  "depth": 1,
+                  "abilities": [
+                    "ice_hit"
+                  ],
+                  "slots": {},
+                  "slot_meta": {},
+                  "carrier": "retarget",
+                  "verb": "par\u00e7a sekerek"
+                },
+                {
+                  "uid": "r.chain0.ice5.slow",
+                  "family": "ApplyStatus",
+                  "params": {
+                    "status": "slow",
+                    "pct": 0.34,
+                    "dur": 2.5
+                  },
+                  "rune": "ice",
+                  "grade": 5,
+                  "depth": 1,
+                  "abilities": [
+                    "chill"
+                  ],
+                  "slots": {},
+                  "slot_meta": {},
+                  "carrier": "retarget",
+                  "verb": "par\u00e7a sekerek"
+                },
+                {
+                  "uid": "r.chain0.ice5.cold",
+                  "family": "ApplyStatus",
+                  "params": {
+                    "status": "cold",
+                    "per_hit": 1,
+                    "threshold": 3,
+                    "freeze": 1.2,
+                    "shards": 3,
+                    "shard_dmg": 11.899999999999999,
+                    "nova_r": 0.7
+                  },
+                  "rune": "ice",
+                  "grade": 5,
+                  "depth": 1,
+                  "abilities": [
+                    "freeze",
+                    "ice_shards",
+                    "frost_nova"
+                  ],
+                  "slots": {
+                    "freeze": [
+                      {
+                        "uid": "r.chain0.freeze0.poison4.poison",
+                        "family": "ApplyStatus",
+                        "params": {
+                          "status": "poison",
+                          "dps": 3.9199999999999995,
+                          "dur": 5,
+                          "max_stacks": 4,
+                          "stack_bonus": 0.5,
+                          "heal_supp": 0.3,
+                          "contagion": 0.5
+                        },
+                        "rune": "poison",
+                        "grade": 4,
+                        "depth": 2,
+                        "abilities": [
+                          "poison_tick",
+                          "toxic_stack",
+                          "heal_suppression",
+                          "contagion"
+                        ],
+                        "slots": {},
+                        "slot_meta": {},
+                        "carrier": "threshold",
+                        "verb": "etki yandakine ge\u00e7erek"
+                      }
+                    ]
+                  },
+                  "slot_meta": {
+                    "freeze": {
+                      "carrier": "threshold",
+                      "ability": "freeze",
+                      "verb": "etki yandakine ge\u00e7erek"
+                    }
+                  },
+                  "carrier": "retarget",
+                  "verb": "par\u00e7a sekerek"
+                }
+              ]
+            },
+            "slot_meta": {
+              "jump": {
+                "carrier": "retarget",
+                "ability": "chain",
+                "verb": "par\u00e7a sekerek"
+              }
+            },
+            "carrier": "",
+            "verb": ""
+          },
+          {
+            "uid": "r.electric5.charge",
+            "family": "ApplyStatus",
+            "params": {
+              "status": "charge",
+              "max": 3,
+              "burst": 12.0,
+              "stun": 0.4
+            },
+            "rune": "electric",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "overload"
+            ],
+            "slots": {},
+            "slot_meta": {},
+            "carrier": "",
+            "verb": ""
+          }
+        ],
+        "tower": 0
+      },
+      {
+        "step": 155,
+        "phase": "towers",
+        "target": 0,
+        "pos": 7.349999999999982,
+        "ops": [
+          {
+            "uid": "r.electric5.hit",
+            "family": "Damage",
+            "params": {
+              "element": "electric",
+              "amount": 12.0
+            },
+            "rune": "electric",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "electric_hit"
+            ],
+            "slots": {},
+            "slot_meta": {},
+            "carrier": "",
+            "verb": ""
+          },
+          {
+            "uid": "r.electric5.chain",
+            "family": "ChainTransfer",
+            "params": {
+              "hops": 3,
+              "power": 0.75
+            },
+            "rune": "electric",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "chain"
+            ],
+            "slots": {
+              "jump": [
+                {
+                  "uid": "r.chain0.ice5.hit",
+                  "family": "Damage",
+                  "params": {
+                    "element": "ice",
+                    "amount": 10.92
+                  },
+                  "rune": "ice",
+                  "grade": 5,
+                  "depth": 1,
+                  "abilities": [
+                    "ice_hit"
+                  ],
+                  "slots": {},
+                  "slot_meta": {},
+                  "carrier": "retarget",
+                  "verb": "par\u00e7a sekerek"
+                },
+                {
+                  "uid": "r.chain0.ice5.slow",
+                  "family": "ApplyStatus",
+                  "params": {
+                    "status": "slow",
+                    "pct": 0.34,
+                    "dur": 2.5
+                  },
+                  "rune": "ice",
+                  "grade": 5,
+                  "depth": 1,
+                  "abilities": [
+                    "chill"
+                  ],
+                  "slots": {},
+                  "slot_meta": {},
+                  "carrier": "retarget",
+                  "verb": "par\u00e7a sekerek"
+                },
+                {
+                  "uid": "r.chain0.ice5.cold",
+                  "family": "ApplyStatus",
+                  "params": {
+                    "status": "cold",
+                    "per_hit": 1,
+                    "threshold": 3,
+                    "freeze": 1.2,
+                    "shards": 3,
+                    "shard_dmg": 11.899999999999999,
+                    "nova_r": 0.7
+                  },
+                  "rune": "ice",
+                  "grade": 5,
+                  "depth": 1,
+                  "abilities": [
+                    "freeze",
+                    "ice_shards",
+                    "frost_nova"
+                  ],
+                  "slots": {
+                    "freeze": [
+                      {
+                        "uid": "r.chain0.freeze0.poison4.poison",
+                        "family": "ApplyStatus",
+                        "params": {
+                          "status": "poison",
+                          "dps": 3.9199999999999995,
+                          "dur": 5,
+                          "max_stacks": 4,
+                          "stack_bonus": 0.5,
+                          "heal_supp": 0.3,
+                          "contagion": 0.5
+                        },
+                        "rune": "poison",
+                        "grade": 4,
+                        "depth": 2,
+                        "abilities": [
+                          "poison_tick",
+                          "toxic_stack",
+                          "heal_suppression",
+                          "contagion"
+                        ],
+                        "slots": {},
+                        "slot_meta": {},
+                        "carrier": "threshold",
+                        "verb": "etki yandakine ge\u00e7erek"
+                      }
+                    ]
+                  },
+                  "slot_meta": {
+                    "freeze": {
+                      "carrier": "threshold",
+                      "ability": "freeze",
+                      "verb": "etki yandakine ge\u00e7erek"
+                    }
+                  },
+                  "carrier": "retarget",
+                  "verb": "par\u00e7a sekerek"
+                }
+              ]
+            },
+            "slot_meta": {
+              "jump": {
+                "carrier": "retarget",
+                "ability": "chain",
+                "verb": "par\u00e7a sekerek"
+              }
+            },
+            "carrier": "",
+            "verb": ""
+          },
+          {
+            "uid": "r.electric5.charge",
+            "family": "ApplyStatus",
+            "params": {
+              "status": "charge",
+              "max": 3,
+              "burst": 12.0,
+              "stun": 0.4
+            },
+            "rune": "electric",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "overload"
+            ],
+            "slots": {},
+            "slot_meta": {},
+            "carrier": "",
+            "verb": ""
+          }
+        ],
+        "tower": 0
+      },
+      {
+        "step": 181,
+        "phase": "towers",
+        "target": 0,
+        "pos": 8.649999999999988,
+        "ops": [
+          {
+            "uid": "r.electric5.hit",
+            "family": "Damage",
+            "params": {
+              "element": "electric",
+              "amount": 12.0
+            },
+            "rune": "electric",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "electric_hit"
+            ],
+            "slots": {},
+            "slot_meta": {},
+            "carrier": "",
+            "verb": ""
+          },
+          {
+            "uid": "r.electric5.chain",
+            "family": "ChainTransfer",
+            "params": {
+              "hops": 3,
+              "power": 0.75
+            },
+            "rune": "electric",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "chain"
+            ],
+            "slots": {
+              "jump": [
+                {
+                  "uid": "r.chain0.ice5.hit",
+                  "family": "Damage",
+                  "params": {
+                    "element": "ice",
+                    "amount": 10.92
+                  },
+                  "rune": "ice",
+                  "grade": 5,
+                  "depth": 1,
+                  "abilities": [
+                    "ice_hit"
+                  ],
+                  "slots": {},
+                  "slot_meta": {},
+                  "carrier": "retarget",
+                  "verb": "par\u00e7a sekerek"
+                },
+                {
+                  "uid": "r.chain0.ice5.slow",
+                  "family": "ApplyStatus",
+                  "params": {
+                    "status": "slow",
+                    "pct": 0.34,
+                    "dur": 2.5
+                  },
+                  "rune": "ice",
+                  "grade": 5,
+                  "depth": 1,
+                  "abilities": [
+                    "chill"
+                  ],
+                  "slots": {},
+                  "slot_meta": {},
+                  "carrier": "retarget",
+                  "verb": "par\u00e7a sekerek"
+                },
+                {
+                  "uid": "r.chain0.ice5.cold",
+                  "family": "ApplyStatus",
+                  "params": {
+                    "status": "cold",
+                    "per_hit": 1,
+                    "threshold": 3,
+                    "freeze": 1.2,
+                    "shards": 3,
+                    "shard_dmg": 11.899999999999999,
+                    "nova_r": 0.7
+                  },
+                  "rune": "ice",
+                  "grade": 5,
+                  "depth": 1,
+                  "abilities": [
+                    "freeze",
+                    "ice_shards",
+                    "frost_nova"
+                  ],
+                  "slots": {
+                    "freeze": [
+                      {
+                        "uid": "r.chain0.freeze0.poison4.poison",
+                        "family": "ApplyStatus",
+                        "params": {
+                          "status": "poison",
+                          "dps": 3.9199999999999995,
+                          "dur": 5,
+                          "max_stacks": 4,
+                          "stack_bonus": 0.5,
+                          "heal_supp": 0.3,
+                          "contagion": 0.5
+                        },
+                        "rune": "poison",
+                        "grade": 4,
+                        "depth": 2,
+                        "abilities": [
+                          "poison_tick",
+                          "toxic_stack",
+                          "heal_suppression",
+                          "contagion"
+                        ],
+                        "slots": {},
+                        "slot_meta": {},
+                        "carrier": "threshold",
+                        "verb": "etki yandakine ge\u00e7erek"
+                      }
+                    ]
+                  },
+                  "slot_meta": {
+                    "freeze": {
+                      "carrier": "threshold",
+                      "ability": "freeze",
+                      "verb": "etki yandakine ge\u00e7erek"
+                    }
+                  },
+                  "carrier": "retarget",
+                  "verb": "par\u00e7a sekerek"
+                }
+              ]
+            },
+            "slot_meta": {
+              "jump": {
+                "carrier": "retarget",
+                "ability": "chain",
+                "verb": "par\u00e7a sekerek"
+              }
+            },
+            "carrier": "",
+            "verb": ""
+          },
+          {
+            "uid": "r.electric5.charge",
+            "family": "ApplyStatus",
+            "params": {
+              "status": "charge",
+              "max": 3,
+              "burst": 12.0,
+              "stun": 0.4
+            },
+            "rune": "electric",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "overload"
+            ],
+            "slots": {},
+            "slot_meta": {},
+            "carrier": "",
+            "verb": ""
+          }
+        ],
+        "tower": 0
+      },
+      {
+        "step": 207,
+        "phase": "towers",
+        "target": 5,
+        "pos": 7.34999999999998,
+        "ops": [
+          {
+            "uid": "r.electric5.hit",
+            "family": "Damage",
+            "params": {
+              "element": "electric",
+              "amount": 12.0
+            },
+            "rune": "electric",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "electric_hit"
+            ],
+            "slots": {},
+            "slot_meta": {},
+            "carrier": "",
+            "verb": ""
+          },
+          {
+            "uid": "r.electric5.chain",
+            "family": "ChainTransfer",
+            "params": {
+              "hops": 3,
+              "power": 0.75
+            },
+            "rune": "electric",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "chain"
+            ],
+            "slots": {
+              "jump": [
+                {
+                  "uid": "r.chain0.ice5.hit",
+                  "family": "Damage",
+                  "params": {
+                    "element": "ice",
+                    "amount": 10.92
+                  },
+                  "rune": "ice",
+                  "grade": 5,
+                  "depth": 1,
+                  "abilities": [
+                    "ice_hit"
+                  ],
+                  "slots": {},
+                  "slot_meta": {},
+                  "carrier": "retarget",
+                  "verb": "par\u00e7a sekerek"
+                },
+                {
+                  "uid": "r.chain0.ice5.slow",
+                  "family": "ApplyStatus",
+                  "params": {
+                    "status": "slow",
+                    "pct": 0.34,
+                    "dur": 2.5
+                  },
+                  "rune": "ice",
+                  "grade": 5,
+                  "depth": 1,
+                  "abilities": [
+                    "chill"
+                  ],
+                  "slots": {},
+                  "slot_meta": {},
+                  "carrier": "retarget",
+                  "verb": "par\u00e7a sekerek"
+                },
+                {
+                  "uid": "r.chain0.ice5.cold",
+                  "family": "ApplyStatus",
+                  "params": {
+                    "status": "cold",
+                    "per_hit": 1,
+                    "threshold": 3,
+                    "freeze": 1.2,
+                    "shards": 3,
+                    "shard_dmg": 11.899999999999999,
+                    "nova_r": 0.7
+                  },
+                  "rune": "ice",
+                  "grade": 5,
+                  "depth": 1,
+                  "abilities": [
+                    "freeze",
+                    "ice_shards",
+                    "frost_nova"
+                  ],
+                  "slots": {
+                    "freeze": [
+                      {
+                        "uid": "r.chain0.freeze0.poison4.poison",
+                        "family": "ApplyStatus",
+                        "params": {
+                          "status": "poison",
+                          "dps": 3.9199999999999995,
+                          "dur": 5,
+                          "max_stacks": 4,
+                          "stack_bonus": 0.5,
+                          "heal_supp": 0.3,
+                          "contagion": 0.5
+                        },
+                        "rune": "poison",
+                        "grade": 4,
+                        "depth": 2,
+                        "abilities": [
+                          "poison_tick",
+                          "toxic_stack",
+                          "heal_suppression",
+                          "contagion"
+                        ],
+                        "slots": {},
+                        "slot_meta": {},
+                        "carrier": "threshold",
+                        "verb": "etki yandakine ge\u00e7erek"
+                      }
+                    ]
+                  },
+                  "slot_meta": {
+                    "freeze": {
+                      "carrier": "threshold",
+                      "ability": "freeze",
+                      "verb": "etki yandakine ge\u00e7erek"
+                    }
+                  },
+                  "carrier": "retarget",
+                  "verb": "par\u00e7a sekerek"
+                }
+              ]
+            },
+            "slot_meta": {
+              "jump": {
+                "carrier": "retarget",
+                "ability": "chain",
+                "verb": "par\u00e7a sekerek"
+              }
+            },
+            "carrier": "",
+            "verb": ""
+          },
+          {
+            "uid": "r.electric5.charge",
+            "family": "ApplyStatus",
+            "params": {
+              "status": "charge",
+              "max": 3,
+              "burst": 12.0,
+              "stun": 0.4
+            },
+            "rune": "electric",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "overload"
+            ],
+            "slots": {},
+            "slot_meta": {},
+            "carrier": "",
+            "verb": ""
+          }
+        ],
+        "tower": 0
+      },
+      {
+        "step": 233,
+        "phase": "towers",
+        "target": 5,
+        "pos": 8.649999999999986,
+        "ops": [
+          {
+            "uid": "r.electric5.hit",
+            "family": "Damage",
+            "params": {
+              "element": "electric",
+              "amount": 12.0
+            },
+            "rune": "electric",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "electric_hit"
+            ],
+            "slots": {},
+            "slot_meta": {},
+            "carrier": "",
+            "verb": ""
+          },
+          {
+            "uid": "r.electric5.chain",
+            "family": "ChainTransfer",
+            "params": {
+              "hops": 3,
+              "power": 0.75
+            },
+            "rune": "electric",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "chain"
+            ],
+            "slots": {
+              "jump": [
+                {
+                  "uid": "r.chain0.ice5.hit",
+                  "family": "Damage",
+                  "params": {
+                    "element": "ice",
+                    "amount": 10.92
+                  },
+                  "rune": "ice",
+                  "grade": 5,
+                  "depth": 1,
+                  "abilities": [
+                    "ice_hit"
+                  ],
+                  "slots": {},
+                  "slot_meta": {},
+                  "carrier": "retarget",
+                  "verb": "par\u00e7a sekerek"
+                },
+                {
+                  "uid": "r.chain0.ice5.slow",
+                  "family": "ApplyStatus",
+                  "params": {
+                    "status": "slow",
+                    "pct": 0.34,
+                    "dur": 2.5
+                  },
+                  "rune": "ice",
+                  "grade": 5,
+                  "depth": 1,
+                  "abilities": [
+                    "chill"
+                  ],
+                  "slots": {},
+                  "slot_meta": {},
+                  "carrier": "retarget",
+                  "verb": "par\u00e7a sekerek"
+                },
+                {
+                  "uid": "r.chain0.ice5.cold",
+                  "family": "ApplyStatus",
+                  "params": {
+                    "status": "cold",
+                    "per_hit": 1,
+                    "threshold": 3,
+                    "freeze": 1.2,
+                    "shards": 3,
+                    "shard_dmg": 11.899999999999999,
+                    "nova_r": 0.7
+                  },
+                  "rune": "ice",
+                  "grade": 5,
+                  "depth": 1,
+                  "abilities": [
+                    "freeze",
+                    "ice_shards",
+                    "frost_nova"
+                  ],
+                  "slots": {
+                    "freeze": [
+                      {
+                        "uid": "r.chain0.freeze0.poison4.poison",
+                        "family": "ApplyStatus",
+                        "params": {
+                          "status": "poison",
+                          "dps": 3.9199999999999995,
+                          "dur": 5,
+                          "max_stacks": 4,
+                          "stack_bonus": 0.5,
+                          "heal_supp": 0.3,
+                          "contagion": 0.5
+                        },
+                        "rune": "poison",
+                        "grade": 4,
+                        "depth": 2,
+                        "abilities": [
+                          "poison_tick",
+                          "toxic_stack",
+                          "heal_suppression",
+                          "contagion"
+                        ],
+                        "slots": {},
+                        "slot_meta": {},
+                        "carrier": "threshold",
+                        "verb": "etki yandakine ge\u00e7erek"
+                      }
+                    ]
+                  },
+                  "slot_meta": {
+                    "freeze": {
+                      "carrier": "threshold",
+                      "ability": "freeze",
+                      "verb": "etki yandakine ge\u00e7erek"
+                    }
+                  },
+                  "carrier": "retarget",
+                  "verb": "par\u00e7a sekerek"
+                }
+              ]
+            },
+            "slot_meta": {
+              "jump": {
+                "carrier": "retarget",
+                "ability": "chain",
+                "verb": "par\u00e7a sekerek"
+              }
+            },
+            "carrier": "",
+            "verb": ""
+          },
+          {
+            "uid": "r.electric5.charge",
+            "family": "ApplyStatus",
+            "params": {
+              "status": "charge",
+              "max": 3,
+              "burst": 12.0,
+              "stun": 0.4
+            },
+            "rune": "electric",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "overload"
+            ],
+            "slots": {},
+            "slot_meta": {},
+            "carrier": "",
+            "verb": ""
+          }
+        ],
+        "tower": 0
+      },
+      {
+        "step": 259,
+        "phase": "towers",
+        "target": 1,
+        "pos": 8.939999999999985,
+        "ops": [
+          {
+            "uid": "r.electric5.hit",
+            "family": "Damage",
+            "params": {
+              "element": "electric",
+              "amount": 12.0
+            },
+            "rune": "electric",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "electric_hit"
+            ],
+            "slots": {},
+            "slot_meta": {},
+            "carrier": "",
+            "verb": ""
+          },
+          {
+            "uid": "r.electric5.chain",
+            "family": "ChainTransfer",
+            "params": {
+              "hops": 3,
+              "power": 0.75
+            },
+            "rune": "electric",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "chain"
+            ],
+            "slots": {
+              "jump": [
+                {
+                  "uid": "r.chain0.ice5.hit",
+                  "family": "Damage",
+                  "params": {
+                    "element": "ice",
+                    "amount": 10.92
+                  },
+                  "rune": "ice",
+                  "grade": 5,
+                  "depth": 1,
+                  "abilities": [
+                    "ice_hit"
+                  ],
+                  "slots": {},
+                  "slot_meta": {},
+                  "carrier": "retarget",
+                  "verb": "par\u00e7a sekerek"
+                },
+                {
+                  "uid": "r.chain0.ice5.slow",
+                  "family": "ApplyStatus",
+                  "params": {
+                    "status": "slow",
+                    "pct": 0.34,
+                    "dur": 2.5
+                  },
+                  "rune": "ice",
+                  "grade": 5,
+                  "depth": 1,
+                  "abilities": [
+                    "chill"
+                  ],
+                  "slots": {},
+                  "slot_meta": {},
+                  "carrier": "retarget",
+                  "verb": "par\u00e7a sekerek"
+                },
+                {
+                  "uid": "r.chain0.ice5.cold",
+                  "family": "ApplyStatus",
+                  "params": {
+                    "status": "cold",
+                    "per_hit": 1,
+                    "threshold": 3,
+                    "freeze": 1.2,
+                    "shards": 3,
+                    "shard_dmg": 11.899999999999999,
+                    "nova_r": 0.7
+                  },
+                  "rune": "ice",
+                  "grade": 5,
+                  "depth": 1,
+                  "abilities": [
+                    "freeze",
+                    "ice_shards",
+                    "frost_nova"
+                  ],
+                  "slots": {
+                    "freeze": [
+                      {
+                        "uid": "r.chain0.freeze0.poison4.poison",
+                        "family": "ApplyStatus",
+                        "params": {
+                          "status": "poison",
+                          "dps": 3.9199999999999995,
+                          "dur": 5,
+                          "max_stacks": 4,
+                          "stack_bonus": 0.5,
+                          "heal_supp": 0.3,
+                          "contagion": 0.5
+                        },
+                        "rune": "poison",
+                        "grade": 4,
+                        "depth": 2,
+                        "abilities": [
+                          "poison_tick",
+                          "toxic_stack",
+                          "heal_suppression",
+                          "contagion"
+                        ],
+                        "slots": {},
+                        "slot_meta": {},
+                        "carrier": "threshold",
+                        "verb": "etki yandakine ge\u00e7erek"
+                      }
+                    ]
+                  },
+                  "slot_meta": {
+                    "freeze": {
+                      "carrier": "threshold",
+                      "ability": "freeze",
+                      "verb": "etki yandakine ge\u00e7erek"
+                    }
+                  },
+                  "carrier": "retarget",
+                  "verb": "par\u00e7a sekerek"
+                }
+              ]
+            },
+            "slot_meta": {
+              "jump": {
+                "carrier": "retarget",
+                "ability": "chain",
+                "verb": "par\u00e7a sekerek"
+              }
+            },
+            "carrier": "",
+            "verb": ""
+          },
+          {
+            "uid": "r.electric5.charge",
+            "family": "ApplyStatus",
+            "params": {
+              "status": "charge",
+              "max": 3,
+              "burst": 12.0,
+              "stun": 0.4
+            },
+            "rune": "electric",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "overload"
+            ],
+            "slots": {},
+            "slot_meta": {},
+            "carrier": "",
+            "verb": ""
+          }
+        ],
+        "tower": 0
+      }
+    ],
+    "compiled_python": [
+      {
+        "canonical": "electric5{chain:[ice5{freeze:[poison4]}]}",
+        "ops": [
+          {
+            "uid": "r.electric5.hit",
+            "family": "Damage",
+            "params": {
+              "element": "electric",
+              "amount": 12.0
+            },
+            "src": "electric5",
+            "depth": 0,
+            "abilities": [
+              "electric_hit"
+            ],
+            "carrier": "",
+            "slots": {}
+          },
+          {
+            "uid": "r.electric5.chain",
+            "family": "ChainTransfer",
+            "params": {
+              "hops": 3,
+              "power": 0.75
+            },
+            "src": "electric5",
+            "depth": 0,
+            "abilities": [
+              "chain"
+            ],
+            "carrier": "",
+            "slots": {
+              "jump": [
+                {
+                  "uid": "r.chain0.ice5.hit",
+                  "family": "Damage",
+                  "params": {
+                    "element": "ice",
+                    "amount": 10.92
+                  },
+                  "src": "ice5",
+                  "depth": 1,
+                  "abilities": [
+                    "ice_hit"
+                  ],
+                  "carrier": "retarget",
+                  "slots": {}
+                },
+                {
+                  "uid": "r.chain0.ice5.slow",
+                  "family": "ApplyStatus",
+                  "params": {
+                    "status": "slow",
+                    "pct": 0.34,
+                    "dur": 2.5
+                  },
+                  "src": "ice5",
+                  "depth": 1,
+                  "abilities": [
+                    "chill"
+                  ],
+                  "carrier": "retarget",
+                  "slots": {}
+                },
+                {
+                  "uid": "r.chain0.ice5.cold",
+                  "family": "ApplyStatus",
+                  "params": {
+                    "status": "cold",
+                    "per_hit": 1,
+                    "threshold": 3,
+                    "freeze": 1.2,
+                    "shards": 3,
+                    "shard_dmg": 11.9,
+                    "nova_r": 0.7
+                  },
+                  "src": "ice5",
+                  "depth": 1,
+                  "abilities": [
+                    "freeze",
+                    "ice_shards",
+                    "frost_nova"
+                  ],
+                  "carrier": "retarget",
+                  "slots": {
+                    "freeze": [
+                      {
+                        "uid": "r.chain0.freeze0.poison4.poison",
+                        "family": "ApplyStatus",
+                        "params": {
+                          "status": "poison",
+                          "dps": 3.92,
+                          "dur": 5,
+                          "max_stacks": 4,
+                          "stack_bonus": 0.5,
+                          "heal_supp": 0.3,
+                          "contagion": 0.5
+                        },
+                        "src": "poison4",
+                        "depth": 2,
+                        "abilities": [
+                          "poison_tick",
+                          "toxic_stack",
+                          "heal_suppression",
+                          "contagion"
+                        ],
+                        "carrier": "threshold",
+                        "slots": {}
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "r.electric5.charge",
+            "family": "ApplyStatus",
+            "params": {
+              "status": "charge",
+              "max": 3,
+              "burst": 12.0,
+              "stun": 0.4
+            },
+            "src": "electric5",
+            "depth": 0,
+            "abilities": [
+              "overload"
+            ],
+            "carrier": "",
+            "slots": {}
+          }
+        ],
+        "rejected_families": []
+      }
+    ]
+  },
+  {
+    "id": "root-hist-2",
+    "recipes": [
+      "fire5{burn:[electric5{chain:[ice5{freeze:[poison4]}]}]}"
+    ],
+    "group": "diagnostic",
+    "trace": [
+      {
+        "step": 51,
+        "phase": "towers",
+        "target": 0,
+        "pos": 2.549999999999999,
+        "ops": [
+          {
+            "uid": "r.fire5.hit",
+            "family": "Damage",
+            "params": {
+              "element": "fire",
+              "amount": 17.0
+            },
+            "rune": "fire",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "fire_hit"
+            ],
+            "slots": {},
+            "slot_meta": {},
+            "carrier": "",
+            "verb": ""
+          },
+          {
+            "uid": "r.fire5.burn",
+            "family": "ApplyStatus",
+            "params": {
+              "status": "burn",
+              "dps": 4.5,
+              "dur": 4,
+              "trail_dps": 2.0,
+              "trail_dur": 2.0,
+              "trail_r": 0.35
+            },
+            "rune": "fire",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "burn",
+              "fire_trail"
+            ],
+            "slots": {
+              "tick": [
+                {
+                  "uid": "r.burn0.electric5.hit",
+                  "family": "Damage",
+                  "params": {
+                    "element": "electric",
+                    "amount": 2.9399999999999995
+                  },
+                  "rune": "electric",
+                  "grade": 5,
+                  "depth": 1,
+                  "abilities": [
+                    "electric_hit"
+                  ],
+                  "slots": {},
+                  "slot_meta": {},
+                  "carrier": "dot_tick",
+                  "verb": "durum yandakine atlayarak"
+                },
+                {
+                  "uid": "r.burn0.electric5.chain",
+                  "family": "ChainTransfer",
+                  "params": {
+                    "hops": 3,
+                    "power": 0.5249999999999999
+                  },
+                  "rune": "electric",
+                  "grade": 5,
+                  "depth": 1,
+                  "abilities": [
+                    "chain"
+                  ],
+                  "slots": {
+                    "jump": [
+                      {
+                        "uid": "r.burn0.chain0.ice5.hit",
+                        "family": "Damage",
+                        "params": {
+                          "element": "ice",
+                          "amount": 7.643999999999998
+                        },
+                        "rune": "ice",
+                        "grade": 5,
+                        "depth": 2,
+                        "abilities": [
+                          "ice_hit"
+                        ],
+                        "slots": {},
+                        "slot_meta": {},
+                        "carrier": "retarget",
+                        "verb": "par\u00e7a sekerek"
+                      },
+                      {
+                        "uid": "r.burn0.chain0.ice5.slow",
+                        "family": "ApplyStatus",
+                        "params": {
+                          "status": "slow",
+                          "pct": 0.289,
+                          "dur": 2.5
+                        },
+                        "rune": "ice",
+                        "grade": 5,
+                        "depth": 2,
+                        "abilities": [
+                          "chill"
+                        ],
+                        "slots": {},
+                        "slot_meta": {},
+                        "carrier": "retarget",
+                        "verb": "par\u00e7a sekerek"
+                      },
+                      {
+                        "uid": "r.burn0.chain0.ice5.cold",
+                        "family": "ApplyStatus",
+                        "params": {
+                          "status": "cold",
+                          "per_hit": 1,
+                          "threshold": 3,
+                          "freeze": 1.2,
+                          "shards": 3,
+                          "shard_dmg": 8.329999999999998,
+                          "nova_r": 0.7
+                        },
+                        "rune": "ice",
+                        "grade": 5,
+                        "depth": 2,
+                        "abilities": [
+                          "freeze",
+                          "ice_shards",
+                          "frost_nova"
+                        ],
+                        "slots": {
+                          "freeze": [
+                            {
+                              "uid": "r.burn0.chain0.freeze0.poison4.poison",
+                              "family": "ApplyStatus",
+                              "params": {
+                                "status": "poison",
+                                "dps": 2.7439999999999993,
+                                "dur": 5,
+                                "max_stacks": 4,
+                                "stack_bonus": 0.5,
+                                "heal_supp": 0.3,
+                                "contagion": 0.5
+                              },
+                              "rune": "poison",
+                              "grade": 4,
+                              "depth": 3,
+                              "abilities": [
+                                "poison_tick",
+                                "toxic_stack",
+                                "heal_suppression",
+                                "contagion"
+                              ],
+                              "slots": {},
+                              "slot_meta": {},
+                              "carrier": "threshold",
+                              "verb": "etki yandakine ge\u00e7erek"
+                            }
+                          ]
+                        },
+                        "slot_meta": {
+                          "freeze": {
+                            "carrier": "threshold",
+                            "ability": "freeze",
+                            "verb": "etki yandakine ge\u00e7erek"
+                          }
+                        },
+                        "carrier": "retarget",
+                        "verb": "par\u00e7a sekerek"
+                      }
+                    ]
+                  },
+                  "slot_meta": {
+                    "jump": {
+                      "carrier": "retarget",
+                      "ability": "chain",
+                      "verb": "par\u00e7a sekerek"
+                    }
+                  },
+                  "carrier": "dot_tick",
+                  "verb": "durum yandakine atlayarak"
+                },
+                {
+                  "uid": "r.burn0.electric5.charge",
+                  "family": "ApplyStatus",
+                  "params": {
+                    "status": "charge",
+                    "max": 3,
+                    "burst": 8.399999999999999,
+                    "stun": 0.4
+                  },
+                  "rune": "electric",
+                  "grade": 5,
+                  "depth": 1,
+                  "abilities": [
+                    "overload"
+                  ],
+                  "slots": {},
+                  "slot_meta": {},
+                  "carrier": "dot_tick",
+                  "verb": "durum yandakine atlayarak"
+                }
+              ]
+            },
+            "slot_meta": {
+              "tick": {
+                "carrier": "dot_tick",
+                "ability": "burn",
+                "verb": "durum yandakine atlayarak"
+              }
+            },
+            "carrier": "",
+            "verb": ""
+          }
+        ],
+        "tower": 0
+      },
+      {
+        "step": 81,
+        "phase": "towers",
+        "target": 0,
+        "pos": 4.049999999999994,
+        "ops": [
+          {
+            "uid": "r.fire5.hit",
+            "family": "Damage",
+            "params": {
+              "element": "fire",
+              "amount": 17.0
+            },
+            "rune": "fire",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "fire_hit"
+            ],
+            "slots": {},
+            "slot_meta": {},
+            "carrier": "",
+            "verb": ""
+          },
+          {
+            "uid": "r.fire5.burn",
+            "family": "ApplyStatus",
+            "params": {
+              "status": "burn",
+              "dps": 4.5,
+              "dur": 4,
+              "trail_dps": 2.0,
+              "trail_dur": 2.0,
+              "trail_r": 0.35
+            },
+            "rune": "fire",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "burn",
+              "fire_trail"
+            ],
+            "slots": {
+              "tick": [
+                {
+                  "uid": "r.burn0.electric5.hit",
+                  "family": "Damage",
+                  "params": {
+                    "element": "electric",
+                    "amount": 2.9399999999999995
+                  },
+                  "rune": "electric",
+                  "grade": 5,
+                  "depth": 1,
+                  "abilities": [
+                    "electric_hit"
+                  ],
+                  "slots": {},
+                  "slot_meta": {},
+                  "carrier": "dot_tick",
+                  "verb": "durum yandakine atlayarak"
+                },
+                {
+                  "uid": "r.burn0.electric5.chain",
+                  "family": "ChainTransfer",
+                  "params": {
+                    "hops": 3,
+                    "power": 0.5249999999999999
+                  },
+                  "rune": "electric",
+                  "grade": 5,
+                  "depth": 1,
+                  "abilities": [
+                    "chain"
+                  ],
+                  "slots": {
+                    "jump": [
+                      {
+                        "uid": "r.burn0.chain0.ice5.hit",
+                        "family": "Damage",
+                        "params": {
+                          "element": "ice",
+                          "amount": 7.643999999999998
+                        },
+                        "rune": "ice",
+                        "grade": 5,
+                        "depth": 2,
+                        "abilities": [
+                          "ice_hit"
+                        ],
+                        "slots": {},
+                        "slot_meta": {},
+                        "carrier": "retarget",
+                        "verb": "par\u00e7a sekerek"
+                      },
+                      {
+                        "uid": "r.burn0.chain0.ice5.slow",
+                        "family": "ApplyStatus",
+                        "params": {
+                          "status": "slow",
+                          "pct": 0.289,
+                          "dur": 2.5
+                        },
+                        "rune": "ice",
+                        "grade": 5,
+                        "depth": 2,
+                        "abilities": [
+                          "chill"
+                        ],
+                        "slots": {},
+                        "slot_meta": {},
+                        "carrier": "retarget",
+                        "verb": "par\u00e7a sekerek"
+                      },
+                      {
+                        "uid": "r.burn0.chain0.ice5.cold",
+                        "family": "ApplyStatus",
+                        "params": {
+                          "status": "cold",
+                          "per_hit": 1,
+                          "threshold": 3,
+                          "freeze": 1.2,
+                          "shards": 3,
+                          "shard_dmg": 8.329999999999998,
+                          "nova_r": 0.7
+                        },
+                        "rune": "ice",
+                        "grade": 5,
+                        "depth": 2,
+                        "abilities": [
+                          "freeze",
+                          "ice_shards",
+                          "frost_nova"
+                        ],
+                        "slots": {
+                          "freeze": [
+                            {
+                              "uid": "r.burn0.chain0.freeze0.poison4.poison",
+                              "family": "ApplyStatus",
+                              "params": {
+                                "status": "poison",
+                                "dps": 2.7439999999999993,
+                                "dur": 5,
+                                "max_stacks": 4,
+                                "stack_bonus": 0.5,
+                                "heal_supp": 0.3,
+                                "contagion": 0.5
+                              },
+                              "rune": "poison",
+                              "grade": 4,
+                              "depth": 3,
+                              "abilities": [
+                                "poison_tick",
+                                "toxic_stack",
+                                "heal_suppression",
+                                "contagion"
+                              ],
+                              "slots": {},
+                              "slot_meta": {},
+                              "carrier": "threshold",
+                              "verb": "etki yandakine ge\u00e7erek"
+                            }
+                          ]
+                        },
+                        "slot_meta": {
+                          "freeze": {
+                            "carrier": "threshold",
+                            "ability": "freeze",
+                            "verb": "etki yandakine ge\u00e7erek"
+                          }
+                        },
+                        "carrier": "retarget",
+                        "verb": "par\u00e7a sekerek"
+                      }
+                    ]
+                  },
+                  "slot_meta": {
+                    "jump": {
+                      "carrier": "retarget",
+                      "ability": "chain",
+                      "verb": "par\u00e7a sekerek"
+                    }
+                  },
+                  "carrier": "dot_tick",
+                  "verb": "durum yandakine atlayarak"
+                },
+                {
+                  "uid": "r.burn0.electric5.charge",
+                  "family": "ApplyStatus",
+                  "params": {
+                    "status": "charge",
+                    "max": 3,
+                    "burst": 8.399999999999999,
+                    "stun": 0.4
+                  },
+                  "rune": "electric",
+                  "grade": 5,
+                  "depth": 1,
+                  "abilities": [
+                    "overload"
+                  ],
+                  "slots": {},
+                  "slot_meta": {},
+                  "carrier": "dot_tick",
+                  "verb": "durum yandakine atlayarak"
+                }
+              ]
+            },
+            "slot_meta": {
+              "tick": {
+                "carrier": "dot_tick",
+                "ability": "burn",
+                "verb": "durum yandakine atlayarak"
+              }
+            },
+            "carrier": "",
+            "verb": ""
+          }
+        ],
+        "tower": 0
+      },
+      {
+        "step": 111,
+        "phase": "towers",
+        "target": 0,
+        "pos": 5.4999999999999885,
+        "ops": [
+          {
+            "uid": "r.fire5.hit",
+            "family": "Damage",
+            "params": {
+              "element": "fire",
+              "amount": 17.0
+            },
+            "rune": "fire",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "fire_hit"
+            ],
+            "slots": {},
+            "slot_meta": {},
+            "carrier": "",
+            "verb": ""
+          },
+          {
+            "uid": "r.fire5.burn",
+            "family": "ApplyStatus",
+            "params": {
+              "status": "burn",
+              "dps": 4.5,
+              "dur": 4,
+              "trail_dps": 2.0,
+              "trail_dur": 2.0,
+              "trail_r": 0.35
+            },
+            "rune": "fire",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "burn",
+              "fire_trail"
+            ],
+            "slots": {
+              "tick": [
+                {
+                  "uid": "r.burn0.electric5.hit",
+                  "family": "Damage",
+                  "params": {
+                    "element": "electric",
+                    "amount": 2.9399999999999995
+                  },
+                  "rune": "electric",
+                  "grade": 5,
+                  "depth": 1,
+                  "abilities": [
+                    "electric_hit"
+                  ],
+                  "slots": {},
+                  "slot_meta": {},
+                  "carrier": "dot_tick",
+                  "verb": "durum yandakine atlayarak"
+                },
+                {
+                  "uid": "r.burn0.electric5.chain",
+                  "family": "ChainTransfer",
+                  "params": {
+                    "hops": 3,
+                    "power": 0.5249999999999999
+                  },
+                  "rune": "electric",
+                  "grade": 5,
+                  "depth": 1,
+                  "abilities": [
+                    "chain"
+                  ],
+                  "slots": {
+                    "jump": [
+                      {
+                        "uid": "r.burn0.chain0.ice5.hit",
+                        "family": "Damage",
+                        "params": {
+                          "element": "ice",
+                          "amount": 7.643999999999998
+                        },
+                        "rune": "ice",
+                        "grade": 5,
+                        "depth": 2,
+                        "abilities": [
+                          "ice_hit"
+                        ],
+                        "slots": {},
+                        "slot_meta": {},
+                        "carrier": "retarget",
+                        "verb": "par\u00e7a sekerek"
+                      },
+                      {
+                        "uid": "r.burn0.chain0.ice5.slow",
+                        "family": "ApplyStatus",
+                        "params": {
+                          "status": "slow",
+                          "pct": 0.289,
+                          "dur": 2.5
+                        },
+                        "rune": "ice",
+                        "grade": 5,
+                        "depth": 2,
+                        "abilities": [
+                          "chill"
+                        ],
+                        "slots": {},
+                        "slot_meta": {},
+                        "carrier": "retarget",
+                        "verb": "par\u00e7a sekerek"
+                      },
+                      {
+                        "uid": "r.burn0.chain0.ice5.cold",
+                        "family": "ApplyStatus",
+                        "params": {
+                          "status": "cold",
+                          "per_hit": 1,
+                          "threshold": 3,
+                          "freeze": 1.2,
+                          "shards": 3,
+                          "shard_dmg": 8.329999999999998,
+                          "nova_r": 0.7
+                        },
+                        "rune": "ice",
+                        "grade": 5,
+                        "depth": 2,
+                        "abilities": [
+                          "freeze",
+                          "ice_shards",
+                          "frost_nova"
+                        ],
+                        "slots": {
+                          "freeze": [
+                            {
+                              "uid": "r.burn0.chain0.freeze0.poison4.poison",
+                              "family": "ApplyStatus",
+                              "params": {
+                                "status": "poison",
+                                "dps": 2.7439999999999993,
+                                "dur": 5,
+                                "max_stacks": 4,
+                                "stack_bonus": 0.5,
+                                "heal_supp": 0.3,
+                                "contagion": 0.5
+                              },
+                              "rune": "poison",
+                              "grade": 4,
+                              "depth": 3,
+                              "abilities": [
+                                "poison_tick",
+                                "toxic_stack",
+                                "heal_suppression",
+                                "contagion"
+                              ],
+                              "slots": {},
+                              "slot_meta": {},
+                              "carrier": "threshold",
+                              "verb": "etki yandakine ge\u00e7erek"
+                            }
+                          ]
+                        },
+                        "slot_meta": {
+                          "freeze": {
+                            "carrier": "threshold",
+                            "ability": "freeze",
+                            "verb": "etki yandakine ge\u00e7erek"
+                          }
+                        },
+                        "carrier": "retarget",
+                        "verb": "par\u00e7a sekerek"
+                      }
+                    ]
+                  },
+                  "slot_meta": {
+                    "jump": {
+                      "carrier": "retarget",
+                      "ability": "chain",
+                      "verb": "par\u00e7a sekerek"
+                    }
+                  },
+                  "carrier": "dot_tick",
+                  "verb": "durum yandakine atlayarak"
+                },
+                {
+                  "uid": "r.burn0.electric5.charge",
+                  "family": "ApplyStatus",
+                  "params": {
+                    "status": "charge",
+                    "max": 3,
+                    "burst": 8.399999999999999,
+                    "stun": 0.4
+                  },
+                  "rune": "electric",
+                  "grade": 5,
+                  "depth": 1,
+                  "abilities": [
+                    "overload"
+                  ],
+                  "slots": {},
+                  "slot_meta": {},
+                  "carrier": "dot_tick",
+                  "verb": "durum yandakine atlayarak"
+                }
+              ]
+            },
+            "slot_meta": {
+              "tick": {
+                "carrier": "dot_tick",
+                "ability": "burn",
+                "verb": "durum yandakine atlayarak"
+              }
+            },
+            "carrier": "",
+            "verb": ""
+          }
+        ],
+        "tower": 0
+      },
+      {
+        "step": 141,
+        "phase": "towers",
+        "target": 0,
+        "pos": 6.5999999999999845,
+        "ops": [
+          {
+            "uid": "r.fire5.hit",
+            "family": "Damage",
+            "params": {
+              "element": "fire",
+              "amount": 17.0
+            },
+            "rune": "fire",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "fire_hit"
+            ],
+            "slots": {},
+            "slot_meta": {},
+            "carrier": "",
+            "verb": ""
+          },
+          {
+            "uid": "r.fire5.burn",
+            "family": "ApplyStatus",
+            "params": {
+              "status": "burn",
+              "dps": 4.5,
+              "dur": 4,
+              "trail_dps": 2.0,
+              "trail_dur": 2.0,
+              "trail_r": 0.35
+            },
+            "rune": "fire",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "burn",
+              "fire_trail"
+            ],
+            "slots": {
+              "tick": [
+                {
+                  "uid": "r.burn0.electric5.hit",
+                  "family": "Damage",
+                  "params": {
+                    "element": "electric",
+                    "amount": 2.9399999999999995
+                  },
+                  "rune": "electric",
+                  "grade": 5,
+                  "depth": 1,
+                  "abilities": [
+                    "electric_hit"
+                  ],
+                  "slots": {},
+                  "slot_meta": {},
+                  "carrier": "dot_tick",
+                  "verb": "durum yandakine atlayarak"
+                },
+                {
+                  "uid": "r.burn0.electric5.chain",
+                  "family": "ChainTransfer",
+                  "params": {
+                    "hops": 3,
+                    "power": 0.5249999999999999
+                  },
+                  "rune": "electric",
+                  "grade": 5,
+                  "depth": 1,
+                  "abilities": [
+                    "chain"
+                  ],
+                  "slots": {
+                    "jump": [
+                      {
+                        "uid": "r.burn0.chain0.ice5.hit",
+                        "family": "Damage",
+                        "params": {
+                          "element": "ice",
+                          "amount": 7.643999999999998
+                        },
+                        "rune": "ice",
+                        "grade": 5,
+                        "depth": 2,
+                        "abilities": [
+                          "ice_hit"
+                        ],
+                        "slots": {},
+                        "slot_meta": {},
+                        "carrier": "retarget",
+                        "verb": "par\u00e7a sekerek"
+                      },
+                      {
+                        "uid": "r.burn0.chain0.ice5.slow",
+                        "family": "ApplyStatus",
+                        "params": {
+                          "status": "slow",
+                          "pct": 0.289,
+                          "dur": 2.5
+                        },
+                        "rune": "ice",
+                        "grade": 5,
+                        "depth": 2,
+                        "abilities": [
+                          "chill"
+                        ],
+                        "slots": {},
+                        "slot_meta": {},
+                        "carrier": "retarget",
+                        "verb": "par\u00e7a sekerek"
+                      },
+                      {
+                        "uid": "r.burn0.chain0.ice5.cold",
+                        "family": "ApplyStatus",
+                        "params": {
+                          "status": "cold",
+                          "per_hit": 1,
+                          "threshold": 3,
+                          "freeze": 1.2,
+                          "shards": 3,
+                          "shard_dmg": 8.329999999999998,
+                          "nova_r": 0.7
+                        },
+                        "rune": "ice",
+                        "grade": 5,
+                        "depth": 2,
+                        "abilities": [
+                          "freeze",
+                          "ice_shards",
+                          "frost_nova"
+                        ],
+                        "slots": {
+                          "freeze": [
+                            {
+                              "uid": "r.burn0.chain0.freeze0.poison4.poison",
+                              "family": "ApplyStatus",
+                              "params": {
+                                "status": "poison",
+                                "dps": 2.7439999999999993,
+                                "dur": 5,
+                                "max_stacks": 4,
+                                "stack_bonus": 0.5,
+                                "heal_supp": 0.3,
+                                "contagion": 0.5
+                              },
+                              "rune": "poison",
+                              "grade": 4,
+                              "depth": 3,
+                              "abilities": [
+                                "poison_tick",
+                                "toxic_stack",
+                                "heal_suppression",
+                                "contagion"
+                              ],
+                              "slots": {},
+                              "slot_meta": {},
+                              "carrier": "threshold",
+                              "verb": "etki yandakine ge\u00e7erek"
+                            }
+                          ]
+                        },
+                        "slot_meta": {
+                          "freeze": {
+                            "carrier": "threshold",
+                            "ability": "freeze",
+                            "verb": "etki yandakine ge\u00e7erek"
+                          }
+                        },
+                        "carrier": "retarget",
+                        "verb": "par\u00e7a sekerek"
+                      }
+                    ]
+                  },
+                  "slot_meta": {
+                    "jump": {
+                      "carrier": "retarget",
+                      "ability": "chain",
+                      "verb": "par\u00e7a sekerek"
+                    }
+                  },
+                  "carrier": "dot_tick",
+                  "verb": "durum yandakine atlayarak"
+                },
+                {
+                  "uid": "r.burn0.electric5.charge",
+                  "family": "ApplyStatus",
+                  "params": {
+                    "status": "charge",
+                    "max": 3,
+                    "burst": 8.399999999999999,
+                    "stun": 0.4
+                  },
+                  "rune": "electric",
+                  "grade": 5,
+                  "depth": 1,
+                  "abilities": [
+                    "overload"
+                  ],
+                  "slots": {},
+                  "slot_meta": {},
+                  "carrier": "dot_tick",
+                  "verb": "durum yandakine atlayarak"
+                }
+              ]
+            },
+            "slot_meta": {
+              "tick": {
+                "carrier": "dot_tick",
+                "ability": "burn",
+                "verb": "durum yandakine atlayarak"
+              }
+            },
+            "carrier": "",
+            "verb": ""
+          }
+        ],
+        "tower": 0
+      },
+      {
+        "step": 171,
+        "phase": "towers",
+        "target": 0,
+        "pos": 8.04999999999998,
+        "ops": [
+          {
+            "uid": "r.fire5.hit",
+            "family": "Damage",
+            "params": {
+              "element": "fire",
+              "amount": 17.0
+            },
+            "rune": "fire",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "fire_hit"
+            ],
+            "slots": {},
+            "slot_meta": {},
+            "carrier": "",
+            "verb": ""
+          },
+          {
+            "uid": "r.fire5.burn",
+            "family": "ApplyStatus",
+            "params": {
+              "status": "burn",
+              "dps": 4.5,
+              "dur": 4,
+              "trail_dps": 2.0,
+              "trail_dur": 2.0,
+              "trail_r": 0.35
+            },
+            "rune": "fire",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "burn",
+              "fire_trail"
+            ],
+            "slots": {
+              "tick": [
+                {
+                  "uid": "r.burn0.electric5.hit",
+                  "family": "Damage",
+                  "params": {
+                    "element": "electric",
+                    "amount": 2.9399999999999995
+                  },
+                  "rune": "electric",
+                  "grade": 5,
+                  "depth": 1,
+                  "abilities": [
+                    "electric_hit"
+                  ],
+                  "slots": {},
+                  "slot_meta": {},
+                  "carrier": "dot_tick",
+                  "verb": "durum yandakine atlayarak"
+                },
+                {
+                  "uid": "r.burn0.electric5.chain",
+                  "family": "ChainTransfer",
+                  "params": {
+                    "hops": 3,
+                    "power": 0.5249999999999999
+                  },
+                  "rune": "electric",
+                  "grade": 5,
+                  "depth": 1,
+                  "abilities": [
+                    "chain"
+                  ],
+                  "slots": {
+                    "jump": [
+                      {
+                        "uid": "r.burn0.chain0.ice5.hit",
+                        "family": "Damage",
+                        "params": {
+                          "element": "ice",
+                          "amount": 7.643999999999998
+                        },
+                        "rune": "ice",
+                        "grade": 5,
+                        "depth": 2,
+                        "abilities": [
+                          "ice_hit"
+                        ],
+                        "slots": {},
+                        "slot_meta": {},
+                        "carrier": "retarget",
+                        "verb": "par\u00e7a sekerek"
+                      },
+                      {
+                        "uid": "r.burn0.chain0.ice5.slow",
+                        "family": "ApplyStatus",
+                        "params": {
+                          "status": "slow",
+                          "pct": 0.289,
+                          "dur": 2.5
+                        },
+                        "rune": "ice",
+                        "grade": 5,
+                        "depth": 2,
+                        "abilities": [
+                          "chill"
+                        ],
+                        "slots": {},
+                        "slot_meta": {},
+                        "carrier": "retarget",
+                        "verb": "par\u00e7a sekerek"
+                      },
+                      {
+                        "uid": "r.burn0.chain0.ice5.cold",
+                        "family": "ApplyStatus",
+                        "params": {
+                          "status": "cold",
+                          "per_hit": 1,
+                          "threshold": 3,
+                          "freeze": 1.2,
+                          "shards": 3,
+                          "shard_dmg": 8.329999999999998,
+                          "nova_r": 0.7
+                        },
+                        "rune": "ice",
+                        "grade": 5,
+                        "depth": 2,
+                        "abilities": [
+                          "freeze",
+                          "ice_shards",
+                          "frost_nova"
+                        ],
+                        "slots": {
+                          "freeze": [
+                            {
+                              "uid": "r.burn0.chain0.freeze0.poison4.poison",
+                              "family": "ApplyStatus",
+                              "params": {
+                                "status": "poison",
+                                "dps": 2.7439999999999993,
+                                "dur": 5,
+                                "max_stacks": 4,
+                                "stack_bonus": 0.5,
+                                "heal_supp": 0.3,
+                                "contagion": 0.5
+                              },
+                              "rune": "poison",
+                              "grade": 4,
+                              "depth": 3,
+                              "abilities": [
+                                "poison_tick",
+                                "toxic_stack",
+                                "heal_suppression",
+                                "contagion"
+                              ],
+                              "slots": {},
+                              "slot_meta": {},
+                              "carrier": "threshold",
+                              "verb": "etki yandakine ge\u00e7erek"
+                            }
+                          ]
+                        },
+                        "slot_meta": {
+                          "freeze": {
+                            "carrier": "threshold",
+                            "ability": "freeze",
+                            "verb": "etki yandakine ge\u00e7erek"
+                          }
+                        },
+                        "carrier": "retarget",
+                        "verb": "par\u00e7a sekerek"
+                      }
+                    ]
+                  },
+                  "slot_meta": {
+                    "jump": {
+                      "carrier": "retarget",
+                      "ability": "chain",
+                      "verb": "par\u00e7a sekerek"
+                    }
+                  },
+                  "carrier": "dot_tick",
+                  "verb": "durum yandakine atlayarak"
+                },
+                {
+                  "uid": "r.burn0.electric5.charge",
+                  "family": "ApplyStatus",
+                  "params": {
+                    "status": "charge",
+                    "max": 3,
+                    "burst": 8.399999999999999,
+                    "stun": 0.4
+                  },
+                  "rune": "electric",
+                  "grade": 5,
+                  "depth": 1,
+                  "abilities": [
+                    "overload"
+                  ],
+                  "slots": {},
+                  "slot_meta": {},
+                  "carrier": "dot_tick",
+                  "verb": "durum yandakine atlayarak"
+                }
+              ]
+            },
+            "slot_meta": {
+              "tick": {
+                "carrier": "dot_tick",
+                "ability": "burn",
+                "verb": "durum yandakine atlayarak"
+              }
+            },
+            "carrier": "",
+            "verb": ""
+          }
+        ],
+        "tower": 0
+      },
+      {
+        "step": 201,
+        "phase": "towers",
+        "target": 1,
+        "pos": 8.407549999999993,
+        "ops": [
+          {
+            "uid": "r.fire5.hit",
+            "family": "Damage",
+            "params": {
+              "element": "fire",
+              "amount": 17.0
+            },
+            "rune": "fire",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "fire_hit"
+            ],
+            "slots": {},
+            "slot_meta": {},
+            "carrier": "",
+            "verb": ""
+          },
+          {
+            "uid": "r.fire5.burn",
+            "family": "ApplyStatus",
+            "params": {
+              "status": "burn",
+              "dps": 4.5,
+              "dur": 4,
+              "trail_dps": 2.0,
+              "trail_dur": 2.0,
+              "trail_r": 0.35
+            },
+            "rune": "fire",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "burn",
+              "fire_trail"
+            ],
+            "slots": {
+              "tick": [
+                {
+                  "uid": "r.burn0.electric5.hit",
+                  "family": "Damage",
+                  "params": {
+                    "element": "electric",
+                    "amount": 2.9399999999999995
+                  },
+                  "rune": "electric",
+                  "grade": 5,
+                  "depth": 1,
+                  "abilities": [
+                    "electric_hit"
+                  ],
+                  "slots": {},
+                  "slot_meta": {},
+                  "carrier": "dot_tick",
+                  "verb": "durum yandakine atlayarak"
+                },
+                {
+                  "uid": "r.burn0.electric5.chain",
+                  "family": "ChainTransfer",
+                  "params": {
+                    "hops": 3,
+                    "power": 0.5249999999999999
+                  },
+                  "rune": "electric",
+                  "grade": 5,
+                  "depth": 1,
+                  "abilities": [
+                    "chain"
+                  ],
+                  "slots": {
+                    "jump": [
+                      {
+                        "uid": "r.burn0.chain0.ice5.hit",
+                        "family": "Damage",
+                        "params": {
+                          "element": "ice",
+                          "amount": 7.643999999999998
+                        },
+                        "rune": "ice",
+                        "grade": 5,
+                        "depth": 2,
+                        "abilities": [
+                          "ice_hit"
+                        ],
+                        "slots": {},
+                        "slot_meta": {},
+                        "carrier": "retarget",
+                        "verb": "par\u00e7a sekerek"
+                      },
+                      {
+                        "uid": "r.burn0.chain0.ice5.slow",
+                        "family": "ApplyStatus",
+                        "params": {
+                          "status": "slow",
+                          "pct": 0.289,
+                          "dur": 2.5
+                        },
+                        "rune": "ice",
+                        "grade": 5,
+                        "depth": 2,
+                        "abilities": [
+                          "chill"
+                        ],
+                        "slots": {},
+                        "slot_meta": {},
+                        "carrier": "retarget",
+                        "verb": "par\u00e7a sekerek"
+                      },
+                      {
+                        "uid": "r.burn0.chain0.ice5.cold",
+                        "family": "ApplyStatus",
+                        "params": {
+                          "status": "cold",
+                          "per_hit": 1,
+                          "threshold": 3,
+                          "freeze": 1.2,
+                          "shards": 3,
+                          "shard_dmg": 8.329999999999998,
+                          "nova_r": 0.7
+                        },
+                        "rune": "ice",
+                        "grade": 5,
+                        "depth": 2,
+                        "abilities": [
+                          "freeze",
+                          "ice_shards",
+                          "frost_nova"
+                        ],
+                        "slots": {
+                          "freeze": [
+                            {
+                              "uid": "r.burn0.chain0.freeze0.poison4.poison",
+                              "family": "ApplyStatus",
+                              "params": {
+                                "status": "poison",
+                                "dps": 2.7439999999999993,
+                                "dur": 5,
+                                "max_stacks": 4,
+                                "stack_bonus": 0.5,
+                                "heal_supp": 0.3,
+                                "contagion": 0.5
+                              },
+                              "rune": "poison",
+                              "grade": 4,
+                              "depth": 3,
+                              "abilities": [
+                                "poison_tick",
+                                "toxic_stack",
+                                "heal_suppression",
+                                "contagion"
+                              ],
+                              "slots": {},
+                              "slot_meta": {},
+                              "carrier": "threshold",
+                              "verb": "etki yandakine ge\u00e7erek"
+                            }
+                          ]
+                        },
+                        "slot_meta": {
+                          "freeze": {
+                            "carrier": "threshold",
+                            "ability": "freeze",
+                            "verb": "etki yandakine ge\u00e7erek"
+                          }
+                        },
+                        "carrier": "retarget",
+                        "verb": "par\u00e7a sekerek"
+                      }
+                    ]
+                  },
+                  "slot_meta": {
+                    "jump": {
+                      "carrier": "retarget",
+                      "ability": "chain",
+                      "verb": "par\u00e7a sekerek"
+                    }
+                  },
+                  "carrier": "dot_tick",
+                  "verb": "durum yandakine atlayarak"
+                },
+                {
+                  "uid": "r.burn0.electric5.charge",
+                  "family": "ApplyStatus",
+                  "params": {
+                    "status": "charge",
+                    "max": 3,
+                    "burst": 8.399999999999999,
+                    "stun": 0.4
+                  },
+                  "rune": "electric",
+                  "grade": 5,
+                  "depth": 1,
+                  "abilities": [
+                    "overload"
+                  ],
+                  "slots": {},
+                  "slot_meta": {},
+                  "carrier": "dot_tick",
+                  "verb": "durum yandakine atlayarak"
+                }
+              ]
+            },
+            "slot_meta": {
+              "tick": {
+                "carrier": "dot_tick",
+                "ability": "burn",
+                "verb": "durum yandakine atlayarak"
+              }
+            },
+            "carrier": "",
+            "verb": ""
+          }
+        ],
+        "tower": 0
+      },
+      {
+        "step": 231,
+        "phase": "towers",
+        "target": 2,
+        "pos": 8.281849999999999,
+        "ops": [
+          {
+            "uid": "r.fire5.hit",
+            "family": "Damage",
+            "params": {
+              "element": "fire",
+              "amount": 17.0
+            },
+            "rune": "fire",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "fire_hit"
+            ],
+            "slots": {},
+            "slot_meta": {},
+            "carrier": "",
+            "verb": ""
+          },
+          {
+            "uid": "r.fire5.burn",
+            "family": "ApplyStatus",
+            "params": {
+              "status": "burn",
+              "dps": 4.5,
+              "dur": 4,
+              "trail_dps": 2.0,
+              "trail_dur": 2.0,
+              "trail_r": 0.35
+            },
+            "rune": "fire",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "burn",
+              "fire_trail"
+            ],
+            "slots": {
+              "tick": [
+                {
+                  "uid": "r.burn0.electric5.hit",
+                  "family": "Damage",
+                  "params": {
+                    "element": "electric",
+                    "amount": 2.9399999999999995
+                  },
+                  "rune": "electric",
+                  "grade": 5,
+                  "depth": 1,
+                  "abilities": [
+                    "electric_hit"
+                  ],
+                  "slots": {},
+                  "slot_meta": {},
+                  "carrier": "dot_tick",
+                  "verb": "durum yandakine atlayarak"
+                },
+                {
+                  "uid": "r.burn0.electric5.chain",
+                  "family": "ChainTransfer",
+                  "params": {
+                    "hops": 3,
+                    "power": 0.5249999999999999
+                  },
+                  "rune": "electric",
+                  "grade": 5,
+                  "depth": 1,
+                  "abilities": [
+                    "chain"
+                  ],
+                  "slots": {
+                    "jump": [
+                      {
+                        "uid": "r.burn0.chain0.ice5.hit",
+                        "family": "Damage",
+                        "params": {
+                          "element": "ice",
+                          "amount": 7.643999999999998
+                        },
+                        "rune": "ice",
+                        "grade": 5,
+                        "depth": 2,
+                        "abilities": [
+                          "ice_hit"
+                        ],
+                        "slots": {},
+                        "slot_meta": {},
+                        "carrier": "retarget",
+                        "verb": "par\u00e7a sekerek"
+                      },
+                      {
+                        "uid": "r.burn0.chain0.ice5.slow",
+                        "family": "ApplyStatus",
+                        "params": {
+                          "status": "slow",
+                          "pct": 0.289,
+                          "dur": 2.5
+                        },
+                        "rune": "ice",
+                        "grade": 5,
+                        "depth": 2,
+                        "abilities": [
+                          "chill"
+                        ],
+                        "slots": {},
+                        "slot_meta": {},
+                        "carrier": "retarget",
+                        "verb": "par\u00e7a sekerek"
+                      },
+                      {
+                        "uid": "r.burn0.chain0.ice5.cold",
+                        "family": "ApplyStatus",
+                        "params": {
+                          "status": "cold",
+                          "per_hit": 1,
+                          "threshold": 3,
+                          "freeze": 1.2,
+                          "shards": 3,
+                          "shard_dmg": 8.329999999999998,
+                          "nova_r": 0.7
+                        },
+                        "rune": "ice",
+                        "grade": 5,
+                        "depth": 2,
+                        "abilities": [
+                          "freeze",
+                          "ice_shards",
+                          "frost_nova"
+                        ],
+                        "slots": {
+                          "freeze": [
+                            {
+                              "uid": "r.burn0.chain0.freeze0.poison4.poison",
+                              "family": "ApplyStatus",
+                              "params": {
+                                "status": "poison",
+                                "dps": 2.7439999999999993,
+                                "dur": 5,
+                                "max_stacks": 4,
+                                "stack_bonus": 0.5,
+                                "heal_supp": 0.3,
+                                "contagion": 0.5
+                              },
+                              "rune": "poison",
+                              "grade": 4,
+                              "depth": 3,
+                              "abilities": [
+                                "poison_tick",
+                                "toxic_stack",
+                                "heal_suppression",
+                                "contagion"
+                              ],
+                              "slots": {},
+                              "slot_meta": {},
+                              "carrier": "threshold",
+                              "verb": "etki yandakine ge\u00e7erek"
+                            }
+                          ]
+                        },
+                        "slot_meta": {
+                          "freeze": {
+                            "carrier": "threshold",
+                            "ability": "freeze",
+                            "verb": "etki yandakine ge\u00e7erek"
+                          }
+                        },
+                        "carrier": "retarget",
+                        "verb": "par\u00e7a sekerek"
+                      }
+                    ]
+                  },
+                  "slot_meta": {
+                    "jump": {
+                      "carrier": "retarget",
+                      "ability": "chain",
+                      "verb": "par\u00e7a sekerek"
+                    }
+                  },
+                  "carrier": "dot_tick",
+                  "verb": "durum yandakine atlayarak"
+                },
+                {
+                  "uid": "r.burn0.electric5.charge",
+                  "family": "ApplyStatus",
+                  "params": {
+                    "status": "charge",
+                    "max": 3,
+                    "burst": 8.399999999999999,
+                    "stun": 0.4
+                  },
+                  "rune": "electric",
+                  "grade": 5,
+                  "depth": 1,
+                  "abilities": [
+                    "overload"
+                  ],
+                  "slots": {},
+                  "slot_meta": {},
+                  "carrier": "dot_tick",
+                  "verb": "durum yandakine atlayarak"
+                }
+              ]
+            },
+            "slot_meta": {
+              "tick": {
+                "carrier": "dot_tick",
+                "ability": "burn",
+                "verb": "durum yandakine atlayarak"
+              }
+            },
+            "carrier": "",
+            "verb": ""
+          }
+        ],
+        "tower": 0
+      },
+      {
+        "step": 261,
+        "phase": "towers",
+        "target": 2,
+        "pos": 9.063950000000013,
+        "ops": [
+          {
+            "uid": "r.fire5.hit",
+            "family": "Damage",
+            "params": {
+              "element": "fire",
+              "amount": 17.0
+            },
+            "rune": "fire",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "fire_hit"
+            ],
+            "slots": {},
+            "slot_meta": {},
+            "carrier": "",
+            "verb": ""
+          },
+          {
+            "uid": "r.fire5.burn",
+            "family": "ApplyStatus",
+            "params": {
+              "status": "burn",
+              "dps": 4.5,
+              "dur": 4,
+              "trail_dps": 2.0,
+              "trail_dur": 2.0,
+              "trail_r": 0.35
+            },
+            "rune": "fire",
+            "grade": 5,
+            "depth": 0,
+            "abilities": [
+              "burn",
+              "fire_trail"
+            ],
+            "slots": {
+              "tick": [
+                {
+                  "uid": "r.burn0.electric5.hit",
+                  "family": "Damage",
+                  "params": {
+                    "element": "electric",
+                    "amount": 2.9399999999999995
+                  },
+                  "rune": "electric",
+                  "grade": 5,
+                  "depth": 1,
+                  "abilities": [
+                    "electric_hit"
+                  ],
+                  "slots": {},
+                  "slot_meta": {},
+                  "carrier": "dot_tick",
+                  "verb": "durum yandakine atlayarak"
+                },
+                {
+                  "uid": "r.burn0.electric5.chain",
+                  "family": "ChainTransfer",
+                  "params": {
+                    "hops": 3,
+                    "power": 0.5249999999999999
+                  },
+                  "rune": "electric",
+                  "grade": 5,
+                  "depth": 1,
+                  "abilities": [
+                    "chain"
+                  ],
+                  "slots": {
+                    "jump": [
+                      {
+                        "uid": "r.burn0.chain0.ice5.hit",
+                        "family": "Damage",
+                        "params": {
+                          "element": "ice",
+                          "amount": 7.643999999999998
+                        },
+                        "rune": "ice",
+                        "grade": 5,
+                        "depth": 2,
+                        "abilities": [
+                          "ice_hit"
+                        ],
+                        "slots": {},
+                        "slot_meta": {},
+                        "carrier": "retarget",
+                        "verb": "par\u00e7a sekerek"
+                      },
+                      {
+                        "uid": "r.burn0.chain0.ice5.slow",
+                        "family": "ApplyStatus",
+                        "params": {
+                          "status": "slow",
+                          "pct": 0.289,
+                          "dur": 2.5
+                        },
+                        "rune": "ice",
+                        "grade": 5,
+                        "depth": 2,
+                        "abilities": [
+                          "chill"
+                        ],
+                        "slots": {},
+                        "slot_meta": {},
+                        "carrier": "retarget",
+                        "verb": "par\u00e7a sekerek"
+                      },
+                      {
+                        "uid": "r.burn0.chain0.ice5.cold",
+                        "family": "ApplyStatus",
+                        "params": {
+                          "status": "cold",
+                          "per_hit": 1,
+                          "threshold": 3,
+                          "freeze": 1.2,
+                          "shards": 3,
+                          "shard_dmg": 8.329999999999998,
+                          "nova_r": 0.7
+                        },
+                        "rune": "ice",
+                        "grade": 5,
+                        "depth": 2,
+                        "abilities": [
+                          "freeze",
+                          "ice_shards",
+                          "frost_nova"
+                        ],
+                        "slots": {
+                          "freeze": [
+                            {
+                              "uid": "r.burn0.chain0.freeze0.poison4.poison",
+                              "family": "ApplyStatus",
+                              "params": {
+                                "status": "poison",
+                                "dps": 2.7439999999999993,
+                                "dur": 5,
+                                "max_stacks": 4,
+                                "stack_bonus": 0.5,
+                                "heal_supp": 0.3,
+                                "contagion": 0.5
+                              },
+                              "rune": "poison",
+                              "grade": 4,
+                              "depth": 3,
+                              "abilities": [
+                                "poison_tick",
+                                "toxic_stack",
+                                "heal_suppression",
+                                "contagion"
+                              ],
+                              "slots": {},
+                              "slot_meta": {},
+                              "carrier": "threshold",
+                              "verb": "etki yandakine ge\u00e7erek"
+                            }
+                          ]
+                        },
+                        "slot_meta": {
+                          "freeze": {
+                            "carrier": "threshold",
+                            "ability": "freeze",
+                            "verb": "etki yandakine ge\u00e7erek"
+                          }
+                        },
+                        "carrier": "retarget",
+                        "verb": "par\u00e7a sekerek"
+                      }
+                    ]
+                  },
+                  "slot_meta": {
+                    "jump": {
+                      "carrier": "retarget",
+                      "ability": "chain",
+                      "verb": "par\u00e7a sekerek"
+                    }
+                  },
+                  "carrier": "dot_tick",
+                  "verb": "durum yandakine atlayarak"
+                },
+                {
+                  "uid": "r.burn0.electric5.charge",
+                  "family": "ApplyStatus",
+                  "params": {
+                    "status": "charge",
+                    "max": 3,
+                    "burst": 8.399999999999999,
+                    "stun": 0.4
+                  },
+                  "rune": "electric",
+                  "grade": 5,
+                  "depth": 1,
+                  "abilities": [
+                    "overload"
+                  ],
+                  "slots": {},
+                  "slot_meta": {},
+                  "carrier": "dot_tick",
+                  "verb": "durum yandakine atlayarak"
+                }
+              ]
+            },
+            "slot_meta": {
+              "tick": {
+                "carrier": "dot_tick",
+                "ability": "burn",
+                "verb": "durum yandakine atlayarak"
+              }
+            },
+            "carrier": "",
+            "verb": ""
+          }
+        ],
+        "tower": 0
+      }
+    ],
+    "compiled_python": [
+      {
+        "canonical": "fire5{burn:[electric5{chain:[ice5{freeze:[poison4]}]}]}",
+        "ops": [
+          {
+            "uid": "r.fire5.hit",
+            "family": "Damage",
+            "params": {
+              "element": "fire",
+              "amount": 17.0
+            },
+            "src": "fire5",
+            "depth": 0,
+            "abilities": [
+              "fire_hit"
+            ],
+            "carrier": "",
+            "slots": {}
+          },
+          {
+            "uid": "r.fire5.burn",
+            "family": "ApplyStatus",
+            "params": {
+              "status": "burn",
+              "dps": 4.5,
+              "dur": 4,
+              "trail_dps": 2.0,
+              "trail_dur": 2.0,
+              "trail_r": 0.35
+            },
+            "src": "fire5",
+            "depth": 0,
+            "abilities": [
+              "burn",
+              "fire_trail"
+            ],
+            "carrier": "",
+            "slots": {
+              "tick": [
+                {
+                  "uid": "r.burn0.electric5.hit",
+                  "family": "Damage",
+                  "params": {
+                    "element": "electric",
+                    "amount": 2.94
+                  },
+                  "src": "electric5",
+                  "depth": 1,
+                  "abilities": [
+                    "electric_hit"
+                  ],
+                  "carrier": "dot_tick",
+                  "slots": {}
+                },
+                {
+                  "uid": "r.burn0.electric5.chain",
+                  "family": "ChainTransfer",
+                  "params": {
+                    "hops": 3,
+                    "power": 0.525
+                  },
+                  "src": "electric5",
+                  "depth": 1,
+                  "abilities": [
+                    "chain"
+                  ],
+                  "carrier": "dot_tick",
+                  "slots": {
+                    "jump": [
+                      {
+                        "uid": "r.burn0.chain0.ice5.hit",
+                        "family": "Damage",
+                        "params": {
+                          "element": "ice",
+                          "amount": 7.644
+                        },
+                        "src": "ice5",
+                        "depth": 2,
+                        "abilities": [
+                          "ice_hit"
+                        ],
+                        "carrier": "retarget",
+                        "slots": {}
+                      },
+                      {
+                        "uid": "r.burn0.chain0.ice5.slow",
+                        "family": "ApplyStatus",
+                        "params": {
+                          "status": "slow",
+                          "pct": 0.289,
+                          "dur": 2.5
+                        },
+                        "src": "ice5",
+                        "depth": 2,
+                        "abilities": [
+                          "chill"
+                        ],
+                        "carrier": "retarget",
+                        "slots": {}
+                      },
+                      {
+                        "uid": "r.burn0.chain0.ice5.cold",
+                        "family": "ApplyStatus",
+                        "params": {
+                          "status": "cold",
+                          "per_hit": 1,
+                          "threshold": 3,
+                          "freeze": 1.2,
+                          "shards": 3,
+                          "shard_dmg": 8.33,
+                          "nova_r": 0.7
+                        },
+                        "src": "ice5",
+                        "depth": 2,
+                        "abilities": [
+                          "freeze",
+                          "ice_shards",
+                          "frost_nova"
+                        ],
+                        "carrier": "retarget",
+                        "slots": {
+                          "freeze": [
+                            {
+                              "uid": "r.burn0.chain0.freeze0.poison4.poison",
+                              "family": "ApplyStatus",
+                              "params": {
+                                "status": "poison",
+                                "dps": 2.744,
+                                "dur": 5,
+                                "max_stacks": 4,
+                                "stack_bonus": 0.5,
+                                "heal_supp": 0.3,
+                                "contagion": 0.5
+                              },
+                              "src": "poison4",
+                              "depth": 3,
+                              "abilities": [
+                                "poison_tick",
+                                "toxic_stack",
+                                "heal_suppression",
+                                "contagion"
+                              ],
+                              "carrier": "threshold",
+                              "slots": {}
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "uid": "r.burn0.electric5.charge",
+                  "family": "ApplyStatus",
+                  "params": {
+                    "status": "charge",
+                    "max": 3,
+                    "burst": 8.4,
+                    "stun": 0.4
+                  },
+                  "src": "electric5",
+                  "depth": 1,
+                  "abilities": [
+                    "overload"
+                  ],
+                  "carrier": "dot_tick",
+                  "slots": {}
+                }
+              ]
+            }
+          }
+        ],
+        "rejected_families": []
+      }
+    ]
+  }
+]

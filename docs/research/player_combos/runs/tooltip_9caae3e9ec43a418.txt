@@ -1,0 +1,8 @@
+Godot Engine v4.7.2.stable.arch_linux.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+
+Blood G5  · 1 grafts, depth 1
+• Bleed: Bleeding enemies take 16 damage per tile moved for 5 s. Pushes count too.
+    ↳ Water G5 — per tile moved: 6.3 water damage; wet for 4 s; push back 0.2 tiles (off-carrier: at most once every 2 s); 0.4-tile area (9%) (off-carrier: at most once every 2 s)
+• Intensity: Repeated hits increase intensity (up to 4, +25% per level).
+• Rupture: At maximum intensity: 41 blood damage, then intensity resets.
+COST 1820 mana (runes 1800 + graft fees 20), 2 runes, 1 graft steps

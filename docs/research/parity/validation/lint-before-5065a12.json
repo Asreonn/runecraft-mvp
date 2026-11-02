@@ -1,0 +1,59 @@
+{
+  "ok": false,
+  "project_path": "/home/asreonn/uwu/Scripts/games/godot/project-TD/docs/research/parity/harness",
+  "counts": {
+    "total": 2,
+    "errors": 1,
+    "warnings": 1,
+    "parse_errors": 0
+  },
+  "categories": {
+    "godot3_api": 0,
+    "godot3_shader": 0,
+    "inference": 0,
+    "node_ref": 0,
+    "unique_name": 0,
+    "signal_target": 0,
+    "missing_resource": 1,
+    "input_action": 0,
+    "group_ref": 0,
+    "res_path": 1,
+    "animation_ref": 0
+  },
+  "scan_summary": {
+    "gd": 13,
+    "tscn": 0,
+    "tres": 0,
+    "shader": 0,
+    "project_godot": 1,
+    "scene_script_pairs": 0,
+    "node_paths_checked": 0,
+    "skipped_dynamic_paths": 0,
+    "skipped_gdignore_dirs": 0
+  },
+  "suppressions": {
+    "total": 0,
+    "used": 0,
+    "unused": []
+  },
+  "diagnostics": [
+    {
+      "severity": "error",
+      "category": "missing_resource",
+      "rule": "missing_load",
+      "message": "`load(\"res://ui/skin.gd\")` refers to a file that does not exist on disk.",
+      "file": "res://scripts/vfx.gd",
+      "line": 131,
+      "suggested_fix": "Create `res://ui/skin.gd` (or fix the path). `preload()` fails at parse time and takes the whole script down; `load()` returns null and the failure surfaces later, far from here."
+    },
+    {
+      "severity": "warning",
+      "category": "res_path",
+      "rule": "res_path_missing",
+      "message": "The literal `res://../python_runner.py` does not exist on disk (no file and no directory). Nothing here proves it is loaded, so this is a warning \u2014 but a `res://` string in a script is almost always a path that is about to be opened, and the load will return null.",
+      "file": "res://run_parity.gd",
+      "line": 6,
+      "suggested_fix": "Create `res://../python_runner.py`, fix the path, or \u2014 if the file is produced at runtime \u2014 write it through `FileAccess.open(\u2026, FileAccess.WRITE)` / `ResourceSaver.save()`, which the linter recognises and stops reporting. `# lint:ignore res_path` on the line silences it for good."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+Godot Engine v4.7.2.stable.arch_linux.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+
+Light G5
+• Beam: Beam dealing 21 light damage.
+• Dazzle: Blinds for 2 s: enemy attack accuracy drops by 30%.
+• Pierce: Pierces extra targets: 2 (×0.6 per pierce).
+• Illuminate: Hits illuminate for 3 s: targets take +15% damage from all towers.
+COST 900 mana (runes 900 + graft fees 0), 1 runes, 0 graft steps

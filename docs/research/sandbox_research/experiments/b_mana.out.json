@@ -1,0 +1,75 @@
+{
+ "damage": {
+  "dps": 14.1,
+  "total": 1128.6
+ },
+ "density": {
+  "alive_avg": 49.85,
+  "enemies_in_tower_range_avg": 11.87,
+  "gap_tiles_avg": 0.8,
+  "neighbours_within_chain_range_avg": 4.91
+ },
+ "enemies": {
+  "alive_end": 66,
+  "hp_base": 84.0,
+  "kill_rate_per_s": 0.01,
+  "killed": 1,
+  "leaked": 41,
+  "spawned": 108
+ },
+ "events": {
+  "crystal_stones": 2.0,
+  "dmg.arcane": 1128.6,
+  "kill": 1.0,
+  "leak": 41.0,
+  "mana_income.mark": 155.88,
+  "mana_income.siphon": 628.17,
+  "real_damage": 1113.6,
+  "real_damage.arcane": 1113.6,
+  "status.mana_mark": 56.0,
+  "tower.0": 1128.6
+ },
+ "experiment": {
+  "_research": {
+   "intent": "Kombo için saf taşıyıcı kontrolü",
+   "prototype": "00_telemetry"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 84.0,
+   "interval": 5.1,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 6.0,
+   "pack_gap": 0.18
+  },
+  "seed": 3.0,
+  "spec": {},
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "mana5"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {},
+ "real_damage_dps": 13.91,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "damage": 1128.6,
+   "dps": 14.1,
+   "path_s": 8.5,
+   "recipe": "mana5"
+  }
+ ]
+}

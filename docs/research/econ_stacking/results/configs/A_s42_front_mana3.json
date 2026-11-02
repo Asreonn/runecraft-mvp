@@ -1,0 +1,10 @@
+{
+  "id": "A_s42_front_mana3",
+  "section": "A",
+  "seed": 42,
+  "placement": "front",
+  "recipe": "mana3",
+  "count": 1,
+  "waves": 8,
+  "output": "/home/asreonn/uwu/Scripts/games/godot/project-TD/docs/research/econ_stacking/results/A_s42_front_mana3.json"
+}

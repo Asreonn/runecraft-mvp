@@ -1,0 +1,26 @@
+{
+  "world": "classic",
+  "seed": 3,
+  "duration": 150,
+  "warmup": 5,
+  "speed": 3,
+  "enemies": {
+    "mode": "waves",
+    "from": 25,
+    "break": 3
+  },
+  "towers": [
+    {
+      "recipe": "hive5{beetle_bite:[water5{wave:[blood5]},light5,stone5]}",
+      "at": 8
+    },
+    {
+      "recipe": "hive5{beetle_bite:[water5{wave:[blood5]},light5,stone5]}",
+      "at": 11
+    },
+    {
+      "recipe": "hive5{beetle_bite:[water5{wave:[blood5]},light5,stone5]}",
+      "at": 14
+    }
+  ]
+}

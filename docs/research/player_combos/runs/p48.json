@@ -1,0 +1,26 @@
+{
+  "world": "classic",
+  "seed": 3,
+  "duration": 150,
+  "warmup": 5,
+  "speed": 3,
+  "enemies": {
+    "mode": "waves",
+    "from": 25,
+    "break": 3
+  },
+  "towers": [
+    {
+      "recipe": "meteor5{meteor_area:[poison5],meteor_fragments:[electric5{chain:[water5]}],meteor_shower:[volcano5]}",
+      "at": 8
+    },
+    {
+      "recipe": "meteor5{meteor_area:[poison5],meteor_fragments:[electric5{chain:[water5]}],meteor_shower:[volcano5]}",
+      "at": 11
+    },
+    {
+      "recipe": "hive5{beetle_bite:[water5{wave:[blood5]},light5,stone5]}",
+      "at": 14
+    }
+  ]
+}

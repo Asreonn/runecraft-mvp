@@ -1,0 +1,10 @@
+{
+  "id": "A_s42_middle_mana1",
+  "section": "A",
+  "seed": 42,
+  "placement": "middle",
+  "recipe": "mana1",
+  "count": 1,
+  "waves": 8,
+  "output": "/home/asreonn/uwu/Scripts/games/godot/project-TD/docs/research/econ_stacking/results/A_s42_middle_mana1.json"
+}

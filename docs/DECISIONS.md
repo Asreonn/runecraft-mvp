@@ -1,0 +1,168 @@
+# RuneCraft — current decisions (authoritative)
+
+Last update: 2026-11-02 (Mechanics v3; "Rune Mechanics v2 + Large World & Cubic Fog v1"; before: Craft UI / Rune Inspector / UX-QA revision and "Hata Düzeltme, Mekanik Revizyon ve Dokümantasyon Senkronizasyonu", 2026-10-31).
+
+**Precedence.** This file wins over every other document: `RUNE_MECHANICS.md`, the reports, the GDD and briefs in
+`source_package/`, and older TODO wording. Older documents are kept for history. Where they disagree, the
+older text is marked as superseded rather than deleted.
+
+Status labels used here and in `TODO.md`:
+
+| Label | Meaning |
+|---|---|
+| **decided** | the user decided it |
+| **implemented** | in the Godot game, verified by tests or captures |
+| **reference-only** | verified only in the Python reference simulation |
+| **provisional** | implemented, but the numbers are not balance-proven |
+| **evaluating** | an option, not a decision |
+| **future** | planned, not built |
+
+## Decisions
+
+| # | Decision | Status |
+|---|---|---|
+| 1 | RuneCraft is a **3D voxel** tower-defense game, viewed from a high orthographic angle, minimalist. | decided |
+| 2 | **Camera:** fixed **45° pitch** and a **diagonal view** — the camera always looks across a map corner (yaw 45° + k·90°), never along a map axis. **Q / E turn smoothly** (0.5 s, eased) to the next corner. The angle is no longer a setting (the user, 2026-11-01: "zoom-based is not a preference, it will be fixed"). Zoom (wheel) stays; the view never shows anything outside the tiled area. Earlier 45° / 30° / zoom-based options are removed. | decided; implemented |
+| 3 | The **Mana rune stays** (an earlier suggestion to drop it is void). It is the economy rune: grafting or socketing it lets the player build a mana-heavy strategy. | decided; implemented; economy v2 numbers are provisional (decision 18) |
+| 4 | **Shop prices grow multiplicatively** with purchases, for runes and towers. Economy v2 growth and caps are approved; income tuning is provisional (decision 18). | decided; implemented |
+| 5 | The **grafting paradigm stays**: unlimited nested grafts, the automatic compiler, and no mandatory pre-craft preview. The output rune's description is shown after crafting. | decided, implemented |
+| 6 | **Rune readability** must improve: rune identity, grade, which donor feeds which ability, nested grafts, active / locked / incompatible states — without cluttering the world. | decided; first pass implemented |
+| 7 | **Light / Fog of War**, **Golem defence** and **Poison heal suppression** stay in the design. Fog of War and exploration are now built (decisions 13–15); light runes extending sight (`probe.sight_radius`, the reserved "currently visible" state) are prepared, not built. Golem defence and heal suppression gain meaning later (enemies attacking summons, healer enemies). Nothing here is removed. | fog: implemented (v1); light sight, golem defence, heal suppression: future |
+| 8 | **Roguelike scope** is the long-term goal, not built now: tower chassis / variety, global artifacts, local tower modifiers, post-wave rewards, map exploration + fog, chests / merchants / finds, multiple biomes, three castles / stages, god powers, run-based progression, the Demon God story and rebirth cycle. Nothing here is cancelled. | future |
+| 9 | **Open questions settled by the user's "everything in F per Claude's recommendation" (2026-10-31):** the shop and Mana numbers below are the approved baseline (tune later with playtest data); the **high-ground +1 range bonus stays**; **saving stays between waves only**; **status stacking** follows rule 10. | decided |
+| 10 | **Status stacking and credit:** damage-over-time statuses (**burn, poison, bleed**) are **one instance per tower** — two towers with the same recipe each burn the enemy with their own clock and credit. Utility statuses (**slow, wet, armor shred, blind, lit**) stay one instance per recipe node and the strongest wins, so they never multiply. Economy v2 keeps **mana mark** ownership per tower + recipe node to arbitrate competing converters, while each HP removal still converts once (decision 18). Death effects (**poison contagion, frozen-death shards, crystal grafts**) are credited to the tower that owns the effect, never to the killer. | decided; implemented in Godot and the Python reference, tested |
+| 11 | **Rune readability (UI v6):** the rune is shown as a **radial stone tree** — the main rune in the middle, its abilities on an engraved glyph ring, donor runes branching outward through carved grooves, nested donors further out. The Craft tab shows abilities + direct donors; the floating Inspector shows the whole recipe. No metadata subtitles ("14 runes · depth 3"). **Grade reads like loot rarity**: the slot behind the rune glows grey / green / blue / purple / gold (G1–G5). Rune icons are renders of the in-game 3D voxel runes. | decided by the user's feedback; implemented |
+| 12 | **Rune Mechanics v2** (user brief 2026-11-01): unlimited grafts and nested donors stay; numeric power falls with **depth ×0.72** per graft level and with **width**: on one event (or one sub-event slot) grafted contributions of the same effect family are ranked strongest first and scaled **×0.75^rank**, with **no floor**. Host ops are never scaled; utility statuses keep strongest-wins; **activation is separate from power** (hop / pierce / fragment counts, durations, radii never scale). Propagators get one extra generation per authored recipe level (hard cap 8), propagation stops when the event budget is spent, and every target of a propagator receives its payload before nested sub-events run. Details: `RUNE_MECHANICS.md` §5, measurements `reports/mechanics_v2_measure.md`. | decided (brief); implemented in Godot and the Python reference, tested; numbers provisional |
+| 13 | **Large world** (user brief 2026-11-01): 64×64 deterministic world (configurable, `data/world_v1.json`), castle near one edge, one long precomputed route (2.6–4.2 × width), 1–2 rivers with bridges, 4–9 plateaus, mountains, forests, explorable side regions and future content points (merchant / chest / event ids). The **classic 22×14 map stays available** (`--world classic`; old v1/v2 saves load on it). | decided (brief); implemented, 300/300 seeds valid |
+| 14 | **Enemy entries:** the whole route is precomputed; wave n enters at a fixed distance from the castle that depends only on the wave number (24 → 34 → 46 → 60 → 76 → 96 tiles at waves 1 / 4 / 7 / 10 / 14 / 18). **Exploration never moves an entry.** Enemies under fog are simulated but not drawn; at an explored entry they rise out of a visible rift. | implemented; stage distances provisional |
+| 15 | **Fog of war v1:** exploration is a data layer (unexplored / explored; "currently visible" reserved) separate from its drawing. Look per the user's feedback: a **flat, opaque, minimal slab** with soft tile-by-tile mist tones; only the **border moves** (edge tiles heave as 2×2 blocks, small cubes bubble up). Unexplored terrain, path, props and content are not drawn at all. Only the **scout wisp** (right-click the ground with nothing selected) and the start area explore; the camera never does. **Towers target only explored cells** (Claude's choice; a restriction, not a bonus — confirm or change). | implemented; the tower rule awaits confirmation |
+| 16 | **Every graft works** (user, 2026-11-01: "summons can't be grafted … make everything possible, but not too strong"). Nothing is rejected for compatibility any more. **Grafted summons** (Volcano, Golem, Hive, Meteor) arrive as **mini summons** at the event's target: half lifetime, half damage (the donor's own Damage of that ability after depth / carrier falloff), volcano 1 blob, hive 1 beetle, golem without slam; one per graft node at a time (cooldown = life + 2 s, meteor 2 × period). A family the carrier does not natively allow (push on a burn tick, pierce on a tick, chain on stone skin, …) runs **off-carrier**: damage / control numbers ×0.5 and at most once every 2 s per tower and graft node. Measured (Python, no-kill wave): a G5 mini summon on Fire G3 adds +1.5 … +4.6 DPS, 7–21 % of the same rune as a native host. Principle 3 ("the vehicle never travels") now has this one exception. Spec: `graft_everywhere`. | decided by the user; implemented in Godot and the Python reference, compiler parity 714/714, tested |
+| 17 | **Faster, more crowded pace** (user, 2026-11-02: "more enemies, faster towers, higher stack requirements, the same balance, more to look at"). In data `scale`: tower attack ×2, power of each attack ×0.40, enemies per wave ×1.5, enemy HP ×0.67. Thresholds ×1.5, except Ice: Ice cold threshold 3 → **4** (the research's 5 broke freeze combos); Electric charge 3 → 5; Poison stacks and Blood intensity ×1.5. Burn, poison and bleed damage per second are compensated. Waves arrive in packs of one kind (decision W01). Research: `docs/research/scale_v1/REPORT.md`, 1,984 waves. Balance stays close on average (kill rate within 3.8 points), not per setup. Frame rate in the late-game stress test: iGPU 65 → 45 fps (accepted "for now"), NVIDIA 260 → 287 fps. The Python reference does not model `scale`; it is a Godot runtime layer. | decided by the user; implemented; tested |
+| 18 | **Economy principle** (user, 2026-11-02): investing in Mana is a strong strategic choice, never a tax required to reach the end. A player without Mana can still build strong setups; a Mana player gives up early combat power for more combinations later. The economy exists to force interesting decisions on the way to the late-game power fantasy, not to block it. Targets: income multiplier versus a no-Mana player of ×1.7 / ×2.1 / ×2.5 for 1 / 2 / 3 Mana investments; a no-Mana player earns roughly 12,000–15,000 mana by wave 25 (first target). Mana marks keep converting other towers' damage, limited by the damage dealt to the marked enemy and by an income budget, with diminishing returns; several Mana grafts never convert the same damage twice. Kills and wave completion pay more, passive income less; early wave calls are never penalised. Measurements use a real purchase flow with a castle that can fall. | decided; in progress (TODO §R) |
+| 19 | **Closed and pending mechanics** (user, 2026-11-02): **M02 is cancelled for good** — a frozen death never starts a new root event by itself; chains stay limited by the recipe structure and the event budget (do not ask again). **T02 is closed**: Poison G5 max stacks stay 5. **T01 waits**: the old ice numbers are not applied; first measure the real trigger rates and freeze durations of ice combos under the current pace (threshold 4) and M01. **M09 is approved** as infrastructure: field enter/exit events usable by future rune abilities; existing fire/ice/other fields are not rewired to it; no new rune or UI. **Tower class icons**: one Penpot icon per class showing its attack character. **Economy v2 values are kept**: one Mana investment ×1.64 is inside the wanted ×1.5–2 band; three investments need not reach ×2.5; before any new numbers, study net return, lost defence and affordable builds. No new numbers for economy, ice or combat scale without test results. |
+
+### Decision 19 — M09 implementation note (2026-11-02)
+
+**Implemented as infrastructure, with Godot/Python tests.** Every active ground-field instance
+tracks live membership; future authored slots can declare `field_enter` / `field_exit` carriers.
+No shipped rune ability subscribes to them. Exit reasons are `walked_out`, `pushed_out`, `died`,
+`field_expired`, `despawned`, `leaked`, `field_replaced`; reason filters and explicit terminal
+opt-in belong to each slot. A corpse cannot receive direct damage/status payloads. Re-entry
+admission uses `budgets.field_reentry_icd_s` (1 s, infrastructure default); an ICD-denied visit
+suppresses both enter and exit payloads while membership observations continue. Callbacks share
+the originating event/batch application budget and advance generation; terminal membership and
+ICD records are cleaned. Full game reset discards pending observations.
+
+Godot retains cell targeting (expanded fields retain their radius check); Python retains
+continuous radius targeting and omits runtime scale. Current catalog fields remain fire trails
+and lava pools; generic field kinds in tests do not add new shipped abilities. Headless test and
+sandbox equality evidence is in the M09 task REPORT; GPU acceptance stays on the host. No combat,
+economy or existing ability numbers changed.
+
+## Mechanics v3 — event timing and mini payload delivery (2026-11-02)
+
+**Decided by the user; implemented in Godot and Python, headless acceptance.**
+
+- M01 uses `event_phases` in the shared spec. The compiler schedules selected enablers rather than moving every status before damage: cold before damage, wet before same-event electric damage/cold, tick cold before tick damage, and push-slot bleed before forced movement. Other statuses retain stable family order. This refines decision 12: a propagated target receives its compiled pre-phase together with the carried payload, for one target application; remaining nested sub-events stay breadth-first. Lethal hits and ticks contribute thresholds. Freeze reactions settle once after the enclosing payload, using its actual removed HP for a siphon reaction; ownership, budgets and generation caps remain.
+- Graft slots show one localized trigger sentence, selected by ability metadata or carrier, in crafting, inspector and tooltips. Grafted operations have a pooled, rate-limited donor-color pulse using the existing Penpot ring. GPU appearance/performance acceptance remains with Claude on the host.
+- M03: if a birth slot has no target at birth, one pending record belongs to the new unit and is consumed on its first valid contact. Expiry/removal drops the record.
+- M08 extends decision 16: mini attacks carry the donor node's allowed compiled attack effects and sub-slots at the existing mini power. Summon families are recursively excluded from this attack payload; node ICD, owner and propagation caps remain. `mini_payload.status.*` identifies statuses actually delivered by mini attacks.
+
+No balance values changed. T01 waits for measurements and M02 is cancelled (decision 19). Existing deliberate differences remain: Godot uses cell targeting and runtime `scale` (decision 17); Python uses continuous targeting and unscaled reference numbers. UI/VFX exist only in Godot.
+
+## Implemented economy v2 (2026-11-02)
+
+The economy principle and shop growth/caps are **decided**. Income tuning is **provisional**;
+headless purchase measurements live in `tools/econ_bot.md` and the task's `REPORT.md`.
+Earlier measurement tables below describe the previous economy and are historical.
+
+### Shop and non-Mana income
+
+- Rune price = base (40, summon 60) × min(1.08^k, 2), with recent per-rune buys k;
+  clearing a wave retains floor(k × 0.5). Tower stone price = round(4 × min(1.15^owned, 3)).
+- Selling refunds 50% of min(actual price paid, rebuilding after the sale), rounded down.
+- Starting resources remain 80 mana / 6 stones / 20 castle HP.
+- Passive income is 1.5 mana/s; a kill pays 8 mana. Clearing wave n pays 40 + 5n mana once.
+- Preparation regen is limited to the existing countdown (initial 20s, then 15s), which auto-starts
+  the next wave. An early call pays **all remaining countdown × regen**, including fractions;
+  at the same preparation boundary it never pays less than waiting. Pause/loss do not earn mana.
+- Normal G1 stays 40, passive pack stays 40, graft fee stays 20 × 1.3^(N−2): the first graft
+  remains 20, the second 26. Pack 80 and alternative graft/G1 prices are experiments, not decisions.
+
+### Mana conversion
+
+- Siphon percentages G1–G5: 25 / 30 / 35 / 40 / 50%; mark G3–G5: 15 / 20 / 25%.
+  Mark duration and all Mana combat numbers remain unchanged. A mark converts only HP removed
+  **from its own victim**, from any tower; the old radius no longer collects neighbouring damage.
+- Each real HP removal chooses **one strongest eligible converter** across that payload's siphons
+  and the victim's marks. Overkill earns nothing; lethal hits and lethal ticks still pay.
+  Equal strength selects the least-used normalized producing-node budget, then lexical source key.
+  A source is a tower + recipe node; duplicate ops are deduplicated before selection.
+- Marks preserve separate tower + node ownership so equal recipes cannot overwrite another tower's
+  claim. Other utility-status policies are unchanged. Mark credit competition never sums percentages.
+- Per-node caps G1–G5 are 2 / 3 / 4 / 5.5 / 7 mana/s. For raw input a with previous raw use u
+  and cap c in the current integer simulation second, payout = c × (exp(−u/c) − exp(−(u+a)/c)).
+  This integral is bounded by c and cannot be bypassed by splitting damage into smaller hits.
+- All equipped Mana nodes additionally share a hard budget
+  strongest_cap × (sum_equipped_caps / strongest_cap)^0.7 per simulation second.
+  Equal G5 investments therefore have ceiling 7 × n^0.7, not 7n. Unused income does not carry over.
+  Siphon and mark share their producing node's budget; grades and nested donors use the same rules.
+- Merge of mechanics v3 (M01 reactions) with economy v2: a reaction of a hit or tick (e.g. a freeze slot after a
+  lethal hit, C31) may convert only the enclosing event's HP that **no converter already took**; the first reaction
+  siphon converts it once with its own strongest siphon and node budget. Reactions still run on a lethal hit.
+- G5 crystal gives **+1 stone**; multiple crystal marks still crystallize once per death.
+- Godot and Python use the same specification and arbitration/budget rules. The intentional existing
+  differences remain: Python continuous targeting and no runtime `scale`; Godot cell targeting and
+  global pace. The purchase bot uses the actual Godot game, unchanged pace and wave packs.
+- HUD income shows passive regen plus actual recent rune payouts; source/tower attribution uses
+  only the amount paid after both budgets.
+
+### Historical pre-v2 measurements
+
+**Measured in the Godot game:** 8 waves, seed 3, 3 fixed towers plus one variant tower placed first on the path;
+`reports/mana_economy.md` has the details and the placement comparison.
+
+| Variant tower | Rune mana | Total mana gained | vs none |
+|---|---|---|---|
+| none | 0 | 1904 | — |
+| Mana G1 | 244 | 2101 | +10 % |
+| Mana G3 | 689 | 2467 | +30 % |
+| Mana G5 | 1256 | 2873 | +51 % |
+| Fire G3 with Mana G5 on `fire_hit` | 1053 | 2561 | +35 % |
+
+Interpretation:
+- The economic contribution grows clearly with grade.
+- Placement matters: a Mana tower behind strong towers earns far less.
+- There is no runaway loop.
+- These are measurements, not final balance.
+
+### Save / load (format v2; v1 files still load)
+
+- **Contents:** everything owned is saved — inventory, towers with full graft trees, craft table, mana, stones,
+  castle HP, shop price state and the early-call countdown.
+- **When:** saving is allowed **only between waves**. A load always resumes at "next wave", so no wave can be
+  skipped and no resources duplicated.
+- **Bad files:** corrupt, unknown-version or incomplete files are rejected without changing the running game.
+- **Old maps:** if a saved tower cell is no longer buildable (an older map generator), the tower moves to the
+  nearest buildable cell. Its rune is never lost.
+
+### Grid
+
+- Towers target enemies whose cell is within range (cell-centre distance), and ground fields cover one cell.
+- This differs on purpose from the Python reference's continuous radius. The differences are measured in the
+  parity report.
+- The **high-ground bonus** (+1 range on plateaus) **stays** (decision 9).
+
+## Measurements after the UI revision (Codex c1, commit 5065a12, before rule 10)
+
+108 complete eight-wave runs on seeds 3 / 17 / 42 (`docs/ECONOMY_STACKING.md`):
+- Mana G1 / G3 / G5 at the **front** of the path: +19.8 % / +55.4 % / +97.7 % total mana; in the **middle** +10.5 / +31.8 / +51.0 %; at the **back** +4.0 / +10.9 / +15.1 %. Placement matters ~5×.
+- 1 → 6 towers carrying the same Mana recipe grow **sublinearly** (Mana G3: 2.93× for 6×). No reinvestment loop was found in eight waves.
+- Shop: no profit loop in buy / combine / build / sell cycles (448 refund fixtures; selling always loses stones).
+
+## Known open design questions
+
+- ~~**Recipe width × Mana siphon:** 1 → 64 Mana donors on one Fire hit gave 7 → 940 mana per hit.~~ **Resolved by decision 12** (width ×0.75^rank applies to Mana siphon): 64 donors now give **8.5×** one donor's siphon per hit in the reference (v1: 261×), `reports/mechanics_v2_measure.md`. The per-tower total Mana cap is no longer needed.
+- **Towers and fog:** towers ignore enemies on unexplored cells (decision 15). Alternative: let towers see a radius around themselves (a future "currently visible" layer, light runes).
+- **World size and entry stages:** 64×64 and the stage table are first values; tune with playtests.
+- Long-horizon economy (more than eight waves, reinvestment, net return of buying high-grade grafts) is not measured yet.

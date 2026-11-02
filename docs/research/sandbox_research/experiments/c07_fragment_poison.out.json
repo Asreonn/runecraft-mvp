@@ -1,0 +1,79 @@
+{
+ "damage": {
+  "dps": 43.15,
+  "total": 3454.3
+ },
+ "density": {
+  "alive_avg": 44.09,
+  "enemies_in_tower_range_avg": 11.73,
+  "gap_tiles_avg": 0.86,
+  "neighbours_within_chain_range_avg": 4.64
+ },
+ "enemies": {
+  "alive_end": 62,
+  "hp_base": 84.0,
+  "kill_rate_per_s": 0.19,
+  "killed": 15,
+  "leaked": 31,
+  "spawned": 108
+ },
+ "events": {
+  "contagion": 12.0,
+  "dmg.physical": 1461.9,
+  "dmg.poison": 1992.38,
+  "kill": 15.0,
+  "leak": 31.0,
+  "poison_max": 2.0,
+  "prop.SpawnFragments.payload_hit": 72.0,
+  "prop.SpawnFragments.run": 36.0,
+  "real_damage": 3375.08,
+  "real_damage.physical": 1450.41,
+  "real_damage.poison": 1924.67,
+  "status.poison": 84.0,
+  "status.shred": 106.0,
+  "tower.0": 3454.28
+ },
+ "experiment": {
+  "_research": {
+   "intent": "c07_fragment_poison",
+   "prototype": "00_telemetry"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 84.0,
+   "interval": 5.1,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 6.0,
+   "pack_gap": 0.18
+  },
+  "seed": 3.0,
+  "spec": {},
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "stone3{fragments:[poison4]}"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {},
+ "real_damage_dps": 42.16,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "damage": 3454.3,
+   "dps": 43.15,
+   "path_s": 8.5,
+   "recipe": "stone3{fragments:[poison4]}"
+  }
+ ]
+}

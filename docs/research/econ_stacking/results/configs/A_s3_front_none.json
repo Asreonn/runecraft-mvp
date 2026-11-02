@@ -1,0 +1,10 @@
+{
+  "id": "A_s3_front_none",
+  "section": "A",
+  "seed": 3,
+  "placement": "front",
+  "recipe": "none",
+  "count": 1,
+  "waves": 8,
+  "output": "/home/asreonn/uwu/Scripts/games/godot/project-TD/docs/research/econ_stacking/results/A_s3_front_none.json"
+}

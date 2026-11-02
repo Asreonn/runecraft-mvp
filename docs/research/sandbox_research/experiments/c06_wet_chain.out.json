@@ -1,0 +1,80 @@
+{
+ "damage": {
+  "dps": 47.42,
+  "total": 3796.4
+ },
+ "density": {
+  "alive_avg": 45.08,
+  "enemies_in_tower_range_avg": 11.72,
+  "gap_tiles_avg": 0.82,
+  "neighbours_within_chain_range_avg": 4.73
+ },
+ "enemies": {
+  "alive_end": 63,
+  "hp_base": 84.0,
+  "kill_rate_per_s": 0.15,
+  "killed": 12,
+  "leaked": 32,
+  "spawned": 108
+ },
+ "events": {
+  "discharge": 39.0,
+  "dmg.electric": 2875.92,
+  "dmg.water": 920.45,
+  "kill": 12.0,
+  "leak": 32.0,
+  "prop.ChainTransfer.hit": 180.0,
+  "prop.ChainTransfer.no_target": 3.0,
+  "prop.ChainTransfer.payload_hit": 180.0,
+  "prop.ChainTransfer.run": 62.0,
+  "real_damage": 3738.3,
+  "real_damage.electric": 2824.51,
+  "real_damage.water": 913.79,
+  "status.charge": 231.0,
+  "status.wet": 230.0,
+  "tower.0": 3796.38
+ },
+ "experiment": {
+  "_research": {
+   "intent": "c06_wet_chain",
+   "prototype": "00_telemetry"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 84.0,
+   "interval": 5.1,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 6.0,
+   "pack_gap": 0.18
+  },
+  "seed": 3.0,
+  "spec": {},
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "electric5{electric_hit:[water2]}"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {},
+ "real_damage_dps": 46.7,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "damage": 3796.4,
+   "dps": 47.43,
+   "path_s": 8.5,
+   "recipe": "electric5{electric_hit:[water2]}"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+  "runes.ice.grades.3.cold_threshold": 2,
+  "runes.ice.grades.4.cold_threshold": 2,
+  "runes.ice.grades.5.cold_threshold": 2,
+  "runes.ice.grades.3.freeze": 1.6,
+  "runes.ice.grades.4.freeze": 1.7,
+  "runes.ice.grades.5.freeze": 1.8,
+  "budgets.cold_before_damage": 1,
+  "budgets.inherit_root_frozen_death": 1
+}

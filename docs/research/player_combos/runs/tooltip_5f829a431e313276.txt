@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.arch_linux.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+
+Meteor G5  · 1 grafts, depth 1
+• Meteor Strike: A meteor falls on the target every 2.6 s: 32 impact damage.
+• Area Impact: Impacts deal 60% damage within 0.8 tiles.
+• Impact Fragments: 3 fragments carry 50% damage to nearby enemies.
+• Meteor Shower: 2 small meteors land around the main impact (40%).
+    ↳ Volcano G5 — on every impact: mini volcano for 6 s (14.0 lava damage; at most once every 8 s); 28.1 lava damage; 0.3-tile area (43.2%); lava pool for 1.5 s (2.5 lava damage/s)
+COST 2460 mana (runes 2440 + graft fees 20), 2 runes, 1 graft steps

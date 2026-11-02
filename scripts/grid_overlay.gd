@@ -27,8 +27,9 @@ func _init() -> void:
 
 
 ## cells: Array[Vector2i]; height_of: Callable(Vector2i) -> float (surface y of that cell)
-func show_cells(cells: Array, height_of: Callable, fill: Color, edge: Color) -> void:
-	var key := "%s|%s|%s" % [var_to_str(cells), fill.to_html(), edge.to_html()]
+## `sig`: optional caller-side signature of `cells` (skips serialising a large cell list every frame).
+func show_cells(cells: Array, height_of: Callable, fill: Color, edge: Color, sig := 0) -> void:
+	var key := "%s|%s|%s" % [str(sig) if sig != 0 else var_to_str(cells), fill.to_html(), edge.to_html()]
 	visible = not cells.is_empty()
 	if key == _key:
 		return

@@ -1,0 +1,75 @@
+{
+ "damage": {
+  "dps": 11.32,
+  "total": 906.5
+ },
+ "density": {
+  "alive_avg": 47.9,
+  "enemies_in_tower_range_avg": 11.9,
+  "gap_tiles_avg": 0.83,
+  "neighbours_within_chain_range_avg": 4.72
+ },
+ "enemies": {
+  "alive_end": 64,
+  "hp_base": 84.0,
+  "kill_rate_per_s": 0.09,
+  "killed": 7,
+  "leaked": 37,
+  "spawned": 108
+ },
+ "events": {
+  "dmg.ice": 15.55,
+  "dmg.physical": 891.0,
+  "kill": 7.0,
+  "leak": 37.0,
+  "real_damage": 897.28,
+  "real_damage.ice": 15.55,
+  "real_damage.physical": 881.72,
+  "status.cold": 2.0,
+  "status.slow": 2.0,
+  "tower.0": 906.55
+ },
+ "experiment": {
+  "_research": {
+   "intent": "c17_birth_ice",
+   "prototype": "00_telemetry"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 84.0,
+   "interval": 5.1,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 6.0,
+   "pack_gap": 0.18
+  },
+  "seed": 3.0,
+  "spec": {},
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "hive3{brood:[ice3]}"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {},
+ "real_damage_dps": 11.21,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "damage": 906.6,
+   "dps": 11.32,
+   "path_s": 8.5,
+   "recipe": "hive3{brood:[ice3]}"
+  }
+ ]
+}

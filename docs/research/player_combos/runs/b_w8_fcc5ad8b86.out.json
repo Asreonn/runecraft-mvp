@@ -1,0 +1,63 @@
+{
+ "damage": {
+  "dps": 6.95,
+  "total": 1008.0
+ },
+ "density": {
+  "alive_avg": 14.06,
+  "enemies_in_tower_range_avg": 3.17,
+  "gap_tiles_avg": 1.2,
+  "neighbours_within_chain_range_avg": 4.83
+ },
+ "enemies": {
+  "alive_end": 18,
+  "hp_base": -1.0,
+  "kill_rate_per_s": 0.03,
+  "killed": 4,
+  "leaked": 24,
+  "spawned": 46,
+  "wave_reached": 9
+ },
+ "events": {
+  "dmg.fire": 1008.0,
+  "kill": 4.0,
+  "leak": 24.0,
+  "status.burn": 48.0,
+  "tower.0": 1008.0
+ },
+ "experiment": {
+  "duration": 150.0,
+  "enemies": {
+   "break": 3.0,
+   "from": 8.0,
+   "mode": "waves"
+  },
+  "seed": 3.0,
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "fire3"
+   }
+  ],
+  "warmup": 5.0,
+  "world": "classic"
+ },
+ "measured_s": 145.0,
+ "mini_summons": {},
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "cost_mana": 200,
+   "cost_rune_nodes": 1,
+   "damage": 1008.0,
+   "dps": 6.95,
+   "path_s": 8.5,
+   "recipe": "fire3",
+   "tower_stones": 4
+  }
+ ]
+}

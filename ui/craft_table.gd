@@ -38,7 +38,7 @@ func _init(g, h) -> void:
 	mouse_filter = Control.MOUSE_FILTER_PASS
 	base_slot = Slot.new(game, "base", -1, Vector2(64, 64))
 	base_slot.hint = "+"
-	base_slot.can_drop = func(d): return d.src == "inv"
+	base_slot.can_drop = func(d): return d.src == "inv" and not d.node.has("passive")
 	base_slot.on_drop = func(d): game.craft_set_base(d.idx); _pop(base_slot)
 	base_slot.on_click = func(_dbl):
 		if hud.sel_inv >= 0:
@@ -127,6 +127,14 @@ func rebuild() -> void:
 			l.add_theme_color_override("font_outline_color", Color(0.06, 0.06, 0.08, 0.9))
 			add_child(l)
 			ab_slots.append({"slot": s, "ability": a, "label": l, "ang": ang, "locked": locked})
+	update_cost()
+	_layout()
+	queue_redraw()
+
+
+## Mana crossing the cached fee changes the status only, never recreates ability slots.
+func update_cost() -> void:
+	var b = game.craft.base
 	var fee: int = game.craft_fee()
 	craft_btn.text = (T.t("craft") + "  %d" % fee) if fee > 0 else T.t("craft")
 	craft_btn.icon = UISkin.tex("icon_mana") if fee > 0 else null
@@ -148,13 +156,13 @@ func rebuild() -> void:
 	status.add_theme_color_override("font_color", S.BAD if game.mana < fee and b != null and not game.craft.pending.is_empty() else S.TEXT_MUTED)
 	craft_btn.disabled = b == null or game.craft.pending.is_empty() or game.craft.output != null
 	craft_btn.tooltip_text = why if craft_btn.disabled else ""
-	_layout()
-	queue_redraw()
+
 
 
 func _slot_tip(a: Dictionary, locked: bool) -> String:
 	var b = game.craft.base
 	var t := "[b][color=#ECE6D6]%s[/color][/b]\n" % game.rl.ability_name(b.rune, a.id)
+	t += "[color=#C4BEB0]%s[/color]\n" % game.rl.slot_trigger(b.rune, a.id)
 	if locked:
 		return t + "[color=#8C877D]%s[/color]" % T.t("tip_ability_locked", {"g": int(a.grade)})
 	t += "[color=#8C877D]%s[/color]\n" % game.rl.carrier_name(a.carrier)

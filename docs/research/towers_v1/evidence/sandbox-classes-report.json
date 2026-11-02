@@ -1,0 +1,321 @@
+{
+ "damage": {
+  "dps": 158.54,
+  "real_dps": 153.45,
+  "real_total": 3375.9,
+  "total": 3488.0
+ },
+ "density": {
+  "alive_avg": 93.8,
+  "enemies_in_tower_range_avg": 48.43,
+  "gap_tiles_avg": 0.12,
+  "neighbours_within_chain_range_avg": 24.83
+ },
+ "enemies": {
+  "alive_end": 162,
+  "hp_base": 120.0,
+  "kill_rate_per_s": 0.82,
+  "killed": 18,
+  "leaked": 0,
+  "spawned": 180,
+  "wave_reached": 1
+ },
+ "events": {
+  "attack.0": 19.0,
+  "attack.1": 18.0,
+  "attack.2": 6.0,
+  "attack.3": 9.0,
+  "attack.4": 45.0,
+  "attack.5": 6.0,
+  "dmg.electric": 694.94,
+  "dmg.fire": 449.61,
+  "dmg.ice": 625.85,
+  "dmg.light": 689.4,
+  "dmg.physical": 1028.17,
+  "freeze": 36.0,
+  "kill": 18.0,
+  "prop.AreaImpact.run": 5.0,
+  "prop.ChainTransfer.hit": 150.0,
+  "prop.ChainTransfer.run": 50.0,
+  "prop.Pierce.run": 45.0,
+  "prop.SpawnFragments.run": 5.0,
+  "real.electric": 693.95,
+  "real.fire": 433.52,
+  "real.ice": 619.42,
+  "real.light": 657.38,
+  "real.physical": 971.62,
+  "status.blind": 85.0,
+  "status.burn": 20.0,
+  "status.cold": 239.0,
+  "status.shred": 46.0,
+  "status.slow": 239.0,
+  "tower.0": 367.14,
+  "tower.1": 955.28,
+  "tower.2": 1028.17,
+  "tower.3": 365.51,
+  "tower.4": 689.4,
+  "tower.5": 82.46
+ },
+ "experiment": {
+  "duration": 24.0,
+  "enemies": {
+   "hp": 120.0,
+   "interval": 0.4,
+   "pack": 3.0,
+   "pack_gap": 0.15
+  },
+  "seed": 42.0,
+  "towers": [
+   {
+    "at": 6.0,
+    "class": "sharpshooter",
+    "passives": [
+     [
+      "swift_decay",
+      3.0
+     ]
+    ],
+    "rarity": "rare",
+    "recipe": "fire3"
+   },
+   {
+    "at": 8.0,
+    "class": "volley",
+    "passives": [
+     [
+      "chain_master",
+      3.0
+     ],
+     [
+      "echo",
+      3.0
+     ]
+    ],
+    "rarity": "epic",
+    "recipe": "electric3{chain:[ice3]}"
+   },
+   {
+    "at": 10.0,
+    "class": "siege",
+    "passives": [
+     [
+      "expanse",
+      5.0
+     ]
+    ],
+    "rarity": "rare",
+    "recipe": "stone3"
+   },
+   {
+    "at": 12.0,
+    "class": "nova",
+    "passives": [
+     [
+      "lingering",
+      3.0
+     ]
+    ],
+    "rarity": "rare",
+    "recipe": "ice3"
+   },
+   {
+    "at": 14.0,
+    "class": "focus",
+    "passives": [
+     [
+      "momentum",
+      5.0
+     ],
+     [
+      "blood_oath",
+      4.0
+     ]
+    ],
+    "rarity": "epic",
+    "recipe": "light3"
+   },
+   {
+    "at": 16.0,
+    "class": "trapper",
+    "passives": [
+     [
+      "harvest",
+      5.0
+     ]
+    ],
+    "rarity": "rare",
+    "recipe": "fire3"
+   }
+  ],
+  "warmup": 2.0,
+  "world": "classic"
+ },
+ "measured_s": 22.0,
+ "mini_summons": {},
+ "towers": [
+  {
+   "cell": [
+    56,
+    17
+   ],
+   "class": "sharpshooter",
+   "cost_mana": 200,
+   "cost_rune_nodes": 1,
+   "damage": 367.1,
+   "dps": 16.69,
+   "passives": [
+    {
+     "passive": "swift_decay",
+     "tier": 3
+    }
+   ],
+   "path_s": 6.0,
+   "rarity": "rare",
+   "recipe": "fire3",
+   "rolls": {
+    "attack": 1.07,
+    "power": 1.14,
+    "range_add": 0.28
+   },
+   "tower_stones": 4
+  },
+  {
+   "cell": [
+    56,
+    19
+   ],
+   "class": "volley",
+   "cost_mana": 420,
+   "cost_rune_nodes": 2,
+   "damage": 955.3,
+   "dps": 43.42,
+   "passives": [
+    {
+     "passive": "chain_master",
+     "tier": 3
+    },
+    {
+     "passive": "echo",
+     "tier": 3
+    }
+   ],
+   "path_s": 8.0,
+   "rarity": "epic",
+   "recipe": "electric3{chain:[ice3]}",
+   "rolls": {
+    "attack": 1.18,
+    "power": 1.15,
+    "range_add": 0.27
+   },
+   "tower_stones": 5
+  },
+  {
+   "cell": [
+    56,
+    21
+   ],
+   "class": "siege",
+   "cost_mana": 200,
+   "cost_rune_nodes": 1,
+   "damage": 1028.2,
+   "dps": 46.73,
+   "passives": [
+    {
+     "passive": "expanse",
+     "tier": 5
+    }
+   ],
+   "path_s": 10.0,
+   "rarity": "rare",
+   "recipe": "stone3",
+   "rolls": {
+    "attack": 1.12,
+    "power": 1.09,
+    "range_add": 0.49
+   },
+   "tower_stones": 6
+  },
+  {
+   "cell": [
+    56,
+    23
+   ],
+   "class": "nova",
+   "cost_mana": 200,
+   "cost_rune_nodes": 1,
+   "damage": 365.5,
+   "dps": 16.61,
+   "passives": [
+    {
+     "passive": "lingering",
+     "tier": 3
+    }
+   ],
+   "path_s": 12.0,
+   "rarity": "rare",
+   "recipe": "ice3",
+   "rolls": {
+    "attack": 1.06,
+    "power": 1.13,
+    "range_add": 0.62
+   },
+   "tower_stones": 8
+  },
+  {
+   "cell": [
+    54,
+    21
+   ],
+   "class": "focus",
+   "cost_mana": 200,
+   "cost_rune_nodes": 1,
+   "damage": 689.4,
+   "dps": 31.34,
+   "passives": [
+    {
+     "passive": "momentum",
+     "tier": 5
+    },
+    {
+     "passive": "blood_oath",
+     "tier": 4
+    }
+   ],
+   "path_s": 14.0,
+   "rarity": "epic",
+   "recipe": "light3",
+   "rolls": {
+    "attack": 1.19,
+    "power": 1.22,
+    "range_add": 0.97
+   },
+   "tower_stones": 10
+  },
+  {
+   "cell": [
+    52,
+    23
+   ],
+   "class": "trapper",
+   "cost_mana": 200,
+   "cost_rune_nodes": 1,
+   "damage": 82.5,
+   "dps": 3.75,
+   "passives": [
+    {
+     "passive": "harvest",
+     "tier": 5
+    }
+   ],
+   "path_s": 16.0,
+   "rarity": "rare",
+   "recipe": "fire3",
+   "rolls": {
+    "attack": 1.15,
+    "power": 1.14,
+    "range_add": 0.69
+   },
+   "tower_stones": 12
+  }
+ ]
+}

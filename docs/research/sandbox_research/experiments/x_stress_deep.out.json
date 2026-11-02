@@ -1,0 +1,87 @@
+{
+ "damage": {
+  "dps": 64.74,
+  "total": 7124.2
+ },
+ "density": {
+  "alive_avg": 138.89,
+  "enemies_in_tower_range_avg": 30.47,
+  "gap_tiles_avg": 0.32,
+  "neighbours_within_chain_range_avg": 10.64
+ },
+ "enemies": {
+  "alive_end": 168,
+  "hp_base": 120.0,
+  "kill_rate_per_s": 0.01,
+  "killed": 1,
+  "leaked": 191,
+  "spawned": 360
+ },
+ "events": {
+  "dmg.electric": 2571.66,
+  "dmg.fire": 4434.3,
+  "dmg.ice": 118.28,
+  "field_hit.fire_trail": 1555.0,
+  "freeze": 100.0,
+  "freeze.depth3": 100.0,
+  "kill": 1.0,
+  "leak": 191.0,
+  "prop.ChainTransfer.hit": 948.0,
+  "prop.ChainTransfer.payload_hit": 948.0,
+  "prop.ChainTransfer.run": 474.0,
+  "real_damage": 7122.0,
+  "real_damage.electric": 2571.66,
+  "real_damage.fire": 4432.06,
+  "real_damage.ice": 118.28,
+  "status.burn": 389.0,
+  "status.burn.depth0": 389.0,
+  "status.cold": 632.0,
+  "status.cold.depth3": 632.0,
+  "status.slow": 632.0,
+  "status.slow.depth3": 632.0,
+  "tower.0": 7124.24
+ },
+ "experiment": {
+  "_research": {
+   "intent": "Sınırlandırılmış 120 sn yoğunluk/stabilite; FPS testi değil.",
+   "prototype": "00+00b+01+02+03+04; behavior selected by spec"
+  },
+  "duration": 120.0,
+  "enemies": {
+   "hp": 120.0,
+   "interval": 4.0,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 12.0,
+   "pack_gap": 0.12
+  },
+  "seed": 3.0,
+  "spec": {},
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "fire3{burn:[electric3{chain:[electric3{chain:[ice3]}]}]}"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 110.05,
+ "mini_summons": {},
+ "real_damage_dps": 64.72,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "damage": 7124.2,
+   "dps": 64.74,
+   "path_s": 8.5,
+   "recipe": "fire3{burn:[electric3{chain:[electric3{chain:[ice3]}]}]}"
+  }
+ ]
+}

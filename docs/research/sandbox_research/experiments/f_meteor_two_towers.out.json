@@ -1,0 +1,95 @@
+{
+ "damage": {
+  "dps": 41.66,
+  "total": 3334.9
+ },
+ "density": {
+  "alive_avg": 43.57,
+  "enemies_in_tower_range_avg": 13.13,
+  "gap_tiles_avg": 0.91,
+  "neighbours_within_chain_range_avg": 4.58
+ },
+ "enemies": {
+  "alive_end": 62,
+  "hp_base": 84.0,
+  "kill_rate_per_s": 0.19,
+  "killed": 15,
+  "leaked": 30,
+  "spawned": 108
+ },
+ "events": {
+  "dmg.fire": 1097.1,
+  "dmg.impact": 2237.76,
+  "field_hit.fire_trail": 280.0,
+  "kill": 15.0,
+  "leak": 30.0,
+  "prop.AreaImpact.payload_hit": 63.0,
+  "prop.AreaImpact.run": 26.0,
+  "prop.SpawnFragments.payload_hit": 52.0,
+  "prop.SpawnFragments.run": 26.0,
+  "real_damage": 3211.38,
+  "real_damage.fire": 1073.64,
+  "real_damage.impact": 2137.74,
+  "status.burn": 49.0,
+  "status.burn.depth0": 49.0,
+  "tower.0": 1097.1,
+  "tower.1": 2237.76
+ },
+ "experiment": {
+  "_research": {
+   "intent": "Aynı iki rün iki ayrı kulede; kule yeri maliyeti sandbox dışında.",
+   "prototype": "00+00b+01+02+03+04; behavior selected by spec"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 84.0,
+   "interval": 5.1,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 6.0,
+   "pack_gap": 0.18
+  },
+  "seed": 3.0,
+  "spec": {},
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "fire3"
+   },
+   {
+    "at": 9.0,
+    "recipe": "meteor3"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {},
+ "real_damage_dps": 40.12,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "damage": 1097.1,
+   "dps": 13.71,
+   "path_s": 8.5,
+   "recipe": "fire3"
+  },
+  {
+   "cell": [
+    0,
+    7
+   ],
+   "damage": 2237.8,
+   "dps": 27.95,
+   "path_s": 9.5,
+   "recipe": "meteor3"
+  }
+ ]
+}

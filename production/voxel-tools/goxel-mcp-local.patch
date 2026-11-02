@@ -1,0 +1,50 @@
+diff --git a/src/index.ts b/src/index.ts
+index 4a037fd..b3ec554 100644
+--- a/src/index.ts
++++ b/src/index.ts
+@@ -24,7 +24,8 @@ const VERSION = "0.1.0";
+ const session = new Session();
+ 
+ // ------------------------------------------------------------------ schemas
+-const ivec3 = z.tuple([z.number().int(), z.number().int(), z.number().int()]);
++// Fixed-length array instead of z.tuple (see shapes.ts vec3).
++const ivec3 = z.array(z.number().int()).length(3) as unknown as z.ZodType<[number, number, number]>;
+ const color = z
+   .union([z.string(), z.array(z.number().min(0).max(255)).min(3).max(4)])
+   .describe(`Color: "#rrggbb", "#rrggbbaa", [r,g,b] / [r,g,b,a] (0-255) or a name (${NAMED_COLORS.join(", ")})`);
+diff --git a/src/render.ts b/src/render.ts
+index a0454b4..efab591 100644
+--- a/src/render.ts
++++ b/src/render.ts
+@@ -4,7 +4,7 @@
+ import { encodePNG } from "./formats/png.js";
+ import { key, unkey } from "./scene.js";
+ 
+-export type View = "iso" | "iso_back" | "front" | "back" | "left" | "right" | "top";
++export type View = "iso" | "iso_back" | "front" | "back" | "left" | "right" | "top" | "game";
+ 
+ const VIEWS: Record<View, [number, number]> = {
+   // [azimuth (deg, from +X toward +Y), elevation (deg)]
+@@ -15,6 +15,8 @@ const VIEWS: Record<View, [number, number]> = {
+   right: [-90, 0],
+   left: [90, 0],
+   top: [0, 89.9],
++  // RuneCraft game camera: orthographic, 65 deg downward, diagonal yaw.
++  game: [-45, 65],
+ };
+ 
+ export const VIEW_NAMES = Object.keys(VIEWS) as View[];
+diff --git a/src/shapes.ts b/src/shapes.ts
+index 4c66f58..7aba93f 100644
+--- a/src/shapes.ts
++++ b/src/shapes.ts
+@@ -5,7 +5,8 @@ import { COORD_LIMIT, checkCoord } from "./scene.js";
+ 
+ export const MAX_SHAPE_VOXELS = 4_000_000;
+ 
+-const vec3 = z.tuple([z.number(), z.number(), z.number()]);
++// Fixed-length array instead of z.tuple: OpenAI/Codex reject tuple-form "items" and drop the tool.
++const vec3 = z.array(z.number()).length(3) as unknown as z.ZodType<[number, number, number]>;
+ const axis = z.enum(["x", "y", "z"]);
+ 
+ export const clipPlaneSchema = z.object({

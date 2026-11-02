@@ -1,0 +1,7 @@
+{
+  "exit_code": 1,
+  "summary": "1570/1570 checks passed",
+  "script_errors": 0,
+  "spec_sha256_before": "0f41fb38e17b98cccabe47f042717a3c88cb322015c3d85c617779d0c1b79631",
+  "spec_restored_exactly": true
+}

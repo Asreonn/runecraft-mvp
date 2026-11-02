@@ -1,0 +1,91 @@
+{
+  "checks": [
+    {
+      "name": "field native VFX registers integer fid",
+      "pass_": true
+    },
+    {
+      "name": "field identity survives dictionary mutation",
+      "pass_": true
+    },
+    {
+      "name": "field merge preserves fid and one visual",
+      "pass_": true
+    },
+    {
+      "name": "field eviction respects cap in combat and real VFX",
+      "pass_": true
+    },
+    {
+      "name": "field ids unique and increasing",
+      "pass_": true
+    },
+    {
+      "name": "field expiration removes mutable dictionaries and real VFX lookup",
+      "pass_": true
+    },
+    {
+      "name": "meteor control delayed attacks actually queued",
+      "pass_": true
+    },
+    {
+      "name": "meteor unchanged callback deals damage",
+      "pass_": true
+    },
+    {
+      "name": "meteor clear delayed attacks actually queued",
+      "pass_": true
+    },
+    {
+      "name": "meteor native clear increments generation and clears summon state",
+      "pass_": true
+    },
+    {
+      "name": "meteor stale callback suppressed",
+      "pass_": true
+    },
+    {
+      "name": "volcano control delayed attacks actually queued",
+      "pass_": true
+    },
+    {
+      "name": "volcano unchanged callback deals damage",
+      "pass_": true
+    },
+    {
+      "name": "volcano clear delayed attacks actually queued",
+      "pass_": true
+    },
+    {
+      "name": "volcano native clear increments generation and clears summon state",
+      "pass_": true
+    },
+    {
+      "name": "volcano stale callback suppressed",
+      "pass_": true
+    }
+  ],
+  "observations": {
+    "field_cap": 8,
+    "first_fid": 1,
+    "meteor_cleared": {
+      "damage": 0.0,
+      "queued": 1
+    },
+    "meteor_control": {
+      "damage": 14.4,
+      "queued": 1
+    },
+    "remaining_fields": 0,
+    "volcano_cleared": {
+      "damage": 0.0,
+      "queued": 2
+    },
+    "volcano_control": {
+      "damage": 70.2,
+      "queued": 2
+    }
+  },
+  "passed": 16,
+  "total": 16
+}

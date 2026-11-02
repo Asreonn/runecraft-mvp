@@ -1,0 +1,3410 @@
+{
+  "dt": 0.05,
+  "investments": 1,
+  "lost_wave": 23,
+  "mana_investments": [
+    {
+      "cost": 1339.0,
+      "earned": 3472.26696959272,
+      "income_at_purchase": 0.0,
+      "payback_wave": 17,
+      "src": "0|root.electric_hit.0",
+      "time": 237.50000000002,
+      "tower": 0,
+      "wave": 7
+    }
+  ],
+  "purchases": [
+    {
+      "detail": "electric1",
+      "kind": "tower",
+      "mana": 40.0,
+      "stones": 4,
+      "time": 0.0,
+      "wave": 0
+    },
+    {
+      "detail": "fire1",
+      "kind": "tower",
+      "mana": 40.0,
+      "stones": 5,
+      "time": 18.5000000000001,
+      "wave": 1
+    },
+    {
+      "detail": "ice1",
+      "kind": "tower",
+      "mana": 40.0,
+      "stones": 5,
+      "time": 24.0000000000002,
+      "wave": 1
+    },
+    {
+      "detail": "poison1",
+      "kind": "tower",
+      "mana": 40.0,
+      "stones": 6,
+      "time": 42.9999999999997,
+      "wave": 2
+    },
+    {
+      "detail": "electric1",
+      "kind": "tower",
+      "mana": 40.0,
+      "stones": 7,
+      "time": 49.9999999999993,
+      "wave": 2
+    },
+    {
+      "detail": "water1",
+      "kind": "tower",
+      "mana": 40.0,
+      "stones": 8,
+      "time": 69.9999999999982,
+      "wave": 3
+    },
+    {
+      "detail": "electric2",
+      "kind": "upgrade",
+      "mana": 50.0,
+      "stones": 0,
+      "time": 69.9999999999982,
+      "wave": 3
+    },
+    {
+      "detail": "fire2",
+      "kind": "upgrade",
+      "mana": 50.0,
+      "stones": 0,
+      "time": 69.9999999999982,
+      "wave": 3
+    },
+    {
+      "detail": "ice2",
+      "kind": "upgrade",
+      "mana": 50.0,
+      "stones": 0,
+      "time": 69.9999999999982,
+      "wave": 3
+    },
+    {
+      "detail": "poison2",
+      "kind": "upgrade",
+      "mana": 50.0,
+      "stones": 0,
+      "time": 69.9999999999982,
+      "wave": 3
+    },
+    {
+      "detail": "electric2",
+      "kind": "upgrade",
+      "mana": 53.0,
+      "stones": 0,
+      "time": 69.9999999999982,
+      "wave": 3
+    },
+    {
+      "detail": "water2",
+      "kind": "upgrade",
+      "mana": 53.0,
+      "stones": 0,
+      "time": 69.9999999999982,
+      "wave": 3
+    },
+    {
+      "detail": "mana5 on tower 0",
+      "kind": "mana_graft",
+      "mana": 1339.0,
+      "stones": 0,
+      "time": 237.50000000002,
+      "wave": 7
+    },
+    {
+      "detail": "electric3",
+      "kind": "upgrade",
+      "mana": 113.0,
+      "stones": 0,
+      "time": 255.500000000024,
+      "wave": 7
+    },
+    {
+      "detail": "fire3",
+      "kind": "upgrade",
+      "mana": 113.0,
+      "stones": 0,
+      "time": 265.500000000026,
+      "wave": 7
+    },
+    {
+      "detail": "ice3",
+      "kind": "upgrade",
+      "mana": 113.0,
+      "stones": 0,
+      "time": 283.00000000003,
+      "wave": 7
+    },
+    {
+      "detail": "light1",
+      "kind": "tower",
+      "mana": 40.0,
+      "stones": 9,
+      "time": 288.000000000031,
+      "wave": 8
+    },
+    {
+      "detail": "hive1",
+      "kind": "tower",
+      "mana": 60.0,
+      "stones": 11,
+      "time": 288.000000000031,
+      "wave": 8
+    },
+    {
+      "detail": "electric1",
+      "kind": "tower",
+      "mana": 43.0,
+      "stones": 12,
+      "time": 288.000000000031,
+      "wave": 8
+    },
+    {
+      "detail": "light2",
+      "kind": "upgrade",
+      "mana": 53.0,
+      "stones": 0,
+      "time": 288.000000000031,
+      "wave": 8
+    },
+    {
+      "detail": "hive2",
+      "kind": "upgrade",
+      "mana": 75.0,
+      "stones": 0,
+      "time": 302.000000000034,
+      "wave": 8
+    },
+    {
+      "detail": "electric2",
+      "kind": "upgrade",
+      "mana": 57.0,
+      "stones": 0,
+      "time": 308.000000000036,
+      "wave": 8
+    },
+    {
+      "detail": "poison3",
+      "kind": "upgrade",
+      "mana": 113.0,
+      "stones": 0,
+      "time": 317.000000000038,
+      "wave": 8
+    },
+    {
+      "detail": "electric3",
+      "kind": "upgrade",
+      "mana": 134.0,
+      "stones": 0,
+      "time": 336.500000000042,
+      "wave": 8
+    },
+    {
+      "detail": "water3",
+      "kind": "upgrade",
+      "mana": 113.0,
+      "stones": 0,
+      "time": 337.000000000042,
+      "wave": 9
+    },
+    {
+      "detail": "light3",
+      "kind": "upgrade",
+      "mana": 120.0,
+      "stones": 0,
+      "time": 350.000000000045,
+      "wave": 9
+    },
+    {
+      "detail": "hive3",
+      "kind": "upgrade",
+      "mana": 165.0,
+      "stones": 0,
+      "time": 364.500000000049,
+      "wave": 9
+    },
+    {
+      "detail": "electric3",
+      "kind": "upgrade",
+      "mana": 127.0,
+      "stones": 0,
+      "time": 382.000000000053,
+      "wave": 9
+    },
+    {
+      "detail": "electric4",
+      "kind": "upgrade",
+      "mana": 280.0,
+      "stones": 0,
+      "time": 396.000000000056,
+      "wave": 10
+    },
+    {
+      "detail": "fire4",
+      "kind": "upgrade",
+      "mana": 250.0,
+      "stones": 0,
+      "time": 427.000000000063,
+      "wave": 10
+    },
+    {
+      "detail": "ice4",
+      "kind": "upgrade",
+      "mana": 250.0,
+      "stones": 0,
+      "time": 474.000000000073,
+      "wave": 10
+    },
+    {
+      "detail": "poison4",
+      "kind": "upgrade",
+      "mana": 250.0,
+      "stones": 0,
+      "time": 477.500000000074,
+      "wave": 11
+    },
+    {
+      "detail": "electric4",
+      "kind": "upgrade",
+      "mana": 296.0,
+      "stones": 0,
+      "time": 513.000000000081,
+      "wave": 11
+    },
+    {
+      "detail": "water4",
+      "kind": "upgrade",
+      "mana": 250.0,
+      "stones": 0,
+      "time": 536.50000000006,
+      "wave": 11
+    },
+    {
+      "detail": "light4",
+      "kind": "upgrade",
+      "mana": 250.0,
+      "stones": 0,
+      "time": 554.000000000044,
+      "wave": 12
+    },
+    {
+      "detail": "hive4",
+      "kind": "upgrade",
+      "mana": 341.0,
+      "stones": 0,
+      "time": 587.500000000013,
+      "wave": 12
+    },
+    {
+      "detail": "ice1",
+      "kind": "tower",
+      "mana": 40.0,
+      "stones": 12,
+      "time": 601.000000000001,
+      "wave": 13
+    },
+    {
+      "detail": "fire1",
+      "kind": "tower",
+      "mana": 40.0,
+      "stones": 12,
+      "time": 601.000000000001,
+      "wave": 13
+    },
+    {
+      "detail": "volcano1",
+      "kind": "tower",
+      "mana": 60.0,
+      "stones": 12,
+      "time": 601.000000000001,
+      "wave": 13
+    },
+    {
+      "detail": "ice2",
+      "kind": "upgrade",
+      "mana": 53.0,
+      "stones": 0,
+      "time": 601.000000000001,
+      "wave": 13
+    },
+    {
+      "detail": "fire2",
+      "kind": "upgrade",
+      "mana": 53.0,
+      "stones": 0,
+      "time": 601.000000000001,
+      "wave": 13
+    },
+    {
+      "detail": "volcano2",
+      "kind": "upgrade",
+      "mana": 75.0,
+      "stones": 0,
+      "time": 601.000000000001,
+      "wave": 13
+    },
+    {
+      "detail": "ice3",
+      "kind": "upgrade",
+      "mana": 127.0,
+      "stones": 0,
+      "time": 617.999999999986,
+      "wave": 13
+    },
+    {
+      "detail": "fire3",
+      "kind": "upgrade",
+      "mana": 127.0,
+      "stones": 0,
+      "time": 628.999999999976,
+      "wave": 13
+    },
+    {
+      "detail": "volcano3",
+      "kind": "upgrade",
+      "mana": 176.0,
+      "stones": 0,
+      "time": 650.999999999956,
+      "wave": 13
+    },
+    {
+      "detail": "electric4",
+      "kind": "upgrade",
+      "mana": 250.0,
+      "stones": 0,
+      "time": 672.999999999936,
+      "wave": 13
+    },
+    {
+      "detail": "ice4",
+      "kind": "upgrade",
+      "mana": 280.0,
+      "stones": 0,
+      "time": 690.49999999992,
+      "wave": 14
+    },
+    {
+      "detail": "fire4",
+      "kind": "upgrade",
+      "mana": 280.0,
+      "stones": 0,
+      "time": 721.499999999892,
+      "wave": 14
+    },
+    {
+      "detail": "volcano4",
+      "kind": "upgrade",
+      "mana": 363.0,
+      "stones": 0,
+      "time": 745.999999999869,
+      "wave": 15
+    },
+    {
+      "detail": "electric5",
+      "kind": "upgrade",
+      "mana": 646.0,
+      "stones": 0,
+      "time": 806.499999999814,
+      "wave": 15
+    },
+    {
+      "detail": "fire5",
+      "kind": "upgrade",
+      "mana": 609.0,
+      "stones": 0,
+      "time": 880.499999999747,
+      "wave": 16
+    },
+    {
+      "detail": "ice5",
+      "kind": "upgrade",
+      "mana": 575.0,
+      "stones": 0,
+      "time": 940.499999999692,
+      "wave": 17
+    },
+    {
+      "detail": "poison5",
+      "kind": "upgrade",
+      "mana": 575.0,
+      "stones": 0,
+      "time": 976.49999999966,
+      "wave": 17
+    },
+    {
+      "detail": "electric5",
+      "kind": "upgrade",
+      "mana": 609.0,
+      "stones": 0,
+      "time": 1025.49999999962,
+      "wave": 18
+    },
+    {
+      "detail": "water5",
+      "kind": "upgrade",
+      "mana": 575.0,
+      "stones": 0,
+      "time": 1081.49999999956,
+      "wave": 18
+    },
+    {
+      "detail": "light5",
+      "kind": "upgrade",
+      "mana": 575.0,
+      "stones": 0,
+      "time": 1119.49999999953,
+      "wave": 19
+    },
+    {
+      "detail": "hive5",
+      "kind": "upgrade",
+      "mana": 789.0,
+      "stones": 0,
+      "time": 1209.49999999945,
+      "wave": 19
+    },
+    {
+      "detail": "electric5",
+      "kind": "upgrade",
+      "mana": 646.0,
+      "stones": 0,
+      "time": 1245.99999999941,
+      "wave": 20
+    },
+    {
+      "detail": "ice5",
+      "kind": "upgrade",
+      "mana": 609.0,
+      "stones": 0,
+      "time": 1325.49999999934,
+      "wave": 20
+    },
+    {
+      "detail": "fire5",
+      "kind": "upgrade",
+      "mana": 575.0,
+      "stones": 0,
+      "time": 1361.49999999931,
+      "wave": 21
+    },
+    {
+      "detail": "volcano5",
+      "kind": "upgrade",
+      "mana": 789.0,
+      "stones": 0,
+      "time": 1466.49999999921,
+      "wave": 22
+    }
+  ],
+  "seed": 3,
+  "spec_sha256": "c686968f6f39ea364a5cd9e4c924900156f1f7866311e4d24b19d3cc0ee0fbe7",
+  "start_hp": 20,
+  "start_mana": 80,
+  "start_stones": 6,
+  "wait": false,
+  "waves": [
+    {
+      "cumulative_gross": 282.225000000002,
+      "cumulative_rune_income": 0.0,
+      "cumulative_spending": 120.0,
+      "duration": 28.1500000000003,
+      "gross_mana": 202.225000000002,
+      "hp": 20,
+      "kills": 12.0,
+      "leaks": 0.0,
+      "lost": false,
+      "net_mana": 82.2250000000016,
+      "real_damage": 112.56,
+      "real_dps": 3.99857904085254,
+      "rune_income": 0.0,
+      "setup": [
+        {
+          "cell": [
+            6,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 0,
+          "rarity": "common",
+          "real_dps_recent": 4.2475,
+          "recipe": "electric1"
+        },
+        {
+          "cell": [
+            7,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 1,
+          "rarity": "common",
+          "real_dps_recent": 3.15,
+          "recipe": "fire1"
+        },
+        {
+          "cell": [
+            4,
+            5
+          ],
+          "class": "sharpshooter",
+          "id": 2,
+          "rarity": "common",
+          "real_dps_recent": 1.1275,
+          "recipe": "ice1"
+        }
+      ],
+      "spending": 120.0,
+      "stone_spending": 14,
+      "stones": 4,
+      "stones_gained": 12,
+      "wallet": 162.225000000002,
+      "wave": 1
+    },
+    {
+      "cumulative_gross": 511.149999999995,
+      "cumulative_rune_income": 0.0,
+      "cumulative_spending": 200.0,
+      "duration": 26.9499999999987,
+      "gross_mana": 228.924999999994,
+      "hp": 20,
+      "kills": 15.0,
+      "leaks": 0.0,
+      "lost": false,
+      "net_mana": 148.924999999994,
+      "real_damage": 145.9059,
+      "real_dps": 5.4139480519483,
+      "rune_income": 0.0,
+      "setup": [
+        {
+          "cell": [
+            6,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 0,
+          "rarity": "common",
+          "real_dps_recent": 3.3276475,
+          "recipe": "electric1"
+        },
+        {
+          "cell": [
+            7,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 1,
+          "rarity": "common",
+          "real_dps_recent": 3.4928,
+          "recipe": "fire1"
+        },
+        {
+          "cell": [
+            4,
+            5
+          ],
+          "class": "sharpshooter",
+          "id": 2,
+          "rarity": "common",
+          "real_dps_recent": 2.273945,
+          "recipe": "ice1"
+        },
+        {
+          "cell": [
+            6,
+            7
+          ],
+          "class": "sharpshooter",
+          "id": 3,
+          "rarity": "uncommon",
+          "real_dps_recent": 0.0,
+          "recipe": "poison1"
+        },
+        {
+          "cell": [
+            7,
+            7
+          ],
+          "class": "sharpshooter",
+          "id": 4,
+          "rarity": "uncommon",
+          "real_dps_recent": 1.429,
+          "recipe": "electric1"
+        }
+      ],
+      "spending": 80.0,
+      "stone_spending": 13,
+      "stones": 6,
+      "stones_gained": 15,
+      "wallet": 311.149999999995,
+      "wave": 2
+    },
+    {
+      "cumulative_gross": 787.774999999993,
+      "cumulative_rune_income": 0.0,
+      "cumulative_spending": 546.0,
+      "duration": 34.749999999998,
+      "gross_mana": 276.624999999997,
+      "hp": 20,
+      "kills": 18.0,
+      "leaks": 0.0,
+      "lost": false,
+      "net_mana": -69.375000000003,
+      "real_damage": 286.9024956,
+      "real_dps": 8.25618692374148,
+      "rune_income": 0.0,
+      "setup": [
+        {
+          "cell": [
+            6,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 0,
+          "rarity": "common",
+          "real_dps_recent": 5.2386374,
+          "recipe": "electric2"
+        },
+        {
+          "cell": [
+            7,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 1,
+          "rarity": "common",
+          "real_dps_recent": 2.22,
+          "recipe": "fire2"
+        },
+        {
+          "cell": [
+            4,
+            5
+          ],
+          "class": "sharpshooter",
+          "id": 2,
+          "rarity": "common",
+          "real_dps_recent": 3.927649,
+          "recipe": "ice2"
+        },
+        {
+          "cell": [
+            6,
+            7
+          ],
+          "class": "sharpshooter",
+          "id": 3,
+          "rarity": "uncommon",
+          "real_dps_recent": 0.3459375,
+          "recipe": "poison2"
+        },
+        {
+          "cell": [
+            7,
+            7
+          ],
+          "class": "sharpshooter",
+          "id": 4,
+          "rarity": "uncommon",
+          "real_dps_recent": 3.2213249,
+          "recipe": "electric2"
+        },
+        {
+          "cell": [
+            8,
+            9
+          ],
+          "class": "sharpshooter",
+          "id": 5,
+          "rarity": "epic",
+          "real_dps_recent": 0.403762399999999,
+          "recipe": "water2"
+        }
+      ],
+      "spending": 346.0,
+      "stone_spending": 8,
+      "stones": 22,
+      "stones_gained": 24,
+      "wallet": 241.774999999993,
+      "wave": 3
+    },
+    {
+      "cumulative_gross": 1108.49999999998,
+      "cumulative_rune_income": 0.0,
+      "cumulative_spending": 546.0,
+      "duration": 40.1499999999983,
+      "gross_mana": 320.724999999991,
+      "hp": 20,
+      "kills": 21.0,
+      "leaks": 0.0,
+      "lost": false,
+      "net_mana": 320.724999999991,
+      "real_damage": 420.706559728002,
+      "real_dps": 10.4783701053056,
+      "rune_income": 0.0,
+      "setup": [
+        {
+          "cell": [
+            6,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 0,
+          "rarity": "common",
+          "real_dps_recent": 6.552287756,
+          "recipe": "electric2"
+        },
+        {
+          "cell": [
+            7,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 1,
+          "rarity": "common",
+          "real_dps_recent": 2.6325,
+          "recipe": "fire2"
+        },
+        {
+          "cell": [
+            4,
+            5
+          ],
+          "class": "sharpshooter",
+          "id": 2,
+          "rarity": "common",
+          "real_dps_recent": 3.7125,
+          "recipe": "ice2"
+        },
+        {
+          "cell": [
+            6,
+            7
+          ],
+          "class": "sharpshooter",
+          "id": 3,
+          "rarity": "uncommon",
+          "real_dps_recent": 0.977712628000001,
+          "recipe": "poison2"
+        },
+        {
+          "cell": [
+            7,
+            7
+          ],
+          "class": "sharpshooter",
+          "id": 4,
+          "rarity": "uncommon",
+          "real_dps_recent": 5.07335625,
+          "recipe": "electric2"
+        },
+        {
+          "cell": [
+            8,
+            9
+          ],
+          "class": "sharpshooter",
+          "id": 5,
+          "rarity": "epic",
+          "real_dps_recent": 1.169093878,
+          "recipe": "water2"
+        }
+      ],
+      "spending": 0.0,
+      "stone_spending": 0,
+      "stones": 51,
+      "stones_gained": 29,
+      "wallet": 562.499999999983,
+      "wave": 4
+    },
+    {
+      "cumulative_gross": 1499.35000000004,
+      "cumulative_rune_income": 0.0,
+      "cumulative_spending": 546.0,
+      "duration": 58.9000000000134,
+      "gross_mana": 390.850000000054,
+      "hp": 20,
+      "kills": 25.0,
+      "leaks": 0.0,
+      "lost": false,
+      "net_mana": 390.850000000054,
+      "real_damage": 815.608648282402,
+      "real_dps": 13.8473454716845,
+      "rune_income": 0.0,
+      "setup": [
+        {
+          "cell": [
+            6,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 0,
+          "rarity": "common",
+          "real_dps_recent": 5.93455725920001,
+          "recipe": "electric2"
+        },
+        {
+          "cell": [
+            7,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 1,
+          "rarity": "common",
+          "real_dps_recent": 4.8,
+          "recipe": "fire2"
+        },
+        {
+          "cell": [
+            4,
+            5
+          ],
+          "class": "sharpshooter",
+          "id": 2,
+          "rarity": "common",
+          "real_dps_recent": 4.32,
+          "recipe": "ice2"
+        },
+        {
+          "cell": [
+            6,
+            7
+          ],
+          "class": "sharpshooter",
+          "id": 3,
+          "rarity": "uncommon",
+          "real_dps_recent": 3.198,
+          "recipe": "poison2"
+        },
+        {
+          "cell": [
+            7,
+            7
+          ],
+          "class": "sharpshooter",
+          "id": 4,
+          "rarity": "uncommon",
+          "real_dps_recent": 5.3732,
+          "recipe": "electric2"
+        },
+        {
+          "cell": [
+            8,
+            9
+          ],
+          "class": "sharpshooter",
+          "id": 5,
+          "rarity": "epic",
+          "real_dps_recent": 2.484,
+          "recipe": "water2"
+        }
+      ],
+      "spending": 0.0,
+      "stone_spending": 0,
+      "stones": 93,
+      "stones_gained": 42,
+      "wallet": 953.350000000037,
+      "wave": 5
+    },
+    {
+      "cumulative_gross": 1904.15000000008,
+      "cumulative_rune_income": 0.0,
+      "cumulative_spending": 546.0,
+      "duration": 48.200000000011,
+      "gross_mana": 404.800000000044,
+      "hp": 20,
+      "kills": 27.0,
+      "leaks": 0.0,
+      "lost": false,
+      "net_mana": 404.800000000044,
+      "real_damage": 796.034040723625,
+      "real_dps": 16.5152290606524,
+      "rune_income": 0.0,
+      "setup": [
+        {
+          "cell": [
+            6,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 0,
+          "rarity": "common",
+          "real_dps_recent": 5.8425,
+          "recipe": "electric2"
+        },
+        {
+          "cell": [
+            7,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 1,
+          "rarity": "common",
+          "real_dps_recent": 5.0593933355152,
+          "recipe": "fire2"
+        },
+        {
+          "cell": [
+            4,
+            5
+          ],
+          "class": "sharpshooter",
+          "id": 2,
+          "rarity": "common",
+          "real_dps_recent": 3.8807308355152,
+          "recipe": "ice2"
+        },
+        {
+          "cell": [
+            6,
+            7
+          ],
+          "class": "sharpshooter",
+          "id": 3,
+          "rarity": "uncommon",
+          "real_dps_recent": 1.38375,
+          "recipe": "poison2"
+        },
+        {
+          "cell": [
+            7,
+            7
+          ],
+          "class": "sharpshooter",
+          "id": 4,
+          "rarity": "uncommon",
+          "real_dps_recent": 6.8247620855152,
+          "recipe": "electric2"
+        },
+        {
+          "cell": [
+            8,
+            9
+          ],
+          "class": "sharpshooter",
+          "id": 5,
+          "rarity": "epic",
+          "real_dps_recent": 3.3720808355152,
+          "recipe": "water2"
+        }
+      ],
+      "spending": 0.0,
+      "stone_spending": 0,
+      "stones": 130,
+      "stones_gained": 37,
+      "wallet": 1358.15000000008,
+      "wave": 6
+    },
+    {
+      "cumulative_gross": 2436.41595321296,
+      "cumulative_rune_income": 87.9409532128779,
+      "cumulative_spending": 2224.0,
+      "duration": 50.5500000000115,
+      "gross_mana": 532.265953212881,
+      "hp": 20,
+      "kills": 30.0,
+      "leaks": 0.0,
+      "lost": false,
+      "net_mana": -1145.73404678712,
+      "real_damage": 1113.43360091023,
+      "real_dps": 22.0263818181994,
+      "rune_income": 87.9409532128779,
+      "setup": [
+        {
+          "cell": [
+            6,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 0,
+          "rarity": "common",
+          "real_dps_recent": 25.8905396079856,
+          "recipe": "electric3{electric_hit:[mana5]}"
+        },
+        {
+          "cell": [
+            7,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 1,
+          "rarity": "common",
+          "real_dps_recent": 3.83848611932854,
+          "recipe": "fire3"
+        },
+        {
+          "cell": [
+            4,
+            5
+          ],
+          "class": "sharpshooter",
+          "id": 2,
+          "rarity": "common",
+          "real_dps_recent": 4.07079861932854,
+          "recipe": "ice3"
+        },
+        {
+          "cell": [
+            6,
+            7
+          ],
+          "class": "sharpshooter",
+          "id": 3,
+          "rarity": "uncommon",
+          "real_dps_recent": 0.691875,
+          "recipe": "poison2"
+        },
+        {
+          "cell": [
+            7,
+            7
+          ],
+          "class": "sharpshooter",
+          "id": 4,
+          "rarity": "uncommon",
+          "real_dps_recent": 7.052325,
+          "recipe": "electric2"
+        },
+        {
+          "cell": [
+            8,
+            9
+          ],
+          "class": "sharpshooter",
+          "id": 5,
+          "rarity": "epic",
+          "real_dps_recent": 2.96179986932854,
+          "recipe": "water2"
+        }
+      ],
+      "spending": 1678.0,
+      "stone_spending": 0,
+      "stones": 199,
+      "stones_gained": 69,
+      "wallet": 212.415953212961,
+      "wave": 7
+    },
+    {
+      "cumulative_gross": 2989.21650570394,
+      "cumulative_rune_income": 162.891505703856,
+      "cumulative_spending": 2799.0,
+      "duration": 48.9000000000111,
+      "gross_mana": 552.800552490979,
+      "hp": 20,
+      "kills": 33.0,
+      "leaks": 0.0,
+      "lost": false,
+      "net_mana": -22.1994475090205,
+      "real_damage": 1454.60821345582,
+      "real_dps": 29.7465892322185,
+      "rune_income": 74.9505524909777,
+      "setup": [
+        {
+          "cell": [
+            6,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 0,
+          "rarity": "common",
+          "real_dps_recent": 21.9999681467425,
+          "recipe": "electric3{electric_hit:[mana5]}"
+        },
+        {
+          "cell": [
+            7,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 1,
+          "rarity": "common",
+          "real_dps_recent": 4.33969021558082,
+          "recipe": "fire3"
+        },
+        {
+          "cell": [
+            4,
+            5
+          ],
+          "class": "sharpshooter",
+          "id": 2,
+          "rarity": "common",
+          "real_dps_recent": 4.5,
+          "recipe": "ice3"
+        },
+        {
+          "cell": [
+            6,
+            7
+          ],
+          "class": "sharpshooter",
+          "id": 3,
+          "rarity": "uncommon",
+          "real_dps_recent": 0.44015625,
+          "recipe": "poison3"
+        },
+        {
+          "cell": [
+            7,
+            7
+          ],
+          "class": "sharpshooter",
+          "id": 4,
+          "rarity": "uncommon",
+          "real_dps_recent": 5.50513125,
+          "recipe": "electric3"
+        },
+        {
+          "cell": [
+            8,
+            9
+          ],
+          "class": "sharpshooter",
+          "id": 5,
+          "rarity": "epic",
+          "real_dps_recent": 2.716875,
+          "recipe": "water2"
+        },
+        {
+          "cell": [
+            6,
+            4
+          ],
+          "class": "sharpshooter",
+          "id": 6,
+          "rarity": "uncommon",
+          "real_dps_recent": 7.36046896558082,
+          "recipe": "light2"
+        },
+        {
+          "cell": [
+            7,
+            4
+          ],
+          "class": "sharpshooter",
+          "id": 7,
+          "rarity": "common",
+          "real_dps_recent": 6.3,
+          "recipe": "hive2"
+        },
+        {
+          "cell": [
+            4,
+            4
+          ],
+          "class": "sharpshooter",
+          "id": 8,
+          "rarity": "common",
+          "real_dps_recent": 6.21260896558083,
+          "recipe": "electric2"
+        }
+      ],
+      "spending": 575.0,
+      "stone_spending": 32,
+      "stones": 237,
+      "stones_gained": 70,
+      "wallet": 190.216505703941,
+      "wave": 8
+    },
+    {
+      "cumulative_gross": 3603.94890937939,
+      "cumulative_rune_income": 248.098909379308,
+      "cumulative_spending": 3324.0,
+      "duration": 59.3500000000135,
+      "gross_mana": 614.732403675453,
+      "hp": 20,
+      "kills": 36.0,
+      "leaks": 0.0,
+      "lost": false,
+      "net_mana": 89.7324036754536,
+      "real_damage": 1965.66433908607,
+      "real_dps": 33.1198709197241,
+      "rune_income": 85.2074036754522,
+      "setup": [
+        {
+          "cell": [
+            6,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 0,
+          "rarity": "common",
+          "real_dps_recent": 0.969,
+          "recipe": "electric3{electric_hit:[mana5]}"
+        },
+        {
+          "cell": [
+            7,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 1,
+          "rarity": "common",
+          "real_dps_recent": 0.0,
+          "recipe": "fire3"
+        },
+        {
+          "cell": [
+            4,
+            5
+          ],
+          "class": "sharpshooter",
+          "id": 2,
+          "rarity": "common",
+          "real_dps_recent": 5.4,
+          "recipe": "ice3"
+        },
+        {
+          "cell": [
+            6,
+            7
+          ],
+          "class": "sharpshooter",
+          "id": 3,
+          "rarity": "uncommon",
+          "real_dps_recent": 0.0,
+          "recipe": "poison3"
+        },
+        {
+          "cell": [
+            7,
+            7
+          ],
+          "class": "sharpshooter",
+          "id": 4,
+          "rarity": "uncommon",
+          "real_dps_recent": 0.0,
+          "recipe": "electric3"
+        },
+        {
+          "cell": [
+            8,
+            9
+          ],
+          "class": "sharpshooter",
+          "id": 5,
+          "rarity": "epic",
+          "real_dps_recent": 0.0,
+          "recipe": "water3"
+        },
+        {
+          "cell": [
+            6,
+            4
+          ],
+          "class": "sharpshooter",
+          "id": 6,
+          "rarity": "uncommon",
+          "real_dps_recent": 1.0921454380086,
+          "recipe": "light3"
+        },
+        {
+          "cell": [
+            7,
+            4
+          ],
+          "class": "sharpshooter",
+          "id": 7,
+          "rarity": "common",
+          "real_dps_recent": 2.25,
+          "recipe": "hive3"
+        },
+        {
+          "cell": [
+            4,
+            4
+          ],
+          "class": "sharpshooter",
+          "id": 8,
+          "rarity": "common",
+          "real_dps_recent": 5.25,
+          "recipe": "electric3"
+        }
+      ],
+      "spending": 525.0,
+      "stone_spending": 0,
+      "stones": 320,
+      "stones_gained": 83,
+      "wallet": 279.948909379394,
+      "wave": 9
+    },
+    {
+      "cumulative_gross": 4345.21952035372,
+      "cumulative_rune_income": 384.919520353644,
+      "cumulative_spending": 4104.0,
+      "duration": 81.3000000000185,
+      "gross_mana": 741.270610974329,
+      "hp": 20,
+      "kills": 40.0,
+      "leaks": 0.0,
+      "lost": false,
+      "net_mana": -38.7293890256705,
+      "real_damage": 3215.26524036225,
+      "real_dps": 39.548157938026,
+      "rune_income": 136.820610974336,
+      "setup": [
+        {
+          "cell": [
+            6,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 0,
+          "rarity": "common",
+          "real_dps_recent": 18.574,
+          "recipe": "electric4{electric_hit:[mana5]}"
+        },
+        {
+          "cell": [
+            7,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 1,
+          "rarity": "common",
+          "real_dps_recent": 5.28635738940214,
+          "recipe": "fire4"
+        },
+        {
+          "cell": [
+            4,
+            5
+          ],
+          "class": "sharpshooter",
+          "id": 2,
+          "rarity": "common",
+          "real_dps_recent": 6.72,
+          "recipe": "ice4"
+        },
+        {
+          "cell": [
+            6,
+            7
+          ],
+          "class": "sharpshooter",
+          "id": 3,
+          "rarity": "uncommon",
+          "real_dps_recent": 3.13,
+          "recipe": "poison3"
+        },
+        {
+          "cell": [
+            7,
+            7
+          ],
+          "class": "sharpshooter",
+          "id": 4,
+          "rarity": "uncommon",
+          "real_dps_recent": 4.04,
+          "recipe": "electric3"
+        },
+        {
+          "cell": [
+            8,
+            9
+          ],
+          "class": "sharpshooter",
+          "id": 5,
+          "rarity": "epic",
+          "real_dps_recent": 0.598,
+          "recipe": "water3"
+        },
+        {
+          "cell": [
+            6,
+            4
+          ],
+          "class": "sharpshooter",
+          "id": 6,
+          "rarity": "uncommon",
+          "real_dps_recent": 8.9856,
+          "recipe": "light3"
+        },
+        {
+          "cell": [
+            7,
+            4
+          ],
+          "class": "sharpshooter",
+          "id": 7,
+          "rarity": "common",
+          "real_dps_recent": 5.2,
+          "recipe": "hive3"
+        },
+        {
+          "cell": [
+            4,
+            4
+          ],
+          "class": "sharpshooter",
+          "id": 8,
+          "rarity": "common",
+          "real_dps_recent": 5.6,
+          "recipe": "electric3"
+        }
+      ],
+      "spending": 780.0,
+      "stone_spending": 0,
+      "stones": 420,
+      "stones_gained": 100,
+      "wallet": 241.219520353724,
+      "wave": 10
+    },
+    {
+      "cumulative_gross": 5069.29671249581,
+      "cumulative_rune_income": 507.546712495735,
+      "cumulative_spending": 4900.0,
+      "duration": 59.2999999999856,
+      "gross_mana": 724.077192142088,
+      "hp": 20,
+      "kills": 42.0,
+      "leaks": 0.0,
+      "lost": false,
+      "net_mana": -71.9228078579114,
+      "real_damage": 3384.76166822957,
+      "real_dps": 57.0786116059088,
+      "rune_income": 122.627192142092,
+      "setup": [
+        {
+          "cell": [
+            6,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 0,
+          "rarity": "common",
+          "real_dps_recent": 34.806796369932,
+          "recipe": "electric4{electric_hit:[mana5]}"
+        },
+        {
+          "cell": [
+            7,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 1,
+          "rarity": "common",
+          "real_dps_recent": 6.94011035979601,
+          "recipe": "fire4"
+        },
+        {
+          "cell": [
+            4,
+            5
+          ],
+          "class": "sharpshooter",
+          "id": 2,
+          "rarity": "common",
+          "real_dps_recent": 9.975,
+          "recipe": "ice4"
+        },
+        {
+          "cell": [
+            6,
+            7
+          ],
+          "class": "sharpshooter",
+          "id": 3,
+          "rarity": "uncommon",
+          "real_dps_recent": 10.048156369932,
+          "recipe": "poison4"
+        },
+        {
+          "cell": [
+            7,
+            7
+          ],
+          "class": "sharpshooter",
+          "id": 4,
+          "rarity": "uncommon",
+          "real_dps_recent": 19.300838869932,
+          "recipe": "electric4"
+        },
+        {
+          "cell": [
+            8,
+            9
+          ],
+          "class": "sharpshooter",
+          "id": 5,
+          "rarity": "epic",
+          "real_dps_recent": 6.166875,
+          "recipe": "water4"
+        },
+        {
+          "cell": [
+            6,
+            4
+          ],
+          "class": "sharpshooter",
+          "id": 6,
+          "rarity": "uncommon",
+          "real_dps_recent": 13.1625,
+          "recipe": "light3"
+        },
+        {
+          "cell": [
+            7,
+            4
+          ],
+          "class": "sharpshooter",
+          "id": 7,
+          "rarity": "common",
+          "real_dps_recent": 6.375,
+          "recipe": "hive3"
+        },
+        {
+          "cell": [
+            4,
+            4
+          ],
+          "class": "sharpshooter",
+          "id": 8,
+          "rarity": "common",
+          "real_dps_recent": 8.288206369932,
+          "recipe": "electric3"
+        }
+      ],
+      "spending": 796.0,
+      "stone_spending": 0,
+      "stones": 516,
+      "stones_gained": 96,
+      "wallet": 169.296712495812,
+      "wave": 11
+    },
+    {
+      "cumulative_gross": 5859.34968090391,
+      "cumulative_rune_income": 652.874680903839,
+      "cumulative_spending": 5491.0,
+      "duration": 64.1499999999417,
+      "gross_mana": 790.052968408094,
+      "hp": 20,
+      "kills": 45.0,
+      "leaks": 0.0,
+      "lost": false,
+      "net_mana": 199.052968408094,
+      "real_damage": 4513.92912354205,
+      "real_dps": 70.3652240615146,
+      "rune_income": 145.327968408103,
+      "setup": [
+        {
+          "cell": [
+            6,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 0,
+          "rarity": "common",
+          "real_dps_recent": 21.5735805639511,
+          "recipe": "electric4{electric_hit:[mana5]}"
+        },
+        {
+          "cell": [
+            7,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 1,
+          "rarity": "common",
+          "real_dps_recent": 7.2215625,
+          "recipe": "fire4"
+        },
+        {
+          "cell": [
+            4,
+            5
+          ],
+          "class": "sharpshooter",
+          "id": 2,
+          "rarity": "common",
+          "real_dps_recent": 8.1,
+          "recipe": "ice4"
+        },
+        {
+          "cell": [
+            6,
+            7
+          ],
+          "class": "sharpshooter",
+          "id": 3,
+          "rarity": "uncommon",
+          "real_dps_recent": 6.28359375,
+          "recipe": "poison4"
+        },
+        {
+          "cell": [
+            7,
+            7
+          ],
+          "class": "sharpshooter",
+          "id": 4,
+          "rarity": "uncommon",
+          "real_dps_recent": 11.865632271317,
+          "recipe": "electric4"
+        },
+        {
+          "cell": [
+            8,
+            9
+          ],
+          "class": "sharpshooter",
+          "id": 5,
+          "rarity": "epic",
+          "real_dps_recent": 6.61235477131704,
+          "recipe": "water4"
+        },
+        {
+          "cell": [
+            6,
+            4
+          ],
+          "class": "sharpshooter",
+          "id": 6,
+          "rarity": "uncommon",
+          "real_dps_recent": 14.87808,
+          "recipe": "light4"
+        },
+        {
+          "cell": [
+            7,
+            4
+          ],
+          "class": "sharpshooter",
+          "id": 7,
+          "rarity": "common",
+          "real_dps_recent": 9.26250000000001,
+          "recipe": "hive4"
+        },
+        {
+          "cell": [
+            4,
+            4
+          ],
+          "class": "sharpshooter",
+          "id": 8,
+          "rarity": "common",
+          "real_dps_recent": 6.31477352131703,
+          "recipe": "electric3"
+        }
+      ],
+      "spending": 591.0,
+      "stone_spending": 0,
+      "stones": 619,
+      "stones_gained": 103,
+      "wallet": 368.349680903906,
+      "wave": 12
+    },
+    {
+      "cumulative_gross": 6692.71373842221,
+      "cumulative_rune_income": 793.213738422149,
+      "cumulative_spending": 6492.0,
+      "duration": 72.3499999999342,
+      "gross_mana": 833.364057518307,
+      "hp": 20,
+      "kills": 48.0,
+      "leaks": 0.0,
+      "lost": false,
+      "net_mana": -167.635942481693,
+      "real_damage": 5767.0460030052,
+      "real_dps": 79.7103801383613,
+      "rune_income": 140.33905751831,
+      "setup": [
+        {
+          "cell": [
+            6,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 0,
+          "rarity": "common",
+          "real_dps_recent": 2.61725504600678,
+          "recipe": "electric4{electric_hit:[mana5]}"
+        },
+        {
+          "cell": [
+            7,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 1,
+          "rarity": "common",
+          "real_dps_recent": 0.0,
+          "recipe": "fire4"
+        },
+        {
+          "cell": [
+            4,
+            5
+          ],
+          "class": "sharpshooter",
+          "id": 2,
+          "rarity": "common",
+          "real_dps_recent": 8.1,
+          "recipe": "ice4"
+        },
+        {
+          "cell": [
+            6,
+            7
+          ],
+          "class": "sharpshooter",
+          "id": 3,
+          "rarity": "uncommon",
+          "real_dps_recent": 0.0,
+          "recipe": "poison4"
+        },
+        {
+          "cell": [
+            7,
+            7
+          ],
+          "class": "sharpshooter",
+          "id": 4,
+          "rarity": "uncommon",
+          "real_dps_recent": 0.0,
+          "recipe": "electric4"
+        },
+        {
+          "cell": [
+            8,
+            9
+          ],
+          "class": "sharpshooter",
+          "id": 5,
+          "rarity": "epic",
+          "real_dps_recent": 0.0,
+          "recipe": "water4"
+        },
+        {
+          "cell": [
+            6,
+            4
+          ],
+          "class": "sharpshooter",
+          "id": 6,
+          "rarity": "uncommon",
+          "real_dps_recent": 2.592,
+          "recipe": "light4"
+        },
+        {
+          "cell": [
+            7,
+            4
+          ],
+          "class": "sharpshooter",
+          "id": 7,
+          "rarity": "common",
+          "real_dps_recent": 0.0,
+          "recipe": "hive4"
+        },
+        {
+          "cell": [
+            4,
+            4
+          ],
+          "class": "sharpshooter",
+          "id": 8,
+          "rarity": "common",
+          "real_dps_recent": 5.25,
+          "recipe": "electric4"
+        },
+        {
+          "cell": [
+            4,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 9,
+          "rarity": "uncommon",
+          "real_dps_recent": 6.0255,
+          "recipe": "ice3"
+        },
+        {
+          "cell": [
+            6,
+            5
+          ],
+          "class": "sharpshooter",
+          "id": 10,
+          "rarity": "uncommon",
+          "real_dps_recent": 1.1334375,
+          "recipe": "fire3"
+        },
+        {
+          "cell": [
+            4,
+            3
+          ],
+          "class": "sharpshooter",
+          "id": 11,
+          "rarity": "uncommon",
+          "real_dps_recent": 5.53725,
+          "recipe": "volcano3"
+        }
+      ],
+      "spending": 1001.0,
+      "stone_spending": 36,
+      "stones": 691,
+      "stones_gained": 108,
+      "wallet": 200.713738422214,
+      "wave": 13
+    },
+    {
+      "cumulative_gross": 7574.44539876191,
+      "cumulative_rune_income": 945.320398761858,
+      "cumulative_spending": 7052.0,
+      "duration": 72.7499999999338,
+      "gross_mana": 881.731660339699,
+      "hp": 20,
+      "kills": 51.0,
+      "leaks": 0.0,
+      "lost": false,
+      "net_mana": 321.7316603397,
+      "real_damage": 7552.12775785259,
+      "real_dps": 103.809316259237,
+      "rune_income": 152.106660339709,
+      "setup": [
+        {
+          "cell": [
+            6,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 0,
+          "rarity": "common",
+          "real_dps_recent": 20.030025,
+          "recipe": "electric4{electric_hit:[mana5]}"
+        },
+        {
+          "cell": [
+            7,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 1,
+          "rarity": "common",
+          "real_dps_recent": 5.2378125,
+          "recipe": "fire4"
+        },
+        {
+          "cell": [
+            4,
+            5
+          ],
+          "class": "sharpshooter",
+          "id": 2,
+          "rarity": "common",
+          "real_dps_recent": 7.84623231225655,
+          "recipe": "ice4"
+        },
+        {
+          "cell": [
+            6,
+            7
+          ],
+          "class": "sharpshooter",
+          "id": 3,
+          "rarity": "uncommon",
+          "real_dps_recent": 3.9496875,
+          "recipe": "poison4"
+        },
+        {
+          "cell": [
+            7,
+            7
+          ],
+          "class": "sharpshooter",
+          "id": 4,
+          "rarity": "uncommon",
+          "real_dps_recent": 5.8225073122565,
+          "recipe": "electric4"
+        },
+        {
+          "cell": [
+            8,
+            9
+          ],
+          "class": "sharpshooter",
+          "id": 5,
+          "rarity": "epic",
+          "real_dps_recent": 2.5875,
+          "recipe": "water4"
+        },
+        {
+          "cell": [
+            6,
+            4
+          ],
+          "class": "sharpshooter",
+          "id": 6,
+          "rarity": "uncommon",
+          "real_dps_recent": 12.7008,
+          "recipe": "light4"
+        },
+        {
+          "cell": [
+            7,
+            4
+          ],
+          "class": "sharpshooter",
+          "id": 7,
+          "rarity": "common",
+          "real_dps_recent": 3.65625,
+          "recipe": "hive4"
+        },
+        {
+          "cell": [
+            4,
+            4
+          ],
+          "class": "sharpshooter",
+          "id": 8,
+          "rarity": "common",
+          "real_dps_recent": 10.775625,
+          "recipe": "electric4"
+        },
+        {
+          "cell": [
+            4,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 9,
+          "rarity": "uncommon",
+          "real_dps_recent": 8.343,
+          "recipe": "ice4"
+        },
+        {
+          "cell": [
+            6,
+            5
+          ],
+          "class": "sharpshooter",
+          "id": 10,
+          "rarity": "uncommon",
+          "real_dps_recent": 6.511875,
+          "recipe": "fire4"
+        },
+        {
+          "cell": [
+            4,
+            3
+          ],
+          "class": "sharpshooter",
+          "id": 11,
+          "rarity": "uncommon",
+          "real_dps_recent": 4.614375,
+          "recipe": "volcano3"
+        }
+      ],
+      "spending": 560.0,
+      "stone_spending": 0,
+      "stones": 809,
+      "stones_gained": 118,
+      "wallet": 522.445398761913,
+      "wave": 14
+    },
+    {
+      "cumulative_gross": 8566.28731109781,
+      "cumulative_rune_income": 1118.88731109776,
+      "cumulative_spending": 8061.0,
+      "duration": 115.849999999895,
+      "gross_mana": 991.841912335897,
+      "hp": 20,
+      "kills": 52.0,
+      "leaks": 0.0,
+      "lost": false,
+      "net_mana": -17.1580876641025,
+      "real_damage": 11035.0645692734,
+      "real_dps": 95.2530390097833,
+      "rune_income": 173.566912335903,
+      "setup": [
+        {
+          "cell": [
+            6,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 0,
+          "rarity": "common",
+          "real_dps_recent": 7.8816,
+          "recipe": "electric5{electric_hit:[mana5]}"
+        },
+        {
+          "cell": [
+            7,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 1,
+          "rarity": "common",
+          "real_dps_recent": 0.0,
+          "recipe": "fire4"
+        },
+        {
+          "cell": [
+            4,
+            5
+          ],
+          "class": "sharpshooter",
+          "id": 2,
+          "rarity": "common",
+          "real_dps_recent": 8.64,
+          "recipe": "ice4"
+        },
+        {
+          "cell": [
+            6,
+            7
+          ],
+          "class": "sharpshooter",
+          "id": 3,
+          "rarity": "uncommon",
+          "real_dps_recent": 0.0,
+          "recipe": "poison4"
+        },
+        {
+          "cell": [
+            7,
+            7
+          ],
+          "class": "sharpshooter",
+          "id": 4,
+          "rarity": "uncommon",
+          "real_dps_recent": 0.0,
+          "recipe": "electric4"
+        },
+        {
+          "cell": [
+            8,
+            9
+          ],
+          "class": "sharpshooter",
+          "id": 5,
+          "rarity": "epic",
+          "real_dps_recent": 0.0,
+          "recipe": "water4"
+        },
+        {
+          "cell": [
+            6,
+            4
+          ],
+          "class": "sharpshooter",
+          "id": 6,
+          "rarity": "uncommon",
+          "real_dps_recent": 5.5296,
+          "recipe": "light4"
+        },
+        {
+          "cell": [
+            7,
+            4
+          ],
+          "class": "sharpshooter",
+          "id": 7,
+          "rarity": "common",
+          "real_dps_recent": 0.0,
+          "recipe": "hive4"
+        },
+        {
+          "cell": [
+            4,
+            4
+          ],
+          "class": "sharpshooter",
+          "id": 8,
+          "rarity": "common",
+          "real_dps_recent": 8.41,
+          "recipe": "electric4"
+        },
+        {
+          "cell": [
+            4,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 9,
+          "rarity": "uncommon",
+          "real_dps_recent": 9.6408,
+          "recipe": "ice4"
+        },
+        {
+          "cell": [
+            6,
+            5
+          ],
+          "class": "sharpshooter",
+          "id": 10,
+          "rarity": "uncommon",
+          "real_dps_recent": 3.2,
+          "recipe": "fire4"
+        },
+        {
+          "cell": [
+            4,
+            3
+          ],
+          "class": "sharpshooter",
+          "id": 11,
+          "rarity": "uncommon",
+          "real_dps_recent": 30.1983880868145,
+          "recipe": "volcano4"
+        }
+      ],
+      "spending": 1009.0,
+      "stone_spending": 0,
+      "stones": 932,
+      "stones_gained": 123,
+      "wallet": 505.287311097811,
+      "wave": 15
+    },
+    {
+      "cumulative_gross": 9527.94742689012,
+      "cumulative_rune_income": 1306.37242689007,
+      "cumulative_spending": 8670.0,
+      "duration": 78.4499999999287,
+      "gross_mana": 961.660115792311,
+      "hp": 20,
+      "kills": 51.0,
+      "leaks": 0.0,
+      "lost": false,
+      "net_mana": 352.66011579231,
+      "real_damage": 11240.586954786,
+      "real_dps": 143.283453853362,
+      "rune_income": 187.485115792307,
+      "setup": [
+        {
+          "cell": [
+            6,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 0,
+          "rarity": "common",
+          "real_dps_recent": 33.1423998185626,
+          "recipe": "electric5{electric_hit:[mana5]}"
+        },
+        {
+          "cell": [
+            7,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 1,
+          "rarity": "common",
+          "real_dps_recent": 7.884375,
+          "recipe": "fire5"
+        },
+        {
+          "cell": [
+            4,
+            5
+          ],
+          "class": "sharpshooter",
+          "id": 2,
+          "rarity": "common",
+          "real_dps_recent": 8.1,
+          "recipe": "ice4"
+        },
+        {
+          "cell": [
+            6,
+            7
+          ],
+          "class": "sharpshooter",
+          "id": 3,
+          "rarity": "uncommon",
+          "real_dps_recent": 7.71984375,
+          "recipe": "poison4"
+        },
+        {
+          "cell": [
+            7,
+            7
+          ],
+          "class": "sharpshooter",
+          "id": 4,
+          "rarity": "uncommon",
+          "real_dps_recent": 13.571355,
+          "recipe": "electric4"
+        },
+        {
+          "cell": [
+            8,
+            9
+          ],
+          "class": "sharpshooter",
+          "id": 5,
+          "rarity": "epic",
+          "real_dps_recent": 10.35,
+          "recipe": "water4"
+        },
+        {
+          "cell": [
+            6,
+            4
+          ],
+          "class": "sharpshooter",
+          "id": 6,
+          "rarity": "uncommon",
+          "real_dps_recent": 13.29696,
+          "recipe": "light4"
+        },
+        {
+          "cell": [
+            7,
+            4
+          ],
+          "class": "sharpshooter",
+          "id": 7,
+          "rarity": "common",
+          "real_dps_recent": 0.0,
+          "recipe": "hive4"
+        },
+        {
+          "cell": [
+            4,
+            4
+          ],
+          "class": "sharpshooter",
+          "id": 8,
+          "rarity": "common",
+          "real_dps_recent": 17.3885625,
+          "recipe": "electric4"
+        },
+        {
+          "cell": [
+            4,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 9,
+          "rarity": "uncommon",
+          "real_dps_recent": 8.22738428428131,
+          "recipe": "ice4"
+        },
+        {
+          "cell": [
+            6,
+            5
+          ],
+          "class": "sharpshooter",
+          "id": 10,
+          "rarity": "uncommon",
+          "real_dps_recent": 8.480625,
+          "recipe": "fire4"
+        },
+        {
+          "cell": [
+            4,
+            3
+          ],
+          "class": "sharpshooter",
+          "id": 11,
+          "rarity": "uncommon",
+          "real_dps_recent": 3.00975,
+          "recipe": "volcano4"
+        }
+      ],
+      "spending": 609.0,
+      "stone_spending": 0,
+      "stones": 1049,
+      "stones_gained": 117,
+      "wallet": 857.947426890121,
+      "wave": 16
+    },
+    {
+      "cumulative_gross": 10558.2106995542,
+      "cumulative_rune_income": 1534.26069955414,
+      "cumulative_spending": 9820.0,
+      "duration": 85.2499999999225,
+      "gross_mana": 1030.26327266407,
+      "hp": 20,
+      "kills": 51.0,
+      "leaks": 0.0,
+      "lost": false,
+      "net_mana": -119.736727335928,
+      "real_damage": 13713.516084839,
+      "real_dps": 160.862358766586,
+      "rune_income": 227.888272664075,
+      "setup": [
+        {
+          "cell": [
+            6,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 0,
+          "rarity": "common",
+          "real_dps_recent": 20.529,
+          "recipe": "electric5{electric_hit:[mana5]}"
+        },
+        {
+          "cell": [
+            7,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 1,
+          "rarity": "common",
+          "real_dps_recent": 9.748125,
+          "recipe": "fire5"
+        },
+        {
+          "cell": [
+            4,
+            5
+          ],
+          "class": "sharpshooter",
+          "id": 2,
+          "rarity": "common",
+          "real_dps_recent": 11.8894838768232,
+          "recipe": "ice5"
+        },
+        {
+          "cell": [
+            6,
+            7
+          ],
+          "class": "sharpshooter",
+          "id": 3,
+          "rarity": "uncommon",
+          "real_dps_recent": 8.51578125,
+          "recipe": "poison5"
+        },
+        {
+          "cell": [
+            7,
+            7
+          ],
+          "class": "sharpshooter",
+          "id": 4,
+          "rarity": "uncommon",
+          "real_dps_recent": 11.8298625,
+          "recipe": "electric4"
+        },
+        {
+          "cell": [
+            8,
+            9
+          ],
+          "class": "sharpshooter",
+          "id": 5,
+          "rarity": "epic",
+          "real_dps_recent": 11.2125,
+          "recipe": "water4"
+        },
+        {
+          "cell": [
+            6,
+            4
+          ],
+          "class": "sharpshooter",
+          "id": 6,
+          "rarity": "uncommon",
+          "real_dps_recent": 11.1456,
+          "recipe": "light4"
+        },
+        {
+          "cell": [
+            7,
+            4
+          ],
+          "class": "sharpshooter",
+          "id": 7,
+          "rarity": "common",
+          "real_dps_recent": 8.25819012682327,
+          "recipe": "hive4"
+        },
+        {
+          "cell": [
+            4,
+            4
+          ],
+          "class": "sharpshooter",
+          "id": 8,
+          "rarity": "common",
+          "real_dps_recent": 10.9190625,
+          "recipe": "electric4"
+        },
+        {
+          "cell": [
+            4,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 9,
+          "rarity": "uncommon",
+          "real_dps_recent": 9.03825,
+          "recipe": "ice4"
+        },
+        {
+          "cell": [
+            6,
+            5
+          ],
+          "class": "sharpshooter",
+          "id": 10,
+          "rarity": "uncommon",
+          "real_dps_recent": 8.859375,
+          "recipe": "fire4"
+        },
+        {
+          "cell": [
+            4,
+            3
+          ],
+          "class": "sharpshooter",
+          "id": 11,
+          "rarity": "uncommon",
+          "real_dps_recent": 9.873,
+          "recipe": "volcano4"
+        }
+      ],
+      "spending": 1150.0,
+      "stone_spending": 0,
+      "stones": 1166,
+      "stones_gained": 117,
+      "wallet": 738.210699554192,
+      "wave": 17
+    },
+    {
+      "cumulative_gross": 11660.6769543889,
+      "cumulative_rune_income": 1803.45195438881,
+      "cumulative_spending": 11004.0,
+      "duration": 93.8499999999146,
+      "gross_mana": 1102.46625483467,
+      "hp": 20,
+      "kills": 51.0,
+      "leaks": 0.0,
+      "lost": false,
+      "net_mana": -81.533745165333,
+      "real_damage": 16730.4896235055,
+      "real_dps": 178.268403020999,
+      "rune_income": 269.191254834666,
+      "setup": [
+        {
+          "cell": [
+            6,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 0,
+          "rarity": "common",
+          "real_dps_recent": 30.45375,
+          "recipe": "electric5{electric_hit:[mana5]}"
+        },
+        {
+          "cell": [
+            7,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 1,
+          "rarity": "common",
+          "real_dps_recent": 9.976875,
+          "recipe": "fire5"
+        },
+        {
+          "cell": [
+            4,
+            5
+          ],
+          "class": "sharpshooter",
+          "id": 2,
+          "rarity": "common",
+          "real_dps_recent": 10.725,
+          "recipe": "ice5"
+        },
+        {
+          "cell": [
+            6,
+            7
+          ],
+          "class": "sharpshooter",
+          "id": 3,
+          "rarity": "uncommon",
+          "real_dps_recent": 10.35703125,
+          "recipe": "poison5"
+        },
+        {
+          "cell": [
+            7,
+            7
+          ],
+          "class": "sharpshooter",
+          "id": 4,
+          "rarity": "uncommon",
+          "real_dps_recent": 22.743,
+          "recipe": "electric5"
+        },
+        {
+          "cell": [
+            8,
+            9
+          ],
+          "class": "sharpshooter",
+          "id": 5,
+          "rarity": "epic",
+          "real_dps_recent": 14.4684375,
+          "recipe": "water5"
+        },
+        {
+          "cell": [
+            6,
+            4
+          ],
+          "class": "sharpshooter",
+          "id": 6,
+          "rarity": "uncommon",
+          "real_dps_recent": 11.5344,
+          "recipe": "light4"
+        },
+        {
+          "cell": [
+            7,
+            4
+          ],
+          "class": "sharpshooter",
+          "id": 7,
+          "rarity": "common",
+          "real_dps_recent": 0.4875,
+          "recipe": "hive4"
+        },
+        {
+          "cell": [
+            4,
+            4
+          ],
+          "class": "sharpshooter",
+          "id": 8,
+          "rarity": "common",
+          "real_dps_recent": 15.5221875,
+          "recipe": "electric4"
+        },
+        {
+          "cell": [
+            4,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 9,
+          "rarity": "uncommon",
+          "real_dps_recent": 9.15946657972434,
+          "recipe": "ice4"
+        },
+        {
+          "cell": [
+            6,
+            5
+          ],
+          "class": "sharpshooter",
+          "id": 10,
+          "rarity": "uncommon",
+          "real_dps_recent": 8.67,
+          "recipe": "fire4"
+        },
+        {
+          "cell": [
+            4,
+            3
+          ],
+          "class": "sharpshooter",
+          "id": 11,
+          "rarity": "uncommon",
+          "real_dps_recent": 21.7806353297244,
+          "recipe": "volcano4"
+        }
+      ],
+      "spending": 1184.0,
+      "stone_spending": 0,
+      "stones": 1285,
+      "stones_gained": 119,
+      "wallet": 656.676954388859,
+      "wave": 18
+    },
+    {
+      "cumulative_gross": 12787.5954535135,
+      "cumulative_rune_income": 2079.02045351343,
+      "cumulative_spending": 12368.0,
+      "duration": 93.8999999999146,
+      "gross_mana": 1126.91849912464,
+      "hp": 20,
+      "kills": 51.0,
+      "leaks": 0.0,
+      "lost": false,
+      "net_mana": -237.081500875358,
+      "real_damage": 20411.1973406765,
+      "real_dps": 217.371643670874,
+      "rune_income": 275.568499124619,
+      "setup": [
+        {
+          "cell": [
+            6,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 0,
+          "rarity": "common",
+          "real_dps_recent": 33.5300625,
+          "recipe": "electric5{electric_hit:[mana5]}"
+        },
+        {
+          "cell": [
+            7,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 1,
+          "rarity": "common",
+          "real_dps_recent": 11.36559375,
+          "recipe": "fire5"
+        },
+        {
+          "cell": [
+            4,
+            5
+          ],
+          "class": "sharpshooter",
+          "id": 2,
+          "rarity": "common",
+          "real_dps_recent": 13.455,
+          "recipe": "ice5"
+        },
+        {
+          "cell": [
+            6,
+            7
+          ],
+          "class": "sharpshooter",
+          "id": 3,
+          "rarity": "uncommon",
+          "real_dps_recent": 11.1039686022636,
+          "recipe": "poison5"
+        },
+        {
+          "cell": [
+            7,
+            7
+          ],
+          "class": "sharpshooter",
+          "id": 4,
+          "rarity": "uncommon",
+          "real_dps_recent": 19.2157453125,
+          "recipe": "electric5"
+        },
+        {
+          "cell": [
+            8,
+            9
+          ],
+          "class": "sharpshooter",
+          "id": 5,
+          "rarity": "epic",
+          "real_dps_recent": 12.9414542585136,
+          "recipe": "water5"
+        },
+        {
+          "cell": [
+            6,
+            4
+          ],
+          "class": "sharpshooter",
+          "id": 6,
+          "rarity": "uncommon",
+          "real_dps_recent": 18.583425,
+          "recipe": "light5"
+        },
+        {
+          "cell": [
+            7,
+            4
+          ],
+          "class": "sharpshooter",
+          "id": 7,
+          "rarity": "common",
+          "real_dps_recent": 3.493125,
+          "recipe": "hive5"
+        },
+        {
+          "cell": [
+            4,
+            4
+          ],
+          "class": "sharpshooter",
+          "id": 8,
+          "rarity": "common",
+          "real_dps_recent": 12.9612375,
+          "recipe": "electric4"
+        },
+        {
+          "cell": [
+            4,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 9,
+          "rarity": "uncommon",
+          "real_dps_recent": 9.58407953976356,
+          "recipe": "ice4"
+        },
+        {
+          "cell": [
+            6,
+            5
+          ],
+          "class": "sharpshooter",
+          "id": 10,
+          "rarity": "uncommon",
+          "real_dps_recent": 10.232484375,
+          "recipe": "fire4"
+        },
+        {
+          "cell": [
+            4,
+            3
+          ],
+          "class": "sharpshooter",
+          "id": 11,
+          "rarity": "uncommon",
+          "real_dps_recent": 27.3662625,
+          "recipe": "volcano4"
+        }
+      ],
+      "spending": 1364.0,
+      "stone_spending": 0,
+      "stones": 1404,
+      "stones_gained": 119,
+      "wallet": 419.595453513501,
+      "wave": 19
+    },
+    {
+      "cumulative_gross": 14096.5243443001,
+      "cumulative_rune_income": 2464.29934430005,
+      "cumulative_spending": 13623.0,
+      "duration": 126.099999999885,
+      "gross_mana": 1308.92889078663,
+      "hp": 20,
+      "kills": 52.0,
+      "leaks": 0.0,
+      "lost": false,
+      "net_mana": 53.9288907866339,
+      "real_damage": 29824.5590928166,
+      "real_dps": 236.515139515018,
+      "rune_income": 385.278890786622,
+      "setup": [
+        {
+          "cell": [
+            6,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 0,
+          "rarity": "common",
+          "real_dps_recent": 22.48296,
+          "recipe": "electric5{electric_hit:[mana5]}"
+        },
+        {
+          "cell": [
+            7,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 1,
+          "rarity": "common",
+          "real_dps_recent": 12.7788,
+          "recipe": "fire5"
+        },
+        {
+          "cell": [
+            4,
+            5
+          ],
+          "class": "sharpshooter",
+          "id": 2,
+          "rarity": "common",
+          "real_dps_recent": 14.352,
+          "recipe": "ice5"
+        },
+        {
+          "cell": [
+            6,
+            7
+          ],
+          "class": "sharpshooter",
+          "id": 3,
+          "rarity": "uncommon",
+          "real_dps_recent": 20.3274,
+          "recipe": "poison5"
+        },
+        {
+          "cell": [
+            7,
+            7
+          ],
+          "class": "sharpshooter",
+          "id": 4,
+          "rarity": "uncommon",
+          "real_dps_recent": 19.3101971488988,
+          "recipe": "electric5"
+        },
+        {
+          "cell": [
+            8,
+            9
+          ],
+          "class": "sharpshooter",
+          "id": 5,
+          "rarity": "epic",
+          "real_dps_recent": 13.9656,
+          "recipe": "water5"
+        },
+        {
+          "cell": [
+            6,
+            4
+          ],
+          "class": "sharpshooter",
+          "id": 6,
+          "rarity": "uncommon",
+          "real_dps_recent": 16.69248,
+          "recipe": "light5"
+        },
+        {
+          "cell": [
+            7,
+            4
+          ],
+          "class": "sharpshooter",
+          "id": 7,
+          "rarity": "common",
+          "real_dps_recent": 13.662,
+          "recipe": "hive5"
+        },
+        {
+          "cell": [
+            4,
+            4
+          ],
+          "class": "sharpshooter",
+          "id": 8,
+          "rarity": "common",
+          "real_dps_recent": 12.42,
+          "recipe": "electric5"
+        },
+        {
+          "cell": [
+            4,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 9,
+          "rarity": "uncommon",
+          "real_dps_recent": 16.01444,
+          "recipe": "ice5"
+        },
+        {
+          "cell": [
+            6,
+            5
+          ],
+          "class": "sharpshooter",
+          "id": 10,
+          "rarity": "uncommon",
+          "real_dps_recent": 10.7893,
+          "recipe": "fire4"
+        },
+        {
+          "cell": [
+            4,
+            3
+          ],
+          "class": "sharpshooter",
+          "id": 11,
+          "rarity": "uncommon",
+          "real_dps_recent": 0.0,
+          "recipe": "volcano4"
+        }
+      ],
+      "spending": 1255.0,
+      "stone_spending": 0,
+      "stones": 1535,
+      "stones_gained": 131,
+      "wallet": 473.524344300135,
+      "wave": 20
+    },
+    {
+      "cumulative_gross": 15345.8728142711,
+      "cumulative_rune_income": 2788.42281427098,
+      "cumulative_spending": 14198.0,
+      "duration": 127.149999999884,
+      "gross_mana": 1249.34846997096,
+      "hp": 18,
+      "kills": 49.0,
+      "leaks": 2.0,
+      "lost": false,
+      "net_mana": 674.348469970963,
+      "real_damage": 30041.3610096075,
+      "real_dps": 236.267094059259,
+      "rune_income": 324.123469970926,
+      "setup": [
+        {
+          "cell": [
+            6,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 0,
+          "rarity": "common",
+          "real_dps_recent": 0.0,
+          "recipe": "electric5{electric_hit:[mana5]}"
+        },
+        {
+          "cell": [
+            7,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 1,
+          "rarity": "common",
+          "real_dps_recent": 0.0,
+          "recipe": "fire5"
+        },
+        {
+          "cell": [
+            4,
+            5
+          ],
+          "class": "sharpshooter",
+          "id": 2,
+          "rarity": "common",
+          "real_dps_recent": 0.0,
+          "recipe": "ice5"
+        },
+        {
+          "cell": [
+            6,
+            7
+          ],
+          "class": "sharpshooter",
+          "id": 3,
+          "rarity": "uncommon",
+          "real_dps_recent": 0.0,
+          "recipe": "poison5"
+        },
+        {
+          "cell": [
+            7,
+            7
+          ],
+          "class": "sharpshooter",
+          "id": 4,
+          "rarity": "uncommon",
+          "real_dps_recent": 0.0,
+          "recipe": "electric5"
+        },
+        {
+          "cell": [
+            8,
+            9
+          ],
+          "class": "sharpshooter",
+          "id": 5,
+          "rarity": "epic",
+          "real_dps_recent": 0.0,
+          "recipe": "water5"
+        },
+        {
+          "cell": [
+            6,
+            4
+          ],
+          "class": "sharpshooter",
+          "id": 6,
+          "rarity": "uncommon",
+          "real_dps_recent": 0.0,
+          "recipe": "light5"
+        },
+        {
+          "cell": [
+            7,
+            4
+          ],
+          "class": "sharpshooter",
+          "id": 7,
+          "rarity": "common",
+          "real_dps_recent": 0.0,
+          "recipe": "hive5"
+        },
+        {
+          "cell": [
+            4,
+            4
+          ],
+          "class": "sharpshooter",
+          "id": 8,
+          "rarity": "common",
+          "real_dps_recent": 0.0,
+          "recipe": "electric5"
+        },
+        {
+          "cell": [
+            4,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 9,
+          "rarity": "uncommon",
+          "real_dps_recent": 0.0,
+          "recipe": "ice5"
+        },
+        {
+          "cell": [
+            6,
+            5
+          ],
+          "class": "sharpshooter",
+          "id": 10,
+          "rarity": "uncommon",
+          "real_dps_recent": 0.0,
+          "recipe": "fire5"
+        },
+        {
+          "cell": [
+            4,
+            3
+          ],
+          "class": "sharpshooter",
+          "id": 11,
+          "rarity": "uncommon",
+          "real_dps_recent": 0.0,
+          "recipe": "volcano4"
+        }
+      ],
+      "spending": 575.0,
+      "stone_spending": 0,
+      "stones": 1645,
+      "stones_gained": 110,
+      "wallet": 1147.8728142711,
+      "wave": 21
+    },
+    {
+      "cumulative_gross": 16569.9670467549,
+      "cumulative_rune_income": 3119.99204675467,
+      "cumulative_spending": 14987.0,
+      "duration": 117.349999999893,
+      "gross_mana": 1224.09423248376,
+      "hp": 10,
+      "kills": 43.0,
+      "leaks": 8.0,
+      "lost": false,
+      "net_mana": 435.094232483759,
+      "real_damage": 29004.8460931816,
+      "real_dps": 247.165284134708,
+      "rune_income": 331.56923248369,
+      "setup": [
+        {
+          "cell": [
+            6,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 0,
+          "rarity": "common",
+          "real_dps_recent": 3.6018,
+          "recipe": "electric5{electric_hit:[mana5]}"
+        },
+        {
+          "cell": [
+            7,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 1,
+          "rarity": "common",
+          "real_dps_recent": 2.8505625,
+          "recipe": "fire5"
+        },
+        {
+          "cell": [
+            4,
+            5
+          ],
+          "class": "sharpshooter",
+          "id": 2,
+          "rarity": "common",
+          "real_dps_recent": 2.2425,
+          "recipe": "ice5"
+        },
+        {
+          "cell": [
+            6,
+            7
+          ],
+          "class": "sharpshooter",
+          "id": 3,
+          "rarity": "uncommon",
+          "real_dps_recent": 1.8527578125,
+          "recipe": "poison5"
+        },
+        {
+          "cell": [
+            7,
+            7
+          ],
+          "class": "sharpshooter",
+          "id": 4,
+          "rarity": "uncommon",
+          "real_dps_recent": 4.031325,
+          "recipe": "electric5"
+        },
+        {
+          "cell": [
+            8,
+            9
+          ],
+          "class": "sharpshooter",
+          "id": 5,
+          "rarity": "epic",
+          "real_dps_recent": 3.2731875,
+          "recipe": "water5"
+        },
+        {
+          "cell": [
+            6,
+            4
+          ],
+          "class": "sharpshooter",
+          "id": 6,
+          "rarity": "uncommon",
+          "real_dps_recent": 2.934225,
+          "recipe": "light5"
+        },
+        {
+          "cell": [
+            7,
+            4
+          ],
+          "class": "sharpshooter",
+          "id": 7,
+          "rarity": "common",
+          "real_dps_recent": 0.0,
+          "recipe": "hive5"
+        },
+        {
+          "cell": [
+            4,
+            4
+          ],
+          "class": "sharpshooter",
+          "id": 8,
+          "rarity": "common",
+          "real_dps_recent": 1.81500907495818,
+          "recipe": "electric5"
+        },
+        {
+          "cell": [
+            4,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 9,
+          "rarity": "uncommon",
+          "real_dps_recent": 3.4646625,
+          "recipe": "ice5"
+        },
+        {
+          "cell": [
+            6,
+            5
+          ],
+          "class": "sharpshooter",
+          "id": 10,
+          "rarity": "uncommon",
+          "real_dps_recent": 2.19075,
+          "recipe": "fire5"
+        },
+        {
+          "cell": [
+            4,
+            3
+          ],
+          "class": "sharpshooter",
+          "id": 11,
+          "rarity": "uncommon",
+          "real_dps_recent": 0.0,
+          "recipe": "volcano5"
+        }
+      ],
+      "spending": 789.0,
+      "stone_spending": 0,
+      "stones": 1736,
+      "stones_gained": 91,
+      "wallet": 1582.96704675486,
+      "wave": 22
+    },
+    {
+      "cumulative_gross": 17341.8669695928,
+      "cumulative_rune_income": 3472.26696959272,
+      "cumulative_spending": 14987.0,
+      "duration": 116.749999999894,
+      "gross_mana": 771.899922837929,
+      "hp": 0,
+      "kills": 37.0,
+      "leaks": 10.0,
+      "lost": true,
+      "net_mana": 771.899922837928,
+      "real_damage": 33668.4237461319,
+      "real_dps": 288.380503179122,
+      "rune_income": 352.274922838056,
+      "setup": [
+        {
+          "cell": [
+            6,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 0,
+          "rarity": "common",
+          "real_dps_recent": 29.0743875,
+          "recipe": "electric5{electric_hit:[mana5]}"
+        },
+        {
+          "cell": [
+            7,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 1,
+          "rarity": "common",
+          "real_dps_recent": 10.3869375,
+          "recipe": "fire5"
+        },
+        {
+          "cell": [
+            4,
+            5
+          ],
+          "class": "sharpshooter",
+          "id": 2,
+          "rarity": "common",
+          "real_dps_recent": 13.455,
+          "recipe": "ice5"
+        },
+        {
+          "cell": [
+            6,
+            7
+          ],
+          "class": "sharpshooter",
+          "id": 3,
+          "rarity": "uncommon",
+          "real_dps_recent": 18.205359375,
+          "recipe": "poison5"
+        },
+        {
+          "cell": [
+            7,
+            7
+          ],
+          "class": "sharpshooter",
+          "id": 4,
+          "rarity": "uncommon",
+          "real_dps_recent": 16.7217328125,
+          "recipe": "electric5"
+        },
+        {
+          "cell": [
+            8,
+            9
+          ],
+          "class": "sharpshooter",
+          "id": 5,
+          "rarity": "epic",
+          "real_dps_recent": 13.567125,
+          "recipe": "water5"
+        },
+        {
+          "cell": [
+            6,
+            4
+          ],
+          "class": "sharpshooter",
+          "id": 6,
+          "rarity": "uncommon",
+          "real_dps_recent": 17.0153906714484,
+          "recipe": "light5"
+        },
+        {
+          "cell": [
+            7,
+            4
+          ],
+          "class": "sharpshooter",
+          "id": 7,
+          "rarity": "common",
+          "real_dps_recent": 34.93125,
+          "recipe": "hive5"
+        },
+        {
+          "cell": [
+            4,
+            4
+          ],
+          "class": "sharpshooter",
+          "id": 8,
+          "rarity": "common",
+          "real_dps_recent": 0.0,
+          "recipe": "electric5"
+        },
+        {
+          "cell": [
+            4,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 9,
+          "rarity": "uncommon",
+          "real_dps_recent": 16.168425,
+          "recipe": "ice5"
+        },
+        {
+          "cell": [
+            6,
+            5
+          ],
+          "class": "sharpshooter",
+          "id": 10,
+          "rarity": "uncommon",
+          "real_dps_recent": 10.779,
+          "recipe": "fire5"
+        },
+        {
+          "cell": [
+            4,
+            3
+          ],
+          "class": "sharpshooter",
+          "id": 11,
+          "rarity": "uncommon",
+          "real_dps_recent": 0.0,
+          "recipe": "volcano5"
+        }
+      ],
+      "spending": 0.0,
+      "stone_spending": 0,
+      "stones": 1810,
+      "stones_gained": 74,
+      "wallet": 2354.86696959279,
+      "wave": 23
+    }
+  ],
+  "world": "classic"
+}

@@ -1,0 +1,2575 @@
+{
+ "tiles": [
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": -8.0,
+   "z": -12.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": -8.0,
+   "z": -10.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": -8.0,
+   "z": -8.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": -8.0,
+   "z": -6.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/path_straight.glb",
+   "x": -8.0,
+   "z": -4.0,
+   "rot": 90
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": -8.0,
+   "z": -2.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": -8.0,
+   "z": 0.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": -8.0,
+   "z": 2.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": -8.0,
+   "z": 4.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": -8.0,
+   "z": 6.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": -6.0,
+   "z": -12.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": -6.0,
+   "z": -10.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": -6.0,
+   "z": -8.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": -6.0,
+   "z": -6.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/path_straight.glb",
+   "x": -6.0,
+   "z": -4.0,
+   "rot": 90
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": -6.0,
+   "z": -2.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": -6.0,
+   "z": 0.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": -6.0,
+   "z": 2.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": -6.0,
+   "z": 4.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": -6.0,
+   "z": 6.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": -4.0,
+   "z": -12.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": -4.0,
+   "z": -10.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": -4.0,
+   "z": -8.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": -4.0,
+   "z": -6.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/path_straight.glb",
+   "x": -4.0,
+   "z": -4.0,
+   "rot": 90
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": -4.0,
+   "z": -2.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": -4.0,
+   "z": 0.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": -4.0,
+   "z": 2.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": -4.0,
+   "z": 4.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": -4.0,
+   "z": 6.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": -2.0,
+   "z": -12.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": -2.0,
+   "z": -10.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": -2.0,
+   "z": -8.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": -2.0,
+   "z": -6.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/path_straight.glb",
+   "x": -2.0,
+   "z": -4.0,
+   "rot": 90
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": -2.0,
+   "z": -2.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": -2.0,
+   "z": 0.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": -2.0,
+   "z": 2.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": -2.0,
+   "z": 4.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": -2.0,
+   "z": 6.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 0.0,
+   "z": -12.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 0.0,
+   "z": -10.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 0.0,
+   "z": -8.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 0.0,
+   "z": -6.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/path_straight.glb",
+   "x": 0.0,
+   "z": -4.0,
+   "rot": 90
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 0.0,
+   "z": -2.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 0.0,
+   "z": 0.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 0.0,
+   "z": 2.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 0.0,
+   "z": 4.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 0.0,
+   "z": 6.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 2.0,
+   "z": -12.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 2.0,
+   "z": -10.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 2.0,
+   "z": -8.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 2.0,
+   "z": -6.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/path_straight.glb",
+   "x": 2.0,
+   "z": -4.0,
+   "rot": 90
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 2.0,
+   "z": -2.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 2.0,
+   "z": 0.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 2.0,
+   "z": 2.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 2.0,
+   "z": 4.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 2.0,
+   "z": 6.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 4.0,
+   "z": -12.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 4.0,
+   "z": -10.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 4.0,
+   "z": -8.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 4.0,
+   "z": -6.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/path_straight.glb",
+   "x": 4.0,
+   "z": -4.0,
+   "rot": 90
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 4.0,
+   "z": -2.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 4.0,
+   "z": 0.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 4.0,
+   "z": 2.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 4.0,
+   "z": 4.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 4.0,
+   "z": 6.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 6.0,
+   "z": -12.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 6.0,
+   "z": -10.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 6.0,
+   "z": -8.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 6.0,
+   "z": -6.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/path_straight.glb",
+   "x": 6.0,
+   "z": -4.0,
+   "rot": 90
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 6.0,
+   "z": -2.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 6.0,
+   "z": 0.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 6.0,
+   "z": 2.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 6.0,
+   "z": 4.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 6.0,
+   "z": 6.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 8.0,
+   "z": -12.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 8.0,
+   "z": -10.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 8.0,
+   "z": -8.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 8.0,
+   "z": -6.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/path_straight.glb",
+   "x": 8.0,
+   "z": -4.0,
+   "rot": 90
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 8.0,
+   "z": -2.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 8.0,
+   "z": 0.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 8.0,
+   "z": 2.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 8.0,
+   "z": 4.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 8.0,
+   "z": 6.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 10.0,
+   "z": -12.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 10.0,
+   "z": -10.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 10.0,
+   "z": -8.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 10.0,
+   "z": -6.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/path_straight.glb",
+   "x": 10.0,
+   "z": -4.0,
+   "rot": 90
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 10.0,
+   "z": -2.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 10.0,
+   "z": 0.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 10.0,
+   "z": 2.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 10.0,
+   "z": 4.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 10.0,
+   "z": 6.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 12.0,
+   "z": -12.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 12.0,
+   "z": -10.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 12.0,
+   "z": -8.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 12.0,
+   "z": -6.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/path_straight.glb",
+   "x": 12.0,
+   "z": -4.0,
+   "rot": 90
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 12.0,
+   "z": -2.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 12.0,
+   "z": 0.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 12.0,
+   "z": 2.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 12.0,
+   "z": 4.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 12.0,
+   "z": 6.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 14.0,
+   "z": -12.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 14.0,
+   "z": -10.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 14.0,
+   "z": -8.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 14.0,
+   "z": -6.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/path_straight.glb",
+   "x": 14.0,
+   "z": -4.0,
+   "rot": 90
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 14.0,
+   "z": -2.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 14.0,
+   "z": 0.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 14.0,
+   "z": 2.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 14.0,
+   "z": 4.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 14.0,
+   "z": 6.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 16.0,
+   "z": -12.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 16.0,
+   "z": -10.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 16.0,
+   "z": -8.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 16.0,
+   "z": -6.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/path_straight.glb",
+   "x": 16.0,
+   "z": -4.0,
+   "rot": 90
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 16.0,
+   "z": -2.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 16.0,
+   "z": 0.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 16.0,
+   "z": 2.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 16.0,
+   "z": 4.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 16.0,
+   "z": 6.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 18.0,
+   "z": -12.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 18.0,
+   "z": -10.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 18.0,
+   "z": -8.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 18.0,
+   "z": -6.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/path_straight.glb",
+   "x": 18.0,
+   "z": -4.0,
+   "rot": 90
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 18.0,
+   "z": -2.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 18.0,
+   "z": 0.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 18.0,
+   "z": 2.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 18.0,
+   "z": 4.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 18.0,
+   "z": 6.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 20.0,
+   "z": -12.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 20.0,
+   "z": -10.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 20.0,
+   "z": -8.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 20.0,
+   "z": -6.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/path_straight.glb",
+   "x": 20.0,
+   "z": -4.0,
+   "rot": 90
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 20.0,
+   "z": -2.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 20.0,
+   "z": 0.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 20.0,
+   "z": 2.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 20.0,
+   "z": 4.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 20.0,
+   "z": 6.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 22.0,
+   "z": -12.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 22.0,
+   "z": -10.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 22.0,
+   "z": -8.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 22.0,
+   "z": -6.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/path_straight.glb",
+   "x": 22.0,
+   "z": -4.0,
+   "rot": 90
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 22.0,
+   "z": -2.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 22.0,
+   "z": 0.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 22.0,
+   "z": 2.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 22.0,
+   "z": 4.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 22.0,
+   "z": 6.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 24.0,
+   "z": -12.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 24.0,
+   "z": -10.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 24.0,
+   "z": -8.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 24.0,
+   "z": -6.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/path_straight.glb",
+   "x": 24.0,
+   "z": -4.0,
+   "rot": 90
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 24.0,
+   "z": -2.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 24.0,
+   "z": 0.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 24.0,
+   "z": 2.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 24.0,
+   "z": 4.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 24.0,
+   "z": 6.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 26.0,
+   "z": -12.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 26.0,
+   "z": -10.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 26.0,
+   "z": -8.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 26.0,
+   "z": -6.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/path_straight.glb",
+   "x": 26.0,
+   "z": -4.0,
+   "rot": 90
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 26.0,
+   "z": -2.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 26.0,
+   "z": 0.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 26.0,
+   "z": 2.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass_b.glb",
+   "x": 26.0,
+   "z": 4.0,
+   "rot": 0
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_terrain_v13/grass.glb",
+   "x": 26.0,
+   "z": 6.0,
+   "rot": 0
+  }
+ ],
+ "statics": [
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/approved_models/standartTower.glb",
+   "pos": [
+    0.0,
+    0,
+    0
+   ],
+   "anchor": "bottom"
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/runes/ates_g3.glb",
+   "pos": [
+    0.0,
+    2.05,
+    0
+   ],
+   "anchor": "center",
+   "scale": 0.5,
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.2
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/approved_models/standartTower.glb",
+   "pos": [
+    2.0,
+    0,
+    0
+   ],
+   "anchor": "bottom"
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/runes/buz_g3.glb",
+   "pos": [
+    2.0,
+    2.05,
+    0
+   ],
+   "anchor": "center",
+   "scale": 0.5,
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.2
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/approved_models/standartTower.glb",
+   "pos": [
+    4.0,
+    0,
+    0
+   ],
+   "anchor": "bottom"
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/runes/elektrik_g5.glb",
+   "pos": [
+    4.0,
+    2.05,
+    0
+   ],
+   "anchor": "center",
+   "scale": 0.5,
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.2
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/approved_models/standartTower.glb",
+   "pos": [
+    6.0,
+    0,
+    0
+   ],
+   "anchor": "bottom"
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/runes/zehir_g3.glb",
+   "pos": [
+    6.0,
+    2.05,
+    0
+   ],
+   "anchor": "center",
+   "scale": 0.5,
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.2
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/approved_models/standartTower.glb",
+   "pos": [
+    8.0,
+    0,
+    0
+   ],
+   "anchor": "bottom"
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/runes/su_g3.glb",
+   "pos": [
+    8.0,
+    2.05,
+    0
+   ],
+   "anchor": "center",
+   "scale": 0.5,
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.2
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/approved_models/standartTower.glb",
+   "pos": [
+    10.0,
+    0,
+    0
+   ],
+   "anchor": "bottom"
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/runes/tas_g3.glb",
+   "pos": [
+    10.0,
+    2.05,
+    0
+   ],
+   "anchor": "center",
+   "scale": 0.5,
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.2
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/approved_models/standartTower.glb",
+   "pos": [
+    12.0,
+    0,
+    0
+   ],
+   "anchor": "bottom"
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/runes/isik_g3.glb",
+   "pos": [
+    12.0,
+    2.05,
+    0
+   ],
+   "anchor": "center",
+   "scale": 0.5,
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.2
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/approved_models/standartTower.glb",
+   "pos": [
+    14.0,
+    0,
+    0
+   ],
+   "anchor": "bottom"
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/runes/kan_g3.glb",
+   "pos": [
+    14.0,
+    2.05,
+    0
+   ],
+   "anchor": "center",
+   "scale": 0.5,
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.2
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/approved_models/standartTower.glb",
+   "pos": [
+    18.0,
+    0,
+    0
+   ],
+   "anchor": "bottom"
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/runes/volkan_g3.glb",
+   "pos": [
+    18.0,
+    2.05,
+    0
+   ],
+   "anchor": "center",
+   "scale": 0.5,
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.2
+  }
+ ],
+ "targets": [
+  [
+   0.4,
+   0.0,
+   -4.0
+  ],
+  [
+   2.4,
+   0.0,
+   -4.0
+  ],
+  [
+   4.4,
+   0.0,
+   -4.0
+  ],
+  [
+   5.3,
+   0.0,
+   -4.7
+  ],
+  [
+   3.5,
+   0.0,
+   -4.9
+  ],
+  [
+   6.1,
+   0.0,
+   -3.5
+  ],
+  [
+   6.4,
+   0.0,
+   -4.0
+  ],
+  [
+   8.4,
+   0.0,
+   -4.0
+  ],
+  [
+   10.4,
+   0.0,
+   -4.0
+  ],
+  [
+   12.4,
+   0.0,
+   -4.0
+  ],
+  [
+   12.6,
+   0.0,
+   -5.2
+  ],
+  [
+   14.4,
+   0.0,
+   -4.0
+  ],
+  [
+   16.4,
+   0.0,
+   -4.0
+  ],
+  [
+   18.4,
+   0.0,
+   -4.0
+  ]
+ ],
+ "emitters": [
+  {
+   "style": "ates",
+   "from": [
+    0.0,
+    2.05,
+    0
+   ],
+   "to": [
+    0.4,
+    0.0,
+    -4.0
+   ],
+   "targets": [
+    [
+     0.4,
+     0.0,
+     -4.0
+    ]
+   ],
+   "period": 0.9,
+   "offset": 0.0,
+   "charge": false
+  },
+  {
+   "style": "buz",
+   "from": [
+    2.0,
+    2.05,
+    0
+   ],
+   "to": [
+    2.4,
+    0.0,
+    -4.0
+   ],
+   "targets": [
+    [
+     2.4,
+     0.0,
+     -4.0
+    ]
+   ],
+   "period": 1.0,
+   "offset": 0.13,
+   "charge": false
+  },
+  {
+   "style": "elektrik",
+   "from": [
+    4.0,
+    2.05,
+    0
+   ],
+   "to": [
+    4.4,
+    0.0,
+    -4.0
+   ],
+   "targets": [
+    [
+     4.4,
+     0.0,
+     -4.0
+    ],
+    [
+     5.3,
+     0.0,
+     -4.7
+    ],
+    [
+     3.5,
+     0.0,
+     -4.9
+    ],
+    [
+     6.1,
+     0.0,
+     -3.5
+    ]
+   ],
+   "period": 1.1,
+   "offset": 0.26,
+   "charge": true
+  },
+  {
+   "style": "zehir",
+   "from": [
+    6.0,
+    2.05,
+    0
+   ],
+   "to": [
+    6.4,
+    0.0,
+    -4.0
+   ],
+   "targets": [
+    [
+     6.4,
+     0.0,
+     -4.0
+    ]
+   ],
+   "period": 0.9,
+   "offset": 0.39,
+   "charge": false
+  },
+  {
+   "style": "su",
+   "from": [
+    8.0,
+    2.05,
+    0
+   ],
+   "to": [
+    8.4,
+    0.0,
+    -4.0
+   ],
+   "targets": [
+    [
+     8.4,
+     0.0,
+     -4.0
+    ]
+   ],
+   "period": 1.0,
+   "offset": 0.52,
+   "charge": false
+  },
+  {
+   "style": "tas",
+   "from": [
+    10.0,
+    2.05,
+    0
+   ],
+   "to": [
+    10.4,
+    0.0,
+    -4.0
+   ],
+   "targets": [
+    [
+     10.4,
+     0.0,
+     -4.0
+    ]
+   ],
+   "period": 1.1,
+   "offset": 0.65,
+   "charge": false
+  },
+  {
+   "style": "isik",
+   "from": [
+    12.0,
+    2.05,
+    0
+   ],
+   "to": [
+    12.4,
+    0.0,
+    -4.0
+   ],
+   "targets": [
+    [
+     12.4,
+     0.0,
+     -4.0
+    ],
+    [
+     12.6,
+     0.0,
+     -5.2
+    ]
+   ],
+   "period": 0.9,
+   "offset": 0.78,
+   "charge": false
+  },
+  {
+   "style": "kan",
+   "from": [
+    14.0,
+    2.05,
+    0
+   ],
+   "to": [
+    14.4,
+    0.0,
+    -4.0
+   ],
+   "targets": [
+    [
+     14.4,
+     0.0,
+     -4.0
+    ]
+   ],
+   "period": 1.0,
+   "offset": 0.91,
+   "charge": false
+  },
+  {
+   "style": "meteor",
+   "from": [
+    14.4,
+    7.0,
+    -5.6
+   ],
+   "to": [
+    16.4,
+    0.0,
+    -4.0
+   ],
+   "period": 1.6,
+   "offset": 0.2
+  },
+  {
+   "style": "volkan",
+   "from": [
+    18.0,
+    2.05,
+    0
+   ],
+   "to": [
+    18.4,
+    0.0,
+    -4.0
+   ],
+   "targets": [
+    [
+     18.4,
+     0.0,
+     -4.0
+    ]
+   ],
+   "period": 0.9,
+   "offset": 1.17,
+   "charge": false
+  }
+ ],
+ "styles": {
+  "ates": {
+   "kind": "orb",
+   "core": "#FFEAA8",
+   "mid": "#FFD860",
+   "size": 0.14,
+   "speed": 7.5,
+   "arc": 0.35,
+   "trail_width": 0.14,
+   "trail_len": 16,
+   "trail_colors": [
+    "#FFECB0",
+    "#F06A24",
+    "#3A2A26"
+   ],
+   "light": 0.35,
+   "light_range": 0.9,
+   "particles": {
+    "amount": 45,
+    "lifetime": 0.7,
+    "size": 0.045,
+    "velocity": 0.25,
+    "gravity": [
+     0,
+     1.2,
+     0
+    ],
+    "colors": [
+     "#FFF2A0",
+     "#F06A24",
+     "#2A2020"
+    ]
+   },
+   "impact": {
+    "amount": 30,
+    "lifetime": 0.55,
+    "size": 0.055,
+    "velocity": 1.2,
+    "gravity": [
+     0,
+     1.5,
+     0
+    ],
+    "colors": [
+     "#FFEAA8",
+     "#FFD860",
+     "#6B2A18"
+    ],
+    "flash": 0.8,
+    "flash_range": 1.2,
+    "sparks": {
+     "amount": 14,
+     "stretch": 4.0,
+     "size": 0.022,
+     "velocity": 3.0,
+     "gravity": [
+      0,
+      -5.0,
+      0
+     ],
+     "lifetime": 0.35,
+     "spread": 80,
+     "hdr": 2.0,
+     "colors": [
+      "#FFFFFF",
+      "#FFD860",
+      "#FFD860"
+     ]
+    },
+    "smoke": {
+     "amount": 8,
+     "size": 0.35,
+     "velocity": 0.6,
+     "lifetime": 1.1,
+     "alpha": 0.55,
+     "colors": [
+      "#5A5254",
+      "#3C3638",
+      "#2A2627"
+     ]
+    },
+    "scorch": "#2A1A14",
+    "ring_size": 1.1
+   },
+   "halo": 4.5,
+   "puffs": {
+    "amount": 14,
+    "lifetime": 0.8,
+    "size": 0.22,
+    "grow": 2.2,
+    "alpha": 0.5,
+    "colors": [
+     "#5A5254",
+     "#3C3638",
+     "#2A2627"
+    ]
+   }
+  },
+  "buz": {
+   "kind": "shard",
+   "core": "#FFFFFF",
+   "mid": "#FFFFFF",
+   "size": 0.09,
+   "speed": 12.0,
+   "arc": 0.1,
+   "trail_width": 0.045,
+   "trail_len": 14,
+   "trail_colors": [
+    "#FFFFFF",
+    "#FFFFFF",
+    "#A6E2F7"
+   ],
+   "light": 0.35,
+   "light_range": 0.9,
+   "particles": {
+    "amount": 24,
+    "lifetime": 0.9,
+    "size": 0.03,
+    "velocity": 0.1,
+    "gravity": [
+     0,
+     -0.4,
+     0
+    ],
+    "colors": [
+     "#FFFFFF",
+     "#FFFFFF",
+     "#A6E2F7"
+    ]
+   },
+   "impact": {
+    "amount": 26,
+    "lifetime": 0.55,
+    "size": 0.03,
+    "velocity": 2.2,
+    "gravity": [
+     0,
+     -6.0,
+     0
+    ],
+    "colors": [
+     "#FFFFFF",
+     "#A6E2F7",
+     "#4E6A82"
+    ],
+    "flash": 0.8,
+    "flash_range": 1.2,
+    "stretch": 3.0,
+    "spread": 70,
+    "smoke": {
+     "amount": 6,
+     "size": 0.4,
+     "velocity": 0.3,
+     "lifetime": 0.9,
+     "alpha": 0.4,
+     "colors": [
+      "#FFFFFF",
+      "#A6E2F7",
+      "#A6E2F7"
+     ]
+    },
+    "ring_size": 1.0
+   },
+   "halo": 3.0,
+   "puffs": {
+    "amount": 8,
+    "lifetime": 0.6,
+    "size": 0.18,
+    "grow": 1.6,
+    "alpha": 0.35,
+    "gravity": [
+     0,
+     -0.2,
+     0
+    ],
+    "colors": [
+     "#FFFFFF",
+     "#A6E2F7",
+     "#4E6A82"
+    ]
+   }
+  },
+  "elektrik": {
+   "kind": "chain",
+   "core": "#E2D7FC",
+   "mid": "#8C60F2",
+   "size": 0.12,
+   "speed": 8.0,
+   "arc": 0.3,
+   "trail_width": 0.09,
+   "trail_len": 12,
+   "trail_colors": [
+    "#FFFFFF",
+    "#E2D7FC",
+    "#8C60F2"
+   ],
+   "light": 0.35,
+   "light_range": 0.9,
+   "particles": {
+    "amount": 30,
+    "lifetime": 0.5,
+    "size": 0.045,
+    "velocity": 0.3,
+    "gravity": [
+     0,
+     -1.0,
+     0
+    ],
+    "colors": [
+     "#F2F7FF",
+     "#E8F0FF",
+     "#8C60F2"
+    ]
+   },
+   "impact": {
+    "amount": 16,
+    "lifetime": 0.35,
+    "size": 0.03,
+    "velocity": 2.4,
+    "gravity": [
+     0,
+     -3.0,
+     0
+    ],
+    "colors": [
+     "#FFFFFF",
+     "#E2D7FC",
+     "#8C60F2"
+    ],
+    "flash": 1.0,
+    "flash_range": 1.2,
+    "sparks": {
+     "amount": 18,
+     "stretch": 4.0,
+     "size": 0.022,
+     "velocity": 3.5,
+     "gravity": [
+      0,
+      -5.0,
+      0
+     ],
+     "lifetime": 0.35,
+     "spread": 80,
+     "hdr": 2.0,
+     "colors": [
+      "#FFFFFF",
+      "#E2D7FC",
+      "#E2D7FC"
+     ]
+    },
+    "ring_size": 0.8,
+    "flash_size": 0.8
+   },
+   "hops": 3,
+   "hop_delay": 0.05,
+   "bolt_life": 0.3,
+   "jag": 0.11,
+   "forks": 2,
+   "core_width": 0.026,
+   "glow_width": 0.15,
+   "charge_radius": 0.2,
+   "muzzle": false
+  },
+  "zehir": {
+   "kind": "lob",
+   "core": "#EFFFAF",
+   "mid": "#E2FF6E",
+   "size": 0.15,
+   "speed": 5.5,
+   "arc": 0.9,
+   "trail_width": 0.07,
+   "trail_len": 10,
+   "trail_colors": [
+    "#EFFFAF",
+    "#E2FF6E",
+    "#6CC23A"
+   ],
+   "light": 0.35,
+   "light_range": 0.9,
+   "particles": {
+    "amount": 26,
+    "lifetime": 0.8,
+    "size": 0.05,
+    "velocity": 0.15,
+    "gravity": [
+     0,
+     -3.0,
+     0
+    ],
+    "colors": [
+     "#EFFFAF",
+     "#E2FF6E",
+     "#6CC23A"
+    ]
+   },
+   "impact": {
+    "amount": 18,
+    "lifetime": 0.55,
+    "size": 0.055,
+    "velocity": 1.0,
+    "gravity": [
+     0,
+     -4.0,
+     0
+    ],
+    "colors": [
+     "#EFFFAF",
+     "#E2FF6E",
+     "#2E4620"
+    ],
+    "flash": 0.4,
+    "flash_range": 1.2,
+    "type": "puddle",
+    "spread": 60,
+    "ring": false,
+    "smoke": {
+     "amount": 8,
+     "size": 0.45,
+     "velocity": 0.3,
+     "lifetime": 1.4,
+     "alpha": 0.4,
+     "colors": [
+      "#E2FF6E",
+      "#6CC23A",
+      "#2E4620"
+     ]
+    },
+    "bubbles": {
+     "amount": 10,
+     "lifetime": 0.9,
+     "velocity": 0.35,
+     "gravity": [
+      0,
+      0.3,
+      0
+     ],
+     "size": 0.04,
+     "spread": 10
+    }
+   },
+   "puffs": {
+    "amount": 10,
+    "lifetime": 0.7,
+    "size": 0.2,
+    "grow": 1.8,
+    "alpha": 0.35,
+    "colors": [
+     "#E2FF6E",
+     "#6CC23A",
+     "#2E4620"
+    ]
+   }
+  },
+  "su": {
+   "kind": "orb",
+   "core": "#CFF9FF",
+   "mid": "#A8F4FF",
+   "size": 0.14,
+   "speed": 7.0,
+   "arc": 0.5,
+   "trail_width": 0.1,
+   "trail_len": 12,
+   "trail_colors": [
+    "#CFF9FF",
+    "#A8F4FF",
+    "#3A88E8"
+   ],
+   "light": 0.35,
+   "light_range": 0.9,
+   "particles": {
+    "amount": 30,
+    "lifetime": 0.6,
+    "size": 0.045,
+    "velocity": 0.35,
+    "gravity": [
+     0,
+     -4.0,
+     0
+    ],
+    "colors": [
+     "#CFF9FF",
+     "#A8F4FF",
+     "#3A88E8"
+    ]
+   },
+   "impact": {
+    "amount": 34,
+    "lifetime": 0.55,
+    "size": 0.055,
+    "velocity": 2.2,
+    "gravity": [
+     0,
+     -7.0,
+     0
+    ],
+    "colors": [
+     "#CFF9FF",
+     "#A8F4FF",
+     "#213B66"
+    ],
+    "flash": 0.3,
+    "flash_range": 1.2,
+    "spread": 55,
+    "ring_size": 1.4,
+    "smoke": {
+     "amount": 6,
+     "size": 0.4,
+     "velocity": 0.5,
+     "lifetime": 0.7,
+     "alpha": 0.4,
+     "colors": [
+      "#FFFFFF",
+      "#A8F4FF",
+      "#3A88E8"
+     ]
+    }
+   },
+   "puffs": {
+    "amount": 8,
+    "lifetime": 0.5,
+    "size": 0.18,
+    "grow": 1.6,
+    "alpha": 0.35,
+    "colors": [
+     "#FFFFFF",
+     "#A8F4FF",
+     "#3A88E8"
+    ]
+   }
+  },
+  "tas": {
+   "kind": "rock",
+   "core": "#FFE1B0",
+   "mid": "#FFC870",
+   "size": 0.17,
+   "speed": 6.5,
+   "arc": 0.7,
+   "trail_width": 0.08,
+   "trail_len": 8,
+   "trail_colors": [
+    "#A08C70",
+    "#8A8078",
+    "#6A6058"
+   ],
+   "light": 0.0,
+   "light_range": 0.9,
+   "particles": {
+    "amount": 16,
+    "lifetime": 0.7,
+    "size": 0.045,
+    "velocity": 0.15,
+    "gravity": [
+     0,
+     0.2,
+     0
+    ],
+    "colors": [
+     "#A89C8C",
+     "#8A8078",
+     "#6A6058"
+    ],
+    "lit": true
+   },
+   "impact": {
+    "amount": 20,
+    "lifetime": 0.55,
+    "size": 0.07,
+    "velocity": 2.0,
+    "gravity": [
+     0,
+     -7.0,
+     0
+    ],
+    "colors": [
+     "#A08C70",
+     "#54493D",
+     "#504840"
+    ],
+    "flash": 0.0,
+    "flash_range": 1.2,
+    "lit": true,
+    "pop": false,
+    "ring_size": 0.9,
+    "smoke": {
+     "amount": 10,
+     "size": 0.5,
+     "velocity": 0.6,
+     "lifetime": 1.0,
+     "alpha": 0.5,
+     "colors": [
+      "#C8BCAC",
+      "#9A8E80",
+      "#7A7068"
+     ]
+    }
+   },
+   "trail_core": false,
+   "muzzle": false,
+   "puffs": {
+    "amount": 8,
+    "lifetime": 0.7,
+    "size": 0.2,
+    "grow": 2.0,
+    "alpha": 0.4,
+    "colors": [
+     "#B8AC9C",
+     "#9A8E80",
+     "#7A7068"
+    ]
+   }
+  },
+  "isik": {
+   "kind": "beam",
+   "core": "#FFFFFF",
+   "mid": "#F6E08A",
+   "size": 0.12,
+   "speed": 8.0,
+   "arc": 0.3,
+   "trail_width": 0.09,
+   "trail_len": 12,
+   "trail_colors": [
+    "#FFFFFF",
+    "#FFFFFF",
+    "#F6E08A"
+   ],
+   "light": 0.35,
+   "light_range": 0.9,
+   "particles": {
+    "amount": 30,
+    "lifetime": 0.5,
+    "size": 0.045,
+    "velocity": 0.3,
+    "gravity": [
+     0,
+     -1.0,
+     0
+    ],
+    "colors": [
+     "#FFFFFF",
+     "#FFFFFF",
+     "#F6E08A"
+    ]
+   },
+   "impact": {
+    "amount": 16,
+    "lifetime": 0.55,
+    "size": 0.04,
+    "velocity": 1.2,
+    "gravity": [
+     0,
+     -4.0,
+     0
+    ],
+    "colors": [
+     "#FFFFFF",
+     "#FFFFFF",
+     "#7A5E20"
+    ],
+    "flash": 0.7,
+    "flash_range": 1.2,
+    "sparks": {
+     "amount": 12,
+     "stretch": 4.0,
+     "size": 0.022,
+     "velocity": 2.5,
+     "gravity": [
+      0,
+      -5.0,
+      0
+     ],
+     "lifetime": 0.35,
+     "spread": 80,
+     "hdr": 2.0,
+     "colors": [
+      "#FFFFFF",
+      "#F6E08A",
+      "#F6E08A"
+     ]
+    }
+   },
+   "jag": 0.0,
+   "forks": 0,
+   "bolt_life": 0.25,
+   "pierce_len": 1.2,
+   "core_width": 0.05,
+   "glow_width": 0.2
+  },
+  "kan": {
+   "kind": "orb",
+   "core": "#FFC1C1",
+   "mid": "#FF8E8E",
+   "size": 0.12,
+   "speed": 8.5,
+   "arc": 0.25,
+   "trail_width": 0.08,
+   "trail_len": 12,
+   "trail_colors": [
+    "#FFB0B0",
+    "#C02238",
+    "#300810"
+   ],
+   "light": 0.35,
+   "light_range": 0.9,
+   "particles": {
+    "amount": 26,
+    "lifetime": 0.6,
+    "size": 0.045,
+    "velocity": 0.1,
+    "gravity": [
+     0,
+     -3.5,
+     0
+    ],
+    "colors": [
+     "#FFC1C1",
+     "#FF8E8E",
+     "#C02238"
+    ]
+   },
+   "impact": {
+    "amount": 30,
+    "lifetime": 0.55,
+    "size": 0.055,
+    "velocity": 1.8,
+    "gravity": [
+     0,
+     -8.0,
+     0
+    ],
+    "colors": [
+     "#FFC1C1",
+     "#FF8E8E",
+     "#44141B"
+    ],
+    "flash": 0.4,
+    "flash_range": 1.2,
+    "spread": 60,
+    "scorch": "#4A0A14",
+    "scorch_size": 0.5,
+    "ring_size": 0.8
+   }
+  },
+  "meteor": {
+   "kind": "orb",
+   "core": "#FFB3EB",
+   "mid": "#FF74DA",
+   "size": 0.26,
+   "speed": 7.0,
+   "arc": 0.0,
+   "trail_width": 0.2,
+   "trail_len": 16,
+   "trail_colors": [
+    "#FFE0F6",
+    "#FF74DA",
+    "#2C2838"
+   ],
+   "light": 0.8,
+   "light_range": 1.8,
+   "particles": {
+    "amount": 60,
+    "lifetime": 0.8,
+    "size": 0.07,
+    "velocity": 0.4,
+    "gravity": [
+     0,
+     1.0,
+     0
+    ],
+    "colors": [
+     "#FFB3EB",
+     "#FF74DA",
+     "#6A6080"
+    ]
+   },
+   "impact": {
+    "amount": 55,
+    "lifetime": 0.55,
+    "size": 0.08,
+    "velocity": 3.0,
+    "gravity": [
+     0,
+     -4.0,
+     0
+    ],
+    "colors": [
+     "#FFB3EB",
+     "#FF74DA",
+     "#383344"
+    ],
+    "flash": 2.0,
+    "flash_range": 2.6,
+    "flash_size": 2.0,
+    "sparks": {
+     "amount": 24,
+     "stretch": 4.0,
+     "size": 0.022,
+     "velocity": 4.5,
+     "gravity": [
+      0,
+      -5.0,
+      0
+     ],
+     "lifetime": 0.35,
+     "spread": 80,
+     "hdr": 2.0,
+     "colors": [
+      "#FFFFFF",
+      "#FF74DA",
+      "#FF74DA"
+     ]
+    },
+    "ring_size": 2.6,
+    "scorch": "#201820",
+    "scorch_size": 1.4,
+    "smoke": {
+     "amount": 14,
+     "size": 0.7,
+     "velocity": 0.9,
+     "lifetime": 1.4,
+     "alpha": 0.55,
+     "colors": [
+      "#7A6A80",
+      "#4A4058",
+      "#2A2430"
+     ]
+    }
+   },
+   "halo": 4.0,
+   "puffs": {
+    "amount": 24,
+    "lifetime": 1.0,
+    "size": 0.35,
+    "grow": 2.4,
+    "alpha": 0.5,
+    "colors": [
+     "#6A5A70",
+     "#3C3448",
+     "#24202C"
+    ]
+   }
+  },
+  "volkan": {
+   "kind": "lob",
+   "core": "#FFAD81",
+   "mid": "#FF6A1A",
+   "size": 0.17,
+   "speed": 5.0,
+   "arc": 1.4,
+   "trail_width": 0.1,
+   "trail_len": 12,
+   "trail_colors": [
+    "#FFE0A0",
+    "#FF6A1A",
+    "#2C2628"
+   ],
+   "light": 0.35,
+   "light_range": 0.9,
+   "particles": {
+    "amount": 30,
+    "lifetime": 0.7,
+    "size": 0.045,
+    "velocity": 0.2,
+    "gravity": [
+     0,
+     -2.5,
+     0
+    ],
+    "colors": [
+     "#FFAD81",
+     "#FF6A1A",
+     "#433A3C"
+    ]
+   },
+   "impact": {
+    "amount": 20,
+    "lifetime": 0.55,
+    "size": 0.055,
+    "velocity": 1.4,
+    "gravity": [
+     0,
+     -4.0,
+     0
+    ],
+    "colors": [
+     "#FFAD81",
+     "#FF6A1A",
+     "#2C2628"
+    ],
+    "flash": 0.9,
+    "flash_range": 1.2,
+    "type": "puddle",
+    "scorch": "#1E1414",
+    "sparks": {
+     "amount": 12,
+     "stretch": 4.0,
+     "size": 0.022,
+     "velocity": 2.5,
+     "gravity": [
+      0,
+      -5.0,
+      0
+     ],
+     "lifetime": 0.35,
+     "spread": 80,
+     "hdr": 2.0,
+     "colors": [
+      "#FFFFFF",
+      "#FF6A1A",
+      "#FF6A1A"
+     ]
+    },
+    "ring_size": 1.0,
+    "bubbles": {
+     "amount": 8,
+     "lifetime": 0.7,
+     "velocity": 0.6,
+     "gravity": [
+      0,
+      -0.5,
+      0
+     ],
+     "size": 0.04
+    }
+   },
+   "puffs": {
+    "amount": 10,
+    "lifetime": 0.8,
+    "size": 0.22,
+    "grow": 2.0,
+    "alpha": 0.45,
+    "colors": [
+     "#5A5254",
+     "#3C3638",
+     "#2A2627"
+    ]
+   }
+  }
+ },
+ "cameras": [
+  {
+   "name": "overview",
+   "pitch": 45,
+   "yaw": 45,
+   "center": [
+    9.0,
+    0.9,
+    -2.0
+   ],
+   "view_height": 9.5,
+   "res": [
+    1280,
+    720
+   ]
+  },
+  {
+   "name": "close_fire_ice_electric",
+   "pitch": 45,
+   "yaw": 45,
+   "center": [
+    2.4,
+    1.0,
+    -2.2
+   ],
+   "view_height": 4.6,
+   "res": [
+    960,
+    720
+   ]
+  },
+  {
+   "name": "close_poison_water_rock_light",
+   "pitch": 45,
+   "yaw": 45,
+   "center": [
+    9.0,
+    1.0,
+    -2.2
+   ],
+   "view_height": 5.2,
+   "res": [
+    960,
+    720
+   ]
+  },
+  {
+   "name": "close_blood_meteor_lava",
+   "pitch": 45,
+   "yaw": 45,
+   "center": [
+    16.0,
+    1.6,
+    -2.6
+   ],
+   "view_height": 5.6,
+   "res": [
+    960,
+    720
+   ]
+  }
+ ],
+ "glow": {
+  "threshold": 1.25,
+  "intensity": 0.5
+ },
+ "post": "runecraft",
+ "post_shader": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/runes/post_fx/runecraft_post.gdshader",
+ "save_env": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/runes/post_fx/runecraft_environment.tres",
+ "fps": 30,
+ "warmup_s": 1.6,
+ "frames": 60,
+ "out_dir": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/runes/previews/projectiles/frames",
+ "log": "/home/asreonn/uwu/Scripts/games/godot/project-TD/docs/reports/godot/projectile_bench.log"
+}

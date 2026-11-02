@@ -1,0 +1,1251 @@
+--- repo_base/TODO.md
++++ repo/TODO.md
+@@ -358,5 +358,6 @@
+ - [ ] V6 Kendini bekleyen döngü sorunu araçlarda giderilsin: uzun işlemlerde timeout ve somut süreç (PID) takibi
+ - [ ] V7 Klasör taşıma sonrası yollar, manifestler, scriptler, testler ve Git değişiklikleri gözden geçirilsin; kayıp / bozuk referans yok doğrulansın
+ - [ ] V8 Buz kombolarının gerçek tetiklenme oranları ve donma süreleri ölçülsün (T01 için veri)
+-- [ ] V9 M09 altyapısı + testler
++- [x] V9 M09 altyapısı + testler — alan örneği başına üyelik, field_enter/field_exit, neden filtreleri ve terminal izin, tekrar giriş ICD, ortak bütçe/nesil sınırı; mevcut yetenekler değişmedi. Godot 2942/2942 (alan 37/37), Python alan 12/12, derleyici 2185/2185 + test spec 27/27; 5 sandbox byte-birebir. CPU process ortalaması 7,45 → 7,56 ms (+%1,5; koşu gürültüsü daha büyük). Kanıt: work/m09/REPORT.md.
++- [!] M09 host kapıları: GPU rendered kabulü Claude tarafında; sandbox editör TCP soketini engelliyor; verilen görev kopyasında production/specs/asset_manifest.json eksik olduğundan layout testi çalışmıyor.
+ - [ ] V10 Kule sınıfı ikonları (Penpot → oyun)
+--- repo_base/data/rune_mechanics_v1.json
++++ repo/data/rune_mechanics_v1.json
+@@ -146,7 +146,8 @@
+   "note": "Hidden from the player (v4 §19). A propagated event carries generation+1; propagators stop at max_generation.",
+   "field_stacking": "Overlapping fields of the same kind from the same tower do not stack: an enemy is hit by at most one of them per field tick.",
+   "status_spread_once": "A status instance (burn/poison) propagates only on its first tick; later ticks still deal damage and pay graft payload but do not chain again (v4 §19 'status tick -> new status tick').",
+-  "note_v2": "v2: a propagator of recipe depth d may run while ctx.gen < max_generation + max(0, d-1) (authored nesting consumes one generation per level; emergent spreading still gets max_generation), never at or above max_generation_hard. Propagation stops as soon as the root event budget is spent (no empty recursion). A status instance spreads only on its first tick (later ticks run with a no-spread generation)."
++  "note_v2": "v2: a propagator of recipe depth d may run while ctx.gen < max_generation + max(0, d-1) (authored nesting consumes one generation per level; emergent spreading still gets max_generation), never at or above max_generation_hard. Propagation stops as soon as the root event budget is spent (no empty recursion). A status instance spreads only on its first tick (later ticks run with a no-spread generation).",
++  "field_reentry_icd_s": 1.0
+  },
+  "interactions": [
+   {
+@@ -407,6 +408,44 @@
+     "ModifyIncomingDamage"
+    ],
+    "chain_verb": "savunma"
++  },
++  "field_enter": {
++   "tr": "alana girişte",
++   "coef": 1.0,
++   "allows": [
++    "Damage",
++    "ApplyStatus",
++    "ForceMove",
++    "ChainTransfer",
++    "Pierce",
++    "Fork",
++    "AreaImpact",
++    "SpawnFragments",
++    "MultiImpact",
++    "CreateGroundField",
++    "EveryNth",
++    "ManaSiphon"
++   ],
++   "chain_verb": "alan olayı"
++  },
++  "field_exit": {
++   "tr": "alandan çıkışta",
++   "coef": 1.0,
++   "allows": [
++    "Damage",
++    "ApplyStatus",
++    "ForceMove",
++    "ChainTransfer",
++    "Pierce",
++    "Fork",
++    "AreaImpact",
++    "SpawnFragments",
++    "MultiImpact",
++    "CreateGroundField",
++    "EveryNth",
++    "ManaSiphon"
++   ],
++   "chain_verb": "alan olayı"
+   }
+  },
+  "family_tr": {
+@@ -2221,5 +2260,22 @@
+    "once_per_entity": true,
+    "radius": 0.3
+   }
++ },
++ "field_events": {
++  "exit_reasons": [
++   "walked_out",
++   "pushed_out",
++   "died",
++   "field_expired",
++   "despawned",
++   "leaked",
++   "field_replaced"
++  ],
++  "default_exit_reasons": [
++   "walked_out",
++   "pushed_out",
++   "field_expired"
++  ],
++  "allow_dead": false
+  }
+ }
+--- repo_base/docs/DECISIONS.md
++++ repo/docs/DECISIONS.md
+@@ -40,6 +40,24 @@
+ | 17 | **Faster, more crowded pace** (user, 2026-11-02: "more enemies, faster towers, higher stack requirements, the same balance, more to look at"). In data `scale`: tower attack ×2, power of each attack ×0.40, enemies per wave ×1.5, enemy HP ×0.67. Thresholds ×1.5, except Ice: Ice cold threshold 3 → **4** (the research's 5 broke freeze combos); Electric charge 3 → 5; Poison stacks and Blood intensity ×1.5. Burn, poison and bleed damage per second are compensated. Waves arrive in packs of one kind (decision W01). Research: `docs/research/scale_v1/REPORT.md`, 1,984 waves. Balance stays close on average (kill rate within 3.8 points), not per setup. Frame rate in the late-game stress test: iGPU 65 → 45 fps (accepted "for now"), NVIDIA 260 → 287 fps. The Python reference does not model `scale`; it is a Godot runtime layer. | decided by the user; implemented; tested |
+ | 18 | **Economy principle** (user, 2026-11-02): investing in Mana is a strong strategic choice, never a tax required to reach the end. A player without Mana can still build strong setups; a Mana player gives up early combat power for more combinations later. The economy exists to force interesting decisions on the way to the late-game power fantasy, not to block it. Targets: income multiplier versus a no-Mana player of ×1.7 / ×2.1 / ×2.5 for 1 / 2 / 3 Mana investments; a no-Mana player earns roughly 12,000–15,000 mana by wave 25 (first target). Mana marks keep converting other towers' damage, limited by the damage dealt to the marked enemy and by an income budget, with diminishing returns; several Mana grafts never convert the same damage twice. Kills and wave completion pay more, passive income less; early wave calls are never penalised. Measurements use a real purchase flow with a castle that can fall. | decided; in progress (TODO §R) |
+ | 19 | **Closed and pending mechanics** (user, 2026-11-02): **M02 is cancelled for good** — a frozen death never starts a new root event by itself; chains stay limited by the recipe structure and the event budget (do not ask again). **T02 is closed**: Poison G5 max stacks stay 5. **T01 waits**: the old ice numbers are not applied; first measure the real trigger rates and freeze durations of ice combos under the current pace (threshold 4) and M01. **M09 is approved** as infrastructure: field enter/exit events usable by future rune abilities; existing fire/ice/other fields are not rewired to it; no new rune or UI. **Tower class icons**: one Penpot icon per class showing its attack character. **Economy v2 values are kept**: one Mana investment ×1.64 is inside the wanted ×1.5–2 band; three investments need not reach ×2.5; before any new numbers, study net return, lost defence and affordable builds. No new numbers for economy, ice or combat scale without test results. |
++
++### Decision 19 — M09 implementation note (2026-11-02)
++
++**Implemented as infrastructure, with Godot/Python tests.** Every active ground-field instance
++tracks live membership; future authored slots can declare `field_enter` / `field_exit` carriers.
++No shipped rune ability subscribes to them. Exit reasons are `walked_out`, `pushed_out`, `died`,
++`field_expired`, `despawned`, `leaked`, `field_replaced`; reason filters and explicit terminal
++opt-in belong to each slot. A corpse cannot receive direct damage/status payloads. Re-entry
++admission uses `budgets.field_reentry_icd_s` (1 s, infrastructure default); an ICD-denied visit
++suppresses both enter and exit payloads while membership observations continue. Callbacks share
++the originating event/batch application budget and advance generation; terminal membership and
++ICD records are cleaned. Full game reset discards pending observations.
++
++Godot retains cell targeting (expanded fields retain their radius check); Python retains
++continuous radius targeting and omits runtime scale. Current catalog fields remain fire trails
++and lava pools; generic field kinds in tests do not add new shipped abilities. Headless test and
++sandbox equality evidence is in the M09 task REPORT; GPU acceptance stays on the host. No combat,
++economy or existing ability numbers changed.
+ 
+ ## Mechanics v3 — event timing and mini payload delivery (2026-11-02)
+ 
+--- repo_base/docs/RUNE_MECHANICS.md
++++ repo/docs/RUNE_MECHANICS.md
+@@ -86,6 +86,51 @@
+ 
+ Kalanlar v4'ten alındı ya da benim önerim; JSON'da `source` alanında işaretli. Her grade'in tam metni
+ `reports/rune_cards.md` dosyasında.
++
++### Olay taşıyıcıları (M09 altyapısı, 2026-11-02)
++
++Şartnamedeki taşıyıcılar: `projectile_hit`, `impact_hit`, `entity_attack`, `dot_tick`,
++`status_apply`, `threshold`, `retarget`, `impact_area`, `field`, `forced_move`,
++`movement`, `death`, `spawn`, `mark`, `heal`, `defense`, `field_enter`, `field_exit`.
++
++| Taşıyıcı | Tetik / hedef |
++|---|---|
++| `field` | Mevcut alan tick'i; mevcut yükler ve katsayılar korunur. |
++| `field_enter` | Canlı düşman bir alan örneğinin üyeliğine ilk kez girdiğinde, o düşman. |
++| `field_exit` | Üye ayrıldığında bir kez; nedeni aşağıdaki tabloda. |
++
++Yeni iki taşıyıcı yalnız gelecekte yazılacak yetenekler içindir; mevcut Ateş, Buz, Kan veya
++Volkan yeteneği bunlara bağlanmaz. `CreateGroundField` üreten yeteneğin aşı yuvası
++`carrier: "field_enter"` / `"field_exit"` bildirir; slot adı serbesttir. Derleyici, yuva başına
++`exit_reasons` ve `allow_dead` metadata'sını korur; aynı taşıyıcıdaki ayrı yuvalar kendi
++filtrelerini korur. JSON'daki `carriers` tablosu güç katsayısı ve izin verilen aileleri belirler.
++
++| Çıkış nedeni | Anlamı | Varsayılan çıkış yükü |
++|---|---|---|
++| `walked_out` | Normal hareket veya adım farkında alan dışında | Çalışır |
++| `pushed_out` | Zorla hareketle alan dışına çıkış | Çalışır |
++| `died` | Alan içinde ölüm | Çalışmaz |
++| `field_expired` | Alanın ömrü bitti | Canlı üyede çalışır |
++| `despawned` | Düşman açıkça kaldırıldı veya dünya listesinden kayboldu | Çalışmaz |
++| `leaked` | Düşman kaleye ulaştı | Çalışmaz |
++| `field_replaced` | Kule başına alan sınırında eski örnek kaldırıldı | Çalışmaz |
++
++Varsayılan filtre `field_events.default_exit_reasons`; terminal yük için yetenek hem nedeni
++`exit_reasons` içine almalı hem `allow_dead: true` belirtmelidir. Ceset doğrudan hasar/durum
++almaz; açık izinli yayılım cesedi kaynak alabilir. Canlı kaçan/kaldırılan düşman hedef olarak
++verilmez; yalnız konumdan çalışan yayılım mümkündür. Alanın ilk oluşması giriş, aynı örneğin
++süre yenilenmesi yeni giriş sayılmaz. Ölüm ve kaçış temizliği süre bitiminden önce işlenir.
++
++`budgets.field_reentry_icd_s = 1.0` her **alan örneği + düşman** için giriş kabulünü sınırlar.
++ICD içinde yeniden girilirse gerçek üyelik ve gözlem sayacı güncellenir, o ziyaretin hem giriş
++hem çıkış yükü bastırılır. Böylece sınırda gidip gelerek çıkış yükü de sömürülemez. ICD alanın
++ilk kabul edilen girişinden başlar; alanlar arasında paylaşılmaz. Ölüm/kaldırma ve alan sonu
++üyelik/ICD kayıtlarını temizler; eski ziyaretçi süreleri budanır.
++
++Üyelik callback'leri oluşturma/itiş/ölümün mevcut uygulama bütçesini kullanır; aynı senkron
++olay grubunda açılan alt alanlar yeni bütçe kazanmaz. Alan olayı `field.gen + 1` ile çalışır;
++sert nesil sınırı ve mevcut yayıcı nesil sınırları korunur. Tam oyun sıfırlaması gözlem
++kuyruklarını sessizce bırakır. Godot hücre kapsamını, Python sürekli yarıçap kapsamını korur.
+ 
+ ## 4. Verici ne getirir?
+ 
+--- repo_base/rules/python/resolver.py
++++ repo/rules/python/resolver.py
+@@ -334,6 +334,9 @@
+             tgt = host_ops[-1]
+             tgt.slots.setdefault(a["slot"], []).extend(children)
+             tgt.slot_meta[a["slot"]] = {"carrier": car, "ability": a["id"], "verb": cverb}
++            for key in ("exit_reasons", "allow_dead"):
++                if key in a:
++                    tgt.slot_meta[a["slot"]][key] = a[key]
+     if depth == 0 and not out:
+         raise RecipeError("empty", canonical(n, spec))
+     if depth > 0 and not out and n.grafts:
+--- repo_base/rules/python/sim.py
++++ repo/rules/python/sim.py
+@@ -52,6 +52,13 @@
+     kind: str
+     tower: int
+     next_tick: float = 0.0
++    instance_id: int = 0
++    event_ops: dict = field(default_factory=dict)
++    event_meta: dict = field(default_factory=dict)
++    event_entries: dict = field(default_factory=dict)
++    admitted: dict = field(default_factory=dict)
++    members: dict = field(default_factory=dict)
++    reentry_until: dict = field(default_factory=dict)
+ 
+ 
+ @dataclass
+@@ -81,6 +88,10 @@
+         n = count or w["count"]
+         self.enemies = [Enemy(i, -i * w["spacing_tiles"], hp, hp) for i in range(n)]
+         self.fields: list[Field] = []
++        self.field_event_counts = {}
++        self._field_budget = None
++        self._field_seq = 0
++        self.field_events = []   # diagnostic transition records; existing combat stats stay stable
+         self.minis = []           # mini summons from grafted summon donors (decision 16)
+         self.icd = {}             # (tower, op uid) -> time the rate-limited op may run again
+         self.timers = []          # (time, seq, fn)
+@@ -165,13 +176,17 @@
+             if e.x > 18.0 and e.alive:
+                 e.leaked = True
+                 self.stats["leaked"] += 1
++                self.remove_enemy_from_fields(e, "leaked")
+         # fields (overlapping fields of the same kind+tower do not stack: one hit per enemy per tick)
+         touched = set()
+         for f in list(self.fields):
+             f.left -= dt
+             if f.left <= 0:
+-                self.fields.remove(f)
++                self.remove_field(f, "field_expired")
+                 continue
++            if f not in self.fields:
++                continue
++            self.sync_field(f)
+             if f.kind == "whirlpool":
+                 pass
+             if self.t + 1e-9 >= f.next_tick:
+@@ -461,6 +476,7 @@
+ 
+     def kill(self, e: Enemy, ctx: Ctx):
+         e.alive = False
++        self.remove_enemy_from_fields(e, "died", event_budget=ctx.budget)
+         self.stats["kills"] += 1
+         self.stats["stones"] += 1
+         self.stats["mana"] += SPEC["economy"]["mana_per_kill"]
+@@ -659,6 +675,9 @@
+     # -- movement
+     def move(self, e: Enemy, dist, forced: bool, ctx=None):
+         e.x += dist if not forced else -dist
++        event_budget = ctx.budget if ctx is not None else self._field_budget if self._field_budget is not None else {"left": BUD["applications_per_root_event"]}
++        for f in list(self.fields):
++            self.sync_field(f, "pushed_out" if forced else "walked_out", event_budget=event_budget, moved_enemy=e)
+         for key, v in list(e.st.items()):
+             if key[0] == "bleed" and e.alive:
+                 p = v["op"].params
+@@ -704,16 +723,114 @@
+     def make_field(self, x, o, ctx: Ctx):
+         p = o.params
+         nat = [_inline_op(n, o) for n in p.get("native", [])]
++        event_ops, event_meta, event_entries = {}, {}, {}
++        for slot, children in o.slots.items():
++            carrier = o.slot_meta.get(slot, {}).get("carrier", slot)
++            if carrier in ("field_enter", "field_exit"):
++                event_ops.setdefault(carrier, []).extend(children)
++                event_meta[carrier] = o.slot_meta.get(slot, {})
++                event_entries.setdefault(carrier, []).append({"ops":children, "meta":o.slot_meta.get(slot, {})})
+         self.add_field(Field(x, p["r"], p["dur"], nat, o.slots.get("field", []), ctx.gen, p["kind"], ctx.tower,
+-                             next_tick=self.t), "hit")
+-
+-    def add_field(self, f: Field, origin: str):
++                             next_tick=self.t, event_ops=event_ops, event_meta=event_meta, event_entries=event_entries), "hit", event_budget=ctx.budget)
++
++    def add_field(self, f: Field, origin: str, event_budget=None):
+         mine = [x for x in self.fields if x.tower == f.tower]
+-        if len(mine) >= BUD["fields_per_tower"]:
+-            self.fields.remove(mine[0])
++        while len(mine) >= BUD["fields_per_tower"]:
++            self.remove_field(mine[0], "field_replaced", event_budget=event_budget)
++            mine = [x for x in self.fields if x.tower == f.tower]
++        self._field_seq += 1
++        f.instance_id = self._field_seq
+         self.fields.append(f)
++        self.sync_field(f, event_budget=event_budget)
+         self.stats["fields"][f.kind] = self.stats["fields"].get(f.kind, 0) + 1
+         self.stats["fields_from"][origin] = self.stats["fields_from"].get(origin, 0) + 1
++
++    def field_transition(self, f, e, entering, reason, budget=None):
++        # Membership is committed before dispatch: nested movement/removal cannot repeat it.
++        if entering:
++            f.members[e.id] = e
++            f.admitted[e.id] = self.t + 1e-9 >= f.reentry_until.get(e.id, -1)
++            if f.admitted[e.id]:
++                f.reentry_until[e.id] = self.t + BUD.get("field_reentry_icd_s", 1.0)
++        else:
++            f.members.pop(e.id, None)
++        carrier = "field_enter" if entering else "field_exit"
++        count_key = carrier if entering else "field_exit." + reason
++        self.field_event_counts[count_key] = self.field_event_counts.get(count_key, 0) + 1
++        self.field_events.append({"field": f.instance_id, "enemy": e.id, "carrier": carrier,
++                                  "reason": reason, "time": self.t})
++        admitted = f.admitted.get(e.id, True) if entering else f.admitted.pop(e.id, True)
++        if not admitted:
++            return
++        entries = f.event_entries.get(carrier, [{"ops":f.event_ops.get(carrier, []),
++                                                  "meta":f.event_meta.get(carrier, {})}])
++        config = SPEC.get("field_events", {})
++        previous_budget = self._field_budget
++        self._field_budget = previous_budget if previous_budget is not None else budget if budget is not None else {"left": BUD["applications_per_root_event"]}
++        try:
++            for entry in entries:
++                ops, meta = entry["ops"], entry["meta"]
++                if not entering and reason not in meta.get("exit_reasons", config.get("default_exit_reasons", ["walked_out", "pushed_out", "field_expired"])):
++                    continue
++                if not ops or f.gen + 1 > BUD.get("max_generation_hard", 8):
++                    continue
++                terminal = reason in ("died", "leaked", "despawned")
++                if terminal or not e.alive or e.leaked:
++                    if not meta.get("allow_dead", config.get("allow_dead", False)):
++                        continue
++                    target = e if not e.alive else None
++                else:
++                    target = e
++                self.run_event(ops, target, e.x, Ctx(f.gen + 1, self._field_budget,
++                               tower=f.tower, tag=carrier), carrier=carrier)
++        finally:
++            self._field_budget = previous_budget
++
++    def sync_field(self, f, reason="walked_out", event_budget=None, moved_enemy=None):
++        if f not in self.fields:
++            return
++        budget = event_budget if event_budget is not None else {"left": BUD["applications_per_root_event"]}
++        if moved_enemy is None:
++            for eid, deadline in list(f.reentry_until.items()):
++                if eid not in f.members and deadline <= self.t + 1e-9:
++                    f.reentry_until.pop(eid, None)
++            current = {e.id: e for e in self.alive() if abs(e.x - f.x) <= f.r}
++            previous = list(f.members.items())
++        else:
++            e = moved_enemy
++            current = {e.id:e} if e.alive and not e.leaked and abs(e.x - f.x) <= f.r else {}
++            previous = [(e.id, e)] if e.id in f.members else []
++        for eid, e in previous:
++            if eid not in current:
++                why = "despawned" if moved_enemy is None and e not in self.enemies else "died" if not e.alive else "leaked" if e.leaked else reason
++                self.field_transition(f, e, False, why, budget)
++                if why in ("died", "leaked", "despawned"):
++                    f.reentry_until.pop(e.id, None)
++                    f.admitted.pop(e.id, None)
++        for eid, e in current.items():
++            if f not in self.fields:
++                break
++            if eid not in f.members and e.alive and not e.leaked and (moved_enemy is not None or e in self.enemies) and abs(e.x - f.x) <= f.r:
++                self.field_transition(f, e, True, "entered", budget)
++
++    def remove_enemy_from_fields(self, e, reason="despawned", event_budget=None):
++        budget = self._field_budget if self._field_budget is not None else event_budget if event_budget is not None else {"left": BUD["applications_per_root_event"]}
++        for f in list(self.fields):
++            if e.id in f.members:
++                self.field_transition(f, e, False, reason, budget)
++            if reason in ("died", "leaked", "despawned"):
++                f.reentry_until.pop(e.id, None)
++                f.admitted.pop(e.id, None)
++
++    def remove_field(self, f, reason="despawned", event_budget=None):
++        if f not in self.fields:
++            return
++        self.fields.remove(f)
++        budget = event_budget if event_budget is not None else {"left": BUD["applications_per_root_event"]}
++        for e in list(f.members.values()):
++            self.field_transition(f, e, False, reason, budget)
++        f.reentry_until.clear()
++        f.admitted.clear()
+ 
+     # -- propagators (carry the event payload to new targets)
+     def propagate(self, p, carry, target, pos, ctx: Ctx):
+--- repo_base/scripts/combat.gd
++++ repo/scripts/combat.gd
+@@ -11,6 +11,9 @@
+ var game                      # game.gd (now, enemies, add_mana, add_stones, vfx)
+ var BUD: Dictionary
+ var INTER: Dictionary = {}
++var membership
++var field_policy: Dictionary
++var field_event_counts: Dictionary = {}
+ var fields: Array = []        # Dictionaries
+ var damage_total := 0.0
+ var _fid := 0
+@@ -30,6 +33,9 @@
+ func _init(g, spec_dict: Dictionary) -> void:
+ 	game = g
+ 	BUD = spec_dict.budgets
++	field_policy = spec_dict.field_events
++	membership = preload("res://scripts/field_membership.gd").new(self)
++	field_event_counts = membership.counts
+ 	v2 = str(spec_dict.coefficients.get("model", "v1")) == "v2"
+ 	for i in spec_dict.interactions:
+ 		INTER[i.id] = i
+@@ -314,6 +320,7 @@
+ 
+ func kill(e, ctx: Dictionary) -> void:
+ 	e.alive = false
++	membership.remove_enemy(e, "died", ctx.budget)
+ 	count("kill")
+ 	if game.now < e.frozen_until:
+ 		count("kill_frozen")
+@@ -568,10 +575,13 @@
+ 
+ # ------------------------------------------------------------------ movement
+ 
+-func move(e, dist: float, forced: bool) -> void:
++func move(e, dist: float, forced: bool, event_budget = null) -> void:
+ 	e.s += -dist if forced else dist
+ 	e.s = maxf(e.s, 0.0)
+-	e.sync_position()          # follow-on propagation (chains, fields) must see the post-move position
++	e.sync_position()
++	if not fields.is_empty():
++		membership.moved(e, forced, event_budget)
++	# follow-on propagation (chains, fields) must see the post-move position
+ 	for key in e.st.keys():
+ 		if not e.alive or not e.st.has(key):
+ 			continue
+@@ -614,7 +624,7 @@
+ 	count("push")
+ 	count("push.with_bleed" if e.has("bleed") else "push.without_bleed")
+ 	game.vfx.push(e)
+-	move(e, d, true)
++	move(e, d, true, ctx.budget)
+ 	var post := phase_ops(subs, "before_force_move", false)
+ 	if not post.is_empty() and e.alive:
+ 		run_event(post, e, e.tile_pos(), child_ctx(ctx, ctx.gen, 1.0))
+@@ -635,11 +645,24 @@
+ 		var params: Dictionary = n.duplicate()
+ 		params.erase("family")
+ 		nat.append({"family": n.family, "uid": o.uid + ".native." + n.family, "params": params, "slots": {}})
+-	add_field({"pos": pos, "r": float(p.r), "left": float(p.dur), "dur": float(p.dur), "native": nat,
+-		"expand": float(p.get("expanded", 0.0)), "subs": o.slots.get("field", []), "gen": int(ctx.gen), "kind": p.kind, "tower": ctx.tower, "next_tick": game.now})
+-
+-
+-func add_field(f: Dictionary) -> void:
++	var event_ops: Dictionary = {}
++	var event_meta: Dictionary = {}
++	var event_entries: Dictionary = {}
++	for slot in o.slots:
++		var meta: Dictionary = o.get("slot_meta", {}).get(slot, {})
++		var carrier: String = str(meta.get("carrier", slot))
++		if carrier in ["field_enter", "field_exit"]:
++			if not event_ops.has(carrier):
++				event_ops[carrier] = []
++				event_entries[carrier] = []
++			event_entries[carrier].append({"ops": o.slots[slot], "meta": meta})
++			event_ops[carrier].append_array(o.slots[slot])
++			event_meta[carrier] = meta
++	add_field({"event_entries": event_entries, "event_ops": event_ops, "event_meta": event_meta, "pos": pos, "r": float(p.r), "left": float(p.dur), "dur": float(p.dur), "native": nat,
++		"expand": float(p.get("expanded", 0.0)), "subs": o.slots.get("field", []), "gen": int(ctx.gen), "kind": p.kind, "tower": ctx.tower, "next_tick": game.now}, ctx.budget)
++
++
++func add_field(f: Dictionary, event_budget = null) -> void:
+ 	f.pos = _cellv(f.pos)
+ 	for x in fields:
+ 		if x.tower == f.tower and x.kind == f.kind and x.pos == f.pos:
+@@ -647,22 +670,33 @@
+ 			x.dur = maxf(x.dur, f.dur)
+ 			return
+ 	var mine := fields.filter(func(x): return x.tower == f.tower)
+-	if mine.size() >= int(BUD.fields_per_tower):
++	while mine.size() >= int(BUD.fields_per_tower):
+ 		var old = mine[0]
+ 		fields.remove_at(fields.find(old))
++		membership.remove(old, "field_replaced", event_budget)
+ 		game.vfx.field_end(old)
++		mine = fields.filter(func(x): return x.tower == f.tower)
+ 	_fid += 1
+ 	f.fid = _fid                       # stable identity: field dictionaries change every tick
+ 	fields.append(f)
+ 	game.vfx.field_start(f)
++	membership.add(f, event_budget)
++
++
++func remove_field_enemy(e, reason: String = "despawned") -> void:
++	membership.remove_enemy(e, reason)
+ 
+ 
+ func update_fields(dt: float) -> void:
++	if fields.is_empty():
++		return
++	membership.step()
+ 	var touched := {}
+ 	for f in fields.duplicate():
+ 		f.left -= dt
+ 		if f.left <= 0.0:
+ 			fields.remove_at(fields.find(f))
++			membership.remove(f, "field_expired")
+ 			game.vfx.field_end(f)
+ 			continue
+ 		if game.now + 0.0001 >= f.next_tick:
+--- /dev/null
++++ repo/scripts/field_membership.gd
+@@ -0,0 +1,176 @@
++extends RefCounted
++## Membership infrastructure only; never modifies field tick payloads.
++## Cell buckets avoid scanning every field for every moving actor. Expanded fields
++## retain their existing radius rule. Callbacks drain after membership is committed.
++var combat_ref: WeakRef
++var counts: Dictionary = {}
++var _cells: Dictionary = {}
++var _expanded: Array = []
++var _actors: Dictionary = {}
++var _dirty: bool = true
++var _pending: Array = []
++var _dispatching: bool = false
++
++func _init(combat) -> void:
++	combat_ref = weakref(combat)
++
++func clear() -> void:
++	_cells.clear()
++	_expanded.clear()
++	_actors.clear()
++	_pending.clear()
++	_dirty = true
++
++func invalidate() -> void:
++	_dirty = true
++
++func _index() -> void:
++	if not _dirty:
++		return
++	_cells.clear()
++	_expanded.clear()
++	for f in combat_ref.get_ref().fields:
++		if not _cells.has(f.pos):
++			_cells[f.pos] = []
++		_cells[f.pos].append(f)
++		if float(f.get("expand", 0.0)) > 0.0:
++			_expanded.append(f)
++	_dirty = false
++
++func _inside(f: Dictionary, e) -> bool:
++	var cb = combat_ref.get_ref()
++	return cb._cellv(e.tile_pos()) == f.pos or (float(f.get("expand", 0.0)) > 0.0 and (e.tile_pos() - f.pos).length() <= float(f.r))
++
++func _observe(f: Dictionary, e, carrier: String, reason: String, admitted: bool) -> void:
++	var key: String = carrier + ("." + reason if reason != "" else "")
++	counts[key] = int(counts.get(key, 0)) + 1
++	if admitted and not f.get("event_ops", {}).get(carrier, []).is_empty():
++		_pending.append({"field": f, "target": weakref(e), "pos": e.tile_pos(), "carrier": carrier, "reason": reason})
++
++func _enter(f: Dictionary, e) -> void:
++	var cb = combat_ref.get_ref()
++	var admitted: bool = cb.game.now + 0.000001 >= float(f.reentry.get(e.eid, -1.0))
++	if admitted:
++		f.reentry[e.eid] = cb.game.now + float(cb.BUD.field_reentry_icd_s)
++	f.members[e.eid] = {"target": weakref(e), "admitted": admitted}
++	if not _actors.has(e.eid):
++		_actors[e.eid] = {}
++	_actors[e.eid][f.fid] = f
++	_observe(f, e, "field_enter", "", admitted)
++
++func _exit(f: Dictionary, eid: int, reason: String) -> void:
++	if not f.members.has(eid):
++		return
++	var record: Dictionary = f.members[eid]
++	f.members.erase(eid)
++	if _actors.has(eid):
++		_actors[eid].erase(f.fid)
++		if _actors[eid].is_empty():
++			_actors.erase(eid)
++	if reason in ["died", "leaked", "despawned"]:
++		f.reentry.erase(eid)
++	var e = record.target.get_ref()
++	if e != null:
++		_observe(f, e, "field_exit", reason, bool(record.admitted))
++	else:
++		var key: String = "field_exit.despawned"
++		counts[key] = int(counts.get(key, 0)) + 1
++
++func _sync(f: Dictionary, e, forced: bool) -> void:
++	if e.alive and not e.leaked and _inside(f, e):
++		if not f.members.has(e.eid):
++			_enter(f, e)
++	elif f.members.has(e.eid):
++		_exit(f, e.eid, "leaked" if e.leaked else ("died" if not e.alive else ("pushed_out" if forced else "walked_out")))
++
++func add(f: Dictionary, event_budget = null) -> void:
++	f.members = {}
++	f.reentry = {}
++	invalidate()
++	for e in combat_ref.get_ref().game.enemies:
++		_sync(f, e, false)
++	_flush(event_budget)
++
++func remove(f: Dictionary, reason: String, event_budget = null) -> void:
++	for eid in f.members.keys():
++		_exit(f, eid, reason)
++	f.reentry.clear()
++	invalidate()
++	_flush(event_budget)
++
++func remove_enemy(e, reason: String, event_budget = null) -> void:
++	var owned: Dictionary = _actors.get(e.eid, {}).duplicate()
++	for f in owned.values():
++		_exit(f, e.eid, reason)
++	# Remove stale ICD entries too: dead/despawned actors must not accumulate.
++	for f in combat_ref.get_ref().fields:
++		f.reentry.erase(e.eid)
++	_flush(event_budget)
++
++func moved(e, forced: bool, event_budget = null) -> void:
++	_index()
++	var cb = combat_ref.get_ref()
++	var candidates: Dictionary = _actors.get(e.eid, {}).duplicate()
++	for f in _cells.get(cb._cellv(e.tile_pos()), []):
++		candidates[f.fid] = f
++	for f in _expanded:
++		candidates[f.fid] = f
++	for f in candidates.values():
++		_sync(f, e, forced)
++	_flush(event_budget)
++
++func step() -> void:
++	var cb = combat_ref.get_ref()
++	var occupants: Dictionary = {}
++	var present: Dictionary = {}
++	for e in cb.game.enemies:
++		present[e.eid] = e
++		if e.alive and not e.leaked:
++			var cell: Vector2 = cb._cellv(e.tile_pos())
++			if not occupants.has(cell):
++				occupants[cell] = []
++			occupants[cell].append(e)
++	for f in cb.fields.duplicate():
++		# Prune expired cooldowns; memory is bounded by recent visits, not all visitors.
++		for eid in f.reentry.keys():
++			if float(f.reentry[eid]) <= cb.game.now:
++				f.reentry.erase(eid)
++		for eid in f.members.keys():
++			if not present.has(eid):
++				_exit(f, eid, "despawned")
++			else:
++				_sync(f, present[eid], false)
++		var candidates: Array = cb.game.enemies if float(f.get("expand", 0.0)) > 0.0 else occupants.get(f.pos, [])
++		for e in candidates:
++			_sync(f, e, false)
++	_flush()
++
++func _flush(event_budget = null) -> void:
++	if _dispatching:
++		return
++	_dispatching = true
++	var cb = combat_ref.get_ref()
++	var budget: Dictionary = event_budget if event_budget != null else {"left": int(cb.BUD.applications_per_root_event)}
++	while not _pending.is_empty():
++		var record: Dictionary = _pending.pop_front()
++		var f: Dictionary = record.field
++		var e = record.target.get_ref()
++		if e == null or int(f.gen) + 1 > int(cb.BUD.max_generation_hard) or int(budget.left) <= 0:
++			continue
++		var entries: Array = f.get("event_entries", {}).get(record.carrier,
++			[{"ops": f.event_ops[record.carrier], "meta": f.get("event_meta", {}).get(record.carrier, {})}])
++		for entry in entries:
++			var meta: Dictionary = entry.meta
++			if record.carrier == "field_exit" and record.reason not in meta.get("exit_reasons", cb.field_policy.default_exit_reasons):
++				continue
++			var target = e
++			if not e.alive or e.leaked or record.reason == "despawned":
++				if not bool(meta.get("allow_dead", cb.field_policy.allow_dead)):
++					continue
++				if e.alive:
++					target = null # escaped/removed actors cannot receive single-target payloads
++			var ctx: Dictionary = cb.ctx_new(int(f.tower), int(f.gen) + 1, budget)
++			ctx["field_id"] = f.fid
++			ctx["field_exit_reason"] = record.reason
++			cb.run_event(entry.ops, target, record.pos, ctx)
++	_dispatching = false
+--- repo_base/scripts/game.gd
++++ repo/scripts/game.gd
+@@ -438,6 +438,7 @@
+ func _cleanup_dead() -> void:
+ 	for e in enemies.duplicate():
+ 		if not e.alive or e.leaked:
++			combat.remove_field_enemy(e, "leaked" if e.leaked else "died")
+ 			enemies.erase(e)
+ 			if not e.leaked:
+ 				vfx.particles(e.global_position + Vector3(0, 0.4, 0), Color(1, 0.9, 0.8), Color(0.6, 0.25, 0.25), 18, 2.6, 0.1, 0.5)
+@@ -450,6 +451,7 @@
+ 
+ func _leak(e) -> void:
+ 	e.leaked = true
++	combat.remove_field_enemy(e, "leaked")
+ 	combat.count("leak")
+ 	if sandbox:                               # tools/sandbox.gd: the castle never falls
+ 		return
+@@ -1054,6 +1056,7 @@
+ 	for f in combat.fields:
+ 		vfx.field_end(f)
+ 	combat.fields.clear()
++	combat.membership.clear()
+ 	combat.minis.clear()
+ 	for i in INV_SIZE:
+ 		inventory[i] = null
+--- repo_base/scripts/rune_lib.gd
++++ repo/scripts/rune_lib.gd
+@@ -393,6 +393,9 @@
+ 				tgt.slots[a.slot] = []
+ 			tgt.slots[a.slot].append_array(children)
+ 			tgt.slot_meta[a.slot] = {"carrier": car, "ability": a.id, "verb": cverb}
++			for option in ["exit_reasons", "allow_dead"]:
++				if a.has(option):
++					tgt.slot_meta[a.slot][option] = a[option]
+ 	for op in order:
+ 		if op.params.get("mini", 0):
+ 			op.slots["attack"] = _mini_attack(out)
+--- repo_base/tests/manual/compile_dump.gd
++++ repo/tests/manual/compile_dump.gd
+@@ -4,13 +4,28 @@
+ 
+ func _init() -> void:
+ 	var a := OS.get_cmdline_user_args()
+-	var rl = load("res://scripts/rune_lib.gd").new("res://data/rune_mechanics_v1.json")
++	var rl = load("res://scripts/rune_lib.gd").new(a[2] if a.size() > 2 else "res://data/rune_mechanics_v1.json")
++	if a.size() > 2:
++		# Fixture-only names; no shipped locale keys or UI are added.
++		for rid in rl.spec.runes:
++			for ability in rl.spec.runes[rid].abilities:
++				if not rl._locale.runes[rid].abilities.has(ability.id):
++					rl._locale.runes[rid].abilities[ability.id] = {"name": ability.tr, "desc": "test"}
+ 	var recipes = JSON.parse_string(FileAccess.get_file_as_string(a[0]))
+ 	var out := {}
+ 	for r in recipes:
+ 		var c: Dictionary = rl.compile_recipe(r)
+ 		out[r] = rl.to_json(c) if not c.has("error") else {"error": c.error.code}
++		if a.size() > 2 and not c.has("error"):
++			_slot_metadata(c.ops, out[r].ops)
+ 	var f := FileAccess.open(a[1], FileAccess.WRITE)
+ 	f.store_string(JSON.stringify(out))
+ 	f.close()
+ 	quit(0)
++
++
++func _slot_metadata(ops: Array, serialized: Array) -> void:
++	for i in ops.size():
++		serialized[i]["slot_meta"] = ops[i].slot_meta
++		for slot in ops[i].slots:
++			_slot_metadata(ops[i].slots[slot], serialized[i].slots[slot])
+--- repo_base/tests/python/compiler_parity.py
++++ repo/tests/python/compiler_parity.py
+@@ -1,6 +1,7 @@
+ #!/usr/bin/env python3
+ """Cross-engine compiler parity for every base/ability/donor and nested cases."""
+ from pathlib import Path
++import copy
+ import json
+ import math
+ import os
+@@ -73,7 +74,43 @@
+             failures.append({'recipe': recipe, 'python': expected, 'godot': actual.get(recipe)})
+     (artifacts/'parity-failures.json').write_text(json.dumps(failures, indent=2))
+     print(f'compiler parity: {len(recipes)-len(failures)}/{len(recipes)} recipes passed')
+-    return bool(failures)
++    # Test-only mechanics specification: shipped abilities stay untouched.
++    spec = copy.deepcopy(resolver.SPEC)
++    rune = spec['runes']['fire']
++    rune['ops']['test_field'] = dict(family='CreateGroundField', r=1, dur=2, kind='test', native=[])
++    for carrier in ('field_enter', 'field_exit'):
++        rune['abilities'].append(dict(id='test_'+carrier, grade=5, tr='test', ops=['test_field'],
++            slot='custom_'+carrier, carrier=carrier, exit_reasons=['died'], allow_dead=True))
++    rune['ability_by_id'] = {a['id']: a for a in rune['abilities']}
++    cases = ['fire5{test_'+carrier+':['+donor+'3]}'
++             for carrier in ('field_enter','field_exit') for donor in spec['runes']]
++    cases += ['fire5{test_field_enter:[electric3{chain:[ice3]}],test_field_exit:[water3{push:[blood3]}]}']
++    override = artifacts/'parity-field-spec.json'
++    override.write_text(json.dumps(spec))
++    inp.write_text(json.dumps(cases))
++    out.unlink(missing_ok=True)
++    p = subprocess.run([os.environ.get('GODOT_BIN','godot'), '--headless', '--path', str(ROOT),
++                        '--script', 'res://tests/manual/compile_dump.gd', '--', str(inp), str(out), str(override)],
++                       capture_output=True, text=True, env=env, timeout=120)
++    (artifacts/'parity-field-engine.log').write_text(p.stdout+p.stderr)
++    if p.returncode or 'SCRIPT ERROR' in p.stdout+p.stderr or not out.exists():
++        raise RuntimeError('Field compiler dump failed; see parity-field-engine.log')
++    actual = json.loads(out.read_text())
++    field_failures = []
++    for recipe in cases:
++        compiled = resolver.compile_recipe(recipe, spec)
++        expected = compiled.to_json()
++        def metadata(ops, encoded):
++            for op, item in zip(ops, encoded):
++                item['slot_meta'] = op.slot_meta
++                for slot in op.slots:
++                    metadata(op.slots[slot], item['slots'][slot])
++        metadata(compiled.ops, expected['ops'])
++        if not equal(expected, actual.get(recipe)):
++            field_failures.append(dict(recipe=recipe, python=expected, godot=actual.get(recipe)))
++    (artifacts/'parity-field-failures.json').write_text(json.dumps(field_failures, indent=2))
++    print(f'field compiler parity (test-only spec): {len(cases)-len(field_failures)}/{len(cases)} recipes passed')
++    return bool(failures or field_failures)
+ 
+ 
+ if __name__ == '__main__':
+--- repo_base/tests/python/run.sh
++++ repo/tests/python/run.sh
+@@ -5,5 +5,6 @@
+ export PYTHONDONTWRITEBYTECODE=1
+ python3 tests/python/test_mechanics.py | tee tests/artifacts/python-mechanics.log
+ python3 tests/python/test_mechanics_v3.py 2>&1 | tee tests/artifacts/python-mechanics-v3.log
++python3 tests/python/test_field_events.py 2>&1 | tee tests/artifacts/python-field-events.log
+ python3 tests/python/test_monotone_v2.py | tee tests/artifacts/python-monotone.log
+ python3 tests/python/compiler_parity.py | tee tests/artifacts/python-parity.log
+--- /dev/null
++++ repo/tests/python/test_field_events.py
+@@ -0,0 +1,218 @@
++"""Infrastructure-only field lifecycle regressions; no shipped rune is rewired."""
++import copy
++import sys
++import unittest
++from unittest.mock import patch
++from pathlib import Path
++sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'rules/python'))
++import resolver
++import sim
++
++class FieldEvents(unittest.TestCase):
++    def world(self, count=1):
++        w = sim.World([], count=count)
++        for e in w.enemies:
++            e.x = 0
++        return w
++
++    def field(self, w, **kw):
++        f = sim.Field(0, 1, 10, [], [], 0, 'test', 0, **kw)
++        w.add_field(f, 'test')
++        return f
++
++    def damage(self):
++        return sim._dmg_op(1, 'fire', 'transition')
++
++    def test_independent_members_and_reasons(self):
++        w = self.world()
++        a, b = self.field(w), self.field(w)
++        self.assertEqual(len(a.members), 1)
++        w.move(w.enemies[0], 2, False)
++        self.assertFalse(a.members)
++        self.assertFalse(b.members)
++        self.assertEqual([e['reason'] for e in w.field_events].count('walked_out'), 2)
++        w.t = 2
++        w.move(w.enemies[0], 2, True)
++        w.move(w.enemies[0], 2, True)
++        self.assertEqual([e['reason'] for e in w.field_events].count('pushed_out'), 2)
++        self.assertEqual(len(w.field_events), 8)
++
++    def test_reentry_suppresses_both_payloads(self):
++        w = self.world()
++        f = self.field(w, event_ops={'field_enter':[self.damage()], 'field_exit':[self.damage()]})
++        e = w.enemies[0]
++        w.move(e, 2, False)
++        damage = w.stats['damage']
++        w.move(e, 2, True)
++        w.move(e, 2, True)
++        self.assertEqual(w.stats['damage'], damage)
++        w.t = 2
++        w.move(e, -2, True)
++        self.assertGreater(w.stats['damage'], damage)
++
++    def test_terminal_cleanup_once(self):
++        for reason in ('died','leaked','despawned'):
++            w = self.world()
++            f = self.field(w, event_ops={'field_exit':[self.damage()]})
++            w.remove_enemy_from_fields(w.enemies[0], reason)
++            w.remove_enemy_from_fields(w.enemies[0], reason)
++            self.assertFalse(f.members)
++            self.assertEqual([x['reason'] for x in w.field_events].count(reason), 1)
++            self.assertEqual(w.stats['damage'], 0)
++        for reason in ('field_expired','despawned','field_replaced'):
++            w = self.world()
++            f = self.field(w)
++            w.remove_field(f, reason)
++            w.remove_field(f, reason)
++            self.assertFalse(f.members)
++            self.assertEqual(len(w.field_events), 2)
++
++    def test_batch_budget_and_generation(self):
++        w = self.world(sim.BUD['applications_per_root_event'] + 2)
++        f = self.field(w, event_ops={'field_enter':[self.damage()]})
++        self.assertLessEqual(w.stats['applications'], sim.BUD['applications_per_root_event'])
++        self.assertEqual(len(f.members), len(w.enemies))
++        w = self.world()
++        f = sim.Field(0, 1, 1, [], [], sim.BUD['max_generation_hard'], 'test', 0,
++                      event_ops={'field_enter':[self.damage()]})
++        w.add_field(f, 'test')
++        self.assertEqual(w.stats['damage'], 0)
++
++    def test_dead_exit_can_propagate_only_when_opted_in(self):
++        w = self.world(2)
++        ops = resolver.compile_recipe('electric5').ops
++        chain = next(o for o in ops if o.family == 'ChainTransfer')
++        f = self.field(w, event_ops={'field_exit':[self.damage(), chain]},
++                       event_meta={'field_exit':{'exit_reasons':['died'], 'allow_dead':True}})
++        corpse, neighbour = w.enemies
++        before = neighbour.hp
++        corpse.alive = False
++        w.remove_enemy_from_fields(corpse, 'died')
++        self.assertEqual(corpse.hp, corpse.max_hp)
++        self.assertLess(neighbour.hp, before)
++        self.assertNotIn(corpse.id, f.members)
++
++    def test_real_kill_leak_expiry_and_removed_actor_cleanup(self):
++        w = self.world()
++        e = w.enemies[0]
++        f = self.field(w)
++        w.kill(e, sim.Ctx(0, {'left':10}))
++        self.assertFalse(f.members)
++        self.assertFalse(f.reentry_until)
++        self.assertEqual(w.field_event_counts['field_exit.died'], 1)
++        w = self.world()
++        e = w.enemies[0]
++        e.x = 18
++        f = sim.Field(18, 5, 10, [], [], 0, 'test', 0)
++        w.add_field(f, 'test')
++        w.step()
++        self.assertTrue(e.leaked)
++        self.assertFalse(f.members)
++        self.assertFalse(f.reentry_until)
++        w = self.world()
++        f = self.field(w)
++        f.left = w.dt
++        w.step()
++        self.assertNotIn(f, w.fields)
++        self.assertEqual(w.field_event_counts['field_exit.field_expired'], 1)
++        w = self.world()
++        f = self.field(w)
++        w.enemies.clear()
++        w.sync_field(f)
++        self.assertEqual(w.field_event_counts['field_exit.despawned'], 1)
++        self.assertFalse(f.reentry_until)
++
++    def test_caps_eviction_and_recursive_budget(self):
++        w = self.world()
++        first = self.field(w)
++        for _ in range(sim.BUD['fields_per_tower']):
++            self.field(w)
++        self.assertEqual(len(w.fields), sim.BUD['fields_per_tower'])
++        self.assertFalse(first.members)
++        self.assertFalse(first.reentry_until)
++        self.assertEqual(w.field_event_counts['field_exit.field_replaced'], 1)
++        w = self.world()
++        op = resolver.Op('recursive','CreateGroundField',
++                          dict(r=1, dur=2, kind='recursive', native=[]), 'fire', 1, 0, [])
++        op.slots['field_enter'] = [op]
++        with patch.dict(sim.BUD, applications_per_root_event=4, max_generation_hard=64):
++            self.field(w, event_ops={'field_enter':[op]})
++        self.assertEqual(w.stats['applications'], 4)
++        self.assertEqual(len(w.fields), 5)
++
++    def test_incoming_budget_slot_merge_and_departed_icd_cleanup(self):
++        w = self.world()
++        op = resolver.Op('field', 'CreateGroundField',
++                         dict(r=1, dur=2, kind='test', native=[]), 'fire', 1, 0, [])
++        op.slots = {'enter_a':[self.damage()], 'enter_b':[self.damage()]}
++        op.slot_meta = {k:{'carrier':'field_enter'} for k in op.slots}
++        w.make_field(0, op, sim.Ctx(0, {'left':0}))
++        f = w.fields[0]
++        self.assertEqual(len(f.event_ops['field_enter']), 2)
++        self.assertEqual(w.stats['damage'], 0)
++        w.move(w.enemies[0], 2, False)
++        self.assertIn(0, f.reentry_until)
++        w.t = 2
++        w.sync_field(f)
++        self.assertFalse(f.reentry_until)
++
++    def test_movement_batch_uses_one_budget(self):
++        w = self.world()
++        for _ in range(6):
++            self.field(w, event_ops={'field_exit':[self.damage()]})
++        with patch.dict(sim.BUD, applications_per_root_event=2):
++            w.move(w.enemies[0], 2, False)
++        self.assertEqual(w.stats['applications'], 2)
++        w = self.world()
++        self.field(w, event_ops={'field_exit':[self.damage()]})
++        w.move(w.enemies[0], 2, True, sim.Ctx(0, {'left':0}))
++        self.assertEqual(w.stats['damage'], 0)
++
++    def test_duplicate_exit_aliases_filter_metadata_independently(self):
++        for reason, expected in [('walked_out', 0.9), ('field_expired', 6.3)]:
++            w = self.world()
++            op = resolver.Op('field', 'CreateGroundField',
++                             dict(r=1, dur=2, kind='test', native=[]), 'fire', 1, 0, [])
++            op.slots = {'walk':[self.damage()], 'expire':[sim._dmg_op(7,'fire','expiry')]}
++            op.slot_meta = {'walk':{'carrier':'field_exit', 'exit_reasons':['walked_out']},
++                            'expire':{'carrier':'field_exit', 'exit_reasons':['field_expired']}}
++            w.make_field(0, op, sim.Ctx(0, {'left':10}))
++            f = w.fields[0]
++            if reason == 'walked_out':
++                w.move(w.enemies[0], 2, False)
++            else:
++                w.remove_field(f, reason)
++            self.assertAlmostEqual(w.stats['damage'], expected)
++
++    def test_push_only_classifies_the_moved_actor(self):
++        w = self.world(2)
++        f = self.field(w)
++        other, pushed = w.enemies
++        other.x = 3  # external position change is discovered by the regular field sweep
++        w.move(pushed, 2, True)
++        exits = [x for x in w.field_events if x['carrier']=='field_exit']
++        self.assertEqual([(x['enemy'], x['reason']) for x in exits], [(pushed.id, 'pushed_out')])
++        self.assertIn(other.id, f.members)
++        w.sync_field(f)
++        self.assertEqual(w.field_events[-1]['reason'], 'walked_out')
++        self.assertEqual(w.field_events[-1]['enemy'], other.id)
++
++    def test_compiler_metadata_test_only_spec(self):
++        spec = copy.deepcopy(resolver.SPEC)
++        rune = spec['runes']['fire']
++        field_key = 'test_field'
++        rune['ops'][field_key] = dict(family='CreateGroundField', r=1, dur=2, kind='test', native=[])
++        for event in ('field_enter','field_exit'):
++            spec['carriers'].setdefault(event, copy.deepcopy(spec['carriers']['projectile_hit']))
++            rune['abilities'].append(dict(id='test_'+event, grade=5, tr='test', ops=[field_key],
++                slot=event, carrier=event, exit_reasons=['died'], allow_dead=True))
++        node = resolver.Node('fire',5, {'test_field_enter':[resolver.Node('fire',1)],
++                                     'test_field_exit':[resolver.Node('fire',1)]})
++        compiled = resolver.compile_recipe(node,spec)
++        f = next(o for o in compiled.ops if o.family=='CreateGroundField')
++        self.assertEqual(set(f.slots) & {'field_enter','field_exit'}, {'field_enter','field_exit'})
++        self.assertTrue(f.slot_meta['field_exit']['allow_dead'])
++        self.assertEqual(f.slot_meta['field_exit']['exit_reasons'], ['died'])
++
++if __name__ == '__main__':
++    unittest.main()
+--- /dev/null
++++ repo/tests/test_field_events.gd
+@@ -0,0 +1,227 @@
++extends RefCounted
++## M09 infrastructure only: authored event slots; no existing rune is rewired.
++
++func _enemy(game, along := 8.0):
++	game._spawn("normal")
++	var e = game.enemies.back()
++	e.hp = 1000000.0
++	e.armor = 0.0
++	e.s = along
++	e.sync_position()
++	return e
++
++func _op(payload: Array, reasons: Array = ["walked_out", "pushed_out", "field_expired"], allow_dead := false) -> Dictionary:
++	return {"family": "CreateGroundField", "uid": "m09.fixture", "depth": 0,
++		"params": {"kind": "m09", "r": 0.1, "dur": 20.0, "native": []},
++		"slots": {"field_enter": payload, "field_exit": payload},
++		"slot_meta": {"field_enter": {"carrier": "field_enter"},
++			"field_exit": {"carrier": "field_exit", "exit_reasons": reasons, "allow_dead": allow_dead}}}
++
++func _reset(cb) -> void:
++	cb.membership.clear()
++	cb.fields.clear()
++	cb.membership.invalidate()
++	for old in cb.game.enemies:
++		old.alive = false
++	cb.field_event_counts.clear()
++	cb.stats.clear()
++
++func run(game, t) -> void:
++	var cb = game.combat
++	game.start_wave()
++	_reset(cb)
++	var payload: Array = game.rl.compile_recipe("stone1").ops.filter(func(o): return o.family == "Damage")
++	var e = _enemy(game)
++	cb.make_field(e.tile_pos(), _op(payload), cb.ctx_new(901))
++	cb.update_fields(0.0)
++	var hp_enter: float = e.hp
++	t.check(cb.field_event_counts.get("field_enter", 0) == 1 and hp_enter < 1000000.0, "M09 initial membership emits one enter payload")
++	cb.update_fields(0.0)
++	cb.update_fields(0.1)
++	t.check(e.hp == hp_enter and cb.field_event_counts.get("field_enter", 0) == 1, "M09 stationary member does not repeat enter or payload")
++	cb.move(e, 2.0, true)
++	var hp_exit: float = e.hp
++	t.check(cb.field_event_counts.get("field_exit.pushed_out", 0) == 1 and hp_exit < hp_enter, "M09 forced move synchronously exits once")
++	cb.update_fields(0.0)
++	t.check(e.hp == hp_exit, "M09 following field step cannot duplicate forced exit")
++	cb.move(e, 2.0, false)
++	cb.move(e, 2.0, true)
++	t.check(cb.field_event_counts.get("field_enter", 0) == 2 and cb.field_event_counts.get("field_exit.pushed_out", 0) == 2, "M09 ICD still observes denied membership transitions")
++	t.check(e.hp == hp_exit, "M09 denied reentry suppresses both enter and matching exit payload")
++	game.now += 1.01
++	cb.move(e, 2.0, false)
++	t.check(e.hp < hp_exit, "M09 reentry after ICD delivers enter again")
++	cb.move(e, 2.0, false)
++	t.check(cb.field_event_counts.get("field_exit.walked_out", 0) == 1, "M09 ordinary movement reports walked_out")
++
++	_reset(cb)
++	e = _enemy(game)
++	cb.make_field(e.tile_pos(), _op(payload, ["died"]), cb.ctx_new(902))
++	cb.update_fields(0.0)
++	var before_death: float = e.hp
++	cb.kill(e, cb.ctx_new(902))
++	cb.update_fields(0.0)
++	t.check(cb.field_event_counts.get("field_exit.died", 0) == 1, "M09 death inside exits exactly once")
++	t.check(e.hp == before_death, "M09 default terminal exit skips payload")
++
++	_reset(cb)
++	e = _enemy(game)
++	cb.make_field(e.tile_pos(), _op(payload), cb.ctx_new(903))
++	cb.update_fields(0.0)
++	var before_expiry: float = e.hp
++	cb.update_fields(21.0)
++	cb.update_fields(0.0)
++	t.check(cb.fields.is_empty() and cb.field_event_counts.get("field_exit.field_expired", 0) == 1, "M09 expiry flushes membership once")
++	t.check(e.hp < before_expiry, "M09 authored expiry exit delivers payload to living member")
++
++	_reset(cb)
++	e = _enemy(game)
++	cb.make_field(e.tile_pos(), _op(payload), cb.ctx_new(904))
++	cb.update_fields(0.0)
++	var before_leak: float = e.hp
++	game._leak(e)
++	cb.update_fields(0.0)
++	t.check(cb.field_event_counts.get("field_exit.leaked", 0) == 1 and e.hp == before_leak, "M09 leak cleans membership without default payload")
++
++	_reset(cb)
++	e = _enemy(game)
++	cb.make_field(e.tile_pos(), _op(payload), cb.ctx_new(905))
++	cb.update_fields(0.0)
++	cb.remove_field_enemy(e)
++	cb.remove_field_enemy(e)
++	t.check(cb.field_event_counts.get("field_exit.despawned", 0) == 1, "M09 explicit removal is idempotent")
++
++	_reset(cb)
++	e = _enemy(game)
++	var capped: Dictionary = cb.ctx_new(906, int(cb.BUD.max_generation_hard))
++	cb.make_field(e.tile_pos(), _op(payload), capped)
++	cb.update_fields(0.0)
++	t.check(e.hp == 1000000.0 and cb.field_event_counts.get("field_enter", 0) == 1, "M09 event child obeys generation hard cap while observing membership")
++
++	_reset(cb)
++	e = _enemy(game)
++	var legacy := _op(payload)
++	legacy.slots = {}
++	legacy.slot_meta = {}
++	cb.make_field(e.tile_pos(), legacy, cb.ctx_new(907))
++	cb.update_fields(0.0)
++	cb.move(e, 2.0, true)
++	t.check(e.hp == 1000000.0, "M09 legacy fields without new slots gain no payload")
++
++	_reset(cb)
++	var capacity: int = int(cb.BUD.applications_per_root_event)
++	var crowd: Array = []
++	for i in capacity + 2:
++		crowd.append(_enemy(game))
++	cb.make_field(crowd[0].tile_pos(), _op(payload), cb.ctx_new(908))
++	var damaged := 0
++	for actor in crowd:
++		if actor.hp < 1000000.0:
++			damaged += 1
++	t.check(damaged == capacity and cb.field_event_counts.get("field_enter", 0) == capacity + 2, "M09 batch shares budget but records every member", str(damaged))
++
++	# Creating another field from a callback cannot mint a fresh root budget.
++	_reset(cb)
++	e = _enemy(game)
++	var nested_field := _op(payload)
++	nested_field.params.kind = "m09_nested"
++	var recursive_payload: Array = payload.duplicate()
++	recursive_payload.append(nested_field)
++	var one_application: Dictionary = cb.ctx_new(910)
++	one_application.budget.left = 1
++	cb.make_field(e.tile_pos(), _op(recursive_payload), one_application)
++	var single_damage: float = 1000000.0 - hp_enter
++	t.check(is_equal_approx(1000000.0 - e.hp, single_damage) and one_application.budget.left == 0, "M09 nested field creation shares exhausted callback budget")
++	t.check(cb.fields.size() == 2 and cb.field_event_counts.get("field_enter", 0) == 2, "M09 recursive field still observes its member after budget exhaustion")
++
++	# Explicit terminal opt-in may propagate from a corpse; default gating cannot.
++	for opt_in in [false, true]:
++		_reset(cb)
++		e = _enemy(game)
++		var neighbor = _enemy(game, 8.3)
++		var chain: Dictionary = game.rl.compile_recipe("electric3{chain:[stone1]}").ops.filter(func(o): return o.family == "ChainTransfer")[0]
++		var terminal := _op([], ["died"], opt_in)
++		terminal.slots.field_exit = [chain]
++		cb.make_field(e.tile_pos(), terminal, cb.ctx_new(909))
++		cb.kill(e, cb.ctx_new(909))
++		t.check((neighbor.hp < 1000000.0) == opt_in, "M09 terminal propagation requires explicit allow_dead=" + str(opt_in))
++
++	# Multiple authored aliases retain independent filters even on one carrier.
++	_reset(cb)
++	e = _enemy(game)
++	var stronger: Array = payload.duplicate(true)
++	stronger[0].params.amount *= 3.0
++	var aliases := _op([])
++	aliases.slots = {"on_walk": payload, "on_expiry": stronger}
++	aliases.slot_meta = {"on_walk": {"carrier": "field_exit", "exit_reasons": ["walked_out"]},
++		"on_expiry": {"carrier": "field_exit", "exit_reasons": ["field_expired"]}}
++	cb.make_field(e.tile_pos(), aliases, cb.ctx_new(911))
++	cb.move(e, 2.0, false)
++	t.check(is_equal_approx(1000000.0 - e.hp, single_damage), "M09 same-carrier aliases run only walked_out payload once")
++	game.now += 1.01
++	cb.move(e, 2.0, true)
++	cb.update_fields(21.0)
++	t.check(is_equal_approx(1000000.0 - e.hp, single_damage * 4.0), "M09 same-carrier aliases run only expiry payload once")
++
++	_reset(cb)
++	e = _enemy(game)
++	cb.make_field(e.tile_pos(), _op([], ["field_replaced"]), cb.ctx_new(912))
++	var evicted: Dictionary = cb.fields[0]
++	for i in int(cb.BUD.fields_per_tower):
++		var replacement := _op([])
++		replacement.params.kind = "m09_cap_" + str(i)
++		cb.make_field(e.tile_pos(), replacement, cb.ctx_new(912))
++	t.check(cb.fields.size() == int(cb.BUD.fields_per_tower) and cb.field_event_counts.get("field_exit.field_replaced", 0) == 1, "M09 actual tower field cap emits replacement exit")
++	t.check(evicted.members.is_empty() and evicted.reentry.is_empty(), "M09 evicted field releases member and cooldown state")
++
++	for freed in [false, true]:
++		_reset(cb)
++		e = _enemy(game)
++		cb.make_field(e.tile_pos(), _op([]), cb.ctx_new(913))
++		var orphan: Dictionary = cb.fields[0]
++		game.enemies.erase(e)
++		if freed:
++			e.free()
++		cb.update_fields(0.0)
++		cb.update_fields(0.0)
++		t.check(orphan.members.is_empty() and orphan.reentry.is_empty() and cb.field_event_counts.get("field_exit.despawned", 0) == 1, "M09 absent actor cleaned exactly once freed=" + str(freed))
++		if not freed:
++			e.free()
++
++	_reset(cb)
++	e = _enemy(game)
++	cb.make_field(e.tile_pos(), _op([]), cb.ctx_new(914))
++	var visited: Dictionary = cb.fields[0]
++	cb.move(e, 2.0, false)
++	t.check(visited.reentry.has(e.eid), "M09 departed visitor retains active ICD")
++	game.now += 1.01
++	cb.update_fields(0.0)
++	t.check(visited.reentry.is_empty(), "M09 expired visitor cooldown is pruned")
++
++	_reset(cb)
++	e = _enemy(game)
++	var exhausted: Dictionary = cb.ctx_new(915)
++	exhausted.budget.left = 0
++	cb.make_field(e.tile_pos(), _op(payload), exhausted)
++	t.check(e.hp == 1000000.0 and cb.field_event_counts.get("field_enter", 0) == 1, "M09 creation with exhausted incoming budget observes without payload")
++
++	# Private spec override tests arbitrary slot names routed by carrier metadata.
++	var rl = game.rl
++	var shipped: Dictionary = rl.spec
++	rl.spec = shipped.duplicate(true)
++	var rune: Dictionary = rl.spec.runes.fire
++	rune.ops["test_field"] = {"family": "CreateGroundField", "r": 1, "dur": 2, "kind": "test", "native": []}
++	for carrier in ["field_enter", "field_exit"]:
++		var ability := {"id": "test_" + carrier, "grade": 5, "tr": "test", "ops": ["test_field"],
++			"slot": "custom_" + carrier, "carrier": carrier, "exit_reasons": ["died"], "allow_dead": true}
++		rune.abilities.append(ability)
++		rune.ability_by_id[ability.id] = ability
++	var program: Dictionary = rl.compile_recipe("fire5{test_field_enter:[stone1],test_field_exit:[stone1]}")
++	var authored: Array = program.ops.filter(func(o): return o.family == "CreateGroundField")
++	t.check(authored.size() == 1, "M09 private compiler fixture authors one field")
++	if authored.size() == 1:
++		var field: Dictionary = authored[0]
++		t.check(field.slots.has("custom_field_enter") and field.slot_meta.custom_field_enter.carrier == "field_enter", "M09 arbitrary enter slot retains carrier")
++		t.check(field.slot_meta.custom_field_exit.exit_reasons == ["died"] and field.slot_meta.custom_field_exit.allow_dead, "M09 compiler preserves terminal exit filters and opt-in")
++	rl.spec = shipped
++	t.finish()

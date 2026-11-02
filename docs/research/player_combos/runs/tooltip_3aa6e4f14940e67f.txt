@@ -1,0 +1,7 @@
+Godot Engine v4.7.2.stable.arch_linux.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+
+Golem G5
+• Golem Punch: Summons a golem for 15 s; it walks to the nearest enemy and deals 25 physical damage every second.
+• Stone Skin: Golems take 10% less damage.
+• Ground Slam: Every 3 hits, slams the ground within 0.7 tiles.
+COST 1220 mana (runes 1220 + graft fees 0), 1 runes, 0 graft steps

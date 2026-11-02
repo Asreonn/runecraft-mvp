@@ -1,0 +1,90 @@
+{
+ "damage": {
+  "dps": 17.98,
+  "total": 1439.1
+ },
+ "density": {
+  "alive_avg": 47.71,
+  "enemies_in_tower_range_avg": 9.65,
+  "gap_tiles_avg": 0.82,
+  "neighbours_within_chain_range_avg": 4.22
+ },
+ "enemies": {
+  "alive_end": 66,
+  "hp_base": 60.0,
+  "kill_rate_per_s": 0.11,
+  "killed": 9,
+  "leaked": 32,
+  "spawned": 108
+ },
+ "events": {
+  "dmg.ice": 1439.1,
+  "freeze": 16.0,
+  "freeze.depth0": 85.0,
+  "freeze_nova": 69.0,
+  "kill": 9.0,
+  "kill_after_thaw": 2.0,
+  "kill_frozen": 7.0,
+  "leak": 32.0,
+  "real_damage": 1347.3,
+  "real_damage.ice": 1347.3,
+  "shard": 21.0,
+  "shard_hit": 13.0,
+  "shard_miss": 8.0,
+  "status.cold": 44.0,
+  "status.cold.depth0": 44.0,
+  "status.slow": 44.0,
+  "status.slow.depth0": 44.0,
+  "tower.0": 1439.1
+ },
+ "experiment": {
+  "_research": {
+   "intent": "Saf kırık sonucu diğer tohumlarda.",
+   "prototype": "00+00b+01+02+03+04; behavior selected by spec"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 60.0,
+   "interval": 5.1,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 6.0,
+   "pack_gap": 0.18
+  },
+  "seed": 17.0,
+  "spec": {
+   "runes.ice.grades.3.cold_threshold": 2.0,
+   "runes.ice.grades.3.freeze": 1.6,
+   "runes.ice.grades.4.cold_threshold": 2.0,
+   "runes.ice.grades.4.freeze": 1.7,
+   "runes.ice.grades.5.cold_threshold": 2.0,
+   "runes.ice.grades.5.freeze": 1.8
+  },
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "ice5"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {},
+ "real_damage_dps": 16.83,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    10
+   ],
+   "damage": 1439.1,
+   "dps": 17.98,
+   "path_s": 6.5,
+   "recipe": "ice5"
+  }
+ ]
+}

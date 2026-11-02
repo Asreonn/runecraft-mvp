@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.arch_linux.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+
+Hive G5  · 4 grafts, depth 2
+• Beetle Bite: Creates a hive for 16 s; up to 5 beetles, 9 damage per bite.
+    ↳ Water G5 — on each summon attack: 15.8 water damage; wet for 4 s; push back 0.5 tiles; 0.4-tile area (18%)
+        [Water · Wave]
+        ↳ Blood G5 — on each target in the area: bleed 8.3/tile (5 s), up to 4 intensity, at maximum intensity: rupture 21.3
+    ↳ Stone G5 — on each summon attack: 21.6 physical damage; armor −17% (3 s); 3 fragments (36%); stun for 0.4 s
+    ↳ Light G5 — on each summon attack: 15.1 light damage; blind for 2 s; pierce: 2 (×0.4); illuminated: +12.8% damage taken (3 s)
+• Brood: Beetles that kill spawn another beetle (up to +2).
+• Swarm Focus: Beetles attack a single marked target together.
+COST 4944 mana (runes 4820 + graft fees 124), 5 runes, 4 graft steps

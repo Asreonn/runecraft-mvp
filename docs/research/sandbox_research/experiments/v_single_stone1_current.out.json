@@ -1,0 +1,71 @@
+{
+ "damage": {
+  "dps": 5.67,
+  "total": 453.6
+ },
+ "density": {
+  "alive_avg": 47.14,
+  "enemies_in_tower_range_avg": 11.62,
+  "gap_tiles_avg": 0.86,
+  "neighbours_within_chain_range_avg": 2.47
+ },
+ "enemies": {
+  "alive_end": 66,
+  "hp_base": 14.0,
+  "kill_rate_per_s": 0.04,
+  "killed": 3,
+  "leaked": 36,
+  "spawned": 106
+ },
+ "events": {
+  "dmg.physical": 453.6,
+  "kill": 3.0,
+  "leak": 36.0,
+  "real_damage": 420.0,
+  "real_damage.physical": 420.0,
+  "tower.0": 453.6
+ },
+ "experiment": {
+  "_research": {
+   "intent": "Erken oyunda tek hedefli öldürme oranını da koruyor mu?",
+   "prototype": "00+00b+01+02+03+04; only spec-enabled behaviors active"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 14.0,
+   "interval": 0.85,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 1.0,
+   "pack_gap": 0.18
+  },
+  "seed": 3.0,
+  "spec": {},
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "stone1"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {},
+ "real_damage_dps": 5.25,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "damage": 453.6,
+   "dps": 5.67,
+   "path_s": 8.5,
+   "recipe": "stone1"
+  }
+ ]
+}

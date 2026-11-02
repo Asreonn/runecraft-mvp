@@ -1,0 +1,134 @@
+[
+  {
+    "name": "accepted-s3-i0",
+    "ok": true,
+    "completed": 25,
+    "lost": null,
+    "gross": 13995.55,
+    "rune_income": 0.0,
+    "hp": 20,
+    "bought": 0,
+    "seconds": 49.29
+  },
+  {
+    "name": "accepted-s3-i1",
+    "ok": true,
+    "completed": 25,
+    "lost": null,
+    "gross": 25464.2,
+    "rune_income": 10543.3,
+    "hp": 20,
+    "bought": 1,
+    "seconds": 63.17
+  },
+  {
+    "name": "accepted-s3-i2",
+    "ok": true,
+    "completed": 25,
+    "lost": null,
+    "gross": 28191.72,
+    "rune_income": 13262.87,
+    "hp": 20,
+    "bought": 2,
+    "seconds": 65.78
+  },
+  {
+    "name": "accepted-s3-i3",
+    "ok": true,
+    "completed": 25,
+    "lost": null,
+    "gross": 30118.32,
+    "rune_income": 15167.27,
+    "hp": 20,
+    "bought": 3,
+    "seconds": 70.31
+  },
+  {
+    "name": "accepted-s17-i0",
+    "ok": true,
+    "completed": 25,
+    "lost": null,
+    "gross": 15208.6,
+    "rune_income": 0.0,
+    "hp": 20,
+    "bought": 0,
+    "seconds": 62.2
+  },
+  {
+    "name": "accepted-s17-i1",
+    "ok": true,
+    "completed": 25,
+    "lost": null,
+    "gross": 23529.36,
+    "rune_income": 8990.06,
+    "hp": 20,
+    "bought": 1,
+    "seconds": 59.89
+  },
+  {
+    "name": "accepted-s17-i2",
+    "ok": true,
+    "completed": 25,
+    "lost": null,
+    "gross": 27103.16,
+    "rune_income": 12537.09,
+    "hp": 20,
+    "bought": 2,
+    "seconds": 63.8
+  },
+  {
+    "name": "accepted-s17-i3",
+    "ok": true,
+    "completed": 25,
+    "lost": null,
+    "gross": 29703.47,
+    "rune_income": 15134.54,
+    "hp": 20,
+    "bought": 3,
+    "seconds": 64.75
+  },
+  {
+    "name": "accepted-s42-i0",
+    "ok": true,
+    "completed": 25,
+    "lost": null,
+    "gross": 14892.25,
+    "rune_income": 0.0,
+    "hp": 20,
+    "bought": 0,
+    "seconds": 53.03
+  },
+  {
+    "name": "accepted-s42-i1",
+    "ok": true,
+    "completed": 25,
+    "lost": null,
+    "gross": 23245.92,
+    "rune_income": 8426.19,
+    "hp": 20,
+    "bought": 1,
+    "seconds": 60.2
+  },
+  {
+    "name": "accepted-s42-i2",
+    "ok": true,
+    "completed": 25,
+    "lost": null,
+    "gross": 27883.3,
+    "rune_income": 13104.07,
+    "hp": 20,
+    "bought": 2,
+    "seconds": 59.06
+  },
+  {
+    "name": "accepted-s42-i3",
+    "ok": true,
+    "completed": 25,
+    "lost": null,
+    "gross": 30279.49,
+    "rune_income": 15481.97,
+    "hp": 20,
+    "bought": 3,
+    "seconds": 59.6
+  }
+]

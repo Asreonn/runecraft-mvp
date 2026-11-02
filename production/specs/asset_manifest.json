@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "scale_contract": "production/specs/voxel_scale.json",
+  "approval_note": "User directly selected the current standartTower.vox for the first tower design, and requested that other variants leave the active asset tree. Archived AI variants derive from the older 079189be source, not the selected 0deb8c0e source. No approval inferred from filenames.",
+  "assets": [
+    {
+      "id": "final-standartTower",
+      "path": "production/vox/final/standartTower.vox",
+      "sha256": "0deb8c0e32813991f789eb7649d7384556ddf67ebc8574148dcfcce6fe3c734f",
+      "provenance": "user",
+      "approval_status": "approved",
+      "original_path": null,
+      "derived_from": "user-standartTower",
+      "approval_evidence": [
+        "Direct user confirmation during bootstrap: vox files/standartTower.vox is the final VOX for the first tower design."
+      ],
+      "notes": "Native 40 voxel source preserved; 1x1 grid footprint.",
+      "source_model_count": 2,
+      "occupied_voxels_per_model": [
+        24676,
+        0
+      ],
+      "placement_cells": [
+        1,
+        1
+      ],
+      "world_dimensions": [
+        1.6,
+        1.6,
+        1.6
+      ]
+    },
+    {
+      "id": "user-standartTower",
+      "path": "production/vox/user/standartTower.vox",
+      "sha256": "0deb8c0e32813991f789eb7649d7384556ddf67ebc8574148dcfcce6fe3c734f",
+      "provenance": "user",
+      "approval_status": "approved",
+      "original_path": "vox files/standartTower.vox",
+      "derived_from": null,
+      "approval_evidence": [
+        "Direct user confirmation during bootstrap: vox files/standartTower.vox is the final VOX for the first tower design."
+      ],
+      "notes": "Native 40 voxel source preserved; 1x1 grid footprint."
+    },
+    {
+      "id": "final-standartTower-glb",
+      "path": "production/approved_models/standartTower.glb",
+      "sha256": "bb79b0a3ed2165e99d2e5879ab2094dfd47e091103da3269d77119256dfe805f",
+      "provenance": "ai-derived",
+      "approval_status": "approved",
+      "derived_from": "final-standartTower",
+      "source_sha256": "0deb8c0e32813991f789eb7649d7384556ddf67ebc8574148dcfcce6fe3c734f",
+      "approval_evidence": [
+        "Mechanical derivative of the directly approved VOX. Geometry, scale, pivot, winding, palette and runtime bounds verified."
+      ],
+      "vertices": 13046,
+      "triangles": 19160,
+      "material_count": 5,
+      "scale_contract_revision": 2,
+      "export_receipt": "production/approved_models/standartTower.export.json"
+    }
+  ]
+}

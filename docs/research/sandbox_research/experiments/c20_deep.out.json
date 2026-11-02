@@ -1,0 +1,85 @@
+{
+ "damage": {
+  "dps": 46.66,
+  "total": 3735.0
+ },
+ "density": {
+  "alive_avg": 47.98,
+  "enemies_in_tower_range_avg": 12.38,
+  "gap_tiles_avg": 0.83,
+  "neighbours_within_chain_range_avg": 3.94
+ },
+ "enemies": {
+  "alive_end": 66,
+  "hp_base": 84.0,
+  "kill_rate_per_s": 0.11,
+  "killed": 9,
+  "leaked": 33,
+  "spawned": 108
+ },
+ "events": {
+  "dmg.electric": 1432.13,
+  "dmg.fire": 2234.7,
+  "dmg.ice": 68.12,
+  "field_hit.fire_trail": 467.0,
+  "freeze": 79.0,
+  "freeze.depth3": 79.0,
+  "kill": 9.0,
+  "leak": 33.0,
+  "prop.ChainTransfer.hit": 546.0,
+  "prop.ChainTransfer.no_target": 1.0,
+  "prop.ChainTransfer.payload_hit": 546.0,
+  "prop.ChainTransfer.run": 274.0,
+  "real_damage": 3724.34,
+  "real_damage.electric": 1430.38,
+  "real_damage.fire": 2225.84,
+  "real_damage.ice": 68.12,
+  "status.burn": 234.0,
+  "status.cold": 364.0,
+  "status.slow": 364.0,
+  "tower.0": 3734.95
+ },
+ "experiment": {
+  "_research": {
+   "intent": "c20_deep",
+   "prototype": "00_telemetry"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 84.0,
+   "interval": 5.1,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 6.0,
+   "pack_gap": 0.18
+  },
+  "seed": 3.0,
+  "spec": {},
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "fire3{burn:[electric3{chain:[electric3{chain:[ice3]}]}]}"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {},
+ "real_damage_dps": 46.53,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "damage": 3735.0,
+   "dps": 46.66,
+   "path_s": 8.5,
+   "recipe": "fire3{burn:[electric3{chain:[electric3{chain:[ice3]}]}]}"
+  }
+ ]
+}

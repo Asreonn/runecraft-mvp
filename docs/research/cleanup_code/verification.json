@@ -1,0 +1,48 @@
+{
+  "engine": "4.7.2.stable.arch_linux.ed1daf0bf",
+  "source_scripts": 24,
+  "cleaned_scripts": 21,
+  "deleted_scripts": [
+    "ui/frame.gd",
+    "ui/glyph.gd",
+    "ui/stone_box.gd"
+  ],
+  "preload_stubs": 0,
+  "source_check_hash_parity": true,
+  "rune_lib_unchanged": true,
+  "new_warnings": [],
+  "warning_categories_checked": 41,
+  "original_warnings": 37,
+  "cleaned_warnings": 33,
+  "runs": {
+    "startup": {
+      "command": [
+        "/usr/bin/godot",
+        "--headless",
+        "--path",
+        "docs/research/cleanup_code/check",
+        "--log-file",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/docs/research/cleanup_code/final_startup.godot.log",
+        "--quit"
+      ],
+      "exit_code": 0,
+      "diagnostics": [],
+      "output": "Godot Engine v4.7.2.stable.arch_linux.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org\n\n"
+    },
+    "load": {
+      "command": [
+        "/usr/bin/godot",
+        "--headless",
+        "--path",
+        "docs/research/cleanup_code/check",
+        "--log-file",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/docs/research/cleanup_code/final_load.godot.log",
+        "--script",
+        "res://load_all.gd"
+      ],
+      "exit_code": 0,
+      "diagnostics": [],
+      "output": "Godot Engine v4.7.2.stable.arch_linux.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org\n\nPASS scripts/camera_rig.gd\nPASS scripts/combat.gd\nPASS scripts/enemy.gd\nPASS scripts/game.gd\nPASS scripts/glb.gd\nPASS scripts/grid_overlay.gd\nPASS scripts/map_gen.gd\nPASS scripts/rune_lib.gd\nPASS scripts/tower.gd\nPASS scripts/vfx.gd\nPASS scripts/world_builder.gd\nPASS ui/bar.gd\nPASS ui/craft_table.gd\nPASS ui/drag_preview.gd\nPASS ui/hud.gd\nPASS ui/rune_icon.gd\nPASS ui/skin.gd\nPASS ui/slot.gd\nPASS ui/style.gd\nPASS ui/tex_box.gd\nPASS ui/world_input.gd\nSCRIPT_CHECK scripts=21 errors=0\n"
+    }
+  }
+}

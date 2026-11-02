@@ -1,0 +1,375 @@
+{
+ "comment": "Brief section 6 test cases + section 5 combination examples, expressed as craft recipes. Keys under grafts are features of the receiving rune.",
+ "low_graft": {
+  "rune": "ates",
+  "grade": 3,
+  "grafts": {
+   "yanma": [
+    {
+     "rune": "elektrik",
+     "grade": 1
+    }
+   ]
+  }
+ },
+ "high_graft": {
+  "rune": "ates",
+  "grade": 3,
+  "grafts": {
+   "yanma": [
+    {
+     "rune": "elektrik",
+     "grade": 5
+    }
+   ]
+  }
+ },
+ "multi_feature_siblings": {
+  "rune": "ates",
+  "grade": 5,
+  "grafts": {
+   "ates_isabeti": [
+    {
+     "rune": "su",
+     "grade": 2
+    }
+   ],
+   "isi_yuku": [
+    {
+     "rune": "zehir",
+     "grade": 1
+    }
+   ],
+   "yanma": [
+    {
+     "rune": "elektrik",
+     "grade": 3
+    },
+    {
+     "rune": "zehir",
+     "grade": 2
+    },
+    {
+     "rune": "kan",
+     "grade": 1
+    }
+   ],
+   "ates_izi": [
+    {
+     "rune": "su",
+     "grade": 2
+    }
+   ]
+  }
+ },
+ "nested_fire_burn": {
+  "rune": "ates",
+  "grade": 3,
+  "grafts": {
+   "yanma": [
+    {
+     "rune": "elektrik",
+     "grade": 3,
+     "grafts": {
+      "sekme": [
+       {
+        "rune": "buz",
+        "grade": 1
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "volcano_complex": {
+  "rune": "volkan",
+  "grade": 5,
+  "grafts": {
+   "periyodik_lav": [
+    {
+     "rune": "elektrik",
+     "grade": 5
+    },
+    {
+     "rune": "ates",
+     "grade": 3
+    },
+    {
+     "rune": "buz",
+     "grade": 1
+    }
+   ]
+  }
+ },
+ "volcano_deep_chain": {
+  "rune": "volkan",
+  "grade": 3,
+  "grafts": {
+   "periyodik_lav": [
+    {
+     "rune": "elektrik",
+     "grade": 3,
+     "grafts": {
+      "sekme": [
+       {
+        "rune": "ates",
+        "grade": 3,
+        "grafts": {
+         "yanma": [
+          {
+           "rune": "buz",
+           "grade": 1
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "ice_shards_bounce": {
+  "rune": "buz",
+  "grade": 5,
+  "grafts": {
+   "buz_parcalari": [
+    {
+     "rune": "elektrik",
+     "grade": 3
+    }
+   ]
+  }
+ },
+ "water_blood": {
+  "rune": "su",
+  "grade": 3,
+  "grafts": {
+   "geri_itme": [
+    {
+     "rune": "kan",
+     "grade": 1
+    }
+   ]
+  }
+ },
+ "blood_water": {
+  "rune": "kan",
+  "grade": 1,
+  "grafts": {
+   "kanama_uygulamasi": [
+    {
+     "rune": "su",
+     "grade": 3
+    }
+   ]
+  }
+ },
+ "meteor_poison": {
+  "rune": "meteor",
+  "grade": 3,
+  "grafts": {
+   "carpma": [
+    {
+     "rune": "zehir",
+     "grade": 2
+    }
+   ]
+  }
+ },
+ "golem_fire": {
+  "rune": "golem",
+  "grade": 3,
+  "grafts": {
+   "golem_vurusu": [
+    {
+     "rune": "ates",
+     "grade": 3
+    }
+   ]
+  }
+ },
+ "hive_blood": {
+  "rune": "kovan",
+  "grade": 3,
+  "grafts": {
+   "bocek_vurusu": [
+    {
+     "rune": "kan",
+     "grade": 1
+    }
+   ]
+  }
+ },
+ "light_poison": {
+  "rune": "isik",
+  "grade": 3,
+  "grafts": {
+   "delme": [
+    {
+     "rune": "zehir",
+     "grade": 1
+    }
+   ]
+  }
+ },
+ "locked_feature_rejected": {
+  "rune": "ates",
+  "grade": 2,
+  "grafts": {
+   "yanma": [
+    {
+     "rune": "elektrik",
+     "grade": 3
+    }
+   ],
+   "isi_yuku": [
+    {
+     "rune": "kan",
+     "grade": 1
+    }
+   ]
+  }
+ },
+ "stress_24": {
+  "rune": "volkan",
+  "grade": 5,
+  "grafts": {
+   "volkan_olusturma": [
+    {
+     "rune": "tas",
+     "grade": 3,
+     "grafts": {
+      "zirh_asindirma": [
+       {
+        "rune": "kan",
+        "grade": 2
+       }
+      ]
+     }
+    }
+   ],
+   "periyodik_lav": [
+    {
+     "rune": "elektrik",
+     "grade": 5,
+     "grafts": {
+      "sekme": [
+       {
+        "rune": "buz",
+        "grade": 1
+       },
+       {
+        "rune": "ates",
+        "grade": 3,
+        "grafts": {
+         "yanma": [
+          {
+           "rune": "zehir",
+           "grade": 2
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "rune": "ates",
+     "grade": 3
+    },
+    {
+     "rune": "buz",
+     "grade": 1
+    },
+    {
+     "rune": "zehir",
+     "grade": 4,
+     "grafts": {
+      "yuk_birikimi": [
+       {
+        "rune": "kan",
+        "grade": 1
+       }
+      ]
+     }
+    },
+    {
+     "rune": "isik",
+     "grade": 2
+    },
+    {
+     "rune": "su",
+     "grade": 2
+    },
+    {
+     "rune": "meteor",
+     "grade": 1
+    }
+   ],
+   "lav_isabeti": [
+    {
+     "rune": "su",
+     "grade": 3,
+     "grafts": {
+      "geri_itme": [
+       {
+        "rune": "kan",
+        "grade": 3
+       }
+      ]
+     }
+    },
+    {
+     "rune": "meteor",
+     "grade": 2
+    },
+    {
+     "rune": "golem",
+     "grade": 3
+    }
+   ],
+   "kucuk_sicrama": [
+    {
+     "rune": "golem",
+     "grade": 1
+    },
+    {
+     "rune": "kovan",
+     "grade": 3,
+     "grafts": {
+      "bocek_vurusu": [
+       {
+        "rune": "zehir",
+        "grade": 1
+       }
+      ]
+     }
+    }
+   ],
+   "genis_puskurme": [
+    {
+     "rune": "elektrik",
+     "grade": 3
+    },
+    {
+     "rune": "isik",
+     "grade": 3,
+     "grafts": {
+      "kamasma": [
+       {
+        "rune": "buz",
+        "grade": 3
+       }
+      ]
+     }
+    },
+    {
+     "rune": "kan",
+     "grade": 5
+    }
+   ]
+  }
+ }
+}

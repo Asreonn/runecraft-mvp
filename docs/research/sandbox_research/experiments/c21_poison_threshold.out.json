@@ -1,0 +1,78 @@
+{
+ "damage": {
+  "dps": 15.4,
+  "total": 1233.0
+ },
+ "density": {
+  "alive_avg": 49.17,
+  "enemies_in_tower_range_avg": 11.89,
+  "gap_tiles_avg": 0.81,
+  "neighbours_within_chain_range_avg": 4.83
+ },
+ "enemies": {
+  "alive_end": 65,
+  "hp_base": 84.0,
+  "kill_rate_per_s": 0.04,
+  "killed": 3,
+  "leaked": 40,
+  "spawned": 108
+ },
+ "events": {
+  "dmg.electric": 32.8,
+  "dmg.poison": 1200.15,
+  "kill": 3.0,
+  "leak": 40.0,
+  "poison_max": 3.0,
+  "prop.ChainTransfer.hit": 6.0,
+  "prop.ChainTransfer.payload_hit": 6.0,
+  "prop.ChainTransfer.run": 3.0,
+  "real_damage": 1222.96,
+  "real_damage.electric": 32.8,
+  "real_damage.poison": 1190.16,
+  "status.poison": 53.0,
+  "tower.0": 1232.95
+ },
+ "experiment": {
+  "_research": {
+   "intent": "c21_poison_threshold",
+   "prototype": "00_telemetry"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 84.0,
+   "interval": 5.1,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 6.0,
+   "pack_gap": 0.18
+  },
+  "seed": 3.0,
+  "spec": {},
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "poison3{toxic_stack:[electric3]}"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {},
+ "real_damage_dps": 15.28,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "damage": 1233.0,
+   "dps": 15.4,
+   "path_s": 8.5,
+   "recipe": "poison3{toxic_stack:[electric3]}"
+  }
+ ]
+}

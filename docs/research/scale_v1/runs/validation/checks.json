@@ -1,0 +1,66 @@
+[
+  {
+    "name": "determinism baseline s03_fire3_n1",
+    "equal_json": false,
+    "result": [
+      "s03_fire3_n1",
+      "ok"
+    ],
+    "gameplay_equal_abs_tol_1e_minus9": true,
+    "pass": true,
+    "comparison_policy": "Ignore experiment.duration upper limit; compare every other field with absolute numeric tolerance 1e-9."
+  },
+  {
+    "name": "observer vs stock baseline s03_fire3_n1",
+    "returncode": 0,
+    "same_counts": true,
+    "real_total_diff": 0.05048000000002162,
+    "pass": true
+  },
+  {
+    "name": "determinism compensated40 s08_poison3_n3",
+    "equal_json": false,
+    "result": [
+      "s08_poison3_n3",
+      "ok"
+    ],
+    "gameplay_equal_abs_tol_1e_minus9": true,
+    "pass": true,
+    "comparison_policy": "Ignore experiment.duration upper limit; compare every other field with absolute numeric tolerance 1e-9."
+  },
+  {
+    "name": "observer vs stock compensated40 s08_poison3_n3",
+    "returncode": 0,
+    "same_counts": true,
+    "real_total_diff": 0.047153329928960375,
+    "pass": true
+  },
+  {
+    "name": "determinism compensated40 s08_user_combo_n3",
+    "equal_json": true,
+    "result": [
+      "s08_user_combo_n3",
+      "ok"
+    ],
+    "gameplay_equal_abs_tol_1e_minus9": true,
+    "pass": true,
+    "comparison_policy": "Ignore experiment.duration upper limit; compare every other field with absolute numeric tolerance 1e-9."
+  },
+  {
+    "name": "repo source hashes",
+    "changed": [],
+    "pass": true
+  },
+  {
+    "name": "runs/copies/pristine source hashes",
+    "changed": [],
+    "pass": true
+  },
+  {
+    "name": "runs/copies/candidate source hashes",
+    "changed": [
+      "data/rune_mechanics_v1.json"
+    ],
+    "pass": true
+  }
+]

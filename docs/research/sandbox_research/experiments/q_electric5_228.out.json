@@ -1,0 +1,77 @@
+{
+ "damage": {
+  "dps": 11.45,
+  "total": 916.5
+ },
+ "density": {
+  "alive_avg": 5.53,
+  "enemies_in_tower_range_avg": 1.34,
+  "gap_tiles_avg": 7.85,
+  "neighbours_within_chain_range_avg": 0.0
+ },
+ "enemies": {
+  "alive_end": 7,
+  "hp_base": 228.0,
+  "kill_rate_per_s": 0.0,
+  "killed": 0,
+  "leaked": 5,
+  "spawned": 12
+ },
+ "events": {
+  "discharge": 18.0,
+  "dmg.arcane": 52.49,
+  "dmg.electric": 864.0,
+  "leak": 5.0,
+  "mana_income.siphon": 22.67,
+  "prop.ChainTransfer.no_target": 62.0,
+  "prop.ChainTransfer.run": 62.0,
+  "real_damage": 916.49,
+  "real_damage.arcane": 52.49,
+  "real_damage.electric": 864.0,
+  "status.charge": 62.0,
+  "tower.0": 916.49
+ },
+ "experiment": {
+  "_research": {
+   "intent": "Seyrek hedefte hasardan ölme ile menzil/yük sorununu ayır.",
+   "prototype": "00_telemetry"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 228.0,
+   "interval": 8.0,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 1.0,
+   "pack_gap": 0.25
+  },
+  "seed": 3.0,
+  "spec": {},
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "electric5{overload:[mana1]}"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {},
+ "real_damage_dps": 11.45,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "damage": 916.5,
+   "dps": 11.45,
+   "path_s": 8.5,
+   "recipe": "electric5{overload:[mana1]}"
+  }
+ ]
+}

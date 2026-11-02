@@ -1,0 +1,79 @@
+{
+ "damage": {
+  "dps": 48.81,
+  "total": 3907.2
+ },
+ "density": {
+  "alive_avg": 48.13,
+  "enemies_in_tower_range_avg": 11.88,
+  "gap_tiles_avg": 0.83,
+  "neighbours_within_chain_range_avg": 4.74
+ },
+ "enemies": {
+  "alive_end": 64,
+  "hp_base": 84.0,
+  "kill_rate_per_s": 0.07,
+  "killed": 6,
+  "leaked": 38,
+  "spawned": 108
+ },
+ "events": {
+  "dmg.electric": 1312.5,
+  "dmg.fire": 2594.7,
+  "field_hit.fire_trail": 708.0,
+  "kill": 6.0,
+  "leak": 38.0,
+  "prop.ChainTransfer.hit": 200.0,
+  "prop.ChainTransfer.payload_hit": 200.0,
+  "prop.ChainTransfer.run": 100.0,
+  "real_damage": 3904.03,
+  "real_damage.electric": 1311.95,
+  "real_damage.fire": 2592.08,
+  "status.burn": 252.0,
+  "status.burn.depth0": 252.0,
+  "tower.0": 3907.2
+ },
+ "experiment": {
+  "_research": {
+   "intent": "Mekanik destek siniflandirmasi; tam niyet takip raporundaki C46 satirinda. Sayaç yokluğu tek başına semantik yokluğu ispatı değildir.",
+   "prototype": "00+00b+00c+01+02+03+04+05 loaded; all behavior flags off, original numeric spec"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 84.0,
+   "interval": 5.1,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 6.0,
+   "pack_gap": 0.18
+  },
+  "seed": 3.0,
+  "spec": {},
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "fire3{burn:[electric3]}"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {},
+ "real_damage_dps": 48.77,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "damage": 3907.2,
+   "dps": 48.81,
+   "path_s": 8.5,
+   "recipe": "fire3{burn:[electric3]}"
+  }
+ ]
+}

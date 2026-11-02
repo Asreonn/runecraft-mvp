@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.arch_linux.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+
+Ice G5
+• Ice Hit: 26 ice damage.
+• Chill: Slows by 40% for 2.5 s.
+• Freeze: Every hit adds 1 cold; at 3 cold it freezes for 1.2 s.
+• Ice Shards: Enemies killed while frozen split into 3 shards, dealing 17 ice damage to nearby enemies.
+• Frost Nova: When an enemy freezes, enemies within 0.7 tiles also freeze for half the duration.
+COST 900 mana (runes 900 + graft fees 0), 1 runes, 0 graft steps

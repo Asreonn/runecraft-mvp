@@ -1,0 +1,24 @@
+{
+  "id": "A_s17_middle_none",
+  "command": [
+    "godot",
+    "--headless",
+    "--fixed-fps",
+    "60",
+    "--path",
+    "/home/asreonn/uwu/Scripts/games/godot/project-TD/docs/research/econ_stacking/repo",
+    "--log-file",
+    "/home/asreonn/uwu/Scripts/games/godot/project-TD/docs/research/econ_stacking/results/logs/A_s17_middle_none.engine.log",
+    "--script",
+    "/home/asreonn/uwu/Scripts/games/godot/project-TD/docs/research/econ_stacking/probes/waves.gd",
+    "--",
+    "/home/asreonn/uwu/Scripts/games/godot/project-TD/docs/research/econ_stacking/results/configs/A_s17_middle_none.json",
+    "--seed",
+    "17"
+  ],
+  "returncode": 0,
+  "wall_seconds": 9.046248435974121,
+  "errors": [],
+  "known_runtime_errors": [],
+  "completed": true
+}

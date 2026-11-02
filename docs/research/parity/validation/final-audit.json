@@ -1,0 +1,160 @@
+{
+  "commit": "20e959d28d1cca8c10d620188dc334c308afde27",
+  "checks": {
+    "original_147_case_inputs_unchanged": true,
+    "isolation_49_inputs_unchanged": true,
+    "expected_147_cases": true,
+    "combat_denominator_110": true,
+    "python_tests_136": true,
+    "python_raw_results_unchanged": true,
+    "no_main_nonroot_raw_changes": true,
+    "only_three_main_histogram_cases": true,
+    "only_root_main_metric_changes": true,
+    "only_targeted_isolation_metric_change": true,
+    "only_root_metadata_outside_targeted_isolation_case": true,
+    "four_new_root_histogram_cells": true,
+    "eighteen_repaired_isolation_cells": true,
+    "main_equality_unchanged": true,
+    "all_1242_harness_checks": true,
+    "all_231_isolation_checks": true,
+    "native_features_16": true,
+    "five_supplemental_death_cases": true,
+    "repeat_all_pass": true,
+    "expected_commit": true,
+    "clean_game_clone": true,
+    "one_commit_since_baseline": true,
+    "only_runtime_fix_and_doc": true,
+    "source_patch_preserved": true,
+    "baseline_manifests_preserved": true
+  },
+  "passed": 25,
+  "total": 25,
+  "equality_before": {
+    "grid": {
+      "damage": 55,
+      "all_metrics": 53
+    },
+    "replay": {
+      "damage": 78,
+      "all_metrics": 73
+    }
+  },
+  "equality_after": {
+    "grid": {
+      "damage": 55,
+      "all_metrics": 53
+    },
+    "replay": {
+      "damage": 78,
+      "all_metrics": 73
+    }
+  },
+  "isolation_counts": {
+    "grid": {
+      "damage": 48,
+      "all_metrics": 43
+    },
+    "replay": {
+      "damage": 48,
+      "all_metrics": 43
+    }
+  },
+  "delta_summary": {
+    "main/Python": {
+      "changed_cases": 0,
+      "metric_changes": 0,
+      "raw_changed_cases": 0,
+      "raw_changes": 0
+    },
+    "main/grid": {
+      "changed_cases": 3,
+      "metric_changes": 10,
+      "raw_changed_cases": 38,
+      "raw_changes": 1509
+    },
+    "main/replay": {
+      "changed_cases": 3,
+      "metric_changes": 9,
+      "raw_changed_cases": 38,
+      "raw_changes": 1555
+    },
+    "isolation/Python": {
+      "changed_cases": 0,
+      "metric_changes": 0,
+      "raw_changed_cases": 0,
+      "raw_changes": 0
+    },
+    "isolation/grid": {
+      "changed_cases": 1,
+      "metric_changes": 9,
+      "raw_changed_cases": 5,
+      "raw_changes": 18
+    },
+    "isolation/replay": {
+      "changed_cases": 1,
+      "metric_changes": 9,
+      "raw_changed_cases": 5,
+      "raw_changes": 18
+    }
+  },
+  "new_mismatching_cells": [
+    {
+      "suite": "main",
+      "mode": "grid",
+      "case": "deep3",
+      "metric": "roots.using_3_applications",
+      "before_python": 0,
+      "before_godot": 0,
+      "after_python": 0,
+      "after_godot": 1,
+      "new_mismatch": true
+    },
+    {
+      "suite": "main",
+      "mode": "grid",
+      "case": "deep4",
+      "metric": "roots.using_3_applications",
+      "before_python": 0,
+      "before_godot": 0,
+      "after_python": 0,
+      "after_godot": 1,
+      "new_mismatch": true
+    },
+    {
+      "suite": "main",
+      "mode": "replay",
+      "case": "deep3",
+      "metric": "roots.using_3_applications",
+      "before_python": 0,
+      "before_godot": 0,
+      "after_python": 0,
+      "after_godot": 1,
+      "new_mismatch": true
+    },
+    {
+      "suite": "main",
+      "mode": "replay",
+      "case": "deep4",
+      "metric": "roots.using_1_applications",
+      "before_python": 88,
+      "before_godot": 88,
+      "after_python": 88,
+      "after_godot": 84,
+      "new_mismatch": true
+    }
+  ],
+  "baseline_hash_counts": {
+    "94a1c1a": 15,
+    "5065a12": 51,
+    "d2d3af1": 72,
+    "6c65ef4": 9
+  },
+  "current_artifact_sha256": {
+    "REPORT.md": "9eaee603bb1bffb1f0bdba019b807f8ded34f36f343d37d21f07f1b2c36de81e",
+    "README.md": "21c6a6356b226eb4486ae5b561ebdb06e63dbb8ec65ad590cc351a2bde3c1707",
+    "RERUN_SUMMARY_20e959d.md": "135390114894b34e215f1b991496ade8bd4eab34643e1f073eafa2e4eb3a51f8",
+    "results/provenance.json": "262ce99a4a78e3a8da34526035763eeae94c7c270b728281fa2a686e3991c339",
+    "validation/repeat-verification.json": "07d7333c66362a9d263cc3ab66235f98738efe960d8a7eb4ef36374126f6de74"
+  },
+  "limits": "Headless evidence only. Existing field/spatial/diagnostic differences remain; four newly mismatching root cells reported. No fresh lint/full-game claim. No game edits, commits or pushes."
+}

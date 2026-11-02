@@ -1,0 +1,26 @@
+{
+  "world": "classic",
+  "seed": 3,
+  "duration": 150,
+  "warmup": 5,
+  "speed": 3,
+  "enemies": {
+    "mode": "waves",
+    "from": 20,
+    "break": 3
+  },
+  "towers": [
+    {
+      "recipe": "ice5",
+      "at": 8
+    },
+    {
+      "recipe": "meteor5",
+      "at": 11
+    },
+    {
+      "recipe": "light5",
+      "at": 14
+    }
+  ]
+}

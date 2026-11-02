@@ -1,0 +1,64 @@
+{
+ "damage": {
+  "dps": 2.94,
+  "total": 425.8
+ },
+ "density": {
+  "alive_avg": 5.9,
+  "enemies_in_tower_range_avg": 1.53,
+  "gap_tiles_avg": 2.99,
+  "neighbours_within_chain_range_avg": 2.08
+ },
+ "enemies": {
+  "alive_end": 5,
+  "hp_base": -1.0,
+  "kill_rate_per_s": 0.08,
+  "killed": 11,
+  "leaked": 10,
+  "spawned": 26,
+  "wave_reached": 4
+ },
+ "events": {
+  "dmg.water": 425.75,
+  "kill": 11.0,
+  "leak": 10.0,
+  "push": 28.0,
+  "status.wet": 28.0,
+  "tower.0": 425.75
+ },
+ "experiment": {
+  "duration": 150.0,
+  "enemies": {
+   "break": 3.0,
+   "from": 3.0,
+   "mode": "waves"
+  },
+  "seed": 3.0,
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "water3"
+   }
+  ],
+  "warmup": 5.0,
+  "world": "classic"
+ },
+ "measured_s": 145.0,
+ "mini_summons": {},
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "cost_mana": 200,
+   "cost_rune_nodes": 1,
+   "damage": 425.8,
+   "dps": 2.94,
+   "path_s": 8.5,
+   "recipe": "water3",
+   "tower_stones": 4
+  }
+ ]
+}

@@ -1,0 +1,88 @@
+{
+ "damage": {
+  "dps": 20.83,
+  "total": 1667.4
+ },
+ "density": {
+  "alive_avg": 59.72,
+  "enemies_in_tower_range_avg": 15.71,
+  "gap_tiles_avg": 0.63,
+  "neighbours_within_chain_range_avg": 5.16
+ },
+ "enemies": {
+  "alive_end": 84,
+  "hp_base": 60.0,
+  "kill_rate_per_s": 0.12,
+  "killed": 10,
+  "leaked": 43,
+  "spawned": 138
+ },
+ "events": {
+  "dmg.electric": 110.29,
+  "dmg.ice": 1557.14,
+  "freeze": 12.0,
+  "freeze.depth0": 70.0,
+  "freeze_nova": 58.0,
+  "kill": 10.0,
+  "kill_after_thaw": 3.0,
+  "kill_frozen": 6.0,
+  "leak": 43.0,
+  "prop.ChainTransfer.hit": 36.0,
+  "prop.ChainTransfer.payload_hit": 36.0,
+  "prop.ChainTransfer.run": 18.0,
+  "real_damage": 1576.59,
+  "real_damage.electric": 110.29,
+  "real_damage.ice": 1466.31,
+  "shard": 18.0,
+  "shard_hit": 18.0,
+  "status.cold": 81.0,
+  "status.slow": 81.0,
+  "tower.0": 1667.43
+ },
+ "experiment": {
+  "_research": {
+   "intent": "Oyuncunun ölümden yayılan donma döngüsü; tek engeli değiştir.",
+   "prototype": "00_telemetry"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 60.0,
+   "interval": 4.0,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 6.0,
+   "pack_gap": 0.18
+  },
+  "seed": 3.0,
+  "spec": {
+   "runes.ice.grades.5.cold_threshold": 2.0,
+   "runes.ice.grades.5.freeze": 2.4
+  },
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "ice5{ice_shards:[electric3{chain:[ice3]}]}"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {},
+ "real_damage_dps": 19.7,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "damage": 1667.4,
+   "dps": 20.83,
+   "path_s": 8.5,
+   "recipe": "ice5{ice_shards:[electric3{chain:[ice3]}]}"
+  }
+ ]
+}

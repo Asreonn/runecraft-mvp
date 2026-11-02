@@ -1,0 +1,73 @@
+{
+ "damage": {
+  "dps": 14.96,
+  "total": 1197.9
+ },
+ "density": {
+  "alive_avg": 49.88,
+  "enemies_in_tower_range_avg": 11.9,
+  "gap_tiles_avg": 0.8,
+  "neighbours_within_chain_range_avg": 4.91
+ },
+ "enemies": {
+  "alive_end": 66,
+  "hp_base": 84.0,
+  "kill_rate_per_s": 0.01,
+  "killed": 1,
+  "leaked": 41,
+  "spawned": 108
+ },
+ "events": {
+  "dmg.fire": 1197.9,
+  "field_hit.fire_trail": 332.0,
+  "kill": 1.0,
+  "leak": 41.0,
+  "real_damage": 1190.1,
+  "real_damage.fire": 1190.1,
+  "status.burn": 52.0,
+  "tower.0": 1197.9
+ },
+ "experiment": {
+  "_research": {
+   "intent": "Kombo için saf taşıyıcı kontrolü",
+   "prototype": "00_telemetry"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 84.0,
+   "interval": 5.1,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 6.0,
+   "pack_gap": 0.18
+  },
+  "seed": 3.0,
+  "spec": {},
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "fire3"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {},
+ "real_damage_dps": 14.87,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "damage": 1197.9,
+   "dps": 14.96,
+   "path_s": 8.5,
+   "recipe": "fire3"
+  }
+ ]
+}

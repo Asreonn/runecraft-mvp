@@ -1,0 +1,4193 @@
+{
+  "results": {
+    "path_straight": {
+      "id": "path_straight",
+      "file": "generated/paths/path_straight.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          50,
+          50,
+          4
+        ],
+        "palette_indices": [
+          1,
+          4,
+          5,
+          7
+        ],
+        "floating_voxels": 0,
+        "full_base_layer": true,
+        "surface_heights": {
+          "grass": [
+            4
+          ],
+          "dirt": [
+            3
+          ]
+        },
+        "edge_north": "path",
+        "edge_east": "solid L0",
+        "edge_south": "path",
+        "edge_west": "solid L0",
+        "land_route_connected": true
+      },
+      "status": "PASS"
+    },
+    "river_straight": {
+      "id": "river_straight",
+      "file": "generated/rivers/river_straight.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          50,
+          50,
+          4
+        ],
+        "palette_indices": [
+          1,
+          4,
+          8,
+          9,
+          10,
+          12,
+          50,
+          51
+        ],
+        "floating_voxels": 0,
+        "full_base_layer": true,
+        "surface_heights": {
+          "grass": [
+            4
+          ],
+          "sand": [
+            4
+          ],
+          "water": [
+            1
+          ]
+        },
+        "edge_north": "solid L0",
+        "edge_east": "river",
+        "edge_south": "solid L0",
+        "edge_west": "river",
+        "water_route_connected": true,
+        "water_columns": 1300,
+        "water_columns_blocked_below_z5": 0,
+        "water_layer_continuous": true
+      },
+      "status": "PASS"
+    },
+    "bridge_crossing": {
+      "id": "bridge_crossing",
+      "file": "generated/bridges/bridge_crossing.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          50,
+          50,
+          8
+        ],
+        "palette_indices": [
+          1,
+          4,
+          5,
+          7,
+          8,
+          9,
+          10,
+          12,
+          14,
+          15,
+          17,
+          18,
+          29,
+          50,
+          51,
+          54
+        ],
+        "floating_voxels": 0,
+        "full_base_layer": true,
+        "surface_heights": {
+          "grass": [
+            4
+          ],
+          "dirt": [
+            3
+          ],
+          "sand": [
+            4
+          ],
+          "water": [
+            1
+          ]
+        },
+        "edge_north": "path",
+        "edge_east": "river",
+        "edge_south": "path",
+        "edge_west": "river",
+        "land_route_connected": true,
+        "water_route_connected": true,
+        "water_columns": 1300,
+        "water_columns_blocked_below_z5": 0,
+        "water_layer_continuous": true
+      },
+      "status": "PASS"
+    },
+    "path_corner": {
+      "id": "path_corner",
+      "file": "generated/paths/path_corner.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          50,
+          50,
+          4
+        ],
+        "palette_indices": [
+          1,
+          4,
+          5,
+          7
+        ],
+        "floating_voxels": 0,
+        "full_base_layer": true,
+        "surface_heights": {
+          "grass": [
+            4
+          ],
+          "dirt": [
+            3
+          ]
+        },
+        "edge_north": "path",
+        "edge_east": "path",
+        "edge_south": "solid L0",
+        "edge_west": "solid L0",
+        "land_route_connected": true
+      },
+      "status": "PASS"
+    },
+    "path_t": {
+      "id": "path_t",
+      "file": "generated/paths/path_t.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          50,
+          50,
+          4
+        ],
+        "palette_indices": [
+          1,
+          4,
+          5,
+          7
+        ],
+        "floating_voxels": 0,
+        "full_base_layer": true,
+        "surface_heights": {
+          "grass": [
+            4
+          ],
+          "dirt": [
+            3
+          ]
+        },
+        "edge_north": "path",
+        "edge_east": "path",
+        "edge_south": "path",
+        "edge_west": "solid L0",
+        "land_route_connected": true
+      },
+      "status": "PASS"
+    },
+    "path_cross": {
+      "id": "path_cross",
+      "file": "generated/paths/path_cross.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          50,
+          50,
+          4
+        ],
+        "palette_indices": [
+          1,
+          4,
+          5,
+          7
+        ],
+        "floating_voxels": 0,
+        "full_base_layer": true,
+        "surface_heights": {
+          "grass": [
+            4
+          ],
+          "dirt": [
+            3
+          ]
+        },
+        "edge_north": "path",
+        "edge_east": "path",
+        "edge_south": "path",
+        "edge_west": "path",
+        "land_route_connected": true
+      },
+      "status": "PASS"
+    },
+    "path_end": {
+      "id": "path_end",
+      "file": "generated/paths/path_end.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          50,
+          50,
+          4
+        ],
+        "palette_indices": [
+          1,
+          4,
+          5,
+          7
+        ],
+        "floating_voxels": 0,
+        "full_base_layer": true,
+        "surface_heights": {
+          "grass": [
+            4
+          ],
+          "dirt": [
+            3
+          ]
+        },
+        "edge_north": "solid L0",
+        "edge_east": "solid L0",
+        "edge_south": "path",
+        "edge_west": "solid L0",
+        "land_route_connected": "dead-end"
+      },
+      "status": "PASS"
+    },
+    "river_corner": {
+      "id": "river_corner",
+      "file": "generated/rivers/river_corner.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          50,
+          50,
+          4
+        ],
+        "palette_indices": [
+          1,
+          4,
+          8,
+          9,
+          10,
+          12,
+          50,
+          51
+        ],
+        "floating_voxels": 0,
+        "full_base_layer": true,
+        "surface_heights": {
+          "grass": [
+            4
+          ],
+          "sand": [
+            4
+          ],
+          "water": [
+            1
+          ]
+        },
+        "edge_north": "river",
+        "edge_east": "river",
+        "edge_south": "solid L0",
+        "edge_west": "solid L0",
+        "water_route_connected": true,
+        "water_columns": 1300,
+        "water_columns_blocked_below_z5": 0,
+        "water_layer_continuous": true
+      },
+      "status": "PASS"
+    },
+    "river_t": {
+      "id": "river_t",
+      "file": "generated/rivers/river_t.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          50,
+          50,
+          4
+        ],
+        "palette_indices": [
+          1,
+          4,
+          8,
+          9,
+          10,
+          12,
+          50,
+          51
+        ],
+        "floating_voxels": 0,
+        "full_base_layer": true,
+        "surface_heights": {
+          "grass": [
+            4
+          ],
+          "sand": [
+            4
+          ],
+          "water": [
+            1
+          ]
+        },
+        "edge_north": "river",
+        "edge_east": "river",
+        "edge_south": "solid L0",
+        "edge_west": "river",
+        "water_route_connected": true,
+        "water_columns": 1612,
+        "water_columns_blocked_below_z5": 0,
+        "water_layer_continuous": true
+      },
+      "status": "PASS"
+    },
+    "river_cross": {
+      "id": "river_cross",
+      "file": "generated/rivers/river_cross.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          50,
+          50,
+          4
+        ],
+        "palette_indices": [
+          1,
+          4,
+          8,
+          9,
+          10,
+          12,
+          50,
+          51
+        ],
+        "floating_voxels": 0,
+        "full_base_layer": true,
+        "surface_heights": {
+          "grass": [
+            4
+          ],
+          "sand": [
+            4
+          ],
+          "water": [
+            1
+          ]
+        },
+        "edge_north": "river",
+        "edge_east": "river",
+        "edge_south": "river",
+        "edge_west": "river",
+        "water_route_connected": true,
+        "water_columns": 1924,
+        "water_columns_blocked_below_z5": 0,
+        "water_layer_continuous": true
+      },
+      "status": "PASS"
+    },
+    "river_end": {
+      "id": "river_end",
+      "file": "generated/rivers/river_end.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          50,
+          50,
+          4
+        ],
+        "palette_indices": [
+          1,
+          4,
+          8,
+          9,
+          10,
+          12,
+          50,
+          51
+        ],
+        "floating_voxels": 0,
+        "full_base_layer": true,
+        "surface_heights": {
+          "grass": [
+            4
+          ],
+          "sand": [
+            4
+          ],
+          "water": [
+            1
+          ]
+        },
+        "edge_north": "solid L0",
+        "edge_east": "solid L0",
+        "edge_south": "river",
+        "edge_west": "solid L0",
+        "water_route_connected": "dead-end",
+        "water_columns": 988,
+        "water_columns_blocked_below_z5": 0,
+        "water_layer_continuous": true
+      },
+      "status": "PASS"
+    },
+    "bridge_crossing_posts": {
+      "id": "bridge_crossing_posts",
+      "file": "generated/bridges/bridge_crossing_posts.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          50,
+          50,
+          5
+        ],
+        "palette_indices": [
+          1,
+          4,
+          5,
+          7,
+          8,
+          9,
+          10,
+          12,
+          14,
+          15,
+          17,
+          18,
+          50,
+          51,
+          54
+        ],
+        "floating_voxels": 0,
+        "full_base_layer": true,
+        "surface_heights": {
+          "grass": [
+            4
+          ],
+          "dirt": [
+            3
+          ],
+          "sand": [
+            4
+          ],
+          "water": [
+            1
+          ]
+        },
+        "edge_north": "path",
+        "edge_east": "river",
+        "edge_south": "path",
+        "edge_west": "river",
+        "land_route_connected": true,
+        "water_route_connected": true,
+        "water_columns": 1300,
+        "water_columns_blocked_below_z5": 0,
+        "water_layer_continuous": true
+      },
+      "status": "PASS"
+    },
+    "river_landing": {
+      "id": "river_landing",
+      "file": "generated/bridges/river_landing.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          50,
+          50,
+          7
+        ],
+        "palette_indices": [
+          1,
+          4,
+          5,
+          7,
+          8,
+          9,
+          10,
+          12,
+          14,
+          15,
+          16,
+          50,
+          51,
+          54
+        ],
+        "floating_voxels": 0,
+        "full_base_layer": true,
+        "surface_heights": {
+          "grass": [
+            4
+          ],
+          "dirt": [
+            3
+          ],
+          "sand": [
+            4
+          ],
+          "water": [
+            1
+          ]
+        },
+        "edge_north": "solid L0",
+        "edge_east": "river",
+        "edge_south": "path",
+        "edge_west": "river",
+        "land_route_connected": "dead-end",
+        "water_route_connected": true,
+        "water_columns": 1300,
+        "water_columns_blocked_below_z5": 0,
+        "water_layer_continuous": true
+      },
+      "status": "PASS"
+    },
+    "deco_flower_single": {
+      "id": "deco_flower_single",
+      "file": "generated/decorations/deco_flower_single.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          7,
+          7,
+          3
+        ],
+        "palette_indices": [
+          19,
+          20,
+          21
+        ],
+        "floating_voxels": 0,
+        "colours": 3
+      },
+      "status": "PASS"
+    },
+    "deco_reeds": {
+      "id": "deco_reeds",
+      "file": "generated/decorations/deco_reeds.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          7,
+          5,
+          12
+        ],
+        "palette_indices": [
+          19,
+          24
+        ],
+        "floating_voxels": 0,
+        "colours": 2
+      },
+      "status": "PASS"
+    },
+    "deco_wood_marker": {
+      "id": "deco_wood_marker",
+      "file": "generated/decorations/deco_wood_marker.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          6,
+          3,
+          14
+        ],
+        "palette_indices": [
+          14,
+          16,
+          25
+        ],
+        "floating_voxels": 0,
+        "colours": 3
+      },
+      "status": "PASS"
+    },
+    "deco_log_short": {
+      "id": "deco_log_short",
+      "file": "generated/decorations/deco_log_short.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          14,
+          5,
+          5
+        ],
+        "palette_indices": [
+          14,
+          15
+        ],
+        "floating_voxels": 0,
+        "colours": 2
+      },
+      "status": "PASS"
+    },
+    "grass": {
+      "id": "grass",
+      "file": "generated/grass/grass.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          50,
+          50,
+          4
+        ],
+        "palette_indices": [
+          1,
+          4
+        ],
+        "floating_voxels": 0,
+        "full_base_layer": true,
+        "surface_heights": {
+          "grass": [
+            4
+          ]
+        },
+        "edge_north": "solid L0",
+        "edge_east": "solid L0",
+        "edge_south": "solid L0",
+        "edge_west": "solid L0"
+      },
+      "status": "PASS"
+    },
+    "grass_b": {
+      "id": "grass_b",
+      "file": "generated/grass/grass_b.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          50,
+          50,
+          4
+        ],
+        "palette_indices": [
+          2,
+          4
+        ],
+        "floating_voxels": 0,
+        "full_base_layer": true,
+        "surface_heights": {
+          "grass": [
+            4
+          ]
+        },
+        "edge_north": "solid L0",
+        "edge_east": "solid L0",
+        "edge_south": "solid L0",
+        "edge_west": "solid L0"
+      },
+      "status": "PASS"
+    },
+    "path_straight_b": {
+      "id": "path_straight_b",
+      "file": "generated/paths/path_straight_b.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          50,
+          50,
+          4
+        ],
+        "palette_indices": [
+          2,
+          4,
+          6,
+          7
+        ],
+        "floating_voxels": 0,
+        "full_base_layer": true,
+        "surface_heights": {
+          "grass": [
+            4
+          ],
+          "dirt": [
+            3
+          ]
+        },
+        "edge_north": "path",
+        "edge_east": "solid L0",
+        "edge_south": "path",
+        "edge_west": "solid L0",
+        "land_route_connected": true
+      },
+      "status": "PASS"
+    },
+    "path_straight_specks": {
+      "id": "path_straight_specks",
+      "file": "generated/paths/path_straight_specks.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          50,
+          50,
+          4
+        ],
+        "palette_indices": [
+          1,
+          4,
+          5,
+          6,
+          7
+        ],
+        "floating_voxels": 0,
+        "full_base_layer": true,
+        "surface_heights": {
+          "grass": [
+            4
+          ],
+          "dirt": [
+            3
+          ]
+        },
+        "edge_north": "path",
+        "edge_east": "solid L0",
+        "edge_south": "path",
+        "edge_west": "solid L0",
+        "land_route_connected": true
+      },
+      "status": "PASS"
+    },
+    "path_straight_specks_b": {
+      "id": "path_straight_specks_b",
+      "file": "generated/paths/path_straight_specks_b.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          50,
+          50,
+          4
+        ],
+        "palette_indices": [
+          2,
+          4,
+          5,
+          6,
+          7
+        ],
+        "floating_voxels": 0,
+        "full_base_layer": true,
+        "surface_heights": {
+          "grass": [
+            4
+          ],
+          "dirt": [
+            3
+          ]
+        },
+        "edge_north": "path",
+        "edge_east": "solid L0",
+        "edge_south": "path",
+        "edge_west": "solid L0",
+        "land_route_connected": true
+      },
+      "status": "PASS"
+    },
+    "path_corner_b": {
+      "id": "path_corner_b",
+      "file": "generated/paths/path_corner_b.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          50,
+          50,
+          4
+        ],
+        "palette_indices": [
+          2,
+          4,
+          6,
+          7
+        ],
+        "floating_voxels": 0,
+        "full_base_layer": true,
+        "surface_heights": {
+          "grass": [
+            4
+          ],
+          "dirt": [
+            3
+          ]
+        },
+        "edge_north": "path",
+        "edge_east": "path",
+        "edge_south": "solid L0",
+        "edge_west": "solid L0",
+        "land_route_connected": true
+      },
+      "status": "PASS"
+    },
+    "path_t_b": {
+      "id": "path_t_b",
+      "file": "generated/paths/path_t_b.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          50,
+          50,
+          4
+        ],
+        "palette_indices": [
+          2,
+          4,
+          6,
+          7
+        ],
+        "floating_voxels": 0,
+        "full_base_layer": true,
+        "surface_heights": {
+          "grass": [
+            4
+          ],
+          "dirt": [
+            3
+          ]
+        },
+        "edge_north": "path",
+        "edge_east": "path",
+        "edge_south": "path",
+        "edge_west": "solid L0",
+        "land_route_connected": true
+      },
+      "status": "PASS"
+    },
+    "path_cross_b": {
+      "id": "path_cross_b",
+      "file": "generated/paths/path_cross_b.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          50,
+          50,
+          4
+        ],
+        "palette_indices": [
+          2,
+          4,
+          6,
+          7
+        ],
+        "floating_voxels": 0,
+        "full_base_layer": true,
+        "surface_heights": {
+          "grass": [
+            4
+          ],
+          "dirt": [
+            3
+          ]
+        },
+        "edge_north": "path",
+        "edge_east": "path",
+        "edge_south": "path",
+        "edge_west": "path",
+        "land_route_connected": true
+      },
+      "status": "PASS"
+    },
+    "path_end_b": {
+      "id": "path_end_b",
+      "file": "generated/paths/path_end_b.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          50,
+          50,
+          4
+        ],
+        "palette_indices": [
+          2,
+          4,
+          6,
+          7
+        ],
+        "floating_voxels": 0,
+        "full_base_layer": true,
+        "surface_heights": {
+          "grass": [
+            4
+          ],
+          "dirt": [
+            3
+          ]
+        },
+        "edge_north": "solid L0",
+        "edge_east": "solid L0",
+        "edge_south": "path",
+        "edge_west": "solid L0",
+        "land_route_connected": "dead-end"
+      },
+      "status": "PASS"
+    },
+    "river_straight_b": {
+      "id": "river_straight_b",
+      "file": "generated/rivers/river_straight_b.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          50,
+          50,
+          4
+        ],
+        "palette_indices": [
+          2,
+          4,
+          8,
+          9,
+          10,
+          12,
+          50,
+          51
+        ],
+        "floating_voxels": 0,
+        "full_base_layer": true,
+        "surface_heights": {
+          "grass": [
+            4
+          ],
+          "sand": [
+            4
+          ],
+          "water": [
+            1
+          ]
+        },
+        "edge_north": "solid L0",
+        "edge_east": "river",
+        "edge_south": "solid L0",
+        "edge_west": "river",
+        "water_route_connected": true,
+        "water_columns": 1300,
+        "water_columns_blocked_below_z5": 0,
+        "water_layer_continuous": true
+      },
+      "status": "PASS"
+    },
+    "river_corner_b": {
+      "id": "river_corner_b",
+      "file": "generated/rivers/river_corner_b.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          50,
+          50,
+          4
+        ],
+        "palette_indices": [
+          2,
+          4,
+          8,
+          9,
+          10,
+          12,
+          50,
+          51
+        ],
+        "floating_voxels": 0,
+        "full_base_layer": true,
+        "surface_heights": {
+          "grass": [
+            4
+          ],
+          "sand": [
+            4
+          ],
+          "water": [
+            1
+          ]
+        },
+        "edge_north": "river",
+        "edge_east": "river",
+        "edge_south": "solid L0",
+        "edge_west": "solid L0",
+        "water_route_connected": true,
+        "water_columns": 1300,
+        "water_columns_blocked_below_z5": 0,
+        "water_layer_continuous": true
+      },
+      "status": "PASS"
+    },
+    "river_t_b": {
+      "id": "river_t_b",
+      "file": "generated/rivers/river_t_b.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          50,
+          50,
+          4
+        ],
+        "palette_indices": [
+          2,
+          4,
+          8,
+          9,
+          10,
+          12,
+          50,
+          51
+        ],
+        "floating_voxels": 0,
+        "full_base_layer": true,
+        "surface_heights": {
+          "grass": [
+            4
+          ],
+          "sand": [
+            4
+          ],
+          "water": [
+            1
+          ]
+        },
+        "edge_north": "river",
+        "edge_east": "river",
+        "edge_south": "solid L0",
+        "edge_west": "river",
+        "water_route_connected": true,
+        "water_columns": 1612,
+        "water_columns_blocked_below_z5": 0,
+        "water_layer_continuous": true
+      },
+      "status": "PASS"
+    },
+    "river_cross_b": {
+      "id": "river_cross_b",
+      "file": "generated/rivers/river_cross_b.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          50,
+          50,
+          4
+        ],
+        "palette_indices": [
+          2,
+          4,
+          8,
+          9,
+          10,
+          12,
+          50,
+          51
+        ],
+        "floating_voxels": 0,
+        "full_base_layer": true,
+        "surface_heights": {
+          "grass": [
+            4
+          ],
+          "sand": [
+            4
+          ],
+          "water": [
+            1
+          ]
+        },
+        "edge_north": "river",
+        "edge_east": "river",
+        "edge_south": "river",
+        "edge_west": "river",
+        "water_route_connected": true,
+        "water_columns": 1924,
+        "water_columns_blocked_below_z5": 0,
+        "water_layer_continuous": true
+      },
+      "status": "PASS"
+    },
+    "river_end_b": {
+      "id": "river_end_b",
+      "file": "generated/rivers/river_end_b.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          50,
+          50,
+          4
+        ],
+        "palette_indices": [
+          2,
+          4,
+          8,
+          9,
+          10,
+          12,
+          50,
+          51
+        ],
+        "floating_voxels": 0,
+        "full_base_layer": true,
+        "surface_heights": {
+          "grass": [
+            4
+          ],
+          "sand": [
+            4
+          ],
+          "water": [
+            1
+          ]
+        },
+        "edge_north": "solid L0",
+        "edge_east": "solid L0",
+        "edge_south": "river",
+        "edge_west": "solid L0",
+        "water_route_connected": "dead-end",
+        "water_columns": 988,
+        "water_columns_blocked_below_z5": 0,
+        "water_layer_continuous": true
+      },
+      "status": "PASS"
+    },
+    "bridge_crossing_b": {
+      "id": "bridge_crossing_b",
+      "file": "generated/bridges/bridge_crossing_b.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          50,
+          50,
+          8
+        ],
+        "palette_indices": [
+          2,
+          4,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          14,
+          15,
+          17,
+          18,
+          29,
+          50,
+          51,
+          54
+        ],
+        "floating_voxels": 0,
+        "full_base_layer": true,
+        "surface_heights": {
+          "grass": [
+            4
+          ],
+          "dirt": [
+            3
+          ],
+          "sand": [
+            4
+          ],
+          "water": [
+            1
+          ]
+        },
+        "edge_north": "path",
+        "edge_east": "river",
+        "edge_south": "path",
+        "edge_west": "river",
+        "land_route_connected": true,
+        "water_route_connected": true,
+        "water_columns": 1300,
+        "water_columns_blocked_below_z5": 0,
+        "water_layer_continuous": true
+      },
+      "status": "PASS"
+    },
+    "bridge_crossing_posts_b": {
+      "id": "bridge_crossing_posts_b",
+      "file": "generated/bridges/bridge_crossing_posts_b.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          50,
+          50,
+          5
+        ],
+        "palette_indices": [
+          2,
+          4,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          14,
+          15,
+          17,
+          18,
+          50,
+          51,
+          54
+        ],
+        "floating_voxels": 0,
+        "full_base_layer": true,
+        "surface_heights": {
+          "grass": [
+            4
+          ],
+          "dirt": [
+            3
+          ],
+          "sand": [
+            4
+          ],
+          "water": [
+            1
+          ]
+        },
+        "edge_north": "path",
+        "edge_east": "river",
+        "edge_south": "path",
+        "edge_west": "river",
+        "land_route_connected": true,
+        "water_route_connected": true,
+        "water_columns": 1300,
+        "water_columns_blocked_below_z5": 0,
+        "water_layer_continuous": true
+      },
+      "status": "PASS"
+    },
+    "river_landing_b": {
+      "id": "river_landing_b",
+      "file": "generated/bridges/river_landing_b.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          50,
+          50,
+          7
+        ],
+        "palette_indices": [
+          2,
+          4,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          14,
+          15,
+          16,
+          50,
+          51,
+          54
+        ],
+        "floating_voxels": 0,
+        "full_base_layer": true,
+        "surface_heights": {
+          "grass": [
+            4
+          ],
+          "dirt": [
+            3
+          ],
+          "sand": [
+            4
+          ],
+          "water": [
+            1
+          ]
+        },
+        "edge_north": "solid L0",
+        "edge_east": "river",
+        "edge_south": "path",
+        "edge_west": "river",
+        "land_route_connected": "dead-end",
+        "water_route_connected": true,
+        "water_columns": 1300,
+        "water_columns_blocked_below_z5": 0,
+        "water_layer_continuous": true
+      },
+      "status": "PASS"
+    },
+    "deco_bush_single": {
+      "id": "deco_bush_single",
+      "file": "generated/decorations/deco_bush_single.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          11,
+          11,
+          11
+        ],
+        "palette_indices": [
+          19,
+          26
+        ],
+        "floating_voxels": 0,
+        "colours": 2
+      },
+      "status": "PASS"
+    },
+    "deco_bush_stack": {
+      "id": "deco_bush_stack",
+      "file": "generated/decorations/deco_bush_stack.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          17,
+          15,
+          19
+        ],
+        "palette_indices": [
+          19,
+          26
+        ],
+        "floating_voxels": 0,
+        "colours": 2
+      },
+      "status": "PASS"
+    },
+    "deco_bush_cluster": {
+      "id": "deco_bush_cluster",
+      "file": "generated/decorations/deco_bush_cluster.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          22,
+          20,
+          21
+        ],
+        "palette_indices": [
+          19,
+          26
+        ],
+        "floating_voxels": 0,
+        "colours": 2
+      },
+      "status": "PASS"
+    },
+    "deco_flower_pair": {
+      "id": "deco_flower_pair",
+      "file": "generated/decorations/deco_flower_pair.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          16,
+          13,
+          4
+        ],
+        "palette_indices": [
+          19,
+          20,
+          21
+        ],
+        "floating_voxels": 0,
+        "colours": 3
+      },
+      "status": "PASS"
+    },
+    "deco_stone_cube": {
+      "id": "deco_stone_cube",
+      "file": "generated/decorations/deco_stone_cube.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          8,
+          8,
+          8
+        ],
+        "palette_indices": [
+          17,
+          18
+        ],
+        "floating_voxels": 0,
+        "colours": 2
+      },
+      "status": "PASS"
+    },
+    "deco_stone_pair": {
+      "id": "deco_stone_pair",
+      "file": "generated/decorations/deco_stone_pair.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          13,
+          12,
+          8
+        ],
+        "palette_indices": [
+          17,
+          18
+        ],
+        "floating_voxels": 0,
+        "colours": 2
+      },
+      "status": "PASS"
+    },
+    "deco_grass_cube": {
+      "id": "deco_grass_cube",
+      "file": "generated/decorations/deco_grass_cube.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          6,
+          6,
+          6
+        ],
+        "palette_indices": [
+          27
+        ],
+        "floating_voxels": 0,
+        "colours": 1
+      },
+      "status": "PASS"
+    },
+    "deco_tree_round": {
+      "id": "deco_tree_round",
+      "file": "generated/decorations/deco_tree_round.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          42,
+          42,
+          49
+        ],
+        "palette_indices": [
+          16,
+          19,
+          30
+        ],
+        "floating_voxels": 0,
+        "colours": 3
+      },
+      "status": "PASS"
+    },
+    "deco_boulder_large": {
+      "id": "deco_boulder_large",
+      "file": "generated/decorations/deco_boulder_large.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          18,
+          15,
+          13
+        ],
+        "palette_indices": [
+          17,
+          18,
+          29
+        ],
+        "floating_voxels": 0,
+        "colours": 3
+      },
+      "status": "PASS"
+    },
+    "deco_fence": {
+      "id": "deco_fence",
+      "file": "generated/decorations/deco_fence.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          30,
+          3,
+          10
+        ],
+        "palette_indices": [
+          14,
+          16
+        ],
+        "floating_voxels": 0,
+        "colours": 2
+      },
+      "status": "PASS"
+    },
+    "deco_crate": {
+      "id": "deco_crate",
+      "file": "generated/decorations/deco_crate.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          10,
+          10,
+          10
+        ],
+        "palette_indices": [
+          14,
+          15,
+          16
+        ],
+        "floating_voxels": 0,
+        "colours": 3
+      },
+      "status": "PASS"
+    },
+    "plateau_grass_l1": {
+      "id": "plateau_grass_l1",
+      "file": "generated/levels/plateau_grass_l1.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          50,
+          50,
+          28
+        ],
+        "palette_indices": [
+          1,
+          4,
+          18,
+          33,
+          36
+        ],
+        "floating_voxels": 0,
+        "full_base_layer": true,
+        "surface_heights": {
+          "grass": [
+            28
+          ]
+        },
+        "edge_north": "solid L1",
+        "edge_east": "solid L1",
+        "edge_south": "solid L1",
+        "edge_west": "solid L1"
+      },
+      "status": "PASS"
+    },
+    "plateau_grass_l1_b": {
+      "id": "plateau_grass_l1_b",
+      "file": "generated/levels/plateau_grass_l1_b.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          50,
+          50,
+          28
+        ],
+        "palette_indices": [
+          2,
+          4,
+          18,
+          33,
+          36
+        ],
+        "floating_voxels": 0,
+        "full_base_layer": true,
+        "surface_heights": {
+          "grass": [
+            28
+          ]
+        },
+        "edge_north": "solid L1",
+        "edge_east": "solid L1",
+        "edge_south": "solid L1",
+        "edge_west": "solid L1"
+      },
+      "status": "PASS"
+    },
+    "stairs_stone": {
+      "id": "stairs_stone",
+      "file": "generated/levels/stairs_stone.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          50,
+          50,
+          28
+        ],
+        "palette_indices": [
+          1,
+          4,
+          18,
+          33,
+          34,
+          36
+        ],
+        "floating_voxels": 0,
+        "full_base_layer": true,
+        "surface_heights": {
+          "grass": [
+            4,
+            28
+          ],
+          "rock": [
+            10,
+            16,
+            22,
+            28
+          ]
+        },
+        "edge_north": "solid L1",
+        "edge_east": "stepped (no contract)",
+        "edge_south": "solid L0",
+        "edge_west": "stepped (no contract)"
+      },
+      "status": "PASS"
+    },
+    "stairs_stone_b": {
+      "id": "stairs_stone_b",
+      "file": "generated/levels/stairs_stone_b.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          50,
+          50,
+          28
+        ],
+        "palette_indices": [
+          2,
+          4,
+          18,
+          33,
+          35,
+          36
+        ],
+        "floating_voxels": 0,
+        "full_base_layer": true,
+        "surface_heights": {
+          "grass": [
+            4,
+            28
+          ],
+          "rock": [
+            10,
+            16,
+            22,
+            28
+          ]
+        },
+        "edge_north": "solid L1",
+        "edge_east": "stepped (no contract)",
+        "edge_south": "solid L0",
+        "edge_west": "stepped (no contract)"
+      },
+      "status": "PASS"
+    },
+    "deco_tree_box_tall": {
+      "id": "deco_tree_box_tall",
+      "file": "generated/decorations/deco_tree_box_tall.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          21,
+          21,
+          60
+        ],
+        "palette_indices": [
+          37,
+          38,
+          39,
+          40
+        ],
+        "floating_voxels": 0,
+        "colours": 4
+      },
+      "status": "PASS"
+    },
+    "deco_tree_box_side": {
+      "id": "deco_tree_box_side",
+      "file": "generated/decorations/deco_tree_box_side.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          31,
+          23,
+          52
+        ],
+        "palette_indices": [
+          37,
+          38,
+          39,
+          40
+        ],
+        "floating_voxels": 0,
+        "colours": 4
+      },
+      "status": "PASS"
+    },
+    "deco_tree_box_big": {
+      "id": "deco_tree_box_big",
+      "file": "generated/decorations/deco_tree_box_big.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          44,
+          39,
+          55
+        ],
+        "palette_indices": [
+          37,
+          38,
+          39,
+          40
+        ],
+        "floating_voxels": 0,
+        "colours": 4
+      },
+      "status": "PASS"
+    },
+    "deco_tree_box_small": {
+      "id": "deco_tree_box_small",
+      "file": "generated/decorations/deco_tree_box_small.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          13,
+          13,
+          34
+        ],
+        "palette_indices": [
+          37,
+          38,
+          39,
+          40
+        ],
+        "floating_voxels": 0,
+        "colours": 4
+      },
+      "status": "PASS"
+    },
+    "deco_rock_block_a": {
+      "id": "deco_rock_block_a",
+      "file": "generated/decorations/deco_rock_block_a.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          26,
+          24,
+          18
+        ],
+        "palette_indices": [
+          18,
+          34,
+          36
+        ],
+        "floating_voxels": 0,
+        "colours": 3
+      },
+      "status": "PASS"
+    },
+    "deco_rock_block_b": {
+      "id": "deco_rock_block_b",
+      "file": "generated/decorations/deco_rock_block_b.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          22,
+          22,
+          24
+        ],
+        "palette_indices": [
+          18,
+          34,
+          36
+        ],
+        "floating_voxels": 0,
+        "colours": 3
+      },
+      "status": "PASS"
+    },
+    "deco_rock_block_c": {
+      "id": "deco_rock_block_c",
+      "file": "generated/decorations/deco_rock_block_c.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          36,
+          28,
+          16
+        ],
+        "palette_indices": [
+          18,
+          34,
+          36
+        ],
+        "floating_voxels": 0,
+        "colours": 3
+      },
+      "status": "PASS"
+    },
+    "deco_bush_block_a": {
+      "id": "deco_bush_block_a",
+      "file": "generated/decorations/deco_bush_block_a.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          19,
+          16,
+          14
+        ],
+        "palette_indices": [
+          42,
+          43
+        ],
+        "floating_voxels": 0,
+        "colours": 2
+      },
+      "status": "PASS"
+    },
+    "deco_bush_block_b": {
+      "id": "deco_bush_block_b",
+      "file": "generated/decorations/deco_bush_block_b.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          24,
+          15,
+          10
+        ],
+        "palette_indices": [
+          42,
+          43
+        ],
+        "floating_voxels": 0,
+        "colours": 2
+      },
+      "status": "PASS"
+    },
+    "deco_bush_block_c": {
+      "id": "deco_bush_block_c",
+      "file": "generated/decorations/deco_bush_block_c.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          14,
+          14,
+          20
+        ],
+        "palette_indices": [
+          42,
+          43
+        ],
+        "floating_voxels": 0,
+        "colours": 2
+      },
+      "status": "PASS"
+    },
+    "deco_flower_clover_white": {
+      "id": "deco_flower_clover_white",
+      "file": "generated/decorations/deco_flower_clover_white.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          8,
+          8,
+          9
+        ],
+        "palette_indices": [
+          20,
+          21,
+          43
+        ],
+        "floating_voxels": 0,
+        "colours": 3
+      },
+      "status": "PASS"
+    },
+    "deco_flower_clover_blue": {
+      "id": "deco_flower_clover_blue",
+      "file": "generated/decorations/deco_flower_clover_blue.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          8,
+          8,
+          9
+        ],
+        "palette_indices": [
+          20,
+          23,
+          43
+        ],
+        "floating_voxels": 0,
+        "colours": 3
+      },
+      "status": "PASS"
+    },
+    "deco_flower_clover_red": {
+      "id": "deco_flower_clover_red",
+      "file": "generated/decorations/deco_flower_clover_red.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          8,
+          8,
+          9
+        ],
+        "palette_indices": [
+          21,
+          41,
+          43
+        ],
+        "floating_voxels": 0,
+        "colours": 3
+      },
+      "status": "PASS"
+    },
+    "deco_tree_box_tall_warm": {
+      "id": "deco_tree_box_tall_warm",
+      "file": "generated/decorations/deco_tree_box_tall_warm.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          21,
+          21,
+          60
+        ],
+        "palette_indices": [
+          40,
+          44,
+          45,
+          46
+        ],
+        "floating_voxels": 0,
+        "colours": 4
+      },
+      "status": "PASS"
+    },
+    "deco_tree_box_tall_cool": {
+      "id": "deco_tree_box_tall_cool",
+      "file": "generated/decorations/deco_tree_box_tall_cool.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          21,
+          21,
+          60
+        ],
+        "palette_indices": [
+          40,
+          47,
+          48,
+          49
+        ],
+        "floating_voxels": 0,
+        "colours": 4
+      },
+      "status": "PASS"
+    },
+    "deco_tree_box_side_warm": {
+      "id": "deco_tree_box_side_warm",
+      "file": "generated/decorations/deco_tree_box_side_warm.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          31,
+          23,
+          52
+        ],
+        "palette_indices": [
+          40,
+          44,
+          45,
+          46
+        ],
+        "floating_voxels": 0,
+        "colours": 4
+      },
+      "status": "PASS"
+    },
+    "deco_tree_box_side_cool": {
+      "id": "deco_tree_box_side_cool",
+      "file": "generated/decorations/deco_tree_box_side_cool.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          31,
+          23,
+          52
+        ],
+        "palette_indices": [
+          40,
+          47,
+          48,
+          49
+        ],
+        "floating_voxels": 0,
+        "colours": 4
+      },
+      "status": "PASS"
+    },
+    "deco_tree_box_big_warm": {
+      "id": "deco_tree_box_big_warm",
+      "file": "generated/decorations/deco_tree_box_big_warm.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          44,
+          39,
+          55
+        ],
+        "palette_indices": [
+          40,
+          44,
+          45,
+          46
+        ],
+        "floating_voxels": 0,
+        "colours": 4
+      },
+      "status": "PASS"
+    },
+    "deco_tree_box_big_cool": {
+      "id": "deco_tree_box_big_cool",
+      "file": "generated/decorations/deco_tree_box_big_cool.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          44,
+          39,
+          55
+        ],
+        "palette_indices": [
+          40,
+          47,
+          48,
+          49
+        ],
+        "floating_voxels": 0,
+        "colours": 4
+      },
+      "status": "PASS"
+    },
+    "deco_tree_box_small_warm": {
+      "id": "deco_tree_box_small_warm",
+      "file": "generated/decorations/deco_tree_box_small_warm.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          13,
+          13,
+          34
+        ],
+        "palette_indices": [
+          40,
+          44,
+          45,
+          46
+        ],
+        "floating_voxels": 0,
+        "colours": 4
+      },
+      "status": "PASS"
+    },
+    "deco_tree_box_small_cool": {
+      "id": "deco_tree_box_small_cool",
+      "file": "generated/decorations/deco_tree_box_small_cool.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          13,
+          13,
+          34
+        ],
+        "palette_indices": [
+          40,
+          47,
+          48,
+          49
+        ],
+        "floating_voxels": 0,
+        "colours": 4
+      },
+      "status": "PASS"
+    },
+    "deco_tree_round_warm": {
+      "id": "deco_tree_round_warm",
+      "file": "generated/decorations/deco_tree_round_warm.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          42,
+          42,
+          49
+        ],
+        "palette_indices": [
+          16,
+          44,
+          45
+        ],
+        "floating_voxels": 0,
+        "colours": 3
+      },
+      "status": "PASS"
+    },
+    "deco_tree_round_cool": {
+      "id": "deco_tree_round_cool",
+      "file": "generated/decorations/deco_tree_round_cool.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          42,
+          42,
+          49
+        ],
+        "palette_indices": [
+          16,
+          47,
+          48
+        ],
+        "floating_voxels": 0,
+        "colours": 3
+      },
+      "status": "PASS"
+    },
+    "deco_tree_cubes_a": {
+      "id": "deco_tree_cubes_a",
+      "file": "generated/decorations/deco_tree_cubes_a.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          40,
+          40,
+          38
+        ],
+        "palette_indices": [
+          37,
+          38,
+          39,
+          40
+        ],
+        "floating_voxels": 0,
+        "colours": 4
+      },
+      "status": "PASS"
+    },
+    "deco_tree_cubes_b": {
+      "id": "deco_tree_cubes_b",
+      "file": "generated/decorations/deco_tree_cubes_b.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          36,
+          36,
+          37
+        ],
+        "palette_indices": [
+          37,
+          38,
+          39,
+          40
+        ],
+        "floating_voxels": 0,
+        "colours": 4
+      },
+      "status": "PASS"
+    },
+    "deco_tree_cubes_c": {
+      "id": "deco_tree_cubes_c",
+      "file": "generated/decorations/deco_tree_cubes_c.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          30,
+          30,
+          33
+        ],
+        "palette_indices": [
+          37,
+          38,
+          39,
+          40
+        ],
+        "floating_voxels": 0,
+        "colours": 4
+      },
+      "status": "PASS"
+    },
+    "deco_rock_mountain_a": {
+      "id": "deco_rock_mountain_a",
+      "file": "generated/decorations/deco_rock_mountain_a.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          48,
+          48,
+          49
+        ],
+        "palette_indices": [
+          18,
+          34,
+          36,
+          52
+        ],
+        "floating_voxels": 0,
+        "colours": 4
+      },
+      "status": "PASS"
+    },
+    "deco_rock_mountain_b": {
+      "id": "deco_rock_mountain_b",
+      "file": "generated/decorations/deco_rock_mountain_b.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          46,
+          46,
+          47
+        ],
+        "palette_indices": [
+          18,
+          34,
+          36,
+          52
+        ],
+        "floating_voxels": 0,
+        "colours": 4
+      },
+      "status": "PASS"
+    },
+    "deco_rock_outcrop": {
+      "id": "deco_rock_outcrop",
+      "file": "generated/decorations/deco_rock_outcrop.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          26,
+          26,
+          23
+        ],
+        "palette_indices": [
+          18,
+          34,
+          36,
+          52
+        ],
+        "floating_voxels": 0,
+        "colours": 4
+      },
+      "status": "PASS"
+    },
+    "deco_grass_tiny": {
+      "id": "deco_grass_tiny",
+      "file": "generated/decorations/deco_grass_tiny.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          5,
+          4,
+          4
+        ],
+        "palette_indices": [
+          53
+        ],
+        "floating_voxels": 0,
+        "colours": 1
+      },
+      "status": "PASS"
+    },
+    "deco_flower_tiny_white": {
+      "id": "deco_flower_tiny_white",
+      "file": "generated/decorations/deco_flower_tiny_white.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          3,
+          3,
+          4
+        ],
+        "palette_indices": [
+          19,
+          20,
+          21
+        ],
+        "floating_voxels": 0,
+        "colours": 3
+      },
+      "status": "PASS"
+    },
+    "deco_flower_tiny_yellow": {
+      "id": "deco_flower_tiny_yellow",
+      "file": "generated/decorations/deco_flower_tiny_yellow.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          3,
+          3,
+          3
+        ],
+        "palette_indices": [
+          19,
+          21
+        ],
+        "floating_voxels": 0,
+        "colours": 2
+      },
+      "status": "PASS"
+    },
+    "deco_tree_cubes_a_warm": {
+      "id": "deco_tree_cubes_a_warm",
+      "file": "generated/decorations/deco_tree_cubes_a_warm.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          40,
+          40,
+          38
+        ],
+        "palette_indices": [
+          40,
+          44,
+          45,
+          46
+        ],
+        "floating_voxels": 0,
+        "colours": 4
+      },
+      "status": "PASS"
+    },
+    "deco_tree_cubes_a_cool": {
+      "id": "deco_tree_cubes_a_cool",
+      "file": "generated/decorations/deco_tree_cubes_a_cool.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          40,
+          40,
+          38
+        ],
+        "palette_indices": [
+          40,
+          47,
+          48,
+          49
+        ],
+        "floating_voxels": 0,
+        "colours": 4
+      },
+      "status": "PASS"
+    },
+    "deco_tree_cubes_b_warm": {
+      "id": "deco_tree_cubes_b_warm",
+      "file": "generated/decorations/deco_tree_cubes_b_warm.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          36,
+          36,
+          37
+        ],
+        "palette_indices": [
+          40,
+          44,
+          45,
+          46
+        ],
+        "floating_voxels": 0,
+        "colours": 4
+      },
+      "status": "PASS"
+    },
+    "deco_tree_cubes_b_cool": {
+      "id": "deco_tree_cubes_b_cool",
+      "file": "generated/decorations/deco_tree_cubes_b_cool.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          36,
+          36,
+          37
+        ],
+        "palette_indices": [
+          40,
+          47,
+          48,
+          49
+        ],
+        "floating_voxels": 0,
+        "colours": 4
+      },
+      "status": "PASS"
+    },
+    "deco_tree_cubes_c_warm": {
+      "id": "deco_tree_cubes_c_warm",
+      "file": "generated/decorations/deco_tree_cubes_c_warm.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          30,
+          30,
+          33
+        ],
+        "palette_indices": [
+          40,
+          44,
+          45,
+          46
+        ],
+        "floating_voxels": 0,
+        "colours": 4
+      },
+      "status": "PASS"
+    },
+    "deco_tree_cubes_c_cool": {
+      "id": "deco_tree_cubes_c_cool",
+      "file": "generated/decorations/deco_tree_cubes_c_cool.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          30,
+          30,
+          33
+        ],
+        "palette_indices": [
+          40,
+          47,
+          48,
+          49
+        ],
+        "floating_voxels": 0,
+        "colours": 4
+      },
+      "status": "PASS"
+    }
+  },
+  "summary": {
+    "total": 87,
+    "pass": 87,
+    "fail": 0
+  }
+}

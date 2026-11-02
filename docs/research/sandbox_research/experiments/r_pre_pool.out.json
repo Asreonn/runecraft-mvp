@@ -1,0 +1,92 @@
+{
+ "damage": {
+  "dps": 20.02,
+  "total": 1602.7
+ },
+ "density": {
+  "alive_avg": 45.94,
+  "enemies_in_tower_range_avg": 11.92,
+  "gap_tiles_avg": 0.85,
+  "neighbours_within_chain_range_avg": 4.47
+ },
+ "enemies": {
+  "alive_end": 60,
+  "hp_base": 60.0,
+  "kill_rate_per_s": 0.14,
+  "killed": 11,
+  "leaked": 36,
+  "spawned": 108
+ },
+ "events": {
+  "dmg.electric": 98.39,
+  "dmg.ice": 1504.32,
+  "freeze": 6.0,
+  "freeze.depth0": 22.0,
+  "freeze_nova": 16.0,
+  "kill": 11.0,
+  "kill_after_thaw": 2.0,
+  "kill_frozen": 5.0,
+  "leak": 36.0,
+  "prop.ChainTransfer.hit": 30.0,
+  "prop.ChainTransfer.payload_hit": 30.0,
+  "prop.ChainTransfer.run": 15.0,
+  "real_damage": 1489.96,
+  "real_damage.electric": 98.39,
+  "real_damage.ice": 1391.57,
+  "shard": 15.0,
+  "shard_hit": 15.0,
+  "status.cold": 83.0,
+  "status.cold.depth0": 53.0,
+  "status.cold.depth2": 30.0,
+  "status.slow": 72.0,
+  "status.slow.depth0": 42.0,
+  "status.slow.depth2": 30.0,
+  "tower.0": 1602.71
+ },
+ "experiment": {
+  "_research": {
+   "intent": "İç Buzun yeniden donmasını ayır: soğuk havuzu ve eşik.",
+   "prototype": "00+00b+01+02+03+04; behavior selected by spec"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 60.0,
+   "interval": 5.1,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 6.0,
+   "pack_gap": 0.18
+  },
+  "seed": 3.0,
+  "spec": {
+   "budgets.cold_before_damage": 1.0,
+   "budgets.shared_cold_stacks": 1.0
+  },
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "ice5{ice_shards:[electric3{chain:[ice3]}]}"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {},
+ "real_damage_dps": 18.61,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "damage": 1602.7,
+   "dps": 20.02,
+   "path_s": 8.5,
+   "recipe": "ice5{ice_shards:[electric3{chain:[ice3]}]}"
+  }
+ ]
+}

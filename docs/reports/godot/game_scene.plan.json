@@ -1,0 +1,2159 @@
+{
+ "layout": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/generated/assemblies/gameplay_24x16.godot.json",
+ "items": [
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/approved_models/standartTower.glb",
+   "pos": [
+    10.0,
+    0,
+    -14.0
+   ],
+   "anchor": "bottom"
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/runes/ates_g3.glb",
+   "pos": [
+    10.0,
+    2.38,
+    -14.0
+   ],
+   "anchor": "center",
+   "scale": 0.75,
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.3
+  },
+  {
+   "type": "light",
+   "pos": [
+    10.0,
+    2.38,
+    -14.0
+   ],
+   "color": "#FFD860",
+   "energy": 0.6,
+   "range": 2.2
+  },
+  {
+   "type": "particles",
+   "pos": [
+    10.0,
+    2.1799999999999997,
+    -14.0
+   ],
+   "color": "#FFD860",
+   "amount": 8,
+   "radius": 0.45,
+   "velocity": 0.35,
+   "lifetime": 1.6,
+   "size": 0.05,
+   "seed": 84
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/graft/donor_elektrik_g1.glb",
+   "pos": [
+    9.945044618636123,
+    2.38,
+    -13.282100350982708
+   ],
+   "anchor": "center",
+   "scale": 0.62,
+   "rot": [
+    0,
+    47.18873385392469,
+    0
+   ],
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.2
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/graft/micro_buz.glb",
+   "anchor": "center",
+   "pos": [
+    10.008661205150187,
+    2.342534369728988,
+    -13.554777687628603
+   ],
+   "scale": 0.8,
+   "emit_slots": [
+    14
+   ],
+   "emit_energy": 1.4
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/approved_models/standartTower.glb",
+   "pos": [
+    16.0,
+    0,
+    -16.0
+   ],
+   "anchor": "bottom"
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/runes/volkan_g5.glb",
+   "pos": [
+    16.0,
+    2.38,
+    -16.0
+   ],
+   "anchor": "center",
+   "scale": 0.75,
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.3
+  },
+  {
+   "type": "light",
+   "pos": [
+    16.0,
+    2.38,
+    -16.0
+   ],
+   "color": "#FF6A1A",
+   "energy": 1.2,
+   "range": 2.2
+  },
+  {
+   "type": "particles",
+   "pos": [
+    16.0,
+    2.1799999999999997,
+    -16.0
+   ],
+   "color": "#FF6A1A",
+   "amount": 24,
+   "radius": 0.45,
+   "velocity": 0.35,
+   "lifetime": 1.6,
+   "size": 0.05,
+   "seed": 128
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/graft/donor_elektrik_g4.glb",
+   "pos": [
+    15.945044618636123,
+    2.38,
+    -15.282100350982708
+   ],
+   "anchor": "center",
+   "scale": 0.62,
+   "rot": [
+    0,
+    47.18873385392469,
+    0
+   ],
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.2
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/graft/donor_ates_g1.glb",
+   "pos": [
+    15.405758357265032,
+    2.38,
+    -16.406542580844427
+   ],
+   "anchor": "center",
+   "scale": 0.62,
+   "rot": [
+    0,
+    107.18873385392469,
+    0
+   ],
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.2
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/graft/donor_buz_g1.glb",
+   "pos": [
+    16.649197024098846,
+    2.38,
+    -16.311357068172867
+   ],
+   "anchor": "center",
+   "scale": 0.62,
+   "rot": [
+    0,
+    167.18873385392467,
+    0
+   ],
+   "emit_slots": [],
+   "emit_energy": 1.2
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/approved_models/standartTower.glb",
+   "pos": [
+    22.0,
+    0,
+    -14.0
+   ],
+   "anchor": "bottom"
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/runes/buz_g5.glb",
+   "pos": [
+    22.0,
+    2.38,
+    -14.0
+   ],
+   "anchor": "center",
+   "scale": 0.75,
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.3
+  },
+  {
+   "type": "light",
+   "pos": [
+    22.0,
+    2.38,
+    -14.0
+   ],
+   "color": "#FFFFFF",
+   "energy": 1.2,
+   "range": 2.2
+  },
+  {
+   "type": "particles",
+   "pos": [
+    22.0,
+    2.1799999999999997,
+    -14.0
+   ],
+   "color": "#FFFFFF",
+   "amount": 24,
+   "radius": 0.45,
+   "velocity": 0.35,
+   "lifetime": 1.6,
+   "size": 0.05,
+   "seed": 168
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/graft/donor_elektrik_g1.glb",
+   "pos": [
+    21.945044618636125,
+    2.38,
+    -13.282100350982708
+   ],
+   "anchor": "center",
+   "scale": 0.62,
+   "rot": [
+    0,
+    47.18873385392469,
+    0
+   ],
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.2
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/approved_models/standartTower.glb",
+   "pos": [
+    28.0,
+    0,
+    -18.0
+   ],
+   "anchor": "bottom"
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/runes/golem_g3.glb",
+   "pos": [
+    28.0,
+    2.38,
+    -18.0
+   ],
+   "anchor": "center",
+   "scale": 0.75,
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.3
+  },
+  {
+   "type": "light",
+   "pos": [
+    28.0,
+    2.38,
+    -18.0
+   ],
+   "color": "#6FF0D0",
+   "energy": 0.6,
+   "range": 2.2
+  },
+  {
+   "type": "particles",
+   "pos": [
+    28.0,
+    2.1799999999999997,
+    -18.0
+   ],
+   "color": "#6FF0D0",
+   "amount": 8,
+   "radius": 0.45,
+   "velocity": 0.35,
+   "lifetime": 1.6,
+   "size": 0.05,
+   "seed": 214
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/graft/donor_ates_g1.glb",
+   "pos": [
+    27.945044618636125,
+    2.38,
+    -17.28210035098271
+   ],
+   "anchor": "center",
+   "scale": 0.62,
+   "rot": [
+    0,
+    47.18873385392469,
+    0
+   ],
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.2
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/approved_models/standartTower.glb",
+   "pos": [
+    32.0,
+    0,
+    -8.0
+   ],
+   "anchor": "bottom"
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/runes/kovan_g3.glb",
+   "pos": [
+    32.0,
+    2.38,
+    -8.0
+   ],
+   "anchor": "center",
+   "scale": 0.75,
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.3
+  },
+  {
+   "type": "light",
+   "pos": [
+    32.0,
+    2.38,
+    -8.0
+   ],
+   "color": "#FFE9A0",
+   "energy": 0.6,
+   "range": 2.2
+  },
+  {
+   "type": "particles",
+   "pos": [
+    32.0,
+    2.1799999999999997,
+    -8.0
+   ],
+   "color": "#FFE9A0",
+   "amount": 8,
+   "radius": 0.45,
+   "velocity": 0.35,
+   "lifetime": 1.6,
+   "size": 0.05,
+   "seed": 232
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/graft/donor_kan_g1.glb",
+   "pos": [
+    31.945044618636125,
+    2.38,
+    -7.2821003509827085
+   ],
+   "anchor": "center",
+   "scale": 0.62,
+   "rot": [
+    0,
+    47.18873385392469,
+    0
+   ],
+   "emit_slots": [],
+   "emit_energy": 1.2
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/approved_models/standartTower.glb",
+   "pos": [
+    38.0,
+    0,
+    -18.0
+   ],
+   "anchor": "bottom"
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/runes/volkan_g5.glb",
+   "pos": [
+    38.0,
+    2.38,
+    -18.0
+   ],
+   "anchor": "center",
+   "scale": 0.75,
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.3
+  },
+  {
+   "type": "light",
+   "pos": [
+    38.0,
+    2.38,
+    -18.0
+   ],
+   "color": "#FF6A1A",
+   "energy": 1.2,
+   "range": 2.2
+  },
+  {
+   "type": "particles",
+   "pos": [
+    38.0,
+    2.1799999999999997,
+    -18.0
+   ],
+   "color": "#FF6A1A",
+   "amount": 24,
+   "radius": 0.45,
+   "velocity": 0.35,
+   "lifetime": 1.6,
+   "size": 0.05,
+   "seed": 284
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/graft/donor_tas_g1.glb",
+   "pos": [
+    37.945044618636125,
+    2.38,
+    -17.28210035098271
+   ],
+   "anchor": "center",
+   "scale": 0.62,
+   "rot": [
+    0,
+    47.18873385392469,
+    0
+   ],
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.2
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/graft/micro_kan.glb",
+   "anchor": "center",
+   "pos": [
+    38.00866120515019,
+    2.342534369728988,
+    -17.554777687628604
+   ],
+   "scale": 0.8,
+   "emit_slots": [
+    14
+   ],
+   "emit_energy": 1.4
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/graft/donor_elektrik_g4.glb",
+   "pos": [
+    38.50757468676341,
+    2.78,
+    -17.407743351783175
+   ],
+   "anchor": "center",
+   "scale": 0.62,
+   "rot": [
+    0,
+    24.701412586119982,
+    0
+   ],
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.2
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/graft/micro_buz.glb",
+   "anchor": "center",
+   "pos": [
+    38.26958290924947,
+    2.8965630727385894,
+    -17.260230932523797
+   ],
+   "scale": 0.8,
+   "emit_slots": [
+    14
+   ],
+   "emit_energy": 1.4
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/graft/micro_ates.glb",
+   "anchor": "center",
+   "pos": [
+    38.498821073068065,
+    2.7638263287963807,
+    -17.68760648663175
+   ],
+   "scale": 0.8,
+   "emit_slots": [
+    14
+   ],
+   "emit_energy": 1.4
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/graft/micro_zehir.glb",
+   "anchor": "center",
+   "pos": [
+    38.75432007797271,
+    2.6600557092687893,
+    -17.275392636193974
+   ],
+   "scale": 0.8,
+   "emit_slots": [
+    14
+   ],
+   "emit_energy": 1.4
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/graft/donor_zehir_g4.glb",
+   "pos": [
+    37.233303353702304,
+    2.78,
+    -17.85655575105337
+   ],
+   "anchor": "center",
+   "scale": 0.62,
+   "rot": [
+    0,
+    84.70141258611999,
+    0
+   ],
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.2
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/graft/micro_kan.glb",
+   "anchor": "center",
+   "pos": [
+    36.995311576188364,
+    2.7710984864278947,
+    -17.709043331793993
+   ],
+   "scale": 0.8,
+   "emit_slots": [
+    14
+   ],
+   "emit_energy": 1.4
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/graft/micro_ates.glb",
+   "anchor": "center",
+   "pos": [
+    38.25912195953428,
+    2.5799999999999996,
+    -18.735700897163454
+   ],
+   "emit_slots": [
+    14
+   ],
+   "emit_energy": 1.4
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/graft/micro_buz.glb",
+   "anchor": "center",
+   "pos": [
+    38.25912195953428,
+    2.8,
+    -18.735700897163454
+   ],
+   "emit_slots": [
+    14
+   ],
+   "emit_energy": 1.4
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/graft/micro_isik.glb",
+   "anchor": "center",
+   "pos": [
+    38.25912195953428,
+    3.0199999999999996,
+    -18.735700897163454
+   ],
+   "emit_slots": [
+    14
+   ],
+   "emit_energy": 1.4
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/graft/micro_su.glb",
+   "anchor": "center",
+   "pos": [
+    38.25912195953428,
+    3.2399999999999998,
+    -18.735700897163454
+   ],
+   "emit_slots": [
+    14
+   ],
+   "emit_energy": 1.4
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/graft/donor_su_g1.glb",
+   "pos": [
+    37.269053871960224,
+    1.98,
+    -18.27224576746694
+   ],
+   "anchor": "center",
+   "scale": 0.62,
+   "rot": [
+    0,
+    100.21409131831527,
+    0
+   ],
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.2
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/graft/micro_kan.glb",
+   "anchor": "center",
+   "pos": [
+    37.13452506149031,
+    2.084851835121925,
+    -18.517810421180684
+   ],
+   "scale": 0.8,
+   "emit_slots": [
+    14
+   ],
+   "emit_energy": 1.4
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/graft/donor_kovan_g1.glb",
+   "pos": [
+    38.27224576746694,
+    1.98,
+    -18.730946128039772
+   ],
+   "anchor": "center",
+   "scale": 0.62,
+   "rot": [
+    0,
+    145.21409131831527,
+    0
+   ],
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.2
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/graft/micro_zehir.glb",
+   "anchor": "center",
+   "pos": [
+    38.0266811137532,
+    1.8673092774168716,
+    -18.59641731756986
+   ],
+   "scale": 0.8,
+   "emit_slots": [
+    14
+   ],
+   "emit_energy": 1.4
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/graft/donor_isik_g1.glb",
+   "pos": [
+    38.730946128039776,
+    1.98,
+    -17.72775423253306
+   ],
+   "anchor": "center",
+   "scale": 0.62,
+   "rot": [
+    0,
+    190.21409131831527,
+    0
+   ],
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.2
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/graft/micro_buz.glb",
+   "anchor": "center",
+   "pos": [
+    38.86547493850969,
+    2.0977547904552694,
+    -17.482189578819316
+   ],
+   "scale": 0.8,
+   "emit_slots": [
+    14
+   ],
+   "emit_energy": 1.4
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/graft/micro_meteor.glb",
+   "anchor": "center",
+   "pos": [
+    37.72775423253306,
+    1.78,
+    -17.269053871960228
+   ],
+   "emit_slots": [
+    14
+   ],
+   "emit_energy": 1.4
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/graft/micro_golem.glb",
+   "anchor": "center",
+   "pos": [
+    37.72775423253306,
+    2.0,
+    -17.269053871960228
+   ],
+   "emit_slots": [
+    14
+   ],
+   "emit_energy": 1.4
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/graft/micro_golem.glb",
+   "anchor": "center",
+   "pos": [
+    37.72775423253306,
+    2.22,
+    -17.269053871960228
+   ],
+   "emit_slots": [
+    14
+   ],
+   "emit_energy": 1.4
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/graft/micro_elektrik.glb",
+   "anchor": "center",
+   "pos": [
+    37.72775423253306,
+    2.44,
+    -17.269053871960228
+   ],
+   "emit_slots": [
+    14
+   ],
+   "emit_energy": 1.4
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/approved_models/standartTower.glb",
+   "pos": [
+    4.0,
+    0,
+    -16.0
+   ],
+   "anchor": "bottom"
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/runes/elektrik_g2.glb",
+   "pos": [
+    4.0,
+    2.38,
+    -16.0
+   ],
+   "anchor": "center",
+   "scale": 0.75,
+   "emit_slots": [],
+   "emit_energy": 1.3
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/vfx/proj_ates.glb",
+   "pos": [
+    9.1,
+    1.879690919208298,
+    -15.8
+   ],
+   "rot": [
+    0,
+    116.56505117707799,
+    -9.0
+   ],
+   "anchor": "center",
+   "scale": 1.0,
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.6
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/vfx/proj_ates.glb",
+   "pos": [
+    8.6,
+    1.3471559480312316,
+    -16.8
+   ],
+   "rot": [
+    0,
+    116.56505117707799,
+    -14.0
+   ],
+   "anchor": "center",
+   "scale": 1.0,
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.6
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/vfx/spark_ates.glb",
+   "pos": [
+    8.2,
+    0.3,
+    -18.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "anchor": "center",
+   "scale": 1.0,
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.6
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/vfx/spark_ates.glb",
+   "pos": [
+    7.75,
+    0.45,
+    -17.85
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "anchor": "center",
+   "scale": 1.0,
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.6
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/vfx/proj_volkan.glb",
+   "pos": [
+    16.9,
+    1.879690919208298,
+    -17.35
+   ],
+   "rot": [
+    0,
+    56.309932474020215,
+    -9.0
+   ],
+   "anchor": "center",
+   "scale": 1.0,
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.6
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/vfx/proj_volkan.glb",
+   "pos": [
+    17.4,
+    1.3471559480312316,
+    -18.1
+   ],
+   "rot": [
+    0,
+    56.309932474020215,
+    -14.0
+   ],
+   "anchor": "center",
+   "scale": 1.0,
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.6
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/vfx/spark_volkan.glb",
+   "pos": [
+    18.2,
+    0.3,
+    -19.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "anchor": "center",
+   "scale": 1.0,
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.6
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/vfx/spark_volkan.glb",
+   "pos": [
+    17.75,
+    0.45,
+    -18.85
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "anchor": "center",
+   "scale": 1.0,
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.6
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/vfx/proj_buz.glb",
+   "pos": [
+    22.0,
+    1.879690919208298,
+    -12.2
+   ],
+   "rot": [
+    0,
+    -90.0,
+    -9.0
+   ],
+   "anchor": "center",
+   "scale": 1.0,
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.6
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/vfx/proj_buz.glb",
+   "pos": [
+    22.0,
+    1.3471559480312316,
+    -11.2
+   ],
+   "rot": [
+    0,
+    -90.0,
+    -14.0
+   ],
+   "anchor": "center",
+   "scale": 1.0,
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.6
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/vfx/spark_buz.glb",
+   "pos": [
+    22.2,
+    0.3,
+    -10.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "anchor": "center",
+   "scale": 1.0,
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.6
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/vfx/spark_buz.glb",
+   "pos": [
+    21.75,
+    0.45,
+    -9.85
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "anchor": "center",
+   "scale": 1.0,
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.6
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/vfx/proj_elektrik.glb",
+   "pos": [
+    4.9,
+    1.879690919208298,
+    -12.4
+   ],
+   "rot": [
+    0,
+    -75.96375653207353,
+    -9.0
+   ],
+   "anchor": "center",
+   "scale": 1.0,
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.6
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/vfx/proj_elektrik.glb",
+   "pos": [
+    5.4,
+    1.3471559480312316,
+    -10.4
+   ],
+   "rot": [
+    0,
+    -75.96375653207353,
+    -14.0
+   ],
+   "anchor": "center",
+   "scale": 1.0,
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.6
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/vfx/spark_elektrik.glb",
+   "pos": [
+    6.2,
+    0.3,
+    -8.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "anchor": "center",
+   "scale": 1.0,
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.6
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/vfx/spark_elektrik.glb",
+   "pos": [
+    5.75,
+    0.45,
+    -7.85
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "anchor": "center",
+   "scale": 1.0,
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.6
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/vfx/proj_tas.glb",
+   "pos": [
+    28.9,
+    1.879690919208298,
+    -16.2
+   ],
+   "rot": [
+    0,
+    -63.43494882292201,
+    -9.0
+   ],
+   "anchor": "center",
+   "scale": 1.0,
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.6
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/vfx/proj_tas.glb",
+   "pos": [
+    29.4,
+    1.3471559480312316,
+    -15.2
+   ],
+   "rot": [
+    0,
+    -63.43494882292201,
+    -14.0
+   ],
+   "anchor": "center",
+   "scale": 1.0,
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.6
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/vfx/spark_tas.glb",
+   "pos": [
+    30.2,
+    0.3,
+    -14.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "anchor": "center",
+   "scale": 1.0,
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.6
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/vfx/spark_tas.glb",
+   "pos": [
+    29.75,
+    0.45,
+    -13.85
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "anchor": "center",
+   "scale": 1.0,
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.6
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/vfx/proj_kan.glb",
+   "pos": [
+    30.2,
+    1.879690919208298,
+    -8.9
+   ],
+   "rot": [
+    0,
+    153.434948822922,
+    -9.0
+   ],
+   "anchor": "center",
+   "scale": 1.0,
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.6
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/vfx/proj_kan.glb",
+   "pos": [
+    29.2,
+    1.3471559480312316,
+    -9.4
+   ],
+   "rot": [
+    0,
+    153.434948822922,
+    -14.0
+   ],
+   "anchor": "center",
+   "scale": 1.0,
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.6
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/vfx/spark_kan.glb",
+   "pos": [
+    28.2,
+    0.3,
+    -10.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "anchor": "center",
+   "scale": 1.0,
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.6
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/vfx/spark_kan.glb",
+   "pos": [
+    27.75,
+    0.45,
+    -9.85
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "anchor": "center",
+   "scale": 1.0,
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.6
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/vfx/proj_isik.glb",
+   "pos": [
+    13.0,
+    1.0,
+    -19.6
+   ],
+   "rot": [
+    0,
+    0,
+    -8
+   ],
+   "anchor": "center",
+   "scale": 1.6,
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.6
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/summons/volcano.glb",
+   "pos": [
+    12.4,
+    0,
+    -17.6
+   ],
+   "anchor": "bottom",
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.5
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/vfx/lava_blob.glb",
+   "pos": [
+    12.700000000000001,
+    1.5,
+    -18.200000000000003
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "anchor": "center",
+   "scale": 1.0,
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.6
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/vfx/lava_blob.glb",
+   "pos": [
+    11.9,
+    1.1,
+    -18.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "anchor": "center",
+   "scale": 1.0,
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.6
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/vfx/lava_blob.glb",
+   "pos": [
+    13.0,
+    0.8,
+    -18.900000000000002
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "anchor": "center",
+   "scale": 1.0,
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.6
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/summons/golem.glb",
+   "pos": [
+    8.0,
+    0,
+    -12.6
+   ],
+   "rot": [
+    0,
+    30,
+    0
+   ],
+   "anchor": "bottom",
+   "scale": 1.0,
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.4
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/summons/hive.glb",
+   "pos": [
+    33.6,
+    0,
+    -11.6
+   ],
+   "anchor": "bottom",
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.4
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/summons/bug.glb",
+   "pos": [
+    32.59433253645496,
+    0.8,
+    -9.842676113672892
+   ],
+   "rot": [
+    0,
+    -147.29577951308232,
+    0
+   ],
+   "anchor": "center",
+   "scale": 1.0,
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.6
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/summons/bug.glb",
+   "pos": [
+    31.303343744362213,
+    1.05,
+    -9.90350182299017
+   ],
+   "rot": [
+    0,
+    -219.29577951308232,
+    0
+   ],
+   "anchor": "center",
+   "scale": 1.0,
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.6
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/summons/bug.glb",
+   "pos": [
+    30.975110219085657,
+    1.3,
+    -10.926864339832692
+   ],
+   "rot": [
+    0,
+    -291.2957795130823,
+    0
+   ],
+   "anchor": "center",
+   "scale": 1.0,
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.6
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/summons/bug.glb",
+   "pos": [
+    32.06323953631029,
+    1.55,
+    -11.498511448736728
+   ],
+   "rot": [
+    0,
+    -363.2957795130823,
+    0
+   ],
+   "anchor": "center",
+   "scale": 1.0,
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.6
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/summons/bug.glb",
+   "pos": [
+    33.063973963786886,
+    1.8,
+    -10.828446274767515
+   ],
+   "rot": [
+    0,
+    -435.2957795130823,
+    0
+   ],
+   "anchor": "center",
+   "scale": 1.0,
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.6
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/vfx/meteor_rock.glb",
+   "pos": [
+    24.5,
+    3.2,
+    -10.4
+   ],
+   "rot": [
+    0,
+    35,
+    0
+   ],
+   "anchor": "center",
+   "scale": 1.0,
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.6
+  },
+  {
+   "type": "light",
+   "pos": [
+    24.5,
+    3.0,
+    -10.4
+   ],
+   "color": "#FF74DA",
+   "energy": 2.5,
+   "range": 4.0
+  },
+  {
+   "type": "particles",
+   "pos": [
+    24.9,
+    3.6,
+    -10.6
+   ],
+   "color": "#FF74DA",
+   "amount": 40,
+   "radius": 0.35,
+   "velocity": 0.6,
+   "spread": 25,
+   "gravity": [
+    0.6,
+    0.5,
+    -0.2
+   ],
+   "lifetime": 1.2,
+   "size": 0.07,
+   "seed": 11
+  },
+  {
+   "type": "light",
+   "pos": [
+    12.4,
+    1.0,
+    -17.6
+   ],
+   "color": "#FF6A1A",
+   "energy": 1.6,
+   "range": 3.5
+  },
+  {
+   "type": "particles",
+   "pos": [
+    12.4,
+    0.85,
+    -17.6
+   ],
+   "color": "#FF6A1A",
+   "amount": 30,
+   "radius": 0.2,
+   "velocity": 1.2,
+   "spread": 20,
+   "gravity": [
+    0,
+    -1.5,
+    0
+   ],
+   "lifetime": 1.4,
+   "size": 0.07,
+   "seed": 5
+  },
+  {
+   "type": "lightning",
+   "from": [
+    4.0,
+    2.38,
+    -16.0
+   ],
+   "to": [
+    6.2,
+    0.4,
+    -8.6
+   ],
+   "color": "#E8F0FF",
+   "segments": 10,
+   "jitter": 0.25,
+   "seed": 4
+  },
+  {
+   "type": "lightning",
+   "from": [
+    6.2,
+    0.4,
+    -8.6
+   ],
+   "to": [
+    8.0,
+    0.5,
+    -11.4
+   ],
+   "color": "#E8F0FF",
+   "segments": 6,
+   "jitter": 0.2,
+   "seed": 9,
+   "width": 0.05
+  },
+  {
+   "type": "particles",
+   "pos": [
+    6.2,
+    0.4,
+    -8.6
+   ],
+   "color": "#E8F0FF",
+   "amount": 20,
+   "radius": 0.2,
+   "velocity": 0.8,
+   "spread": 80,
+   "gravity": [
+    0,
+    -0.5,
+    0
+   ],
+   "lifetime": 0.8,
+   "size": 0.05,
+   "seed": 2
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/vfx/spark_meteor.glb",
+   "pos": [
+    24.4,
+    0.3,
+    -10.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "anchor": "center",
+   "scale": 1.0,
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.6
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/vfx/spark_meteor.glb",
+   "pos": [
+    23.94846220228179,
+    0.4,
+    -9.603334075819012
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "anchor": "center",
+   "scale": 1.0,
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.6
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/vfx/spark_meteor.glb",
+   "pos": [
+    23.613280722968216,
+    0.5,
+    -10.102216440810732
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "anchor": "center",
+   "scale": 1.0,
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.6
+  },
+  {
+   "glb": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports/claude_runes_v4/vfx/spark_meteor.glb",
+   "pos": [
+    24.151191097085192,
+    0.6000000000000001,
+    -10.370325872931094
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "anchor": "center",
+   "scale": 1.0,
+   "emit_slots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14
+   ],
+   "emit_energy": 1.6
+  }
+ ],
+ "shots": [
+  {
+   "name": "map_45deg_overview",
+   "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/runes/previews/game/map_45deg_overview.png",
+   "res": [
+    1920,
+    1080
+   ],
+   "pitch": 45,
+   "yaw": 45,
+   "view_height": 22.0,
+   "center": [
+    21.0,
+    0.6,
+    -14.0
+   ]
+  },
+  {
+   "name": "map_45deg_cluster",
+   "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/runes/previews/game/map_45deg_cluster.png",
+   "res": [
+    1920,
+    1080
+   ],
+   "pitch": 45,
+   "yaw": 45,
+   "view_height": 12.0,
+   "center": [
+    14.0,
+    0.8,
+    -15.5
+   ]
+  },
+  {
+   "name": "electric_lightning_chain",
+   "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/runes/previews/game/electric_lightning_chain.png",
+   "res": [
+    1600,
+    1000
+   ],
+   "pitch": 45,
+   "yaw": 45,
+   "view_height": 7.0,
+   "center": [
+    6.0,
+    1.0,
+    -12.0
+   ]
+  },
+  {
+   "name": "tower_ates_nested_close",
+   "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/runes/previews/game/tower_ates_nested_close.png",
+   "res": [
+    1200,
+    1200
+   ],
+   "pitch": 45,
+   "yaw": 45,
+   "view_height": 4.2,
+   "center": [
+    10.0,
+    1.9,
+    -14.0
+   ]
+  },
+  {
+   "name": "tower_volkan_complex_close",
+   "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/runes/previews/game/tower_volkan_complex_close.png",
+   "res": [
+    1200,
+    1200
+   ],
+   "pitch": 45,
+   "yaw": 45,
+   "view_height": 4.2,
+   "center": [
+    16.0,
+    1.9,
+    -16.0
+   ]
+  },
+  {
+   "name": "tower_volkan_stress24_close",
+   "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/runes/previews/game/tower_volkan_stress24_close.png",
+   "res": [
+    1200,
+    1200
+   ],
+   "pitch": 45,
+   "yaw": 45,
+   "view_height": 4.6,
+   "center": [
+    38.0,
+    1.9,
+    -18.0
+   ]
+  },
+  {
+   "name": "summons_volcano_golem",
+   "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/runes/previews/game/summons_volcano_golem.png",
+   "res": [
+    1600,
+    1000
+   ],
+   "pitch": 45,
+   "yaw": 45,
+   "view_height": 6.5,
+   "center": [
+    11.0,
+    0.6,
+    -15.4
+   ]
+  },
+  {
+   "name": "summons_hive_meteor",
+   "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/runes/previews/game/summons_hive_meteor.png",
+   "res": [
+    1600,
+    1000
+   ],
+   "pitch": 45,
+   "yaw": 45,
+   "view_height": 7.5,
+   "center": [
+    29.0,
+    1.0,
+    -10.6
+   ]
+  }
+ ],
+ "log": "/home/asreonn/uwu/Scripts/games/godot/project-TD/docs/reports/godot/game_scene.capture.log"
+}

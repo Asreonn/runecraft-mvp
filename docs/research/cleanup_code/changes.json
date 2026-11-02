@@ -1,0 +1,62 @@
+{
+  "ui/style.gd": [
+    "Removed the unused procedural style factory and polygon helper; live UI uses UISkin Penpot textures.",
+    "Removed unused constants FILL_TOP, FILL_BOT, FILL, OUTER, BEVEL_LIGHT, SEAM, MOSS, MOSS_DARK, RUNE_DARK, MANA_DARK, STONE, STONE_DARK, HP_DARK, KNEE and the obsolete procedural texture cache.",
+    "Updated documentation to describe the retained palette/font/label helpers.",
+    "Removed remaining INSET, TRIM and HP constants after receiver-aware reference checking (same words in other scripts are unrelated)."
+  ],
+  "ui/frame.gd": [
+    "Deleted unreferenced legacy procedural UI script; no remaining preload/load targets this path."
+  ],
+  "ui/glyph.gd": [
+    "Deleted unreferenced legacy procedural UI script; no remaining preload/load targets this path."
+  ],
+  "ui/stone_box.gd": [
+    "Deleted unreferenced legacy procedural UI script; no remaining preload/load targets this path."
+  ],
+  "ui/rune_icon.gd": [
+    "Removed unreachable if-false reference and unused procedural face inset helper.",
+    "Corrected the stale procedural-art doc comment."
+  ],
+  "ui/craft_table.gd": [
+    "Removed unused glyph arrays and their private seeded generation loop, removed write to unused slot accent, and refreshed the Craft doc comment."
+  ],
+  "ui/slot.gd": [
+    "Removed unread accent state and stopped passing an unused drag-start argument."
+  ],
+  "ui/hud.gd": [
+    "Removed unused drag-start parameter; updated its only caller in slot.gd."
+  ],
+  "ui/drag_preview.gd": [
+    "Replaced stale Turkish documentation examples with English equivalents; runtime hints were already English."
+  ],
+  "ui/bar.gd": [
+    "Removed unread kind member; constructor still selects the exact same fill texture using k."
+  ],
+  "scripts/enemy.gd": [
+    "Removed unused tint_t member."
+  ],
+  "scripts/game.gd": [
+    "Removed uncalled is_path_world and wave_preview, unread wave_total and its assignment; refreshed camera, ungraft and demo comments."
+  ],
+  "scripts/glb.gd": [
+    "Removed uncalled preload_all cache-warming helper; instance cache behaviour is unchanged."
+  ],
+  "scripts/tower.gd": [
+    "Removed uncalled tower tile_pos (all live tile_pos receivers are enemies), unused summon offset parameter and both literal arguments; corrected donor-model comment.",
+    "Removed literal unused carrier labels at every run_event call; method name and effect execution stay unchanged."
+  ],
+  "scripts/world_builder.gd": [
+    "Removed unread map/river_set/spawn_pos members and assignments, unused curve apron argument and parameter, and stale map-version comment."
+  ],
+  "scripts/map_gen.gd": [
+    "Removed unused _centred placement parameter and its explicit arguments (retained water argument); refreshed fallback comment without changing seeded generation."
+  ],
+  "scripts/combat.gd": [
+    "Removed unread spec member (initialisation reads spec_dict directly), unused run_event carrier parameter, and unused VFX push-distance argument.",
+    "Removed literal unused carrier labels at every run_event call; method name and effect execution stay unchanged."
+  ],
+  "scripts/vfx.gd": [
+    "Removed unused push distance parameter and unreachable legacy ring update branch: ring() exclusively emits sprite-kind records. Turkish verb comparisons are retained unchanged."
+  ]
+}

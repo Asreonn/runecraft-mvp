@@ -1,0 +1,76 @@
+{
+ "damage": {
+  "dps": 10.5,
+  "total": 840.3
+ },
+ "density": {
+  "alive_avg": 1.35,
+  "enemies_in_tower_range_avg": 0.78,
+  "gap_tiles_avg": 8.0,
+  "neighbours_within_chain_range_avg": 0.0
+ },
+ "enemies": {
+  "alive_end": 2,
+  "hp_base": 84.0,
+  "kill_rate_per_s": 0.12,
+  "killed": 10,
+  "leaked": 0,
+  "spawned": 12
+ },
+ "events": {
+  "bleed_max": 10.0,
+  "dmg.arcane": 29.16,
+  "dmg.blood": 811.13,
+  "kill": 10.0,
+  "mana_income.siphon": 12.6,
+  "real_damage": 840.0,
+  "real_damage.arcane": 29.16,
+  "real_damage.blood": 810.84,
+  "rupture": 10.0,
+  "status.bleed": 40.0,
+  "tower.0": 840.29
+ },
+ "experiment": {
+  "_research": {
+   "intent": "Seyrek hedefte hasardan ölme ile menzil/yük sorununu ayır.",
+   "prototype": "00_telemetry"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 84.0,
+   "interval": 8.0,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 1.0,
+   "pack_gap": 0.25
+  },
+  "seed": 3.0,
+  "spec": {},
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "blood4{rupture:[mana1]}"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {},
+ "real_damage_dps": 10.49,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "damage": 840.3,
+   "dps": 10.5,
+   "path_s": 8.5,
+   "recipe": "blood4{rupture:[mana1]}"
+  }
+ ]
+}

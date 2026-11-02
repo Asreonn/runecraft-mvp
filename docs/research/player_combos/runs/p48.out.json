@@ -1,0 +1,123 @@
+{
+ "damage": {
+  "dps": 425.18,
+  "total": 61650.8
+ },
+ "density": {
+  "alive_avg": 10.66,
+  "enemies_in_tower_range_avg": 3.15,
+  "gap_tiles_avg": 2.68,
+  "neighbours_within_chain_range_avg": 4.26
+ },
+ "enemies": {
+  "alive_end": 1,
+  "hp_base": -1.0,
+  "kill_rate_per_s": 0.11,
+  "killed": 16,
+  "leaked": 18,
+  "spawned": 35,
+  "wave_reached": 25
+ },
+ "events": {
+  "dmg.blood": 10521.21,
+  "dmg.electric": 449.09,
+  "dmg.impact": 4257.13,
+  "dmg.lava": 316.37,
+  "dmg.light": 9921.38,
+  "dmg.physical": 20224.92,
+  "dmg.poison": 5420.18,
+  "dmg.water": 10540.56,
+  "kill": 16.0,
+  "leak": 18.0,
+  "prop.AreaImpact.run": 488.0,
+  "prop.ChainTransfer.hit": 68.0,
+  "prop.ChainTransfer.no_target": 21.0,
+  "prop.ChainTransfer.run": 43.0,
+  "prop.MultiImpact.run": 55.0,
+  "prop.Pierce.run": 362.0,
+  "prop.SpawnFragments.run": 454.0,
+  "push": 1201.0,
+  "status.bleed": 606.0,
+  "status.blind": 1139.0,
+  "status.charge": 111.0,
+  "status.lit": 1139.0,
+  "status.poison": 139.0,
+  "status.shred": 1139.0,
+  "status.stun": 1139.0,
+  "status.wet": 1201.0,
+  "tower.0": 5341.27,
+  "tower.1": 5148.49,
+  "tower.2": 51161.08
+ },
+ "experiment": {
+  "duration": 150.0,
+  "enemies": {
+   "break": 3.0,
+   "from": 25.0,
+   "mode": "waves"
+  },
+  "seed": 3.0,
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "meteor5{meteor_area:[poison5],meteor_fragments:[electric5{chain:[water5]}],meteor_shower:[volcano5]}"
+   },
+   {
+    "at": 11.0,
+    "recipe": "meteor5{meteor_area:[poison5],meteor_fragments:[electric5{chain:[water5]}],meteor_shower:[volcano5]}"
+   },
+   {
+    "at": 14.0,
+    "recipe": "hive5{beetle_bite:[water5{wave:[blood5]},light5,stone5]}"
+   }
+  ],
+  "warmup": 5.0,
+  "world": "classic"
+ },
+ "measured_s": 145.0,
+ "mini_summons": {
+  "volcano": 5
+ },
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "cost_mana": 5258,
+   "cost_rune_nodes": 5,
+   "damage": 5341.3,
+   "dps": 36.84,
+   "path_s": 8.5,
+   "recipe": "meteor5{meteor_area:[poison5],meteor_fragments:[electric5{chain:[water5]}],meteor_shower:[volcano5]}",
+   "tower_stones": 4
+  },
+  {
+   "cell": [
+    0,
+    5
+   ],
+   "cost_mana": 5258,
+   "cost_rune_nodes": 5,
+   "damage": 5148.5,
+   "dps": 35.51,
+   "path_s": 11.4,
+   "recipe": "meteor5{meteor_area:[poison5],meteor_fragments:[electric5{chain:[water5]}],meteor_shower:[volcano5]}",
+   "tower_stones": 5
+  },
+  {
+   "cell": [
+    2,
+    3
+   ],
+   "cost_mana": 4944,
+   "cost_rune_nodes": 5,
+   "damage": 51161.1,
+   "dps": 352.84,
+   "path_s": 14.4,
+   "recipe": "hive5{beetle_bite:[water5{wave:[blood5]},stone5,light5]}",
+   "tower_stones": 6
+  }
+ ]
+}

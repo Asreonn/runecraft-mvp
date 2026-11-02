@@ -1,0 +1,16 @@
+{
+  "main_commit": "6c65ef4814973b294aadecee5bd44d404d3f1c74",
+  "files": {
+    "repo/tests/README.md": "1278da1478b903ec04e7de5155520557bfef1a0cca60085f4ac76a4deb06b4ac",
+    "repo/tests/fixtures/validate_recipes.gd": "6ee7b289a623f88f98edd19989bb9ec4143f13c679a4a8f2dbe6898d0ab14cf1",
+    "repo/tests/run.sh": "af4d7891c6e425ff53006a2fd76238aa4e2808db862405f06c648001e83d85cc",
+    "repo/tests/run_all.gd": "3046299c3f2d9d378ff8040dc5b3d6455ab750856cecdc992103e633b60243ac",
+    "repo/tests/test_api.gd": "aa97152fc1d5461b8ebd196f7c42d2a47969a68cc6083742f1268542a55726db",
+    "repo/tests/test_craft.gd": "99a55a94e5cd900c45aa9ba67522250f089c539ed7134ace4253852f1bc1b75a",
+    "repo/tests/test_failures.gd": "e239ae0d96adb270d2b4bd8c328d0d82cb2fcc74f5aae1e92d2c29d0fba31a18",
+    "repo/tests/test_inventory.gd": "8f99e1ef3a2571e2cc48e9ecc42525e2c7972a951dc012454315be8e77ae9fee",
+    "repo/tests/test_save.gd": "a327d8128ef07b6cc2736e75f165f9d252af8b545ac0b16bb66f4214fcda90df",
+    "repo/tests/test_shop.gd": "074a7e4b6aeeef04382746f44de8b1d261fdcd058c614c29d99db58a321adbc4",
+    "repo/tests/test_summons.gd": "4873e9f29fcda7b79718607ad753bd4ac73a4f987b1517a32caf95ed667f707a"
+  }
+}

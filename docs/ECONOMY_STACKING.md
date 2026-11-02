@@ -2,7 +2,7 @@
 
 Measured by Codex c1 on commit **5065a12** (Godot 4.7.2, `--headless --fixed-fps 60`, 3× speed). Production game
 code; fixture towers and runes only. Raw data, probes and exact commands stay in the measurement workspace
-(`asset-work/codex-mvp/econ_stacking/` in the parent project — not part of this repo). This page summarises the
+(`docs/research/econ_stacking/` in the parent project — not part of this repo). This page summarises the
 results and lists what changed afterwards.
 
 ## A. Mana rune by grade and placement
@@ -62,7 +62,7 @@ Isolated fixture: tower A applies at t = 0, tower B at t = 0.5, one high-HP enem
 | slow / wet / shred / blind / lit | — | one instance, strongest wins | multiplying | **unchanged** (strongest wins) |
 | mana mark | 8 mana | 8 (last tower got it) | 16 | **unchanged** (one per node, strongest) |
 
-The user approved Claude's recommendation (decision 10 in `design/DECISIONS.md`): damage-over-time statuses are one
+The user approved Claude's recommendation (decision 10 in `docs/DECISIONS.md`): damage-over-time statuses are one
 instance per tower, utility statuses never multiply. Implemented in `scripts/combat.gd` (`apply_status`) and in the
 Python reference `sim.py`; tested in `tests/test_ownership.gd` and `test_mechanics.py run_ownership()`.
 

@@ -1,0 +1,7 @@
+Godot Engine v4.7.2.stable.arch_linux.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+
+Blood G5
+• Bleed: Bleeding enemies take 16 damage per tile moved for 5 s. Pushes count too.
+• Intensity: Repeated hits increase intensity (up to 4, +25% per level).
+• Rupture: At maximum intensity: 41 blood damage, then intensity resets.
+COST 900 mana (runes 900 + graft fees 0), 1 runes, 0 graft steps

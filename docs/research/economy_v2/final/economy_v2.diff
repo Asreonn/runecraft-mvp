@@ -1,0 +1,1561 @@
+diff -ruN --no-dereference -x .godot -x artifacts -x '*.uid' -x __pycache__ -x .git repo_base/TODO.md repo/TODO.md
+--- repo_base/TODO.md	2026-11-02 02:34:14.417225884 +0300
++++ repo/TODO.md	2026-11-02 06:09:16.853930416 +0300
+@@ -297,10 +297,12 @@
+   2. **Pasif gelir ve tempo**: 25. dalgaya kadar Mana'sız gelirin ~%87'si zaman geçmesinden geliyor. Pasif gelir biraz azalsın, öldürme ve dalga tamamlama ödülleri artsın. Dalga arasında sınırsız bekleyerek mana toplanmasın; erken dalga başlatmak ekonomik olarak cezalandırılmasın
+ - Ölçüm sorunu: 25 dalgalık test gerçek oyuncunun 25. dalgaya ulaştığını kanıtlamıyor (ücretsiz 6 G5 kule, baştan Mana, ölümsüz kale; Mana'sız düzenin taş geliri 22. dalgada duruyor = öldüremiyor). Gerçek test: 80 başlangıç manası, her şey satın alınır, kale hasar alır; 5 / 10 / 15 / 20 / 25. dalgalarda kurulum gücü ölçülür; Mana geri ödemesi satın alınabildiği dalgadan hesaplanır
+ - Öncelik sırası:
+-  - [ ] **R1** Mana sifonu, işareti, kristal taşı ve çoklu Mana yatırımının azalan getirisi
+-  - [ ] **R2** Mana'sız oyuncunun ekonomik ilerleyişi (pasif gelir ↓, öldürme / dalga ödülü ↑, bekleme sınırı)
+-  - [ ] **R3** Rün, pasif, aşı ve dükkân fiyatları ayrı ayrı test
+-  - [ ] **R4** Gerçek satın alma akışıyla, kale ölebilir, 25 dalgalık koşular (satın alma botu)
++  - [x] **R1** Mana sifonu, işareti, kristal taşı ve çoklu Mana yatırımının azalan getirisi
++  - [x] **R2** Mana'sız oyuncunun ekonomik ilerleyişi (pasif gelir ↓, öldürme / dalga ödülü ↑, bekleme sınırı)
++  - [x] **R3** Rün, pasif, aşı ve dükkân fiyatları ayrı ayrı test
++  - [x] **R4** Gerçek satın alma akışıyla, kale ölebilir, 25 dalgalık koşular (satın alma botu)
++
++- [!] Ekonomi v2 ölçümü: mekanikler ve satın alma botu uygulandı; ×1,7/×2,1/×2,5 hedeflerinin tamamı tutmadı. Ayrıntı görev klasöründeki REPORT.md ve U bölümünde; sayılar geçicidir.
+ 
+ ## S. Proje klasörünü tek oyun projesine dönüştürme (kullanıcı, 2026-11-02)
+ Kullanıcı: "Diğer Codex project-TD klasörünü refactor yapsın; her şey çok dağılmış, çok fazla eski gereksiz resim var, dokümanlar, testler ve MVP'ler dağınık. Artık MVP değil, oyunun ana projesi; project-TD klasörü direkt Godot projesinin klasörü olacak, altında asset üretim alanları, test klasörleri, dokümanlar, TODO dokümanları vs. Arşivleri falan da kaldır."
+@@ -325,3 +327,12 @@
+ - [x] Eski oyun kopyaları, arşivler, v13 öncesi arazi dışa aktarımları ve referanssız eski görseller yeni ağaca alınmadı.
+ - [~] Yeni kökte doğrulama: güncel kanıt ve açık kapılar `_build/REPORT.md` içinde.
+ - [ ] Claude: eski oyundaki çalışmayı durdur, son eşitlemeyi ve testleri çalıştır, GPU arayüz/dünya kabulünü tamamla; sonra klasör değişimi ve bellek yolları.
++
++## U. Ekonomi v2 — yeni düzende yeniden başlatma (2026-11-02)
++- [x] R1: gerçek hasar, en güçlü tek dönüşüm, eşit güçte sahiplik/yük paylaşımı, sınırlı düğüm ve ortak bütçe; Godot/Python paritesi.
++- [x] R2: pasif 1,5/sn, öldürme 8, dalga 40+5n; kesirli erken çağrı telafisi ve sayaç sınırı.
++- [x] R4: gerçek satın alma botu; hybrid 0/1/2/3 yatırımla seed 3/17/42 üzerinde 12 koşu, her biri 25 dalga / 20 HP. Kayıp yolu ayrı koşuda 2. dalgada doğrulandı.
++- [x] R3: onaylı kule ×1,15/tavan ×3, dükkân ×1,08/tavan ×2; pasif40/80, G1=50 ve aşı ücretleri ayrı denendi. G1=40, paket40, ilk aşı20 korundu.
++- [x] Türkçe REPORT.md, economy_v2.diff ve TEST_RESULTS.txt görev kökünde; Godot 2660/2660, Python178/178, monotonluk403/0 düşüş, parite2174/2174.
++- [!] Çarpan hedeflerinin tümü sağlanmadı: 1/2/3 yatırım ortalaması yaklaşık ×1,64/×1,89/×2,05. Azalan getiri var; özellikle üçüncü yatırım düşük, denge sayıları geçici.
++- [!] Host: GPU rendered kabulü atlandı; editör import soket kısıtı; verilen görev kopyasında production/work/_build bulunmadığı için layout kabulü açık.
+diff -ruN --no-dereference -x .godot -x artifacts -x '*.uid' -x __pycache__ -x .git repo_base/data/rune_mechanics_v1.json repo/data/rune_mechanics_v1.json
+--- repo_base/data/rune_mechanics_v1.json	2026-11-02 02:16:37.241593735 +0300
++++ repo/data/rune_mechanics_v1.json	2026-11-02 06:04:52.455151899 +0300
+@@ -443,7 +443,7 @@
+  },
+  "economy": {
+   "currencies": {
+-   "mana": "Zamanla dolar (+3/sn), öldürme başına +2; Mana rünü hasarı manaya çevirir. Rün satın alma, birleştirme, aşı.",
++   "mana": "Savaşta +1,5/sn; öldürme +8; dalga temizleme 40+5×dalga. Hazırlık geliri geri sayımla sınırlı, erken çağrı kalanını öder.",
+    "mana_stone": "Düşmanlar öldükçe düşer ve toplanır (normal 1, iri 3, boss 10). Kule inşası."
+   },
+   "rune_buy_g1_mana": {
+@@ -459,7 +459,9 @@
+    "formula": "20 * 1.3^(N-2)",
+    "N": "aşıdan sonraki ağaç düğüm sayısı",
+    "donor_consumed": true,
+-   "build_order": "en derindeki düğümden başlanır, kardeşler kanonik sırada"
++   "build_order": "en derindeki düğümden başlanır, kardeşler kanonik sırada",
++   "base_mana": 20,
++   "growth": 1.3
+   },
+   "graft_remove": {
+    "returns": "verici rün ve onun alt ağacı aynen",
+@@ -477,8 +479,8 @@
+    "formula": "see economy.shop (multiplicative)",
+    "superseded": "4 + 2*(n-1) (until 2026-10-31)"
+   },
+-  "mana_regen_per_s": 3,
+-  "mana_per_kill": 2,
++  "mana_regen_per_s": 1.5,
++  "mana_per_kill": 8,
+   "stones_per_kill": {
+    "normal": 1,
+    "fast": 1,
+@@ -491,19 +493,24 @@
+    "castle_hp": 20
+   },
+   "mana_income": {
+-   "over_cap_eff": 0.25,
+-   "note": "Mana from siphon/mark per producing Mana node: above runes.mana.grades[g].income_cap mana/s only over_cap_eff of the excess counts. Overkill damage never becomes mana. PROVISIONAL.",
+-   "source": "proposal 2026-10-31"
++   "global_cap_exponent": 0.7,
++   "note": "Each real HP removal converts once through the strongest eligible siphon or mark. Marks cover only their victim. Per-node income integrates exp(-raw/cap), bounded by grade cap per second; shared hard budget strongest_cap*(sum_equipped_caps/strongest_cap)^exponent. Provisional tuning; damage and active investment determine income. Equal-strength converters select the least used normalized node budget, then stable source key; one owner is credited per HP removal, never duplicate income. Mana mark state is per tower+recipe node.",
++   "source": "user decision 2026-11-02 + economy_v2 measurements"
+   },
+   "shop": {
+-   "rune_price_growth": 1.15,
+-   "rune_price_max_mult": 3.0,
++   "rune_price_growth": 1.08,
++   "rune_price_max_mult": 2.0,
+    "rune_price_decay_keep": 0.5,
+    "tower_cost_base": 4,
+-   "tower_cost_growth": 1.25,
++   "tower_cost_growth": 1.15,
+    "tower_sell_refund": 0.5,
+-   "note": "Rune price = base x growth^k (k = recent purchases of that rune, capped at max_mult; each cleared wave keeps floor(k*decay_keep)). Tower price = base x growth^owned; selling refunds tower_sell_refund of the price paid. PROVISIONAL multiplicative pricing (user decision: prices grow multiplicatively; ratios not final).",
+-   "source": "user decision + proposal values 2026-10-31"
++   "note": "Rune base x min(growth^recent_buys,2); cleared waves retain floor(buys*0.5). Tower base x min(growth^owned,3); selling refunds 50% of min(paid,rebuild). Approved growth/caps 2026-11-02.",
++   "source": "user decision + proposal values 2026-10-31",
++   "tower_price_max_mult": 3.0
++  },
++  "wave_clear_mana": {
++   "base": 40,
++   "per_wave": 5
+   }
+  },
+  "craft_ui": {
+@@ -1951,7 +1958,7 @@
+    "element": "arcane",
+    "buy": "default",
+    "attack_s": 1.4,
+-   "identity_tr": "Ekonomi rünü: verdiği hasarı manaya çevirir → işaretlediği düşmanın çevresindeki tüm hasarı manaya çevirir → işaretli düşman ölünce kristal (mana taşı).",
++   "identity_tr": "Ekonomi rünü: gerçek hasarı manaya çevirir → işaretli düşmana tüm kulelerin verdiği gerçek hasardan sınırlı gelir → işaretli ölümde kristal.",
+    "balance": {
+     "role": "economy",
+     "damage_stats": [
+@@ -1961,38 +1968,38 @@
+    "grades": {
+     "1": {
+      "hit": 4.5,
+-     "siphon": 0.6,
+-     "income_cap": 2.5
++     "siphon": 0.25,
++     "income_cap": 2
+     },
+     "2": {
+      "hit": 6.5,
+-     "siphon": 0.7,
+-     "income_cap": 4.0
++     "siphon": 0.3,
++     "income_cap": 3
+     },
+     "3": {
+      "hit": 10.0,
+-     "siphon": 0.75,
+-     "mark_pct": 0.2,
++     "siphon": 0.35,
++     "mark_pct": 0.15,
+      "mark_r": 1.0,
+      "mark_dur": 4,
+-     "income_cap": 6.0
++     "income_cap": 4
+     },
+     "4": {
+      "hit": 15.0,
+-     "siphon": 0.85,
+-     "mark_pct": 0.25,
++     "siphon": 0.4,
++     "mark_pct": 0.2,
+      "mark_r": 1.2,
+      "mark_dur": 4,
+-     "income_cap": 8.0
++     "income_cap": 5.5
+     },
+     "5": {
+      "hit": 22.0,
+-     "siphon": 1.0,
+-     "mark_pct": 0.3,
++     "siphon": 0.5,
++     "mark_pct": 0.25,
+      "mark_r": 1.4,
+      "mark_dur": 5,
+-     "crystal": 2,
+-     "income_cap": 11.0
++     "crystal": 1,
++     "income_cap": 7
+     }
+    },
+    "ops": {
+@@ -2038,7 +2045,7 @@
+      "slot": "mark",
+      "carrier": "status_apply",
+      "source": "user",
+-     "desc_tr": "Vurulan düşman {mark_dur} sn işaretlenir: çevresindeki {mark_r} karo içinde hangi kuleden gelirse gelsin tüm hasarın %{mark_pct_pct}'i mana olur."
++     "desc_tr": "Vurulan düşman {mark_dur} sn işaretlenir: bu düşmana hangi kuleden gelirse gelsin verilen gerçek hasarın %{mark_pct_pct} payı gelir bütçesine girer. Aynı hasarı yalnızca en güçlü dönüştürücü işler."
+     },
+     {
+      "id": "crystallize",
+diff -ruN --no-dereference -x .godot -x artifacts -x '*.uid' -x __pycache__ -x .git repo_base/docs/DECISIONS.md repo/docs/DECISIONS.md
+--- repo_base/docs/DECISIONS.md	2026-11-02 02:23:29.062821521 +0300
++++ repo/docs/DECISIONS.md	2026-11-02 06:09:04.839875576 +0300
+@@ -23,14 +23,14 @@
+ |---|---|---|
+ | 1 | RuneCraft is a **3D voxel** tower-defense game, viewed from a high orthographic angle, minimalist. | decided |
+ | 2 | **Camera:** fixed **45° pitch** and a **diagonal view** — the camera always looks across a map corner (yaw 45° + k·90°), never along a map axis. **Q / E turn smoothly** (0.5 s, eased) to the next corner. The angle is no longer a setting (the user, 2026-11-01: "zoom-based is not a preference, it will be fixed"). Zoom (wheel) stays; the view never shows anything outside the tiled area. Earlier 45° / 30° / zoom-based options are removed. | decided; implemented |
+-| 3 | The **Mana rune stays** (an earlier suggestion to drop it is void). It is the economy rune: grafting or socketing it lets the player build a mana-heavy strategy. | decided; implemented; numbers are the approved baseline (decision 9) |
+-| 4 | **Shop prices grow multiplicatively** with purchases, for runes and towers. Current ratios are the approved baseline (decision 9), to be tuned with playtest data. | decided; implemented |
++| 3 | The **Mana rune stays** (an earlier suggestion to drop it is void). It is the economy rune: grafting or socketing it lets the player build a mana-heavy strategy. | decided; implemented; economy v2 numbers are provisional (decision 18) |
++| 4 | **Shop prices grow multiplicatively** with purchases, for runes and towers. Economy v2 growth and caps are approved; income tuning is provisional (decision 18). | decided; implemented |
+ | 5 | The **grafting paradigm stays**: unlimited nested grafts, the automatic compiler, and no mandatory pre-craft preview. The output rune's description is shown after crafting. | decided, implemented |
+ | 6 | **Rune readability** must improve: rune identity, grade, which donor feeds which ability, nested grafts, active / locked / incompatible states — without cluttering the world. | decided; first pass implemented |
+ | 7 | **Light / Fog of War**, **Golem defence** and **Poison heal suppression** stay in the design. Fog of War and exploration are now built (decisions 13–15); light runes extending sight (`probe.sight_radius`, the reserved "currently visible" state) are prepared, not built. Golem defence and heal suppression gain meaning later (enemies attacking summons, healer enemies). Nothing here is removed. | fog: implemented (v1); light sight, golem defence, heal suppression: future |
+ | 8 | **Roguelike scope** is the long-term goal, not built now: tower chassis / variety, global artifacts, local tower modifiers, post-wave rewards, map exploration + fog, chests / merchants / finds, multiple biomes, three castles / stages, god powers, run-based progression, the Demon God story and rebirth cycle. Nothing here is cancelled. | future |
+ | 9 | **Open questions settled by the user's "everything in F per Claude's recommendation" (2026-10-31):** the shop and Mana numbers below are the approved baseline (tune later with playtest data); the **high-ground +1 range bonus stays**; **saving stays between waves only**; **status stacking** follows rule 10. | decided |
+-| 10 | **Status stacking and credit:** damage-over-time statuses (**burn, poison, bleed**) are **one instance per tower** — two towers with the same recipe each burn the enemy with their own clock and credit. Utility statuses (**slow, wet, armor shred, blind, lit, mana mark**) stay one instance per recipe node and the strongest wins, so they never multiply. Death effects (**poison contagion, frozen-death shards, crystal grafts**) are credited to the tower that owns the effect, never to the killer. | decided; implemented in Godot and the Python reference, tested |
++| 10 | **Status stacking and credit:** damage-over-time statuses (**burn, poison, bleed**) are **one instance per tower** — two towers with the same recipe each burn the enemy with their own clock and credit. Utility statuses (**slow, wet, armor shred, blind, lit**) stay one instance per recipe node and the strongest wins, so they never multiply. Economy v2 keeps **mana mark** ownership per tower + recipe node to arbitrate competing converters, while each HP removal still converts once (decision 18). Death effects (**poison contagion, frozen-death shards, crystal grafts**) are credited to the tower that owns the effect, never to the killer. | decided; implemented in Godot and the Python reference, tested |
+ | 11 | **Rune readability (UI v6):** the rune is shown as a **radial stone tree** — the main rune in the middle, its abilities on an engraved glyph ring, donor runes branching outward through carved grooves, nested donors further out. The Craft tab shows abilities + direct donors; the floating Inspector shows the whole recipe. No metadata subtitles ("14 runes · depth 3"). **Grade reads like loot rarity**: the slot behind the rune glows grey / green / blue / purple / gold (G1–G5). Rune icons are renders of the in-game 3D voxel runes. | decided by the user's feedback; implemented |
+ | 12 | **Rune Mechanics v2** (user brief 2026-11-01): unlimited grafts and nested donors stay; numeric power falls with **depth ×0.72** per graft level and with **width**: on one event (or one sub-event slot) grafted contributions of the same effect family are ranked strongest first and scaled **×0.75^rank**, with **no floor**. Host ops are never scaled; utility statuses keep strongest-wins; **activation is separate from power** (hop / pierce / fragment counts, durations, radii never scale). Propagators get one extra generation per authored recipe level (hard cap 8), propagation stops when the event budget is spent, and every target of a propagator receives its payload before nested sub-events run. Details: `RUNE_MECHANICS.md` §5, measurements `reports/mechanics_v2_measure.md`. | decided (brief); implemented in Godot and the Python reference, tested; numbers provisional |
+ | 13 | **Large world** (user brief 2026-11-01): 64×64 deterministic world (configurable, `data/world_v1.json`), castle near one edge, one long precomputed route (2.6–4.2 × width), 1–2 rivers with bridges, 4–9 plateaus, mountains, forests, explorable side regions and future content points (merchant / chest / event ids). The **classic 22×14 map stays available** (`--world classic`; old v1/v2 saves load on it). | decided (brief); implemented, 300/300 seeds valid |
+@@ -38,40 +38,53 @@
+ | 15 | **Fog of war v1:** exploration is a data layer (unexplored / explored; "currently visible" reserved) separate from its drawing. Look per the user's feedback: a **flat, opaque, minimal slab** with soft tile-by-tile mist tones; only the **border moves** (edge tiles heave as 2×2 blocks, small cubes bubble up). Unexplored terrain, path, props and content are not drawn at all. Only the **scout wisp** (right-click the ground with nothing selected) and the start area explore; the camera never does. **Towers target only explored cells** (Claude's choice; a restriction, not a bonus — confirm or change). | implemented; the tower rule awaits confirmation |
+ | 16 | **Every graft works** (user, 2026-11-01: "summons can't be grafted … make everything possible, but not too strong"). Nothing is rejected for compatibility any more. **Grafted summons** (Volcano, Golem, Hive, Meteor) arrive as **mini summons** at the event's target: half lifetime, half damage (the donor's own Damage of that ability after depth / carrier falloff), volcano 1 blob, hive 1 beetle, golem without slam; one per graft node at a time (cooldown = life + 2 s, meteor 2 × period). A family the carrier does not natively allow (push on a burn tick, pierce on a tick, chain on stone skin, …) runs **off-carrier**: damage / control numbers ×0.5 and at most once every 2 s per tower and graft node. Measured (Python, no-kill wave): a G5 mini summon on Fire G3 adds +1.5 … +4.6 DPS, 7–21 % of the same rune as a native host. Principle 3 ("the vehicle never travels") now has this one exception. Spec: `graft_everywhere`. | decided by the user; implemented in Godot and the Python reference, compiler parity 714/714, tested |
+ | 17 | **Faster, more crowded pace** (user, 2026-11-02: "more enemies, faster towers, higher stack requirements, the same balance, more to look at"). In data `scale`: tower attack ×2, power of each attack ×0.40, enemies per wave ×1.5, enemy HP ×0.67. Thresholds ×1.5, except Ice: Ice cold threshold 3 → **4** (the research's 5 broke freeze combos); Electric charge 3 → 5; Poison stacks and Blood intensity ×1.5. Burn, poison and bleed damage per second are compensated. Waves arrive in packs of one kind (decision W01). Research: `docs/research/scale_v1/REPORT.md`, 1,984 waves. Balance stays close on average (kill rate within 3.8 points), not per setup. Frame rate in the late-game stress test: iGPU 65 → 45 fps (accepted "for now"), NVIDIA 260 → 287 fps. The Python reference does not model `scale`; it is a Godot runtime layer. | decided by the user; implemented; tested |
+-| 18 | **Economy principle** (user, 2026-11-02): investing in Mana is a strong strategic choice, never a tax required to reach the end. A player without Mana can still build strong setups; a Mana player gives up early combat power for more combinations later. The economy exists to force interesting decisions on the way to the late-game power fantasy, not to block it. Targets: income multiplier versus a no-Mana player of ×1.7 / ×2.1 / ×2.5 for 1 / 2 / 3 Mana investments; a no-Mana player earns roughly 12,000–15,000 mana by wave 25 (first target). Mana marks keep converting other towers' damage, limited by the damage dealt to the marked enemy and by an income budget, with diminishing returns; several Mana grafts never convert the same damage twice. Kills and wave completion pay more, passive income less; early wave calls are never penalised. Measurements use a real purchase flow with a castle that can fall. | decided; in progress (TODO §R) |
++| 18 | **Economy principle** (user, 2026-11-02): investing in Mana is a strong strategic choice, never a tax required to reach the end. A player without Mana can still build strong setups; a Mana player gives up early combat power for more combinations later. The economy exists to force interesting decisions on the way to the late-game power fantasy, not to block it. Targets: income multiplier versus a no-Mana player of ×1.7 / ×2.1 / ×2.5 for 1 / 2 / 3 Mana investments; a no-Mana player earns roughly 12,000–15,000 mana by wave 25 (first target). Mana marks keep converting other towers' damage, limited by the damage dealt to the marked enemy and by an income budget, with diminishing returns; several Mana grafts never convert the same damage twice. Kills and wave completion pay more, passive income less; early wave calls are never penalised. Measurements use a real purchase flow with a castle that can fall. | decided; mechanics implemented; purchase-bot balance measurements provisional (TODO §R) |
+ 
+-## Implemented numbers (approved baseline per decision 9, in `data/rune_mechanics_v1.json`)
++## Implemented economy v2 (2026-11-02)
+ 
+-### Shop (`economy.shop`)
++The economy principle and shop growth/caps are **decided**. Income tuning is **provisional**;
++headless purchase measurements live in `tools/econ_bot.md` and the task's `REPORT.md`.
++Earlier measurement tables below describe the previous economy and are historical.
++
++### Shop and non-Mana income
++
++- Rune price = base (40, summon 60) × min(1.08^k, 2), with recent per-rune buys k;
++  clearing a wave retains floor(k × 0.5). Tower stone price = round(4 × min(1.15^owned, 3)).
++- Selling refunds 50% of min(actual price paid, rebuilding after the sale), rounded down.
++- Starting resources remain 80 mana / 6 stones / 20 castle HP.
++- Passive income is 1.5 mana/s; a kill pays 8 mana. Clearing wave n pays 40 + 5n mana once.
++- Preparation regen is limited to the existing countdown (initial 20s, then 15s), which auto-starts
++  the next wave. An early call pays **all remaining countdown × regen**, including fractions;
++  at the same preparation boundary it never pays less than waiting. Pause/loss do not earn mana.
++- Normal G1 stays 40, passive pack stays 40, graft fee stays 20 × 1.3^(N−2): the first graft
++  remains 20, the second 26. Pack 80 and alternative graft/G1 prices are experiments, not decisions.
++
++### Mana conversion
++
++- Siphon percentages G1–G5: 25 / 30 / 35 / 40 / 50%; mark G3–G5: 15 / 20 / 25%.
++  Mark duration and all Mana combat numbers remain unchanged. A mark converts only HP removed
++  **from its own victim**, from any tower; the old radius no longer collects neighbouring damage.
++- Each real HP removal chooses **one strongest eligible converter** across that payload's siphons
++  and the victim's marks. Overkill earns nothing; lethal hits and lethal ticks still pay.
++  Equal strength selects the least-used normalized producing-node budget, then lexical source key.
++  A source is a tower + recipe node; duplicate ops are deduplicated before selection.
++- Marks preserve separate tower + node ownership so equal recipes cannot overwrite another tower's
++  claim. Other utility-status policies are unchanged. Mark credit competition never sums percentages.
++- Per-node caps G1–G5 are 2 / 3 / 4 / 5.5 / 7 mana/s. For raw input a with previous raw use u
++  and cap c in the current integer simulation second, payout = c × (exp(−u/c) − exp(−(u+a)/c)).
++  This integral is bounded by c and cannot be bypassed by splitting damage into smaller hits.
++- All equipped Mana nodes additionally share a hard budget
++  strongest_cap × (sum_equipped_caps / strongest_cap)^0.7 per simulation second.
++  Equal G5 investments therefore have ceiling 7 × n^0.7, not 7n. Unused income does not carry over.
++  Siphon and mark share their producing node's budget; grades and nested donors use the same rules.
++- G5 crystal gives **+1 stone**; multiple crystal marks still crystallize once per death.
++- Godot and Python use the same specification and arbitration/budget rules. The intentional existing
++  differences remain: Python continuous targeting and no runtime `scale`; Godot cell targeting and
++  global pace. The purchase bot uses the actual Godot game, unchanged pace and wave packs.
++- HUD income shows passive regen plus actual recent rune payouts; source/tower attribution uses
++  only the amount paid after both budgets.
+ 
+-- **Rune price** = base (40, summon runes 60) × 1.15^k, capped at ×3.
+-  - `k` = recent purchases of that rune.
+-  - Every cleared wave keeps ⌊k × 0.5⌋, so prices cool down.
+-- **Tower price** = 4 × 1.25^n, where `n` = towers owned.
+-  - Selling refunds 50 % of min(price paid, price to rebuild).
+-  - A sell → rebuy cycle therefore always costs stones.
+-- **Persistence:** prices are saved and restored.
+-- **UI:** the shop shows the live price. Gold means above base; red means not affordable.
+-
+-### Mana rune
+-
+-**Abilities (unchanged):**
+-- G1 siphon: a share of the event's damage becomes mana.
+-- G3 mana mark: damage from any tower near the marked enemy becomes mana.
+-- G5 crystallize: the marked enemy drops +2 mana stones.
+-
+-**New rules:**
+-- **Overkill** damage never becomes mana. This also fixes DPS inflation.
+-- **Lethal hits** still pay their siphon (the Python reference was fixed to match).
+-- **Income cap:** mana from siphon or marks is soft-capped per producing Mana node.
+-  - The caps are 2.5 / 4 / 6 / 8 / 11 mana/s for G1–G5.
+-  - Above the cap only 25 % of the excess counts.
+-  - A node is identified by its tower plus its place in the recipe. The siphon and the mark of one node share a
+-    cap; two Mana donors or two towers with the same recipe have separate caps (parity findings N1–N3, fixed in
+-    both engines).
+-- **Crystals:** several crystal marks on one enemy crystallise **once**.
+-- **Display:** the HUD shows the real income rate (passive regen plus recent rune income). The tower card shows
+-  "+x mana/s" per tower.
++### Historical pre-v2 measurements
+ 
+ **Measured in the Godot game:** 8 waves, seed 3, 3 fixed towers plus one variant tower placed first on the path;
+ `reports/mana_economy.md` has the details and the placement comparison.
+diff -ruN --no-dereference -x .godot -x artifacts -x '*.uid' -x __pycache__ -x .git repo_base/rules/python/resolver.py repo/rules/python/resolver.py
+--- repo_base/rules/python/resolver.py	2026-11-02 02:16:38.332057613 +0300
++++ repo/rules/python/resolver.py	2026-11-02 02:56:03.433435502 +0300
+@@ -618,8 +618,9 @@
+     return v
+ 
+ 
+-def graft_fee(n_after: int) -> float:
+-    return 20 * 1.3 ** (n_after - 2)
++def graft_fee(n_after: int, spec: dict = SPEC) -> float:
++    fee = spec["economy"].get("graft_fee", {})
++    return fee.get("base_mana", 20) * fee.get("growth", 1.3) ** (n_after - 2)
+ 
+ 
+ def cost(recipe, spec: dict = SPEC) -> dict:
+@@ -636,7 +637,7 @@
+                 fees += kf
+                 size += ks
+                 steps += kst + 1
+-                fees += graft_fee(size)
++                fees += graft_fee(size, spec)
+         return runes, fees, size, steps
+ 
+     runes, fees, size, steps = build(root)
+diff -ruN --no-dereference -x .godot -x artifacts -x '*.uid' -x __pycache__ -x .git repo_base/rules/python/sim.py repo/rules/python/sim.py
+--- repo_base/rules/python/sim.py	2026-11-02 02:16:38.338467191 +0300
++++ repo/rules/python/sim.py	2026-11-02 03:03:05.107639722 +0300
+@@ -7,7 +7,7 @@
+ from __future__ import annotations
+ 
+ import math
+-from dataclasses import dataclass, field
++from dataclasses import dataclass, field, replace
+ 
+ import resolver
+ from resolver import SPEC, HOST_ONLY, PAYLOAD, PROPAGATORS, compile_recipe
+@@ -62,7 +62,8 @@
+     carried: list = field(default_factory=list)   # payload carried by propagation (e.g. the ticking status)
+     tag: str = "hit"
+     tower: int = 0
+-    event_damage: float = 0.0     # damage the event itself already dealt (e.g. a DoT tick) - siphon converts it too
++    converter: object = None
++    converters: list = field(default_factory=list)
+ 
+ 
+ class World:
+@@ -95,6 +96,7 @@
+         }
+         s["first_kill"] = None
+         s["clear_time"] = None
++        self._global_income = [-1, 0.0]
+         self._income = {}      # mana income soft cap: source -> [second, amount]
+         # diagnostics only (never part of stats/parity): propagators by recipe depth
+         self.diag = {"prop_run": {}, "prop_blocked_gen": {}, "prop_blocked_budget": {}, "prop_targets": {},
+@@ -282,7 +284,7 @@
+         ctx.budget["left"] -= 1
+         self.stats["applications"] += 1
+         order = {"Damage": 0, "ApplyStatus": 1, "CreateGroundField": 2, "ForceMove": 3, "ModifyIncomingDamage": 4, "ManaSiphon": 5}
+-        before = self.stats["damage_capped"]
++        ctx = replace(ctx, converter=None, converters=[o for o in payload if o.family == "ManaSiphon"])
+         for o in sorted(payload, key=lambda o: order[o.family]):
+             if not e.alive:
+                 break          # a lethal hit still pays its siphon below (matches the Godot runtime)
+@@ -295,28 +297,42 @@
+                 self.make_field(e.x, o, ctx)
+             elif f == "ForceMove":
+                 self.push(e, o, ctx)
+-        dealt = self.stats["damage_capped"] - before + ctx.event_damage      # overkill never becomes mana
+-        for o in payload:
+-            if o.family == "ManaSiphon":            # one soft cap per producing Mana node
+-                self.diag["mana_raw"] += dealt * o.params["siphon"]
+-                gained = self.mana_income(dealt * o.params["siphon"], mana_node_key(ctx.tower, o.uid), o.grade)
+-                self.stats["mana"] += gained
+-                self.stats["mana_siphon"] += gained
++
++    @staticmethod
++    def strongest_siphon(payload):
++        return max((o for o in payload if o.family == "ManaSiphon"), key=lambda o: o.params["siphon"], default=None)
++
++    def converter_load(self, src, grade):
++        """Nonmutating current-second raw usage, normalized by node capacity."""
++        b = self._income.get(src)
++        if b is None or b[0] != int(self.t):
++            return 0.0
++        cap = SPEC["runes"]["mana"]["grades"][str(max(1, min(5, grade)))]["income_cap"]
++        return b[1] / cap
+ 
+     def mana_income(self, amount, src, grade):
+-        """Soft cap per producing Mana node: above income_cap mana/s only over_cap_eff of the excess counts."""
++        """Bound each node smoothly, then share a sublinear equipped-node budget per second."""
+         if amount <= 0:
+             return 0.0
+         cap = SPEC["runes"]["mana"]["grades"][str(max(1, min(5, grade)))].get("income_cap", 1e9)
+-        eff = SPEC["economy"].get("mana_income", {}).get("over_cap_eff", 0.25)
+         sec = int(self.t)
+         b = self._income.get(src)
+         if b is None or b[0] != sec:
+             b = [sec, 0.0]
+-        room = max(0.0, cap - b[1])
+-        gained = min(amount, room) + max(0.0, amount - room) * eff
++        gained = cap * (math.exp(-b[1] / cap) - math.exp(-(b[1] + amount) / cap))
+         b[1] += amount
+         self._income[src] = b
++        def node_caps(node):
++            out = [SPEC["runes"]["mana"]["grades"][str(node.grade)]["income_cap"]] if node.rune == "mana" else []
++            return out + [c for kids in node.grafts.values() for kid in kids for c in node_caps(kid)]
++        caps = [c for t in self.towers for c in node_caps(t.c.root)]
++        strongest = max([cap] + caps)
++        capacity = strongest * (max(sum(caps), strongest) / strongest) ** SPEC["economy"]["mana_income"]["global_cap_exponent"]
++        if self._global_income[0] != sec:
++            self._global_income = [sec, 0.0]
++        used = self._global_income[1]
++        gained = min(gained, max(0.0, capacity-used))
++        self._global_income[1] += gained
+         return gained
+ 
+     # -- damage
+@@ -333,13 +349,26 @@
+         real = min(amount, e.hp)
+         s["damage"] += amount
+         s["damage_capped"] += real
+-        marks = [v for m in self.alive() for k, v in m.st.items()
+-                 if k[0] == "mana_mark" and abs(m.x - e.x) <= v["op"].params["r"]]
+-        if marks:
+-            best = max(marks, key=lambda v: v["op"].params["mark_pct"])
+-            g = self.mana_income(real * best["op"].params["mark_pct"], mana_node_key(best.get("tower", 0), best["op"].uid), best["op"].grade)
++        candidates = {}
++        def candidate(op, owner, pct, why):
++            src = mana_node_key(owner, op.uid)
++            if src not in candidates or pct > candidates[src]["pct"]:
++                candidates[src] = dict(op=op, owner=owner, pct=pct, why=why, src=src)
++        for op in ctx.converters or ([ctx.converter] if ctx.converter is not None else []):
++            candidate(op, ctx.tower, op.params["siphon"], "mana_siphon")
++        for v in e.get("mana_mark"):
++            candidate(v["op"], v.get("tower", 0), v["op"].params["mark_pct"], "mana_mark")
++        best = None
++        for v in candidates.values():
++            v["load"] = self.converter_load(v["src"], v["op"].grade)
++            if best is None or v["pct"] > best["pct"] + 1e-12 or (abs(v["pct"] - best["pct"]) <= 1e-12 and (v["load"], v["src"]) < (best["load"], best["src"])):
++                best = v
++        if best is not None:
++            raw = real * best["pct"]
++            self.diag["mana_raw"] += raw
++            g = self.mana_income(raw, best["src"], best["op"].grade)
+             s["mana"] += g
+-            s["mana_mark"] += g
++            s[best["why"]] += g
+         s["by_element"][element] = s["by_element"].get(element, 0) + amount
+         s["by_tower"][ctx.tower] = s["by_tower"].get(ctx.tower, 0) + amount
+         ck = cause.split(".")[-1] if cause else "?"
+@@ -395,7 +424,7 @@
+     def apply_status(self, e: Enemy, o, ctx: Ctx, stacks=1):
+         p, s = o.params, o.params["status"]
+         key = (s, o.uid)
+-        if s in ("burn", "poison", "bleed"):   # damage-over-time: one instance per tower
++        if s in ("burn", "poison", "bleed", "mana_mark"):   # preserve producing tower ownership
+             key = (s, ctx.tower, o.uid)
+         self.stats["statuses"][s] = self.stats["statuses"].get(s, 0) + 1
+         if ctx.gen > 0:
+@@ -522,9 +551,8 @@
+                     v["spread"] = True
+                     root = Ctx(gen=gen, budget={"left": BUD["applications_per_root_event"]}, tag="tick",
+                                carried=[op], tower=v["tower"])
+-                    d0 = self.stats["damage"]
++                    root.converters = [o for o in op.slots.get("tick", []) if o.family == "ManaSiphon"]
+                     self.deal(e, dmg, el, root, cause=f"{s}_tick")
+-                    root.event_damage = self.stats["damage"] - d0
+                     if e.alive:
+                         self.run_event(op.slots.get("tick", []), e, e.x, root, carrier="dot_tick")
+                     if not e.alive:
+diff -ruN --no-dereference -x .godot -x artifacts -x '*.uid' -x __pycache__ -x .git repo_base/scripts/combat.gd repo/scripts/combat.gd
+--- repo_base/scripts/combat.gd	2026-11-02 02:16:37.324966963 +0300
++++ repo/scripts/combat.gd	2026-11-02 03:03:05.106801893 +0300
+@@ -16,7 +16,7 @@
+ var damage_total := 0.0
+ var _fid := 0
+ var damage_real := 0.0         # damage that removed HP (overkill excluded) — mana and DPS use this
+-var marks_live := 0            # mana-mark instances created minus expired (never below the real count): 0 = skip the scan
++var marks_live := 0            # live mana-mark instance accounting
+ 
+ 
+ var v2 := true                 # Rune Mechanics v2 (spec coefficients.model); v1 stays selectable for measurements
+@@ -39,11 +39,11 @@
+ 
+ func ctx_new(tower_id: int, gen := 0, budget = null, power := 1.0) -> Dictionary:
+ 	return {"gen": gen, "budget": budget if budget != null else {"left": int(BUD.applications_per_root_event)},
+-		"power": power, "carried": [], "tower": tower_id, "event_damage": 0.0}
++		"power": power, "carried": [], "tower": tower_id}
+ 
+ 
+ func child_ctx(ctx: Dictionary, gen: int, power: float) -> Dictionary:
+-	return {"gen": gen, "budget": ctx.budget, "power": power, "carried": [], "tower": ctx.tower, "event_damage": 0.0}
++	return {"gen": gen, "budget": ctx.budget, "power": power, "carried": [], "tower": ctx.tower}
+ 
+ 
+ func tower_owner(id: int):
+@@ -149,7 +149,8 @@
+ 	var sorted := []
+ 	for b in buckets:
+ 		sorted.append_array(b)
+-	var before := damage_real
++	ctx = ctx.duplicate(false)
++	ctx["converters"] = payload.filter(func(o): return o.family == "ManaSiphon")
+ 	for o in sorted:
+ 		if not e.alive:
+ 			break
+@@ -162,11 +163,14 @@
+ 				make_field(e.tile_pos(), o, ctx)
+ 			"ForceMove":
+ 				push(e, o, ctx)
+-	# overkill never becomes mana; every producing Mana node has its own soft cap (economy.gd)
+-	var dealt := damage_real - before + float(ctx.event_damage)
++
++
++func strongest_siphon(payload: Array):
++	var best = null
+ 	for o in payload:
+-		if o.family == "ManaSiphon":
+-			game.economy.rune_income(dealt * float(o.params.siphon), mana_node_key(int(ctx.tower), o.uid), int(o.grade), int(ctx.tower), e.global_position, "siphon")
++		if o.family == "ManaSiphon" and (best == null or float(o.params.siphon) > float(best.params.siphon)):
++			best = o
++	return best
+ 
+ 
+ ## One income cap per producing Mana rune node: tower + the node's path in the recipe (uid without the op key),
+@@ -175,6 +179,13 @@
+ 	return "%d|%s" % [tower, uid.rsplit(".", true, 1)[0]]
+ 
+ 
++## Each producing node competes once, even when it provides both siphon and mark.
++func _converter_candidate(candidates: Dictionary, op: Dictionary, owner: int, pct: float, why: String) -> void:
++	var src := mana_node_key(owner, op.uid)
++	if not candidates.has(src) or pct > float(candidates[src].pct):
++		candidates[src] = {"op": op, "owner": owner, "pct": pct, "why": why, "src": src}
++
++
+ # ------------------------------------------------------------------ damage / death
+ 
+ func deal(e, amount: float, element: String, ctx: Dictionary) -> void:
+@@ -194,16 +205,24 @@
+ 	var real := minf(amount, maxf(e.hp, 0.0))       # damage that actually removed HP (no overkill)
+ 	count("real." + element, real)
+ 	damage_real += real
+-	# mana marks near the victim turn this damage into mana (any tower); the strongest mark counts
++	# Each HP hit converts once. Marks earn only on their own victim, never neighbours.
++	var candidates: Dictionary = {}
++	var siphons: Array = ctx.get("converters", [])
++	if siphons.is_empty() and ctx.get("converter") != null:
++		siphons = [ctx.converter] # compatibility for explicit direct-damage callers
++	for op in siphons:
++		_converter_candidate(candidates, op, int(ctx.tower), float(op.params.siphon), "siphon")
++	for v in e.get_all("mana_mark"):
++		_converter_candidate(candidates, v.op, int(v.tower), float(v.op.params.mark_pct), "mark")
+ 	var best = null
+-	for m in (game.enemies if marks_live > 0 else []):    # no mark anywhere: skip the scan entirely
+-		if not m.alive or m.leaked:
+-			continue
+-		for v in m.get_all("mana_mark"):
+-			if dist_t(m, e) <= float(v.op.params.r) and (best == null or float(v.op.params.mark_pct) > float(best.op.params.mark_pct)):
+-				best = v
++	for src in candidates:
++		var v: Dictionary = candidates[src]
++		v["load"] = game.economy.converter_load(src, int(v.op.grade))
++		if best == null or float(v.pct) > float(best.pct) + 1e-12 or (absf(float(v.pct) - float(best.pct)) <= 1e-12 and (float(v.load) < float(best.load) or (float(v.load) == float(best.load) and str(v.src) < str(best.src)))):
++			best = v
+ 	if best != null:
+-		game.economy.rune_income(real * float(best.op.params.mark_pct), mana_node_key(int(best.tower), best.op.uid), int(best.op.grade), int(best.tower), e.global_position, "mark")
++		game.economy.rune_income(real * float(best.pct), best.src, int(best.op.grade), int(best.owner), e.global_position, best.why)
++
+ 	e.hp -= amount
+ 	e.flash = 0.12
+ 	game.record_damage(int(ctx.tower), real)
+@@ -274,10 +293,10 @@
+ 	var s: String = p.status
+ 	count("status." + s)
+ 	# Damage-over-time statuses are one instance PER TOWER (two towers with the same recipe both burn / poison /
+-	# bleed, each with its own clock and credit); utility statuses (slow, wet, shred, blind, lit, mark) keep one
++	# bleed, each with its own clock and credit); utility statuses (slow, wet, shred, blind, lit) keep one
+ 	# instance per recipe node and the strongest wins, so they never multiply.
+ 	var key: String = s + "|" + o.uid
+-	if s in ["burn", "poison", "bleed"]:
++	if s in ["burn", "poison", "bleed", "mana_mark"]:
+ 		key = "%s|t%d|%s" % [s, int(ctx.tower), o.uid]
+ 	var cur = e.st.get(key)
+ 	var now: float = game.now
+@@ -439,9 +458,8 @@
+ 				v.spread = true
+ 				var root := ctx_new(v.tower, gen)
+ 				root.carried = [op]
+-				var d0 := damage_total
++				root["converters"] = op.slots.get("tick", []).filter(func(o): return o.family == "ManaSiphon")
+ 				deal(e, dmg, el, root)
+-				root.event_damage = damage_total - d0
+ 				game.vfx.tick(e, el)
+ 				if e.alive:
+ 					run_event(op.slots.get("tick", []), e, e.tile_pos(), root)
+diff -ruN --no-dereference -x .godot -x artifacts -x '*.uid' -x __pycache__ -x .git repo_base/scripts/economy.gd repo/scripts/economy.gd
+--- repo_base/scripts/economy.gd	2026-11-02 02:16:37.327034543 +0300
++++ repo/scripts/economy.gd	2026-11-02 03:04:41.088228551 +0300
+@@ -1,12 +1,12 @@
+ extends RefCounted
+ ## Shop pricing and mana income.
+-## Shop (spec economy.shop — PROVISIONAL values, not balance-proven):
++## Shop (spec economy.shop — user-approved growth and caps, 2026-11-02):
+ ##  - rune price = base × growth^k, k = recent purchases of that rune, capped at max_mult; every cleared wave
+ ##    halves k (the market cools down), so prices recover and late waves stay affordable.
+-##  - tower price = base × growth^n, n = towers currently owned; selling refunds a share of min(price paid,
++##  - tower price = base × min(growth^n, max_mult), n = towers currently owned; selling refunds a share of min(price paid,
+ ##    price to rebuild), so buy/sell loops always lose stones.
+ ## Mana income (spec runes.mana.grades[g].income_cap): mana from siphon / mana marks is attributed to the Mana
+-## rune node that produced it; above that node's per-second cap only `over_cap_eff` of the excess is gained.
++## rune node that produced it, with a bounded diminishing budget and sublinear shared capacity.
+ ## Overkill damage never becomes mana. The HUD shows the real income rate (regen + recent rune income).
+ 
+ var game
+@@ -14,6 +14,8 @@
+ var _bucket: Dictionary = {}            # source key -> {t, amt} income within the current second
+ var _income_log: Array = []             # [time, amount] of rune mana income (for the displayed rate)
+ var tower_income: Dictionary = {}       # tower id -> Array[[time, amount]] (last 10 s, for display)
++var _global_bucket := {"t": -1.0, "amt": 0.0}
++var source_income: Dictionary = {}        # exact lifetime income by producing tower + Mana recipe node
+ var total_rune_income := 0.0            # cumulative mana from siphon / marks (reports, tests)
+ 
+ 
+@@ -50,7 +52,7 @@
+ func tower_cost(owned: int = -1) -> int:
+ 	var s := _shop()
+ 	var n: int = owned if owned >= 0 else game.towers.size()
+-	return roundi(float(s.get("tower_cost_base", 4)) * pow(float(s.get("tower_cost_growth", 1.0)), n))
++	return roundi(float(s.get("tower_cost_base", 4)) * minf(pow(float(s.get("tower_cost_growth", 1.0)), n), float(s.get("tower_price_max_mult", 3.0))))
+ 
+ 
+ ## Refund = share of min(price paid, price to rebuild after the sale), so a sell -> rebuy cycle always costs stones.
+@@ -68,7 +70,15 @@
+ 
+ 
+ ## Rune mana income (siphon / mark). `src` identifies the producing Mana node (tower + op uid), `grade` its grade.
+-## Returns the mana actually gained after the soft cap.
++## Normalized current-second raw use; read-only arbitration among equally strong converters.
++func converter_load(src: String, grade: int) -> float:
++	var b: Dictionary = _bucket.get(src, {})
++	if b.is_empty() or float(b.t) != floorf(game.now):
++		return 0.0
++	return float(b.amt) / _cap(grade)
++
++
++## Returns the mana actually gained after the node and shared budgets.
+ func rune_income(amount: float, src: String, grade: int, tower_id: int, at: Vector3, why: String) -> float:
+ 	if amount <= 0.0:
+ 		return 0.0
+@@ -77,10 +87,27 @@
+ 	if b.t != floorf(now):
+ 		b = {"t": floorf(now), "amt": 0.0}
+ 	var cap := _cap(grade)
+-	var room := maxf(0.0, cap - float(b.amt))
+-	var gained := minf(amount, room) + maxf(0.0, amount - room) * float(game.spec.economy.get("mana_income", {}).get("over_cap_eff", 0.25))
++	# Integral budget: one large hit and the same HP split into hits earn equally.
++	var gained := cap * (exp(-float(b.amt) / cap) - exp(-(float(b.amt) + amount) / cap))
+ 	b.amt = float(b.amt) + amount
+ 	_bucket[src] = b
++	var caps: Array = []
++	for tower in game.towers:
++		if tower.rune != null:
++			_mana_caps(tower.rune, caps)
++	var strongest := cap
++	var total := 0.0
++	for c in caps:
++		strongest = maxf(strongest, float(c))
++		total += float(c)
++	# Isolated contexts also have the current producing node's capacity.
++	total = maxf(total, strongest)
++	var shared := strongest * pow(total / strongest, float(game.spec.economy.mana_income.global_cap_exponent))
++	if _global_bucket.t != floorf(now):
++		_global_bucket = {"t": floorf(now), "amt": 0.0}
++	gained = minf(gained, maxf(0.0, shared - float(_global_bucket.amt)))
++	_global_bucket.amt = float(_global_bucket.amt) + gained
++	source_income[src] = float(source_income.get(src, 0.0)) + gained
+ 	_income_log.append([now, gained])
+ 	total_rune_income += gained
+ 	if not tower_income.has(tower_id):
+@@ -90,6 +117,14 @@
+ 	return gained
+ 
+ 
++func _mana_caps(node: Dictionary, caps: Array) -> void:
++	if node.rune == "mana":
++		caps.append(_cap(int(node.grade)))
++	for kids in node.grafts.values():
++		for kid in kids:
++			_mana_caps(kid, caps)
++
++
+ func _rate(lst: Array, window := 10.0) -> float:
+ 	var now: float = game.now
+ 	while not lst.is_empty() and lst[0][0] < now - window:
+diff -ruN --no-dereference -x .godot -x artifacts -x '*.uid' -x __pycache__ -x .git repo_base/scripts/game.gd repo/scripts/game.gd
+--- repo_base/scripts/game.gd	2026-11-02 02:16:37.332621712 +0300
++++ repo/scripts/game.gd	2026-11-02 02:55:40.156369750 +0300
+@@ -56,7 +56,7 @@
+ var stones := 0
+ var castle_hp := 20
+ var castle_max := 20
+-var mana_regen := 3.0
++var mana_regen := 1.5
+ 
+ # waves
+ var wave := 0
+@@ -400,7 +400,8 @@
+ 		_update_ghost()
+ 		return
+ 	now += dt
+-	mana += mana_regen * dt
++	# Preparation income ends with the countdown. Early calls pay its unused part.
++	mana += mana_regen * (minf(dt, maxf(0.0, countdown)) if wave_state == "build" else dt)
+ 	_waves(dt)
+ 	for e in enemies.duplicate():
+ 		if not e.alive:
+@@ -439,8 +440,8 @@
+ 
+ func _leak(e) -> void:
+ 	e.leaked = true
++	combat.count("leak")
+ 	if sandbox:                               # tools/sandbox.gd: the castle never falls
+-		combat.count("leak")
+ 		return
+ 	castle_hp -= 2 if e.kind == "boss" else 1
+ 	vfx.particles(wb.castle_pos + Vector3(0, 1.2, 0), Color(1, 0.6, 0.5), Color(0.8, 0.2, 0.2), 20, 3.0, 0.1, 0.6)
+@@ -472,12 +473,19 @@
+ 				wave_state = "build"
+ 				countdown = 15.0
+ 				economy.on_wave_cleared()
++				var reward := wave_clear_reward(wave)
++				add_mana(reward, wb.castle_pos, "wave_clear")
+ 				if world_rt != null:
+ 					world_rt.update_rift()
+-				notify(T.t("msg_wave_cleared", {"n": wave}))
++				notify(T.t("msg_wave_cleared_reward", {"n": wave, "reward": reward}))
+ 				changed.emit()
+ 
+ 
++func wave_clear_reward(n: int) -> float:
++	var reward: Dictionary = spec.economy.wave_clear_mana
++	return float(reward.base) + float(reward.per_wave) * n
++
++
+ func start_wave() -> void:
+ 	if wave_state != "build":
+ 		return
+@@ -487,10 +495,10 @@
+ 	spawn_gaps = sched[1]
+ 	wave_state = "spawning"
+ 	spawn_timer = 0.0
+-	if countdown > 1.0:
+-		var bonus := roundi(countdown)
++	if countdown > 0.0:
++		var bonus := countdown * mana_regen
+ 		mana += bonus
+-		notify(T.t("msg_early_call", {"n": bonus}))
++		notify(T.t("msg_early_call", {"n": snappedf(bonus, 0.01)}))
+ 	countdown = 0.0
+ 	if world_rt != null:
+ 		world_rt.update_rift()
+diff -ruN --no-dereference -x .godot -x artifacts -x '*.uid' -x __pycache__ -x .git repo_base/scripts/locale/en.json repo/scripts/locale/en.json
+--- repo_base/scripts/locale/en.json	2026-11-02 02:30:34.098369577 +0300
++++ repo/scripts/locale/en.json	2026-11-02 02:56:14.667109029 +0300
+@@ -252,7 +252,7 @@
+     },
+     "mana": {
+       "name": "Mana",
+-      "identity": "Economy rune: converts its damage into mana → converts all damage around a marked enemy into mana → drops crystals (mana stones) on marked death.",
++      "identity": "Economy rune: real damage becomes budgeted mana → marked damage from any tower converts once → crystal on marked death.",
+       "abilities": {
+         "mana_siphon": {
+           "name": "Mana Siphon",
+@@ -260,7 +260,7 @@
+         },
+         "mana_mark": {
+           "name": "Mana Mark",
+-          "desc": "Hits mark for {mark_dur} s: {mark_pct_pct}% of all damage from any tower in a {mark_r}-tile radius becomes mana."
++          "desc": "Hits mark for {mark_dur} s: {mark_pct_pct}% of real damage to this enemy enters the income budget. Only the strongest converter processes each hit."
+         },
+         "crystallize": {
+           "name": "Crystallize",
+@@ -400,7 +400,7 @@
+     "op_shred": "armor −{pct}% ({dur} s)",
+     "op_blind": "blind for {dur} s",
+     "op_lit": "illuminated: +{pct}% damage taken ({dur} s)",
+-    "op_mana_mark": "mana mark for {dur} s: {pct}% of damage in a {radius}-tile radius becomes mana",
++    "op_mana_mark": "mana mark for {dur} s: {pct}% of real damage to this enemy enters the income budget",
+     "op_crystal": ", +{count} mana stones on death",
+     "op_stun": "stun for {dur} s",
+     "op_bleed": "bleed {damage}/tile ({dur} s)",
+@@ -629,6 +629,7 @@
+     "passive_harvest": "Soul Siphon",
+     "passive_abbr_harvest": "SS",
+     "passive_family_harvest": "mana per kill",
+-    "passive_value_harvest": "+{n} mana / kill"
++    "passive_value_harvest": "+{n} mana / kill",
++    "msg_wave_cleared_reward": "Wave {n} cleared: +{reward} mana."
+   }
+ }
+diff -ruN --no-dereference -x .godot -x artifacts -x '*.uid' -x __pycache__ -x .git repo_base/scripts/locale/tr.json repo/scripts/locale/tr.json
+--- repo_base/scripts/locale/tr.json	2026-11-02 02:30:34.104003171 +0300
++++ repo/scripts/locale/tr.json	2026-11-02 02:56:14.668277626 +0300
+@@ -252,7 +252,7 @@
+     },
+     "mana": {
+       "name": "Mana",
+-      "identity": "Ekonomi rünü: verdiği hasarı manaya çevirir → işaretlediği düşmanın çevresindeki tüm hasarı manaya çevirir → işaretli düşman ölünce kristal (mana taşı).",
++      "identity": "Ekonomi rünü: gerçek hasardan sınırlı mana → işaretli hedefin hasarı bir kez dönüşür → işaretli ölümde kristal.",
+       "abilities": {
+         "mana_siphon": {
+           "name": "Mana sifonu",
+@@ -260,7 +260,7 @@
+         },
+         "mana_mark": {
+           "name": "Mana işareti",
+-          "desc": "Vurulan düşman {mark_dur} sn işaretlenir: çevresindeki {mark_r} karo içinde hangi kuleden gelirse gelsin tüm hasarın %{mark_pct_pct}'i mana olur."
++          "desc": "Vurulan düşman {mark_dur} sn işaretlenir: bu düşmana verilen gerçek hasarın %{mark_pct_pct} payı gelir bütçesine girer. Her hasarı yalnızca en güçlü dönüştürücü işler."
+         },
+         "crystallize": {
+           "name": "Kristalleşme",
+@@ -400,7 +400,7 @@
+     "op_shred": "zırh −%{pct} ({dur} sn)",
+     "op_blind": "kamaşma {dur} sn",
+     "op_lit": "aydınlatma: +%{pct} alınan hasar ({dur} sn)",
+-    "op_mana_mark": "mana işareti {dur} sn: {radius} karo çevresindeki hasarın %{pct}'i mana",
++    "op_mana_mark": "mana işareti {dur} sn: bu düşmana gerçek hasarın %{pct} payı gelir bütçesine girer",
+     "op_crystal": ", ölünce +{count} mana taşı",
+     "op_stun": "{dur} sn sersemletme",
+     "op_bleed": "kanama {damage}/karo ({dur} sn)",
+@@ -629,6 +629,7 @@
+     "passive_harvest": "Ruh Hasadı",
+     "passive_abbr_harvest": "RH",
+     "passive_family_harvest": "öldürme başına mana",
+-    "passive_value_harvest": "Öldürme başına +{n} mana"
++    "passive_value_harvest": "Öldürme başına +{n} mana",
++    "msg_wave_cleared_reward": "{n}. dalga temizlendi: +{reward} mana."
+   }
+ }
+diff -ruN --no-dereference -x .godot -x artifacts -x '*.uid' -x __pycache__ -x .git repo_base/scripts/rune_lib.gd repo/scripts/rune_lib.gd
+--- repo_base/scripts/rune_lib.gd	2026-11-02 02:16:37.351542320 +0300
++++ repo/scripts/rune_lib.gd	2026-11-02 02:56:14.670383517 +0300
+@@ -758,7 +758,8 @@
+ 	return v
+ 
+ func graft_fee(n: int) -> float:
+-	return 20 * pow(1.3, n - 2)
++	var fee: Dictionary = spec.economy.graft_fee
++	return float(fee.get("base_mana", 20)) * pow(float(fee.get("growth", 1.3)), n - 2)
+ 
+ func _build_cost(n: Dictionary) -> Array:
+ 	var runes := rune_value(n.rune, n.grade)
+diff -ruN --no-dereference -x .godot -x artifacts -x '*.uid' -x __pycache__ -x .git repo_base/tests/python/test_mechanics.py repo/tests/python/test_mechanics.py
+--- repo_base/tests/python/test_mechanics.py	2026-11-02 02:16:38.340579284 +0300
++++ repo/tests/python/test_mechanics.py	2026-11-02 03:03:22.483312132 +0300
+@@ -186,18 +186,19 @@
+ 
+ def run_economy():
+     """Mana rune economy rules (2026-10-31): lethal hits still siphon, overkill never becomes mana,
+-    income is soft-capped per producing Mana node, several marks crystallise once."""
++    income has bounded node/shared budgets, several marks crystallise once."""
+     siph = resolver.grade_stats(SPEC["runes"]["mana"], 1)["siphon"]
+     s = sim.simulate("mana1", hp=1, count=1)
+     check("lethal hit still pays its siphon", s["mana_siphon"] > 0, str(s))
+     check("siphon never pays for overkill (<= hp x siphon)", s["mana_siphon"] <= 1.0 * siph + 1e-6, str(s["mana_siphon"]))
+     w = sim.World(["mana1"], count=1)
+     cap = SPEC["runes"]["mana"]["grades"]["1"]["income_cap"]
+-    eff = SPEC["economy"]["mana_income"]["over_cap_eff"]
++    import math
++    expected = cap * (1 - math.exp(-100 / cap))
+     g1 = w.mana_income(100.0, ("t", "x"), 1)
+     g2 = w.mana_income(100.0, ("t", "x"), 1)
+-    check("income soft cap: first second", abs(g1 - (cap + (100 - cap) * eff)) < 1e-9, str(g1))
+-    check("income soft cap: same second fully over cap", abs(g2 - 100 * eff) < 1e-9, str(g2))
++    check("bounded node budget: first second", abs(g1 - expected) < 1e-9, str(g1))
++    check("bounded node budget: saturated second hit", abs(g2) < 1e-9, str(g2))
+     caps = [SPEC["runes"]["mana"]["grades"][str(g)]["income_cap"] for g in range(1, 6)]
+     check("income cap grows with grade", all(a < b for a, b in zip(caps, caps[1:])), str(caps))
+     c = resolver.compile_recipe("mana5")
+@@ -220,6 +221,98 @@
+     sips = [o for o in resolver._walk(c.ops) if o.family == "ManaSiphon"]
+     check("N2: two Mana donors are two producing nodes (two caps)", len(sips) == 2 and sim.mana_node_key(0, sips[0].uid) != sim.mana_node_key(0, sips[1].uid), str([o.uid for o in sips]))
+ 
++    # Economy v2: one converter per real HP hit, marks only on the victim.
++    def fixture():
++        w = sim.World(["mana5"], hp=100, count=2)
++        return w, w.enemies[0], sim.Ctx(gen=0, budget={"left": 100})
++    sip = next(o for o in resolver._walk(resolver.compile_recipe("mana5").ops) if o.family == "ManaSiphon")
++    dmg = next(o for o in resolver._walk(resolver.compile_recipe("fire1").ops) if o.family == "Damage")
++    w, e, ctx = fixture()
++    w.apply_payload([dmg, sip], e, ctx)
++    single = w.stats["mana_siphon"]
++    w, e, ctx = fixture()
++    w.apply_payload([dmg, sip, sip], e, ctx)
++    check("duplicate Mana converters never reconvert a hit", abs(w.stats["mana_siphon"]-single)<1e-9)
++    w, e, ctx = fixture()
++    e.st[("mana_mark", "test")] = {"op": mark, "left": 5, "tower": 0}
++    w.apply_payload([dmg, sip], e, ctx)
++    check("mark plus siphon converts once, strongest wins", abs(w.stats["mana_siphon"]-single)<1e-9 and w.stats["mana_mark"]==0)
++
++    from copy import deepcopy
++    strong_mark = deepcopy(mark)
++    strong_mark.params["mark_pct"] = sip.params["siphon"] * 2
++    w, e, ctx = fixture()
++    e.st[("mana_mark", "weak")] = {"op": mark, "left": 5, "tower": 1}
++    e.st[("mana_mark", "strong")] = {"op": strong_mark, "left": 5, "tower": 2}
++    w.apply_payload([dmg, sip, sip], e, ctx)
++    raw = w.stats["damage_capped"] * strong_mark.params["mark_pct"]
++    cap5 = SPEC["runes"]["mana"]["grades"]["5"]["income_cap"]
++    check("stronger mark beats siphon and weaker marks once", w.stats["mana_siphon"] == 0 and abs(w.stats["mana_mark"]-cap5*(1-math.exp(-raw/cap5))) < 1e-9)
++
++    w, e, ctx = fixture()
++    w.enemies[1].st[("mana_mark", "test")] = {"op": mark, "left": 5, "tower": 0}
++    w.deal(e, 10, "fire", ctx)
++    check("nearby marked enemy never pays for unmarked victim", w.stats["mana_mark"]==0)
++    w, e, ctx = fixture()
++    e.hp=1
++    e.st[("mana_mark", "test")] = {"op": mark, "left": 5, "tower": 0}
++    w.deal(e, 1000, "fire", ctx)
++    check("mark excludes overkill", 0 < w.stats["mana_mark"] <= mark.params["mark_pct"]+1e-9)
++    w, e, ctx = fixture()
++    e.st[("mana_mark", "test")] = {"op": mark, "left": 5, "tower": 0}
++    for tower in range(8):
++        ctx.tower = tower
++        w.deal(e, 10, "fire", ctx)
++    check("eight towers share a bounded mark budget", w.stats["mana_mark"] < SPEC["runes"]["mana"]["grades"]["5"]["income_cap"])
++    check("G5 crystal is one stone", mark.params["crystal"] == 1)
++
++    # Equal percentages use the least-used node; never reconvert one HP removal.
++    w = sim.World(["mana5", "mana5"], hp=10000, count=1)
++    e = w.enemies[0]
++    for owner in (2, 1):
++        w.apply_status(e, mark, sim.Ctx(gen=0, budget={"left": 100}, tower=owner))
++    check("equal-recipe marks retain both producing owners", len(e.get("mana_mark")) == 2)
++    ctx = sim.Ctx(gen=0, budget={"left": 100}, tower=0)
++    w.deal(e, 10, "fire", ctx)
++    src1, src2 = sim.mana_node_key(1, mark.uid), sim.mana_node_key(2, mark.uid)
++    check("equal mark tie uses lexical source first", src1 in w._income and src2 not in w._income)
++    w.deal(e, 10, "fire", ctx)
++    check("second equal mark uses other owner's budget", src2 in w._income and w._income[src1][1] == w._income[src2][1])
++    check("equal marks convert each HP removal once", abs(w.diag["mana_raw"] - w.stats["damage_capped"] * mark.params["mark_pct"]) < 1e-9)
++    # A duplicate source must not crowd out a separate equal-strength source.
++    from copy import deepcopy
++    sip2 = deepcopy(sip)
++    sip2.uid = "z_other.siphon"
++    w = sim.World(["mana5", "mana5"], hp=10000, count=1)
++    e = w.enemies[0]
++    w.apply_payload([dmg, sip2, sip, sip], e, ctx)
++    w.apply_payload([dmg, sip2, sip, sip], e, ctx)
++    check("equal siphon nodes share consecutive HP removals", len(w._income) == 2 and abs(w.diag["mana_raw"] - w.stats["damage_capped"] * sip.params["siphon"]) < 1e-9)
++    loads = deepcopy(w._income)
++    w.t = 1
++    check("converter load expires without mutation", w.converter_load(sim.mana_node_key(0, sip.uid), 5) == 0 and w._income == loads)
++
++    # Exact formula fixtures also exercised in tests/test_mana_v2.gd.
++    for n in (1, 2, 3, 8):
++        w = sim.World(["mana5"] * n, count=1)
++        cap5 = SPEC["runes"]["mana"]["grades"]["5"]["income_cap"]
++        gained = sum(w.mana_income(10000, sim.mana_node_key(i, "root.siphon"), 5) for i in range(n))
++        expected = cap5 * n ** SPEC["economy"]["mana_income"]["global_cap_exponent"]
++        check(f"shared budget exact {n} equipped nodes", abs(gained - expected) < 1e-9, str(gained))
++    w = sim.World(["mana1"], count=1)
++    whole = w.mana_income(1, "same", 1)
++    split = sim.World(["mana1"], count=1)
++    parts = sum(split.mana_income(.1, "same", 1) for _ in range(10))
++    check("node budget independent of damage partition", abs(whole-parts) < 1e-9)
++    split.t = 1
++    check("node and shared budgets reset next second", abs(split.mana_income(1, "same", 1)-whole) < 1e-9)
++    w = sim.World(["fire2{burn:[mana1]}"], hp=1, count=1)
++    burn = next(o for o in resolver._walk(w.towers[0].c.ops) if o.family == "ApplyStatus" and o.params.get("status") == "burn")
++    e = w.enemies[0]
++    w.apply_status(e, burn, sim.Ctx(gen=0, budget={"left": 100}))
++    w.tick_statuses(e, 1.0)
++    check("lethal burn tick pays grafted siphon", not e.alive and 0 < w.stats["mana_siphon"] <= sim.World.strongest_siphon(burn.slots["tick"]).params["siphon"])
++
+ 
+ def run_ownership():
+     """Status stacking and credit (2026-10-31, user-approved recommendation): damage-over-time statuses are one
+diff -ruN --no-dereference -x .godot -x artifacts -x '*.uid' -x __pycache__ -x .git repo_base/tests/test_economy_v2.gd repo/tests/test_economy_v2.gd
+--- repo_base/tests/test_economy_v2.gd	1970-01-01 02:00:00.000000000 +0200
++++ repo/tests/test_economy_v2.gd	2026-11-02 02:56:26.010129254 +0300
+@@ -0,0 +1,34 @@
++extends RefCounted
++
++func run(game, t) -> void:
++	t.context = "economy_v2"
++	for remaining in [0.001, 0.25, 0.99, 1.0, 7.25, 15.0, 20.0]:
++		game = await t.fresh_game()
++		game.wave_state = "build"
++		game.countdown = remaining
++		var before: float = game.mana
++		game.start_wave()
++		t.check(absf(game.mana - before - remaining * game.mana_regen) < 1e-7, "early call pays every remaining fraction %.3f" % remaining)
++	game = await t.fresh_game()
++	game.wave_state = "build"
++	game.countdown = 0.0
++	game.paused = false
++	var before: float = game.mana
++	game._process(0.1)
++	t.check(game.wave_state == "spawning" and game.mana == before, "no preparation income beyond countdown; auto call")
++	game = await t.fresh_game()
++	game.wave = 5
++	game.wave_state = "fighting"
++	game.enemies.clear()
++	before = game.mana
++	game._waves(0.05)
++	var reward: float = game.wave_clear_reward(5)
++	t.check(game.wave_state == "build" and absf(game.mana - before - reward) < 1e-7, "clear pays wave-scaled reward")
++	game._waves(0.05)
++	t.check(absf(game.mana - before - reward) < 1e-7, "clear reward cannot pay twice")
++	t.check(game.wave_clear_reward(25) > reward and reward > game.wave_clear_reward(1), "clear reward grows with wave")
++	t.check(game.economy.tower_cost(1000) == 12, "tower price capped at three times base without overflow")
++	game.economy.rune_buys["fire"] = 1000.0
++	t.check(game.rune_cost("fire") == 80, "shop capped at twice base")
++	t.check(is_equal_approx(game.rl.graft_fee(2), 20.0) and is_equal_approx(game.rl.graft_fee(3), 26.0), "first graft fees remain 20 and 26")
++	t.finish()
+diff -ruN --no-dereference -x .godot -x artifacts -x '*.uid' -x __pycache__ -x .git repo_base/tests/test_mana_v2.gd repo/tests/test_mana_v2.gd
+--- repo_base/tests/test_mana_v2.gd	1970-01-01 02:00:00.000000000 +0200
++++ repo/tests/test_mana_v2.gd	2026-11-02 03:03:22.483816856 +0300
+@@ -0,0 +1,128 @@
++extends RefCounted
++## Economy R1: exact formula fixtures match tests/python/test_mechanics.py.
++
++func _op(game, recipe: Dictionary, family: String):
++	for op in game.rl.walk(game.rl.compile_recipe(recipe).ops):
++		if op.family == family:
++			return op
++	return null
++
++func _victims(game) -> Array:
++	for old in game.enemies:
++		old.alive = false
++	game.start_wave()
++	game._spawn("normal")
++	game._spawn("normal")
++	var a = game.enemies[-2]
++	var b = game.enemies[-1]
++	a.hp = 999999.0
++	b.hp = 999999.0
++	b.position = a.position + Vector3(.4, 0, 0)
++	return [a, b]
++
++func run(game, t) -> void:
++	t.context = "mana_v2"
++	for n in [1, 2, 3, 8]:
++		game = await t.fresh_game()
++		if game == null:
++			t.finish()
++			return
++		for i in n:
++			var tower = t.build(game)
++			if tower != null:
++				tower.set_rune(t.node("mana", 5))
++		var gained := 0.0
++		for i in n:
++			gained += game.economy.rune_income(10000.0, "%d|root" % i, 5, i, Vector3.ZERO, "siphon")
++		var cap := float(game.spec.runes.mana.grades["5"].income_cap)
++		var expected := cap * pow(n, float(game.spec.economy.mana_income.global_cap_exponent))
++		t.check(absf(gained - expected) < 1e-7, "shared budget exact %d equipped nodes" % n, "%f expected %f" % [gained, expected])
++	game = await t.fresh_game()
++	var c = game.combat
++	var sip = _op(game, t.node("mana", 5), "ManaSiphon")
++	var damage = _op(game, t.node("fire"), "Damage")
++	var mark = _op(game, t.node("mana", 5), "ApplyStatus")
++	var victims := _victims(game)
++	var a = victims[0]
++	var b = victims[1]
++	c.apply_status(b, mark, c.ctx_new(2, 0))
++	var before: float = game.economy.total_rune_income
++	c.deal(a, 10, "fire", c.ctx_new(1, 0))
++	t.check(game.economy.total_rune_income == before, "nearby mark never converts unmarked victim damage")
++	# Compare duplicate converter payloads at separate seconds so caps start identically.
++	game.now = 100.0
++	before = game.economy.total_rune_income
++	c.apply_payload([damage, sip], a, c.ctx_new(1, 0))
++	var single: float = game.economy.total_rune_income - before
++	game.now = 101.0
++	before = game.economy.total_rune_income
++	c.apply_payload([damage, sip, sip], a, c.ctx_new(1, 0))
++	t.check(absf(game.economy.total_rune_income - before - single) < 1e-7, "duplicate converters do not reconvert HP")
++	game.now = 102.0
++	c.apply_status(a, mark, c.ctx_new(2, 0))
++	before = game.economy.total_rune_income
++	c.apply_payload([damage, sip], a, c.ctx_new(1, 0))
++	t.check(absf(game.economy.total_rune_income - before - single) < 1e-7, "mark and siphon select one strongest converter")
++	game.now = 103.0
++	a.hp = 1.0
++	before = game.economy.total_rune_income
++	c.deal(a, 10000, "fire", c.ctx_new(1, 0))
++	var paid: float = game.economy.total_rune_income - before
++	t.check(paid > 0 and paid <= float(mark.params.mark_pct), "lethal mark converts real HP only", str(paid))
++	game.now = 104.0
++	victims = _victims(game)
++	a = victims[0]
++	c.apply_status(a, mark, c.ctx_new(2, 0))
++	before = game.economy.total_rune_income
++	for tower in 8:
++		c.deal(a, 1000, "fire", c.ctx_new(tower, 0))
++	paid = game.economy.total_rune_income - before
++	t.check(paid <= float(game.spec.runes.mana.grades["5"].income_cap) + 1e-7, "eight damaging towers share marked node limit", str(paid))
++	t.check(int(mark.params.crystal) == 1, "G5 crystallizes one stone")
++
++	game.now = 105.0
++	var whole: float = game.economy.rune_income(1, "partition", 1, 0, Vector3.ZERO, "siphon")
++	var cap1 := float(game.spec.runes.mana.grades["1"].income_cap)
++	t.check(absf(whole - cap1 * (1.0 - exp(-1.0 / cap1))) < 1e-7, "node integral exact partial payment")
++	game.now = 106.0
++	var parts := 0.0
++	for i in 10:
++		parts += game.economy.rune_income(.1, "partition", 1, 0, Vector3.ZERO, "siphon")
++	t.check(absf(whole - parts) < 1e-7, "node budget independent of damage partition")
++	game.now = 107.0
++	t.check(absf(game.economy.rune_income(1, "partition", 1, 0, Vector3.ZERO, "siphon") - whole) < 1e-7, "budgets reset next second")
++	victims = _victims(game)
++	a = victims[0]
++	a.hp = .01
++	var burn = _op(game, t.node("fire", 2, {"burn": [t.node("mana")]}), "ApplyStatus")
++	game.now = 108.0
++	c.apply_status(a, burn, c.ctx_new(1, 0))
++	before = game.economy.total_rune_income
++	c.tick_statuses(a, 1.0)
++	t.check(not a.alive and game.economy.total_rune_income > before, "lethal burn tick pays grafted siphon")
++
++	game.now = 109.0
++	victims = _victims(game)
++	a = victims[0]
++	c.apply_status(a, mark, c.ctx_new(2, 0))
++	c.apply_status(a, mark, c.ctx_new(1, 0))
++	t.check(a.get_all("mana_mark").size() == 2, "equal-recipe marks retain both producing owners")
++	var src1: String = c.mana_node_key(1, mark.uid)
++	var src2: String = c.mana_node_key(2, mark.uid)
++	c.deal(a, 10, "fire", c.ctx_new(0, 0))
++	t.check(game.economy.converter_load(src1, 5) > 0 and game.economy.converter_load(src2, 5) == 0, "equal mark tie uses lexical source first")
++	c.deal(a, 10, "fire", c.ctx_new(0, 0))
++	var load1: float = game.economy.converter_load(src1, 5)
++	var load2: float = game.economy.converter_load(src2, 5)
++	t.check(load1 > 0 and absf(load1 - load2) < 1e-9, "second equal mark uses other owner's budget")
++	var cap5 := float(game.spec.runes.mana.grades["5"].income_cap)
++	t.check(absf((load1 + load2) * cap5 - 20 * (1.0 - maxf(0.0, a.armor)) * float(mark.params.mark_pct)) < 1e-7, "equal marks convert each HP removal once")
++	var sip2: Dictionary = sip.duplicate(true)
++	sip2.uid = "z_other.siphon"
++	game.now = 110.0
++	victims = _victims(game)
++	a = victims[0]
++	c.apply_payload([damage, sip2, sip, sip], a, c.ctx_new(0, 0))
++	c.apply_payload([damage, sip2, sip, sip], a, c.ctx_new(0, 0))
++	t.check(game.economy.converter_load(c.mana_node_key(0, sip.uid), 5) > 0 and game.economy.converter_load(c.mana_node_key(0, sip2.uid), 5) > 0, "equal siphon nodes share consecutive HP removals")
++	t.finish()
+diff -ruN --no-dereference -x .godot -x artifacts -x '*.uid' -x __pycache__ -x .git repo_base/tools/econ_bot.gd repo/tools/econ_bot.gd
+--- repo_base/tools/econ_bot.gd	1970-01-01 02:00:00.000000000 +0200
++++ repo/tools/econ_bot.gd	2026-11-02 03:03:33.853980459 +0300
+@@ -0,0 +1,392 @@
++extends SceneTree
++## Real shop, combine, graft, socket and seeded tower rolls; no resource grants or castle immunity.
++## Run with --world classic --seed 3 --investments 0..3 --out /absolute/file.json.
++## Fixed 50 ms game steps, speed=1. Headless acceleration changes wall time only.
++const Towers = preload("res://scripts/towers.gd")
++var game
++var overrides: Dictionary = {}
++var bot_seed := 3
++var mana_mode := "root"
++var root_indices := [0,4,8]
++var passive_income := 0.0
++var early_income := 0.0
++var clear_income := 0.0
++var income_start := {"passive":0.0,"early":0.0,"kill":0.0,"clear":0.0,"rune":0.0,"residual":0.0}
++var runtime_hashes: Dictionary = {}
++var spec_hash := ""
++var towers_hash := ""
++var buy_passives := false
++var failed := false
++var investments := 0
++var bought: Array = []
++var actions: Array = []
++var rows: Array = []
++var out := ""
++var spent := 0.0
++var stone_spent := 0
++var damage_start := 0.0
++var mana_start := 80.0
++var rune_start := 0.0
++var spending_start := 0.0
++var stones_start := 6
++var stone_spending_start := 0
++var time_start := 0.0
++var kills_start := 0.0
++var leaks_start := 0.0
++var waiting := false
++var max_waves := 25
++var class_order := ["volley", "sharpshooter", "volley", "volley", "sharpshooter", "volley", "sharpshooter", "sharpshooter", "volley", "volley", "sharpshooter", "sharpshooter"]
++var build_order := ["electric", "fire", "ice", "poison", "electric", "water", "light", "hive", "electric", "ice", "fire", "volcano"]
++
++func _initialize() -> void:
++	var args := OS.get_cmdline_user_args()
++	var values := ["--investments", "--out", "--waves", "--seed", "--world", "--passive-price", "--g1-price", "--graft-base", "--graft-growth", "--mana-mode"]
++	var i := 0
++	while i < args.size():
++		var key: String = args[i]
++		if key == "--wait": waiting = true
++		elif key == "--early": waiting = false
++		elif key == "--passives": buy_passives = true
++		elif key in values:
++			if i+1 >= args.size():
++				_require(false,"missing value: "+key)
++				return
++			var value: String = args[i+1]
++			if key not in ["--out", "--world", "--mana-mode"] and not value.is_valid_float():
++				_require(false,"invalid number: "+key)
++				return
++			match key:
++				"--mana-mode": mana_mode = value
++				"--investments": investments = int(value)
++				"--out": out = value
++				"--waves": max_waves = int(value)
++				"--seed": bot_seed = int(value)
++				"--passive-price": overrides["passive_pack_mana"] = int(value)
++				"--g1-price": overrides["g1_price"] = int(value)
++				"--graft-base": overrides["graft_base"] = float(value)
++				"--graft-growth": overrides["graft_growth"] = float(value)
++			i += 1
++		else:
++			_require(false,"unknown option: "+key)
++			return
++		i += 1
++	if investments < 0 or investments > 3 or max_waves < 1 or max_waves > 25:
++		_require(false,"invalid arguments")
++		return
++	if mana_mode not in ["graft", "root", "hybrid"]:
++		_require(false,"invalid mana mode")
++		return
++	if mana_mode in ["root", "hybrid"]:
++		for n in (investments if mana_mode == "root" else mini(1,investments)):
++			build_order[root_indices[n]] = "mana"
++			class_order[root_indices[n]] = "volley"
++	for value in overrides.values():
++		if float(value) <= 0:
++			_require(false,"override must be positive")
++			return
++	_run.call_deferred()
++
++func _run() -> void:
++	for path in ["res://scripts/game.gd", "res://scripts/economy.gd", "res://scripts/combat.gd", "res://scripts/tower.gd", "res://scripts/rune_lib.gd", "res://scripts/enemy.gd", "res://scripts/rune_store.gd", "res://scripts/towers.gd", "res://tools/econ_bot.gd"]:
++		runtime_hashes[path] = FileAccess.get_sha256(path)
++	spec_hash = FileAccess.get_sha256("res://data/rune_mechanics_v1.json")
++	towers_hash = FileAccess.get_sha256("res://data/towers_v1.json")
++	seed(bot_seed)
++	game = load("res://main.tscn").instantiate()
++	root.add_child(game)
++	current_scene = game
++	game.set_process(false)
++	game.vfx.set_process(false)
++	game.set_process_unhandled_input(false)
++	game.speed = 1.0
++	if overrides.has("g1_price"): game.spec.economy.rune_buy_g1_mana.default = overrides.g1_price
++	if overrides.has("passive_pack_mana"): Towers.data().passive_pack_mana = overrides.passive_pack_mana
++	if overrides.has("graft_base"): game.spec.economy.graft_fee["base_mana"] = overrides.graft_base
++	if overrides.has("graft_growth"): game.spec.economy.graft_fee["growth"] = overrides.graft_growth
++	game.rl.spec.economy = game.spec.economy.duplicate(true)
++	_require(game.world_kind == "classic", "Bot requires --world classic")
++	_require(game.mana == 80.0 and game.stones == 6 and game.castle_hp == 20 and not game.sandbox)
++	if failed: return
++	var frames := 0
++	while game.wave_state != "lost":
++		if frames % 10 == 0:
++			_shop()
++			if failed: return
++			for tower in game.towers:
++				if tower.rune == null:
++					push_error("BOT_INVALID_PURCHASE")
++					quit(2)
++					return
++		if game.wave_state == "build":
++			if game.wave > rows.size():
++				_snapshot(false)
++				if game.wave >= max_waves: break
++			if not waiting:
++				var wallet_before: float = game.mana
++				game.start_wave()
++				early_income += game.mana-wallet_before
++		var dt: float = 0.05 * game.time_mult()
++		passive_income += game.mana_regen * (minf(dt,maxf(0.0,game.countdown)) if game.wave_state == "build" else dt)
++		var previous_state: String = game.wave_state
++		game._process(0.05)
++		if previous_state != "build" and game.wave_state == "build": clear_income += game.wave_clear_reward(game.wave)
++		game.vfx._process(0.05)
++		frames += 1
++		if frames % 100 == 0:
++			await process_frame # allow real deferred frees/tweens, never feeds simulation time
++		if game.now > 12000.0:
++			push_error("BOT_TIMEOUT")
++			quit(2)
++			return
++	if failed: return
++	if game.wave_state == "lost": _snapshot(true)
++	var result := {"seed":game.seed_value,"world":game.world_kind,"dt":0.05,"investments":investments,"wait":waiting,
++		"runtime_script_sha256":runtime_hashes,"mana_mode":mana_mode,"root_indices":root_indices,"effective_spec_sha256":JSON.stringify(game.spec).sha256_text(),"overrides":overrides,"effective_economy":game.spec.economy,"effective_towers":Towers.data(),"scale":game.spec.get("scale",{}),"build_order":build_order,"class_order":class_order,"passive_purchases_enabled":buy_passives,
++		"start_mana":80,"start_stones":6,"start_hp":20,"lost_wave":game.wave if game.wave_state == "lost" else null,
++		"purchases":actions,"mana_investments":bought,"waves":rows,"snapshots":rows.filter(func(r): return int(r.wave) in [5,10,15,20,25]),"towers_sha256":towers_hash,"spec_sha256":spec_hash}
++	if out != "":
++		var f := FileAccess.open(out,FileAccess.WRITE)
++		if f == null:
++			_require(false,"cannot write result: "+out)
++			return
++		f.store_string(JSON.stringify(result,"  "))
++	print("BOT_RESULT investments=%d completed=%d lost=%s gross=%.2f spending=%.2f hp=%d" % [investments,rows.size() - (1 if game.wave_state == "lost" else 0),str(result.lost_wave),game.mana+spent-80.0,spent,game.castle_hp])
++	root.remove_child(game)
++	game.combat.minis.combat = null
++	game.free()
++	await process_frame
++	quit()
++
++func _idx(rid: String, grade: int) -> int:
++	for i in game.inventory.size():
++		var n = game.inventory[i]
++		if n != null and n.get("rune", "") == rid and int(n.grade) == grade and n.grafts.is_empty(): return i
++	return -1
++
++func _quote(rid: String, grade: int) -> float:
++	var k := float(game.economy.rune_buys.get(rid,0.0))
++	var price := 0.0
++	var shop: Dictionary = game.spec.economy.shop
++	var base := float(game.spec.economy.rune_buy_g1_mana[game.spec.runes[rid].buy])
++	for i in int(pow(2,grade-1)):
++		price += roundi(base * minf(pow(float(shop.rune_price_growth),k+i),float(shop.rune_price_max_mult)))
++	for g in range(1,grade):
++		price += game.combine_fee(g) * int(pow(2,grade-g-1))
++	return price
++
++func _make(rid: String, grade: int) -> int:
++	if grade == 1:
++		_require(game.buy_rune(rid))
++		return _idx(rid,1)
++	var a := _make(rid,grade-1)
++	var b := _make(rid,grade-1)
++	# _idx would find a again; recursive result uses newly allocated slot below.
++	if a == b:
++		for i in game.inventory.size():
++			if i != a and game.inventory[i] != null and game.inventory[i].get("rune","") == rid and int(game.inventory[i].grade) == grade-1:
++				b=i
++				break
++	_require(a != b and game.combine(a,b))
++	return a
++
++func _record(kind: String, before: float, stones_before: int, detail: String) -> void:
++	spent += before - game.mana
++	stone_spent += stones_before - game.stones
++	actions.append({"wave":game.wave,"time":game.now,"kind":kind,"detail":detail,"mana":before-game.mana,"stones":stones_before-game.stones})
++
++func _spot(mana_position := -1) -> Variant:
++	var best = null
++	var score_best := -1e9
++	var cells: Array = game.wb.buildable.keys()
++	cells.sort_custom(func(a,b): return a.y < b.y if a.y != b.y else a.x < b.x)
++	for c in cells:
++		var score := 0.0
++		var reach: float = game.build_range(c)
++		for i in game.map.path.size():
++			var d: float = Vector2(c).distance_to(Vector2(game.map.path[i]))
++			if d <= reach:
++				var weight: float = 1.0 + 0.5 * (1.0-float(i)/game.map.path.size())
++				if mana_position >= 0:
++					var target := 0.15
++					weight *= 4.0 if absf(float(i)/game.map.path.size()-target) < 0.15 else 0.1
++				score += weight
++		# Spread a little without sacrificing shared control/chain coverage.
++		for t in game.towers:
++			if Vector2(c).distance_to(Vector2(t.cell)) < 2.0: score -= 1.0
++			if mana_position >= 0 and t.rune != null and t.rune.rune == "mana" and Vector2(c).distance_to(Vector2(t.cell)) < 4.0: score -= 15.0
++		if score > score_best:
++			score_best=score
++			best=c
++	return best
++
++func _shop() -> void:
++	# Six affordable defenders first. Upgrade every defender before adding more.
++	for step in 30:
++		var n: int = game.towers.size()
++		var goal := 6 if game.wave < 8 else (9 if game.wave < 13 else 12)
++		if n < goal:
++			var rid: String = build_order[n]
++			var cost := _quote(rid,1)
++			if game.mana < cost or game.stones < game.tower_cost(): return
++			game.chosen_class = class_order[n]
++			var c = _spot(root_indices.find(n) if mana_mode in ["root", "hybrid"] and rid == "mana" else -1)
++			if c == null: return
++			var before: float = game.mana
++			var stones_before: int = game.stones
++			_require(game.try_build(c))
++			var i := _make(rid,1)
++			_require(game.socket(game.towers.back(),i))
++			_record("tower",before,stones_before,rid+"1")
++			if mana_mode in ["root", "hybrid"] and rid == "mana": _root_investment(game.towers.back(),before-game.mana)
++			continue
++		# Install real G5 Mana grafts after six G2 defenders, one per distinct tower.
++		var min_grade := 5
++		for t in game.towers: min_grade=mini(min_grade,int(t.rune.grade))
++		if mana_mode in ["graft", "hybrid"] and bought.size() < investments and min_grade >= (3 if mana_mode == "hybrid" and bought.size() >= 2 else 2):
++			var host_index: int = ([0,4,3][bought.size()] if mana_mode == "hybrid" else bought.size())
++			var price := _quote("mana",5) + roundi(game.rl.graft_fee(game.rl.node_size(game.towers[host_index].rune)+1))
++			if game.mana >= price:
++				var host = game.towers[host_index]
++				var host_rid: String = host.rune.rune
++				var before: float = game.mana
++				var donor := _make("mana",5)
++				_require(game.unsocket(host))
++				var host_i := -1
++				# unsocket clears host.rune; locate by root id (no same-id loose runes remain).
++				if host_i < 0:
++					for i in game.inventory.size():
++						if i != donor and game.inventory[i] != null and game.inventory[i].get("rune","") == host_rid: host_i=i; break
++				_require(host_i>=0 and game.craft_set_base(host_i))
++				var ability: String = game.spec.runes[game.craft.base.rune].abilities[0].id
++				_require(game.craft_add(ability,donor))
++				_require(game.do_craft() and game.socket_output(host))
++				var src: String = game.combat.mana_node_key(host.tid,"root."+ability+".0.siphon")
++				bought.append({"wave":game.wave,"time":game.now,"cost":before-game.mana,"tower":host.tid,"grade":5,"source":src,"source_income_at_purchase":game.economy.source_income.duplicate(true),"income_at_purchase":game.economy.total_rune_income,"payback_wave":null,"src":src})
++				_record("mana_graft",before,game.stones,"mana5 on tower "+str(host.tid))
++				continue
++			# Save for the investment while maintaining a combat reserve at low HP.
++			if game.castle_hp >= 12: return
++		if min_grade >= 3 and _buy_chain(): continue
++		if min_grade >= 3 and buy_passives and _buy_passive(): continue
++		var weakest = null
++		for t in game.towers:
++			if int(t.rune.grade) < 5 and (weakest == null or int(t.rune.grade) < int(weakest.rune.grade)): weakest=t
++		if weakest == null: return
++		var g: int = weakest.rune.grade
++		var rid: String = weakest.rune.rune
++		var price: float = _quote(rid,g)+game.combine_fee(g)
++		if game.mana < price: return
++		var before: float = game.mana
++		var donor := _make(rid,g)
++		_require(game.unsocket(weakest))
++		var host_i := -1
++		for i in game.inventory.size():
++			if i != donor and game.inventory[i] != null and game.inventory[i].get("rune","") == rid and int(game.inventory[i].grade) == g: host_i=i; break
++		_require(host_i>=0 and game.combine(host_i,donor) and game.socket(weakest,host_i))
++		_record("upgrade",before,game.stones,rid+str(g+1))
++		if mana_mode in ["root", "hybrid"] and rid == "mana": _root_investment(weakest,before-game.mana)
++
++func _snapshot(lost: bool) -> void:
++	var gross: float = game.mana-mana_start+spent-spending_start
++	var setup: Array = []
++	for t in game.towers:
++		setup.append({"id":t.tid,"cell":[t.cell.x,t.cell.y],"class":t.tower_class,"rarity":t.rarity,"recipe":game.rl.canonical(t.rune),"real_dps_recent":game.tower_dps(t)})
++	for inv in bought:
++		# Attribution by tower is exact: one Mana node per investing tower, no harvest purchases.
++		var income := 0.0
++		var by_source: Dictionary = {}
++		for src in game.economy.source_income:
++			if str(src).begins_with(str(inv.tower)+"|"):
++				var earned: float = float(game.economy.source_income[src])-float(inv.source_income_at_purchase.get(src,0.0))
++				by_source[src] = earned
++				income += earned
++		inv["earned_by_source"]=by_source
++		inv["earned"]=income
++		inv["unrecovered_cost"]=maxf(0.0,float(inv.cost)-income)
++		if inv.payback_wave == null and income >= float(inv.cost): inv.payback_wave=game.wave
++		if inv.has("payments"):
++			for payment in inv.payments:
++				if payment.payback_wave == null and income >= float(payment.cumulative_cost): payment.payback_wave=game.wave
++			if inv.first_break_even_wave == null and income >= float(inv.payments[0].cumulative_cost): inv.first_break_even_wave=game.wave
++			inv.final_upgrade_payback_wave = inv.payback_wave
++	var sources := {"passive":passive_income,"early":early_income,"kill":float(game.combat.stats.get("kill",0))*float(game.spec.economy.mana_per_kill),"clear":clear_income,"rune":game.economy.total_rune_income}
++	sources["residual"] = game.mana+spent-80.0-passive_income-early_income-float(sources.kill)-clear_income-game.economy.total_rune_income
++	var delta_sources: Dictionary = {}
++	for source in sources: delta_sources[source] = float(sources[source])-float(income_start[source])
++	var row := {"cumulative_elapsed":game.now,"income_sources":delta_sources,"cumulative_income_sources":sources,"wave":game.wave,"lost":lost,"gross_mana":gross,"cumulative_gross":game.mana+spent-80.0,"net_mana":game.mana-mana_start,
++		"wallet":game.mana,"spending":spent-spending_start,"cumulative_spending":spent,"rune_income":game.economy.total_rune_income-rune_start,
++		"cumulative_rune_income":game.economy.total_rune_income,"stones":game.stones,"stones_gained":game.stones-stones_start+stone_spent-stone_spending_start,
++		"stone_spending":stone_spent-stone_spending_start,"hp":game.castle_hp,"kills":float(game.combat.stats.get("kill",0))-kills_start,
++		"leaks":float(game.combat.stats.get("leak",0))-leaks_start,"real_damage":game.combat.damage_real-damage_start,
++		"real_dps":(game.combat.damage_real-damage_start)/maxf(0.05,game.now-time_start),"duration":game.now-time_start,"setup":setup}
++	income_start = sources.duplicate(true)
++	rows.append(row)
++	print("BOT_WAVE "+JSON.stringify(row))
++	mana_start=game.mana; spending_start=spent; damage_start=game.combat.damage_real; rune_start=game.economy.total_rune_income
++	stones_start=game.stones; stone_spending_start=stone_spent;time_start=game.now
++	kills_start=float(game.combat.stats.get("kill",0));leaks_start=float(game.combat.stats.get("leak",0))
++
++func _buy_chain() -> bool:
++	# After all G5 bodies, add paid Electric G3 chain grafts to root attack abilities.
++	var target = null
++	for t in game.towers:
++		if not t.has_meta("chain_bought"):
++			target=t
++			break
++	if target == null: return false
++	var count: int = game.rl.node_size(target.rune)
++	var fee: int = roundi(game.rl.graft_fee(count+1))
++	if game.mana < _quote("electric",3)+fee: return false
++	var before: float = game.mana
++	var host_node = target.rune
++	var donor := _make("electric",3)
++	var host_i: int = game.inventory.find(null)
++	_require(game.unsocket(target))
++	_require(host_i>=0 and game.craft_set_base(host_i))
++	var ability: String = game.spec.runes[host_node.rune].abilities[0].id
++	_require(game.craft_add(ability,donor) and game.do_craft() and game.socket_output(target))
++	target.set_meta("chain_bought",true)
++	_record("chain_graft",before,game.stones,"electric3 on "+str(target.tid))
++	return true
++
++
++func _require(ok: bool, detail := "purchase failed") -> void:
++	# A real call, never an assert: release builds must execute all transactions.
++	if ok: return
++	failed = true
++	push_error("BOT_INVALID_PURCHASE: " + detail)
++	quit(2)
++
++
++func _buy_passive() -> bool:
++	for t in game.towers:
++		for slot in t.passives.size():
++			if t.passives[slot] != null: continue
++			if game.mana < int(Towers.data().passive_pack_mana): return false
++			var before: float = game.mana
++			var idx: int = game.inventory.find(null)
++			_require(idx >= 0, "passive inventory space")
++			_require(game.buy_passive_pack(), "passive pack")
++			_require(game.equip_passive(t, slot, idx), "passive equip")
++			_record("passive_pack",before,game.stones,"tower "+str(t.tid)+" slot "+str(slot))
++			return true
++	return false
++
++
++func _root_investment(t, cost: float) -> void:
++	var inv = null
++	for record in bought:
++		if int(record.tower) == int(t.tid): inv = record
++	if inv == null:
++		inv = {"wave":game.wave,"time":game.now,"cost":0.0,"tower":t.tid,"grade":int(t.rune.grade),"income_at_purchase":game.economy.total_rune_income,"source_income_at_purchase":game.economy.source_income.duplicate(true),"source":"tower:"+str(t.tid),"payback_wave":null,"first_break_even_wave":null,"final_upgrade_payback_wave":null,"tower_stone_cost":int(t.get_meta("paid",0)),"payments":[]}
++		bought.append(inv)
++	inv.cost += cost
++	inv.grade = int(t.rune.grade)
++	var earned := 0.0
++	for src in game.economy.source_income:
++		if str(src).begins_with(str(t.tid)+"|"):
++			earned += float(game.economy.source_income[src])-float(inv.source_income_at_purchase.get(src,0.0))
++	inv.payments.append({"wave":game.wave,"time":game.now,"cost":cost,"cumulative_cost":inv.cost,"earned_at_payment":earned,"payback_wave":game.wave if earned >= float(inv.cost) else null,"grade":int(t.rune.grade)})
++	inv.payback_wave = game.wave if earned >= float(inv.cost) else null
++	inv.final_upgrade_payback_wave = inv.payback_wave
++	inv["total_mana_cost"] = inv.cost
+diff -ruN --no-dereference -x .godot -x artifacts -x '*.uid' -x __pycache__ -x .git repo_base/tools/econ_bot.md repo/tools/econ_bot.md
+--- repo_base/tools/econ_bot.md	1970-01-01 02:00:00.000000000 +0200
++++ repo/tools/econ_bot.md	2026-11-02 03:03:33.854388706 +0300
+@@ -0,0 +1,35 @@
++# Gerçek satın alma ekonomi botu
++
++`econ_bot.gd` ana sahneyi çalıştırır; 80 mana, 6 taş ve 20 HP başlangıcını doğrular. Kaynak, ücretsiz rün, kale bağışıklığı, zorunlu nadirlik veya düşman değişikliği vermez. Başarısız satın alma / kurma / birleştirme / aşılama / takma işlemi çıkış kodu 2 üretir. 50 ms sabit adım simülasyon zamanıdır; her 100 adımda sahne ağacının silme ve tween işlemleri yürütülür.
++
++Proje kökünden, bütün çıktıları proje içinde tutarak:
++
++```bash
++mkdir -p tests/artifacts/economy_bot
++XDG_DATA_HOME="$PWD/tests/artifacts/economy_bot/userdata" godot --headless --path . \
++  --script tools/econ_bot.gd -- --world classic --seed 3 --investments 0 \
++  --out "$PWD/tests/artifacts/economy_bot/seed3-i0.json"
++```
++
++`--investments 0|1|2|3`, `--seed N`, `--waves 1..25`, `--early` (varsayılan) ve `--wait` desteklenir. `--wait` oyunun doğal dalga çağrı sayacını bekler; sınırsız bekleme değildir. Her kombinasyonu ayrı süreçte çalıştırın; örneğin tohumlar 3/17/42 ve yatırım sayıları 0/1/2/3. Bu bir strateji ölçümüdür, bütün oyuncular veya stratejiler için denge ispatı değildir.
++
++Kurulum sırası Electric / Fire / Ice / Poison / Electric / Water / Light / Hive / Electric / Ice / Fire / Volcano. Önce altı savunucu, 8. dalgadan dokuz, 13. dalgadan on iki hedeflenir. Elektrik, buz, zehir ve su kontrolünü yaymak için bazı kulelerde volley; kalanlarda sharpshooter kullanılır. Her kule gerçek tohumlu sınıf/nadirlik istatistiklerini ve sınıfın gerçek menzilini kullanır. Yerleşim deterministik yol kapsaması puanıyla seçilir. Rünler G2 olduktan sonra farklı kulelere satın alınmış Mana G5 aşıları için birikim yapılır; HP 12 altındaysa savunma yükseltmesi önceliği geri alır. G3 savunmadan sonra Electric G3 aşıları, sonra daha yüksek gövde dereceleri alınır. Bu basit sıranın ölmesi geçerli ölçüm sonucudur.
++
++Yalnız bu süreçte geçerli karşılaştırma parametreleri:
++
++- `--g1-price 50`: normal G1 rün fiyatı; summon fiyatı korunur.
++- `--passives --passive-price 80`: gerçek tohumlu pasif paketlerini satın alır ve boş gerçek yuvalara takar. `--passives` olmadan fiyat parametresi raporlanır ama paket alınmaz.
++- `--graft-base 40 --graft-growth 1.25`: gerçek aşı ücret fonksiyonunun parametreleri. Baseline için bu seçenekleri vermeyin.
++
++JSON; dosya hashlerini, etkin ekonomi/kule/spec scale değerlerini, CLI override'larını, bütün satın almaları, her dalganın brüt/net gelirini, gerçek harcamayı, taşları, HP'yi, gerçek hasarı/DPS'yi, öldürme/kaçışları, kurulumları, kaybedilen dalgayı ve 5/10/15/20/25 anlık görüntülerini kaydeder. Brüt gelir başlangıç 80 manayı içermez; `gross = wallet_change + spending`. Net gelir cüzdan değişimidir. Kaybedilen dalga tamamlanmış sayılmaz. DPS paydası dalga arası zamanı da kapsar. Mana yatırım maliyeti gerçek satın alma/birleştirme/aşı maliyetidir; kaynak geliri satın alma anındaki defterden çıkarılarak takip edilir, geri ödeme ilk yeterli gelirin görüldüğü dalgada raporlanır (dalga hassasiyetinde). Kaybedilmeden önce alınamayan yatırımlar uydurulmaz.
++
++GPU / pencere / editör kabulü bu headless botun kapsamı dışındadır; proje kabul komutları ayrıca yürütülmelidir.
++
++`--mana-mode root` alternatifi 0/4/8 sıra indekslerindeki 1/2/3 savunma kulesinin gövdesini Mana yapar (`graft` yukarıdaki G5 aşı sırasıdır; `hybrid` aşağıdadır; varsayılan `root` bu paragraftaki politikadır). Mana gövdeleri volley sınıfında, yolun ilk %15 noktasına ağırlık veren, Mana kulelerini en az dört hücre ayırmayı puanla tercih eden deterministik yerleşimle kurulur; olağan satın alınmış derece yükseltmelerinden geçer. Her yatırımda `payments` gerçek G1 alımı ve sonraki derece yükseltmelerini ayrı kaydeder; `cost` bunların toplamıdır. `first_break_even_wave` ilk satın alımın geri ödeme dalgasını korur. Her `payments` girdisi kendi kümülatif maliyet eşiği, ödeme anındaki gelir ve geri ödeme dalgasını içerir. `final_upgrade_payback_wave` / `payback_wave` son dereceye kadar ödenen toplam maliyetin geri ödeme dalgasıdır; ödeme anında önceden kazanılmış gelir bu maliyeti karşılıyorsa o dalga kaydedilir. `total_mana_cost` ve `tower_stone_cost` iki para birimini ayrı tutar. Taş kule maliyeti satın alma defterindedir; savaş amaçlı Electric aşıları ayrı harcamadır. Karşılaştırmalarda `mana_mode`, `class_order`, spec hashleri ve gerçek satın alınan yatırım sayısını birlikte kullanın.
++
++
++`--mana-mode hybrid` alternatifi: ilk yatırım 0. kulede satın alınan Mana gövdesidir. İkinci yatırım 4. Electric kulenin hit yeteneğine, üçüncü yatırım 3. Poison kulenin tick yeteneğine satın alınan Mana G5 aşısıdır. İlk aşı altı G2 savunucudan sonra; üçüncü yatırım bütün gövdeler en az G3 olduktan sonra alınır. Bu sayede ek yatırımlar aynı savunma gövdelerini değiştirmez. `--mana-mode root` ve `graft` araştırma alternatifleridir.
++
++Gelir ayrıştırması `income_sources` ve `cumulative_income_sources` alanlarındadır: `passive` gerçek işlem öncesi dt/countdown koşuluyla toplanır; `early` gerçek erken çağrıdaki cüzdan farkıdır; `kill` gerçek öldürme sayısı × ödül; `clear` gerçek tamamlanma geçişlerinde verilen ödül; `rune` gerçek kaynak defteridir. `residual` geriye kalan gelir (pasif hasat dahil) ve yuvarlama farkıdır. `cumulative_elapsed` ile uzun dövüşün zaman gelirini ayrıca değerlendirin.
++
++Yeniden üretilebilirlik için `runtime_script_sha256`, sahne başlatılmadan önce ana oyun, ekonomi, savaş, kule, düşman, rün derleyici/deposu, kule sınıfları ve bot betiğinin hashlerini kaydeder.

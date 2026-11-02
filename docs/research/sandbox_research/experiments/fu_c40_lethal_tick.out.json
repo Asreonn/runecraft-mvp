@@ -1,0 +1,84 @@
+{
+ "damage": {
+  "dps": 17.9,
+  "total": 1432.7
+ },
+ "density": {
+  "alive_avg": 48.79,
+  "enemies_in_tower_range_avg": 11.89,
+  "gap_tiles_avg": 0.82,
+  "neighbours_within_chain_range_avg": 4.3
+ },
+ "enemies": {
+  "alive_end": 66,
+  "hp_base": 84.0,
+  "kill_rate_per_s": 0.05,
+  "killed": 4,
+  "leaked": 38,
+  "spawned": 108
+ },
+ "events": {
+  "dmg.fire": 1100.7,
+  "dmg.ice": 332.04,
+  "field_hit.fire_trail": 221.0,
+  "freeze": 36.0,
+  "freeze.depth1": 36.0,
+  "kill": 4.0,
+  "kill_after_thaw": 3.0,
+  "kill_frozen": 1.0,
+  "leak": 38.0,
+  "real_damage": 1425.27,
+  "real_damage.fire": 1099.99,
+  "real_damage.ice": 325.28,
+  "status.burn": 52.0,
+  "status.burn.depth0": 52.0,
+  "status.cold": 119.0,
+  "status.cold.depth1": 119.0,
+  "status.slow": 119.0,
+  "status.slow.depth1": 119.0,
+  "tower.0": 1432.74
+ },
+ "experiment": {
+  "_research": {
+   "intent": "Mekanik destek siniflandirmasi; tam niyet takip raporundaki C40 satirinda. Sayaç yokluğu tek başına semantik yokluğu ispatı değildir.",
+   "prototype": "00+00b+00c+01+02+03+04+05 loaded; all behavior flags off, original numeric spec"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 84.0,
+   "interval": 5.1,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 6.0,
+   "pack_gap": 0.18
+  },
+  "seed": 3.0,
+  "spec": {},
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "fire3{burn:[ice3]}"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {},
+ "real_damage_dps": 17.8,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "damage": 1432.7,
+   "dps": 17.9,
+   "path_s": 8.5,
+   "recipe": "fire3{burn:[ice3]}"
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "id": 49,
+    "output": "p49_180.out.json",
+    "baseline_output": "b_w25_hive3_180.out.json",
+    "enemies": {
+      "alive_end": 15,
+      "hp_base": -1.0,
+      "kill_rate_per_s": 0.3,
+      "killed": 52,
+      "leaked": 1,
+      "spawned": 68,
+      "wave_reached": 26
+    },
+    "event_dps": 702.93,
+    "real_dps": null,
+    "cost_mana": 14832,
+    "stones": 15,
+    "kills_per100mana": 0.3505933117583603,
+    "event_dps_per100mana": 4.739279935275081,
+    "leaks_prevented_per100mana": 0.22249190938511326,
+    "kills_perstone": 3.466666666666667,
+    "event_dps_perstone": 46.861999999999995,
+    "leaks_prevented_perstone": 2.2
+  },
+  {
+    "id": 50,
+    "output": "p50_180.out.json",
+    "baseline_output": "b_w25_hive3_180.out.json",
+    "enemies": {
+      "alive_end": 8,
+      "hp_base": -1.0,
+      "kill_rate_per_s": 0.2,
+      "killed": 35,
+      "leaked": 0,
+      "spawned": 43,
+      "wave_reached": 26
+    },
+    "event_dps": 489.93,
+    "real_dps": null,
+    "cost_mana": 10632,
+    "stones": 15,
+    "kills_per100mana": 0.3291948833709556,
+    "event_dps_per100mana": 4.608069977426637,
+    "leaks_prevented_per100mana": 0.3197893152746426,
+    "kills_perstone": 2.3333333333333335,
+    "event_dps_perstone": 32.662,
+    "leaks_prevented_perstone": 2.2666666666666666
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "reference": "a_final_hp84_s3",
+    "replay": "y_replay_final_hp84_s3",
+    "equal_entire_output": true,
+    "differing_keys": []
+  },
+  {
+    "reference": "bub_hp60_s3",
+    "replay": "y_replay_bub_hp60_s3",
+    "equal_entire_output": true,
+    "differing_keys": []
+  }
+]

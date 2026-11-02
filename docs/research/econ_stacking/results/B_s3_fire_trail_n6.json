@@ -1,0 +1,1277 @@
+{
+	"config": {
+		"count": 6.0,
+		"id": "B_s3_fire_trail_n6",
+		"output": "/home/asreonn/uwu/Scripts/games/godot/project-TD/docs/research/econ_stacking/results/B_s3_fire_trail_n6.json",
+		"placement": "front",
+		"recipe": "fire4{fire_trail:[mana3]}",
+		"section": "B",
+		"seed": 3.0,
+		"waves": 8.0
+	},
+	"engine": "4.7.2-stable (arch_linux)",
+	"final": {
+		"damage_by_tower": {
+			"0": 378.244598953362,
+			"3": 1071.8948383211,
+			"4": 701.737636348599,
+			"5": 970.224758872532,
+			"6": 1477.71271985099,
+			"7": 210.667738306893,
+			"8": 421.194540984681
+		},
+		"damage_nominal": 5839.36,
+		"damage_real": 5231.67683163816,
+		"frames": 4865,
+		"hp": 20,
+		"income_by_reason": {
+			"mark": 385.77598597218,
+			"siphon": 262.532950799045
+		},
+		"income_by_source": {
+			"3|r.fire_trail0.mana3": 135.411936652519,
+			"4|r.fire_trail0.mana3": 36.4838114029792,
+			"5|r.fire_trail0.mana3": 122.207039220299,
+			"6|r.fire_trail0.mana3": 306.794240502726,
+			"8|r.fire_trail0.mana3": 47.4119089927016
+		},
+		"income_by_tower": {
+			"3": 135.411936652519,
+			"4": 36.4838114029792,
+			"5": 122.207039220299,
+			"6": 306.794240502726,
+			"8": 47.4119089927016
+		},
+		"kills": 121,
+		"mana_by_reason": {
+			"kill": 242.0,
+			"mark": 385.77598597218,
+			"siphon": 262.532950799045
+		},
+		"requested_by_source": {
+			"3|r.fire_trail0.mana3": 145.617865042547,
+			"4|r.fire_trail0.mana3": 37.7077551529795,
+			"5|r.fire_trail0.mana3": 130.541519226424,
+			"6|r.fire_trail0.mana3": 333.439567138087,
+			"8|r.fire_trail0.mana3": 52.389393119101
+		},
+		"rune_mana": 648.308936771226,
+		"state": "build",
+		"stones_gained": 166,
+		"time": 243.200000000021,
+		"total_mana": 1744.90893677134,
+		"wave": 8
+	},
+	"mode": "full production game + VFX + wave loop; observation-only subclasses",
+	"path_cells": 45,
+	"path_length_tiles": 56.3693199157715,
+	"placements": [
+		{
+			"cell": [
+				4,
+				2
+			],
+			"compiled": {
+				"canonical": "fire3",
+				"notes": [],
+				"ops": [
+					{
+						"abilities": [
+							"fire_hit"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "Damage",
+						"grade": 3,
+						"params": {
+							"amount": 12.0,
+							"element": "fire"
+						},
+						"rune": "fire",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.fire3.hit",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"burn",
+							"fire_trail"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "ApplyStatus",
+						"grade": 3,
+						"params": {
+							"dps": 3.0,
+							"dur": 3.0,
+							"status": "burn",
+							"trail_dps": 1.0,
+							"trail_dur": 1.0,
+							"trail_r": 0.35
+						},
+						"rune": "fire",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.fire3.burn",
+						"verb": ""
+					}
+				],
+				"rejected": [],
+				"root": {
+					"grade": 3,
+					"grafts": {},
+					"rune": "fire"
+				}
+			},
+			"distance_to_path": 1.0,
+			"level": 0,
+			"path_fraction": 0.295454545454545,
+			"path_index": 13,
+			"range": 4.0,
+			"recipe": "fire3",
+			"role": "support",
+			"tid": 0
+		},
+		{
+			"cell": [
+				11,
+				8
+			],
+			"compiled": {
+				"canonical": "ice3",
+				"notes": [],
+				"ops": [
+					{
+						"abilities": [
+							"ice_hit"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "Damage",
+						"grade": 3,
+						"params": {
+							"amount": 12.0,
+							"element": "ice"
+						},
+						"rune": "ice",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.ice3.hit",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"chill"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "ApplyStatus",
+						"grade": 3,
+						"params": {
+							"dur": 2.0,
+							"pct": 0.3,
+							"status": "slow"
+						},
+						"rune": "ice",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.ice3.slow",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"freeze"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "ApplyStatus",
+						"grade": 3,
+						"params": {
+							"freeze": 1.0,
+							"nova_r": 0,
+							"per_hit": 1.0,
+							"shard_dmg": 0.0,
+							"shards": 0,
+							"status": "cold",
+							"threshold": 3.0
+						},
+						"rune": "ice",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.ice3.cold",
+						"verb": ""
+					}
+				],
+				"rejected": [],
+				"root": {
+					"grade": 3,
+					"grafts": {},
+					"rune": "ice"
+				}
+			},
+			"distance_to_path": 1.0,
+			"level": 0,
+			"path_fraction": 0.545454545454545,
+			"path_index": 24,
+			"range": 4.0,
+			"recipe": "ice3",
+			"role": "support",
+			"tid": 1
+		},
+		{
+			"cell": [
+				14,
+				8
+			],
+			"compiled": {
+				"canonical": "electric3",
+				"notes": [],
+				"ops": [
+					{
+						"abilities": [
+							"electric_hit"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "Damage",
+						"grade": 3,
+						"params": {
+							"amount": 10.0,
+							"element": "electric"
+						},
+						"rune": "electric",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.electric3.hit",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"chain"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "ChainTransfer",
+						"grade": 3,
+						"params": {
+							"hops": 2.0,
+							"power": 0.65
+						},
+						"rune": "electric",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.electric3.chain",
+						"verb": ""
+					}
+				],
+				"rejected": [],
+				"root": {
+					"grade": 3,
+					"grafts": {},
+					"rune": "electric"
+				}
+			},
+			"distance_to_path": 1.0,
+			"level": 0,
+			"path_fraction": 0.795454545454545,
+			"path_index": 35,
+			"range": 4.0,
+			"recipe": "electric3",
+			"role": "support",
+			"tid": 2
+		},
+		{
+			"cell": [
+				4,
+				5
+			],
+			"compiled": {
+				"canonical": "fire4{fire_trail:[mana3]}",
+				"notes": [
+					{
+						"path": "r.fire_trail0",
+						"text": "✗ Mana G3: 'Crystallize' unavailable (Mana unlocks it at G5)"
+					}
+				],
+				"ops": [
+					{
+						"abilities": [
+							"fire_hit"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "Damage",
+						"grade": 4,
+						"params": {
+							"amount": 13.0,
+							"element": "fire"
+						},
+						"rune": "fire",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.fire4.hit",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"burn",
+							"fire_trail"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "ApplyStatus",
+						"grade": 4,
+						"params": {
+							"dps": 3.5,
+							"dur": 3.0,
+							"status": "burn",
+							"trail_dps": 1.5,
+							"trail_dur": 1.5,
+							"trail_r": 0.35
+						},
+						"rune": "fire",
+						"slot_meta": {
+							"trail": {
+								"ability": "fire_trail",
+								"carrier": "field",
+								"verb": "alan etkisi yandakine atlayarak"
+							}
+						},
+						"slots": {
+							"trail": [
+								{
+									"abilities": [
+										"mana_siphon"
+									],
+									"carrier": "field",
+									"depth": 1,
+									"family": "Damage",
+									"grade": 3,
+									"params": {
+										"amount": 1.4,
+										"element": "arcane"
+									},
+									"rune": "mana",
+									"slot_meta": {},
+									"slots": {},
+									"uid": "r.fire_trail0.mana3.hit",
+									"verb": "alan etkisi yandakine atlayarak"
+								},
+								{
+									"abilities": [
+										"mana_siphon"
+									],
+									"carrier": "field",
+									"depth": 1,
+									"family": "ManaSiphon",
+									"grade": 3,
+									"params": {
+										"siphon": 0.525
+									},
+									"rune": "mana",
+									"slot_meta": {},
+									"slots": {},
+									"uid": "r.fire_trail0.mana3.siphon",
+									"verb": "alan etkisi yandakine atlayarak"
+								},
+								{
+									"abilities": [
+										"mana_mark"
+									],
+									"carrier": "field",
+									"depth": 1,
+									"family": "ApplyStatus",
+									"grade": 3,
+									"params": {
+										"crystal": 0,
+										"dur": 4.0,
+										"mark_pct": 0.14,
+										"r": 1.0,
+										"status": "mana_mark"
+									},
+									"rune": "mana",
+									"slot_meta": {},
+									"slots": {},
+									"uid": "r.fire_trail0.mana3.mark",
+									"verb": "alan etkisi yandakine atlayarak"
+								}
+							]
+						},
+						"uid": "r.fire4.burn",
+						"verb": ""
+					}
+				],
+				"rejected": [],
+				"root": {
+					"grade": 4,
+					"grafts": {
+						"fire_trail": [
+							{
+								"grade": 3,
+								"grafts": {},
+								"rune": "mana"
+							}
+						]
+					},
+					"rune": "fire"
+				}
+			},
+			"distance_to_path": 1.0,
+			"level": 0,
+			"path_fraction": 0.0909090909090909,
+			"path_index": 4,
+			"range": 4.0,
+			"recipe": "fire4{fire_trail:[mana3]}",
+			"role": "variant",
+			"tid": 3
+		},
+		{
+			"cell": [
+				4,
+				4
+			],
+			"compiled": {
+				"canonical": "fire4{fire_trail:[mana3]}",
+				"notes": [
+					{
+						"path": "r.fire_trail0",
+						"text": "✗ Mana G3: 'Crystallize' unavailable (Mana unlocks it at G5)"
+					}
+				],
+				"ops": [
+					{
+						"abilities": [
+							"fire_hit"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "Damage",
+						"grade": 4,
+						"params": {
+							"amount": 13.0,
+							"element": "fire"
+						},
+						"rune": "fire",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.fire4.hit",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"burn",
+							"fire_trail"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "ApplyStatus",
+						"grade": 4,
+						"params": {
+							"dps": 3.5,
+							"dur": 3.0,
+							"status": "burn",
+							"trail_dps": 1.5,
+							"trail_dur": 1.5,
+							"trail_r": 0.35
+						},
+						"rune": "fire",
+						"slot_meta": {
+							"trail": {
+								"ability": "fire_trail",
+								"carrier": "field",
+								"verb": "alan etkisi yandakine atlayarak"
+							}
+						},
+						"slots": {
+							"trail": [
+								{
+									"abilities": [
+										"mana_siphon"
+									],
+									"carrier": "field",
+									"depth": 1,
+									"family": "Damage",
+									"grade": 3,
+									"params": {
+										"amount": 1.4,
+										"element": "arcane"
+									},
+									"rune": "mana",
+									"slot_meta": {},
+									"slots": {},
+									"uid": "r.fire_trail0.mana3.hit",
+									"verb": "alan etkisi yandakine atlayarak"
+								},
+								{
+									"abilities": [
+										"mana_siphon"
+									],
+									"carrier": "field",
+									"depth": 1,
+									"family": "ManaSiphon",
+									"grade": 3,
+									"params": {
+										"siphon": 0.525
+									},
+									"rune": "mana",
+									"slot_meta": {},
+									"slots": {},
+									"uid": "r.fire_trail0.mana3.siphon",
+									"verb": "alan etkisi yandakine atlayarak"
+								},
+								{
+									"abilities": [
+										"mana_mark"
+									],
+									"carrier": "field",
+									"depth": 1,
+									"family": "ApplyStatus",
+									"grade": 3,
+									"params": {
+										"crystal": 0,
+										"dur": 4.0,
+										"mark_pct": 0.14,
+										"r": 1.0,
+										"status": "mana_mark"
+									},
+									"rune": "mana",
+									"slot_meta": {},
+									"slots": {},
+									"uid": "r.fire_trail0.mana3.mark",
+									"verb": "alan etkisi yandakine atlayarak"
+								}
+							]
+						},
+						"uid": "r.fire4.burn",
+						"verb": ""
+					}
+				],
+				"rejected": [],
+				"root": {
+					"grade": 4,
+					"grafts": {
+						"fire_trail": [
+							{
+								"grade": 3,
+								"grafts": {},
+								"rune": "mana"
+							}
+						]
+					},
+					"rune": "fire"
+				}
+			},
+			"distance_to_path": 1.0,
+			"level": 0,
+			"path_fraction": 0.0681818181818182,
+			"path_index": 3,
+			"range": 4.0,
+			"recipe": "fire4{fire_trail:[mana3]}",
+			"role": "variant",
+			"tid": 4
+		},
+		{
+			"cell": [
+				4,
+				6
+			],
+			"compiled": {
+				"canonical": "fire4{fire_trail:[mana3]}",
+				"notes": [
+					{
+						"path": "r.fire_trail0",
+						"text": "✗ Mana G3: 'Crystallize' unavailable (Mana unlocks it at G5)"
+					}
+				],
+				"ops": [
+					{
+						"abilities": [
+							"fire_hit"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "Damage",
+						"grade": 4,
+						"params": {
+							"amount": 13.0,
+							"element": "fire"
+						},
+						"rune": "fire",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.fire4.hit",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"burn",
+							"fire_trail"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "ApplyStatus",
+						"grade": 4,
+						"params": {
+							"dps": 3.5,
+							"dur": 3.0,
+							"status": "burn",
+							"trail_dps": 1.5,
+							"trail_dur": 1.5,
+							"trail_r": 0.35
+						},
+						"rune": "fire",
+						"slot_meta": {
+							"trail": {
+								"ability": "fire_trail",
+								"carrier": "field",
+								"verb": "alan etkisi yandakine atlayarak"
+							}
+						},
+						"slots": {
+							"trail": [
+								{
+									"abilities": [
+										"mana_siphon"
+									],
+									"carrier": "field",
+									"depth": 1,
+									"family": "Damage",
+									"grade": 3,
+									"params": {
+										"amount": 1.4,
+										"element": "arcane"
+									},
+									"rune": "mana",
+									"slot_meta": {},
+									"slots": {},
+									"uid": "r.fire_trail0.mana3.hit",
+									"verb": "alan etkisi yandakine atlayarak"
+								},
+								{
+									"abilities": [
+										"mana_siphon"
+									],
+									"carrier": "field",
+									"depth": 1,
+									"family": "ManaSiphon",
+									"grade": 3,
+									"params": {
+										"siphon": 0.525
+									},
+									"rune": "mana",
+									"slot_meta": {},
+									"slots": {},
+									"uid": "r.fire_trail0.mana3.siphon",
+									"verb": "alan etkisi yandakine atlayarak"
+								},
+								{
+									"abilities": [
+										"mana_mark"
+									],
+									"carrier": "field",
+									"depth": 1,
+									"family": "ApplyStatus",
+									"grade": 3,
+									"params": {
+										"crystal": 0,
+										"dur": 4.0,
+										"mark_pct": 0.14,
+										"r": 1.0,
+										"status": "mana_mark"
+									},
+									"rune": "mana",
+									"slot_meta": {},
+									"slots": {},
+									"uid": "r.fire_trail0.mana3.mark",
+									"verb": "alan etkisi yandakine atlayarak"
+								}
+							]
+						},
+						"uid": "r.fire4.burn",
+						"verb": ""
+					}
+				],
+				"rejected": [],
+				"root": {
+					"grade": 4,
+					"grafts": {
+						"fire_trail": [
+							{
+								"grade": 3,
+								"grafts": {},
+								"rune": "mana"
+							}
+						]
+					},
+					"rune": "fire"
+				}
+			},
+			"distance_to_path": 1.0,
+			"level": 0,
+			"path_fraction": 0.113636363636364,
+			"path_index": 5,
+			"range": 4.0,
+			"recipe": "fire4{fire_trail:[mana3]}",
+			"role": "variant",
+			"tid": 5
+		},
+		{
+			"cell": [
+				2,
+				5
+			],
+			"compiled": {
+				"canonical": "fire4{fire_trail:[mana3]}",
+				"notes": [
+					{
+						"path": "r.fire_trail0",
+						"text": "✗ Mana G3: 'Crystallize' unavailable (Mana unlocks it at G5)"
+					}
+				],
+				"ops": [
+					{
+						"abilities": [
+							"fire_hit"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "Damage",
+						"grade": 4,
+						"params": {
+							"amount": 13.0,
+							"element": "fire"
+						},
+						"rune": "fire",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.fire4.hit",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"burn",
+							"fire_trail"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "ApplyStatus",
+						"grade": 4,
+						"params": {
+							"dps": 3.5,
+							"dur": 3.0,
+							"status": "burn",
+							"trail_dps": 1.5,
+							"trail_dur": 1.5,
+							"trail_r": 0.35
+						},
+						"rune": "fire",
+						"slot_meta": {
+							"trail": {
+								"ability": "fire_trail",
+								"carrier": "field",
+								"verb": "alan etkisi yandakine atlayarak"
+							}
+						},
+						"slots": {
+							"trail": [
+								{
+									"abilities": [
+										"mana_siphon"
+									],
+									"carrier": "field",
+									"depth": 1,
+									"family": "Damage",
+									"grade": 3,
+									"params": {
+										"amount": 1.4,
+										"element": "arcane"
+									},
+									"rune": "mana",
+									"slot_meta": {},
+									"slots": {},
+									"uid": "r.fire_trail0.mana3.hit",
+									"verb": "alan etkisi yandakine atlayarak"
+								},
+								{
+									"abilities": [
+										"mana_siphon"
+									],
+									"carrier": "field",
+									"depth": 1,
+									"family": "ManaSiphon",
+									"grade": 3,
+									"params": {
+										"siphon": 0.525
+									},
+									"rune": "mana",
+									"slot_meta": {},
+									"slots": {},
+									"uid": "r.fire_trail0.mana3.siphon",
+									"verb": "alan etkisi yandakine atlayarak"
+								},
+								{
+									"abilities": [
+										"mana_mark"
+									],
+									"carrier": "field",
+									"depth": 1,
+									"family": "ApplyStatus",
+									"grade": 3,
+									"params": {
+										"crystal": 0,
+										"dur": 4.0,
+										"mark_pct": 0.14,
+										"r": 1.0,
+										"status": "mana_mark"
+									},
+									"rune": "mana",
+									"slot_meta": {},
+									"slots": {},
+									"uid": "r.fire_trail0.mana3.mark",
+									"verb": "alan etkisi yandakine atlayarak"
+								}
+							]
+						},
+						"uid": "r.fire4.burn",
+						"verb": ""
+					}
+				],
+				"rejected": [],
+				"root": {
+					"grade": 4,
+					"grafts": {
+						"fire_trail": [
+							{
+								"grade": 3,
+								"grafts": {},
+								"rune": "mana"
+							}
+						]
+					},
+					"rune": "fire"
+				}
+			},
+			"distance_to_path": 1.0,
+			"level": 0,
+			"path_fraction": 0.0454545454545455,
+			"path_index": 2,
+			"range": 4.0,
+			"recipe": "fire4{fire_trail:[mana3]}",
+			"role": "variant",
+			"tid": 6
+		},
+		{
+			"cell": [
+				6,
+				5
+			],
+			"compiled": {
+				"canonical": "fire4{fire_trail:[mana3]}",
+				"notes": [
+					{
+						"path": "r.fire_trail0",
+						"text": "✗ Mana G3: 'Crystallize' unavailable (Mana unlocks it at G5)"
+					}
+				],
+				"ops": [
+					{
+						"abilities": [
+							"fire_hit"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "Damage",
+						"grade": 4,
+						"params": {
+							"amount": 13.0,
+							"element": "fire"
+						},
+						"rune": "fire",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.fire4.hit",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"burn",
+							"fire_trail"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "ApplyStatus",
+						"grade": 4,
+						"params": {
+							"dps": 3.5,
+							"dur": 3.0,
+							"status": "burn",
+							"trail_dps": 1.5,
+							"trail_dur": 1.5,
+							"trail_r": 0.35
+						},
+						"rune": "fire",
+						"slot_meta": {
+							"trail": {
+								"ability": "fire_trail",
+								"carrier": "field",
+								"verb": "alan etkisi yandakine atlayarak"
+							}
+						},
+						"slots": {
+							"trail": [
+								{
+									"abilities": [
+										"mana_siphon"
+									],
+									"carrier": "field",
+									"depth": 1,
+									"family": "Damage",
+									"grade": 3,
+									"params": {
+										"amount": 1.4,
+										"element": "arcane"
+									},
+									"rune": "mana",
+									"slot_meta": {},
+									"slots": {},
+									"uid": "r.fire_trail0.mana3.hit",
+									"verb": "alan etkisi yandakine atlayarak"
+								},
+								{
+									"abilities": [
+										"mana_siphon"
+									],
+									"carrier": "field",
+									"depth": 1,
+									"family": "ManaSiphon",
+									"grade": 3,
+									"params": {
+										"siphon": 0.525
+									},
+									"rune": "mana",
+									"slot_meta": {},
+									"slots": {},
+									"uid": "r.fire_trail0.mana3.siphon",
+									"verb": "alan etkisi yandakine atlayarak"
+								},
+								{
+									"abilities": [
+										"mana_mark"
+									],
+									"carrier": "field",
+									"depth": 1,
+									"family": "ApplyStatus",
+									"grade": 3,
+									"params": {
+										"crystal": 0,
+										"dur": 4.0,
+										"mark_pct": 0.14,
+										"r": 1.0,
+										"status": "mana_mark"
+									},
+									"rune": "mana",
+									"slot_meta": {},
+									"slots": {},
+									"uid": "r.fire_trail0.mana3.mark",
+									"verb": "alan etkisi yandakine atlayarak"
+								}
+							]
+						},
+						"uid": "r.fire4.burn",
+						"verb": ""
+					}
+				],
+				"rejected": [],
+				"root": {
+					"grade": 4,
+					"grafts": {
+						"fire_trail": [
+							{
+								"grade": 3,
+								"grafts": {},
+								"rune": "mana"
+							}
+						]
+					},
+					"rune": "fire"
+				}
+			},
+			"distance_to_path": 1.0,
+			"level": 0,
+			"path_fraction": 0.227272727272727,
+			"path_index": 10,
+			"range": 4.0,
+			"recipe": "fire4{fire_trail:[mana3]}",
+			"role": "variant",
+			"tid": 7
+		},
+		{
+			"cell": [
+				4,
+				3
+			],
+			"compiled": {
+				"canonical": "fire4{fire_trail:[mana3]}",
+				"notes": [
+					{
+						"path": "r.fire_trail0",
+						"text": "✗ Mana G3: 'Crystallize' unavailable (Mana unlocks it at G5)"
+					}
+				],
+				"ops": [
+					{
+						"abilities": [
+							"fire_hit"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "Damage",
+						"grade": 4,
+						"params": {
+							"amount": 13.0,
+							"element": "fire"
+						},
+						"rune": "fire",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.fire4.hit",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"burn",
+							"fire_trail"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "ApplyStatus",
+						"grade": 4,
+						"params": {
+							"dps": 3.5,
+							"dur": 3.0,
+							"status": "burn",
+							"trail_dps": 1.5,
+							"trail_dur": 1.5,
+							"trail_r": 0.35
+						},
+						"rune": "fire",
+						"slot_meta": {
+							"trail": {
+								"ability": "fire_trail",
+								"carrier": "field",
+								"verb": "alan etkisi yandakine atlayarak"
+							}
+						},
+						"slots": {
+							"trail": [
+								{
+									"abilities": [
+										"mana_siphon"
+									],
+									"carrier": "field",
+									"depth": 1,
+									"family": "Damage",
+									"grade": 3,
+									"params": {
+										"amount": 1.4,
+										"element": "arcane"
+									},
+									"rune": "mana",
+									"slot_meta": {},
+									"slots": {},
+									"uid": "r.fire_trail0.mana3.hit",
+									"verb": "alan etkisi yandakine atlayarak"
+								},
+								{
+									"abilities": [
+										"mana_siphon"
+									],
+									"carrier": "field",
+									"depth": 1,
+									"family": "ManaSiphon",
+									"grade": 3,
+									"params": {
+										"siphon": 0.525
+									},
+									"rune": "mana",
+									"slot_meta": {},
+									"slots": {},
+									"uid": "r.fire_trail0.mana3.siphon",
+									"verb": "alan etkisi yandakine atlayarak"
+								},
+								{
+									"abilities": [
+										"mana_mark"
+									],
+									"carrier": "field",
+									"depth": 1,
+									"family": "ApplyStatus",
+									"grade": 3,
+									"params": {
+										"crystal": 0,
+										"dur": 4.0,
+										"mark_pct": 0.14,
+										"r": 1.0,
+										"status": "mana_mark"
+									},
+									"rune": "mana",
+									"slot_meta": {},
+									"slots": {},
+									"uid": "r.fire_trail0.mana3.mark",
+									"verb": "alan etkisi yandakine atlayarak"
+								}
+							]
+						},
+						"uid": "r.fire4.burn",
+						"verb": ""
+					}
+				],
+				"rejected": [],
+				"root": {
+					"grade": 4,
+					"grafts": {
+						"fire_trail": [
+							{
+								"grade": 3,
+								"grafts": {},
+								"rune": "mana"
+							}
+						]
+					},
+					"rune": "fire"
+				}
+			},
+			"distance_to_path": 1.0,
+			"level": 0,
+			"path_fraction": 0.272727272727273,
+			"path_index": 12,
+			"range": 4.0,
+			"recipe": "fire4{fire_trail:[mana3]}",
+			"role": "variant",
+			"tid": 8
+		}
+	],
+	"waves": [
+		{
+			"cleared": true,
+			"damage_real": 112.0,
+			"duration": 18.2000000000001,
+			"hp": 20,
+			"income_by_tower": {
+				"6": 3.6225
+			},
+			"kills": 8,
+			"rune_mana": 3.6225,
+			"total_mana": 94.2225000000003,
+			"wave": 1
+		},
+		{
+			"cleared": true,
+			"damage_real": 147.742,
+			"duration": 18.1999999999999,
+			"hp": 20,
+			"income_by_tower": {
+				"6": 7.99175999999999
+			},
+			"kills": 10,
+			"rune_mana": 7.99175999999999,
+			"total_mana": 97.5917600000021,
+			"wave": 2
+		},
+		{
+			"cleared": true,
+			"damage_real": 279.22384,
+			"duration": 25.6499999999985,
+			"hp": 20,
+			"income_by_tower": {
+				"3": 2.28411400000001,
+				"5": 15.9122754,
+				"6": 17.1753596
+			},
+			"kills": 12,
+			"rune_mana": 35.371749,
+			"total_mana": 151.321748999995,
+			"wave": 3
+		},
+		{
+			"cleared": true,
+			"damage_real": 391.496828800001,
+			"duration": 25.9499999999985,
+			"hp": 20,
+			"income_by_tower": {
+				"3": 8.81748196000001,
+				"5": 9.93579915999998,
+				"6": 25.274136992
+			},
+			"kills": 14,
+			"rune_mana": 44.027418112,
+			"total_mana": 164.877418111988,
+			"wave": 4
+		},
+		{
+			"cleared": true,
+			"damage_real": 961.455199040001,
+			"duration": 40.8999999999979,
+			"hp": 20,
+			"income_by_tower": {
+				"3": 23.1726703883996,
+				"5": 18.3090807375998,
+				"6": 84.1205985435196
+			},
+			"kills": 17,
+			"rune_mana": 125.602349669519,
+			"total_mana": 297.302349669501,
+			"wave": 5
+		},
+		{
+			"cleared": true,
+			"damage_real": 777.56913855264,
+			"duration": 32.9500000000075,
+			"hp": 20,
+			"income_by_tower": {
+				"3": 32.5930040495156,
+				"4": 17.7909417994116,
+				"5": 16.8611909997444,
+				"6": 33.6393930994705
+			},
+			"kills": 18,
+			"rune_mana": 100.884529948142,
+			"total_mana": 250.734529948136,
+			"wave": 6
+		},
+		{
+			"cleared": true,
+			"damage_real": 1114.81846857306,
+			"duration": 38.8000000000088,
+			"hp": 20,
+			"income_by_tower": {
+				"3": 27.1249073287512,
+				"4": 0.0,
+				"5": 42.238995157095,
+				"6": 63.8071440900188
+			},
+			"kills": 20,
+			"rune_mana": 133.171046575865,
+			"total_mana": 304.571046575938,
+			"wave": 7
+		},
+		{
+			"cleared": true,
+			"damage_real": 1447.37135667246,
+			"duration": 42.5500000000097,
+			"hp": 20,
+			"income_by_tower": {
+				"3": 41.4197589258524,
+				"4": 18.6928696035676,
+				"5": 18.94969776586,
+				"6": 71.1633481777174,
+				"8": 47.4119089927016
+			},
+			"kills": 22,
+			"rune_mana": 197.6375834657,
+			"total_mana": 384.28758346578,
+			"wave": 8
+		}
+	]
+}

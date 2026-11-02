@@ -1,0 +1,74 @@
+{
+ "damage": {
+  "dps": 9.99,
+  "total": 1448.2
+ },
+ "density": {
+  "alive_avg": 16.87,
+  "enemies_in_tower_range_avg": 4.44,
+  "gap_tiles_avg": 1.06,
+  "neighbours_within_chain_range_avg": 5.83
+ },
+ "enemies": {
+  "alive_end": 32,
+  "hp_base": -1.0,
+  "kill_rate_per_s": 0.03,
+  "killed": 5,
+  "leaked": 29,
+  "spawned": 66,
+  "wave_reached": 14
+ },
+ "events": {
+  "dmg.blood": 48.62,
+  "dmg.ice": 1284.4,
+  "dmg.water": 115.13,
+  "freeze": 15.0,
+  "freeze_nova": 20.0,
+  "kill": 5.0,
+  "kill_frozen": 1.0,
+  "leak": 29.0,
+  "push": 14.0,
+  "shard": 3.0,
+  "shard_miss": 3.0,
+  "status.bleed": 14.0,
+  "status.cold": 54.0,
+  "status.slow": 54.0,
+  "status.wet": 14.0,
+  "tower.0": 1448.14
+ },
+ "experiment": {
+  "duration": 150.0,
+  "enemies": {
+   "break": 3.0,
+   "from": 13.0,
+   "mode": "waves"
+  },
+  "seed": 3.0,
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "ice5{freeze:[water3{push:[blood3]}]}"
+   }
+  ],
+  "warmup": 5.0,
+  "world": "classic"
+ },
+ "measured_s": 145.0,
+ "mini_summons": {},
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "cost_mana": 1346,
+   "cost_rune_nodes": 3,
+   "damage": 1448.1,
+   "dps": 9.99,
+   "path_s": 8.5,
+   "recipe": "ice5{freeze:[water3{push:[blood3]}]}",
+   "tower_stones": 4
+  }
+ ]
+}

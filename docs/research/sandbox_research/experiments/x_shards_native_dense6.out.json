@@ -1,0 +1,89 @@
+{
+ "damage": {
+  "dps": 17.79,
+  "total": 1423.8
+ },
+ "density": {
+  "alive_avg": 61.24,
+  "enemies_in_tower_range_avg": 15.65,
+  "gap_tiles_avg": 0.63,
+  "neighbours_within_chain_range_avg": 5.09
+ },
+ "enemies": {
+  "alive_end": 83,
+  "hp_base": 60.0,
+  "kill_rate_per_s": 0.09,
+  "killed": 7,
+  "leaked": 47,
+  "spawned": 138
+ },
+ "events": {
+  "dmg.ice": 1423.8,
+  "freeze": 13.0,
+  "freeze.depth0": 75.0,
+  "freeze_nova": 62.0,
+  "kill": 7.0,
+  "kill_frozen": 7.0,
+  "leak": 47.0,
+  "real_damage": 1352.4,
+  "real_damage.ice": 1352.4,
+  "shard": 21.0,
+  "shard_hit": 12.0,
+  "shard_miss": 9.0,
+  "status.cold": 46.0,
+  "status.cold.depth0": 46.0,
+  "status.slow": 46.0,
+  "status.slow.depth0": 46.0,
+  "tower.0": 1423.8
+ },
+ "experiment": {
+  "_research": {
+   "intent": "Donma engeli açıldıktan sonra yoğunluk ve .6/1.5 karo kırık hedefi.",
+   "prototype": "00+00b+01+02+03+04; behavior selected by spec"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 60.0,
+   "interval": 4.0,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 6.0,
+   "pack_gap": 0.18
+  },
+  "seed": 3.0,
+  "spec": {
+   "runes.ice.grades.3.cold_threshold": 2.0,
+   "runes.ice.grades.3.freeze": 1.6,
+   "runes.ice.grades.4.cold_threshold": 2.0,
+   "runes.ice.grades.4.freeze": 1.7,
+   "runes.ice.grades.5.cold_threshold": 2.0,
+   "runes.ice.grades.5.freeze": 1.8
+  },
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "ice5"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {},
+ "real_damage_dps": 16.89,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "damage": 1423.8,
+   "dps": 17.79,
+   "path_s": 8.5,
+   "recipe": "ice5"
+  }
+ ]
+}

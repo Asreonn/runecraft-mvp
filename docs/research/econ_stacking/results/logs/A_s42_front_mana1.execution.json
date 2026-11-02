@@ -1,0 +1,28 @@
+{
+  "id": "A_s42_front_mana1",
+  "command": [
+    "godot",
+    "--headless",
+    "--fixed-fps",
+    "60",
+    "--path",
+    "/home/asreonn/uwu/Scripts/games/godot/project-TD/docs/research/econ_stacking/repo",
+    "--log-file",
+    "/home/asreonn/uwu/Scripts/games/godot/project-TD/docs/research/econ_stacking/results/logs/A_s42_front_mana1.engine.log",
+    "--script",
+    "/home/asreonn/uwu/Scripts/games/godot/project-TD/docs/research/econ_stacking/probes/waves.gd",
+    "--",
+    "/home/asreonn/uwu/Scripts/games/godot/project-TD/docs/research/econ_stacking/results/configs/A_s42_front_mana1.json",
+    "--seed",
+    "42"
+  ],
+  "returncode": 0,
+  "wall_seconds": 11.083661556243896,
+  "errors": [],
+  "known_runtime_errors": [
+    "ERROR: Lambda capture at index 0 was freed. Passed \"null\" instead.",
+    "ERROR: Lambda capture at index 0 was freed. Passed \"null\" instead.",
+    "ERROR: Lambda capture at index 0 was freed. Passed \"null\" instead."
+  ],
+  "completed": true
+}

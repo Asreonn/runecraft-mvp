@@ -1,0 +1,73 @@
+{
+ "damage": {
+  "dps": 21.35,
+  "total": 3095.1
+ },
+ "density": {
+  "alive_avg": 12.24,
+  "enemies_in_tower_range_avg": 2.57,
+  "gap_tiles_avg": 1.55,
+  "neighbours_within_chain_range_avg": 5.5
+ },
+ "enemies": {
+  "alive_end": 8,
+  "hp_base": -1.0,
+  "kill_rate_per_s": 0.04,
+  "killed": 6,
+  "leaked": 29,
+  "spawned": 43,
+  "wave_reached": 16
+ },
+ "events": {
+  "dmg.electric": 53.04,
+  "dmg.fire": 1625.05,
+  "dmg.ice": 7.58,
+  "dmg.poison": 1409.47,
+  "freeze": 1.0,
+  "kill": 6.0,
+  "leak": 29.0,
+  "prop.ChainTransfer.hit": 12.0,
+  "prop.ChainTransfer.run": 6.0,
+  "status.burn": 41.0,
+  "status.charge": 18.0,
+  "status.cold": 12.0,
+  "status.poison": 87.0,
+  "status.slow": 12.0,
+  "tower.0": 3095.13
+ },
+ "experiment": {
+  "duration": 150.0,
+  "enemies": {
+   "break": 3.0,
+   "from": 15.0,
+   "mode": "waves"
+  },
+  "seed": 3.0,
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "fire5{burn:[poison4{contagion:[electric4{chain:[ice3]}]}]}"
+   }
+  ],
+  "warmup": 5.0,
+  "world": "classic"
+ },
+ "measured_s": 145.0,
+ "mini_summons": {},
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "cost_mana": 2040,
+   "cost_rune_nodes": 4,
+   "damage": 3095.1,
+   "dps": 21.35,
+   "path_s": 8.5,
+   "recipe": "fire5{burn:[poison4{contagion:[electric4{chain:[ice3]}]}]}",
+   "tower_stones": 4
+  }
+ ]
+}

@@ -1,0 +1,4974 @@
+{
+  "checks": [
+    {
+      "name": "reference current tests 136/136",
+      "pass_": true
+    },
+    {
+      "name": "runtime spec byte-identical to reference",
+      "pass_": true
+    },
+    {
+      "name": "copied sources byte-identical",
+      "pass_": true
+    },
+    {
+      "name": "case coverage",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-01/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-01/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-01/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-01/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-01/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-02/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-02/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-02/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-02/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-02/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-03/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-03/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-03/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-03/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-03/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-04/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-04/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-04/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-04/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-04/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-05/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-05/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-05/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-05/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-05/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-06/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-06/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-06/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-06/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-06/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-07/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-07/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-07/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-07/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-07/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-08/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-08/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-08/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-08/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-08/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-09/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-09/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-09/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-09/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-09/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-09-alone/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-09-alone/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-09-alone/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-09-alone/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-09-alone/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-10/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-10/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-10/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-10/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-10/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-10-alone/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-10-alone/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-10-alone/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-10-alone/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-10-alone/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-11/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-11/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-11/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-11/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-11/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-12/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-12/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-12/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-12/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-12/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-13/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-13/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-13/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-13/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-13/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-14/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-14/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-14/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-14/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-14/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-15/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-15/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-15/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-15/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-15/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-16/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-16/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-16/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-16/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-16/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-17/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-17/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-17/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-17/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-17/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-18/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-18/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-18/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-18/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-18/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-19/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-19/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-19/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-19/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-19/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-20/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-20/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-20/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-20/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-20/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-21/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-21/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-21/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-21/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-21/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-22/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-22/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-22/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-22/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-22/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-23/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-23/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-23/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-23/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-23/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-24/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-24/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-24/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-24/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/v4-24/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/user-trail-ice/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/user-trail-ice/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/user-trail-ice/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/user-trail-ice/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/user-trail-ice/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/user-lava-hop/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/user-lava-hop/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/user-lava-hop/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/user-lava-hop/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/user-lava-hop/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/mana-graft/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/mana-graft/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/mana-graft/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/mana-graft/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/mana-graft/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/mana-mark/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/mana-mark/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/mana-mark/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/mana-mark/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/mana-mark/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/mana-mark-alone/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/mana-mark-alone/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/mana-mark-alone/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/mana-mark-alone/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/mana-mark-alone/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/mana-crystal/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/mana-crystal/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/mana-crystal/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/mana-crystal/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/mana-crystal/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/wet-electric/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/wet-electric/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/wet-electric/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/wet-electric/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/wet-electric/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/wet-electric-alone/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/wet-electric-alone/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/wet-electric-alone/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/wet-electric-alone/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/wet-electric-alone/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/rej-locked-shards/rejection",
+      "pass_": true
+    },
+    {
+      "name": "grid/rej-locked-push/rejection",
+      "pass_": true
+    },
+    {
+      "name": "grid/rej-armor-chain/rejection",
+      "pass_": true
+    },
+    {
+      "name": "grid/rej-summon/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/rej-summon/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/rej-summon/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/rej-summon/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/rej-summon/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/rej-pierce-tick/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/rej-pierce-tick/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/rej-pierce-tick/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/rej-pierce-tick/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/rej-pierce-tick/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/stress-24/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/stress-24/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/stress-24/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/stress-24/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/stress-24/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-fire1/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-fire1/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-fire1/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-fire1/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-fire1/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-fire3/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-fire3/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-fire3/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-fire3/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-fire3/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-fire5/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-fire5/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-fire5/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-fire5/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-fire5/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-ice1/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-ice1/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-ice1/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-ice1/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-ice1/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-ice3/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-ice3/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-ice3/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-ice3/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-ice3/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-ice5/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-ice5/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-ice5/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-ice5/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-ice5/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-electric1/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-electric1/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-electric1/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-electric1/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-electric1/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-electric3/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-electric3/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-electric3/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-electric3/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-electric3/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-electric5/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-electric5/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-electric5/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-electric5/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-electric5/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-poison1/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-poison1/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-poison1/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-poison1/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-poison1/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-poison3/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-poison3/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-poison3/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-poison3/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-poison3/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-poison5/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-poison5/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-poison5/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-poison5/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-poison5/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-water1/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-water1/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-water1/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-water1/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-water1/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-water3/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-water3/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-water3/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-water3/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-water3/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-water5/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-water5/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-water5/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-water5/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-water5/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-stone1/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-stone1/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-stone1/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-stone1/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-stone1/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-stone3/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-stone3/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-stone3/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-stone3/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-stone3/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-stone5/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-stone5/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-stone5/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-stone5/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-stone5/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-light1/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-light1/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-light1/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-light1/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-light1/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-light3/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-light3/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-light3/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-light3/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-light3/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-light5/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-light5/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-light5/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-light5/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-light5/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-blood1/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-blood1/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-blood1/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-blood1/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-blood1/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-blood3/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-blood3/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-blood3/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-blood3/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-blood3/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-blood5/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-blood5/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-blood5/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-blood5/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-blood5/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-meteor1/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-meteor1/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-meteor1/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-meteor1/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-meteor1/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-meteor3/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-meteor3/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-meteor3/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-meteor3/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-meteor3/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-meteor5/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-meteor5/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-meteor5/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-meteor5/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-meteor5/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-volcano1/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-volcano1/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-volcano1/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-volcano1/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-volcano1/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-volcano3/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-volcano3/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-volcano3/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-volcano3/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-volcano3/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-volcano5/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-volcano5/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-volcano5/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-volcano5/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-volcano5/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-golem1/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-golem1/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-golem1/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-golem1/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-golem1/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-golem3/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-golem3/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-golem3/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-golem3/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-golem3/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-golem5/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-golem5/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-golem5/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-golem5/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-golem5/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-hive1/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-hive1/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-hive1/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-hive1/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-hive1/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-hive3/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-hive3/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-hive3/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-hive3/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-hive3/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-hive5/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-hive5/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-hive5/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-hive5/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-hive5/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-mana1/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-mana1/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-mana1/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-mana1/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-mana1/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-mana3/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-mana3/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-mana3/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-mana3/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-mana3/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-mana5/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-mana5/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-mana5/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-mana5/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/plain-mana5/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/shuffle-0/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/shuffle-0/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/shuffle-0/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/shuffle-0/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/shuffle-0/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/shuffle-1/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/shuffle-1/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/shuffle-1/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/shuffle-1/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/shuffle-1/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/shuffle-2/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/shuffle-2/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/shuffle-2/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/shuffle-2/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/shuffle-2/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/shuffle-3/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/shuffle-3/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/shuffle-3/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/shuffle-3/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/shuffle-3/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/shuffle-4/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/shuffle-4/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/shuffle-4/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/shuffle-4/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/shuffle-4/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/shuffle-5/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/shuffle-5/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/shuffle-5/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/shuffle-5/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/shuffle-5/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/deep3/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/deep3/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/deep3/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/deep3/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/deep3/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/deep4/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/deep4/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/deep4/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/deep4/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/deep4/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/summon-loop-volcano/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/summon-loop-volcano/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/summon-loop-volcano/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/summon-loop-volcano/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/summon-loop-volcano/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/summon-loop-golem/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/summon-loop-golem/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/summon-loop-golem/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/summon-loop-golem/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/summon-loop-golem/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/summon-loop-hive/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/summon-loop-hive/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/summon-loop-hive/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/summon-loop-hive/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/summon-loop-hive/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/same-status-two-towers/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/same-status-two-towers/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/same-status-two-towers/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/same-status-two-towers/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/same-status-two-towers/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/forced-move-bleed/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/forced-move-bleed/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/forced-move-bleed/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/forced-move-bleed/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/forced-move-bleed/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/forced-move-origin/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/forced-move-origin/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/forced-move-origin/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/forced-move-origin/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/forced-move-origin/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/push-chain-stale-position/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/push-chain-stale-position/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/push-chain-stale-position/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/push-chain-stale-position/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/push-chain-stale-position/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/boundary-pierce/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/boundary-pierce/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/boundary-pierce/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/boundary-pierce/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/boundary-pierce/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/trail-spurious-cell-drop/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/trail-spurious-cell-drop/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/trail-spurious-cell-drop/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/trail-spurious-cell-drop/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/trail-spurious-cell-drop/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/frozen-death-shards/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/frozen-death-shards/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/frozen-death-shards/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/frozen-death-shards/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/frozen-death-shards/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/siphon-lethal-mana1/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/siphon-lethal-mana1/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/siphon-lethal-mana1/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/siphon-lethal-mana1/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/siphon-lethal-mana1/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/siphon-lethal-mana3/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/siphon-lethal-mana3/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/siphon-lethal-mana3/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/siphon-lethal-mana3/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/siphon-lethal-mana3/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/siphon-tick/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/siphon-tick/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/siphon-tick/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/siphon-tick/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/siphon-tick/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/mark-economics/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/mark-economics/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/mark-economics/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/mark-economics/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/mark-economics/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/budget-dense-64/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/budget-dense-64/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/budget-dense-64/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/budget-dense-64/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/budget-dense-64/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/cap-same-node/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/cap-same-node/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/cap-same-node/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/cap-same-node/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/cap-same-node/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/cap-distinct-towers/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/cap-distinct-towers/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/cap-distinct-towers/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/cap-distinct-towers/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/cap-distinct-towers/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/cap-next-second/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/cap-next-second/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/cap-next-second/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/cap-next-second/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/cap-next-second/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/mark-cap-distinct-towers/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/mark-cap-distinct-towers/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/mark-cap-distinct-towers/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/mark-cap-distinct-towers/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/mark-cap-distinct-towers/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/mark-cap-same-tower/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/mark-cap-same-tower/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/mark-cap-same-tower/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/mark-cap-same-tower/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/mark-cap-same-tower/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/cap-shared-node-channels/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/cap-shared-node-channels/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/cap-shared-node-channels/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/cap-shared-node-channels/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/cap-shared-node-channels/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/siphon-two-nodes/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/siphon-two-nodes/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/siphon-two-nodes/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/siphon-two-nodes/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/siphon-two-nodes/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/mark-overkill/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/mark-overkill/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/mark-overkill/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/mark-overkill/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/mark-overkill/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/crystal-single-mark/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/crystal-single-mark/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/crystal-single-mark/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/crystal-single-mark/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/crystal-single-mark/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/crystal-two-marks/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/crystal-two-marks/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/crystal-two-marks/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/crystal-two-marks/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/crystal-two-marks/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/trail-real-crossing/compiler",
+      "pass_": true
+    },
+    {
+      "name": "grid/trail-real-crossing/finite",
+      "pass_": true
+    },
+    {
+      "name": "grid/trail-real-crossing/generation",
+      "pass_": true
+    },
+    {
+      "name": "grid/trail-real-crossing/budget",
+      "pass_": true
+    },
+    {
+      "name": "grid/trail-real-crossing/accounting",
+      "pass_": true
+    },
+    {
+      "name": "grid/lock-fire-burn/rejection",
+      "pass_": true
+    },
+    {
+      "name": "grid/lock-fire-fire_trail/rejection",
+      "pass_": true
+    },
+    {
+      "name": "grid/lock-ice-chill/rejection",
+      "pass_": true
+    },
+    {
+      "name": "grid/lock-ice-freeze/rejection",
+      "pass_": true
+    },
+    {
+      "name": "grid/lock-ice-ice_shards/rejection",
+      "pass_": true
+    },
+    {
+      "name": "grid/lock-ice-frost_nova/rejection",
+      "pass_": true
+    },
+    {
+      "name": "grid/lock-electric-chain/rejection",
+      "pass_": true
+    },
+    {
+      "name": "grid/lock-electric-overload/rejection",
+      "pass_": true
+    },
+    {
+      "name": "grid/lock-poison-toxic_stack/rejection",
+      "pass_": true
+    },
+    {
+      "name": "grid/lock-poison-heal_suppression/rejection",
+      "pass_": true
+    },
+    {
+      "name": "grid/lock-poison-contagion/rejection",
+      "pass_": true
+    },
+    {
+      "name": "grid/lock-water-wet/rejection",
+      "pass_": true
+    },
+    {
+      "name": "grid/lock-water-push/rejection",
+      "pass_": true
+    },
+    {
+      "name": "grid/lock-water-wave/rejection",
+      "pass_": true
+    },
+    {
+      "name": "grid/lock-stone-armor_shred/rejection",
+      "pass_": true
+    },
+    {
+      "name": "grid/lock-stone-fragments/rejection",
+      "pass_": true
+    },
+    {
+      "name": "grid/lock-stone-concussion/rejection",
+      "pass_": true
+    },
+    {
+      "name": "grid/lock-light-dazzle/rejection",
+      "pass_": true
+    },
+    {
+      "name": "grid/lock-light-pierce/rejection",
+      "pass_": true
+    },
+    {
+      "name": "grid/lock-light-illuminate/rejection",
+      "pass_": true
+    },
+    {
+      "name": "grid/lock-blood-intensity/rejection",
+      "pass_": true
+    },
+    {
+      "name": "grid/lock-blood-rupture/rejection",
+      "pass_": true
+    },
+    {
+      "name": "grid/lock-meteor-meteor_area/rejection",
+      "pass_": true
+    },
+    {
+      "name": "grid/lock-meteor-meteor_fragments/rejection",
+      "pass_": true
+    },
+    {
+      "name": "grid/lock-meteor-meteor_shower/rejection",
+      "pass_": true
+    },
+    {
+      "name": "grid/lock-volcano-splash/rejection",
+      "pass_": true
+    },
+    {
+      "name": "grid/lock-volcano-wide_eruption/rejection",
+      "pass_": true
+    },
+    {
+      "name": "grid/lock-volcano-lava_pool/rejection",
+      "pass_": true
+    },
+    {
+      "name": "grid/lock-golem-stone_skin/rejection",
+      "pass_": true
+    },
+    {
+      "name": "grid/lock-golem-ground_slam/rejection",
+      "pass_": true
+    },
+    {
+      "name": "grid/lock-hive-brood/rejection",
+      "pass_": true
+    },
+    {
+      "name": "grid/lock-hive-swarm_focus/rejection",
+      "pass_": true
+    },
+    {
+      "name": "grid/lock-mana-mana_mark/rejection",
+      "pass_": true
+    },
+    {
+      "name": "grid/lock-mana-crystallize/rejection",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-01/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-01/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-01/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-01/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-01/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-02/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-02/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-02/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-02/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-02/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-03/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-03/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-03/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-03/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-03/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-04/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-04/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-04/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-04/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-04/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-05/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-05/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-05/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-05/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-05/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-06/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-06/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-06/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-06/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-06/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-07/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-07/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-07/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-07/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-07/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-08/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-08/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-08/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-08/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-08/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-09/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-09/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-09/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-09/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-09/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-09-alone/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-09-alone/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-09-alone/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-09-alone/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-09-alone/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-10/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-10/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-10/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-10/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-10/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-10-alone/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-10-alone/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-10-alone/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-10-alone/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-10-alone/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-11/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-11/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-11/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-11/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-11/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-12/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-12/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-12/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-12/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-12/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-13/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-13/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-13/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-13/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-13/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-14/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-14/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-14/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-14/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-14/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-15/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-15/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-15/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-15/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-15/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-16/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-16/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-16/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-16/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-16/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-17/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-17/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-17/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-17/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-17/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-18/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-18/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-18/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-18/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-18/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-19/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-19/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-19/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-19/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-19/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-20/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-20/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-20/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-20/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-20/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-21/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-21/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-21/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-21/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-21/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-22/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-22/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-22/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-22/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-22/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-23/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-23/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-23/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-23/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-23/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-24/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-24/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-24/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-24/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/v4-24/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/user-trail-ice/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/user-trail-ice/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/user-trail-ice/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/user-trail-ice/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/user-trail-ice/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/user-lava-hop/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/user-lava-hop/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/user-lava-hop/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/user-lava-hop/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/user-lava-hop/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/mana-graft/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/mana-graft/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/mana-graft/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/mana-graft/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/mana-graft/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/mana-mark/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/mana-mark/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/mana-mark/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/mana-mark/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/mana-mark/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/mana-mark-alone/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/mana-mark-alone/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/mana-mark-alone/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/mana-mark-alone/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/mana-mark-alone/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/mana-crystal/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/mana-crystal/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/mana-crystal/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/mana-crystal/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/mana-crystal/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/wet-electric/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/wet-electric/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/wet-electric/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/wet-electric/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/wet-electric/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/wet-electric-alone/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/wet-electric-alone/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/wet-electric-alone/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/wet-electric-alone/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/wet-electric-alone/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/rej-locked-shards/rejection",
+      "pass_": true
+    },
+    {
+      "name": "replay/rej-locked-push/rejection",
+      "pass_": true
+    },
+    {
+      "name": "replay/rej-armor-chain/rejection",
+      "pass_": true
+    },
+    {
+      "name": "replay/rej-summon/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/rej-summon/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/rej-summon/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/rej-summon/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/rej-summon/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/rej-pierce-tick/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/rej-pierce-tick/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/rej-pierce-tick/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/rej-pierce-tick/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/rej-pierce-tick/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/stress-24/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/stress-24/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/stress-24/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/stress-24/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/stress-24/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-fire1/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-fire1/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-fire1/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-fire1/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-fire1/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-fire3/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-fire3/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-fire3/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-fire3/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-fire3/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-fire5/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-fire5/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-fire5/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-fire5/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-fire5/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-ice1/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-ice1/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-ice1/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-ice1/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-ice1/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-ice3/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-ice3/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-ice3/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-ice3/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-ice3/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-ice5/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-ice5/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-ice5/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-ice5/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-ice5/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-electric1/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-electric1/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-electric1/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-electric1/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-electric1/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-electric3/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-electric3/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-electric3/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-electric3/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-electric3/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-electric5/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-electric5/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-electric5/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-electric5/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-electric5/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-poison1/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-poison1/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-poison1/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-poison1/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-poison1/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-poison3/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-poison3/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-poison3/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-poison3/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-poison3/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-poison5/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-poison5/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-poison5/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-poison5/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-poison5/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-water1/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-water1/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-water1/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-water1/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-water1/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-water3/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-water3/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-water3/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-water3/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-water3/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-water5/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-water5/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-water5/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-water5/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-water5/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-stone1/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-stone1/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-stone1/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-stone1/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-stone1/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-stone3/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-stone3/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-stone3/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-stone3/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-stone3/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-stone5/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-stone5/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-stone5/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-stone5/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-stone5/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-light1/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-light1/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-light1/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-light1/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-light1/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-light3/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-light3/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-light3/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-light3/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-light3/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-light5/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-light5/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-light5/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-light5/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-light5/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-blood1/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-blood1/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-blood1/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-blood1/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-blood1/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-blood3/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-blood3/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-blood3/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-blood3/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-blood3/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-blood5/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-blood5/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-blood5/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-blood5/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-blood5/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-meteor1/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-meteor1/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-meteor1/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-meteor1/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-meteor1/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-meteor3/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-meteor3/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-meteor3/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-meteor3/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-meteor3/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-meteor5/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-meteor5/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-meteor5/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-meteor5/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-meteor5/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-volcano1/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-volcano1/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-volcano1/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-volcano1/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-volcano1/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-volcano3/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-volcano3/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-volcano3/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-volcano3/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-volcano3/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-volcano5/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-volcano5/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-volcano5/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-volcano5/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-volcano5/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-golem1/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-golem1/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-golem1/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-golem1/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-golem1/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-golem3/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-golem3/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-golem3/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-golem3/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-golem3/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-golem5/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-golem5/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-golem5/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-golem5/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-golem5/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-hive1/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-hive1/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-hive1/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-hive1/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-hive1/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-hive3/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-hive3/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-hive3/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-hive3/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-hive3/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-hive5/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-hive5/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-hive5/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-hive5/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-hive5/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-mana1/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-mana1/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-mana1/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-mana1/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-mana1/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-mana3/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-mana3/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-mana3/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-mana3/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-mana3/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-mana5/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-mana5/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-mana5/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-mana5/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/plain-mana5/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/shuffle-0/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/shuffle-0/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/shuffle-0/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/shuffle-0/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/shuffle-0/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/shuffle-1/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/shuffle-1/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/shuffle-1/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/shuffle-1/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/shuffle-1/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/shuffle-2/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/shuffle-2/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/shuffle-2/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/shuffle-2/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/shuffle-2/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/shuffle-3/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/shuffle-3/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/shuffle-3/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/shuffle-3/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/shuffle-3/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/shuffle-4/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/shuffle-4/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/shuffle-4/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/shuffle-4/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/shuffle-4/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/shuffle-5/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/shuffle-5/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/shuffle-5/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/shuffle-5/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/shuffle-5/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/deep3/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/deep3/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/deep3/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/deep3/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/deep3/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/deep4/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/deep4/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/deep4/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/deep4/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/deep4/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/summon-loop-volcano/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/summon-loop-volcano/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/summon-loop-volcano/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/summon-loop-volcano/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/summon-loop-volcano/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/summon-loop-golem/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/summon-loop-golem/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/summon-loop-golem/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/summon-loop-golem/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/summon-loop-golem/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/summon-loop-hive/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/summon-loop-hive/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/summon-loop-hive/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/summon-loop-hive/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/summon-loop-hive/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/same-status-two-towers/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/same-status-two-towers/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/same-status-two-towers/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/same-status-two-towers/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/same-status-two-towers/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/forced-move-bleed/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/forced-move-bleed/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/forced-move-bleed/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/forced-move-bleed/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/forced-move-bleed/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/forced-move-origin/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/forced-move-origin/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/forced-move-origin/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/forced-move-origin/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/forced-move-origin/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/push-chain-stale-position/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/push-chain-stale-position/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/push-chain-stale-position/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/push-chain-stale-position/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/push-chain-stale-position/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/boundary-pierce/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/boundary-pierce/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/boundary-pierce/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/boundary-pierce/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/boundary-pierce/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/trail-spurious-cell-drop/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/trail-spurious-cell-drop/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/trail-spurious-cell-drop/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/trail-spurious-cell-drop/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/trail-spurious-cell-drop/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/frozen-death-shards/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/frozen-death-shards/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/frozen-death-shards/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/frozen-death-shards/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/frozen-death-shards/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/siphon-lethal-mana1/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/siphon-lethal-mana1/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/siphon-lethal-mana1/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/siphon-lethal-mana1/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/siphon-lethal-mana1/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/siphon-lethal-mana3/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/siphon-lethal-mana3/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/siphon-lethal-mana3/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/siphon-lethal-mana3/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/siphon-lethal-mana3/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/siphon-tick/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/siphon-tick/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/siphon-tick/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/siphon-tick/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/siphon-tick/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/mark-economics/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/mark-economics/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/mark-economics/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/mark-economics/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/mark-economics/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/budget-dense-64/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/budget-dense-64/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/budget-dense-64/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/budget-dense-64/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/budget-dense-64/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/cap-same-node/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/cap-same-node/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/cap-same-node/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/cap-same-node/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/cap-same-node/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/cap-distinct-towers/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/cap-distinct-towers/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/cap-distinct-towers/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/cap-distinct-towers/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/cap-distinct-towers/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/cap-next-second/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/cap-next-second/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/cap-next-second/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/cap-next-second/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/cap-next-second/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/mark-cap-distinct-towers/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/mark-cap-distinct-towers/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/mark-cap-distinct-towers/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/mark-cap-distinct-towers/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/mark-cap-distinct-towers/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/mark-cap-same-tower/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/mark-cap-same-tower/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/mark-cap-same-tower/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/mark-cap-same-tower/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/mark-cap-same-tower/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/cap-shared-node-channels/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/cap-shared-node-channels/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/cap-shared-node-channels/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/cap-shared-node-channels/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/cap-shared-node-channels/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/siphon-two-nodes/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/siphon-two-nodes/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/siphon-two-nodes/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/siphon-two-nodes/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/siphon-two-nodes/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/mark-overkill/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/mark-overkill/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/mark-overkill/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/mark-overkill/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/mark-overkill/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/crystal-single-mark/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/crystal-single-mark/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/crystal-single-mark/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/crystal-single-mark/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/crystal-single-mark/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/crystal-two-marks/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/crystal-two-marks/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/crystal-two-marks/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/crystal-two-marks/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/crystal-two-marks/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/trail-real-crossing/compiler",
+      "pass_": true
+    },
+    {
+      "name": "replay/trail-real-crossing/finite",
+      "pass_": true
+    },
+    {
+      "name": "replay/trail-real-crossing/generation",
+      "pass_": true
+    },
+    {
+      "name": "replay/trail-real-crossing/budget",
+      "pass_": true
+    },
+    {
+      "name": "replay/trail-real-crossing/accounting",
+      "pass_": true
+    },
+    {
+      "name": "replay/lock-fire-burn/rejection",
+      "pass_": true
+    },
+    {
+      "name": "replay/lock-fire-fire_trail/rejection",
+      "pass_": true
+    },
+    {
+      "name": "replay/lock-ice-chill/rejection",
+      "pass_": true
+    },
+    {
+      "name": "replay/lock-ice-freeze/rejection",
+      "pass_": true
+    },
+    {
+      "name": "replay/lock-ice-ice_shards/rejection",
+      "pass_": true
+    },
+    {
+      "name": "replay/lock-ice-frost_nova/rejection",
+      "pass_": true
+    },
+    {
+      "name": "replay/lock-electric-chain/rejection",
+      "pass_": true
+    },
+    {
+      "name": "replay/lock-electric-overload/rejection",
+      "pass_": true
+    },
+    {
+      "name": "replay/lock-poison-toxic_stack/rejection",
+      "pass_": true
+    },
+    {
+      "name": "replay/lock-poison-heal_suppression/rejection",
+      "pass_": true
+    },
+    {
+      "name": "replay/lock-poison-contagion/rejection",
+      "pass_": true
+    },
+    {
+      "name": "replay/lock-water-wet/rejection",
+      "pass_": true
+    },
+    {
+      "name": "replay/lock-water-push/rejection",
+      "pass_": true
+    },
+    {
+      "name": "replay/lock-water-wave/rejection",
+      "pass_": true
+    },
+    {
+      "name": "replay/lock-stone-armor_shred/rejection",
+      "pass_": true
+    },
+    {
+      "name": "replay/lock-stone-fragments/rejection",
+      "pass_": true
+    },
+    {
+      "name": "replay/lock-stone-concussion/rejection",
+      "pass_": true
+    },
+    {
+      "name": "replay/lock-light-dazzle/rejection",
+      "pass_": true
+    },
+    {
+      "name": "replay/lock-light-pierce/rejection",
+      "pass_": true
+    },
+    {
+      "name": "replay/lock-light-illuminate/rejection",
+      "pass_": true
+    },
+    {
+      "name": "replay/lock-blood-intensity/rejection",
+      "pass_": true
+    },
+    {
+      "name": "replay/lock-blood-rupture/rejection",
+      "pass_": true
+    },
+    {
+      "name": "replay/lock-meteor-meteor_area/rejection",
+      "pass_": true
+    },
+    {
+      "name": "replay/lock-meteor-meteor_fragments/rejection",
+      "pass_": true
+    },
+    {
+      "name": "replay/lock-meteor-meteor_shower/rejection",
+      "pass_": true
+    },
+    {
+      "name": "replay/lock-volcano-splash/rejection",
+      "pass_": true
+    },
+    {
+      "name": "replay/lock-volcano-wide_eruption/rejection",
+      "pass_": true
+    },
+    {
+      "name": "replay/lock-volcano-lava_pool/rejection",
+      "pass_": true
+    },
+    {
+      "name": "replay/lock-golem-stone_skin/rejection",
+      "pass_": true
+    },
+    {
+      "name": "replay/lock-golem-ground_slam/rejection",
+      "pass_": true
+    },
+    {
+      "name": "replay/lock-hive-brood/rejection",
+      "pass_": true
+    },
+    {
+      "name": "replay/lock-hive-swarm_focus/rejection",
+      "pass_": true
+    },
+    {
+      "name": "replay/lock-mana-mana_mark/rejection",
+      "pass_": true
+    },
+    {
+      "name": "replay/lock-mana-crystallize/rejection",
+      "pass_": true
+    },
+    {
+      "name": "Python/all 6 sibling permutations identical",
+      "pass_": true
+    },
+    {
+      "name": "grid/all 6 sibling permutations identical",
+      "pass_": true
+    },
+    {
+      "name": "replay/all 6 sibling permutations identical",
+      "pass_": true
+    },
+    {
+      "name": "Python/B1 fixed",
+      "pass_": true
+    },
+    {
+      "name": "Python/B2 fixed",
+      "pass_": true
+    },
+    {
+      "name": "Python/B3 lethal siphon mana1",
+      "pass_": true
+    },
+    {
+      "name": "Python/B3 lethal siphon mana3",
+      "pass_": true
+    },
+    {
+      "name": "Python/cap-same-node",
+      "pass_": true
+    },
+    {
+      "name": "Python/cap-distinct-towers",
+      "pass_": true
+    },
+    {
+      "name": "Python/cap-next-second",
+      "pass_": true
+    },
+    {
+      "name": "Python/mark overkill excluded",
+      "pass_": true
+    },
+    {
+      "name": "Python/single crystal",
+      "pass_": true
+    },
+    {
+      "name": "grid/B1 fixed",
+      "pass_": true
+    },
+    {
+      "name": "grid/B2 fixed",
+      "pass_": true
+    },
+    {
+      "name": "grid/B3 lethal siphon mana1",
+      "pass_": true
+    },
+    {
+      "name": "grid/B3 lethal siphon mana3",
+      "pass_": true
+    },
+    {
+      "name": "grid/cap-same-node",
+      "pass_": true
+    },
+    {
+      "name": "grid/cap-distinct-towers",
+      "pass_": true
+    },
+    {
+      "name": "grid/cap-next-second",
+      "pass_": true
+    },
+    {
+      "name": "grid/mark overkill excluded",
+      "pass_": true
+    },
+    {
+      "name": "grid/single crystal",
+      "pass_": true
+    },
+    {
+      "name": "replay/B1 fixed",
+      "pass_": true
+    },
+    {
+      "name": "replay/B2 fixed",
+      "pass_": true
+    },
+    {
+      "name": "replay/B3 lethal siphon mana1",
+      "pass_": true
+    },
+    {
+      "name": "replay/B3 lethal siphon mana3",
+      "pass_": true
+    },
+    {
+      "name": "replay/cap-same-node",
+      "pass_": true
+    },
+    {
+      "name": "replay/cap-distinct-towers",
+      "pass_": true
+    },
+    {
+      "name": "replay/cap-next-second",
+      "pass_": true
+    },
+    {
+      "name": "replay/mark overkill excluded",
+      "pass_": true
+    },
+    {
+      "name": "replay/single crystal",
+      "pass_": true
+    },
+    {
+      "name": "trail crossing still creates field",
+      "pass_": true
+    },
+    {
+      "name": "direct forced bleed positive",
+      "pass_": true
+    },
+    {
+      "name": "frozen shards positive and matching",
+      "pass_": true
+    },
+    {
+      "name": "precision boundary isolated",
+      "pass_": true
+    },
+    {
+      "name": "dense budget actually saturated",
+      "pass_": true
+    },
+    {
+      "name": "mark crystal economics positive",
+      "pass_": true
+    },
+    {
+      "name": "volcano repeated attacks",
+      "pass_": true
+    },
+    {
+      "name": "golem repeated attacks",
+      "pass_": true
+    },
+    {
+      "name": "hive repeated attacks",
+      "pass_": true
+    },
+    {
+      "name": "native feature/field native VFX registers integer fid",
+      "pass_": true
+    },
+    {
+      "name": "native feature/field identity survives dictionary mutation",
+      "pass_": true
+    },
+    {
+      "name": "native feature/field merge preserves fid and one visual",
+      "pass_": true
+    },
+    {
+      "name": "native feature/field eviction respects cap in combat and real VFX",
+      "pass_": true
+    },
+    {
+      "name": "native feature/field ids unique and increasing",
+      "pass_": true
+    },
+    {
+      "name": "native feature/field expiration removes mutable dictionaries and real VFX lookup",
+      "pass_": true
+    },
+    {
+      "name": "native feature/meteor control delayed attacks actually queued",
+      "pass_": true
+    },
+    {
+      "name": "native feature/meteor unchanged callback deals damage",
+      "pass_": true
+    },
+    {
+      "name": "native feature/meteor clear delayed attacks actually queued",
+      "pass_": true
+    },
+    {
+      "name": "native feature/meteor native clear increments generation and clears summon state",
+      "pass_": true
+    },
+    {
+      "name": "native feature/meteor stale callback suppressed",
+      "pass_": true
+    },
+    {
+      "name": "native feature/volcano control delayed attacks actually queued",
+      "pass_": true
+    },
+    {
+      "name": "native feature/volcano unchanged callback deals damage",
+      "pass_": true
+    },
+    {
+      "name": "native feature/volcano clear delayed attacks actually queued",
+      "pass_": true
+    },
+    {
+      "name": "native feature/volcano native clear increments generation and clears summon state",
+      "pass_": true
+    },
+    {
+      "name": "native feature/volcano stale callback suppressed",
+      "pass_": true
+    },
+    {
+      "name": "Python/N1 economy contract",
+      "pass_": true
+    },
+    {
+      "name": "grid/N1 economy contract",
+      "pass_": true
+    },
+    {
+      "name": "replay/N1 economy contract",
+      "pass_": true
+    },
+    {
+      "name": "Python/N2 economy contract",
+      "pass_": true
+    },
+    {
+      "name": "grid/N2 economy contract",
+      "pass_": true
+    },
+    {
+      "name": "replay/N2 economy contract",
+      "pass_": true
+    },
+    {
+      "name": "Python/N3 economy contract",
+      "pass_": true
+    },
+    {
+      "name": "grid/N3 economy contract",
+      "pass_": true
+    },
+    {
+      "name": "replay/N3 economy contract",
+      "pass_": true
+    }
+  ],
+  "passed": 1242,
+  "failed": []
+}

@@ -1,4 +1,5 @@
 extends RefCounted
+const Towers := preload("res://scripts/towers.gd")
 const T := preload("res://ui/i18n.gd")
 ## Every operation that moves runes between the inventory, the craft table and towers.
 ## Rule: an operation either completes or changes nothing — runes are never lost or duplicated
@@ -6,6 +7,28 @@ const T := preload("res://ui/i18n.gd")
 ## Items are rune node Dictionaries {rune, grade, grafts: {ability_id: [node...]}}.
 
 var game
+# Monotonic UI revisions. Only successful mutations invalidate their consumers.
+var inventory_version := 0
+var craft_version := 0
+
+
+func invalidate(inventory_changed := true, craft_changed := true) -> void:
+	if inventory_changed:
+		inventory_version += 1
+	if craft_changed:
+		craft_version += 1
+
+
+func _moved(inventory_changed := true, craft_changed := true) -> bool:
+	invalidate(inventory_changed, craft_changed)
+	return true
+
+
+func swap_inventory(a: int, b: int) -> void:
+	var old = _inv()[a]
+	_inv()[a] = _inv()[b]
+	_inv()[b] = old
+	invalidate(true, false)
 
 
 func _init(g) -> void:
@@ -29,13 +52,13 @@ func put(node) -> bool:
 	for i in inv.size():
 		if inv[i] == null:
 			inv[i] = node
-			return true
+			return _moved(true, false)
 	return false
 
 
 ## Every top-level rune the player owns (inventory, craft table, outputs, towers).
 func all_items() -> Array:
-	var out := []
+	var out: Array = game.unplaced_runes.duplicate()
 	for x in _inv():
 		if x != null:
 			out.append(x)
@@ -47,6 +70,9 @@ func all_items() -> Array:
 	if c.output != null:
 		out.append(c.output)
 	for t in game.towers:
+		for p in t.passives:
+			if p != null:
+				out.append(p)
 		if t.rune != null:
 			out.append(t.rune)
 	return out
@@ -65,9 +91,11 @@ func socket(t, idx: int) -> bool:
 	if t == null or idx < 0 or idx >= inv.size() or inv[idx] == null:
 		return false
 	var r = inv[idx]
+	if Towers.is_passive(r):
+		return false
 	inv[idx] = t.rune
 	t.set_rune(r)
-	return true
+	return _moved(true, false)
 
 
 ## Put the craft output into tower `t`. The old tower rune needs a free inventory slot, otherwise nothing changes.
@@ -81,7 +109,7 @@ func socket_output(t) -> bool:
 	game.craft.output = null
 	if old != null:
 		put(old)
-	return true
+	return _moved(false, true) # put() already revisions the inventory if a rune came back
 
 
 func unsocket(t) -> bool:
@@ -91,7 +119,7 @@ func unsocket(t) -> bool:
 		return _full()
 	put(t.rune)
 	t.set_rune(null)
-	return true
+	return true # put() revisions the inventory; set_rune() revisions the tower
 
 
 # ------------------------------------------------------------------ combine
@@ -104,9 +132,21 @@ func combine(a: int, b: int) -> bool:
 	var rb = inv[b]
 	if ra == null or rb == null:
 		return false
-	if ra.rune != rb.rune or int(ra.grade) != int(rb.grade):
+	if not Towers.same_item(ra, rb):
 		game.notify(T.t("msg_combine_same"))
 		return false
+	if Towers.is_passive(ra):
+		var tier := int(ra.tier)
+		if tier >= 5:
+			return false
+		var cost := int(Towers.data().passive_combine_mana[tier - 1])
+		if game.mana < cost:
+			game.notify(T.t("msg_combine_cost", {"n": cost}))
+			return false
+		game.mana -= cost
+		inv[a] = {"passive": ra.passive, "tier": tier + 1}
+		inv[b] = null
+		return _moved(true, false)
 	if int(ra.grade) >= 5:
 		game.notify(T.t("drop_max_grade"))
 		return false
@@ -124,7 +164,7 @@ func combine(a: int, b: int) -> bool:
 	inv[a] = out
 	inv[b] = null
 	game.notify(T.t("msg_forged", {"rune": game.rl.rune_name(out.rune), "g": out.grade}))
-	return true
+	return _moved(true, false)
 
 
 # ------------------------------------------------------------------ craft table
@@ -145,6 +185,8 @@ func set_base(idx: int) -> bool:
 	var inv := _inv()
 	if idx < 0 or idx >= inv.size() or inv[idx] == null:
 		return false
+	if Towers.is_passive(inv[idx]):
+		return false
 	var back := _table_items()
 	if back.size() > free_slots() + 1:
 		return _full()
@@ -160,7 +202,7 @@ func set_base(idx: int) -> bool:
 		for x in back:
 			put(x)
 	game.craft.base = r
-	return true
+	return _moved()
 
 
 ## Return the base and every pending donor to the inventory (all or nothing).
@@ -174,7 +216,7 @@ func clear_table() -> bool:
 	game.craft.pending = {}
 	for x in back:
 		put(x)
-	return true
+	return _moved()
 
 
 func add_pending(ability: String, idx: int) -> bool:
@@ -190,7 +232,7 @@ func add_pending(ability: String, idx: int) -> bool:
 		game.craft.pending[ability] = []
 	game.craft.pending[ability].append(d)
 	inv[idx] = null
-	return true
+	return _moved()
 
 
 func remove_pending(ability: String, i: int) -> bool:
@@ -203,7 +245,7 @@ func remove_pending(ability: String, i: int) -> bool:
 	lst.remove_at(i)
 	if lst.is_empty():
 		game.craft.pending.erase(ability)
-	return true
+	return _moved(false, true) # put() already revisions the inventory
 
 
 ## Ungraft: the donor (with its own sub-grafts) returns to the inventory; the fee paid for it is lost.
@@ -221,7 +263,7 @@ func ungraft(ability: String, i: int) -> bool:
 	if lst.is_empty():
 		b.grafts.erase(ability)
 	game.notify(T.t("msg_ungrafted"))
-	return true
+	return _moved(false, true) # put() already revisions the inventory
 
 
 func merged() -> Dictionary:
@@ -251,7 +293,7 @@ func craft() -> bool:
 	c.base = null
 	c.pending = {}
 	game.notify(T.t("msg_crafted"))
-	return true
+	return _moved(false, true)
 
 
 func take_output() -> bool:
@@ -261,7 +303,7 @@ func take_output() -> bool:
 		return _full()
 	put(game.craft.output)
 	game.craft.output = null
-	return true
+	return _moved(false, true) # put() already revisions the inventory
 
 
 ## Drop the output into a specific empty inventory slot (drag & drop).
@@ -273,4 +315,31 @@ func output_to_slot(i: int) -> bool:
 		return take_output()
 	inv[i] = game.craft.output
 	game.craft.output = null
-	return true
+	return _moved()
+
+
+## Swap with the source slot, so equipping works even when the inventory is full.
+func equip_passive(t, slot: int, idx: int) -> bool:
+	if t == null or not t in game.towers or slot < 0 or slot >= t.passives.size() or idx < 0 or idx >= _inv().size():
+		return false
+	if not Towers.passive_ok(_inv()[idx]):
+		return false
+	var item = _inv()[idx]
+	_inv()[idx] = t.passives[slot]
+	t.passives[slot] = item
+	t.refresh_program()
+	return _moved(true, false)
+
+
+func remove_passive(t, slot: int, idx := -1) -> bool:
+	if t == null or not t in game.towers or slot < 0 or slot >= t.passives.size() or t.passives[slot] == null:
+		return false
+	if free_slots() == 0:
+		return _full()
+	if idx >= 0 and idx < _inv().size() and _inv()[idx] == null:
+		_inv()[idx] = t.passives[slot]
+	else:
+		put(t.passives[slot])
+	t.passives[slot] = null
+	t.refresh_program()
+	return _moved(true, false)

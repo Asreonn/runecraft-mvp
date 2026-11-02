@@ -1,0 +1,194 @@
+[
+ {
+  "draws": 1387,
+  "fps": 60.5,
+  "ms": 16.53,
+  "prims": 280851,
+  "variant": "baseline",
+  "view": "start"
+ },
+ {
+  "draws": 584,
+  "fps": 73.9,
+  "ms": 13.53,
+  "prims": 110109,
+  "variant": "no_shadows",
+  "view": "start"
+ },
+ {
+  "draws": 1168,
+  "fps": 69.3,
+  "ms": 14.44,
+  "prims": 215690,
+  "variant": "shadow_orthogonal",
+  "view": "start"
+ },
+ {
+  "draws": 1173,
+  "fps": 69.4,
+  "ms": 14.42,
+  "prims": 215869,
+  "variant": "shadow_2_splits",
+  "view": "start"
+ },
+ {
+  "draws": 1475,
+  "fps": 56.1,
+  "ms": 17.81,
+  "prims": 283879,
+  "variant": "shadow_dist_45",
+  "view": "start"
+ },
+ {
+  "draws": 1482,
+  "fps": 65.1,
+  "ms": 15.37,
+  "prims": 284130,
+  "variant": "shadow_atlas_2048",
+  "view": "start"
+ },
+ {
+  "draws": 1491,
+  "fps": 89.8,
+  "ms": 11.13,
+  "prims": 284471,
+  "variant": "msaa_off",
+  "view": "start"
+ },
+ {
+  "draws": 1453,
+  "fps": 67.9,
+  "ms": 14.73,
+  "prims": 283586,
+  "variant": "glow_off",
+  "view": "start"
+ },
+ {
+  "draws": 1397,
+  "fps": 79.0,
+  "ms": 12.66,
+  "prims": 281718,
+  "variant": "post_off",
+  "view": "start"
+ },
+ {
+  "draws": 1383,
+  "fps": 70.8,
+  "ms": 14.13,
+  "prims": 280626,
+  "variant": "fog_hidden",
+  "view": "start"
+ },
+ {
+  "draws": 1379,
+  "fps": 65.7,
+  "ms": 15.21,
+  "prims": 280513,
+  "variant": "props_hidden",
+  "view": "start"
+ },
+ {
+  "draws": 1379,
+  "fps": 89.6,
+  "ms": 11.16,
+  "prims": 280509,
+  "variant": "scale_0.75",
+  "view": "start"
+ },
+ {
+  "draws": 2810,
+  "fps": 65.2,
+  "ms": 15.35,
+  "prims": 509067,
+  "variant": "baseline",
+  "view": "far"
+ },
+ {
+  "draws": 1089,
+  "fps": 78.6,
+  "ms": 12.72,
+  "prims": 193930,
+  "variant": "no_shadows",
+  "view": "far"
+ },
+ {
+  "draws": 1996,
+  "fps": 77.6,
+  "ms": 12.89,
+  "prims": 354425,
+  "variant": "shadow_orthogonal",
+  "view": "far"
+ },
+ {
+  "draws": 2044,
+  "fps": 70.8,
+  "ms": 14.11,
+  "prims": 357295,
+  "variant": "shadow_2_splits",
+  "view": "far"
+ },
+ {
+  "draws": 2899,
+  "fps": 58.8,
+  "ms": 16.99,
+  "prims": 512466,
+  "variant": "shadow_dist_45",
+  "view": "far"
+ },
+ {
+  "draws": 2903,
+  "fps": 67.3,
+  "ms": 14.86,
+  "prims": 512662,
+  "variant": "shadow_atlas_2048",
+  "view": "far"
+ },
+ {
+  "draws": 2902,
+  "fps": 80.1,
+  "ms": 12.48,
+  "prims": 512764,
+  "variant": "msaa_off",
+  "view": "far"
+ },
+ {
+  "draws": 2901,
+  "fps": 63.8,
+  "ms": 15.68,
+  "prims": 512462,
+  "variant": "glow_off",
+  "view": "far"
+ },
+ {
+  "draws": 2892,
+  "fps": 68.3,
+  "ms": 14.64,
+  "prims": 512240,
+  "variant": "post_off",
+  "view": "far"
+ },
+ {
+  "draws": 2851,
+  "fps": 65.3,
+  "ms": 15.32,
+  "prims": 510899,
+  "variant": "fog_hidden",
+  "view": "far"
+ },
+ {
+  "draws": 2818,
+  "fps": 63.1,
+  "ms": 15.84,
+  "prims": 509589,
+  "variant": "props_hidden",
+  "view": "far"
+ },
+ {
+  "draws": 2812,
+  "fps": 80.1,
+  "ms": 12.49,
+  "prims": 509116,
+  "variant": "scale_0.75",
+  "view": "far"
+ }
+]

@@ -1,0 +1,65 @@
+{
+ "damage": {
+  "dps": 17.9,
+  "total": 2595.3
+ },
+ "density": {
+  "alive_avg": 8.76,
+  "enemies_in_tower_range_avg": 3.02,
+  "gap_tiles_avg": 1.64,
+  "neighbours_within_chain_range_avg": 3.92
+ },
+ "enemies": {
+  "alive_end": 8,
+  "hp_base": -1.0,
+  "kill_rate_per_s": 0.21,
+  "killed": 31,
+  "leaked": 7,
+  "spawned": 46,
+  "wave_reached": 9
+ },
+ "events": {
+  "dmg.fire": 23.76,
+  "dmg.poison": 2571.53,
+  "kill": 31.0,
+  "leak": 7.0,
+  "status.burn": 2.0,
+  "status.poison": 78.0,
+  "tower.0": 2595.28
+ },
+ "experiment": {
+  "duration": 150.0,
+  "enemies": {
+   "break": 3.0,
+   "from": 8.0,
+   "mode": "waves"
+  },
+  "seed": 3.0,
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "poison5{toxic_stack:[fire3]}"
+   }
+  ],
+  "warmup": 5.0,
+  "world": "classic"
+ },
+ "measured_s": 145.0,
+ "mini_summons": {},
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "cost_mana": 1120,
+   "cost_rune_nodes": 2,
+   "damage": 2595.3,
+   "dps": 17.9,
+   "path_s": 8.5,
+   "recipe": "poison5{toxic_stack:[fire3]}",
+   "tower_stones": 4
+  }
+ ]
+}

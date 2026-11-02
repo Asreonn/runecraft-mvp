@@ -1,0 +1,130 @@
+{
+ "conversion_audit": {
+  "enemies": 45,
+  "max_converted_share": 1.0,
+  "violations": []
+ },
+ "damage": {
+  "dps": 36.24,
+  "real_dps": 34.38,
+  "real_total": 1890.9,
+  "total": 1993.0
+ },
+ "density": {
+  "alive_avg": 7.48,
+  "enemies_in_tower_range_avg": 3.01,
+  "gap_tiles_avg": 0.61,
+  "neighbours_within_chain_range_avg": 4.51
+ },
+ "enemies": {
+  "alive_end": 11,
+  "hp_base": -1.0,
+  "kill_rate_per_s": 0.78,
+  "killed": 43,
+  "leaked": 0,
+  "spawned": 54,
+  "wave_reached": 9
+ },
+ "events": {
+  "attack.0": 65.0,
+  "attack.1": 59.0,
+  "attack.2": 39.0,
+  "conv.hp": 1674.82,
+  "dmg.arcane": 764.57,
+  "dmg.electric": 1228.39,
+  "graft_trigger": 1840.0,
+  "kill": 43.0,
+  "prop.ChainTransfer.hit": 374.0,
+  "prop.ChainTransfer.no_target": 48.0,
+  "prop.ChainTransfer.run": 191.0,
+  "real.arcane": 710.42,
+  "real.electric": 1180.48,
+  "status.charge": 197.0,
+  "status.mana_mark": 524.0,
+  "tower.0": 1094.55,
+  "tower.1": 642.77,
+  "tower.2": 255.64
+ },
+ "experiment": {
+  "audit_conversion": true,
+  "duration": 60.0,
+  "enemies": {
+   "break": 2.0,
+   "from": 8.0,
+   "mode": "waves"
+  },
+  "seed": 3.0,
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 6.0,
+    "recipe": "electric5{chain:[mana5]}"
+   },
+   {
+    "at": 9.0,
+    "recipe": "electric3{chain:[mana5{mana_siphon:[electric3{chain:[mana5]}]}]}"
+   },
+   {
+    "at": 12.0,
+    "recipe": "mana5"
+   }
+  ],
+  "warmup": 5.0,
+  "world": "classic"
+ },
+ "measured_s": 55.0,
+ "mini_summons": {},
+ "towers": [
+  {
+   "cell": [
+    0,
+    10
+   ],
+   "class": "sharpshooter",
+   "cost_mana": 1820,
+   "cost_rune_nodes": 2,
+   "damage": 1094.5,
+   "dps": 19.9,
+   "passives": [],
+   "path_s": 6.5,
+   "rarity": "common",
+   "recipe": "electric5{chain:[mana5]}",
+   "rolls": {},
+   "tower_stones": 4
+  },
+  {
+   "cell": [
+    0,
+    7
+   ],
+   "class": "sharpshooter",
+   "cost_mana": 2280,
+   "cost_rune_nodes": 4,
+   "damage": 642.8,
+   "dps": 11.69,
+   "passives": [],
+   "path_s": 9.5,
+   "rarity": "common",
+   "recipe": "electric3{chain:[mana5{mana_siphon:[electric3{chain:[mana5]}]}]}",
+   "rolls": {},
+   "tower_stones": 5
+  },
+  {
+   "cell": [
+    0,
+    5
+   ],
+   "class": "sharpshooter",
+   "cost_mana": 900,
+   "cost_rune_nodes": 1,
+   "damage": 255.6,
+   "dps": 4.65,
+   "passives": [],
+   "path_s": 11.4,
+   "rarity": "common",
+   "recipe": "mana5",
+   "rolls": {},
+   "tower_stones": 5
+  }
+ ]
+}

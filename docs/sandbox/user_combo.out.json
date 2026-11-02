@@ -1,0 +1,62 @@
+{
+ "damage": {
+  "dps": 15.3,
+  "total": 795.6
+ },
+ "density": {
+  "alive_avg": 36.43,
+  "enemies_in_tower_range_avg": 11.15,
+  "gap_tiles_avg": 0.83,
+  "neighbours_within_chain_range_avg": 2.48
+ },
+ "enemies": {
+  "alive_end": 66,
+  "hp_base": 60.0,
+  "kill_rate_per_s": 0.04,
+  "killed": 2,
+  "leaked": 2,
+  "spawned": 71
+ },
+ "events": {
+  "dmg.ice": 795.6,
+  "kill": 2.0,
+  "leak": 2.0,
+  "status.cold": 32.0,
+  "status.slow": 32.0,
+  "tower.0": 795.6
+ },
+ "experiment": {
+  "duration": 60.0,
+  "enemies": {
+   "hp": 60.0,
+   "interval": 0.85,
+   "kinds": [
+    "normal"
+   ]
+  },
+  "seed": 3.0,
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "ice5{ice_shards:[electric3{chain:[ice3]}]}"
+   }
+  ],
+  "warmup": 8.0,
+  "world": "classic"
+ },
+ "measured_s": 52.0,
+ "mini_summons": {},
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "damage": 795.6,
+   "dps": 15.3,
+   "path_s": 8.5,
+   "recipe": "ice5{ice_shards:[electric3{chain:[ice3]}]}"
+  }
+ ]
+}

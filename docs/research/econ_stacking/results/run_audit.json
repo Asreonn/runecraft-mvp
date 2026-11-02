@@ -1,0 +1,659 @@
+{
+  "wave_runs": [
+    {
+      "id": "A_s17_back_mana1",
+      "completed": true,
+      "lambda_diagnostics": 0,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "A_s17_back_mana3",
+      "completed": true,
+      "lambda_diagnostics": 1,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "A_s17_back_mana5",
+      "completed": true,
+      "lambda_diagnostics": 0,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "A_s17_back_none",
+      "completed": true,
+      "lambda_diagnostics": 0,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "A_s17_front_mana1",
+      "completed": true,
+      "lambda_diagnostics": 1,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "A_s17_front_mana3",
+      "completed": true,
+      "lambda_diagnostics": 1,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "A_s17_front_mana5",
+      "completed": true,
+      "lambda_diagnostics": 4,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "A_s17_front_none",
+      "completed": true,
+      "lambda_diagnostics": 0,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "A_s17_middle_mana1",
+      "completed": true,
+      "lambda_diagnostics": 0,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "A_s17_middle_mana3",
+      "completed": true,
+      "lambda_diagnostics": 0,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "A_s17_middle_mana5",
+      "completed": true,
+      "lambda_diagnostics": 1,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "A_s17_middle_none",
+      "completed": true,
+      "lambda_diagnostics": 0,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "A_s3_back_mana1",
+      "completed": true,
+      "lambda_diagnostics": 3,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "A_s3_back_mana3",
+      "completed": true,
+      "lambda_diagnostics": 3,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "A_s3_back_mana5",
+      "completed": true,
+      "lambda_diagnostics": 3,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "A_s3_back_none",
+      "completed": true,
+      "lambda_diagnostics": 3,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "A_s3_front_mana1",
+      "completed": true,
+      "lambda_diagnostics": 2,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "A_s3_front_mana3",
+      "completed": true,
+      "lambda_diagnostics": 0,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "A_s3_front_mana5",
+      "completed": true,
+      "lambda_diagnostics": 0,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "A_s3_front_none",
+      "completed": true,
+      "lambda_diagnostics": 3,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "A_s3_middle_mana1",
+      "completed": true,
+      "lambda_diagnostics": 0,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "A_s3_middle_mana3",
+      "completed": true,
+      "lambda_diagnostics": 1,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "A_s3_middle_mana5",
+      "completed": true,
+      "lambda_diagnostics": 1,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "A_s3_middle_none",
+      "completed": true,
+      "lambda_diagnostics": 3,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "A_s42_back_mana1",
+      "completed": true,
+      "lambda_diagnostics": 1,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "A_s42_back_mana3",
+      "completed": true,
+      "lambda_diagnostics": 0,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "A_s42_back_mana5",
+      "completed": true,
+      "lambda_diagnostics": 0,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "A_s42_back_none",
+      "completed": true,
+      "lambda_diagnostics": 0,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "A_s42_front_mana1",
+      "completed": true,
+      "lambda_diagnostics": 3,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "A_s42_front_mana3",
+      "completed": true,
+      "lambda_diagnostics": 4,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "A_s42_front_mana5",
+      "completed": true,
+      "lambda_diagnostics": 1,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "A_s42_front_none",
+      "completed": true,
+      "lambda_diagnostics": 0,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "A_s42_middle_mana1",
+      "completed": true,
+      "lambda_diagnostics": 1,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "A_s42_middle_mana3",
+      "completed": true,
+      "lambda_diagnostics": 0,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "A_s42_middle_mana5",
+      "completed": true,
+      "lambda_diagnostics": 2,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "A_s42_middle_none",
+      "completed": true,
+      "lambda_diagnostics": 0,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s17_fire_trail_n1",
+      "completed": true,
+      "lambda_diagnostics": 2,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s17_fire_trail_n2",
+      "completed": true,
+      "lambda_diagnostics": 2,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s17_fire_trail_n4",
+      "completed": true,
+      "lambda_diagnostics": 1,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s17_fire_trail_n6",
+      "completed": true,
+      "lambda_diagnostics": 6,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s17_hive_n1",
+      "completed": true,
+      "lambda_diagnostics": 0,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s17_hive_n2",
+      "completed": true,
+      "lambda_diagnostics": 0,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s17_hive_n4",
+      "completed": true,
+      "lambda_diagnostics": 0,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s17_hive_n6",
+      "completed": true,
+      "lambda_diagnostics": 0,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s17_mana3_n1",
+      "completed": true,
+      "lambda_diagnostics": 1,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s17_mana3_n2",
+      "completed": true,
+      "lambda_diagnostics": 1,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s17_mana3_n4",
+      "completed": true,
+      "lambda_diagnostics": 0,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s17_mana3_n6",
+      "completed": true,
+      "lambda_diagnostics": 8,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s17_nested_chain_n1",
+      "completed": true,
+      "lambda_diagnostics": 0,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s17_nested_chain_n2",
+      "completed": true,
+      "lambda_diagnostics": 3,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s17_nested_chain_n4",
+      "completed": true,
+      "lambda_diagnostics": 9,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s17_nested_chain_n6",
+      "completed": true,
+      "lambda_diagnostics": 16,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s17_two_donors_n1",
+      "completed": true,
+      "lambda_diagnostics": 0,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s17_two_donors_n2",
+      "completed": true,
+      "lambda_diagnostics": 1,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s17_two_donors_n4",
+      "completed": true,
+      "lambda_diagnostics": 1,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s17_two_donors_n6",
+      "completed": true,
+      "lambda_diagnostics": 12,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s17_volcano_n1",
+      "completed": true,
+      "lambda_diagnostics": 0,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s17_volcano_n2",
+      "completed": true,
+      "lambda_diagnostics": 0,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s17_volcano_n4",
+      "completed": true,
+      "lambda_diagnostics": 9,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s17_volcano_n6",
+      "completed": true,
+      "lambda_diagnostics": 22,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s3_fire_trail_n1",
+      "completed": true,
+      "lambda_diagnostics": 1,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s3_fire_trail_n2",
+      "completed": true,
+      "lambda_diagnostics": 1,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s3_fire_trail_n4",
+      "completed": true,
+      "lambda_diagnostics": 5,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s3_fire_trail_n6",
+      "completed": true,
+      "lambda_diagnostics": 5,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s3_hive_n1",
+      "completed": true,
+      "lambda_diagnostics": 3,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s3_hive_n2",
+      "completed": true,
+      "lambda_diagnostics": 0,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s3_hive_n4",
+      "completed": true,
+      "lambda_diagnostics": 0,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s3_hive_n6",
+      "completed": true,
+      "lambda_diagnostics": 0,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s3_mana3_n1",
+      "completed": true,
+      "lambda_diagnostics": 0,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s3_mana3_n2",
+      "completed": true,
+      "lambda_diagnostics": 1,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s3_mana3_n4",
+      "completed": true,
+      "lambda_diagnostics": 1,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s3_mana3_n6",
+      "completed": true,
+      "lambda_diagnostics": 1,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s3_nested_chain_n1",
+      "completed": true,
+      "lambda_diagnostics": 0,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s3_nested_chain_n2",
+      "completed": true,
+      "lambda_diagnostics": 0,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s3_nested_chain_n4",
+      "completed": true,
+      "lambda_diagnostics": 10,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s3_nested_chain_n6",
+      "completed": true,
+      "lambda_diagnostics": 10,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s3_two_donors_n1",
+      "completed": true,
+      "lambda_diagnostics": 1,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s3_two_donors_n2",
+      "completed": true,
+      "lambda_diagnostics": 1,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s3_two_donors_n4",
+      "completed": true,
+      "lambda_diagnostics": 13,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s3_two_donors_n6",
+      "completed": true,
+      "lambda_diagnostics": 14,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s3_volcano_n1",
+      "completed": true,
+      "lambda_diagnostics": 10,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s3_volcano_n2",
+      "completed": true,
+      "lambda_diagnostics": 10,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s3_volcano_n4",
+      "completed": true,
+      "lambda_diagnostics": 8,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s3_volcano_n6",
+      "completed": true,
+      "lambda_diagnostics": 3,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s42_fire_trail_n1",
+      "completed": true,
+      "lambda_diagnostics": 0,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s42_fire_trail_n2",
+      "completed": true,
+      "lambda_diagnostics": 1,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s42_fire_trail_n4",
+      "completed": true,
+      "lambda_diagnostics": 1,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s42_fire_trail_n6",
+      "completed": true,
+      "lambda_diagnostics": 4,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s42_hive_n1",
+      "completed": true,
+      "lambda_diagnostics": 0,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s42_hive_n2",
+      "completed": true,
+      "lambda_diagnostics": 0,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s42_hive_n4",
+      "completed": true,
+      "lambda_diagnostics": 0,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s42_hive_n6",
+      "completed": true,
+      "lambda_diagnostics": 0,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s42_mana3_n1",
+      "completed": true,
+      "lambda_diagnostics": 4,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s42_mana3_n2",
+      "completed": true,
+      "lambda_diagnostics": 1,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s42_mana3_n4",
+      "completed": true,
+      "lambda_diagnostics": 5,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s42_mana3_n6",
+      "completed": true,
+      "lambda_diagnostics": 3,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s42_nested_chain_n1",
+      "completed": true,
+      "lambda_diagnostics": 2,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s42_nested_chain_n2",
+      "completed": true,
+      "lambda_diagnostics": 0,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s42_nested_chain_n4",
+      "completed": true,
+      "lambda_diagnostics": 2,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s42_nested_chain_n6",
+      "completed": true,
+      "lambda_diagnostics": 6,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s42_two_donors_n1",
+      "completed": true,
+      "lambda_diagnostics": 1,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s42_two_donors_n2",
+      "completed": true,
+      "lambda_diagnostics": 1,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s42_two_donors_n4",
+      "completed": true,
+      "lambda_diagnostics": 3,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s42_two_donors_n6",
+      "completed": true,
+      "lambda_diagnostics": 9,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s42_volcano_n1",
+      "completed": true,
+      "lambda_diagnostics": 0,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s42_volcano_n2",
+      "completed": true,
+      "lambda_diagnostics": 7,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s42_volcano_n4",
+      "completed": true,
+      "lambda_diagnostics": 4,
+      "shutdown_errors": 5
+    },
+    {
+      "id": "B_s42_volcano_n6",
+      "completed": true,
+      "lambda_diagnostics": 20,
+      "shutdown_errors": 5
+    }
+  ],
+  "complete_runs": 108,
+  "density_cases": 96,
+  "status_cases": 126,
+  "shop_failures": [],
+  "python_reference_damage_cases_comparable": 113,
+  "python_reference_shred_cases_different_armor": 13,
+  "source_integrity_file": "source_integrity.json"
+}

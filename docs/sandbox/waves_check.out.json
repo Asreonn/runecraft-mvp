@@ -1,0 +1,90 @@
+{
+ "damage": {
+  "dps": 14.24,
+  "real_dps": 12.62,
+  "real_total": 1450.8,
+  "total": 1637.3
+ },
+ "density": {
+  "alive_avg": 8.0,
+  "enemies_in_tower_range_avg": 2.77,
+  "gap_tiles_avg": 2.22,
+  "neighbours_within_chain_range_avg": 2.65
+ },
+ "enemies": {
+  "alive_end": 7,
+  "hp_base": -1.0,
+  "kill_rate_per_s": 0.21,
+  "killed": 24,
+  "leaked": 7,
+  "spawned": 38,
+  "wave_reached": 7
+ },
+ "events": {
+  "dmg.fire": 641.45,
+  "dmg.ice": 995.8,
+  "freeze": 3.0,
+  "freeze_nova": 4.0,
+  "kill": 24.0,
+  "leak": 7.0,
+  "real.fire": 604.06,
+  "real.ice": 846.75,
+  "status.burn": 40.0,
+  "status.cold": 30.0,
+  "status.slow": 30.0,
+  "tower.0": 995.8,
+  "tower.1": 641.45
+ },
+ "experiment": {
+  "duration": 120.0,
+  "enemies": {
+   "break": 3.0,
+   "from": 6.0,
+   "mode": "waves"
+  },
+  "seed": 3.0,
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "ice5{ice_shards:[electric3{chain:[ice3]}]}"
+   },
+   {
+    "at": 12.0,
+    "recipe": "fire3"
+   }
+  ],
+  "warmup": 5.0,
+  "world": "classic"
+ },
+ "measured_s": 115.0,
+ "mini_summons": {},
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "cost_mana": 1346,
+   "cost_rune_nodes": 3,
+   "damage": 995.8,
+   "dps": 8.66,
+   "path_s": 8.5,
+   "recipe": "ice5{ice_shards:[electric3{chain:[ice3]}]}",
+   "tower_stones": 4
+  },
+  {
+   "cell": [
+    0,
+    5
+   ],
+   "cost_mana": 200,
+   "cost_rune_nodes": 1,
+   "damage": 641.5,
+   "dps": 5.58,
+   "path_s": 11.4,
+   "recipe": "fire3",
+   "tower_stones": 5
+  }
+ ]
+}

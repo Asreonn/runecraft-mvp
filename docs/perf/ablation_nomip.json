@@ -1,0 +1,222 @@
+[
+ {
+  "base_ms": 15.65,
+  "delta_ms": -3.65,
+  "draws": 600,
+  "fps": 84.3,
+  "ms": 12.0,
+  "prims": 106835,
+  "variant": "no_shadows",
+  "view": "start"
+ },
+ {
+  "base_ms": 15.89,
+  "delta_ms": -1.65,
+  "draws": 1550,
+  "fps": 69.2,
+  "ms": 14.24,
+  "prims": 282397,
+  "variant": "shadow_orthogonal",
+  "view": "start"
+ },
+ {
+  "base_ms": 16.06,
+  "delta_ms": -1.87,
+  "draws": 1550,
+  "fps": 68.5,
+  "ms": 14.19,
+  "prims": 282397,
+  "variant": "shadow_2_splits",
+  "view": "start"
+ },
+ {
+  "base_ms": 15.59,
+  "delta_ms": 0.29,
+  "draws": 1792,
+  "fps": 64.0,
+  "ms": 15.88,
+  "prims": 344883,
+  "variant": "shadow_dist_45",
+  "view": "start"
+ },
+ {
+  "base_ms": 15.6,
+  "delta_ms": -0.58,
+  "draws": 1792,
+  "fps": 68.1,
+  "ms": 15.02,
+  "prims": 344883,
+  "variant": "shadow_atlas_2048",
+  "view": "start"
+ },
+ {
+  "base_ms": 13.71,
+  "delta_ms": -2.57,
+  "draws": 1792,
+  "fps": 93.5,
+  "ms": 11.14,
+  "prims": 344883,
+  "variant": "msaa_off",
+  "view": "start"
+ },
+ {
+  "base_ms": 13.89,
+  "delta_ms": -1.07,
+  "draws": 1792,
+  "fps": 78.0,
+  "ms": 12.82,
+  "prims": 344883,
+  "variant": "glow_off",
+  "view": "start"
+ },
+ {
+  "base_ms": 13.62,
+  "delta_ms": -0.4,
+  "draws": 1791,
+  "fps": 71.7,
+  "ms": 13.22,
+  "prims": 344881,
+  "variant": "post_off",
+  "view": "start"
+ },
+ {
+  "base_ms": 14.0,
+  "delta_ms": -0.3,
+  "draws": 1792,
+  "fps": 72.8,
+  "ms": 13.7,
+  "prims": 344883,
+  "variant": "fog_hidden",
+  "view": "start"
+ },
+ {
+  "base_ms": 13.66,
+  "delta_ms": -0.19,
+  "draws": 1792,
+  "fps": 74.5,
+  "ms": 13.47,
+  "prims": 344883,
+  "variant": "props_hidden",
+  "view": "start"
+ },
+ {
+  "base_ms": 13.88,
+  "delta_ms": -3.43,
+  "draws": 1792,
+  "fps": 92.4,
+  "ms": 10.45,
+  "prims": 344883,
+  "variant": "scale_0.75",
+  "view": "start"
+ },
+ {
+  "base_ms": 15.03,
+  "delta_ms": -4.4,
+  "draws": 935,
+  "fps": 82.7,
+  "ms": 10.63,
+  "prims": 176173,
+  "variant": "no_shadows",
+  "view": "far"
+ },
+ {
+  "base_ms": 15.04,
+  "delta_ms": -2.5,
+  "draws": 2462,
+  "fps": 79.7,
+  "ms": 12.54,
+  "prims": 427171,
+  "variant": "shadow_orthogonal",
+  "view": "far"
+ },
+ {
+  "base_ms": 14.71,
+  "delta_ms": -1.39,
+  "draws": 2479,
+  "fps": 72.3,
+  "ms": 13.32,
+  "prims": 430315,
+  "variant": "shadow_2_splits",
+  "view": "far"
+ },
+ {
+  "base_ms": 15.21,
+  "delta_ms": -0.33,
+  "draws": 3015,
+  "fps": 67.2,
+  "ms": 14.88,
+  "prims": 529123,
+  "variant": "shadow_dist_45",
+  "view": "far"
+ },
+ {
+  "base_ms": 14.8,
+  "delta_ms": -0.68,
+  "draws": 3015,
+  "fps": 70.8,
+  "ms": 14.12,
+  "prims": 529123,
+  "variant": "shadow_atlas_2048",
+  "view": "far"
+ },
+ {
+  "base_ms": 14.78,
+  "delta_ms": -2.97,
+  "draws": 3015,
+  "fps": 85.0,
+  "ms": 11.81,
+  "prims": 529123,
+  "variant": "msaa_off",
+  "view": "far"
+ },
+ {
+  "base_ms": 14.74,
+  "delta_ms": -0.76,
+  "draws": 3015,
+  "fps": 69.2,
+  "ms": 13.98,
+  "prims": 529123,
+  "variant": "glow_off",
+  "view": "far"
+ },
+ {
+  "base_ms": 14.6,
+  "delta_ms": -0.51,
+  "draws": 3014,
+  "fps": 71.8,
+  "ms": 14.09,
+  "prims": 529121,
+  "variant": "post_off",
+  "view": "far"
+ },
+ {
+  "base_ms": 14.92,
+  "delta_ms": -0.18,
+  "draws": 3015,
+  "fps": 67.9,
+  "ms": 14.74,
+  "prims": 529123,
+  "variant": "fog_hidden",
+  "view": "far"
+ },
+ {
+  "base_ms": 14.71,
+  "delta_ms": 0.38,
+  "draws": 3015,
+  "fps": 60.4,
+  "ms": 15.09,
+  "prims": 529123,
+  "variant": "props_hidden",
+  "view": "far"
+ },
+ {
+  "base_ms": 15.07,
+  "delta_ms": -3.69,
+  "draws": 3015,
+  "fps": 84.8,
+  "ms": 11.38,
+  "prims": 529123,
+  "variant": "scale_0.75",
+  "view": "far"
+ }
+]

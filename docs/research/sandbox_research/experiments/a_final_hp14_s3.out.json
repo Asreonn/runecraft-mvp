@@ -1,0 +1,81 @@
+{
+ "damage": {
+  "dps": 15.49,
+  "total": 1240.2
+ },
+ "density": {
+  "alive_avg": 28.01,
+  "enemies_in_tower_range_avg": 10.05,
+  "gap_tiles_avg": 1.32,
+  "neighbours_within_chain_range_avg": 3.32
+ },
+ "enemies": {
+  "alive_end": 39,
+  "hp_base": 14.0,
+  "kill_rate_per_s": 0.66,
+  "killed": 53,
+  "leaked": 12,
+  "spawned": 108
+ },
+ "events": {
+  "dmg.ice": 1240.2,
+  "kill": 53.0,
+  "leak": 12.0,
+  "real_damage": 742.0,
+  "real_damage.ice": 742.0,
+  "status.cold": 53.0,
+  "status.cold.depth0": 53.0,
+  "tower.0": 1240.2
+ },
+ "experiment": {
+  "_research": {
+   "intent": "Son öneri için can hassasiyeti, tek vuruş ve aşırı can negatif kontrolleri.",
+   "prototype": "00+00b+00c+01 enabled; 02/03/04 disabled unless explicit"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 14.0,
+   "interval": 5.1,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 6.0,
+   "pack_gap": 0.18
+  },
+  "seed": 3.0,
+  "spec": {
+   "budgets.cold_before_damage": 1.0,
+   "runes.ice.grades.3.cold_threshold": 2.0,
+   "runes.ice.grades.3.freeze": 1.6,
+   "runes.ice.grades.4.cold_threshold": 2.0,
+   "runes.ice.grades.4.freeze": 1.7,
+   "runes.ice.grades.5.cold_threshold": 2.0,
+   "runes.ice.grades.5.freeze": 1.8
+  },
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "ice5{ice_shards:[electric3{chain:[ice3]}]}"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {},
+ "real_damage_dps": 9.27,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "damage": 1240.2,
+   "dps": 15.49,
+   "path_s": 8.5,
+   "recipe": "ice5{ice_shards:[electric3{chain:[ice3]}]}"
+  }
+ ]
+}

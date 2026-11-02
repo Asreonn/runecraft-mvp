@@ -1,0 +1,105 @@
+{
+ "damage": {
+  "dps": 14.83,
+  "total": 1187.1
+ },
+ "density": {
+  "alive_avg": 33.7,
+  "enemies_in_tower_range_avg": 10.99,
+  "gap_tiles_avg": 1.11,
+  "neighbours_within_chain_range_avg": 3.75
+ },
+ "enemies": {
+  "alive_end": 46,
+  "hp_base": 18.0,
+  "kill_rate_per_s": 0.57,
+  "killed": 46,
+  "leaked": 15,
+  "spawned": 108
+ },
+ "events": {
+  "dmg.electric": 461.7,
+  "dmg.fire": 450.0,
+  "dmg.ice": 275.4,
+  "kill": 46.0,
+  "leak": 15.0,
+  "real_damage": 963.9,
+  "real_damage.electric": 342.9,
+  "real_damage.fire": 359.1,
+  "real_damage.ice": 261.9,
+  "tower.0": 275.4,
+  "tower.1": 450.0,
+  "tower.2": 461.7
+ },
+ "experiment": {
+  "_research": {
+   "intent": "Sabit 3 kule ile 18×1.20^(n−1) can adayı; ekonomik ilerleme ispatı değil.",
+   "prototype": "00+00b+01+02+03+04; only spec-enabled behaviors active"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 18.0,
+   "interval": 5.1,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 6.0,
+   "pack_gap": 0.18
+  },
+  "seed": 3.0,
+  "spec": {},
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "ice1"
+   },
+   {
+    "at": 11.0,
+    "recipe": "fire1"
+   },
+   {
+    "at": 14.0,
+    "recipe": "electric1"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {},
+ "real_damage_dps": 12.04,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "damage": 275.4,
+   "dps": 3.44,
+   "path_s": 8.5,
+   "recipe": "ice1"
+  },
+  {
+   "cell": [
+    0,
+    5
+   ],
+   "damage": 450.0,
+   "dps": 5.62,
+   "path_s": 11.4,
+   "recipe": "fire1"
+  },
+  {
+   "cell": [
+    2,
+    3
+   ],
+   "damage": 461.7,
+   "dps": 5.77,
+   "path_s": 14.4,
+   "recipe": "electric1"
+  }
+ ]
+}

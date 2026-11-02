@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.arch_linux.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+
+Water G5  · 1 grafts, depth 1
+• Water Hit: 22 water damage.
+• Soak: Wets for 4 s (wet: ×1.5 electric damage, freezes sooner, shorter burns).
+• Push: Pushes the target back 0.6 tiles along the path (×1.5 against burning targets).
+    ↳ Fire G5 — when pushed: 12.2 fire damage; burn 3.2/s × 4 s, leaves a fire trail 1.4/s (2 s)
+• Wave: Water hits become waves: 25% damage, wet and push within 0.4 tiles.
+COST 1820 mana (runes 1800 + graft fees 20), 2 runes, 1 graft steps

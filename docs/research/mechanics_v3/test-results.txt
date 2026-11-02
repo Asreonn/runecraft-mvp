@@ -1,0 +1,22 @@
+$ cd repo && bash tests/run.sh
+exit: 0
+FILE_RESULT test_mechanics_v3.gd 45/45
+2608/2608 checks passed
+
+$ cd repo && bash tests/python/run.sh
+exit: 0
+182/182 passed
+Ran 10 tests in 0.011s
+OK
+monotone (v2): 403 additions, 0 drops > 2%, worst 0.00%
+compiler parity: 2185/2185 recipes passed
+
+SLOT_TRIGGER_PASS 94 localized ability sentences; 2 birth fallback checks; 3 UI scripts loaded
+SPEC_STATS_UNCHANGED: 459 original numeric values; economy spec/source unchanged
+SANDBOX_INPUT_PARITY: 7/7 identical before/after experiments
+SANDBOX_BEFORE: 7/7 valid JSON results
+SANDBOX_AFTER: 7/7 valid JSON results
+SANDBOX_SMOKE: exit 0; SANDBOX_RESULT_OK
+IMPORT_CHECK: exit 1; ERR_CANT_CREATE (sandbox TCP socket)
+LAYOUT_CHECK: exit 1; FileNotFoundError: repo/work/
+RENDERED: not run; no GPU (Claude host gate)

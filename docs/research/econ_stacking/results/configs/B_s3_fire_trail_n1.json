@@ -1,0 +1,10 @@
+{
+  "id": "B_s3_fire_trail_n1",
+  "section": "B",
+  "seed": 3,
+  "placement": "front",
+  "recipe": "fire4{fire_trail:[mana3]}",
+  "count": 1,
+  "waves": 8,
+  "output": "/home/asreonn/uwu/Scripts/games/godot/project-TD/docs/research/econ_stacking/results/B_s3_fire_trail_n1.json"
+}

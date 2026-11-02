@@ -1,0 +1,7 @@
+Godot Engine v4.7.2.stable.arch_linux.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+
+Electric G5
+• Electric Hit: 12 electric damage.
+• Bounce: Bounces to 3 nearby targets (power ×0.8 per bounce).
+• Overload: Each electric hit adds 1 charge; at 3 charges: +12 electric damage and 0.4 s shock.
+COST 900 mana (runes 900 + graft fees 0), 1 runes, 0 graft steps

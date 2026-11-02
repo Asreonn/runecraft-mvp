@@ -1,0 +1,676 @@
+{
+  "scripts/camera_rig.gd": {
+    "resource_references": [],
+    "functions": [
+      "_init",
+      "setup",
+      "handle_input",
+      "_unhandled_input",
+      "_notification",
+      "_process",
+      "rotate_step",
+      "zoom_at",
+      "focus",
+      "snap_now",
+      "screen_to_ground",
+      "_pan_axes",
+      "_limit_wanted_size",
+      "_aspect",
+      "_pitch",
+      "_fit_size",
+      "_write_camera",
+      "_clamp_point",
+      "_apply_view"
+    ],
+    "dynamic_dispatch_lines": []
+  },
+  "scripts/combat.gd": {
+    "resource_references": [],
+    "functions": [
+      "_init",
+      "ctx_new",
+      "child_ctx",
+      "alive",
+      "dist_t",
+      "nearest",
+      "run_event",
+      "apply_payload",
+      "deal",
+      "kill",
+      "apply_status",
+      "freeze",
+      "tick_statuses",
+      "move",
+      "push",
+      "_cellv",
+      "make_field",
+      "add_field",
+      "update_fields",
+      "propagate",
+      "_carry_element"
+    ],
+    "dynamic_dispatch_lines": []
+  },
+  "scripts/enemy.gd": {
+    "resource_references": [
+      "res://scripts/glb.gd"
+    ],
+    "functions": [
+      "setup",
+      "_make_bar",
+      "world_pos",
+      "cell",
+      "tile_pos",
+      "has",
+      "get_all",
+      "speed_factor",
+      "refresh_visual"
+    ],
+    "dynamic_dispatch_lines": []
+  },
+  "scripts/game.gd": {
+    "resource_references": [
+      "res://scripts/map_gen.gd",
+      "res://scripts/world_builder.gd",
+      "res://scripts/combat.gd",
+      "res://scripts/enemy.gd",
+      "res://scripts/tower.gd",
+      "res://scripts/vfx.gd",
+      "res://ui/hud.gd",
+      "res://scripts/glb.gd",
+      "res://scripts/grid_overlay.gd",
+      "res://scripts/camera_rig.gd",
+      "res://scripts/rune_lib.gd",
+      "res://ui/style.gd"
+    ],
+    "functions": [
+      "_ready",
+      "_parse_args",
+      "_build_world",
+      "_setup_env",
+      "_frame_camera",
+      "cell_level",
+      "cell_height",
+      "in_map",
+      "range_cells",
+      "tower_range",
+      "summon_cell",
+      "cell_world",
+      "path_point",
+      "color_id",
+      "rune_colors",
+      "element_color",
+      "time_mult",
+      "_process",
+      "_cleanup_dead",
+      "_leak",
+      "_waves",
+      "start_wave",
+      "wave_plan",
+      "wave_hp",
+      "remaining",
+      "_spawn",
+      "on_enemy_killed",
+      "add_mana",
+      "add_stones",
+      "record_damage",
+      "tower_dps",
+      "notify",
+      "tower_cost",
+      "toggle_build",
+      "mouse_cell",
+      "_update_ghost",
+      "try_build",
+      "select_tower",
+      "_update_indicators",
+      "_drop_ghost",
+      "tower_at_cell",
+      "sell_tower",
+      "_unhandled_input",
+      "set_speed",
+      "toggle_pause",
+      "set_menu_pause",
+      "_load_settings",
+      "apply_setting",
+      "_apply_settings",
+      "save_game",
+      "load_game",
+      "_ints",
+      "_apply_load",
+      "rune_cost",
+      "inv_put",
+      "buy_rune",
+      "combine_fee",
+      "combine",
+      "socket",
+      "socket_output",
+      "unsocket",
+      "recipe",
+      "describe",
+      "craft_set_base",
+      "craft_clear",
+      "_craft_return_all",
+      "open_abilities",
+      "graft_check",
+      "craft_add",
+      "craft_remove_pending",
+      "craft_ungraft",
+      "_merged",
+      "craft_fee",
+      "do_craft",
+      "take_output",
+      "_demo",
+      "_savetest",
+      "_auto_log",
+      "_inv_find",
+      "_shots",
+      "_snap"
+    ],
+    "dynamic_dispatch_lines": [
+      {
+        "line": 117,
+        "code": "changed.connect(_auto_log)"
+      },
+      {
+        "line": 119,
+        "code": "_savetest.call_deferred(loaded != null)"
+      },
+      {
+        "line": 122,
+        "code": "get_tree().create_timer(secs, true, false, true).timeout.connect(get_tree().quit)"
+      },
+      {
+        "line": 442,
+        "code": "e.set_script(EnemyScript)"
+      },
+      {
+        "line": 546,
+        "code": "t.set_script(TowerScript)"
+      },
+      {
+        "line": 1129,
+        "code": "start_wave.call_deferred()"
+      }
+    ]
+  },
+  "scripts/glb.gd": {
+    "resource_references": [],
+    "functions": [
+      "instance"
+    ],
+    "dynamic_dispatch_lines": []
+  },
+  "scripts/grid_overlay.gd": {
+    "resource_references": [],
+    "functions": [
+      "_init",
+      "show_cells",
+      "clear",
+      "_quad",
+      "_process"
+    ],
+    "dynamic_dispatch_lines": [
+      {
+        "line": 29,
+        "code": "## cells: Array[Vector2i]; height_of: Callable(Vector2i) -> float (surface y of that cell)"
+      },
+      {
+        "line": 45,
+        "code": "var y: float = height_of.call(c) + 0.045"
+      }
+    ]
+  },
+  "scripts/map_gen.gd": {
+    "resource_references": [],
+    "functions": [
+      "generate",
+      "_terrain",
+      "_plateau_ok",
+      "_stairs_options",
+      "_river",
+      "_river_value",
+      "_tile_v2",
+      "footprint",
+      "reservation",
+      "_place",
+      "_forest",
+      "forest_depths",
+      "_cell_set",
+      "_route_masks",
+      "_inside",
+      "_near",
+      "_rect_cells",
+      "_rank",
+      "rotate_mask",
+      "_random_path",
+      "_fallback_path",
+      "_append_run",
+      "_valid_path",
+      "_step_bit",
+      "_noise_grid",
+      "_value_noise"
+    ],
+    "dynamic_dispatch_lines": []
+  },
+  "scripts/rune_lib.gd": {
+    "resource_references": [],
+    "functions": [
+      "_init",
+      "_error",
+      "_repr",
+      "parse",
+      "_peek",
+      "_take",
+      "_decimal_digit",
+      "_parse_node",
+      "validate",
+      "canonical",
+      "sorted_kids",
+      "node_size",
+      "node_depth",
+      "grade_stats",
+      "_resolve",
+      "_scale",
+      "compile_recipe",
+      "_compile_node",
+      "_diminish",
+      "walk",
+      "check_graft",
+      "_fixed",
+      "_round",
+      "_op_json",
+      "to_json",
+      "gde",
+      "_f",
+      "_pct",
+      "op_text",
+      "describe",
+      "_tmpl",
+      "_format_template",
+      "_kid_lines",
+      "rune_value",
+      "graft_fee",
+      "_build_cost",
+      "cost",
+      "set_locale",
+      "_fields",
+      "_same_locale_schema",
+      "_lookup",
+      "_text",
+      "_t",
+      "rune_name",
+      "rune_identity",
+      "ability_name",
+      "ability_desc",
+      "carrier_name",
+      "element_name",
+      "status_name",
+      "family_name",
+      "grade_unlock_text",
+      "_verb_text"
+    ],
+    "dynamic_dispatch_lines": []
+  },
+  "scripts/tower.gd": {
+    "resource_references": [
+      "res://scripts/glb.gd"
+    ],
+    "functions": [
+      "setup",
+      "pop_in",
+      "preview_hide",
+      "range_tiles",
+      "set_rune",
+      "_process",
+      "in_range",
+      "pick",
+      "root_ctx",
+      "period",
+      "step",
+      "_muzzle",
+      "_fire",
+      "_meteor",
+      "_side_point",
+      "_volcano",
+      "_golem",
+      "_hive",
+      "_spawn_beetle",
+      "cleanup"
+    ],
+    "dynamic_dispatch_lines": []
+  },
+  "scripts/vfx.gd": {
+    "resource_references": [
+      "res://scripts/glb.gd",
+      "res://ui/skin.gd"
+    ],
+    "functions": [
+      "setup",
+      "col",
+      "add_mat",
+      "ribbon_mat",
+      "cube",
+      "particles",
+      "ring",
+      "flash",
+      "_vfx_tex",
+      "sprite",
+      "projectile",
+      "beam",
+      "link",
+      "area",
+      "cell_flash",
+      "burst",
+      "tick",
+      "puff",
+      "freeze",
+      "stun",
+      "mark",
+      "push",
+      "shard",
+      "meteor",
+      "mini_meteor",
+      "summon",
+      "unsummon",
+      "eruption",
+      "lava_blob",
+      "punch",
+      "focus",
+      "field_start",
+      "_el_of",
+      "field_end",
+      "damage_number",
+      "float_text",
+      "_process",
+      "_update_movers",
+      "_update_fx",
+      "_draw_links",
+      "_displace",
+      "_strip"
+    ],
+    "dynamic_dispatch_lines": [
+      {
+        "line": 194,
+        "code": "\"cb\": Callable(), \"trail\": [], \"c\": col(\"lava\"), \"hot\": col(\"lava\", \"hot\"), \"el\": \"lava\", \"spin\": true})"
+      },
+      {
+        "line": 199,
+        "code": "\"cb\": Callable(), \"trail\": [], \"c\": c, \"hot\": col(el, \"hot\"), \"el\": el, \"spin\": false})"
+      },
+      {
+        "line": 299,
+        "code": "\"lob\": 0.6, \"cb\": Callable(), \"trail\": [], \"c\": c, \"hot\": col(el, \"hot\"), \"el\": el, \"spin\": true})"
+      },
+      {
+        "line": 505,
+        "code": "m.cb.call()"
+      }
+    ]
+  },
+  "scripts/world_builder.gd": {
+    "resource_references": [
+      "res://scripts/glb.gd"
+    ],
+    "functions": [
+      "cell_to_world",
+      "world_to_cell",
+      "level_of",
+      "summon_ok",
+      "prop_position",
+      "build",
+      "_batch",
+      "_local_xf",
+      "_flush_batches",
+      "_build_curve",
+      "_build_castle",
+      "_add_skirt",
+      "take_cell"
+    ],
+    "dynamic_dispatch_lines": []
+  },
+  "ui/bar.gd": {
+    "resource_references": [
+      "res://ui/skin.gd",
+      "res://ui/style.gd"
+    ],
+    "functions": [
+      "_init",
+      "_draw"
+    ],
+    "dynamic_dispatch_lines": []
+  },
+  "ui/craft_table.gd": {
+    "resource_references": [
+      "res://ui/style.gd",
+      "res://ui/slot.gd",
+      "res://ui/skin.gd"
+    ],
+    "functions": [
+      "_init",
+      "rebuild",
+      "_slot_tip",
+      "_layout",
+      "_notification",
+      "_pop",
+      "_craft",
+      "_rune_col",
+      "_process",
+      "_draw"
+    ],
+    "dynamic_dispatch_lines": [
+      {
+        "line": 54,
+        "code": "craft_btn.pressed.connect(_craft)"
+      }
+    ]
+  },
+  "ui/drag_preview.gd": {
+    "resource_references": [
+      "res://ui/style.gd",
+      "res://ui/rune_icon.gd",
+      "res://ui/skin.gd"
+    ],
+    "functions": [
+      "_ready",
+      "_process",
+      "_draw"
+    ],
+    "dynamic_dispatch_lines": []
+  },
+  "ui/hud.gd": {
+    "resource_references": [
+      "res://ui/style.gd",
+      "res://ui/skin.gd",
+      "res://ui/slot.gd",
+      "res://ui/bar.gd",
+      "res://ui/craft_table.gd",
+      "res://ui/world_input.gd"
+    ],
+    "functions": [
+      "setup",
+      "_tex_rect",
+      "_icon",
+      "_btn",
+      "_chip",
+      "_title",
+      "_pop",
+      "_world_input",
+      "_veil",
+      "_top_left",
+      "_top_center",
+      "_right_panel",
+      "_page",
+      "_craft_page",
+      "_shop_page",
+      "_menu_page",
+      "_toggle",
+      "select_tab",
+      "_tower_card",
+      "_toast",
+      "_banner",
+      "show_banner",
+      "_tooltip",
+      "_intro",
+      "_drop_on_inv",
+      "_inv_hint",
+      "on_drag_start",
+      "set_drag_hint",
+      "clear_drag_hint",
+      "_click_inv",
+      "_detail_strip",
+      "_ab",
+      "tip_for",
+      "show_tip",
+      "hide_tip",
+      "burst_at",
+      "_draw_fx",
+      "refresh",
+      "_process",
+      "_update_live"
+    ],
+    "dynamic_dispatch_lines": [
+      {
+        "line": 98,
+        "code": "fx_layer.draw.connect(_draw_fx)"
+      },
+      {
+        "line": 102,
+        "code": "game.changed.connect(func(): _dirty = true)     # coalesced: at most one refresh per frame"
+      },
+      {
+        "line": 127,
+        "code": "func _btn(text: String, kind := \"btn\", sz := Vector2(0, 44), icon := \"\", cb := Callable()) -> Button:"
+      },
+      {
+        "line": 141,
+        "code": "b.pressed.connect(cb)"
+      },
+      {
+        "line": 142,
+        "code": "b.mouse_entered.connect(func(): _pop(b, 1.04))"
+      },
+      {
+        "line": 173,
+        "code": "world_input.set_script(load(\"res://ui/world_input.gd\"))"
+      },
+      {
+        "line": 303,
+        "code": "b.pressed.connect(func(): select_tab(key))"
+      },
+      {
+        "line": 433,
+        "code": "sl.value_changed.connect(func(x): game.apply_setting(\"cam_speed\", x))"
+      },
+      {
+        "line": 455,
+        "code": "c.toggled.connect(func(on): game.apply_setting(key, on))"
+      }
+    ]
+  },
+  "ui/rune_icon.gd": {
+    "resource_references": [
+      "res://ui/skin.gd"
+    ],
+    "functions": [
+      "draw"
+    ],
+    "dynamic_dispatch_lines": []
+  },
+  "ui/skin.gd": {
+    "resource_references": [
+      "res://ui/tex_box.gd"
+    ],
+    "functions": [
+      "tex",
+      "box",
+      "button"
+    ],
+    "dynamic_dispatch_lines": []
+  },
+  "ui/slot.gd": {
+    "resource_references": [
+      "res://ui/style.gd",
+      "res://ui/rune_icon.gd",
+      "res://ui/skin.gd",
+      "res://ui/drag_preview.gd"
+    ],
+    "functions": [
+      "_init",
+      "set_node",
+      "_tip",
+      "_process",
+      "_draw",
+      "_box",
+      "_badge",
+      "_gui_input",
+      "_get_drag_data",
+      "_can_drop_data",
+      "_drop_data"
+    ],
+    "dynamic_dispatch_lines": [
+      {
+        "line": 35,
+        "code": "mouse_entered.connect(func(): hover = true; _tip(true))"
+      },
+      {
+        "line": 36,
+        "code": "mouse_exited.connect(func():"
+      },
+      {
+        "line": 52,
+        "code": "game.hud.show_tip(tooltip_fn.call(), self)"
+      },
+      {
+        "line": 64,
+        "code": "if d is Dictionary and d.get(\"from\") != self and can_drop.call(d):"
+      },
+      {
+        "line": 136,
+        "code": "on_click.call(ev.double_click)"
+      },
+      {
+        "line": 146,
+        "code": "holder.set_script(load(\"res://ui/drag_preview.gd\"))"
+      },
+      {
+        "line": 158,
+        "code": "var ok: bool = data is Dictionary and data.has(\"src\") and can_drop.is_valid() and can_drop.call(data)"
+      },
+      {
+        "line": 162,
+        "code": "t = drop_hint.call(data)"
+      },
+      {
+        "line": 169,
+        "code": "on_drop.call(data)"
+      }
+    ]
+  },
+  "ui/style.gd": {
+    "resource_references": [],
+    "functions": [
+      "font",
+      "label"
+    ],
+    "dynamic_dispatch_lines": []
+  },
+  "ui/tex_box.gd": {
+    "resource_references": [],
+    "functions": [
+      "setup",
+      "_draw"
+    ],
+    "dynamic_dispatch_lines": []
+  },
+  "ui/world_input.gd": {
+    "resource_references": [],
+    "functions": [
+      "_gui_input",
+      "_can_drop_data",
+      "_drop_data",
+      "_notification",
+      "_gui_input_cam"
+    ],
+    "dynamic_dispatch_lines": []
+  }
+}

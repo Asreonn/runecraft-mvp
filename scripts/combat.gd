@@ -4,24 +4,44 @@ extends RefCounted
 ## No rune-pair code: every behaviour is a family/status handler. Distances are in tiles
 ## (world units / 2). Path "along" movement uses Enemy.s.
 
+const Towers := preload("res://scripts/towers.gd")
 const PAYLOAD := ["Damage", "ApplyStatus", "ForceMove", "CreateGroundField", "ModifyIncomingDamage", "ManaSiphon"]
 const PROPAGATORS := ["ChainTransfer", "Pierce", "AreaImpact", "SpawnFragments", "MultiImpact"]
-const ORDER := {"Damage": 0, "ApplyStatus": 1, "CreateGroundField": 2, "ForceMove": 3, "ModifyIncomingDamage": 4, "ManaSiphon": 5}
 
 var game                      # game.gd (now, enemies, add_mana, add_stones, vfx)
 var BUD: Dictionary
 var INTER: Dictionary = {}
+var membership
+var field_policy: Dictionary
+var field_event_counts: Dictionary = {}
 var fields: Array = []        # Dictionaries
 var damage_total := 0.0
 var _fid := 0
 var damage_real := 0.0         # damage that removed HP (overkill excluded) — mana and DPS use this
+var marks_live := 0            # live mana-mark instance accounting
+var audit_conv := false        # tests / sandbox: per-enemy real HP vs HP converted to mana ({eid: [real, converted]})
+var conv_audit: Dictionary = {}
+
+
+var v2 := true                 # Rune Mechanics v2 (spec coefficients.model); v1 stays selectable for measurements
+var minis                      # decision 16: mini summons + rate-limited (off-carrier) grafts (minis.gd)
+var stats: Dictionary = {}     # event counters for tests / tools/sandbox.gd ("freeze", "kill_frozen", "prop.ChainTransfer.hit", ...)
+
+
+func count(key: String, n := 1.0) -> void:
+	stats[key] = float(stats.get(key, 0.0)) + n
 
 
 func _init(g, spec_dict: Dictionary) -> void:
 	game = g
 	BUD = spec_dict.budgets
+	field_policy = spec_dict.field_events
+	membership = preload("res://scripts/field_membership.gd").new(self)
+	field_event_counts = membership.counts
+	v2 = str(spec_dict.coefficients.get("model", "v1")) == "v2"
 	for i in spec_dict.interactions:
 		INTER[i.id] = i
+	minis = preload("res://scripts/minis.gd").new(self)
 
 
 func ctx_new(tower_id: int, gen := 0, budget = null, power := 1.0) -> Dictionary:
@@ -30,7 +50,34 @@ func ctx_new(tower_id: int, gen := 0, budget = null, power := 1.0) -> Dictionary
 
 
 func child_ctx(ctx: Dictionary, gen: int, power: float) -> Dictionary:
-	return {"gen": gen, "budget": ctx.budget, "power": power, "carried": [], "tower": ctx.tower, "event_damage": 0.0}
+	return {"gen": gen, "budget": ctx.budget, "power": power, "carried": [], "tower": ctx.tower, "event_damage": 0.0, "mini_attack": ctx.get("mini_attack", false)}
+
+
+func tower_owner(id: int):
+	for t in game.towers:
+		if t.tid == id:
+			return t
+	return null
+
+
+func tick_rate(tower: int, op: Dictionary) -> float:
+	var owner = tower_owner(tower)
+	return 1.0 + Towers.value(owner.passives, "swift_decay", "x") if owner != null else float(op.params.get("tick_rate", 1.0))
+
+
+## Echo repeats graft subtrees once, without multiplying repeats again at every nested slot.
+func _echo_ops(ops: Array) -> Array:
+	var out := []
+	for o in ops:
+		if int(o.get("depth", 0)) > 0:
+			out.append(o)
+			out.append(o)
+		else:
+			var copy: Dictionary = o.duplicate(true)
+			for key in copy.get("slots", {}):
+				copy.slots[key] = _echo_ops(copy.slots[key])
+			out.append(copy)
+	return out
 
 
 func alive() -> Array:
@@ -44,8 +91,8 @@ func dist_t(a, b) -> float:
 func nearest(pos: Vector2, exclude: Dictionary, within: float, prefer := ""):
 	var best = null
 	var bk := [9, 1e9, 1 << 30]
-	for e in alive():
-		if exclude.has(e.eid):
+	for e in game.enemies:                 # same set as alive(), without allocating a filtered copy
+		if not e.alive or e.leaked or exclude.has(e.eid):
 			continue
 		var d: float = (e.tile_pos() - pos).length()
 		if d > within:
@@ -59,27 +106,63 @@ func nearest(pos: Vector2, exclude: Dictionary, within: float, prefer := ""):
 
 # ------------------------------------------------------------------ events
 
+## Generations a propagator may run below (twin of sim.gen_limit). v2: authored nesting consumes one generation per
+## recipe level, so a propagator of depth d gets max_generation + (d - 1), never max_generation_hard or more.
+func gen_limit(p: Dictionary) -> int:
+	if not v2:
+		return int(BUD.max_generation)
+	return mini(int(BUD.max_generation) + maxi(0, int(p.get("depth", 0)) - 1), int(BUD.max_generation_hard))
+
+
+## Generation of a status' later ticks: it spreads only on its first tick.
+func no_spread_gen() -> int:
+	return int(BUD.max_generation_hard) if v2 else int(BUD.max_generation)
+
+
 func run_event(ops: Array, target, pos: Vector2, ctx: Dictionary) -> void:
-	var payload := ops.filter(func(o): return o.family in PAYLOAD)
-	var props := ops.filter(func(o): return o.family in PROPAGATORS)
+	ops = minis.gate(ops, ctx)
+	if ctx.get("echo", false):
+		ops = _echo_ops(ops)
+		ctx = ctx.duplicate(false)
+		ctx["echo"] = false
+	var payload := []
+	var props := []
+	for o in ops:                           # one pass (was two filtered copies)
+		if o.family in PAYLOAD:
+			payload.append(o)
+		elif o.family in PROPAGATORS:
+			props.append(o)
+		elif o.params.get("mini", 0):
+			graft_trigger(o, target, ctx)
+			minis.spawn(o, target, pos, ctx)
 	if target != null:
 		apply_payload(payload, target, ctx)
-	if int(ctx.gen) < int(BUD.max_generation):
-		var carry: Array = payload.filter(func(o): return o.family != "CreateGroundField") + ctx.carried
-		for p in props:
+	var carry: Array = payload.filter(func(o): return o.family != "CreateGroundField") + ctx.carried
+	for p in props:
+		if v2 and int(ctx.budget.left) <= 0:
+			break                      # the root event budget is spent: nothing downstream could apply anything
+		if int(ctx.gen) < gen_limit(p):
+			graft_trigger(p, target, ctx)
 			propagate(p, carry, target, pos, ctx)
 
 
 func apply_payload(payload: Array, e, ctx: Dictionary) -> void:
-	if not e.alive or int(ctx.budget.left) <= 0:
+	if (not e.alive and float(ctx.event_damage) <= 0.0) or int(ctx.budget.left) <= 0:
 		return
 	ctx.budget.left = int(ctx.budget.left) - 1
-	var sorted := payload.duplicate()
-	sorted.sort_custom(func(a, b): return ORDER[a.family] < ORDER[b.family])
+	# The compiler already scheduled this event. A local reaction queue lets a pre-damage threshold
+	# emit after the enclosing hit settles, including its actual damage on a lethal hit.
+	ctx = ctx.duplicate(false)
+	ctx["converters"] = payload.filter(func(o): return o.family == "ManaSiphon")
+	var owns_queue := not ctx.has("reaction_queue")
+	if owns_queue:
+		ctx["reaction_queue"] = []
+		ctx["conv"] = {"real": 0.0}          # HP of this event already turned into mana (each HP converts once)
 	var before := damage_real
-	for o in sorted:
-		if not e.alive:
-			break
+	for o in payload:
+		if not e.alive and o.family != "ManaSiphon":
+			continue
+		graft_trigger(o, e, ctx)
 		match o.family:
 			"Damage":
 				deal(e, float(o.params.amount) * float(ctx.power), o.params.element, ctx)
@@ -89,17 +172,116 @@ func apply_payload(payload: Array, e, ctx: Dictionary) -> void:
 				make_field(e.tile_pos(), o, ctx)
 			"ForceMove":
 				push(e, o, ctx)
-	# overkill never becomes mana; every producing Mana node has its own soft cap (economy.gd)
-	var dealt := damage_real - before + float(ctx.event_damage)
+
+
+	# A reaction (e.g. the freeze of a lethal hit) carries the hit's HP that no converter took yet: its own
+	# strongest siphon converts that once (economy: each HP converts once).
+	var late = ctx.get("late_conv")
+	if late != null and float(late.left) > 0.0:
+		var s = strongest_siphon(payload)
+		if s != null:
+			game.economy.rune_income(float(late.left) * float(s.params.siphon), mana_node_key(int(ctx.tower), s.uid), int(s.grade), int(ctx.tower), e.global_position, "siphon")
+			count("conv.hp", float(late.left))
+			count("conv.late", float(late.left))
+			if audit_conv:
+				_audit(e, 0.0, float(late.left))
+			late.left = 0.0
+	if owns_queue:
+		var dealt := damage_real - before
+		settle_reactions(ctx, dealt + float(ctx.event_damage), maxf(0.0, dealt - float(ctx.conv.real)))
+
+
+func _audit(e, real: float, converted: float) -> void:
+	var a: Array = conv_audit.get(e.eid, [0.0, 0.0])
+	a[0] += real
+	a[1] += converted
+	conv_audit[e.eid] = a
+
+
+func strongest_siphon(payload: Array):
+	var best = null
 	for o in payload:
-		if o.family == "ManaSiphon":
-			game.economy.rune_income(dealt * float(o.params.siphon), mana_node_key(int(ctx.tower), o.uid), int(o.grade), int(ctx.tower), e.global_position, "siphon")
+		if o.family == "ManaSiphon" and (best == null or float(o.params.siphon) > float(best.params.siphon)):
+			best = o
+	return best
+
+
+func graft_trigger(o: Dictionary, e, ctx: Dictionary) -> void:
+	if int(o.get("depth", 0)) <= 0:
+		return
+	count("graft_trigger")
+	if e != null:
+		game.vfx.graft_pulse(e, str(o.get("rune", "mana")))
+
+
+## Every reaction runs at most once; a held queue is owned by the enclosing tick/hit event.
+func effect_event(ops: Array, e, ctx: Dictionary) -> void:
+	if ops.is_empty():
+		return
+	if ctx.has("reaction_queue"):
+		ctx.reaction_queue.append({"ops": ops, "target": e, "ctx": child_ctx(ctx, ctx.gen, 1.0)})
+	else:
+		run_event(ops, e, e.tile_pos(), child_ctx(ctx, ctx.gen, 1.0))
+
+
+## `unconverted`: HP of the enclosing hit that no converter took; the first reaction siphon converts it (once).
+func settle_reactions(ctx: Dictionary, damage: float, unconverted := 0.0) -> void:
+	var pending: Array = ctx.get("reaction_queue", [])
+	# Clear before dispatch: child events cannot redeliver this record.
+	var events := pending.duplicate(false)
+	pending.clear()
+	var late := {"left": unconverted}
+	for record in events:
+		record.ctx.event_damage = damage
+		record.ctx["late_conv"] = late
+		run_event(record.ops, record.target, record.target.tile_pos(), record.ctx)
+
+
+## A slot is split by its COMPILED phase; no status/family lookup in runtime scheduling.
+func phase_ops(ops: Array, phase: String, before: bool) -> Array:
+	return ops.filter(func(o): return (str(o.params.get("event_phase", "")) == phase) == before)
+
+
+## M03: one record per entity. Consume before dispatch, so even a lethal first contact cannot replay it.
+func birth_pending(op: Dictionary, pos: Vector2, ctx: Dictionary) -> Array:
+	var ops: Array = op.slots.get("birth", [])
+	if ops.is_empty():
+		return []
+	var delivery: Dictionary = op.params.get("birth_delivery", {})
+	var target = nearest(pos, {}, float(delivery.get("radius", 0.3)))
+	if target != null:
+		count("birth.delivered_at_birth")
+		run_event(ops, target, target.tile_pos(), ctx)
+		return []
+	if delivery.get("target_policy", "") == "first_contact":
+		count("birth.pending")
+		return ops
+	return []
+
+
+func first_contact(unit: Dictionary, target, ctx: Dictionary) -> void:
+	if not unit.get("alive", true) or float(unit.get("left", 1.0)) <= 0.0:
+		unit["pending_birth"] = []
+		return
+	var pending: Array = unit.get("pending_birth", [])
+	if pending.is_empty() or target == null or not target.alive or target.leaked:
+		return
+	unit["pending_birth"] = []
+	count("birth.delivered_first_contact")
+	run_event(pending, target, target.tile_pos(), ctx)
 
 
 ## One income cap per producing Mana rune node: tower + the node's path in the recipe (uid without the op key),
 ## so siphon and mark of the same node share it, and equal recipes on different towers do not.
 func mana_node_key(tower: int, uid: String) -> String:
 	return "%d|%s" % [tower, uid.rsplit(".", true, 1)[0]]
+
+
+## Each producing node competes once, even when it provides both siphon and mark.
+func _converter_candidate(candidates: Dictionary, op: Dictionary, owner: int, pct: float, why: String) -> void:
+	var src := mana_node_key(owner, op.uid)
+	if not candidates.has(src) or pct > float(candidates[src].pct):
+		candidates[src] = {"op": op, "owner": owner, "pct": pct, "why": why, "src": src}
 
 
 # ------------------------------------------------------------------ damage / death
@@ -116,16 +298,34 @@ func deal(e, amount: float, element: String, ctx: Dictionary) -> void:
 	if element == "electric" and e.has("wet"):
 		amount *= float(INTER.wet_conducts.effect.damage_mult)
 	damage_total += amount
+	count("dmg." + element, amount)
+	count("tower.%d" % int(ctx.tower), amount)
 	var real := minf(amount, maxf(e.hp, 0.0))       # damage that actually removed HP (no overkill)
+	count("real." + element, real)
 	damage_real += real
-	# mana marks near the victim turn this damage into mana (any tower); the strongest mark counts
+	# Each HP hit converts once. Marks earn only on their own victim, never neighbours.
+	var candidates: Dictionary = {}
+	var siphons: Array = ctx.get("converters", [])
+	if siphons.is_empty() and ctx.get("converter") != null:
+		siphons = [ctx.converter] # compatibility for explicit direct-damage callers
+	for op in siphons:
+		_converter_candidate(candidates, op, int(ctx.tower), float(op.params.siphon), "siphon")
+	for v in e.get_all("mana_mark"):
+		_converter_candidate(candidates, v.op, int(v.tower), float(v.op.params.mark_pct), "mark")
 	var best = null
-	for m in alive():
-		for v in m.get_all("mana_mark"):
-			if dist_t(m, e) <= float(v.op.params.r) and (best == null or float(v.op.params.mark_pct) > float(best.op.params.mark_pct)):
-				best = v
+	for src in candidates:
+		var v: Dictionary = candidates[src]
+		v["load"] = game.economy.converter_load(src, int(v.op.grade))
+		if best == null or float(v.pct) > float(best.pct) + 1e-12 or (absf(float(v.pct) - float(best.pct)) <= 1e-12 and (float(v.load) < float(best.load) or (float(v.load) == float(best.load) and str(v.src) < str(best.src)))):
+			best = v
 	if best != null:
-		game.economy.rune_income(real * float(best.op.params.mark_pct), mana_node_key(int(best.tower), best.op.uid), int(best.op.grade), int(best.tower), e.global_position, "mark")
+		game.economy.rune_income(real * float(best.pct), best.src, int(best.op.grade), int(best.owner), e.global_position, best.why)
+		if ctx.has("conv"):
+			ctx.conv.real = float(ctx.conv.real) + real
+		count("conv.hp", real)
+	if audit_conv:
+		_audit(e, real, real if best != null else 0.0)
+
 	e.hp -= amount
 	e.flash = 0.12
 	game.record_damage(int(ctx.tower), real)
@@ -136,7 +336,14 @@ func deal(e, amount: float, element: String, ctx: Dictionary) -> void:
 
 func kill(e, ctx: Dictionary) -> void:
 	e.alive = false
+	membership.remove_enemy(e, "died", ctx.budget)
+	count("kill")
+	if game.now < e.frozen_until:
+		count("kill_frozen")
 	game.on_enemy_killed(e)
+	var owner = tower_owner(int(ctx.tower))
+	if owner != null:
+		owner.on_kill()
 	# Every death effect is credited to the tower that OWNS it (the freezer, the poisoner, the marker), not to the
 	# tower that happened to land the killing blow (damage, Mana caps and DPS stay attributable). Shards and
 	# contagion of one death still share ONE application budget, like the reference (parity R3).
@@ -150,7 +357,9 @@ func kill(e, ctx: Dictionary) -> void:
 		var hit := {e.eid: true}
 		for i in int(op.params.shards):
 			var tgt = nearest(e.tile_pos(), hit, 1.5 if seek else 0.6)
+			count("shard")
 			if tgt == null:
+				count("shard_miss")
 				game.vfx.shard(e.global_position, null, i)
 				continue
 			hit[tgt.eid] = true
@@ -186,11 +395,14 @@ func kill(e, ctx: Dictionary) -> void:
 func apply_status(e, o: Dictionary, ctx: Dictionary, stacks := 1) -> void:
 	var p: Dictionary = o.params
 	var s: String = p.status
+	count("status." + s)
+	if ctx.get("mini_attack", false):
+		count("mini_payload.status." + s)
 	# Damage-over-time statuses are one instance PER TOWER (two towers with the same recipe both burn / poison /
-	# bleed, each with its own clock and credit); utility statuses (slow, wet, shred, blind, lit, mark) keep one
+	# bleed, each with its own clock and credit); utility statuses (slow, wet, shred, blind, lit) keep one
 	# instance per recipe node and the strongest wins, so they never multiply.
 	var key: String = s + "|" + o.uid
-	if s in ["burn", "poison", "bleed"]:
+	if s in ["burn", "poison", "bleed", "mana_mark"]:
 		key = "%s|t%d|%s" % [s, int(ctx.tower), o.uid]
 	var cur = e.st.get(key)
 	var now: float = game.now
@@ -208,7 +420,7 @@ func apply_status(e, o: Dictionary, ctx: Dictionary, stacks := 1) -> void:
 				cur.dps = maxf(cur.dps, float(p.dps))
 				cur.gen = mini(cur.gen, int(ctx.gen))
 			else:
-				e.st[key] = {"op": o, "dps": float(p.dps), "left": dur, "next": 1.0, "gen": int(ctx.gen),
+				e.st[key] = {"op": o, "dps": float(p.dps), "left": dur, "rate": tick_rate(int(ctx.tower), o), "next": 1.0 / tick_rate(int(ctx.tower), o), "gen": int(ctx.gen),
 					"last_drop": _cellv(e.tile_pos()), "tower": ctx.tower, "spread": false}
 		"slow", "wet", "shred", "blind", "lit":
 			e.st[key] = {"op": o, "pct": float(p.get("pct", 0.0)), "left": float(p.dur)}
@@ -217,6 +429,7 @@ func apply_status(e, o: Dictionary, ctx: Dictionary, stacks := 1) -> void:
 				run_event(subs, e, e.tile_pos(), child_ctx(ctx, ctx.gen, 1.0))
 		"mana_mark":
 			if not cur:
+				marks_live += 1
 				game.vfx.mark(e, float(p.r), float(p.dur))
 			e.st[key] = {"op": o, "left": float(p.dur), "tower": int(ctx.tower)}
 			var ms: Array = o.slots.get("mark", [])
@@ -269,20 +482,24 @@ func apply_status(e, o: Dictionary, ctx: Dictionary, stacks := 1) -> void:
 				var was: int = cur.stacks
 				cur.stacks = mini(mx, cur.stacks + stacks)
 				cur.left = float(p.dur)
-				if mx > 1 and was < mx and cur.stacks >= mx:
+				if (mx > 1 and was < mx and cur.stacks >= mx) or (mx == 1 and p.get("threshold_modified", false)):
 					var ts: Array = o.slots.get("threshold", [])
 					if not ts.is_empty():
 						run_event(ts, e, e.tile_pos(), child_ctx(ctx, ctx.gen, 1.0))
 			else:
-				e.st[key] = {"op": o, "stacks": mini(mx, stacks), "left": float(p.dur), "next": 1.0,
+				e.st[key] = {"op": o, "stacks": mini(mx, stacks), "left": float(p.dur), "rate": tick_rate(int(ctx.tower), o), "next": 1.0 / tick_rate(int(ctx.tower), o),
 					"gen": int(ctx.gen), "tower": ctx.tower, "spread": false}
+				if p.get("threshold_modified", false) and mini(mx, stacks) >= mx:
+					var ts: Array = o.slots.get("threshold", [])
+					if not ts.is_empty():
+						run_event(ts, e, e.tile_pos(), child_ctx(ctx, ctx.gen, 1.0))
 		"bleed":
 			var mi := int(p.get("max_int", 1))
 			if cur:
 				var w: int = cur.int
 				cur.int = mini(mi, cur.int + 1)
 				cur.left = float(p.dur)
-				if mi > 1 and w < mi and cur.int >= mi:
+				if (mi > 1 and w < mi and cur.int >= mi) or (mi == 1 and p.get("threshold_modified", false)):
 					var bs: Array = o.slots.get("threshold", [])
 					if not bs.is_empty():
 						run_event(bs, e, e.tile_pos(), child_ctx(ctx, ctx.gen, 1.0))
@@ -296,15 +513,27 @@ func apply_status(e, o: Dictionary, ctx: Dictionary, stacks := 1) -> void:
 			else:
 				e.st[key] = {"op": o, "int": 1, "left": float(p.dur), "acc": 0.0, "gen": int(ctx.gen), "tower": ctx.tower}
 
+				if mi == 1 and p.get("threshold_modified", false):
+					var bs: Array = o.slots.get("threshold", [])
+					if not bs.is_empty():
+						run_event(bs, e, e.tile_pos(), child_ctx(ctx, ctx.gen, 1.0))
+					if float(p.get("rupture", 0)) > 0:
+						game.vfx.burst(e.global_position, "blood", 1.2)
+						deal(e, float(p.rupture), "blood", ctx)
+						var rs: Array = o.slots.get("rupture", [])
+						if not rs.is_empty() and e.alive:
+							run_event(rs, e, e.tile_pos(), child_ctx(ctx, ctx.gen, 1.0))
+
 
 func freeze(e, o: Dictionary, dur: float, ctx: Dictionary, nova: bool) -> void:
+	count("freeze_nova" if nova else "freeze")
 	e.frozen_until = maxf(e.frozen_until, game.now + dur)
 	e.frozen_by = o
 	e.frozen_tower = int(ctx.tower)
 	game.vfx.freeze(e, dur)
 	var subs: Array = o.slots.get("freeze", [])
 	if not subs.is_empty() and not nova:
-		run_event(subs, e, e.tile_pos(), child_ctx(ctx, ctx.gen, 1.0))
+		effect_event(subs, e, ctx)
 
 
 func tick_statuses(e, dt: float) -> void:
@@ -315,9 +544,12 @@ func tick_statuses(e, dt: float) -> void:
 		v.left -= dt
 		var s: String = key.get_slice("|", 0)
 		if s == "burn" or s == "poison":
+			var rate := tick_rate(int(v.tower), v.op)
+			v.next *= float(v.get("rate", rate)) / rate
+			v["rate"] = rate
 			v.next -= dt
-			if v.next <= 1e-9 and v.left > -dt:          # same one-second contract as sim.py (parity R2)
-				v.next += 1.0
+			while v.next <= 1e-9 and v.left > -dt:          # accelerated clocks may have several due ticks
+				v.next += 1.0 / rate
 				var op: Dictionary = v.op
 				var dmg: float
 				var el: String
@@ -328,38 +560,54 @@ func tick_statuses(e, dt: float) -> void:
 					dmg = float(op.params.dps) * (1.0 + float(op.params.get("stack_bonus", 0.5)) * (v.stacks - 1))
 					el = "poison"
 				# a status instance propagates only on its first tick
-				var gen: int = v.gen if not v.spread else int(BUD.max_generation)
+				var gen: int = v.gen if not v.spread else no_spread_gen()
 				v.spread = true
 				var root := ctx_new(v.tower, gen)
 				root.carried = [op]
-				var d0 := damage_total
+				root["reaction_queue"] = []
+				root["conv"] = {"real": 0.0}
+				root["converters"] = op.slots.get("tick", []).filter(func(o): return o.family == "ManaSiphon")
+				var subs: Array = op.slots.get("tick", [])
+				var pre := phase_ops(subs, "pre_tick_damage", true)
+				var post := phase_ops(subs, "pre_tick_damage", false)
+				var real0 := damage_real
+				if not pre.is_empty():
+					count("phase.pre_tick_damage", pre.size())
+					run_event(pre, e, e.tile_pos(), root)
 				deal(e, dmg, el, root)
-				root.event_damage = damage_total - d0
 				game.vfx.tick(e, el)
-				if e.alive:
-					run_event(op.slots.get("tick", []), e, e.tile_pos(), root)
+				if e.alive and not post.is_empty():
+					run_event(post, e, e.tile_pos(), root)
+				settle_reactions(root, damage_real - real0, maxf(0.0, damage_real - real0 - float(root.conv.real)))
 				if not e.alive:
 					return
+				if rate == 1.0:
+					break                  # preserve the reference one-tick-per-step contract without Swift Decay
 		if v.left <= 0.0 and e.st.has(key):
+			if key.begins_with("mana_mark|"):
+				marks_live -= 1
 			e.st.erase(key)
 
 
 # ------------------------------------------------------------------ movement
 
-func move(e, dist: float, forced: bool) -> void:
+func move(e, dist: float, forced: bool, event_budget = null) -> void:
 	e.s += -dist if forced else dist
 	e.s = maxf(e.s, 0.0)
-	e.sync_position()          # follow-on propagation (chains, fields) must see the post-move position
+	e.sync_position()
+	if not fields.is_empty():
+		membership.moved(e, forced, event_budget)
+	# follow-on propagation (chains, fields) must see the post-move position
 	for key in e.st.keys():
 		if not e.alive or not e.st.has(key):
 			continue
 		var v: Dictionary = e.st[key]
 		if key.begins_with("bleed|"):
 			var p: Dictionary = v.op.params
-			var dmg: float = float(p.per_tile) * dist * (1.0 + float(p.get("int_step", 0.25)) * (v.int - 1))
+			var dmg: float = float(p.per_tile) * tick_rate(int(v.tower), v.op) * dist * (1.0 + float(p.get("int_step", 0.25)) * (v.int - 1))
 			var c := ctx_new(v.tower, v.gen)
 			deal(e, dmg, "blood", c)
-			v.acc += dist
+			v.acc += dist * tick_rate(int(v.tower), v.op)
 			while v.acc >= 1.0 and e.alive:
 				v.acc -= 1.0
 				game.vfx.tick(e, "blood")
@@ -373,20 +621,29 @@ func move(e, dist: float, forced: bool) -> void:
 				var nat := [{"family": "Damage", "uid": "native.trail", "params": {"amount": float(bp.trail_dps), "element": "fire"}, "slots": {}}]
 				add_field({"pos": e.tile_pos(), "r": float(bp.trail_r), "left": float(bp.trail_dur), "dur": float(bp.trail_dur),
 					"native": nat, "subs": v.op.slots.get("trail", []), "gen": v.gen, "kind": "fire_trail",
-					"tower": v.tower, "next_tick": game.now + 0.3})
+					"tower": v.tower, "expand": float(bp.get("expanded", 0.0)), "next_tick": game.now + 0.3}.merged(field_event_data(v.op)), event_budget)
 
 
 func push(e, o: Dictionary, ctx: Dictionary) -> void:
+	var subs: Array = o.slots.get("push", [])
+	var pre := phase_ops(subs, "before_force_move", true)
+	if not pre.is_empty():
+		count("phase.before_force_move", pre.size())
+		run_event(pre, e, e.tile_pos(), child_ctx(ctx, ctx.gen, 1.0))
+	if not e.alive:
+		return
 	var d := float(o.params.dist) * minf(1.0, float(ctx.power))
 	if e.has("burn"):
 		d *= float(INTER.burning_push.effect.dist_mult)
 	if game.now < e.frozen_until:
 		d *= float(INTER.frozen_pushed_short.effect.dist_mult)
+	count("push")
+	count("push.with_bleed" if e.has("bleed") else "push.without_bleed")
 	game.vfx.push(e)
-	move(e, d, true)
-	var subs: Array = o.slots.get("push", [])
-	if not subs.is_empty() and e.alive:
-		run_event(subs, e, e.tile_pos(), child_ctx(ctx, ctx.gen, 1.0))
+	move(e, d, true, ctx.budget)
+	var post := phase_ops(subs, "before_force_move", false)
+	if not post.is_empty() and e.alive:
+		run_event(post, e, e.tile_pos(), child_ctx(ctx, ctx.gen, 1.0))
 
 
 # ------------------------------------------------------------------ fields
@@ -397,6 +654,24 @@ func _cellv(p: Vector2) -> Vector2:
 	return Vector2(roundf(p.x), roundf(p.y))
 
 
+## Any ground-field producer (including status trails) carries authored lifecycle slots.
+func field_event_data(o: Dictionary) -> Dictionary:
+	var event_ops: Dictionary = {}
+	var event_meta: Dictionary = {}
+	var event_entries: Dictionary = {}
+	for slot in o.slots:
+		var meta: Dictionary = o.get("slot_meta", {}).get(slot, {})
+		var carrier: String = str(meta.get("carrier", slot))
+		if carrier in ["field_enter", "field_exit"]:
+			if not event_ops.has(carrier):
+				event_ops[carrier] = []
+				event_entries[carrier] = []
+			event_entries[carrier].append({"ops": o.slots[slot], "meta": meta})
+			event_ops[carrier].append_array(o.slots[slot])
+			event_meta[carrier] = meta
+	return {"event_ops": event_ops, "event_meta": event_meta, "event_entries": event_entries}
+
+
 func make_field(pos: Vector2, o: Dictionary, ctx: Dictionary) -> void:
 	var p: Dictionary = o.params
 	var nat := []
@@ -405,10 +680,10 @@ func make_field(pos: Vector2, o: Dictionary, ctx: Dictionary) -> void:
 		params.erase("family")
 		nat.append({"family": n.family, "uid": o.uid + ".native." + n.family, "params": params, "slots": {}})
 	add_field({"pos": pos, "r": float(p.r), "left": float(p.dur), "dur": float(p.dur), "native": nat,
-		"subs": o.slots.get("field", []), "gen": int(ctx.gen), "kind": p.kind, "tower": ctx.tower, "next_tick": game.now})
+		"expand": float(p.get("expanded", 0.0)), "subs": o.slots.get("field", []), "gen": int(ctx.gen), "kind": p.kind, "tower": ctx.tower, "next_tick": game.now}.merged(field_event_data(o)), ctx.budget)
 
 
-func add_field(f: Dictionary) -> void:
+func add_field(f: Dictionary, event_budget = null) -> void:
 	f.pos = _cellv(f.pos)
 	for x in fields:
 		if x.tower == f.tower and x.kind == f.kind and x.pos == f.pos:
@@ -416,29 +691,40 @@ func add_field(f: Dictionary) -> void:
 			x.dur = maxf(x.dur, f.dur)
 			return
 	var mine := fields.filter(func(x): return x.tower == f.tower)
-	if mine.size() >= int(BUD.fields_per_tower):
+	while mine.size() >= int(BUD.fields_per_tower):
 		var old = mine[0]
 		fields.remove_at(fields.find(old))
+		membership.remove(old, "field_replaced", event_budget)
 		game.vfx.field_end(old)
+		mine = fields.filter(func(x): return x.tower == f.tower)
 	_fid += 1
 	f.fid = _fid                       # stable identity: field dictionaries change every tick
 	fields.append(f)
 	game.vfx.field_start(f)
+	membership.add(f, event_budget)
+
+
+func remove_field_enemy(e, reason: String = "despawned") -> void:
+	membership.remove_enemy(e, reason)
 
 
 func update_fields(dt: float) -> void:
+	if fields.is_empty():
+		return
+	membership.step()
 	var touched := {}
 	for f in fields.duplicate():
 		f.left -= dt
 		if f.left <= 0.0:
 			fields.remove_at(fields.find(f))
+			membership.remove(f, "field_expired")
 			game.vfx.field_end(f)
 			continue
 		if game.now + 0.0001 >= f.next_tick:
 			f.next_tick = game.now + 1.0
 			for e in alive():
 				var k := "%d|%s|%d" % [e.eid, f.kind, f.tower]
-				if _cellv(e.tile_pos()) == f.pos and not touched.has(k):
+				if (_cellv(e.tile_pos()) == f.pos or (float(f.get("expand", 0.0)) > 0.0 and (e.tile_pos() - f.pos).length() <= float(f.r))) and not touched.has(k):
 					touched[k] = true
 					run_event(f.native + f.subs, e, e.tile_pos(), ctx_new(f.tower, f.gen))
 
@@ -447,10 +733,14 @@ func update_fields(dt: float) -> void:
 
 func propagate(p: Dictionary, carry: Array, target, pos: Vector2, ctx: Dictionary) -> void:
 	var P: Dictionary = p.params
+	count("prop.%s.run" % p.family)
 	var visited := {}
 	if target != null:
 		visited[target.eid] = true
 	var origin = target
+	# v2: selected enablers merge with each target's carried payload. Remaining nested sub-events
+	# run breadth-first, so deep grafts do not consume the stronger hops' budget first.
+	var deferred: Array = []
 	match p.family:
 		"ChainTransfer":
 			var cur = target
@@ -460,12 +750,13 @@ func propagate(p: Dictionary, carry: Array, target, pos: Vector2, ctx: Dictionar
 				var rng: float = float(BUD.chain_range_tiles) * (float(INTER.wet_conducts.effect.chain_range_mult) if cur.has("wet") else 1.0)
 				var n = nearest(cur.tile_pos(), visited, rng, "wet")
 				if n == null:
+					count("prop.ChainTransfer.no_target")
 					break
+				count("prop.ChainTransfer.hit")
 				visited[n.eid] = true
 				var c := child_ctx(ctx, ctx.gen + 1, float(ctx.power) * pow(float(P.power), k))
 				game.vfx.link(cur.global_position, n.global_position, _carry_element(carry), (str(p.get("verb", "")) if str(p.get("verb", "")) != "" else "seker"))
-				apply_payload(carry, n, c)
-				run_event(p.slots.get("jump", []), n, n.tile_pos(), c)
+				_transfer(deferred, carry, p.slots.get("jump", []), n, c)
 				cur = n
 		"Pierce":
 			for k in range(1, int(P.n) + 1):
@@ -475,8 +766,7 @@ func propagate(p: Dictionary, carry: Array, target, pos: Vector2, ctx: Dictionar
 				visited[n.eid] = true
 				var c := child_ctx(ctx, ctx.gen + 1, float(ctx.power) * pow(float(P.power), k))
 				game.vfx.link(origin.global_position if origin else Vector3(pos.x * 2, 0.6, pos.y * 2), n.global_position, "light", "ışın deler")
-				apply_payload(carry, n, c)
-				run_event(p.slots.get("pierce", []), n, n.tile_pos(), c)
+				_transfer(deferred, carry, p.slots.get("pierce", []), n, c)
 		"AreaImpact":
 			var c := child_ctx(ctx, ctx.gen + 1, float(ctx.power) * float(P.frac))
 			game.vfx.area(Vector3(pos.x * 2.0, 0.05, pos.y * 2.0), float(P.r), _carry_element(carry))
@@ -485,8 +775,9 @@ func propagate(p: Dictionary, carry: Array, target, pos: Vector2, ctx: Dictionar
 				if not inside and not visited.has(n.eid):
 					continue
 				if not visited.has(n.eid):
-					apply_payload(carry, n, c)
-				run_event(p.slots.get("area", []), n, n.tile_pos(), c)
+					_transfer(deferred, carry, p.slots.get("area", []), n, c)
+				else:
+					_sub(deferred, p.slots.get("area", []), n, c)
 		"SpawnFragments":
 			for i in int(P.n):
 				var n = nearest(pos, visited, 1.0)
@@ -495,8 +786,7 @@ func propagate(p: Dictionary, carry: Array, target, pos: Vector2, ctx: Dictionar
 				visited[n.eid] = true
 				var c := child_ctx(ctx, ctx.gen + 1, float(ctx.power) * float(P.frac))
 				game.vfx.shard(Vector3(pos.x * 2.0, 0.3, pos.y * 2.0), n, i, _carry_element(carry))
-				apply_payload(carry, n, c)
-				run_event(p.slots.get("fragment", []), n, n.tile_pos(), c)
+				_transfer(deferred, carry, p.slots.get("fragment", []), n, c)
 		"MultiImpact":
 			for i in int(P.n):
 				var sgn := 1.0 if i % 2 == 0 else -1.0
@@ -508,8 +798,35 @@ func propagate(p: Dictionary, carry: Array, target, pos: Vector2, ctx: Dictionar
 					continue
 				visited[n.eid] = true
 				var c := child_ctx(ctx, ctx.gen + 1, float(ctx.power) * float(P.frac))
-				apply_payload(carry, n, c)
-				run_event(p.slots.get("mini", []), n, n.tile_pos(), c)
+				_transfer(deferred, carry, p.slots.get("mini", []), n, c)
+	for d in deferred:
+		run_event(d[0], d[1], d[1].tile_pos(), d[2])
+
+
+## A propagated target receives its slot's compiled enablers in the SAME payload application as the
+## transferred hit. Other sub-events stay breadth-first; the target still costs one application.
+func _transfer(deferred: Array, carry: Array, ops: Array, n, c: Dictionary) -> void:
+	var pre: Array = minis.gate(phase_ops(ops, "pre_damage", true), c)
+	var post := phase_ops(ops, "pre_damage", false)
+	var merged: Array = []
+	var i := 0
+	var j := 0
+	while i < carry.size() or j < pre.size():
+		if j >= pre.size() or (i < carry.size() and int(carry[i].params.get("event_order", 1050)) <= int(pre[j].params.event_order)):
+			merged.append(carry[i])
+			i += 1
+		else:
+			merged.append(pre[j])
+			j += 1
+	apply_payload(merged, n, c)
+	_sub(deferred, post, n, c)
+
+
+func _sub(deferred: Array, ops: Array, n, c: Dictionary) -> void:
+	if v2:
+		deferred.append([ops, n, c])
+	else:
+		run_event(ops, n, n.tile_pos(), c)
 
 
 func _carry_element(carry: Array) -> String:

@@ -1,0 +1,80 @@
+{
+ "damage": {
+  "dps": 26.89,
+  "total": 2152.2
+ },
+ "density": {
+  "alive_avg": 50.28,
+  "enemies_in_tower_range_avg": 12.48,
+  "gap_tiles_avg": 0.79,
+  "neighbours_within_chain_range_avg": 4.62
+ },
+ "enemies": {
+  "alive_end": 66,
+  "hp_base": 84.0,
+  "kill_rate_per_s": 0.01,
+  "killed": 1,
+  "leaked": 41,
+  "spawned": 108
+ },
+ "events": {
+  "dmg.ice": 290.57,
+  "dmg.light": 1861.63,
+  "freeze": 11.0,
+  "freeze.depth1": 11.0,
+  "kill": 1.0,
+  "leak": 41.0,
+  "prop.Pierce.payload_hit": 129.0,
+  "prop.Pierce.run": 67.0,
+  "real_damage": 2149.81,
+  "real_damage.ice": 290.57,
+  "real_damage.light": 1859.23,
+  "status.blind": 195.0,
+  "status.cold": 129.0,
+  "status.slow": 129.0,
+  "tower.0": 2152.21
+ },
+ "experiment": {
+  "_research": {
+   "intent": "c08_pierce_ice",
+   "prototype": "00_telemetry"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 84.0,
+   "interval": 5.1,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 6.0,
+   "pack_gap": 0.18
+  },
+  "seed": 3.0,
+  "spec": {},
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "light4{pierce:[ice3]}"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {},
+ "real_damage_dps": 26.86,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "damage": 2152.2,
+   "dps": 26.89,
+   "path_s": 8.5,
+   "recipe": "light4{pierce:[ice3]}"
+  }
+ ]
+}

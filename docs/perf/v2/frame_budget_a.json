@@ -1,0 +1,128 @@
+{
+ "paused": {
+  "draw_calls": 646,
+  "enemies_max": 11,
+  "fps": 65.2,
+  "frame_ms": {
+   "avg": 15.33,
+   "max": 30.23,
+   "p50": 15.07,
+   "p95": 17.39,
+   "p99": 19.03,
+   "sd": 1.59
+  },
+  "frames": 327,
+  "primitives": 453281,
+  "process_ms": {
+   "avg": 19.97,
+   "max": 32.31,
+   "p50": 16.51,
+   "p95": 32.31,
+   "p99": 32.31,
+   "sd": 6.32
+  },
+  "render_cpu_ms": {
+   "avg": 2.76,
+   "max": 4.26,
+   "p50": 2.71,
+   "p95": 3.5,
+   "p99": 3.88,
+   "sd": 0.38
+  },
+  "render_gpu_ms": {
+   "avg": 14.99,
+   "max": 30.57,
+   "p50": 14.64,
+   "p95": 17.13,
+   "p99": 18.75,
+   "sd": 1.54
+  },
+  "spikes_over_33ms": 0,
+  "spikes_over_50ms": 0
+ },
+ "renderer": "Mesa Intel(R) Graphics (RPL-S)",
+ "speed1": {
+  "draw_calls": 645,
+  "enemies_max": 12,
+  "fps": 61.4,
+  "frame_ms": {
+   "avg": 16.3,
+   "max": 90.85,
+   "p50": 15.23,
+   "p95": 18.65,
+   "p99": 41.04,
+   "sd": 5.98
+  },
+  "frames": 369,
+  "primitives": 451789,
+  "process_ms": {
+   "avg": 31.86,
+   "max": 88.09,
+   "p50": 18.95,
+   "p95": 88.09,
+   "p99": 88.09,
+   "sd": 25.43
+  },
+  "render_cpu_ms": {
+   "avg": 2.73,
+   "max": 4.14,
+   "p50": 2.68,
+   "p95": 3.48,
+   "p99": 3.91,
+   "sd": 0.43
+  },
+  "render_gpu_ms": {
+   "avg": 15.96,
+   "max": 88.18,
+   "p50": 14.77,
+   "p95": 18.28,
+   "p99": 40.42,
+   "sd": 5.91
+  },
+  "spikes_over_33ms": 4,
+  "spikes_over_50ms": 3
+ },
+ "speed3": {
+  "draw_calls": 645,
+  "enemies_max": 10,
+  "fps": 62.2,
+  "frame_ms": {
+   "avg": 16.07,
+   "max": 83.04,
+   "p50": 15.13,
+   "p95": 18.54,
+   "p99": 33.61,
+   "sd": 4.62
+  },
+  "frames": 498,
+  "primitives": 451789,
+  "process_ms": {
+   "avg": 29.24,
+   "max": 81.07,
+   "p50": 17.71,
+   "p95": 81.07,
+   "p99": 81.07,
+   "sd": 21.51
+  },
+  "render_cpu_ms": {
+   "avg": 2.6,
+   "max": 5.33,
+   "p50": 2.54,
+   "p95": 3.4,
+   "p99": 3.93,
+   "sd": 0.42
+  },
+  "render_gpu_ms": {
+   "avg": 15.72,
+   "max": 81.5,
+   "p50": 14.71,
+   "p95": 18.14,
+   "p99": 33.27,
+   "sd": 4.39
+  },
+  "spikes_over_33ms": 5,
+  "spikes_over_50ms": 2
+ },
+ "towers": 14,
+ "vsync": false
+}

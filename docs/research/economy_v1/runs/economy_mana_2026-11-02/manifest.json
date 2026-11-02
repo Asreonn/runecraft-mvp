@@ -1,0 +1,84 @@
+{
+  "date": "2026-11-02",
+  "commands": [
+    {
+      "variant": "none",
+      "args": [
+        "--econ",
+        "none",
+        "--seed",
+        "3",
+        "--waves",
+        "25"
+      ],
+      "output": "none_verified.log",
+      "interpretation": "6 sabit G5 savunma kulesi; Mana yok; yatırım kuleleri hariç."
+    },
+    {
+      "variant": "1 Mana G5",
+      "args": [
+        "--econ",
+        "mana5",
+        "--seed",
+        "3",
+        "--waves",
+        "25"
+      ],
+      "output": "mana5_front_v2.log",
+      "interpretation": "Sabit savunmaya ek, giriş rotasında bir G5 Mana kulesi."
+    },
+    {
+      "variant": "2 Mana düğümü",
+      "args": [
+        "--econ",
+        "mana5+graft",
+        "--seed",
+        "3",
+        "--waves",
+        "25"
+      ],
+      "output": "mana5+graft_front_v2.log",
+      "interpretation": "Bir G5 Mana kulesi ve Fire G5 fire_hit içine aşılı G5 Mana."
+    },
+    {
+      "variant": "3 Mana düğümü",
+      "args": [
+        "--econ",
+        "2mana5+graft",
+        "--seed",
+        "3",
+        "--waves",
+        "25"
+      ],
+      "output": "2mana5+graft_front_v2.log",
+      "interpretation": "İki G5 Mana kulesi ve Fire G5 içine aşılı G5 Mana."
+    },
+    {
+      "variant": "Harvest5",
+      "args": [
+        "--econ",
+        "harvest5",
+        "--seed",
+        "3",
+        "--waves",
+        "25"
+      ],
+      "output": "harvest5_front_v3.log",
+      "interpretation": "Altı savunma kulesinde nötr istatistikli Epic slotlara Hasat T5; kule öldürmesi başına +2.5."
+    }
+  ],
+  "probe_only_changes": [
+    "scripts/dev/session_modes.gd içinde kale HP 1,000,000,000 yapılarak sızıntıların 25 dalgalık ölçümü durdurması önlendi.",
+    "Ölçüm savunması: Fire/Ice/Electric/Volcano/Hive/Blood G5 ve ücretsiz doğrudan place_tower; oyun satın alma kuralları değiştirilmedi.",
+    "Başlangıç manası 80; taş sayacı ölçüm için 999 ofsetle başlatıldı. Raporlanan kümülatif taş = 6 normal başlangıç + (probe toplamı - 999).",
+    "Mana kuleleri ön rota temasına yerleştirilerek en iyi gelir kapasitesi ayrıca ölçüldü; doğal 15 sn dalga arası sayaç korundu.",
+    "Oyun ekonomisi, düşman, savaş veya dalga kodu değiştirilmedi; tüm oyun çıktıları bu klasörde."
+  ],
+  "pace": {
+    "attack_speed": 2,
+    "hit_damage": 0.4,
+    "enemy_count": 1.5,
+    "enemy_hp": 0.67
+  },
+  "units": "All times are in simulated game seconds at speed 3. Mana totals include starting 80 and no player spending."
+}

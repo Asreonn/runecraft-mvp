@@ -1,0 +1,183 @@
+{
+ "grass_3x3": {
+  "size": [
+   3,
+   3
+  ],
+  "seams": {
+   "pairs_checked": 12,
+   "mismatched_pairs": []
+  },
+  "routes": {
+   "mask_mismatches": []
+  },
+  "vox": {
+   "file": "generated/assemblies/grass_3x3.vox",
+   "mode": "single model (150, 150, 64)",
+   "parse_problems": [],
+   "models": 1
+  },
+  "tile_counts": {
+   "grass": 5,
+   "grass_b": 4
+  },
+  "props": 20,
+  "undecorated_cells_pct": 22.2
+ },
+ "path_3x3": {
+  "size": [
+   3,
+   3
+  ],
+  "seams": {
+   "pairs_checked": 12,
+   "mismatched_pairs": []
+  },
+  "routes": {
+   "mask_mismatches": []
+  },
+  "vox": {
+   "file": "generated/assemblies/path_3x3.vox",
+   "mode": "single model (150, 150, 37)",
+   "parse_problems": [],
+   "models": 1
+  },
+  "tile_counts": {
+   "path_straight": 3,
+   "path_corner_b": 2,
+   "grass": 2,
+   "grass_b": 2
+  },
+  "props": 6,
+  "undecorated_cells_pct": 55.6
+ },
+ "river_3x3": {
+  "size": [
+   3,
+   3
+  ],
+  "seams": {
+   "pairs_checked": 12,
+   "mismatched_pairs": []
+  },
+  "routes": {
+   "mask_mismatches": []
+  },
+  "vox": {
+   "file": "generated/assemblies/river_3x3.vox",
+   "mode": "single model (150, 150, 8)",
+   "parse_problems": [],
+   "models": 1
+  },
+  "tile_counts": {
+   "grass": 2,
+   "river_corner_b": 2,
+   "river_straight": 3,
+   "grass_b": 2
+  },
+  "props": 2,
+  "undecorated_cells_pct": 77.8
+ },
+ "bridge_3x3": {
+  "size": [
+   3,
+   3
+  ],
+  "seams": {
+   "pairs_checked": 12,
+   "mismatched_pairs": []
+  },
+  "routes": {
+   "mask_mismatches": []
+  },
+  "vox": {
+   "file": "generated/assemblies/bridge_3x3.vox",
+   "mode": "single model (150, 150, 8)",
+   "parse_problems": [],
+   "models": 1
+  },
+  "tile_counts": {
+   "grass": 4,
+   "path_straight_b": 2,
+   "river_straight_b": 2,
+   "bridge_crossing": 1
+  },
+  "props": 3,
+  "undecorated_cells_pct": 77.8
+ },
+ "sample_8x8": {
+  "size": [
+   8,
+   8
+  ],
+  "seams": {
+   "pairs_checked": 112,
+   "mismatched_pairs": []
+  },
+  "routes": {
+   "mask_mismatches": []
+  },
+  "vox": {
+   "file": "generated/assemblies/sample_8x8.vox",
+   "mode": "136 objects / 76 unique models",
+   "parse_problems": [],
+   "models": 76
+  },
+  "tile_counts": {
+   "grass": 13,
+   "grass_b": 18,
+   "river_straight": 3,
+   "path_corner": 3,
+   "bridge_crossing_b": 3,
+   "path_straight": 4,
+   "path_straight_b": 3,
+   "river_straight_b": 2,
+   "river_corner": 2,
+   "path_corner_b": 1,
+   "path_straight_specks": 1,
+   "plateau_grass_l1": 6,
+   "plateau_grass_l1_b": 5
+  },
+  "props": 72,
+  "undecorated_cells_pct": 48.4
+ },
+ "gameplay_24x16": {
+  "size": [
+   24,
+   16
+  ],
+  "seams": {
+   "pairs_checked": 728,
+   "mismatched_pairs": []
+  },
+  "routes": {
+   "mask_mismatches": []
+  },
+  "vox": {
+   "file": "generated/assemblies/gameplay_24x16.vox",
+   "mode": "1026 objects / 175 unique models",
+   "parse_problems": [],
+   "models": 175
+  },
+  "tile_counts": {
+   "grass": 114,
+   "grass_b": 115,
+   "river_straight": 8,
+   "plateau_grass_l1": 44,
+   "plateau_grass_l1_b": 44,
+   "river_straight_b": 9,
+   "path_straight": 9,
+   "path_straight_b": 13,
+   "path_straight_specks": 8,
+   "path_corner": 5,
+   "stairs_stone": 1,
+   "path_straight_specks_b": 6,
+   "path_corner_b": 3,
+   "river_corner_b": 2,
+   "river_corner": 2,
+   "bridge_crossing": 1
+  },
+  "props": 642,
+  "undecorated_cells_pct": 33.3
+ }
+}

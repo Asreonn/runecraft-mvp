@@ -1,0 +1,99 @@
+{
+ "damage": {
+  "dps": 40.17,
+  "total": 3215.2
+ },
+ "density": {
+  "alive_avg": 47.68,
+  "enemies_in_tower_range_avg": 12.37,
+  "gap_tiles_avg": 0.83,
+  "neighbours_within_chain_range_avg": 4.25
+ },
+ "enemies": {
+  "alive_end": 65,
+  "hp_base": 84.0,
+  "kill_rate_per_s": 0.11,
+  "killed": 9,
+  "leaked": 34,
+  "spawned": 108
+ },
+ "events": {
+  "dmg.electric": 1025.75,
+  "dmg.fire": 1997.1,
+  "dmg.ice": 192.39,
+  "field_hit.fire_trail": 389.0,
+  "freeze": 74.0,
+  "freeze.depth2": 74.0,
+  "kill": 9.0,
+  "kill_after_thaw": 3.0,
+  "kill_frozen": 1.0,
+  "leak": 34.0,
+  "prop.ChainTransfer.hit": 166.0,
+  "prop.ChainTransfer.no_target": 2.0,
+  "prop.ChainTransfer.payload_hit": 166.0,
+  "prop.ChainTransfer.run": 84.0,
+  "real_damage": 3194.45,
+  "real_damage.electric": 1021.78,
+  "real_damage.fire": 1980.28,
+  "real_damage.ice": 192.39,
+  "status.burn": 217.0,
+  "status.burn.depth0": 217.0,
+  "status.cold": 166.0,
+  "status.cold.depth2": 166.0,
+  "status.slow": 166.0,
+  "status.slow.depth2": 166.0,
+  "tower.0": 3215.24
+ },
+ "experiment": {
+  "_research": {
+   "intent": "Kökte açık shard hook yoksa yeni yetenek üretmemeli.",
+   "prototype": "05 + selected final candidate"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 84.0,
+   "interval": 5.1,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 6.0,
+   "pack_gap": 0.18
+  },
+  "seed": 3.0,
+  "spec": {
+   "budgets.cold_before_damage": 1.0,
+   "budgets.inherit_root_frozen_death": 1.0,
+   "runes.ice.grades.3.cold_threshold": 2.0,
+   "runes.ice.grades.3.freeze": 1.6,
+   "runes.ice.grades.4.cold_threshold": 2.0,
+   "runes.ice.grades.4.freeze": 1.7,
+   "runes.ice.grades.5.cold_threshold": 2.0,
+   "runes.ice.grades.5.freeze": 1.8
+  },
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "fire3{burn:[electric3{chain:[ice3]}]}"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {},
+ "real_damage_dps": 39.91,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "damage": 3215.2,
+   "dps": 40.17,
+   "path_s": 8.5,
+   "recipe": "fire3{burn:[electric3{chain:[ice3]}]}"
+  }
+ ]
+}

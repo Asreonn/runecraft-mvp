@@ -2,9 +2,15 @@ extends Node3D
 ## A tower: the approved tower model + one floating main rune. The rune's compiled program
 ## (rune_lib.compile_recipe) decides the attack: projectile / beam / meteor / volcano / golem / hive.
 
+const Towers := preload("res://scripts/towers.gd")
 const GLB := preload("res://scripts/glb.gd")
 const RUNE_Y := 2.05
 const RUNE_SCALE := 0.5
+## Lighter stone (user, 2026-11-01): every tower colour moves this far toward LIGHT_STONE. The approved tower
+## model is unchanged; one lighter copy of its mesh (vertex colours) is made once and shared by all towers.
+const LIGHTEN := 0.42
+const LIGHT_STONE := Color(0.93, 0.92, 0.95)
+static var _light_meshes: Dictionary = {}
 
 var game
 var tid := 0
@@ -23,6 +29,15 @@ var rune_node: Node3D
 var orbit: Node3D
 var bob := 0.0
 var model: Node3D
+var tower_class := "sharpshooter"
+var rarity := "common"
+var rolls: Dictionary = {}       # empty = neutral legacy/default tower
+var passives: Array = []
+var blood_oath := 0.0
+var attacks := 0
+var lock_id := -1
+var lock_time := 0.0
+var traps: Array = []
 var rune_gen := 0               # bumped on every rune change; in-flight lava/meteors of an old rune do nothing
 
 
@@ -32,10 +47,33 @@ func setup(g, id: int, c: Vector2i) -> void:
 	cell = c
 	model = GLB.instance("units/tower.glb")
 	add_child(model)
+	_lighten(model)
 	orbit = Node3D.new()
 	orbit.position.y = RUNE_Y
 	add_child(orbit)
 	bob = float(id) * 1.3
+
+
+static func _lighten(root: Node) -> void:
+	for mi: MeshInstance3D in root.find_children("*", "MeshInstance3D", true, false):
+		var src: Mesh = mi.mesh
+		if not _light_meshes.has(src):
+			var out := ArrayMesh.new()
+			for i in src.get_surface_count():
+				var a: Array = src.surface_get_arrays(i)
+				var mat = src.surface_get_material(i)
+				if a[Mesh.ARRAY_COLOR] != null:
+					var cols: PackedColorArray = a[Mesh.ARRAY_COLOR]
+					for k in cols.size():
+						cols[k] = cols[k].lerp(LIGHT_STONE, LIGHTEN)
+					a[Mesh.ARRAY_COLOR] = cols
+				elif mat is BaseMaterial3D:
+					mat = mat.duplicate()
+					mat.albedo_color = mat.albedo_color.lerp(LIGHT_STONE, LIGHTEN)
+				out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
+				out.surface_set_material(i, mat)
+			_light_meshes[src] = out
+		mi.mesh = _light_meshes[src]
 
 
 ## Build animation in real time (independent of game speed / pause): rises from the cell with a squash.
@@ -53,27 +91,28 @@ func preview_hide(on := false) -> void:
 
 
 func range_tiles() -> float:
-	return game.tower_range(game.cell_level(cell))
+	return (game.tower_range(game.cell_level(cell)) + float(class_def().get("range_add", 0.0)) + float(rolls.get("range_add", 0.0))) * float(class_def().get("range_mult", 1.0))
+
+
+var ui_version := 0
 
 
 func set_rune(node) -> void:
+	ui_version += 1
 	cleanup()                        # the old rune's volcano / golem / hive / beetles leave with it
 	rune_gen += 1
 	rune = node
+	orbit.visible = true             # a drag preview never outlives a rune change
 	for ch in orbit.get_children():
 		ch.queue_free()
 	if rune == null:
 		compiled = {}
 		kind = ""
 		return
-	compiled = game.rl.compile_recipe(rune)
+	compiled = Towers.apply(game.rl.compile_recipe(rune), passives, tower_class)
 	rdef = game.spec.runes[rune.rune]
 	kind = rdef.kind
-	hit_ops = compiled.ops.filter(func(o): return not (o.family in ["SummonVolcano", "SummonGolem", "SummonHive", "MeteorCall", "ModifyIncomingDamage"]))
-	summon = null
-	for o in compiled.ops:
-		if o.family in ["SummonVolcano", "SummonGolem", "SummonHive", "MeteorCall"]:
-			summon = o
+	_program()
 	rune_node = GLB.instance("runes/%s_g%d.glb" % [game.color_id(rune.rune), int(rune.grade)])
 	rune_node.scale = Vector3.ONE * RUNE_SCALE
 	orbit.add_child(rune_node)
@@ -106,6 +145,71 @@ func set_rune(node) -> void:
 	timer = 0.3
 
 
+## Changing supports recompiles from the source, never from an already modified program.
+func refresh_program() -> void:
+	ui_version += 1
+	if rune != null:
+		compiled = Towers.apply(game.rl.compile_recipe(rune), passives, tower_class)
+		_program()
+
+
+func _program() -> void:
+	# depth-0 summon / armour ops drive this tower's own summon; grafted (mini) summons stay in the event ops
+	hit_ops = compiled.ops.filter(func(o): return int(o.depth) > 0 or not (o.family in game.rl.SUMMONS or o.family == "ModifyIncomingDamage"))
+	summon = null
+	for o in compiled.ops:
+		if o.family in game.rl.SUMMONS and int(o.depth) == 0:
+			summon = o
+
+
+func configure(cls: String, quality: String, rolled: Dictionary = {}) -> void:
+	tower_class = cls
+	rarity = quality
+	rolls = rolled.duplicate(true)
+	passives.resize(int(Towers.data().rarities[rarity].slots))
+	refresh_program()
+
+
+func class_def() -> Dictionary:
+	# Only the historical default has no class multipliers; explicit classes always use their table.
+	return {} if tower_class == "sharpshooter" and rolls.is_empty() else Towers.data().classes[tower_class]
+
+
+func attack_speed() -> float:
+	var m := Towers.value(passives, "momentum", "mult", 1.0)
+	var ramp := Towers.value(passives, "momentum", "ramp_s", 4.0)
+	return float(class_def().get("attack", 1.0)) * float(rolls.get("attack", 1.0)) * lerpf(1.0, m, clampf(lock_time / ramp, 0.0, 1.0))
+
+
+func power_mult() -> float:
+	var power := float(class_def().get("power", 1.0)) * float(rolls.get("power", 1.0))
+	if Towers.effective(passives).has("blood_oath"):
+		power *= 1.0 + minf(blood_oath, Towers.value(passives, "blood_oath", "cap"))
+	return power
+
+
+func on_kill() -> void:
+	if Towers.effective(passives).has("blood_oath"):
+		blood_oath = maxf(blood_oath, minf(Towers.value(passives, "blood_oath", "cap"), blood_oath + Towers.value(passives, "blood_oath", "per_kill")))
+	var mana := Towers.value(passives, "harvest", "mana")
+	if mana > 0.0:
+		game.add_mana(mana, global_position, "harvest")
+
+
+func _lock(t, dt: float) -> void:
+	var id: int = t.eid if t != null else -1
+	if lock_id != id:
+		lock_id = id
+		lock_time = 0.0
+	elif id >= 0:
+		lock_time += dt
+
+
+func _begin_attack() -> void:
+	attacks += 1
+	game.combat.count("attack.%d" % tid)
+
+
 func _process(dt: float) -> void:
 	bob += dt
 	if rune_node:
@@ -123,7 +227,7 @@ func _process(dt: float) -> void:
 ## (cell-centre distance <= range), exactly the squares shown by the range overlay.
 func in_range() -> Array:
 	var r := range_tiles() + 0.01
-	var es: Array = game.combat.alive().filter(func(e): return Vector2(e.cell() - cell).length() <= r)
+	var es: Array = game.combat.alive().filter(func(e): return Vector2(e.cell() - cell).length() <= r and game.cell_visible(e.cell()))
 	es.sort_custom(func(a, b): return a.s > b.s if a.s != b.s else a.eid < b.eid)
 	return es
 
@@ -136,30 +240,51 @@ func pick():
 	return target
 
 
+## Every attack event of this tower starts at the global hit power (spec "scale": faster, lighter hits).
 func root_ctx() -> Dictionary:
-	return game.combat.ctx_new(tid)
+	var power: float = game.pace("hit_damage") * power_mult()
+	var ctx: Dictionary = game.combat.ctx_new(tid, 0, null, power)
+	var every := int(Towers.value(passives, "echo", "every"))
+	ctx["echo"] = every > 0 and attacks > 0 and attacks % every == 0
+	return ctx
 
 
 func period() -> float:
-	return float(rdef.get("attack_s", game.spec.reference.attack_period_s))
+	return float(rdef.get("attack_s", game.spec.reference.attack_period_s)) / (game.pace("attack_speed") * attack_speed())
 
 
 func step(dt: float) -> void:
 	if rune == null:
 		return
 	timer -= dt
+	if kind in ["projectile", "beam"]:
+		var shape := str(class_def().get("shape", "single"))
+		var tracking: bool = shape == "beam_ramp" or Towers.effective(passives).has("momentum")
+		var t = _attack_target(shape) if tracking else null
+		if tracking:
+			_lock(t, dt)
+		_update_traps(dt)
+		if timer <= 0.0:
+			if not tracking:
+				t = _attack_target(shape)
+			if t != null:
+				_begin_attack()
+				timer = period()
+				_deliver(t)
+		return
+	# Summons and meteors keep their native delivery, including their own target selection.
 	match kind:
-		"projectile", "beam":
-			if timer <= 0.0:
-				var t = pick()
-				if t != null:
-					timer = period()
-					_fire(t)
 		"meteor":
+			var tracking: bool = Towers.effective(passives).has("momentum")
+			var t = pick() if tracking else null
+			if tracking:
+				_lock(t, dt)
 			if timer <= 0.0:
-				var t = pick()
+				if not tracking:
+					t = pick()
 				if t != null:
-					timer = float(summon.params.period)
+					_begin_attack()
+					timer = float(summon.params.period) / (game.pace("attack_speed") * attack_speed())
 					_meteor(t)
 		"volcano":
 			_volcano(dt)
@@ -169,22 +294,83 @@ func step(dt: float) -> void:
 			_hive(dt)
 
 
+func _attack_target(shape: String):
+	if shape in ["volley", "nova", "trap"]:
+		var front := in_range()
+		return front[0] if not front.is_empty() else null
+	return pick()
+
+
+func _deliver(t) -> void:
+	var d := class_def()
+	match str(d.get("shape", "single")):
+		"single", "splash":
+			_fire(t)
+		"volley", "nova":
+			var targets := in_range()
+			for i in mini(targets.size(), int(d.targets)):
+				_fire(targets[i])
+		"beam_ramp":
+			var ctx := root_ctx()
+			ctx.power *= lerpf(float(d.ramp_from), float(d.ramp_to), clampf(lock_time / float(d.ramp_s), 0.0, 1.0))
+			game.vfx.beam(_muzzle(), t.global_position + Vector3(0, 0.45, 0), rdef.element)
+			game.combat.run_event(hit_ops, t, t.tile_pos(), ctx)
+		"trap":
+			_lay_trap(t)
+
+
+func _lay_trap(t) -> void:
+	var d := class_def()
+	if traps.size() >= int(d.trap_cap):
+		return
+	var at: Vector2i = game.wb.world_to_cell(game.path_point(t.s + float(d.trap_ahead)))
+	if traps.any(func(x): return x.cell == at):
+		return
+	# The existing rune model is the trap marker; it is world art, never a generated UI texture.
+	var marker := GLB.instance("runes/%s_g%d.glb" % [game.color_id(rune.rune), int(rune.grade)])
+	game.add_child(marker)
+	marker.position = game.cell_world(at) + Vector3(0, 0.2, 0)
+	marker.scale = Vector3.ONE * 0.18
+	traps.append({"cell": at, "left": float(d.trap_life), "node": marker, "ctx": root_ctx(), "ops": hit_ops})
+
+
+func _update_traps(dt: float) -> void:
+	for trap in traps.duplicate():
+		trap.left -= dt
+		var victim = null
+		for e in game.combat.alive():
+			if e.cell() == trap.cell:
+				victim = e
+				break
+		if trap.left <= 0.0 or victim != null:
+			if victim != null and trap.left > 0.0:
+				game.combat.run_event(trap.ops, victim, victim.tile_pos(), trap.ctx)
+			trap.node.queue_free()
+			traps.erase(trap)
+
+
 func _muzzle() -> Vector3:
 	return global_position + Vector3(0, RUNE_Y, 0)
 
 
 func _fire(t) -> void:
+	var ops := hit_ops
+	var d := class_def()
+	if d.get("shape") == "splash":
+		ops = hit_ops + [{"family": "AreaImpact", "params": {"r": d.radius, "frac": d.fraction}, "slots": {}, "uid": "class.siege", "depth": 0}]
+	var ctx := root_ctx()
+	var g := rune_gen
 	var el: String = rdef.element
 	if kind == "beam":
 		game.vfx.beam(_muzzle(), t.global_position + Vector3(0, 0.45, 0), el)
-		game.combat.run_event(hit_ops, t, t.tile_pos(), root_ctx())
+		game.combat.run_event(ops, t, t.tile_pos(), ctx)
 		return
 	# capture the target's id, not the target: the enemy may be freed while the bolt flies
 	var tid: int = t.get_instance_id()
 	game.vfx.projectile(_muzzle(), t, el, rune.rune, func():
 		var tt = instance_from_id(tid)
-		if tt != null and tt.alive and not tt.leaked:
-			game.combat.run_event(hit_ops, tt, tt.tile_pos(), root_ctx())
+		if is_instance_valid(self) and g == rune_gen and tt != null and tt.alive and not tt.leaked:
+			game.combat.run_event(ops, tt, tt.tile_pos(), ctx)
 	)
 
 
@@ -193,12 +379,14 @@ func _meteor(t) -> void:
 	var lead_raw: Vector3 = game.path_point(t.s + t.base_speed * t.speed_factor(game.now) * float(P.delay) * 0.9)
 	var lead: Vector3 = game.cell_world(game.wb.world_to_cell(lead_raw))     # meteors land on cell centres
 	var g := rune_gen
+	var ctx := root_ctx()
+	var ops := hit_ops
 	game.vfx.meteor(lead, float(P.delay), func():
 		if not is_instance_valid(self) or g != rune_gen:
 			return
 		var at := Vector2(lead.x, lead.z) * 0.5
 		var n = game.combat.nearest(at, {}, 0.45)
-		game.combat.run_event(hit_ops, n, at, root_ctx())
+		game.combat.run_event(ops, n, at, ctx)
 	)
 
 
@@ -213,6 +401,7 @@ func _side_point(t) -> Vector3:
 func _volcano(dt: float) -> void:
 	var P: Dictionary = summon.params
 	if entity == null:
+		_lock(null, 0.0)
 		if timer <= 0.0:
 			var tg := in_range()
 			if not tg.is_empty():
@@ -226,16 +415,19 @@ func _volcano(dt: float) -> void:
 		entity = null
 		timer = 1.0
 		return
+	var vp := Vector2(entity.pos.x, entity.pos.z) * 0.5
+	var near: Array = game.combat.alive().filter(func(e): return (e.tile_pos() - vp).length() <= float(P.reach) and game.cell_visible(e.cell()))
+	near.sort_custom(func(a, b): return (a.tile_pos() - vp).length() < (b.tile_pos() - vp).length())
+	_lock(near[0] if not near.is_empty() else null, dt)
 	if entity.next <= 0.0:
-		entity.next = float(P.period)
-		var vp := Vector2(entity.pos.x, entity.pos.z) * 0.5
-		var near: Array = game.combat.alive().filter(func(e): return (e.tile_pos() - vp).length() <= float(P.reach))
+		entity.next = float(P.period) / (game.pace("attack_speed") * attack_speed())
 		if near.is_empty():
 			return
-		near.sort_custom(func(a, b): return (a.tile_pos() - vp).length() < (b.tile_pos() - vp).length())
+		_begin_attack()
 		var extra: Array = summon.slots.get("extra_blobs", [])
 		game.vfx.eruption(entity.pos)
 		var g := rune_gen
+		var ctx := root_ctx()
 		for i in int(P.blobs):
 			var tgt = near[i % near.size()]
 			var ops: Array = hit_ops + (extra if i > 0 else [])
@@ -243,13 +435,14 @@ func _volcano(dt: float) -> void:
 			game.vfx.lava_blob(entity.pos + Vector3(0, 1.0, 0), tgt, float(P.flight), func():
 				var tt = instance_from_id(tid)
 				if g == rune_gen and tt != null and tt.alive and not tt.leaked:
-					game.combat.run_event(ops, tt, tt.tile_pos(), root_ctx())
+					game.combat.run_event(ops, tt, tt.tile_pos(), ctx)
 			)
 
 
 func _golem(dt: float) -> void:
 	var P: Dictionary = summon.params
 	if entity == null:
+		_lock(null, 0.0)
 		if timer <= 0.0 and not in_range().is_empty():
 			var pos: Vector3 = game.cell_world(game.summon_cell(global_position + Vector3(0, 0, 2.0)))
 			entity = {"pos": pos, "left": float(P.life), "cd": 0.0, "n": 0, "target": null,
@@ -267,6 +460,7 @@ func _golem(dt: float) -> void:
 		t = game.combat.nearest(Vector2(entity.pos.x, entity.pos.z) * 0.5, {}, 4.0)
 		entity.target = t
 	if t == null:
+		_lock(null, 0.0)
 		return
 	var tp: Vector3 = t.global_position
 	var d := Vector3(tp.x - entity.pos.x, 0, tp.z - entity.pos.z)
@@ -276,8 +470,10 @@ func _golem(dt: float) -> void:
 	n.position = entity.pos
 	if d.length() > 0.05:
 		n.rotation.y = atan2(-d.z, d.x)
+	_lock(t, dt)
 	if d.length() <= 1.0 and entity.cd <= 0.0:
-		entity.cd = float(P.attack_s)
+		_begin_attack()
+		entity.cd = float(P.attack_s) / (game.pace("attack_speed") * attack_speed())
 		entity.n += 1
 		game.vfx.punch(n)
 		if float(P.get("slam_r", 0)) > 0 and int(P.get("slam_every", 0)) > 0 and entity.n % int(P.slam_every) == 0:
@@ -295,6 +491,7 @@ func _golem(dt: float) -> void:
 func _hive(dt: float) -> void:
 	var P: Dictionary = summon.params
 	if entity == null:
+		_lock(null, 0.0)
 		if timer <= 0.0:
 			var tg := in_range()
 			if not tg.is_empty():
@@ -317,7 +514,7 @@ func _hive(dt: float) -> void:
 		return
 	var cap := int(P.beetles) + int(entity.extra)
 	if entity.spawn <= 0.0 and beetles.size() < cap:
-		entity.spawn = float(P.spawn_s)
+		entity.spawn = float(P.spawn_s) / attack_speed()
 		_spawn_beetle()
 	var hp := Vector2(entity.pos.x, entity.pos.z) * 0.5
 	var mark = null
@@ -346,7 +543,9 @@ func _hive(dt: float) -> void:
 			if d.length() > 0.3:
 				b.pos += d.normalized() * minf(d.length() - 0.2, float(P.speed) * 2.0 * dt)
 			if d.length() <= 0.6 and b.cd <= 0.0:
-				b.cd = float(P.bite_s)
+				_begin_attack()
+				b.cd = float(P.bite_s) / (game.pace("attack_speed") * attack_speed())
+				game.combat.first_contact(b, t, root_ctx())
 				var was: bool = t.alive
 				game.combat.run_event(hit_ops, t, t.tile_pos(), root_ctx())
 				if was and not t.alive and float(P.get("brood", 0)) > 0 and int(entity.extra) < int(game.spec.budgets.extra_beetles_from_brood):
@@ -354,20 +553,25 @@ func _hive(dt: float) -> void:
 					_spawn_beetle()
 		n.position = b.pos + Vector3(0, sin(game.now * 14.0 + b.ph) * 0.06, 0)
 
+	var primary = mark if mark != null else (beetles[0].t if not beetles.is_empty() else null)
+	_lock(primary, dt)
+
 
 func _spawn_beetle() -> void:
 	var pos: Vector3 = entity.pos + Vector3(0, 0.9, 0)
-	beetles.append({"pos": pos, "cd": 0.0, "t": null, "ph": randf() * 6.0, "node": game.vfx.summon("summons/bug.glb", pos, 0.8, tid)})
-	var subs: Array = summon.slots.get("birth", [])
-	if not subs.is_empty():
-		var hp := Vector2(entity.pos.x, entity.pos.z) * 0.5
-		for e in game.combat.alive():
-			if (e.tile_pos() - hp).length() <= 0.3:
-				game.combat.run_event(subs, e, e.tile_pos(), root_ctx())
+	var b := {"pos": pos, "cd": 0.0, "t": null, "ph": randf() * 6.0, "node": game.vfx.summon("summons/bug.glb", pos, 0.8, tid)}
+	b["pending_birth"] = game.combat.birth_pending(summon, Vector2(pos.x, pos.z) * 0.5, root_ctx())
+	beetles.append(b)
 
 
 ## Remove every summon this tower owns (rune change, sell, unsocket). Safe to call repeatedly.
 func cleanup() -> void:
+	for trap in traps:
+		trap.node.queue_free()
+	traps.clear()
+	lock_id = -1
+	lock_time = 0.0
+	game.combat.minis.clear_owner(tid)
 	if entity != null and entity.has("node"):
 		game.vfx.unsummon(entity.node)
 	for b in beetles:

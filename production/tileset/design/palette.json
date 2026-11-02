@@ -1,0 +1,277 @@
+{
+  "id": "runecraft_terrain_v2",
+  "version": 2,
+  "notes": "v2 sampled from the user's target-art reference (Tower Defense Terrain Guide): saturated grass, peach path with darker edge band, strong blue water with light rim, pale sand, cube bushes. '_b' colours are the alternate checkerboard tile tone that makes the grid readable without drawn lines. v1 kept in design/_superseded/. v2.1: earth/stone ground, levels, box trees, block rocks/bushes, clover flowers (user's second reference). v2.2: yellow-lime canopy rejected by user -> deep leaf greens; pines, earth/stone grounds removed. v2.3: tree colour variants (warm/cool) within the deep-green family; stone mountains removed. v2.4: deeper river (bank walls, glints, deep centre), mountain rock props, tiny grass/flower decor.",
+  "colors": {
+    "grass": {
+      "index": 1,
+      "hex": "#7BC54C",
+      "role": "grass top, tile tone A"
+    },
+    "grass_b": {
+      "index": 2,
+      "hex": "#86CD56",
+      "role": "grass top, tile tone B (checkerboard)"
+    },
+    "grass_dark": {
+      "index": 3,
+      "hex": "#5EA83C",
+      "role": "prop bases"
+    },
+    "soil": {
+      "index": 4,
+      "hex": "#9A6A3C",
+      "role": "tile body / exposed sides"
+    },
+    "dirt": {
+      "index": 5,
+      "hex": "#EDB57B",
+      "role": "path, tone A"
+    },
+    "dirt_b": {
+      "index": 6,
+      "hex": "#F3C08A",
+      "role": "path, tone B (checkerboard)"
+    },
+    "dirt_edge": {
+      "index": 7,
+      "hex": "#D8985D",
+      "role": "2-voxel band along path borders"
+    },
+    "water": {
+      "index": 8,
+      "hex": "#2E98E6",
+      "role": "water main"
+    },
+    "water_light": {
+      "index": 9,
+      "hex": "#58C4F4",
+      "role": "3-voxel rim along banks"
+    },
+    "water_deep": {
+      "index": 10,
+      "hex": "#1F7FD0",
+      "role": "deep centre band"
+    },
+    "riverbed": {
+      "index": 11,
+      "hex": "#23649A",
+      "role": "submerged bed (hidden)"
+    },
+    "sand": {
+      "index": 12,
+      "hex": "#F1D79E",
+      "role": "bank strip"
+    },
+    "sand_shadow": {
+      "index": 13,
+      "hex": "#DDBF84",
+      "role": "spare"
+    },
+    "wood": {
+      "index": 14,
+      "hex": "#A86D3E",
+      "role": "planks"
+    },
+    "wood_light": {
+      "index": 15,
+      "hex": "#BF8350",
+      "role": "alternate planks"
+    },
+    "wood_dark": {
+      "index": 16,
+      "hex": "#6B4325",
+      "role": "rails, posts, beams"
+    },
+    "stone": {
+      "index": 17,
+      "hex": "#BCBCC6",
+      "role": "stone cubes"
+    },
+    "stone_dark": {
+      "index": 18,
+      "hex": "#8F8F9C",
+      "role": "stone footing"
+    },
+    "leaf": {
+      "index": 19,
+      "hex": "#3C9A3A",
+      "role": "bush cubes, stems, reeds"
+    },
+    "petal_white": {
+      "index": 20,
+      "hex": "#FAFAF2",
+      "role": "flower"
+    },
+    "petal_yellow": {
+      "index": 21,
+      "hex": "#FFD24A",
+      "role": "flower centre"
+    },
+    "petal_pink": {
+      "index": 22,
+      "hex": "#F59AB4",
+      "role": "spare"
+    },
+    "petal_blue": {
+      "index": 23,
+      "hex": "#3E9FE8",
+      "role": "blue flower"
+    },
+    "reed_tip": {
+      "index": 24,
+      "hex": "#B5874F",
+      "role": "cattail head"
+    },
+    "marker_rune": {
+      "index": 25,
+      "hex": "#7FE3F0",
+      "role": "rune accent on marker"
+    },
+    "bush_top": {
+      "index": 26,
+      "hex": "#55B548",
+      "role": "lit top of bush cubes"
+    },
+    "grass_light": {
+      "index": 27,
+      "hex": "#9AD86A",
+      "role": "small grass cubes"
+    },
+    "pine": {
+      "index": 28,
+      "hex": "#2F7D35",
+      "role": "tree tier sides (deep)"
+    },
+    "stone_light": {
+      "index": 29,
+      "hex": "#D6D5DE",
+      "role": "lit top of large boulders"
+    },
+    "canopy_light": {
+      "index": 30,
+      "hex": "#5BB64C",
+      "role": "lit top of tree tiers"
+    },
+    "earth": {
+      "index": 31,
+      "hex": "#9C6A4B",
+      "role": "earth ground top, tone A"
+    },
+    "earth_b": {
+      "index": 32,
+      "hex": "#A67355",
+      "role": "earth ground top, tone B"
+    },
+    "earth_dark": {
+      "index": 33,
+      "hex": "#7E5239",
+      "role": "earth specks / cliff soil"
+    },
+    "rock": {
+      "index": 34,
+      "hex": "#A9A9B4",
+      "role": "stone ground top, tone A"
+    },
+    "rock_b": {
+      "index": 35,
+      "hex": "#B2B2BD",
+      "role": "stone ground top, tone B"
+    },
+    "rock_dark": {
+      "index": 36,
+      "hex": "#85858F",
+      "role": "stone strata / cracks"
+    },
+    "lime": {
+      "index": 37,
+      "hex": "#3F9C45",
+      "role": "box-tree canopy sides (deep leaf green; was yellow-lime, rejected)"
+    },
+    "lime_light": {
+      "index": 38,
+      "hex": "#59B652",
+      "role": "box-tree canopy top"
+    },
+    "lime_dark": {
+      "index": 39,
+      "hex": "#2D7E3A",
+      "role": "box-tree canopy band and specks"
+    },
+    "trunk": {
+      "index": 40,
+      "hex": "#8E5634",
+      "role": "box-tree trunk"
+    },
+    "petal_red": {
+      "index": 41,
+      "hex": "#E2382A",
+      "role": "red flower"
+    },
+    "bush_bright": {
+      "index": 42,
+      "hex": "#5EC12A",
+      "role": "block bush"
+    },
+    "bush_bright_dark": {
+      "index": 43,
+      "hex": "#45A11F",
+      "role": "block bush shade / clover"
+    },
+    "leafw": {
+      "index": 44,
+      "hex": "#4CA43E",
+      "role": "warm tree variant sides"
+    },
+    "leafw_light": {
+      "index": 45,
+      "hex": "#68BC4B",
+      "role": "warm tree variant top"
+    },
+    "leafw_dark": {
+      "index": 46,
+      "hex": "#378332",
+      "role": "warm tree variant band"
+    },
+    "leafc": {
+      "index": 47,
+      "hex": "#37934E",
+      "role": "cool tree variant sides"
+    },
+    "leafc_light": {
+      "index": 48,
+      "hex": "#4FAD60",
+      "role": "cool tree variant top"
+    },
+    "leafc_dark": {
+      "index": 49,
+      "hex": "#28743D",
+      "role": "cool tree variant band"
+    },
+    "bank_wall": {
+      "index": 50,
+      "hex": "#B3A58E",
+      "role": "river bank wall (visible channel depth)"
+    },
+    "water_glint": {
+      "index": 51,
+      "hex": "#8FDDF7",
+      "role": "short flow highlight streaks"
+    },
+    "moss": {
+      "index": 52,
+      "hex": "#5BAF3C",
+      "role": "moss cubes on rock masses"
+    },
+    "grass_tiny": {
+      "index": 53,
+      "hex": "#9BD964",
+      "role": "tiny grass tuft blades"
+    },
+    "plank_seam": {
+      "index": 54,
+      "hex": "#7E5130",
+      "role": "thin seam between bridge boards (walkable wood)"
+    }
+  }
+}

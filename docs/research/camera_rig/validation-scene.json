@@ -1,0 +1,4 @@
+Godot Engine v4.7.2.stable.arch_linux.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+
+[INFO] Operation: inspect_scene
+{"base_scene_path":"","connection_count":0,"connections":[],"dependencies":["res://demo.gd","res://camera_rig.gd"],"node_count":3,"nodes":[{"groups":[],"index":0,"instance_placeholder":"","name":"CameraDemo","owner_path":"","path":".","sibling_index":-1,"type":"Node3D"},{"groups":[],"index":1,"instance_placeholder":"","name":"CameraRig","owner_path":".","path":"./CameraRig","sibling_index":-1,"type":"Node3D"},{"groups":[],"index":2,"instance_placeholder":"","name":"Camera3D","owner_path":".","path":"./CameraRig/Camera3D","sibling_index":-1,"type":"Camera3D"}],"scene_path":"res://demo.tscn","uid":""}

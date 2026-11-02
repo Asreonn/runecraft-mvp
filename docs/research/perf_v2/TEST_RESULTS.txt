@@ -1,0 +1,37 @@
+Godot: bash tests/run.sh (exit 0)
+FILE_RESULT test_perf_v2.gd 186/186
+FILE_RESULT test_perf_vfx.gd 14/14
+2808/2808 checks passed
+SUITE_EXIT_CODE=0
+
+Python: bash tests/python/run.sh (exit 0)
+182/182 passed
+Ran 10 tests in 0.008s
+OK
+monotone (v2): 403 additions, 0 drops > 2%, worst 0.00%
+compiler parity: 2185/2185 recipes passed
+
+Headless world pool (exit 0)
+WORLD_POOL_REGRESSION: 44/44 checks passed
+
+Sandbox exact A/B (exit 0)
+SANDBOX_IDENTICAL combo d6e6bf223d737e66b1db0d388606c286ce404d415d2b945e16761fd6d6341d64
+SANDBOX_IDENTICAL waves 19882c20bbb836759584ec93ed1b5a963efaf73650381ef409e418b9efb4c1f1
+SANDBOX_IDENTICAL mini-large c2b105bb7bf6b929ca09544de87c7497d00fea92ed00d162ba894e1b42fb710d
+BASELINE_SOURCE_UNCHANGED 1969
+
+Sandbox wrapper combo (exit 0)
+SANDBOX_RESULT_OK: /home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo/tests/artifacts/perf-v2-combo.json
+
+Sandbox wrapper waves (exit 0)
+SANDBOX_RESULT_OK: /home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo/tests/artifacts/perf-v2-waves.json
+
+Host gates (not passes)
+RENDERED_EXIT_CODE=1
+failed to find physical device
+IMPORT_EXIT_CODE=1
+ERROR: Condition "_sock == -1" is true. Returning: FAILED
+ERROR: Condition "err != OK" is true. Returning: ERR_CANT_CREATE
+LAYOUT_EXIT_CODE=1
+FileNotFoundError: [Errno 2] No such file or directory: '/home/asreonn/uwu/Scripts/games/godot/project-TD/work/perf_v2/repo/production/specs/asset_manifest.json'
+STATIC_LINT_EXIT_CODE=0; errors=0; warnings=3; parse_errors=0 (same as baseline)

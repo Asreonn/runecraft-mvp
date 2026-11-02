@@ -1,0 +1,82 @@
+{
+ "damage": {
+  "dps": 12.05,
+  "total": 964.7
+ },
+ "density": {
+  "alive_avg": 48.44,
+  "enemies_in_tower_range_avg": 12.04,
+  "gap_tiles_avg": 0.82,
+  "neighbours_within_chain_range_avg": 4.55
+ },
+ "enemies": {
+  "alive_end": 64,
+  "hp_base": 84.0,
+  "kill_rate_per_s": 0.06,
+  "killed": 5,
+  "leaked": 39,
+  "spawned": 108
+ },
+ "events": {
+  "dmg.ice": 241.06,
+  "dmg.light": 723.6,
+  "freeze": 8.0,
+  "freeze.depth1": 8.0,
+  "kill": 5.0,
+  "kill_after_thaw": 5.0,
+  "leak": 39.0,
+  "real_damage": 963.46,
+  "real_damage.ice": 241.06,
+  "real_damage.light": 722.4,
+  "status.blind": 62.0,
+  "status.blind.depth0": 62.0,
+  "status.cold": 62.0,
+  "status.cold.depth1": 62.0,
+  "status.slow": 62.0,
+  "status.slow.depth1": 62.0,
+  "tower.0": 964.66
+ },
+ "experiment": {
+  "_research": {
+   "intent": "Karşı-mekanik olmayan sandbox: iyileşme/miss olayı yok; mevcut yetenek aşılama davranışını kaydet.",
+   "prototype": "all prototype behavior flags off; original stats"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 84.0,
+   "interval": 5.1,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 6.0,
+   "pack_gap": 0.18
+  },
+  "seed": 3.0,
+  "spec": {},
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "light2{dazzle:[ice3]}"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {},
+ "real_damage_dps": 12.04,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "damage": 964.7,
+   "dps": 12.05,
+   "path_s": 8.5,
+   "recipe": "light2{dazzle:[ice3]}"
+  }
+ ]
+}

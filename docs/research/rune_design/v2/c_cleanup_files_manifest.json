@@ -1,0 +1,878 @@
+{
+  "keep": [
+    "./README.md",
+    "./TODO.md",
+    "./assets/.gdignore",
+    "./assets/props/deco_boulder_large.glb",
+    "./assets/props/deco_bush_block_a.glb",
+    "./assets/props/deco_bush_block_b.glb",
+    "./assets/props/deco_bush_block_c.glb",
+    "./assets/props/deco_bush_single.glb",
+    "./assets/props/deco_flower_clover_blue.glb",
+    "./assets/props/deco_flower_clover_red.glb",
+    "./assets/props/deco_flower_clover_white.glb",
+    "./assets/props/deco_flower_tiny_white.glb",
+    "./assets/props/deco_flower_tiny_yellow.glb",
+    "./assets/props/deco_grass_tiny.glb",
+    "./assets/props/deco_log_short.glb",
+    "./assets/props/deco_reeds.glb",
+    "./assets/props/deco_rock_block_a.glb",
+    "./assets/props/deco_rock_block_b.glb",
+    "./assets/props/deco_rock_block_c.glb",
+    "./assets/props/deco_rock_mountain_a.glb",
+    "./assets/props/deco_rock_mountain_b.glb",
+    "./assets/props/deco_rock_outcrop.glb",
+    "./assets/props/deco_stone_pair.glb",
+    "./assets/props/deco_tree_box_big.glb",
+    "./assets/props/deco_tree_box_big_cool.glb",
+    "./assets/props/deco_tree_box_big_warm.glb",
+    "./assets/props/deco_tree_box_side.glb",
+    "./assets/props/deco_tree_box_side_cool.glb",
+    "./assets/props/deco_tree_box_side_warm.glb",
+    "./assets/props/deco_tree_box_small.glb",
+    "./assets/props/deco_tree_box_small_cool.glb",
+    "./assets/props/deco_tree_box_small_warm.glb",
+    "./assets/props/deco_tree_box_tall.glb",
+    "./assets/props/deco_tree_box_tall_cool.glb",
+    "./assets/props/deco_tree_box_tall_warm.glb",
+    "./assets/props/deco_tree_cubes_a.glb",
+    "./assets/props/deco_tree_cubes_a_cool.glb",
+    "./assets/props/deco_tree_cubes_a_warm.glb",
+    "./assets/props/deco_tree_cubes_b.glb",
+    "./assets/props/deco_tree_cubes_b_cool.glb",
+    "./assets/props/deco_tree_cubes_b_warm.glb",
+    "./assets/props/deco_tree_cubes_c.glb",
+    "./assets/props/deco_tree_cubes_c_cool.glb",
+    "./assets/props/deco_tree_cubes_c_warm.glb",
+    "./assets/props/deco_tree_round.glb",
+    "./assets/props/deco_tree_round_cool.glb",
+    "./assets/props/deco_tree_round_warm.glb",
+    "./assets/runes/ates_g1.glb",
+    "./assets/runes/ates_g2.glb",
+    "./assets/runes/ates_g3.glb",
+    "./assets/runes/ates_g4.glb",
+    "./assets/runes/ates_g5.glb",
+    "./assets/runes/buz_g1.glb",
+    "./assets/runes/buz_g2.glb",
+    "./assets/runes/buz_g3.glb",
+    "./assets/runes/buz_g4.glb",
+    "./assets/runes/buz_g5.glb",
+    "./assets/runes/elektrik_g1.glb",
+    "./assets/runes/elektrik_g2.glb",
+    "./assets/runes/elektrik_g3.glb",
+    "./assets/runes/elektrik_g4.glb",
+    "./assets/runes/elektrik_g5.glb",
+    "./assets/runes/golem_g1.glb",
+    "./assets/runes/golem_g2.glb",
+    "./assets/runes/golem_g3.glb",
+    "./assets/runes/golem_g4.glb",
+    "./assets/runes/golem_g5.glb",
+    "./assets/runes/isik_g1.glb",
+    "./assets/runes/isik_g2.glb",
+    "./assets/runes/isik_g3.glb",
+    "./assets/runes/isik_g4.glb",
+    "./assets/runes/isik_g5.glb",
+    "./assets/runes/kan_g1.glb",
+    "./assets/runes/kan_g2.glb",
+    "./assets/runes/kan_g3.glb",
+    "./assets/runes/kan_g4.glb",
+    "./assets/runes/kan_g5.glb",
+    "./assets/runes/kovan_g1.glb",
+    "./assets/runes/kovan_g2.glb",
+    "./assets/runes/kovan_g3.glb",
+    "./assets/runes/kovan_g4.glb",
+    "./assets/runes/kovan_g5.glb",
+    "./assets/runes/mana_g1.glb",
+    "./assets/runes/mana_g2.glb",
+    "./assets/runes/mana_g3.glb",
+    "./assets/runes/mana_g4.glb",
+    "./assets/runes/mana_g5.glb",
+    "./assets/runes/meteor_g1.glb",
+    "./assets/runes/meteor_g2.glb",
+    "./assets/runes/meteor_g3.glb",
+    "./assets/runes/meteor_g4.glb",
+    "./assets/runes/meteor_g5.glb",
+    "./assets/runes/su_g1.glb",
+    "./assets/runes/su_g2.glb",
+    "./assets/runes/su_g3.glb",
+    "./assets/runes/su_g4.glb",
+    "./assets/runes/su_g5.glb",
+    "./assets/runes/tas_g1.glb",
+    "./assets/runes/tas_g2.glb",
+    "./assets/runes/tas_g3.glb",
+    "./assets/runes/tas_g4.glb",
+    "./assets/runes/tas_g5.glb",
+    "./assets/runes/volkan_g1.glb",
+    "./assets/runes/volkan_g2.glb",
+    "./assets/runes/volkan_g3.glb",
+    "./assets/runes/volkan_g4.glb",
+    "./assets/runes/volkan_g5.glb",
+    "./assets/runes/zehir_g1.glb",
+    "./assets/runes/zehir_g2.glb",
+    "./assets/runes/zehir_g3.glb",
+    "./assets/runes/zehir_g4.glb",
+    "./assets/runes/zehir_g5.glb",
+    "./assets/summons/bug.glb",
+    "./assets/summons/golem.glb",
+    "./assets/summons/hive.glb",
+    "./assets/summons/lava_blob.glb",
+    "./assets/summons/meteor_rock.glb",
+    "./assets/summons/volcano.glb",
+    "./assets/tiles/bridge_crossing.glb",
+    "./assets/tiles/bridge_crossing_b.glb",
+    "./assets/tiles/grass.glb",
+    "./assets/tiles/grass_b.glb",
+    "./assets/tiles/path_corner.glb",
+    "./assets/tiles/path_corner_b.glb",
+    "./assets/tiles/path_end.glb",
+    "./assets/tiles/path_end_b.glb",
+    "./assets/tiles/path_straight.glb",
+    "./assets/tiles/path_straight_b.glb",
+    "./assets/tiles/path_straight_specks.glb",
+    "./assets/tiles/path_straight_specks_b.glb",
+    "./assets/tiles/plateau_grass_l1.glb",
+    "./assets/tiles/plateau_grass_l1_b.glb",
+    "./assets/tiles/river_corner.glb",
+    "./assets/tiles/river_corner_b.glb",
+    "./assets/tiles/river_straight.glb",
+    "./assets/tiles/river_straight_b.glb",
+    "./assets/tiles/stairs_stone.glb",
+    "./assets/tiles/stairs_stone_b.glb",
+    "./assets/ui/bar_hp.png",
+    "./assets/ui/bar_mana.png",
+    "./assets/ui/bar_stone.png",
+    "./assets/ui/btn_bad_hover.png",
+    "./assets/ui/btn_bad_normal.png",
+    "./assets/ui/btn_bad_pressed.png",
+    "./assets/ui/btn_disabled.png",
+    "./assets/ui/btn_gold_hover.png",
+    "./assets/ui/btn_gold_normal.png",
+    "./assets/ui/btn_gold_pressed.png",
+    "./assets/ui/btn_hover.png",
+    "./assets/ui/btn_normal.png",
+    "./assets/ui/btn_pressed.png",
+    "./assets/ui/btn_rune_hover.png",
+    "./assets/ui/btn_rune_normal.png",
+    "./assets/ui/btn_rune_pressed.png",
+    "./assets/ui/card_tower.png",
+    "./assets/ui/chip.png",
+    "./assets/ui/chip_bad.png",
+    "./assets/ui/chip_rune.png",
+    "./assets/ui/coin_active.png",
+    "./assets/ui/coin_hover.png",
+    "./assets/ui/coin_normal.png",
+    "./assets/ui/craft_circle.png",
+    "./assets/ui/icon_castle.png",
+    "./assets/ui/icon_craft.png",
+    "./assets/ui/icon_enemy.png",
+    "./assets/ui/icon_exit.png",
+    "./assets/ui/icon_gear.png",
+    "./assets/ui/icon_hourglass.png",
+    "./assets/ui/icon_load.png",
+    "./assets/ui/icon_mana.png",
+    "./assets/ui/icon_menu.png",
+    "./assets/ui/icon_pause.png",
+    "./assets/ui/icon_play.png",
+    "./assets/ui/icon_save.png",
+    "./assets/ui/icon_shop.png",
+    "./assets/ui/icon_stone.png",
+    "./assets/ui/icon_tower.png",
+    "./assets/ui/panel_right.png",
+    "./assets/ui/rune_blood_g1.png",
+    "./assets/ui/rune_blood_g2.png",
+    "./assets/ui/rune_blood_g3.png",
+    "./assets/ui/rune_blood_g4.png",
+    "./assets/ui/rune_blood_g5.png",
+    "./assets/ui/rune_electric_g1.png",
+    "./assets/ui/rune_electric_g2.png",
+    "./assets/ui/rune_electric_g3.png",
+    "./assets/ui/rune_electric_g4.png",
+    "./assets/ui/rune_electric_g5.png",
+    "./assets/ui/rune_fire_g1.png",
+    "./assets/ui/rune_fire_g2.png",
+    "./assets/ui/rune_fire_g3.png",
+    "./assets/ui/rune_fire_g4.png",
+    "./assets/ui/rune_fire_g5.png",
+    "./assets/ui/rune_golem_g1.png",
+    "./assets/ui/rune_golem_g2.png",
+    "./assets/ui/rune_golem_g3.png",
+    "./assets/ui/rune_golem_g4.png",
+    "./assets/ui/rune_golem_g5.png",
+    "./assets/ui/rune_hive_g1.png",
+    "./assets/ui/rune_hive_g2.png",
+    "./assets/ui/rune_hive_g3.png",
+    "./assets/ui/rune_hive_g4.png",
+    "./assets/ui/rune_hive_g5.png",
+    "./assets/ui/rune_ice_g1.png",
+    "./assets/ui/rune_ice_g2.png",
+    "./assets/ui/rune_ice_g3.png",
+    "./assets/ui/rune_ice_g4.png",
+    "./assets/ui/rune_ice_g5.png",
+    "./assets/ui/rune_light_g1.png",
+    "./assets/ui/rune_light_g2.png",
+    "./assets/ui/rune_light_g3.png",
+    "./assets/ui/rune_light_g4.png",
+    "./assets/ui/rune_light_g5.png",
+    "./assets/ui/rune_mana_g1.png",
+    "./assets/ui/rune_mana_g2.png",
+    "./assets/ui/rune_mana_g3.png",
+    "./assets/ui/rune_mana_g4.png",
+    "./assets/ui/rune_mana_g5.png",
+    "./assets/ui/rune_meteor_g1.png",
+    "./assets/ui/rune_meteor_g2.png",
+    "./assets/ui/rune_meteor_g3.png",
+    "./assets/ui/rune_meteor_g4.png",
+    "./assets/ui/rune_meteor_g5.png",
+    "./assets/ui/rune_poison_g1.png",
+    "./assets/ui/rune_poison_g2.png",
+    "./assets/ui/rune_poison_g3.png",
+    "./assets/ui/rune_poison_g4.png",
+    "./assets/ui/rune_poison_g5.png",
+    "./assets/ui/rune_stone_g1.png",
+    "./assets/ui/rune_stone_g2.png",
+    "./assets/ui/rune_stone_g3.png",
+    "./assets/ui/rune_stone_g4.png",
+    "./assets/ui/rune_stone_g5.png",
+    "./assets/ui/rune_volcano_g1.png",
+    "./assets/ui/rune_volcano_g2.png",
+    "./assets/ui/rune_volcano_g3.png",
+    "./assets/ui/rune_volcano_g4.png",
+    "./assets/ui/rune_volcano_g5.png",
+    "./assets/ui/rune_water_g1.png",
+    "./assets/ui/rune_water_g2.png",
+    "./assets/ui/rune_water_g3.png",
+    "./assets/ui/rune_water_g4.png",
+    "./assets/ui/rune_water_g5.png",
+    "./assets/ui/slot_drop.png",
+    "./assets/ui/slot_hover.png",
+    "./assets/ui/slot_normal.png",
+    "./assets/ui/slot_output.png",
+    "./assets/ui/slot_selected.png",
+    "./assets/ui/tab_active.png",
+    "./assets/ui/tab_hover.png",
+    "./assets/ui/tab_idle.png",
+    "./assets/ui/vfx_glow.png",
+    "./assets/ui/vfx_ring.png",
+    "./assets/ui/vfx_spark.png",
+    "./assets/ui/well.png",
+    "./assets/units/castle.glb",
+    "./assets/units/enemy_boss.glb",
+    "./assets/units/enemy_brute.glb",
+    "./assets/units/enemy_fast.glb",
+    "./assets/units/enemy_normal.glb",
+    "./assets/units/tower.glb",
+    "./data/prop_meta.json",
+    "./data/rune_colors_v4.json",
+    "./data/rune_mechanics_v1.json",
+    "./fonts/.gdignore",
+    "./fonts/Cinzel-Variable.ttf",
+    "./fonts/NotoSans-Bold.ttf",
+    "./fonts/NotoSans-Medium.ttf",
+    "./fonts/NotoSans-Regular.ttf",
+    "./fonts/OFL-Cinzel.txt",
+    "./main.tscn",
+    "./project.godot",
+    "./scripts/camera_rig.gd",
+    "./scripts/combat.gd",
+    "./scripts/enemy.gd",
+    "./scripts/game.gd",
+    "./scripts/glb.gd",
+    "./scripts/grid_overlay.gd",
+    "./scripts/locale/en.json",
+    "./scripts/locale/tr.json",
+    "./scripts/map_gen.gd",
+    "./scripts/rune_lib.gd",
+    "./scripts/tower.gd",
+    "./scripts/vfx.gd",
+    "./scripts/world_builder.gd",
+    "./shaders/runecraft_post.gdshader",
+    "./ui/bar.gd",
+    "./ui/craft_table.gd",
+    "./ui/drag_preview.gd",
+    "./ui/hud.gd",
+    "./ui/rune_icon.gd",
+    "./ui/skin.gd",
+    "./ui/slot.gd",
+    "./ui/style.gd",
+    "./ui/tex_box.gd",
+    "./ui/world_input.gd",
+    "./ui_design/penpot_stone_v4.js",
+    "./ui_design/pull_penpot_exports.sh"
+  ],
+  "drop": [
+    {
+      "path": "./assets/props/deco_bush_cluster.glb",
+      "reason": "Not selected by any prop list or explicit placement in map_gen.gd; no other runtime loader requests this prop."
+    },
+    {
+      "path": "./assets/props/deco_bush_stack.glb",
+      "reason": "Not selected by any prop list or explicit placement in map_gen.gd; no other runtime loader requests this prop."
+    },
+    {
+      "path": "./assets/props/deco_crate.glb",
+      "reason": "Not selected by any prop list or explicit placement in map_gen.gd; no other runtime loader requests this prop."
+    },
+    {
+      "path": "./assets/props/deco_fence.glb",
+      "reason": "Not selected by any prop list or explicit placement in map_gen.gd; no other runtime loader requests this prop."
+    },
+    {
+      "path": "./assets/props/deco_flower_pair.glb",
+      "reason": "Not selected by any prop list or explicit placement in map_gen.gd; no other runtime loader requests this prop."
+    },
+    {
+      "path": "./assets/props/deco_flower_single.glb",
+      "reason": "Not selected by any prop list or explicit placement in map_gen.gd; no other runtime loader requests this prop."
+    },
+    {
+      "path": "./assets/props/deco_grass_cube.glb",
+      "reason": "Not selected by any prop list or explicit placement in map_gen.gd; no other runtime loader requests this prop."
+    },
+    {
+      "path": "./assets/props/deco_stone_cube.glb",
+      "reason": "Not selected by any prop list or explicit placement in map_gen.gd; no other runtime loader requests this prop."
+    },
+    {
+      "path": "./assets/props/deco_wood_marker.glb",
+      "reason": "Not selected by any prop list or explicit placement in map_gen.gd; no other runtime loader requests this prop."
+    },
+    {
+      "path": "./assets/tiles/bridge_crossing_posts.glb",
+      "reason": "No _tile_v2 branch constructs this tile id; bridge uses bridge_crossing and water uses river_straight/river_corner, including _b tone variants."
+    },
+    {
+      "path": "./assets/tiles/bridge_crossing_posts_b.glb",
+      "reason": "No _tile_v2 branch constructs this tile id; bridge uses bridge_crossing and water uses river_straight/river_corner, including _b tone variants."
+    },
+    {
+      "path": "./assets/tiles/path_cross.glb",
+      "reason": "Unreachable CANONICAL entry: _valid_path rejects repeated cells and nonconsecutive neighbours; _route_masks emits only endpoints or two-neighbour path cells, never a T/cross."
+    },
+    {
+      "path": "./assets/tiles/path_cross_b.glb",
+      "reason": "Unreachable CANONICAL entry: _valid_path rejects repeated cells and nonconsecutive neighbours; _route_masks emits only endpoints or two-neighbour path cells, never a T/cross."
+    },
+    {
+      "path": "./assets/tiles/path_t.glb",
+      "reason": "Unreachable CANONICAL entry: _valid_path rejects repeated cells and nonconsecutive neighbours; _route_masks emits only endpoints or two-neighbour path cells, never a T/cross."
+    },
+    {
+      "path": "./assets/tiles/path_t_b.glb",
+      "reason": "Unreachable CANONICAL entry: _valid_path rejects repeated cells and nonconsecutive neighbours; _route_masks emits only endpoints or two-neighbour path cells, never a T/cross."
+    },
+    {
+      "path": "./assets/tiles/river_cross.glb",
+      "reason": "_tile_v2 selects only river_straight or river_corner for water; this WATER dictionary entry is never used to construct a tile id."
+    },
+    {
+      "path": "./assets/tiles/river_cross_b.glb",
+      "reason": "_tile_v2 selects only river_straight or river_corner for water; this WATER dictionary entry is never used to construct a tile id."
+    },
+    {
+      "path": "./assets/tiles/river_end.glb",
+      "reason": "_tile_v2 selects only river_straight or river_corner for water; this WATER dictionary entry is never used to construct a tile id."
+    },
+    {
+      "path": "./assets/tiles/river_end_b.glb",
+      "reason": "_tile_v2 selects only river_straight or river_corner for water; this WATER dictionary entry is never used to construct a tile id."
+    },
+    {
+      "path": "./assets/tiles/river_landing.glb",
+      "reason": "No _tile_v2 branch constructs this tile id; bridge uses bridge_crossing and water uses river_straight/river_corner, including _b tone variants."
+    },
+    {
+      "path": "./assets/tiles/river_landing_b.glb",
+      "reason": "No _tile_v2 branch constructs this tile id; bridge uses bridge_crossing and water uses river_straight/river_corner, including _b tone variants."
+    },
+    {
+      "path": "./assets/tiles/river_t.glb",
+      "reason": "_tile_v2 selects only river_straight or river_corner for water; this WATER dictionary entry is never used to construct a tile id."
+    },
+    {
+      "path": "./assets/tiles/river_t_b.glb",
+      "reason": "_tile_v2 selects only river_straight or river_corner for water; this WATER dictionary entry is never used to construct a tile id."
+    },
+    {
+      "path": "./assets/ui/bar_wave.png",
+      "reason": "HUD instantiates only hp, mana and stone bars; wave counter is a Label, never Bar.new(\"wave\")."
+    },
+    {
+      "path": "./assets/ui/icon_speed.png",
+      "reason": "Speed controls use text (1x/2x/3x) with no speed icon; no icon helper call requests speed."
+    },
+    {
+      "path": "./assets/ui/panel_9slice.png",
+      "reason": "Only mentioned as slicing metadata in skin.NINE; no tex/box caller requests this texture. HUD uses panel_right and card_tower."
+    },
+    {
+      "path": "./assets/ui/vfx_burst.png",
+      "reason": "No runtime tex/box/sprite caller requests this texture; VFX sprite requests are only vfx_ring, vfx_glow and vfx_spark. Matching function names do not load PNGs."
+    },
+    {
+      "path": "./assets/ui/vfx_glyphs.png",
+      "reason": "No runtime tex/box/sprite caller requests this texture; VFX sprite requests are only vfx_ring, vfx_glow and vfx_spark. Matching function names do not load PNGs."
+    },
+    {
+      "path": "./assets/ui/vfx_puff.png",
+      "reason": "No runtime tex/box/sprite caller requests this texture; VFX sprite requests are only vfx_ring, vfx_glow and vfx_spark. Matching function names do not load PNGs."
+    },
+    {
+      "path": "./assets/ui/vfx_shard.png",
+      "reason": "No runtime tex/box/sprite caller requests this texture; VFX sprite requests are only vfx_ring, vfx_glow and vfx_spark. Matching function names do not load PNGs."
+    },
+    {
+      "path": "./fonts/NotoSerifDisplay-Bold.ttf",
+      "reason": "Unreachable head-font mapping in style.font(): the head branch always caches Cinzel before the fallback dictionary can be evaluated for head. Other kinds use NotoSans."
+    },
+    {
+      "path": "./generated/.gdignore",
+      "reason": "Generated VOX source or importer marker for generated sources; runtime loads units/*.glb and never opens generated/."
+    },
+    {
+      "path": "./generated/castle.vox",
+      "reason": "Generated VOX source or importer marker for generated sources; runtime loads units/*.glb and never opens generated/."
+    },
+    {
+      "path": "./generated/enemy_boss.vox",
+      "reason": "Generated VOX source or importer marker for generated sources; runtime loads units/*.glb and never opens generated/."
+    },
+    {
+      "path": "./generated/enemy_brute.vox",
+      "reason": "Generated VOX source or importer marker for generated sources; runtime loads units/*.glb and never opens generated/."
+    },
+    {
+      "path": "./generated/enemy_fast.vox",
+      "reason": "Generated VOX source or importer marker for generated sources; runtime loads units/*.glb and never opens generated/."
+    },
+    {
+      "path": "./generated/enemy_normal.vox",
+      "reason": "Generated VOX source or importer marker for generated sources; runtime loads units/*.glb and never opens generated/."
+    },
+    {
+      "path": "./pipeline/.gdignore",
+      "reason": "Out-of-folder-dependent asset generator (or its importer marker); excluded by cleanup scope and not needed to run the MVP."
+    },
+    {
+      "path": "./pipeline/mvp_kit.py",
+      "reason": "Out-of-folder-dependent asset generator (or its importer marker); excluded by cleanup scope and not needed to run the MVP."
+    },
+    {
+      "path": "./tests/poly_test.gd",
+      "reason": "Scratch test, not referenced by main.tscn or the supplied runtime script graph; explicitly excluded from the clean MVP."
+    },
+    {
+      "path": "./ui/frame.gd",
+      "reason": "Legacy procedural UI class with no preload/load/instantiation in the supplied runtime script graph; current HUD uses Penpot exports."
+    },
+    {
+      "path": "./ui/glyph.gd",
+      "reason": "Legacy procedural UI class with no preload/load/instantiation in the supplied runtime script graph; current HUD uses Penpot exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/build_ui_kit.py",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/icons_bundle.json",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/kit.json",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/kit_contact.png",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/serve_cors.py",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/stone_v4.py",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/bar_hp.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/bar_mana.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/bar_stone.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/bar_wave.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/bar_well.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/btn_bad_disabled.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/btn_bad_hover.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/btn_bad_normal.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/btn_bad_pressed.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/btn_disabled.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/btn_gold_disabled.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/btn_gold_hover.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/btn_gold_normal.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/btn_gold_pressed.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/btn_good_disabled.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/btn_good_hover.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/btn_good_normal.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/btn_good_pressed.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/btn_hover.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/btn_normal.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/btn_pressed.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/chip.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/chip_bad.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/chip_rune.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/coin_active.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/coin_hover.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/coin_normal.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/craft_circle.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/icon_castle.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/icon_craft.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/icon_enemy.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/icon_exit.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/icon_gear.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/icon_hourglass.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/icon_load.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/icon_lock.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/icon_mana.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/icon_menu.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/icon_pause.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/icon_play.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/icon_save.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/icon_shop.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/icon_speed.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/icon_stone.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/icon_tower.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/inset.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/panel.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/panel_plain.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/slot_drop.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/slot_hover.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/slot_normal.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/slot_output.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/slot_selected.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/tab_active.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/tab_hover.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/tab_idle.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/tooltip.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/vfx_burst.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/vfx_glow.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/vfx_glyphs.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/vfx_puff.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/vfx_ring.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/svg/vfx_spark.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/v4_preview.png",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/v4_tmp/0_0.png",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/v4_tmp/0_0.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/v4_tmp/1_0.png",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/v4_tmp/1_0.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/v4_tmp/2_0.png",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/v4_tmp/2_0.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/v4_tmp/2_1.png",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/v4_tmp/2_1.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/v4_tmp/2_2.png",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/v4_tmp/2_2.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/v4_tmp/3_0.png",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/v4_tmp/3_0.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/v4_tmp/3_1.png",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/v4_tmp/3_1.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/v4_tmp/3_2.png",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/v4_tmp/3_2.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/v4_tmp/3_3.png",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/v4_tmp/3_3.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/v4_tmp/3_4.png",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/v4_tmp/3_4.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/v4_tmp/4_0.png",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/v4_tmp/4_0.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/v4_tmp/4_1.png",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/v4_tmp/4_1.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/v4_tmp/4_2.png",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/v4_tmp/4_2.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/v4_tmp/4_3.png",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/v4_tmp/4_3.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/v4_tmp/4_4.png",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    },
+    {
+      "path": "./ui_design/_superseded_python/v4_tmp/4_4.svg",
+      "reason": "Superseded Python UI experiment or its generated art/metadata; replaced by the retained Penpot pipeline and runtime assets/ui exports."
+    }
+  ],
+  "unsure": [
+    {
+      "path": "./ui/stone_box.gd",
+      "reason": "style.gd explicitly loads this file from stone_box(), used by its legacy box/button helpers; no caller of those helpers appears in the supplied entry-point graph. Resolve with the code-cleanup worker: retain this dependency or remove the dormant helpers and their load before dropping it."
+    }
+  ]
+}

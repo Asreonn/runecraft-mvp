@@ -2,6 +2,7 @@ extends Control
 ## A rune slot: square well + rune icon on its grade (rarity) light. Drag source and drop target via callbacks.
 ## kind: "inv" | "base" | "graft" | "pending" | "output" | "socket" | "shop"
 
+const W := preload("res://ui/widgets.gd")
 const S := preload("res://ui/style.gd")
 const Icon := preload("res://ui/rune_icon.gd")
 const UISkin := preload("res://ui/skin.gd")
@@ -12,20 +13,45 @@ var index: Variant = -1
 var node = null
 var selected := false
 var hover := false
-var hint := ""
-var dim := false
+var hint: String = "":
+	set(value):
+		if hint != value:
+			hint = value
+			queue_redraw()
+var dim: bool = false:
+	set(value):
+		if dim != value:
+			dim = value
+			queue_redraw()
 var on_click: Callable
 var on_drop: Callable              # func(data) -> void
 var can_drop: Callable             # func(data) -> bool
 var tooltip_fn: Callable           # func() -> String
-var stack_existing := 0
-var stack_pending := 0
+var stack_existing: int = 0:
+	set(value):
+		if stack_existing != value:
+			stack_existing = value
+			queue_redraw()
+var stack_pending: int = 0:
+	set(value):
+		if stack_pending != value:
+			stack_pending = value
+			queue_redraw()
 var hover_t := 0.0
 var drop_t := 0.0                  # 0..1 "can accept the current drag" glow
 var drop_hint: Callable            # func(data) -> String shown next to the dragged rune
 var pulse := 0.0
 var bad_t := 0.0                   # 0..1 "the hovered drag cannot land here" (incompatible / locked)
-var locked := false               # an ability that is not open yet (shown, not droppable)
+var no_effect: bool = false:
+	set(value):
+		if no_effect != value:
+			no_effect = value
+			queue_redraw()
+var locked: bool = false:
+	set(value):
+		if locked != value:
+			locked = value
+			queue_redraw()
 
 
 func _init(g, k: String, i: Variant = -1, sz := Vector2(58, 58)) -> void:
@@ -34,18 +60,40 @@ func _init(g, k: String, i: Variant = -1, sz := Vector2(58, 58)) -> void:
 	index = i
 	custom_minimum_size = sz
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	mouse_entered.connect(func(): hover = true; _tip(true))
+	mouse_entered.connect(func(): hover = true; set_process(true); _tip(true))
 	mouse_exited.connect(func():
 		hover = false
+		set_process(true)
 		_tip(false)
 		if game and game.hud:
 			game.hud.clear_drag_hint(self))
 
 
+var _content_version := -1
+
+
 func set_node(n, sel := false) -> void:
+	var changed: bool = not is_same(n, node)
+	var version: int = game.store.inventory_version + game.store.craft_version if game and game.store else 0
+	var content_changed: bool = _content_version != version
+	if not changed and selected == sel and not content_changed:
+		return
+	_content_version = version
 	node = n
 	selected = sel
 	queue_redraw()
+	# the open tooltip follows the slot's content (e.g. right after a drop onto the hovered slot)
+	if (changed or content_changed) and game and game.hud and game.hud.tip_owner == self and tooltip_fn.is_valid():
+		game.hud.show_tip(tooltip_fn.call(), self)
+
+
+func _ready() -> void:
+	set_process(hover or get_viewport().gui_is_dragging())
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_DRAG_BEGIN or what == NOTIFICATION_DRAG_END:
+		set_process(true)
 
 
 func _tip(on: bool) -> void:
@@ -87,6 +135,8 @@ func _process(dt: float) -> void:
 		changed = true
 	if changed:
 		queue_redraw()
+	elif not dragging:
+		set_process(false)
 
 
 ## Socket art is the Penpot export for the current state (slot5_normal / hover / selected / drop / invalid / output /
@@ -108,7 +158,7 @@ func _draw() -> void:
 		st = "output"
 	if drop_t > 0.05:
 		st = "drop"
-	if bad_t > 0.05:
+	if bad_t > 0.05 or no_effect:
 		st = "invalid"
 	if drop_t > 0.01 or bad_t > 0.01:          # square rune light around a slot that can (or cannot) take the drag
 		var a := maxf(drop_t, bad_t) * (0.55 + 0.25 * sin(pulse * 6.0))
@@ -126,9 +176,9 @@ func _draw() -> void:
 		var ts := f.get_string_size(hint, HORIZONTAL_ALIGNMENT_CENTER, -1, fs)
 		draw_string(f, Vector2(roundf((size.x - ts.x) * 0.5), roundf(size.y * 0.5 + fs * 0.35)), hint, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(S.TEXT_MUTED, 0.8 + 0.2 * drop_t))
 	if stack_pending > 0:
-		_badge("+%d" % stack_pending, Vector2(size.x - 1, size.y - 16), "badge_rune")
+		W.badge(self, "+%d" % stack_pending, Vector2(size.x - 1, size.y - 16), "badge_rune")
 	if stack_existing > 0:
-		_badge("%d" % stack_existing, Vector2(size.x - 1, 1), "badge_dark")
+		W.badge(self, "%d" % stack_existing, Vector2(size.x - 1, 1), "badge_dark")
 
 
 static var _boxes: Dictionary = {}
@@ -140,12 +190,6 @@ func _box(st: String) -> StyleBox:
 	return _boxes[st]
 
 
-func _badge(text: String, at: Vector2, tex: String) -> void:
-	var f := S.font("bold")
-	var w := f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x + 10.0
-	var rr := Rect2(at - Vector2(w, 0), Vector2(w, 16))
-	draw_style_box(UISkin.box(tex, Vector4(5, 5, 5, 5)), rr)
-	draw_string(f, rr.position + Vector2(5, 12), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color.WHITE)
 
 
 func _gui_input(ev: InputEvent) -> void:
@@ -154,6 +198,10 @@ func _gui_input(ev: InputEvent) -> void:
 			on_click.call(ev.double_click)
 			accept_event()
 	elif ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_RIGHT and node != null:
+		if node.has("passive"):
+			_tip(true)
+			accept_event()
+			return
 		game.hud.inspect(node, {"kind": "tower", "tower": game.selected_tower} if kind == "socket" else {})   # right-click: full tree
 		accept_event()
 
@@ -172,7 +220,7 @@ func _get_drag_data(_p: Vector2) -> Variant:
 	prev.add_child(holder)
 	set_drag_preview(prev)
 	game.hud.on_drag_start()
-	return {"src": kind, "idx": index, "node": node, "from": self}
+	return {"src": kind, "idx": index, "node": node, "from": self, "tower": game.selected_tower if kind == "passive" else null}
 
 
 func _can_drop_data(_p: Vector2, data: Variant) -> bool:

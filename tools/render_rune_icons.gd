@@ -2,7 +2,8 @@ extends SceneTree
 ## Renders every rune GLB (assets/runes/<colour>_g<grade>.glb) into a UI icon: the real 3D voxel rune the towers
 ## carry, not a drawn cube. Isometric 3/4 view, warm key + cool fill + strong rim light, 4x supersampled on a
 ## transparent background, then post: soft bloom from the bright voxels, a dark carved outline for readability on
-## the coloured grade backgrounds, Lanczos downscale to 112 px (= 56 px @2x like every other UI texture).
+## the coloured grade backgrounds, Lanczos downscale to 256 px (sharp at 4K too; the UI draws them mipmapped,
+## see skin.gd).
 ## Run (needs a real renderer, e.g. under gamescope):
 ##   gamescope --backend headless -w 640 -h 640 -- godot --path . --script tools/render_rune_icons.gd -- [out_dir]
 ## Writes <out_dir>/rune_<id>_g<grade>.png (default assets/ui) and <out_dir>/../rune_renders_sheet.png for review.
@@ -10,8 +11,10 @@ extends SceneTree
 const RUNES := {"fire": "ates", "ice": "buz", "electric": "elektrik", "poison": "zehir", "water": "su",
 	"stone": "tas", "light": "isik", "blood": "kan", "meteor": "meteor", "volcano": "volkan", "golem": "golem",
 	"hive": "kovan", "mana": "mana"}
-const SS := 336                  # render size (3x of the 112 px output)
-const OUT := 112
+const GLB := preload("res://scripts/glb.gd")
+const OUT := 256
+const SS := OUT * 3              # render size (3x supersampled)
+const PX := SS / 112.0           # post-effect sizes were tuned for the old 112 px output
 
 var vp: SubViewport
 var cam: Camera3D
@@ -74,12 +77,11 @@ func _aabb(n: Node, xf: Transform3D, acc: Array) -> void:
 		_aabb(c, t, acc)
 
 
+## Through the game's loader: the meshes are one surface with vertex colours (tools/optimize_meshes.gd).
 func _load(rel: String) -> Node3D:
-	var doc := GLTFDocument.new()
-	var st := GLTFState.new()
-	if doc.append_from_file(ProjectSettings.globalize_path("res://assets/" + rel), st) != OK:
+	if not FileAccess.file_exists("res://assets/" + rel):
 		return null
-	return doc.generate_scene(st)
+	return GLB.instance(rel)
 
 
 func _run(out_dir: String) -> void:
@@ -134,10 +136,11 @@ func _post(src: Image) -> Image:
 			var k := clampf((l - 0.62) * 2.6, 0.0, 1.0) * c.a
 			bright.set_pixel(x, y, Color(c.r, c.g, c.b, k))
 	var blur: Image = bright.duplicate()
-	blur.resize(w / 12, h / 12, Image.INTERPOLATE_BILINEAR)
+	blur.resize(w / 12, h / 12, Image.INTERPOLATE_BILINEAR)          # relative to the size: unchanged look
 	blur.resize(w, h, Image.INTERPOLATE_CUBIC)
 	# outline: alpha dilated by ~2.5 output px, drawn in carved-dark under the model
-	var r := 8
+	var r := roundi(8 * PX / 3.0)                 # ~2.5 px of the old 112 px icon
+	var step := 3
 	var mask := PackedByteArray()
 	mask.resize(w * h)
 	for y in h:
@@ -148,11 +151,11 @@ func _post(src: Image) -> Image:
 		for x in w:
 			var hit := false
 			if mask[y * w + x] == 0:
-				for dy in range(-r, r + 1, 2):
+				for dy in range(-r, r + 1, step):
 					var yy := y + dy
 					if yy < 0 or yy >= h:
 						continue
-					for dx in range(-r, r + 1, 2):
+					for dx in range(-r, r + 1, step):
 						var xx := x + dx
 						if xx >= 0 and xx < w and dx * dx + dy * dy <= r * r and mask[yy * w + xx] == 1:
 							hit = true

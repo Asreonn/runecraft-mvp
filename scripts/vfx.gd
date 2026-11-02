@@ -16,6 +16,60 @@ var numbers: Dictionary = {}    # enemy id -> {amount, el, t}
 var floaters: Array = []
 var field_nodes: Dictionary = {}
 var rng := RandomNumberGenerator.new()
+const GRAFT_POOL_SIZE := 8
+const GRAFT_LIFE := 0.22
+var graft_pool: Array = []
+var graft_next := -1.0
+
+
+## Reuse Penpot ring meshes/materials. Global <= 12.5 pulses/s, per target <= 4/s.
+func graft_pulse(e, rune_id: String) -> void:
+	if game.now < graft_next or game.now < float(e.get_meta("graft_pulse_next", -1.0)):
+		return
+	if not game.cell_visible(e.cell()):
+		return
+	var record = null
+	for r in graft_pool:
+		if float(r.age) >= GRAFT_LIFE:
+			record = r
+			break
+	if record == null:
+		if graft_pool.size() >= GRAFT_POOL_SIZE:
+			return
+		var mesh := MeshInstance3D.new()
+		var quad := QuadMesh.new()
+		quad.size = Vector2.ONE
+		mesh.mesh = quad
+		var mat := StandardMaterial3D.new()
+		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+		mat.albedo_texture = _vfx_tex("vfx_ring")
+		mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+		mesh.material_override = mat
+		mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		mesh.rotation.x = -PI * 0.5
+		add_child(mesh)
+		record = {"node": mesh, "mat": mat, "age": GRAFT_LIFE}
+		graft_pool.append(record)
+	graft_next = game.now + 0.08
+	e.set_meta("graft_pulse_next", game.now + 0.25)
+	record.age = 0.0
+	record.mat.albedo_color = Color(game.rune_colors(rune_id).glow)
+	record.node.position = e.global_position + Vector3(0, 0.12, 0)
+	record.node.scale = Vector3.ONE * 0.5
+	record.node.visible = true
+
+
+func _update_graft_pulses(dt: float) -> void:
+	for r in graft_pool:
+		if float(r.age) >= GRAFT_LIFE:
+			continue
+		r.age += dt
+		var a := clampf(float(r.age) / GRAFT_LIFE, 0.0, 1.0)
+		r.node.scale = Vector3.ONE * lerpf(0.5, 1.1, a)
+		r.mat.albedo_color.a = (1.0 - a) * 0.65
+		r.node.visible = a < 1.0
 
 
 func setup(g, camera: Camera3D) -> void:
@@ -448,8 +502,19 @@ func float_text(at: Vector3, text: String, c: Color, size := 34) -> void:
 
 # ------------------------------------------------------------------ update
 
+func _has_active_graft_pulses() -> bool:
+	for record: Dictionary in graft_pool:
+		if float(record.age) < GRAFT_LIFE:
+			return true
+	return false
+
+
 func _process(dt: float) -> void:
+	# No timers or callbacks exist without records; retain the last ribbon clear.
+	if movers.is_empty() and links.is_empty() and fx.is_empty() and numbers.is_empty() and floaters.is_empty() and field_nodes.is_empty() and link_mesh.get_surface_count() == 0 and not _has_active_graft_pulses():
+		return
 	var sdt: float = dt * game.time_mult()   # world VFX follow the simulation speed (paused -> frozen)
+	_update_graft_pulses(sdt)
 	_update_movers(sdt)
 	_update_fx(sdt)
 	_draw_links(sdt)

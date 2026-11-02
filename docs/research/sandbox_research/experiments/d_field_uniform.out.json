@@ -1,0 +1,76 @@
+{
+ "damage": {
+  "dps": 21.4,
+  "total": 1713.0
+ },
+ "density": {
+  "alive_avg": 119.39,
+  "enemies_in_tower_range_avg": 28.54,
+  "gap_tiles_avg": 0.33,
+  "neighbours_within_chain_range_avg": 9.03
+ },
+ "enemies": {
+  "alive_end": 162,
+  "hp_base": 100.0,
+  "kill_rate_per_s": 0.01,
+  "killed": 1,
+  "leaked": 95,
+  "spawned": 258
+ },
+ "events": {
+  "dmg.fire": 1297.8,
+  "dmg.ice": 415.24,
+  "field_hit.fire_trail": 356.0,
+  "kill": 1.0,
+  "leak": 95.0,
+  "real_damage": 1712.81,
+  "real_damage.fire": 1297.57,
+  "real_damage.ice": 415.24,
+  "status.burn": 52.0,
+  "status.slow": 356.0,
+  "tower.0": 1713.04
+ },
+ "experiment": {
+  "_research": {
+   "intent": "Yoğunluk karşılaştırması; eşit akışlı paketler ve yoğun akış.",
+   "prototype": "00_telemetry"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 100.0,
+   "interval": 0.35,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 1.0,
+   "pack_gap": 0.25
+  },
+  "seed": 3.0,
+  "spec": {},
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "fire3{fire_trail:[ice2]}"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {},
+ "real_damage_dps": 21.4,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "damage": 1713.0,
+   "dps": 21.4,
+   "path_s": 8.5,
+   "recipe": "fire3{fire_trail:[ice2]}"
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+{
+  "dt": 0.05,
+  "investments": 0,
+  "lost_wave": 2,
+  "mana_investments": [],
+  "purchases": [
+    {
+      "detail": "electric1",
+      "kind": "tower",
+      "mana": 40.0,
+      "stones": 4,
+      "time": 0.0,
+      "wave": 0
+    }
+  ],
+  "seed": 3,
+  "spec_sha256": "c686968f6f39ea364a5cd9e4c924900156f1f7866311e4d24b19d3cc0ee0fbe7",
+  "start_hp": 20,
+  "start_mana": 80,
+  "start_stones": 6,
+  "wait": false,
+  "waves": [
+    {
+      "cumulative_gross": 265.049999999996,
+      "cumulative_rune_income": 0.0,
+      "cumulative_spending": 40.0,
+      "duration": 64.6999999999985,
+      "gross_mana": 185.049999999996,
+      "hp": 8,
+      "kills": 0.0,
+      "leaks": 12.0,
+      "lost": false,
+      "net_mana": 145.049999999996,
+      "real_damage": 0.0,
+      "real_dps": 0.0,
+      "rune_income": 0.0,
+      "setup": [
+        {
+          "cell": [
+            6,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 0,
+          "rarity": "common",
+          "real_dps_recent": 0.0,
+          "recipe": "electric1"
+        }
+      ],
+      "spending": 40.0,
+      "stone_spending": 4,
+      "stones": 2,
+      "stones_gained": 0,
+      "wallet": 225.049999999996,
+      "wave": 1
+    },
+    {
+      "cumulative_gross": 372.599999999983,
+      "cumulative_rune_income": 0.0,
+      "cumulative_spending": 40.0,
+      "duration": 56.6999999999968,
+      "gross_mana": 107.549999999987,
+      "hp": 0,
+      "kills": 0.0,
+      "leaks": 8.0,
+      "lost": true,
+      "net_mana": 107.549999999987,
+      "real_damage": 0.0,
+      "real_dps": 0.0,
+      "rune_income": 0.0,
+      "setup": [
+        {
+          "cell": [
+            6,
+            6
+          ],
+          "class": "sharpshooter",
+          "id": 0,
+          "rarity": "common",
+          "real_dps_recent": 0.0,
+          "recipe": "electric1"
+        }
+      ],
+      "spending": 0.0,
+      "stone_spending": 0,
+      "stones": 2,
+      "stones_gained": 0,
+      "wallet": 332.599999999983,
+      "wave": 2
+    }
+  ],
+  "world": "classic"
+}

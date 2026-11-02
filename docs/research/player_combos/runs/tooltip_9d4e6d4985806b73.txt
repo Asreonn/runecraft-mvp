@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.arch_linux.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+
+Poison G5  · 1 grafts, depth 1
+• Poison Tick: Hits poison: 11/s × 5 s.
+• Toxic Stacks: Poison stacks up to 5 times (+50% per stack).
+• Healing Suppression: Poisoned enemies receive 40% less healing.
+• Contagion: On poisoned death, 50% of stacks spread to the nearest enemy (no explosion).
+    ↳ Meteor G5 — on death: single meteor (11.5 impact damage; at most once every 5.2 s); 23.0 impact damage; 0.8-tile area (43.2%); 3 fragments (36%); 2 small meteors (14.4%) (off-carrier: at most once every 2 s)
+COST 2140 mana (runes 2120 + graft fees 20), 2 runes, 1 graft steps

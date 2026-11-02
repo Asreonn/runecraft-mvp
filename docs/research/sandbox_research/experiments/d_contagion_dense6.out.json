@@ -1,0 +1,77 @@
+{
+ "damage": {
+  "dps": 27.58,
+  "total": 2208.0
+ },
+ "density": {
+  "alive_avg": 61.5,
+  "enemies_in_tower_range_avg": 15.06,
+  "gap_tiles_avg": 0.66,
+  "neighbours_within_chain_range_avg": 4.78
+ },
+ "enemies": {
+  "alive_end": 81,
+  "hp_base": 100.0,
+  "kill_rate_per_s": 0.09,
+  "killed": 7,
+  "leaked": 50,
+  "spawned": 138
+ },
+ "events": {
+  "contagion": 7.0,
+  "dmg.ice": 40.82,
+  "dmg.poison": 2167.2,
+  "kill": 7.0,
+  "leak": 50.0,
+  "poison_max": 1.0,
+  "real_damage": 2137.62,
+  "real_damage.ice": 40.82,
+  "real_damage.poison": 2096.8,
+  "status.poison": 60.0,
+  "status.slow": 7.0,
+  "tower.0": 2208.02
+ },
+ "experiment": {
+  "_research": {
+   "intent": "Yoğunluk karşılaştırması; eşit akışlı paketler ve yoğun akış.",
+   "prototype": "00_telemetry"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 100.0,
+   "interval": 4.0,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 6.0,
+   "pack_gap": 0.18
+  },
+  "seed": 3.0,
+  "spec": {},
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "poison4{contagion:[ice2]}"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {},
+ "real_damage_dps": 26.7,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "damage": 2208.0,
+   "dps": 27.58,
+   "path_s": 8.5,
+   "recipe": "poison4{contagion:[ice2]}"
+  }
+ ]
+}

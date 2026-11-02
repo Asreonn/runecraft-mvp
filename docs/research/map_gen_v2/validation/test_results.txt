@@ -1,0 +1,5 @@
+Godot 4.7.2-stable (arch_linux)
+300/300 passed
+Unique paths 300; specks 24.87%; small 39.84%; reeds 30.43%; jogged rivers 133; double plateaus 153; tree variants 24
+generate(seed=1, 22x14, apron=8): 90.283 ms
+All auxiliary checks passed.

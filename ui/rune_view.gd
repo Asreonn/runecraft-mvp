@@ -14,7 +14,12 @@ static func build(game, node: Dictionary, pending := {}) -> Dictionary:
 	var rl = game.rl
 	var c: Dictionary = rl.compile_recipe(node)
 	var by_path := {}
+	var presented_uids := {}
 	for o in rl.walk(c.get("ops", [])):
+		# Internal mini attack copies share their authored op UID.
+		if presented_uids.has(o.uid):
+			continue
+		presented_uids[o.uid] = true
 		var p: String = o.uid.rsplit(".", true, 2)[0]
 		if not by_path.has(p):
 			by_path[p] = []
@@ -61,6 +66,7 @@ static func _abilities(game, it: Dictionary, by_path: Dictionary, rej: Dictionar
 			var kp := "%s.%s%d" % [it.path, a.id, i]
 			var d := _rune_item(game, kids[i], kp, it.depth + 1, by_path, rej)
 			d.trail = ab.trail + [rl.ability_name(n.rune, a.id)]
+			d["host"] = [n.rune, a.id]                # the slot this donor sits in: says WHEN it triggers
 			_abilities(game, d, by_path, rej)
 			ab.kids.append(d)
 		for p in pend:
@@ -97,6 +103,7 @@ static func describe(game, it, with_trail := false) -> String:
 	if it.kind == "ability":
 		var name: String = rl.ability_name(it.rune, it.ability)
 		t += "[b][color=#ECE6D6]%s[/color][/b]  [color=#8C877D]%s[/color]\n" % [name, rl.carrier_name(it.carrier)]
+		t += "[color=#C4BEB0]%s[/color]\n" % rl.slot_trigger(it.rune, it.ability)
 		if it.state == "locked":
 			return t + "[color=#8C877D]%s[/color]" % T.t("ability_locked_at", {"g": it.locked_at})
 		t += "[color=#C4BEB0]%s[/color]\n" % rl.ability_desc(it.rune, it.ability, int(it.grade))
@@ -121,6 +128,7 @@ static func describe(game, it, with_trail := false) -> String:
 				for d in ab.kids:
 					names.append("%s G%d" % [rl.rune_name(d.rune), d.grade])
 				t += "[color=#7FE3F0]◆[/color] [color=#ECE6D6]%s[/color] [color=#8C877D]←[/color] [color=#9FD3FF]%s[/color]\n" % [an, ", ".join(names)]
+			t += "[color=#8C877D]%s[/color]\n" % rl.slot_trigger(it.rune, ab.ability)
 		return t.strip_edges()
 	return (_donor_lines(game, it)).strip_edges()
 
@@ -128,6 +136,8 @@ static func describe(game, it, with_trail := false) -> String:
 static func _donor_lines(game, d: Dictionary) -> String:
 	var rl = game.rl
 	var t := "[b][color=#%s]%s G%d[/color][/b]\n" % [_hex(grade_color(d.grade).lerp(Color("#ECE6D6"), 0.4)), rl.rune_name(d.rune), d.grade]
+	if d.has("host"):
+		t += "[color=#C4BEB0]%s[/color]\n" % rl.slot_trigger(d.host[0], d.host[1])
 	if d.pending:
 		return t + "   [color=#9FD3FF]%s[/color]\n\n" % T.t("pending_effect_after_craft")
 	if d.ops.is_empty() and d.rejected.is_empty():
@@ -141,7 +151,7 @@ static func _donor_lines(game, d: Dictionary) -> String:
 		var names := []
 		for k in ab.kids:
 			names.append("%s G%d" % [rl.rune_name(k.rune), k.grade])
-		nested.append("%s ← %s" % [rl.ability_name(d.rune, ab.ability), ", ".join(names)])
+		nested.append("%s ← %s\n%s" % [rl.ability_name(d.rune, ab.ability), ", ".join(names), rl.slot_trigger(d.rune, ab.ability)])
 	if not nested.is_empty():
 		t += "   [color=#8C877D]%s[/color]\n" % "; ".join(nested)
 	return t + "\n"

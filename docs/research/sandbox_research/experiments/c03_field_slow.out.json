@@ -1,0 +1,76 @@
+{
+ "damage": {
+  "dps": 22.67,
+  "total": 1815.0
+ },
+ "density": {
+  "alive_avg": 49.3,
+  "enemies_in_tower_range_avg": 12.1,
+  "gap_tiles_avg": 0.77,
+  "neighbours_within_chain_range_avg": 4.79
+ },
+ "enemies": {
+  "alive_end": 66,
+  "hp_base": 84.0,
+  "kill_rate_per_s": 0.05,
+  "killed": 4,
+  "leaked": 38,
+  "spawned": 108
+ },
+ "events": {
+  "dmg.fire": 1284.3,
+  "dmg.ice": 530.71,
+  "field_hit.fire_trail": 455.0,
+  "kill": 4.0,
+  "leak": 38.0,
+  "real_damage": 1804.09,
+  "real_damage.fire": 1274.04,
+  "real_damage.ice": 530.05,
+  "status.burn": 51.0,
+  "status.slow": 454.0,
+  "tower.0": 1815.01
+ },
+ "experiment": {
+  "_research": {
+   "intent": "c03_field_slow",
+   "prototype": "00_telemetry"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 84.0,
+   "interval": 5.1,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 6.0,
+   "pack_gap": 0.18
+  },
+  "seed": 3.0,
+  "spec": {},
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "fire3{fire_trail:[ice2]}"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {},
+ "real_damage_dps": 22.54,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "damage": 1815.0,
+   "dps": 22.67,
+   "path_s": 8.5,
+   "recipe": "fire3{fire_trail:[ice2]}"
+  }
+ ]
+}

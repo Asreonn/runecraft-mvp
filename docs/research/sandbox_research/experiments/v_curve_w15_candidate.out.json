@@ -1,0 +1,130 @@
+{
+ "damage": {
+  "dps": 70.59,
+  "total": 5650.4
+ },
+ "density": {
+  "alive_avg": 50.17,
+  "enemies_in_tower_range_avg": 13.14,
+  "gap_tiles_avg": 0.77,
+  "neighbours_within_chain_range_avg": 4.88
+ },
+ "enemies": {
+  "alive_end": 65,
+  "hp_base": 231.1053,
+  "kill_rate_per_s": 0.04,
+  "killed": 3,
+  "leaked": 40,
+  "spawned": 108
+ },
+ "events": {
+  "discharge": 48.0,
+  "dmg.electric": 2301.07,
+  "dmg.fire": 2109.15,
+  "dmg.ice": 1240.2,
+  "field_hit.fire_trail": 449.0,
+  "freeze": 19.0,
+  "freeze.depth0": 81.0,
+  "freeze_nova": 62.0,
+  "kill": 3.0,
+  "kill_after_thaw": 3.0,
+  "leak": 40.0,
+  "prop.ChainTransfer.hit": 180.0,
+  "prop.ChainTransfer.no_target": 1.0,
+  "prop.ChainTransfer.payload_hit": 180.0,
+  "prop.ChainTransfer.run": 61.0,
+  "real_damage": 5641.29,
+  "real_damage.electric": 2294.84,
+  "real_damage.fire": 2109.15,
+  "real_damage.ice": 1237.31,
+  "status.burn": 53.0,
+  "status.burn.depth0": 53.0,
+  "status.charge": 239.0,
+  "status.charge.depth0": 239.0,
+  "status.cold": 52.0,
+  "status.cold.depth0": 52.0,
+  "status.slow": 52.0,
+  "status.slow.depth0": 52.0,
+  "tower.0": 1240.2,
+  "tower.1": 2109.15,
+  "tower.2": 2301.07
+ },
+ "experiment": {
+  "_research": {
+   "intent": "Sabit 3 kule ile 18×1.20^(n−1) can adayı; ekonomik ilerleme ispatı değil.",
+   "prototype": "00+00b+01+02+03+04; only spec-enabled behaviors active"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 231.1053,
+   "interval": 5.1,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 6.0,
+   "pack_gap": 0.18
+  },
+  "seed": 3.0,
+  "spec": {
+   "runes.ice.grades.3.cold_threshold": 2.0,
+   "runes.ice.grades.3.freeze": 1.6,
+   "runes.ice.grades.4.cold_threshold": 2.0,
+   "runes.ice.grades.4.freeze": 1.7,
+   "runes.ice.grades.5.cold_threshold": 2.0,
+   "runes.ice.grades.5.freeze": 1.8
+  },
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "ice5"
+   },
+   {
+    "at": 11.0,
+    "recipe": "fire5"
+   },
+   {
+    "at": 14.0,
+    "recipe": "electric5"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {},
+ "real_damage_dps": 70.47,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "damage": 1240.2,
+   "dps": 15.49,
+   "path_s": 8.5,
+   "recipe": "ice5"
+  },
+  {
+   "cell": [
+    0,
+    5
+   ],
+   "damage": 2109.2,
+   "dps": 26.35,
+   "path_s": 11.4,
+   "recipe": "fire5"
+  },
+  {
+   "cell": [
+    2,
+    3
+   ],
+   "damage": 2301.1,
+   "dps": 28.75,
+   "path_s": 14.4,
+   "recipe": "electric5"
+  }
+ ]
+}

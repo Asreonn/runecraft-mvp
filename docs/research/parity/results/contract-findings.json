@@ -1,0 +1,53 @@
+[
+  {
+    "id": "N1",
+    "case": "mark-cap-distinct-towers",
+    "metric": "mana_mark",
+    "expected": 7.2,
+    "actual": {
+      "Python": 7.2,
+      "grid": 7.2,
+      "replay": 7.2
+    },
+    "passes": {
+      "Python": true,
+      "grid": true,
+      "replay": true
+    },
+    "status": "fixed"
+  },
+  {
+    "id": "N2",
+    "case": "siphon-two-nodes",
+    "metric": "mana_siphon",
+    "expected": 6.533025,
+    "actual": {
+      "Python": 6.533025,
+      "grid": 6.533025,
+      "replay": 6.533025
+    },
+    "passes": {
+      "Python": true,
+      "grid": true,
+      "replay": true
+    },
+    "status": "fixed"
+  },
+  {
+    "id": "N3",
+    "case": "cap-shared-node-channels",
+    "metric": "mana",
+    "expected": 8.325,
+    "actual": {
+      "Python": 8.325,
+      "grid": 8.325,
+      "replay": 8.325
+    },
+    "passes": {
+      "Python": true,
+      "grid": true,
+      "replay": true
+    },
+    "status": "fixed"
+  }
+]

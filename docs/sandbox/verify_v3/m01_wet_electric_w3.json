@@ -1,0 +1,18 @@
+{
+ "world": "classic",
+ "seed": 3,
+ "duration": 60,
+ "warmup": 5,
+ "speed": 3,
+ "enemies": {
+  "mode": "waves",
+  "from": 3,
+  "break": 2
+ },
+ "towers": [
+  {
+   "recipe": "electric5{electric_hit:[water2]}",
+   "at": 7.0
+  }
+ ]
+}

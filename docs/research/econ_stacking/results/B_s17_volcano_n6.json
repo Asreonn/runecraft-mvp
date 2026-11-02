@@ -1,0 +1,1337 @@
+{
+	"config": {
+		"count": 6.0,
+		"id": "B_s17_volcano_n6",
+		"output": "/home/asreonn/uwu/Scripts/games/godot/project-TD/docs/research/econ_stacking/results/B_s17_volcano_n6.json",
+		"placement": "front",
+		"recipe": "volcano3{lava_blob:[mana3]}",
+		"section": "B",
+		"seed": 17.0,
+		"waves": 8.0
+	},
+	"engine": "4.7.2-stable (arch_linux)",
+	"final": {
+		"damage_by_tower": {
+			"3": 959.533426127831,
+			"4": 2159.6655576909,
+			"5": 808.194253583226,
+			"6": 872.367843516464,
+			"7": 385.75349529228,
+			"8": 46.162255427456
+		},
+		"damage_nominal": 6205.61,
+		"damage_real": 5231.67683163816,
+		"frames": 4288,
+		"hp": 20,
+		"income_by_reason": {
+			"mark": 181.278640123733,
+			"siphon": 1327.77325534889
+		},
+		"income_by_source": {
+			"3|r.lava_blob0.mana3": 298.61176533277,
+			"4|r.lava_blob0.mana3": 575.611335361269,
+			"5|r.lava_blob0.mana3": 219.644444585431,
+			"6|r.lava_blob0.mana3": 267.702408840498,
+			"7|r.lava_blob0.mana3": 136.252466387836,
+			"8|r.lava_blob0.mana3": 11.2294749648145
+		},
+		"income_by_tower": {
+			"3": 298.61176533277,
+			"4": 575.611335361269,
+			"5": 219.644444585431,
+			"6": 267.702408840498,
+			"7": 136.252466387836,
+			"8": 11.2294749648145
+		},
+		"kills": 121,
+		"mana_by_reason": {
+			"kill": 242.0,
+			"mark": 181.278640123733,
+			"siphon": 1327.77325534889
+		},
+		"requested_by_source": {
+			"3|r.lava_blob0.mana3": 575.232993636874,
+			"4|r.lava_blob0.mana3": 1297.65277955505,
+			"5|r.lava_blob0.mana3": 508.416891947186,
+			"6|r.lava_blob0.mana3": 537.746614988229,
+			"7|r.lava_blob0.mana3": 242.957929946207,
+			"8|r.lava_blob0.mana3": 26.9178998592582
+		},
+		"rune_mana": 1509.05189547262,
+		"state": "build",
+		"stones_gained": 166,
+		"time": 214.350000000014,
+		"total_mana": 2519.10189547277,
+		"wave": 8
+	},
+	"mode": "full production game + VFX + wave loop; observation-only subclasses",
+	"path_cells": 47,
+	"path_length_tiles": 58.3693199157715,
+	"placements": [
+		{
+			"cell": [
+				7,
+				4
+			],
+			"compiled": {
+				"canonical": "fire3",
+				"notes": [],
+				"ops": [
+					{
+						"abilities": [
+							"fire_hit"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "Damage",
+						"grade": 3,
+						"params": {
+							"amount": 12.0,
+							"element": "fire"
+						},
+						"rune": "fire",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.fire3.hit",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"burn",
+							"fire_trail"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "ApplyStatus",
+						"grade": 3,
+						"params": {
+							"dps": 3.0,
+							"dur": 3.0,
+							"status": "burn",
+							"trail_dps": 1.0,
+							"trail_dur": 1.0,
+							"trail_r": 0.35
+						},
+						"rune": "fire",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.fire3.burn",
+						"verb": ""
+					}
+				],
+				"rejected": [],
+				"root": {
+					"grade": 3,
+					"grafts": {},
+					"rune": "fire"
+				}
+			},
+			"distance_to_path": 1.0,
+			"level": 0,
+			"path_fraction": 0.304347826086957,
+			"path_index": 14,
+			"range": 4.0,
+			"recipe": "fire3",
+			"role": "support",
+			"tid": 0
+		},
+		{
+			"cell": [
+				12,
+				6
+			],
+			"compiled": {
+				"canonical": "ice3",
+				"notes": [],
+				"ops": [
+					{
+						"abilities": [
+							"ice_hit"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "Damage",
+						"grade": 3,
+						"params": {
+							"amount": 12.0,
+							"element": "ice"
+						},
+						"rune": "ice",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.ice3.hit",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"chill"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "ApplyStatus",
+						"grade": 3,
+						"params": {
+							"dur": 2.0,
+							"pct": 0.3,
+							"status": "slow"
+						},
+						"rune": "ice",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.ice3.slow",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"freeze"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "ApplyStatus",
+						"grade": 3,
+						"params": {
+							"freeze": 1.0,
+							"nova_r": 0,
+							"per_hit": 1.0,
+							"shard_dmg": 0.0,
+							"shards": 0,
+							"status": "cold",
+							"threshold": 3.0
+						},
+						"rune": "ice",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.ice3.cold",
+						"verb": ""
+					}
+				],
+				"rejected": [],
+				"root": {
+					"grade": 3,
+					"grafts": {},
+					"rune": "ice"
+				}
+			},
+			"distance_to_path": 1.0,
+			"level": 0,
+			"path_fraction": 0.543478260869565,
+			"path_index": 25,
+			"range": 4.0,
+			"recipe": "ice3",
+			"role": "support",
+			"tid": 1
+		},
+		{
+			"cell": [
+				15,
+				7
+			],
+			"compiled": {
+				"canonical": "electric3",
+				"notes": [],
+				"ops": [
+					{
+						"abilities": [
+							"electric_hit"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "Damage",
+						"grade": 3,
+						"params": {
+							"amount": 10.0,
+							"element": "electric"
+						},
+						"rune": "electric",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.electric3.hit",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"chain"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "ChainTransfer",
+						"grade": 3,
+						"params": {
+							"hops": 2.0,
+							"power": 0.65
+						},
+						"rune": "electric",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.electric3.chain",
+						"verb": ""
+					}
+				],
+				"rejected": [],
+				"root": {
+					"grade": 3,
+					"grafts": {},
+					"rune": "electric"
+				}
+			},
+			"distance_to_path": 1.0,
+			"level": 0,
+			"path_fraction": 0.804347826086957,
+			"path_index": 37,
+			"range": 4.0,
+			"recipe": "electric3",
+			"role": "support",
+			"tid": 2
+		},
+		{
+			"cell": [
+				1,
+				2
+			],
+			"compiled": {
+				"canonical": "volcano3{lava_blob:[mana3]}",
+				"notes": [
+					{
+						"path": "r.lava_blob0",
+						"text": "✗ Mana G3: 'Crystallize' unavailable (Mana unlocks it at G5)"
+					}
+				],
+				"ops": [
+					{
+						"abilities": [
+							"lava_blob",
+							"wide_eruption"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "SummonVolcano",
+						"grade": 3,
+						"params": {
+							"blobs": 2.0,
+							"flight": 0.6,
+							"life": 8.0,
+							"period": 2.0,
+							"reach": 1.5
+						},
+						"rune": "volcano",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.volcano3.summon",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"lava_blob"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "Damage",
+						"grade": 3,
+						"params": {
+							"amount": 23.0,
+							"element": "lava"
+						},
+						"rune": "volcano",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.volcano3.lava",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"splash"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "AreaImpact",
+						"grade": 3,
+						"params": {
+							"frac": 0.6,
+							"r": 0.3
+						},
+						"rune": "volcano",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.volcano3.splash",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"mana_siphon"
+						],
+						"carrier": "entity_attack",
+						"depth": 1,
+						"family": "Damage",
+						"grade": 3,
+						"params": {
+							"amount": 7.0,
+							"element": "arcane"
+						},
+						"rune": "mana",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.lava_blob0.mana3.hit",
+						"verb": "lav topu düşmandan düşmana zıplayarak"
+					},
+					{
+						"abilities": [
+							"mana_siphon"
+						],
+						"carrier": "entity_attack",
+						"depth": 1,
+						"family": "ManaSiphon",
+						"grade": 3,
+						"params": {
+							"siphon": 0.525
+						},
+						"rune": "mana",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.lava_blob0.mana3.siphon",
+						"verb": "lav topu düşmandan düşmana zıplayarak"
+					},
+					{
+						"abilities": [
+							"mana_mark"
+						],
+						"carrier": "entity_attack",
+						"depth": 1,
+						"family": "ApplyStatus",
+						"grade": 3,
+						"params": {
+							"crystal": 0,
+							"dur": 4.0,
+							"mark_pct": 0.14,
+							"r": 1.0,
+							"status": "mana_mark"
+						},
+						"rune": "mana",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.lava_blob0.mana3.mark",
+						"verb": "lav topu düşmandan düşmana zıplayarak"
+					}
+				],
+				"rejected": [],
+				"root": {
+					"grade": 3,
+					"grafts": {
+						"lava_blob": [
+							{
+								"grade": 3,
+								"grafts": {},
+								"rune": "mana"
+							}
+						]
+					},
+					"rune": "volcano"
+				}
+			},
+			"distance_to_path": 1.0,
+			"level": 0,
+			"path_fraction": 0.0869565217391304,
+			"path_index": 4,
+			"range": 4.0,
+			"recipe": "volcano3{lava_blob:[mana3]}",
+			"role": "variant",
+			"tid": 3
+		},
+		{
+			"cell": [
+				1,
+				3
+			],
+			"compiled": {
+				"canonical": "volcano3{lava_blob:[mana3]}",
+				"notes": [
+					{
+						"path": "r.lava_blob0",
+						"text": "✗ Mana G3: 'Crystallize' unavailable (Mana unlocks it at G5)"
+					}
+				],
+				"ops": [
+					{
+						"abilities": [
+							"lava_blob",
+							"wide_eruption"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "SummonVolcano",
+						"grade": 3,
+						"params": {
+							"blobs": 2.0,
+							"flight": 0.6,
+							"life": 8.0,
+							"period": 2.0,
+							"reach": 1.5
+						},
+						"rune": "volcano",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.volcano3.summon",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"lava_blob"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "Damage",
+						"grade": 3,
+						"params": {
+							"amount": 23.0,
+							"element": "lava"
+						},
+						"rune": "volcano",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.volcano3.lava",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"splash"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "AreaImpact",
+						"grade": 3,
+						"params": {
+							"frac": 0.6,
+							"r": 0.3
+						},
+						"rune": "volcano",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.volcano3.splash",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"mana_siphon"
+						],
+						"carrier": "entity_attack",
+						"depth": 1,
+						"family": "Damage",
+						"grade": 3,
+						"params": {
+							"amount": 7.0,
+							"element": "arcane"
+						},
+						"rune": "mana",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.lava_blob0.mana3.hit",
+						"verb": "lav topu düşmandan düşmana zıplayarak"
+					},
+					{
+						"abilities": [
+							"mana_siphon"
+						],
+						"carrier": "entity_attack",
+						"depth": 1,
+						"family": "ManaSiphon",
+						"grade": 3,
+						"params": {
+							"siphon": 0.525
+						},
+						"rune": "mana",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.lava_blob0.mana3.siphon",
+						"verb": "lav topu düşmandan düşmana zıplayarak"
+					},
+					{
+						"abilities": [
+							"mana_mark"
+						],
+						"carrier": "entity_attack",
+						"depth": 1,
+						"family": "ApplyStatus",
+						"grade": 3,
+						"params": {
+							"crystal": 0,
+							"dur": 4.0,
+							"mark_pct": 0.14,
+							"r": 1.0,
+							"status": "mana_mark"
+						},
+						"rune": "mana",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.lava_blob0.mana3.mark",
+						"verb": "lav topu düşmandan düşmana zıplayarak"
+					}
+				],
+				"rejected": [],
+				"root": {
+					"grade": 3,
+					"grafts": {
+						"lava_blob": [
+							{
+								"grade": 3,
+								"grafts": {},
+								"rune": "mana"
+							}
+						]
+					},
+					"rune": "volcano"
+				}
+			},
+			"distance_to_path": 1.0,
+			"level": 0,
+			"path_fraction": 0.0217391304347826,
+			"path_index": 1,
+			"range": 4.0,
+			"recipe": "volcano3{lava_blob:[mana3]}",
+			"role": "variant",
+			"tid": 4
+		},
+		{
+			"cell": [
+				1,
+				1
+			],
+			"compiled": {
+				"canonical": "volcano3{lava_blob:[mana3]}",
+				"notes": [
+					{
+						"path": "r.lava_blob0",
+						"text": "✗ Mana G3: 'Crystallize' unavailable (Mana unlocks it at G5)"
+					}
+				],
+				"ops": [
+					{
+						"abilities": [
+							"lava_blob",
+							"wide_eruption"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "SummonVolcano",
+						"grade": 3,
+						"params": {
+							"blobs": 2.0,
+							"flight": 0.6,
+							"life": 8.0,
+							"period": 2.0,
+							"reach": 1.5
+						},
+						"rune": "volcano",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.volcano3.summon",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"lava_blob"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "Damage",
+						"grade": 3,
+						"params": {
+							"amount": 23.0,
+							"element": "lava"
+						},
+						"rune": "volcano",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.volcano3.lava",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"splash"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "AreaImpact",
+						"grade": 3,
+						"params": {
+							"frac": 0.6,
+							"r": 0.3
+						},
+						"rune": "volcano",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.volcano3.splash",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"mana_siphon"
+						],
+						"carrier": "entity_attack",
+						"depth": 1,
+						"family": "Damage",
+						"grade": 3,
+						"params": {
+							"amount": 7.0,
+							"element": "arcane"
+						},
+						"rune": "mana",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.lava_blob0.mana3.hit",
+						"verb": "lav topu düşmandan düşmana zıplayarak"
+					},
+					{
+						"abilities": [
+							"mana_siphon"
+						],
+						"carrier": "entity_attack",
+						"depth": 1,
+						"family": "ManaSiphon",
+						"grade": 3,
+						"params": {
+							"siphon": 0.525
+						},
+						"rune": "mana",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.lava_blob0.mana3.siphon",
+						"verb": "lav topu düşmandan düşmana zıplayarak"
+					},
+					{
+						"abilities": [
+							"mana_mark"
+						],
+						"carrier": "entity_attack",
+						"depth": 1,
+						"family": "ApplyStatus",
+						"grade": 3,
+						"params": {
+							"crystal": 0,
+							"dur": 4.0,
+							"mark_pct": 0.14,
+							"r": 1.0,
+							"status": "mana_mark"
+						},
+						"rune": "mana",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.lava_blob0.mana3.mark",
+						"verb": "lav topu düşmandan düşmana zıplayarak"
+					}
+				],
+				"rejected": [],
+				"root": {
+					"grade": 3,
+					"grafts": {
+						"lava_blob": [
+							{
+								"grade": 3,
+								"grafts": {},
+								"rune": "mana"
+							}
+						]
+					},
+					"rune": "volcano"
+				}
+			},
+			"distance_to_path": 1.0,
+			"level": 0,
+			"path_fraction": 0.108695652173913,
+			"path_index": 5,
+			"range": 4.0,
+			"recipe": "volcano3{lava_blob:[mana3]}",
+			"role": "variant",
+			"tid": 5
+		},
+		{
+			"cell": [
+				0,
+				3
+			],
+			"compiled": {
+				"canonical": "volcano3{lava_blob:[mana3]}",
+				"notes": [
+					{
+						"path": "r.lava_blob0",
+						"text": "✗ Mana G3: 'Crystallize' unavailable (Mana unlocks it at G5)"
+					}
+				],
+				"ops": [
+					{
+						"abilities": [
+							"lava_blob",
+							"wide_eruption"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "SummonVolcano",
+						"grade": 3,
+						"params": {
+							"blobs": 2.0,
+							"flight": 0.6,
+							"life": 8.0,
+							"period": 2.0,
+							"reach": 1.5
+						},
+						"rune": "volcano",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.volcano3.summon",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"lava_blob"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "Damage",
+						"grade": 3,
+						"params": {
+							"amount": 23.0,
+							"element": "lava"
+						},
+						"rune": "volcano",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.volcano3.lava",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"splash"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "AreaImpact",
+						"grade": 3,
+						"params": {
+							"frac": 0.6,
+							"r": 0.3
+						},
+						"rune": "volcano",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.volcano3.splash",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"mana_siphon"
+						],
+						"carrier": "entity_attack",
+						"depth": 1,
+						"family": "Damage",
+						"grade": 3,
+						"params": {
+							"amount": 7.0,
+							"element": "arcane"
+						},
+						"rune": "mana",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.lava_blob0.mana3.hit",
+						"verb": "lav topu düşmandan düşmana zıplayarak"
+					},
+					{
+						"abilities": [
+							"mana_siphon"
+						],
+						"carrier": "entity_attack",
+						"depth": 1,
+						"family": "ManaSiphon",
+						"grade": 3,
+						"params": {
+							"siphon": 0.525
+						},
+						"rune": "mana",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.lava_blob0.mana3.siphon",
+						"verb": "lav topu düşmandan düşmana zıplayarak"
+					},
+					{
+						"abilities": [
+							"mana_mark"
+						],
+						"carrier": "entity_attack",
+						"depth": 1,
+						"family": "ApplyStatus",
+						"grade": 3,
+						"params": {
+							"crystal": 0,
+							"dur": 4.0,
+							"mark_pct": 0.14,
+							"r": 1.0,
+							"status": "mana_mark"
+						},
+						"rune": "mana",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.lava_blob0.mana3.mark",
+						"verb": "lav topu düşmandan düşmana zıplayarak"
+					}
+				],
+				"rejected": [],
+				"root": {
+					"grade": 3,
+					"grafts": {
+						"lava_blob": [
+							{
+								"grade": 3,
+								"grafts": {},
+								"rune": "mana"
+							}
+						]
+					},
+					"rune": "volcano"
+				}
+			},
+			"distance_to_path": 1.0,
+			"level": 0,
+			"path_fraction": 0.0,
+			"path_index": 0,
+			"range": 4.0,
+			"recipe": "volcano3{lava_blob:[mana3]}",
+			"role": "variant",
+			"tid": 6
+		},
+		{
+			"cell": [
+				3,
+				2
+			],
+			"compiled": {
+				"canonical": "volcano3{lava_blob:[mana3]}",
+				"notes": [
+					{
+						"path": "r.lava_blob0",
+						"text": "✗ Mana G3: 'Crystallize' unavailable (Mana unlocks it at G5)"
+					}
+				],
+				"ops": [
+					{
+						"abilities": [
+							"lava_blob",
+							"wide_eruption"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "SummonVolcano",
+						"grade": 3,
+						"params": {
+							"blobs": 2.0,
+							"flight": 0.6,
+							"life": 8.0,
+							"period": 2.0,
+							"reach": 1.5
+						},
+						"rune": "volcano",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.volcano3.summon",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"lava_blob"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "Damage",
+						"grade": 3,
+						"params": {
+							"amount": 23.0,
+							"element": "lava"
+						},
+						"rune": "volcano",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.volcano3.lava",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"splash"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "AreaImpact",
+						"grade": 3,
+						"params": {
+							"frac": 0.6,
+							"r": 0.3
+						},
+						"rune": "volcano",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.volcano3.splash",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"mana_siphon"
+						],
+						"carrier": "entity_attack",
+						"depth": 1,
+						"family": "Damage",
+						"grade": 3,
+						"params": {
+							"amount": 7.0,
+							"element": "arcane"
+						},
+						"rune": "mana",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.lava_blob0.mana3.hit",
+						"verb": "lav topu düşmandan düşmana zıplayarak"
+					},
+					{
+						"abilities": [
+							"mana_siphon"
+						],
+						"carrier": "entity_attack",
+						"depth": 1,
+						"family": "ManaSiphon",
+						"grade": 3,
+						"params": {
+							"siphon": 0.525
+						},
+						"rune": "mana",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.lava_blob0.mana3.siphon",
+						"verb": "lav topu düşmandan düşmana zıplayarak"
+					},
+					{
+						"abilities": [
+							"mana_mark"
+						],
+						"carrier": "entity_attack",
+						"depth": 1,
+						"family": "ApplyStatus",
+						"grade": 3,
+						"params": {
+							"crystal": 0,
+							"dur": 4.0,
+							"mark_pct": 0.14,
+							"r": 1.0,
+							"status": "mana_mark"
+						},
+						"rune": "mana",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.lava_blob0.mana3.mark",
+						"verb": "lav topu düşmandan düşmana zıplayarak"
+					}
+				],
+				"rejected": [],
+				"root": {
+					"grade": 3,
+					"grafts": {
+						"lava_blob": [
+							{
+								"grade": 3,
+								"grafts": {},
+								"rune": "mana"
+							}
+						]
+					},
+					"rune": "volcano"
+				}
+			},
+			"distance_to_path": 1.0,
+			"level": 0,
+			"path_fraction": 0.0869565217391304,
+			"path_index": 4,
+			"range": 4.0,
+			"recipe": "volcano3{lava_blob:[mana3]}",
+			"role": "variant",
+			"tid": 7
+		},
+		{
+			"cell": [
+				1,
+				0
+			],
+			"compiled": {
+				"canonical": "volcano3{lava_blob:[mana3]}",
+				"notes": [
+					{
+						"path": "r.lava_blob0",
+						"text": "✗ Mana G3: 'Crystallize' unavailable (Mana unlocks it at G5)"
+					}
+				],
+				"ops": [
+					{
+						"abilities": [
+							"lava_blob",
+							"wide_eruption"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "SummonVolcano",
+						"grade": 3,
+						"params": {
+							"blobs": 2.0,
+							"flight": 0.6,
+							"life": 8.0,
+							"period": 2.0,
+							"reach": 1.5
+						},
+						"rune": "volcano",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.volcano3.summon",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"lava_blob"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "Damage",
+						"grade": 3,
+						"params": {
+							"amount": 23.0,
+							"element": "lava"
+						},
+						"rune": "volcano",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.volcano3.lava",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"splash"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "AreaImpact",
+						"grade": 3,
+						"params": {
+							"frac": 0.6,
+							"r": 0.3
+						},
+						"rune": "volcano",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.volcano3.splash",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"mana_siphon"
+						],
+						"carrier": "entity_attack",
+						"depth": 1,
+						"family": "Damage",
+						"grade": 3,
+						"params": {
+							"amount": 7.0,
+							"element": "arcane"
+						},
+						"rune": "mana",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.lava_blob0.mana3.hit",
+						"verb": "lav topu düşmandan düşmana zıplayarak"
+					},
+					{
+						"abilities": [
+							"mana_siphon"
+						],
+						"carrier": "entity_attack",
+						"depth": 1,
+						"family": "ManaSiphon",
+						"grade": 3,
+						"params": {
+							"siphon": 0.525
+						},
+						"rune": "mana",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.lava_blob0.mana3.siphon",
+						"verb": "lav topu düşmandan düşmana zıplayarak"
+					},
+					{
+						"abilities": [
+							"mana_mark"
+						],
+						"carrier": "entity_attack",
+						"depth": 1,
+						"family": "ApplyStatus",
+						"grade": 3,
+						"params": {
+							"crystal": 0,
+							"dur": 4.0,
+							"mark_pct": 0.14,
+							"r": 1.0,
+							"status": "mana_mark"
+						},
+						"rune": "mana",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.lava_blob0.mana3.mark",
+						"verb": "lav topu düşmandan düşmana zıplayarak"
+					}
+				],
+				"rejected": [],
+				"root": {
+					"grade": 3,
+					"grafts": {
+						"lava_blob": [
+							{
+								"grade": 3,
+								"grafts": {},
+								"rune": "mana"
+							}
+						]
+					},
+					"rune": "volcano"
+				}
+			},
+			"distance_to_path": 1.41421353816986,
+			"level": 0,
+			"path_fraction": 0.108695652173913,
+			"path_index": 5,
+			"range": 4.0,
+			"recipe": "volcano3{lava_blob:[mana3]}",
+			"role": "variant",
+			"tid": 8
+		}
+	],
+	"waves": [
+		{
+			"cleared": true,
+			"damage_real": 112.0,
+			"duration": 17.1000000000001,
+			"hp": 20,
+			"income_by_tower": {
+				"3": 20.85,
+				"4": 25.35
+			},
+			"kills": 8,
+			"rune_mana": 46.2,
+			"total_mana": 133.5,
+			"wave": 1
+		},
+		{
+			"cleared": true,
+			"damage_real": 147.742,
+			"duration": 18.0,
+			"hp": 20,
+			"income_by_tower": {
+				"3": 13.4835,
+				"4": 36.606525
+			},
+			"kills": 10,
+			"rune_mana": 50.090025,
+			"total_mana": 139.090025000001,
+			"wave": 2
+		},
+		{
+			"cleared": true,
+			"damage_real": 279.22384,
+			"duration": 22.0999999999987,
+			"hp": 20,
+			"income_by_tower": {
+				"3": 15.97408425,
+				"4": 48.66629435,
+				"5": 4.81832399999999,
+				"6": 14.3273364
+			},
+			"kills": 12,
+			"rune_mana": 83.786039,
+			"total_mana": 189.08603899999,
+			"wave": 3
+		},
+		{
+			"cleared": true,
+			"damage_real": 391.4968288,
+			"duration": 23.9999999999986,
+			"hp": 20,
+			"income_by_tower": {
+				"3": 17.508382785,
+				"4": 69.400955295,
+				"5": 0.0,
+				"6": 22.346509036
+			},
+			"kills": 14,
+			"rune_mana": 109.255847116,
+			"total_mana": 224.255847115989,
+			"wave": 4
+		},
+		{
+			"cleared": true,
+			"damage_real": 961.455199040001,
+			"duration": 36.0999999999979,
+			"hp": 20,
+			"income_by_tower": {
+				"3": 59.5270606041001,
+				"4": 80.96895234566,
+				"5": 58.0984624996,
+				"6": 40.12373622704,
+				"7": 38.79023118776
+			},
+			"kills": 17,
+			"rune_mana": 277.50844286416,
+			"total_mana": 434.808442864152,
+			"wave": 5
+		},
+		{
+			"cleared": true,
+			"damage_real": 777.56913855264,
+			"duration": 27.8000000000033,
+			"hp": 20,
+			"income_by_tower": {
+				"3": 26.536788685906,
+				"4": 92.4216219492685,
+				"5": 33.6206848990816,
+				"6": 49.1125706985887,
+				"7": 13.561876499376
+			},
+			"kills": 18,
+			"rune_mana": 215.253542732222,
+			"total_mana": 349.653542732272,
+			"wave": 6
+		},
+		{
+			"cleared": true,
+			"damage_real": 1114.81846857306,
+			"duration": 36.1000000000082,
+			"hp": 20,
+			"income_by_tower": {
+				"3": 56.3514743491501,
+				"4": 77.9324895197591,
+				"5": 82.4494274741703,
+				"6": 30.7746072936057,
+				"7": 69.3870590994144,
+				"8": 11.2294749648145
+			},
+			"kills": 20,
+			"rune_mana": 328.124532700914,
+			"total_mana": 491.424532700977,
+			"wave": 7
+		},
+		{
+			"cleared": true,
+			"damage_real": 1447.37135667245,
+			"duration": 33.1500000000075,
+			"hp": 20,
+			"income_by_tower": {
+				"3": 88.3804746586135,
+				"4": 144.264496901582,
+				"5": 40.6575457125787,
+				"6": 111.017649185264,
+				"7": 14.5132996012853,
+				"8": 0.0
+			},
+			"kills": 22,
+			"rune_mana": 398.833466059321,
+			"total_mana": 557.283466059384,
+			"wave": 8
+		}
+	]
+}

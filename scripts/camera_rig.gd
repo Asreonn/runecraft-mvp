@@ -1,6 +1,7 @@
 extends Node3D
 ## Orthographic ground camera. All screen coordinates are viewport pixels.
 ## Bounds containment takes precedence over cursor anchoring at map edges.
+## Fixed pitch, diagonal yaw: the view always looks across a map corner (yaw = 45° + k·90°), never along an axis.
 
 @export var pitch_deg: float = 45.0
 @export var min_size: float = 7.0
@@ -10,11 +11,12 @@ extends Node3D
 @export var pan_damp: float = 7.0
 @export var zoom_step: float = 1.15
 @export var zoom_smooth: float = 12.0
-@export var rotate_time: float = 0.16
+@export var rotate_time: float = 0.5
 @export var edge_margin: float = 0.0
 @export var distance: float = 60.0
 
-var yaw_index: int = 0
+var yaw_index: int = 0                 # which corner the view looks across (0..3)
+const YAW_OFFSET := PI * 0.25
 
 var _cam: Camera3D
 var _bounds: Rect2
@@ -67,7 +69,7 @@ func setup(cam: Camera3D, bounds: Rect2, target: Vector3, size: float) -> void:
 	_zoom_anchored = false
 	yaw_index = posmod(yaw_index, 4)
 	_wanted_size = _limit_wanted_size(size)
-	_yaw_goal = float(posmod(yaw_index, 4)) * PI * 0.5
+	_yaw_goal = _yaw_of(yaw_index)
 	snap_now()
 
 
@@ -129,7 +131,7 @@ func _process(dt: float) -> void:
 	if _rotating:
 		_rotate_elapsed += real_dt
 		var t: float = clampf(_rotate_elapsed / maxf(rotate_time, 0.000001), 0.0, 1.0)
-		_yaw = lerpf(_yaw_from, _yaw_goal, 1.0 - pow(1.0 - t, 3.0))
+		_yaw = lerpf(_yaw_from, _yaw_goal, t * t * (3.0 - 2.0 * t))      # smooth start and stop
 		if t >= 1.0:
 			_rotating = false
 			_yaw = _yaw_goal
@@ -173,6 +175,34 @@ func rotate_step(dir: int) -> void:
 	_rotate_elapsed = 0.0
 	_rotating = true
 	_zoom_anchored = false
+
+
+## Screen-right / screen-up directions on the ground for the current corner (the goal of a running turn).
+func screen_right() -> Vector3:
+	var y := _yaw_of(yaw_index)
+	return Vector3(cos(y), 0.0, -sin(y))
+
+
+func screen_up() -> Vector3:
+	var y := _yaw_of(yaw_index)
+	return Vector3(-sin(y), 0.0, -cos(y))
+
+
+## The corner index whose view puts a ground direction `dir` (from the map centre) at the bottom of the screen.
+func corner_facing(dir: Vector3) -> int:
+	var best := 0
+	var best_d := -INF
+	for i in 4:
+		var y := _yaw_of(i)
+		var d := dir.dot(Vector3(sin(y), 0.0, cos(y)))
+		if d > best_d + 0.0001:
+			best_d = d
+			best = i
+	return best
+
+
+func _yaw_of(index: int) -> float:
+	return float(posmod(index, 4)) * PI * 0.5 + YAW_OFFSET
 
 
 func zoom_at(factor: float, screen_pos: Vector2) -> void:

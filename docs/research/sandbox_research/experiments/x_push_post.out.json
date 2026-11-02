@@ -1,0 +1,82 @@
+{
+ "damage": {
+  "dps": 18.86,
+  "total": 1509.9
+ },
+ "density": {
+  "alive_avg": 46.55,
+  "enemies_in_tower_range_avg": 11.76,
+  "gap_tiles_avg": 0.85,
+  "neighbours_within_chain_range_avg": 4.56
+ },
+ "enemies": {
+  "alive_end": 61,
+  "hp_base": 84.0,
+  "kill_rate_per_s": 0.14,
+  "killed": 11,
+  "leaked": 36,
+  "spawned": 108
+ },
+ "events": {
+  "bleed_max": 10.0,
+  "dmg.blood": 889.81,
+  "dmg.water": 620.1,
+  "forced_bleed_damage": 53.86,
+  "kill": 11.0,
+  "leak": 36.0,
+  "push": 53.0,
+  "push_bleeding": 26.0,
+  "push_without_bleed": 27.0,
+  "real_damage": 1508.8,
+  "real_damage.blood": 888.7,
+  "real_damage.water": 620.1,
+  "status.bleed": 53.0,
+  "status.bleed.depth1": 53.0,
+  "status.wet": 53.0,
+  "status.wet.depth0": 53.0,
+  "tower.0": 1509.91
+ },
+ "experiment": {
+  "_research": {
+   "intent": "İlk itişte kanama var mı? Zorla hareket kanama hasarı.",
+   "prototype": "00+00b+00c+01+02+03+04"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 84.0,
+   "interval": 5.1,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 6.0,
+   "pack_gap": 0.18
+  },
+  "seed": 3.0,
+  "spec": {},
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "water3{push:[blood3]}"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {},
+ "real_damage_dps": 18.85,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "damage": 1509.9,
+   "dps": 18.86,
+   "path_s": 8.5,
+   "recipe": "water3{push:[blood3]}"
+  }
+ ]
+}

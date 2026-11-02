@@ -1,0 +1,946 @@
+{
+	"config": {
+		"count": 4.0,
+		"id": "B_s3_hive_n4",
+		"output": "/home/asreonn/uwu/Scripts/games/godot/project-TD/docs/research/econ_stacking/results/B_s3_hive_n4.json",
+		"placement": "front",
+		"recipe": "hive3{beetle_bite:[mana3]}",
+		"section": "B",
+		"seed": 3.0,
+		"waves": 8.0
+	},
+	"engine": "4.7.2-stable (arch_linux)",
+	"final": {
+		"damage_by_tower": {
+			"3": 819.042935368946,
+			"5": 1534.05781474802,
+			"6": 2878.57608152119
+		},
+		"damage_nominal": 5528.70000000002,
+		"damage_real": 5231.67683163817,
+		"frames": 3564,
+		"hp": 20,
+		"income_by_reason": {
+			"mark": 236.306042377416,
+			"siphon": 1440.86982972759
+		},
+		"income_by_source": {
+			"3|r.beetle_bite0.mana3": 312.254170657414,
+			"5|r.beetle_bite0.mana3": 483.245966121692,
+			"6|r.beetle_bite0.mana3": 881.675735325905
+		},
+		"income_by_tower": {
+			"3": 312.254170657414,
+			"5": 483.245966121692,
+			"6": 881.675735325905
+		},
+		"kills": 121,
+		"mana_by_reason": {
+			"kill": 242.0,
+			"mark": 236.306042377416,
+			"siphon": 1440.86982972759
+		},
+		"requested_by_source": {
+			"3|r.beetle_bite0.mana3": 515.745639250312,
+			"5|r.beetle_bite0.mana3": 988.519126463312,
+			"6|r.beetle_bite0.mana3": 1798.11686652575
+		},
+		"rune_mana": 1677.175872105,
+		"state": "build",
+		"stones_gained": 166,
+		"time": 178.150000000006,
+		"total_mana": 2578.62587210515,
+		"wave": 8
+	},
+	"mode": "full production game + VFX + wave loop; observation-only subclasses",
+	"path_cells": 45,
+	"path_length_tiles": 56.3693199157715,
+	"placements": [
+		{
+			"cell": [
+				4,
+				2
+			],
+			"compiled": {
+				"canonical": "fire3",
+				"notes": [],
+				"ops": [
+					{
+						"abilities": [
+							"fire_hit"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "Damage",
+						"grade": 3,
+						"params": {
+							"amount": 12.0,
+							"element": "fire"
+						},
+						"rune": "fire",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.fire3.hit",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"burn",
+							"fire_trail"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "ApplyStatus",
+						"grade": 3,
+						"params": {
+							"dps": 3.0,
+							"dur": 3.0,
+							"status": "burn",
+							"trail_dps": 1.0,
+							"trail_dur": 1.0,
+							"trail_r": 0.35
+						},
+						"rune": "fire",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.fire3.burn",
+						"verb": ""
+					}
+				],
+				"rejected": [],
+				"root": {
+					"grade": 3,
+					"grafts": {},
+					"rune": "fire"
+				}
+			},
+			"distance_to_path": 1.0,
+			"level": 0,
+			"path_fraction": 0.295454545454545,
+			"path_index": 13,
+			"range": 4.0,
+			"recipe": "fire3",
+			"role": "support",
+			"tid": 0
+		},
+		{
+			"cell": [
+				11,
+				8
+			],
+			"compiled": {
+				"canonical": "ice3",
+				"notes": [],
+				"ops": [
+					{
+						"abilities": [
+							"ice_hit"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "Damage",
+						"grade": 3,
+						"params": {
+							"amount": 12.0,
+							"element": "ice"
+						},
+						"rune": "ice",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.ice3.hit",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"chill"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "ApplyStatus",
+						"grade": 3,
+						"params": {
+							"dur": 2.0,
+							"pct": 0.3,
+							"status": "slow"
+						},
+						"rune": "ice",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.ice3.slow",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"freeze"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "ApplyStatus",
+						"grade": 3,
+						"params": {
+							"freeze": 1.0,
+							"nova_r": 0,
+							"per_hit": 1.0,
+							"shard_dmg": 0.0,
+							"shards": 0,
+							"status": "cold",
+							"threshold": 3.0
+						},
+						"rune": "ice",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.ice3.cold",
+						"verb": ""
+					}
+				],
+				"rejected": [],
+				"root": {
+					"grade": 3,
+					"grafts": {},
+					"rune": "ice"
+				}
+			},
+			"distance_to_path": 1.0,
+			"level": 0,
+			"path_fraction": 0.545454545454545,
+			"path_index": 24,
+			"range": 4.0,
+			"recipe": "ice3",
+			"role": "support",
+			"tid": 1
+		},
+		{
+			"cell": [
+				14,
+				8
+			],
+			"compiled": {
+				"canonical": "electric3",
+				"notes": [],
+				"ops": [
+					{
+						"abilities": [
+							"electric_hit"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "Damage",
+						"grade": 3,
+						"params": {
+							"amount": 10.0,
+							"element": "electric"
+						},
+						"rune": "electric",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.electric3.hit",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"chain"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "ChainTransfer",
+						"grade": 3,
+						"params": {
+							"hops": 2.0,
+							"power": 0.65
+						},
+						"rune": "electric",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.electric3.chain",
+						"verb": ""
+					}
+				],
+				"rejected": [],
+				"root": {
+					"grade": 3,
+					"grafts": {},
+					"rune": "electric"
+				}
+			},
+			"distance_to_path": 1.0,
+			"level": 0,
+			"path_fraction": 0.795454545454545,
+			"path_index": 35,
+			"range": 4.0,
+			"recipe": "electric3",
+			"role": "support",
+			"tid": 2
+		},
+		{
+			"cell": [
+				4,
+				5
+			],
+			"compiled": {
+				"canonical": "hive3{beetle_bite:[mana3]}",
+				"notes": [
+					{
+						"path": "r.beetle_bite0",
+						"text": "✗ Mana G3: 'Crystallize' unavailable (Mana unlocks it at G5)"
+					}
+				],
+				"ops": [
+					{
+						"abilities": [
+							"beetle_bite",
+							"brood",
+							"swarm_focus"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "SummonHive",
+						"grade": 3,
+						"params": {
+							"beetles": 3.0,
+							"bite_s": 1.0,
+							"brood": 1.0,
+							"focus": 1.0,
+							"life": 12.0,
+							"spawn_s": 1.5,
+							"speed": 2.5
+						},
+						"rune": "hive",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.hive3.summon",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"beetle_bite"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "Damage",
+						"grade": 3,
+						"params": {
+							"amount": 5.0,
+							"element": "physical"
+						},
+						"rune": "hive",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.hive3.bite",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"mana_siphon"
+						],
+						"carrier": "entity_attack",
+						"depth": 1,
+						"family": "Damage",
+						"grade": 3,
+						"params": {
+							"amount": 7.0,
+							"element": "arcane"
+						},
+						"rune": "mana",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.beetle_bite0.mana3.hit",
+						"verb": "ısırık yandakine sıçrayarak"
+					},
+					{
+						"abilities": [
+							"mana_siphon"
+						],
+						"carrier": "entity_attack",
+						"depth": 1,
+						"family": "ManaSiphon",
+						"grade": 3,
+						"params": {
+							"siphon": 0.525
+						},
+						"rune": "mana",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.beetle_bite0.mana3.siphon",
+						"verb": "ısırık yandakine sıçrayarak"
+					},
+					{
+						"abilities": [
+							"mana_mark"
+						],
+						"carrier": "entity_attack",
+						"depth": 1,
+						"family": "ApplyStatus",
+						"grade": 3,
+						"params": {
+							"crystal": 0,
+							"dur": 4.0,
+							"mark_pct": 0.14,
+							"r": 1.0,
+							"status": "mana_mark"
+						},
+						"rune": "mana",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.beetle_bite0.mana3.mark",
+						"verb": "ısırık yandakine sıçrayarak"
+					}
+				],
+				"rejected": [],
+				"root": {
+					"grade": 3,
+					"grafts": {
+						"beetle_bite": [
+							{
+								"grade": 3,
+								"grafts": {},
+								"rune": "mana"
+							}
+						]
+					},
+					"rune": "hive"
+				}
+			},
+			"distance_to_path": 1.0,
+			"level": 0,
+			"path_fraction": 0.0909090909090909,
+			"path_index": 4,
+			"range": 4.0,
+			"recipe": "hive3{beetle_bite:[mana3]}",
+			"role": "variant",
+			"tid": 3
+		},
+		{
+			"cell": [
+				4,
+				4
+			],
+			"compiled": {
+				"canonical": "hive3{beetle_bite:[mana3]}",
+				"notes": [
+					{
+						"path": "r.beetle_bite0",
+						"text": "✗ Mana G3: 'Crystallize' unavailable (Mana unlocks it at G5)"
+					}
+				],
+				"ops": [
+					{
+						"abilities": [
+							"beetle_bite",
+							"brood",
+							"swarm_focus"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "SummonHive",
+						"grade": 3,
+						"params": {
+							"beetles": 3.0,
+							"bite_s": 1.0,
+							"brood": 1.0,
+							"focus": 1.0,
+							"life": 12.0,
+							"spawn_s": 1.5,
+							"speed": 2.5
+						},
+						"rune": "hive",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.hive3.summon",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"beetle_bite"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "Damage",
+						"grade": 3,
+						"params": {
+							"amount": 5.0,
+							"element": "physical"
+						},
+						"rune": "hive",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.hive3.bite",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"mana_siphon"
+						],
+						"carrier": "entity_attack",
+						"depth": 1,
+						"family": "Damage",
+						"grade": 3,
+						"params": {
+							"amount": 7.0,
+							"element": "arcane"
+						},
+						"rune": "mana",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.beetle_bite0.mana3.hit",
+						"verb": "ısırık yandakine sıçrayarak"
+					},
+					{
+						"abilities": [
+							"mana_siphon"
+						],
+						"carrier": "entity_attack",
+						"depth": 1,
+						"family": "ManaSiphon",
+						"grade": 3,
+						"params": {
+							"siphon": 0.525
+						},
+						"rune": "mana",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.beetle_bite0.mana3.siphon",
+						"verb": "ısırık yandakine sıçrayarak"
+					},
+					{
+						"abilities": [
+							"mana_mark"
+						],
+						"carrier": "entity_attack",
+						"depth": 1,
+						"family": "ApplyStatus",
+						"grade": 3,
+						"params": {
+							"crystal": 0,
+							"dur": 4.0,
+							"mark_pct": 0.14,
+							"r": 1.0,
+							"status": "mana_mark"
+						},
+						"rune": "mana",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.beetle_bite0.mana3.mark",
+						"verb": "ısırık yandakine sıçrayarak"
+					}
+				],
+				"rejected": [],
+				"root": {
+					"grade": 3,
+					"grafts": {
+						"beetle_bite": [
+							{
+								"grade": 3,
+								"grafts": {},
+								"rune": "mana"
+							}
+						]
+					},
+					"rune": "hive"
+				}
+			},
+			"distance_to_path": 1.0,
+			"level": 0,
+			"path_fraction": 0.0681818181818182,
+			"path_index": 3,
+			"range": 4.0,
+			"recipe": "hive3{beetle_bite:[mana3]}",
+			"role": "variant",
+			"tid": 4
+		},
+		{
+			"cell": [
+				4,
+				6
+			],
+			"compiled": {
+				"canonical": "hive3{beetle_bite:[mana3]}",
+				"notes": [
+					{
+						"path": "r.beetle_bite0",
+						"text": "✗ Mana G3: 'Crystallize' unavailable (Mana unlocks it at G5)"
+					}
+				],
+				"ops": [
+					{
+						"abilities": [
+							"beetle_bite",
+							"brood",
+							"swarm_focus"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "SummonHive",
+						"grade": 3,
+						"params": {
+							"beetles": 3.0,
+							"bite_s": 1.0,
+							"brood": 1.0,
+							"focus": 1.0,
+							"life": 12.0,
+							"spawn_s": 1.5,
+							"speed": 2.5
+						},
+						"rune": "hive",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.hive3.summon",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"beetle_bite"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "Damage",
+						"grade": 3,
+						"params": {
+							"amount": 5.0,
+							"element": "physical"
+						},
+						"rune": "hive",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.hive3.bite",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"mana_siphon"
+						],
+						"carrier": "entity_attack",
+						"depth": 1,
+						"family": "Damage",
+						"grade": 3,
+						"params": {
+							"amount": 7.0,
+							"element": "arcane"
+						},
+						"rune": "mana",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.beetle_bite0.mana3.hit",
+						"verb": "ısırık yandakine sıçrayarak"
+					},
+					{
+						"abilities": [
+							"mana_siphon"
+						],
+						"carrier": "entity_attack",
+						"depth": 1,
+						"family": "ManaSiphon",
+						"grade": 3,
+						"params": {
+							"siphon": 0.525
+						},
+						"rune": "mana",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.beetle_bite0.mana3.siphon",
+						"verb": "ısırık yandakine sıçrayarak"
+					},
+					{
+						"abilities": [
+							"mana_mark"
+						],
+						"carrier": "entity_attack",
+						"depth": 1,
+						"family": "ApplyStatus",
+						"grade": 3,
+						"params": {
+							"crystal": 0,
+							"dur": 4.0,
+							"mark_pct": 0.14,
+							"r": 1.0,
+							"status": "mana_mark"
+						},
+						"rune": "mana",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.beetle_bite0.mana3.mark",
+						"verb": "ısırık yandakine sıçrayarak"
+					}
+				],
+				"rejected": [],
+				"root": {
+					"grade": 3,
+					"grafts": {
+						"beetle_bite": [
+							{
+								"grade": 3,
+								"grafts": {},
+								"rune": "mana"
+							}
+						]
+					},
+					"rune": "hive"
+				}
+			},
+			"distance_to_path": 1.0,
+			"level": 0,
+			"path_fraction": 0.113636363636364,
+			"path_index": 5,
+			"range": 4.0,
+			"recipe": "hive3{beetle_bite:[mana3]}",
+			"role": "variant",
+			"tid": 5
+		},
+		{
+			"cell": [
+				2,
+				5
+			],
+			"compiled": {
+				"canonical": "hive3{beetle_bite:[mana3]}",
+				"notes": [
+					{
+						"path": "r.beetle_bite0",
+						"text": "✗ Mana G3: 'Crystallize' unavailable (Mana unlocks it at G5)"
+					}
+				],
+				"ops": [
+					{
+						"abilities": [
+							"beetle_bite",
+							"brood",
+							"swarm_focus"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "SummonHive",
+						"grade": 3,
+						"params": {
+							"beetles": 3.0,
+							"bite_s": 1.0,
+							"brood": 1.0,
+							"focus": 1.0,
+							"life": 12.0,
+							"spawn_s": 1.5,
+							"speed": 2.5
+						},
+						"rune": "hive",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.hive3.summon",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"beetle_bite"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "Damage",
+						"grade": 3,
+						"params": {
+							"amount": 5.0,
+							"element": "physical"
+						},
+						"rune": "hive",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.hive3.bite",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"mana_siphon"
+						],
+						"carrier": "entity_attack",
+						"depth": 1,
+						"family": "Damage",
+						"grade": 3,
+						"params": {
+							"amount": 7.0,
+							"element": "arcane"
+						},
+						"rune": "mana",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.beetle_bite0.mana3.hit",
+						"verb": "ısırık yandakine sıçrayarak"
+					},
+					{
+						"abilities": [
+							"mana_siphon"
+						],
+						"carrier": "entity_attack",
+						"depth": 1,
+						"family": "ManaSiphon",
+						"grade": 3,
+						"params": {
+							"siphon": 0.525
+						},
+						"rune": "mana",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.beetle_bite0.mana3.siphon",
+						"verb": "ısırık yandakine sıçrayarak"
+					},
+					{
+						"abilities": [
+							"mana_mark"
+						],
+						"carrier": "entity_attack",
+						"depth": 1,
+						"family": "ApplyStatus",
+						"grade": 3,
+						"params": {
+							"crystal": 0,
+							"dur": 4.0,
+							"mark_pct": 0.14,
+							"r": 1.0,
+							"status": "mana_mark"
+						},
+						"rune": "mana",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.beetle_bite0.mana3.mark",
+						"verb": "ısırık yandakine sıçrayarak"
+					}
+				],
+				"rejected": [],
+				"root": {
+					"grade": 3,
+					"grafts": {
+						"beetle_bite": [
+							{
+								"grade": 3,
+								"grafts": {},
+								"rune": "mana"
+							}
+						]
+					},
+					"rune": "hive"
+				}
+			},
+			"distance_to_path": 1.0,
+			"level": 0,
+			"path_fraction": 0.0454545454545455,
+			"path_index": 2,
+			"range": 4.0,
+			"recipe": "hive3{beetle_bite:[mana3]}",
+			"role": "variant",
+			"tid": 6
+		}
+	],
+	"waves": [
+		{
+			"cleared": true,
+			"damage_real": 112.0,
+			"duration": 13.6500000000001,
+			"hp": 20,
+			"income_by_tower": {
+				"6": 37.8485
+			},
+			"kills": 8,
+			"rune_mana": 37.8485,
+			"total_mana": 114.7985,
+			"wave": 1
+		},
+		{
+			"cleared": true,
+			"damage_real": 147.742,
+			"duration": 13.2500000000002,
+			"hp": 20,
+			"income_by_tower": {
+				"5": 15.5716,
+				"6": 41.414425
+			},
+			"kills": 10,
+			"rune_mana": 56.986025,
+			"total_mana": 131.736025000002,
+			"wave": 2
+		},
+		{
+			"cleared": true,
+			"damage_real": 279.22384,
+			"duration": 15.6999999999995,
+			"hp": 20,
+			"income_by_tower": {
+				"3": 22.2734424,
+				"5": 30.96936025,
+				"6": 58.4539333500001
+			},
+			"kills": 12,
+			"rune_mana": 111.696736,
+			"total_mana": 197.796735999993,
+			"wave": 3
+		},
+		{
+			"cleared": true,
+			"damage_real": 391.496828799999,
+			"duration": 16.1999999999991,
+			"hp": 20,
+			"income_by_tower": {
+				"3": 41.571209016,
+				"5": 0.0,
+				"6": 86.4615629269998
+			},
+			"kills": 14,
+			"rune_mana": 128.032771943,
+			"total_mana": 219.632771942993,
+			"wave": 4
+		},
+		{
+			"cleared": true,
+			"damage_real": 961.455199039995,
+			"duration": 32.7499999999981,
+			"hp": 20,
+			"income_by_tower": {
+				"3": 6.01816721279999,
+				"5": 127.750978887599,
+				"6": 159.5577793531
+			},
+			"kills": 17,
+			"rune_mana": 293.326925453498,
+			"total_mana": 440.576925453505,
+			"wave": 5
+		},
+		{
+			"cleared": true,
+			"damage_real": 777.569138552644,
+			"duration": 24.7999999999986,
+			"hp": 20,
+			"income_by_tower": {
+				"3": 32.143230248216,
+				"5": 58.0733958993056,
+				"6": 153.616259947862
+			},
+			"kills": 18,
+			"rune_mana": 243.832886095384,
+			"total_mana": 369.232886095426,
+			"wave": 6
+		},
+		{
+			"cleared": true,
+			"damage_real": 1114.81846857307,
+			"duration": 31.8000000000039,
+			"hp": 20,
+			"income_by_tower": {
+				"3": 94.6139464556734,
+				"5": 108.229047578527,
+				"6": 151.901885817181
+			},
+			"kills": 20,
+			"rune_mana": 354.744879851376,
+			"total_mana": 505.14487985143,
+			"wave": 7
+		},
+		{
+			"cleared": true,
+			"damage_real": 1447.37135667246,
+			"duration": 30.0000000000068,
+			"hp": 20,
+			"income_by_tower": {
+				"3": 115.634175324725,
+				"5": 142.65158350626,
+				"6": 192.421388930763
+			},
+			"kills": 22,
+			"rune_mana": 450.707147761738,
+			"total_mana": 599.707147761801,
+			"wave": 8
+		}
+	]
+}

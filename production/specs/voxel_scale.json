@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "tile_footprint_voxels": [
+    50,
+    50
+  ],
+  "tile_world_units": 2.0,
+  "voxel_world_units": 0.04,
+  "ground_thickness_voxels": 4,
+  "ground_thickness_world_units": 0.16,
+  "source_up_axis": "Z",
+  "godot_up_axis": "Y",
+  "coordinate_conversion": "Model-local corners are centered by floor(SIZE/2), then static VOX scene rotation/translation is applied. Subtract scene bottom-center pivot (terrain: declared SIZE center at Z=4), then convert (X,Y,Z) to (X,Z,-Y) * 0.04.",
+  "voxel_coordinates": "integer minimum corners; each occupied voxel spans [x,x+1] etc.",
+  "tower_pivot": "horizontal SIZE center, lowest occupied Z plane",
+  "terrain_pivot": "horizontal SIZE center, top of default ground at source Z=4; authored bottom at Z=0",
+  "terrain_surface_world_y": 0.0,
+  "grid_origin": "cell (0,0) center at world (0,0,0); Godot X/Z square plane",
+  "grid_borders_visible": false,
+  "legacy_tower": {
+    "dimensions_voxels": [
+      40,
+      40,
+      40
+    ],
+    "world_bounds": [
+      1.6,
+      1.6,
+      1.6
+    ],
+    "placement_cells": [
+      1,
+      1
+    ],
+    "rescale_source": false
+  },
+  "navigation": {
+    "land_layer": 1,
+    "water_layer": 2,
+    "shared_cell_coordinates": true,
+    "visuals_define_navigation": false
+  },
+  "contract_revision": 2,
+  "notes": "User changed grid to 50x50 voxels; native 40x40 tower is an object inside one tile with 5-voxel clearance on each side.",
+  "static_scene_policy": "Preserve every instance as a separate GLB node; empty layers remain empty nodes. Animated/ambiguous scenes are rejected."
+}

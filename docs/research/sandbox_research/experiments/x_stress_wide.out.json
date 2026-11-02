@@ -1,0 +1,86 @@
+{
+ "damage": {
+  "dps": 288.97,
+  "total": 31801.4
+ },
+ "density": {
+  "alive_avg": 74.19,
+  "enemies_in_tower_range_avg": 29.28,
+  "gap_tiles_avg": 0.54,
+  "neighbours_within_chain_range_avg": 8.91
+ },
+ "enemies": {
+  "alive_end": 78,
+  "hp_base": 120.0,
+  "kill_rate_per_s": 2.25,
+  "killed": 248,
+  "leaked": 29,
+  "spawned": 360
+ },
+ "events": {
+  "contagion": 1434.0,
+  "dmg.electric": 3861.97,
+  "dmg.fire": 4041.8,
+  "dmg.poison": 23897.62,
+  "field_hit.fire_trail": 734.0,
+  "kill": 248.0,
+  "leak": 29.0,
+  "poison_max": 894.0,
+  "prop.ChainTransfer.hit": 576.0,
+  "prop.ChainTransfer.no_target": 6.0,
+  "prop.ChainTransfer.payload_hit": 576.0,
+  "prop.ChainTransfer.run": 294.0,
+  "real_damage": 31080.54,
+  "real_damage.electric": 3859.8,
+  "real_damage.fire": 3996.41,
+  "real_damage.poison": 23224.34,
+  "status.burn": 630.0,
+  "status.burn.depth0": 630.0,
+  "status.poison": 5214.0,
+  "status.poison.depth1": 5214.0,
+  "tower.0": 31801.39
+ },
+ "experiment": {
+  "_research": {
+   "intent": "Sınırlandırılmış 120 sn yoğunluk/stabilite; FPS testi değil.",
+   "prototype": "00+00b+01+02+03+04; behavior selected by spec"
+  },
+  "duration": 120.0,
+  "enemies": {
+   "hp": 120.0,
+   "interval": 4.0,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 12.0,
+   "pack_gap": 0.12
+  },
+  "seed": 3.0,
+  "spec": {},
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "fire3{fire_hit:[electric3,electric3,electric3,electric3,electric3,electric3,poison4,poison4,poison4,poison4,poison4,poison4]}"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 110.05,
+ "mini_summons": {},
+ "real_damage_dps": 282.42,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "damage": 31801.4,
+   "dps": 288.97,
+   "path_s": 8.5,
+   "recipe": "fire3{fire_hit:[electric3,electric3,electric3,electric3,electric3,electric3,poison4,poison4,poison4,poison4,poison4,poison4]}"
+  }
+ ]
+}

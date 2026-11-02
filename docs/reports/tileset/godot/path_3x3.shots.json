@@ -1,0 +1,34 @@
+[
+ {
+  "name": "path_3x3_65deg",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/assemblies/path_3x3_65deg.png",
+  "res": [
+   1600,
+   1000
+  ],
+  "pitch": 65,
+  "yaw": 45,
+  "px_per_tile": 300,
+  "center": [
+   1,
+   1
+  ],
+  "lighting": "balanced"
+ },
+ {
+  "name": "path_3x3_top90",
+  "out": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tileset/previews/assemblies/path_3x3_top90.png",
+  "res": [
+   1200,
+   1200
+  ],
+  "pitch": 89.9,
+  "yaw": 0,
+  "px_per_tile": 360,
+  "center": [
+   1,
+   1
+  ],
+  "lighting": "balanced"
+ }
+]

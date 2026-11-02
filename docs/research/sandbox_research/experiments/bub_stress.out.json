@@ -1,0 +1,97 @@
+{
+ "damage": {
+  "dps": 16.18,
+  "total": 1780.7
+ },
+ "density": {
+  "alive_avg": 139.07,
+  "enemies_in_tower_range_avg": 31.84,
+  "gap_tiles_avg": 0.31,
+  "neighbours_within_chain_range_avg": 10.89
+ },
+ "enemies": {
+  "alive_end": 168,
+  "hp_base": 120.0,
+  "kill_rate_per_s": 0.01,
+  "killed": 1,
+  "leaked": 191,
+  "spawned": 360
+ },
+ "events": {
+  "dmg.electric": 19.68,
+  "dmg.ice": 1761.02,
+  "freeze": 19.0,
+  "freeze.depth0": 216.0,
+  "freeze_nova": 197.0,
+  "kill": 1.0,
+  "kill_frozen": 1.0,
+  "leak": 191.0,
+  "prop.ChainTransfer.hit": 6.0,
+  "prop.ChainTransfer.payload_hit": 6.0,
+  "prop.ChainTransfer.run": 3.0,
+  "real_damage": 1760.3,
+  "real_damage.electric": 19.68,
+  "real_damage.ice": 1740.62,
+  "shard": 3.0,
+  "shard_hit": 3.0,
+  "status.cold": 79.0,
+  "status.cold.depth0": 73.0,
+  "status.cold.depth2": 6.0,
+  "status.slow": 78.0,
+  "status.slow.depth0": 72.0,
+  "status.slow.depth2": 6.0,
+  "tower.0": 1780.7
+ },
+ "experiment": {
+  "_research": {
+   "intent": "Ölümden yeniden ölüm döngüsü, sınırlı yoğun stres.",
+   "prototype": "05 + selected final candidate"
+  },
+  "duration": 120.0,
+  "enemies": {
+   "hp": 120.0,
+   "interval": 4.0,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 12.0,
+   "pack_gap": 0.12
+  },
+  "seed": 3.0,
+  "spec": {
+   "budgets.cold_before_damage": 1.0,
+   "budgets.inherit_root_frozen_death": 1.0,
+   "runes.ice.grades.3.cold_threshold": 2.0,
+   "runes.ice.grades.3.freeze": 1.6,
+   "runes.ice.grades.4.cold_threshold": 2.0,
+   "runes.ice.grades.4.freeze": 1.7,
+   "runes.ice.grades.5.cold_threshold": 2.0,
+   "runes.ice.grades.5.freeze": 1.8
+  },
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "ice5{ice_shards:[electric3{chain:[ice3]}]}"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 110.05,
+ "mini_summons": {},
+ "real_damage_dps": 16.0,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "damage": 1780.7,
+   "dps": 16.18,
+   "path_s": 8.5,
+   "recipe": "ice5{ice_shards:[electric3{chain:[ice3]}]}"
+  }
+ ]
+}

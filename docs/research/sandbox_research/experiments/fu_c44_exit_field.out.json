@@ -1,0 +1,83 @@
+{
+ "damage": {
+  "dps": 76.6,
+  "total": 6131.8
+ },
+ "density": {
+  "alive_avg": 36.43,
+  "enemies_in_tower_range_avg": 11.85,
+  "gap_tiles_avg": 1.09,
+  "neighbours_within_chain_range_avg": 4.13
+ },
+ "enemies": {
+  "alive_end": 42,
+  "hp_base": 84.0,
+  "kill_rate_per_s": 0.52,
+  "killed": 42,
+  "leaked": 24,
+  "spawned": 108
+ },
+ "events": {
+  "discharge": 156.0,
+  "dmg.electric": 1217.91,
+  "dmg.lava": 4913.9,
+  "field_hit.lava_pool": 188.0,
+  "kill": 42.0,
+  "leak": 24.0,
+  "prop.AreaImpact.payload_hit": 101.0,
+  "prop.AreaImpact.run": 71.0,
+  "prop.ChainTransfer.hit": 373.0,
+  "prop.ChainTransfer.no_target": 2.0,
+  "prop.ChainTransfer.payload_hit": 373.0,
+  "prop.ChainTransfer.run": 188.0,
+  "real_damage": 5693.84,
+  "real_damage.electric": 1208.6,
+  "real_damage.lava": 4485.23,
+  "status.charge": 552.0,
+  "status.charge.depth1": 552.0,
+  "tower.0": 6131.81
+ },
+ "experiment": {
+  "_research": {
+   "intent": "Mekanik destek siniflandirmasi; tam niyet takip raporundaki C44 satirinda. Sayaç yokluğu tek başına semantik yokluğu ispatı değildir.",
+   "prototype": "00+00b+00c+01+02+03+04+05 loaded; all behavior flags off, original numeric spec"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 84.0,
+   "interval": 5.1,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 6.0,
+   "pack_gap": 0.18
+  },
+  "seed": 3.0,
+  "spec": {},
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "volcano4{lava_pool:[electric4]}"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {},
+ "real_damage_dps": 71.13,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "damage": 6131.8,
+   "dps": 76.6,
+   "path_s": 8.5,
+   "recipe": "volcano4{lava_pool:[electric4]}"
+  }
+ ]
+}

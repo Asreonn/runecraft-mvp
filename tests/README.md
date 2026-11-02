@@ -31,6 +31,25 @@ engine-error gate. These messages are independent of the assertion result.
 
 ## Coverage
 
+Perf v2 also checks revision routing (`test_perf_v2.gd`): every successful rune
+writer, failed moves, money-only updates, shop prices, selection, wave/save state,
+in-place tooltips and restoration. `test_perf_vfx.gd` checks idle/dormant VFX,
+pause/resume, ribbon cleanup and pending damage-number timers.
+
+The additional CPU-only world regression runs separately (no GPU required):
+
+```sh
+XDG_DATA_HOME="$PWD/tests/artifacts/xdg-data" \
+XDG_CONFIG_HOME="$PWD/tests/artifacts/xdg-config" \
+XDG_CACHE_HOME="$PWD/tests/artifacts/xdg-cache" \
+godot --headless --path . --log-file "$PWD/tests/artifacts/world-pool-engine.log" \
+  --script res://tests/world/world_pool_regression.gd
+```
+
+It verifies terrain/fog node and MultiMesh identity, exact transform buffers,
+independent dirty consumers, small-prop removal, zoom, repeated setup and
+hide/restore cycles. This is separate from rendered UI/world acceptance.
+
 | File | Checks |
 | --- | --- |
 | `test_api.gd` | Required methods and `SAVE_VERSION`; exact top-level ownership census across inventory holes, craft base, pending donors on multiple abilities, output and a tower; duplicates count, nested donors do not count separately. |
@@ -90,3 +109,8 @@ Generated logs, caches and fixture saves stay in `tests/artifacts/` and
 `tests/fixtures/`. A clean copy only needs the `.gd` files, `run.sh` and this
 README; fixture directories are created by the runner. Keep raw results when
 comparing author changes with the baseline.
+
+
+## Main-project acceptance entry points
+
+From the game root: `bash tests/python/run.sh` (scenarios, monotonicity, compiler parity), `bash tests/rendered.sh` (gamescope UI/world at five sizes), `bash tools/import_check.sh`, `python3 tools/verify_layout.py`. Outputs stay in `tests/artifacts/`. The migration report records sandbox/host gates and known pre-existing dummy-renderer shutdown leaks; a passing assertion count does not override a failing shell exit.

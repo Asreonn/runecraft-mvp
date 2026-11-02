@@ -1,0 +1,99 @@
+{
+ "damage": {
+  "dps": 37.55,
+  "total": 5445.1
+ },
+ "density": {
+  "alive_avg": 13.37,
+  "enemies_in_tower_range_avg": 2.78,
+  "gap_tiles_avg": 1.41,
+  "neighbours_within_chain_range_avg": 6.33
+ },
+ "enemies": {
+  "alive_end": 8,
+  "hp_base": -1.0,
+  "kill_rate_per_s": 0.0,
+  "killed": 0,
+  "leaked": 35,
+  "spawned": 43,
+  "wave_reached": 26
+ },
+ "events": {
+  "dmg.arcane": 900.9,
+  "dmg.physical": 4544.2,
+  "leak": 35.0,
+  "status.mana_mark": 48.0,
+  "tower.0": 2486.7,
+  "tower.1": 2057.5,
+  "tower.2": 900.9
+ },
+ "experiment": {
+  "duration": 150.0,
+  "enemies": {
+   "break": 3.0,
+   "from": 25.0,
+   "mode": "waves"
+  },
+  "seed": 3.0,
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "hive5"
+   },
+   {
+    "at": 11.0,
+    "recipe": "golem5"
+   },
+   {
+    "at": 14.0,
+    "recipe": "mana5"
+   }
+  ],
+  "warmup": 5.0,
+  "world": "classic"
+ },
+ "measured_s": 145.0,
+ "mini_summons": {},
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "cost_mana": 1220,
+   "cost_rune_nodes": 1,
+   "damage": 2486.7,
+   "dps": 17.15,
+   "path_s": 8.5,
+   "recipe": "hive5",
+   "tower_stones": 4
+  },
+  {
+   "cell": [
+    0,
+    5
+   ],
+   "cost_mana": 1220,
+   "cost_rune_nodes": 1,
+   "damage": 2057.5,
+   "dps": 14.19,
+   "path_s": 11.4,
+   "recipe": "golem5",
+   "tower_stones": 5
+  },
+  {
+   "cell": [
+    2,
+    3
+   ],
+   "cost_mana": 900,
+   "cost_rune_nodes": 1,
+   "damage": 900.9,
+   "dps": 6.21,
+   "path_s": 14.4,
+   "recipe": "mana5",
+   "tower_stones": 6
+  }
+ ]
+}

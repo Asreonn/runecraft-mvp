@@ -1,8 +1,10 @@
-; RuneCraft MVP — standalone Claude prototype (asset-work/claude-tileset/mvp). Not the shared game project.
+; RuneCraft — main game project (Godot 4.7, GL Compatibility).
 config_version=5
 
 [application]
-config/name="RuneCraft MVP"
+config/name="RuneCraft"
+config/custom_user_dir_name="godot/app_userdata/RuneCraft MVP"
+config/use_custom_user_dir=true
 run/main_scene="res://main.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 

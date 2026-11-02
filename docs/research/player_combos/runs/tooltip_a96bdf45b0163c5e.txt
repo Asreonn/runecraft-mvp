@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.arch_linux.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+
+Fire G3  · 1 grafts, depth 1
+• Fire Hit: Projectile dealing 12 fire damage.
+• Burn: Hits burn: 3/s × 3 s.
+    ↳ Poison G3 — on every tick: poison 5.0/s × 4 s, up to 3 stacks, healing −30%
+        ✗ Poison G3: 'Contagion' unavailable (Poison unlocks it at G4)
+• Fire Trail: Burning enemies leave a trail lasting 1 s; enemies in it take 1 fire damage/s.
+COST 420 mana (runes 400 + graft fees 20), 2 runes, 1 graft steps

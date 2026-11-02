@@ -1,0 +1,71 @@
+{
+ "damage": {
+  "dps": 8.94,
+  "total": 715.5
+ },
+ "density": {
+  "alive_avg": 53.5,
+  "enemies_in_tower_range_avg": 6.8,
+  "gap_tiles_avg": 0.82,
+  "neighbours_within_chain_range_avg": 4.83
+ },
+ "enemies": {
+  "alive_end": 76,
+  "hp_base": 84.0,
+  "kill_rate_per_s": 0.06,
+  "killed": 5,
+  "leaked": 27,
+  "spawned": 108
+ },
+ "events": {
+  "dmg.physical": 715.5,
+  "kill": 5.0,
+  "leak": 27.0,
+  "real_damage": 708.0,
+  "real_damage.physical": 708.0,
+  "tower.0": 715.5
+ },
+ "experiment": {
+  "_research": {
+   "intent": "Doğuş prototipinin aynı tohumlu kontrolü.",
+   "prototype": "00_telemetry+00b+01+02+03 (flags select behavior)"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 84.0,
+   "interval": 5.1,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 6.0,
+   "pack_gap": 0.18
+  },
+  "seed": 42.0,
+  "spec": {},
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "hive3{brood:[ice3]}"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {},
+ "real_damage_dps": 8.84,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    2,
+    13
+   ],
+   "damage": 715.5,
+   "dps": 8.94,
+   "path_s": 23.4,
+   "recipe": "hive3{brood:[ice3]}"
+  }
+ ]
+}

@@ -1,0 +1,2113 @@
+{
+  "baseline": {
+    "cases": 128,
+    "kill_mae_pp": 0.0,
+    "kill_max_abs_pp": 0.0,
+    "coverage_mae_pp": 0.0,
+    "real_total_ratio_median": 1.0,
+    "dps_ratio_median": 1.0,
+    "roots_ratio_median": 1.0,
+    "root_rate_ratio_median": 1.0,
+    "density_ratio_median": 1.0,
+    "duration_ratio_median": 1.0,
+    "recipes": {
+      "blood3": {
+        "kill_pp_mean": 0.0,
+        "coverage_pp_mean": 0.0,
+        "dps_ratio_median": 1.0
+      },
+      "blood5": {
+        "kill_pp_mean": 0.0,
+        "coverage_pp_mean": 0.0,
+        "dps_ratio_median": 1.0
+      },
+      "dot_graft": {
+        "kill_pp_mean": 0.0,
+        "coverage_pp_mean": 0.0,
+        "dps_ratio_median": 1.0
+      },
+      "electric3": {
+        "kill_pp_mean": 0.0,
+        "coverage_pp_mean": 0.0,
+        "dps_ratio_median": 1.0
+      },
+      "electric5": {
+        "kill_pp_mean": 0.0,
+        "coverage_pp_mean": 0.0,
+        "dps_ratio_median": 1.0
+      },
+      "fire3": {
+        "kill_pp_mean": 0.0,
+        "coverage_pp_mean": 0.0,
+        "dps_ratio_median": 1.0
+      },
+      "freeze_graft": {
+        "kill_pp_mean": 0.0,
+        "coverage_pp_mean": 0.0,
+        "dps_ratio_median": 1.0
+      },
+      "hit_graft": {
+        "kill_pp_mean": 0.0,
+        "coverage_pp_mean": 0.0,
+        "dps_ratio_median": 1.0
+      },
+      "hive3": {
+        "kill_pp_mean": 0.0,
+        "coverage_pp_mean": 0.0,
+        "dps_ratio_median": 1.0
+      },
+      "ice3": {
+        "kill_pp_mean": 0.0,
+        "coverage_pp_mean": 0.0,
+        "dps_ratio_median": 1.0
+      },
+      "meteor3": {
+        "kill_pp_mean": 0.0,
+        "coverage_pp_mean": 0.0,
+        "dps_ratio_median": 1.0
+      },
+      "poison3": {
+        "kill_pp_mean": 0.0,
+        "coverage_pp_mean": 0.0,
+        "dps_ratio_median": 1.0
+      },
+      "poison5": {
+        "kill_pp_mean": 0.0,
+        "coverage_pp_mean": 0.0,
+        "dps_ratio_median": 1.0
+      },
+      "stone3": {
+        "kill_pp_mean": 0.0,
+        "coverage_pp_mean": 0.0,
+        "dps_ratio_median": 1.0
+      },
+      "user_combo": {
+        "kill_pp_mean": 0.0,
+        "coverage_pp_mean": 0.0,
+        "dps_ratio_median": 1.0
+      },
+      "volcano3": {
+        "kill_pp_mean": 0.0,
+        "coverage_pp_mean": 0.0,
+        "dps_ratio_median": 1.0
+      }
+    }
+  },
+  "A_t1": {
+    "cases": 128,
+    "kill_mae_pp": 9.748853576978577,
+    "kill_max_abs_pp": 57.57575757575757,
+    "coverage_mae_pp": 7.104326845422552,
+    "real_total_ratio_median": 1.1842958255279614,
+    "dps_ratio_median": 1.1655257375028287,
+    "roots_ratio_median": 2.2941176470588234,
+    "root_rate_ratio_median": 2.2181666285764,
+    "density_ratio_median": 1.2540735893930401,
+    "duration_ratio_median": 1.09557028252531,
+    "recipes": {
+      "blood3": {
+        "kill_pp_mean": 10.894097222222221,
+        "coverage_pp_mean": 9.766642535580464,
+        "dps_ratio_median": 1.3977489792214737
+      },
+      "blood5": {
+        "kill_pp_mean": 14.094863469863471,
+        "coverage_pp_mean": 11.59479925277053,
+        "dps_ratio_median": 1.4880567663400952
+      },
+      "dot_graft": {
+        "kill_pp_mean": 6.348339160839161,
+        "coverage_pp_mean": 7.46529824464625,
+        "dps_ratio_median": 1.2507226532342521
+      },
+      "electric3": {
+        "kill_pp_mean": 9.138257575757574,
+        "coverage_pp_mean": 3.753028979990693,
+        "dps_ratio_median": 1.0239760218365241
+      },
+      "electric5": {
+        "kill_pp_mean": 11.71875,
+        "coverage_pp_mean": 8.604016929709116,
+        "dps_ratio_median": 1.2722583988832468
+      },
+      "fire3": {
+        "kill_pp_mean": 12.125157828282827,
+        "coverage_pp_mean": 9.363184717170274,
+        "dps_ratio_median": 1.2975453194686035
+      },
+      "freeze_graft": {
+        "kill_pp_mean": 16.658567127317127,
+        "coverage_pp_mean": 13.974603316587066,
+        "dps_ratio_median": 1.5562588722196713
+      },
+      "hit_graft": {
+        "kill_pp_mean": 2.5154272810522817,
+        "coverage_pp_mean": 4.087795318326528,
+        "dps_ratio_median": 1.0564137732396983
+      },
+      "hive3": {
+        "kill_pp_mean": 4.86869900932401,
+        "coverage_pp_mean": 2.5545159518053593,
+        "dps_ratio_median": 0.9831252932352661
+      },
+      "ice3": {
+        "kill_pp_mean": 5.693655303030302,
+        "coverage_pp_mean": 2.063783497859003,
+        "dps_ratio_median": 1.1018498727383466
+      },
+      "meteor3": {
+        "kill_pp_mean": 7.705965909090909,
+        "coverage_pp_mean": 2.7303792553019415,
+        "dps_ratio_median": 1.0379693334891553
+      },
+      "poison3": {
+        "kill_pp_mean": 16.974128302253302,
+        "coverage_pp_mean": 11.432870615366111,
+        "dps_ratio_median": 1.43212028988144
+      },
+      "poison5": {
+        "kill_pp_mean": 8.151015651015651,
+        "coverage_pp_mean": 7.548904200829896,
+        "dps_ratio_median": 1.1552953149527085
+      },
+      "stone3": {
+        "kill_pp_mean": 6.983901515151516,
+        "coverage_pp_mean": 3.719022919420531,
+        "dps_ratio_median": 1.1439010161740208
+      },
+      "user_combo": {
+        "kill_pp_mean": 9.137347027972028,
+        "coverage_pp_mean": 7.856254881744626,
+        "dps_ratio_median": 1.1808227027149454
+      },
+      "volcano3": {
+        "kill_pp_mean": 5.452967171717171,
+        "coverage_pp_mean": 6.117795542311448,
+        "dps_ratio_median": 1.0501766529997458
+      }
+    }
+  },
+  "A_t1.5": {
+    "cases": 128,
+    "kill_mae_pp": 8.629361090298591,
+    "kill_max_abs_pp": 42.42424242424242,
+    "coverage_mae_pp": 6.161068375990202,
+    "real_total_ratio_median": 1.153238527888278,
+    "dps_ratio_median": 1.1096446567536025,
+    "roots_ratio_median": 2.2970588235294116,
+    "root_rate_ratio_median": 2.190594194363823,
+    "density_ratio_median": 1.2578918313980127,
+    "duration_ratio_median": 1.086742838165037,
+    "recipes": {
+      "blood3": {
+        "kill_pp_mean": 12.988964160839162,
+        "coverage_pp_mean": 11.591472518749427,
+        "dps_ratio_median": 1.4791776564176238
+      },
+      "blood5": {
+        "kill_pp_mean": 14.114895521145522,
+        "coverage_pp_mean": 10.902092798614376,
+        "dps_ratio_median": 1.4104070153663764
+      },
+      "dot_graft": {
+        "kill_pp_mean": 6.348339160839161,
+        "coverage_pp_mean": 7.46529824464625,
+        "dps_ratio_median": 1.2507226532342521
+      },
+      "electric3": {
+        "kill_pp_mean": 9.138257575757574,
+        "coverage_pp_mean": 3.753028979990693,
+        "dps_ratio_median": 1.0239760218365241
+      },
+      "electric5": {
+        "kill_pp_mean": 5.56344696969697,
+        "coverage_pp_mean": 2.084720983573531,
+        "dps_ratio_median": 0.9726083053336025
+      },
+      "fire3": {
+        "kill_pp_mean": 12.125157828282827,
+        "coverage_pp_mean": 9.363184717170274,
+        "dps_ratio_median": 1.2975453194686035
+      },
+      "freeze_graft": {
+        "kill_pp_mean": 5.423014485514486,
+        "coverage_pp_mean": 4.516949459937857,
+        "dps_ratio_median": 1.1146496916209814
+      },
+      "hit_graft": {
+        "kill_pp_mean": 2.5154272810522817,
+        "coverage_pp_mean": 4.087795318326528,
+        "dps_ratio_median": 1.0564137732396983
+      },
+      "hive3": {
+        "kill_pp_mean": 4.86869900932401,
+        "coverage_pp_mean": 2.5545159518053593,
+        "dps_ratio_median": 0.9831252932352661
+      },
+      "ice3": {
+        "kill_pp_mean": 4.178503787878787,
+        "coverage_pp_mean": 0.9049648967888421,
+        "dps_ratio_median": 1.0416174441011212
+      },
+      "meteor3": {
+        "kill_pp_mean": 7.705965909090909,
+        "coverage_pp_mean": 2.7303792553019415,
+        "dps_ratio_median": 1.0379693334891553
+      },
+      "poison3": {
+        "kill_pp_mean": 19.51455662393162,
+        "coverage_pp_mean": 14.158094968642157,
+        "dps_ratio_median": 1.730477401349256
+      },
+      "poison5": {
+        "kill_pp_mean": 10.174252830502832,
+        "coverage_pp_mean": 10.211206788785509,
+        "dps_ratio_median": 1.1860923966962762
+      },
+      "stone3": {
+        "kill_pp_mean": 6.983901515151516,
+        "coverage_pp_mean": 3.719022919420531,
+        "dps_ratio_median": 1.1439010161740208
+      },
+      "user_combo": {
+        "kill_pp_mean": 4.6082823426573425,
+        "coverage_pp_mean": 3.185152908664231,
+        "dps_ratio_median": 1.1027151284059484
+      },
+      "volcano3": {
+        "kill_pp_mean": 5.452967171717171,
+        "coverage_pp_mean": 6.117795542311448,
+        "dps_ratio_median": 1.0501766529997458
+      }
+    }
+  },
+  "A35_t1.5": {
+    "cases": 64,
+    "kill_mae_pp": 6.0888330419580425,
+    "kill_max_abs_pp": 42.42424242424242,
+    "coverage_mae_pp": 5.8344933920166175,
+    "real_total_ratio_median": 0.9865050192989038,
+    "dps_ratio_median": 0.8603766172814169,
+    "roots_ratio_median": 2.3138095238095238,
+    "root_rate_ratio_median": 2.1257938446507167,
+    "density_ratio_median": 1.351383630837078,
+    "duration_ratio_median": 1.09557028252531,
+    "recipes": {
+      "blood3": {
+        "kill_pp_mean": 13.73834498834499,
+        "coverage_pp_mean": 10.533374647614737,
+        "dps_ratio_median": 1.508744345286366
+      },
+      "blood5": {
+        "kill_pp_mean": 8.95895770895771,
+        "coverage_pp_mean": 7.622792888722553,
+        "dps_ratio_median": 1.314130053554734
+      },
+      "dot_graft": {
+        "kill_pp_mean": 3.511072261072261,
+        "coverage_pp_mean": 5.397419597553204,
+        "dps_ratio_median": 1.1453626397175627
+      },
+      "electric3": {
+        "kill_pp_mean": -2.272727272727274,
+        "coverage_pp_mean": -5.339890752334597,
+        "dps_ratio_median": 0.7596783165339172
+      },
+      "electric5": {
+        "kill_pp_mean": 1.136363636363636,
+        "coverage_pp_mean": -2.5908444203432834,
+        "dps_ratio_median": 0.8026928931888211
+      },
+      "fire3": {
+        "kill_pp_mean": 9.09090909090909,
+        "coverage_pp_mean": 3.2225361163364603,
+        "dps_ratio_median": 1.0936121169823672
+      },
+      "freeze_graft": {
+        "kill_pp_mean": 2.4179986679986696,
+        "coverage_pp_mean": 0.8563238926467973,
+        "dps_ratio_median": 0.9018750042933329
+      },
+      "hit_graft": {
+        "kill_pp_mean": -0.46703296703296693,
+        "coverage_pp_mean": -0.3661985386038857,
+        "dps_ratio_median": 0.9249649698839711
+      },
+      "hive3": {
+        "kill_pp_mean": -7.575757575757575,
+        "coverage_pp_mean": -8.33497306744419,
+        "dps_ratio_median": 0.6879159986811294
+      },
+      "ice3": {
+        "kill_pp_mean": 2.272727272727273,
+        "coverage_pp_mean": -4.750575808791459,
+        "dps_ratio_median": 0.7651317706738139
+      },
+      "meteor3": {
+        "kill_pp_mean": 0.0,
+        "coverage_pp_mean": -4.278169799029953,
+        "dps_ratio_median": 0.7569466288507836
+      },
+      "poison3": {
+        "kill_pp_mean": 22.275641025641026,
+        "coverage_pp_mean": 14.223648780984304,
+        "dps_ratio_median": 1.603151176466231
+      },
+      "poison5": {
+        "kill_pp_mean": 11.494338994338996,
+        "coverage_pp_mean": 11.913117832689409,
+        "dps_ratio_median": 1.5124349604110447
+      },
+      "stone3": {
+        "kill_pp_mean": -2.6515151515151514,
+        "coverage_pp_mean": -4.5559972937227515,
+        "dps_ratio_median": 0.7742789420830571
+      },
+      "user_combo": {
+        "kill_pp_mean": 1.1363636363636367,
+        "coverage_pp_mean": -1.976757744348401,
+        "dps_ratio_median": 0.7574796524125156
+      },
+      "volcano3": {
+        "kill_pp_mean": -6.439393939393938,
+        "coverage_pp_mean": -2.9196001563968235,
+        "dps_ratio_median": 0.7494509992886078
+      }
+    }
+  },
+  "A40_t1.5": {
+    "cases": 64,
+    "kill_mae_pp": 6.846408799533799,
+    "kill_max_abs_pp": 42.42424242424242,
+    "coverage_mae_pp": 5.045180692102848,
+    "real_total_ratio_median": 1.0241337633442482,
+    "dps_ratio_median": 0.9354467894470311,
+    "roots_ratio_median": 2.3138095238095238,
+    "root_rate_ratio_median": 2.129138622192544,
+    "density_ratio_median": 1.351383630837078,
+    "duration_ratio_median": 1.09557028252531,
+    "recipes": {
+      "blood3": {
+        "kill_pp_mean": 13.73834498834499,
+        "coverage_pp_mean": 10.533374647614737,
+        "dps_ratio_median": 1.508744345286366
+      },
+      "blood5": {
+        "kill_pp_mean": 8.95895770895771,
+        "coverage_pp_mean": 7.622792888722553,
+        "dps_ratio_median": 1.314130053554734
+      },
+      "dot_graft": {
+        "kill_pp_mean": 2.7534965034965015,
+        "coverage_pp_mean": 5.431554705808563,
+        "dps_ratio_median": 1.1518943788993328
+      },
+      "electric3": {
+        "kill_pp_mean": 3.787878787878788,
+        "coverage_pp_mean": -2.168598691113237,
+        "dps_ratio_median": 0.8650089929750964
+      },
+      "electric5": {
+        "kill_pp_mean": 2.6515151515151514,
+        "coverage_pp_mean": -2.015185045364189,
+        "dps_ratio_median": 0.855358917544702
+      },
+      "fire3": {
+        "kill_pp_mean": 10.606060606060606,
+        "coverage_pp_mean": 4.446088723033067,
+        "dps_ratio_median": 1.1460589655547977
+      },
+      "freeze_graft": {
+        "kill_pp_mean": 5.448301698301697,
+        "coverage_pp_mean": 3.0434017614960025,
+        "dps_ratio_median": 0.999168148339519
+      },
+      "hit_graft": {
+        "kill_pp_mean": -1.2246087246087238,
+        "coverage_pp_mean": 1.5533432231641173,
+        "dps_ratio_median": 0.9873631260603332
+      },
+      "hive3": {
+        "kill_pp_mean": -5.3030303030303045,
+        "coverage_pp_mean": -4.419237653358955,
+        "dps_ratio_median": 0.7794850645221492
+      },
+      "ice3": {
+        "kill_pp_mean": 2.272727272727273,
+        "coverage_pp_mean": -3.0976099586557315,
+        "dps_ratio_median": 0.8390600863263163
+      },
+      "meteor3": {
+        "kill_pp_mean": 3.0303030303030303,
+        "coverage_pp_mean": -2.443150651899943,
+        "dps_ratio_median": 0.8718728945926091
+      },
+      "poison3": {
+        "kill_pp_mean": 22.275641025641026,
+        "coverage_pp_mean": 14.223648780984304,
+        "dps_ratio_median": 1.603151176466231
+      },
+      "poison5": {
+        "kill_pp_mean": 11.494338994338996,
+        "coverage_pp_mean": 11.913117832689409,
+        "dps_ratio_median": 1.5124349604110447
+      },
+      "stone3": {
+        "kill_pp_mean": 2.651515151515154,
+        "coverage_pp_mean": -1.294728373555147,
+        "dps_ratio_median": 0.8864212909959568
+      },
+      "user_combo": {
+        "kill_pp_mean": 4.924242424242424,
+        "coverage_pp_mean": 1.839275137444705,
+        "dps_ratio_median": 0.8656910313285884
+      },
+      "volcano3": {
+        "kill_pp_mean": -1.1363636363636362,
+        "coverage_pp_mean": 0.05925962279292643,
+        "dps_ratio_median": 0.8552766962087522
+      }
+    }
+  },
+  "A_t2": {
+    "cases": 128,
+    "kill_mae_pp": 8.545249238608614,
+    "kill_max_abs_pp": 42.42424242424242,
+    "coverage_mae_pp": 6.167140212103402,
+    "real_total_ratio_median": 1.153238527888278,
+    "dps_ratio_median": 1.0980649827866154,
+    "roots_ratio_median": 2.2970588235294116,
+    "root_rate_ratio_median": 2.201983171742031,
+    "density_ratio_median": 1.2585494917514568,
+    "duration_ratio_median": 1.082714640783362,
+    "recipes": {
+      "blood3": {
+        "kill_pp_mean": 12.728547494172496,
+        "coverage_pp_mean": 12.330171319167167,
+        "dps_ratio_median": 1.5001074778164538
+      },
+      "blood5": {
+        "kill_pp_mean": 14.094863469863471,
+        "coverage_pp_mean": 11.037567628844847,
+        "dps_ratio_median": 1.4569536394158447
+      },
+      "dot_graft": {
+        "kill_pp_mean": 6.348339160839161,
+        "coverage_pp_mean": 7.46529824464625,
+        "dps_ratio_median": 1.2507226532342521
+      },
+      "electric3": {
+        "kill_pp_mean": 9.138257575757574,
+        "coverage_pp_mean": 3.753028979990693,
+        "dps_ratio_median": 1.0239760218365241
+      },
+      "electric5": {
+        "kill_pp_mean": 4.521780303030303,
+        "coverage_pp_mean": 0.5190867820384991,
+        "dps_ratio_median": 0.9258901140427536
+      },
+      "fire3": {
+        "kill_pp_mean": 12.125157828282827,
+        "coverage_pp_mean": 9.363184717170274,
+        "dps_ratio_median": 1.2975453194686035
+      },
+      "freeze_graft": {
+        "kill_pp_mean": 4.381347818847819,
+        "coverage_pp_mean": 3.793996395909806,
+        "dps_ratio_median": 1.0538770698646829
+      },
+      "hit_graft": {
+        "kill_pp_mean": 2.5154272810522817,
+        "coverage_pp_mean": 4.087795318326528,
+        "dps_ratio_median": 1.0564137732396983
+      },
+      "hive3": {
+        "kill_pp_mean": 4.86869900932401,
+        "coverage_pp_mean": 2.5545159518053593,
+        "dps_ratio_median": 0.9831252932352661
+      },
+      "ice3": {
+        "kill_pp_mean": 4.675662878787878,
+        "coverage_pp_mean": 0.7303509323738189,
+        "dps_ratio_median": 1.0491712025309075
+      },
+      "meteor3": {
+        "kill_pp_mean": 7.705965909090909,
+        "coverage_pp_mean": 2.7303792553019415,
+        "dps_ratio_median": 1.0379693334891553
+      },
+      "poison3": {
+        "kill_pp_mean": 19.77497329059829,
+        "coverage_pp_mean": 14.592730986649064,
+        "dps_ratio_median": 1.8313301869155518
+      },
+      "poison5": {
+        "kill_pp_mean": 10.414637445887447,
+        "coverage_pp_mean": 10.788837474224152,
+        "dps_ratio_median": 1.189304319573511
+      },
+      "stone3": {
+        "kill_pp_mean": 6.983901515151516,
+        "coverage_pp_mean": 3.719022919420531,
+        "dps_ratio_median": 1.1439010161740208
+      },
+      "user_combo": {
+        "kill_pp_mean": 4.6283143939393945,
+        "coverage_pp_mean": 3.0380694937116144,
+        "dps_ratio_median": 1.1074366878528177
+      },
+      "volcano3": {
+        "kill_pp_mean": 5.452967171717171,
+        "coverage_pp_mean": 6.117795542311448,
+        "dps_ratio_median": 1.0501766529997458
+      }
+    }
+  },
+  "A45_t1.5": {
+    "cases": 64,
+    "kill_mae_pp": 7.399007242757243,
+    "kill_max_abs_pp": 42.42424242424242,
+    "coverage_mae_pp": 4.896351195857423,
+    "real_total_ratio_median": 1.0902492800014123,
+    "dps_ratio_median": 1.046869173011906,
+    "roots_ratio_median": 2.3,
+    "root_rate_ratio_median": 2.1493759597913282,
+    "density_ratio_median": 1.340159741136094,
+    "duration_ratio_median": 1.0890547558399195,
+    "recipes": {
+      "blood3": {
+        "kill_pp_mean": 13.73834498834499,
+        "coverage_pp_mean": 10.533374647614737,
+        "dps_ratio_median": 1.508744345286366
+      },
+      "blood5": {
+        "kill_pp_mean": 8.95895770895771,
+        "coverage_pp_mean": 7.622792888722553,
+        "dps_ratio_median": 1.314130053554734
+      },
+      "dot_graft": {
+        "kill_pp_mean": 1.2383449883449877,
+        "coverage_pp_mean": 5.082536811528295,
+        "dps_ratio_median": 1.1574763272749946
+      },
+      "electric3": {
+        "kill_pp_mean": 5.303030303030303,
+        "coverage_pp_mean": 0.5286280486030415,
+        "dps_ratio_median": 0.9614571374077493
+      },
+      "electric5": {
+        "kill_pp_mean": 4.166666666666666,
+        "coverage_pp_mean": 0.1922167602223447,
+        "dps_ratio_median": 0.9454067064526137
+      },
+      "fire3": {
+        "kill_pp_mean": 10.606060606060606,
+        "coverage_pp_mean": 5.894683796595856,
+        "dps_ratio_median": 1.189626224334853
+      },
+      "freeze_graft": {
+        "kill_pp_mean": 7.7210289710289715,
+        "coverage_pp_mean": 4.997803546895313,
+        "dps_ratio_median": 1.083360832010105
+      },
+      "hit_graft": {
+        "kill_pp_mean": 0.7713120213120236,
+        "coverage_pp_mean": 3.4177512741536846,
+        "dps_ratio_median": 1.0504824144642986
+      },
+      "hive3": {
+        "kill_pp_mean": 0.4807692307692308,
+        "coverage_pp_mean": -0.8128007403199007,
+        "dps_ratio_median": 0.8830177420106438
+      },
+      "ice3": {
+        "kill_pp_mean": 6.060606060606061,
+        "coverage_pp_mean": -1.2348773510676767,
+        "dps_ratio_median": 0.9374940028473533
+      },
+      "meteor3": {
+        "kill_pp_mean": 3.0303030303030303,
+        "coverage_pp_mean": -0.741713617223968,
+        "dps_ratio_median": 0.9157173107465828
+      },
+      "poison3": {
+        "kill_pp_mean": 22.275641025641026,
+        "coverage_pp_mean": 14.223648780984304,
+        "dps_ratio_median": 1.603151176466231
+      },
+      "poison5": {
+        "kill_pp_mean": 11.494338994338996,
+        "coverage_pp_mean": 11.913117832689409,
+        "dps_ratio_median": 1.5124349604110447
+      },
+      "stone3": {
+        "kill_pp_mean": 6.43939393939394,
+        "coverage_pp_mean": 1.3141981294904383,
+        "dps_ratio_median": 1.0295109145566224
+      },
+      "user_combo": {
+        "kill_pp_mean": 8.435314685314685,
+        "coverage_pp_mean": 4.453799634812364,
+        "dps_ratio_median": 1.0306458896628539
+      },
+      "volcano3": {
+        "kill_pp_mean": -0.37878787878787845,
+        "coverage_pp_mean": 1.9245601461654833,
+        "dps_ratio_median": 0.9531129434426685
+      }
+    }
+  },
+  "A50_mixed": {
+    "cases": 64,
+    "kill_mae_pp": 8.285880785880787,
+    "kill_max_abs_pp": 39.3939393939394,
+    "coverage_mae_pp": 5.121709393785873,
+    "real_total_ratio_median": 1.1678495648746405,
+    "dps_ratio_median": 1.122893517919499,
+    "roots_ratio_median": 2.261282051282051,
+    "root_rate_ratio_median": 2.157635603557848,
+    "density_ratio_median": 1.3344744724505877,
+    "duration_ratio_median": 1.0890547558399195,
+    "recipes": {
+      "blood3": {
+        "kill_pp_mean": 12.5,
+        "coverage_pp_mean": 9.338674209038956,
+        "dps_ratio_median": 1.3977489792214737
+      },
+      "blood5": {
+        "kill_pp_mean": 9.439726939726942,
+        "coverage_pp_mean": 8.128666955943977,
+        "dps_ratio_median": 1.4697422972941667
+      },
+      "dot_graft": {
+        "kill_pp_mean": 1.2383449883449877,
+        "coverage_pp_mean": 5.374150701488878,
+        "dps_ratio_median": 1.1765427227283451
+      },
+      "electric3": {
+        "kill_pp_mean": 6.818181818181817,
+        "coverage_pp_mean": 2.746041094710206,
+        "dps_ratio_median": 1.0514893860982488
+      },
+      "electric5": {
+        "kill_pp_mean": 6.4393939393939394,
+        "coverage_pp_mean": 1.7561530323858427,
+        "dps_ratio_median": 1.015586952238793
+      },
+      "fire3": {
+        "kill_pp_mean": 12.878787878787879,
+        "coverage_pp_mean": 7.269360044439553,
+        "dps_ratio_median": 1.2297683154115115
+      },
+      "freeze_graft": {
+        "kill_pp_mean": 7.7210289710289715,
+        "coverage_pp_mean": 5.789635291446505,
+        "dps_ratio_median": 1.1631682829472452
+      },
+      "hit_graft": {
+        "kill_pp_mean": 3.7287712287712296,
+        "coverage_pp_mean": 4.565139411425351,
+        "dps_ratio_median": 1.247744285630213
+      },
+      "hive3": {
+        "kill_pp_mean": 4.268648018648019,
+        "coverage_pp_mean": 2.7165645625739994,
+        "dps_ratio_median": 0.9831252932352661
+      },
+      "ice3": {
+        "kill_pp_mean": 7.575757575757576,
+        "coverage_pp_mean": 0.8973570287093113,
+        "dps_ratio_median": 1.0416174441011212
+      },
+      "meteor3": {
+        "kill_pp_mean": 6.8181818181818175,
+        "coverage_pp_mean": 0.9477857202543102,
+        "dps_ratio_median": 1.0001592267686001
+      },
+      "poison3": {
+        "kill_pp_mean": 19.79895104895105,
+        "coverage_pp_mean": 10.230446878762228,
+        "dps_ratio_median": 1.33748052115597
+      },
+      "poison5": {
+        "kill_pp_mean": 10.052031302031304,
+        "coverage_pp_mean": 9.633474254527638,
+        "dps_ratio_median": 1.3517214773863377
+      },
+      "stone3": {
+        "kill_pp_mean": 7.196969696969697,
+        "coverage_pp_mean": 2.4978127146841986,
+        "dps_ratio_median": 1.1439010161740208
+      },
+      "user_combo": {
+        "kill_pp_mean": 8.435314685314685,
+        "coverage_pp_mean": 5.339104806308202,
+        "dps_ratio_median": 1.1093378411456039
+      },
+      "volcano3": {
+        "kill_pp_mean": -0.37878787878787845,
+        "coverage_pp_mean": 3.7675002226773375,
+        "dps_ratio_median": 1.0501766529997458
+      }
+    }
+  },
+  "B_t1": {
+    "cases": 128,
+    "kill_mae_pp": 12.255066251117542,
+    "kill_max_abs_pp": 63.63636363636363,
+    "coverage_mae_pp": 10.28610043780969,
+    "real_total_ratio_median": 1.3603543064967947,
+    "dps_ratio_median": 1.2436848781057592,
+    "roots_ratio_median": 2.7547828727604005,
+    "root_rate_ratio_median": 2.3372556368959456,
+    "density_ratio_median": 1.397551140388186,
+    "duration_ratio_median": 1.191140565050627,
+    "recipes": {
+      "blood3": {
+        "kill_pp_mean": 14.622447299077734,
+        "coverage_pp_mean": 11.652609102721813,
+        "dps_ratio_median": 1.41670368686554
+      },
+      "blood5": {
+        "kill_pp_mean": 15.68810435488425,
+        "coverage_pp_mean": 14.538917769403414,
+        "dps_ratio_median": 1.4682904208715728
+      },
+      "dot_graft": {
+        "kill_pp_mean": 13.311100131752307,
+        "coverage_pp_mean": 11.303085726163069,
+        "dps_ratio_median": 1.201162699890566
+      },
+      "electric3": {
+        "kill_pp_mean": 11.274857954545453,
+        "coverage_pp_mean": 7.206049422974912,
+        "dps_ratio_median": 1.1418088576971157
+      },
+      "electric5": {
+        "kill_pp_mean": 16.491683135704875,
+        "coverage_pp_mean": 12.227535075335911,
+        "dps_ratio_median": 1.3744291153196373
+      },
+      "fire3": {
+        "kill_pp_mean": 14.841434041501975,
+        "coverage_pp_mean": 12.822800227991845,
+        "dps_ratio_median": 1.3496339007626084
+      },
+      "freeze_graft": {
+        "kill_pp_mean": 13.261979754846603,
+        "coverage_pp_mean": 14.717226684190424,
+        "dps_ratio_median": 1.4980414718331847
+      },
+      "hit_graft": {
+        "kill_pp_mean": 6.747475237624695,
+        "coverage_pp_mean": 6.7584362559734155,
+        "dps_ratio_median": 1.1004066776725154
+      },
+      "hive3": {
+        "kill_pp_mean": 4.809473814229249,
+        "coverage_pp_mean": 3.878112104123433,
+        "dps_ratio_median": 0.98255018110986
+      },
+      "ice3": {
+        "kill_pp_mean": 10.047399950592883,
+        "coverage_pp_mean": 6.398515764575336,
+        "dps_ratio_median": 1.1474193853181376
+      },
+      "meteor3": {
+        "kill_pp_mean": 11.144649621212123,
+        "coverage_pp_mean": 8.315140495124243,
+        "dps_ratio_median": 1.2633871943027286
+      },
+      "poison3": {
+        "kill_pp_mean": 17.33211874176548,
+        "coverage_pp_mean": 12.75637254563421,
+        "dps_ratio_median": 1.4604789561486178
+      },
+      "poison5": {
+        "kill_pp_mean": 14.153623776585734,
+        "coverage_pp_mean": 13.181031781230905,
+        "dps_ratio_median": 1.229165188241335
+      },
+      "stone3": {
+        "kill_pp_mean": 9.469696969696969,
+        "coverage_pp_mean": 7.53303302555488,
+        "dps_ratio_median": 1.216110721970125
+      },
+      "user_combo": {
+        "kill_pp_mean": 9.627439476284586,
+        "coverage_pp_mean": 9.459578626293391,
+        "dps_ratio_median": 1.2876578378142451
+      },
+      "volcano3": {
+        "kill_pp_mean": 13.257575757575758,
+        "coverage_pp_mean": 11.829162397663683,
+        "dps_ratio_median": 1.2597980216403806
+      }
+    }
+  },
+  "compensated40": {
+    "cases": 128,
+    "kill_mae_pp": 3.799867667055167,
+    "kill_max_abs_pp": 24.999999999999993,
+    "coverage_mae_pp": 2.528805712952737,
+    "real_total_ratio_median": 1.0066871546015084,
+    "dps_ratio_median": 0.8780744539682309,
+    "roots_ratio_median": 2.3790887850467293,
+    "root_rate_ratio_median": 2.1797172382373606,
+    "density_ratio_median": 1.344139659970863,
+    "duration_ratio_median": 1.09557028252531,
+    "recipes": {
+      "blood3": {
+        "kill_pp_mean": 2.9947916666666665,
+        "coverage_pp_mean": -0.03359175298811537,
+        "dps_ratio_median": 0.90170165532217
+      },
+      "blood5": {
+        "kill_pp_mean": 3.0487047674547685,
+        "coverage_pp_mean": 2.777863835648694,
+        "dps_ratio_median": 0.9329550674628504
+      },
+      "dot_graft": {
+        "kill_pp_mean": 4.904210372960373,
+        "coverage_pp_mean": 4.919062323665649,
+        "dps_ratio_median": 1.0935739753269234
+      },
+      "electric3": {
+        "kill_pp_mean": 1.9807449494949498,
+        "coverage_pp_mean": -1.2068176021817487,
+        "dps_ratio_median": 0.8616133984591348
+      },
+      "electric5": {
+        "kill_pp_mean": 1.8465909090909092,
+        "coverage_pp_mean": -1.4479480821613746,
+        "dps_ratio_median": 0.8780744539682309
+      },
+      "fire3": {
+        "kill_pp_mean": 4.833491161616162,
+        "coverage_pp_mean": 1.1342871601877025,
+        "dps_ratio_median": 0.9524832490926958
+      },
+      "freeze_graft": {
+        "kill_pp_mean": 2.463734182484182,
+        "coverage_pp_mean": 1.928246893073442,
+        "dps_ratio_median": 0.9810880259412398
+      },
+      "hit_graft": {
+        "kill_pp_mean": -1.1449748168498175,
+        "coverage_pp_mean": -1.2530962850023804,
+        "dps_ratio_median": 0.8602411679073501
+      },
+      "hive3": {
+        "kill_pp_mean": -3.649779040404041,
+        "coverage_pp_mean": -3.438352923280719,
+        "dps_ratio_median": 0.7794850645221492
+      },
+      "ice3": {
+        "kill_pp_mean": -0.9035669191919193,
+        "coverage_pp_mean": -3.125590555936882,
+        "dps_ratio_median": 0.8444627600775587
+      },
+      "meteor3": {
+        "kill_pp_mean": 2.4266098484848486,
+        "coverage_pp_mean": -0.9865440333580823,
+        "dps_ratio_median": 0.8718728945926091
+      },
+      "poison3": {
+        "kill_pp_mean": 4.3521148989899,
+        "coverage_pp_mean": -0.721822721125989,
+        "dps_ratio_median": 0.8707074838929769
+      },
+      "poison5": {
+        "kill_pp_mean": -3.707958707958707,
+        "coverage_pp_mean": -3.05765396758811,
+        "dps_ratio_median": 0.8297312427541713
+      },
+      "stone3": {
+        "kill_pp_mean": 3.40909090909091,
+        "coverage_pp_mean": 0.17857915385256598,
+        "dps_ratio_median": 0.9151208129392163
+      },
+      "user_combo": {
+        "kill_pp_mean": 1.290246212121212,
+        "coverage_pp_mean": 0.45545642719392015,
+        "dps_ratio_median": 0.8130656891046419
+      },
+      "volcano3": {
+        "kill_pp_mean": 2.2964015151515142,
+        "coverage_pp_mean": 1.8843866677671994,
+        "dps_ratio_median": 0.8602368736291119
+      }
+    }
+  },
+  "A40_mixed": {
+    "cases": 64,
+    "kill_mae_pp": 6.55412296037296,
+    "kill_max_abs_pp": 39.3939393939394,
+    "coverage_mae_pp": 4.6100762013692105,
+    "real_total_ratio_median": 1.0241337633442482,
+    "dps_ratio_median": 0.9354467894470311,
+    "roots_ratio_median": 2.3142857142857145,
+    "root_rate_ratio_median": 2.129138622192544,
+    "density_ratio_median": 1.351383630837078,
+    "duration_ratio_median": 1.09557028252531,
+    "recipes": {
+      "blood3": {
+        "kill_pp_mean": 12.5,
+        "coverage_pp_mean": 9.338674209038956,
+        "dps_ratio_median": 1.3977489792214737
+      },
+      "blood5": {
+        "kill_pp_mean": 9.439726939726942,
+        "coverage_pp_mean": 8.128666955943977,
+        "dps_ratio_median": 1.4697422972941667
+      },
+      "dot_graft": {
+        "kill_pp_mean": 2.7534965034965015,
+        "coverage_pp_mean": 5.431554705808563,
+        "dps_ratio_median": 1.1518943788993328
+      },
+      "electric3": {
+        "kill_pp_mean": 3.787878787878788,
+        "coverage_pp_mean": -2.168598691113237,
+        "dps_ratio_median": 0.8650089929750964
+      },
+      "electric5": {
+        "kill_pp_mean": 2.6515151515151514,
+        "coverage_pp_mean": -2.015185045364189,
+        "dps_ratio_median": 0.855358917544702
+      },
+      "fire3": {
+        "kill_pp_mean": 10.606060606060606,
+        "coverage_pp_mean": 4.446088723033067,
+        "dps_ratio_median": 1.1460589655547977
+      },
+      "freeze_graft": {
+        "kill_pp_mean": 5.448301698301697,
+        "coverage_pp_mean": 3.0434017614960025,
+        "dps_ratio_median": 0.999168148339519
+      },
+      "hit_graft": {
+        "kill_pp_mean": -1.2246087246087238,
+        "coverage_pp_mean": 1.5533432231641173,
+        "dps_ratio_median": 0.9873631260603332
+      },
+      "hive3": {
+        "kill_pp_mean": -5.3030303030303045,
+        "coverage_pp_mean": -4.419237653358955,
+        "dps_ratio_median": 0.7794850645221492
+      },
+      "ice3": {
+        "kill_pp_mean": 2.272727272727273,
+        "coverage_pp_mean": -3.0976099586557315,
+        "dps_ratio_median": 0.8390600863263163
+      },
+      "meteor3": {
+        "kill_pp_mean": 3.0303030303030303,
+        "coverage_pp_mean": -2.443150651899943,
+        "dps_ratio_median": 0.8718728945926091
+      },
+      "poison3": {
+        "kill_pp_mean": 19.79895104895105,
+        "coverage_pp_mean": 10.230446878762228,
+        "dps_ratio_median": 1.33748052115597
+      },
+      "poison5": {
+        "kill_pp_mean": 10.052031302031304,
+        "coverage_pp_mean": 9.633474254527638,
+        "dps_ratio_median": 1.3517214773863377
+      },
+      "stone3": {
+        "kill_pp_mean": 2.651515151515154,
+        "coverage_pp_mean": -1.294728373555147,
+        "dps_ratio_median": 0.8864212909959568
+      },
+      "user_combo": {
+        "kill_pp_mean": 4.924242424242424,
+        "coverage_pp_mean": 1.839275137444705,
+        "dps_ratio_median": 0.8656910313285884
+      },
+      "volcano3": {
+        "kill_pp_mean": -1.1363636363636362,
+        "coverage_pp_mean": 0.05925962279292643,
+        "dps_ratio_median": 0.8552766962087522
+      }
+    }
+  },
+  "comp40_ice4": {
+    "cases": 128,
+    "kill_mae_pp": 4.407999769327894,
+    "kill_max_abs_pp": 36.36363636363636,
+    "coverage_mae_pp": 3.1585167719934915,
+    "real_total_ratio_median": 1.016786790521773,
+    "dps_ratio_median": 0.8844469733367137,
+    "roots_ratio_median": 2.3722826086956523,
+    "root_rate_ratio_median": 2.1797172382373606,
+    "density_ratio_median": 1.3328507217093837,
+    "duration_ratio_median": 1.09557028252531,
+    "recipes": {
+      "blood3": {
+        "kill_pp_mean": 2.9947916666666665,
+        "coverage_pp_mean": -0.03359175298811537,
+        "dps_ratio_median": 0.90170165532217
+      },
+      "blood5": {
+        "kill_pp_mean": 3.0487047674547685,
+        "coverage_pp_mean": 2.777863835648694,
+        "dps_ratio_median": 0.9329550674628504
+      },
+      "dot_graft": {
+        "kill_pp_mean": 4.904210372960373,
+        "coverage_pp_mean": 4.919062323665649,
+        "dps_ratio_median": 1.0935739753269234
+      },
+      "electric3": {
+        "kill_pp_mean": 1.9807449494949498,
+        "coverage_pp_mean": -1.2068176021817487,
+        "dps_ratio_median": 0.8616133984591348
+      },
+      "electric5": {
+        "kill_pp_mean": 1.8465909090909092,
+        "coverage_pp_mean": -1.4479480821613746,
+        "dps_ratio_median": 0.8780744539682309
+      },
+      "fire3": {
+        "kill_pp_mean": 4.833491161616162,
+        "coverage_pp_mean": 1.1342871601877025,
+        "dps_ratio_median": 0.9524832490926958
+      },
+      "freeze_graft": {
+        "kill_pp_mean": 8.832105394605394,
+        "coverage_pp_mean": 8.429397236364235,
+        "dps_ratio_median": 1.0995414577436189
+      },
+      "hit_graft": {
+        "kill_pp_mean": -1.1449748168498175,
+        "coverage_pp_mean": -1.2530962850023804,
+        "dps_ratio_median": 0.8602411679073501
+      },
+      "hive3": {
+        "kill_pp_mean": -3.649779040404041,
+        "coverage_pp_mean": -3.438352923280719,
+        "dps_ratio_median": 0.7794850645221492
+      },
+      "ice3": {
+        "kill_pp_mean": -0.40640782828282856,
+        "coverage_pp_mean": -3.043837348559696,
+        "dps_ratio_median": 0.8484585717753261
+      },
+      "meteor3": {
+        "kill_pp_mean": 2.4266098484848486,
+        "coverage_pp_mean": -0.9865440333580823,
+        "dps_ratio_median": 0.8718728945926091
+      },
+      "poison3": {
+        "kill_pp_mean": 4.3521148989899,
+        "coverage_pp_mean": -0.721822721125989,
+        "dps_ratio_median": 0.8707074838929769
+      },
+      "poison5": {
+        "kill_pp_mean": -3.707958707958707,
+        "coverage_pp_mean": -3.05765396758811,
+        "dps_ratio_median": 0.8297312427541713
+      },
+      "stone3": {
+        "kill_pp_mean": 3.40909090909091,
+        "coverage_pp_mean": 0.17857915385256598,
+        "dps_ratio_median": 0.9151208129392163
+      },
+      "user_combo": {
+        "kill_pp_mean": 5.977746212121213,
+        "coverage_pp_mean": 3.8205695401689215,
+        "dps_ratio_median": 0.9094254163955182
+      },
+      "volcano3": {
+        "kill_pp_mean": 2.2964015151515142,
+        "coverage_pp_mean": 1.8843866677671994,
+        "dps_ratio_median": 0.8602368736291119
+      }
+    }
+  },
+  "A_hp80_t1.5": {
+    "cases": 64,
+    "kill_mae_pp": 5.925844988344989,
+    "kill_max_abs_pp": 33.33333333333333,
+    "coverage_mae_pp": 3.871019898164082,
+    "real_total_ratio_median": 1.2405465511862508,
+    "dps_ratio_median": 1.1526958489377992,
+    "roots_ratio_median": 2.3142857142857145,
+    "root_rate_ratio_median": 2.137750358145474,
+    "density_ratio_median": 1.351383630837078,
+    "duration_ratio_median": 1.0935367752495937,
+    "recipes": {
+      "blood3": {
+        "kill_pp_mean": 10.708041958041958,
+        "coverage_pp_mean": 8.245793276417688,
+        "dps_ratio_median": 1.5875499575143155
+      },
+      "blood5": {
+        "kill_pp_mean": 7.5166500166500185,
+        "coverage_pp_mean": 6.048051314793026,
+        "dps_ratio_median": 1.4396267590216285
+      },
+      "dot_graft": {
+        "kill_pp_mean": -1.0343822843822856,
+        "coverage_pp_mean": 2.282347495967377,
+        "dps_ratio_median": 1.2320299410030595
+      },
+      "electric3": {
+        "kill_pp_mean": 4.545454545454545,
+        "coverage_pp_mean": -1.2741999207078305,
+        "dps_ratio_median": 1.0776179374987243
+      },
+      "electric5": {
+        "kill_pp_mean": 1.8939393939393943,
+        "coverage_pp_mean": -2.175782030971058,
+        "dps_ratio_median": 1.006975891831103
+      },
+      "fire3": {
+        "kill_pp_mean": 6.81818181818182,
+        "coverage_pp_mean": 2.586817762869152,
+        "dps_ratio_median": 1.2598931087388756
+      },
+      "freeze_graft": {
+        "kill_pp_mean": 7.7210289710289715,
+        "coverage_pp_mean": 4.342120954177274,
+        "dps_ratio_median": 1.2049813890224061
+      },
+      "hit_graft": {
+        "kill_pp_mean": -1.2246087246087238,
+        "coverage_pp_mean": 1.2699703452320112,
+        "dps_ratio_median": 1.163305976868434
+      },
+      "hive3": {
+        "kill_pp_mean": -3.3071095571095563,
+        "coverage_pp_mean": -2.927666094911584,
+        "dps_ratio_median": 0.9805067785373078
+      },
+      "ice3": {
+        "kill_pp_mean": 2.272727272727273,
+        "coverage_pp_mean": -2.62295527703308,
+        "dps_ratio_median": 1.033476025100971
+      },
+      "meteor3": {
+        "kill_pp_mean": 3.0303030303030303,
+        "coverage_pp_mean": -1.8457154807280456,
+        "dps_ratio_median": 1.0374759481655227
+      },
+      "poison3": {
+        "kill_pp_mean": 15.253496503496502,
+        "coverage_pp_mean": 8.460060222528039,
+        "dps_ratio_median": 1.604355400877993
+      },
+      "poison5": {
+        "kill_pp_mean": 9.294455544455545,
+        "coverage_pp_mean": 8.090466032374344,
+        "dps_ratio_median": 1.5682320128902134
+      },
+      "stone3": {
+        "kill_pp_mean": 2.651515151515154,
+        "coverage_pp_mean": -0.5082817191423024,
+        "dps_ratio_median": 1.0989817871984706
+      },
+      "user_combo": {
+        "kill_pp_mean": 7.954545454545455,
+        "coverage_pp_mean": 3.948333770758403,
+        "dps_ratio_median": 1.171896620878973
+      },
+      "volcano3": {
+        "kill_pp_mean": -0.37878787878787845,
+        "coverage_pp_mean": 0.7727225983454282,
+        "dps_ratio_median": 1.065609701456125
+      }
+    }
+  },
+  "compensated50": {
+    "cases": 64,
+    "kill_mae_pp": 5.276624417249417,
+    "kill_max_abs_pp": 27.27272727272727,
+    "coverage_mae_pp": 2.70331460080425,
+    "real_total_ratio_median": 1.083735591526945,
+    "dps_ratio_median": 1.0192417784625913,
+    "roots_ratio_median": 2.280845070422535,
+    "root_rate_ratio_median": 2.137750358145474,
+    "density_ratio_median": 1.351383630837078,
+    "duration_ratio_median": 1.0935367752495937,
+    "recipes": {
+      "blood3": {
+        "kill_pp_mean": 4.166666666666669,
+        "coverage_pp_mean": -0.8472680979109989,
+        "dps_ratio_median": 0.9146978987052381
+      },
+      "blood5": {
+        "kill_pp_mean": -1.0206460206460193,
+        "coverage_pp_mean": -0.3900926676987425,
+        "dps_ratio_median": 0.9027743647957069
+      },
+      "dot_graft": {
+        "kill_pp_mean": -0.2768065268065289,
+        "coverage_pp_mean": 3.0090908714009412,
+        "dps_ratio_median": 1.0671028420835542
+      },
+      "electric3": {
+        "kill_pp_mean": 6.818181818181817,
+        "coverage_pp_mean": 2.746041094710206,
+        "dps_ratio_median": 1.0514893860982488
+      },
+      "electric5": {
+        "kill_pp_mean": 6.4393939393939394,
+        "coverage_pp_mean": 1.7561530323858427,
+        "dps_ratio_median": 1.015586952238793
+      },
+      "fire3": {
+        "kill_pp_mean": 6.81818181818182,
+        "coverage_pp_mean": 2.406969687569138,
+        "dps_ratio_median": 1.0235307522195791
+      },
+      "freeze_graft": {
+        "kill_pp_mean": 7.7210289710289715,
+        "coverage_pp_mean": 5.789635291446505,
+        "dps_ratio_median": 1.1631682829472452
+      },
+      "hit_graft": {
+        "kill_pp_mean": 0.29054279054279275,
+        "coverage_pp_mean": 2.7804688865904494,
+        "dps_ratio_median": 1.0284530981052096
+      },
+      "hive3": {
+        "kill_pp_mean": 4.268648018648019,
+        "coverage_pp_mean": 2.7165645625739994,
+        "dps_ratio_median": 0.9831252932352661
+      },
+      "ice3": {
+        "kill_pp_mean": 7.575757575757576,
+        "coverage_pp_mean": 0.8973570287093113,
+        "dps_ratio_median": 1.0416174441011212
+      },
+      "meteor3": {
+        "kill_pp_mean": 6.8181818181818175,
+        "coverage_pp_mean": 0.9477857202543102,
+        "dps_ratio_median": 1.0001592267686001
+      },
+      "poison3": {
+        "kill_pp_mean": 3.4090909090909096,
+        "coverage_pp_mean": -2.5134958766105204,
+        "dps_ratio_median": 0.850498389759728
+      },
+      "poison5": {
+        "kill_pp_mean": -1.1659174159174142,
+        "coverage_pp_mean": -2.6165588638733124,
+        "dps_ratio_median": 0.8303035071895635
+      },
+      "stone3": {
+        "kill_pp_mean": 7.196969696969697,
+        "coverage_pp_mean": 2.4978127146841986,
+        "dps_ratio_median": 1.1439010161740208
+      },
+      "user_combo": {
+        "kill_pp_mean": 8.435314685314685,
+        "coverage_pp_mean": 5.339104806308202,
+        "dps_ratio_median": 1.1093378411456039
+      },
+      "volcano3": {
+        "kill_pp_mean": -0.37878787878787845,
+        "coverage_pp_mean": 3.7675002226773375,
+        "dps_ratio_median": 1.0501766529997458
+      }
+    }
+  },
+  "B_t1.5": {
+    "cases": 128,
+    "kill_mae_pp": 11.657516792537173,
+    "kill_max_abs_pp": 46.875,
+    "coverage_mae_pp": 9.685158514588093,
+    "real_total_ratio_median": 1.3479511611957002,
+    "dps_ratio_median": 1.179760224356172,
+    "roots_ratio_median": 2.7514044943820224,
+    "root_rate_ratio_median": 2.3366716149976705,
+    "density_ratio_median": 1.4183324523058358,
+    "duration_ratio_median": 1.191140565050627,
+    "recipes": {
+      "blood3": {
+        "kill_pp_mean": 15.737709980237154,
+        "coverage_pp_mean": 13.213917089187648,
+        "dps_ratio_median": 1.4896329147442777
+      },
+      "blood5": {
+        "kill_pp_mean": 14.32091685488425,
+        "coverage_pp_mean": 13.114358723136085,
+        "dps_ratio_median": 1.3899377015237278
+      },
+      "dot_graft": {
+        "kill_pp_mean": 13.311100131752307,
+        "coverage_pp_mean": 11.303085726163069,
+        "dps_ratio_median": 1.201162699890566
+      },
+      "electric3": {
+        "kill_pp_mean": 11.274857954545453,
+        "coverage_pp_mean": 7.206049422974912,
+        "dps_ratio_median": 1.1418088576971157
+      },
+      "electric5": {
+        "kill_pp_mean": 8.291903409090908,
+        "coverage_pp_mean": 6.358764771701574,
+        "dps_ratio_median": 1.0796566569267168
+      },
+      "fire3": {
+        "kill_pp_mean": 14.841434041501975,
+        "coverage_pp_mean": 12.822800227991845,
+        "dps_ratio_median": 1.3496339007626084
+      },
+      "freeze_graft": {
+        "kill_pp_mean": 10.424415937323547,
+        "coverage_pp_mean": 8.958296182849711,
+        "dps_ratio_median": 1.2775906422813197
+      },
+      "hit_graft": {
+        "kill_pp_mean": 6.747475237624695,
+        "coverage_pp_mean": 6.7584362559734155,
+        "dps_ratio_median": 1.1004066776725154
+      },
+      "hive3": {
+        "kill_pp_mean": 4.809473814229249,
+        "coverage_pp_mean": 3.878112104123433,
+        "dps_ratio_median": 0.98255018110986
+      },
+      "ice3": {
+        "kill_pp_mean": 9.605823863636363,
+        "coverage_pp_mean": 6.222960834931229,
+        "dps_ratio_median": 1.1576912816537321
+      },
+      "meteor3": {
+        "kill_pp_mean": 11.144649621212123,
+        "coverage_pp_mean": 8.315140495124243,
+        "dps_ratio_median": 1.2633871943027286
+      },
+      "poison3": {
+        "kill_pp_mean": 19.25693758234519,
+        "coverage_pp_mean": 14.99393325326834,
+        "dps_ratio_median": 1.6033102344176973
+      },
+      "poison5": {
+        "kill_pp_mean": 15.81236471861472,
+        "coverage_pp_mean": 15.18195353936269,
+        "dps_ratio_median": 1.229165188241335
+      },
+      "stone3": {
+        "kill_pp_mean": 9.469696969696969,
+        "coverage_pp_mean": 7.53303302555488,
+        "dps_ratio_median": 1.216110721970125
+      },
+      "user_combo": {
+        "kill_pp_mean": 8.213932806324111,
+        "coverage_pp_mean": 7.272532183402566,
+        "dps_ratio_median": 1.145193802447475
+      },
+      "volcano3": {
+        "kill_pp_mean": 13.257575757575758,
+        "coverage_pp_mean": 11.829162397663683,
+        "dps_ratio_median": 1.2597980216403806
+      }
+    }
+  },
+  "A_hp90_t1.5": {
+    "cases": 64,
+    "kill_mae_pp": 4.183056526806527,
+    "kill_max_abs_pp": 24.24242424242425,
+    "coverage_mae_pp": 3.6619679728324908,
+    "real_total_ratio_median": 1.337747800302783,
+    "dps_ratio_median": 1.1627153504078116,
+    "roots_ratio_median": 2.3167173252279634,
+    "root_rate_ratio_median": 2.1257938446507167,
+    "density_ratio_median": 1.351383630837078,
+    "duration_ratio_median": 1.09557028252531,
+    "recipes": {
+      "blood3": {
+        "kill_pp_mean": 9.46969696969697,
+        "coverage_pp_mean": 6.228645520039546,
+        "dps_ratio_median": 1.6404385538606767
+      },
+      "blood5": {
+        "kill_pp_mean": 6.278305028305031,
+        "coverage_pp_mean": 4.965577923368899,
+        "dps_ratio_median": 1.4837206241624572
+      },
+      "dot_graft": {
+        "kill_pp_mean": -0.7575757575757597,
+        "coverage_pp_mean": 1.3476381517618563,
+        "dps_ratio_median": 1.3094820197958654
+      },
+      "electric3": {
+        "kill_pp_mean": -3.3306690738754696e-16,
+        "coverage_pp_mean": -3.9320333619952983,
+        "dps_ratio_median": 1.0818895693598631
+      },
+      "electric5": {
+        "kill_pp_mean": 1.136363636363636,
+        "coverage_pp_mean": -3.216150272277673,
+        "dps_ratio_median": 1.0288375755270527
+      },
+      "fire3": {
+        "kill_pp_mean": 4.545454545454547,
+        "coverage_pp_mean": 0.14158499185280332,
+        "dps_ratio_median": 1.273604418171889
+      },
+      "freeze_graft": {
+        "kill_pp_mean": 2.4179986679986696,
+        "coverage_pp_mean": 0.5999512357656088,
+        "dps_ratio_median": 1.174409118149284
+      },
+      "hit_graft": {
+        "kill_pp_mean": -0.46703296703296693,
+        "coverage_pp_mean": -1.1818461723387113,
+        "dps_ratio_median": 1.1974794621618017
+      },
+      "hive3": {
+        "kill_pp_mean": -7.575757575757575,
+        "coverage_pp_mean": -6.586090899933434,
+        "dps_ratio_median": 0.9838648695744465
+      },
+      "ice3": {
+        "kill_pp_mean": 2.272727272727273,
+        "coverage_pp_mean": -4.261294992233392,
+        "dps_ratio_median": 1.0595231369519598
+      },
+      "meteor3": {
+        "kill_pp_mean": 3.0303030303030303,
+        "coverage_pp_mean": -3.328239794377069,
+        "dps_ratio_median": 1.1246200933765609
+      },
+      "poison3": {
+        "kill_pp_mean": 12.223193473193474,
+        "coverage_pp_mean": 6.433472295751251,
+        "dps_ratio_median": 1.6620719404430102
+      },
+      "poison5": {
+        "kill_pp_mean": 4.545038295038296,
+        "coverage_pp_mean": 4.769328211374206,
+        "dps_ratio_median": 1.5882528849936621
+      },
+      "stone3": {
+        "kill_pp_mean": -1.8939393939393916,
+        "coverage_pp_mean": -3.42607798382751,
+        "dps_ratio_median": 1.1071037427010535
+      },
+      "user_combo": {
+        "kill_pp_mean": 1.1363636363636367,
+        "coverage_pp_mean": -1.0701473290994001,
+        "dps_ratio_median": 1.0821137891607344
+      },
+      "volcano3": {
+        "kill_pp_mean": -6.439393939393938,
+        "coverage_pp_mean": -1.9376319940431892,
+        "dps_ratio_median": 1.0676823623816725
+      }
+    }
+  },
+  "replay_baseline": {
+    "cases": 1,
+    "kill_mae_pp": 0.0,
+    "kill_max_abs_pp": 0.0,
+    "coverage_mae_pp": 0.0,
+    "real_total_ratio_median": 1.0,
+    "dps_ratio_median": 1.0,
+    "roots_ratio_median": 1.0,
+    "root_rate_ratio_median": 1.0,
+    "density_ratio_median": 1.0,
+    "duration_ratio_median": 1.0,
+    "recipes": {
+      "fire3": {
+        "kill_pp_mean": 0.0,
+        "coverage_pp_mean": 0.0,
+        "dps_ratio_median": 1.0
+      }
+    }
+  },
+  "replay_compensated40": {
+    "cases": 2,
+    "kill_mae_pp": 6.81818181818182,
+    "kill_max_abs_pp": 10.606060606060607,
+    "coverage_mae_pp": 6.893940164022933,
+    "real_total_ratio_median": 1.0097958220852319,
+    "dps_ratio_median": 0.7516705180848788,
+    "roots_ratio_median": 2.4247484909456745,
+    "root_rate_ratio_median": 1.8242455881354351,
+    "density_ratio_median": 1.119200171000617,
+    "duration_ratio_median": 1.3962728876452208,
+    "recipes": {
+      "poison3": {
+        "kill_pp_mean": 3.030303030303033,
+        "coverage_pp_mean": -5.5937867095199545,
+        "dps_ratio_median": 0.8693024826235727
+      },
+      "user_combo": {
+        "kill_pp_mean": 10.606060606060607,
+        "coverage_pp_mean": 8.19409361852591,
+        "dps_ratio_median": 0.6340385535461851
+      }
+    }
+  },
+  "A_t1.5_c50": {
+    "cases": 64,
+    "kill_mae_pp": 8.374307983682984,
+    "kill_max_abs_pp": 42.42424242424242,
+    "coverage_mae_pp": 5.447214575868045,
+    "real_total_ratio_median": 1.155313492351839,
+    "dps_ratio_median": 1.0980649827866127,
+    "roots_ratio_median": 2.261282051282051,
+    "root_rate_ratio_median": 2.1493759597913282,
+    "density_ratio_median": 1.3336462329102536,
+    "duration_ratio_median": 1.0890547558399195,
+    "recipes": {
+      "blood3": {
+        "kill_pp_mean": 13.73834498834499,
+        "coverage_pp_mean": 10.533374647614737,
+        "dps_ratio_median": 1.508744345286366
+      },
+      "blood5": {
+        "kill_pp_mean": 8.95895770895771,
+        "coverage_pp_mean": 7.622792888722553,
+        "dps_ratio_median": 1.314130053554734
+      },
+      "dot_graft": {
+        "kill_pp_mean": 1.2383449883449877,
+        "coverage_pp_mean": 5.374150701488878,
+        "dps_ratio_median": 1.1765427227283451
+      },
+      "electric3": {
+        "kill_pp_mean": 6.818181818181817,
+        "coverage_pp_mean": 2.746041094710206,
+        "dps_ratio_median": 1.0514893860982488
+      },
+      "electric5": {
+        "kill_pp_mean": 6.4393939393939394,
+        "coverage_pp_mean": 1.7561530323858427,
+        "dps_ratio_median": 1.015586952238793
+      },
+      "fire3": {
+        "kill_pp_mean": 12.878787878787879,
+        "coverage_pp_mean": 7.269360044439553,
+        "dps_ratio_median": 1.2297683154115115
+      },
+      "freeze_graft": {
+        "kill_pp_mean": 7.7210289710289715,
+        "coverage_pp_mean": 5.789635291446505,
+        "dps_ratio_median": 1.1631682829472452
+      },
+      "hit_graft": {
+        "kill_pp_mean": -0.46703296703296693,
+        "coverage_pp_mean": -0.3727686745314217,
+        "dps_ratio_median": 0.9270665094349972
+      },
+      "hive3": {
+        "kill_pp_mean": 4.268648018648019,
+        "coverage_pp_mean": 2.7165645625739994,
+        "dps_ratio_median": 0.9831252932352661
+      },
+      "ice3": {
+        "kill_pp_mean": 7.575757575757576,
+        "coverage_pp_mean": 0.8973570287093113,
+        "dps_ratio_median": 1.0416174441011212
+      },
+      "meteor3": {
+        "kill_pp_mean": 6.8181818181818175,
+        "coverage_pp_mean": 0.9477857202543102,
+        "dps_ratio_median": 1.0001592267686001
+      },
+      "poison3": {
+        "kill_pp_mean": 22.275641025641026,
+        "coverage_pp_mean": 14.223648780984304,
+        "dps_ratio_median": 1.603151176466231
+      },
+      "poison5": {
+        "kill_pp_mean": 11.494338994338996,
+        "coverage_pp_mean": 11.913117832689409,
+        "dps_ratio_median": 1.5124349604110447
+      },
+      "stone3": {
+        "kill_pp_mean": 7.196969696969697,
+        "coverage_pp_mean": 2.4978127146841986,
+        "dps_ratio_median": 1.1439010161740208
+      },
+      "user_combo": {
+        "kill_pp_mean": 8.435314685314685,
+        "coverage_pp_mean": 5.339104806308202,
+        "dps_ratio_median": 1.1093378411456039
+      },
+      "volcano3": {
+        "kill_pp_mean": -0.37878787878787845,
+        "coverage_pp_mean": 3.7675002226773375,
+        "dps_ratio_median": 1.0501766529997458
+      }
+    }
+  },
+  "B_t2": {
+    "cases": 128,
+    "kill_mae_pp": 11.442068320040466,
+    "kill_max_abs_pp": 48.4375,
+    "coverage_mae_pp": 9.780993351443557,
+    "real_total_ratio_median": 1.339787105779188,
+    "dps_ratio_median": 1.1694498542996206,
+    "roots_ratio_median": 2.7514044943820224,
+    "root_rate_ratio_median": 2.3372556368959456,
+    "density_ratio_median": 1.4183324523058358,
+    "duration_ratio_median": 1.191140565050627,
+    "recipes": {
+      "blood3": {
+        "kill_pp_mean": 15.933022480237154,
+        "coverage_pp_mean": 13.646010907561497,
+        "dps_ratio_median": 1.518167293693101
+      },
+      "blood5": {
+        "kill_pp_mean": 13.855666525503484,
+        "coverage_pp_mean": 13.09358799083949,
+        "dps_ratio_median": 1.4168178575472035
+      },
+      "dot_graft": {
+        "kill_pp_mean": 13.311100131752307,
+        "coverage_pp_mean": 11.303085726163069,
+        "dps_ratio_median": 1.201162699890566
+      },
+      "electric3": {
+        "kill_pp_mean": 11.274857954545453,
+        "coverage_pp_mean": 7.206049422974912,
+        "dps_ratio_median": 1.1418088576971157
+      },
+      "electric5": {
+        "kill_pp_mean": 6.871448863636363,
+        "coverage_pp_mean": 5.0772023691967245,
+        "dps_ratio_median": 1.0115066408953017
+      },
+      "fire3": {
+        "kill_pp_mean": 14.841434041501975,
+        "coverage_pp_mean": 12.822800227991845,
+        "dps_ratio_median": 1.3496339007626084
+      },
+      "freeze_graft": {
+        "kill_pp_mean": 9.085534596743836,
+        "coverage_pp_mean": 9.246950335378994,
+        "dps_ratio_median": 1.1897263812021939
+      },
+      "hit_graft": {
+        "kill_pp_mean": 6.747475237624695,
+        "coverage_pp_mean": 6.7584362559734155,
+        "dps_ratio_median": 1.1004066776725154
+      },
+      "hive3": {
+        "kill_pp_mean": 4.809473814229249,
+        "coverage_pp_mean": 3.878112104123433,
+        "dps_ratio_median": 0.98255018110986
+      },
+      "ice3": {
+        "kill_pp_mean": 8.889678030303028,
+        "coverage_pp_mean": 5.976630531222763,
+        "dps_ratio_median": 1.1534901520047371
+      },
+      "meteor3": {
+        "kill_pp_mean": 11.144649621212123,
+        "coverage_pp_mean": 8.315140495124243,
+        "dps_ratio_median": 1.2633871943027286
+      },
+      "poison3": {
+        "kill_pp_mean": 19.8145689229249,
+        "coverage_pp_mean": 15.401374950682388,
+        "dps_ratio_median": 1.6014167096197531
+      },
+      "poison5": {
+        "kill_pp_mean": 15.826517798324865,
+        "coverage_pp_mean": 15.880401210887662,
+        "dps_ratio_median": 1.229165188241335
+      },
+      "stone3": {
+        "kill_pp_mean": 9.469696969696969,
+        "coverage_pp_mean": 7.53303302555488,
+        "dps_ratio_median": 1.216110721970125
+      },
+      "user_combo": {
+        "kill_pp_mean": 7.94039237483531,
+        "coverage_pp_mean": 8.527915671757905,
+        "dps_ratio_median": 1.2104579687343764
+      },
+      "volcano3": {
+        "kill_pp_mean": 13.257575757575758,
+        "coverage_pp_mean": 11.829162397663683,
+        "dps_ratio_median": 1.2597980216403806
+      }
+    }
+  },
+  "comp50_ice4": {
+    "cases": 64,
+    "kill_mae_pp": 5.445023726273726,
+    "kill_max_abs_pp": 27.27272727272727,
+    "coverage_mae_pp": 2.9583348311739375,
+    "real_total_ratio_median": 1.0901420788339387,
+    "dps_ratio_median": 1.0192417784625913,
+    "roots_ratio_median": 2.3133928571428575,
+    "root_rate_ratio_median": 2.141814642572861,
+    "density_ratio_median": 1.3395794477185539,
+    "duration_ratio_median": 1.09557028252531,
+    "recipes": {
+      "blood3": {
+        "kill_pp_mean": 4.166666666666669,
+        "coverage_pp_mean": -0.8472680979109989,
+        "dps_ratio_median": 0.9146978987052381
+      },
+      "blood5": {
+        "kill_pp_mean": -1.0206460206460193,
+        "coverage_pp_mean": -0.3900926676987425,
+        "dps_ratio_median": 0.9027743647957069
+      },
+      "dot_graft": {
+        "kill_pp_mean": -0.2768065268065289,
+        "coverage_pp_mean": 3.0090908714009412,
+        "dps_ratio_median": 1.0671028420835542
+      },
+      "electric3": {
+        "kill_pp_mean": 6.818181818181817,
+        "coverage_pp_mean": 2.746041094710206,
+        "dps_ratio_median": 1.0514893860982488
+      },
+      "electric5": {
+        "kill_pp_mean": 6.4393939393939394,
+        "coverage_pp_mean": 1.7561530323858427,
+        "dps_ratio_median": 1.015586952238793
+      },
+      "fire3": {
+        "kill_pp_mean": 6.81818181818182,
+        "coverage_pp_mean": 2.406969687569138,
+        "dps_ratio_median": 1.0235307522195791
+      },
+      "freeze_graft": {
+        "kill_pp_mean": 10.882450882450883,
+        "coverage_pp_mean": 7.979762196937932,
+        "dps_ratio_median": 1.2299627088375213
+      },
+      "hit_graft": {
+        "kill_pp_mean": 0.29054279054279275,
+        "coverage_pp_mean": 2.7804688865904494,
+        "dps_ratio_median": 1.0284530981052096
+      },
+      "hive3": {
+        "kill_pp_mean": 4.268648018648019,
+        "coverage_pp_mean": 2.7165645625739994,
+        "dps_ratio_median": 0.9831252932352661
+      },
+      "ice3": {
+        "kill_pp_mean": 7.575757575757576,
+        "coverage_pp_mean": 1.3028947472241998,
+        "dps_ratio_median": 1.063788677090931
+      },
+      "meteor3": {
+        "kill_pp_mean": 6.8181818181818175,
+        "coverage_pp_mean": 0.9477857202543102,
+        "dps_ratio_median": 1.0001592267686001
+      },
+      "poison3": {
+        "kill_pp_mean": 3.4090909090909096,
+        "coverage_pp_mean": -2.5134958766105204,
+        "dps_ratio_median": 0.850498389759728
+      },
+      "poison5": {
+        "kill_pp_mean": -1.1659174159174142,
+        "coverage_pp_mean": -2.6165588638733124,
+        "dps_ratio_median": 0.8303035071895635
+      },
+      "stone3": {
+        "kill_pp_mean": 7.196969696969697,
+        "coverage_pp_mean": 2.4978127146841986,
+        "dps_ratio_median": 1.1439010161740208
+      },
+      "user_combo": {
+        "kill_pp_mean": 8.435314685314685,
+        "coverage_pp_mean": 6.823763868216883,
+        "dps_ratio_median": 1.1186507393945688
+      },
+      "volcano3": {
+        "kill_pp_mean": -0.37878787878787845,
+        "coverage_pp_mean": 3.7675002226773375,
+        "dps_ratio_median": 1.0501766529997458
+      }
+    }
+  },
+  "A_t1.5_c75": {
+    "cases": 64,
+    "kill_mae_pp": 8.421656468531468,
+    "kill_max_abs_pp": 42.42424242424242,
+    "coverage_mae_pp": 5.429208888648382,
+    "real_total_ratio_median": 1.1678495648746412,
+    "dps_ratio_median": 1.1067493210223025,
+    "roots_ratio_median": 2.261282051282051,
+    "root_rate_ratio_median": 2.1493759597913282,
+    "density_ratio_median": 1.3287114420921264,
+    "duration_ratio_median": 1.0890547558399195,
+    "recipes": {
+      "blood3": {
+        "kill_pp_mean": 13.73834498834499,
+        "coverage_pp_mean": 10.533374647614737,
+        "dps_ratio_median": 1.508744345286366
+      },
+      "blood5": {
+        "kill_pp_mean": 8.95895770895771,
+        "coverage_pp_mean": 7.622792888722553,
+        "dps_ratio_median": 1.314130053554734
+      },
+      "dot_graft": {
+        "kill_pp_mean": 1.2383449883449877,
+        "coverage_pp_mean": 5.374150701488878,
+        "dps_ratio_median": 1.1765427227283451
+      },
+      "electric3": {
+        "kill_pp_mean": 6.818181818181817,
+        "coverage_pp_mean": 2.746041094710206,
+        "dps_ratio_median": 1.0514893860982488
+      },
+      "electric5": {
+        "kill_pp_mean": 6.4393939393939394,
+        "coverage_pp_mean": 1.7561530323858427,
+        "dps_ratio_median": 1.015586952238793
+      },
+      "fire3": {
+        "kill_pp_mean": 12.878787878787879,
+        "coverage_pp_mean": 7.269360044439553,
+        "dps_ratio_median": 1.2297683154115115
+      },
+      "freeze_graft": {
+        "kill_pp_mean": 7.7210289710289715,
+        "coverage_pp_mean": 5.789635291446505,
+        "dps_ratio_median": 1.1631682829472452
+      },
+      "hit_graft": {
+        "kill_pp_mean": -1.2246087246087238,
+        "coverage_pp_mean": 2.3817722717726677,
+        "dps_ratio_median": 1.0177895465306586
+      },
+      "hive3": {
+        "kill_pp_mean": 4.268648018648019,
+        "coverage_pp_mean": 2.7165645625739994,
+        "dps_ratio_median": 0.9831252932352661
+      },
+      "ice3": {
+        "kill_pp_mean": 7.575757575757576,
+        "coverage_pp_mean": 0.8973570287093113,
+        "dps_ratio_median": 1.0416174441011212
+      },
+      "meteor3": {
+        "kill_pp_mean": 6.8181818181818175,
+        "coverage_pp_mean": 0.9477857202543102,
+        "dps_ratio_median": 1.0001592267686001
+      },
+      "poison3": {
+        "kill_pp_mean": 22.275641025641026,
+        "coverage_pp_mean": 14.223648780984304,
+        "dps_ratio_median": 1.603151176466231
+      },
+      "poison5": {
+        "kill_pp_mean": 11.494338994338996,
+        "coverage_pp_mean": 11.913117832689409,
+        "dps_ratio_median": 1.5124349604110447
+      },
+      "stone3": {
+        "kill_pp_mean": 7.196969696969697,
+        "coverage_pp_mean": 2.4978127146841986,
+        "dps_ratio_median": 1.1439010161740208
+      },
+      "user_combo": {
+        "kill_pp_mean": 8.435314685314685,
+        "coverage_pp_mean": 5.339104806308202,
+        "dps_ratio_median": 1.1093378411456039
+      },
+      "volcano3": {
+        "kill_pp_mean": -0.37878787878787845,
+        "coverage_pp_mean": 3.7675002226773375,
+        "dps_ratio_median": 1.0501766529997458
+      }
+    }
+  },
+  "B_t1.5_c50": {
+    "cases": 64,
+    "kill_mae_pp": 10.285708403914926,
+    "kill_max_abs_pp": 43.18181818181818,
+    "coverage_mae_pp": 8.922299623145328,
+    "real_total_ratio_median": 1.3756562233382745,
+    "dps_ratio_median": 1.1883365336695377,
+    "roots_ratio_median": 2.7804878048780486,
+    "root_rate_ratio_median": 2.3372556368959456,
+    "density_ratio_median": 1.555489224123095,
+    "duration_ratio_median": 1.191140565050627,
+    "recipes": {
+      "blood3": {
+        "kill_pp_mean": 17.152503293807644,
+        "coverage_pp_mean": 14.42846846411949,
+        "dps_ratio_median": 1.551449837903184
+      },
+      "blood5": {
+        "kill_pp_mean": 10.412667043101827,
+        "coverage_pp_mean": 10.163151134682492,
+        "dps_ratio_median": 1.321592054127562
+      },
+      "dot_graft": {
+        "kill_pp_mean": 5.788866930171277,
+        "coverage_pp_mean": 9.415819098902674,
+        "dps_ratio_median": 1.2847441001002373
+      },
+      "electric3": {
+        "kill_pp_mean": 9.659090909090908,
+        "coverage_pp_mean": 7.231996295356865,
+        "dps_ratio_median": 1.147535072601627
+      },
+      "electric5": {
+        "kill_pp_mean": 6.8181818181818175,
+        "coverage_pp_mean": 5.973978511691892,
+        "dps_ratio_median": 1.0796566569267168
+      },
+      "fire3": {
+        "kill_pp_mean": 16.271409749670617,
+        "coverage_pp_mean": 11.705384841852613,
+        "dps_ratio_median": 1.2999071439205845
+      },
+      "freeze_graft": {
+        "kill_pp_mean": 12.255081874647093,
+        "coverage_pp_mean": 10.20788601012033,
+        "dps_ratio_median": 1.314297053496762
+      },
+      "hit_graft": {
+        "kill_pp_mean": 2.8122059100319987,
+        "coverage_pp_mean": 4.333885588277603,
+        "dps_ratio_median": 1.0186108762151445
+      },
+      "hive3": {
+        "kill_pp_mean": 2.0668642951251646,
+        "coverage_pp_mean": 3.735259737595697,
+        "dps_ratio_median": 0.9843593262397162
+      },
+      "ice3": {
+        "kill_pp_mean": 10.227272727272727,
+        "coverage_pp_mean": 4.94555307074643,
+        "dps_ratio_median": 1.1590319350365155
+      },
+      "meteor3": {
+        "kill_pp_mean": 9.65909090909091,
+        "coverage_pp_mean": 7.003996824429679,
+        "dps_ratio_median": 1.2174221863538779
+      },
+      "poison3": {
+        "kill_pp_mean": 22.628458498023715,
+        "coverage_pp_mean": 16.462773314629974,
+        "dps_ratio_median": 1.6773860311587496
+      },
+      "poison5": {
+        "kill_pp_mean": 14.437229437229439,
+        "coverage_pp_mean": 14.780943189564887,
+        "dps_ratio_median": 1.580286247053715
+      },
+      "stone3": {
+        "kill_pp_mean": 8.522727272727273,
+        "coverage_pp_mean": 5.939578672120771,
+        "dps_ratio_median": 1.1722669726439827
+      },
+      "user_combo": {
+        "kill_pp_mean": 10.177865612648223,
+        "coverage_pp_mean": 8.023818787403874,
+        "dps_ratio_median": 1.206336306056008
+      },
+      "volcano3": {
+        "kill_pp_mean": 5.6818181818181825,
+        "coverage_pp_mean": 8.404300428829634,
+        "dps_ratio_median": 1.2597980216403806
+      }
+    }
+  },
+  "pace_only": {
+    "cases": 64,
+    "kill_mae_pp": 4.157873376623377,
+    "kill_max_abs_pp": 22.727272727272723,
+    "coverage_mae_pp": 3.575426677082781,
+    "real_total_ratio_median": 1.0374749473510587,
+    "dps_ratio_median": 1.0354164223582654,
+    "roots_ratio_median": 1.9335387323943662,
+    "root_rate_ratio_median": 1.9527529761904763,
+    "density_ratio_median": 1.0,
+    "duration_ratio_median": 1.0,
+    "recipes": {
+      "blood3": {
+        "kill_pp_mean": 6.81818181818182,
+        "coverage_pp_mean": 7.634823429484431,
+        "dps_ratio_median": 1.3775028010526125
+      },
+      "blood5": {
+        "kill_pp_mean": 7.824675324675326,
+        "coverage_pp_mean": 6.122813165802068,
+        "dps_ratio_median": 1.3508508298347452
+      },
+      "dot_graft": {
+        "kill_pp_mean": 0.0,
+        "coverage_pp_mean": 1.4404799058827946,
+        "dps_ratio_median": 1.0915297570965894
+      },
+      "electric3": {
+        "kill_pp_mean": -1.136363636363638,
+        "coverage_pp_mean": -1.4978675782978808,
+        "dps_ratio_median": 0.9147719670444826
+      },
+      "electric5": {
+        "kill_pp_mean": -1.136363636363636,
+        "coverage_pp_mean": -0.041854068172962264,
+        "dps_ratio_median": 0.9729310045324773
+      },
+      "fire3": {
+        "kill_pp_mean": 4.545454545454545,
+        "coverage_pp_mean": 1.6300769185837596,
+        "dps_ratio_median": 1.0633977492482156
+      },
+      "freeze_graft": {
+        "kill_pp_mean": 5.259740259740261,
+        "coverage_pp_mean": 4.2778893709716606,
+        "dps_ratio_median": 1.114568099478365
+      },
+      "hit_graft": {
+        "kill_pp_mean": 1.136363636363638,
+        "coverage_pp_mean": 0.5483256669136328,
+        "dps_ratio_median": 1.0317538932776196
+      },
+      "hive3": {
+        "kill_pp_mean": -4.545454545454548,
+        "coverage_pp_mean": -4.501294462444457,
+        "dps_ratio_median": 0.8758336804907361
+      },
+      "ice3": {
+        "kill_pp_mean": 3.409090909090909,
+        "coverage_pp_mean": 0.7879474039935427,
+        "dps_ratio_median": 1.0087192318642964
+      },
+      "meteor3": {
+        "kill_pp_mean": 0.0,
+        "coverage_pp_mean": 0.21756519912936834,
+        "dps_ratio_median": 1.0011819572385758
+      },
+      "poison3": {
+        "kill_pp_mean": 10.94155844155844,
+        "coverage_pp_mean": 10.51659437809389,
+        "dps_ratio_median": 1.6245113317660769
+      },
+      "poison5": {
+        "kill_pp_mean": 8.116883116883118,
+        "coverage_pp_mean": 9.648189938859437,
+        "dps_ratio_median": 1.5019197612183688
+      },
+      "stone3": {
+        "kill_pp_mean": 0.0,
+        "coverage_pp_mean": -0.4900579304525171,
+        "dps_ratio_median": 0.9901910307241703
+      },
+      "user_combo": {
+        "kill_pp_mean": 5.974025974025976,
+        "coverage_pp_mean": 4.170254639429037,
+        "dps_ratio_median": 1.1224271564918489
+      },
+      "volcano3": {
+        "kill_pp_mean": -1.1363636363636354,
+        "coverage_pp_mean": -0.3461549363392413,
+        "dps_ratio_median": 0.9675995871704028
+      }
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+ "damage": {
+  "dps": 57.33,
+  "total": 4589.5
+ },
+ "density": {
+  "alive_avg": 42.73,
+  "enemies_in_tower_range_avg": 11.84,
+  "gap_tiles_avg": 0.94,
+  "neighbours_within_chain_range_avg": 4.37
+ },
+ "enemies": {
+  "alive_end": 52,
+  "hp_base": 84.0,
+  "kill_rate_per_s": 0.29,
+  "killed": 23,
+  "leaked": 33,
+  "spawned": 108
+ },
+ "events": {
+  "dmg.lava": 4589.46,
+  "field_hit.lava_pool": 163.0,
+  "kill": 23.0,
+  "leak": 33.0,
+  "prop.AreaImpact.payload_hit": 111.0,
+  "prop.AreaImpact.run": 69.0,
+  "real_damage": 4265.88,
+  "real_damage.lava": 4265.88,
+  "tower.0": 4589.46
+ },
+ "experiment": {
+  "_research": {
+   "intent": "Kombo için saf taşıyıcı kontrolü",
+   "prototype": "00_telemetry"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 84.0,
+   "interval": 5.1,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 6.0,
+   "pack_gap": 0.18
+  },
+  "seed": 3.0,
+  "spec": {},
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "volcano4"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {},
+ "real_damage_dps": 53.29,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "damage": 4589.5,
+   "dps": 57.33,
+   "path_s": 8.5,
+   "recipe": "volcano4"
+  }
+ ]
+}

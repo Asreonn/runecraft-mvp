@@ -1,0 +1,74 @@
+{
+ "damage": {
+  "dps": 34.39,
+  "total": 4986.7
+ },
+ "density": {
+  "alive_avg": 12.26,
+  "enemies_in_tower_range_avg": 2.86,
+  "gap_tiles_avg": 1.58,
+  "neighbours_within_chain_range_avg": 5.44
+ },
+ "enemies": {
+  "alive_end": 8,
+  "hp_base": -1.0,
+  "kill_rate_per_s": 0.04,
+  "killed": 6,
+  "leaked": 29,
+  "spawned": 43,
+  "wave_reached": 16
+ },
+ "events": {
+  "dmg.blood": 2350.01,
+  "dmg.electric": 2033.37,
+  "dmg.poison": 129.33,
+  "dmg.water": 473.99,
+  "kill": 6.0,
+  "leak": 29.0,
+  "prop.AreaImpact.run": 18.0,
+  "prop.ChainTransfer.hit": 105.0,
+  "prop.ChainTransfer.no_target": 18.0,
+  "prop.ChainTransfer.run": 51.0,
+  "push": 159.0,
+  "status.bleed": 78.0,
+  "status.charge": 155.0,
+  "status.poison": 8.0,
+  "status.wet": 159.0,
+  "tower.0": 4986.69
+ },
+ "experiment": {
+  "duration": 150.0,
+  "enemies": {
+   "break": 3.0,
+   "from": 15.0,
+   "mode": "waves"
+  },
+  "seed": 3.0,
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "electric5{chain:[water5{wave:[blood5{rupture:[poison5]}]}]}"
+   }
+  ],
+  "warmup": 5.0,
+  "world": "classic"
+ },
+ "measured_s": 145.0,
+ "mini_summons": {},
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "cost_mana": 3680,
+   "cost_rune_nodes": 4,
+   "damage": 4986.7,
+   "dps": 34.39,
+   "path_s": 8.5,
+   "recipe": "electric5{chain:[water5{wave:[blood5{rupture:[poison5]}]}]}",
+   "tower_stones": 4
+  }
+ ]
+}

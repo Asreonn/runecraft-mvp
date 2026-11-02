@@ -1,0 +1,14 @@
+Godot Engine v4.7.2.stable.arch_linux.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+
+Ice G5  · 2 grafts, depth 2
+• Ice Hit: 26 ice damage.
+• Chill: Slows by 40% for 2.5 s.
+• Freeze: Every hit adds 1 cold; at 3 cold it freezes for 1.2 s.
+    ↳ Water G3 — at threshold: 9.4 water damage; wet for 3 s; push back 0.3 tiles
+        ✗ Water G3: 'Wave' unavailable (Water unlocks it at G5)
+        [Water · Push]
+        ↳ Blood G3 — when pushed: bleed 3.9/tile (4 s), up to 3 intensity
+            ✗ Blood G3: 'Rupture' unavailable (Blood unlocks it at G4)
+• Ice Shards: Enemies killed while frozen split into 3 shards, dealing 17 ice damage to nearby enemies.
+• Frost Nova: When an enemy freezes, enemies within 0.7 tiles also freeze for half the duration.
+COST 1346 mana (runes 1300 + graft fees 46), 3 runes, 2 graft steps

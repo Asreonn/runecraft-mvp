@@ -1,0 +1,111 @@
+{
+ "damage": {
+  "dps": 702.93,
+  "total": 122976.8
+ },
+ "density": {
+  "alive_avg": 7.43,
+  "enemies_in_tower_range_avg": 2.44,
+  "gap_tiles_avg": 2.33,
+  "neighbours_within_chain_range_avg": 4.64
+ },
+ "enemies": {
+  "alive_end": 15,
+  "hp_base": -1.0,
+  "kill_rate_per_s": 0.3,
+  "killed": 52,
+  "leaked": 1,
+  "spawned": 68,
+  "wave_reached": 26
+ },
+ "events": {
+  "dmg.blood": 30247.98,
+  "dmg.light": 22571.91,
+  "dmg.physical": 46161.82,
+  "dmg.water": 23995.1,
+  "kill": 52.0,
+  "leak": 1.0,
+  "prop.AreaImpact.run": 719.0,
+  "prop.Pierce.run": 652.0,
+  "prop.SpawnFragments.run": 703.0,
+  "push": 2983.0,
+  "status.bleed": 1478.0,
+  "status.blind": 2983.0,
+  "status.lit": 2983.0,
+  "status.shred": 2983.0,
+  "status.stun": 2983.0,
+  "status.wet": 2983.0,
+  "tower.0": 61442.26,
+  "tower.1": 32897.26,
+  "tower.2": 28637.29
+ },
+ "experiment": {
+  "duration": 180.0,
+  "enemies": {
+   "break": 3.0,
+   "from": 25.0,
+   "mode": "waves"
+  },
+  "seed": 3.0,
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "hive5{beetle_bite:[water5{wave:[blood5]},light5,stone5]}"
+   },
+   {
+    "at": 11.0,
+    "recipe": "hive5{beetle_bite:[water5{wave:[blood5]},light5,stone5]}"
+   },
+   {
+    "at": 14.0,
+    "recipe": "hive5{beetle_bite:[water5{wave:[blood5]},light5,stone5]}"
+   }
+  ],
+  "warmup": 5.0,
+  "world": "classic"
+ },
+ "measured_s": 174.95,
+ "mini_summons": {},
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "cost_mana": 4944,
+   "cost_rune_nodes": 5,
+   "damage": 61442.3,
+   "dps": 351.2,
+   "path_s": 8.5,
+   "recipe": "hive5{beetle_bite:[water5{wave:[blood5]},stone5,light5]}",
+   "tower_stones": 4
+  },
+  {
+   "cell": [
+    0,
+    5
+   ],
+   "cost_mana": 4944,
+   "cost_rune_nodes": 5,
+   "damage": 32897.3,
+   "dps": 188.04,
+   "path_s": 11.4,
+   "recipe": "hive5{beetle_bite:[water5{wave:[blood5]},stone5,light5]}",
+   "tower_stones": 5
+  },
+  {
+   "cell": [
+    2,
+    3
+   ],
+   "cost_mana": 4944,
+   "cost_rune_nodes": 5,
+   "damage": 28637.3,
+   "dps": 163.69,
+   "path_s": 14.4,
+   "recipe": "hive5{beetle_bite:[water5{wave:[blood5]},stone5,light5]}",
+   "tower_stones": 6
+  }
+ ]
+}

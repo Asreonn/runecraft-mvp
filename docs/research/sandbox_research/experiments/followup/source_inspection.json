@@ -1,0 +1,156 @@
+{
+  "repo/scripts/combat.gd": {
+    "sha256": "8d626a07741a0b5d57c68b60c6663be0fbb0bcb7ec83de3b8559c1d5aedfb823",
+    "functions": {
+      "apply_payload": {
+        "first_line": 108,
+        "last_line": 148,
+        "text": "func apply_payload(payload: Array, e, ctx: Dictionary) -> void:\n\tif not e.alive or int(ctx.budget.left) <= 0:\n\t\treturn\n\tctx.budget.left = int(ctx.budget.left) - 1\n\t# stable by family priority: equal priorities keep the compiled order, like Python's sorted() (parity C1:\n\t# an unstable sort could run Wet before Burn and douse it)\n\tvar buckets := [[], [], [], [], [], []]\n\tfor o in payload:\n\t\tbuckets[ORDER[o.family]].append(o)\n\tvar sorted := []\n\tfor b in buckets:\n\t\tsorted.append_array(b)\n\t# Research prototype P1: an ice impact contributes cold even if its damage is lethal.\n\t# Optional, default off; shared by all carriers and graft depths, no rune-pair rules.\n\tif float(BUD.get(\"cold_before_damage\", 0)) > 0:\n\t\tfor o in sorted:\n\t\t\tif e.alive and o.family == \"ApplyStatus\" and o.params.status == \"cold\":\n\t\t\t\tapply_status(e, o, ctx)\n\t\tsorted = sorted.filter(func(o): return not (o.family == \"ApplyStatus\" and o.params.status == \"cold\"))\n\tvar before := damage_real\n\tfor o in sorted:\n\t\tif not e.alive:\n\t\t\tbreak\n\t\tmatch o.family:\n\t\t\t\"Damage\":\n\t\t\t\tdeal(e, float(o.params.amount) * float(ctx.power), o.params.element, ctx)\n\t\t\t\"ApplyStatus\":\n\t\t\t\tapply_status(e, o, ctx)\n\t\t\t\"CreateGroundField\":\n\t\t\t\tmake_field(e.tile_pos(), o, ctx)\n\t\t\t\"ForceMove\":\n\t\t\t\tpush(e, o, ctx)\n\t# overkill never becomes mana; every producing Mana node has its own soft cap (economy.gd)\n\tvar dealt := damage_real - before + float(ctx.event_damage)\n\tfor o in payload:\n\t\tif o.family == \"ManaSiphon\":\n\t\t\tgame.economy.rune_income(dealt * float(o.params.siphon), mana_node_key(int(ctx.tower), o.uid), int(o.grade), int(ctx.tower), e.global_position, \"siphon\")\n\n\n## One income cap per producing Mana rune node: tower + the node's path in the recipe (uid without the op key),\n## so siphon and mark of the same node share it, and equal recipes on different towers do not."
+      },
+      "tick_statuses": {
+        "first_line": 402,
+        "last_line": 442,
+        "text": "func tick_statuses(e, dt: float) -> void:\n\tfor key in e.st.keys():\n\t\tif not e.st.has(key):\n\t\t\tcontinue\n\t\tvar v: Dictionary = e.st[key]\n\t\tv.left -= dt\n\t\tvar s: String = key.get_slice(\"|\", 0)\n\t\tif s == \"burn\" or s == \"poison\":\n\t\t\tv.next -= dt\n\t\t\tif v.next <= 1e-9 and v.left > -dt:          # same one-second contract as sim.py (parity R2)\n\t\t\t\tv.next += 1.0\n\t\t\t\tvar op: Dictionary = v.op\n\t\t\t\tvar dmg: float\n\t\t\t\tvar el: String\n\t\t\t\tif s == \"burn\":\n\t\t\t\t\tdmg = v.dps\n\t\t\t\t\tel = \"fire\"\n\t\t\t\telse:\n\t\t\t\t\tdmg = float(op.params.dps) * (1.0 + float(op.params.get(\"stack_bonus\", 0.5)) * (v.stacks - 1))\n\t\t\t\t\tel = \"poison\"\n\t\t\t\t# a status instance propagates only on its first tick\n\t\t\t\tvar gen: int = v.gen if not v.spread else no_spread_gen()\n\t\t\t\tv.spread = true\n\t\t\t\tvar root := ctx_new(v.tower, gen)\n\t\t\t\troot.carried = [op]\n\t\t\t\tvar d0 := damage_total\n\t\t\t\tdeal(e, dmg, el, root)\n\t\t\t\troot.event_damage = damage_total - d0\n\t\t\t\tgame.vfx.tick(e, el)\n\t\t\t\tif e.alive:\n\t\t\t\t\trun_event(op.slots.get(\"tick\", []), e, e.tile_pos(), root)\n\t\t\t\tif not e.alive:\n\t\t\t\t\treturn\n\t\tif v.left <= 0.0 and e.st.has(key):\n\t\t\tif key.begins_with(\"mana_mark|\"):\n\t\t\t\tmarks_live -= 1\n\t\t\te.st.erase(key)\n\n\n# ------------------------------------------------------------------ movement"
+      },
+      "update_fields": {
+        "first_line": 527,
+        "last_line": 546,
+        "text": "func update_fields(dt: float) -> void:\n\tvar touched := {}\n\tfor f in fields.duplicate():\n\t\tf.left -= dt\n\t\tif f.left <= 0.0:\n\t\t\tfields.remove_at(fields.find(f))\n\t\t\tgame.vfx.field_end(f)\n\t\t\tcontinue\n\t\tif game.now + 0.0001 >= f.next_tick:\n\t\t\tf.next_tick = game.now + 1.0\n\t\t\tfor e in alive():\n\t\t\t\tvar k := \"%d|%s|%d\" % [e.eid, f.kind, f.tower]\n\t\t\t\tif _cellv(e.tile_pos()) == f.pos and not touched.has(k):\n\t\t\t\t\tcount(\"field_hit.\" + str(f.kind))\n\t\t\t\t\ttouched[k] = true\n\t\t\t\t\trun_event(f.native + f.subs, e, e.tile_pos(), ctx_new(f.tower, f.gen))\n\n\n# ------------------------------------------------------------------ propagators"
+      },
+      "propagate": {
+        "first_line": 547,
+        "last_line": 631,
+        "text": "func propagate(p: Dictionary, carry: Array, target, pos: Vector2, ctx: Dictionary) -> void:\n\tvar P: Dictionary = p.params\n\tcount(\"prop.%s.run\" % p.family)\n\tvar visited := {}\n\tif target != null:\n\t\tvisited[target.eid] = true\n\tvar origin = target\n\t# v2: every target of THIS propagator gets the carried payload first; their own sub-events (nested grafts,\n\t# weaker by depth) run afterwards, so deep grafts never starve the stronger hops of the root event budget.\n\tvar deferred: Array = []\n\tmatch p.family:\n\t\t\"ChainTransfer\":\n\t\t\tvar cur = target\n\t\t\tfor k in range(1, int(P.hops) + 1):\n\t\t\t\tif cur == null:\n\t\t\t\t\tbreak\n\t\t\t\tvar rng: float = float(BUD.chain_range_tiles) * (float(INTER.wet_conducts.effect.chain_range_mult) if cur.has(\"wet\") else 1.0)\n\t\t\t\tvar n = nearest(cur.tile_pos(), visited, rng, \"wet\")\n\t\t\t\tif n == null:\n\t\t\t\t\tcount(\"prop.ChainTransfer.no_target\")\n\t\t\t\t\tbreak\n\t\t\t\tcount(\"prop.ChainTransfer.hit\")\n\t\t\t\tvisited[n.eid] = true\n\t\t\t\tvar c := child_ctx(ctx, ctx.gen + 1, float(ctx.power) * pow(float(P.power), k))\n\t\t\t\tgame.vfx.link(cur.global_position, n.global_position, _carry_element(carry), (str(p.get(\"verb\", \"\")) if str(p.get(\"verb\", \"\")) != \"\" else \"seker\"))\n\t\t\t\tif n.alive and int(c.budget.left) > 0:\n\t\t\t\t\tcount(\"prop.%s.payload_hit\" % p.family)\n\t\t\t\tapply_payload(carry, n, c)\n\t\t\t\t_sub(deferred, p.slots.get(\"jump\", []), n, c)\n\t\t\t\tcur = n\n\t\t\"Pierce\":\n\t\t\tfor k in range(1, int(P.n) + 1):\n\t\t\t\tvar n = nearest(target.tile_pos() if target != null else pos, visited, 0.9)\n\t\t\t\tif n == null:\n\t\t\t\t\tbreak\n\t\t\t\tvisited[n.eid] = true\n\t\t\t\tvar c := child_ctx(ctx, ctx.gen + 1, float(ctx.power) * pow(float(P.power), k))\n\t\t\t\tgame.vfx.link(origin.global_position if origin else Vector3(pos.x * 2, 0.6, pos.y * 2), n.global_position, \"light\", \"ışın deler\")\n\t\t\t\tif n.alive and int(c.budget.left) > 0:\n\t\t\t\t\tcount(\"prop.%s.payload_hit\" % p.family)\n\t\t\t\tapply_payload(carry, n, c)\n\t\t\t\t_sub(deferred, p.slots.get(\"pierce\", []), n, c)\n\t\t\"AreaImpact\":\n\t\t\tvar c := child_ctx(ctx, ctx.gen + 1, float(ctx.power) * float(P.frac))\n\t\t\tgame.vfx.area(Vector3(pos.x * 2.0, 0.05, pos.y * 2.0), float(P.r), _carry_element(carry))\n\t\t\tfor n in alive():\n\t\t\t\tvar inside: bool = (n.tile_pos() - pos).length() <= float(P.r)\n\t\t\t\tif not inside and not visited.has(n.eid):\n\t\t\t\t\tcontinue\n\t\t\t\tif not visited.has(n.eid):\n\t\t\t\t\tif n.alive and int(c.budget.left) > 0:\n\t\t\t\t\t\tcount(\"prop.%s.payload_hit\" % p.family)\n\t\t\t\t\tapply_payload(carry, n, c)\n\t\t\t\t_sub(deferred, p.slots.get(\"area\", []), n, c)\n\t\t\"SpawnFragments\":\n\t\t\tfor i in int(P.n):\n\t\t\t\tvar n = nearest(pos, visited, 1.0)\n\t\t\t\tif n == null:\n\t\t\t\t\tbreak\n\t\t\t\tvisited[n.eid] = true\n\t\t\t\tvar c := child_ctx(ctx, ctx.gen + 1, float(ctx.power) * float(P.frac))\n\t\t\t\tgame.vfx.shard(Vector3(pos.x * 2.0, 0.3, pos.y * 2.0), n, i, _carry_element(carry))\n\t\t\t\tif n.alive and int(c.budget.left) > 0:\n\t\t\t\t\tcount(\"prop.%s.payload_hit\" % p.family)\n\t\t\t\tapply_payload(carry, n, c)\n\t\t\t\t_sub(deferred, p.slots.get(\"fragment\", []), n, c)\n\t\t\"MultiImpact\":\n\t\t\tfor i in int(P.n):\n\t\t\t\tvar sgn := 1.0 if i % 2 == 0 else -1.0\n\t\t\t\tvar off := Vector2(float(P.spread) * sgn * (1 + i / 2), float(P.spread) * 0.5 * -sgn)\n\t\t\t\tvar at := pos + off\n\t\t\t\tgame.vfx.mini_meteor(Vector3(at.x * 2.0, 0.0, at.y * 2.0))\n\t\t\t\tvar n = nearest(at, visited, 0.45)\n\t\t\t\tif n == null:\n\t\t\t\t\tcontinue\n\t\t\t\tvisited[n.eid] = true\n\t\t\t\tvar c := child_ctx(ctx, ctx.gen + 1, float(ctx.power) * float(P.frac))\n\t\t\t\tif n.alive and int(c.budget.left) > 0:\n\t\t\t\t\tcount(\"prop.%s.payload_hit\" % p.family)\n\t\t\t\tapply_payload(carry, n, c)\n\t\t\t\t_sub(deferred, p.slots.get(\"mini\", []), n, c)\n\tfor d in deferred:\n\t\trun_event(d[0], d[1], d[1].tile_pos(), d[2])"
+      },
+      "apply_status": {
+        "first_line": 252,
+        "last_line": 376,
+        "text": "func apply_status(e, o: Dictionary, ctx: Dictionary, stacks := 1) -> void:\n\tvar p: Dictionary = o.params\n\tvar s: String = p.status\n\tcount(\"status.\" + s)\n\tcount(\"status.%s.depth%d\" % [s, int(o.depth)])\n\t# Damage-over-time statuses are one instance PER TOWER (two towers with the same recipe both burn / poison /\n\t# bleed, each with its own clock and credit); utility statuses (slow, wet, shred, blind, lit, mark) keep one\n\t# instance per recipe node and the strongest wins, so they never multiply.\n\tvar key: String = s + \"|\" + o.uid\n\tif s in [\"burn\", \"poison\", \"bleed\"]:\n\t\tkey = \"%s|t%d|%s\" % [s, int(ctx.tower), o.uid]\n\t# Research P4: cold is one reservoir on an enemy, contributed by every ice source.\n\t# The contributor crossing the threshold retains ordinary freeze ownership.\n\tif s == \"cold\" and float(BUD.get(\"shared_cold_stacks\", 0)) > 0:\n\t\tkey = \"cold|shared\"\n\tvar cur = e.st.get(key)\n\tvar now: float = game.now\n\tmatch s:\n\t\t\"burn\":\n\t\t\tvar dur := float(p.dur)\n\t\t\tif e.has(\"wet\"):\n\t\t\t\tdur *= float(INTER.wet_douses_burn.effect.duration_mult)\n\t\t\t\tfor k in e.st.keys():\n\t\t\t\t\tif k.begins_with(\"wet|\"):\n\t\t\t\t\t\te.st.erase(k)\n\t\t\t\tgame.vfx.puff(e.global_position, Color(0.9, 0.95, 1.0))\n\t\t\tif cur:\n\t\t\t\tcur.left = maxf(cur.left, dur)\n\t\t\t\tcur.dps = maxf(cur.dps, float(p.dps))\n\t\t\t\tcur.gen = mini(cur.gen, int(ctx.gen))\n\t\t\telse:\n\t\t\t\te.st[key] = {\"op\": o, \"dps\": float(p.dps), \"left\": dur, \"next\": 1.0, \"gen\": int(ctx.gen),\n\t\t\t\t\t\"last_drop\": _cellv(e.tile_pos()), \"tower\": ctx.tower, \"spread\": false}\n\t\t\"slow\", \"wet\", \"shred\", \"blind\", \"lit\":\n\t\t\te.st[key] = {\"op\": o, \"pct\": float(p.get(\"pct\", 0.0)), \"left\": float(p.dur)}\n\t\t\tvar subs: Array = o.slots.get(\"apply\", []) + o.slots.get(\"lit\", [])\n\t\t\tif not subs.is_empty():\n\t\t\t\trun_event(subs, e, e.tile_pos(), child_ctx(ctx, ctx.gen, 1.0))\n\t\t\"mana_mark\":\n\t\t\tif not cur:\n\t\t\t\tmarks_live += 1\n\t\t\t\tgame.vfx.mark(e, float(p.r), float(p.dur))\n\t\t\te.st[key] = {\"op\": o, \"left\": float(p.dur), \"tower\": int(ctx.tower)}\n\t\t\tvar ms: Array = o.slots.get(\"mark\", [])\n\t\t\tif not ms.is_empty():\n\t\t\t\trun_event(ms, e, e.tile_pos(), child_ctx(ctx, ctx.gen, 1.0))\n\t\t\"stun\":\n\t\t\tif now >= float(e.stun_icd.get(o.uid, -1.0)):\n\t\t\t\te.stun_until = maxf(e.stun_until, now + float(p.dur))\n\t\t\t\te.stun_icd[o.uid] = now + float(p.get(\"icd\", 0.0))\n\t\t\t\tgame.vfx.stun(e)\n\t\t\t\tvar ss: Array = o.slots.get(\"stun\", [])\n\t\t\t\tif not ss.is_empty():\n\t\t\t\t\trun_event(ss, e, e.tile_pos(), child_ctx(ctx, ctx.gen, 1.0))\n\t\t\"cold\":\n\t\t\tif not cur:\n\t\t\t\tcur = {\"op\": o, \"stacks\": 0, \"left\": 4.0}\n\t\t\t\te.st[key] = cur\n\t\t\tcur.stacks += int(p.per_hit)\n\t\t\tcur.left = 4.0\n\t\t\tvar thr := int(p.threshold) - (int(INTER.wet_freezes_faster.effect.threshold_minus) if e.has(\"wet\") else 0)\n\t\t\tif float(p.get(\"freeze\", 0)) > 0 and cur.stacks >= maxi(1, thr):\n\t\t\t\tcur.stacks = 0\n\t\t\t\tfreeze(e, o, float(p.freeze), ctx, false)\n\t\t\t\tif float(p.get(\"nova_r\", 0)) > 0:\n\t\t\t\t\tgame.vfx.area(e.global_position, float(p.nova_r), \"ice\")\n\t\t\t\t\tfor n in alive():\n\t\t\t\t\t\tif n != e and dist_t(n, e) <= float(p.nova_r):\n\t\t\t\t\t\t\tfreeze(n, o, float(p.freeze) * 0.5, ctx, true)\n\t\t\t\t\t\t\tvar ns: Array = o.slots.get(\"nova\", [])\n\t\t\t\t\t\t\tif not ns.is_empty():\n\t\t\t\t\t\t\t\trun_event(ns, n, n.tile_pos(), child_ctx(ctx, ctx.gen, 1.0))\n\t\t\"charge\":\n\t\t\tif not cur:\n\t\t\t\tcur = {\"op\": o, \"stacks\": 0, \"left\": 4.0}\n\t\t\t\te.st[key] = cur\n\t\t\tcur.stacks += 1\n\t\t\tcur.left = 4.0\n\t\t\tif cur.stacks >= int(p.max):\n\t\t\t\tcur.stacks = 0\n\t\t\t\tcount(\"discharge\")\n\t\t\t\tgame.vfx.burst(e.global_position, \"electric\", 1.4)\n\t\t\t\tdeal(e, float(p.burst), \"electric\", ctx)\n\t\t\t\tif e.alive and float(p.get(\"stun\", 0)) > 0:\n\t\t\t\t\te.stun_until = maxf(e.stun_until, now + float(p.stun))\n\t\t\t\tvar ds: Array = o.slots.get(\"discharge\", [])\n\t\t\t\tif not ds.is_empty() and e.alive:\n\t\t\t\t\trun_event(ds, e, e.tile_pos(), child_ctx(ctx, ctx.gen, 1.0))\n\t\t\"poison\":\n\t\t\tvar mx := int(p.get(\"max_stacks\", 1))\n\t\t\tif cur:\n\t\t\t\tvar was: int = cur.stacks\n\t\t\t\tcur.stacks = mini(mx, cur.stacks + stacks)\n\t\t\t\tcur.left = float(p.dur)\n\t\t\t\tif mx > 1 and was < mx and cur.stacks >= mx:\n\t\t\t\t\tcount(\"poison_max\")\n\t\t\t\t\tvar ts: Array = o.slots.get(\"threshold\", [])\n\t\t\t\t\tif not ts.is_empty():\n\t\t\t\t\t\trun_event(ts, e, e.tile_pos(), child_ctx(ctx, ctx.gen, 1.0))\n\t\t\telse:\n\t\t\t\te.st[key] = {\"op\": o, \"stacks\": mini(mx, stacks), \"left\": float(p.dur), \"next\": 1.0,\n\t\t\t\t\t\"gen\": int(ctx.gen), \"tower\": ctx.tower, \"spread\": false}\n\t\t\"bleed\":\n\t\t\tvar mi := int(p.get(\"max_int\", 1))\n\t\t\tif cur:\n\t\t\t\tvar w: int = cur.int\n\t\t\t\tcur.int = mini(mi, cur.int + 1)\n\t\t\t\tcur.left = float(p.dur)\n\t\t\t\tif mi > 1 and w < mi and cur.int >= mi:\n\t\t\t\t\tcount(\"bleed_max\")\n\t\t\t\t\tvar bs: Array = o.slots.get(\"threshold\", [])\n\t\t\t\t\tif not bs.is_empty():\n\t\t\t\t\t\trun_event(bs, e, e.tile_pos(), child_ctx(ctx, ctx.gen, 1.0))\n\t\t\t\t\tif float(p.get(\"rupture\", 0)) > 0:\n\t\t\t\t\t\tcur.int = 1\n\t\t\t\t\t\tcount(\"rupture\")\n\t\t\t\t\t\tgame.vfx.burst(e.global_position, \"blood\", 1.2)\n\t\t\t\t\t\tdeal(e, float(p.rupture), \"blood\", ctx)\n\t\t\t\t\t\tvar rs: Array = o.slots.get(\"rupture\", [])\n\t\t\t\t\t\tif not rs.is_empty() and e.alive:\n\t\t\t\t\t\t\trun_event(rs, e, e.tile_pos(), child_ctx(ctx, ctx.gen, 1.0))\n\t\t\telse:\n\t\t\t\te.st[key] = {\"op\": o, \"int\": 1, \"left\": float(p.dur), \"acc\": 0.0, \"gen\": int(ctx.gen), \"tower\": ctx.tower}"
+      }
+    }
+  },
+  "repo/scripts/rune_lib.gd": {
+    "sha256": "a4cfbdbdb9d9e425f9f0257fb904e18eef868ea92076b159f37272f256ef6fd4",
+    "functions": {
+      "_compile_node": {
+        "first_line": 315,
+        "last_line": 396,
+        "text": "func _compile_node(n: Dictionary, depth: int, coef: float, carrier: String,\n\t\tverb: String, path: String, rejected: Array, notes: Array) -> Array:\n\tvar r: Dictionary = spec.runes[n.rune]\n\tvar stats := grade_stats(r, n.grade)\n\tvar open_abs: Array = []\n\tvar locked: Array = []\n\tfor a in r.abilities:\n\t\tif a.grade <= n.grade:\n\t\t\topen_abs.append(a)\n\t\telse:\n\t\t\tlocked.append(a)\n\tif depth > 0 and not locked.is_empty():\n\t\tvar nxt: Dictionary = locked[0]\n\t\tnotes.append({\"path\": path, \"text\": _t(\"compile_locked\", {\"rune\": rune_name(n.rune), \"grade\": n.grade, \"ability\": ability_name(n.rune, nxt.id), \"unlock\": gde(nxt.grade)})})\n\tvar built: Dictionary = {}\n\tvar order: Array = []\n\tfor a in open_abs:\n\t\tfor key in a.ops:\n\t\t\tif not built.has(key):\n\t\t\t\tvar d: Dictionary = r.ops[key]\n\t\t\t\tvar raw := d.duplicate()\n\t\t\t\traw.erase(\"family\")\n\t\t\t\tvar params := _scale(_resolve(raw, stats), depth)\n\t\t\t\tif depth > 0 and d.family == \"Damage\":\n\t\t\t\t\tparams.amount = params.amount * coef\n\t\t\t\tvar op := {\"uid\": \"%s.%s%d.%s\" % [path, n.rune, n.grade, key],\n\t\t\t\t\t\"family\": d.family, \"params\": params, \"rune\": n.rune,\n\t\t\t\t\t\"grade\": n.grade, \"depth\": depth, \"abilities\": [], \"slots\": {},\n\t\t\t\t\t\"slot_meta\": {}, \"carrier\": carrier, \"verb\": verb}\n\t\t\t\tbuilt[key] = op\n\t\t\t\torder.append(op)\n\t\t\tbuilt[key].abilities.append(a.id)\n\tvar out: Array = []\n\tvar kept: Dictionary = {}\n\t# grafted contributions are never rejected (decision 16): summons become mini summons, families the carrier\n\t# does not allow run off-carrier (reduced power, rate-limited)\n\tfor op in order:\n\t\tif depth > 0:\n\t\t\tif op.family in SUMMONS:\n\t\t\t\t_make_mini(op, built, order)\n\t\t\telif op.family not in spec.carriers[carrier].allows:\n\t\t\t\tvar oc: Dictionary = spec.graft_everywhere.off_carrier\n\t\t\t\top.params = _mul(op.params, float(oc.power))\n\t\t\t\top.params[\"off_carrier\"] = oc.icd_s\n\t\tout.append(op)\n\t\t# UID membership is equivalent to Python's id(o) membership: one dict\n\t\t# per op key is built, and both arrays retain that very same dictionary.\n\t\tkept[op.uid] = true\n\tfor a in open_abs:\n\t\tvar kids: Array = n.grafts.get(a.id, [])\n\t\tif kids.is_empty():\n\t\t\tcontinue\n\t\tvar car: String = a.carrier\n\t\tvar ccoef: float = spec.carriers[car].coef\n\t\tvar cverb: String = a.get(\"chain_verb\", \"\")\n\t\tif cverb.is_empty():\n\t\t\tcverb = spec.carriers[car].chain_verb\n\t\tvar children: Array = []\n\t\tvar ordered := sorted_kids(kids)\n\t\tfor i in range(ordered.size()):\n\t\t\tchildren.append_array(_compile_node(ordered[i], depth + 1,\n\t\t\t\tccoef if a.slot != \"event\" or depth == 0 else coef,\n\t\t\t\tcar, cverb, \"%s.%s%d\" % [path, a.id, i], rejected, notes))\n\t\tif model() == \"v1\":\n\t\t\t_diminish(children, depth + 1)\n\t\tif a.slot == \"event\":\n\t\t\tout.append_array(children)\n\t\telse:\n\t\t\tvar host_ops: Array = []\n\t\t\tfor key in a.ops:\n\t\t\t\tif kept.has(built[key].uid):\n\t\t\t\t\thost_ops.append(built[key])\n\t\t\tif host_ops.is_empty():\n\t\t\t\tcontinue\n\t\t\t# The reference selects the LAST kept op (despite its earlier comment).\n\t\t\tvar tgt: Dictionary = host_ops[-1]\n\t\t\tif not tgt.slots.has(a.slot):\n\t\t\t\ttgt.slots[a.slot] = []\n\t\t\ttgt.slots[a.slot].append_array(children)\n\t\t\ttgt.slot_meta[a.slot] = {\"carrier\": car, \"ability\": a.id, \"verb\": cverb}\n\treturn out"
+      },
+      "_make_mini": {
+        "first_line": 278,
+        "last_line": 301,
+        "text": "func _make_mini(op: Dictionary, built: Dictionary, order: Array) -> void:\n\tvar ms: Dictionary = spec.graft_everywhere.mini_summon\n\tvar p: Dictionary = op.params\n\tp[\"mini\"] = 1\n\tvar nat: Array = []\n\tfor d in order:                         # Python iterates built.values(): insertion order = `order`\n\t\tif d.family != \"Damage\":\n\t\t\tcontinue\n\t\tvar shared := false\n\t\tfor a in d.abilities:\n\t\t\tif a in op.abilities:\n\t\t\t\tshared = true\n\t\tif shared:\n\t\t\tnat.append({\"family\": \"Damage\", \"element\": d.params.element, \"amount\": d.params.amount * float(ms.power)})\n\tp[\"native\"] = nat\n\tvar fixed: Dictionary = ms.set.get(op.family, {})\n\tfor k in fixed:\n\t\tp[k] = fixed[k]\n\tif op.family == \"MeteorCall\":\n\t\tp[\"icd\"] = p.period * float(ms.meteor_icd_periods)\n\telse:\n\t\tp[\"life\"] = p.life * float(ms.life)\n\t\tp[\"icd\"] = p.life + float(ms.icd_after_s)"
+      }
+    }
+  },
+  "repo/scripts/minis.gd": {
+    "sha256": "a0dc91c083eca499a57232854508ab3b56a330c077d37c974e82067f023052b0",
+    "functions": {
+      "spawn": {
+        "first_line": 43,
+        "last_line": 76,
+        "text": "func spawn(o: Dictionary, target, pos: Vector2, ctx: Dictionary) -> void:\n\tvar P: Dictionary = o.params\n\tvar kind: String = KINDS[o.family]\n\tspawned[kind] = int(spawned.get(kind, 0)) + 1\n\tcombat.count(\"mini_spawn.\" + kind)\n\tvar nat: Array = []\n\tfor d in P.get(\"native\", []):\n\t\tnat.append({\"family\": d.family, \"uid\": o.uid + \".native.\" + d.family, \"params\": {\"amount\": float(d.amount), \"element\": d.element},\n\t\t\t\"slots\": {}, \"rune\": o.rune, \"grade\": o.grade, \"depth\": o.depth})\n\tvar tower := int(ctx.tower)\n\tvar at: Vector3 = target.global_position if target != null and is_instance_valid(target) else Vector3(pos.x * 2.0, 0.0, pos.y * 2.0)\n\tif kind == \"meteor\":\n\t\tvar lead := at\n\t\tif target != null and is_instance_valid(target):\n\t\t\tlead = game.path_point(target.s + target.base_speed * target.speed_factor(game.now) * float(P.delay) * 0.9)\n\t\tlead = game.cell_world(game.wb.world_to_cell(lead))\n\t\tgame.vfx.meteor(lead, float(P.delay), func():\n\t\t\tvar tp := Vector2(lead.x, lead.z) * 0.5\n\t\t\tcombat.run_event(nat, combat.nearest(tp, {}, 0.45), tp, combat.ctx_new(tower))\n\t\t)\n\t\treturn\n\tvar m := {\"kind\": kind, \"tower\": tower, \"left\": float(P.life), \"cd\": 0.4, \"t\": null, \"nat\": nat, \"P\": P, \"bug\": null}\n\tif kind == \"golem\":\n\t\tm.pos = game.cell_world(game.summon_cell(at, false))\n\t\tm.node = game.vfx.summon(\"summons/golem.glb\", m.pos, 1.0 * SCALE, tower)\n\telse:\n\t\tm.pos = game.cell_world(game.summon_cell(at))\n\t\tm.node = game.vfx.summon(\"summons/%s.glb\" % kind, m.pos, 0.9 * SCALE, tower)\n\t\tif kind == \"hive\":\n\t\t\tm.bpos = m.pos + Vector3(0, 0.6, 0)\n\t\t\tm.bug = game.vfx.summon(\"summons/bug.glb\", m.bpos, 0.8 * SCALE, tower)\n\tlist.append(m)"
+      },
+      "_melee": {
+        "first_line": 110,
+        "last_line": 133,
+        "text": "func _melee(m: Dictionary, p: Vector3, within: float, reach: float, every: float, dt: float) -> void:\n\tvar t = m.t\n\tif t == null or not is_instance_valid(t) or not t.alive or t.leaked:\n\t\tt = combat.nearest(Vector2(p.x, p.z) * 0.5, {}, within)\n\t\tm.t = t\n\tif t == null:\n\t\treturn\n\tvar tp: Vector3 = t.global_position\n\tvar d := Vector3(tp.x - p.x, 0, tp.z - p.z)\n\tvar reach_w := reach * 2.0\n\tif d.length() > reach_w * 0.6:\n\t\tp += d.normalized() * minf(d.length() - reach_w * 0.5, float(m.P.speed) * 2.0 * dt)\n\tif m.kind == \"golem\":\n\t\tm.pos = p\n\t\tif d.length() > 0.05:\n\t\t\tm.node.rotation.y = atan2(-d.z, d.x)\n\telse:\n\t\tm.bpos = p\n\tif d.length() <= reach_w and m.cd <= 0.0:\n\t\tm.cd = every\n\t\tgame.vfx.punch(m.node if m.kind == \"golem\" else m.bug)\n\t\tcombat.run_event(m.nat, t, t.tile_pos(), combat.ctx_new(m.tower))"
+      }
+    }
+  },
+  "repo/scripts/tower.gd": {
+    "sha256": "77e8bcad5e709884b26c101ad530127f31acbe42f89ee3b46ae5107491426c51",
+    "functions": {
+      "_golem": {
+        "first_line": 280,
+        "last_line": 324,
+        "text": "func _golem(dt: float) -> void:\n\tvar P: Dictionary = summon.params\n\tif entity == null:\n\t\tif timer <= 0.0 and not in_range().is_empty():\n\t\t\tvar pos: Vector3 = game.cell_world(game.summon_cell(global_position + Vector3(0, 0, 2.0)))\n\t\t\tentity = {\"pos\": pos, \"left\": float(P.life), \"cd\": 0.0, \"n\": 0, \"target\": null,\n\t\t\t\t\"node\": game.vfx.summon(\"summons/golem.glb\", pos, 1.0, tid)}\n\t\treturn\n\tentity.left -= dt\n\tentity.cd -= dt\n\tif entity.left <= 0.0:\n\t\tgame.vfx.unsummon(entity.node)\n\t\tentity = null\n\t\ttimer = 1.5\n\t\treturn\n\tvar t = entity.target\n\tif t == null or not t.alive or t.leaked:\n\t\tt = game.combat.nearest(Vector2(entity.pos.x, entity.pos.z) * 0.5, {}, 4.0)\n\t\tentity.target = t\n\tif t == null:\n\t\treturn\n\tvar tp: Vector3 = t.global_position\n\tvar d := Vector3(tp.x - entity.pos.x, 0, tp.z - entity.pos.z)\n\tif d.length() > 0.6:\n\t\tentity.pos += d.normalized() * minf(d.length() - 0.5, float(P.speed) * 2.0 * dt)\n\tvar n: Node3D = entity.node\n\tn.position = entity.pos\n\tif d.length() > 0.05:\n\t\tn.rotation.y = atan2(-d.z, d.x)\n\tif d.length() <= 1.0 and entity.cd <= 0.0:\n\t\tentity.cd = float(P.attack_s)\n\t\tentity.n += 1\n\t\tgame.vfx.punch(n)\n\t\tif float(P.get(\"slam_r\", 0)) > 0 and int(P.get(\"slam_every\", 0)) > 0 and entity.n % int(P.slam_every) == 0:\n\t\t\tvar dmg := hit_ops.filter(func(o): return o.family == \"Damage\" and int(o.depth) == 0)\n\t\t\tvar subs: Array = summon.slots.get(\"slam\", [])\n\t\t\tvar gp := Vector2(entity.pos.x, entity.pos.z) * 0.5\n\t\t\tgame.vfx.area(entity.pos, float(P.slam_r), \"physical\")\n\t\t\tfor e in game.combat.alive():\n\t\t\t\tif (e.tile_pos() - gp).length() <= float(P.slam_r):\n\t\t\t\t\tgame.combat.run_event(dmg + subs, e, e.tile_pos(), root_ctx())\n\t\telse:\n\t\t\tgame.combat.run_event(hit_ops, t, t.tile_pos(), root_ctx())"
+      },
+      "_hive": {
+        "first_line": 325,
+        "last_line": 392,
+        "text": "func _hive(dt: float) -> void:\n\tvar P: Dictionary = summon.params\n\tif entity == null:\n\t\tif timer <= 0.0:\n\t\t\tvar tg := in_range()\n\t\t\tif not tg.is_empty():\n\t\t\t\tvar pos := _side_point(tg[0])\n\t\t\t\tentity = {\"pos\": pos, \"left\": float(P.life), \"spawn\": 0.0, \"extra\": 0, \"mark\": null,\n\t\t\t\t\t\"node\": game.vfx.summon(\"summons/hive.glb\", pos, 0.9, tid)}\n\t\t\t\tfor b in beetles:\n\t\t\t\t\tgame.vfx.unsummon(b.node)\n\t\t\t\tbeetles.clear()\n\t\treturn\n\tentity.left -= dt\n\tentity.spawn -= dt\n\tif entity.left <= 0.0:\n\t\tgame.vfx.unsummon(entity.node)\n\t\tfor b in beetles:\n\t\t\tgame.vfx.unsummon(b.node)\n\t\tbeetles.clear()\n\t\tentity = null\n\t\ttimer = 1.5\n\t\treturn\n\tvar cap := int(P.beetles) + int(entity.extra)\n\tif entity.spawn <= 0.0 and beetles.size() < cap:\n\t\tentity.spawn = float(P.spawn_s)\n\t\t_spawn_beetle()\n\tvar hp := Vector2(entity.pos.x, entity.pos.z) * 0.5\n\tvar mark = null\n\tif float(P.get(\"focus\", 0)) > 0:\n\t\tmark = entity.mark\n\t\tif mark == null or not mark.alive or mark.leaked:\n\t\t\tmark = game.combat.nearest(hp, {}, 2.5)\n\t\t\tentity.mark = mark\n\t\t\tif mark != null:\n\t\t\t\tgame.vfx.focus(mark)\n\t\t\t\tvar ms: Array = summon.slots.get(\"mark\", [])\n\t\t\t\tif not ms.is_empty():\n\t\t\t\t\tgame.combat.run_event(ms, mark, mark.tile_pos(), root_ctx())\n\tfor b in beetles:\n\t\tb.cd -= dt\n\t\tvar t = mark\n\t\tif t == null:\n\t\t\tt = b.t if (b.t != null and b.t.alive and not b.t.leaked) else game.combat.nearest(Vector2(b.pos.x, b.pos.z) * 0.5, {}, 2.5)\n\t\tb.t = t\n\t\tvar n: Node3D = b.node\n\t\tif t == null:\n\t\t\tb.pos = b.pos.lerp(entity.pos + Vector3(0, 0.8, 0), dt * 2.0)\n\t\telse:\n\t\t\tvar tp: Vector3 = t.global_position + Vector3(0, 0.5, 0)\n\t\t\tvar d: Vector3 = tp - b.pos\n\t\t\tif d.length() > 0.3:\n\t\t\t\tb.pos += d.normalized() * minf(d.length() - 0.2, float(P.speed) * 2.0 * dt)\n\t\t\tif d.length() <= 0.6 and b.cd <= 0.0:\n\t\t\t\tb.cd = float(P.bite_s)\n\t\t\t\tvar was: bool = t.alive\n\t\t\t\t# Research prototype P3: deliver a newborn's birth graft at its first valid attack target.\n\t\t\t\tif b.get(\"birth_pending\", false):\n\t\t\t\t\tb.birth_pending = false\n\t\t\t\t\tgame.combat.count(\"birth_first_attack\")\n\t\t\t\t\tgame.combat.run_event(summon.slots.get(\"birth\", []), t, t.tile_pos(), root_ctx())\n\t\t\t\tgame.combat.run_event(hit_ops, t, t.tile_pos(), root_ctx())\n\t\t\t\tif was and not t.alive and float(P.get(\"brood\", 0)) > 0 and int(entity.extra) < int(game.spec.budgets.extra_beetles_from_brood):\n\t\t\t\t\tentity.extra += 1\n\t\t\t\t\t_spawn_beetle()\n\t\tn.position = b.pos + Vector3(0, sin(game.now * 14.0 + b.ph) * 0.06, 0)"
+      },
+      "_spawn_beetle": {
+        "first_line": 393,
+        "last_line": 404,
+        "text": "func _spawn_beetle() -> void:\n\tvar pos: Vector3 = entity.pos + Vector3(0, 0.9, 0)\n\tbeetles.append({\"pos\": pos, \"cd\": 0.0, \"t\": null, \"birth_pending\": float(game.spec.budgets.get(\"birth_on_first_attack\", 0)) > 0, \"ph\": randf() * 6.0, \"node\": game.vfx.summon(\"summons/bug.glb\", pos, 0.8, tid)})\n\tvar subs: Array = summon.slots.get(\"birth\", [])\n\tif not subs.is_empty() and float(game.spec.budgets.get(\"birth_on_first_attack\", 0)) <= 0:\n\t\tvar hp := Vector2(entity.pos.x, entity.pos.z) * 0.5\n\t\tfor e in game.combat.alive():\n\t\t\tif (e.tile_pos() - hp).length() <= 0.3:\n\t\t\t\tgame.combat.run_event(subs, e, e.tile_pos(), root_ctx())\n\n\n## Remove every summon this tower owns (rune change, sell, unsocket). Safe to call repeatedly."
+      }
+    }
+  },
+  "repo/scripts/world/world_runtime.gd": {
+    "sha256": "57ffc8c9d2aa0e60594e1a1d2f2985891cc21e35c881795a2db89c6bf9872193",
+    "functions": {
+      "cell_visible": {
+        "first_line": 90,
+        "last_line": 93,
+        "text": "func cell_visible(c: Vector2i) -> bool:\n\treturn vis.is_explored(c)"
+      },
+      "_on_revealed": {
+        "first_line": 83,
+        "last_line": 89,
+        "text": "func _on_revealed(cells: Array[Vector2i]) -> void:\n\trevealed_total += cells.size()\n\tfog.reveal(cells)\n\tgame.wb.on_explored(cells, func(c: Vector2i) -> bool: return game.tower_at_cell(c) != null)\n\tupdate_rift()"
+      }
+    }
+  },
+  "repo/scripts/enemy.gd": {
+    "sha256": "595ae0cd23598fc435036d18bbbbc1d0c0e019f395c091815d9df68780443e48",
+    "functions": {
+      "speed_factor": {
+        "first_line": 133,
+        "last_line": 141,
+        "text": "func speed_factor(now: float) -> float:\n\tif now < frozen_until or now < stun_until:\n\t\treturn 0.0\n\tvar slow := 0.0\n\tfor v in get_all(\"slow\"):\n\t\tslow = maxf(slow, v.pct)\n\treturn maxf(0.2, 1.0 - slow)"
+      }
+    }
+  },
+  "spec": {
+    "sha256": "0f41fb38e17b98cccabe47f042717a3c88cb322015c3d85c617779d0c1b79631",
+    "families": [
+      "ApplyStatus",
+      "AreaImpact",
+      "ChainTransfer",
+      "CreateGroundField",
+      "Damage",
+      "ForceMove",
+      "ManaSiphon",
+      "MeteorCall",
+      "ModifyIncomingDamage",
+      "MultiImpact",
+      "Pierce",
+      "SpawnFragments",
+      "SummonGolem",
+      "SummonHive",
+      "SummonVolcano"
+    ],
+    "carriers": [
+      "projectile_hit",
+      "impact_hit",
+      "entity_attack",
+      "dot_tick",
+      "status_apply",
+      "threshold",
+      "retarget",
+      "impact_area",
+      "field",
+      "forced_move",
+      "movement",
+      "death",
+      "spawn",
+      "mark",
+      "heal",
+      "defense"
+    ],
+    "prototype_flags_in_baseline": {
+      "cold_before_damage": 0,
+      "birth_on_first_attack": 0,
+      "inherit_root_frozen_death": 0,
+      "shared_cold_stacks": 0,
+      "frozen_death_grace_s": 0
+    }
+  },
+  "python_twins": {
+    "present_in_copy": false,
+    "note": "rg --files repo found no runes/mechanics tree; future paths are proposed, not verified or edited."
+  }
+}

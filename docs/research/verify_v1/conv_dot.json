@@ -1,0 +1,130 @@
+{
+ "conversion_audit": {
+  "enemies": 35,
+  "max_converted_share": 1.0,
+  "violations": []
+ },
+ "damage": {
+  "dps": 28.57,
+  "real_dps": 26.22,
+  "real_total": 1442.3,
+  "total": 1571.1
+ },
+ "density": {
+  "alive_avg": 8.76,
+  "enemies_in_tower_range_avg": 4.43,
+  "gap_tiles_avg": 0.84,
+  "neighbours_within_chain_range_avg": 4.69
+ },
+ "enemies": {
+  "alive_end": 6,
+  "hp_base": -1.0,
+  "kill_rate_per_s": 0.6,
+  "killed": 33,
+  "leaked": 0,
+  "spawned": 39,
+  "wave_reached": 9
+ },
+ "events": {
+  "attack.0": 44.0,
+  "attack.1": 60.0,
+  "attack.2": 59.0,
+  "conv.hp": 1310.4,
+  "dmg.arcane": 796.53,
+  "dmg.fire": 313.41,
+  "dmg.poison": 461.17,
+  "graft_trigger": 240.0,
+  "kill": 33.0,
+  "real.arcane": 734.11,
+  "real.fire": 310.77,
+  "real.poison": 397.4,
+  "status.burn": 44.0,
+  "status.mana_mark": 118.0,
+  "status.poison": 71.0,
+  "tower.0": 503.29,
+  "tower.1": 662.14,
+  "tower.2": 405.68
+ },
+ "experiment": {
+  "audit_conversion": true,
+  "duration": 60.0,
+  "enemies": {
+   "break": 2.0,
+   "from": 8.0,
+   "mode": "waves"
+  },
+  "seed": 3.0,
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 6.0,
+    "recipe": "fire3{burn:[mana5]}"
+   },
+   {
+    "at": 9.0,
+    "recipe": "poison5{poison_tick:[mana5]}"
+   },
+   {
+    "at": 12.0,
+    "recipe": "mana5"
+   }
+  ],
+  "warmup": 5.0,
+  "world": "classic"
+ },
+ "measured_s": 55.0,
+ "mini_summons": {},
+ "towers": [
+  {
+   "cell": [
+    0,
+    10
+   ],
+   "class": "sharpshooter",
+   "cost_mana": 1120,
+   "cost_rune_nodes": 2,
+   "damage": 503.3,
+   "dps": 9.15,
+   "passives": [],
+   "path_s": 6.5,
+   "rarity": "common",
+   "recipe": "fire3{burn:[mana5]}",
+   "rolls": {},
+   "tower_stones": 4
+  },
+  {
+   "cell": [
+    0,
+    7
+   ],
+   "class": "sharpshooter",
+   "cost_mana": 1820,
+   "cost_rune_nodes": 2,
+   "damage": 662.1,
+   "dps": 12.04,
+   "passives": [],
+   "path_s": 9.5,
+   "rarity": "common",
+   "recipe": "poison5{poison_tick:[mana5]}",
+   "rolls": {},
+   "tower_stones": 5
+  },
+  {
+   "cell": [
+    0,
+    5
+   ],
+   "class": "sharpshooter",
+   "cost_mana": 900,
+   "cost_rune_nodes": 1,
+   "damage": 405.7,
+   "dps": 7.38,
+   "passives": [],
+   "path_s": 11.4,
+   "rarity": "common",
+   "recipe": "mana5",
+   "rolls": {},
+   "tower_stones": 5
+  }
+ ]
+}

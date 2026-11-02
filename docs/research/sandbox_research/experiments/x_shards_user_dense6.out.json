@@ -1,0 +1,97 @@
+{
+ "damage": {
+  "dps": 21.74,
+  "total": 1739.9
+ },
+ "density": {
+  "alive_avg": 59.82,
+  "enemies_in_tower_range_avg": 15.66,
+  "gap_tiles_avg": 0.64,
+  "neighbours_within_chain_range_avg": 4.96
+ },
+ "enemies": {
+  "alive_end": 83,
+  "hp_base": 60.0,
+  "kill_rate_per_s": 0.12,
+  "killed": 10,
+  "leaked": 44,
+  "spawned": 138
+ },
+ "events": {
+  "dmg.electric": 129.97,
+  "dmg.ice": 1609.97,
+  "freeze": 26.0,
+  "freeze.depth0": 71.0,
+  "freeze.depth2": 13.0,
+  "freeze_nova": 58.0,
+  "kill": 10.0,
+  "kill_after_thaw": 2.0,
+  "kill_frozen": 8.0,
+  "leak": 44.0,
+  "prop.ChainTransfer.hit": 42.0,
+  "prop.ChainTransfer.payload_hit": 42.0,
+  "prop.ChainTransfer.run": 21.0,
+  "real_damage": 1638.53,
+  "real_damage.electric": 129.97,
+  "real_damage.ice": 1508.57,
+  "shard": 21.0,
+  "shard_hit": 21.0,
+  "status.cold": 87.0,
+  "status.cold.depth0": 45.0,
+  "status.cold.depth2": 42.0,
+  "status.slow": 87.0,
+  "status.slow.depth0": 45.0,
+  "status.slow.depth2": 42.0,
+  "tower.0": 1739.93
+ },
+ "experiment": {
+  "_research": {
+   "intent": "Donma engeli açıldıktan sonra yoğunluk ve .6/1.5 karo kırık hedefi.",
+   "prototype": "00+00b+01+02+03+04; behavior selected by spec"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 60.0,
+   "interval": 4.0,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 6.0,
+   "pack_gap": 0.18
+  },
+  "seed": 3.0,
+  "spec": {
+   "runes.ice.grades.3.cold_threshold": 2.0,
+   "runes.ice.grades.3.freeze": 1.6,
+   "runes.ice.grades.4.cold_threshold": 2.0,
+   "runes.ice.grades.4.freeze": 1.7,
+   "runes.ice.grades.5.cold_threshold": 2.0,
+   "runes.ice.grades.5.freeze": 1.8
+  },
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "ice5{ice_shards:[electric3{chain:[ice3]}]}"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {},
+ "real_damage_dps": 20.47,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "damage": 1739.9,
+   "dps": 21.74,
+   "path_s": 8.5,
+   "recipe": "ice5{ice_shards:[electric3{chain:[ice3]}]}"
+  }
+ ]
+}

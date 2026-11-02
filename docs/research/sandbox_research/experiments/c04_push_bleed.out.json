@@ -1,0 +1,77 @@
+{
+ "damage": {
+  "dps": 19.25,
+  "total": 1540.6
+ },
+ "density": {
+  "alive_avg": 46.5,
+  "enemies_in_tower_range_avg": 11.76,
+  "gap_tiles_avg": 0.86,
+  "neighbours_within_chain_range_avg": 4.56
+ },
+ "enemies": {
+  "alive_end": 61,
+  "hp_base": 84.0,
+  "kill_rate_per_s": 0.12,
+  "killed": 10,
+  "leaked": 36,
+  "spawned": 108
+ },
+ "events": {
+  "bleed_max": 10.0,
+  "dmg.blood": 920.54,
+  "dmg.water": 620.1,
+  "kill": 10.0,
+  "leak": 36.0,
+  "push": 53.0,
+  "real_damage": 1539.76,
+  "real_damage.blood": 919.66,
+  "real_damage.water": 620.1,
+  "status.bleed": 53.0,
+  "status.wet": 53.0,
+  "tower.0": 1540.64
+ },
+ "experiment": {
+  "_research": {
+   "intent": "c04_push_bleed",
+   "prototype": "00_telemetry"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 84.0,
+   "interval": 5.1,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 6.0,
+   "pack_gap": 0.18
+  },
+  "seed": 3.0,
+  "spec": {},
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "water3{water_hit:[blood3]}"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {},
+ "real_damage_dps": 19.23,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "damage": 1540.6,
+   "dps": 19.25,
+   "path_s": 8.5,
+   "recipe": "water3{water_hit:[blood3]}"
+  }
+ ]
+}

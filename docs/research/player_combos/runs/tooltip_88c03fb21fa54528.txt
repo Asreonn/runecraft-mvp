@@ -1,0 +1,7 @@
+Godot Engine v4.7.2.stable.arch_linux.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+
+Mana G5
+• Mana Siphon: 22 mana damage; 100% of damage in this event becomes mana. When grafted, also converts the base rune's damage on that ability.
+• Mana Mark: Hits mark for 5 s: 30% of all damage from any tower in a 1.4-tile radius becomes mana.
+• Crystallize: Marked enemies drop +2 mana stones on death.
+COST 900 mana (runes 900 + graft fees 0), 1 runes, 0 graft steps

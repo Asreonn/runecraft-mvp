@@ -1,0 +1,566 @@
+{
+	"attribution_with_mana": [
+		{
+			"damage_by_tower": {
+				"20": 1000007.0
+			},
+			"killer": 20,
+			"mana_by_tower": {
+				"20": 3.675
+			},
+			"mana_sources": {
+				"20|r.contagion0.mana3": 3.675
+			},
+			"recipe": "poison4{contagion:[mana3]}",
+			"status_owner": 10,
+			"target_statuses": {
+				"mana_mark|r.contagion0.mana3.mark": {
+					"left": 4.0,
+					"op": {
+						"abilities": [
+							"mana_mark"
+						],
+						"carrier": "death",
+						"depth": 1,
+						"family": "ApplyStatus",
+						"grade": 3,
+						"params": {
+							"crystal": 0,
+							"dur": 4.0,
+							"mark_pct": 0.14,
+							"r": 1.0,
+							"status": "mana_mark"
+						},
+						"rune": "mana",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.contagion0.mana3.mark",
+						"verb": "ölüm etkisi yandakine geçerek"
+					},
+					"tower": 20
+				},
+				"poison|r.poison4.poison": {
+					"gen": 1,
+					"left": 5.0,
+					"next": 1.0,
+					"op": {
+						"abilities": [
+							"poison_tick",
+							"toxic_stack",
+							"heal_suppression",
+							"contagion"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "ApplyStatus",
+						"grade": 4,
+						"params": {
+							"contagion": 0.5,
+							"dps": 8.0,
+							"dur": 5.0,
+							"heal_supp": 0.3,
+							"max_stacks": 4.0,
+							"stack_bonus": 0.5,
+							"status": "poison"
+						},
+						"rune": "poison",
+						"slot_meta": {
+							"infect": {
+								"ability": "contagion",
+								"carrier": "death",
+								"verb": "ölüm etkisi yandakine geçerek"
+							}
+						},
+						"slots": {
+							"infect": [
+								{
+									"abilities": [
+										"mana_siphon"
+									],
+									"carrier": "death",
+									"depth": 1,
+									"family": "Damage",
+									"grade": 3,
+									"params": {
+										"amount": 7.0,
+										"element": "arcane"
+									},
+									"rune": "mana",
+									"slot_meta": {},
+									"slots": {},
+									"uid": "r.contagion0.mana3.hit",
+									"verb": "ölüm etkisi yandakine geçerek"
+								},
+								{
+									"abilities": [
+										"mana_siphon"
+									],
+									"carrier": "death",
+									"depth": 1,
+									"family": "ManaSiphon",
+									"grade": 3,
+									"params": {
+										"siphon": 0.525
+									},
+									"rune": "mana",
+									"slot_meta": {},
+									"slots": {},
+									"uid": "r.contagion0.mana3.siphon",
+									"verb": "ölüm etkisi yandakine geçerek"
+								},
+								{
+									"abilities": [
+										"mana_mark"
+									],
+									"carrier": "death",
+									"depth": 1,
+									"family": "ApplyStatus",
+									"grade": 3,
+									"params": {
+										"crystal": 0,
+										"dur": 4.0,
+										"mark_pct": 0.14,
+										"r": 1.0,
+										"status": "mana_mark"
+									},
+									"rune": "mana",
+									"slot_meta": {},
+									"slots": {},
+									"uid": "r.contagion0.mana3.mark",
+									"verb": "ölüm etkisi yandakine geçerek"
+								}
+							]
+						},
+						"uid": "r.poison4.poison",
+						"verb": ""
+					},
+					"spread": false,
+					"stacks": 1,
+					"tower": 20
+				}
+			}
+		},
+		{
+			"damage_by_tower": {
+				"20": 1000014.2
+			},
+			"killer": 20,
+			"mana_by_tower": {
+				"20": 2.20499999997555
+			},
+			"mana_sources": {
+				"20|r.ice_shards0.mana3": 2.20499999997555
+			},
+			"recipe": "ice4{ice_shards:[mana3]}",
+			"status_owner": 10,
+			"target_statuses": {
+				"mana_mark|r.ice_shards0.mana3.mark": {
+					"left": 4.0,
+					"op": {
+						"abilities": [
+							"mana_mark"
+						],
+						"carrier": "retarget",
+						"depth": 1,
+						"family": "ApplyStatus",
+						"grade": 3,
+						"params": {
+							"crystal": 0,
+							"dur": 4.0,
+							"mark_pct": 0.14,
+							"r": 1.0,
+							"status": "mana_mark"
+						},
+						"rune": "mana",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.ice_shards0.mana3.mark",
+						"verb": "parça sekerek"
+					},
+					"tower": 20
+				}
+			}
+		}
+	],
+	"caps": [
+		{
+			"cap": 2.5,
+			"grade": 1,
+			"next_second_request_12": 4.875,
+			"same_node_two_requests_6": [
+				3.375,
+				1.5
+			],
+			"separate_tower_request_12": 4.875
+		},
+		{
+			"cap": 4.0,
+			"grade": 2,
+			"next_second_request_12": 6.0,
+			"same_node_two_requests_6": [
+				4.5,
+				1.5
+			],
+			"separate_tower_request_12": 6.0
+		},
+		{
+			"cap": 6.0,
+			"grade": 3,
+			"next_second_request_12": 7.5,
+			"same_node_two_requests_6": [
+				6.0,
+				1.5
+			],
+			"separate_tower_request_12": 7.5
+		},
+		{
+			"cap": 8.0,
+			"grade": 4,
+			"next_second_request_12": 9.0,
+			"same_node_two_requests_6": [
+				6.0,
+				3.0
+			],
+			"separate_tower_request_12": 9.0
+		},
+		{
+			"cap": 11.0,
+			"grade": 5,
+			"next_second_request_12": 11.25,
+			"same_node_two_requests_6": [
+				6.0,
+				5.25
+			],
+			"separate_tower_request_12": 11.25
+		}
+	],
+	"donor_width": [
+		{
+			"count": 1,
+			"damage": 19.0,
+			"mana": 6.99375,
+			"per_donor": 6.99375,
+			"recipe": "fire3{fire_hit:[mana3]}",
+			"requests": {
+				"10|r.fire_hit0.mana3": 9.975
+			},
+			"sources": {
+				"10|r.fire_hit0.mana3": 6.99375
+			}
+		},
+		{
+			"count": 2,
+			"damage": 22.5,
+			"mana": 14.90625,
+			"per_donor": 7.453125,
+			"recipe": "fire3{fire_hit:[mana3,mana3]}",
+			"requests": {
+				"10|r.fire_hit0.mana3": 11.8125,
+				"10|r.fire_hit1.mana3": 11.8125
+			},
+			"sources": {
+				"10|r.fire_hit0.mana3": 7.453125,
+				"10|r.fire_hit1.mana3": 7.453125
+			}
+		},
+		{
+			"count": 4,
+			"damage": 25.125,
+			"mana": 31.190625,
+			"per_donor": 7.79765625,
+			"recipe": "fire3{fire_hit:[mana3,mana3,mana3,mana3]}",
+			"requests": {
+				"10|r.fire_hit0.mana3": 13.190625,
+				"10|r.fire_hit1.mana3": 13.190625,
+				"10|r.fire_hit2.mana3": 13.190625,
+				"10|r.fire_hit3.mana3": 13.190625
+			},
+			"sources": {
+				"10|r.fire_hit0.mana3": 7.79765625,
+				"10|r.fire_hit1.mana3": 7.79765625,
+				"10|r.fire_hit2.mana3": 7.79765625,
+				"10|r.fire_hit3.mana3": 7.79765625
+			}
+		},
+		{
+			"count": 6,
+			"damage": 26.875,
+			"mana": 48.1640625,
+			"per_donor": 8.02734375,
+			"recipe": "fire3{fire_hit:[mana3,mana3,mana3,mana3,mana3,mana3]}",
+			"requests": {
+				"10|r.fire_hit0.mana3": 14.109375,
+				"10|r.fire_hit1.mana3": 14.109375,
+				"10|r.fire_hit2.mana3": 14.109375,
+				"10|r.fire_hit3.mana3": 14.109375,
+				"10|r.fire_hit4.mana3": 14.109375,
+				"10|r.fire_hit5.mana3": 14.109375
+			},
+			"sources": {
+				"10|r.fire_hit0.mana3": 8.02734375,
+				"10|r.fire_hit1.mana3": 8.02734375,
+				"10|r.fire_hit2.mana3": 8.02734375,
+				"10|r.fire_hit3.mana3": 8.02734375,
+				"10|r.fire_hit4.mana3": 8.02734375,
+				"10|r.fire_hit5.mana3": 8.02734375
+			}
+		},
+		{
+			"count": 16,
+			"damage": 35.625,
+			"mana": 146.8125,
+			"per_donor": 9.17578125,
+			"recipe": "fire3{fire_hit:[mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3]}",
+			"requests": {
+				"10|r.fire_hit0.mana3": 18.703125,
+				"10|r.fire_hit1.mana3": 18.703125,
+				"10|r.fire_hit10.mana3": 18.703125,
+				"10|r.fire_hit11.mana3": 18.703125,
+				"10|r.fire_hit12.mana3": 18.703125,
+				"10|r.fire_hit13.mana3": 18.703125,
+				"10|r.fire_hit14.mana3": 18.703125,
+				"10|r.fire_hit15.mana3": 18.703125,
+				"10|r.fire_hit2.mana3": 18.703125,
+				"10|r.fire_hit3.mana3": 18.703125,
+				"10|r.fire_hit4.mana3": 18.703125,
+				"10|r.fire_hit5.mana3": 18.703125,
+				"10|r.fire_hit6.mana3": 18.703125,
+				"10|r.fire_hit7.mana3": 18.703125,
+				"10|r.fire_hit8.mana3": 18.703125,
+				"10|r.fire_hit9.mana3": 18.703125
+			},
+			"sources": {
+				"10|r.fire_hit0.mana3": 9.17578125,
+				"10|r.fire_hit1.mana3": 9.17578125,
+				"10|r.fire_hit10.mana3": 9.17578125,
+				"10|r.fire_hit11.mana3": 9.17578125,
+				"10|r.fire_hit12.mana3": 9.17578125,
+				"10|r.fire_hit13.mana3": 9.17578125,
+				"10|r.fire_hit14.mana3": 9.17578125,
+				"10|r.fire_hit15.mana3": 9.17578125,
+				"10|r.fire_hit2.mana3": 9.17578125,
+				"10|r.fire_hit3.mana3": 9.17578125,
+				"10|r.fire_hit4.mana3": 9.17578125,
+				"10|r.fire_hit5.mana3": 9.17578125,
+				"10|r.fire_hit6.mana3": 9.17578125,
+				"10|r.fire_hit7.mana3": 9.17578125,
+				"10|r.fire_hit8.mana3": 9.17578125,
+				"10|r.fire_hit9.mana3": 9.17578125
+			}
+		},
+		{
+			"count": 32,
+			"damage": 49.625,
+			"mana": 352.425,
+			"per_donor": 11.01328125,
+			"recipe": "fire3{fire_hit:[mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3]}",
+			"requests": {
+				"10|r.fire_hit0.mana3": 26.053125,
+				"10|r.fire_hit1.mana3": 26.053125,
+				"10|r.fire_hit10.mana3": 26.053125,
+				"10|r.fire_hit11.mana3": 26.053125,
+				"10|r.fire_hit12.mana3": 26.053125,
+				"10|r.fire_hit13.mana3": 26.053125,
+				"10|r.fire_hit14.mana3": 26.053125,
+				"10|r.fire_hit15.mana3": 26.053125,
+				"10|r.fire_hit16.mana3": 26.053125,
+				"10|r.fire_hit17.mana3": 26.053125,
+				"10|r.fire_hit18.mana3": 26.053125,
+				"10|r.fire_hit19.mana3": 26.053125,
+				"10|r.fire_hit2.mana3": 26.053125,
+				"10|r.fire_hit20.mana3": 26.053125,
+				"10|r.fire_hit21.mana3": 26.053125,
+				"10|r.fire_hit22.mana3": 26.053125,
+				"10|r.fire_hit23.mana3": 26.053125,
+				"10|r.fire_hit24.mana3": 26.053125,
+				"10|r.fire_hit25.mana3": 26.053125,
+				"10|r.fire_hit26.mana3": 26.053125,
+				"10|r.fire_hit27.mana3": 26.053125,
+				"10|r.fire_hit28.mana3": 26.053125,
+				"10|r.fire_hit29.mana3": 26.053125,
+				"10|r.fire_hit3.mana3": 26.053125,
+				"10|r.fire_hit30.mana3": 26.053125,
+				"10|r.fire_hit31.mana3": 26.053125,
+				"10|r.fire_hit4.mana3": 26.053125,
+				"10|r.fire_hit5.mana3": 26.053125,
+				"10|r.fire_hit6.mana3": 26.053125,
+				"10|r.fire_hit7.mana3": 26.053125,
+				"10|r.fire_hit8.mana3": 26.053125,
+				"10|r.fire_hit9.mana3": 26.053125
+			},
+			"sources": {
+				"10|r.fire_hit0.mana3": 11.01328125,
+				"10|r.fire_hit1.mana3": 11.01328125,
+				"10|r.fire_hit10.mana3": 11.01328125,
+				"10|r.fire_hit11.mana3": 11.01328125,
+				"10|r.fire_hit12.mana3": 11.01328125,
+				"10|r.fire_hit13.mana3": 11.01328125,
+				"10|r.fire_hit14.mana3": 11.01328125,
+				"10|r.fire_hit15.mana3": 11.01328125,
+				"10|r.fire_hit16.mana3": 11.01328125,
+				"10|r.fire_hit17.mana3": 11.01328125,
+				"10|r.fire_hit18.mana3": 11.01328125,
+				"10|r.fire_hit19.mana3": 11.01328125,
+				"10|r.fire_hit2.mana3": 11.01328125,
+				"10|r.fire_hit20.mana3": 11.01328125,
+				"10|r.fire_hit21.mana3": 11.01328125,
+				"10|r.fire_hit22.mana3": 11.01328125,
+				"10|r.fire_hit23.mana3": 11.01328125,
+				"10|r.fire_hit24.mana3": 11.01328125,
+				"10|r.fire_hit25.mana3": 11.01328125,
+				"10|r.fire_hit26.mana3": 11.01328125,
+				"10|r.fire_hit27.mana3": 11.01328125,
+				"10|r.fire_hit28.mana3": 11.01328125,
+				"10|r.fire_hit29.mana3": 11.01328125,
+				"10|r.fire_hit3.mana3": 11.01328125,
+				"10|r.fire_hit30.mana3": 11.01328125,
+				"10|r.fire_hit31.mana3": 11.01328125,
+				"10|r.fire_hit4.mana3": 11.01328125,
+				"10|r.fire_hit5.mana3": 11.01328125,
+				"10|r.fire_hit6.mana3": 11.01328125,
+				"10|r.fire_hit7.mana3": 11.01328125,
+				"10|r.fire_hit8.mana3": 11.01328125,
+				"10|r.fire_hit9.mana3": 11.01328125
+			}
+		},
+		{
+			"count": 64,
+			"damage": 77.625,
+			"mana": 940.050000000001,
+			"per_donor": 14.68828125,
+			"recipe": "fire3{fire_hit:[mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3,mana3]}",
+			"requests": {
+				"10|r.fire_hit0.mana3": 40.753125,
+				"10|r.fire_hit1.mana3": 40.753125,
+				"10|r.fire_hit10.mana3": 40.753125,
+				"10|r.fire_hit11.mana3": 40.753125,
+				"10|r.fire_hit12.mana3": 40.753125,
+				"10|r.fire_hit13.mana3": 40.753125,
+				"10|r.fire_hit14.mana3": 40.753125,
+				"10|r.fire_hit15.mana3": 40.753125,
+				"10|r.fire_hit16.mana3": 40.753125,
+				"10|r.fire_hit17.mana3": 40.753125,
+				"10|r.fire_hit18.mana3": 40.753125,
+				"10|r.fire_hit19.mana3": 40.753125,
+				"10|r.fire_hit2.mana3": 40.753125,
+				"10|r.fire_hit20.mana3": 40.753125,
+				"10|r.fire_hit21.mana3": 40.753125,
+				"10|r.fire_hit22.mana3": 40.753125,
+				"10|r.fire_hit23.mana3": 40.753125,
+				"10|r.fire_hit24.mana3": 40.753125,
+				"10|r.fire_hit25.mana3": 40.753125,
+				"10|r.fire_hit26.mana3": 40.753125,
+				"10|r.fire_hit27.mana3": 40.753125,
+				"10|r.fire_hit28.mana3": 40.753125,
+				"10|r.fire_hit29.mana3": 40.753125,
+				"10|r.fire_hit3.mana3": 40.753125,
+				"10|r.fire_hit30.mana3": 40.753125,
+				"10|r.fire_hit31.mana3": 40.753125,
+				"10|r.fire_hit32.mana3": 40.753125,
+				"10|r.fire_hit33.mana3": 40.753125,
+				"10|r.fire_hit34.mana3": 40.753125,
+				"10|r.fire_hit35.mana3": 40.753125,
+				"10|r.fire_hit36.mana3": 40.753125,
+				"10|r.fire_hit37.mana3": 40.753125,
+				"10|r.fire_hit38.mana3": 40.753125,
+				"10|r.fire_hit39.mana3": 40.753125,
+				"10|r.fire_hit4.mana3": 40.753125,
+				"10|r.fire_hit40.mana3": 40.753125,
+				"10|r.fire_hit41.mana3": 40.753125,
+				"10|r.fire_hit42.mana3": 40.753125,
+				"10|r.fire_hit43.mana3": 40.753125,
+				"10|r.fire_hit44.mana3": 40.753125,
+				"10|r.fire_hit45.mana3": 40.753125,
+				"10|r.fire_hit46.mana3": 40.753125,
+				"10|r.fire_hit47.mana3": 40.753125,
+				"10|r.fire_hit48.mana3": 40.753125,
+				"10|r.fire_hit49.mana3": 40.753125,
+				"10|r.fire_hit5.mana3": 40.753125,
+				"10|r.fire_hit50.mana3": 40.753125,
+				"10|r.fire_hit51.mana3": 40.753125,
+				"10|r.fire_hit52.mana3": 40.753125,
+				"10|r.fire_hit53.mana3": 40.753125,
+				"10|r.fire_hit54.mana3": 40.753125,
+				"10|r.fire_hit55.mana3": 40.753125,
+				"10|r.fire_hit56.mana3": 40.753125,
+				"10|r.fire_hit57.mana3": 40.753125,
+				"10|r.fire_hit58.mana3": 40.753125,
+				"10|r.fire_hit59.mana3": 40.753125,
+				"10|r.fire_hit6.mana3": 40.753125,
+				"10|r.fire_hit60.mana3": 40.753125,
+				"10|r.fire_hit61.mana3": 40.753125,
+				"10|r.fire_hit62.mana3": 40.753125,
+				"10|r.fire_hit63.mana3": 40.753125,
+				"10|r.fire_hit7.mana3": 40.753125,
+				"10|r.fire_hit8.mana3": 40.753125,
+				"10|r.fire_hit9.mana3": 40.753125
+			},
+			"sources": {
+				"10|r.fire_hit0.mana3": 14.68828125,
+				"10|r.fire_hit1.mana3": 14.68828125,
+				"10|r.fire_hit10.mana3": 14.68828125,
+				"10|r.fire_hit11.mana3": 14.68828125,
+				"10|r.fire_hit12.mana3": 14.68828125,
+				"10|r.fire_hit13.mana3": 14.68828125,
+				"10|r.fire_hit14.mana3": 14.68828125,
+				"10|r.fire_hit15.mana3": 14.68828125,
+				"10|r.fire_hit16.mana3": 14.68828125,
+				"10|r.fire_hit17.mana3": 14.68828125,
+				"10|r.fire_hit18.mana3": 14.68828125,
+				"10|r.fire_hit19.mana3": 14.68828125,
+				"10|r.fire_hit2.mana3": 14.68828125,
+				"10|r.fire_hit20.mana3": 14.68828125,
+				"10|r.fire_hit21.mana3": 14.68828125,
+				"10|r.fire_hit22.mana3": 14.68828125,
+				"10|r.fire_hit23.mana3": 14.68828125,
+				"10|r.fire_hit24.mana3": 14.68828125,
+				"10|r.fire_hit25.mana3": 14.68828125,
+				"10|r.fire_hit26.mana3": 14.68828125,
+				"10|r.fire_hit27.mana3": 14.68828125,
+				"10|r.fire_hit28.mana3": 14.68828125,
+				"10|r.fire_hit29.mana3": 14.68828125,
+				"10|r.fire_hit3.mana3": 14.68828125,
+				"10|r.fire_hit30.mana3": 14.68828125,
+				"10|r.fire_hit31.mana3": 14.68828125,
+				"10|r.fire_hit32.mana3": 14.68828125,
+				"10|r.fire_hit33.mana3": 14.68828125,
+				"10|r.fire_hit34.mana3": 14.68828125,
+				"10|r.fire_hit35.mana3": 14.68828125,
+				"10|r.fire_hit36.mana3": 14.68828125,
+				"10|r.fire_hit37.mana3": 14.68828125,
+				"10|r.fire_hit38.mana3": 14.68828125,
+				"10|r.fire_hit39.mana3": 14.68828125,
+				"10|r.fire_hit4.mana3": 14.68828125,
+				"10|r.fire_hit40.mana3": 14.68828125,
+				"10|r.fire_hit41.mana3": 14.68828125,
+				"10|r.fire_hit42.mana3": 14.68828125,
+				"10|r.fire_hit43.mana3": 14.68828125,
+				"10|r.fire_hit44.mana3": 14.68828125,
+				"10|r.fire_hit45.mana3": 14.68828125,
+				"10|r.fire_hit46.mana3": 14.68828125,
+				"10|r.fire_hit47.mana3": 14.68828125,
+				"10|r.fire_hit48.mana3": 14.68828125,
+				"10|r.fire_hit49.mana3": 14.68828125,
+				"10|r.fire_hit5.mana3": 14.68828125,
+				"10|r.fire_hit50.mana3": 14.68828125,
+				"10|r.fire_hit51.mana3": 14.68828125,
+				"10|r.fire_hit52.mana3": 14.68828125,
+				"10|r.fire_hit53.mana3": 14.68828125,
+				"10|r.fire_hit54.mana3": 14.68828125,
+				"10|r.fire_hit55.mana3": 14.68828125,
+				"10|r.fire_hit56.mana3": 14.68828125,
+				"10|r.fire_hit57.mana3": 14.68828125,
+				"10|r.fire_hit58.mana3": 14.68828125,
+				"10|r.fire_hit59.mana3": 14.68828125,
+				"10|r.fire_hit6.mana3": 14.68828125,
+				"10|r.fire_hit60.mana3": 14.68828125,
+				"10|r.fire_hit61.mana3": 14.68828125,
+				"10|r.fire_hit62.mana3": 14.68828125,
+				"10|r.fire_hit63.mana3": 14.68828125,
+				"10|r.fire_hit7.mana3": 14.68828125,
+				"10|r.fire_hit8.mana3": 14.68828125,
+				"10|r.fire_hit9.mana3": 14.68828125
+			}
+		}
+	]
+}

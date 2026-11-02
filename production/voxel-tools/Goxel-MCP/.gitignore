@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist-tests/
+goxel-src/
+goxel-build/
+.tools/
+.goxel-mcp/
+Goxel MCP.app/
+output/
+.DS_Store

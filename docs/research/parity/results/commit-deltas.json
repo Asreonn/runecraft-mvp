@@ -1,0 +1,377 @@
+{
+  "baseline": "d2d3af1d0045075af326c3aa618d50df1fee42ef",
+  "current": "20e959d28d1cca8c10d620188dc334c308afde27",
+  "summary": {
+    "main/Python": {
+      "changed_cases": 0,
+      "metric_changes": 0,
+      "raw_changed_cases": 0,
+      "raw_changes": 0
+    },
+    "main/grid": {
+      "changed_cases": 3,
+      "metric_changes": 10,
+      "raw_changed_cases": 38,
+      "raw_changes": 1509
+    },
+    "main/replay": {
+      "changed_cases": 3,
+      "metric_changes": 9,
+      "raw_changed_cases": 38,
+      "raw_changes": 1555
+    },
+    "isolation/Python": {
+      "changed_cases": 0,
+      "metric_changes": 0,
+      "raw_changed_cases": 0,
+      "raw_changes": 0
+    },
+    "isolation/grid": {
+      "changed_cases": 1,
+      "metric_changes": 9,
+      "raw_changed_cases": 5,
+      "raw_changes": 18
+    },
+    "isolation/replay": {
+      "changed_cases": 1,
+      "metric_changes": 9,
+      "raw_changed_cases": 5,
+      "raw_changes": 18
+    }
+  },
+  "changes": [
+    {
+      "suite": "main",
+      "stream": "grid",
+      "case": "deep3",
+      "metric": "roots.using_1_applications",
+      "before": 99,
+      "after": 98,
+      "material": true
+    },
+    {
+      "suite": "main",
+      "stream": "grid",
+      "case": "deep3",
+      "metric": "roots.using_2_applications",
+      "before": 1,
+      "after": 0,
+      "material": true
+    },
+    {
+      "suite": "main",
+      "stream": "grid",
+      "case": "deep3",
+      "metric": "roots.using_3_applications",
+      "before": 0,
+      "after": 1,
+      "material": true
+    },
+    {
+      "suite": "main",
+      "stream": "grid",
+      "case": "deep3",
+      "metric": "roots.with_applications",
+      "before": 108,
+      "after": 107,
+      "material": true
+    },
+    {
+      "suite": "main",
+      "stream": "grid",
+      "case": "deep4",
+      "metric": "roots.using_1_applications",
+      "before": 97,
+      "after": 94,
+      "material": true
+    },
+    {
+      "suite": "main",
+      "stream": "grid",
+      "case": "deep4",
+      "metric": "roots.using_3_applications",
+      "before": 0,
+      "after": 1,
+      "material": true
+    },
+    {
+      "suite": "main",
+      "stream": "grid",
+      "case": "deep4",
+      "metric": "roots.with_applications",
+      "before": 106,
+      "after": 104,
+      "material": true
+    },
+    {
+      "suite": "main",
+      "stream": "grid",
+      "case": "stress-24",
+      "metric": "roots.using_1_applications",
+      "before": 31,
+      "after": 23,
+      "material": true
+    },
+    {
+      "suite": "main",
+      "stream": "grid",
+      "case": "stress-24",
+      "metric": "roots.using_2_applications",
+      "before": 0,
+      "after": 4,
+      "material": true
+    },
+    {
+      "suite": "main",
+      "stream": "grid",
+      "case": "stress-24",
+      "metric": "roots.with_applications",
+      "before": 48,
+      "after": 44,
+      "material": true
+    },
+    {
+      "suite": "main",
+      "stream": "replay",
+      "case": "deep3",
+      "metric": "roots.using_1_applications",
+      "before": 89,
+      "after": 86,
+      "material": true
+    },
+    {
+      "suite": "main",
+      "stream": "replay",
+      "case": "deep3",
+      "metric": "roots.using_3_applications",
+      "before": 0,
+      "after": 1,
+      "material": true
+    },
+    {
+      "suite": "main",
+      "stream": "replay",
+      "case": "deep3",
+      "metric": "roots.with_applications",
+      "before": 99,
+      "after": 97,
+      "material": true
+    },
+    {
+      "suite": "main",
+      "stream": "replay",
+      "case": "deep4",
+      "metric": "roots.using_1_applications",
+      "before": 88,
+      "after": 84,
+      "material": true
+    },
+    {
+      "suite": "main",
+      "stream": "replay",
+      "case": "deep4",
+      "metric": "roots.using_2_applications",
+      "before": 0,
+      "after": 2,
+      "material": true
+    },
+    {
+      "suite": "main",
+      "stream": "replay",
+      "case": "deep4",
+      "metric": "roots.with_applications",
+      "before": 97,
+      "after": 95,
+      "material": true
+    },
+    {
+      "suite": "main",
+      "stream": "replay",
+      "case": "stress-24",
+      "metric": "roots.using_1_applications",
+      "before": 44,
+      "after": 36,
+      "material": true
+    },
+    {
+      "suite": "main",
+      "stream": "replay",
+      "case": "stress-24",
+      "metric": "roots.using_2_applications",
+      "before": 0,
+      "after": 4,
+      "material": true
+    },
+    {
+      "suite": "main",
+      "stream": "replay",
+      "case": "stress-24",
+      "metric": "roots.with_applications",
+      "before": 60,
+      "after": 56,
+      "material": true
+    },
+    {
+      "suite": "isolation",
+      "stream": "grid",
+      "case": "death-budget-2-owners",
+      "metric": "applications",
+      "before": 20,
+      "after": 16,
+      "material": true
+    },
+    {
+      "suite": "isolation",
+      "stream": "grid",
+      "case": "death-budget-2-owners",
+      "metric": "by_element.impact",
+      "before": 89.6112,
+      "after": 77.2632,
+      "material": true
+    },
+    {
+      "suite": "isolation",
+      "stream": "grid",
+      "case": "death-budget-2-owners",
+      "metric": "damage",
+      "before": 179.6112,
+      "after": 167.2632,
+      "material": true
+    },
+    {
+      "suite": "isolation",
+      "stream": "grid",
+      "case": "death-budget-2-owners",
+      "metric": "damage_capped",
+      "before": 179.6112,
+      "after": 167.2632,
+      "material": true
+    },
+    {
+      "suite": "isolation",
+      "stream": "grid",
+      "case": "death-budget-2-owners",
+      "metric": "max_budget_used",
+      "before": 10,
+      "after": 16,
+      "material": true
+    },
+    {
+      "suite": "isolation",
+      "stream": "grid",
+      "case": "death-budget-2-owners",
+      "metric": "rejected_events",
+      "before": 0,
+      "after": 4,
+      "material": true
+    },
+    {
+      "suite": "isolation",
+      "stream": "grid",
+      "case": "death-budget-2-owners",
+      "metric": "roots.using_10_applications",
+      "before": 2,
+      "after": 0,
+      "material": true
+    },
+    {
+      "suite": "isolation",
+      "stream": "grid",
+      "case": "death-budget-2-owners",
+      "metric": "roots.using_16_applications",
+      "before": 0,
+      "after": 1,
+      "material": true
+    },
+    {
+      "suite": "isolation",
+      "stream": "grid",
+      "case": "death-budget-2-owners",
+      "metric": "roots.with_applications",
+      "before": 2,
+      "after": 1,
+      "material": true
+    },
+    {
+      "suite": "isolation",
+      "stream": "replay",
+      "case": "death-budget-2-owners",
+      "metric": "applications",
+      "before": 20,
+      "after": 16,
+      "material": true
+    },
+    {
+      "suite": "isolation",
+      "stream": "replay",
+      "case": "death-budget-2-owners",
+      "metric": "by_element.impact",
+      "before": 89.6112,
+      "after": 77.2632,
+      "material": true
+    },
+    {
+      "suite": "isolation",
+      "stream": "replay",
+      "case": "death-budget-2-owners",
+      "metric": "damage",
+      "before": 179.6112,
+      "after": 167.2632,
+      "material": true
+    },
+    {
+      "suite": "isolation",
+      "stream": "replay",
+      "case": "death-budget-2-owners",
+      "metric": "damage_capped",
+      "before": 179.6112,
+      "after": 167.2632,
+      "material": true
+    },
+    {
+      "suite": "isolation",
+      "stream": "replay",
+      "case": "death-budget-2-owners",
+      "metric": "max_budget_used",
+      "before": 10,
+      "after": 16,
+      "material": true
+    },
+    {
+      "suite": "isolation",
+      "stream": "replay",
+      "case": "death-budget-2-owners",
+      "metric": "rejected_events",
+      "before": 0,
+      "after": 4,
+      "material": true
+    },
+    {
+      "suite": "isolation",
+      "stream": "replay",
+      "case": "death-budget-2-owners",
+      "metric": "roots.using_10_applications",
+      "before": 2,
+      "after": 0,
+      "material": true
+    },
+    {
+      "suite": "isolation",
+      "stream": "replay",
+      "case": "death-budget-2-owners",
+      "metric": "roots.using_16_applications",
+      "before": 0,
+      "after": 1,
+      "material": true
+    },
+    {
+      "suite": "isolation",
+      "stream": "replay",
+      "case": "death-budget-2-owners",
+      "metric": "roots.with_applications",
+      "before": 2,
+      "after": 1,
+      "material": true
+    }
+  ]
+}

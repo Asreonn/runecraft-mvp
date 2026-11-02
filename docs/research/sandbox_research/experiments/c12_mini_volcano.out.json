@@ -1,0 +1,80 @@
+{
+ "damage": {
+  "dps": 23.37,
+  "total": 1871.0
+ },
+ "density": {
+  "alive_avg": 46.92,
+  "enemies_in_tower_range_avg": 11.77,
+  "gap_tiles_avg": 0.85,
+  "neighbours_within_chain_range_avg": 4.61
+ },
+ "enemies": {
+  "alive_end": 61,
+  "hp_base": 84.0,
+  "kill_rate_per_s": 0.12,
+  "killed": 10,
+  "leaked": 37,
+  "spawned": 108
+ },
+ "events": {
+  "dmg.fire": 1188.0,
+  "dmg.lava": 682.99,
+  "field_hit.fire_trail": 312.0,
+  "kill": 10.0,
+  "leak": 37.0,
+  "mini_spawn.volcano": 13.0,
+  "prop.AreaImpact.payload_hit": 2.0,
+  "prop.AreaImpact.run": 2.0,
+  "real_damage": 1852.38,
+  "real_damage.fire": 1186.43,
+  "real_damage.lava": 665.96,
+  "status.burn": 55.0,
+  "tower.0": 1870.99
+ },
+ "experiment": {
+  "_research": {
+   "intent": "c12_mini_volcano",
+   "prototype": "00_telemetry"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 84.0,
+   "interval": 5.1,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 6.0,
+   "pack_gap": 0.18
+  },
+  "seed": 3.0,
+  "spec": {},
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "fire3{burn:[volcano3]}"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {
+  "volcano": 14
+ },
+ "real_damage_dps": 23.14,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "damage": 1871.0,
+   "dps": 23.37,
+   "path_s": 8.5,
+   "recipe": "fire3{burn:[volcano3]}"
+  }
+ ]
+}

@@ -1,0 +1,4896 @@
+{
+ "v1": {
+  "model": "v1",
+  "width": {
+   "W-damage": {
+    "1": {
+     "dps": 13.22,
+     "applications": 60,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "burn": 8
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "2": {
+     "dps": 15.02,
+     "applications": 60,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "burn": 8
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "4": {
+     "dps": 16.37,
+     "applications": 60,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "burn": 8
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "8": {
+     "dps": 18.17,
+     "applications": 60,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "burn": 8
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "16": {
+     "dps": 21.77,
+     "applications": 60,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "burn": 8
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "32": {
+     "dps": 28.97,
+     "applications": 60,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "burn": 8
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "64": {
+     "dps": 43.37,
+     "applications": 60,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "burn": 8
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "recipe": "fire3{fire_hit:[fire1,fire1]}"
+   },
+   "W-mana": {
+    "1": {
+     "dps": 13.22,
+     "applications": 60,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "mana_mark": 8
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 60.5,
+     "mana_raw_per_hit": 7.98,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "2": {
+     "dps": 15.02,
+     "applications": 60,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "mana_mark": 16
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 121.6,
+     "mana_raw_per_hit": 18.9,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "4": {
+     "dps": 16.37,
+     "applications": 60,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "mana_mark": 32
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 246.5,
+     "mana_raw_per_hit": 42.21,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "8": {
+     "dps": 18.17,
+     "applications": 60,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "mana_mark": 64
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 512.4,
+     "mana_raw_per_hit": 96.18,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "16": {
+     "dps": 21.77,
+     "applications": 60,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "mana_mark": 128
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 1123.8,
+     "mana_raw_per_hit": 239.4,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "32": {
+     "dps": 28.97,
+     "applications": 60,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "mana_mark": 256
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 2664.0,
+     "mana_raw_per_hit": 666.96,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "64": {
+     "dps": 43.37,
+     "applications": 60,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "mana_mark": 512
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 7014.5,
+     "mana_raw_per_hit": 2086.56,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "recipe": "fire3{fire_hit:[mana3,mana3]}"
+   },
+   "W-dot": {
+    "1": {
+     "dps": 13.56,
+     "applications": 75,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "poison": 8
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "2": {
+     "dps": 17.5,
+     "applications": 90,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "poison": 16
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "4": {
+     "dps": 25.39,
+     "applications": 120,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "poison": 32
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "8": {
+     "dps": 41.17,
+     "applications": 180,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "poison": 64
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "16": {
+     "dps": 72.72,
+     "applications": 300,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "poison": 128
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "32": {
+     "dps": 135.82,
+     "applications": 540,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "poison": 256
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "64": {
+     "dps": 262.02,
+     "applications": 1020,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "poison": 512
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "recipe": "fire3{fire_hit:[poison3,poison3]}"
+   },
+   "W-chain": {
+    "1": {
+     "dps": 24.94,
+     "applications": 172,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 16,
+     "statuses": {
+      "burn": 24
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "1": 8
+     },
+     "prop_targets": {
+      "1": 16
+     },
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "2": {
+     "dps": 35.59,
+     "applications": 204,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 32,
+     "statuses": {
+      "burn": 40
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "1": 16
+     },
+     "prop_targets": {
+      "1": 32
+     },
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "4": {
+     "dps": 55.84,
+     "applications": 260,
+     "rejected_budget": 8,
+     "max_gen": 2,
+     "hops": 64,
+     "statuses": {
+      "burn": 72
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "1": 32
+     },
+     "prop_targets": {
+      "1": 64
+     },
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "8": {
+     "dps": 62.41,
+     "applications": 260,
+     "rejected_budget": 136,
+     "max_gen": 2,
+     "hops": 128,
+     "statuses": {
+      "burn": 72
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "1": 64
+     },
+     "prop_targets": {
+      "1": 128
+     },
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {
+      "1": 32
+     }
+    },
+    "16": {
+     "dps": 75.54,
+     "applications": 260,
+     "rejected_budget": 392,
+     "max_gen": 2,
+     "hops": 256,
+     "statuses": {
+      "burn": 72
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "1": 128
+     },
+     "prop_targets": {
+      "1": 256
+     },
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {
+      "1": 96
+     }
+    },
+    "32": {
+     "dps": 101.81,
+     "applications": 260,
+     "rejected_budget": 904,
+     "max_gen": 2,
+     "hops": 512,
+     "statuses": {
+      "burn": 72
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "1": 256
+     },
+     "prop_targets": {
+      "1": 512
+     },
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {
+      "1": 224
+     }
+    },
+    "64": {
+     "dps": 154.34,
+     "applications": 260,
+     "rejected_budget": 1928,
+     "max_gen": 2,
+     "hops": 1024,
+     "statuses": {
+      "burn": 72
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "1": 512
+     },
+     "prop_targets": {
+      "1": 1024
+     },
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {
+      "1": 480
+     }
+    },
+    "recipe": "fire3{fire_hit:[electric3,electric3]}"
+   },
+   "W-slow": {
+    "1": {
+     "dps": 12.34,
+     "applications": 52,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "slow": 8
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "2": {
+     "dps": 13.96,
+     "applications": 52,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "slow": 16
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "4": {
+     "dps": 15.18,
+     "applications": 52,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "slow": 32
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "8": {
+     "dps": 16.8,
+     "applications": 52,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "slow": 64
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "16": {
+     "dps": 20.04,
+     "applications": 52,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "slow": 128
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "32": {
+     "dps": 26.52,
+     "applications": 52,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "slow": 256
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "64": {
+     "dps": 39.48,
+     "applications": 52,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "slow": 512
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "recipe": "fire3{fire_hit:[ice2,ice2]}"
+   },
+   "W-burntick": {
+    "1": {
+     "dps": 11.6,
+     "applications": 60,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "burn": 8
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "2": {
+     "dps": 12.59,
+     "applications": 60,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "burn": 8
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "4": {
+     "dps": 13.34,
+     "applications": 60,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "burn": 8
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "8": {
+     "dps": 14.33,
+     "applications": 60,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "burn": 8
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "16": {
+     "dps": 16.31,
+     "applications": 60,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "burn": 8
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "32": {
+     "dps": 20.28,
+     "applications": 60,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "burn": 8
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "64": {
+     "dps": 28.22,
+     "applications": 60,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "burn": 8
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "recipe": "fire3{burn:[electric1,electric1]}"
+   },
+   "W-push": {
+    "1": {
+     "dps": 13.65,
+     "applications": 57,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "wet": 8
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "2": {
+     "dps": 14.91,
+     "applications": 32,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "wet": 16
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "4": {
+     "dps": 17.23,
+     "applications": 39,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "wet": 32
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "8": {
+     "dps": 20.22,
+     "applications": 46,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "wet": 64
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "16": {
+     "dps": 25.93,
+     "applications": 60,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "wet": 128
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "32": {
+     "dps": 35.29,
+     "applications": 60,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "wet": 256
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "64": {
+     "dps": 54.05,
+     "applications": 61,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "wet": 512
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "recipe": "fire3{fire_hit:[water3,water3]}"
+   }
+  },
+  "depth": {
+   "D-damage": {
+    "1": {
+     "dps": 8.74,
+     "applications": 8,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {},
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "2": {
+     "dps": 11.26,
+     "applications": 8,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {},
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "3": {
+     "dps": 13.03,
+     "applications": 8,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {},
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "4": {
+     "dps": 14.26,
+     "applications": 8,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {},
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "5": {
+     "dps": 15.13,
+     "applications": 8,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {},
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "6": {
+     "dps": 15.73,
+     "applications": 8,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {},
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "8": {
+     "dps": 16.45,
+     "applications": 8,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {},
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "recipe": "fire1{fire_hit:[fire1{fire_hit:[fire1]}]}"
+   },
+   "D-chain": {
+    "1": {
+     "dps": 12.34,
+     "applications": 52,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "slow": 8
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "2": {
+     "dps": 25.31,
+     "applications": 175,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 14,
+     "statuses": {
+      "burn": 22,
+      "slow": 14
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "1": 8
+     },
+     "prop_targets": {
+      "1": 14
+     },
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "3": {
+     "dps": 24.4,
+     "applications": 191,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 42,
+     "statuses": {
+      "burn": 22,
+      "slow": 28
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "1": 8,
+      "2": 14
+     },
+     "prop_targets": {
+      "1": 14,
+      "2": 28
+     },
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "4": {
+     "dps": 26.66,
+     "applications": 236,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 48,
+     "statuses": {
+      "burn": 24
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "1": 8,
+      "2": 16
+     },
+     "prop_targets": {
+      "1": 16,
+      "2": 32
+     },
+     "prop_blocked_gen": {
+      "3": 32
+     },
+     "prop_blocked_budget": {}
+    },
+    "5": {
+     "dps": 26.66,
+     "applications": 236,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 48,
+     "statuses": {
+      "burn": 24
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "1": 8,
+      "2": 16
+     },
+     "prop_targets": {
+      "1": 16,
+      "2": 32
+     },
+     "prop_blocked_gen": {
+      "3": 32
+     },
+     "prop_blocked_budget": {}
+    },
+    "6": {
+     "dps": 26.66,
+     "applications": 236,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 48,
+     "statuses": {
+      "burn": 24
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "1": 8,
+      "2": 16
+     },
+     "prop_targets": {
+      "1": 16,
+      "2": 32
+     },
+     "prop_blocked_gen": {
+      "3": 32
+     },
+     "prop_blocked_budget": {}
+    },
+    "8": {
+     "dps": 26.66,
+     "applications": 236,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 48,
+     "statuses": {
+      "burn": 24
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "1": 8,
+      "2": 16
+     },
+     "prop_targets": {
+      "1": 16,
+      "2": 32
+     },
+     "prop_blocked_gen": {
+      "3": 32
+     },
+     "prop_blocked_budget": {}
+    },
+    "recipe": "fire3{fire_hit:[electric3{chain:[ice2]}]}"
+   },
+   "D-pierce": {
+    "1": {
+     "dps": 12.24,
+     "applications": 22,
+     "rejected_budget": 0,
+     "max_gen": 1,
+     "hops": 6,
+     "statuses": {
+      "blind": 16,
+      "slow": 6
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "0": 10
+     },
+     "prop_targets": {
+      "0": 6
+     },
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "2": {
+     "dps": 16.74,
+     "applications": 70,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 30,
+     "statuses": {
+      "blind": 20,
+      "slow": 20
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "0": 10,
+      "1": 10
+     },
+     "prop_targets": {
+      "0": 10,
+      "1": 20
+     },
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "3": {
+     "dps": 16.81,
+     "applications": 70,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 30,
+     "statuses": {
+      "blind": 20
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "0": 10,
+      "1": 10
+     },
+     "prop_targets": {
+      "0": 10,
+      "1": 20
+     },
+     "prop_blocked_gen": {
+      "2": 20
+     },
+     "prop_blocked_budget": {}
+    },
+    "4": {
+     "dps": 16.81,
+     "applications": 70,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 30,
+     "statuses": {
+      "blind": 20
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "0": 10,
+      "1": 10
+     },
+     "prop_targets": {
+      "0": 10,
+      "1": 20
+     },
+     "prop_blocked_gen": {
+      "2": 20
+     },
+     "prop_blocked_budget": {}
+    },
+    "5": {
+     "dps": 16.81,
+     "applications": 70,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 30,
+     "statuses": {
+      "blind": 20
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "0": 10,
+      "1": 10
+     },
+     "prop_targets": {
+      "0": 10,
+      "1": 20
+     },
+     "prop_blocked_gen": {
+      "2": 20
+     },
+     "prop_blocked_budget": {}
+    },
+    "6": {
+     "dps": 16.81,
+     "applications": 70,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 30,
+     "statuses": {
+      "blind": 20
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "0": 10,
+      "1": 10
+     },
+     "prop_targets": {
+      "0": 10,
+      "1": 20
+     },
+     "prop_blocked_gen": {
+      "2": 20
+     },
+     "prop_blocked_budget": {}
+    },
+    "8": {
+     "dps": 16.81,
+     "applications": 70,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 30,
+     "statuses": {
+      "blind": 20
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "0": 10,
+      "1": 10
+     },
+     "prop_targets": {
+      "0": 10,
+      "1": 20
+     },
+     "prop_blocked_gen": {
+      "2": 20
+     },
+     "prop_blocked_budget": {}
+    },
+    "recipe": "light3{pierce:[electric3{chain:[ice2]}]}"
+   },
+   "D-fragments": {
+    "1": {
+     "dps": 14.17,
+     "applications": 18,
+     "rejected_budget": 0,
+     "max_gen": 1,
+     "hops": 6,
+     "statuses": {
+      "shred": 12,
+      "slow": 6
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "0": 6
+     },
+     "prop_targets": {
+      "0": 6
+     },
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "2": {
+     "dps": 17.46,
+     "applications": 54,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 24,
+     "statuses": {
+      "shred": 14,
+      "slow": 16
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "0": 6,
+      "1": 8
+     },
+     "prop_targets": {
+      "0": 8,
+      "1": 16
+     },
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "3": {
+     "dps": 16.29,
+     "applications": 48,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 21,
+     "statuses": {
+      "shred": 13
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "0": 6,
+      "1": 7
+     },
+     "prop_targets": {
+      "0": 7,
+      "1": 14
+     },
+     "prop_blocked_gen": {
+      "2": 14
+     },
+     "prop_blocked_budget": {}
+    },
+    "4": {
+     "dps": 16.29,
+     "applications": 48,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 21,
+     "statuses": {
+      "shred": 13
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "0": 6,
+      "1": 7
+     },
+     "prop_targets": {
+      "0": 7,
+      "1": 14
+     },
+     "prop_blocked_gen": {
+      "2": 14
+     },
+     "prop_blocked_budget": {}
+    },
+    "5": {
+     "dps": 16.29,
+     "applications": 48,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 21,
+     "statuses": {
+      "shred": 13
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "0": 6,
+      "1": 7
+     },
+     "prop_targets": {
+      "0": 7,
+      "1": 14
+     },
+     "prop_blocked_gen": {
+      "2": 14
+     },
+     "prop_blocked_budget": {}
+    },
+    "6": {
+     "dps": 16.29,
+     "applications": 48,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 21,
+     "statuses": {
+      "shred": 13
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "0": 6,
+      "1": 7
+     },
+     "prop_targets": {
+      "0": 7,
+      "1": 14
+     },
+     "prop_blocked_gen": {
+      "2": 14
+     },
+     "prop_blocked_budget": {}
+    },
+    "8": {
+     "dps": 16.29,
+     "applications": 48,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 21,
+     "statuses": {
+      "shred": 13
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "0": 6,
+      "1": 7
+     },
+     "prop_targets": {
+      "0": 7,
+      "1": 14
+     },
+     "prop_blocked_gen": {
+      "2": 14
+     },
+     "prop_blocked_budget": {}
+    },
+    "recipe": "stone3{fragments:[electric3{chain:[ice2]}]}"
+   },
+   "D-burnchain": {
+    "1": {
+     "dps": 11.57,
+     "applications": 73,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "poison": 14
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "2": {
+     "dps": 23.97,
+     "applications": 199,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 20,
+     "statuses": {
+      "burn": 28,
+      "poison": 20
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "1": 10
+     },
+     "prop_targets": {
+      "1": 20
+     },
+     "prop_blocked_gen": {
+      "1": 27
+     },
+     "prop_blocked_budget": {}
+    },
+    "3": {
+     "dps": 24.3,
+     "applications": 228,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 36,
+     "statuses": {
+      "burn": 28,
+      "poison": 16
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "1": 10,
+      "2": 8
+     },
+     "prop_targets": {
+      "1": 20,
+      "2": 16
+     },
+     "prop_blocked_gen": {
+      "1": 27,
+      "2": 12
+     },
+     "prop_blocked_budget": {}
+    },
+    "4": {
+     "dps": 23.26,
+     "applications": 206,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 36,
+     "statuses": {
+      "burn": 28
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "1": 10,
+      "2": 8
+     },
+     "prop_targets": {
+      "1": 20,
+      "2": 16
+     },
+     "prop_blocked_gen": {
+      "1": 27,
+      "2": 12,
+      "3": 16
+     },
+     "prop_blocked_budget": {}
+    },
+    "5": {
+     "dps": 23.26,
+     "applications": 206,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 36,
+     "statuses": {
+      "burn": 28
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "1": 10,
+      "2": 8
+     },
+     "prop_targets": {
+      "1": 20,
+      "2": 16
+     },
+     "prop_blocked_gen": {
+      "1": 27,
+      "2": 12,
+      "3": 16
+     },
+     "prop_blocked_budget": {}
+    },
+    "6": {
+     "dps": 23.26,
+     "applications": 206,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 36,
+     "statuses": {
+      "burn": 28
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "1": 10,
+      "2": 8
+     },
+     "prop_targets": {
+      "1": 20,
+      "2": 16
+     },
+     "prop_blocked_gen": {
+      "1": 27,
+      "2": 12,
+      "3": 16
+     },
+     "prop_blocked_budget": {}
+    },
+    "8": {
+     "dps": 23.26,
+     "applications": 206,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 36,
+     "statuses": {
+      "burn": 28
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "1": 10,
+      "2": 8
+     },
+     "prop_targets": {
+      "1": 20,
+      "2": 16
+     },
+     "prop_blocked_gen": {
+      "1": 27,
+      "2": 12,
+      "3": 16
+     },
+     "prop_blocked_budget": {}
+    },
+    "recipe": "fire3{burn:[electric3{chain:[poison1]}]}"
+   },
+   "D-contagion": {
+    "1": {
+     "dps": 6.92,
+     "applications": 25,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "poison": 13
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 3,
+     "mana": 4.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "2": {
+     "dps": 6.92,
+     "applications": 25,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "poison": 14
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 3,
+     "mana": 4.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "3": {
+     "dps": 6.92,
+     "applications": 25,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "poison": 14
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 3,
+     "mana": 4.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "4": {
+     "dps": 6.92,
+     "applications": 25,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "poison": 14
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 3,
+     "mana": 4.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "5": {
+     "dps": 6.92,
+     "applications": 25,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "poison": 14
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 3,
+     "mana": 4.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "6": {
+     "dps": 6.92,
+     "applications": 25,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "poison": 14
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 3,
+     "mana": 4.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "8": {
+     "dps": 6.92,
+     "applications": 25,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "poison": 14
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 3,
+     "mana": 4.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "recipe": "poison4{contagion:[poison4{contagion:[poison4]}]}"
+   },
+   "D-shards": {
+    "1": {
+     "dps": 51.55,
+     "applications": 97,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "burn": 24,
+      "cold": 24,
+      "slow": 24
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 14.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "2": {
+     "dps": 51.55,
+     "applications": 97,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "burn": 24,
+      "cold": 24,
+      "slow": 24
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 14.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "3": {
+     "dps": 51.55,
+     "applications": 97,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "burn": 24,
+      "cold": 24,
+      "slow": 24
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 14.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "4": {
+     "dps": 51.55,
+     "applications": 97,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "burn": 24,
+      "cold": 24,
+      "slow": 24
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 14.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "5": {
+     "dps": 51.55,
+     "applications": 97,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "burn": 24,
+      "cold": 24,
+      "slow": 24
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 14.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "6": {
+     "dps": 51.55,
+     "applications": 97,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "burn": 24,
+      "cold": 24,
+      "slow": 24
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 14.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "8": {
+     "dps": 51.55,
+     "applications": 97,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "burn": 24,
+      "cold": 24,
+      "slow": 24
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 14.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "recipe": "fire3{fire_hit:[ice5{ice_shards:[ice5]}]}"
+   },
+   "D-mana": {
+    "1": {
+     "dps": 13.22,
+     "applications": 60,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "mana_mark": 8
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 60.5,
+     "mana_raw_per_hit": 7.98,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "2": {
+     "dps": 25.94,
+     "applications": 172,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 16,
+     "statuses": {
+      "burn": 24,
+      "mana_mark": 16
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 35.4,
+     "mana_raw_per_hit": 0.57,
+     "prop_run": {
+      "1": 8
+     },
+     "prop_targets": {
+      "1": 16
+     },
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "3": {
+     "dps": 26.66,
+     "applications": 236,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 48,
+     "statuses": {
+      "burn": 24,
+      "mana_mark": 32
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 24.8,
+     "mana_raw_per_hit": 0.12,
+     "prop_run": {
+      "1": 8,
+      "2": 16
+     },
+     "prop_targets": {
+      "1": 16,
+      "2": 32
+     },
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "4": {
+     "dps": 26.66,
+     "applications": 236,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 48,
+     "statuses": {
+      "burn": 24
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "1": 8,
+      "2": 16
+     },
+     "prop_targets": {
+      "1": 16,
+      "2": 32
+     },
+     "prop_blocked_gen": {
+      "3": 32
+     },
+     "prop_blocked_budget": {}
+    },
+    "5": {
+     "dps": 26.66,
+     "applications": 236,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 48,
+     "statuses": {
+      "burn": 24
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "1": 8,
+      "2": 16
+     },
+     "prop_targets": {
+      "1": 16,
+      "2": 32
+     },
+     "prop_blocked_gen": {
+      "3": 32
+     },
+     "prop_blocked_budget": {}
+    },
+    "6": {
+     "dps": 26.66,
+     "applications": 236,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 48,
+     "statuses": {
+      "burn": 24
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "1": 8,
+      "2": 16
+     },
+     "prop_targets": {
+      "1": 16,
+      "2": 32
+     },
+     "prop_blocked_gen": {
+      "3": 32
+     },
+     "prop_blocked_budget": {}
+    },
+    "8": {
+     "dps": 26.66,
+     "applications": 236,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 48,
+     "statuses": {
+      "burn": 24
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "1": 8,
+      "2": 16
+     },
+     "prop_targets": {
+      "1": 16,
+      "2": 32
+     },
+     "prop_blocked_gen": {
+      "3": 32
+     },
+     "prop_blocked_budget": {}
+    },
+    "recipe": "fire3{fire_hit:[electric3{chain:[mana3]}]}"
+   }
+  }
+ },
+ "v2": {
+  "model": "v2",
+  "width": {
+   "W-damage": {
+    "1": {
+     "dps": 13.32,
+     "applications": 60,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {
+      "burn": 8
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "2": {
+     "dps": 16.1,
+     "applications": 60,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {
+      "burn": 8
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "4": {
+     "dps": 19.74,
+     "applications": 60,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {
+      "burn": 8
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "8": {
+     "dps": 22.95,
+     "applications": 60,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {
+      "burn": 8
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "16": {
+     "dps": 24.28,
+     "applications": 60,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {
+      "burn": 8
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "32": {
+     "dps": 24.43,
+     "applications": 60,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {
+      "burn": 8
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "64": {
+     "dps": 24.43,
+     "applications": 60,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {
+      "burn": 8
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "recipe": "fire3{fire_hit:[fire1,fire1]}"
+   },
+   "W-mana": {
+    "1": {
+     "dps": 13.32,
+     "applications": 60,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "mana_mark": 8
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 61.4,
+     "mana_raw_per_hit": 8.29,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "2": {
+     "dps": 16.1,
+     "applications": 60,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "mana_mark": 16
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 121.5,
+     "mana_raw_per_hit": 18.6,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "4": {
+     "dps": 19.74,
+     "applications": 60,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "mana_mark": 32
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 237.0,
+     "mana_raw_per_hit": 37.43,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "8": {
+     "dps": 22.95,
+     "applications": 60,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "mana_mark": 64
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 382.1,
+     "mana_raw_per_hit": 58.96,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "16": {
+     "dps": 24.28,
+     "applications": 60,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "mana_mark": 128
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 453.5,
+     "mana_raw_per_hit": 69.3,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "32": {
+     "dps": 24.43,
+     "applications": 60,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "mana_mark": 256
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 461.7,
+     "mana_raw_per_hit": 70.49,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "64": {
+     "dps": 24.43,
+     "applications": 60,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "mana_mark": 512
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 461.8,
+     "mana_raw_per_hit": 70.5,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "recipe": "fire3{fire_hit:[mana3,mana3]}"
+   },
+   "W-dot": {
+    "1": {
+     "dps": 13.67,
+     "applications": 75,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "poison": 8
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "2": {
+     "dps": 16.72,
+     "applications": 90,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "poison": 16
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "4": {
+     "dps": 20.71,
+     "applications": 120,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "poison": 32
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "8": {
+     "dps": 24.22,
+     "applications": 180,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "poison": 64
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "16": {
+     "dps": 25.68,
+     "applications": 300,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "poison": 128
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "32": {
+     "dps": 25.84,
+     "applications": 540,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "poison": 256
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "64": {
+     "dps": 25.84,
+     "applications": 1020,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "poison": 512
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "recipe": "fire3{fire_hit:[poison3,poison3]}"
+   },
+   "W-chain": {
+    "1": {
+     "dps": 25.36,
+     "applications": 172,
+     "rejected_budget": 0,
+     "max_gen": 1,
+     "hops": 16,
+     "statuses": {
+      "burn": 24
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "1": 8
+     },
+     "prop_targets": {
+      "1": 16
+     },
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "2": {
+     "dps": 36.04,
+     "applications": 204,
+     "rejected_budget": 0,
+     "max_gen": 1,
+     "hops": 32,
+     "statuses": {
+      "burn": 40
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "1": 16
+     },
+     "prop_targets": {
+      "1": 32
+     },
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "4": {
+     "dps": 53.19,
+     "applications": 260,
+     "rejected_budget": 8,
+     "max_gen": 1,
+     "hops": 64,
+     "statuses": {
+      "burn": 72
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "1": 32
+     },
+     "prop_targets": {
+      "1": 64
+     },
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "8": {
+     "dps": 61.94,
+     "applications": 260,
+     "rejected_budget": 8,
+     "max_gen": 1,
+     "hops": 64,
+     "statuses": {
+      "burn": 72
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "1": 32
+     },
+     "prop_targets": {
+      "1": 64
+     },
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {
+      "1": 32
+     }
+    },
+    "16": {
+     "dps": 55.51,
+     "applications": 260,
+     "rejected_budget": 8,
+     "max_gen": 1,
+     "hops": 64,
+     "statuses": {
+      "burn": 72
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "1": 32
+     },
+     "prop_targets": {
+      "1": 64
+     },
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {
+      "1": 96
+     }
+    },
+    "32": {
+     "dps": 54.37,
+     "applications": 260,
+     "rejected_budget": 8,
+     "max_gen": 1,
+     "hops": 64,
+     "statuses": {
+      "burn": 72
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "1": 32
+     },
+     "prop_targets": {
+      "1": 64
+     },
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {
+      "1": 224
+     }
+    },
+    "64": {
+     "dps": 54.38,
+     "applications": 260,
+     "rejected_budget": 8,
+     "max_gen": 1,
+     "hops": 64,
+     "statuses": {
+      "burn": 72
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "1": 32
+     },
+     "prop_targets": {
+      "1": 64
+     },
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {
+      "1": 480
+     }
+    },
+    "recipe": "fire3{fire_hit:[electric3,electric3]}"
+   },
+   "W-slow": {
+    "1": {
+     "dps": 12.43,
+     "applications": 52,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "slow": 8
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "2": {
+     "dps": 14.93,
+     "applications": 52,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "slow": 16
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "4": {
+     "dps": 18.21,
+     "applications": 52,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "slow": 32
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "8": {
+     "dps": 21.1,
+     "applications": 52,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "slow": 64
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "16": {
+     "dps": 22.3,
+     "applications": 52,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "slow": 128
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "32": {
+     "dps": 22.43,
+     "applications": 52,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "slow": 256
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "64": {
+     "dps": 22.43,
+     "applications": 52,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "slow": 512
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "recipe": "fire3{fire_hit:[ice2,ice2]}"
+   },
+   "W-burntick": {
+    "1": {
+     "dps": 11.66,
+     "applications": 60,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {
+      "burn": 8
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "2": {
+     "dps": 13.19,
+     "applications": 60,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {
+      "burn": 8
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "4": {
+     "dps": 15.2,
+     "applications": 60,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {
+      "burn": 8
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "8": {
+     "dps": 16.96,
+     "applications": 60,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {
+      "burn": 8
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "16": {
+     "dps": 17.7,
+     "applications": 60,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {
+      "burn": 8
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "32": {
+     "dps": 17.78,
+     "applications": 60,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {
+      "burn": 8
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "64": {
+     "dps": 17.78,
+     "applications": 60,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {
+      "burn": 8
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "recipe": "fire3{burn:[electric1,electric1]}"
+   },
+   "W-push": {
+    "1": {
+     "dps": 13.78,
+     "applications": 57,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "wet": 8
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "2": {
+     "dps": 16.79,
+     "applications": 43,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "wet": 16
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "4": {
+     "dps": 20.88,
+     "applications": 28,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "wet": 32
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "8": {
+     "dps": 26.17,
+     "applications": 50,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "wet": 64
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "16": {
+     "dps": 27.52,
+     "applications": 39,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "wet": 128
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "32": {
+     "dps": 27.71,
+     "applications": 39,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "wet": 256
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "64": {
+     "dps": 27.71,
+     "applications": 39,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "wet": 512
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "recipe": "fire3{fire_hit:[water3,water3]}"
+   }
+  },
+  "depth": {
+   "D-damage": {
+    "1": {
+     "dps": 8.85,
+     "applications": 8,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {},
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "2": {
+     "dps": 10.85,
+     "applications": 8,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {},
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "3": {
+     "dps": 11.93,
+     "applications": 8,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {},
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "4": {
+     "dps": 12.51,
+     "applications": 8,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {},
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "5": {
+     "dps": 12.82,
+     "applications": 8,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {},
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "6": {
+     "dps": 12.99,
+     "applications": 8,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {},
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "8": {
+     "dps": 13.13,
+     "applications": 8,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {},
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "recipe": "fire1{fire_hit:[fire1{fire_hit:[fire1]}]}"
+   },
+   "D-chain": {
+    "1": {
+     "dps": 12.43,
+     "applications": 52,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "slow": 8
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "2": {
+     "dps": 25.76,
+     "applications": 175,
+     "rejected_budget": 0,
+     "max_gen": 1,
+     "hops": 14,
+     "statuses": {
+      "burn": 22,
+      "slow": 14
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "1": 8
+     },
+     "prop_targets": {
+      "1": 14
+     },
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "3": {
+     "dps": 24.99,
+     "applications": 191,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 42,
+     "statuses": {
+      "burn": 22,
+      "slow": 28
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "1": 8,
+      "2": 14
+     },
+     "prop_targets": {
+      "1": 14,
+      "2": 28
+     },
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "4": {
+     "dps": 25.17,
+     "applications": 224,
+     "rejected_budget": 8,
+     "max_gen": 3,
+     "hops": 64,
+     "statuses": {
+      "burn": 24,
+      "slow": 32
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "1": 8,
+      "2": 8,
+      "3": 16
+     },
+     "prop_targets": {
+      "1": 16,
+      "2": 16,
+      "3": 32
+     },
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {
+      "2": 8
+     }
+    },
+    "5": {
+     "dps": 25.87,
+     "applications": 234,
+     "rejected_budget": 40,
+     "max_gen": 4,
+     "hops": 80,
+     "statuses": {
+      "burn": 24,
+      "slow": 16
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "1": 8,
+      "2": 8,
+      "3": 8,
+      "4": 16
+     },
+     "prop_targets": {
+      "1": 16,
+      "2": 16,
+      "3": 16,
+      "4": 32
+     },
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {
+      "2": 8,
+      "3": 8
+     }
+    },
+    "6": {
+     "dps": 26.25,
+     "applications": 249,
+     "rejected_budget": 40,
+     "max_gen": 5,
+     "hops": 80,
+     "statuses": {
+      "burn": 24,
+      "slow": 8
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "1": 8,
+      "2": 8,
+      "3": 8,
+      "4": 8,
+      "5": 8
+     },
+     "prop_targets": {
+      "1": 16,
+      "2": 16,
+      "3": 16,
+      "4": 16,
+      "5": 16
+     },
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {
+      "2": 8,
+      "3": 8,
+      "4": 8,
+      "5": 8
+     }
+    },
+    "8": {
+     "dps": 26.72,
+     "applications": 260,
+     "rejected_budget": 40,
+     "max_gen": 5,
+     "hops": 80,
+     "statuses": {
+      "burn": 24
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "1": 8,
+      "2": 8,
+      "3": 8,
+      "4": 8,
+      "5": 8
+     },
+     "prop_targets": {
+      "1": 16,
+      "2": 16,
+      "3": 16,
+      "4": 16,
+      "5": 16
+     },
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {
+      "2": 8,
+      "3": 8,
+      "4": 8,
+      "5": 8,
+      "6": 16
+     }
+    },
+    "recipe": "fire3{fire_hit:[electric3{chain:[ice2]}]}"
+   },
+   "D-pierce": {
+    "1": {
+     "dps": 12.27,
+     "applications": 22,
+     "rejected_budget": 0,
+     "max_gen": 1,
+     "hops": 6,
+     "statuses": {
+      "blind": 16,
+      "slow": 6
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "0": 10
+     },
+     "prop_targets": {
+      "0": 6
+     },
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "2": {
+     "dps": 16.92,
+     "applications": 70,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 30,
+     "statuses": {
+      "blind": 20,
+      "slow": 20
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "0": 10,
+      "1": 10
+     },
+     "prop_targets": {
+      "0": 10,
+      "1": 20
+     },
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "3": {
+     "dps": 13.91,
+     "applications": 94,
+     "rejected_budget": 0,
+     "max_gen": 3,
+     "hops": 42,
+     "statuses": {
+      "blind": 16,
+      "slow": 24
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "0": 10,
+      "1": 6,
+      "2": 12
+     },
+     "prop_targets": {
+      "0": 6,
+      "1": 12,
+      "2": 24
+     },
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "4": {
+     "dps": 17.26,
+     "applications": 160,
+     "rejected_budget": 30,
+     "max_gen": 4,
+     "hops": 90,
+     "statuses": {
+      "blind": 20,
+      "slow": 20
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "0": 10,
+      "1": 10,
+      "2": 10,
+      "3": 20
+     },
+     "prop_targets": {
+      "0": 10,
+      "1": 20,
+      "2": 20,
+      "3": 40
+     },
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {
+      "2": 10
+     }
+    },
+    "5": {
+     "dps": 17.21,
+     "applications": 160,
+     "rejected_budget": 30,
+     "max_gen": 5,
+     "hops": 90,
+     "statuses": {
+      "blind": 20,
+      "slow": 20
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "0": 10,
+      "1": 10,
+      "2": 10,
+      "3": 10,
+      "4": 10
+     },
+     "prop_targets": {
+      "0": 10,
+      "1": 20,
+      "2": 20,
+      "3": 20,
+      "4": 20
+     },
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {
+      "2": 10,
+      "3": 10,
+      "4": 10
+     }
+    },
+    "6": {
+     "dps": 17.21,
+     "applications": 160,
+     "rejected_budget": 70,
+     "max_gen": 6,
+     "hops": 110,
+     "statuses": {
+      "blind": 20
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "0": 10,
+      "1": 10,
+      "2": 10,
+      "3": 10,
+      "4": 10,
+      "5": 10
+     },
+     "prop_targets": {
+      "0": 10,
+      "1": 20,
+      "2": 20,
+      "3": 20,
+      "4": 20,
+      "5": 20
+     },
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {
+      "2": 10,
+      "3": 10,
+      "4": 10,
+      "5": 10
+     }
+    },
+    "8": {
+     "dps": 17.21,
+     "applications": 160,
+     "rejected_budget": 70,
+     "max_gen": 6,
+     "hops": 110,
+     "statuses": {
+      "blind": 20
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "0": 10,
+      "1": 10,
+      "2": 10,
+      "3": 10,
+      "4": 10,
+      "5": 10
+     },
+     "prop_targets": {
+      "0": 10,
+      "1": 20,
+      "2": 20,
+      "3": 20,
+      "4": 20,
+      "5": 20
+     },
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {
+      "2": 10,
+      "3": 10,
+      "4": 10,
+      "5": 10,
+      "6": 20
+     }
+    },
+    "recipe": "light3{pierce:[electric3{chain:[ice2]}]}"
+   },
+   "D-fragments": {
+    "1": {
+     "dps": 14.19,
+     "applications": 18,
+     "rejected_budget": 0,
+     "max_gen": 1,
+     "hops": 6,
+     "statuses": {
+      "shred": 12,
+      "slow": 6
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "0": 6
+     },
+     "prop_targets": {
+      "0": 6
+     },
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "2": {
+     "dps": 17.6,
+     "applications": 54,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 24,
+     "statuses": {
+      "shred": 14,
+      "slow": 16
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "0": 6,
+      "1": 8
+     },
+     "prop_targets": {
+      "0": 8,
+      "1": 16
+     },
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "3": {
+     "dps": 17.21,
+     "applications": 92,
+     "rejected_budget": 2,
+     "max_gen": 3,
+     "hops": 44,
+     "statuses": {
+      "shred": 14,
+      "slow": 24
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "0": 6,
+      "1": 6,
+      "2": 12
+     },
+     "prop_targets": {
+      "0": 8,
+      "1": 12,
+      "2": 24
+     },
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {
+      "1": 2
+     }
+    },
+    "4": {
+     "dps": 16.27,
+     "applications": 96,
+     "rejected_budget": 20,
+     "max_gen": 4,
+     "hops": 55,
+     "statuses": {
+      "shred": 13,
+      "slow": 12
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "0": 6,
+      "1": 6,
+      "2": 6,
+      "3": 12
+     },
+     "prop_targets": {
+      "0": 7,
+      "1": 12,
+      "2": 12,
+      "3": 24
+     },
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {
+      "1": 1,
+      "2": 6
+     }
+    },
+    "5": {
+     "dps": 16.18,
+     "applications": 96,
+     "rejected_budget": 20,
+     "max_gen": 5,
+     "hops": 55,
+     "statuses": {
+      "shred": 13,
+      "slow": 11
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "0": 6,
+      "1": 6,
+      "2": 6,
+      "3": 6,
+      "4": 6
+     },
+     "prop_targets": {
+      "0": 7,
+      "1": 12,
+      "2": 12,
+      "3": 12,
+      "4": 12
+     },
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {
+      "1": 1,
+      "2": 6,
+      "3": 6,
+      "4": 6
+     }
+    },
+    "6": {
+     "dps": 16.2,
+     "applications": 96,
+     "rejected_budget": 40,
+     "max_gen": 6,
+     "hops": 65,
+     "statuses": {
+      "shred": 13
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "0": 6,
+      "1": 6,
+      "2": 6,
+      "3": 6,
+      "4": 6,
+      "5": 5
+     },
+     "prop_targets": {
+      "0": 7,
+      "1": 12,
+      "2": 12,
+      "3": 12,
+      "4": 12,
+      "5": 10
+     },
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {
+      "1": 1,
+      "2": 6,
+      "3": 6,
+      "4": 6,
+      "5": 7
+     }
+    },
+    "8": {
+     "dps": 16.2,
+     "applications": 96,
+     "rejected_budget": 40,
+     "max_gen": 6,
+     "hops": 65,
+     "statuses": {
+      "shred": 13
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "0": 6,
+      "1": 6,
+      "2": 6,
+      "3": 6,
+      "4": 6,
+      "5": 5
+     },
+     "prop_targets": {
+      "0": 7,
+      "1": 12,
+      "2": 12,
+      "3": 12,
+      "4": 12,
+      "5": 10
+     },
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {
+      "1": 1,
+      "2": 6,
+      "3": 6,
+      "4": 6,
+      "5": 7,
+      "6": 10
+     }
+    },
+    "recipe": "stone3{fragments:[electric3{chain:[ice2]}]}"
+   },
+   "D-burnchain": {
+    "1": {
+     "dps": 11.63,
+     "applications": 73,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "poison": 14
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "2": {
+     "dps": 24.35,
+     "applications": 199,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 20,
+     "statuses": {
+      "burn": 28,
+      "poison": 20
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "1": 10
+     },
+     "prop_targets": {
+      "1": 20
+     },
+     "prop_blocked_gen": {
+      "1": 27
+     },
+     "prop_blocked_budget": {}
+    },
+    "3": {
+     "dps": 26.16,
+     "applications": 283,
+     "rejected_budget": 0,
+     "max_gen": 3,
+     "hops": 60,
+     "statuses": {
+      "burn": 28,
+      "poison": 40
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "1": 10,
+      "2": 20
+     },
+     "prop_targets": {
+      "1": 20,
+      "2": 40
+     },
+     "prop_blocked_gen": {
+      "1": 27
+     },
+     "prop_blocked_budget": {}
+    },
+    "4": {
+     "dps": 25.55,
+     "applications": 318,
+     "rejected_budget": 10,
+     "max_gen": 4,
+     "hops": 80,
+     "statuses": {
+      "burn": 28,
+      "poison": 40
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "1": 10,
+      "2": 10,
+      "3": 20
+     },
+     "prop_targets": {
+      "1": 20,
+      "2": 20,
+      "3": 40
+     },
+     "prop_blocked_gen": {
+      "1": 27
+     },
+     "prop_blocked_budget": {
+      "2": 10
+     }
+    },
+    "5": {
+     "dps": 24.45,
+     "applications": 307,
+     "rejected_budget": 50,
+     "max_gen": 5,
+     "hops": 100,
+     "statuses": {
+      "burn": 28,
+      "poison": 20
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "1": 10,
+      "2": 10,
+      "3": 10,
+      "4": 20
+     },
+     "prop_targets": {
+      "1": 20,
+      "2": 20,
+      "3": 20,
+      "4": 40
+     },
+     "prop_blocked_gen": {
+      "1": 27
+     },
+     "prop_blocked_budget": {
+      "2": 10,
+      "3": 10
+     }
+    },
+    "6": {
+     "dps": 23.97,
+     "applications": 302,
+     "rejected_budget": 50,
+     "max_gen": 6,
+     "hops": 100,
+     "statuses": {
+      "burn": 28,
+      "poison": 10
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "1": 10,
+      "2": 10,
+      "3": 10,
+      "4": 10,
+      "5": 10
+     },
+     "prop_targets": {
+      "1": 20,
+      "2": 20,
+      "3": 20,
+      "4": 20,
+      "5": 20
+     },
+     "prop_blocked_gen": {
+      "1": 27
+     },
+     "prop_blocked_budget": {
+      "2": 10,
+      "3": 10,
+      "4": 10,
+      "5": 10
+     }
+    },
+    "8": {
+     "dps": 23.6,
+     "applications": 284,
+     "rejected_budget": 50,
+     "max_gen": 6,
+     "hops": 100,
+     "statuses": {
+      "burn": 28
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "1": 10,
+      "2": 10,
+      "3": 10,
+      "4": 10,
+      "5": 10
+     },
+     "prop_targets": {
+      "1": 20,
+      "2": 20,
+      "3": 20,
+      "4": 20,
+      "5": 20
+     },
+     "prop_blocked_gen": {
+      "1": 27
+     },
+     "prop_blocked_budget": {
+      "2": 10,
+      "3": 10,
+      "4": 10,
+      "5": 10,
+      "6": 20
+     }
+    },
+    "recipe": "fire3{burn:[electric3{chain:[poison1]}]}"
+   },
+   "D-contagion": {
+    "1": {
+     "dps": 6.93,
+     "applications": 25,
+     "rejected_budget": 0,
+     "max_gen": 1,
+     "hops": 0,
+     "statuses": {
+      "poison": 13
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 3,
+     "mana": 4.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "2": {
+     "dps": 6.93,
+     "applications": 25,
+     "rejected_budget": 0,
+     "max_gen": 1,
+     "hops": 0,
+     "statuses": {
+      "poison": 14
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 3,
+     "mana": 4.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "3": {
+     "dps": 6.93,
+     "applications": 25,
+     "rejected_budget": 0,
+     "max_gen": 1,
+     "hops": 0,
+     "statuses": {
+      "poison": 14
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 3,
+     "mana": 4.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "4": {
+     "dps": 6.93,
+     "applications": 25,
+     "rejected_budget": 0,
+     "max_gen": 1,
+     "hops": 0,
+     "statuses": {
+      "poison": 14
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 3,
+     "mana": 4.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "5": {
+     "dps": 6.93,
+     "applications": 25,
+     "rejected_budget": 0,
+     "max_gen": 1,
+     "hops": 0,
+     "statuses": {
+      "poison": 14
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 3,
+     "mana": 4.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "6": {
+     "dps": 6.93,
+     "applications": 25,
+     "rejected_budget": 0,
+     "max_gen": 1,
+     "hops": 0,
+     "statuses": {
+      "poison": 14
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 3,
+     "mana": 4.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "8": {
+     "dps": 6.93,
+     "applications": 25,
+     "rejected_budget": 0,
+     "max_gen": 1,
+     "hops": 0,
+     "statuses": {
+      "poison": 14
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 3,
+     "mana": 4.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "recipe": "poison4{contagion:[poison4{contagion:[poison4]}]}"
+   },
+   "D-shards": {
+    "1": {
+     "dps": 51.57,
+     "applications": 85,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {
+      "burn": 24,
+      "cold": 24,
+      "slow": 24
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 14.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "2": {
+     "dps": 51.57,
+     "applications": 85,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {
+      "burn": 24,
+      "cold": 24,
+      "slow": 24
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 14.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "3": {
+     "dps": 51.57,
+     "applications": 85,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {
+      "burn": 24,
+      "cold": 24,
+      "slow": 24
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 14.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "4": {
+     "dps": 51.57,
+     "applications": 85,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {
+      "burn": 24,
+      "cold": 24,
+      "slow": 24
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 14.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "5": {
+     "dps": 51.57,
+     "applications": 85,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {
+      "burn": 24,
+      "cold": 24,
+      "slow": 24
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 14.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "6": {
+     "dps": 51.57,
+     "applications": 85,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {
+      "burn": 24,
+      "cold": 24,
+      "slow": 24
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 14.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "8": {
+     "dps": 51.57,
+     "applications": 85,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {
+      "burn": 24,
+      "cold": 24,
+      "slow": 24
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 14.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "recipe": "fire3{fire_hit:[ice5{ice_shards:[ice5]}]}"
+   },
+   "D-mana": {
+    "1": {
+     "dps": 13.32,
+     "applications": 60,
+     "rejected_budget": 0,
+     "max_gen": 0,
+     "hops": 0,
+     "statuses": {
+      "burn": 8,
+      "mana_mark": 8
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 61.4,
+     "mana_raw_per_hit": 8.29,
+     "prop_run": {},
+     "prop_targets": {},
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "2": {
+     "dps": 26.46,
+     "applications": 172,
+     "rejected_budget": 0,
+     "max_gen": 1,
+     "hops": 16,
+     "statuses": {
+      "burn": 24,
+      "mana_mark": 16
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 38.2,
+     "mana_raw_per_hit": 0.66,
+     "prop_run": {
+      "1": 8
+     },
+     "prop_targets": {
+      "1": 16
+     },
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "3": {
+     "dps": 27.31,
+     "applications": 236,
+     "rejected_budget": 0,
+     "max_gen": 2,
+     "hops": 48,
+     "statuses": {
+      "burn": 24,
+      "mana_mark": 32
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 27.5,
+     "mana_raw_per_hit": 0.16,
+     "prop_run": {
+      "1": 8,
+      "2": 16
+     },
+     "prop_targets": {
+      "1": 16,
+      "2": 32
+     },
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {}
+    },
+    "4": {
+     "dps": 26.81,
+     "applications": 260,
+     "rejected_budget": 8,
+     "max_gen": 3,
+     "hops": 64,
+     "statuses": {
+      "burn": 24,
+      "mana_mark": 32
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 16.9,
+     "mana_raw_per_hit": 0.02,
+     "prop_run": {
+      "1": 8,
+      "2": 8,
+      "3": 16
+     },
+     "prop_targets": {
+      "1": 16,
+      "2": 16,
+      "3": 32
+     },
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {
+      "2": 8
+     }
+    },
+    "5": {
+     "dps": 26.73,
+     "applications": 260,
+     "rejected_budget": 40,
+     "max_gen": 4,
+     "hops": 80,
+     "statuses": {
+      "burn": 24,
+      "mana_mark": 16
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 10.5,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "1": 8,
+      "2": 8,
+      "3": 8,
+      "4": 16
+     },
+     "prop_targets": {
+      "1": 16,
+      "2": 16,
+      "3": 16,
+      "4": 32
+     },
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {
+      "2": 8,
+      "3": 8
+     }
+    },
+    "6": {
+     "dps": 26.72,
+     "applications": 260,
+     "rejected_budget": 40,
+     "max_gen": 5,
+     "hops": 80,
+     "statuses": {
+      "burn": 24,
+      "mana_mark": 8
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 7.4,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "1": 8,
+      "2": 8,
+      "3": 8,
+      "4": 8,
+      "5": 8
+     },
+     "prop_targets": {
+      "1": 16,
+      "2": 16,
+      "3": 16,
+      "4": 16,
+      "5": 16
+     },
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {
+      "2": 8,
+      "3": 8,
+      "4": 8,
+      "5": 8
+     }
+    },
+    "8": {
+     "dps": 26.72,
+     "applications": 260,
+     "rejected_budget": 40,
+     "max_gen": 5,
+     "hops": 80,
+     "statuses": {
+      "burn": 24
+     },
+     "frozen": 0,
+     "shards": 0,
+     "contagion": 0,
+     "mana": 0.0,
+     "mana_raw_per_hit": 0.0,
+     "prop_run": {
+      "1": 8,
+      "2": 8,
+      "3": 8,
+      "4": 8,
+      "5": 8
+     },
+     "prop_targets": {
+      "1": 16,
+      "2": 16,
+      "3": 16,
+      "4": 16,
+      "5": 16
+     },
+     "prop_blocked_gen": {},
+     "prop_blocked_budget": {
+      "2": 8,
+      "3": 8,
+      "4": 8,
+      "5": 8,
+      "6": 16
+     }
+    },
+    "recipe": "fire3{fire_hit:[electric3{chain:[mana3]}]}"
+   }
+  }
+ }
+}

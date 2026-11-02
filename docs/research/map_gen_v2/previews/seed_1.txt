@@ -1,0 +1,36 @@
+Seed 1 | 22x14 | apron 8 | path 44 | river 14 | plateaus 1 | buildable 197
+North is up. S spawn C castle # path ~ river = bridge ^ plateau / stairs M mountain T forest R large rock/bush , cosmetic . open
+Apron letters are lower-case; side bars mark the map boundary. Tree glyphs take precedence over plateau glyphs.
+|ttt,,,.,|,.tt.~,.tttttttttt,,,,|.,,,.,..|
+|ttt,,,,.|,,tt,~.t,tttttttttt.,,|..,,.,,.|
+|ttt,,,.,|.,tt,~.ttttttttttt,,,,|.,.,,,,,|
+|ttt.,,,.|,,tt.~,ttttttttttttttt|,,,,,,,,|
+|ttt..,,,|,ttt.~,tttttttt,,.tttt|.,,,,,,,|
+|ttt,,,..|,ttt,~,tttttttt..,tttt|t.,,.,..|
+|ttt..,,.|tttt.~,tttttttt,tttttt|t..,.,,,|
+|tttttttt|tttt,~,ttttttttttttttt|t,.,tttt|
++--------+----------------------+--------+
+|,ttttttt|TT,,,~.,TT,,..TTTTTTTT|t,,ttttt|
+|,,tttttt|T.,,,~.,,,,,...TTT.,,T|tttttttt|
+|.,tttttt|T,.##=##,,,,,,.,T,,,.T|tttttttt|
+|,,.,,,.,|.,,#,~,#,^^^,,..,,,R.R|tttttttt|
+|########|S###,~,#,^^^R,.###,RRR|tttttttt|
+|,.,,.,,,|,,,.,~,#,^^^,T,#,#.,MM|tttttttt|
+|,.ttttt.|,,,,,~,#,,,/,T,#,#,,RM|tttttttt|
+|,,tttttt|.R,,,~,###.,,T,#,#,  M|,ttttttt|
+|.,,ttttt|T,..,~,,.#,,,,,#,##C R|,,,.,,,,|
+|,..,tttt|T.,,,~,,.###,###,,,  R|,,,,,,,,|
+|,.,ttttt|T,,,,~..,,.#,#,.,..,,,|,.,,.,.,|
+|tttttttt|T,,,,~,,,,.#.#.,.,,,,.|,,.,.t.t|
+|tttttttt|,,,,.~.,,,,###,,,,.,,.|tttttttt|
+|tttttttt|,TTT,~,,,,,,,,.TTTT,,,|tttttttt|
++--------+----------------------+--------+
+|tttttttt|tttt.~,ttttttttttttttt|tttttttt|
+|tttttttt|tttt,~,ttttttttttttttt|ttttttt,|
+|tttttttt|tttt.~,ttttttttt,.tttt|ttttt,,,|
+|tttttttt|tttt.~,tttttttt.,,tttt|ttttt..,|
+|tttttttt|tttt.~,ttttttttt.,tttt|ttttt,,,|
+|tttttttt|tttt,~,t.ttttttttttttt|ttttt,,.|
+|tttt,ttt|tttt.~,.,,tttttttttttt|ttttt,,,|
+|ttt,,.tt|tttt,~,..,tttttttttttt|ttttt.,,|
++--------+----------------------+--------+

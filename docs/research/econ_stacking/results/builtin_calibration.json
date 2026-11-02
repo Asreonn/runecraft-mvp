@@ -1,0 +1,63 @@
+{
+  "waves": [
+    {
+      "wave": 1,
+      "rune_mana": 0.0,
+      "total_mana": 89.0,
+      "hp": 20,
+      "damage_real": 112.0
+    },
+    {
+      "wave": 2,
+      "rune_mana": 0.0,
+      "total_mana": 93.1,
+      "hp": 20,
+      "damage_real": 260.0
+    },
+    {
+      "wave": 3,
+      "rune_mana": 19.0,
+      "total_mana": 186.4,
+      "hp": 20,
+      "damage_real": 539.0
+    },
+    {
+      "wave": 4,
+      "rune_mana": 41.6,
+      "total_mana": 221.0,
+      "hp": 20,
+      "damage_real": 930.0
+    },
+    {
+      "wave": 5,
+      "rune_mana": 191.9,
+      "total_mana": 511.4,
+      "hp": 20,
+      "damage_real": 1892.0
+    },
+    {
+      "wave": 6,
+      "rune_mana": 107.3,
+      "total_mana": 372.2,
+      "hp": 20,
+      "damage_real": 2669.0
+    },
+    {
+      "wave": 7,
+      "rune_mana": 160.3,
+      "total_mana": 478.5,
+      "hp": 20,
+      "damage_real": 3784.0
+    },
+    {
+      "wave": 8,
+      "rune_mana": 168.6,
+      "total_mana": 515.1,
+      "hp": 17,
+      "damage_real": 5146.0
+    }
+  ],
+  "rune_mana": 688.7,
+  "total_mana": 2466.7,
+  "note": "Sums of stdout rounded to 0.1; this uses the original --econ placement, not the new A/B layout."
+}

@@ -1,0 +1,100 @@
+{
+ "damage": {
+  "dps": 24.84,
+  "total": 1988.6
+ },
+ "density": {
+  "alive_avg": 46.22,
+  "enemies_in_tower_range_avg": 9.91,
+  "gap_tiles_avg": 0.84,
+  "neighbours_within_chain_range_avg": 4.4
+ },
+ "enemies": {
+  "alive_end": 60,
+  "hp_base": 60.0,
+  "kill_rate_per_s": 0.15,
+  "killed": 12,
+  "leaked": 35,
+  "spawned": 108
+ },
+ "events": {
+  "dmg.electric": 196.77,
+  "dmg.ice": 1791.84,
+  "freeze": 28.0,
+  "freeze.depth0": 63.0,
+  "freeze.depth2": 16.0,
+  "freeze_nova": 51.0,
+  "inherited_frozen_death_hook": 16.0,
+  "kill": 12.0,
+  "kill_after_thaw": 2.0,
+  "kill_frozen": 10.0,
+  "leak": 35.0,
+  "prop.ChainTransfer.hit": 60.0,
+  "prop.ChainTransfer.payload_hit": 60.0,
+  "prop.ChainTransfer.run": 30.0,
+  "real_damage": 1872.55,
+  "real_damage.electric": 196.77,
+  "real_damage.ice": 1675.78,
+  "shard": 30.0,
+  "shard_hit": 30.0,
+  "status.cold": 114.0,
+  "status.cold.depth0": 54.0,
+  "status.cold.depth2": 60.0,
+  "status.slow": 102.0,
+  "status.slow.depth0": 42.0,
+  "status.slow.depth2": 60.0,
+  "tower.0": 1988.61
+ },
+ "experiment": {
+  "_research": {
+   "intent": "Daha katı niyet: iç Buzun donmuş ölümü kökte açık kırık olayını da çağırabilsin.",
+   "prototype": "05 + selected final candidate"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 60.0,
+   "interval": 5.1,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 6.0,
+   "pack_gap": 0.18
+  },
+  "seed": 17.0,
+  "spec": {
+   "budgets.cold_before_damage": 1.0,
+   "budgets.inherit_root_frozen_death": 1.0,
+   "runes.ice.grades.3.cold_threshold": 2.0,
+   "runes.ice.grades.3.freeze": 1.6,
+   "runes.ice.grades.4.cold_threshold": 2.0,
+   "runes.ice.grades.4.freeze": 1.7,
+   "runes.ice.grades.5.cold_threshold": 2.0,
+   "runes.ice.grades.5.freeze": 1.8
+  },
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "ice5{ice_shards:[electric3{chain:[ice3]}]}"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {},
+ "real_damage_dps": 23.39,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    10
+   ],
+   "damage": 1988.6,
+   "dps": 24.84,
+   "path_s": 6.5,
+   "recipe": "ice5{ice_shards:[electric3{chain:[ice3]}]}"
+  }
+ ]
+}

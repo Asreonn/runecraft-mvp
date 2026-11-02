@@ -1,0 +1,7 @@
+Godot Engine v4.7.2.stable.arch_linux.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+
+Fire G1
+• Fire Hit: Projectile dealing 10 fire damage.
+  🔒 Burn (unlocks at G2)
+  🔒 Fire Trail (unlocks at G3)
+COST 40 mana (runes 40 + graft fees 0), 1 runes, 0 graft steps

@@ -1,0 +1,476 @@
+{
+  "size_weights": {
+    "S": 1,
+    "M": 2,
+    "L": 4
+  },
+  "mechanics": [
+    {
+      "id": "M01",
+      "name": "Veriyle seçilen olay fazları",
+      "rule": "Açık yetenek yükünü pre_damage / pre_tick_damage / before_force_move / after_effect fazına derle; eşik katkısı öldürücü vuruşta kaybolmasın, aynı op iki kez çalışmasın.",
+      "touches": "cold, wet, bleed ve gelecekte faz seçen her durum; projectile_hit, dot_tick, forced_move; C19 mevcut push yuvası korunursa.",
+      "unlocks": [
+        "C19",
+        "C23",
+        "C31",
+        "C40",
+        "C41"
+      ],
+      "related": [
+        "C04",
+        "C06",
+        "C13",
+        "C21"
+      ],
+      "generality": "Öneri GENEL: faz/carrier metadata derleyicide çözülür; rune çifti kontrolü yok. P1 yalnız cold aile işleyicisinde pre_damage sağlar; wet, öldürücü DoT ve before_force_move henüz genellenmedi.",
+      "risk": "Güç: wet/shred aynı darbenin hasarını artırabilir. Okunabilirlik: önce/sonra sözü açık olmalı. Performans: ek alt olay; mevcut bütçe korunmalı.",
+      "size": "M",
+      "files": [
+        "data/rune_mechanics_v1.json",
+        "scripts/rune_lib.gd",
+        "scripts/combat.gd",
+        "runes/mechanics/sim.py (eş; bu kopyada yok)",
+        "runes/mechanics/compiler.py (önerilen eş adı; ana projede teyit)"
+      ],
+      "state": "KISMİ PROTOTİP: P1; genel sözleşme ve DoT yolu prototiplenmedi.",
+      "evidence": [
+        "m_pre_pack",
+        "a_final_hp84_s3",
+        "x_push_post",
+        "fu_c40_lethal_tick",
+        "fu_c41_same_hit_wet"
+      ],
+      "prototype": "prototypes/01_cold_before_damage.diff",
+      "prerequisites": [
+        "C23/C31 için T01; C23 için W01; tam tekrar ölüm için M02"
+      ]
+    },
+    {
+      "id": "M02",
+      "name": "Kaynak soyundan kökün açık ölüm olayına bildirim",
+      "rule": "İç kaynak statüsü ölüm koşulunu sağlarsa yalnız aynı kule kökünde zaten açık ölüm hook’unu çağır; sahipliği koru, devralınan güce kaynak derinlik azalmasını uygula.",
+      "touches": "Prototip cold→ice_shards; genel sözleşmede koşullu death hook’ları, threshold/death/retarget taşıyıcıları.",
+      "unlocks": [
+        "C23"
+      ],
+      "related": [
+        "C07",
+        "C15",
+        "C22"
+      ],
+      "generality": "Öneri GENEL: derleyici owner_scope=root_lineage ve açık-hook kaydı üretmeli. P5 runtime’da yalnız frozen-death/cold arıyor; başka ölüm türlerine hazır genel çözüm değildir.",
+      "risk": "Güç: ölümden ölüm kaskadı; s3/60 HP 15→23 öldürme. Okunabilirlik: iç G3’e yeni grade açılmış sanılabilir. Performans: aynı karede çok ölüm; kaynak/nesil bütçesi korunmalı.",
+      "size": "M",
+      "files": [
+        "data/rune_mechanics_v1.json",
+        "scripts/rune_lib.gd",
+        "scripts/combat.gd",
+        "runes/mechanics/sim.py (eş; bu kopyada yok)",
+        "runes/mechanics/compiler.py (önerilen eş adı; ana projede teyit)"
+      ],
+      "state": "KISMİ PROTOTİP: P5 cold-kök bağlantısı üç HP×üç tohumda ölçüldü; diğer hook türleri tasarım.",
+      "evidence": [
+        "a_final_hp60_s3",
+        "bub_hp60_s3",
+        "bub_hp84_s17",
+        "bub_hp120_s42",
+        "bub_root_locked"
+      ],
+      "prototype": "prototypes/05_root_frozen_death_hook.diff",
+      "prerequisites": [
+        "C23 için M01+T01+W01"
+      ]
+    },
+    {
+      "id": "M03",
+      "name": "Hedefsiz doğuş yükünün ilk temasta teslimi",
+      "rule": "Doğuşta açık alt yükü beklet; yeni birimin ilk geçerli saldırı/temasında bir kez teslim et, teslim edilmeden ölürse sil.",
+      "touches": "brood/birth; SummonHive ve ileride aynı teslim politikasını seçen çağrılar; spawn→entity_attack.",
+      "unlocks": [
+        "C17"
+      ],
+      "related": [
+        "C11",
+        "C12",
+        "C13",
+        "C45"
+      ],
+      "generality": "Öneri GENEL: target_policy=first_contact, once_per_entity kaydı derleyiciden gelir. P3 yalnız ana Kovan böceğinde uygulanmış; mini çağrılara ve diğer türlere otomatik yayılmaz.",
+      "risk": "Güç: daha önce boşa giden yük erişilir. Okunabilirlik: doğuş anı ile ilk temas farklıdır. Performans: birim başına tek bekleyen kayıt, sınırsız kuyruk değil.",
+      "size": "M",
+      "files": [
+        "data/rune_mechanics_v1.json",
+        "scripts/rune_lib.gd",
+        "scripts/tower.gd",
+        "scripts/minis.gd",
+        "scripts/combat.gd",
+        "runes/mechanics/sim.py (eş; bu kopyada yok)",
+        "runes/mechanics/compiler.py (önerilen eş adı; ana projede teyit)"
+      ],
+      "state": "KISMİ PROTOTİP: P3 ana Kovan; diğer çağrı/carrier genellemesi yok.",
+      "evidence": [
+        "m_birth_control_s3",
+        "m_birth_s3",
+        "m_birth_s17",
+        "m_birth_s42"
+      ],
+      "prototype": "prototypes/03_birth_first_attack.diff",
+      "prerequisites": []
+    },
+    {
+      "id": "M04",
+      "name": "Statü bittikten sonra kısa ölüm uygunluğu",
+      "rule": "Statünün hareket/durum etkisi sona ererken ölüm hook’unun uygunluk süresini ayrı ve sınırlı death_grace kadar koru.",
+      "touches": "Örnekte donma/kırık; genel status lifecycle ve death taşıyıcısı.",
+      "unlocks": [
+        "C23"
+      ],
+      "related": [],
+      "generality": "Öneri GENEL: durum etki süresi ile death_hook_expiry ayrı metadata. P2 yalnız frozen death için 0,65 sn uygular; tüm statülere uygulanmış değil.",
+      "risk": "Güç: kontrolü uzatmadan kırık sayısını artırır. Okunabilirlik: artık donmamış hedef patlar; ayrı çatlak-buz anlatımı gerekir. Performans: sınırlı expiry kaydı.",
+      "size": "M",
+      "files": [
+        "data/rune_mechanics_v1.json",
+        "scripts/rune_lib.gd",
+        "scripts/combat.gd",
+        "runes/mechanics/sim.py (eş; bu kopyada yok)",
+        "runes/mechanics/compiler.py (önerilen eş adı; ana projede teyit)"
+      ],
+      "state": "KISMİ PROTOTİP: P2; seçilen çözümde kapalı. HP60 alternatifi, her HP için kanıt değil.",
+      "evidence": [
+        "v_player_grace_s3",
+        "v_player_grace_s17",
+        "v_hp_numbers_84"
+      ],
+      "prototype": "prototypes/02_brittle_window.diff",
+      "prerequisites": [
+        "Eşik erişimi T01/W01; M01’e alternatif yalnız ölçülen dar HP penceresinde"
+      ]
+    },
+    {
+      "id": "M05",
+      "name": "Yığın havuzunun kapsamını veriyle seçme",
+      "rule": "Bir statünün yüklerini node / tower / enemy kapsamında biriktir; mevcut DoT sahipliği varsayılanlarını koru ve eşiği geçen kaynak sahibini kaydet.",
+      "touches": "Örnek cold; genel ApplyStatus stack_scope. Poison/bleed kule başına kalmalı, otomatik globalleştirilmemeli.",
+      "unlocks": [],
+      "related": [
+        "C23",
+        "C30",
+        "C31"
+      ],
+      "generality": "Öneri GENEL: kapsam schema alanı, rune çifti yok. P4 yalnız cold için ortak anahtar kullanıyor; genel schema prototiplenmedi.",
+      "risk": "Güç: ucuz kuleler eşik besleyebilir. Okunabilirlik: son yükü veren ile güçlü hook sahibi ayrılır. Performans: az kayıt ama daha çok eşik tetiklemesi.",
+      "size": "M",
+      "files": [
+        "data/rune_mechanics_v1.json",
+        "scripts/rune_lib.gd",
+        "scripts/combat.gd",
+        "runes/mechanics/sim.py (eş; bu kopyada yok)",
+        "runes/mechanics/compiler.py (önerilen eş adı; ana projede teyit)"
+      ],
+      "state": "PROTOTİP VAR; ÖNERİLMİYOR. Tek başına yeni kombo açtığı gösterilmedi.",
+      "evidence": [
+        "m_pre_pack",
+        "r_pre_pool",
+        "r_pre_pool_grace"
+      ],
+      "prototype": "prototypes/04_shared_cold.diff",
+      "prerequisites": []
+    },
+    {
+      "id": "M06",
+      "name": "Çağrılar için gerçek gelen saldırı ve sonuç olayları",
+      "rule": "Düşman saldırısını dost çağrı HP’sinde çöz; zırh/kamaşma sonrası damage_received ve attack_missed olaylarını durum/çağrı sahibinin açık slotlarına teslim et.",
+      "touches": "stone_skin/defense, dazzle/blind; enemy saldırısı, defense ve yeni miss taşıyıcısı; dost actor hedefleme.",
+      "unlocks": [
+        "C16",
+        "C48"
+      ],
+      "related": [
+        "C42"
+      ],
+      "generality": "GENEL TASARIM: actor türü, hedef filtresi ve saldırı-sonuç carrier’ı; Golem+Elektrik veya Işık+Buz özel kodu yok.",
+      "risk": "Güç: yeni aggro/tank ve ıskalama döngüleri oyunun zorluğunu değiştirir. Okunabilirlik: savunma ne zaman vurur? Performans: düşman saldırı hedeflemesi ve actor güncellemesi.",
+      "size": "L",
+      "files": [
+        "data/rune_mechanics_v1.json",
+        "scripts/rune_lib.gd",
+        "scripts/combat.gd",
+        "scripts/tower.gd",
+        "scripts/minis.gd",
+        "scripts/enemy.gd",
+        "runes/mechanics/sim.py (eş; bu kopyada yok)",
+        "runes/mechanics/compiler.py (önerilen eş adı; ana projede teyit)"
+      ],
+      "state": "PROTOTİPLENMEDİ; mevcut savunma karşılaştırması yokluğu gösterir, gelecekteki saldırı hasarı ölçülmedi.",
+      "evidence": [
+        "c16_defense_chain",
+        "f_defense_alternative",
+        "fu_c48_blind_miss"
+      ],
+      "prototype": null,
+      "prerequisites": []
+    },
+    {
+      "id": "M07",
+      "name": "Donor yayılımı için ayrı yük gücü ve hedef tekilleştirme",
+      "rule": "Donorun yaydığı ana yük katsayısını native yayıcıdan ayrı tut; aynı olayın kardeş yayıcıları aynı hedefe aynı ana yükü tekrar yazmasın, farklı iç yükleri silmesin.",
+      "touches": "ChainTransfer, Pierce, AreaImpact, SpawnFragments, MultiImpact; her rune ve carrier; host_payload_group / event kimliği.",
+      "unlocks": [],
+      "related": [
+        "C01",
+        "C07",
+        "C09",
+        "C14",
+        "C20",
+        "C39"
+      ],
+      "generality": "GENEL TASARIM: family/UID/yük grubu bazlı derleyici metadata; Meteor’a özel nerf değil.",
+      "risk": "Güç: beklenen çift isabet azalabilir veya daha çok ayrı hedefe gidilebilir; kazancın yönü ölçülmeli. Okunabilirlik: yayıcıların tekilleştirmesi açıklanmalı. Performans: olay başına küçük visited kümesi; global kalıcı set değil.",
+      "size": "M",
+      "files": [
+        "data/rune_mechanics_v1.json",
+        "scripts/rune_lib.gd",
+        "scripts/combat.gd",
+        "runes/mechanics/sim.py (eş; bu kopyada yok)",
+        "runes/mechanics/compiler.py (önerilen eş adı; ana projede teyit)"
+      ],
+      "state": "MEKANİK PROTOTİPLENMEDİ. Sadece global frac sayı alternatifi test edildi; bu, donor ayrımı veya tekilleştirme kanıtı değildir.",
+      "evidence": [
+        "f_meteor_control",
+        "f_meteor_no_mini",
+        "f_meteor_lower_propagator",
+        "x_stress_wide"
+      ],
+      "prototype": null,
+      "prerequisites": []
+    },
+    {
+      "id": "M08",
+      "name": "Mini çağrıya derlenmiş saldırı yükünü taşıma",
+      "rule": "Mini saldırıları yalnız native Damage yerine o donor düğümünün izinli derlenmiş saldırı yükünü/alt slotlarını çalıştırsın; kendi çağrısını özyinelemeyle doğurmasın.",
+      "touches": "Golem punch, Hive bite, Volcano blob, Meteor impact iç aşıları; entity_attack/impact_hit; mini saldırı taşıyıcısı.",
+      "unlocks": [
+        "C45"
+      ],
+      "related": [
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "C17"
+      ],
+      "generality": "GENEL TASARIM: dört summon ailesi aynı payload sözleşmesiyle; her rune vericisi korunur, rune çifti kodu yok.",
+      "risk": "Güç: miniler durum/alan/yayılım da taşır, ucuz kontrol büyür. Okunabilirlik: iç aşı kök darbe mi mini darbesi mi? Performans: her mini saldırıda ek olay; node ICD, hedef ve nesil tavanları şart.",
+      "size": "M",
+      "files": [
+        "data/rune_mechanics_v1.json",
+        "scripts/rune_lib.gd",
+        "scripts/minis.gd",
+        "scripts/tower.gd",
+        "scripts/combat.gd",
+        "runes/mechanics/sim.py (eş; bu kopyada yok)",
+        "runes/mechanics/compiler.py (önerilen eş adı; ana projede teyit)"
+      ],
+      "state": "PROTOTİPLENMEDİ; mevcut .nat yolunun sınırlaması kaynakta doğrulandı; 8 toplam donma mini yumruğunun Buz taşıdığını ispatlamaz.",
+      "evidence": [
+        "fu_c45_mini_payload",
+        "c11_mini_golem"
+      ],
+      "prototype": null,
+      "prerequisites": []
+    },
+    {
+      "id": "M09",
+      "name": "Alan üyeliği: giriş ve çıkış alt olayları",
+      "rule": "Alan hedef kümesine eklenen/çıkan canlı hedefte bir kez enter/exit olayı üret; ölüm, despawn ve alanın bitişini ayrı nedenler olarak etiketle.",
+      "touches": "CreateGroundField, fire_trail/lava_pool; field ve yeni field_enter/field_exit taşıyıcıları.",
+      "unlocks": [
+        "C44"
+      ],
+      "related": [
+        "C03",
+        "C10"
+      ],
+      "generality": "GENEL TASARIM: her alan türünün üyelik diff’i ve compiler slot metadata; Volkan+Elektrik özel durumu yok.",
+      "risk": "Güç: kenarda ileri-geri itiş olay çiftçiliği; aynı actor/alan için ICD gerekir. Okunabilirlik: alan sınırı görülmeli. Performans: aktif alan×aday hedef üyelik setleri; ölüm kayıtları temizlenmeli.",
+      "size": "M",
+      "files": [
+        "data/rune_mechanics_v1.json",
+        "scripts/rune_lib.gd",
+        "scripts/combat.gd",
+        "runes/mechanics/sim.py (eş; bu kopyada yok)",
+        "runes/mechanics/compiler.py (önerilen eş adı; ana projede teyit)"
+      ],
+      "state": "PROTOTİPLENMEDİ; mevcut alan tikleri ölçüldü, çıkış olayı oynanmadı.",
+      "evidence": [
+        "fu_c44_exit_field",
+        "c10_pool_poison"
+      ],
+      "prototype": null,
+      "prerequisites": []
+    },
+    {
+      "id": "M10",
+      "name": "Durum başına açık yayılım politikası",
+      "rule": "Durum tiki yükü her tikte çalışırken yayılma politikasını once veya each_tick olarak derle; each_tick için durum ömrü boyunca sınırlı uygulama sayacı tut.",
+      "touches": "burn/poison tick, ChainTransfer ve diğer yayıcılar; dot_tick; varsa bleed movement için ayrı açık politika.",
+      "unlocks": [
+        "C46"
+      ],
+      "related": [
+        "C02",
+        "C05",
+        "C20"
+      ],
+      "generality": "GENEL TASARIM: spread_policy aile/slot metadata; Electric veya Fire rune kimliğiyle dallanma yok.",
+      "risk": "Güç: mevcut anti-kaskad kuralını gevşetir, DoT ağları büyüyebilir. Okunabilirlik: ilk tik/tekrar tik farkı görünür olmalı. Performans: durumlar arası yayılan DoT sayısı ve ömür boyu tavan birlikte sınanmalı.",
+      "size": "M",
+      "files": [
+        "data/rune_mechanics_v1.json",
+        "scripts/rune_lib.gd",
+        "scripts/combat.gd",
+        "runes/mechanics/sim.py (eş; bu kopyada yok)",
+        "runes/mechanics/compiler.py (önerilen eş adı; ana projede teyit)"
+      ],
+      "state": "PROTOTİPLENMEDİ; mevcut once kuralı bilinçli koruma. Top5 dışında, otomatik önermiyorum.",
+      "evidence": [
+        "fu_c46_repeat_tick",
+        "c02_nested_tick",
+        "c20_deep"
+      ],
+      "prototype": null,
+      "prerequisites": []
+    },
+    {
+      "id": "M11",
+      "name": "Dost hedefe sınırlı kaynak aktarımı",
+      "rule": "Gerçek event hasarının veriyle seçilen oranını izinli dost actor HP kaynağına aktar; overkill, kayıp üst sınırı ve hedef yokluğunu ayrı çöz.",
+      "touches": "Yeni ResourceTransfer/Heal ailesi; Mana siphon kökenli veya her Damage taşıyıcısı; friendly target_filter ve HP.",
+      "unlocks": [
+        "C42"
+      ],
+      "related": [
+        "C15",
+        "C22"
+      ],
+      "generality": "GENEL TASARIM: para/HP birbirinin yerine sessizce geçmez; kaynak türü ve target_filter açık schema. Her rune aynı family ile bağlanabilir.",
+      "risk": "Güç: tank/heal sonsuz döngüsü, hasar→mana→heal çevrimi. Okunabilirlik: mana geliri ile can iyileşmesi ayrılmalı. Performans: yakın dost arama ve cap muhasebesi.",
+      "size": "L",
+      "files": [
+        "data/rune_mechanics_v1.json",
+        "scripts/rune_lib.gd",
+        "scripts/combat.gd",
+        "scripts/minis.gd",
+        "scripts/tower.gd",
+        "runes/mechanics/sim.py (eş; bu kopyada yok)",
+        "runes/mechanics/compiler.py (önerilen eş adı; ana projede teyit)"
+      ],
+      "state": "PROTOTİPLENMEDİ; bu niyet için çalıştırılabilir mevcut tarif yok.",
+      "evidence": [
+        "c15_mana_chain"
+      ],
+      "prototype": null,
+      "prerequisites": [
+        "M06 dost actor HP/hasar modeli"
+      ]
+    },
+    {
+      "id": "M12",
+      "name": "Olaylar arasında düğüm gücü deposu",
+      "rule": "tower+node anahtarında sınırlı yük biriktir; sonraki izinli saldırıda tanımlı miktarı bir kez tüket, rune değişiminde/ömrü bitince temizle.",
+      "touches": "Yeni EventAccumulator / ConsumeStoredPower; poison threshold, Meteor impact ve tüm threshold/hit taşıyıcıları.",
+      "unlocks": [
+        "C43"
+      ],
+      "related": [
+        "C21",
+        "C29",
+        "C32",
+        "C33"
+      ],
+      "generality": "GENEL TASARIM: düşman charge statüsünün kopyası değil, tarif düğümü kaynağı; aynı kule kapsamı, rune çifti yok.",
+      "risk": "Güç: sınırsız stoklama ve tek atış boss öldürme; tavan ve harcama oranı şart. Okunabilirlik: depolanan güç gösterilmeli. Performans: node başına sınırlı state; save/load semantiği açık olmalı.",
+      "size": "M",
+      "files": [
+        "data/rune_mechanics_v1.json",
+        "scripts/rune_lib.gd",
+        "scripts/combat.gd",
+        "scripts/tower.gd",
+        "scripts/save_system.gd",
+        "runes/mechanics/sim.py (eş; bu kopyada yok)",
+        "runes/mechanics/compiler.py (önerilen eş adı; ana projede teyit)"
+      ],
+      "state": "PROTOTİPLENMEDİ; örnek güç miktarı veya hasar sonucu uydurulmadı.",
+      "evidence": [
+        "c21_poison_threshold",
+        "q_electric5_60"
+      ],
+      "prototype": null,
+      "prerequisites": []
+    },
+    {
+      "id": "M13",
+      "name": "İyileşme girişimi ve baskı olayı",
+      "rule": "Bir actor iyileşmeye çalışırken before_heal olayını üret; baskıyı gerçek iyileşmeye uygula, açık heal slotunu kaynak sahibi başına bir kez çalıştır.",
+      "touches": "heal_suppression/heal; yeni iyileşen düşman/iyileştirici saldırı; ApplyStatus poison ve heal carrier.",
+      "unlocks": [
+        "C47"
+      ],
+      "related": [
+        "C42"
+      ],
+      "generality": "GENEL TASARIM: iyileşme yaşam döngüsü tüm etkilere açık; poison+electric çift kodu yok.",
+      "risk": "Güç: iyileşme denemeleri aşı motoru olabilir; girişim ICD’si ve gerçek heal koşulu gerekir. Okunabilirlik: engellenen heal ve graft ayrı okunmalı. Performans: healer hedeflemesi, sürekli boşa heal denemesi olmamalı.",
+      "size": "L",
+      "files": [
+        "data/rune_mechanics_v1.json",
+        "scripts/rune_lib.gd",
+        "scripts/combat.gd",
+        "scripts/enemy.gd",
+        "runes/mechanics/sim.py (eş; bu kopyada yok)",
+        "runes/mechanics/compiler.py (önerilen eş adı; ana projede teyit)"
+      ],
+      "state": "PROTOTİPLENMEDİ; bugünkü heal parametresi ve slot, karşı davranış olmadan olay üretmiyor.",
+      "evidence": [
+        "fu_c47_heal_interrupt",
+        "c21_poison_threshold"
+      ],
+      "prototype": null,
+      "prerequisites": []
+    },
+    {
+      "id": "M14",
+      "name": "Derlenebilir görüş/keşif etkisi",
+      "rule": "RevealArea veya SightEmitter family’si mevcut world visibility katmanına süreli görüş ya da kalıcı keşif isteği göndersin; fog hedefleme kuralını açık uygulasın.",
+      "touches": "Işık illuminate ilk örnek; her alan/status carrier; world visibility, sight/exploration ayrımı.",
+      "unlocks": [
+        "C49"
+      ],
+      "related": [
+        "C22"
+      ],
+      "generality": "GENEL TASARIM: world etkisi family olarak derlenir; rune kimliğine veya light+donor çiftine özel görünürlük kodu yok.",
+      "risk": "Güç: sis keşfi ve kule menzil ekonomisi değişir. Okunabilirlik: lit hasar debuff’ı görüşle karıştırılmamalı. Performans: görünür hücre diff’i ve sis çizim güncellemesi.",
+      "size": "L",
+      "files": [
+        "data/rune_mechanics_v1.json",
+        "scripts/rune_lib.gd",
+        "scripts/combat.gd",
+        "scripts/world/visibility.gd",
+        "scripts/world/world_runtime.gd",
+        "scripts/world/fog_view.gd",
+        "runes/mechanics/sim.py (eş; bu kopyada yok)",
+        "runes/mechanics/compiler.py (önerilen eş adı; ana projede teyit)"
+      ],
+      "state": "PROTOTİPLENMEDİ; world keşfi var, rune compiler family’si yok. Headless sandbox her yeri açtığından bu yeteneği doğrulayamaz.",
+      "evidence": [
+        "c22_lit_mana",
+        "v_large_old_s3"
+      ],
+      "prototype": null,
+      "prerequisites": []
+    }
+  ]
+}

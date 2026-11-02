@@ -1,0 +1,82 @@
+{
+ "damage": {
+  "dps": 43.31,
+  "total": 3467.3
+ },
+ "density": {
+  "alive_avg": 40.6,
+  "enemies_in_tower_range_avg": 11.49,
+  "gap_tiles_avg": 0.98,
+  "neighbours_within_chain_range_avg": 4.03
+ },
+ "enemies": {
+  "alive_end": 53,
+  "hp_base": 84.0,
+  "kill_rate_per_s": 0.35,
+  "killed": 28,
+  "leaked": 27,
+  "spawned": 108
+ },
+ "events": {
+  "contagion": 28.0,
+  "dmg.electric": 76.52,
+  "dmg.poison": 3390.75,
+  "kill": 28.0,
+  "leak": 27.0,
+  "poison_max": 7.0,
+  "prop.ChainTransfer.hit": 14.0,
+  "prop.ChainTransfer.payload_hit": 14.0,
+  "prop.ChainTransfer.run": 7.0,
+  "real_damage": 3412.53,
+  "real_damage.electric": 76.52,
+  "real_damage.poison": 3336.01,
+  "status.poison": 81.0,
+  "status.poison.depth0": 81.0,
+  "tower.0": 3467.27
+ },
+ "experiment": {
+  "_research": {
+   "intent": "G5 eşik erişimi: 5 yerine 3 yığın.",
+   "prototype": "00+00b+01+02+03+04; behavior selected by spec"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 84.0,
+   "interval": 5.1,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 6.0,
+   "pack_gap": 0.18
+  },
+  "seed": 3.0,
+  "spec": {
+   "runes.poison.grades.5.max_stacks": 3.0
+  },
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "poison5{toxic_stack:[electric3]}"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {},
+ "real_damage_dps": 42.63,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "damage": 3467.3,
+   "dps": 43.31,
+   "path_s": 8.5,
+   "recipe": "poison5{toxic_stack:[electric3]}"
+  }
+ ]
+}

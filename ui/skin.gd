@@ -1,12 +1,12 @@
 extends RefCounted
-## Loads the HUD textures exported from Penpot (assets/ui/*.png, @2x; pulled by ui_design/pull_penpot_exports.sh)
+## Loads the HUD textures exported from Penpot (assets/ui/*.png, @2x; pulled by production/ui_design/pull_penpot_exports.sh)
 ## and builds StyleBoxes from them. Nothing here is drawn procedurally — Penpot is the design source.
 
 const TexBox := preload("res://ui/tex_box.gd")
 
 ## 9-slice margins (1x design px) for each exported piece
 const NINE := {
-	"panel_9slice": Vector4(34, 34, 34, 34), "card_tower": Vector4(30, 30, 30, 30),
+	"card_tower": Vector4(30, 30, 30, 30),
 	"tab_idle": Vector4(16, 12, 16, 8), "tab_hover": Vector4(16, 12, 16, 8), "tab_active": Vector4(16, 12, 16, 8),
 	"btn": Vector4(14, 10, 14, 12), "coin": Vector4(12, 10, 12, 12), "slot": Vector4(14, 14, 14, 14),
 	"well": Vector4(10, 8, 10, 8), "chip": Vector4(10, 10, 10, 10), "bar": Vector4(6, 4, 6, 4),
@@ -23,7 +23,14 @@ static func tex(name: String) -> Texture2D:
 			push_warning("missing UI texture: " + name)
 			img = Image.create(4, 4, false, Image.FORMAT_RGBA8)
 		img.generate_mipmaps()
-		_tex[name] = ImageTexture.create_from_image(img)
+		var t: Texture2D = ImageTexture.create_from_image(img)
+		if name.begins_with("rune_"):
+			# rune icons are 256 px renders shown at ~56–130 px: minify through mipmaps wherever they are drawn
+			var ct := CanvasTexture.new()
+			ct.diffuse_texture = t
+			ct.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+			t = ct
+		_tex[name] = t
 	return _tex[name]
 
 

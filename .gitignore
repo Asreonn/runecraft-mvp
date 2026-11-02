@@ -1,24 +1,36 @@
-# Godot 4 generated editor/import cache
-/.godot/
-/export_presets.cfg
-
-# Runtime captures and local worker prompts
-/captures/
-/codex_tasks/
-
-# Python caches and logs
+# Engine and local execution
+.godot/
+work/
+tests/artifacts/
 __pycache__/
 *.py[cod]
-*.log
-
-# Operating-system junk
+*.import
 .DS_Store
-._*
-Thumbs.db
-Desktop.ini
-
-# Keep .gdignore files: assets and fonts are loaded directly at runtime.
-# No *.import exclusion: Godot 4 caches live in .godot/; importer
-# configuration sidecars should remain versioned if introduced later.
-tests/artifacts/
-tests/fixtures/*.json
+*.log
+# Migration evidence, inventory and staged Git history remain local
+_build/
+# Production originals stay locally available; publish only with explicit review.
+production/mesh_originals/
+production/exports/
+production/approved_models/
+production/vox/
+production/tileset/generated/
+production/runes/generated/
+production/units/generated/
+production/validation/
+production/goxel/
+production/previews/
+production/tileset/previews/
+production/runes/previews/
+production/voxel-tools/Goxel-MCP/node_modules/
+production/voxel-tools/Goxel-MCP/dist/
+production/voxel-tools/Goxel-MCP/dist-tests/
+# No credentials in the public working tree
+.env
+.env.*
+auth.json
+credentials.json
+*.key
+*.pem
+# Godot user-data / cache folders created by headless runs
+xdg-*/

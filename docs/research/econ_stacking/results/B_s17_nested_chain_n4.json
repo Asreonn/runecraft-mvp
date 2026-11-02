@@ -1,0 +1,1175 @@
+{
+	"config": {
+		"count": 4.0,
+		"id": "B_s17_nested_chain_n4",
+		"output": "/home/asreonn/uwu/Scripts/games/godot/project-TD/docs/research/econ_stacking/results/B_s17_nested_chain_n4.json",
+		"placement": "front",
+		"recipe": "fire3{fire_hit:[electric3{chain:[mana3]}]}",
+		"section": "B",
+		"seed": 17.0,
+		"waves": 8.0
+	},
+	"engine": "4.7.2-stable (arch_linux)",
+	"final": {
+		"damage_by_tower": {
+			"3": 867.073359336131,
+			"4": 1789.58220101513,
+			"5": 615.94151099436,
+			"6": 1959.07976029254
+		},
+		"damage_nominal": 5710.18618987502,
+		"damage_real": 5231.67683163817,
+		"frames": 4749,
+		"hp": 20,
+		"income_by_reason": {
+			"mark": 323.651819614756,
+			"siphon": 69.9148927797904
+		},
+		"income_by_source": {
+			"3|r.fire_hit0.chain0.mana3": 60.9683311536506,
+			"4|r.fire_hit0.chain0.mana3": 127.115645786321,
+			"5|r.fire_hit0.chain0.mana3": 57.8515864937749,
+			"6|r.fire_hit0.chain0.mana3": 147.6311489608
+		},
+		"income_by_tower": {
+			"3": 60.9683311536506,
+			"4": 127.115645786321,
+			"5": 57.8515864937749,
+			"6": 147.6311489608
+		},
+		"kills": 121,
+		"mana_by_reason": {
+			"kill": 242.0,
+			"mark": 323.651819614756,
+			"siphon": 69.9148927797904
+		},
+		"requested_by_source": {
+			"3|r.fire_hit0.chain0.mana3": 60.9683311536506,
+			"4|r.fire_hit0.chain0.mana3": 133.74275776646,
+			"5|r.fire_hit0.chain0.mana3": 59.3611300269407,
+			"6|r.fire_hit0.chain0.mana3": 148.527307216229
+		},
+		"rune_mana": 393.566712394546,
+		"state": "build",
+		"stones_gained": 166,
+		"time": 237.40000000002,
+		"total_mana": 1472.76671239459,
+		"wave": 8
+	},
+	"mode": "full production game + VFX + wave loop; observation-only subclasses",
+	"path_cells": 47,
+	"path_length_tiles": 58.3693199157715,
+	"placements": [
+		{
+			"cell": [
+				7,
+				4
+			],
+			"compiled": {
+				"canonical": "fire3",
+				"notes": [],
+				"ops": [
+					{
+						"abilities": [
+							"fire_hit"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "Damage",
+						"grade": 3,
+						"params": {
+							"amount": 12.0,
+							"element": "fire"
+						},
+						"rune": "fire",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.fire3.hit",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"burn",
+							"fire_trail"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "ApplyStatus",
+						"grade": 3,
+						"params": {
+							"dps": 3.0,
+							"dur": 3.0,
+							"status": "burn",
+							"trail_dps": 1.0,
+							"trail_dur": 1.0,
+							"trail_r": 0.35
+						},
+						"rune": "fire",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.fire3.burn",
+						"verb": ""
+					}
+				],
+				"rejected": [],
+				"root": {
+					"grade": 3,
+					"grafts": {},
+					"rune": "fire"
+				}
+			},
+			"distance_to_path": 1.0,
+			"level": 0,
+			"path_fraction": 0.304347826086957,
+			"path_index": 14,
+			"range": 4.0,
+			"recipe": "fire3",
+			"role": "support",
+			"tid": 0
+		},
+		{
+			"cell": [
+				12,
+				6
+			],
+			"compiled": {
+				"canonical": "ice3",
+				"notes": [],
+				"ops": [
+					{
+						"abilities": [
+							"ice_hit"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "Damage",
+						"grade": 3,
+						"params": {
+							"amount": 12.0,
+							"element": "ice"
+						},
+						"rune": "ice",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.ice3.hit",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"chill"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "ApplyStatus",
+						"grade": 3,
+						"params": {
+							"dur": 2.0,
+							"pct": 0.3,
+							"status": "slow"
+						},
+						"rune": "ice",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.ice3.slow",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"freeze"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "ApplyStatus",
+						"grade": 3,
+						"params": {
+							"freeze": 1.0,
+							"nova_r": 0,
+							"per_hit": 1.0,
+							"shard_dmg": 0.0,
+							"shards": 0,
+							"status": "cold",
+							"threshold": 3.0
+						},
+						"rune": "ice",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.ice3.cold",
+						"verb": ""
+					}
+				],
+				"rejected": [],
+				"root": {
+					"grade": 3,
+					"grafts": {},
+					"rune": "ice"
+				}
+			},
+			"distance_to_path": 1.0,
+			"level": 0,
+			"path_fraction": 0.543478260869565,
+			"path_index": 25,
+			"range": 4.0,
+			"recipe": "ice3",
+			"role": "support",
+			"tid": 1
+		},
+		{
+			"cell": [
+				15,
+				7
+			],
+			"compiled": {
+				"canonical": "electric3",
+				"notes": [],
+				"ops": [
+					{
+						"abilities": [
+							"electric_hit"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "Damage",
+						"grade": 3,
+						"params": {
+							"amount": 10.0,
+							"element": "electric"
+						},
+						"rune": "electric",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.electric3.hit",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"chain"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "ChainTransfer",
+						"grade": 3,
+						"params": {
+							"hops": 2.0,
+							"power": 0.65
+						},
+						"rune": "electric",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.electric3.chain",
+						"verb": ""
+					}
+				],
+				"rejected": [],
+				"root": {
+					"grade": 3,
+					"grafts": {},
+					"rune": "electric"
+				}
+			},
+			"distance_to_path": 1.0,
+			"level": 0,
+			"path_fraction": 0.804347826086957,
+			"path_index": 37,
+			"range": 4.0,
+			"recipe": "electric3",
+			"role": "support",
+			"tid": 2
+		},
+		{
+			"cell": [
+				1,
+				2
+			],
+			"compiled": {
+				"canonical": "fire3{fire_hit:[electric3{chain:[mana3]}]}",
+				"notes": [
+					{
+						"path": "r.fire_hit0",
+						"text": "✗ Electric G3: 'Overload' unavailable (Electric unlocks it at G4)"
+					},
+					{
+						"path": "r.fire_hit0.chain0",
+						"text": "✗ Mana G3: 'Crystallize' unavailable (Mana unlocks it at G5)"
+					}
+				],
+				"ops": [
+					{
+						"abilities": [
+							"fire_hit"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "Damage",
+						"grade": 3,
+						"params": {
+							"amount": 12.0,
+							"element": "fire"
+						},
+						"rune": "fire",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.fire3.hit",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"burn",
+							"fire_trail"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "ApplyStatus",
+						"grade": 3,
+						"params": {
+							"dps": 3.0,
+							"dur": 3.0,
+							"status": "burn",
+							"trail_dps": 1.0,
+							"trail_dur": 1.0,
+							"trail_r": 0.35
+						},
+						"rune": "fire",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.fire3.burn",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"electric_hit"
+						],
+						"carrier": "projectile_hit",
+						"depth": 1,
+						"family": "Damage",
+						"grade": 3,
+						"params": {
+							"amount": 7.0,
+							"element": "electric"
+						},
+						"rune": "electric",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.fire_hit0.electric3.hit",
+						"verb": "mermi sekerek"
+					},
+					{
+						"abilities": [
+							"chain"
+						],
+						"carrier": "projectile_hit",
+						"depth": 1,
+						"family": "ChainTransfer",
+						"grade": 3,
+						"params": {
+							"hops": 2.0,
+							"power": 0.455
+						},
+						"rune": "electric",
+						"slot_meta": {
+							"jump": {
+								"ability": "chain",
+								"carrier": "retarget",
+								"verb": "parça sekerek"
+							}
+						},
+						"slots": {
+							"jump": [
+								{
+									"abilities": [
+										"mana_siphon"
+									],
+									"carrier": "retarget",
+									"depth": 2,
+									"family": "Damage",
+									"grade": 3,
+									"params": {
+										"amount": 2.94,
+										"element": "arcane"
+									},
+									"rune": "mana",
+									"slot_meta": {},
+									"slots": {},
+									"uid": "r.fire_hit0.chain0.mana3.hit",
+									"verb": "parça sekerek"
+								},
+								{
+									"abilities": [
+										"mana_siphon"
+									],
+									"carrier": "retarget",
+									"depth": 2,
+									"family": "ManaSiphon",
+									"grade": 3,
+									"params": {
+										"siphon": 0.3675
+									},
+									"rune": "mana",
+									"slot_meta": {},
+									"slots": {},
+									"uid": "r.fire_hit0.chain0.mana3.siphon",
+									"verb": "parça sekerek"
+								},
+								{
+									"abilities": [
+										"mana_mark"
+									],
+									"carrier": "retarget",
+									"depth": 2,
+									"family": "ApplyStatus",
+									"grade": 3,
+									"params": {
+										"crystal": 0,
+										"dur": 4.0,
+										"mark_pct": 0.098,
+										"r": 1.0,
+										"status": "mana_mark"
+									},
+									"rune": "mana",
+									"slot_meta": {},
+									"slots": {},
+									"uid": "r.fire_hit0.chain0.mana3.mark",
+									"verb": "parça sekerek"
+								}
+							]
+						},
+						"uid": "r.fire_hit0.electric3.chain",
+						"verb": "mermi sekerek"
+					}
+				],
+				"rejected": [],
+				"root": {
+					"grade": 3,
+					"grafts": {
+						"fire_hit": [
+							{
+								"grade": 3,
+								"grafts": {
+									"chain": [
+										{
+											"grade": 3,
+											"grafts": {},
+											"rune": "mana"
+										}
+									]
+								},
+								"rune": "electric"
+							}
+						]
+					},
+					"rune": "fire"
+				}
+			},
+			"distance_to_path": 1.0,
+			"level": 0,
+			"path_fraction": 0.0869565217391304,
+			"path_index": 4,
+			"range": 4.0,
+			"recipe": "fire3{fire_hit:[electric3{chain:[mana3]}]}",
+			"role": "variant",
+			"tid": 3
+		},
+		{
+			"cell": [
+				1,
+				3
+			],
+			"compiled": {
+				"canonical": "fire3{fire_hit:[electric3{chain:[mana3]}]}",
+				"notes": [
+					{
+						"path": "r.fire_hit0",
+						"text": "✗ Electric G3: 'Overload' unavailable (Electric unlocks it at G4)"
+					},
+					{
+						"path": "r.fire_hit0.chain0",
+						"text": "✗ Mana G3: 'Crystallize' unavailable (Mana unlocks it at G5)"
+					}
+				],
+				"ops": [
+					{
+						"abilities": [
+							"fire_hit"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "Damage",
+						"grade": 3,
+						"params": {
+							"amount": 12.0,
+							"element": "fire"
+						},
+						"rune": "fire",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.fire3.hit",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"burn",
+							"fire_trail"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "ApplyStatus",
+						"grade": 3,
+						"params": {
+							"dps": 3.0,
+							"dur": 3.0,
+							"status": "burn",
+							"trail_dps": 1.0,
+							"trail_dur": 1.0,
+							"trail_r": 0.35
+						},
+						"rune": "fire",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.fire3.burn",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"electric_hit"
+						],
+						"carrier": "projectile_hit",
+						"depth": 1,
+						"family": "Damage",
+						"grade": 3,
+						"params": {
+							"amount": 7.0,
+							"element": "electric"
+						},
+						"rune": "electric",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.fire_hit0.electric3.hit",
+						"verb": "mermi sekerek"
+					},
+					{
+						"abilities": [
+							"chain"
+						],
+						"carrier": "projectile_hit",
+						"depth": 1,
+						"family": "ChainTransfer",
+						"grade": 3,
+						"params": {
+							"hops": 2.0,
+							"power": 0.455
+						},
+						"rune": "electric",
+						"slot_meta": {
+							"jump": {
+								"ability": "chain",
+								"carrier": "retarget",
+								"verb": "parça sekerek"
+							}
+						},
+						"slots": {
+							"jump": [
+								{
+									"abilities": [
+										"mana_siphon"
+									],
+									"carrier": "retarget",
+									"depth": 2,
+									"family": "Damage",
+									"grade": 3,
+									"params": {
+										"amount": 2.94,
+										"element": "arcane"
+									},
+									"rune": "mana",
+									"slot_meta": {},
+									"slots": {},
+									"uid": "r.fire_hit0.chain0.mana3.hit",
+									"verb": "parça sekerek"
+								},
+								{
+									"abilities": [
+										"mana_siphon"
+									],
+									"carrier": "retarget",
+									"depth": 2,
+									"family": "ManaSiphon",
+									"grade": 3,
+									"params": {
+										"siphon": 0.3675
+									},
+									"rune": "mana",
+									"slot_meta": {},
+									"slots": {},
+									"uid": "r.fire_hit0.chain0.mana3.siphon",
+									"verb": "parça sekerek"
+								},
+								{
+									"abilities": [
+										"mana_mark"
+									],
+									"carrier": "retarget",
+									"depth": 2,
+									"family": "ApplyStatus",
+									"grade": 3,
+									"params": {
+										"crystal": 0,
+										"dur": 4.0,
+										"mark_pct": 0.098,
+										"r": 1.0,
+										"status": "mana_mark"
+									},
+									"rune": "mana",
+									"slot_meta": {},
+									"slots": {},
+									"uid": "r.fire_hit0.chain0.mana3.mark",
+									"verb": "parça sekerek"
+								}
+							]
+						},
+						"uid": "r.fire_hit0.electric3.chain",
+						"verb": "mermi sekerek"
+					}
+				],
+				"rejected": [],
+				"root": {
+					"grade": 3,
+					"grafts": {
+						"fire_hit": [
+							{
+								"grade": 3,
+								"grafts": {
+									"chain": [
+										{
+											"grade": 3,
+											"grafts": {},
+											"rune": "mana"
+										}
+									]
+								},
+								"rune": "electric"
+							}
+						]
+					},
+					"rune": "fire"
+				}
+			},
+			"distance_to_path": 1.0,
+			"level": 0,
+			"path_fraction": 0.0217391304347826,
+			"path_index": 1,
+			"range": 4.0,
+			"recipe": "fire3{fire_hit:[electric3{chain:[mana3]}]}",
+			"role": "variant",
+			"tid": 4
+		},
+		{
+			"cell": [
+				1,
+				1
+			],
+			"compiled": {
+				"canonical": "fire3{fire_hit:[electric3{chain:[mana3]}]}",
+				"notes": [
+					{
+						"path": "r.fire_hit0",
+						"text": "✗ Electric G3: 'Overload' unavailable (Electric unlocks it at G4)"
+					},
+					{
+						"path": "r.fire_hit0.chain0",
+						"text": "✗ Mana G3: 'Crystallize' unavailable (Mana unlocks it at G5)"
+					}
+				],
+				"ops": [
+					{
+						"abilities": [
+							"fire_hit"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "Damage",
+						"grade": 3,
+						"params": {
+							"amount": 12.0,
+							"element": "fire"
+						},
+						"rune": "fire",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.fire3.hit",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"burn",
+							"fire_trail"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "ApplyStatus",
+						"grade": 3,
+						"params": {
+							"dps": 3.0,
+							"dur": 3.0,
+							"status": "burn",
+							"trail_dps": 1.0,
+							"trail_dur": 1.0,
+							"trail_r": 0.35
+						},
+						"rune": "fire",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.fire3.burn",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"electric_hit"
+						],
+						"carrier": "projectile_hit",
+						"depth": 1,
+						"family": "Damage",
+						"grade": 3,
+						"params": {
+							"amount": 7.0,
+							"element": "electric"
+						},
+						"rune": "electric",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.fire_hit0.electric3.hit",
+						"verb": "mermi sekerek"
+					},
+					{
+						"abilities": [
+							"chain"
+						],
+						"carrier": "projectile_hit",
+						"depth": 1,
+						"family": "ChainTransfer",
+						"grade": 3,
+						"params": {
+							"hops": 2.0,
+							"power": 0.455
+						},
+						"rune": "electric",
+						"slot_meta": {
+							"jump": {
+								"ability": "chain",
+								"carrier": "retarget",
+								"verb": "parça sekerek"
+							}
+						},
+						"slots": {
+							"jump": [
+								{
+									"abilities": [
+										"mana_siphon"
+									],
+									"carrier": "retarget",
+									"depth": 2,
+									"family": "Damage",
+									"grade": 3,
+									"params": {
+										"amount": 2.94,
+										"element": "arcane"
+									},
+									"rune": "mana",
+									"slot_meta": {},
+									"slots": {},
+									"uid": "r.fire_hit0.chain0.mana3.hit",
+									"verb": "parça sekerek"
+								},
+								{
+									"abilities": [
+										"mana_siphon"
+									],
+									"carrier": "retarget",
+									"depth": 2,
+									"family": "ManaSiphon",
+									"grade": 3,
+									"params": {
+										"siphon": 0.3675
+									},
+									"rune": "mana",
+									"slot_meta": {},
+									"slots": {},
+									"uid": "r.fire_hit0.chain0.mana3.siphon",
+									"verb": "parça sekerek"
+								},
+								{
+									"abilities": [
+										"mana_mark"
+									],
+									"carrier": "retarget",
+									"depth": 2,
+									"family": "ApplyStatus",
+									"grade": 3,
+									"params": {
+										"crystal": 0,
+										"dur": 4.0,
+										"mark_pct": 0.098,
+										"r": 1.0,
+										"status": "mana_mark"
+									},
+									"rune": "mana",
+									"slot_meta": {},
+									"slots": {},
+									"uid": "r.fire_hit0.chain0.mana3.mark",
+									"verb": "parça sekerek"
+								}
+							]
+						},
+						"uid": "r.fire_hit0.electric3.chain",
+						"verb": "mermi sekerek"
+					}
+				],
+				"rejected": [],
+				"root": {
+					"grade": 3,
+					"grafts": {
+						"fire_hit": [
+							{
+								"grade": 3,
+								"grafts": {
+									"chain": [
+										{
+											"grade": 3,
+											"grafts": {},
+											"rune": "mana"
+										}
+									]
+								},
+								"rune": "electric"
+							}
+						]
+					},
+					"rune": "fire"
+				}
+			},
+			"distance_to_path": 1.0,
+			"level": 0,
+			"path_fraction": 0.108695652173913,
+			"path_index": 5,
+			"range": 4.0,
+			"recipe": "fire3{fire_hit:[electric3{chain:[mana3]}]}",
+			"role": "variant",
+			"tid": 5
+		},
+		{
+			"cell": [
+				0,
+				3
+			],
+			"compiled": {
+				"canonical": "fire3{fire_hit:[electric3{chain:[mana3]}]}",
+				"notes": [
+					{
+						"path": "r.fire_hit0",
+						"text": "✗ Electric G3: 'Overload' unavailable (Electric unlocks it at G4)"
+					},
+					{
+						"path": "r.fire_hit0.chain0",
+						"text": "✗ Mana G3: 'Crystallize' unavailable (Mana unlocks it at G5)"
+					}
+				],
+				"ops": [
+					{
+						"abilities": [
+							"fire_hit"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "Damage",
+						"grade": 3,
+						"params": {
+							"amount": 12.0,
+							"element": "fire"
+						},
+						"rune": "fire",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.fire3.hit",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"burn",
+							"fire_trail"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "ApplyStatus",
+						"grade": 3,
+						"params": {
+							"dps": 3.0,
+							"dur": 3.0,
+							"status": "burn",
+							"trail_dps": 1.0,
+							"trail_dur": 1.0,
+							"trail_r": 0.35
+						},
+						"rune": "fire",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.fire3.burn",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"electric_hit"
+						],
+						"carrier": "projectile_hit",
+						"depth": 1,
+						"family": "Damage",
+						"grade": 3,
+						"params": {
+							"amount": 7.0,
+							"element": "electric"
+						},
+						"rune": "electric",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.fire_hit0.electric3.hit",
+						"verb": "mermi sekerek"
+					},
+					{
+						"abilities": [
+							"chain"
+						],
+						"carrier": "projectile_hit",
+						"depth": 1,
+						"family": "ChainTransfer",
+						"grade": 3,
+						"params": {
+							"hops": 2.0,
+							"power": 0.455
+						},
+						"rune": "electric",
+						"slot_meta": {
+							"jump": {
+								"ability": "chain",
+								"carrier": "retarget",
+								"verb": "parça sekerek"
+							}
+						},
+						"slots": {
+							"jump": [
+								{
+									"abilities": [
+										"mana_siphon"
+									],
+									"carrier": "retarget",
+									"depth": 2,
+									"family": "Damage",
+									"grade": 3,
+									"params": {
+										"amount": 2.94,
+										"element": "arcane"
+									},
+									"rune": "mana",
+									"slot_meta": {},
+									"slots": {},
+									"uid": "r.fire_hit0.chain0.mana3.hit",
+									"verb": "parça sekerek"
+								},
+								{
+									"abilities": [
+										"mana_siphon"
+									],
+									"carrier": "retarget",
+									"depth": 2,
+									"family": "ManaSiphon",
+									"grade": 3,
+									"params": {
+										"siphon": 0.3675
+									},
+									"rune": "mana",
+									"slot_meta": {},
+									"slots": {},
+									"uid": "r.fire_hit0.chain0.mana3.siphon",
+									"verb": "parça sekerek"
+								},
+								{
+									"abilities": [
+										"mana_mark"
+									],
+									"carrier": "retarget",
+									"depth": 2,
+									"family": "ApplyStatus",
+									"grade": 3,
+									"params": {
+										"crystal": 0,
+										"dur": 4.0,
+										"mark_pct": 0.098,
+										"r": 1.0,
+										"status": "mana_mark"
+									},
+									"rune": "mana",
+									"slot_meta": {},
+									"slots": {},
+									"uid": "r.fire_hit0.chain0.mana3.mark",
+									"verb": "parça sekerek"
+								}
+							]
+						},
+						"uid": "r.fire_hit0.electric3.chain",
+						"verb": "mermi sekerek"
+					}
+				],
+				"rejected": [],
+				"root": {
+					"grade": 3,
+					"grafts": {
+						"fire_hit": [
+							{
+								"grade": 3,
+								"grafts": {
+									"chain": [
+										{
+											"grade": 3,
+											"grafts": {},
+											"rune": "mana"
+										}
+									]
+								},
+								"rune": "electric"
+							}
+						]
+					},
+					"rune": "fire"
+				}
+			},
+			"distance_to_path": 1.0,
+			"level": 0,
+			"path_fraction": 0.0,
+			"path_index": 0,
+			"range": 4.0,
+			"recipe": "fire3{fire_hit:[electric3{chain:[mana3]}]}",
+			"role": "variant",
+			"tid": 6
+		}
+	],
+	"waves": [
+		{
+			"cleared": true,
+			"damage_real": 112.0,
+			"duration": 17.6500000000001,
+			"hp": 20,
+			"income_by_tower": {
+				"4": 2.34539282285,
+				"6": 5.94853469525
+			},
+			"kills": 8,
+			"rune_mana": 8.2939275181,
+			"total_mana": 97.2439275181003,
+			"wave": 1
+		},
+		{
+			"cleared": true,
+			"damage_real": 147.742,
+			"duration": 17.8,
+			"hp": 20,
+			"income_by_tower": {
+				"3": 1.95693081272501,
+				"4": 2.38010229624999,
+				"6": 4.82080606525001
+			},
+			"kills": 10,
+			"rune_mana": 9.15783917422501,
+			"total_mana": 97.557839174227,
+			"wave": 2
+		},
+		{
+			"cleared": true,
+			"damage_real": 279.223839999999,
+			"duration": 22.8499999999987,
+			"hp": 20,
+			"income_by_tower": {
+				"3": 0.0,
+				"4": 6.85279348669999,
+				"6": 6.72996882004997
+			},
+			"kills": 12,
+			"rune_mana": 13.58276230675,
+			"total_mana": 121.132762306746,
+			"wave": 3
+		},
+		{
+			"cleared": true,
+			"damage_real": 391.496828799999,
+			"duration": 23.7499999999987,
+			"hp": 20,
+			"income_by_tower": {
+				"3": 4.033754383225,
+				"4": 11.52717720805,
+				"6": 17.070116084
+			},
+			"kills": 14,
+			"rune_mana": 32.631047675275,
+			"total_mana": 146.881047675264,
+			"wave": 4
+		},
+		{
+			"cleared": true,
+			"damage_real": 961.455199039997,
+			"duration": 39.8499999999977,
+			"hp": 20,
+			"income_by_tower": {
+				"3": 11.1984180265021,
+				"4": 12.35344914153,
+				"6": 21.7014945368901
+			},
+			"kills": 17,
+			"rune_mana": 45.2533617049221,
+			"total_mana": 213.803361704904,
+			"wave": 5
+		},
+		{
+			"cleared": true,
+			"damage_real": 777.569138552646,
+			"duration": 35.7000000000064,
+			"hp": 20,
+			"income_by_tower": {
+				"3": 2.95786389109208,
+				"4": 28.8861379597098,
+				"5": 15.3860579364408,
+				"6": 17.1074853087975
+			},
+			"kills": 18,
+			"rune_mana": 64.3375450960398,
+			"total_mana": 222.437545096024,
+			"wave": 6
+		},
+		{
+			"cleared": true,
+			"damage_real": 1114.81846857307,
+			"duration": 41.8000000000095,
+			"hp": 20,
+			"income_by_tower": {
+				"3": 16.3850699966631,
+				"4": 32.8870509470195,
+				"5": 12.8187344770683,
+				"6": 24.0820888051522
+			},
+			"kills": 20,
+			"rune_mana": 86.1729442259027,
+			"total_mana": 266.572944225931,
+			"wave": 7
+		},
+		{
+			"cleared": true,
+			"damage_real": 1447.37135667246,
+			"duration": 38.0000000000086,
+			"hp": 20,
+			"income_by_tower": {
+				"3": 24.4362940434433,
+				"4": 29.8835419242121,
+				"5": 29.6467940802658,
+				"6": 50.1706546454098
+			},
+			"kills": 22,
+			"rune_mana": 134.137284693331,
+			"total_mana": 307.137284693397,
+			"wave": 8
+		}
+	]
+}

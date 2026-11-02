@@ -1,0 +1,10 @@
+{
+  "id": "B_s3_nested_chain_n6",
+  "section": "B",
+  "seed": 3,
+  "placement": "front",
+  "recipe": "fire3{fire_hit:[electric3{chain:[mana3]}]}",
+  "count": 6,
+  "waves": 8,
+  "output": "/home/asreonn/uwu/Scripts/games/godot/project-TD/docs/research/econ_stacking/results/B_s3_nested_chain_n6.json"
+}

@@ -1,0 +1,93 @@
+{
+ "damage": {
+  "dps": 117.31,
+  "total": 17009.3
+ },
+ "density": {
+  "alive_avg": 13.63,
+  "enemies_in_tower_range_avg": 4.55,
+  "gap_tiles_avg": 2.09,
+  "neighbours_within_chain_range_avg": 4.83
+ },
+ "enemies": {
+  "alive_end": 1,
+  "hp_base": -1.0,
+  "kill_rate_per_s": 0.05,
+  "killed": 7,
+  "leaked": 27,
+  "spawned": 35,
+  "wave_reached": 20
+ },
+ "events": {
+  "dmg.blood": 3437.4,
+  "dmg.ice": 1437.45,
+  "dmg.lava": 10000.99,
+  "dmg.water": 2133.45,
+  "freeze": 138.0,
+  "freeze_nova": 677.0,
+  "kill": 7.0,
+  "kill_frozen": 5.0,
+  "leak": 27.0,
+  "prop.AreaImpact.run": 245.0,
+  "push": 174.0,
+  "shard": 15.0,
+  "status.bleed": 173.0,
+  "status.cold": 393.0,
+  "status.slow": 393.0,
+  "status.wet": 174.0,
+  "tower.0": 5570.85,
+  "tower.1": 11438.44
+ },
+ "experiment": {
+  "duration": 150.0,
+  "enemies": {
+   "break": 3.0,
+   "from": 20.0,
+   "mode": "waves"
+  },
+  "seed": 3.0,
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "water5{push:[blood5]}"
+   },
+   {
+    "at": 11.0,
+    "recipe": "volcano5{lava_pool:[ice5]}"
+   }
+  ],
+  "warmup": 5.0,
+  "world": "classic"
+ },
+ "measured_s": 145.0,
+ "mini_summons": {},
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "cost_mana": 1820,
+   "cost_rune_nodes": 2,
+   "damage": 5570.9,
+   "dps": 38.42,
+   "path_s": 8.5,
+   "recipe": "water5{push:[blood5]}",
+   "tower_stones": 4
+  },
+  {
+   "cell": [
+    0,
+    5
+   ],
+   "cost_mana": 2140,
+   "cost_rune_nodes": 2,
+   "damage": 11438.4,
+   "dps": 78.89,
+   "path_s": 11.4,
+   "recipe": "volcano5{lava_pool:[ice5]}",
+   "tower_stones": 5
+  }
+ ]
+}

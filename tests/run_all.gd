@@ -8,7 +8,7 @@ var completed := false
 var scene: Node
 var game: Node
 var active_test := ""
-var fixture_dir := "res://tests/fixtures"
+var fixture_dir := "res://tests/artifacts/fixtures"
 var failures: Array[String] = []
 
 func _initialize() -> void:
@@ -107,6 +107,17 @@ func build(g: Object) -> Variant:
 		return null
 	var cells: Array = wb.get("buildable").keys()
 	cells.sort_custom(func(a, b): return a.y < b.y if a.y != b.y else a.x < b.x)
+	# Large world: prefer a cell well inside explored ground (fixtures put enemies on neighbour cells, and
+	# towers never target unexplored cells). On the classic map every cell qualifies, so the order is unchanged.
+	if g.has_method("cell_visible"):
+		var inner: Array = cells.filter(func(c):
+			for dy in range(-2, 3):
+				for dx in range(-2, 3):
+					if not g.call("cell_visible", c + Vector2i(dx, dy)):
+						return false
+			return true)
+		if not inner.is_empty():
+			cells = inner
 	if not check(not cells.is_empty(), "available build cell"):
 		return null
 	var result = invoke(g, "try_build", [cells[0]])
@@ -120,6 +131,9 @@ func build(g: Object) -> Variant:
 # Independent storage census: never use all_items() as its own expected result.
 func census(g: Object) -> Array:
 	var out: Array = []
+	var unplaced = g.get("unplaced_runes")
+	if unplaced is Array:
+		out.append_array(unplaced)
 	var inv = g.get("inventory")
 	if inv is Array:
 		for item in inv:

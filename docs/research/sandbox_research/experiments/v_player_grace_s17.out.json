@@ -1,0 +1,96 @@
+{
+ "damage": {
+  "dps": 25.31,
+  "total": 2026.1
+ },
+ "density": {
+  "alive_avg": 44.9,
+  "enemies_in_tower_range_avg": 9.79,
+  "gap_tiles_avg": 0.84,
+  "neighbours_within_chain_range_avg": 4.43
+ },
+ "enemies": {
+  "alive_end": 63,
+  "hp_base": 60.0,
+  "kill_rate_per_s": 0.17,
+  "killed": 14,
+  "leaked": 30,
+  "spawned": 108
+ },
+ "events": {
+  "dmg.electric": 204.79,
+  "dmg.ice": 1821.26,
+  "freeze": 25.0,
+  "freeze.depth0": 70.0,
+  "freeze.depth2": 13.0,
+  "freeze_nova": 58.0,
+  "kill": 14.0,
+  "kill_after_thaw": 13.0,
+  "kill_brittle": 11.0,
+  "kill_frozen": 1.0,
+  "leak": 30.0,
+  "prop.ChainTransfer.hit": 66.0,
+  "prop.ChainTransfer.payload_hit": 66.0,
+  "prop.ChainTransfer.run": 33.0,
+  "real_damage": 1894.57,
+  "real_damage.electric": 204.79,
+  "real_damage.ice": 1689.79,
+  "shard": 33.0,
+  "shard_hit": 33.0,
+  "status.cold": 108.0,
+  "status.cold.depth0": 42.0,
+  "status.cold.depth2": 66.0,
+  "status.slow": 108.0,
+  "status.slow.depth0": 42.0,
+  "status.slow.depth2": 66.0,
+  "tower.0": 2026.05
+ },
+ "experiment": {
+  "_research": {
+   "intent": "Oyuncunun değişmeyen tarifi; ana sonuç 3 tohum.",
+   "prototype": "00+00b+01+02+03+04; only spec-enabled behaviors active"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 60.0,
+   "interval": 5.1,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 6.0,
+   "pack_gap": 0.18
+  },
+  "seed": 17.0,
+  "spec": {
+   "budgets.frozen_death_grace_s": 0.65,
+   "runes.ice.grades.3.cold_threshold": 2.0,
+   "runes.ice.grades.4.cold_threshold": 2.0,
+   "runes.ice.grades.5.cold_threshold": 2.0
+  },
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "ice5{ice_shards:[electric3{chain:[ice3]}]}"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {},
+ "real_damage_dps": 23.67,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    10
+   ],
+   "damage": 2026.1,
+   "dps": 25.31,
+   "path_s": 6.5,
+   "recipe": "ice5{ice_shards:[electric3{chain:[ice3]}]}"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+  "duration": 60.0,
+  "enemies": {
+    "hp": 60.0,
+    "interval": 0.85,
+    "kinds": [
+      "normal"
+    ]
+  },
+  "seed": 3.0,
+  "speed": 3.0,
+  "towers": [
+    {
+      "at": 8.0,
+      "recipe": "ice5{ice_shards:[electric3{chain:[ice3]}]}"
+    }
+  ],
+  "warmup": 8.0,
+  "world": "classic"
+}

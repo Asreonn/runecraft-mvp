@@ -1,0 +1,82 @@
+{
+ "damage": {
+  "dps": 32.79,
+  "total": 2624.7
+ },
+ "density": {
+  "alive_avg": 48.24,
+  "enemies_in_tower_range_avg": 12.21,
+  "gap_tiles_avg": 0.81,
+  "neighbours_within_chain_range_avg": 4.83
+ },
+ "enemies": {
+  "alive_end": 66,
+  "hp_base": 84.0,
+  "kill_rate_per_s": 0.06,
+  "killed": 5,
+  "leaked": 37,
+  "spawned": 108
+ },
+ "events": {
+  "dmg.ice": 265.94,
+  "dmg.impact": 2358.72,
+  "freeze": 2.0,
+  "freeze.depth1": 2.0,
+  "kill": 5.0,
+  "kill_after_thaw": 2.0,
+  "leak": 37.0,
+  "prop.AreaImpact.payload_hit": 76.0,
+  "prop.AreaImpact.run": 26.0,
+  "prop.SpawnFragments.payload_hit": 52.0,
+  "prop.SpawnFragments.run": 26.0,
+  "real_damage": 2582.11,
+  "real_damage.ice": 263.42,
+  "real_damage.impact": 2318.69,
+  "status.cold": 94.0,
+  "status.slow": 94.0,
+  "tower.0": 2624.66
+ },
+ "experiment": {
+  "_research": {
+   "intent": "c09_area_ice",
+   "prototype": "00_telemetry"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 84.0,
+   "interval": 5.1,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 6.0,
+   "pack_gap": 0.18
+  },
+  "seed": 3.0,
+  "spec": {},
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "meteor3{meteor_area:[ice3]}"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {},
+ "real_damage_dps": 32.26,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "damage": 2624.7,
+   "dps": 32.79,
+   "path_s": 8.5,
+   "recipe": "meteor3{meteor_area:[ice3]}"
+  }
+ ]
+}

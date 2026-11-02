@@ -1,0 +1,69 @@
+{
+ "damage": {
+  "dps": 23.71,
+  "total": 3438.2
+ },
+ "density": {
+  "alive_avg": 16.61,
+  "enemies_in_tower_range_avg": 4.24,
+  "gap_tiles_avg": 0.95,
+  "neighbours_within_chain_range_avg": 6.29
+ },
+ "enemies": {
+  "alive_end": 31,
+  "hp_base": -1.0,
+  "kill_rate_per_s": 0.06,
+  "killed": 9,
+  "leaked": 26,
+  "spawned": 66,
+  "wave_reached": 14
+ },
+ "events": {
+  "dmg.impact": 794.35,
+  "dmg.poison": 2643.85,
+  "kill": 9.0,
+  "leak": 26.0,
+  "prop.AreaImpact.run": 9.0,
+  "prop.MultiImpact.run": 3.0,
+  "prop.SpawnFragments.run": 8.0,
+  "status.poison": 62.0,
+  "tower.0": 3438.2
+ },
+ "experiment": {
+  "duration": 150.0,
+  "enemies": {
+   "break": 3.0,
+   "from": 13.0,
+   "mode": "waves"
+  },
+  "seed": 3.0,
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "poison5{contagion:[meteor5]}"
+   }
+  ],
+  "warmup": 5.0,
+  "world": "classic"
+ },
+ "measured_s": 145.0,
+ "mini_summons": {
+  "meteor": 7
+ },
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "cost_mana": 2140,
+   "cost_rune_nodes": 2,
+   "damage": 3438.2,
+   "dps": 23.71,
+   "path_s": 8.5,
+   "recipe": "poison5{contagion:[meteor5]}",
+   "tower_stones": 4
+  }
+ ]
+}

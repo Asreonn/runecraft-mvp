@@ -1,0 +1,75 @@
+{
+ "damage": {
+  "dps": 15.2,
+  "total": 1217.2
+ },
+ "density": {
+  "alive_avg": 1.38,
+  "enemies_in_tower_range_avg": 0.81,
+  "gap_tiles_avg": 8.0,
+  "neighbours_within_chain_range_avg": 0.0
+ },
+ "enemies": {
+  "alive_end": 2,
+  "hp_base": 120.0,
+  "kill_rate_per_s": 0.12,
+  "killed": 10,
+  "leaked": 0,
+  "spawned": 12
+ },
+ "events": {
+  "dmg.arcane": 29.16,
+  "dmg.poison": 1188.0,
+  "kill": 10.0,
+  "mana_income.siphon": 12.6,
+  "poison_max": 10.0,
+  "real_damage": 1200.0,
+  "real_damage.arcane": 29.16,
+  "real_damage.poison": 1170.84,
+  "status.poison": 50.0,
+  "tower.0": 1217.16
+ },
+ "experiment": {
+  "_research": {
+   "intent": "Seyrek hedefte hasardan ölme ile menzil/yük sorununu ayır.",
+   "prototype": "00_telemetry"
+  },
+  "duration": 90.0,
+  "enemies": {
+   "hp": 120.0,
+   "interval": 8.0,
+   "kinds": [
+    "normal"
+   ],
+   "pack": 1.0,
+   "pack_gap": 0.25
+  },
+  "seed": 3.0,
+  "spec": {},
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "poison5{toxic_stack:[mana1]}"
+   }
+  ],
+  "warmup": 10.0,
+  "world": "classic"
+ },
+ "measured_s": 80.05,
+ "mini_summons": {},
+ "real_damage_dps": 14.99,
+ "telemetry_version": 1,
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "damage": 1217.2,
+   "dps": 15.2,
+   "path_s": 8.5,
+   "recipe": "poison5{toxic_stack:[mana1]}"
+  }
+ ]
+}

@@ -1,0 +1,468 @@
+Fire G1
+• Fire Hit: Projectile dealing 10 fire damage.
+  🔒 Burn (unlocks at G2)
+  🔒 Fire Trail (unlocks at G3)
+
+Fire G3
+• Fire Hit: Projectile dealing 12 fire damage.
+• Burn: Hits burn: 3/s × 3 s.
+• Fire Trail: Burning enemies leave a trail lasting 1 s; enemies in it take 1 fire damage/s.
+
+Fire G5
+• Fire Hit: Projectile dealing 17 fire damage.
+• Burn: Hits burn: 4.5/s × 4 s.
+• Fire Trail: Burning enemies leave a trail lasting 2 s; enemies in it take 2 fire damage/s.
+
+Ice G1
+• Ice Hit: 6 ice damage.
+  🔒 Chill (unlocks at G2)
+  🔒 Freeze (unlocks at G3)
+  🔒 Ice Shards (unlocks at G4)
+  🔒 Frost Nova (unlocks at G5)
+
+Ice G3
+• Ice Hit: 12 ice damage.
+• Chill: Slows by 30% for 2 s.
+• Freeze: Every hit adds 1 cold; at 3 cold it freezes for 1 s.
+  🔒 Ice Shards (unlocks at G4)
+  🔒 Frost Nova (unlocks at G5)
+
+Ice G5
+• Ice Hit: 26 ice damage.
+• Chill: Slows by 40% for 2.5 s.
+• Freeze: Every hit adds 1 cold; at 3 cold it freezes for 1.2 s.
+• Ice Shards: Enemies killed while frozen split into 3 shards, dealing 17 ice damage to nearby enemies.
+• Frost Nova: When an enemy freezes, enemies within 0.7 tiles also freeze for half the duration.
+
+Electric G1
+• Electric Hit: 9 electric damage.
+  🔒 Bounce (unlocks at G2)
+  🔒 Overload (unlocks at G4)
+
+Electric G3
+• Electric Hit: 10 electric damage.
+• Bounce: Bounces to 2 nearby targets (power ×0.7 per bounce).
+  🔒 Overload (unlocks at G4)
+
+Electric G5
+• Electric Hit: 12 electric damage.
+• Bounce: Bounces to 3 nearby targets (power ×0.8 per bounce).
+• Overload: Each electric hit adds 1 charge; at 3 charges: +12 electric damage and 0.4 s shock.
+
+Poison G1
+• Poison Tick: Hits poison: 5/s × 3 s.
+  🔒 Toxic Stacks (unlocks at G2)
+  🔒 Healing Suppression (unlocks at G3)
+  🔒 Contagion (unlocks at G4)
+
+Poison G3
+• Poison Tick: Hits poison: 7/s × 4 s.
+• Toxic Stacks: Poison stacks up to 3 times (+50% per stack).
+• Healing Suppression: Poisoned enemies receive 30% less healing.
+  🔒 Contagion (unlocks at G4)
+
+Poison G5
+• Poison Tick: Hits poison: 11/s × 5 s.
+• Toxic Stacks: Poison stacks up to 5 times (+50% per stack).
+• Healing Suppression: Poisoned enemies receive 40% less healing.
+• Contagion: On poisoned death, 50% of stacks spread to the nearest enemy (no explosion).
+
+Water G1
+• Water Hit: 6 water damage.
+  🔒 Soak (unlocks at G2)
+  🔒 Push (unlocks at G3)
+  🔒 Wave (unlocks at G5)
+
+Water G3
+• Water Hit: 13 water damage.
+• Soak: Wets for 3 s (wet: ×1.5 electric damage, freezes sooner, shorter burns).
+• Push: Pushes the target back 0.3 tiles along the path (×1.5 against burning targets).
+  🔒 Wave (unlocks at G5)
+
+Water G5
+• Water Hit: 22 water damage.
+• Soak: Wets for 4 s (wet: ×1.5 electric damage, freezes sooner, shorter burns).
+• Push: Pushes the target back 0.6 tiles along the path (×1.5 against burning targets).
+• Wave: Water hits become waves: 25% damage, wet and push within 0.4 tiles.
+
+Stone G1
+• Heavy Hit: 14 physical damage.
+  🔒 Armor Shred (unlocks at G2)
+  🔒 Stone Fragments (unlocks at G3)
+  🔒 Concussion (unlocks at G5)
+
+Stone G3
+• Heavy Hit: 22 physical damage.
+• Armor Shred: Reduces armor by 12% for 3 s.
+• Stone Fragments: On impact, 2 fragments carry 50% of the hit to nearby enemies.
+  🔒 Concussion (unlocks at G5)
+
+Stone G5
+• Heavy Hit: 30 physical damage.
+• Armor Shred: Reduces armor by 20% for 3 s.
+• Stone Fragments: On impact, 3 fragments carry 50% of the hit to nearby enemies.
+• Concussion: Hits stun for 0.4 s (once per target every 2 s).
+
+Light G1
+• Beam: Beam dealing 8 light damage.
+  🔒 Dazzle (unlocks at G2)
+  🔒 Pierce (unlocks at G3)
+  🔒 Illuminate (unlocks at G5)
+
+Light G3
+• Beam: Beam dealing 13 light damage.
+• Dazzle: Blinds for 1.5 s: enemy attack accuracy drops by 30%.
+• Pierce: Pierces extra targets: 1 (×0.6 per pierce).
+  🔒 Illuminate (unlocks at G5)
+
+Light G5
+• Beam: Beam dealing 21 light damage.
+• Dazzle: Blinds for 2 s: enemy attack accuracy drops by 30%.
+• Pierce: Pierces extra targets: 2 (×0.6 per pierce).
+• Illuminate: Hits illuminate for 3 s: targets take +15% damage from all towers.
+
+Blood G1
+• Bleed: Bleeding enemies take 5 damage per tile moved for 3 s. Pushes count too.
+  🔒 Intensity (unlocks at G2)
+  🔒 Rupture (unlocks at G4)
+
+Blood G3
+• Bleed: Bleeding enemies take 7.5 damage per tile moved for 4 s. Pushes count too.
+• Intensity: Repeated hits increase intensity (up to 3, +25% per level).
+  🔒 Rupture (unlocks at G4)
+
+Blood G5
+• Bleed: Bleeding enemies take 16 damage per tile moved for 5 s. Pushes count too.
+• Intensity: Repeated hits increase intensity (up to 4, +25% per level).
+• Rupture: At maximum intensity: 41 blood damage, then intensity resets.
+
+Meteor G1
+• Meteor Strike: A meteor falls on the target every 3 s: 18 impact damage.
+  🔒 Area Impact (unlocks at G2)
+  🔒 Impact Fragments (unlocks at G3)
+  🔒 Meteor Shower (unlocks at G5)
+
+Meteor G3
+• Meteor Strike: A meteor falls on the target every 3 s: 28 impact damage.
+• Area Impact: Impacts deal 60% damage within 0.6 tiles.
+• Impact Fragments: 2 fragments carry 50% damage to nearby enemies.
+  🔒 Meteor Shower (unlocks at G5)
+
+Meteor G5
+• Meteor Strike: A meteor falls on the target every 2.6 s: 32 impact damage.
+• Area Impact: Impacts deal 60% damage within 0.8 tiles.
+• Impact Fragments: 3 fragments carry 50% damage to nearby enemies.
+• Meteor Shower: 2 small meteors land around the main impact (40%).
+
+Volcano G1
+• Lava Blob: Summons a volcano for 6 s; every 2.5 s it spits a lava blob within 1.5 tiles: 17 lava damage.
+  🔒 Lava Splash (unlocks at G2)
+  🔒 Wide Eruption (unlocks at G3)
+  🔒 Lava Pool (unlocks at G4)
+
+Volcano G3
+• Lava Blob: Summons a volcano for 8 s; every 2 s it spits a lava blob within 1.5 tiles: 23 lava damage.
+• Lava Splash: Blobs splash within 0.3 tiles on impact (60%).
+• Wide Eruption: Each eruption sends 2 blobs at different targets.
+  🔒 Lava Pool (unlocks at G4)
+
+Volcano G5
+• Lava Blob: Summons a volcano for 12 s; every 1.6 s it spits a lava blob within 1.5 tiles: 39 lava damage.
+• Lava Splash: Blobs splash within 0.3 tiles on impact (60%).
+• Wide Eruption: Each eruption sends 2 blobs at different targets.
+• Lava Pool: Blobs leave a lava pool lasting 1.5 s: 3.5/s.
+
+Golem G1
+• Golem Punch: Summons a golem for 10 s; it walks to the nearest enemy and deals 8 physical damage every second.
+  🔒 Stone Skin (unlocks at G2)
+  🔒 Ground Slam (unlocks at G3)
+
+Golem G3
+• Golem Punch: Summons a golem for 12 s; it walks to the nearest enemy and deals 11 physical damage every second.
+• Stone Skin: Golems take 10% less damage.
+• Ground Slam: Every 3 hits, slams the ground within 0.6 tiles.
+
+Golem G5
+• Golem Punch: Summons a golem for 15 s; it walks to the nearest enemy and deals 25 physical damage every second.
+• Stone Skin: Golems take 10% less damage.
+• Ground Slam: Every 3 hits, slams the ground within 0.7 tiles.
+
+Hive G1
+• Beetle Bite: Creates a hive for 10 s; up to 2 beetles, 3.5 damage per bite.
+  🔒 Brood (unlocks at G2)
+  🔒 Swarm Focus (unlocks at G3)
+
+Hive G3
+• Beetle Bite: Creates a hive for 12 s; up to 3 beetles, 5 damage per bite.
+• Brood: Beetles that kill spawn another beetle (up to +2).
+• Swarm Focus: Beetles attack a single marked target together.
+
+Hive G5
+• Beetle Bite: Creates a hive for 16 s; up to 5 beetles, 9 damage per bite.
+• Brood: Beetles that kill spawn another beetle (up to +2).
+• Swarm Focus: Beetles attack a single marked target together.
+
+Mana G1
+• Mana Siphon: 4.5 mana damage; 60% of damage in this event becomes mana. When grafted, also converts the base rune's damage on that ability.
+  🔒 Mana Mark (unlocks at G3)
+  🔒 Crystallize (unlocks at G5)
+
+Mana G3
+• Mana Siphon: 10 mana damage; 75% of damage in this event becomes mana. When grafted, also converts the base rune's damage on that ability.
+• Mana Mark: Hits mark for 4 s: 20% of all damage from any tower in a 1-tile radius becomes mana.
+  🔒 Crystallize (unlocks at G5)
+
+Mana G5
+• Mana Siphon: 22 mana damage; 100% of damage in this event becomes mana. When grafted, also converts the base rune's damage on that ability.
+• Mana Mark: Hits mark for 5 s: 30% of all damage from any tower in a 1.4-tile radius becomes mana.
+• Crystallize: Marked enemies drop +2 mana stones on death.
+
+ice1{ice_hit:[meteor2{meteor_strike:[water4{push:[stone2,light2]}]}]}
+Ice G1  · 4 grafts, depth 3
+• Ice Hit: 6 ice damage.
+    ↳ Meteor G2 — on every hit: 18.2 impact damage; 0.5-tile area (42%)
+        ✗ Meteor Call not carried: Meteor calls cannot be grafted; only impact damage is carried.
+        ✗ Meteor G2: 'Impact Fragments' unavailable (Meteor unlocks it at G3)
+        [Meteor · Meteor Strike]
+        ↳ Water G4 — on every impact: 9.8 water damage; wet for 3 s; push back 0.3 tiles
+            ✗ Water G4: 'Wave' unavailable (Water unlocks it at G5)
+            [Water · Push]
+            ↳ Stone G2 — when pushed: 6.9 physical damage; armor −4.9% (3 s)
+                ✗ Stone G2: 'Stone Fragments' unavailable (Stone unlocks it at G3)
+            ↳ Light G2 — when pushed: 4.1 light damage; blind for 1.5 s
+                ✗ Light G2: 'Pierce' unavailable (Light unlocks it at G3)
+  🔒 Chill (unlocks at G2)
+  🔒 Freeze (unlocks at G3)
+  🔒 Ice Shards (unlocks at G4)
+  🔒 Frost Nova (unlocks at G5)
+
+stone1{stone_hit:[water3{push:[blood2{intensity:[hive3]},volcano2{lava_blob:[meteor1,hive3]}]},mana2{mana_siphon:[water1{water_hit:[light4,golem4]},golem5{stone_skin:[stone3,mana2]}]}]}
+Stone G1  · 13 grafts, depth 3
+• Heavy Hit: 14 physical damage.
+    ↳ Water G3 — on every hit: 9.1 water damage; wet for 3 s; push back 0.3 tiles
+        ✗ Water G3: 'Wave' unavailable (Water unlocks it at G5)
+        [Water · Push]
+        ↳ Blood G2 — when pushed: bleed 2.7/tile (4 s), up to 3 intensity
+            ✗ Blood G2: 'Rupture' unavailable (Blood unlocks it at G4)
+            [Blood · Intensity]
+            ↳ Hive G3 — at threshold: 1.7 physical damage
+                ✗ Hive Summon not carried: Summons cannot be grafted (v4 §17.2).
+        ↳ Volcano G2 — when pushed: 10.3 lava damage
+            ✗ Volcano Summon not carried: Summons cannot be grafted; a volcano is summoned only when Volcano is the base rune (v4 §17.2).
+            ✗ Area Impact not carried: Area Impact is incompatible with 'when pushed'
+            ✗ Volcano G2: 'Wide Eruption' unavailable (Volcano unlocks it at G3)
+            [Volcano · Lava Blob]
+            ↳ Meteor G1 — on each summon attack: 6.2 impact damage
+                ✗ Meteor Call not carried: Meteor calls cannot be grafted; only impact damage is carried.
+                ✗ Meteor G1: 'Area Impact' unavailable (Meteor unlocks it at G2)
+            ↳ Hive G3 — on each summon attack: 1.7 physical damage
+                ✗ Hive Summon not carried: Summons cannot be grafted (v4 §17.2).
+    ↳ Mana G2 — on every hit: 4.5 mana damage; 49% of damage in this event becomes mana
+        ✗ Mana G2: 'Mana Mark' unavailable (Mana unlocks it at G3)
+        [Mana · Mana Siphon]
+        ↳ Water G1 — on every hit: 2.9 water damage
+            ✗ Water G1: 'Soak' unavailable (Water unlocks it at G2)
+            [Water · Water Hit]
+            ↳ Light G4 — on every hit: 5.5 light damage; blind for 2 s; pierce: 2 (×0.2)
+                ✗ Light G4: 'Illuminate' unavailable (Light unlocks it at G5)
+            ↳ Golem G4 — on every hit: 5.8 physical damage
+                ✗ Golem Summon not carried: Summons cannot be grafted (v4 §17.2).
+                ✗ Armor not carried: Armor is incompatible with 'on every hit'
+        ↳ Golem G5 — on every hit: 12.2 physical damage
+            ✗ Golem Summon not carried: Summons cannot be grafted (v4 §17.2).
+            ✗ Armor not carried: Armor is incompatible with 'on every hit'
+            [Golem · Stone Skin]
+            ↳ Stone G3 — when the golem takes damage: no contribution
+                ✗ Damage not carried: Damage is incompatible with 'when the golem takes damage'
+                ✗ Status not carried: Status is incompatible with 'when the golem takes damage'
+                ✗ Fragments not carried: Fragments is incompatible with 'when the golem takes damage'
+                ✗ Stone G3: 'Concussion' unavailable (Stone unlocks it at G5)
+            ↳ Mana G2 — when the golem takes damage: no contribution
+                ✗ Damage not carried: Damage is incompatible with 'when the golem takes damage'
+                ✗ Mana Siphon not carried: Mana Siphon is incompatible with 'when the golem takes damage'
+                ✗ Mana G2: 'Mana Mark' unavailable (Mana unlocks it at G3)
+  🔒 Armor Shred (unlocks at G2)
+  🔒 Stone Fragments (unlocks at G3)
+  🔒 Concussion (unlocks at G5)
+
+blood1{bleed:[hive2{brood:[meteor1{meteor_strike:[stone2,hive4]},hive5{beetle_bite:[ice2]}]}]}
+Blood G1  · 6 grafts, depth 3
+• Bleed: Bleeding enemies take 5 damage per tile moved for 3 s. Pushes count too.
+    ↳ Hive G2 — per tile moved: 1.1 physical damage
+        ✗ Hive Summon not carried: Summons cannot be grafted (v4 §17.2).
+        ✗ Hive G2: 'Swarm Focus' unavailable (Hive unlocks it at G3)
+        [Hive · Brood]
+        ↳ Meteor G1 — on spawn (0.3 tiles): no contribution
+            ✗ Meteor Call not carried: Meteor calls cannot be grafted; only impact damage is carried.
+            ✗ Meteor G1: 'Area Impact' unavailable (Meteor unlocks it at G2)
+            [Meteor · Meteor Strike]
+            ↳ Stone G2 — on every impact: no contribution
+                ✗ Stone G2: 'Stone Fragments' unavailable (Stone unlocks it at G3)
+            ↳ Hive G4 — on every impact: no contribution
+                ✗ Hive Summon not carried: Summons cannot be grafted (v4 §17.2).
+        ↳ Hive G5 — on spawn (0.3 tiles): no contribution
+            ✗ Hive Summon not carried: Summons cannot be grafted (v4 §17.2).
+            [Hive · Beetle Bite]
+            ↳ Ice G2 — on each summon attack: no contribution
+                ✗ Ice G2: 'Freeze' unavailable (Ice unlocks it at G3)
+  🔒 Intensity (unlocks at G2)
+  🔒 Rupture (unlocks at G4)
+
+hive5{brood:[volcano2{lava_blob:[electric2{chain:[stone2]},stone5{fragments:[light2]}]}]}
+Hive G5  · 5 grafts, depth 3
+• Beetle Bite: Creates a hive for 16 s; up to 5 beetles, 9 damage per bite.
+• Brood: Beetles that kill spawn another beetle (up to +2).
+    ↳ Volcano G2 — on spawn (0.3 tiles): 14.7 lava damage
+        ✗ Volcano Summon not carried: Summons cannot be grafted; a volcano is summoned only when Volcano is the base rune (v4 §17.2).
+        ✗ Area Impact not carried: Area Impact is incompatible with 'on spawn (0.3 tiles)'
+        ✗ Volcano G2: 'Wide Eruption' unavailable (Volcano unlocks it at G3)
+        [Volcano · Lava Blob]
+        ↳ Electric G2 — on each summon attack: 4.7 electric damage; lava blob hops between enemies: targets hit 1 (×0.3 per bounce)
+            ✗ Electric G2: 'Overload' unavailable (Electric unlocks it at G4)
+            [Electric · Bounce]
+            ↳ Stone G2 — on each new target: 4.1 physical damage; armor −4.9% (3 s)
+                ✗ Stone G2: 'Stone Fragments' unavailable (Stone unlocks it at G3)
+        ↳ Stone G5 — on each summon attack: 14.7 physical damage; armor −14.4% (3 s); 3 fragments (24.5%); stun for 0.4 s
+            [Stone · Stone Fragments]
+            ↳ Light G2 — on each new target: 2.5 light damage; blind for 1.5 s
+                ✗ Light G2: 'Pierce' unavailable (Light unlocks it at G3)
+• Swarm Focus: Beetles attack a single marked target together.
+
+poison2{toxic_stack:[fire3{fire_trail:[fire2{burn:[electric2]}]}]}
+Poison G2  · 3 grafts, depth 3
+• Poison Tick: Hits poison: 5.5/s × 4 s.
+• Toxic Stacks: Poison stacks up to 3 times (+50% per stack).
+    ↳ Fire G3 — at threshold: 8.4 fire damage; burn 2.1/s × 3 s, leaves a fire trail 0.7/s (1 s)
+        [Fire · Fire Trail]
+        ↳ Fire G2 — inside the field (every second): 1.1 fire damage; burn 1.2/s × 3 s
+            ✗ Fire G2: 'Fire Trail' unavailable (Fire unlocks it at G3)
+            [Fire · Burn]
+            ↳ Electric G2 — on every tick: 1.1 electric damage; status jumps to a neighbor: targets hit 1 (×0.2 per bounce)
+                ✗ Electric G2: 'Overload' unavailable (Electric unlocks it at G4)
+  🔒 Healing Suppression (unlocks at G3)
+  🔒 Contagion (unlocks at G4)
+
+stone2{stone_hit:[water2{water_hit:[water5{wave:[fire1]},water1{water_hit:[stone1]}]},hive4{beetle_bite:[blood5{rupture:[ice3]}]}]}
+Stone G2  · 8 grafts, depth 3
+• Heavy Hit: 20 physical damage.
+    ↳ Water G2 — on every hit: 6.3 water damage; wet for 3 s
+        ✗ Water G2: 'Push' unavailable (Water unlocks it at G3)
+        [Water · Water Hit]
+        ↳ Water G5 — on every hit: 10.8 water damage; wet for 4 s; push back 0.4 tiles; 0.4-tile area (12.2%)
+            [Water · Wave]
+            ↳ Fire G1 — on each target in the area: 2.1 fire damage
+                ✗ Fire G1: 'Burn' unavailable (Fire unlocks it at G2)
+        ↳ Water G1 — on every hit: 1.5 water damage
+            ✗ Water G1: 'Soak' unavailable (Water unlocks it at G2)
+            [Water · Water Hit]
+            ↳ Stone G1 — on every hit: 4.8 physical damage
+                ✗ Stone G1: 'Armor Shred' unavailable (Stone unlocks it at G2)
+    ↳ Hive G4 — on every hit: 4.5 physical damage
+        ✗ Hive Summon not carried: Summons cannot be grafted (v4 §17.2).
+        [Hive · Beetle Bite]
+        ↳ Blood G5 — on each summon attack: bleed 7.8/tile (5 s), up to 4 intensity, at maximum intensity: rupture 20.1
+            [Blood · Rupture]
+            ↳ Ice G3 — on every impact: 4.1 ice damage; 18.4% slow (2 s); freeze for 1 s at 3 cold
+                ✗ Ice G3: 'Ice Shards' unavailable (Ice unlocks it at G4)
+• Armor Shred: Reduces armor by 8% for 3 s.
+  🔒 Stone Fragments (unlocks at G3)
+  🔒 Concussion (unlocks at G5)
+
+water4{push:[ice2{chill:[volcano5{lava_blob:[meteor3,mana1]}]},volcano3{splash:[meteor3{meteor_strike:[light3]},hive3{beetle_bite:[stone1]}]}]}
+Water G4  · 9 grafts, depth 3
+• Water Hit: 20 water damage.
+• Soak: Wets for 3 s (wet: ×1.5 electric damage, freezes sooner, shorter burns).
+• Push: Pushes the target back 0.5 tiles along the path (×1.5 against burning targets).
+    ↳ Ice G2 — when pushed: 6.3 ice damage; 21.2% slow (1.8 s)
+        ✗ Ice G2: 'Freeze' unavailable (Ice unlocks it at G3)
+        [Ice · Chill]
+        ↳ Volcano G5 — on status application: 9.6 lava damage
+            ✗ Volcano Summon not carried: Summons cannot be grafted; a volcano is summoned only when Volcano is the base rune (v4 §17.2).
+            ✗ Area Impact not carried: Area Impact is incompatible with 'on status application'
+            ✗ Ground Field not carried: Ground Field is incompatible with 'on status application'
+            [Volcano · Lava Blob]
+            ↳ Meteor G3 — on each summon attack: 4.8 impact damage; 0.6-tile area (20.6%); 2 fragments (17.1%)
+                ✗ Meteor Call not carried: Meteor calls cannot be grafted; only impact damage is carried.
+                ✗ Meteor G3: 'Meteor Shower' unavailable (Meteor unlocks it at G5)
+            ↳ Mana G1 — on each summon attack: 0.8 mana damage; 20.6% of damage in this event becomes mana
+                ✗ Mana G1: 'Mana Mark' unavailable (Mana unlocks it at G3)
+    ↳ Volcano G3 — when pushed: 16.1 lava damage
+        ✗ Volcano Summon not carried: Summons cannot be grafted; a volcano is summoned only when Volcano is the base rune (v4 §17.2).
+        ✗ Area Impact not carried: Area Impact is incompatible with 'when pushed'
+        ✗ Volcano G3: 'Lava Pool' unavailable (Volcano unlocks it at G4)
+        [Volcano · Lava Splash]
+        ↳ Meteor G3 — on each target in the area: no contribution
+            ✗ Meteor Call not carried: Meteor calls cannot be grafted; only impact damage is carried.
+            ✗ Area Impact not carried: Area Impact is incompatible with 'on each target in the area'
+            ✗ Meteor G3: 'Meteor Shower' unavailable (Meteor unlocks it at G5)
+            [Meteor · Meteor Strike]
+            ↳ Light G3 — on every impact: no contribution
+                ✗ Pierce not carried: Pierce is incompatible with 'on every impact'
+                ✗ Light G3: 'Illuminate' unavailable (Light unlocks it at G5)
+        ↳ Hive G3 — on each target in the area: no contribution
+            ✗ Hive Summon not carried: Summons cannot be grafted (v4 §17.2).
+            [Hive · Beetle Bite]
+            ↳ Stone G1 — on each summon attack: no contribution
+                ✗ Stone G1: 'Armor Shred' unavailable (Stone unlocks it at G2)
+  🔒 Wave (unlocks at G5)
+
+stone3{fragments:[stone2{armor_shred:[hive3{beetle_bite:[mana5]}]}]}
+Stone G3  · 3 grafts, depth 3
+• Heavy Hit: 22 physical damage.
+• Armor Shred: Reduces armor by 12% for 3 s.
+• Stone Fragments: On impact, 2 fragments carry 50% of the hit to nearby enemies.
+    ↳ Stone G2 — on each new target: 8.4 physical damage; armor −6.8% (3 s)
+        ✗ Stone G2: 'Stone Fragments' unavailable (Stone unlocks it at G3)
+        [Stone · Armor Shred]
+        ↳ Hive G3 — on status application: 1.2 physical damage
+            ✗ Hive Summon not carried: Summons cannot be grafted (v4 §17.2).
+            [Hive · Beetle Bite]
+            ↳ Mana G5 — on each summon attack: 3.8 mana damage; 34.3% of damage in this event becomes mana; mana mark for 5 s: 10.3% of damage in a 1.4-tile radius becomes mana, +2 mana stones on death
+  🔒 Concussion (unlocks at G5)
+
+golem5{ground_slam:[golem2{golem_punch:[ice3{chill:[fire5]},water4{push:[water4]}]}]}
+Golem G5  · 5 grafts, depth 3
+• Golem Punch: Summons a golem for 15 s; it walks to the nearest enemy and deals 25 physical damage every second.
+• Stone Skin: Golems take 10% less damage.
+• Ground Slam: Every 3 hits, slams the ground within 0.7 tiles.
+    ↳ Golem G2 — on each target in the area: 4.2 physical damage
+        ✗ Golem Summon not carried: Summons cannot be grafted (v4 §17.2).
+        ✗ Armor not carried: Armor is incompatible with 'on each target in the area'
+        ✗ Golem G2: 'Ground Slam' unavailable (Golem unlocks it at G3)
+        [Golem · Golem Punch]
+        ↳ Ice G3 — on each summon attack: 3.5 ice damage; 21.7% slow (2 s); freeze for 1 s at 3 cold
+            ✗ Ice G3: 'Ice Shards' unavailable (Ice unlocks it at G4)
+            [Ice · Chill]
+            ↳ Fire G5 — on status application: 2.9 fire damage; burn 1.5/s × 4 s, leaves a fire trail 0.7/s (2 s)
+        ↳ Water G4 — on each summon attack: 5.9 water damage; wet for 3 s; push back 0.3 tiles
+            ✗ Water G4: 'Wave' unavailable (Water unlocks it at G5)
+            [Water · Push]
+            ↳ Water G4 — when pushed: 6.9 water damage; wet for 3 s
+                ✗ Push not carried: Push is incompatible with 'when pushed'
+                ✗ Water G4: 'Wave' unavailable (Water unlocks it at G5)
+
+meteor5{meteor_area:[meteor5{meteor_strike:[volcano5{splash:[electric3]},volcano1{lava_blob:[poison3,stone4]}]}]}
+Meteor G5  · 6 grafts, depth 3
+• Meteor Strike: A meteor falls on the target every 2.6 s: 32 impact damage.
+• Area Impact: Impacts deal 60% damage within 0.8 tiles.
+    ↳ Meteor G5 — on each target in the area: 13.4 impact damage; 3 fragments (35%)
+        ✗ Meteor Call not carried: Meteor calls cannot be grafted; only impact damage is carried.
+        ✗ Area Impact not carried: Area Impact is incompatible with 'on each target in the area'
+        ✗ Small Meteors not carried: Small Meteors is incompatible with 'on each target in the area'
+        [Meteor · Meteor Strike]
+        ↳ Volcano G5 — on every impact: 11.5 lava damage; 0.3-tile area (29.4%); lava pool for 1.5 s (1.7 lava damage/s)
+            ✗ Volcano Summon not carried: Summons cannot be grafted; a volcano is summoned only when Volcano is the base rune (v4 §17.2).
+            [Volcano · Lava Splash]
+            ↳ Electric G3 — on each target in the area: 2.1 electric damage
+                ✗ Bounce not carried: Bounce is incompatible with 'on each target in the area'
+                ✗ Electric G3: 'Overload' unavailable (Electric unlocks it at G4)
+        ↳ Volcano G1 — on every impact: 2.5 lava damage
+            ✗ Volcano Summon not carried: Summons cannot be grafted; a volcano is summoned only when Volcano is the base rune (v4 §17.2).
+            ✗ Volcano G1: 'Lava Splash' unavailable (Volcano unlocks it at G2)
+            [Volcano · Lava Blob]
+            ↳ Poison G3 — on each summon attack: poison 2.4/s × 4 s, up to 3 stacks, healing −30%
+                ✗ Poison G3: 'Contagion' unavailable (Poison unlocks it at G4)
+            ↳ Stone G4 — on each summon attack: 5.8 physical damage; armor −9.8% (3 s); 2 fragments (17.1%)
+                ✗ Stone G4: 'Concussion' unavailable (Stone unlocks it at G5)
+• Impact Fragments: 3 fragments carry 50% damage to nearby enemies.
+• Meteor Shower: 2 small meteors land around the main impact (40%).

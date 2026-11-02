@@ -1,0 +1,364 @@
+{
+  "engine": "4.7.2.stable.arch_linux.ed1daf0bf",
+  "method": "Each default-enabled GDScript warning promoted individually to Error at engine startup; diagnostic multisets compared by file/message, ignoring shifted line numbers. Default-disabled categories stay disabled for this audit.",
+  "categories": {
+    "assert_always_false": {
+      "baseline-check": [],
+      "check": []
+    },
+    "assert_always_true": {
+      "baseline-check": [],
+      "check": []
+    },
+    "confusable_capture_reassignment": {
+      "baseline-check": [],
+      "check": []
+    },
+    "confusable_identifier": {
+      "baseline-check": [],
+      "check": []
+    },
+    "confusable_local_declaration": {
+      "baseline-check": [
+        {
+          "file": "scripts/map_gen.gd",
+          "message": "The variable \"path\" is declared below in the parent block.",
+          "count": 1
+        },
+        {
+          "file": "scripts/map_gen.gd",
+          "message": "The variable \"rect\" is declared below in the parent block.",
+          "count": 1
+        }
+      ],
+      "check": [
+        {
+          "file": "scripts/map_gen.gd",
+          "message": "The variable \"path\" is declared below in the parent block.",
+          "count": 1
+        },
+        {
+          "file": "scripts/map_gen.gd",
+          "message": "The variable \"rect\" is declared below in the parent block.",
+          "count": 1
+        }
+      ]
+    },
+    "confusable_local_usage": {
+      "baseline-check": [],
+      "check": []
+    },
+    "confusable_temporary_modification": {
+      "baseline-check": [],
+      "check": []
+    },
+    "constant_used_as_function": {
+      "baseline-check": [],
+      "check": []
+    },
+    "deprecated_keyword": {
+      "baseline-check": [],
+      "check": []
+    },
+    "empty_file": {
+      "baseline-check": [],
+      "check": []
+    },
+    "enum_variable_without_default": {
+      "baseline-check": [],
+      "check": []
+    },
+    "function_used_as_property": {
+      "baseline-check": [],
+      "check": []
+    },
+    "get_node_default_without_onready": {
+      "baseline-check": [],
+      "check": []
+    },
+    "incompatible_ternary": {
+      "baseline-check": [],
+      "check": []
+    },
+    "inference_on_variant": {
+      "baseline-check": [],
+      "check": []
+    },
+    "int_as_enum_without_cast": {
+      "baseline-check": [],
+      "check": []
+    },
+    "int_as_enum_without_match": {
+      "baseline-check": [],
+      "check": []
+    },
+    "integer_division": {
+      "baseline-check": [
+        {
+          "file": "scripts/combat.gd",
+          "message": "Integer division. Decimal part will be discarded.",
+          "count": 1
+        },
+        {
+          "file": "scripts/game.gd",
+          "message": "Integer division. Decimal part will be discarded.",
+          "count": 3
+        },
+        {
+          "file": "scripts/map_gen.gd",
+          "message": "Integer division. Decimal part will be discarded.",
+          "count": 12
+        },
+        {
+          "file": "ui/style.gd",
+          "message": "Integer division. Decimal part will be discarded.",
+          "count": 1
+        }
+      ],
+      "check": [
+        {
+          "file": "scripts/combat.gd",
+          "message": "Integer division. Decimal part will be discarded.",
+          "count": 1
+        },
+        {
+          "file": "scripts/game.gd",
+          "message": "Integer division. Decimal part will be discarded.",
+          "count": 3
+        },
+        {
+          "file": "scripts/map_gen.gd",
+          "message": "Integer division. Decimal part will be discarded.",
+          "count": 12
+        }
+      ]
+    },
+    "missing_tool": {
+      "baseline-check": [],
+      "check": []
+    },
+    "narrowing_conversion": {
+      "baseline-check": [],
+      "check": []
+    },
+    "native_method_override": {
+      "baseline-check": [],
+      "check": []
+    },
+    "onready_with_export": {
+      "baseline-check": [],
+      "check": []
+    },
+    "property_used_as_function": {
+      "baseline-check": [],
+      "check": []
+    },
+    "redundant_await": {
+      "baseline-check": [],
+      "check": []
+    },
+    "redundant_static_unload": {
+      "baseline-check": [],
+      "check": []
+    },
+    "shadowed_global_identifier": {
+      "baseline-check": [
+        {
+          "file": "scripts/map_gen.gd",
+          "message": "The function parameter \"seed\" has the same name as a built-in function.",
+          "count": 1
+        },
+        {
+          "file": "ui/craft_table.gd",
+          "message": "The variable \"abs\" has the same name as a built-in function.",
+          "count": 1
+        }
+      ],
+      "check": [
+        {
+          "file": "scripts/map_gen.gd",
+          "message": "The function parameter \"seed\" has the same name as a built-in function.",
+          "count": 1
+        },
+        {
+          "file": "ui/craft_table.gd",
+          "message": "The variable \"abs\" has the same name as a built-in function.",
+          "count": 1
+        }
+      ]
+    },
+    "shadowed_variable": {
+      "baseline-check": [],
+      "check": []
+    },
+    "shadowed_variable_base_class": {
+      "baseline-check": [
+        {
+          "file": "scripts/game.gd",
+          "message": "The local function parameter \"name\" is shadowing an already-declared property in the base class \"Node\".",
+          "count": 1
+        },
+        {
+          "file": "scripts/game.gd",
+          "message": "The local variable \"show\" is shadowing an already-declared method in the base class \"Node3D\".",
+          "count": 1
+        },
+        {
+          "file": "scripts/grid_overlay.gd",
+          "message": "The local variable \"set\" is shadowing an already-declared method in the base class \"Object\".",
+          "count": 1
+        },
+        {
+          "file": "scripts/rune_lib.gd",
+          "message": "The local function parameter \"reference\" is shadowing an already-declared method in the base class \"RefCounted\".",
+          "count": 1
+        },
+        {
+          "file": "scripts/vfx.gd",
+          "message": "The local function parameter \"name\" is shadowing an already-declared property in the base class \"Node\".",
+          "count": 1
+        },
+        {
+          "file": "scripts/vfx.gd",
+          "message": "The local function parameter \"scale\" is shadowing an already-declared property in the base class \"Node3D\".",
+          "count": 1
+        },
+        {
+          "file": "ui/hud.gd",
+          "message": "The local function parameter \"name\" is shadowing an already-declared property in the base class \"Node\".",
+          "count": 2
+        },
+        {
+          "file": "ui/hud.gd",
+          "message": "The local function parameter \"owner\" is shadowing an already-declared property in the base class \"Node\".",
+          "count": 4
+        },
+        {
+          "file": "ui/world_input.gd",
+          "message": "The local variable \"name\" is shadowing an already-declared property in the base class \"Node\".",
+          "count": 1
+        }
+      ],
+      "check": [
+        {
+          "file": "scripts/game.gd",
+          "message": "The local function parameter \"name\" is shadowing an already-declared property in the base class \"Node\".",
+          "count": 1
+        },
+        {
+          "file": "scripts/game.gd",
+          "message": "The local variable \"show\" is shadowing an already-declared method in the base class \"Node3D\".",
+          "count": 1
+        },
+        {
+          "file": "scripts/grid_overlay.gd",
+          "message": "The local variable \"set\" is shadowing an already-declared method in the base class \"Object\".",
+          "count": 1
+        },
+        {
+          "file": "scripts/rune_lib.gd",
+          "message": "The local function parameter \"reference\" is shadowing an already-declared method in the base class \"RefCounted\".",
+          "count": 1
+        },
+        {
+          "file": "scripts/vfx.gd",
+          "message": "The local function parameter \"name\" is shadowing an already-declared property in the base class \"Node\".",
+          "count": 1
+        },
+        {
+          "file": "scripts/vfx.gd",
+          "message": "The local function parameter \"scale\" is shadowing an already-declared property in the base class \"Node3D\".",
+          "count": 1
+        },
+        {
+          "file": "ui/hud.gd",
+          "message": "The local function parameter \"name\" is shadowing an already-declared property in the base class \"Node\".",
+          "count": 2
+        },
+        {
+          "file": "ui/hud.gd",
+          "message": "The local function parameter \"owner\" is shadowing an already-declared property in the base class \"Node\".",
+          "count": 4
+        },
+        {
+          "file": "ui/world_input.gd",
+          "message": "The local variable \"name\" is shadowing an already-declared property in the base class \"Node\".",
+          "count": 1
+        }
+      ]
+    },
+    "standalone_expression": {
+      "baseline-check": [],
+      "check": []
+    },
+    "standalone_ternary": {
+      "baseline-check": [],
+      "check": []
+    },
+    "static_called_on_instance": {
+      "baseline-check": [],
+      "check": []
+    },
+    "unassigned_variable": {
+      "baseline-check": [],
+      "check": []
+    },
+    "unassigned_variable_op_assign": {
+      "baseline-check": [],
+      "check": []
+    },
+    "unreachable_code": {
+      "baseline-check": [],
+      "check": []
+    },
+    "unreachable_pattern": {
+      "baseline-check": [],
+      "check": []
+    },
+    "unsafe_void_return": {
+      "baseline-check": [],
+      "check": []
+    },
+    "unused_local_constant": {
+      "baseline-check": [],
+      "check": []
+    },
+    "unused_parameter": {
+      "baseline-check": [
+        {
+          "file": "scripts/combat.gd",
+          "message": "The parameter \"carrier\" is never used in the function \"run_event()\". If this is intended, prefix it with an underscore: \"_carrier\".",
+          "count": 1
+        },
+        {
+          "file": "scripts/vfx.gd",
+          "message": "The parameter \"d\" is never used in the function \"push()\". If this is intended, prefix it with an underscore: \"_d\".",
+          "count": 1
+        },
+        {
+          "file": "scripts/world_builder.gd",
+          "message": "The parameter \"apron\" is never used in the function \"_build_curve()\". If this is intended, prefix it with an underscore: \"_apron\".",
+          "count": 1
+        }
+      ],
+      "check": []
+    },
+    "unused_private_class_variable": {
+      "baseline-check": [],
+      "check": []
+    },
+    "unused_signal": {
+      "baseline-check": [],
+      "check": []
+    },
+    "unused_variable": {
+      "baseline-check": [],
+      "check": []
+    }
+  },
+  "new_warnings": [],
+  "elapsed_seconds": 40.78,
+  "default_enabled_categories_checked": 41,
+  "original_warnings": 37,
+  "cleaned_warnings": 33
+}

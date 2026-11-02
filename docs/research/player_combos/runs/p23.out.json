@@ -1,0 +1,67 @@
+{
+ "damage": {
+  "dps": 29.12,
+  "total": 4222.3
+ },
+ "density": {
+  "alive_avg": 15.44,
+  "enemies_in_tower_range_avg": 4.3,
+  "gap_tiles_avg": 1.1,
+  "neighbours_within_chain_range_avg": 5.73
+ },
+ "enemies": {
+  "alive_end": 31,
+  "hp_base": -1.0,
+  "kill_rate_per_s": 0.06,
+  "killed": 8,
+  "leaked": 26,
+  "spawned": 65,
+  "wave_reached": 14
+ },
+ "events": {
+  "dmg.fire": 2714.24,
+  "dmg.water": 1508.1,
+  "kill": 8.0,
+  "leak": 26.0,
+  "prop.AreaImpact.run": 55.0,
+  "push": 144.0,
+  "status.burn": 144.0,
+  "status.wet": 144.0,
+  "tower.0": 4222.34
+ },
+ "experiment": {
+  "duration": 150.0,
+  "enemies": {
+   "break": 3.0,
+   "from": 13.0,
+   "mode": "waves"
+  },
+  "seed": 3.0,
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "water5{push:[fire5]}"
+   }
+  ],
+  "warmup": 5.0,
+  "world": "classic"
+ },
+ "measured_s": 145.0,
+ "mini_summons": {},
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "cost_mana": 1820,
+   "cost_rune_nodes": 2,
+   "damage": 4222.3,
+   "dps": 29.12,
+   "path_s": 8.5,
+   "recipe": "water5{push:[fire5]}",
+   "tower_stones": 4
+  }
+ ]
+}

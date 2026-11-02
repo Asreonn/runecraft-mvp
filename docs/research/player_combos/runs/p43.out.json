@@ -1,0 +1,105 @@
+{
+ "damage": {
+  "dps": 40.79,
+  "total": 5913.9
+ },
+ "density": {
+  "alive_avg": 10.99,
+  "enemies_in_tower_range_avg": 2.8,
+  "gap_tiles_avg": 1.77,
+  "neighbours_within_chain_range_avg": 5.16
+ },
+ "enemies": {
+  "alive_end": 0,
+  "hp_base": -1.0,
+  "kill_rate_per_s": 0.07,
+  "killed": 10,
+  "leaked": 25,
+  "spawned": 35,
+  "wave_reached": 15
+ },
+ "events": {
+  "dmg.light": 1807.62,
+  "dmg.physical": 4106.23,
+  "kill": 10.0,
+  "leak": 25.0,
+  "prop.Pierce.run": 52.0,
+  "prop.SpawnFragments.run": 30.0,
+  "status.blind": 119.0,
+  "status.lit": 119.0,
+  "status.shred": 87.0,
+  "status.stun": 87.0,
+  "tower.0": 1807.62,
+  "tower.1": 1799.21,
+  "tower.2": 2307.01
+ },
+ "experiment": {
+  "duration": 150.0,
+  "enemies": {
+   "break": 3.0,
+   "from": 15.0,
+   "mode": "waves"
+  },
+  "seed": 3.0,
+  "speed": 3.0,
+  "towers": [
+   {
+    "at": 8.0,
+    "recipe": "light5"
+   },
+   {
+    "at": 11.0,
+    "recipe": "stone5"
+   },
+   {
+    "at": 14.0,
+    "recipe": "hive5"
+   }
+  ],
+  "warmup": 5.0,
+  "world": "classic"
+ },
+ "measured_s": 145.0,
+ "mini_summons": {},
+ "towers": [
+  {
+   "cell": [
+    0,
+    8
+   ],
+   "cost_mana": 900,
+   "cost_rune_nodes": 1,
+   "damage": 1807.6,
+   "dps": 12.47,
+   "path_s": 8.5,
+   "recipe": "light5",
+   "tower_stones": 4
+  },
+  {
+   "cell": [
+    0,
+    5
+   ],
+   "cost_mana": 900,
+   "cost_rune_nodes": 1,
+   "damage": 1799.2,
+   "dps": 12.41,
+   "path_s": 11.4,
+   "recipe": "stone5",
+   "tower_stones": 5
+  },
+  {
+   "cell": [
+    2,
+    3
+   ],
+   "cost_mana": 1220,
+   "cost_rune_nodes": 1,
+   "damage": 2307.0,
+   "dps": 15.91,
+   "path_s": 14.4,
+   "recipe": "hive5",
+   "tower_stones": 6
+  }
+ ]
+}

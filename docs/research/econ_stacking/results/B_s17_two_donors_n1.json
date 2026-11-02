@@ -1,0 +1,579 @@
+{
+	"config": {
+		"count": 1.0,
+		"id": "B_s17_two_donors_n1",
+		"output": "/home/asreonn/uwu/Scripts/games/godot/project-TD/docs/research/econ_stacking/results/B_s17_two_donors_n1.json",
+		"placement": "front",
+		"recipe": "fire3{fire_hit:[mana3,mana3]}",
+		"section": "B",
+		"seed": 17.0,
+		"waves": 8.0
+	},
+	"engine": "4.7.2-stable (arch_linux)",
+	"final": {
+		"damage_by_tower": {
+			"0": 1225.90981091889,
+			"1": 551.850646744489,
+			"2": 257.609576654552,
+			"3": 3196.30679732023
+		},
+		"damage_nominal": 5634.08749999999,
+		"damage_real": 5231.67683163815,
+		"frames": 7758,
+		"hp": 20,
+		"income_by_reason": {
+			"mark": 211.191823976149,
+			"siphon": 1971.61906178455
+		},
+		"income_by_source": {
+			"3|r.fire_hit0.mana3": 1146.6016257178,
+			"3|r.fire_hit1.mana3": 1036.2092600429
+		},
+		"income_by_tower": {
+			"3": 2182.81088576071
+		},
+		"kills": 121,
+		"mana_by_reason": {
+			"kill": 242.0,
+			"mark": 211.191823976149,
+			"siphon": 1971.61906178455
+		},
+		"requested_by_source": {
+			"3|r.fire_hit0.mana3": 1649.61034677978,
+			"3|r.fire_hit1.mana3": 1413.80527364652
+		},
+		"rune_mana": 2182.81088576071,
+		"state": "build",
+		"stones_gained": 166,
+		"time": 387.850000000054,
+		"total_mana": 3713.36088576121,
+		"wave": 8
+	},
+	"mode": "full production game + VFX + wave loop; observation-only subclasses",
+	"path_cells": 47,
+	"path_length_tiles": 58.3693199157715,
+	"placements": [
+		{
+			"cell": [
+				7,
+				4
+			],
+			"compiled": {
+				"canonical": "fire3",
+				"notes": [],
+				"ops": [
+					{
+						"abilities": [
+							"fire_hit"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "Damage",
+						"grade": 3,
+						"params": {
+							"amount": 12.0,
+							"element": "fire"
+						},
+						"rune": "fire",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.fire3.hit",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"burn",
+							"fire_trail"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "ApplyStatus",
+						"grade": 3,
+						"params": {
+							"dps": 3.0,
+							"dur": 3.0,
+							"status": "burn",
+							"trail_dps": 1.0,
+							"trail_dur": 1.0,
+							"trail_r": 0.35
+						},
+						"rune": "fire",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.fire3.burn",
+						"verb": ""
+					}
+				],
+				"rejected": [],
+				"root": {
+					"grade": 3,
+					"grafts": {},
+					"rune": "fire"
+				}
+			},
+			"distance_to_path": 1.0,
+			"level": 0,
+			"path_fraction": 0.304347826086957,
+			"path_index": 14,
+			"range": 4.0,
+			"recipe": "fire3",
+			"role": "support",
+			"tid": 0
+		},
+		{
+			"cell": [
+				12,
+				6
+			],
+			"compiled": {
+				"canonical": "ice3",
+				"notes": [],
+				"ops": [
+					{
+						"abilities": [
+							"ice_hit"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "Damage",
+						"grade": 3,
+						"params": {
+							"amount": 12.0,
+							"element": "ice"
+						},
+						"rune": "ice",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.ice3.hit",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"chill"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "ApplyStatus",
+						"grade": 3,
+						"params": {
+							"dur": 2.0,
+							"pct": 0.3,
+							"status": "slow"
+						},
+						"rune": "ice",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.ice3.slow",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"freeze"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "ApplyStatus",
+						"grade": 3,
+						"params": {
+							"freeze": 1.0,
+							"nova_r": 0,
+							"per_hit": 1.0,
+							"shard_dmg": 0.0,
+							"shards": 0,
+							"status": "cold",
+							"threshold": 3.0
+						},
+						"rune": "ice",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.ice3.cold",
+						"verb": ""
+					}
+				],
+				"rejected": [],
+				"root": {
+					"grade": 3,
+					"grafts": {},
+					"rune": "ice"
+				}
+			},
+			"distance_to_path": 1.0,
+			"level": 0,
+			"path_fraction": 0.543478260869565,
+			"path_index": 25,
+			"range": 4.0,
+			"recipe": "ice3",
+			"role": "support",
+			"tid": 1
+		},
+		{
+			"cell": [
+				15,
+				7
+			],
+			"compiled": {
+				"canonical": "electric3",
+				"notes": [],
+				"ops": [
+					{
+						"abilities": [
+							"electric_hit"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "Damage",
+						"grade": 3,
+						"params": {
+							"amount": 10.0,
+							"element": "electric"
+						},
+						"rune": "electric",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.electric3.hit",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"chain"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "ChainTransfer",
+						"grade": 3,
+						"params": {
+							"hops": 2.0,
+							"power": 0.65
+						},
+						"rune": "electric",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.electric3.chain",
+						"verb": ""
+					}
+				],
+				"rejected": [],
+				"root": {
+					"grade": 3,
+					"grafts": {},
+					"rune": "electric"
+				}
+			},
+			"distance_to_path": 1.0,
+			"level": 0,
+			"path_fraction": 0.804347826086957,
+			"path_index": 37,
+			"range": 4.0,
+			"recipe": "electric3",
+			"role": "support",
+			"tid": 2
+		},
+		{
+			"cell": [
+				1,
+				2
+			],
+			"compiled": {
+				"canonical": "fire3{fire_hit:[mana3,mana3]}",
+				"notes": [
+					{
+						"path": "r.fire_hit0",
+						"text": "✗ Mana G3: 'Crystallize' unavailable (Mana unlocks it at G5)"
+					},
+					{
+						"path": "r.fire_hit1",
+						"text": "✗ Mana G3: 'Crystallize' unavailable (Mana unlocks it at G5)"
+					}
+				],
+				"ops": [
+					{
+						"abilities": [
+							"fire_hit"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "Damage",
+						"grade": 3,
+						"params": {
+							"amount": 12.0,
+							"element": "fire"
+						},
+						"rune": "fire",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.fire3.hit",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"burn",
+							"fire_trail"
+						],
+						"carrier": "",
+						"depth": 0,
+						"family": "ApplyStatus",
+						"grade": 3,
+						"params": {
+							"dps": 3.0,
+							"dur": 3.0,
+							"status": "burn",
+							"trail_dps": 1.0,
+							"trail_dur": 1.0,
+							"trail_r": 0.35
+						},
+						"rune": "fire",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.fire3.burn",
+						"verb": ""
+					},
+					{
+						"abilities": [
+							"mana_siphon"
+						],
+						"carrier": "projectile_hit",
+						"depth": 1,
+						"family": "Damage",
+						"grade": 3,
+						"params": {
+							"amount": 7.0,
+							"element": "arcane"
+						},
+						"rune": "mana",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.fire_hit0.mana3.hit",
+						"verb": "mermi sekerek"
+					},
+					{
+						"abilities": [
+							"mana_siphon"
+						],
+						"carrier": "projectile_hit",
+						"depth": 1,
+						"family": "ManaSiphon",
+						"grade": 3,
+						"params": {
+							"siphon": 0.525
+						},
+						"rune": "mana",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.fire_hit0.mana3.siphon",
+						"verb": "mermi sekerek"
+					},
+					{
+						"abilities": [
+							"mana_mark"
+						],
+						"carrier": "projectile_hit",
+						"depth": 1,
+						"family": "ApplyStatus",
+						"grade": 3,
+						"params": {
+							"crystal": 0,
+							"dur": 4.0,
+							"mark_pct": 0.14,
+							"r": 1.0,
+							"status": "mana_mark"
+						},
+						"rune": "mana",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.fire_hit0.mana3.mark",
+						"verb": "mermi sekerek"
+					},
+					{
+						"abilities": [
+							"mana_siphon"
+						],
+						"carrier": "projectile_hit",
+						"depth": 1,
+						"family": "Damage",
+						"grade": 3,
+						"params": {
+							"amount": 3.5,
+							"element": "arcane"
+						},
+						"rune": "mana",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.fire_hit1.mana3.hit",
+						"verb": "mermi sekerek"
+					},
+					{
+						"abilities": [
+							"mana_siphon"
+						],
+						"carrier": "projectile_hit",
+						"depth": 1,
+						"family": "ManaSiphon",
+						"grade": 3,
+						"params": {
+							"siphon": 0.525
+						},
+						"rune": "mana",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.fire_hit1.mana3.siphon",
+						"verb": "mermi sekerek"
+					},
+					{
+						"abilities": [
+							"mana_mark"
+						],
+						"carrier": "projectile_hit",
+						"depth": 1,
+						"family": "ApplyStatus",
+						"grade": 3,
+						"params": {
+							"crystal": 0,
+							"dur": 4.0,
+							"mark_pct": 0.14,
+							"r": 1.0,
+							"status": "mana_mark"
+						},
+						"rune": "mana",
+						"slot_meta": {},
+						"slots": {},
+						"uid": "r.fire_hit1.mana3.mark",
+						"verb": "mermi sekerek"
+					}
+				],
+				"rejected": [],
+				"root": {
+					"grade": 3,
+					"grafts": {
+						"fire_hit": [
+							{
+								"grade": 3,
+								"grafts": {},
+								"rune": "mana"
+							},
+							{
+								"grade": 3,
+								"grafts": {},
+								"rune": "mana"
+							}
+						]
+					},
+					"rune": "fire"
+				}
+			},
+			"distance_to_path": 1.0,
+			"level": 0,
+			"path_fraction": 0.0869565217391304,
+			"path_index": 4,
+			"range": 4.0,
+			"recipe": "fire3{fire_hit:[mana3,mana3]}",
+			"role": "variant",
+			"tid": 3
+		}
+	],
+	"waves": [
+		{
+			"cleared": true,
+			"damage_real": 112.0,
+			"duration": 21.6500000000002,
+			"hp": 20,
+			"income_by_tower": {
+				"3": 101.4
+			},
+			"kills": 8,
+			"rune_mana": 101.4,
+			"total_mana": 202.350000000001,
+			"wave": 1
+		},
+		{
+			"cleared": true,
+			"damage_real": 147.742,
+			"duration": 22.8999999999994,
+			"hp": 20,
+			"income_by_tower": {
+				"3": 123.9756
+			},
+			"kills": 10,
+			"rune_mana": 123.9756,
+			"total_mana": 227.675599999995,
+			"wave": 2
+		},
+		{
+			"cleared": true,
+			"damage_real": 279.22384,
+			"duration": 31.8999999999982,
+			"hp": 20,
+			"income_by_tower": {
+				"3": 215.1551317
+			},
+			"kills": 12,
+			"rune_mana": 215.1551317,
+			"total_mana": 349.855131699986,
+			"wave": 3
+		},
+		{
+			"cleared": true,
+			"damage_real": 391.496828799999,
+			"duration": 38.7999999999978,
+			"hp": 20,
+			"income_by_tower": {
+				"3": 240.737299176
+			},
+			"kills": 14,
+			"rune_mana": 240.737299176,
+			"total_mana": 400.137299176009,
+			"wave": 4
+		},
+		{
+			"cleared": true,
+			"damage_real": 961.455199039999,
+			"duration": 68.3000000000119,
+			"hp": 20,
+			"income_by_tower": {
+				"3": 440.398739669283
+			},
+			"kills": 17,
+			"rune_mana": 440.398739669283,
+			"total_mana": 694.298739669407,
+			"wave": 5
+		},
+		{
+			"cleared": true,
+			"damage_real": 777.569138552644,
+			"duration": 55.8500000000127,
+			"hp": 20,
+			"income_by_tower": {
+				"3": 308.629112871045
+			},
+			"kills": 18,
+			"rune_mana": 308.629112871045,
+			"total_mana": 527.179112871151,
+			"wave": 6
+		},
+		{
+			"cleared": true,
+			"damage_real": 1114.81846857307,
+			"duration": 68.0500000000154,
+			"hp": 20,
+			"income_by_tower": {
+				"3": 381.689501465712
+			},
+			"kills": 20,
+			"rune_mana": 381.689501465712,
+			"total_mana": 640.839501465841,
+			"wave": 7
+		},
+		{
+			"cleared": true,
+			"damage_real": 1447.37135667244,
+			"duration": 80.4000000000183,
+			"hp": 20,
+			"income_by_tower": {
+				"3": 370.825500878667
+			},
+			"kills": 22,
+			"rune_mana": 370.825500878667,
+			"total_mana": 671.025500878817,
+			"wave": 8
+		}
+	]
+}
