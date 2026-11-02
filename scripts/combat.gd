@@ -120,11 +120,16 @@ func no_spread_gen() -> int:
 
 
 func run_event(ops: Array, target, pos: Vector2, ctx: Dictionary) -> void:
-	ops = minis.gate(ops, ctx)
 	if ctx.get("echo", false):
+		count("echo.requested_event")
+		if Towers.walk(ops).any(func(o): return int(o.get("depth", 0)) > 0):
+			count("echo.eligible_event")
 		ops = _echo_ops(ops)
 		ctx = ctx.duplicate(false)
 		ctx["echo"] = false
+	# Repetitions share the same node ICD as the original. Gate AFTER expansion so Echo
+	# cannot admit two simultaneous mini summons / off-carrier effects from one node.
+	ops = minis.gate(ops, ctx)
 	var payload := []
 	var props := []
 	for o in ops:                           # one pass (was two filtered copies)
@@ -488,6 +493,7 @@ func apply_status(e, o: Dictionary, ctx: Dictionary, stacks := 1) -> void:
 			cur.stacks += 1
 			cur.left = 4.0
 			if cur.stacks >= int(p.max):
+				count("threshold.charge")
 				cur.stacks = 0
 				game.vfx.burst(e.global_position, "electric", 1.4)
 				deal(e, float(p.burst), "electric", ctx)
@@ -503,6 +509,7 @@ func apply_status(e, o: Dictionary, ctx: Dictionary, stacks := 1) -> void:
 				cur.stacks = mini(mx, cur.stacks + stacks)
 				cur.left = float(p.dur)
 				if (mx > 1 and was < mx and cur.stacks >= mx) or (mx == 1 and p.get("threshold_modified", false)):
+					count("threshold.poison")
 					var ts: Array = o.slots.get("threshold", [])
 					if not ts.is_empty():
 						run_event(ts, e, e.tile_pos(), child_ctx(ctx, ctx.gen, 1.0))
@@ -510,6 +517,7 @@ func apply_status(e, o: Dictionary, ctx: Dictionary, stacks := 1) -> void:
 				e.st[key] = {"op": o, "stacks": mini(mx, stacks), "left": float(p.dur), "rate": tick_rate(int(ctx.tower), o), "next": 1.0 / tick_rate(int(ctx.tower), o),
 					"gen": int(ctx.gen), "tower": ctx.tower, "spread": false}
 				if p.get("threshold_modified", false) and mini(mx, stacks) >= mx:
+					count("threshold.poison")
 					var ts: Array = o.slots.get("threshold", [])
 					if not ts.is_empty():
 						run_event(ts, e, e.tile_pos(), child_ctx(ctx, ctx.gen, 1.0))
@@ -520,6 +528,7 @@ func apply_status(e, o: Dictionary, ctx: Dictionary, stacks := 1) -> void:
 				cur.int = mini(mi, cur.int + 1)
 				cur.left = float(p.dur)
 				if (mi > 1 and w < mi and cur.int >= mi) or (mi == 1 and p.get("threshold_modified", false)):
+					count("threshold.bleed")
 					var bs: Array = o.slots.get("threshold", [])
 					if not bs.is_empty():
 						run_event(bs, e, e.tile_pos(), child_ctx(ctx, ctx.gen, 1.0))
@@ -534,6 +543,7 @@ func apply_status(e, o: Dictionary, ctx: Dictionary, stacks := 1) -> void:
 				e.st[key] = {"op": o, "int": 1, "left": float(p.dur), "acc": 0.0, "gen": int(ctx.gen), "tower": ctx.tower}
 
 				if mi == 1 and p.get("threshold_modified", false):
+					count("threshold.bleed")
 					var bs: Array = o.slots.get("threshold", [])
 					if not bs.is_empty():
 						run_event(bs, e, e.tile_pos(), child_ctx(ctx, ctx.gen, 1.0))
@@ -569,6 +579,7 @@ func tick_statuses(e, dt: float) -> void:
 			v["rate"] = rate
 			v.next -= dt
 			while v.next <= 1e-9 and v.left > -dt:          # accelerated clocks may have several due ticks
+				count("tick." + s)
 				v.next += 1.0 / rate
 				var op: Dictionary = v.op
 				var dmg: float
@@ -629,6 +640,7 @@ func move(e, dist: float, forced: bool, event_budget = null) -> void:
 			deal(e, dmg, "blood", c)
 			v.acc += dist * tick_rate(int(v.tower), v.op)
 			while v.acc >= 1.0 and e.alive:
+				count("tick.bleed")
 				v.acc -= 1.0
 				game.vfx.tick(e, "blood")
 				var subs: Array = v.op.slots.get("move", [])
@@ -746,6 +758,7 @@ func update_fields(dt: float) -> void:
 				var k := "%d|%s|%d" % [e.eid, f.kind, f.tower]
 				if (_cellv(e.tile_pos()) == f.pos or (float(f.get("expand", 0.0)) > 0.0 and (e.tile_pos() - f.pos).length() <= float(f.r))) and not touched.has(k):
 					touched[k] = true
+					count("field.hit")
 					run_event(f.native + f.subs, e, e.tile_pos(), ctx_new(f.tower, f.gen))
 
 
@@ -795,6 +808,7 @@ func propagate(p: Dictionary, carry: Array, target, pos: Vector2, ctx: Dictionar
 				if not inside and not visited.has(n.eid):
 					continue
 				if not visited.has(n.eid):
+					count("prop.AreaImpact.hit")
 					_transfer(deferred, carry, p.slots.get("area", []), n, c)
 				else:
 					_sub(deferred, p.slots.get("area", []), n, c)
@@ -805,6 +819,7 @@ func propagate(p: Dictionary, carry: Array, target, pos: Vector2, ctx: Dictionar
 					break
 				visited[n.eid] = true
 				var c := child_ctx(ctx, ctx.gen + 1, float(ctx.power) * float(P.frac))
+				count("prop.SpawnFragments.hit")
 				game.vfx.shard(Vector3(pos.x * 2.0, 0.3, pos.y * 2.0), n, i, _carry_element(carry))
 				_transfer(deferred, carry, p.slots.get("fragment", []), n, c)
 		"MultiImpact":

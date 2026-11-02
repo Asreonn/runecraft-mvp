@@ -1,0 +1,3692 @@
+{
+  "valid_runs": 80,
+  "matched_pairs": 40,
+  "deterministic_exact_repeats": [
+    "burn-stream",
+    "burn-waves",
+    "poison-stream",
+    "poison-waves"
+  ],
+  "pairs": [
+    {
+      "case": "agony-bleed-stream",
+      "recipe": "blood4{bleed:[light1]}",
+      "measured_s": 40.0,
+      "damage": [
+        603.4,
+        798.7
+      ],
+      "kills": [
+        0,
+        0
+      ],
+      "leaks": [
+        0,
+        0
+      ],
+      "spawned": [
+        81,
+        81
+      ],
+      "alive_end": [
+        81,
+        81
+      ],
+      "wave": [
+        1,
+        1
+      ],
+      "metrics": {
+        "graft_trigger": [
+          34.0,
+          62.0
+        ],
+        "tick.burn": [
+          0,
+          0
+        ],
+        "tick.poison": [
+          0,
+          0
+        ],
+        "tick.bleed": [
+          34.0,
+          62.0
+        ],
+        "freeze": [
+          0,
+          0
+        ],
+        "threshold.charge": [
+          0,
+          0
+        ],
+        "threshold.poison": [
+          0,
+          0
+        ],
+        "threshold.bleed": [
+          13.0,
+          13.0
+        ],
+        "field.hit": [
+          0,
+          0
+        ],
+        "prop.AreaImpact.hit": [
+          0,
+          0
+        ],
+        "prop.SpawnFragments.hit": [
+          0,
+          0
+        ],
+        "echo.requested_event": [
+          0,
+          0
+        ],
+        "echo.eligible_event": [
+          0,
+          0
+        ],
+        "icd.blocked_mini": [
+          0,
+          0
+        ],
+        "icd.blocked_off_carrier": [
+          0,
+          0
+        ]
+      },
+      "damage_change_pct": 32.37
+    },
+    {
+      "case": "agony-bleed-waves",
+      "recipe": "blood4{bleed:[light1]}",
+      "measured_s": 100.0,
+      "damage": [
+        1137.5,
+        1362.3
+      ],
+      "kills": [
+        8,
+        11
+      ],
+      "leaks": [
+        29,
+        27
+      ],
+      "spawned": [
+        45,
+        45
+      ],
+      "alive_end": [
+        8,
+        7
+      ],
+      "wave": [
+        12,
+        12
+      ],
+      "metrics": {
+        "graft_trigger": [
+          89.0,
+          134.0
+        ],
+        "tick.burn": [
+          0,
+          0
+        ],
+        "tick.poison": [
+          0,
+          0
+        ],
+        "tick.bleed": [
+          89.0,
+          134.0
+        ],
+        "freeze": [
+          0,
+          0
+        ],
+        "threshold.charge": [
+          0,
+          0
+        ],
+        "threshold.poison": [
+          0,
+          0
+        ],
+        "threshold.bleed": [
+          21.0,
+          17.0
+        ],
+        "field.hit": [
+          0,
+          0
+        ],
+        "prop.AreaImpact.hit": [
+          0,
+          0
+        ],
+        "prop.SpawnFragments.hit": [
+          0,
+          0
+        ],
+        "echo.requested_event": [
+          0,
+          0
+        ],
+        "echo.eligible_event": [
+          0,
+          0
+        ],
+        "icd.blocked_mini": [
+          0,
+          0
+        ],
+        "icd.blocked_off_carrier": [
+          0,
+          0
+        ]
+      },
+      "damage_change_pct": 19.76
+    },
+    {
+      "case": "agony-burn-stream",
+      "recipe": "fire3{burn:[light1]}",
+      "measured_s": 40.0,
+      "damage": [
+        643.6,
+        763.2
+      ],
+      "kills": [
+        0,
+        0
+      ],
+      "leaks": [
+        0,
+        0
+      ],
+      "spawned": [
+        81,
+        81
+      ],
+      "alive_end": [
+        81,
+        81
+      ],
+      "wave": [
+        1,
+        1
+      ],
+      "metrics": {
+        "graft_trigger": [
+          59.0,
+          92.0
+        ],
+        "tick.burn": [
+          59.0,
+          92.0
+        ],
+        "tick.poison": [
+          0,
+          0
+        ],
+        "tick.bleed": [
+          0,
+          0
+        ],
+        "freeze": [
+          0,
+          0
+        ],
+        "threshold.charge": [
+          0,
+          0
+        ],
+        "threshold.poison": [
+          0,
+          0
+        ],
+        "threshold.bleed": [
+          0,
+          0
+        ],
+        "field.hit": [
+          111.0,
+          111.0
+        ],
+        "prop.AreaImpact.hit": [
+          0,
+          0
+        ],
+        "prop.SpawnFragments.hit": [
+          0,
+          0
+        ],
+        "echo.requested_event": [
+          0,
+          0
+        ],
+        "echo.eligible_event": [
+          0,
+          0
+        ],
+        "icd.blocked_mini": [
+          0,
+          0
+        ],
+        "icd.blocked_off_carrier": [
+          0,
+          0
+        ]
+      },
+      "damage_change_pct": 18.58
+    },
+    {
+      "case": "agony-burn-waves",
+      "recipe": "fire3{burn:[light1]}",
+      "measured_s": 100.0,
+      "damage": [
+        1002.6,
+        1113.0
+      ],
+      "kills": [
+        4,
+        5
+      ],
+      "leaks": [
+        32,
+        32
+      ],
+      "spawned": [
+        45,
+        45
+      ],
+      "alive_end": [
+        9,
+        8
+      ],
+      "wave": [
+        12,
+        12
+      ],
+      "metrics": {
+        "graft_trigger": [
+          91.0,
+          131.0
+        ],
+        "tick.burn": [
+          93.0,
+          132.0
+        ],
+        "tick.poison": [
+          0,
+          0
+        ],
+        "tick.bleed": [
+          0,
+          0
+        ],
+        "freeze": [
+          0,
+          0
+        ],
+        "threshold.charge": [
+          0,
+          0
+        ],
+        "threshold.poison": [
+          0,
+          0
+        ],
+        "threshold.bleed": [
+          0,
+          0
+        ],
+        "field.hit": [
+          239.0,
+          227.0
+        ],
+        "prop.AreaImpact.hit": [
+          0,
+          0
+        ],
+        "prop.SpawnFragments.hit": [
+          0,
+          0
+        ],
+        "echo.requested_event": [
+          0,
+          0
+        ],
+        "echo.eligible_event": [
+          0,
+          0
+        ],
+        "icd.blocked_mini": [
+          0,
+          0
+        ],
+        "icd.blocked_off_carrier": [
+          0,
+          0
+        ]
+      },
+      "damage_change_pct": 11.01
+    },
+    {
+      "case": "agony-poison-stream",
+      "recipe": "poison3{poison_tick:[light1]}",
+      "measured_s": 40.0,
+      "damage": [
+        522.4,
+        849.7
+      ],
+      "kills": [
+        0,
+        0
+      ],
+      "leaks": [
+        0,
+        0
+      ],
+      "spawned": [
+        81,
+        81
+      ],
+      "alive_end": [
+        81,
+        81
+      ],
+      "wave": [
+        1,
+        1
+      ],
+      "metrics": {
+        "graft_trigger": [
+          69.0,
+          112.0
+        ],
+        "tick.burn": [
+          0,
+          0
+        ],
+        "tick.poison": [
+          69.0,
+          112.0
+        ],
+        "tick.bleed": [
+          0,
+          0
+        ],
+        "freeze": [
+          0,
+          0
+        ],
+        "threshold.charge": [
+          0,
+          0
+        ],
+        "threshold.poison": [
+          2.0,
+          2.0
+        ],
+        "threshold.bleed": [
+          0,
+          0
+        ],
+        "field.hit": [
+          0,
+          0
+        ],
+        "prop.AreaImpact.hit": [
+          0,
+          0
+        ],
+        "prop.SpawnFragments.hit": [
+          0,
+          0
+        ],
+        "echo.requested_event": [
+          0,
+          0
+        ],
+        "echo.eligible_event": [
+          0,
+          0
+        ],
+        "icd.blocked_mini": [
+          0,
+          0
+        ],
+        "icd.blocked_off_carrier": [
+          0,
+          0
+        ]
+      },
+      "damage_change_pct": 62.65
+    },
+    {
+      "case": "agony-poison-waves",
+      "recipe": "poison3{poison_tick:[light1]}",
+      "measured_s": 100.0,
+      "damage": [
+        856.6,
+        1116.1
+      ],
+      "kills": [
+        3,
+        8
+      ],
+      "leaks": [
+        33,
+        30
+      ],
+      "spawned": [
+        45,
+        45
+      ],
+      "alive_end": [
+        9,
+        7
+      ],
+      "wave": [
+        12,
+        12
+      ],
+      "metrics": {
+        "graft_trigger": [
+          108.0,
+          146.0
+        ],
+        "tick.burn": [
+          0,
+          0
+        ],
+        "tick.poison": [
+          111.0,
+          148.0
+        ],
+        "tick.bleed": [
+          0,
+          0
+        ],
+        "freeze": [
+          0,
+          0
+        ],
+        "threshold.charge": [
+          0,
+          0
+        ],
+        "threshold.poison": [
+          7.0,
+          8.0
+        ],
+        "threshold.bleed": [
+          0,
+          0
+        ],
+        "field.hit": [
+          0,
+          0
+        ],
+        "prop.AreaImpact.hit": [
+          0,
+          0
+        ],
+        "prop.SpawnFragments.hit": [
+          0,
+          0
+        ],
+        "echo.requested_event": [
+          0,
+          0
+        ],
+        "echo.eligible_event": [
+          0,
+          0
+        ],
+        "icd.blocked_mini": [
+          0,
+          0
+        ],
+        "icd.blocked_off_carrier": [
+          0,
+          0
+        ]
+      },
+      "damage_change_pct": 30.29
+    },
+    {
+      "case": "bloom-area-fragments-stream",
+      "recipe": "meteor3",
+      "measured_s": 40.0,
+      "damage": [
+        1480.5,
+        2375.7
+      ],
+      "kills": [
+        0,
+        0
+      ],
+      "leaks": [
+        0,
+        0
+      ],
+      "spawned": [
+        81,
+        81
+      ],
+      "alive_end": [
+        81,
+        81
+      ],
+      "wave": [
+        1,
+        1
+      ],
+      "metrics": {
+        "graft_trigger": [
+          0,
+          0
+        ],
+        "tick.burn": [
+          0,
+          0
+        ],
+        "tick.poison": [
+          0,
+          0
+        ],
+        "tick.bleed": [
+          0,
+          0
+        ],
+        "freeze": [
+          0,
+          0
+        ],
+        "threshold.charge": [
+          0,
+          0
+        ],
+        "threshold.poison": [
+          0,
+          0
+        ],
+        "threshold.bleed": [
+          0,
+          0
+        ],
+        "field.hit": [
+          0,
+          0
+        ],
+        "prop.AreaImpact.hit": [
+          94.0,
+          189.0
+        ],
+        "prop.SpawnFragments.hit": [
+          78.0,
+          118.0
+        ],
+        "echo.requested_event": [
+          0,
+          0
+        ],
+        "echo.eligible_event": [
+          0,
+          0
+        ],
+        "icd.blocked_mini": [
+          0,
+          0
+        ],
+        "icd.blocked_off_carrier": [
+          0,
+          0
+        ]
+      },
+      "damage_change_pct": 60.47
+    },
+    {
+      "case": "bloom-area-fragments-waves",
+      "recipe": "meteor3",
+      "measured_s": 100.0,
+      "damage": [
+        2213.0,
+        2777.0
+      ],
+      "kills": [
+        11,
+        13
+      ],
+      "leaks": [
+        25,
+        23
+      ],
+      "spawned": [
+        45,
+        45
+      ],
+      "alive_end": [
+        9,
+        9
+      ],
+      "wave": [
+        12,
+        12
+      ],
+      "metrics": {
+        "graft_trigger": [
+          0,
+          0
+        ],
+        "tick.burn": [
+          0,
+          0
+        ],
+        "tick.poison": [
+          0,
+          0
+        ],
+        "tick.bleed": [
+          0,
+          0
+        ],
+        "freeze": [
+          0,
+          0
+        ],
+        "threshold.charge": [
+          0,
+          0
+        ],
+        "threshold.poison": [
+          0,
+          0
+        ],
+        "threshold.bleed": [
+          0,
+          0
+        ],
+        "field.hit": [
+          0,
+          0
+        ],
+        "prop.AreaImpact.hit": [
+          172.0,
+          299.0
+        ],
+        "prop.SpawnFragments.hit": [
+          88.0,
+          55.0
+        ],
+        "echo.requested_event": [
+          0,
+          0
+        ],
+        "echo.eligible_event": [
+          0,
+          0
+        ],
+        "icd.blocked_mini": [
+          0,
+          0
+        ],
+        "icd.blocked_off_carrier": [
+          0,
+          0
+        ]
+      },
+      "damage_change_pct": 25.49
+    },
+    {
+      "case": "bloom-field-stream",
+      "recipe": "volcano4",
+      "measured_s": 40.0,
+      "damage": [
+        3857.6,
+        5510.3
+      ],
+      "kills": [
+        0,
+        0
+      ],
+      "leaks": [
+        0,
+        0
+      ],
+      "spawned": [
+        81,
+        81
+      ],
+      "alive_end": [
+        81,
+        81
+      ],
+      "wave": [
+        1,
+        1
+      ],
+      "metrics": {
+        "graft_trigger": [
+          0,
+          0
+        ],
+        "tick.burn": [
+          0,
+          0
+        ],
+        "tick.poison": [
+          0,
+          0
+        ],
+        "tick.bleed": [
+          0,
+          0
+        ],
+        "freeze": [
+          0,
+          0
+        ],
+        "threshold.charge": [
+          0,
+          0
+        ],
+        "threshold.poison": [
+          0,
+          0
+        ],
+        "threshold.bleed": [
+          0,
+          0
+        ],
+        "field.hit": [
+          208.0,
+          324.0
+        ],
+        "prop.AreaImpact.hit": [
+          204.0,
+          541.0
+        ],
+        "prop.SpawnFragments.hit": [
+          0,
+          0
+        ],
+        "echo.requested_event": [
+          0,
+          0
+        ],
+        "echo.eligible_event": [
+          0,
+          0
+        ],
+        "icd.blocked_mini": [
+          0,
+          0
+        ],
+        "icd.blocked_off_carrier": [
+          0,
+          0
+        ]
+      },
+      "damage_change_pct": 42.84
+    },
+    {
+      "case": "bloom-field-waves",
+      "recipe": "volcano4",
+      "measured_s": 100.0,
+      "damage": [
+        3087.6,
+        3334.7
+      ],
+      "kills": [
+        20,
+        36
+      ],
+      "leaks": [
+        16,
+        0
+      ],
+      "spawned": [
+        45,
+        45
+      ],
+      "alive_end": [
+        9,
+        9
+      ],
+      "wave": [
+        12,
+        12
+      ],
+      "metrics": {
+        "graft_trigger": [
+          0,
+          0
+        ],
+        "tick.burn": [
+          0,
+          0
+        ],
+        "tick.poison": [
+          0,
+          0
+        ],
+        "tick.bleed": [
+          0,
+          0
+        ],
+        "freeze": [
+          0,
+          0
+        ],
+        "threshold.charge": [
+          0,
+          0
+        ],
+        "threshold.poison": [
+          0,
+          0
+        ],
+        "threshold.bleed": [
+          0,
+          0
+        ],
+        "field.hit": [
+          150.0,
+          183.0
+        ],
+        "prop.AreaImpact.hit": [
+          183.0,
+          285.0
+        ],
+        "prop.SpawnFragments.hit": [
+          0,
+          0
+        ],
+        "echo.requested_event": [
+          0,
+          0
+        ],
+        "echo.eligible_event": [
+          0,
+          0
+        ],
+        "icd.blocked_mini": [
+          0,
+          0
+        ],
+        "icd.blocked_off_carrier": [
+          0,
+          0
+        ]
+      },
+      "damage_change_pct": 8.0
+    },
+    {
+      "case": "bloom-trail-stream",
+      "recipe": "fire3",
+      "measured_s": 40.0,
+      "damage": [
+        536.5,
+        536.5
+      ],
+      "kills": [
+        0,
+        0
+      ],
+      "leaks": [
+        0,
+        0
+      ],
+      "spawned": [
+        81,
+        81
+      ],
+      "alive_end": [
+        81,
+        81
+      ],
+      "wave": [
+        1,
+        1
+      ],
+      "metrics": {
+        "graft_trigger": [
+          0,
+          0
+        ],
+        "tick.burn": [
+          59.0,
+          59.0
+        ],
+        "tick.poison": [
+          0,
+          0
+        ],
+        "tick.bleed": [
+          0,
+          0
+        ],
+        "freeze": [
+          0,
+          0
+        ],
+        "threshold.charge": [
+          0,
+          0
+        ],
+        "threshold.poison": [
+          0,
+          0
+        ],
+        "threshold.bleed": [
+          0,
+          0
+        ],
+        "field.hit": [
+          111.0,
+          111.0
+        ],
+        "prop.AreaImpact.hit": [
+          0,
+          0
+        ],
+        "prop.SpawnFragments.hit": [
+          0,
+          0
+        ],
+        "echo.requested_event": [
+          0,
+          0
+        ],
+        "echo.eligible_event": [
+          0,
+          0
+        ],
+        "icd.blocked_mini": [
+          0,
+          0
+        ],
+        "icd.blocked_off_carrier": [
+          0,
+          0
+        ]
+      },
+      "damage_change_pct": 0.0
+    },
+    {
+      "case": "bloom-trail-waves",
+      "recipe": "fire3",
+      "measured_s": 100.0,
+      "damage": [
+        862.5,
+        945.8
+      ],
+      "kills": [
+        3,
+        4
+      ],
+      "leaks": [
+        33,
+        32
+      ],
+      "spawned": [
+        45,
+        45
+      ],
+      "alive_end": [
+        9,
+        9
+      ],
+      "wave": [
+        12,
+        12
+      ],
+      "metrics": {
+        "graft_trigger": [
+          0,
+          0
+        ],
+        "tick.burn": [
+          95.0,
+          94.0
+        ],
+        "tick.poison": [
+          0,
+          0
+        ],
+        "tick.bleed": [
+          0,
+          0
+        ],
+        "freeze": [
+          0,
+          0
+        ],
+        "threshold.charge": [
+          0,
+          0
+        ],
+        "threshold.poison": [
+          0,
+          0
+        ],
+        "threshold.bleed": [
+          0,
+          0
+        ],
+        "field.hit": [
+          256.0,
+          402.0
+        ],
+        "prop.AreaImpact.hit": [
+          0,
+          0
+        ],
+        "prop.SpawnFragments.hit": [
+          0,
+          0
+        ],
+        "echo.requested_event": [
+          0,
+          0
+        ],
+        "echo.eligible_event": [
+          0,
+          0
+        ],
+        "icd.blocked_mini": [
+          0,
+          0
+        ],
+        "icd.blocked_off_carrier": [
+          0,
+          0
+        ]
+      },
+      "damage_change_pct": 9.66
+    },
+    {
+      "case": "echo-bleed-stream",
+      "recipe": "blood3{bleed:[light1]}",
+      "measured_s": 40.0,
+      "damage": [
+        255.5,
+        278.3
+      ],
+      "kills": [
+        0,
+        0
+      ],
+      "leaks": [
+        0,
+        0
+      ],
+      "spawned": [
+        81,
+        81
+      ],
+      "alive_end": [
+        81,
+        81
+      ],
+      "wave": [
+        1,
+        1
+      ],
+      "metrics": {
+        "graft_trigger": [
+          34.0,
+          45.0
+        ],
+        "tick.burn": [
+          0,
+          0
+        ],
+        "tick.poison": [
+          0,
+          0
+        ],
+        "tick.bleed": [
+          34.0,
+          34.0
+        ],
+        "freeze": [
+          0,
+          0
+        ],
+        "threshold.charge": [
+          0,
+          0
+        ],
+        "threshold.poison": [
+          0,
+          0
+        ],
+        "threshold.bleed": [
+          2.0,
+          2.0
+        ],
+        "field.hit": [
+          0,
+          0
+        ],
+        "prop.AreaImpact.hit": [
+          0,
+          0
+        ],
+        "prop.SpawnFragments.hit": [
+          0,
+          0
+        ],
+        "echo.requested_event": [
+          0,
+          23.0
+        ],
+        "echo.eligible_event": [
+          0,
+          23.0
+        ],
+        "icd.blocked_mini": [
+          0,
+          0
+        ],
+        "icd.blocked_off_carrier": [
+          0,
+          0
+        ]
+      },
+      "damage_change_pct": 8.92
+    },
+    {
+      "case": "echo-bleed-waves",
+      "recipe": "blood3{bleed:[light1]}",
+      "measured_s": 100.0,
+      "damage": [
+        745.3,
+        787.4
+      ],
+      "kills": [
+        3,
+        3
+      ],
+      "leaks": [
+        33,
+        33
+      ],
+      "spawned": [
+        45,
+        45
+      ],
+      "alive_end": [
+        9,
+        9
+      ],
+      "wave": [
+        12,
+        12
+      ],
+      "metrics": {
+        "graft_trigger": [
+          102.0,
+          133.0
+        ],
+        "tick.burn": [
+          0,
+          0
+        ],
+        "tick.poison": [
+          0,
+          0
+        ],
+        "tick.bleed": [
+          102.0,
+          99.0
+        ],
+        "freeze": [
+          0,
+          0
+        ],
+        "threshold.charge": [
+          0,
+          0
+        ],
+        "threshold.poison": [
+          0,
+          0
+        ],
+        "threshold.bleed": [
+          7.0,
+          7.0
+        ],
+        "field.hit": [
+          0,
+          0
+        ],
+        "prop.AreaImpact.hit": [
+          0,
+          0
+        ],
+        "prop.SpawnFragments.hit": [
+          0,
+          0
+        ],
+        "echo.requested_event": [
+          0,
+          39.0
+        ],
+        "echo.eligible_event": [
+          0,
+          39.0
+        ],
+        "icd.blocked_mini": [
+          0,
+          0
+        ],
+        "icd.blocked_off_carrier": [
+          0,
+          0
+        ]
+      },
+      "damage_change_pct": 5.65
+    },
+    {
+      "case": "echo-burn-stream",
+      "recipe": "fire3{burn:[light1]}",
+      "measured_s": 40.0,
+      "damage": [
+        643.6,
+        678.1
+      ],
+      "kills": [
+        0,
+        0
+      ],
+      "leaks": [
+        0,
+        0
+      ],
+      "spawned": [
+        81,
+        81
+      ],
+      "alive_end": [
+        81,
+        81
+      ],
+      "wave": [
+        1,
+        1
+      ],
+      "metrics": {
+        "graft_trigger": [
+          59.0,
+          78.0
+        ],
+        "tick.burn": [
+          59.0,
+          59.0
+        ],
+        "tick.poison": [
+          0,
+          0
+        ],
+        "tick.bleed": [
+          0,
+          0
+        ],
+        "freeze": [
+          0,
+          0
+        ],
+        "threshold.charge": [
+          0,
+          0
+        ],
+        "threshold.poison": [
+          0,
+          0
+        ],
+        "threshold.bleed": [
+          0,
+          0
+        ],
+        "field.hit": [
+          111.0,
+          111.0
+        ],
+        "prop.AreaImpact.hit": [
+          0,
+          0
+        ],
+        "prop.SpawnFragments.hit": [
+          0,
+          0
+        ],
+        "echo.requested_event": [
+          0,
+          23.0
+        ],
+        "echo.eligible_event": [
+          0,
+          23.0
+        ],
+        "icd.blocked_mini": [
+          0,
+          0
+        ],
+        "icd.blocked_off_carrier": [
+          0,
+          0
+        ]
+      },
+      "damage_change_pct": 5.36
+    },
+    {
+      "case": "echo-burn-waves",
+      "recipe": "fire3{burn:[light1]}",
+      "measured_s": 100.0,
+      "damage": [
+        1002.6,
+        1015.9
+      ],
+      "kills": [
+        4,
+        5
+      ],
+      "leaks": [
+        32,
+        32
+      ],
+      "spawned": [
+        45,
+        45
+      ],
+      "alive_end": [
+        9,
+        8
+      ],
+      "wave": [
+        12,
+        12
+      ],
+      "metrics": {
+        "graft_trigger": [
+          91.0,
+          113.0
+        ],
+        "tick.burn": [
+          93.0,
+          88.0
+        ],
+        "tick.poison": [
+          0,
+          0
+        ],
+        "tick.bleed": [
+          0,
+          0
+        ],
+        "freeze": [
+          0,
+          0
+        ],
+        "threshold.charge": [
+          0,
+          0
+        ],
+        "threshold.poison": [
+          0,
+          0
+        ],
+        "threshold.bleed": [
+          0,
+          0
+        ],
+        "field.hit": [
+          239.0,
+          231.0
+        ],
+        "prop.AreaImpact.hit": [
+          0,
+          0
+        ],
+        "prop.SpawnFragments.hit": [
+          0,
+          0
+        ],
+        "echo.requested_event": [
+          0,
+          38.0
+        ],
+        "echo.eligible_event": [
+          0,
+          38.0
+        ],
+        "icd.blocked_mini": [
+          0,
+          0
+        ],
+        "icd.blocked_off_carrier": [
+          0,
+          0
+        ]
+      },
+      "damage_change_pct": 1.33
+    },
+    {
+      "case": "echo-direct-stream",
+      "recipe": "light1{light_beam:[fire1]}",
+      "measured_s": 40.0,
+      "damage": [
+        571.3,
+        661.5
+      ],
+      "kills": [
+        0,
+        0
+      ],
+      "leaks": [
+        0,
+        0
+      ],
+      "spawned": [
+        81,
+        81
+      ],
+      "alive_end": [
+        81,
+        81
+      ],
+      "wave": [
+        1,
+        1
+      ],
+      "metrics": {
+        "graft_trigger": [
+          87.0,
+          116.0
+        ],
+        "tick.burn": [
+          0,
+          0
+        ],
+        "tick.poison": [
+          0,
+          0
+        ],
+        "tick.bleed": [
+          0,
+          0
+        ],
+        "freeze": [
+          0,
+          0
+        ],
+        "threshold.charge": [
+          0,
+          0
+        ],
+        "threshold.poison": [
+          0,
+          0
+        ],
+        "threshold.bleed": [
+          0,
+          0
+        ],
+        "field.hit": [
+          0,
+          0
+        ],
+        "prop.AreaImpact.hit": [
+          0,
+          0
+        ],
+        "prop.SpawnFragments.hit": [
+          0,
+          0
+        ],
+        "echo.requested_event": [
+          0,
+          29.0
+        ],
+        "echo.eligible_event": [
+          0,
+          29.0
+        ],
+        "icd.blocked_mini": [
+          0,
+          0
+        ],
+        "icd.blocked_off_carrier": [
+          0,
+          0
+        ]
+      },
+      "damage_change_pct": 15.79
+    },
+    {
+      "case": "echo-direct-waves",
+      "recipe": "light1{light_beam:[fire1]}",
+      "measured_s": 100.0,
+      "damage": [
+        866.5,
+        956.0
+      ],
+      "kills": [
+        4,
+        5
+      ],
+      "leaks": [
+        33,
+        33
+      ],
+      "spawned": [
+        45,
+        45
+      ],
+      "alive_end": [
+        8,
+        7
+      ],
+      "wave": [
+        12,
+        12
+      ],
+      "metrics": {
+        "graft_trigger": [
+          145.0,
+          180.0
+        ],
+        "tick.burn": [
+          0,
+          0
+        ],
+        "tick.poison": [
+          0,
+          0
+        ],
+        "tick.bleed": [
+          0,
+          0
+        ],
+        "freeze": [
+          0,
+          0
+        ],
+        "threshold.charge": [
+          0,
+          0
+        ],
+        "threshold.poison": [
+          0,
+          0
+        ],
+        "threshold.bleed": [
+          0,
+          0
+        ],
+        "field.hit": [
+          0,
+          0
+        ],
+        "prop.AreaImpact.hit": [
+          0,
+          0
+        ],
+        "prop.SpawnFragments.hit": [
+          0,
+          0
+        ],
+        "echo.requested_event": [
+          0,
+          46.0
+        ],
+        "echo.eligible_event": [
+          0,
+          46.0
+        ],
+        "icd.blocked_mini": [
+          0,
+          0
+        ],
+        "icd.blocked_off_carrier": [
+          0,
+          0
+        ]
+      },
+      "damage_change_pct": 10.33
+    },
+    {
+      "case": "echo-golem-slam-stream",
+      "recipe": "golem3{ground_slam:[fire1]}",
+      "measured_s": 40.0,
+      "damage": [
+        1087.6,
+        1111.9
+      ],
+      "kills": [
+        0,
+        0
+      ],
+      "leaks": [
+        0,
+        0
+      ],
+      "spawned": [
+        81,
+        81
+      ],
+      "alive_end": [
+        81,
+        81
+      ],
+      "wave": [
+        1,
+        1
+      ],
+      "metrics": {
+        "graft_trigger": [
+          127.0,
+          140.0
+        ],
+        "tick.burn": [
+          0,
+          0
+        ],
+        "tick.poison": [
+          0,
+          0
+        ],
+        "tick.bleed": [
+          0,
+          0
+        ],
+        "freeze": [
+          0,
+          0
+        ],
+        "threshold.charge": [
+          0,
+          0
+        ],
+        "threshold.poison": [
+          0,
+          0
+        ],
+        "threshold.bleed": [
+          0,
+          0
+        ],
+        "field.hit": [
+          0,
+          0
+        ],
+        "prop.AreaImpact.hit": [
+          0,
+          0
+        ],
+        "prop.SpawnFragments.hit": [
+          0,
+          0
+        ],
+        "echo.requested_event": [
+          0,
+          35.0
+        ],
+        "echo.eligible_event": [
+          0,
+          13.0
+        ],
+        "icd.blocked_mini": [
+          0,
+          0
+        ],
+        "icd.blocked_off_carrier": [
+          0,
+          0
+        ]
+      },
+      "damage_change_pct": 2.23
+    },
+    {
+      "case": "echo-golem-slam-waves",
+      "recipe": "golem3{ground_slam:[fire1]}",
+      "measured_s": 100.0,
+      "damage": [
+        1386.5,
+        1549.7
+      ],
+      "kills": [
+        5,
+        7
+      ],
+      "leaks": [
+        31,
+        29
+      ],
+      "spawned": [
+        45,
+        45
+      ],
+      "alive_end": [
+        9,
+        9
+      ],
+      "wave": [
+        12,
+        12
+      ],
+      "metrics": {
+        "graft_trigger": [
+          164.0,
+          266.0
+        ],
+        "tick.burn": [
+          0,
+          0
+        ],
+        "tick.poison": [
+          0,
+          0
+        ],
+        "tick.bleed": [
+          0,
+          0
+        ],
+        "freeze": [
+          0,
+          0
+        ],
+        "threshold.charge": [
+          0,
+          0
+        ],
+        "threshold.poison": [
+          0,
+          0
+        ],
+        "threshold.bleed": [
+          0,
+          0
+        ],
+        "field.hit": [
+          0,
+          0
+        ],
+        "prop.AreaImpact.hit": [
+          0,
+          0
+        ],
+        "prop.SpawnFragments.hit": [
+          0,
+          0
+        ],
+        "echo.requested_event": [
+          0,
+          131.0
+        ],
+        "echo.eligible_event": [
+          0,
+          111.0
+        ],
+        "icd.blocked_mini": [
+          0,
+          0
+        ],
+        "icd.blocked_off_carrier": [
+          0,
+          0
+        ]
+      },
+      "damage_change_pct": 11.77
+    },
+    {
+      "case": "echo-golem-stream",
+      "recipe": "golem3{golem_punch:[fire1]}",
+      "measured_s": 40.0,
+      "damage": [
+        1012.4,
+        1080.8
+      ],
+      "kills": [
+        0,
+        0
+      ],
+      "leaks": [
+        0,
+        0
+      ],
+      "spawned": [
+        81,
+        81
+      ],
+      "alive_end": [
+        81,
+        81
+      ],
+      "wave": [
+        1,
+        1
+      ],
+      "metrics": {
+        "graft_trigger": [
+          52.0,
+          74.0
+        ],
+        "tick.burn": [
+          0,
+          0
+        ],
+        "tick.poison": [
+          0,
+          0
+        ],
+        "tick.bleed": [
+          0,
+          0
+        ],
+        "freeze": [
+          0,
+          0
+        ],
+        "threshold.charge": [
+          0,
+          0
+        ],
+        "threshold.poison": [
+          0,
+          0
+        ],
+        "threshold.bleed": [
+          0,
+          0
+        ],
+        "field.hit": [
+          0,
+          0
+        ],
+        "prop.AreaImpact.hit": [
+          0,
+          0
+        ],
+        "prop.SpawnFragments.hit": [
+          0,
+          0
+        ],
+        "echo.requested_event": [
+          0,
+          35.0
+        ],
+        "echo.eligible_event": [
+          0,
+          22.0
+        ],
+        "icd.blocked_mini": [
+          0,
+          0
+        ],
+        "icd.blocked_off_carrier": [
+          0,
+          0
+        ]
+      },
+      "damage_change_pct": 6.76
+    },
+    {
+      "case": "echo-golem-waves",
+      "recipe": "golem3{golem_punch:[fire1]}",
+      "measured_s": 100.0,
+      "damage": [
+        1302.3,
+        1354.2
+      ],
+      "kills": [
+        5,
+        5
+      ],
+      "leaks": [
+        31,
+        31
+      ],
+      "spawned": [
+        45,
+        45
+      ],
+      "alive_end": [
+        9,
+        9
+      ],
+      "wave": [
+        12,
+        12
+      ],
+      "metrics": {
+        "graft_trigger": [
+          76.0,
+          96.0
+        ],
+        "tick.burn": [
+          0,
+          0
+        ],
+        "tick.poison": [
+          0,
+          0
+        ],
+        "tick.bleed": [
+          0,
+          0
+        ],
+        "freeze": [
+          0,
+          0
+        ],
+        "threshold.charge": [
+          0,
+          0
+        ],
+        "threshold.poison": [
+          0,
+          0
+        ],
+        "threshold.bleed": [
+          0,
+          0
+        ],
+        "field.hit": [
+          0,
+          0
+        ],
+        "prop.AreaImpact.hit": [
+          0,
+          0
+        ],
+        "prop.SpawnFragments.hit": [
+          0,
+          0
+        ],
+        "echo.requested_event": [
+          0,
+          135.0
+        ],
+        "echo.eligible_event": [
+          0,
+          20.0
+        ],
+        "icd.blocked_mini": [
+          0,
+          0
+        ],
+        "icd.blocked_off_carrier": [
+          0,
+          0
+        ]
+      },
+      "damage_change_pct": 3.99
+    },
+    {
+      "case": "echo-hive-stream",
+      "recipe": "hive3{beetle_bite:[fire1]}",
+      "measured_s": 40.0,
+      "damage": [
+        1567.4,
+        1651.1
+      ],
+      "kills": [
+        2,
+        3
+      ],
+      "leaks": [
+        0,
+        0
+      ],
+      "spawned": [
+        81,
+        81
+      ],
+      "alive_end": [
+        79,
+        78
+      ],
+      "wave": [
+        1,
+        1
+      ],
+      "metrics": {
+        "graft_trigger": [
+          298.0,
+          348.0
+        ],
+        "tick.burn": [
+          0,
+          0
+        ],
+        "tick.poison": [
+          0,
+          0
+        ],
+        "tick.bleed": [
+          0,
+          0
+        ],
+        "freeze": [
+          0,
+          0
+        ],
+        "threshold.charge": [
+          0,
+          0
+        ],
+        "threshold.poison": [
+          0,
+          0
+        ],
+        "threshold.bleed": [
+          0,
+          0
+        ],
+        "field.hit": [
+          0,
+          0
+        ],
+        "prop.AreaImpact.hit": [
+          0,
+          0
+        ],
+        "prop.SpawnFragments.hit": [
+          0,
+          0
+        ],
+        "echo.requested_event": [
+          0,
+          88.0
+        ],
+        "echo.eligible_event": [
+          0,
+          88.0
+        ],
+        "icd.blocked_mini": [
+          0,
+          0
+        ],
+        "icd.blocked_off_carrier": [
+          0,
+          0
+        ]
+      },
+      "damage_change_pct": 5.34
+    },
+    {
+      "case": "echo-hive-waves",
+      "recipe": "hive3{beetle_bite:[fire1]}",
+      "measured_s": 100.0,
+      "damage": [
+        2770.2,
+        3235.5
+      ],
+      "kills": [
+        24,
+        29
+      ],
+      "leaks": [
+        16,
+        12
+      ],
+      "spawned": [
+        45,
+        45
+      ],
+      "alive_end": [
+        5,
+        4
+      ],
+      "wave": [
+        12,
+        12
+      ],
+      "metrics": {
+        "graft_trigger": [
+          570.0,
+          745.0
+        ],
+        "tick.burn": [
+          0,
+          0
+        ],
+        "tick.poison": [
+          0,
+          0
+        ],
+        "tick.bleed": [
+          0,
+          0
+        ],
+        "freeze": [
+          0,
+          0
+        ],
+        "threshold.charge": [
+          0,
+          0
+        ],
+        "threshold.poison": [
+          0,
+          0
+        ],
+        "threshold.bleed": [
+          0,
+          0
+        ],
+        "field.hit": [
+          0,
+          0
+        ],
+        "prop.AreaImpact.hit": [
+          0,
+          0
+        ],
+        "prop.SpawnFragments.hit": [
+          0,
+          0
+        ],
+        "echo.requested_event": [
+          0,
+          198.0
+        ],
+        "echo.eligible_event": [
+          0,
+          198.0
+        ],
+        "icd.blocked_mini": [
+          0,
+          0
+        ],
+        "icd.blocked_off_carrier": [
+          0,
+          0
+        ]
+      },
+      "damage_change_pct": 16.8
+    },
+    {
+      "case": "echo-meteor-stream",
+      "recipe": "meteor3{meteor_strike:[fire1]}",
+      "measured_s": 40.0,
+      "damage": [
+        1861.3,
+        1969.3
+      ],
+      "kills": [
+        0,
+        1
+      ],
+      "leaks": [
+        0,
+        0
+      ],
+      "spawned": [
+        81,
+        81
+      ],
+      "alive_end": [
+        81,
+        80
+      ],
+      "wave": [
+        1,
+        1
+      ],
+      "metrics": {
+        "graft_trigger": [
+          199.0,
+          257.0
+        ],
+        "tick.burn": [
+          0,
+          0
+        ],
+        "tick.poison": [
+          0,
+          0
+        ],
+        "tick.bleed": [
+          0,
+          0
+        ],
+        "freeze": [
+          0,
+          0
+        ],
+        "threshold.charge": [
+          0,
+          0
+        ],
+        "threshold.poison": [
+          0,
+          0
+        ],
+        "threshold.bleed": [
+          0,
+          0
+        ],
+        "field.hit": [
+          0,
+          0
+        ],
+        "prop.AreaImpact.hit": [
+          94.0,
+          94.0
+        ],
+        "prop.SpawnFragments.hit": [
+          78.0,
+          78.0
+        ],
+        "echo.requested_event": [
+          0,
+          13.0
+        ],
+        "echo.eligible_event": [
+          0,
+          13.0
+        ],
+        "icd.blocked_mini": [
+          0,
+          0
+        ],
+        "icd.blocked_off_carrier": [
+          0,
+          0
+        ]
+      },
+      "damage_change_pct": 5.8
+    },
+    {
+      "case": "echo-meteor-waves",
+      "recipe": "meteor3{meteor_strike:[fire1]}",
+      "measured_s": 100.0,
+      "damage": [
+        2683.3,
+        2756.4
+      ],
+      "kills": [
+        18,
+        19
+      ],
+      "leaks": [
+        19,
+        18
+      ],
+      "spawned": [
+        45,
+        45
+      ],
+      "alive_end": [
+        8,
+        8
+      ],
+      "wave": [
+        12,
+        12
+      ],
+      "metrics": {
+        "graft_trigger": [
+          294.0,
+          371.0
+        ],
+        "tick.burn": [
+          0,
+          0
+        ],
+        "tick.poison": [
+          0,
+          0
+        ],
+        "tick.bleed": [
+          0,
+          0
+        ],
+        "freeze": [
+          0,
+          0
+        ],
+        "threshold.charge": [
+          0,
+          0
+        ],
+        "threshold.poison": [
+          0,
+          0
+        ],
+        "threshold.bleed": [
+          0,
+          0
+        ],
+        "field.hit": [
+          0,
+          0
+        ],
+        "prop.AreaImpact.hit": [
+          169.0,
+          165.0
+        ],
+        "prop.SpawnFragments.hit": [
+          86.0,
+          84.0
+        ],
+        "echo.requested_event": [
+          0,
+          21.0
+        ],
+        "echo.eligible_event": [
+          0,
+          21.0
+        ],
+        "icd.blocked_mini": [
+          0,
+          0
+        ],
+        "icd.blocked_off_carrier": [
+          0,
+          0
+        ]
+      },
+      "damage_change_pct": 2.72
+    },
+    {
+      "case": "echo-mini-stream",
+      "recipe": "light1{light_beam:[golem1]}",
+      "measured_s": 40.0,
+      "damage": [
+        635.4,
+        707.5
+      ],
+      "kills": [
+        0,
+        0
+      ],
+      "leaks": [
+        0,
+        0
+      ],
+      "spawned": [
+        81,
+        81
+      ],
+      "alive_end": [
+        81,
+        81
+      ],
+      "wave": [
+        1,
+        1
+      ],
+      "metrics": {
+        "graft_trigger": [
+          131.0,
+          160.0
+        ],
+        "tick.burn": [
+          0,
+          0
+        ],
+        "tick.poison": [
+          0,
+          0
+        ],
+        "tick.bleed": [
+          0,
+          0
+        ],
+        "freeze": [
+          0,
+          0
+        ],
+        "threshold.charge": [
+          0,
+          0
+        ],
+        "threshold.poison": [
+          0,
+          0
+        ],
+        "threshold.bleed": [
+          0,
+          0
+        ],
+        "field.hit": [
+          0,
+          0
+        ],
+        "prop.AreaImpact.hit": [
+          0,
+          0
+        ],
+        "prop.SpawnFragments.hit": [
+          0,
+          0
+        ],
+        "echo.requested_event": [
+          0,
+          29.0
+        ],
+        "echo.eligible_event": [
+          0,
+          29.0
+        ],
+        "icd.blocked_mini": [
+          81.0,
+          110.0
+        ],
+        "icd.blocked_off_carrier": [
+          0,
+          0
+        ]
+      },
+      "damage_change_pct": 11.35
+    },
+    {
+      "case": "echo-mini-waves",
+      "recipe": "light1{light_beam:[golem1]}",
+      "measured_s": 100.0,
+      "damage": [
+        963.2,
+        1040.1
+      ],
+      "kills": [
+        4,
+        5
+      ],
+      "leaks": [
+        33,
+        32
+      ],
+      "spawned": [
+        45,
+        45
+      ],
+      "alive_end": [
+        8,
+        8
+      ],
+      "wave": [
+        12,
+        12
+      ],
+      "metrics": {
+        "graft_trigger": [
+          220.0,
+          260.0
+        ],
+        "tick.burn": [
+          0,
+          0
+        ],
+        "tick.poison": [
+          0,
+          0
+        ],
+        "tick.bleed": [
+          0,
+          0
+        ],
+        "freeze": [
+          0,
+          0
+        ],
+        "threshold.charge": [
+          0,
+          0
+        ],
+        "threshold.poison": [
+          0,
+          0
+        ],
+        "threshold.bleed": [
+          0,
+          0
+        ],
+        "field.hit": [
+          0,
+          0
+        ],
+        "prop.AreaImpact.hit": [
+          0,
+          0
+        ],
+        "prop.SpawnFragments.hit": [
+          0,
+          0
+        ],
+        "echo.requested_event": [
+          0,
+          46.0
+        ],
+        "echo.eligible_event": [
+          0,
+          46.0
+        ],
+        "icd.blocked_mini": [
+          133.0,
+          175.0
+        ],
+        "icd.blocked_off_carrier": [
+          0,
+          0
+        ]
+      },
+      "damage_change_pct": 7.98
+    },
+    {
+      "case": "echo-poison-stream",
+      "recipe": "poison3{poison_tick:[light1]}",
+      "measured_s": 40.0,
+      "damage": [
+        522.4,
+        564.1
+      ],
+      "kills": [
+        0,
+        0
+      ],
+      "leaks": [
+        0,
+        0
+      ],
+      "spawned": [
+        81,
+        81
+      ],
+      "alive_end": [
+        81,
+        81
+      ],
+      "wave": [
+        1,
+        1
+      ],
+      "metrics": {
+        "graft_trigger": [
+          69.0,
+          92.0
+        ],
+        "tick.burn": [
+          0,
+          0
+        ],
+        "tick.poison": [
+          69.0,
+          69.0
+        ],
+        "tick.bleed": [
+          0,
+          0
+        ],
+        "freeze": [
+          0,
+          0
+        ],
+        "threshold.charge": [
+          0,
+          0
+        ],
+        "threshold.poison": [
+          2.0,
+          2.0
+        ],
+        "threshold.bleed": [
+          0,
+          0
+        ],
+        "field.hit": [
+          0,
+          0
+        ],
+        "prop.AreaImpact.hit": [
+          0,
+          0
+        ],
+        "prop.SpawnFragments.hit": [
+          0,
+          0
+        ],
+        "echo.requested_event": [
+          0,
+          23.0
+        ],
+        "echo.eligible_event": [
+          0,
+          23.0
+        ],
+        "icd.blocked_mini": [
+          0,
+          0
+        ],
+        "icd.blocked_off_carrier": [
+          0,
+          0
+        ]
+      },
+      "damage_change_pct": 7.98
+    },
+    {
+      "case": "echo-poison-waves",
+      "recipe": "poison3{poison_tick:[light1]}",
+      "measured_s": 100.0,
+      "damage": [
+        856.6,
+        892.3
+      ],
+      "kills": [
+        3,
+        3
+      ],
+      "leaks": [
+        33,
+        33
+      ],
+      "spawned": [
+        45,
+        45
+      ],
+      "alive_end": [
+        9,
+        9
+      ],
+      "wave": [
+        12,
+        12
+      ],
+      "metrics": {
+        "graft_trigger": [
+          108.0,
+          140.0
+        ],
+        "tick.burn": [
+          0,
+          0
+        ],
+        "tick.poison": [
+          111.0,
+          109.0
+        ],
+        "tick.bleed": [
+          0,
+          0
+        ],
+        "freeze": [
+          0,
+          0
+        ],
+        "threshold.charge": [
+          0,
+          0
+        ],
+        "threshold.poison": [
+          7.0,
+          7.0
+        ],
+        "threshold.bleed": [
+          0,
+          0
+        ],
+        "field.hit": [
+          0,
+          0
+        ],
+        "prop.AreaImpact.hit": [
+          0,
+          0
+        ],
+        "prop.SpawnFragments.hit": [
+          0,
+          0
+        ],
+        "echo.requested_event": [
+          0,
+          38.0
+        ],
+        "echo.eligible_event": [
+          0,
+          38.0
+        ],
+        "icd.blocked_mini": [
+          0,
+          0
+        ],
+        "icd.blocked_off_carrier": [
+          0,
+          0
+        ]
+      },
+      "damage_change_pct": 4.17
+    },
+    {
+      "case": "echo-volcano-stream",
+      "recipe": "volcano3{lava_blob:[fire1]}",
+      "measured_s": 40.0,
+      "damage": [
+        2066.6,
+        2230.8
+      ],
+      "kills": [
+        0,
+        0
+      ],
+      "leaks": [
+        0,
+        0
+      ],
+      "spawned": [
+        81,
+        81
+      ],
+      "alive_end": [
+        81,
+        81
+      ],
+      "wave": [
+        1,
+        1
+      ],
+      "metrics": {
+        "graft_trigger": [
+          216.0,
+          288.0
+        ],
+        "tick.burn": [
+          0,
+          0
+        ],
+        "tick.poison": [
+          0,
+          0
+        ],
+        "tick.bleed": [
+          0,
+          0
+        ],
+        "freeze": [
+          0,
+          0
+        ],
+        "threshold.charge": [
+          0,
+          0
+        ],
+        "threshold.poison": [
+          0,
+          0
+        ],
+        "threshold.bleed": [
+          0,
+          0
+        ],
+        "field.hit": [
+          0,
+          0
+        ],
+        "prop.AreaImpact.hit": [
+          144.0,
+          144.0
+        ],
+        "prop.SpawnFragments.hit": [
+          0,
+          0
+        ],
+        "echo.requested_event": [
+          0,
+          24.0
+        ],
+        "echo.eligible_event": [
+          0,
+          24.0
+        ],
+        "icd.blocked_mini": [
+          0,
+          0
+        ],
+        "icd.blocked_off_carrier": [
+          0,
+          0
+        ]
+      },
+      "damage_change_pct": 7.95
+    },
+    {
+      "case": "echo-volcano-waves",
+      "recipe": "volcano3{lava_blob:[fire1]}",
+      "measured_s": 100.0,
+      "damage": [
+        2692.4,
+        2777.5
+      ],
+      "kills": [
+        18,
+        21
+      ],
+      "leaks": [
+        18,
+        15
+      ],
+      "spawned": [
+        45,
+        45
+      ],
+      "alive_end": [
+        9,
+        9
+      ],
+      "wave": [
+        12,
+        12
+      ],
+      "metrics": {
+        "graft_trigger": [
+          289.0,
+          373.0
+        ],
+        "tick.burn": [
+          0,
+          0
+        ],
+        "tick.poison": [
+          0,
+          0
+        ],
+        "tick.bleed": [
+          0,
+          0
+        ],
+        "freeze": [
+          0,
+          0
+        ],
+        "threshold.charge": [
+          0,
+          0
+        ],
+        "threshold.poison": [
+          0,
+          0
+        ],
+        "threshold.bleed": [
+          0,
+          0
+        ],
+        "field.hit": [
+          0,
+          0
+        ],
+        "prop.AreaImpact.hit": [
+          211.0,
+          202.0
+        ],
+        "prop.SpawnFragments.hit": [
+          0,
+          0
+        ],
+        "echo.requested_event": [
+          0,
+          30.0
+        ],
+        "echo.eligible_event": [
+          0,
+          30.0
+        ],
+        "icd.blocked_mini": [
+          0,
+          0
+        ],
+        "icd.blocked_off_carrier": [
+          0,
+          0
+        ]
+      },
+      "damage_change_pct": 3.16
+    },
+    {
+      "case": "fracture-bleed-stream",
+      "recipe": "blood4{intensity:[light1],rupture:[light1]}",
+      "measured_s": 40.0,
+      "damage": [
+        658.7,
+        953.8
+      ],
+      "kills": [
+        1,
+        1
+      ],
+      "leaks": [
+        0,
+        0
+      ],
+      "spawned": [
+        81,
+        81
+      ],
+      "alive_end": [
+        80,
+        80
+      ],
+      "wave": [
+        1,
+        1
+      ],
+      "metrics": {
+        "graft_trigger": [
+          25.0,
+          31.0
+        ],
+        "tick.burn": [
+          0,
+          0
+        ],
+        "tick.poison": [
+          0,
+          0
+        ],
+        "tick.bleed": [
+          34.0,
+          35.0
+        ],
+        "freeze": [
+          0,
+          0
+        ],
+        "threshold.charge": [
+          0,
+          0
+        ],
+        "threshold.poison": [
+          0,
+          0
+        ],
+        "threshold.bleed": [
+          13.0,
+          16.0
+        ],
+        "field.hit": [
+          0,
+          0
+        ],
+        "prop.AreaImpact.hit": [
+          0,
+          0
+        ],
+        "prop.SpawnFragments.hit": [
+          0,
+          0
+        ],
+        "echo.requested_event": [
+          0,
+          0
+        ],
+        "echo.eligible_event": [
+          0,
+          0
+        ],
+        "icd.blocked_mini": [
+          0,
+          0
+        ],
+        "icd.blocked_off_carrier": [
+          0,
+          0
+        ]
+      },
+      "damage_change_pct": 44.8
+    },
+    {
+      "case": "fracture-bleed-waves",
+      "recipe": "blood4{intensity:[light1],rupture:[light1]}",
+      "measured_s": 100.0,
+      "damage": [
+        1098.5,
+        1379.8
+      ],
+      "kills": [
+        8,
+        9
+      ],
+      "leaks": [
+        30,
+        29
+      ],
+      "spawned": [
+        45,
+        45
+      ],
+      "alive_end": [
+        7,
+        7
+      ],
+      "wave": [
+        12,
+        12
+      ],
+      "metrics": {
+        "graft_trigger": [
+          36.0,
+          46.0
+        ],
+        "tick.burn": [
+          0,
+          0
+        ],
+        "tick.poison": [
+          0,
+          0
+        ],
+        "tick.bleed": [
+          87.0,
+          77.0
+        ],
+        "freeze": [
+          0,
+          0
+        ],
+        "threshold.charge": [
+          0,
+          0
+        ],
+        "threshold.poison": [
+          0,
+          0
+        ],
+        "threshold.bleed": [
+          21.0,
+          27.0
+        ],
+        "field.hit": [
+          0,
+          0
+        ],
+        "prop.AreaImpact.hit": [
+          0,
+          0
+        ],
+        "prop.SpawnFragments.hit": [
+          0,
+          0
+        ],
+        "echo.requested_event": [
+          0,
+          0
+        ],
+        "echo.eligible_event": [
+          0,
+          0
+        ],
+        "icd.blocked_mini": [
+          0,
+          0
+        ],
+        "icd.blocked_off_carrier": [
+          0,
+          0
+        ]
+      },
+      "damage_change_pct": 25.61
+    },
+    {
+      "case": "fracture-charge-stream",
+      "recipe": "electric4{overload:[light1]}",
+      "measured_s": 40.0,
+      "damage": [
+        1336.5,
+        1797.2
+      ],
+      "kills": [
+        0,
+        0
+      ],
+      "leaks": [
+        0,
+        0
+      ],
+      "spawned": [
+        81,
+        81
+      ],
+      "alive_end": [
+        81,
+        81
+      ],
+      "wave": [
+        1,
+        1
+      ],
+      "metrics": {
+        "graft_trigger": [
+          37.0,
+          54.0
+        ],
+        "tick.burn": [
+          0,
+          0
+        ],
+        "tick.poison": [
+          0,
+          0
+        ],
+        "tick.bleed": [
+          0,
+          0
+        ],
+        "freeze": [
+          0,
+          0
+        ],
+        "threshold.charge": [
+          37.0,
+          54.0
+        ],
+        "threshold.poison": [
+          0,
+          0
+        ],
+        "threshold.bleed": [
+          0,
+          0
+        ],
+        "field.hit": [
+          0,
+          0
+        ],
+        "prop.AreaImpact.hit": [
+          0,
+          0
+        ],
+        "prop.SpawnFragments.hit": [
+          0,
+          0
+        ],
+        "echo.requested_event": [
+          0,
+          0
+        ],
+        "echo.eligible_event": [
+          0,
+          0
+        ],
+        "icd.blocked_mini": [
+          0,
+          0
+        ],
+        "icd.blocked_off_carrier": [
+          0,
+          0
+        ]
+      },
+      "damage_change_pct": 34.47
+    },
+    {
+      "case": "fracture-charge-waves",
+      "recipe": "electric4{overload:[light1]}",
+      "measured_s": 100.0,
+      "damage": [
+        1715.1,
+        2147.0
+      ],
+      "kills": [
+        7,
+        12
+      ],
+      "leaks": [
+        31,
+        26
+      ],
+      "spawned": [
+        45,
+        45
+      ],
+      "alive_end": [
+        7,
+        7
+      ],
+      "wave": [
+        12,
+        12
+      ],
+      "metrics": {
+        "graft_trigger": [
+          55.0,
+          68.0
+        ],
+        "tick.burn": [
+          0,
+          0
+        ],
+        "tick.poison": [
+          0,
+          0
+        ],
+        "tick.bleed": [
+          0,
+          0
+        ],
+        "freeze": [
+          0,
+          0
+        ],
+        "threshold.charge": [
+          56.0,
+          71.0
+        ],
+        "threshold.poison": [
+          0,
+          0
+        ],
+        "threshold.bleed": [
+          0,
+          0
+        ],
+        "field.hit": [
+          0,
+          0
+        ],
+        "prop.AreaImpact.hit": [
+          0,
+          0
+        ],
+        "prop.SpawnFragments.hit": [
+          0,
+          0
+        ],
+        "echo.requested_event": [
+          0,
+          0
+        ],
+        "echo.eligible_event": [
+          0,
+          0
+        ],
+        "icd.blocked_mini": [
+          0,
+          0
+        ],
+        "icd.blocked_off_carrier": [
+          0,
+          0
+        ]
+      },
+      "damage_change_pct": 25.18
+    },
+    {
+      "case": "fracture-cold-stream",
+      "recipe": "ice3{freeze:[light1]}",
+      "measured_s": 40.0,
+      "damage": [
+        456.2,
+        535.0
+      ],
+      "kills": [
+        0,
+        0
+      ],
+      "leaks": [
+        0,
+        0
+      ],
+      "spawned": [
+        81,
+        81
+      ],
+      "alive_end": [
+        81,
+        81
+      ],
+      "wave": [
+        1,
+        1
+      ],
+      "metrics": {
+        "graft_trigger": [
+          17.0,
+          23.0
+        ],
+        "tick.burn": [
+          0,
+          0
+        ],
+        "tick.poison": [
+          0,
+          0
+        ],
+        "tick.bleed": [
+          0,
+          0
+        ],
+        "freeze": [
+          17.0,
+          23.0
+        ],
+        "threshold.charge": [
+          0,
+          0
+        ],
+        "threshold.poison": [
+          0,
+          0
+        ],
+        "threshold.bleed": [
+          0,
+          0
+        ],
+        "field.hit": [
+          0,
+          0
+        ],
+        "prop.AreaImpact.hit": [
+          0,
+          0
+        ],
+        "prop.SpawnFragments.hit": [
+          0,
+          0
+        ],
+        "echo.requested_event": [
+          0,
+          0
+        ],
+        "echo.eligible_event": [
+          0,
+          0
+        ],
+        "icd.blocked_mini": [
+          0,
+          0
+        ],
+        "icd.blocked_off_carrier": [
+          0,
+          0
+        ]
+      },
+      "damage_change_pct": 17.27
+    },
+    {
+      "case": "fracture-cold-waves",
+      "recipe": "ice3{freeze:[light1]}",
+      "measured_s": 100.0,
+      "damage": [
+        777.6,
+        784.6
+      ],
+      "kills": [
+        4,
+        6
+      ],
+      "leaks": [
+        32,
+        32
+      ],
+      "spawned": [
+        45,
+        45
+      ],
+      "alive_end": [
+        9,
+        7
+      ],
+      "wave": [
+        12,
+        12
+      ],
+      "metrics": {
+        "graft_trigger": [
+          30.0,
+          34.0
+        ],
+        "tick.burn": [
+          0,
+          0
+        ],
+        "tick.poison": [
+          0,
+          0
+        ],
+        "tick.bleed": [
+          0,
+          0
+        ],
+        "freeze": [
+          30.0,
+          38.0
+        ],
+        "threshold.charge": [
+          0,
+          0
+        ],
+        "threshold.poison": [
+          0,
+          0
+        ],
+        "threshold.bleed": [
+          0,
+          0
+        ],
+        "field.hit": [
+          0,
+          0
+        ],
+        "prop.AreaImpact.hit": [
+          0,
+          0
+        ],
+        "prop.SpawnFragments.hit": [
+          0,
+          0
+        ],
+        "echo.requested_event": [
+          0,
+          0
+        ],
+        "echo.eligible_event": [
+          0,
+          0
+        ],
+        "icd.blocked_mini": [
+          0,
+          0
+        ],
+        "icd.blocked_off_carrier": [
+          0,
+          0
+        ]
+      },
+      "damage_change_pct": 0.9
+    },
+    {
+      "case": "fracture-poison-stream",
+      "recipe": "poison3{toxic_stack:[light1]}",
+      "measured_s": 40.0,
+      "damage": [
+        407.6,
+        370.9
+      ],
+      "kills": [
+        0,
+        0
+      ],
+      "leaks": [
+        0,
+        0
+      ],
+      "spawned": [
+        81,
+        81
+      ],
+      "alive_end": [
+        81,
+        81
+      ],
+      "wave": [
+        1,
+        1
+      ],
+      "metrics": {
+        "graft_trigger": [
+          2.0,
+          2.0
+        ],
+        "tick.burn": [
+          0,
+          0
+        ],
+        "tick.poison": [
+          69.0,
+          69.0
+        ],
+        "tick.bleed": [
+          0,
+          0
+        ],
+        "freeze": [
+          0,
+          0
+        ],
+        "threshold.charge": [
+          0,
+          0
+        ],
+        "threshold.poison": [
+          2.0,
+          2.0
+        ],
+        "threshold.bleed": [
+          0,
+          0
+        ],
+        "field.hit": [
+          0,
+          0
+        ],
+        "prop.AreaImpact.hit": [
+          0,
+          0
+        ],
+        "prop.SpawnFragments.hit": [
+          0,
+          0
+        ],
+        "echo.requested_event": [
+          0,
+          0
+        ],
+        "echo.eligible_event": [
+          0,
+          0
+        ],
+        "icd.blocked_mini": [
+          0,
+          0
+        ],
+        "icd.blocked_off_carrier": [
+          0,
+          0
+        ]
+      },
+      "damage_change_pct": -9.0
+    },
+    {
+      "case": "fracture-poison-waves",
+      "recipe": "poison3{toxic_stack:[light1]}",
+      "measured_s": 100.0,
+      "damage": [
+        711.4,
+        633.0
+      ],
+      "kills": [
+        3,
+        3
+      ],
+      "leaks": [
+        33,
+        33
+      ],
+      "spawned": [
+        45,
+        45
+      ],
+      "alive_end": [
+        9,
+        9
+      ],
+      "wave": [
+        12,
+        12
+      ],
+      "metrics": {
+        "graft_trigger": [
+          7.0,
+          9.0
+        ],
+        "tick.burn": [
+          0,
+          0
+        ],
+        "tick.poison": [
+          112.0,
+          107.0
+        ],
+        "tick.bleed": [
+          0,
+          0
+        ],
+        "freeze": [
+          0,
+          0
+        ],
+        "threshold.charge": [
+          0,
+          0
+        ],
+        "threshold.poison": [
+          7.0,
+          9.0
+        ],
+        "threshold.bleed": [
+          0,
+          0
+        ],
+        "field.hit": [
+          0,
+          0
+        ],
+        "prop.AreaImpact.hit": [
+          0,
+          0
+        ],
+        "prop.SpawnFragments.hit": [
+          0,
+          0
+        ],
+        "echo.requested_event": [
+          0,
+          0
+        ],
+        "echo.eligible_event": [
+          0,
+          0
+        ],
+        "icd.blocked_mini": [
+          0,
+          0
+        ],
+        "icd.blocked_off_carrier": [
+          0,
+          0
+        ]
+      },
+      "damage_change_pct": -11.02
+    }
+  ]
+}

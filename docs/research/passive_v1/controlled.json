@@ -1,0 +1,855 @@
+[
+  {
+    "case": "pack-rolls",
+    "echo_tiers": {
+      "1": 6914,
+      "2": 2177,
+      "3": 587,
+      "4": 166,
+      "5": 58
+    },
+    "ids": {
+      "blood_oath": 10070,
+      "breaking_point": 10083,
+      "chain_master": 10028,
+      "echo": 9902,
+      "expanse": 9952,
+      "harvest": 9953,
+      "lingering": 10030,
+      "momentum": 10073,
+      "soul_tether": 9924,
+      "swift_decay": 9985
+    },
+    "n": 100000
+  },
+  {
+    "case": "echo-tier-1-attack-5",
+    "damage": 6.07999999995809,
+    "details": {},
+    "events": {
+      "attack.0": 1.0,
+      "dmg.fire": 2.88,
+      "dmg.light": 3.2,
+      "graft_burst": 1.0,
+      "graft_trigger": 1.0,
+      "real.fire": 2.88,
+      "real.light": 3.2,
+      "tower.0": 6.08
+    },
+    "passive": true
+  },
+  {
+    "case": "echo-tier-1-attack-6",
+    "damage": 8.95999999996275,
+    "details": {},
+    "events": {
+      "attack.0": 1.0,
+      "dmg.fire": 5.76,
+      "dmg.light": 3.2,
+      "echo.eligible_event": 1.0,
+      "echo.requested_event": 1.0,
+      "graft_trigger": 2.0,
+      "real.fire": 5.76,
+      "real.light": 3.2,
+      "tower.0": 8.96
+    },
+    "passive": true
+  },
+  {
+    "case": "echo-tier-1-attack-7",
+    "damage": 6.07999999995809,
+    "details": {},
+    "events": {
+      "attack.0": 1.0,
+      "dmg.fire": 2.88,
+      "dmg.light": 3.2,
+      "graft_trigger": 1.0,
+      "real.fire": 2.88,
+      "real.light": 3.2,
+      "tower.0": 6.08
+    },
+    "passive": true
+  },
+  {
+    "case": "echo-tier-2-attack-4",
+    "damage": 6.07999999995809,
+    "details": {},
+    "events": {
+      "attack.0": 1.0,
+      "dmg.fire": 2.88,
+      "dmg.light": 3.2,
+      "graft_trigger": 1.0,
+      "real.fire": 2.88,
+      "real.light": 3.2,
+      "tower.0": 6.08
+    },
+    "passive": true
+  },
+  {
+    "case": "echo-tier-2-attack-5",
+    "damage": 8.95999999996275,
+    "details": {},
+    "events": {
+      "attack.0": 1.0,
+      "dmg.fire": 5.76,
+      "dmg.light": 3.2,
+      "echo.eligible_event": 1.0,
+      "echo.requested_event": 1.0,
+      "graft_trigger": 2.0,
+      "real.fire": 5.76,
+      "real.light": 3.2,
+      "tower.0": 8.96
+    },
+    "passive": true
+  },
+  {
+    "case": "echo-tier-2-attack-6",
+    "damage": 6.07999999995809,
+    "details": {},
+    "events": {
+      "attack.0": 1.0,
+      "dmg.fire": 2.88,
+      "dmg.light": 3.2,
+      "graft_trigger": 1.0,
+      "real.fire": 2.88,
+      "real.light": 3.2,
+      "tower.0": 6.08
+    },
+    "passive": true
+  },
+  {
+    "case": "echo-tier-3-attack-4",
+    "damage": 6.07999999995809,
+    "details": {},
+    "events": {
+      "attack.0": 1.0,
+      "dmg.fire": 2.88,
+      "dmg.light": 3.2,
+      "graft_trigger": 1.0,
+      "real.fire": 2.88,
+      "real.light": 3.2,
+      "tower.0": 6.08
+    },
+    "passive": true
+  },
+  {
+    "case": "echo-tier-3-attack-5",
+    "damage": 8.95999999996275,
+    "details": {},
+    "events": {
+      "attack.0": 1.0,
+      "dmg.fire": 5.76,
+      "dmg.light": 3.2,
+      "echo.eligible_event": 1.0,
+      "echo.requested_event": 1.0,
+      "graft_trigger": 2.0,
+      "real.fire": 5.76,
+      "real.light": 3.2,
+      "tower.0": 8.96
+    },
+    "passive": true
+  },
+  {
+    "case": "echo-tier-3-attack-6",
+    "damage": 6.07999999995809,
+    "details": {},
+    "events": {
+      "attack.0": 1.0,
+      "dmg.fire": 2.88,
+      "dmg.light": 3.2,
+      "graft_trigger": 1.0,
+      "real.fire": 2.88,
+      "real.light": 3.2,
+      "tower.0": 6.08
+    },
+    "passive": true
+  },
+  {
+    "case": "echo-tier-4-attack-3",
+    "damage": 6.07999999995809,
+    "details": {},
+    "events": {
+      "attack.0": 1.0,
+      "dmg.fire": 2.88,
+      "dmg.light": 3.2,
+      "graft_trigger": 1.0,
+      "real.fire": 2.88,
+      "real.light": 3.2,
+      "tower.0": 6.08
+    },
+    "passive": true
+  },
+  {
+    "case": "echo-tier-4-attack-4",
+    "damage": 8.95999999996275,
+    "details": {},
+    "events": {
+      "attack.0": 1.0,
+      "dmg.fire": 5.76,
+      "dmg.light": 3.2,
+      "echo.eligible_event": 1.0,
+      "echo.requested_event": 1.0,
+      "graft_trigger": 2.0,
+      "real.fire": 5.76,
+      "real.light": 3.2,
+      "tower.0": 8.96
+    },
+    "passive": true
+  },
+  {
+    "case": "echo-tier-4-attack-5",
+    "damage": 6.07999999995809,
+    "details": {},
+    "events": {
+      "attack.0": 1.0,
+      "dmg.fire": 2.88,
+      "dmg.light": 3.2,
+      "graft_trigger": 1.0,
+      "real.fire": 2.88,
+      "real.light": 3.2,
+      "tower.0": 6.08
+    },
+    "passive": true
+  },
+  {
+    "case": "echo-tier-5-attack-2",
+    "damage": 6.07999999995809,
+    "details": {},
+    "events": {
+      "attack.0": 1.0,
+      "dmg.fire": 2.88,
+      "dmg.light": 3.2,
+      "graft_trigger": 1.0,
+      "real.fire": 2.88,
+      "real.light": 3.2,
+      "tower.0": 6.08
+    },
+    "passive": true
+  },
+  {
+    "case": "echo-tier-5-attack-3",
+    "damage": 8.95999999996275,
+    "details": {},
+    "events": {
+      "attack.0": 1.0,
+      "dmg.fire": 5.76,
+      "dmg.light": 3.2,
+      "echo.eligible_event": 1.0,
+      "echo.requested_event": 1.0,
+      "graft_trigger": 2.0,
+      "real.fire": 5.76,
+      "real.light": 3.2,
+      "tower.0": 8.96
+    },
+    "passive": true
+  },
+  {
+    "case": "echo-tier-5-attack-4",
+    "damage": 6.07999999995809,
+    "details": {},
+    "events": {
+      "attack.0": 1.0,
+      "dmg.fire": 2.88,
+      "dmg.light": 3.2,
+      "graft_trigger": 1.0,
+      "real.fire": 2.88,
+      "real.light": 3.2,
+      "tower.0": 6.08
+    },
+    "passive": true
+  },
+  {
+    "case": "echo-delivery-sharpshooter",
+    "damage": 8.96,
+    "details": {},
+    "events": {
+      "attack.0": 1.0,
+      "dmg.fire": 5.76,
+      "dmg.light": 3.2,
+      "echo.eligible_event": 1.0,
+      "echo.requested_event": 1.0,
+      "graft_trigger": 2.0,
+      "real.fire": 5.76,
+      "real.light": 3.2,
+      "tower.0": 8.96
+    },
+    "passive": true
+  },
+  {
+    "case": "echo-delivery-volley",
+    "damage": 13.44,
+    "details": {},
+    "events": {
+      "attack.0": 1.0,
+      "dmg.fire": 8.64,
+      "dmg.light": 4.8,
+      "echo.eligible_event": 3.0,
+      "echo.requested_event": 3.0,
+      "graft_trigger": 6.0,
+      "real.fire": 8.64,
+      "real.light": 4.8,
+      "tower.0": 13.44
+    },
+    "passive": true
+  },
+  {
+    "case": "echo-delivery-nova",
+    "damage": 32.256,
+    "details": {},
+    "events": {
+      "attack.0": 1.0,
+      "dmg.fire": 20.736,
+      "dmg.light": 11.52,
+      "echo.eligible_event": 8.0,
+      "echo.requested_event": 8.0,
+      "graft_trigger": 16.0,
+      "real.fire": 20.736,
+      "real.light": 11.52,
+      "tower.0": 32.256
+    },
+    "passive": true
+  },
+  {
+    "case": "echo-delivery-focus",
+    "damage": 3.584,
+    "details": {},
+    "events": {
+      "attack.0": 1.0,
+      "dmg.fire": 2.304,
+      "dmg.light": 1.28,
+      "echo.eligible_event": 1.0,
+      "echo.requested_event": 1.0,
+      "graft_trigger": 2.0,
+      "real.fire": 2.304,
+      "real.light": 1.28,
+      "tower.0": 3.584
+    },
+    "passive": true
+  },
+  {
+    "case": "echo-delivery-trapper",
+    "damage": 8.96,
+    "details": {},
+    "events": {
+      "attack.0": 1.0,
+      "dmg.fire": 5.76,
+      "dmg.light": 3.2,
+      "echo.eligible_event": 1.0,
+      "echo.requested_event": 1.0,
+      "graft_trigger": 2.0,
+      "real.fire": 5.76,
+      "real.light": 3.2,
+      "tower.0": 8.96
+    },
+    "passive": true
+  },
+  {
+    "case": "echo-mini-icd",
+    "damage": 7.80799999996088,
+    "details": {
+      "spawns": 1
+    },
+    "events": {
+      "dmg.light": 3.2,
+      "dmg.physical": 4.608,
+      "echo.eligible_event": 1.0,
+      "echo.requested_event": 1.0,
+      "graft_burst": 1.0,
+      "graft_trigger": 3.0,
+      "icd.blocked_mini": 1.0,
+      "real.light": 3.2,
+      "real.physical": 4.608,
+      "tower.0": 7.808
+    },
+    "passive": true
+  },
+  {
+    "case": "echo-off-carrier-icd",
+    "damage": 0.0,
+    "details": {},
+    "events": {
+      "echo.eligible_event": 1.0,
+      "echo.requested_event": 1.0,
+      "graft_burst": 1.0,
+      "graft_trigger": 1.0,
+      "icd.blocked_off_carrier": 1.0,
+      "push": 1.0,
+      "push.without_bleed": 1.0
+    },
+    "passive": true
+  },
+  {
+    "case": "echo-no-graft",
+    "damage": 3.19999999995343,
+    "details": {},
+    "events": {
+      "dmg.light": 3.2,
+      "echo.requested_event": 1.0,
+      "real.light": 3.2,
+      "tower.0": 3.2
+    },
+    "passive": true
+  },
+  {
+    "case": "echo-deferred-burn-first-1",
+    "damage": 8.05199999990873,
+    "details": {},
+    "events": {
+      "dmg.fire": 4.02,
+      "dmg.light": 4.032,
+      "graft_burst": 1.0,
+      "graft_trigger": 2.0,
+      "real.fire": 4.02,
+      "real.light": 4.032,
+      "tick.burn": 2.0,
+      "tower.0": 8.052
+    },
+    "passive": true
+  },
+  {
+    "case": "echo-deferred-burn-first-3",
+    "damage": 12.0839999997988,
+    "details": {},
+    "events": {
+      "dmg.fire": 4.02,
+      "dmg.light": 8.064,
+      "graft_trigger": 4.0,
+      "real.fire": 4.02,
+      "real.light": 8.064,
+      "tick.burn": 2.0,
+      "tower.0": 12.084
+    },
+    "passive": true
+  },
+  {
+    "case": "echo-deferred-poison-first-1",
+    "damage": 13.4219999997877,
+    "details": {},
+    "events": {
+      "dmg.light": 4.032,
+      "dmg.poison": 9.39,
+      "graft_trigger": 2.0,
+      "real.light": 4.032,
+      "real.poison": 9.39,
+      "tick.poison": 2.0,
+      "tower.0": 13.422
+    },
+    "passive": true
+  },
+  {
+    "case": "echo-deferred-poison-first-3",
+    "damage": 17.4539999996778,
+    "details": {},
+    "events": {
+      "dmg.light": 8.064,
+      "dmg.poison": 9.39,
+      "graft_trigger": 4.0,
+      "real.light": 8.064,
+      "real.poison": 9.39,
+      "tick.poison": 2.0,
+      "tower.0": 17.454
+    },
+    "passive": true
+  },
+  {
+    "case": "echo-deferred-bleed-first-1",
+    "damage": 14.033000000054,
+    "details": {},
+    "events": {
+      "dmg.blood": 9.425,
+      "dmg.light": 4.608,
+      "graft_trigger": 2.0,
+      "real.blood": 9.425,
+      "real.light": 4.608,
+      "tick.bleed": 2.0,
+      "tower.0": 14.033
+    },
+    "passive": true
+  },
+  {
+    "case": "echo-deferred-bleed-first-3",
+    "damage": 18.6410000000615,
+    "details": {},
+    "events": {
+      "dmg.blood": 9.425,
+      "dmg.light": 9.216,
+      "graft_trigger": 4.0,
+      "real.blood": 9.425,
+      "real.light": 9.216,
+      "tick.bleed": 2.0,
+      "tower.0": 18.641
+    },
+    "passive": true
+  },
+  {
+    "case": "agony-burn",
+    "damage": 8.05199999990873,
+    "details": {
+      "duration": 3.0,
+      "elapsed_s_or_tiles": 2.0,
+      "rate": 1.0
+    },
+    "events": {
+      "dmg.fire": 4.02,
+      "dmg.light": 4.032,
+      "graft_trigger": 2.0,
+      "real.fire": 4.02,
+      "real.light": 4.032,
+      "tick.burn": 2.0,
+      "tower.0": 8.052
+    },
+    "passive": false
+  },
+  {
+    "case": "agony-burn",
+    "damage": 12.0779999998631,
+    "details": {
+      "duration": 3.0,
+      "elapsed_s_or_tiles": 2.0,
+      "rate": 1.6
+    },
+    "events": {
+      "dmg.fire": 6.03,
+      "dmg.light": 6.048,
+      "graft_trigger": 3.0,
+      "real.fire": 6.03,
+      "real.light": 6.048,
+      "tick.burn": 3.0,
+      "tower.0": 12.078
+    },
+    "passive": true
+  },
+  {
+    "case": "agony-poison",
+    "damage": 10.2919999998994,
+    "details": {
+      "duration": 4.0,
+      "elapsed_s_or_tiles": 2.0,
+      "rate": 1.0
+    },
+    "events": {
+      "dmg.light": 4.032,
+      "dmg.poison": 6.26,
+      "graft_trigger": 2.0,
+      "real.light": 4.032,
+      "real.poison": 6.26,
+      "tick.poison": 2.0,
+      "tower.0": 10.292
+    },
+    "passive": false
+  },
+  {
+    "case": "agony-poison",
+    "damage": 15.4379999998491,
+    "details": {
+      "duration": 4.0,
+      "elapsed_s_or_tiles": 2.0,
+      "rate": 1.6
+    },
+    "events": {
+      "dmg.light": 6.048,
+      "dmg.poison": 9.39,
+      "graft_trigger": 3.0,
+      "real.light": 6.048,
+      "real.poison": 9.39,
+      "tick.poison": 3.0,
+      "tower.0": 15.438
+    },
+    "passive": true
+  },
+  {
+    "case": "agony-bleed",
+    "damage": 12.1479999972507,
+    "details": {
+      "duration": 4.0,
+      "elapsed_s_or_tiles": 2.0,
+      "rate": 1.0
+    },
+    "events": {
+      "dmg.blood": 7.54000000000001,
+      "dmg.light": 4.608,
+      "graft_trigger": 2.0,
+      "real.blood": 7.54000000000001,
+      "real.light": 4.608,
+      "tick.bleed": 2.0,
+      "tower.0": 12.148
+    },
+    "passive": false
+  },
+  {
+    "case": "agony-bleed",
+    "damage": 18.9760000095703,
+    "details": {
+      "duration": 4.0,
+      "elapsed_s_or_tiles": 2.0,
+      "rate": 1.6
+    },
+    "events": {
+      "dmg.blood": 12.064,
+      "dmg.light": 6.912,
+      "graft_trigger": 3.0,
+      "real.blood": 12.064,
+      "real.light": 6.912,
+      "tick.bleed": 3.0,
+      "tower.0": 18.9760000000001
+    },
+    "passive": true
+  },
+  {
+    "case": "bloom-AreaImpact",
+    "damage": 0.0,
+    "details": {
+      "damaged_targets": 0,
+      "params": {
+        "event_order": 5050,
+        "event_phase": "after_effect",
+        "frac": 0.6,
+        "r": 0.55
+      }
+    },
+    "events": {
+      "prop.AreaImpact.run": 1.0
+    },
+    "passive": false
+  },
+  {
+    "case": "bloom-AreaImpact",
+    "damage": 100.8,
+    "details": {
+      "damaged_targets": 6,
+      "params": {
+        "event_order": 5050,
+        "event_phase": "after_effect",
+        "frac": 0.6,
+        "r": 1.05
+      }
+    },
+    "events": {
+      "dmg.impact": 100.8,
+      "prop.AreaImpact.hit": 6.0,
+      "prop.AreaImpact.run": 1.0,
+      "real.impact": 100.8,
+      "tower.0": 100.8
+    },
+    "passive": true
+  },
+  {
+    "case": "bloom-CreateGroundField",
+    "damage": 3.0,
+    "details": {
+      "damaged_targets": 1,
+      "params": {
+        "dur": 1.5,
+        "event_order": 3050,
+        "event_phase": "field",
+        "kind": "lava_pool",
+        "native": [
+          {
+            "amount": 3.0,
+            "element": "lava",
+            "family": "Damage"
+          }
+        ],
+        "r": 0.3
+      }
+    },
+    "events": {
+      "dmg.lava": 3.0,
+      "field.hit": 1.0,
+      "real.lava": 3.0,
+      "tower.0": 3.0
+    },
+    "passive": false
+  },
+  {
+    "case": "bloom-CreateGroundField",
+    "damage": 21.0,
+    "details": {
+      "damaged_targets": 7,
+      "params": {
+        "dur": 1.5,
+        "event_order": 3050,
+        "event_phase": "field",
+        "expanded": 0.5,
+        "kind": "lava_pool",
+        "native": [
+          {
+            "amount": 3.0,
+            "element": "lava",
+            "family": "Damage"
+          }
+        ],
+        "r": 0.8
+      }
+    },
+    "events": {
+      "dmg.lava": 21.0,
+      "field.hit": 7.0,
+      "real.lava": 21.0,
+      "tower.0": 21.0
+    },
+    "passive": true
+  },
+  {
+    "case": "bloom-SpawnFragments",
+    "damage": 28.0,
+    "details": {
+      "damaged_targets": 2,
+      "params": {
+        "event_order": 5050,
+        "event_phase": "after_effect",
+        "frac": 0.5,
+        "n": 2.0
+      }
+    },
+    "events": {
+      "dmg.impact": 28.0,
+      "prop.SpawnFragments.hit": 2.0,
+      "prop.SpawnFragments.run": 1.0,
+      "real.impact": 28.0,
+      "tower.0": 28.0
+    },
+    "passive": false
+  },
+  {
+    "case": "bloom-SpawnFragments",
+    "damage": 56.0,
+    "details": {
+      "damaged_targets": 4,
+      "params": {
+        "event_order": 5050,
+        "event_phase": "after_effect",
+        "frac": 0.5,
+        "n": 4
+      }
+    },
+    "events": {
+      "dmg.impact": 56.0,
+      "prop.SpawnFragments.hit": 4.0,
+      "prop.SpawnFragments.run": 1.0,
+      "real.impact": 56.0,
+      "tower.0": 56.0
+    },
+    "passive": true
+  },
+  {
+    "case": "fracture-cold",
+    "damage": 0.0,
+    "details": {
+      "applications": 3,
+      "threshold": 4.0
+    },
+    "events": {
+      "status.cold": 3.0
+    },
+    "passive": false
+  },
+  {
+    "case": "fracture-cold",
+    "damage": 8.06400000001304,
+    "details": {
+      "applications": 3,
+      "threshold": 3
+    },
+    "events": {
+      "dmg.light": 8.064,
+      "freeze": 1.0,
+      "graft_trigger": 1.0,
+      "real.light": 8.064,
+      "status.cold": 3.0,
+      "tower.0": 8.064
+    },
+    "passive": true
+  },
+  {
+    "case": "fracture-charge",
+    "damage": 0.0,
+    "details": {
+      "applications": 4,
+      "threshold": 5.0
+    },
+    "events": {
+      "status.charge": 4.0
+    },
+    "passive": false
+  },
+  {
+    "case": "fracture-charge",
+    "damage": 18.564000000013,
+    "details": {
+      "applications": 4,
+      "threshold": 4
+    },
+    "events": {
+      "dmg.electric": 10.5,
+      "dmg.light": 8.064,
+      "graft_trigger": 1.0,
+      "real.electric": 10.5,
+      "real.light": 8.064,
+      "status.charge": 4.0,
+      "threshold.charge": 1.0,
+      "tower.0": 18.564
+    },
+    "passive": true
+  },
+  {
+    "case": "fracture-poison",
+    "damage": 0.0,
+    "details": {
+      "applications": 4,
+      "threshold": 5.0
+    },
+    "events": {
+      "status.poison": 4.0
+    },
+    "passive": false
+  },
+  {
+    "case": "fracture-poison",
+    "damage": 8.06400000001304,
+    "details": {
+      "applications": 4,
+      "threshold": 4
+    },
+    "events": {
+      "dmg.light": 8.064,
+      "graft_trigger": 1.0,
+      "real.light": 8.064,
+      "status.poison": 4.0,
+      "threshold.poison": 1.0,
+      "tower.0": 8.064
+    },
+    "passive": true
+  },
+  {
+    "case": "fracture-bleed",
+    "damage": 0.0,
+    "details": {
+      "applications": 4,
+      "threshold": 5.0
+    },
+    "events": {
+      "status.bleed": 4.0
+    },
+    "passive": false
+  },
+  {
+    "case": "fracture-bleed",
+    "damage": 52.5280000000494,
+    "details": {
+      "applications": 4,
+      "threshold": 4
+    },
+    "events": {
+      "dmg.blood": 36.4,
+      "dmg.light": 16.128,
+      "graft_trigger": 2.0,
+      "real.blood": 36.4,
+      "real.light": 16.128,
+      "status.bleed": 4.0,
+      "threshold.bleed": 1.0,
+      "tower.0": 52.528
+    },
+    "passive": true
+  }
+]

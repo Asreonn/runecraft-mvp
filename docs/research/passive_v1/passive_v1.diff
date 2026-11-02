@@ -1,0 +1,632 @@
+--- a/TODO.md
++++ b/TODO.md
+@@ -396,3 +396,9 @@
+   - Sayı değişikliği önerilmedi; adaylar ve sonraki testler raporda
+   - Ana projede duman testi: kurucu, tohum 3, 4 dalga — çalışıyor (`--world classic` zorunlu)
+ - [x] X6 Ani takılmalar — neden bulundu (`docs/PERF.md` "Frame-time spikes"): boş + duraklatılmış sahnede de, düğüm değişmeden oluyor; makine sessizken de iGPU'da var (kare 94–187 ms, GPU süresi kareyle eşit); **NVIDIA RTX 4060'ta hiç yok** (300–500 fps, en kötü kare 13 ms). Sonuç: Intel iGPU'nun GPU tarafı duraklamaları (masaüstü / tarayıcı ile paylaşım, saat ölçekleme), oyun içeriği kaynaklı değil. Oyunun yapabileceği: iGPU'da kare başına GPU işini azaltmak (W2 / W4); bu dizüstünde önerilen yol `./run.sh` (NVIDIA). Sıradaki performans işi W4
++
++## Pasif v1 incelemesi — 2026-11-02
++
++- [x] Yankı edinme / kuşanma / tetikleme zincirini ayır; Sızı, Yayılma ve Çatlak için kontrollü ve gerçek dalga A/B deneyleri yap; tüm pasif açıklamalarını kodla karşılaştır; kanıtlanan hataları asgari düzelt ve regresyon testi ekle. Paket fiyatı, dağılımı ve güçler değişmeyecek. Rapor, ham koşular ve repo_base → repo farkı teslim edilecek.
++- [x] Pasif v1 kanıtı: 80 gerçek sandbox koşusu / 40 A/B çifti, kontrollü ve dalga tabloları; Yankı mini/off-carrier ICD kabul sırası düzeltildi. Godot 3014/3014 (yeni dosya 71/71), Python mekanik 202/202, unittest 10+13, monotonluk 403, parity 2185+29 geçti. Paket fiyatı/tier/güç ve shared spec değişmedi. Teslim çalışma alanında REPORT.md, passive_v1.diff ve runs/.
++- [!] Pasif v1 tam host kabulü bekliyor: gamescope GPU bulamadı; editor import soketi sandbox tarafından kısıtlı; layout asset_manifest.json hem kopyada hem base'de eksik. Yankı'nın gecikmiş statü aşısını ilk uygulamanın op'sundan taşıması tasarım açıklığı olarak ölçüldü; güç/zamanlama kararı verilmeden değiştirilmedi.
+--- a/docs/DECISIONS.md
++++ b/docs/DECISIONS.md
+@@ -166,3 +166,15 @@
+ - **Towers and fog:** towers ignore enemies on unexplored cells (decision 15). Alternative: let towers see a radius around themselves (a future "currently visible" layer, light runes).
+ - **World size and entry stages:** 64×64 and the stage table are first values; tune with playtests.
+ - Long-horizon economy (more than eight waves, reinvestment, net return of buying high-grade grafts) is not measured yet.
++
++
++### Passive v1 implementation audit — 2026-11-02
++
++**Implemented bug fix; no new balance decision.** Echo expands graft repetitions before
++per-node cooldown admission, so mini summons and off-carrier ops still obey decision 16's
++ICD. The regression reproduced two simultaneous mini Golems before the fix and one after.
++Pure passive transforms remain outside the shared rune compiler/Python reference, which
++has no tower-passive runtime. Deterministic paired sandbox/waves measurements and the
++controlled tests distinguish eligibility, execution and actual HP removal. Agony's bleed
++clock is distance-based; Fracture's lower poison cap can reduce sustained damage. These
++existing strengths and tradeoffs have not been changed.
+--- a/docs/TOWERS_AND_PASSIVES.md
++++ b/docs/TOWERS_AND_PASSIVES.md
+@@ -171,3 +171,22 @@
+ | blood_oath | Blood Oath | Kan Yemini |
+ | momentum | Overclock | Hararet |
+ | harvest | Soul Siphon | Ruh Hasadı |
++
++## Passive v1 implementation audit (2026-11-02)
++
++No price, drop weight, tier value or strength changed in this audit.
++
++- Agony accelerates burn/poison clocks without shortening duration. Bleed is a movement
++  effect: its damage per tile and movement-graft clock both multiply by `1+x`; an immobile
++  enemy receives no native bleed damage. The table's “tick interval” wording includes this
++  distance-based clock and does not mean bleed acquired a timed damage tick.
++- Echo's repeated graft operations retain the original node ICD, generation cap and shared
++  event budget. Expansion now precedes cooldown admission; the prior order admitted two
++  mini summons from one node on an Echo event. Suitability is structural (`depth > 0`), not
++  a guarantee that a delayed carrier will fire or that a repeat removes additional HP.
++- Fracture reduces poison's maximum stacks as well as its threshold. Earlier threshold
++  grafts can therefore trade against lower sustained poison damage. This is the authored
++  rule and remains unchanged pending a design decision.
++
++Evidence and finite reproduction tools: `tests/test_passive_v1.gd`,
++`tools/passive_v1_controlled.gd`, `tools/passive_v1_experiments.py`.
+--- a/scripts/combat.gd
++++ b/scripts/combat.gd
+@@ -120,11 +120,16 @@
+ 
+ 
+ func run_event(ops: Array, target, pos: Vector2, ctx: Dictionary) -> void:
+-	ops = minis.gate(ops, ctx)
+ 	if ctx.get("echo", false):
++		count("echo.requested_event")
++		if Towers.walk(ops).any(func(o): return int(o.get("depth", 0)) > 0):
++			count("echo.eligible_event")
+ 		ops = _echo_ops(ops)
+ 		ctx = ctx.duplicate(false)
+ 		ctx["echo"] = false
++	# Repetitions share the same node ICD as the original. Gate AFTER expansion so Echo
++	# cannot admit two simultaneous mini summons / off-carrier effects from one node.
++	ops = minis.gate(ops, ctx)
+ 	var payload := []
+ 	var props := []
+ 	for o in ops:                           # one pass (was two filtered copies)
+@@ -488,6 +493,7 @@
+ 			cur.stacks += 1
+ 			cur.left = 4.0
+ 			if cur.stacks >= int(p.max):
++				count("threshold.charge")
+ 				cur.stacks = 0
+ 				game.vfx.burst(e.global_position, "electric", 1.4)
+ 				deal(e, float(p.burst), "electric", ctx)
+@@ -503,6 +509,7 @@
+ 				cur.stacks = mini(mx, cur.stacks + stacks)
+ 				cur.left = float(p.dur)
+ 				if (mx > 1 and was < mx and cur.stacks >= mx) or (mx == 1 and p.get("threshold_modified", false)):
++					count("threshold.poison")
+ 					var ts: Array = o.slots.get("threshold", [])
+ 					if not ts.is_empty():
+ 						run_event(ts, e, e.tile_pos(), child_ctx(ctx, ctx.gen, 1.0))
+@@ -510,6 +517,7 @@
+ 				e.st[key] = {"op": o, "stacks": mini(mx, stacks), "left": float(p.dur), "rate": tick_rate(int(ctx.tower), o), "next": 1.0 / tick_rate(int(ctx.tower), o),
+ 					"gen": int(ctx.gen), "tower": ctx.tower, "spread": false}
+ 				if p.get("threshold_modified", false) and mini(mx, stacks) >= mx:
++					count("threshold.poison")
+ 					var ts: Array = o.slots.get("threshold", [])
+ 					if not ts.is_empty():
+ 						run_event(ts, e, e.tile_pos(), child_ctx(ctx, ctx.gen, 1.0))
+@@ -520,6 +528,7 @@
+ 				cur.int = mini(mi, cur.int + 1)
+ 				cur.left = float(p.dur)
+ 				if (mi > 1 and w < mi and cur.int >= mi) or (mi == 1 and p.get("threshold_modified", false)):
++					count("threshold.bleed")
+ 					var bs: Array = o.slots.get("threshold", [])
+ 					if not bs.is_empty():
+ 						run_event(bs, e, e.tile_pos(), child_ctx(ctx, ctx.gen, 1.0))
+@@ -534,6 +543,7 @@
+ 				e.st[key] = {"op": o, "int": 1, "left": float(p.dur), "acc": 0.0, "gen": int(ctx.gen), "tower": ctx.tower}
+ 
+ 				if mi == 1 and p.get("threshold_modified", false):
++					count("threshold.bleed")
+ 					var bs: Array = o.slots.get("threshold", [])
+ 					if not bs.is_empty():
+ 						run_event(bs, e, e.tile_pos(), child_ctx(ctx, ctx.gen, 1.0))
+@@ -569,6 +579,7 @@
+ 			v["rate"] = rate
+ 			v.next -= dt
+ 			while v.next <= 1e-9 and v.left > -dt:          # accelerated clocks may have several due ticks
++				count("tick." + s)
+ 				v.next += 1.0 / rate
+ 				var op: Dictionary = v.op
+ 				var dmg: float
+@@ -629,6 +640,7 @@
+ 			deal(e, dmg, "blood", c)
+ 			v.acc += dist * tick_rate(int(v.tower), v.op)
+ 			while v.acc >= 1.0 and e.alive:
++				count("tick.bleed")
+ 				v.acc -= 1.0
+ 				game.vfx.tick(e, "blood")
+ 				var subs: Array = v.op.slots.get("move", [])
+@@ -746,6 +758,7 @@
+ 				var k := "%d|%s|%d" % [e.eid, f.kind, f.tower]
+ 				if (_cellv(e.tile_pos()) == f.pos or (float(f.get("expand", 0.0)) > 0.0 and (e.tile_pos() - f.pos).length() <= float(f.r))) and not touched.has(k):
+ 					touched[k] = true
++					count("field.hit")
+ 					run_event(f.native + f.subs, e, e.tile_pos(), ctx_new(f.tower, f.gen))
+ 
+ 
+@@ -795,6 +808,7 @@
+ 				if not inside and not visited.has(n.eid):
+ 					continue
+ 				if not visited.has(n.eid):
++					count("prop.AreaImpact.hit")
+ 					_transfer(deferred, carry, p.slots.get("area", []), n, c)
+ 				else:
+ 					_sub(deferred, p.slots.get("area", []), n, c)
+@@ -805,6 +819,7 @@
+ 					break
+ 				visited[n.eid] = true
+ 				var c := child_ctx(ctx, ctx.gen + 1, float(ctx.power) * float(P.frac))
++				count("prop.SpawnFragments.hit")
+ 				game.vfx.shard(Vector3(pos.x * 2.0, 0.3, pos.y * 2.0), n, i, _carry_element(carry))
+ 				_transfer(deferred, carry, p.slots.get("fragment", []), n, c)
+ 		"MultiImpact":
+--- a/scripts/minis.gd
++++ b/scripts/minis.gd
+@@ -35,6 +35,7 @@
+ 				out = ops.slice(0, i)
+ 			var key := "%d|%s" % [int(ctx.tower), o.uid]
+ 			if game.now + 1e-9 < float(icd.get(key, -1.0)):
++				combat.count("icd.blocked_mini" if p.get("mini", 0) else "icd.blocked_off_carrier")
+ 				continue
+ 			icd[key] = game.now + cd
+ 		if out != null:
+--- /dev/null
++++ b/tests/test_passive_v1.gd
+@@ -0,0 +1,280 @@
++extends RefCounted
++## Passive chain and controlled causal probes using the real compiler and combat runtime.
++const Towers = preload("res://scripts/towers.gd")
++var rows: Array = []
++
++func _item(id: String, tier: int = 5) -> Dictionary:
++	return {"passive": id, "tier": tier}
++
++func _enemy(g: Node, pos: Vector2 = Vector2(5, 5)) -> Node:
++	g._spawn("normal")
++	var e: Node = g.enemies.back()
++	e.hp = 1000000.0
++	e.armor = 0.0
++	e.position = Vector3(pos.x * 2, 0, pos.y * 2)
++	return e
++
++func _clear(g: Node) -> void:
++	for e: Node in g.enemies:
++		e.free()
++	g.enemies.clear()
++	g.combat.fields.clear()
++	g.combat.membership.clear()
++	g.combat.minis.clear()
++	g.combat.stats.clear()
++
++func _op(c: Dictionary, family: String, status: String = "") -> Dictionary:
++	for o: Dictionary in Towers.walk(c.ops):
++		if o.family == family and (status == "" or o.params.get("status", "") == status):
++			return o
++	return {}
++
++func _damage(g: Node) -> float:
++	var total: float = 0.0
++	for key: String in g.combat.stats:
++		if key.begins_with("real."):
++			total += float(g.combat.stats[key])
++	return total
++
++func _record(g: Node, name: String, passive: bool, damage: float, extra: Dictionary = {}) -> void:
++	rows.append({"case": name, "passive": passive, "damage": damage, "events": g.combat.stats.duplicate(true), "details": extra})
++
++func run(g: Node, t: SceneTree) -> void:
++	t.context = "passive-v1"
++	var tower: Node = g.place_tower(g.wb.buildable.keys()[0], 0)
++	tower.configure("sharpshooter", "epic", {"attack": 1.0, "power": 1.0, "range_add": 0.0})
++	tower.set_rune(g.rl.parse("light1{light_beam:[fire1]}"))
++	_acquisition(g, tower, t)
++	_echo(g, tower, t)
++	_echo_carriers(g, tower, t)
++	_agony(g, tower, t)
++	_bloom(g, tower, t)
++	_fracture(g, tower, t)
++	var f: FileAccess = FileAccess.open("res://tests/artifacts/passive-v1-controlled.json", FileAccess.WRITE)
++	f.store_string(JSON.stringify(rows, "  "))
++	g.sell_tower(tower)
++	t.finish()
++
++func _acquisition(g: Node, tower: Node, t: SceneTree) -> void:
++	var counts: Dictionary = {}
++	var tiers: Dictionary = {}
++	for serial: int in 100000:
++		var p: Dictionary = Towers.roll_pack(3, serial)
++		counts[p.passive] = int(counts.get(p.passive, 0)) + 1
++		if p.passive == "echo":
++			tiers[str(p.tier)] = int(tiers.get(str(p.tier), 0)) + 1
++	t.check(counts.size() == 10 and absf(float(counts.echo) / 100000 - 0.1) < 0.01, "Echo obtainable at uniform ten-id rate", str(counts))
++	t.check(tiers.size() == 5, "Echo obtainable at every tier", str(tiers))
++	rows.append({"case": "pack-rolls", "n": 100000, "ids": counts, "echo_tiers": tiers})
++	g.inventory.fill(null)
++	var spent: float = 0.0
++	var acquired: bool = false
++	for serial: int in 100:
++		var idx: int = g.inventory.find(null)
++		var before: float = g.mana
++		t.check(g.buy_passive_pack(), "pack purchase %d" % serial)
++		spent += before - g.mana
++		var p: Dictionary = g.inventory[idx]
++		if p.passive == "echo":
++			acquired = true
++			t.check(g.equip_passive(tower, 0, idx), "obtained Echo equips via actual inventory")
++			break
++		g.inventory[idx] = null
++	t.check(acquired and spent > 0 and fmod(spent, 40) == 0, "pack costs remain forty")
++	var grafted: Dictionary = g.rl.compile_recipe(tower.rune)
++	t.check(Towers.has_effect(grafted, _item("echo")), "grafted real recipe has Echo effect")
++	tower.set_rune(g.rl.parse("light1"))
++	t.check(not Towers.has_effect(g.rl.compile_recipe(tower.rune), _item("echo")), "bare real recipe reports no Echo effect")
++	g.inventory[0] = _item("echo")
++	t.check(g.equip_passive(tower, 0, 0), "no-effect Echo is allowed to equip")
++	for rarity: String in Towers.data().rarities:
++		tower.configure("sharpshooter", rarity)
++		g.inventory[0] = _item("echo")
++		t.check(g.equip_passive(tower, 0, 0) == (rarity != "common"), rarity + " obeys slot availability")
++		t.check(not g.equip_passive(tower, tower.passives.size(), 0), rarity + " rejects out-of-range slot")
++	tower.configure("sharpshooter", "epic", {"attack": 1.0, "power": 1.0, "range_add": 0.0})
++	for invalid: Dictionary in [{"passive": "echo", "tier": 0}, {"passive": "echo", "tier": 2.5}, {"passive": "echo", "tier": 6}, {"passive": "unknown", "tier": 1}, {"rune": "fire", "grade": 1, "grafts": {}}]:
++		g.inventory[0] = invalid
++		t.check(not g.equip_passive(tower, 0, 0), "invalid passive refused " + str(invalid))
++	g.inventory.fill(null)
++
++func _echo(g: Node, tower: Node, t: SceneTree) -> void:
++	tower.set_rune(g.rl.parse("light1{light_beam:[fire1]}"))
++	for tier: int in range(1, 6):
++		tower.passives = [_item("echo", tier), null]
++		var every: int = int(Towers.value(tower.passives, "echo", "every"))
++		var damages: Array = []
++		for n: int in [every - 1, every, every + 1]:
++			_clear(g)
++			var e: Node = _enemy(g)
++			tower.attacks = n - 1
++			tower._begin_attack()
++			g.combat.run_event(tower.hit_ops, e, e.tile_pos(), tower.root_ctx())
++			damages.append(float(g.combat.stats.get("dmg.fire", 0)))
++			_record(g, "echo-tier-%d-attack-%d" % [tier, n], true, 1000000 - e.hp)
++		t.check(float(damages[0]) > 0 and is_equal_approx(float(damages[1]), float(damages[0]) * 2) and is_equal_approx(float(damages[0]), float(damages[2])), "Echo T%d repeats only attack N=%d graft" % [tier, every], str(damages))
++	# A native status may carry nested grafts; recurse without quadrupling the inner subtree.
++	var nested: Dictionary = g.rl.compile_recipe("fire3{burn:[light1{light_beam:[fire1]}]}")
++	var transformed: Array = g.combat._echo_ops(nested.ops)
++	var burn: Dictionary = _op({"ops": transformed}, "ApplyStatus", "burn")
++	var native_burn: Dictionary = _op(nested, "ApplyStatus", "burn")
++	t.check(burn.slots.tick.size() == native_burn.slots.tick.size() * 2, "Echo repeats nested subtree once")
++	tower.passives = [_item("echo"), null]
++	for cls: String in ["sharpshooter", "volley", "nova", "focus", "trapper"]:
++		_clear(g)
++		tower.configure(cls, "epic", {"attack": 1.0, "power": 1.0, "range_add": 0.0})
++		tower.set_rune(g.rl.parse("light1{light_beam:[fire1]}"))
++		tower.attacks = 2
++		var victims: Array = []
++		for i: int in 8:
++			victims.append(_enemy(g, Vector2(tower.position.x, tower.position.z) * 0.5))
++		tower.timer = 0
++		tower.step(0)
++		if cls == "trapper":
++			victims[0].position = g.cell_world(tower.traps[0].cell)
++			tower._update_traps(0.01)
++		var expected: int = 3 if cls == "volley" else (8 if cls == "nova" else 1)
++		t.check(tower.attacks == 3 and g.combat.stats.get("graft_trigger", 0) == expected * 2, cls + " one attack repeats graft per delivered target", str(g.combat.stats))
++		_record(g, "echo-delivery-" + cls, true, _damage(g))
++	# Regression: Echo must not bypass per-node mini/off-carrier ICD.
++	_clear(g)
++	tower.configure("sharpshooter", "epic")
++	tower.set_rune(g.rl.parse("light1{light_beam:[golem1]}"))
++	tower.attacks = 3
++	var e: Node = _enemy(g)
++	var before: int = int(g.combat.minis.spawned.get("golem", 0))
++	g.combat.run_event(tower.hit_ops, e, e.tile_pos(), tower.root_ctx())
++	var spawned: int = int(g.combat.minis.spawned.get("golem", 0)) - before
++	t.check(spawned == 1, "Echo respects mini per-node ICD (one admitted summon)", str(spawned))
++	_record(g, "echo-mini-icd", true, 1000000 - e.hp, {"spawns": spawned})
++	g.combat.run_event(tower.hit_ops, e, e.tile_pos(), tower.root_ctx())
++	t.check(int(g.combat.minis.spawned.get("golem", 0)) - before == 1, "Echo mini remains on ICD on subsequent event")
++	# Real off-carrier graft, isolated from its tick carrier to inspect admission precisely.
++	_clear(g)
++	var off_program: Dictionary = g.rl.compile_recipe("fire3{burn:[water3]}")
++	var push: Dictionary = _op(off_program, "ForceMove")
++	t.check(float(push.params.get("off_carrier", 0)) > 0, "fixture contains a real off-carrier graft")
++	e = _enemy(g)
++	e.s = 8.0
++	g.combat.run_event([push], e, e.tile_pos(), tower.root_ctx())
++	t.check(g.combat.stats.get("push", 0) == 1 and g.combat.stats.get("icd.blocked_off_carrier", 0) == 1, "Echo preserves off-carrier ICD")
++	_record(g, "echo-off-carrier-icd", true, 1000000 - e.hp)
++	var ctx: Dictionary = tower.root_ctx()
++	var saved: bool = ctx.echo
++	tower._begin_attack()
++	t.check(saved and ctx.echo and not tower.root_ctx().echo, "delayed context retains originating attack decision")
++	_clear(g)
++	var prog: Dictionary = g.rl.compile_recipe("light1{light_beam:[electric3]}")
++	e = _enemy(g)
++	var other: Node = _enemy(g, Vector2(5.1, 5))
++	ctx = g.combat.ctx_new(tower.tid, 0, {"left": 1})
++	ctx.echo = true
++	g.combat.run_event(prog.ops, e, e.tile_pos(), ctx)
++	t.check(ctx.budget.left == 0 and other.hp == 1000000, "Echo preserves shared application budget")
++	_clear(g)
++	tower.set_rune(g.rl.parse("light1"))
++	tower.passives = [_item("echo"), null]
++	tower.attacks = 3
++	e = _enemy(g)
++	g.combat.run_event(tower.hit_ops, e, e.tile_pos(), tower.root_ctx())
++	t.check(g.combat.stats.get("graft_trigger", 0) == 0 and g.combat.stats.get("echo.eligible_event", 0) == 0, "equipped Echo at boundary with no graft does nothing")
++	_record(g, "echo-no-graft", true, 1000000 - e.hp)
++	_clear(g)
++	tower.timer = 0
++	tower.step(0)
++	t.check(tower.attacks == 3, "no valid target means no new attack or Echo boundary")
++
++func _agony(g: Node, tower: Node, t: SceneTree) -> void:
++	for fixture: Array in [["fire3{burn:[light1]}", "burn"], ["poison3{poison_tick:[light1]}", "poison"], ["blood3{bleed:[light1]}", "bleed"]]:
++		var values: Array = []
++		for enabled: bool in [false, true]:
++			_clear(g)
++			tower.passives = [_item("swift_decay") if enabled else null, null]
++			var c: Dictionary = Towers.apply(g.rl.compile_recipe(fixture[0]), tower.passives)
++			var op: Dictionary = _op(c, "ApplyStatus", fixture[1])
++			var e: Node = _enemy(g)
++			g.combat.apply_status(e, op, g.combat.ctx_new(tower.tid))
++			g.combat.stats.clear()
++			for i: int in 200:
++				if fixture[1] == "bleed":
++					g.combat.move(e, 0.01, false)
++				else:
++					g.combat.tick_statuses(e, 0.01)
++			var damage: float = 1000000 - e.hp
++			values.append(damage)
++			_record(g, "agony-" + str(fixture[1]), enabled, damage, {"rate": g.combat.tick_rate(tower.tid, op), "elapsed_s_or_tiles": 2.0, "duration": op.params.dur})
++		t.check(float(values[1]) > float(values[0]), "Agony " + fixture[1] + " real effect and graft delivery", str(values))
++
++func _bloom(g: Node, tower: Node, t: SceneTree) -> void:
++	for fixture: Array in [["meteor3", "AreaImpact"], ["volcano4", "CreateGroundField"], ["meteor3", "SpawnFragments"]]:
++		var values: Array = []
++		for enabled: bool in [false, true]:
++			_clear(g)
++			tower.passives = [_item("expanse") if enabled else null, null]
++			var c: Dictionary = Towers.apply(g.rl.compile_recipe(fixture[0]), tower.passives)
++			var op: Dictionary = _op(c, fixture[1])
++			var e: Node = _enemy(g)
++			for i: int in 6:
++				_enemy(g, Vector2((5.65 if fixture[1] == "CreateGroundField" else 5.85) + float(i) * 0.01, 5))
++			if fixture[1] == "CreateGroundField":
++				g.combat.make_field(e.tile_pos(), op, g.combat.ctx_new(tower.tid))
++				g.combat.update_fields(0.01)
++			else:
++				var damage_op: Dictionary = _op(c, "Damage")
++				g.combat.propagate(op, [damage_op], e, e.tile_pos(), g.combat.ctx_new(tower.tid))
++			var damaged: int = g.enemies.filter(func(x: Node) -> bool: return x.hp < 1000000).size()
++			values.append(damaged)
++			_record(g, "bloom-" + str(fixture[1]), enabled, _damage(g), {"damaged_targets": damaged, "params": op.params})
++		t.check(int(values[1]) > int(values[0]), "Bloom " + fixture[1] + " reaches additional actual targets", str(values))
++
++func _fracture(g: Node, tower: Node, t: SceneTree) -> void:
++	for fixture: Array in [["ice3{freeze:[light1]}", "cold", "threshold"], ["electric4{overload:[light1]}", "charge", "max"], ["poison3{toxic_stack:[light1]}", "poison", "max_stacks"], ["blood4{intensity:[light1],rupture:[light1]}", "bleed", "max_int"]]:
++		var base: Dictionary = g.rl.compile_recipe(fixture[0])
++		var native: Dictionary = _op(base, "ApplyStatus", fixture[1])
++		var n: int = int(native.params[fixture[2]]) - 1
++		var triggers: Array = []
++		for enabled: bool in [false, true]:
++			_clear(g)
++			tower.passives = [_item("breaking_point") if enabled else null, null]
++			var c: Dictionary = Towers.apply(base, tower.passives)
++			var op: Dictionary = _op(c, "ApplyStatus", fixture[1])
++			var e: Node = _enemy(g)
++			for i: int in n:
++				g.combat.apply_status(e, op, g.combat.ctx_new(tower.tid))
++			triggers.append(float(g.combat.stats.get("graft_trigger", 0)))
++			_record(g, "fracture-" + str(fixture[1]), enabled, 1000000 - e.hp, {"applications": n, "threshold": op.params[fixture[2]]})
++		t.check(float(triggers[0]) == 0 and float(triggers[1]) > 0, "Fracture " + fixture[1] + " triggers one application earlier", str(triggers))
++
++		var bonus_damage: Array = []
++		for enabled: bool in [false, true]:
++			_clear(g)
++			var c: Dictionary = Towers.apply(base, [_item("breaking_point")] if enabled else [])
++			var op: Dictionary = _op(c, "ApplyStatus", fixture[1])
++			var e: Node = _enemy(g)
++			for i: int in int(op.params[fixture[2]]):
++				g.combat.apply_status(e, op, g.combat.ctx_new(tower.tid))
++			bonus_damage.append(1000000 - float(e.hp))
++		t.check(float(bonus_damage[0]) > 0 and is_equal_approx(float(bonus_damage[1]), float(bonus_damage[0]) * 1.4), "Fracture " + fixture[1] + " threshold event damage is x1.4 once", str(bonus_damage))
++
++func _echo_carriers(g: Node, tower: Node, t: SceneTree) -> void:
++	# Observations of deferred status carriers; these do not define a new Echo timing rule.
++	for fixture: Array in [["fire3{burn:[light1]}", "burn"], ["poison3{poison_tick:[light1]}", "poison"], ["blood3{bleed:[light1]}", "bleed"]]:
++		for first: int in [1, 3]:
++			_clear(g)
++			tower.set_rune(g.rl.parse(fixture[0]))
++			tower.passives = [_item("echo"), null]
++			tower.attacks = first
++			var e: Node = _enemy(g)
++			g.combat.run_event(tower.hit_ops, e, e.tile_pos(), tower.root_ctx())
++			# Re-apply on boundary 3 after a non-Echo initial application.
++			tower.attacks = 3
++			g.combat.run_event(tower.hit_ops, e, e.tile_pos(), tower.root_ctx())
++			g.combat.stats.clear()
++			var hp0: float = e.hp
++			for i: int in 2:
++				if fixture[1] == "bleed":
++					g.combat.move(e, 1.0, false)
++				else:
++					g.combat.tick_statuses(e, 1.0)
++			t.check(g.combat.stats.get("graft_trigger", 0) > 0, "deferred " + fixture[1] + " carrier executes")
++			_record(g, "echo-deferred-" + str(fixture[1]) + "-first-" + str(first), true, hp0 - float(e.hp))
+--- /dev/null
++++ b/tools/passive_v1_analyze.py
+@@ -0,0 +1,57 @@
++#!/usr/bin/env python3
++"""Validate paired experiment evidence and emit a compact source-backed result table."""
++import argparse
++import json
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parents[1]
++METRICS = ['graft_trigger', 'tick.burn', 'tick.poison', 'tick.bleed', 'freeze',
++           'threshold.charge', 'threshold.poison', 'threshold.bleed', 'field.hit',
++           'prop.AreaImpact.hit', 'prop.SpawnFragments.hit', 'echo.requested_event',
++           'echo.eligible_event', 'icd.blocked_mini', 'icd.blocked_off_carrier']
++
++
++def analyze(directory):
++    manifests = [json.loads(p.read_text()) for p in directory.glob('*manifest.json')]
++    entries = [entry for manifest in manifests for entry in manifest]
++    assert entries and all(x['returncode'] == 0 and x['valid_result'] and not x['script_error'] for x in entries)
++    assert len({x['name'] for x in entries}) == len(entries)
++    pairs = []
++    for entry in sorted(entries, key=lambda x: x['name']):
++        if not entry['name'].endswith('-off'):
++            continue
++        prefix = entry['name'][:-4]
++        arms = [json.loads((directory / (prefix + '-' + arm + '.json')).read_text()) for arm in ['off', 'on']]
++        off, on = arms
++        a, b = [json.loads(json.dumps(x['experiment'])) for x in arms]
++        assert a['towers'][0].pop('passives') == []
++        assert len(b['towers'][0].pop('passives')) == 1
++        assert a == b, prefix + ': unmatched configuration'
++        assert off['measured_s'] == on['measured_s']
++        assert off['towers'][0]['rolls'] == on['towers'][0]['rolls']
++        assert off['towers'][0]['cell'] == on['towers'][0]['cell']
++        row = dict(case=prefix, recipe=a['towers'][0]['recipe'], measured_s=off['measured_s'],
++                   damage=[x['damage']['real_total'] for x in arms],
++                   kills=[x['enemies']['killed'] for x in arms], leaks=[x['enemies']['leaked'] for x in arms],
++                   spawned=[x['enemies']['spawned'] for x in arms], alive_end=[x['enemies']['alive_end'] for x in arms],
++                   wave=[x['enemies']['wave_reached'] for x in arms],
++                   metrics={key: [x['events'].get(key, 0) for x in arms] for key in METRICS})
++        row['damage_change_pct'] = round((row['damage'][1]/row['damage'][0]-1)*100, 2) if row['damage'][0] else None
++        pairs.append(row)
++    # Independent executions of identical baseline recipes are exact, not just approximately equal DPS.
++    repeats = []
++    for kind in ['burn', 'poison']:
++        for mode in ['stream', 'waves']:
++            a = json.loads((directory / f'agony-{kind}-{mode}-off.json').read_text())
++            b = json.loads((directory / f'echo-{kind}-{mode}-off.json').read_text())
++            assert a == b, 'deterministic baseline replay diverged'
++            repeats.append(f'{kind}-{mode}')
++    result = dict(valid_runs=len(entries), matched_pairs=len(pairs), deterministic_exact_repeats=repeats, pairs=pairs)
++    (directory / 'analysis.json').write_text(json.dumps(result, indent=2)+'\n')
++    print(f"PASS: {len(entries)} runs, {len(pairs)} matched pairs, {len(repeats)} exact baseline repeats")
++    return result
++
++if __name__ == '__main__':
++    parser = argparse.ArgumentParser()
++    parser.add_argument('--runs', type=Path, default=ROOT/'tests/artifacts/passive-v1')
++    analyze(parser.parse_args().runs.resolve())
+--- /dev/null
++++ b/tools/passive_v1_controlled.gd
+@@ -0,0 +1,13 @@
++extends "res://tests/run_all.gd"
++## Re-run the passive probes without executing unrelated suites; the normal runner discovers them too.
++func _run() -> void:
++	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(fixture_dir))
++	var fresh: Node = await fresh_game()
++	var probe: RefCounted = load("res://tests/test_passive_v1.gd").new()
++	await probe.run(fresh, self)
++	check(completed, "test completed")
++	root.remove_child(scene)
++	scene.free()
++	await process_frame
++	print("%d/%d checks passed" % [passed, checks])
++	quit(0 if passed == checks else 1)
+--- /dev/null
++++ b/tools/passive_v1_experiments.py
+@@ -0,0 +1,105 @@
++#!/usr/bin/env python3
++"""Finite paired sandbox experiments; real game, explicit timeout PID and retained inputs/results."""
++import argparse
++from concurrent.futures import ThreadPoolExecutor, as_completed
++from copy import deepcopy
++import hashlib
++import json
++import os
++from pathlib import Path
++import subprocess
++import time
++
++ROOT = Path(__file__).resolve().parents[1]
++CASES = [
++    ('agony-burn', 'swift_decay', 'fire3{burn:[light1]}'),
++    ('agony-poison', 'swift_decay', 'poison3{poison_tick:[light1]}'),
++    ('agony-bleed', 'swift_decay', 'blood4{bleed:[light1]}'),
++    ('bloom-area-fragments', 'expanse', 'meteor3'),
++    ('bloom-field', 'expanse', 'volcano4'),
++    ('bloom-trail', 'expanse', 'fire3'),
++    ('fracture-cold', 'breaking_point', 'ice3{freeze:[light1]}'),
++    ('fracture-charge', 'breaking_point', 'electric4{overload:[light1]}'),
++    ('fracture-poison', 'breaking_point', 'poison3{toxic_stack:[light1]}'),
++    ('fracture-bleed', 'breaking_point', 'blood4{intensity:[light1],rupture:[light1]}'),
++    ('echo-direct', 'echo', 'light1{light_beam:[fire1]}'),
++    ('echo-volcano', 'echo', 'volcano3{lava_blob:[fire1]}'),
++    ('echo-golem', 'echo', 'golem3{golem_punch:[fire1]}'),
++    ('echo-hive', 'echo', 'hive3{beetle_bite:[fire1]}'),
++    ('echo-meteor', 'echo', 'meteor3{meteor_strike:[fire1]}'),
++    ('echo-mini', 'echo', 'light1{light_beam:[golem1]}'),
++    ('echo-burn', 'echo', 'fire3{burn:[light1]}'),
++    ('echo-poison', 'echo', 'poison3{poison_tick:[light1]}'),
++    ('echo-bleed', 'echo', 'blood3{bleed:[light1]}'),
++    ('echo-golem-slam', 'echo', 'golem3{ground_slam:[fire1]}'),
++]
++
++
++def run_one(outdir, name, cfg):
++    exp = outdir / (name + '.exp.json')
++    out = outdir / (name + '.json')
++    log = outdir / (name + '.log')
++    engine = outdir / (name + '.engine.log')
++    exp.write_text(json.dumps(cfg, indent=2) + '\n')
++    env = dict(os.environ)
++    for kind in ['DATA', 'CONFIG', 'CACHE']:
++        target = ROOT / 'tests/artifacts' / ('xdg-' + kind.lower())
++        target.mkdir(parents=True, exist_ok=True)
++        env['XDG_' + kind + '_HOME'] = str(target)
++    command = ['timeout', '--kill-after=5', '80', os.environ.get('GODOT_BIN', 'godot'),
++               '--headless', '--fixed-fps', '60', '--path', str(ROOT), '--log-file', str(engine),
++               '--script', 'res://tools/sandbox.gd', '--', '--exp', str(exp),
++               '--world', 'classic', '--seed', str(cfg['seed']), '--out', str(out)]
++    start = time.monotonic()
++    with log.open('w') as handle:
++        proc = subprocess.Popen(command, cwd=ROOT, env=env, stdout=handle, stderr=subprocess.STDOUT)
++        pid = proc.pid
++        rc = proc.wait()
++    text = log.read_text()
++    valid = False
++    if rc == 0 and out.is_file():
++        data = json.loads(out.read_text())
++        valid = bool(data.get('towers')) and data.get('measured_s', 0) > 0
++    script_error = any(x in text for x in ['SCRIPT ERROR:', 'Parse Error:', 'SANDBOX_ERROR'])
++    result = dict(name=name, pid=pid, command=command, timeout_seconds=80,
++                  wall_seconds=round(time.monotonic() - start, 3), returncode=rc,
++                  script_error=script_error, valid_result=valid)
++    print(name, 'OK' if valid and not script_error else 'FAILED', flush=True)
++    return result
++
++
++def main():
++    ap = argparse.ArgumentParser()
++    ap.add_argument('--out-dir', type=Path, default=ROOT / 'tests/artifacts/passive-v1')
++    ap.add_argument('--jobs', type=int, default=2)
++    ap.add_argument('--cases', nargs='+', choices=[x[0] for x in CASES])
++    ap.add_argument('--manifest', default='manifest.json')
++    args = ap.parse_args()
++    outdir = args.out_dir.resolve()
++    outdir.mkdir(parents=True, exist_ok=True)
++    jobs = []
++    for name, passive, recipe in CASES:
++        if args.cases and name not in args.cases:
++            continue
++        for mode in ['stream', 'waves']:
++            cfg = dict(world='classic', seed=3, duration=40 if mode == 'stream' else 100,
++                       warmup=0, speed=3,
++                       enemies=(dict(interval=1.5, pack=3, pack_gap=0.15, hp=800, speed_mult=0.5)
++                                if mode == 'stream' else dict(mode='waves', **{'from': 12, 'break': 0})),
++                       towers=[dict(recipe=recipe, at=6, **{'class': 'sharpshooter'}, rarity='epic', passives=[])])
++            for enabled in [False, True]:
++                variant = deepcopy(cfg)
++                variant['towers'][0]['passives'] = [[passive, 5]] if enabled else []
++                jobs.append((outdir, f'{name}-{mode}-' + ('on' if enabled else 'off'), variant))
++    manifest = []
++    with ThreadPoolExecutor(max_workers=args.jobs) as pool:
++        for future in as_completed([pool.submit(run_one, *job) for job in jobs]):
++            manifest.append(future.result())
++            (outdir / args.manifest).write_text(json.dumps(sorted(manifest, key=lambda x: x['name']), indent=2)+'\n')
++    files = ['scripts/combat.gd', 'scripts/towers.gd', 'scripts/tower.gd', 'scripts/minis.gd',
++             'data/towers_v1.json', 'data/rune_mechanics_v1.json', 'tools/sandbox.gd']
++    (outdir / 'source-hashes.json').write_text(json.dumps({f: hashlib.sha256((ROOT/f).read_bytes()).hexdigest() for f in files}, indent=2)+'\n')
++    assert len(manifest) == len(jobs) and all(x['valid_result'] and not x['script_error'] and x['returncode'] == 0 for x in manifest)
++
++if __name__ == '__main__':
++    main()

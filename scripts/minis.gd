@@ -35,6 +35,7 @@ func gate(ops: Array, ctx: Dictionary) -> Array:
 				out = ops.slice(0, i)
 			var key := "%d|%s" % [int(ctx.tower), o.uid]
 			if game.now + 1e-9 < float(icd.get(key, -1.0)):
+				combat.count("icd.blocked_mini" if p.get("mini", 0) else "icd.blocked_off_carrier")
 				continue
 			icd[key] = game.now + cd
 		if out != null:

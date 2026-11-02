@@ -166,3 +166,15 @@ Interpretation:
 - **Towers and fog:** towers ignore enemies on unexplored cells (decision 15). Alternative: let towers see a radius around themselves (a future "currently visible" layer, light runes).
 - **World size and entry stages:** 64×64 and the stage table are first values; tune with playtests.
 - Long-horizon economy (more than eight waves, reinvestment, net return of buying high-grade grafts) is not measured yet.
+
+
+### Passive v1 implementation audit — 2026-11-02
+
+**Implemented bug fix; no new balance decision.** Echo expands graft repetitions before
+per-node cooldown admission, so mini summons and off-carrier ops still obey decision 16's
+ICD. The regression reproduced two simultaneous mini Golems before the fix and one after.
+Pure passive transforms remain outside the shared rune compiler/Python reference, which
+has no tower-passive runtime. Deterministic paired sandbox/waves measurements and the
+controlled tests distinguish eligibility, execution and actual HP removal. Agony's bleed
+clock is distance-based; Fracture's lower poison cap can reduce sustained damage. These
+existing strengths and tradeoffs have not been changed.

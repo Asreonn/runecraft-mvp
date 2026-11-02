@@ -171,3 +171,22 @@ An experiment's tower accepts `"class"`, `"rarity"` (rolled with the experiment 
 | blood_oath | Blood Oath | Kan Yemini |
 | momentum | Overclock | Hararet |
 | harvest | Soul Siphon | Ruh Hasadı |
+
+## Passive v1 implementation audit (2026-11-02)
+
+No price, drop weight, tier value or strength changed in this audit.
+
+- Agony accelerates burn/poison clocks without shortening duration. Bleed is a movement
+  effect: its damage per tile and movement-graft clock both multiply by `1+x`; an immobile
+  enemy receives no native bleed damage. The table's “tick interval” wording includes this
+  distance-based clock and does not mean bleed acquired a timed damage tick.
+- Echo's repeated graft operations retain the original node ICD, generation cap and shared
+  event budget. Expansion now precedes cooldown admission; the prior order admitted two
+  mini summons from one node on an Echo event. Suitability is structural (`depth > 0`), not
+  a guarantee that a delayed carrier will fire or that a repeat removes additional HP.
+- Fracture reduces poison's maximum stacks as well as its threshold. Earlier threshold
+  grafts can therefore trade against lower sustained poison damage. This is the authored
+  rule and remains unchanged pending a design decision.
+
+Evidence and finite reproduction tools: `tests/test_passive_v1.gd`,
+`tools/passive_v1_controlled.gd`, `tools/passive_v1_experiments.py`.
