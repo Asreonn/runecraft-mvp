@@ -41,6 +41,7 @@ Status labels used here and in `TODO.md`:
 | 18 | **Economy principle** (user, 2026-11-02): investing in Mana is a strong strategic choice, never a tax required to reach the end. A player without Mana can still build strong setups; a Mana player gives up early combat power for more combinations later. The economy exists to force interesting decisions on the way to the late-game power fantasy, not to block it. Targets: income multiplier versus a no-Mana player of ×1.7 / ×2.1 / ×2.5 for 1 / 2 / 3 Mana investments; a no-Mana player earns roughly 12,000–15,000 mana by wave 25 (first target). Mana marks keep converting other towers' damage, limited by the damage dealt to the marked enemy and by an income budget, with diminishing returns; several Mana grafts never convert the same damage twice. Kills and wave completion pay more, passive income less; early wave calls are never penalised. Measurements use a real purchase flow with a castle that can fall. | decided; in progress (TODO §R) |
 | 19 | **Closed and pending mechanics** (user, 2026-11-02): **M02 is cancelled for good** — a frozen death never starts a new root event by itself; chains stay limited by the recipe structure and the event budget (do not ask again). **T02 is closed**: the proposal to lower Poison G5's max stacks (5 → 3) is rejected; the cap keeps its pre-pace base 5, which decision 17's stack scaling (×1.5) makes **8** in data (reconciled in decision 20). **T01 waits**: the old ice numbers are not applied; first measure the real trigger rates and freeze durations of ice combos under the current pace (threshold 4) and M01. **M09 is approved** as infrastructure: field enter/exit events usable by future rune abilities; existing fire/ice/other fields are not rewired to it; no new rune or UI. **Tower class icons**: one Penpot icon per class showing its attack character. **Economy v2 values are kept**: one Mana investment ×1.64 is inside the wanted ×1.5–2 band; three investments need not reach ×2.5; before any new numbers, study net return, lost defence and affordable builds. No new numbers for economy, ice or combat scale without test results. |
 | 20 | **Passive decisions and the Poison G5 cap** (user, 2026-11-02, from `docs/research/passive_v2/REPORT.md`). **Echo T3** alternates 5 / 4 attacks (twice in 9); T1 / T2 / T4 / T5 stay 6 / 5 / 4 / 3 (`echo.cycle` in `data/towers_v1.json`). The rhythm is deterministic from the tower's attack count, which saves now store (older saves start at 0, so a load never gives an early Echo). **Echo on damage-over-time** no longer keeps a doubled program for the status' life: burn / poison / bleed store the canonical program, and an Echo application leaves **one** deferred right for the next natural tick (bleed: the next walked tile; fire trail: the next trail's first field delivery). The right lives until that application's own end, is not stacked or extended by another Echo or by refreshes, and ICD / budget rejections use it up; immediate events of the Echo application (threshold, rupture) still repeat at once. **Breaking Point on poison** lowers only the threshold (`stack_threshold`); the stack cap stays the compiled `max_stacks` (cold / charge / bleed unchanged: their cap is their threshold). **Poison G5 max stacks = 8** is kept: decision 17 scaled the base 5 by ×1.5; T02 was the rejected 5 → 3 cut and is not reopened. Threshold and cap are separate numbers: never change both by accident. Tests: `tests/test_passive_v2.gd` (Echo rhythm and save, Echo-DoT acceptance N / E 3 / 4 / 5 → 4 / 5, ten seconds 11 grafts, Breaking Point G1 … G5). | decided by the user; implemented in Godot (the Python reference has no tower passives); tested |
+| 21 | **Crafting v3: graft ONE chosen donor ability** (user, 2026-11-02; design `docs/CRAFTING_V3.md`, implementation notes in the section "Crafting v3 — tek seçilmiş donör yeteneği" below). A new graft node carries `pick` (recipe `donor<grade>:<ability>`); only that ability's export and its own branch travel. **Legacy rule:** pickless nodes (v1–v4 saves) keep their all-ability export where they already are, but never enter a new graft that way: every new graft carries a pick (callers without a picker, i.e. bots / dev sessions / tests, get the donor's highest open ability), and inside the picked branch every pickless node returns to the inventory with its subtree, like an unpicked branch. Returns are checked against inventory capacity and the whole graft is refused atomically when they do not fit. Fees, 0.72 and every number are unchanged; measured difference against the legacy graft in `docs/research/crafting_v3/REPORT.md` (same fee, less power per graft). Save v5. | decided by the user; implemented in Godot and Python (parity 2185 legacy + 171 picked + 29 field); tested |
 
 ### Decision 19 — M09 implementation note (2026-11-02)
 
@@ -179,3 +180,37 @@ has no tower-passive runtime. Deterministic paired sandbox/waves measurements an
 controlled tests distinguish eligibility, execution and actual HP removal. Agony's bleed
 clock is distance-based; Fracture's lower poison cap can reduce sustained damage. These
 existing strengths and tradeoffs have not been changed.
+
+
+## Crafting v3 — tek seçilmiş donör yeteneği (2026-11-02)
+
+**Kullanıcı kararı; Godot/Python uygulandı.** `docs/CRAFTING_V3.md` tablosundaki 47 yeteneğin
+`graft_export` tanımı ortak mekanik dosyasındadır. Yeni graft düğümü `pick` taşır;
+`fire3:fire_trail` yalnız seçilen işlemleri ve seçili yeteneğin graft dalını ihraç eder.
+Seçili düğümlerde gerçek yetenek kimliğiyle çakışmayan slot adı bir takma addır:
+`fire3:fire_trail{trail:[ice2:chill]}` kanonik metinde `fire_trail:[…]` olur.
+`pick` taşımayan düğümler eski derleyici yolundadır. UI yeni graft için seçim ister;
+seçilmeyen yeteneklerdeki donör alt ağaçları envantere bütünüyle döner. Yer yoksa
+işlem atomik olarak reddedilir. Kayıt sürümü v5; v1–v4 düğümler seçimsiz/legacy kalır.
+
+Seçili `fire_trail` ve `lava_pool`, olay konumunda `CreateGroundField` üretir.
+Yerel alan hasarı ve seçili slot alt programı her alan tikinde içerideki hedeflere
+çalışır; M09 yaşam döngüsü slotları tikten ayrıdır. Ölümcül donma sonrası da olay
+konumu geçerlidir. Yeni alanlar taşıdıkları gücü korur; bir tikteki hedefler ortak
+uygulama bütçesi kullanır ve alt olay nesli ilerler. Aynı kaynak/hücre alanı yenilenir;
+farklı seçili kaynakların alt programları birbirini silmez. Mevcut alan/kule sınırı,
+ICD, derinlik ×0,72, genişlik, ücret ve bütün mevcut sayılar korunur.
+
+Seçili mini çağrıda çoklu lav, slam, brood ve focus yalnız o yetenek verileriyle
+açılır; seçili slot çağrıya bağlanır, temel saldırı hasarına kaymaz. Eski mini
+parametreleri ve davranışı korunur. Zehir ihracı temel mevcut G1 yığılmasını taşır;
+yalnız `toxic_stack` donör grade'inin yığın sınırını açar. Rupture kendi mevcut
+yoğunluk eşiğiyle, cold+ kendi donma eşiğiyle ihraç edilir. Bunlar yeni denge
+sayıları değildir. Savunma değiştiricisi gelen hasar alan çağrı gerektirir; UI bunu belirtir.
+
+**Ölçüm ve kabul sınırı:** görev `REPORT.md` dosyasında kesin toplamlar ve koşu
+kanıtları vardır. Godot'un hücre hedeflemesi, Python'un sürekli yarıçap hedeflemesi
+ve runtime `scale` farkı korunur. Python ayrıca eski alan yenileme/örnekleme modelini
+korur; yeni seçili kaynaklar tikte ayrı kimlik taşır. GPU görünümü, beş viewport
+ve editör soketi host kabul kapısıdır. Fiyat/güç dengesi yeniden ölçümü ayrı iştir;
+bu görevde denge ayarı yapılmadı.
