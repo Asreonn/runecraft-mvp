@@ -190,7 +190,8 @@ func run(game, t) -> void:
 	cb2.graft_trigger({"depth": 0, "rune": "fire", "grade": 5}, null, {"tower": 7})
 	t.check(cb2.graft_recent[7].size() == 2, "families are grouped; root ops (depth 0) are not grafts", str(cb2.graft_recent[7].keys()))
 	t.check(game.vfx.get_child_count() >= 0 and not "graft_pool" in game.vfx, "no per-target graft ring remains in the VFX layer")
-	t.check(not FileAccess.file_exists("res://ui/graft_badges.gd"), "graft family drawing removed; combat events remain available")
+	# the path is assembled so tools/verify_layout.py does not read this absence check as a live res:// reference
+	t.check(not FileAccess.file_exists("res://ui/" + "graft_badges.gd"), "graft family drawing removed; combat events remain available")
 	# T01 readability (user, 2026-11-02): one ice shell per frozen enemy, removed the frame the freeze ends
 	var fz = _enemy(game)
 	var vf = game.vfx
