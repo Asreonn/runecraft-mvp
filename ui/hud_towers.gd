@@ -13,7 +13,7 @@ static func shop(hud, parent: Control) -> void:
 	row.add_theme_constant_override("separation", 4)
 	var group := ButtonGroup.new()
 	for cls in Towers.data().classes:
-		var b := HW.btn("", "btn", Vector2(0, 44), "class_" + cls, func():    # Penpot icon (rcui / icon_class_*)
+		var b := HW.btn("", "btn", Vector2(0, 44), "cl_" + cls, func():    # Approved monochrome Penpot class emblem
 			hud.game.chosen_class = cls
 			hud.game.changed.emit())
 		b.add_theme_constant_override("icon_max_width", 30)
@@ -40,8 +40,7 @@ static func shop(hud, parent: Control) -> void:
 			row.get_child(i).button_pressed = ids[i] == game.chosen_class
 	game.changed.connect(refresh)
 	hud.tree_exiting.connect(func(): game.changed.disconnect(refresh))
-	var pack := HW.btn(T.t("passive_pack", {"n": int(Towers.data().passive_pack_mana)}), "btn", Vector2(0, 38), "mana", func(): hud.game.buy_passive_pack())
-	parent.add_child(pack)
+
 
 
 static func card_line(t) -> String:

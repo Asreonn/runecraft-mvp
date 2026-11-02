@@ -214,3 +214,36 @@ ve runtime `scale` farkı korunur. Python ayrıca eski alan yenileme/örnekleme 
 korur; yeni seçili kaynaklar tikte ayrı kimlik taşır. GPU görünümü, beş viewport
 ve editör soketi host kabul kapısıdır. Fiyat/güç dengesi yeniden ölçümü ayrı iştir;
 bu görevde denge ayarı yapılmadı.
+
+
+## Tüccarlar, paketler ve kule gövdeleri — 2026-11-02 kararı, 2026-11-03 uygulaması
+
+**Kullanıcı kararı:** 6 pasif tema + 7 kule paketi; boyut gösterilen/tutulan
+sayısını, kalite tier/gövde nadirlik havuzunu belirler. Rün paketi yoktur.
+Tüm paketler, gövde sözleşmeleri ve gezgin ürünleri **mana taşı** ile alınır;
+rün teklerinin mana ekonomisi korunur. `data/shop_v1.json` fiyatları
+`placeholder: true` taşır; küçük common paket başlangıç kule bedelinden türetilir.
+Bu bir denge ölçümü değildir.
+
+**Uygulandı, CPU testleriyle doğrulandı:** normal inşa seçilen sınıfta Common
+gövde üretir. Satın alınan gövde ücretsiz yerleştirilir veya eşit/daha yüksek
+nadirlikte yükseltme olarak uygulanır; hücre, rün ağacı, saldırı sayacı ve sığan
+pasifler korunur. Taşma envantere döner; yer yoksa işlem atomik reddedilir.
+Kale tüccarı kalıcıdır, paket stoku seed + tamamlanan dalga ile yenilenir.
+Gezginler keşifle belirlenmiş POI stoklarını açar, teklifler bir kez alınır ve
+verideki dalga ömrü dolunca ayrılır. Dalga başlangıcı süreyi erken bitirmez.
+
+Kayıt artık **v6**: gövde eşyaları, tüccar stokları, keşif/ayrılma dalgaları ve
+ücreti ödenmiş paketin henüz tutulmamış seçenekleri de saklanır. v5 ve daha
+eski kayıtlar taze kale stoku ve keşfedilmemiş gezginlerle yüklenir. Paket
+satın almadan tutulabilecek eşya sayısı kadar envanter yeri ayrılır.
+
+**Uygulama tercihi / sınır:** rare+ temalı pasif paketinin havuzundaki hiçbir
+pasif mevcut kulelerde `Towers.has_effect` sağlayamıyorsa teklif ödeme öncesi
+neden gösterilerek kilitlenir (boş rün yuvası / eksik taşıyıcı dahil). Tema dışı
+pasif eklenmez. Uyabilen bir kule varsa üretilen seçeneklerden en az biri uygundur.
+
+**Açık kabul:** sağdan kayan panelin kamera hedefini değiştirmemesi, Penpot
+paket görselleri ve kart açılışı için GPU testleri eklendi; bu makinede kullanıcı
+isteğiyle çalıştırılmadı. Görsel kabul ve fiyat botlarının denge ölçümü Claude’a
+kalır. Godot/Python mekanik dosyaları ve önceki denge sayıları değiştirilmedi.

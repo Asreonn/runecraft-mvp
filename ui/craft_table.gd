@@ -43,7 +43,7 @@ func _init(g, h) -> void:
 	mouse_filter = Control.MOUSE_FILTER_PASS
 	base_slot = Slot.new(game, "base", -1, Vector2(58, 58))
 	base_slot.hint = "+"
-	base_slot.can_drop = func(d): return d.src == "inv" and not d.node.has("passive")
+	base_slot.can_drop = func(d): return d.src == "inv" and not d.node.has("passive") and not d.node.has("tower")
 	base_slot.on_drop = func(d): game.craft_set_base(d.idx); _pop(base_slot)
 	base_slot.on_click = func(_dbl):
 		if hud.sel_inv >= 0:

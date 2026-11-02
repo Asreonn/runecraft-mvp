@@ -46,6 +46,8 @@ func _tooltip() -> void:
 func tip_for(node) -> String:
 	if node == null:
 		return ""
+	if node.has("tower"):
+		return preload("res://ui/merchant_skin.gd").body_tip(node)
 	if node.has("passive"):
 		return preload("res://ui/hud_towers.gd").passive_tip(node)
 	var rl = hud.game.rl

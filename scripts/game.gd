@@ -1,4 +1,6 @@
 extends Node3D
+const Merchants := preload("res://scripts/merchants.gd")
+const Packs := preload("res://scripts/packs.gd")
 const Towers := preload("res://scripts/towers.gd")
 const T := preload("res://ui/i18n.gd")
 ## RuneCraft MVP hub: random map, economy (mana / mana stone), waves, castle HP, tower
@@ -85,6 +87,8 @@ var sandbox_hp := -1.0                   # sandbox: base HP of every spawned ene
 var towers: Array = []
 var chosen_class := "sharpshooter"
 var passive_pack_serial := 0
+var merchants
+var selected_body := -1
 var selected_tower = null
 var build_mode := false
 var ghost: Node3D
@@ -152,6 +156,8 @@ func _ready() -> void:
 		world_kind = str(lw.get("kind", "classic"))     # v1/v2 saves were made on the classic map
 		world_size = int(lw.get("size", 0))
 	_build_world()
+	merchants = Merchants.new(self)
+	merchants.setup()
 	hud = HudScript.new()
 	add_child(hud)
 	hud.setup(self)
@@ -402,6 +408,8 @@ func time_mult() -> float:
 
 func _process(real_dt: float) -> void:
 	message_t -= real_dt
+	if merchants != null:
+		merchants.process()
 	_update_indicators()
 	var dt := real_dt * time_mult()           # 0 while paused or lost (the one predicate)
 	if world_rt != null:
@@ -485,6 +493,7 @@ func _waves(dt: float) -> void:
 				wave_state = "build"
 				countdown = 15.0
 				economy.on_wave_cleared()
+				merchants.on_wave_cleared()
 				var reward := wave_clear_reward(wave)
 				add_mana(reward, wb.castle_pos, "wave_clear")
 				if world_rt != null:
@@ -695,18 +704,18 @@ func _update_ghost() -> void:
 ## Preview the next seeded build without consuming either item stream.
 func build_range(c: Vector2i) -> float:
 	var cls: Dictionary = Towers.data().classes[chosen_class]
-	var quality := Towers.roll_rarity(seed_value, next_tid)
+	var quality := "common"
 	var rolled := Towers.roll_stats(seed_value, next_tid, quality)
 	return (tower_range(cell_level(c)) + float(cls.get("range_add", 0.0)) + float(rolled.range_add)) * float(cls.get("range_mult", 1.0))
 
 
 ## The one build predicate (ghost colour, range preview and try_build agree).
 func can_place(c: Vector2i) -> bool:
-	return wb.buildable.has(c) and stones >= tower_cost()
+	return wb.buildable.has(c) and cell_visible(c) and merchants.at_cell(c) == "" and stones >= tower_cost()
 
 
 func try_build(c: Vector2i) -> bool:
-	if not wb.buildable.has(c):
+	if not wb.buildable.has(c) or not cell_visible(c) or merchants.at_cell(c) != "":
 		notify(T.t("msg_cant_build"))
 		return false
 	var cost := tower_cost()
@@ -716,7 +725,7 @@ func try_build(c: Vector2i) -> bool:
 	stones -= cost
 	economy.tower_buys += 1
 	var t = place_tower(c, cost)
-	var quality := Towers.roll_rarity(seed_value, t.tid)
+	var quality := "common"
 	t.configure(chosen_class, quality, Towers.roll_stats(seed_value, t.tid, quality))
 	t.pop_in()
 	vfx.ring(t.position, Color("#EECB8E"), 2.2, 0.5)
@@ -792,7 +801,7 @@ func _update_indicators() -> void:
 			range_ov.clear()
 	# rune drag: every tower is a target (outlined); the one under the cursor shows the incoming rune
 	var dd = vp.gui_get_drag_data() if dragging else null
-	if dd is Dictionary and dd.get("src", "") in ["inv", "output"] and not Towers.is_passive(dd.get("node")) and not towers.is_empty():
+	if dd is Dictionary and dd.get("src", "") in ["inv", "output"] and not Towers.is_passive(dd.get("node")) and not Towers.is_body(dd.get("node")) and not towers.is_empty():
 		var cells := []
 		for t in towers:
 			cells.append(t.cell)
@@ -900,16 +909,23 @@ func sell_tower(t) -> bool:
 ## One owner for world clicks (the HUD's full-screen world_input and _unhandled_input both call it).
 ## Left: build / select. Right: cancel the build mode or selection; with nothing to cancel, send the scout wisp.
 func world_click(button: int, screen_pos: Vector2) -> void:
+	if not merchants.pending.is_empty():
+		return
 	var c = mouse_cell_at(screen_pos)
 	if button == MOUSE_BUTTON_LEFT:
 		if c == null:
 			return
-		if build_mode:
+		if selected_body >= 0:
+			use_tower_body(selected_body, c)
+		elif merchants.at_cell(c) != "":
+			open_merchant(merchants.at_cell(c))
+		elif build_mode:
 			try_build(c)
 		else:
 			select_tower(tower_under(screen_pos))
 	elif button == MOUSE_BUTTON_RIGHT:
-		var had := build_mode or selected_tower != null
+		var had := build_mode or selected_tower != null or selected_body >= 0
+		selected_body = -1
 		build_mode = false
 		select_tower(null)
 		if not had and world_rt != null and c != null:
@@ -931,8 +947,9 @@ func _unhandled_input(ev: InputEvent) -> void:
 			KEY_SPACE:
 				toggle_pause()
 			KEY_B:
-				toggle_build()
+				open_merchant()
 			KEY_ESCAPE:
+				selected_body = -1
 				build_mode = false
 				select_tower(null)
 			KEY_N:
@@ -1051,6 +1068,8 @@ func load_game(path := SAVE_PATH) -> bool:
 
 ## Remove everything a run owns (towers, summons, enemies, fields, items, prices) — the map stays.
 func _clear_run() -> void:
+	merchants.pending = {}
+	selected_body = -1
 	store.invalidate()
 	for t in towers.duplicate():
 		t.cleanup()
@@ -1153,6 +1172,8 @@ func unsocket(t) -> bool:
 
 
 func recipe(node) -> String:
+	if Towers.is_body(node):
+		return "body:%s:%s:%s" % [node.tower, node.rarity, JSON.stringify(node.rolls)]
 	return "%s T%d" % [node.passive, int(node.tier)] if Towers.is_passive(node) else rl.canonical(node)
 
 
@@ -1176,7 +1197,7 @@ var _graft_cache: Dictionary = {}
 
 ## [ok, reasons] for grafting `donor` onto the current base's `ability` (cached; used every frame while dragging).
 func graft_check(ability: String, donor) -> Array:
-	if Towers.is_passive(donor):
+	if Towers.is_passive(donor) or Towers.is_body(donor):
 		return [false, [T.t("passive_only")]]
 	if craft.base == null or donor == null:
 		return [false, ["no base rune"]]
@@ -1222,16 +1243,58 @@ func output_to_slot(i: int) -> bool:
 	return _done(store.output_to_slot(i))
 
 
+func passive_pack_cost() -> int:
+	return Packs.price({"kind": "passive_wild", "size": "small", "quality": "common"}, economy.tower_cost(0))
+
+
 func buy_passive_pack() -> bool:
-	var cost := int(Towers.data().passive_pack_mana)
-	if mana < cost:
-		notify(T.t("msg_need_mana", {"n": cost}))
+	# Public bot API: a small common wild pack, with its first choice kept automatically.
+	var cost := passive_pack_cost()
+	if stones < cost or inv_free_slots() < 1 or not merchants.pending.is_empty():
 		return false
-	if not store.put(Towers.roll_pack(seed_value, passive_pack_serial)):
-		notify(T.t("msg_inv_full"))
+	var pack := {"kind": "passive_wild", "size": "small", "quality": "common"}
+	var options := Packs.generate(seed_value, passive_pack_serial, pack, towers)
+	if not store.put(options[0]):
 		return false
 	passive_pack_serial += 1
-	mana -= cost
+	stones -= cost
+	return _done(true)
+
+
+func open_merchant(id := "castle") -> void:
+	if merchants.active(id) and hud != null:
+		hud.open_merchant(id)
+
+
+func use_tower_body(idx: int, c: Vector2i) -> bool:
+	if idx < 0 or idx >= inventory.size() or not Towers.body_ok(inventory[idx]) or not cell_visible(c):
+		return false
+	var item: Dictionary = inventory[idx]
+	var t = tower_at_cell(c)
+	var back := []
+	if t == null:
+		if not wb.buildable.has(c) or merchants.at_cell(c) != "":
+			return false
+	else:
+		if int(Towers.data().rarities[item.rarity].grade) < int(Towers.data().rarities[t.rarity].grade):
+			return false
+		var slots := int(Towers.data().rarities[item.rarity].slots)
+		for i in range(slots, t.passives.size()):
+			if t.passives[i] != null:
+				back.append(t.passives[i])
+		if back.size() > inv_free_slots() + 1:
+			return false
+	# All checks precede inventory / tower mutations. The consumed body frees one slot.
+	inventory[idx] = null
+	if t == null:
+		t = place_tower(c, 0)
+		t.pop_in()
+	t.configure(str(item.tower), str(item.rarity), item.rolls)
+	for passive in back:
+		store.put(passive)
+	store.invalidate(true, false)
+	selected_body = -1
+	select_tower(t)
 	return _done(true)
 
 

@@ -27,7 +27,9 @@ func _shop_page(content: Rect2) -> Control:
 	var v = hud._page(content)
 	preload("res://ui/hud_towers.gd").shop(hud, v)
 	v.add_child(HW.title(T.t("build")))
-	hud.build_btn = HW.btn(T.t("build_tower"), "btn_rune", Vector2(0, 56), "tower", func(): hud.game.toggle_build())
+	hud.build_btn = HW.btn(T.t("build_tower"), "btn_rune", Vector2(0, 56), "tower", func():
+		hud.game.toggle_build()
+		hud.close_merchant())
 	hud.build_btn.toggle_mode = true
 	hud.build_btn.add_theme_font_size_override("font_size", 17)
 	v.add_child(hud.build_btn)
@@ -45,13 +47,16 @@ func _shop_page(content: Rect2) -> Control:
 		cell.add_theme_constant_override("separation", 2)
 		var sl = Slot.new(hud.game, "shop", -1, Vector2(84, 76))
 		sl.set_node({"rune": rid, "grade": 1, "grafts": {}})
+		hud.shop_slots[rid] = sl
 		sl.on_click = func(_dbl):
-			if hud.game.buy_rune(rid):
+			if not sl.dim and hud.game.buy_rune(rid):
 				if Input.is_key_pressed(KEY_SHIFT):
 					hud.game.buy_rune(rid)
 				HW.pop(sl)
 				hud.burst_at(sl.get_global_rect().get_center(), S.MANA)
-		sl.tooltip_fn = func(): return "[b][color=#ECE6D6]%s[/color][/b]  [color=#9FD3FF]%d mana[/color]\n[color=#8C877D]%s[/color]\n[color=#8C877D]%s[/color]" % [hud.game.rl.rune_name(rid), hud.game.rune_cost(rid), hud.game.rl.rune_identity(rid), T.t("tip_shop")]
+		sl.tooltip_fn = func():
+			var reason := "merchant_full" if hud.game.inv_free_slots() < 1 else ("merchant_mana" if hud.game.mana < hud.game.rune_cost(rid) else "")
+			return "[b]%s[/b]  %s\n%s\n%s" % [hud.game.rl.rune_name(rid), T.t("merchant_price", {"n": hud.game.rune_cost(rid), "currency": T.t("merchant_currency_mana")}), hud.game.rl.rune_identity(rid), T.t(reason) if reason != "" else T.t("tip_shop")]
 		cell.add_child(sl)
 		var ch := HBoxContainer.new()
 		ch.alignment = BoxContainer.ALIGNMENT_CENTER

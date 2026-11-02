@@ -1,0 +1,251 @@
+{
+  "version": 1,
+  "placeholder": true,
+  "kinds": {
+    "passive_tempo": {
+      "type": "passive",
+      "pool": [
+        "momentum",
+        "echo"
+      ]
+    },
+    "passive_affliction": {
+      "type": "passive",
+      "pool": [
+        "swift_decay",
+        "breaking_point"
+      ]
+    },
+    "passive_spread": {
+      "type": "passive",
+      "pool": [
+        "chain_master",
+        "expanse"
+      ]
+    },
+    "passive_duration": {
+      "type": "passive",
+      "pool": [
+        "lingering",
+        "soul_tether"
+      ]
+    },
+    "passive_harvest": {
+      "type": "passive",
+      "pool": [
+        "blood_oath",
+        "harvest"
+      ]
+    },
+    "passive_wild": {
+      "type": "passive",
+      "pool": [
+        "swift_decay",
+        "chain_master",
+        "lingering",
+        "breaking_point",
+        "expanse",
+        "soul_tether",
+        "echo",
+        "blood_oath",
+        "momentum",
+        "harvest"
+      ]
+    },
+    "tower_sharpshooter": {
+      "type": "tower",
+      "pool": [
+        "sharpshooter"
+      ]
+    },
+    "tower_volley": {
+      "type": "tower",
+      "pool": [
+        "volley"
+      ]
+    },
+    "tower_siege": {
+      "type": "tower",
+      "pool": [
+        "siege"
+      ]
+    },
+    "tower_nova": {
+      "type": "tower",
+      "pool": [
+        "nova"
+      ]
+    },
+    "tower_focus": {
+      "type": "tower",
+      "pool": [
+        "focus"
+      ]
+    },
+    "tower_trapper": {
+      "type": "tower",
+      "pool": [
+        "trapper"
+      ]
+    },
+    "tower_any": {
+      "type": "tower",
+      "pool": [
+        "sharpshooter",
+        "volley",
+        "siege",
+        "nova",
+        "focus",
+        "trapper"
+      ]
+    }
+  },
+  "sizes": {
+    "small": {
+      "shown": 2,
+      "kept": 1,
+      "price_mult": 1
+    },
+    "large": {
+      "shown": 4,
+      "kept": 1,
+      "price_mult": 1.6
+    },
+    "mega": {
+      "shown": 4,
+      "kept": 2,
+      "price_mult": 2.5
+    }
+  },
+  "quality_weights": {
+    "common": {
+      "passive": [
+        70,
+        22,
+        6,
+        1.5,
+        0.5
+      ],
+      "tower": [
+        60,
+        25,
+        10,
+        4,
+        1
+      ]
+    },
+    "uncommon": {
+      "passive": [
+        35,
+        45,
+        16,
+        3,
+        1
+      ],
+      "tower": [
+        30,
+        45,
+        20,
+        4,
+        1
+      ]
+    },
+    "rare": {
+      "passive": [
+        0,
+        20,
+        60,
+        17,
+        3
+      ],
+      "tower": [
+        0,
+        20,
+        60,
+        17,
+        3
+      ]
+    },
+    "epic": {
+      "passive": [
+        0,
+        0,
+        25,
+        60,
+        15
+      ],
+      "tower": [
+        0,
+        0,
+        25,
+        60,
+        15
+      ]
+    },
+    "legendary": {
+      "passive": [
+        0,
+        0,
+        0,
+        30,
+        70
+      ],
+      "tower": [
+        0,
+        0,
+        0,
+        30,
+        70
+      ]
+    }
+  },
+  "prices": {
+    "placeholder": true,
+    "passive_base": "tower_cost",
+    "tower_base": "tower_cost",
+    "quality_mult": {
+      "common": 1,
+      "uncommon": 1.4,
+      "rare": 2,
+      "epic": 3,
+      "legendary": 4
+    },
+    "body_mult": {
+      "epic": 3,
+      "legendary": 4
+    },
+    "currency": "stones",
+    "base_tower_buys": 0,
+    "passive_mult": 1.0,
+    "note": "Placeholder: former 40 mana small passive pack maps to one base tower cost in mana stone; no balance tuning."
+  },
+  "castle": {
+    "slots": 4,
+    "sizes": [
+      "small",
+      "large"
+    ],
+    "qualities": [
+      "common",
+      "uncommon",
+      "rare"
+    ]
+  },
+  "traveling": {
+    "slots": 4,
+    "sizes": [
+      "large",
+      "mega"
+    ],
+    "qualities": [
+      "rare",
+      "epic",
+      "legendary"
+    ],
+    "lifetime_waves": 3,
+    "body_rarities": [
+      "epic",
+      "legendary"
+    ]
+  }
+}

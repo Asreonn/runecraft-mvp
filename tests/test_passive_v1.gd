@@ -79,16 +79,16 @@ func _acquisition(g: Node, tower: Node, t: SceneTree) -> void:
 	var acquired: bool = false
 	for serial: int in 100:
 		var idx: int = g.inventory.find(null)
-		var before: float = g.mana
+		var before: int = g.stones
 		t.check(g.buy_passive_pack(), "pack purchase %d" % serial)
-		spent += before - g.mana
+		spent += before - g.stones
 		var p: Dictionary = g.inventory[idx]
 		if p.passive == "echo":
 			acquired = true
 			t.check(g.equip_passive(tower, 0, idx), "obtained Echo equips via actual inventory")
 			break
 		g.inventory[idx] = null
-	t.check(acquired and spent > 0 and fmod(spent, 40) == 0, "pack costs remain forty")
+	t.check(acquired and spent > 0 and fmod(spent, g.passive_pack_cost()) == 0, "pack costs use placeholder mana stone price")
 	var grafted: Dictionary = g.rl.compile_recipe(tower.rune)
 	t.check(Towers.has_effect(grafted, _item("echo")), "grafted real recipe has Echo effect")
 	tower.set_rune(g.rl.parse("light1"))

@@ -50,7 +50,7 @@ func _tower_card() -> void:
 	hud.sock_slot = Slot.new(hud.game, "socket", -1, Vector2(80, 80))
 	hud.sock_slot.hint = "+"
 	hud.sock_slot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	hud.sock_slot.can_drop = func(d): return d.src in ["inv", "output"] and not d.node.has("passive") and hud.game.selected_tower != null
+	hud.sock_slot.can_drop = func(d): return d.src in ["inv", "output"] and not d.node.has("passive") and not d.node.has("tower") and hud.game.selected_tower != null
 	hud.sock_slot.on_drop = func(d):
 		if d.src == "output":
 			hud.game.socket_output(hud.game.selected_tower)

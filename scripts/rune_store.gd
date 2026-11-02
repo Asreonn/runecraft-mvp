@@ -44,10 +44,12 @@ func free_slots() -> int:
 	for x in _inv():
 		if x == null:
 			n += 1
-	return n
+	return maxi(0, n - (game.merchants.reserved_slots() if game.merchants != null else 0))
 
 
 func put(node) -> bool:
+	if free_slots() <= 0:
+		return false
 	var inv := _inv()
 	for i in inv.size():
 		if inv[i] == null:
@@ -91,7 +93,7 @@ func socket(t, idx: int) -> bool:
 	if t == null or idx < 0 or idx >= inv.size() or inv[idx] == null:
 		return false
 	var r = inv[idx]
-	if Towers.is_passive(r):
+	if Towers.is_passive(r) or Towers.is_body(r):
 		return false
 	inv[idx] = t.rune
 	t.set_rune(r)
@@ -185,7 +187,7 @@ func set_base(idx: int) -> bool:
 	var inv := _inv()
 	if idx < 0 or idx >= inv.size() or inv[idx] == null:
 		return false
-	if Towers.is_passive(inv[idx]):
+	if Towers.is_passive(inv[idx]) or Towers.is_body(inv[idx]):
 		return false
 	var back := _table_items()
 	if back.size() > free_slots() + 1:
@@ -278,7 +280,7 @@ func add_pending(ability: String, idx: int, pick := "") -> bool:
 	if game.craft.base == null or idx < 0 or idx >= inv.size() or inv[idx] == null:
 		return false
 	var d = inv[idx]
-	if Towers.is_passive(d):
+	if Towers.is_passive(d) or Towers.is_body(d):
 		game.notify(T.t("msg_graft_rejected", {"why": T.t("passive_only")}))
 		return false
 	if pick == "":

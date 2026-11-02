@@ -18,6 +18,11 @@ func _gui_input(ev: InputEvent) -> void:
 func _can_drop_data(p: Vector2, data: Variant) -> bool:
 	if not (data is Dictionary and data.get("src", "") in ["inv", "output"]):
 		return false
+	if data.get("node", {}).has("tower"):
+		var cell = game.mouse_cell_at(get_global_transform_with_canvas() * p)
+		var valid: bool = cell != null and (game.wb.buildable.has(cell) or game.tower_at_cell(cell) != null)
+		game.hud.set_drag_hint(self, T.t("body_place_hint"), valid)
+		return valid
 	if data.get("node", {}).has("passive"):
 		return false
 	var t = game.tower_under(get_global_transform_with_canvas() * p)
@@ -31,6 +36,11 @@ func _can_drop_data(p: Vector2, data: Variant) -> bool:
 
 
 func _drop_data(p: Vector2, data: Variant) -> void:
+	if data.get("node", {}).has("tower"):
+		var cell = game.mouse_cell_at(get_global_transform_with_canvas() * p)
+		if cell != null:
+			game.use_tower_body(int(data.idx), cell)
+		return
 	var t = game.tower_under(get_global_transform_with_canvas() * p)
 	game.drop_tower = null
 	if t != null:

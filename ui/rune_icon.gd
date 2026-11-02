@@ -7,15 +7,22 @@ const UISkin := preload("res://ui/skin.gd")
 static func draw(ci: CanvasItem, well: Rect2, node, game, dim := false, lift := 0.0) -> void:
 	if node == null:
 		return
+	if node.has("tower"):
+		var skin := preload("res://ui/merchant_skin.gd")
+		var rarity := str(node.rarity)
+		ci.draw_texture_rect(UISkin.tex("grade_g%d" % (skin.QUALITIES.find(rarity) + 1)), well, false)
+		var side := minf(well.size.x, well.size.y) * 0.66
+		ci.draw_texture_rect(UISkin.tex("icon_cl_" + str(node.tower)), Rect2(well.get_center() - Vector2.ONE * side * 0.5, Vector2.ONE * side), false, skin.colour(rarity))
+		return
 	if node.has("passive"):
 		var tier := clampi(int(node.tier), 1, 5)
 		ci.draw_texture_rect(UISkin.tex("grade_g%d" % tier), well, false)
-		ci.draw_style_box(UISkin.box("slot5_locked", Vector4(12, 12, 12, 12)), well.grow(-well.size.x * 0.15))
+		var side := minf(well.size.x, well.size.y) * 0.65
+		ci.draw_texture_rect(UISkin.tex("icon_pa_" + str(node.passive)), Rect2(well.get_center() - Vector2.ONE * side * 0.5, Vector2.ONE * side), false)
 		var f := preload("res://ui/style.gd").font("bold")
-		var text := preload("res://ui/i18n.gd").t("passive_abbr_" + str(node.passive))
-		var fs := maxi(12, int(well.size.x * 0.28))
-		var w := f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-		ci.draw_string(f, well.get_center() + Vector2(-w * 0.5, fs * 0.35), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color("#ECE6D6"))
+		var text: String = ["I", "II", "III", "IV", "V"][tier - 1]
+		var fs := maxi(10, int(well.size.x * 0.2))
+		ci.draw_string(f, Vector2(well.end.x - 12, well.end.y - 2), text, HORIZONTAL_ALIGNMENT_RIGHT, -1, fs, Color("#ECE6D6"))
 		return
 	var g := clampi(int(node.grade), 1, 5)
 	ci.draw_texture_rect(UISkin.tex("grade_g%d" % g), well, false, Color(0.7, 0.7, 0.72) if dim else Color.WHITE)

@@ -5,13 +5,14 @@ const T := preload("res://ui/i18n.gd")
 ## seed. Saving is only allowed between waves (build phase), so a load always resumes at a clean "next wave"
 ## point — no wave can be skipped or replayed for extra resources. `serialize()` itself works at any time: during
 ## a wave it records the last completed wave (the interrupted wave would be played again).
+## Format version 6 adds merchant stock, lifetime, paid pack escrow and tower body inventory.
 ## Format version 5 preserves selected donor ability (`pick`); absent picks remain legacy.
 ## Format version 4 adds class/rarity/rolls, passive items, blood progress and the two seeded item serials.
 ## Version 3 adds "world" (kind, size, explored cells, scout wisp). Versions 1 and 2 have no world
 ## block: they were made on the classic 22×14 map and load on it (explicit migration). Corrupt / unknown / incomplete files are
 ## rejected without touching the running game.
 
-const VERSION := 5
+const VERSION := 6
 const REQUIRED := ["seed", "wave", "mana", "stones", "castle_hp", "inventory", "towers"]
 
 var game
@@ -36,6 +37,7 @@ func serialize() -> Dictionary:
 		"inventory": game.inventory.duplicate(true), "towers": tw, "craft": game.craft.duplicate(true),
 		"economy": game.economy.serialize(), "next_tid": game.next_tid, "chosen_class": game.chosen_class,
 		"passive_pack_serial": game.passive_pack_serial, "unplaced_items": game.unplaced_runes.duplicate(true),
+		"merchants": game.merchants.serialize(),
 		"world": game.world_rt.serialize() if game.world_rt != null else {"kind": "classic"}}
 
 
@@ -67,6 +69,10 @@ func check(d) -> String:
 				return "bad serial counter"
 		if not d.get("unplaced_items", []) is Array:
 			return "damaged unplaced items"
+	if v >= 6:
+		var why: String = preload("res://scripts/merchants.gd").check_blob(d.get("merchants"), d.inventory)
+		if why != "":
+			return why
 	var serials := {}
 	for t in d.towers:
 		if not t is Dictionary:
@@ -86,7 +92,10 @@ func check(d) -> String:
 	if d.has("craft") and not d.craft is Dictionary:
 		return "damaged craft table"
 	for item in d.inventory + d.get("unplaced_items", []):
-		if Towers.is_passive(item):
+		if Towers.is_body(item):
+			if v < 6 or not Towers.body_ok(item):
+				return "unknown tower body data"
+		elif Towers.is_passive(item):
 			if v < 4 or not Towers.passive_ok(item):
 				return "unknown passive data"
 	for node in _all_nodes(d):
@@ -140,10 +149,10 @@ func _tower_ok(t: Dictionary) -> String:
 func _all_nodes(d: Dictionary) -> Array:
 	var out := []
 	for x in d.inventory:
-		if x != null and not Towers.is_passive(x):
+		if x != null and not Towers.is_passive(x) and not Towers.is_body(x):
 			out.append(x)
 	for x in d.get("unplaced_items", []):
-		if x != null and not Towers.is_passive(x):
+		if x != null and not Towers.is_passive(x) and not Towers.is_body(x):
 			out.append(x)
 	for t in d.towers:
 		if t is Dictionary and t.get("rune") != null:
@@ -185,7 +194,12 @@ static func ints(v):
 	if v is Dictionary:
 		var o := {}
 		for k in v:
-			o[k] = int(v[k]) if k in ["grade", "tier"] and v[k] != null else ints(v[k])
+			o[k] = int(v[k]) if k in ["grade", "tier", "price", "kept", "serial", "wave", "discovered_wave", "expires_wave"] and v[k] != null else ints(v[k])
+			if k == "cell" and v[k] is Array:
+				o[k] = v[k].map(func(x): return int(x))
+			if k == "rolls" and v[k] is Dictionary:
+				for stat in v[k]:
+					o[k][stat] = snappedf(float(v[k][stat]), 0.01)
 		return o
 	if v is Array:
 		return v.map(func(x): return ints(x))
@@ -235,6 +249,7 @@ func read(path: String):
 func restore(d: Dictionary) -> bool:
 	if check(d) != "":
 		return false
+	game.merchants.pending = {}
 	game.next_tid = 0
 	game.wave = int(d.wave)
 	game.mana = float(d.mana)
@@ -281,6 +296,8 @@ func restore(d: Dictionary) -> bool:
 	game.next_tid = maxi(game.next_tid, int(d.get("next_tid", game.next_tid)))
 	if game.economy.tower_buys < 0:                  # saves before tower_buys existed: one purchase per tower
 		game.economy.tower_buys = game.towers.size()
+	game.merchants.restore(d.get("merchants", {}), int(d.version) < 6)
+	game.selected_body = -1
 	game.build_mode = false
 	game.wave_state = "build"
 	game.countdown = float(d.get("countdown", 20.0))      # restored too: reloading must not refill the early-call bonus

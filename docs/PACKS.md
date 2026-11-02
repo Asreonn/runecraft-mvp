@@ -72,3 +72,15 @@ The pack name the game shows is "<Quality> <Size> <Kind> Pack", for example "Leg
 - Shop slots per visit.
 - Which merchant (castle / traveling) sells which quality (AB9).
 - Economy tests with the bots before any number is fixed (TODO AB7).
+
+## 5. Implementation / currency addendum (2026-11-02)
+
+All packs and body contracts use **mana stone** (`game.stones`). Rune singles
+retain their mana economy. `data/shop_v1.json` owns placeholder stone prices;
+small common packs cost one initial `tower_cost`, with size and quality multipliers.
+No balance result is implied. The old 40-mana passive price is historical only.
+
+A rare-or-better themed passive offer is disabled before payment when placed
+towers exist but none can use any passive in that theme and quality pool. This
+covers empty rune sockets and missing effect carriers without substituting a
+passive from a different theme. Once a suitable rune is equipped, it is buyable.

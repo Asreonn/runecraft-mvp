@@ -62,6 +62,7 @@ var inv_slots: Array = []
 var sel_inv := -1
 var build_btn: Button
 var shop_count: Label
+var shop_slots := {}
 var shop_prices := {}                   # rune id -> Label (live price)
 var save_btn: Button
 var inspector
@@ -88,6 +89,8 @@ var drag_hint := ""
 var drag_hint_ok := true
 var drag_hint_owner = null
 var _dirty := false
+var merchant_panel
+var pack_stage
 var refresh_ui = preload("res://ui/hud_refresh.gd").new(self)
 
 # parts of the HUD (code split out of this file; the members above stay here)
@@ -131,6 +134,12 @@ func setup(g) -> void:
 	shown_stones = game.stones
 	game.changed.connect(func(): _dirty = true)     # coalesced: at most one refresh per frame
 	select_tab("craft", false)
+	merchant_panel = preload("res://ui/merchant_panel.gd").new()
+	root.add_child(merchant_panel)
+	merchant_panel.setup(self)
+	pack_stage = preload("res://ui/pack_stage.gd").new()
+	root.add_child(pack_stage)
+	pack_stage.setup(self)
 	refresh()
 	_intro()
 
@@ -206,7 +215,7 @@ func _right_panel() -> void:
 		i += 1
 	var content := Rect2(PAD, 40 + PAD, PANEL_W - 2 * PAD, 1008 - 2 * PAD)
 	pages["craft"] = craft_ui._craft_page(content)
-	pages["shop"] = pages_ui._shop_page(content)
+	pages["shop"] = _shop_entry_page(content)
 	pages["menu"] = pages_ui._menu_page(content)
 	for k in pages:
 		holder.add_child(pages[k])
@@ -225,6 +234,11 @@ func _page(content: Rect2) -> VBoxContainer:
 
 
 func select_tab(key: String, animate := true) -> void:
+	if key == "shop":
+		open_merchant("castle")
+		return
+	if merchant_panel != null and merchant_panel.is_open:
+		close_merchant()
 	var prev := current_tab
 	current_tab = key
 	tabs[key].button_pressed = true
@@ -298,7 +312,7 @@ func clear_drag_hint(owner) -> void:
 # ------------------------------------------------------------------ tooltip
 
 func inspect(node, src := {}) -> void:
-	if node == null or node.has("passive"):
+	if node == null or node.has("passive") or node.has("tower"):
 		return
 	tips.hide_tip(tip_owner)
 	inspector.show_rune(node, src)
@@ -326,10 +340,14 @@ func _draw_fx() -> void:
 
 ## Explicit callers may have edited fixtures in place; runtime notifications use revision gating.
 func refresh(force := true) -> void:
-	if game == null:
+	if game == null or shop_count == null or build_btn == null:
 		return
 	_dirty = false
 	refresh_ui.refresh(force)
+	if merchant_panel != null:
+		merchant_panel.refresh()
+	if pack_stage != null:
+		pack_stage.sync()
 	if force:
 		_update_live(0.0)
 
@@ -429,3 +447,29 @@ func show_tip(text: String, owner: Control) -> void:
 
 func tip_for(node) -> String:
 	return tips.tip_for(node)
+
+
+func _shop_entry_page(content: Rect2) -> Control:
+	var v := _page(content)
+	v.add_child(HW.btn(T.t("merchant_open"), "btn_rune", Vector2(0, 52), "shop", func(): open_merchant()))
+	return v
+
+func open_merchant(id := "castle") -> void:
+	if merchant_panel == null:
+		return
+	if current_tab == "menu":
+		select_tab("craft", false)
+	merchant_panel.open_panel(id)
+
+func close_merchant() -> void:
+	if merchant_panel != null:
+		merchant_panel.close_panel()
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
+		if pack_stage != null and pack_stage.visible:
+			pack_stage.request_close()
+			get_viewport().set_input_as_handled()
+		elif merchant_panel != null and merchant_panel.is_open:
+			close_merchant()
+			get_viewport().set_input_as_handled()

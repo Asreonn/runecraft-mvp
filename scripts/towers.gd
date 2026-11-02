@@ -60,7 +60,7 @@ static func passive_ok(item) -> bool:
 
 
 static func same_item(a, b) -> bool:
-	if a == null or b == null or is_passive(a) != is_passive(b):
+	if a == null or b == null or is_body(a) or is_body(b) or is_passive(a) != is_passive(b):
 		return false
 	if is_passive(a):
 		return a.passive == b.passive and int(a.tier) == int(b.tier)
@@ -223,3 +223,22 @@ static func has_effect(compiled: Dictionary, item: Dictionary) -> bool:
 		"momentum":
 			return not ops.is_empty()
 	return apply(compiled, [item]) != compiled
+
+
+static func is_body(item) -> bool:
+	return item is Dictionary and item.has("tower")
+
+static func body_ok(item) -> bool:
+	if not is_body(item) or item.has("rune") or item.has("passive") or not data().classes.has(str(item.tower)) or not data().rarities.has(str(item.get("rarity", ""))):
+		return false
+	var r = item.get("rolls")
+	if not r is Dictionary:
+		return false
+	var bounds: Dictionary = data().rarities[item.rarity]
+	for k in ["attack", "power", "range_add"]:
+		var x = r.get(k)
+		if not (x is int or x is float) or not is_finite(float(x)):
+			return false
+		if float(x) < float(bounds[k][0]) - 0.00001 or float(x) > float(bounds[k][1]) + 0.00001 or absf(float(x) - snappedf(float(x), 0.01)) > 0.00001:
+			return false
+	return true

@@ -44,8 +44,9 @@ func run(g, t) -> void:
 	t.check(picked.pick == "fire_trail" and picked.grafts.has("fire_trail") and picked.grafts.size() == 1, "only chosen branch travels")
 	t.check(g.inventory[0].rune == "water", "other-slot donor returned")
 	var blob: Dictionary = g.serialize()
-	t.check(int(blob.version) == 5 and g.saves.check(blob) == "", "save v5 validates selected ability")
+	t.check(int(blob.version) == preload("res://scripts/save_system.gd").VERSION and g.saves.check(blob) == "", "current save validates selected ability")
 	var picked_blob: Dictionary = JSON.parse_string(JSON.stringify(blob))
+	picked_blob.version = 5                        # explicit v5 migration fixture retains selected abilities
 	var bad: Dictionary = blob.duplicate(true)
 	bad.version = 4
 	t.check(g.saves.check(bad) != "", "v4 cannot carry v5 picks")

@@ -61,7 +61,7 @@ func _initialize() -> void:
 				"--out": out = value
 				"--waves": max_waves = int(value)
 				"--seed": bot_seed = int(value)
-				"--passive-price": overrides["passive_pack_mana"] = int(value)
+				"--passive-price": overrides["passive_pack_stones"] = int(value)
 				"--g1-price": overrides["g1_price"] = int(value)
 				"--graft-base": overrides["graft_base"] = float(value)
 				"--graft-growth": overrides["graft_growth"] = float(value)
@@ -100,7 +100,7 @@ func _run() -> void:
 	game.set_process_unhandled_input(false)
 	game.speed = 1.0
 	if overrides.has("g1_price"): game.spec.economy.rune_buy_g1_mana.default = overrides.g1_price
-	if overrides.has("passive_pack_mana"): Towers.data().passive_pack_mana = overrides.passive_pack_mana
+	if overrides.has("passive_pack_stones"): preload("res://scripts/packs.gd").data().prices.passive_mult = float(overrides.passive_pack_stones) / game.economy.tower_cost(0)
 	if overrides.has("graft_base"): game.spec.economy.graft_fee["base_mana"] = overrides.graft_base
 	if overrides.has("graft_growth"): game.spec.economy.graft_fee["growth"] = overrides.graft_growth
 	game.rl.spec.economy = game.spec.economy.duplicate(true)
@@ -362,13 +362,14 @@ func _buy_passive() -> bool:
 	for t in game.towers:
 		for slot in t.passives.size():
 			if t.passives[slot] != null: continue
-			if game.mana < int(Towers.data().passive_pack_mana): return false
+			if game.stones < game.passive_pack_cost(): return false
 			var before: float = game.mana
+			var stones_before: int = game.stones
 			var idx: int = game.inventory.find(null)
 			_require(idx >= 0, "passive inventory space")
 			_require(game.buy_passive_pack(), "passive pack")
 			_require(game.equip_passive(t, slot, idx), "passive equip")
-			_record("passive_pack",before,game.stones,"tower "+str(t.tid)+" slot "+str(slot))
+			_record("passive_pack",before,stones_before,"tower "+str(t.tid)+" slot "+str(slot))
 			return true
 	return false
 

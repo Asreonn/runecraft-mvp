@@ -18,7 +18,7 @@ Kurulum sırası Electric / Fire / Ice / Poison / Electric / Water / Light / Hiv
 Yalnız bu süreçte geçerli karşılaştırma parametreleri:
 
 - `--g1-price 50`: normal G1 rün fiyatı; summon fiyatı korunur.
-- `--passives --passive-price 80`: gerçek tohumlu pasif paketlerini satın alır ve boş gerçek yuvalara takar. `--passives` olmadan fiyat parametresi raporlanır ama paket alınmaz.
+- `--passives --passive-price 8`: mana taşıyla gerçek tohumlu pasif paketlerini satın alır ve boş gerçek yuvalara takar. `--passive-price` mana taşı cinsindedir; varsayılan fiyat `data/shop_v1.json` üzerinden temel kule maliyetinden türetilir. `--passives` olmadan fiyat parametresi raporlanır ama paket alınmaz.
 - `--graft-base 40 --graft-growth 1.25`: gerçek aşı ücret fonksiyonunun parametreleri. Baseline için bu seçenekleri vermeyin.
 
 JSON; dosya hashlerini, etkin ekonomi/kule/spec scale değerlerini, CLI override'larını, bütün satın almaları, her dalganın brüt/net gelirini, gerçek harcamayı, taşları, HP'yi, gerçek hasarı/DPS'yi, öldürme/kaçışları, kurulumları, kaybedilen dalgayı ve 5/10/15/20/25 anlık görüntülerini kaydeder. Brüt gelir başlangıç 80 manayı içermez; `gross = wallet_change + spending`. Net gelir cüzdan değişimidir. Kaybedilen dalga tamamlanmış sayılmaz. DPS paydası dalga arası zamanı da kapsar. Mana yatırım maliyeti gerçek satın alma/birleştirme/aşı maliyetidir; kaynak geliri satın alma anındaki defterden çıkarılarak takip edilir, geri ödeme ilk yeterli gelirin görüldüğü dalgada raporlanır (dalga hassasiyetinde). Kaybedilmeden önce alınamayan yatırımlar uydurulmaz.

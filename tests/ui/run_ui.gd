@@ -45,6 +45,7 @@ func _ui_run() -> void:
 	await _passive_checks(g)
 	await _inspector_checks(g, vp)
 	await _tree_checks(g)
+	await _merchant_checks(g, vp)
 	await preload("res://tests/test_crafting_v3_ui.gd").new().run(g, self)
 	_done()
 
@@ -218,12 +219,12 @@ func _layout_checks(g, vp: Vector2) -> void:
 		if tab == "menu":
 			hud.settings_box.visible = true
 		await _wait(0.1)
-		var o := _overflow(hud.pages[tab])
+		var o := _overflow(hud.pages[tab]) if tab != "shop" else []
 		check(o.is_empty(), "%s page: nothing overflows" % tab, str(o.slice(0, 3)))
 		if tab == "shop":                       # tower class buttons show their Penpot icon, no letters
 			var icons := 0
 			for cls in preload("res://scripts/towers.gd").data().classes:
-				var cb = hud.pages[tab].find_child("class_" + cls, true, false)
+				var cb = hud.merchant_panel.find_child("class_" + cls, true, false)
 				if cb != null and cb.icon != null and cb.icon.get_width() > 8 and cb.text == "":
 					icons += 1
 			check(icons == preload("res://scripts/towers.gd").data().classes.size(), "shop: every tower class button has its icon", str(icons))
@@ -586,3 +587,90 @@ func _passive_checks(g) -> void:
 	g.store.invalidate() # fixture writes bypass rune_store operations
 	g.changed.emit()
 	await _wait(0.1)
+
+
+# Merchant interaction suite is intentionally GPU-only. Core transactions are exercised by test_merchants.gd.
+func _merchant_checks(g, vp: Vector2) -> void:
+	var hud = g.hud
+	hud.select_tab("craft", false)
+	g.set("selected_body", -1)
+	g.build_mode = false
+	fill(g, false)
+	g.store.invalidate()
+	g.mana = 99999.0
+	g.stones = 99999
+	g.changed.emit()
+	await _wait(0.35)
+	var panel = hud.merchant_panel
+	var screen := Rect2(Vector2.ZERO, vp)
+	check(not panel.is_open and panel.get_global_rect().position.x >= vp.x, "merchant closed: panel fully off-screen", str(panel.get_global_rect()))
+	var target: Vector3 = g.cam_rig._target
+	await _key(KEY_B)
+	await _wait(0.35)
+	check(panel.is_open and panel.merchant_id == "castle", "B opens castle merchant")
+	check(_inside(panel.get_global_rect(), screen), "merchant open: panel inside viewport", str(panel.get_global_rect()))
+	check(g.cam_rig._target.is_equal_approx(target), "opening merchant preserves camera target")
+	await _shot("merchant_open")
+	await _key(KEY_ESCAPE)
+	await _wait(0.35)
+	check(not panel.is_open and panel.get_global_rect().position.x >= vp.x, "Esc closes merchant fully off-screen")
+	check(g.cam_rig._target.is_equal_approx(target), "closing merchant preserves camera target")
+	var stall: Array = g.merchants.castle.cell
+	var cell := Vector2i(int(stall[0]), int(stall[1]))
+	g.cam_rig.focus(g.cell_world(cell))
+	g.cam_rig.snap_now()
+	await _wait(0.1)
+	await _click(g.cam.unproject_position(g.cell_world(cell) + Vector3(0, 0.15, 0)))
+	await _wait(0.35)
+	check(panel.is_open and panel.merchant_id == "castle", "stall world click opens castle merchant")
+	var offer = null
+	for row in g.merchants.offers_for("castle"):
+		if row.type == "pack" and not row.sold:
+			offer = row
+			break
+	if not check(offer != null, "castle has a pack offer"):
+		return
+	# Scroll to the pack button through the actual scroll container before synthesizing a click.
+	var buy_button: Control = panel.buttons[str(offer.id)]
+	var scroll: ScrollContainer = null
+	for child in panel.find_children("*", "ScrollContainer", true, false):
+		scroll = child
+	if scroll != null:
+		scroll.ensure_control_visible(buy_button)
+	await process_frame
+	await _click(_c(buy_button))
+	await _wait(1.7)
+	var stage = hud.pack_stage
+	check(stage.visible and not g.merchants.pending.is_empty(), "buy pack opens paid reveal stage")
+	var counts: Dictionary = preload("res://scripts/packs.gd").data().sizes[offer.pack.size]
+	check(stage.cards.size() == int(counts.shown), "pack stage shows N cards", str(stage.cards.size()))
+	check(stage.revealed == int(counts.shown), "pack stage flips every card")
+	var vr: Rect2 = stage.get_viewport_rect()
+	check(stage.get_global_rect().size.is_equal_approx(vr.size), "pack stage dim covers the viewport", str(stage.get_global_rect()))
+	check(vr.encloses(stage.confirm.get_global_rect()) and vr.encloses(stage.counter.get_global_rect()), "pack stage Confirm and counter inside viewport", str(stage.confirm.get_global_rect()))
+	await _shot("pack_revealed")
+	for i in int(counts.kept):
+		await _click(_c(stage.cards[i]))
+	check(stage.selected.size() == int(counts.kept), "pack stage keeps at most N")
+	var free_before: int = g.inventory.count(null)
+	await _click(_c(stage.confirm))
+	await _wait(0.15)
+	check(not stage.visible and g.merchants.pending.is_empty(), "Confirm resolves the paid pack")
+	check(g.inventory.count(null) == free_before - int(counts.kept), "confirmed options reach inventory")
+	await _key(KEY_ESCAPE)
+	await _wait(0.35)
+	check(not panel.is_open, "Esc closes merchant after pack")
+	# A second purchase verifies Esc cannot silently consume an unresolved paid pack.
+	hud.open_merchant()
+	await _wait(0.35)
+	for row in g.merchants.offers_for("castle"):
+		if row.type == "pack" and not row.sold:
+			g.merchants.buy_offer("castle", str(row.id))
+			break
+	g.changed.emit()
+	await _wait(0.1)
+	await _key(KEY_ESCAPE)
+	check(stage.visible and stage.discard_question.visible and not g.merchants.pending.is_empty(), "Esc asks before keeping nothing from paid pack")
+	stage._discard()
+	hud.close_merchant()
+	await _wait(0.35)

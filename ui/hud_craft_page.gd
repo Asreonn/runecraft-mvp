@@ -94,7 +94,7 @@ func _craft_page(content: Rect2) -> Control:
 		sl.on_drop = func(d): _drop_on_inv(i, d)
 		sl.on_click = func(dbl): _click_inv(i, dbl)
 		sl.drop_hint = func(d): return _inv_hint(i, d)
-		sl.tooltip_fn = func(): return hud.tips.tip_for(hud.game.inventory[i]) + ("\n[color=#8C877D]%s[/color]" % T.t("passive_tip_inv" if Towers.is_passive(hud.game.inventory[i]) else "tip_inv_actions") if hud.game.inventory[i] != null else "")
+		sl.tooltip_fn = func(): return hud.tips.tip_for(hud.game.inventory[i]) + ("\n[color=#8C877D]%s[/color]" % T.t("body_tip_inv" if hud.game.inventory[i].has("tower") else ("passive_tip_inv" if Towers.is_passive(hud.game.inventory[i]) else "tip_inv_actions")) if hud.game.inventory[i] != null else "")
 		hud.inv_slots.append(sl)
 		hud.inv_grid.add_child(sl)
 	v.add_child(hud.inv_grid)
@@ -147,6 +147,16 @@ func _inv_hint(i: int, d: Dictionary) -> String:
 
 
 func _click_inv(i: int, dbl: bool) -> void:
+	if hud.game.inventory[i] is Dictionary and hud.game.inventory[i].has("tower"):
+		hud.sel_inv = i
+		hud.game.selected_body = i
+		hud.game.build_mode = false
+		hud.struct_src = "inv"
+		hud._struct_sig = ""
+		hud.refresh(false)
+		return
+	if hud.game.selected_body >= 0:
+		hud.game.selected_body = -1
 	if hud.game.inventory[i] == null:
 		hud.sel_inv = -1
 		hud.refresh(false)
@@ -213,6 +223,14 @@ func _struct_update(ability := "") -> void:
 		hud.struct_name.text = ""
 		hud.struct_pick = null
 		hud.struct_cap.text = "[color=#8C877D]%s[/color]" % T.t("structure_empty")
+		hud.struct_act.visible = false
+		return
+	if n.has("tower"):
+		hud.struct_tree.set_item(null)
+		hud.struct_pick = null
+		hud.struct_name.text = preload("res://ui/merchant_skin.gd").body_name(n)
+		hud.struct_cap.text = preload("res://ui/merchant_skin.gd").body_tip(n)
+		hud.details_btn.disabled = true
 		hud.struct_act.visible = false
 		return
 	if Towers.is_passive(n):

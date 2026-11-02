@@ -278,7 +278,7 @@ func _items(g, t) -> void:
 	before = g.serialize()
 	t.check(not g.buy_passive_pack() and g.serialize() == before, "full inventory pack failure preserves serial and money")
 	g.inventory[3] = null
-	var expected := Towers.roll_pack(g.seed_value, g.passive_pack_serial)
+	var expected: Dictionary = preload("res://scripts/packs.gd").generate(g.seed_value, g.passive_pack_serial, {"kind": "passive_wild", "size": "small", "quality": "common"})[0]
 	t.check(g.buy_passive_pack() and g.inventory[3] == expected, "shop buys deterministic pack")
 	g.inventory[0] = _passive("echo", 5)
 	g.inventory[1] = _passive("echo", 5)

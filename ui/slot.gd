@@ -207,7 +207,7 @@ func _gui_input(ev: InputEvent) -> void:
 			on_click.call(ev.double_click)
 			accept_event()
 	elif ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_RIGHT and node != null:
-		if node.has("passive"):
+		if node.has("passive") or node.has("tower"):
 			_tip(true)
 			accept_event()
 			return

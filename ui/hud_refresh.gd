@@ -93,9 +93,12 @@ func refresh(force := false) -> void:
 	if money_changed or inv_changed or wave_changed or settings_changed:
 		for rid in prices:
 			var cost: int = prices[rid]
-			var can_buy: bool = g.mana >= cost
+			var can_buy: bool = g.mana >= cost and g.inv_free_slots() > 0
 			if settings_changed or affordable.get(rid) != can_buy:
 				affordable[rid] = can_buy
+				if hud.shop_slots.has(rid):
+					hud.shop_slots[rid].dim = not can_buy
+					hud.shop_slots[rid].locked = not can_buy
 				var base := int(g.spec.economy.rune_buy_g1_mana[g.spec.runes[rid].buy])
 				hud.shop_prices[rid].add_theme_color_override("font_color", (S.MANA.lightened(0.3) if cost <= base else S.GOLD) if can_buy else S.BAD)
 				counts.shop_styles += 1
@@ -115,5 +118,8 @@ func refresh(force := false) -> void:
 	if owned_changed:
 		hud._shown_cost = g.tower_cost()
 		hud.build_btn.text = T.t("build_tower_cost", {"n": hud._shown_cost})
+	hud.build_btn.disabled = g.stones < g.tower_cost()
+	hud.build_btn.tooltip_text = T.t("merchant_stones") if hud.build_btn.disabled else T.t("build_hint")
 	if hud.build_btn.button_pressed != g.build_mode:
 		hud.build_btn.button_pressed = g.build_mode
+

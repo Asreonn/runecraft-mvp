@@ -445,12 +445,13 @@ func _passive_action(c: Dictionary) -> bool:
 				return true
 	var slots := 0
 	for t in game.towers: slots += t.passives.size()
-	if slots == 0 or not _can_pay(float(Towers.data().passive_pack_mana)): return false
+	if slots == 0 or game.stones < game.passive_pack_cost(): return false
 	if game.passive_pack_serial >= 40: return false
 	var idx: int = game.inventory.find(null)
 	var before: float = game.mana
+	var stones_before: int = game.stones
 	_require(game.buy_passive_pack(), "passive pack")
-	_record("passive_pack",before,game.stones,JSON.stringify(game.inventory[idx]))
+	_record("passive_pack",before,stones_before,JSON.stringify(game.inventory[idx]))
 	_equip_passives()
 	return true
 
