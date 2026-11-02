@@ -260,8 +260,15 @@ func _intro() -> void:
 			c.modulate.a = 0.0
 			var tw := create_tween().set_parallel(true)
 			tw.tween_property(c, "modulate:a", 1.0, 0.45).set_delay(0.08 * i)
-			c.position += off
-			tw.tween_property(c, "position", c.position - off, 0.5).set_delay(0.08 * i).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+			# slide by the anchor-relative offsets, never by `position`: assigning position bakes the parent size of that
+			# moment into the offsets, and a later window resize then left anchored panels (the tower card) off screen
+			for side in ["offset_left", "offset_right", "offset_top", "offset_bottom"]:
+				var d: float = off.x if side in ["offset_left", "offset_right"] else off.y
+				if d == 0.0:
+					continue
+				var v: float = c.get(side)
+				c.set(side, v + d)
+				tw.tween_property(c, side, v, 0.5).set_delay(0.08 * i).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 			i += 1
 
 

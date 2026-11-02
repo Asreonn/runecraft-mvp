@@ -411,7 +411,7 @@
     "grade_early": "G{grade}'de",
     "op_damage": "{amount} {element} hasarı",
     "op_burn": "yanma {dps}/sn × {dur} sn",
-    "op_trail": ", arkasında ateş izi {dps}/sn ({dur} sn)",
+    "op_trail": "; yanarken yürüdükçe arkasında ateş izi bırakır, {dps}/sn ({dur} sn) — donukken ya da dururken bırakmaz",
     "op_slow": "%{pct} yavaşlatma ({dur} sn)",
     "op_cold": "{threshold} soğukta {freeze} sn donma",
     "op_shards": ", donmuş ölümde {shards} parça × {damage}",

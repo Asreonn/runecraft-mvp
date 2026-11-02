@@ -411,7 +411,7 @@
     "grade_early": "at G{grade}",
     "op_damage": "{amount} {element} damage",
     "op_burn": "burn {dps}/s × {dur} s",
-    "op_trail": ", leaves a fire trail {dps}/s ({dur} s)",
+    "op_trail": "; while it walks burning it leaves a fire trail behind it, {dps}/s ({dur} s) — none while frozen or standing",
     "op_slow": "{pct}% slow ({dur} s)",
     "op_cold": "freeze for {freeze} s at {threshold} cold",
     "op_shards": ", on frozen death: {shards} shards × {damage}",
