@@ -139,3 +139,60 @@ scene. The iGPU also composites the desktop (Hyprland) and the browser, and its 
 probe shares the machine with CPU-heavy processes the frame also waits outside rendering. What the game can do on
 the iGPU is keep GPU work per frame lower (W2 / W4) so a stall costs less; the recommended way to play on this
 laptop stays `./run.sh` (NVIDIA).
+
+### Frame-time percentiles per GPU (late-game stress scene, vsync off, 1920×1080)
+
+Phases of `tools/frame_budget_probe.gd`: 3× and 1× combat, paused with towers, and the empty paused world.
+Times in ms; "> 33" / "> 50" count frames over 33 / 50 ms in the window.
+
+| GPU / condition | Phase | FPS | p50 | p95 | p99 | max | > 33 | > 50 | frames |
+|---|---|---|---|---|---|---|---|---|---|
+| iGPU (sessiz, 1) | speed3 | 60.3 | 15.61 | 20.97 | 23.3 | 25.49 | 0 | 0 | 483 |
+| iGPU (sessiz, 1) | speed1 | 58.6 | 15.59 | 20.89 | 34.01 | 98.78 | 4 | 3 | 352 |
+| iGPU (sessiz, 1) | paused | 61.0 | 15.22 | 20.57 | 22.07 | 30.52 | 0 | 0 | 305 |
+| iGPU (sessiz, 1) | empty_paused | 61.9 | 15.21 | 20.51 | 22.12 | 30.69 | 0 | 0 | 372 |
+| iGPU (sessiz, 2) | speed3 | 46.8 | 20.23 | 28.49 | 47.69 | 154.69 | 8 | 3 | 375 |
+| iGPU (sessiz, 2) | speed1 | 54.8 | 15.67 | 26.48 | 34.34 | 187.28 | 4 | 2 | 329 |
+| iGPU (sessiz, 2) | paused | 49.7 | 18.74 | 30.08 | 53.96 | 114.88 | 6 | 4 | 249 |
+| iGPU (sessiz, 2) | empty_paused | 58.2 | 16.13 | 25.59 | 29.24 | 32.41 | 0 | 0 | 350 |
+| iGPU (bot yükü altında) | speed3 | 59.8 | 15.63 | 21.06 | 30.84 | 129.59 | 3 | 3 | 479 |
+| iGPU (bot yükü altında) | speed1 | 63.8 | 15.18 | 19.01 | 24.06 | 32.85 | 0 | 0 | 383 |
+| iGPU (bot yükü altında) | paused | 59.0 | 15.52 | 21.72 | 62.97 | 111.62 | 4 | 3 | 295 |
+| iGPU (bot yükü altında) | empty_paused | 64.3 | 14.29 | 20.0 | 37.78 | 102.35 | 4 | 2 | 386 |
+| NVIDIA RTX 4060 | speed3 | 306.1 | 3.14 | 4.84 | 6.25 | 13.14 | 0 | 0 | 2449 |
+| NVIDIA RTX 4060 | speed1 | 427.8 | 2.22 | 3.27 | 3.76 | 5.15 | 0 | 0 | 2567 |
+| NVIDIA RTX 4060 | paused | 444.9 | 2.09 | 3.28 | 4.11 | 6.0 | 0 | 0 | 2225 |
+| NVIDIA RTX 4060 | empty_paused | 506.1 | 1.85 | 2.86 | 3.39 | 4.67 | 0 | 0 | 3037 |
+
+The iGPU spikes are not assumed to be entirely outside the game: they are tracked as their own driver / render
+item (TODO Z). The game-side levers left are GPU work per frame and anything that can make the Mesa GL driver
+stall (buffer uploads, shader variants); a GPU trace of a spike frame is the next step.
+
+## W4 prototype: culling tile faces hidden by neighbours (2026-11-02) — not adopted
+
+`tools/w4/terrain_view_culled.gd` (isolated subclass of the game's terrain view, game code untouched) gives every
+tile a variant without its bottom face, and "interior" tiles (all four neighbours drawn and covering the whole
+height of each side) a variant without the four outer side walls. Edge tiles (map / apron edge, fog border, lower
+neighbours, plateau walls, river banks, bridges, stairs) keep their walls. Runner: `tools/w4/w4_prototype.gd`
+(seed 3, whole world explored, paused, vsync off, iGPU; two interleaved runs per mode; plus a partly explored run
+for the fog border). Raw data: `docs/perf/w4/`.
+
+| View | Primitives | GPU p50 (ms) | GPU p95 (ms) | Draw calls |
+|---|---|---|---|---|
+| near | 169 k → 156 k (−8 %) | 12.75 → 13.00 | 19.29 → 18.52 | 307 → 308 |
+| far | 484 k → 435 k (−10 %) | 16.46 → 16.00 | 21.95 → 21.08 | 807 → 812 |
+| bridge | 146 k → 128 k (−12 %) | 14.04 → 12.18 | 19.44 → 17.93 | 268 → 268 |
+| river | 133 k → 126 k (−6 %) | 13.76 → 13.03 | 19.81 → 19.05 | 279 → 281 |
+| plateau | 81 k → 71 k (−12 %) | 12.73 → 13.66 | 18.26 → 18.24 | 194 → 198 |
+| stairs | 77 k → 65 k (−15 %) | 14.79 → 13.47 | 23.52 → 20.89 | 190 → 194 |
+| fog border | 47 k → 42 k (−11 %) | 12.02 → 12.06 | — | 209 → 217 |
+
+- 5 409 of 5 776 drawn tiles are interior; 114 k triangles removed from the explored world.
+- **Visual equivalence:** world pixels differing by more than 24/255: 0.008–0.046 % (whole world) and 0.2–0.6 %
+  (fog border); every difference found is an animated object (the scout wisp, the bobbing fog cubes), not terrain.
+- **Cost:** terrain batches +52 (1 143 → 1 195); a full rebuild of every chunk 30–38 ms → 79–83 ms (CPU, the
+  neighbour test per tile), i.e. each exploration-driven chunk rebuild costs about 2.5× more.
+- **Verdict:** primitives drop 6–15 %, but GPU time moves by −1.9 … +0.9 ms per view, inside the run-to-run noise;
+  draw calls and rebuild time get worse. No measurable gain → **not merged into the game** (user rule). The
+  prototype stays in `tools/w4/` for a later attempt (e.g. precomputed variants per chunk, or once the GPU cost is
+  dominated by geometry rather than fill).

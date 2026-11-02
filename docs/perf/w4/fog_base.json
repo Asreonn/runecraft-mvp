@@ -1,0 +1,31 @@
+{
+ "fog_border": {
+  "draw_calls": 209,
+  "frame_p50": 12.42,
+  "frame_p95": 16.96,
+  "frames": 307,
+  "gpu_p50": 12.02,
+  "gpu_p95": 16.65,
+  "primitives": 46569,
+  "render_cpu_p50": 1.5
+ },
+ "fog_border_far": {
+  "draw_calls": 196,
+  "frame_p50": 10.93,
+  "frame_p95": 14.9,
+  "frames": 352,
+  "gpu_p50": 10.37,
+  "gpu_p95": 14.6,
+  "primitives": 45431,
+  "render_cpu_p50": 1.39
+ },
+ "full_rebuild_ms": [
+  23.512,
+  21.897,
+  23.691
+ ],
+ "mode": "base",
+ "renderer": "Mesa Intel(R) Graphics (RPL-S)",
+ "terrain_draw_calls": 78,
+ "terrain_instances": 349
+}

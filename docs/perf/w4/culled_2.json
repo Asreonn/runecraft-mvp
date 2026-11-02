@@ -1,0 +1,74 @@
+{
+ "bridge": {
+  "draw_calls": 268,
+  "frame_p50": 12.85,
+  "frame_p95": 18.08,
+  "frames": 293,
+  "gpu_p50": 12.31,
+  "gpu_p95": 17.73,
+  "primitives": 127505,
+  "render_cpu_p50": 1.81
+ },
+ "culled_tris": 114120,
+ "edge_tiles": 367,
+ "far": {
+  "draw_calls": 812,
+  "frame_p50": 16.18,
+  "frame_p95": 21.5,
+  "frames": 233,
+  "gpu_p50": 15.87,
+  "gpu_p95": 20.78,
+  "primitives": 434607,
+  "render_cpu_p50": 2.81
+ },
+ "full_rebuild_ms": [
+  81.623,
+  83.409,
+  82.951
+ ],
+ "interior_tiles": 5409,
+ "mode": "culled",
+ "near": {
+  "draw_calls": 308,
+  "frame_p50": 13.32,
+  "frame_p95": 18.96,
+  "frames": 264,
+  "gpu_p50": 12.99,
+  "gpu_p95": 18.07,
+  "primitives": 155691,
+  "render_cpu_p50": 1.92
+ },
+ "plateau": {
+  "draw_calls": 198,
+  "frame_p50": 12.33,
+  "frame_p95": 17.2,
+  "frames": 306,
+  "gpu_p50": 11.89,
+  "gpu_p95": 16.56,
+  "primitives": 71123,
+  "render_cpu_p50": 1.64
+ },
+ "renderer": "Mesa Intel(R) Graphics (RPL-S)",
+ "river": {
+  "draw_calls": 281,
+  "frame_p50": 12.8,
+  "frame_p95": 19.83,
+  "frames": 275,
+  "gpu_p50": 12.14,
+  "gpu_p95": 19.26,
+  "primitives": 125795,
+  "render_cpu_p50": 1.81
+ },
+ "stairs": {
+  "draw_calls": 194,
+  "frame_p50": 12.99,
+  "frame_p95": 19.73,
+  "frames": 276,
+  "gpu_p50": 12.61,
+  "gpu_p95": 18.72,
+  "primitives": 65477,
+  "render_cpu_p50": 1.71
+ },
+ "terrain_draw_calls": 1195,
+ "terrain_instances": 9477
+}
