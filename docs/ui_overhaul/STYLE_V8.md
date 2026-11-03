@@ -4,7 +4,7 @@ Source of truth:
 - the Penpot file: pages "01 Foundations", "03 Components" (Kit v8 · merchant cards), "05 Screens" (S1–S5);
 - the generator `production/ui_design/penpot_v8_kit.js`.
 
-The game uses Penpot exports only (the `kit8` sheet, pulled with `production/ui_design/pull_penpot_sheets.sh kit8`).
+The game uses Penpot exports only: the `kit8a`–`kit8e` sheets, pulled with `production/ui_design/pull_penpot_sheets.sh <kit>`.
 
 Previews:
 - `v8_s1_play.png`
@@ -72,9 +72,16 @@ Previews:
 | Overlay / Too expensive | — | lock icon + reason ("need 4 more", "armory full"), 45% dim |
 | Overlay / Selected | — | border highlight following the card outline |
 
-## 4. Texture sheet `kit8`
+## 4. Texture sheets `kit8a`–`kit8e`
 
-Pull with `pull_penpot_sheets.sh kit8`; sizes are at 1×, the textures are 2×.
+Each sheet is drawn by `penpot_v8_kit.js` as ONE SVG, exported once and uploaded once (light on the PC). Pull with `pull_penpot_sheets.sh kit8a` … `kit8e`; sizes are at 1×, the textures are 2×.
+
+Sheet contents:
+- kit8a: tower and passive cards;
+- kit8b: packs, rune tile, stamp, highlights, badge, seat;
+- kit8c: panel, tabs, buttons, sockets, seal, key runes, spark, trail;
+- kit8d: arena layers;
+- kit8e: rays.
 
 | Group | Pieces | Notes |
 |---|---|---|
@@ -82,7 +89,7 @@ Pull with `pull_penpot_sheets.sh kit8`; sizes are at 1×, the textures are 2×.
 | tabs | `tab8_off`, `tab8_on` 156×46 | |
 | buttons | `btn8_{gold,stone}_{normal,hover,pressed}`, `btn8_danger_normal`, `btn8_disabled` 120×48 | 9-slice margins 14 |
 | badges | `badge8` 64×26, `seat8` 68×22 | |
-| cards | `card8_tower_<rarity>` 176×202, `card8_passive_<1..5>` 150×228, `pack8_<quality>` 129×196, `rune8_tile` 64×88, `stamp8_sold` 156×64, `card8_highlight_<w>x<h>` | |
+| cards | `card8_tower_<rarity>` 176×202, `card8_passive_<1..5>` 150×228, `pack8_<quality>` 129×196, `rune8_tile` 64×88, `stamp8_sold` 156×64, `card8_highlight_{tower,passive,pack,rune}` | |
 | arena | `arena8_well` 552×400, `arena8_band` 336×336, `arena8_star` 268×268, `arena8_inner` 195×195, `arena8_plinth` 120×120, `socket8_{normal,valid,locked}` 64×64, `seal8` 64×64, `runekey_0..31` 24×24 | R = 128, centre (276, 196) in the well |
 | vfx | `vfx8_spark` 16×16, `vfx8_trail` 64×12, `vfx8_rays` 512×512 | |
 
@@ -100,7 +107,7 @@ Pull with `pull_penpot_sheets.sh kit8`; sizes are at 1×, the textures are 2×.
 
 **Craft tab** (padding 26, gap 16):
 1. Arena 552×400, built from layers (well, band, star, inner, plinth):
-   - the 5 ability sockets sit at radius 128, angles −90 / −18 / 54 / 126 / 198;
+   - the 5 ability sockets sit at radius 100 (inside the octagon; the band outline stays whole), angles −90 / −18 / 54 / 126 / 198;
    - the host rune is 64 px on the plinth;
    - ability icons are 24 px in the family tint, with small dark name tags inward (side sockets: under the socket);
    - grafts: `seal8` with the donor rune (30) and the picked ability icon (14), linked by a 2 px #E2B26A line over a dark groove;
