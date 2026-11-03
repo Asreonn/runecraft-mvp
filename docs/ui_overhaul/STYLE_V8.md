@@ -93,6 +93,47 @@ Sheet contents:
 | arena | `arena8_well` 552×400, `arena8_band` 336×336, `arena8_star` 268×268, `arena8_inner` 195×195, `arena8_plinth` 120×120, `socket8_{normal,valid,locked}` 64×64, `seal8` 64×64, `runekey_0..31` 24×24 | R = 128, centre (276, 196) in the well |
 | vfx | `vfx8_spark` 16×16, `vfx8_trail` 64×12, `vfx8_rays` 512×512 | |
 
+### Card layer coordinates (1×, origin = card top-left; the textures are the empty frames)
+
+The coordinates are authoritative; the preview PNGs may lag behind.
+
+**Tower** `card8_tower_<rarity>`, 176×202. Window y 29–140, plaque y 146–168, seat y 172–194.
+| Layer | Position / size | Style |
+|---|---|---|
+| Class emblem | 40 at (68, 34) | tinted by rarity |
+| Stats | 3 rows from (20, 82), each 136×15 | label Noto 600 10 #B9B2C4 left, value Noto 800 10 #ECE6D6 right |
+| Name | centred in the plaque, y 149 | Cinzel 800 13 |
+| Price | seat (54, 172) 68×22 | icon 14 + value Noto 800 13 |
+
+**Passive** `card8_passive_<tier>`, 150×228. The medallion icon well is centred at (75, 42).
+| Layer | Position / size | Style |
+|---|---|---|
+| Icon | 30 at (60, 27) | bone #ECE6D6 |
+| "Tier N" | centred, y 88 | Cinzel 800 11, rarity colour |
+| Effect rows | up to 3 from (17, 108), each 116×15 | label / value as above |
+| Name | centred, y 175 | |
+| Price | seat (45, 198) 60×22 | |
+
+**Pack** `pack8_<quality>`, 129×196. Octagon window centre (64.5, 50); iron band y 92–112 with the gem seal at the centre; plaque y 132–154; seat y 158–180.
+| Layer | Position / size | Style |
+|---|---|---|
+| Kind icon | 40 at (44, 30) | tinted by quality |
+| "show N" | (14, 96) | Noto 800 9 #ECE6D6 |
+| "keep N" | right-aligned at x 115, y 96 | gold |
+| Name | centred in the plaque, y 135 | Cinzel 800 12 |
+| Price | seat (34, 158) 60×22 | |
+
+**Rune** `rune8_tile`, 64×88.
+| Layer | Position / size |
+|---|---|
+| Rune icon | 42 at (11, 9) |
+| Price seat | (6, 64) 52×18: icon 12 + value 12 |
+
+**Overlays**
+- Sold: 55% dim plus `stamp8_sold` centred, with "SOLD" (Cinzel 900 16, #7A2A30, rotated −12°).
+- Blocked: 45% dim, a lock (26) and the reason (Noto 800 11 #FFB3B8), centred.
+- Selected: `card8_highlight_<type>` over the frame (passive: from y 44).
+
 ## 5. Layout (1920×1080, canvas_items stretch)
 
 | Element | Position / size |
