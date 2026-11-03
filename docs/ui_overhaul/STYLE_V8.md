@@ -66,7 +66,7 @@ Previews:
 |---|---|---|
 | Card / Tower | Rarity × 5 (176×202) | icon (class emblem tinted by rarity), stats (3 rows label / value), name, price |
 | Card / Passive | Tier I–V (150×228) | icon (passive), tier, effects (3 rows label / value, unused rows hidden), name, price |
-| Pack | Quality × 5 (129×180) | icon (pack kind, tinted by quality), shown, kept, name, price |
+| Pack | Quality × 5 (129×196) | icon (pack kind, tinted by quality), shown, kept, name, price |
 | Card / Rune | — (64×88) | rune image, price |
 | Overlay / Sold | — | stamp (`stamp8_sold`) + "SOLD", 55% dim |
 | Overlay / Too expensive | — | lock icon + reason ("need 4 more", "armory full"), 45% dim |
@@ -82,7 +82,7 @@ Pull with `pull_penpot_sheets.sh kit8`; sizes are at 1×, the textures are 2×.
 | tabs | `tab8_off`, `tab8_on` 156×46 | |
 | buttons | `btn8_{gold,stone}_{normal,hover,pressed}`, `btn8_danger_normal`, `btn8_disabled` 120×48 | 9-slice margins 14 |
 | badges | `badge8` 64×26, `seat8` 68×22 | |
-| cards | `card8_tower_<rarity>` 176×202, `card8_passive_<1..5>` 150×228, `pack8_<quality>` 129×180, `rune8_tile` 64×88, `stamp8_sold` 156×64, `card8_highlight_<w>x<h>` | |
+| cards | `card8_tower_<rarity>` 176×202, `card8_passive_<1..5>` 150×228, `pack8_<quality>` 129×196, `rune8_tile` 64×88, `stamp8_sold` 156×64, `card8_highlight_<w>x<h>` | |
 | arena | `arena8_well` 552×400, `arena8_band` 336×336, `arena8_star` 268×268, `arena8_inner` 195×195, `arena8_plinth` 120×120, `socket8_{normal,valid,locked}` 64×64, `seal8` 64×64, `runekey_0..31` 24×24 | R = 128, centre (276, 196) in the well |
 | vfx | `vfx8_spark` 16×16, `vfx8_trail` 64×12, `vfx8_rays` 512×512 | |
 
