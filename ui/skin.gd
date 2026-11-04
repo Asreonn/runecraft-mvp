@@ -45,8 +45,10 @@ static func box(name: String, margins := Vector4(-1, -1, -1, -1), content := Vec
 	# All resizable panels share the repaired Penpot export: its full bottom lip is inside the SVG.
 	# Keep content padding independent from the source sampling margins.
 	var panel := name == "panel8" or name == "panel9_v2" or name.begins_with("hud8_") and name != "hud8_hotkey"
-	var source_name := "panel9_v2" if panel else name
-	var draw_margins := Vector4(36, 36, 36, 36) if panel else m
+	# thin calm frame (Penpot rcui / panel13_thin, user 2026-11-04: "frames must not draw attention"): 8 px stone
+	# band + 14 px corner stones in a 160 board with 8 px air -> 24 px nine-slice margins; one flat face colour
+	var source_name := "panel13_thin" if panel else name
+	var draw_margins := Vector4(24, 24, 24, 24) if panel else m
 	var inset := (m if content.x < 0 else content)
 	var result = TexBox.new().setup(tex(source_name), draw_margins, inset)
 	result.tile_details = panel

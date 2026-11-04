@@ -44,7 +44,7 @@ func setup(value: Dictionary, cost: int, counts: Dictionary) -> void:
 	type_label.hide()
 	add_child(type_label)
 	set_meta("card_type", "pack")
-	set_meta("texture_key", "pack12_" + str(pack.quality))
+	set_meta("texture_key", "pack13_" + str(pack.quality))
 	mouse_entered.connect(func() -> void:
 		var text: String = str(tooltip_fn.call()) if tooltip_fn.is_valid() else M.pack_name(pack)
 		if hud != null:

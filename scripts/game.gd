@@ -77,8 +77,11 @@ var wave := 0
 var wave_state := "build"               # build | spawning | fighting | lost
 var countdown := 20.0
 var to_spawn: Array = []
-var spawn_gaps: Array = []               # seconds to wait after each to_spawn entry (packs: short inside, long between)
+var spawn_gaps: Array = []               # lane-admitted cadence
 var spawn_timer := 0.0
+var lanes
+var camps
+var selected_camp := -1
 var next_eid := 0
 var next_tid := 0
 var enemies: Array = []
@@ -160,6 +163,8 @@ func _ready() -> void:
 		world_kind = str(lw.get("kind", "classic"))     # v1/v2 saves were made on the classic map
 		world_size = int(lw.get("size", 0))
 	_build_world()
+	lanes = preload("res://scripts/enemy_lanes.gd").new(self)
+	camps = preload("res://scripts/enemy_camps.gd").new(self)
 	merchants = Merchants.new(self)
 	merchants.setup()
 	hud = HudScript.new()
@@ -425,7 +430,9 @@ func _process(real_dt: float) -> void:
 	# Preparation income ends with the countdown. Early calls pay its unused part.
 	mana += mana_regen * (minf(dt, maxf(0.0, countdown)) if wave_state == "build" else dt)
 	_waves(dt)
-	for e in enemies.duplicate():
+	var movers := enemies.duplicate()
+	movers.sort_custom(func(a, b): return a.s > b.s)
+	for e in movers:
 		if not e.alive:
 			continue
 		combat.tick_statuses(e, dt)
@@ -487,15 +494,22 @@ func _waves(dt: float) -> void:
 		"spawning":
 			spawn_timer -= dt
 			if spawn_timer <= 0.0 and not to_spawn.is_empty():
-				var k: String = to_spawn.pop_front()
-				_spawn(k)
-				spawn_timer = float(spawn_gaps.pop_front()) if not spawn_gaps.is_empty() else 0.85
+				var entry: float = camps.spawn_s()
+				var lane_id: int = lanes.admission(str(to_spawn[0]), entry)
+				if lane_id != 99:
+					var k: String = to_spawn.pop_front()
+					_spawn(k, entry, lane_id)
+					camps.sent()
+					spawn_timer += float(spawn_gaps.pop_front()) if not spawn_gaps.is_empty() else 0.65
+				else:
+					spawn_timer = 0.0
 			if to_spawn.is_empty():
 				wave_state = "fighting"
 		"fighting":
 			if enemies.is_empty():
 				wave_state = "build"
 				countdown = 15.0
+				camps.preview(wave + 1)
 				economy.on_wave_cleared()
 				merchants.on_wave_cleared()
 				var reward := wave_clear_reward(wave)
@@ -518,6 +532,7 @@ func start_wave() -> void:
 	var sched := wave_schedule(wave)
 	to_spawn = sched[0]
 	spawn_gaps = sched[1]
+	camps.prepare(wave, to_spawn, true)
 	wave_state = "spawning"
 	spawn_timer = 0.0
 	if countdown > 0.0:
@@ -534,7 +549,7 @@ func wave_plan(n: int) -> Array:
 	return wave_schedule(n)[0]
 
 
-## The wave's enemies (same counts as always) and the gap after each one: packs of one kind (data/... "waves").
+## Preserve the authored kind totals and order; AM9 makes the authored timing lane-aware with admission and swept spacing.
 func wave_schedule(n: int) -> Array:
 	var count := roundi(mini(6 + n * 2, 34) * pace("enemy_count"))
 	var left := {"normal": 0, "fast": 0, "brute": 0}
@@ -596,13 +611,30 @@ func wave_plan_count(n: int) -> int:
 	return roundi(mini(6 + n * 2, 34) * pace("enemy_count")) + (1 if n % 5 == 0 else 0)
 
 
-func _spawn(kind: String) -> void:
+## Admission API for custom streams; blocked troops stay queued by the caller.
+func try_spawn(kind: String, entry := -1.0) -> bool:
+	var at: float = entry if entry >= 0.0 else (world_rt.entry_s(wave) if world_rt != null else camps.camps[0].s)
+	var lane_id: int = lanes.admission(kind, at)
+	if lane_id == 99: return false
+	_spawn(kind, at, lane_id)
+	return true
+
+
+## Low-level creation is also used by fixture tests that deliberately stack actors.
+func _spawn(kind: String, entry := -1.0, lane_id := 99) -> void:
 	var e := Node3D.new()
 	e.set_script(EnemyScript)
 	add_child(e)
 	e.setup(next_eid, kind, wave_hp(wave), wb.curve)
 	next_eid += 1
-	e.s = world_rt.entry_s(wave) if world_rt != null else 0.0   # large world: the wave's entry on the route
+	e.s = entry if entry >= 0.0 else (world_rt.entry_s(wave) if world_rt != null else 0.0)
+	if lane_id == 99:
+		lane_id = lanes.admission(kind, e.s)
+	# Direct sandbox/test spawns remain possible; managed wave spawning always waits for admission.
+	if lane_id != 99:
+		e.navigation = lanes
+		e.lane = lane_id
+		e.lateral_offset = lane_id * lanes.OFFSET
 	e.refresh_visual(now, 0.0)
 	if world_rt != null:
 		world_rt.on_spawn(e)
@@ -790,7 +822,17 @@ func place_tower(c: Vector2i, paid: int):
 
 
 func select_tower(t) -> void:
+	selected_camp = -1
 	selected_tower = t
+	changed.emit()
+
+
+func select_camp(id: int) -> void:
+	selected_tower = null
+	selected_body = -1
+	selected_camp = id
+	if hud != null:
+		hud.set_panel_collapsed(true, true, false)
 	changed.emit()
 
 
@@ -978,12 +1020,14 @@ func world_click(button: int, screen_pos: Vector2) -> void:
 		if selected_body >= 0:
 			var target = tower_under(screen_pos)
 			use_tower_body(selected_body, target.cell if target != null else c)
+		elif camps.at_cell(c) >= 0:
+			select_camp(camps.at_cell(c))
 		elif merchants.at_cell(c) != "":
 			open_merchant(merchants.at_cell(c))
 		else:
 			select_tower(tower_under(screen_pos))
 	elif button == MOUSE_BUTTON_RIGHT:
-		var had := selected_tower != null or selected_body >= 0
+		var had := selected_tower != null or selected_body >= 0 or selected_camp >= 0
 		selected_body = -1
 		select_tower(null)
 		if not had and world_rt != null and c != null:
@@ -1164,6 +1208,9 @@ func _clear_run() -> void:
 	dmg_log.clear()
 	economy = Economy.new(self)
 	selected_tower = null
+	selected_camp = -1
+	lanes.serial = 0
+	camps.preview(wave + 1)
 	wave_state = "build"
 
 

@@ -1,13 +1,13 @@
 extends RefCounted
 ## Large world at runtime: exploration (visibility.gd), its drawing (fog_view.gd + terrain_view.gd), the scout
-## wisp (probe.gd), the active enemy entry and its rift, enemies hidden under fog, and the save blob.
+## wisp (probe.gd), the stage-entry compatibility anchor, enemies hidden under fog, and the save blob.
 ## game.gd owns one instance when the world kind is "large"; the classic 22×14 map has none.
 ##
 ## Rules:
 ## - Exploration is permanent and only the wisp (and the start area) explores. Camera movement never does.
 ## - Enemies of wave n enter the precomputed route at Rules.entry_index(n): exploring never moves it.
 ## - Enemies on unexplored cells are simulated normally but not drawn; towers do not target them.
-## - When the entry cell itself is explored, enemies rise out of a visible rift (never pop out of nothing).
+## - When the entry cell itself is explored, enemies depart an enemy camp (enemy_camps.gd).
 
 const Visibility := preload("res://scripts/world/visibility.gd")
 const FogView := preload("res://scripts/world/fog_view.gd")
@@ -76,8 +76,6 @@ func process(real_dt: float, sim_dt: float) -> void:
 	fog.process_fog(real_dt)
 	game.wb.terrain.process_terrain()
 	game.wb.terrain.set_zoom(game.cam.size)
-	if rift.visible:
-		rift.get_child(rift.get_child_count() - 1).rotation.y += real_dt * 1.2
 
 
 func _on_revealed(cells: Array[Vector2i]) -> void:
@@ -85,6 +83,8 @@ func _on_revealed(cells: Array[Vector2i]) -> void:
 	fog.reveal(cells)
 	game.wb.on_explored(cells, func(c: Vector2i) -> bool: return game.tower_at_cell(c) != null)
 	update_rift()
+	if game.camps != null:
+		game.camps.update_visibility()
 
 
 func cell_visible(c: Vector2i) -> bool:
@@ -106,7 +106,7 @@ func entry_cell(n: int) -> Vector2i:
 	return game.map.path[Rules.entry_index(cfg, game.map.path.size(), n)]
 
 
-## The rift marks the entry of the coming (or current) wave; it is world content, so only shown when explored.
+## Legacy entry anchor for tools. The visible props and reserve belong to enemy_camps.gd.
 func update_rift() -> void:
 	var n: int = maxi(1, game.wave if game.wave_state in ["spawning", "fighting"] else game.wave + 1)
 	var idx := Rules.entry_index(cfg, game.map.path.size(), n)
@@ -117,7 +117,7 @@ func update_rift() -> void:
 	rift.visible = vis.is_explored(c)
 
 
-## Called for every new enemy: rises out of the rift when the entry is explored.
+## Called for every new enemy: a brief arrival animation when its camp is explored.
 func on_spawn(e) -> void:
 	var c: Vector2i = e.cell()
 	e.visible = vis.is_explored(c)
@@ -125,7 +125,7 @@ func on_spawn(e) -> void:
 		e.scale = Vector3(0.2, 0.05, 0.2)
 		var tw: Tween = e.create_tween()
 		tw.tween_property(e, "scale", Vector3.ONE, 0.45).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-		game.vfx.ring(game.cell_world(c), Color("#B07CFF"), 1.6, 0.45)
+		game.vfx.ring(e.world_pos(), Color("#B07CFF"), 0.20, 0.30)
 
 
 func update_enemy(e) -> void:
@@ -135,32 +135,10 @@ func update_enemy(e) -> void:
 
 
 func _make_rift() -> Node3D:
+	# Kept as an invisible compatibility anchor for entry probes; camp props replace the old rift art.
 	var n := Node3D.new()
-	n.name = "EntryRift"
-	var stone := StandardMaterial3D.new()
-	stone.albedo_color = Color("#4A4650")
-	stone.roughness = 1.0
-	for i in 4:
-		var a := i * PI * 0.5 + PI * 0.25
-		var b := MeshInstance3D.new()
-		var bm := BoxMesh.new()
-		bm.size = Vector3(0.36, 0.5 + (i % 2) * 0.24, 0.36)
-		b.mesh = bm
-		b.material_override = stone
-		b.position = Vector3(cos(a) * 0.62, bm.size.y * 0.5, sin(a) * 0.62)
-		n.add_child(b)
-	var core := MeshInstance3D.new()
-	var cm := BoxMesh.new()
-	cm.size = Vector3(0.7, 0.06, 0.7)
-	core.mesh = cm
-	var glow := StandardMaterial3D.new()
-	glow.albedo_color = Color("#2A1840")
-	glow.emission_enabled = true
-	glow.emission = Color("#B07CFF")
-	glow.emission_energy_multiplier = 2.2
-	core.material_override = glow
-	core.position.y = 0.04
-	n.add_child(core)
+	n.name = "CampEntryAnchor"
+	n.add_child(Node3D.new())
 	return n
 
 

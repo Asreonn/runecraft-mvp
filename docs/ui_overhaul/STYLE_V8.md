@@ -67,10 +67,11 @@ Previews:
 9. **Animated arena** (layers rotate independently): band slow, octagram counter-rotating, inner octagon at its own speed, plinth static. Key runes swap letters while idle (32-letter alphabet, `runekey_0..31`).
 10. **Shapes are stone, not round:** chamfered corners, block construction, faceted gems in stone settings. The tower card has a battlement top.
 11. **Craft and Inventory are one tab** ("Craft"): the workbench on top, the inventory below. "Merchant" is the second tab. The menu is a button plus a centred modal.
-12. **Tower actions sit below the tower** in the world. The bottom-left card shows the selected tower.
+12. **Tower actions live on the bottom-left tower card** (user, 2026-11-04): Remove rune and Sell (+refund) in its title row; nothing floats in the world under the tower except its open passive slots.
 13. **Start wave** sits under the wave bar, only between waves.
 14. **Everything fits without scrolling at 1080p.** A panel may be wide when needed.
 15. **Penpot discipline:** small exports (PC stability), generators kept in project files, obsolete boards archived.
+16. **Frames (user, 2026-11-04):** every HUD panel (resources, wave bar, tower card, side panel, tooltips) uses `panel13_thin`: 8 px stone band, 14 px corner stones, muted stone tones, one flat face colour #3B3842 everywhere (no gradient or grain, so the nine-slice centre matches the edge), a little moss on the top band; nine-slice margins 24. Frames must not draw attention.
 
 ## 2. Tokens (Penpot token set `rc.v8`, categorized)
 
@@ -141,14 +142,14 @@ The coordinates are authoritative; the preview PNGs may lag behind.
 | Name | centred, y 175 | |
 | Price | seat (45, 198) 60×22 | |
 
-**Pack** `pack12_<quality>` (supersedes `pack8_*`, 2026-11-03), 129×196: sealed rune reliquary. Kind medallion centre (64.5, 50); rune band r 33.5–44.5; ribbon x 58.5–70.5 to the band; iron band y 86–100 with the wax seal + gem at (64.5, 93); carved pick slot y 105–121 ("Pick K of N", one line); plaque y 132–154; seat (34, 158) 60×22.
+**Pack** `pack13_<quality>` (supersedes `pack12_*`, user 2026-11-04: "cramped and suffocating, gaps at the corners, white outer frame"), 129×196: calm rune seal, one chamfered silhouette (12) with everything masked to it, dark slate face, one inner line in the quality colour. Sigil centre (64.5, 62): dark disc r 34, rune ring r 40.5–51.5; kind icon 40×40 at (44.5, 42); seal gem (64.5, 110); "Pick K of N" line y 120–136 (one line, dim ink); plaque y 140–162; seat (34, 167) 60×22. No moss on the seal.
 | Layer | Position / size | Style |
 |---|---|---|
 | Kind icon | 40 at (44, 30) | tinted by quality |
 | "show N" | (14, 96) | Noto 800 9 #ECE6D6 |
 | "keep N" | right-aligned at x 115, y 96 | gold |
 | Name | centred in the plaque, y 135 | Cinzel 800 12 |
-| Price | seat (34, 158) 60×22 | |
+| Price | seat (34, 167) 60×22 | |
 
 **Rune** `rune8_tile`, 64×88.
 | Layer | Position / size |

@@ -18,6 +18,9 @@ var max_hp := 100.0
 var base_speed := 1.0
 var armor := 0.1
 var stones := 1
+var navigation = null
+var lane := 0
+var lateral_offset := 0.0
 var s := 0.0                      # distance along the path (tiles)
 var alive := true
 var leaked := false
@@ -34,7 +37,9 @@ var hp_back: MeshInstance3D
 var flash := 0.0
 var _mats: Array = []
 var bob := 0.0
-var bar_w := 0.9
+var bar_w := 0.12
+var bar_home := 0.30
+var bar_screen_rect := Rect2()
 
 
 func setup(id: int, type: String, hp_base: float, curve: Curve3D) -> void:
@@ -48,7 +53,7 @@ func setup(id: int, type: String, hp_base: float, curve: Curve3D) -> void:
 	stones = t.stones
 	path = curve
 	model = GLB.instance(t.glb)
-	model.scale = Vector3.ONE * t.scale
+	model.scale = Vector3.ONE * t.scale * preload("res://scripts/enemy_lanes.gd").MODEL_SCALE
 	add_child(model)
 	for mi in model.find_children("*", "MeshInstance3D", true, false):
 		var m := mi as MeshInstance3D
@@ -63,11 +68,12 @@ func setup(id: int, type: String, hp_base: float, curve: Curve3D) -> void:
 
 
 func _make_bar() -> void:
-	var w := 0.9 if kind != "boss" else 1.6
-	var top := 1.0 if kind != "boss" else 1.7
+	var w := 0.12 if kind != "boss" else 0.20
+	var top := 0.30 if kind != "boss" else 0.54
+	bar_home = top
 	hp_back = MeshInstance3D.new()
 	var qb := QuadMesh.new()
-	qb.size = Vector2(w + 0.08, 0.16)
+	qb.size = Vector2(w + 0.025, 0.04)
 	hp_back.mesh = qb
 	var mb := StandardMaterial3D.new()
 	mb.albedo_color = Color(0.1, 0.07, 0.06, 0.85)
@@ -81,7 +87,7 @@ func _make_bar() -> void:
 	add_child(hp_back)
 	hp_bar = MeshInstance3D.new()
 	var q := QuadMesh.new()
-	q.size = Vector2(w, 0.1)
+	q.size = Vector2(w, 0.025)
 	hp_bar.mesh = q
 	bar_w = w
 	var m := StandardMaterial3D.new()
@@ -98,6 +104,8 @@ func _make_bar() -> void:
 
 
 func world_pos() -> Vector3:
+	if navigation != null:
+		return navigation.position_at(s, lateral_offset)
 	return path.sample_baked(clampf(s * 2.0, 0.0, path.get_baked_length()))
 
 
@@ -141,9 +149,9 @@ func speed_factor(now: float) -> float:
 
 func refresh_visual(now: float, dt: float) -> void:
 	var p := world_pos()
-	var ahead := path.sample_baked(clampf(s * 2.0 + 0.3, 0.0, path.get_baked_length()))
+	var ahead: Vector3 = navigation.position_at(s + 0.02, lateral_offset) if navigation != null else path.sample_baked(clampf(s * 2.0 + 0.3, 0.0, path.get_baked_length()))
 	bob += dt * 9.0 * speed_factor(now)
-	position = p + Vector3(0, absf(sin(bob)) * 0.06, 0)
+	position = p + Vector3(0, absf(sin(bob)) * 0.015, 0)
 	var d := ahead - p
 	if d.length() > 0.01:
 		rotation.y = atan2(-d.z, d.x)

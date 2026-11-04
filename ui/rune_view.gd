@@ -14,17 +14,7 @@ const T := preload("res://ui/i18n.gd")
 static func build(game, node: Dictionary, pending := {}) -> Dictionary:
 	var rl = game.rl
 	var c: Dictionary = rl.compile_recipe(node)
-	var by_path := {}
-	var presented_uids := {}
-	for o in rl.walk(c.get("ops", [])):
-		# Internal mini attack copies share their authored op UID.
-		if presented_uids.has(o.uid):
-			continue
-		presented_uids[o.uid] = true
-		var p: String = o.uid.rsplit(".", true, 2)[0]
-		if not by_path.has(p):
-			by_path[p] = []
-		by_path[p].append(o)
+	var by_path: Dictionary = rl.presentation_index(c.get("ops", []))
 	var rej := {}
 	for x in c.get("rejected", []):
 		if not rej.has(x.path):
@@ -47,6 +37,7 @@ static func _rune_item(game, n: Dictionary, path: String, depth: int, by_path: D
 	for x in rej.get(path, []):
 		bad.append(T.t("not_carried", {"what": rl.family_name(x.family), "why": x.reason}))
 	return {"kind": "rune", "node": n, "rune": n.rune, "grade": int(n.grade), "path": path, "depth": depth,
+		"story": rl.node_story(n, path, by_path), "by_path": by_path,
 		"state": "active" if not ops.is_empty() else "off", "ops": ops, "rejected": bad, "kids": [], "pending": false}
 
 
@@ -54,6 +45,8 @@ static func _abilities(game, it: Dictionary, by_path: Dictionary, rej: Dictionar
 	var rl = game.rl
 	var n: Dictionary = it.node
 	for a in game.spec.runes[n.rune].abilities:
+		if n.has("pick") and n.pick != a.id:
+			continue
 		var kids: Array = rl.sorted_kids(n.grafts.get(a.id, []))
 		var pend: Array = pending.get(a.id, []) if it.depth == 0 else []
 		var locked: bool = int(a.grade) > int(n.grade)
@@ -62,6 +55,8 @@ static func _abilities(game, it: Dictionary, by_path: Dictionary, rej: Dictionar
 		var ab := {"kind": "ability", "rune": n.rune, "ability": a.id, "carrier": a.carrier, "depth": it.depth,
 			"trail": it.get("trail", []) + [rl.node_label(n)],
 			"path": it.path, "kids": [], "locked_at": int(a.grade), "node": n, "grade": int(n.grade),
+			"story": rl._branch_story(n, a, it.path, by_path),
+			"effect": rl.ability_short(n.rune, a.id, int(n.grade)) if it.depth == 0 and not n.has("pick") else rl.ability_result(a.id, it.path, by_path),
 			"state": "locked" if locked else ("active" if not (kids.is_empty() and pend.is_empty()) else "empty")}
 		for i in kids.size():
 			var kp := "%s.%s%d" % [it.path, a.id, i]
@@ -110,10 +105,12 @@ static func _describe(game, it, with_trail := false) -> String:
 		t += "[b][color=#ECE6D6]%s[/color][/b]  [color=#8C877D]%s[/color]\n" % [name, rl.carrier_name(it.carrier)]
 		if it.state == "locked":
 			return t + "[color=#8C877D]%s[/color]" % T.t("ability_locked_at", {"g": it.locked_at})
-		t += "[color=#C4BEB0]%s[/color]\n" % rl.ability_text(it.rune, it.ability, int(it.grade))
+		t += "[color=#C4BEB0]%s[/color]\n" % (it.effect + "\n" + rl.slot_trigger(it.rune, it.ability) if it.has("effect") else rl.ability_text(it.rune, it.ability, int(it.grade)))
 		if it.kids.is_empty():
 			return t + "\n[color=#8C877D]%s[/color]" % T.t("ability_no_donors")
 		t += "\n"
+		if not it.get("story", "").is_empty():
+			t += it.story + "\n\n"
 		for d in it.kids:
 			t += _donor_lines(game, d)
 		return t.strip_edges()
@@ -121,6 +118,7 @@ static func _describe(game, it, with_trail := false) -> String:
 	var head := "[b][color=#%s]%s[/color][/b]" % [_hex(grade_color(it.grade).lerp(Color("#ECE6D6"), 0.4)), rl.node_label(it.node)]
 	if it.depth == 0:
 		t += head + "\n[color=#8C877D]%s[/color]\n\n" % rl.rune_identity(it.rune)
+		t += "[color=#C4BEB0]%s[/color]\n\n" % rl.rune_summary(it.node)
 		for ab in it.kids:
 			var an: String = rl.ability_name(it.rune, ab.ability)
 			if ab.state == "locked":
@@ -133,7 +131,7 @@ static func _describe(game, it, with_trail := false) -> String:
 					names.append(rl.node_label(d.node))
 				t += "[color=#7FE3F0]◆[/color] [color=#ECE6D6]%s[/color] [color=#8C877D]←[/color] [color=#9FD3FF]%s[/color]\n" % [an, ", ".join(names)]
 			if ab.state != "locked":
-				t += "[color=#C4BEB0]%s[/color]\n" % rl.ability_text(it.rune, ab.ability, int(it.grade))
+				t += "[color=#C4BEB0]%s[/color]\n" % (ab.effect + "\n" + rl.slot_trigger(it.rune, ab.ability))
 		return t.strip_edges()
 	return (_donor_lines(game, it)).strip_edges()
 
@@ -141,24 +139,12 @@ static func _describe(game, it, with_trail := false) -> String:
 static func _donor_lines(game, d: Dictionary) -> String:
 	var rl = game.rl
 	var t := "[b][color=#%s]%s[/color][/b]\n" % [_hex(grade_color(d.grade).lerp(Color("#ECE6D6"), 0.4)), rl.node_label(d.node)]
-	if d.node.has("pick"):
-		t += rl.ability_desc(d.rune, d.node.pick, int(d.grade)) + "\n"
-	if d.has("host"):
-		t += "[color=#C4BEB0]%s[/color]\n" % rl.slot_trigger(d.host[0], d.host[1])
 	if d.pending:
 		return t + "   [color=#9FD3FF]%s[/color]\n\n" % T.t("pending_effect_after_craft")
 	if d.ops.is_empty() and d.rejected.is_empty():
 		t += "   [color=#8C877D]%s[/color]\n" % T.t("no_effect_here")
-	for o in d.ops:
-		t += "   [color=#7FE3F0]▸[/color] %s\n" % o.text
+	if not d.get("story", "").is_empty():
+		t += d.story + "\n"
 	for x in d.rejected:
 		t += "   [color=#F06A5A]✗ %s[/color]\n" % x
-	var nested := []
-	for ab in d.kids:
-		var names := []
-		for k in ab.kids:
-			names.append(rl.node_label(k.node))
-		nested.append("%s ← %s\n%s" % [rl.ability_name(d.rune, ab.ability), ", ".join(names), rl.ability_text(d.rune, ab.ability, int(d.grade))])
-	if not nested.is_empty():
-		t += "   [color=#8C877D]%s[/color]\n" % "; ".join(nested)
 	return t + "\n"

@@ -676,8 +676,11 @@ func tick_statuses(e, dt: float) -> void:
 # ------------------------------------------------------------------ movement
 
 func move(e, dist: float, forced: bool, event_budget = null) -> void:
-	e.s += -dist if forced else dist
-	e.s = maxf(e.s, 0.0)
+	if e.navigation != null:
+		dist = e.navigation.advance(e, -dist if forced else dist)
+	else:
+		e.s += -dist if forced else dist
+		e.s = maxf(e.s, 0.0)
 	e.sync_position()
 	if not fields.is_empty():
 		membership.moved(e, forced, event_budget)

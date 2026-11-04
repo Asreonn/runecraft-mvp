@@ -1,0 +1,45 @@
+{
+  "by_archetype": {
+    "charm_seller": {
+      "items": 2068,
+      "mana": 0.0,
+      "stones": 32556.0,
+      "visits": 258
+    },
+    "pack_trader": {
+      "items": 2382,
+      "mana": 0.0,
+      "stones": 33926.0,
+      "visits": 267
+    },
+    "runesmith": {
+      "items": 1978,
+      "mana": 371352.0,
+      "stones": 31337.0,
+      "visits": 248
+    },
+    "tower_smith": {
+      "items": 2042,
+      "mana": 0.0,
+      "stones": 31888.0,
+      "visits": 251
+    }
+  },
+  "castle_stones_per_wave": 30.713125,
+  "legacy": false,
+  "measurement": "new finite supply at quotes; unlimited castle rune/tower catalogue excluded",
+  "seeds": 256,
+  "totals": {
+    "castle_stones": 196564.0,
+    "samples": 1024,
+    "visit_items": 8470,
+    "visit_mana": 371352.0,
+    "visit_native_stones": 131204.0,
+    "visit_stones": 129707.0
+  },
+  "visit_items_per_wave": 1.3234375,
+  "visit_mana_per_wave": 58.02375,
+  "visit_stones_per_wave": 20.26671875,
+  "visits_per_run": 4,
+  "waves": 25
+}

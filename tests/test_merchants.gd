@@ -107,15 +107,16 @@ func _traveling(g, t) -> void:
 	t.check(int(discovered.expires_wave) - int(discovered.discovered_wave) == int(Packs.data().traveling.lifetime_waves), "lifetime derives from data")
 	m.discover()
 	t.check(m.traveling[id] == discovered, "rediscovery neither rerolls stock nor resets lifetime")
-	var allowed := true
+	var cfg: Dictionary = m.identity(id)
+	var allowed: bool = m.offers_for(id).size() == int(cfg.stock_size)
 	var body: Dictionary = {}
 	for offer in m.offers_for(id):
+		allowed = allowed and cfg.product_mix.has(offer.type)
 		if offer.type == "pack":
-			allowed = allowed and offer.pack.quality in ["rare", "epic", "legendary"] and offer.pack.size in ["large", "mega"]
+			allowed = allowed and (cfg.pack_kinds == "all" or Packs.data().kinds[offer.pack.kind].type == cfg.pack_kinds)
 		elif offer.type == "body":
-			allowed = allowed and offer.item.rarity in ["epic", "legendary"] and Towers.data().classes.has(offer.item.tower)
 			body = offer
-	t.check(allowed and not body.is_empty(), "traveling merchant stocks quality packs and stated rare body contracts")
+	t.check(allowed, "traveling merchant stock follows its archetype pool")
 	t.fill_armory(g, false)
 	if not body.is_empty():
 		g.stones = 99999
@@ -132,17 +133,15 @@ func _traveling(g, t) -> void:
 	t.check(m.traveling[id] == state, "discovery timing stock and purchases survive round trip", "expected=" + var_to_str(state) + " actual=" + var_to_str(m.traveling[id]))
 	g.wave = int(state.expires_wave)
 	m.on_wave_cleared()
-	t.check(m.offers_for(id).is_empty(), "merchant leaves when N waves have completed")
+	t.check(m.joined(id) and not m.offers_for(id).is_empty(), "after N road waves the merchant settles in the castle (AM18)")
 	t.check(m.at_cell(poi.cell) == "", "departed traveling stall is hidden and unclickable")
-	var before: Dictionary = g.serialize()
-	var old_offer: String = str(state.offers[0].id)
-	t.check(not m.buy_offer(id, old_offer) and g.serialize() == before, "departed merchant cannot sell")
+	t.check(m.offers_for(id) == state.offers, "the settled merchant keeps its road stock, prices and sold slots")
 	g.wave = int(state.expires_wave)
 	g.wave_state = "fighting"
 	t.check(m.active(id) and m.remaining_waves(id) == 1, "merchant remains through final wave until completion")
 	g.wave_state = "build"
 	m.on_wave_cleared()
-	t.check(not m.active(id), "final wave completion ends merchant lifetime")
+	t.check(m.active(id), "the settled merchant stays available after its road lifetime")
 
 func _corrupt_saves(g, t, valid: Dictionary) -> void:
 	var mutations := {

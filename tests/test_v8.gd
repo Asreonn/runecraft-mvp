@@ -45,7 +45,7 @@ func run(g, t) -> void:
 	await t.process_frame
 	var rect: Rect2 = hud.right_panel.get_global_rect()
 	var screen: Rect2 = hud.root.get_viewport_rect()
-	t.check(is_equal_approx(rect.size.x, 604.0) and is_equal_approx(rect.position.y, 76.0), "panel width604 and y76")
+	t.check(is_equal_approx(rect.size.x, 604.0) and is_equal_approx(rect.position.y, V8.PANEL_TOP), "panel width604 at the shared top")
 	t.check(is_equal_approx(rect.end.x, screen.end.x - 24.0), "side panel keeps24 pixel right inset")
 	if screen.size.is_equal_approx(Vector2(1920, 1080)):
 		t.check(is_equal_approx(rect.position.x, 1292.0), "1080p panel x1292")
@@ -148,9 +148,9 @@ func _viewport_sweep(g, t) -> void:
 		var screen: Rect2 = hud.root.get_viewport_rect()
 		var rect: Rect2 = hud.right_panel.get_global_rect()
 		t.check(screen.size.is_equal_approx(Vector2(canvas)), "probe exposes expanded logical canvas", "%s expected%s" % [screen.size, canvas])
-		t.check(is_equal_approx(rect.size.x, 604.0) and is_equal_approx(rect.position.y, 76.0) and is_equal_approx(rect.end.x, screen.end.x - 24.0) and rect.size.y <= 980.0 and screen.encloses(rect), "Craft panel geometry fits expanded canvas", str(rect))
+		t.check(is_equal_approx(rect.size.x, 604.0) and is_equal_approx(rect.position.y, V8.PANEL_TOP) and is_equal_approx(rect.end.x, screen.end.x - 24.0) and rect.size.y <= 980.0 and screen.encloses(rect), "Craft panel geometry fits expanded canvas", str(rect))
 		if physical == Vector2i(1920, 1080):
-			t.check(rect.position.is_equal_approx(Vector2(1292, 76)), "mandatory1920 panel origin1292 by76", str(rect))
+			t.check(rect.position.is_equal_approx(Vector2(1292, V8.PANEL_TOP)), "mandatory1920 panel origin1292 at the shared top", str(rect))
 		t.check(hud.pages.craft.get_combined_minimum_size().y <= 928.0, "actual Craft content fits928 without scrolling")
 		t.check(hud.inv_slots.all(func(slot): return rect.encloses(slot.get_global_rect())), "all24 rune slots enclosed")
 		t.check(hud.armory_slots.all(func(slot): return rect.encloses(slot.get_global_rect())), "all12 armory slots enclosed")
@@ -181,7 +181,7 @@ func _arena(g, t) -> void:
 	t.context = "v8/arena"
 	var table = g.hud.table
 	t.check(preload("res://ui/skin.gd").tex("craft_circle").get_width() > 4, "restored round circle uses existing Penpot export")
-	t.check(g.hud.right_panel.get_node("PanelArt").get_theme_stylebox("panel").texture == V8.tex("panel9_v2"), "craft panel uses complete Penpot nine-slice texture")
+	t.check(g.hud.right_panel.get_node("PanelArt").get_theme_stylebox("panel").texture == V8.tex("panel13_thin"), "craft panel uses the thin Penpot frame (AM17)")
 	t.check(table.craft_btn.get_theme_stylebox("normal").texture == V8.tex("craft_penpot") and table.craft_btn.get_theme_stylebox("normal").margin == Vector4.ZERO, "Craft uses the exact unsliced Penpot screen artwork")
 	t.check(table.cancel_btn.get_theme_stylebox("normal").texture == V8.tex("cancel_penpot") and table.cancel_btn.size == Vector2(156, 50), "Cancel uses the exact original Penpot artwork and dimensions")
 	g.inventory.fill(null)
@@ -225,8 +225,8 @@ func _cards(g, t) -> void:
 		passive.free()
 		var pack := Pack.new()
 		pack.setup({"kind": "passive_wild", "size": "small", "quality": quality}, 31, {"shown": 2, "kept": 1})
-		t.check(pack.card_face.frame.texture == V8.tex("pack12_" + quality), "pack frame per quality: " + quality)
-		t.check(pack.card_face.price_seat.position == Vector2(34, 158), "pack authoritative price layers: " + quality)
+		t.check(pack.card_face.frame.texture == V8.tex("pack13_" + quality), "pack frame per quality: " + quality)
+		t.check(pack.card_face.price_seat.position == Vector2(34, 167), "pack authoritative price layers: " + quality)
 		pack.free()
 	var rune := Card.new()
 	rune.setup({"rune": "fire", "grade": 1}, 13, "mana")

@@ -18,7 +18,7 @@ func run(g, t) -> void:
 	h._process(0.0)
 	t.check(h.table.ab_slots[0].slot == slot, "affordability crossing preserves ability slots")
 	t.check(h.refresh_ui.counts.inventory == counts.inventory and h.refresh_ui.counts.craft == counts.craft and h.refresh_ui.counts.tower == counts.tower, "money does not refresh inventory/craft/tower")
-	t.check(h.table.status.tooltip_text == preload("res://ui/i18n.gd").t("status_ready", {"n": 1}), "craft readiness follows money without notification")
+	t.check(h.table.status.tooltip_text.begins_with(preload("res://ui/i18n.gd").t("status_ready", {"n": 1}) + "\n"), "craft readiness follows money without notification")
 	var rid: String = h.shop_prices.keys()[0]
 	g.mana = 0.0
 	h._process(0.0)
@@ -115,7 +115,7 @@ func run(g, t) -> void:
 	var cached_craft: int = h.refresh_ui.counts.craft
 	built.set_rune(t.node("ice", 2))
 	h._process(0.0)
-	t.check(h.sock_slot.node == built.rune and not h.tower_ring.buttons[0].disabled, "tower revision refreshes socket and ring without notification")
+	t.check(h.sock_slot.node == built.rune and h.tower_ring.visible, "tower revision refreshes socket and ring without notification")
 	t.check(h.refresh_ui.counts.tower == cached_tower + 1 and h.refresh_ui.counts.craft == cached_craft, "tower revision leaves crafting untouched")
 	g.select_tower(null)
 	h._process(0.0)

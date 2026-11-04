@@ -21,7 +21,11 @@ var buttons: Dictionary = {}
 var _stock_signature := ""
 var _castle_sections: Array[Control] = []
 var _contract_heading: Control
-var _footnote: Label
+var recruit_button: Button
+var _identity_icon: TextureRect
+var _packs_section: Control
+var product_sections: Dictionary = {}
+var product_grids: Dictionary = {}
 var _contents: VBoxContainer
 var _prev: TextureButton
 var _next: TextureButton
@@ -47,7 +51,8 @@ func setup(h) -> void:
 	header.name = "MerchantSelector"
 	header.custom_minimum_size.y = 30
 	header.add_theme_constant_override("separation", 6)
-	header.add_child(HW.icon("shop", 24))
+	_identity_icon = HW.icon("shop", 24)
+	header.add_child(_identity_icon)
 	_prev = _arrow(true)
 	header.add_child(_prev)
 	_title_clip = Control.new()
@@ -79,6 +84,11 @@ func setup(h) -> void:
 	lifetime = S.label("", 11, V8.DIM)
 	lifetime.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	header.add_child(lifetime)
+	recruit_button = HW.btn(T.t("merchant_recruit"), "btn", Vector2(0, 28), "", func():
+		hud.game.merchants.recruit(merchant_id)
+		refresh())
+	recruit_button.add_theme_font_size_override("font_size", 11)
+	header.add_child(recruit_button)
 	list.add_child(header)
 	# runes first: they are bought most often (user, 2026-11-03)
 	var runes: Control = hud.pages_ui.rune_shop()
@@ -112,13 +122,24 @@ func setup(h) -> void:
 		hud.tower_shop_slots[cls] = card
 		hud.tower_shop_prices[cls] = card.price_label
 		singles.add_child(card)
-	_contract_heading = HW.title(T.t("v8_contracts"), 14)
-	list.add_child(_contract_heading)
-	body_offers = GridContainer.new()
-	body_offers.columns = 3
-	body_offers.add_theme_constant_override("h_separation", 12)
-	list.add_child(body_offers)
+	# Specialist sections use the same authoritative card face as the general store.
+	for kind in ["rune", "body", "passive"]:
+		var section := VBoxContainer.new()
+		section.name = "MerchantSection_" + kind
+		section.add_theme_constant_override("separation", 0)
+		section.add_child(HW.title(T.t({"rune": "runes", "body": "merchant_singles", "passive": "merchant_passives"}[kind]), 14))
+		var grid := GridContainer.new()
+		grid.columns = 7 if kind == "rune" else 3
+		grid.add_theme_constant_override("h_separation", 12)
+		grid.add_theme_constant_override("v_separation", 12)
+		section.add_child(grid)
+		list.add_child(section)
+		product_sections[kind] = section
+		product_grids[kind] = grid
+	body_offers = product_grids.body
+	_contract_heading = product_sections.body.get_child(0)
 	var packs_section := VBoxContainer.new()
+	_packs_section = packs_section
 	packs_section.add_theme_constant_override("separation", 0)
 	list.add_child(packs_section)
 	packs_section.add_child(HW.title(T.t("merchant_packs"), 14))
@@ -126,10 +147,8 @@ func setup(h) -> void:
 	offers.name = "Packs4"
 	offers.columns = 4
 	offers.add_theme_constant_override("h_separation", 12)
+	offers.add_theme_constant_override("v_separation", 12)
 	packs_section.add_child(offers)
-	_footnote = S.label(T.t("v8_travel_footnote"), 11, V8.DIM)
-	_footnote.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	list.add_child(_footnote)
 	visibility_changed.connect(func(): if not visible: hud.hide_tip(hud.tip_owner))
 	refresh()
 
@@ -194,7 +213,9 @@ func _title_for(id: String, ids: Array[String]) -> String:
 	if id == "castle":
 		return T.t("merchant_castle")
 	var travel: Array = ids.filter(func(other): return other != "castle")
-	var base: String = T.t("merchant_traveling")
+	var m: Dictionary = hud.game.merchants.traveling[id]
+	var base: String = T.t(hud.game.merchants.identity(id).name_key) if m.has("archetype") else T.t("merchant_traveling")
+	travel = travel.filter(func(other): return hud.game.merchants.traveling[other].get("archetype", "") == m.get("archetype", ""))
 	return base if travel.size() < 2 else "%s %s" % [base, ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"][mini(travel.find(id), 7)]]
 
 
@@ -236,15 +257,19 @@ func refresh() -> void:
 	var castle: bool = merchant_id == "castle"
 	for section in _castle_sections:
 		section.visible = castle
-	_contract_heading.visible = not castle
-	body_offers.visible = not castle
-	_footnote.visible = not castle
-	lifetime.text = T.t("v8_restock") if castle else T.t("merchant_leaves", {"n": ms.remaining_waves(merchant_id)})
+	var recruited: bool = ms.joined(merchant_id)
+	recruit_button.visible = not castle and not recruited
+	recruit_button.disabled = ms.recruit_reason(merchant_id) != ""
+	_identity_icon.texture = V8.tex(str(ms.identity(merchant_id).icon))
+	lifetime.text = T.t("v8_restock") if castle else T.t("merchant_restock_in", {"n": ms.restock_in(merchant_id)}) if recruited else ""
 	var stock: Array = ms.offers_for(merchant_id)
+	for kind in product_sections:
+		product_sections[kind].visible = stock.any(func(o): return o.type == kind)
+	_packs_section.visible = stock.any(func(o): return o.type == "pack")
 	var signature := var_to_str([merchant_id, stock])
 	if signature != _stock_signature:
 		_stock_signature = signature
-		for parent in [offers, body_offers]:
+		for parent in [offers] + product_grids.values():
 			for old in parent.get_children():
 				parent.remove_child(old)
 				old.queue_free()
@@ -255,21 +280,21 @@ func refresh() -> void:
 			if offer.type == "pack":
 				var tablet := PackView.new()
 				tablet.hud = hud
-				tablet.setup(offer.pack, int(offer.price), Packs.data().sizes[offer.pack.size])
+				tablet.setup(offer.pack, ms.price_for(merchant_id, id), Packs.data().sizes[offer.pack.size])
 				tablet.currency = str(offer.currency)
 				button = tablet
 				offers.add_child(button)
 			else:
 				var card := OfferCard.new()
 				card.hud = hud
-				card.setup(offer.item, int(offer.price))
+				card.setup(offer.item, ms.price_for(merchant_id, id), false, str(offer.currency))
 				button = card
-				body_offers.add_child(button)
+				product_grids[str(offer.type)].add_child(button)
 			button.pressed.connect(func():
-				var destination: int = hud.game.armory.find(null)
+				var destination: int = hud.game.inventory.find(null) if offer.type == "rune" else hud.game.armory.find(null)
 				if ms.buy_offer(merchant_id, id):
 					if offer.type != "pack":
-						hud.animate_purchase(hud.game.armory[destination], button)
+						hud.animate_purchase(hud.game.inventory[destination] if offer.type == "rune" else hud.game.armory[destination], button)
 					else:
 						hud.flash_tab("craft")
 					hud.pack_stage.sync()
@@ -286,15 +311,18 @@ func refresh() -> void:
 	for offer in stock:
 		var button: Button = buttons[str(offer.id)]
 		var reason: String = ms.offer_reason(merchant_id, str(offer.id))
+		button.card_face.set_price(ms.price_for(merchant_id, str(offer.id)))
 		button.disabled = reason != ""
 		if button.has_method("set_offer_state"):
-			button.set_offer_state(bool(offer.sold), _reason_text(reason, int(offer.price)) if not offer.sold else "")
-		var text: String = M.pack_name(offer.pack) if offer.type == "pack" else (M.body_tip(offer.item) if offer.item.has("tower") else preload("res://ui/hud_towers.gd").passive_tip(offer.item))
+			button.set_offer_state(bool(offer.sold), _reason_text(reason, ms.price_for(merchant_id, str(offer.id))) if not offer.sold else "")
+		var text: String = M.pack_name(offer.pack) if offer.type == "pack" else (hud.tip_for(offer.item) if offer.type == "rune" else M.body_tip(offer.item) if offer.item.has("tower") else preload("res://ui/hud_towers.gd").passive_tip(offer.item))
 		if reason != "":
 			text += "\n" + T.t(reason)
 		button.set("tooltip_fn", func(): return text)
 
 func _reason_text(reason: String, cost: int) -> String:
+	if reason == "merchant_mana":
+		return T.t("v8_need_more", {"n": maxi(0, ceili(cost - hud.game.mana))})
 	if reason == "merchant_stones":
 		return T.t("v8_need_more", {"n": maxi(0, cost - hud.game.stones)})
 	if reason == "merchant_pending": # short on the card; the tooltip keeps the full sentence

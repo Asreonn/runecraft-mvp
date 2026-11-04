@@ -146,8 +146,11 @@ func run(game, t) -> void:
 			var shown: Dictionary = preload("res://ui/rune_view.gd").build(game, tower.rune)
 			var shown_ice: Dictionary = shown.kids[0].kids[0].kids[0].kids[0]
 			t.check(shown_ice.ops.size() == 3, "C45 inspector presents each authored ice op once", str(shown_ice.ops))
-			var cold_text: String = rl.op_text(_status(rl, attack, "cold"))
-			t.check(rl.describe(rl.compile_recipe(tower.rune)).count(cold_text) == 1, "C45 plain description presents copied mini cold once")
+			var authored: Array = []
+			for path_ops in rl.presentation_index(rl.compile_recipe(tower.rune).ops).values():
+				authored.append_array(path_ops)
+			var cold_text: String = rl.op_text(authored.filter(func(o): return o.family == "ApplyStatus" and o.params.status == "cold")[0])
+			t.check(rl.describe(rl.compile_recipe(tower.rune)).count(cold_text) == 1, "C45 plain description presents original cold once, not its half-power attack copy")
 			t.check(not _status(rl, attack, "cold").is_empty(), "C45 mini attack carries grafted cold")
 			t.check(rl.walk(attack).all(func(op): return op.family not in rl.SUMMONS), "mini attack recursively excludes summon families")
 			var ctx: Dictionary = tower.root_ctx()

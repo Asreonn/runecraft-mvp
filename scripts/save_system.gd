@@ -39,6 +39,7 @@ func serialize() -> Dictionary:
 		"economy": game.economy.serialize(), "next_tid": game.next_tid, "chosen_class": game.chosen_class,
 		"passive_pack_serial": game.passive_pack_serial, "base_tower_serial": game.base_tower_serial, "unplaced_items": game.unplaced_runes.duplicate(true),
 		"merchants": game.merchants.serialize(),
+		"camps": game.camps.serialize(game.wave - 1 if mid_wave else game.wave),
 		"world": game.world_rt.serialize() if game.world_rt != null else {"kind": "classic"}}
 
 
@@ -60,6 +61,11 @@ func check(d) -> String:
 		var why: String = preload("res://scripts/world/world_runtime.gd").check_blob(d.world)
 		if why != "":
 			return why
+	if d.has("camps"):
+		if not d.camps is Dictionary or not _integer(d.camps.get("completed_wave"), 0) or not _integer(d.camps.get("next_wave"), 1):
+			return "damaged camps"
+		if int(d.camps.completed_wave) != int(d.wave) or int(d.camps.next_wave) != int(d.wave) + 1:
+			return "camp wave mismatch"
 	if d.inventory.size() > game.INV_SIZE:
 		return "inventory too large"
 	if v >= 7:
@@ -210,7 +216,7 @@ static func ints(v):
 	if v is Dictionary:
 		var o := {}
 		for k in v:
-			o[k] = int(v[k]) if k in ["grade", "tier", "price", "paid", "kept", "serial", "wave", "discovered_wave", "expires_wave"] and v[k] != null else ints(v[k])
+			o[k] = int(v[k]) if k in ["grade", "tier", "price", "paid", "kept", "serial", "wave", "discovered_wave", "expires_wave", "joined_wave", "restock_wave", "stock_cycle"] and v[k] != null else ints(v[k])
 			if k == "cell" and v[k] is Array:
 				o[k] = v[k].map(func(x): return int(x))
 			if k == "rolls" and v[k] is Dictionary:
@@ -343,6 +349,8 @@ func restore(d: Dictionary) -> bool:
 	game.wave_state = "build"
 	game.countdown = float(d.get("countdown", 20.0))      # restored too: reloading must not refill the early-call bonus
 	game.selected_tower = null
+	game.selected_camp = -1
+	game.camps.restore(d.get("camps", {}), game.wave)
 	game.store.invalidate()
 	game.store.invalidate_armory()
 	game.notify(T.t("msg_loaded", {"n": game.wave + 1}))

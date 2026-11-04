@@ -1,0 +1,133 @@
+extends RefCounted
+## Runtime navigation only. `s` remains centre-route distance in tiles, including forced moves.
+## One-tile paths fit three 0.16-tile-spaced lanes; model footprints stay within the tile union.
+const COUNT := 3
+const OFFSET := 0.16
+const MIN_GAP := 0.16
+const MODEL_SCALE := 0.28
+const CORNER_RADIUS := 0.4
+
+var game
+var curve: Curve3D
+var corners: Array = []
+var corner_at: Dictionary = {}
+var serial := 0
+
+func _init(g) -> void:
+	game = g
+	curve = g.wb.curve
+	var distance := 0.0
+	for i in range(1, curve.point_count - 1):
+		var p := curve.get_point_position(i)
+		var incoming := p - curve.get_point_position(i - 1)
+		var outgoing := curve.get_point_position(i + 1) - p
+		distance += incoming.length() * 0.5
+		if incoming.normalized().dot(outgoing.normalized()) < 0.99:
+			var corner := {"s": distance, "p": p, "a": incoming.normalized(), "b": outgoing.normalized()}
+			corners.append(corner)
+			corner_at[roundi(distance)] = corner
+
+func position_at(s: float, offset: float) -> Vector3:
+	var p := curve.sample_baked(clampf(s * 2.0, 0.0, curve.get_baked_length()))
+	var tangent := curve.sample_baked(clampf(s * 2.0 + 0.04, 0.0, curve.get_baked_length())) - curve.sample_baked(maxf(0.0, s * 2.0 - 0.04))
+	var nearby: Array = [corner_at[roundi(s)]] if corner_at.has(roundi(s)) else []
+	for c in nearby:
+		if absf(s - float(c.s)) >= CORNER_RADIUS:
+			continue
+		var t := clampf((s - float(c.s) + CORNER_RADIUS) / (2.0 * CORNER_RADIUS), 0.0, 1.0)
+		var a: Vector3 = c.p - c.a * CORNER_RADIUS * 2.0
+		var b: Vector3 = c.p + c.b * CORNER_RADIUS * 2.0
+		p = a.lerp(c.p, t).lerp(c.p.lerp(b, t), t)
+		tangent = (c.p - a).lerp(b - c.p, t)
+		break
+	tangent = tangent.normalized()
+	return p + Vector3(-tangent.z, 0.0, tangent.x) * offset * 2.0
+
+static func radius(kind: String) -> float:
+	# Circumscribed footprints of the existing GLBs, including the boss's 1.15 source scale.
+	return {"normal": 0.062, "fast": 0.053, "brute": 0.088, "boss": 0.126}.get(kind, 0.10)
+
+static func gap(a, b) -> float:
+	return maxf(MIN_GAP, radius(a.kind) + radius(b.kind) + 0.02)
+
+func clear_at(e, s: float, offset: float) -> bool:
+	var p := position_at(s, offset)
+	for other in game.enemies:
+		if other == e or not other.alive or other.leaked or other.navigation == null:
+			continue
+		if absf(other.s - s) > 1.5:
+			continue
+		if Vector2(p.x - other.position.x, p.z - other.position.z).length() * 0.5 < gap(e, other) - 0.00001:
+			return false
+	return true
+
+## Only admit into an empty lane. A blocked camp keeps its next troop inside (never loses it).
+func admission(kind: String, s: float) -> int:
+	var offsets := [0] if kind == "boss" else [-1, 0, 1, 0]
+	for i in offsets.size():
+		var lane: int = offsets[(serial + i) % offsets.size()]
+		var candidate := {"kind": kind}
+		var p := position_at(s, lane * OFFSET)
+		var free := true
+		for e in game.enemies:
+			if e.alive and not e.leaked and e.navigation != null and Vector2(p.x - e.position.x, p.z - e.position.z).length() * 0.5 < gap(candidate, e):
+				free = false
+				break
+		if free:
+			serial += 1
+			return lane
+	return 99
+
+## Swept, small substeps prevent fast / pushed actors tunnelling through another actor at a corner.
+## Queuing is intentional: overtaking happens only in another already clear lane.
+func advance(e, distance: float) -> float:
+	var start: float = e.s
+	var steps := maxi(1, ceili(absf(distance) / 0.06))
+	var step := distance / steps
+	for i in steps:
+		var next := maxf(0.0, e.s + step)
+		if not clear_at(e, next, e.lateral_offset):
+			var low := 0.0
+			var high := 1.0
+			for j in 9:
+				var mid := (low + high) * 0.5
+				if clear_at(e, lerpf(e.s, next, mid), e.lateral_offset):
+					low = mid
+				else:
+					high = mid
+			e.s = lerpf(e.s, next, low)
+			break
+		e.s = next
+	return absf(e.s - start)
+
+## Billboards use a compact fixed width. If projection aligns neighbours, lift the later bar just enough.
+## World separation alone cannot guarantee screen separation at every allowed yaw and zoom.
+func layout_bars() -> void:
+	var occupied: Array[Rect2] = []
+	for e in game.enemies:
+		if not e.alive or not e.visible or e.hp_back == null:
+			continue
+		e.hp_back.position.y = e.bar_home
+		e.hp_bar.position.y = e.bar_home
+		if not e.hp_back.visible:
+			continue
+		var p: Vector3 = e.hp_back.global_position
+		if game.cam.is_position_behind(p): continue
+		var screen: Vector2 = game.cam.unproject_position(p)
+		var up: Vector2 = game.cam.unproject_position(p + Vector3.UP)
+		var pixels_per_unit := absf(up.y - screen.y)
+		var size: Vector2 = (e.hp_back.mesh as QuadMesh).size * game.get_viewport().get_visible_rect().size.y / game.cam.size
+		var rect := Rect2(screen - size * 0.5, size).grow(1.0)
+		var lift := 0.0
+		for iteration in game.enemies.size() + 1:
+			var shift := 0.0
+			for other in occupied:
+				if rect.intersects(other): shift = maxf(shift, rect.end.y - other.position.y + 1.0)
+			if shift <= 0.0: break
+			rect.position.y -= shift
+			lift += shift
+		var local_lift := lift / maxf(0.001, pixels_per_unit * e.global_basis.y.length())
+		e.hp_back.position.y += local_lift
+		e.hp_bar.position.y += local_lift
+		e.bar_screen_rect = rect
+		occupied.append(rect)

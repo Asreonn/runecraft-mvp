@@ -1,4 +1,5 @@
 extends "res://tests/run_all.gd"
+const V8 := preload("res://ui/style_v8.gd")
 ## UI interaction + layout checks, run with a real renderer and a real window size:
 ##   gamescope --backend headless -w W -h H -- godot --path . --resolution WxH --script res://tests/ui/run_ui.gd -- [--lang tr] [--shots DIR]
 ## Mouse input is synthesized and pushed through the viewport's normal input path (hover, press, motion with the
@@ -367,22 +368,22 @@ func _drag_checks(g) -> void:
 	await _wait(0.1)
 	check(g.selected_tower == t, "clicking the tower's rune selects the tower")
 	var ring = hud.tower_ring
-	check(ring.visible and ring.buttons.size() == 3, "Remove Sell and Add passive open below the tower")
+	check(ring.buttons.is_empty() and hud.card_ui.sell_btn.is_visible_in_tree() and hud.card_ui.remove_btn.is_visible_in_tree(), "Remove rune and Sell live on the tower card, nothing in the world (AM12)")
 	var base_pt: Vector2 = g.cam.unproject_position(t.global_position)
 	var screen := Rect2(Vector2.ZERO, hud.root.get_viewport_rect().size)
-	for button in ring.buttons:
-		check(button.get_global_rect().position.y > base_pt.y and screen.encloses(button.get_global_rect()), "tower actions below base and inside viewport")
+	for button in [hud.card_ui.remove_btn, hud.card_ui.sell_btn]:
+		check(hud.tower_card.get_global_rect().encloses(button.get_global_rect()) and screen.encloses(button.get_global_rect()), "tower actions inside the tower card and the viewport")
 	check(ring.get_children().all(func(child): return not child is PanelContainer), "world actions have no tower name plaque")
 	await _shot("tower_ring")
 	await _click(Vector2(g.cam.unproject_position(t.global_position + Vector3(6, 0, 6))))
 	await _wait(0.1)
-	check(g.selected_tower == null and not ring.visible, "clicking empty ground closes the options")
+	check(g.selected_tower == null and not hud.tower_card.visible, "clicking empty ground closes the tower card")
 	# AF1: combat activity must not mount the removed world badge overlay.
 	check(not hud.get_property_list().any(func(p): return p.name == "graft_badges"), "graft activation badges are removed from the HUD")
 	await _click(g.cam.unproject_position(t.global_position + Vector3(0, 1.0, 0)))
 	await _wait(0.4)
 	var n_towers: int = g.towers.size()
-	await _click(_c(ring.buttons[1]))   # scale-aware like every other click (ui scale run)
+	await _click(_c(hud.card_ui.sell_btn))   # scale-aware like every other click (ui scale run)
 	await _wait(0.1)
 	check(g.towers.size() == n_towers - 1 and not ring.visible, "Sell in the world options sells the tower")
 	if t in g.towers:
@@ -672,6 +673,8 @@ func _merchant_checks(g, vp: Vector2) -> void:
 			g.world_rt._on_revealed(revealed_cells)
 			g.merchants.discover()
 			traveling_id = str(poi.id)
+			g.merchants.traveling[traveling_id].archetype = "tower_smith"
+			g.merchants.traveling[traveling_id].offers = preload("res://scripts/merchant_pools.gd").roll(g, traveling_id, "tower_smith")
 			break
 	check(traveling_id != "", "fixture has a discoverable traveling merchant")
 	if traveling_id != "":
@@ -775,7 +778,7 @@ func _panel_checks(g, vp: Vector2) -> void:
 	var r: Rect2 = panel.get_global_rect()
 	check(_inside(r, Rect2(Vector2.ZERO, vp)), "side panel stays inside viewport", str(r))
 	if vp.is_equal_approx(Vector2(1920, 1080)):
-		check(r.position.is_equal_approx(Vector2(1292, 76)) and is_equal_approx(r.size.x, 604.0), "v8 panel geometry is exactly x1292 y76 width604", str(r))
+		check(r.position.is_equal_approx(Vector2(1292, V8.PANEL_TOP)) and is_equal_approx(r.size.x, 604.0), "v8 panel geometry is exactly x1292 at the shared top width604", str(r))
 	check(r.size.y <= 980.0, "side panel is at most 980 pixels high")
 	var freed: Vector2 = r.get_center()
 	await _click(_c(hud.tabs.craft))

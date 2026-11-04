@@ -1,10 +1,13 @@
 extends RefCounted
-## Wave timing (research W01): the wave's enemies (× the global enemy_count pace), delivered in packs of one kind
-## with short gaps inside.
+## W01 composition is conserved; AM9 admits each troop only into a clear lane.
 
 func run(game, t) -> void:
 	t.context = "waves"
-	for n in [1, 2, 3, 5, 7, 10, 11, 15, 20]:
+	var enemy_types: Dictionary = preload("res://scripts/enemy.gd").TYPES
+	for kind in {"normal": [1.0, 1.0, 1], "fast": [0.55, 1.65, 1], "brute": [2.6, 0.7, 3], "boss": [12.0, 0.55, 10]}:
+		var expected: Array = {"normal": [1.0, 1.0, 1], "fast": [0.55, 1.65, 1], "brute": [2.6, 0.7, 3], "boss": [12.0, 0.55, 10]}[kind]
+		t.check([enemy_types[kind].hp, enemy_types[kind].speed, enemy_types[kind].stones] == expected, "unchanged HP/speed/stones: " + kind)
+	for n in range(1, 26):
 		var sched: Array = game.wave_schedule(n)
 		var kinds: Array = sched[0]
 		var gaps: Array = sched[1]
@@ -23,14 +26,8 @@ func run(game, t) -> void:
 				now[k] += 1
 		t.check(now == old, "wave %d: same kinds mix" % n, "%s vs %s" % [now, old])
 		t.check((n % 5 == 0) == (kinds.back() == "boss"), "wave %d: boss last on every fifth wave" % n)
-		var rule: Array = game.spec.waves.packs[0]
-		for r in game.spec.waves.packs:
-			if n >= int(r[0]):
-				rule = r
-		var run_len := 1
-		var longest := 1
-		for i in range(1, kinds.size()):
-			run_len = run_len + 1 if absf(float(gaps[i - 1]) - float(rule[2])) < 1e-6 else 1
-			longest = maxi(longest, run_len)
-		t.check(longest <= int(rule[1]) and longest >= mini(int(rule[1]), 2), "wave %d: packs of up to %d enemies" % [n, int(rule[1])], str(longest))
+		var positive := true
+		for gap in gaps:
+			positive = positive and float(gap) > 0.0
+		t.check(positive, "wave %d: positive lane-admitted cadence" % n)
 	t.finish()

@@ -1,5 +1,6 @@
 extends RefCounted
-## Deterministic stock, paid opening escrow and discovered merchant lifetime.
+## Deterministic finite consignments, recruitment and paid pack escrow.
+const Pools := preload("res://scripts/merchant_pools.gd")
 const Packs := preload("res://scripts/packs.gd")
 const Towers := preload("res://scripts/towers.gd")
 const GLB := preload("res://scripts/glb.gd")
@@ -51,6 +52,79 @@ func _stock(id: String, wave: int, travel: bool) -> Array:
 			out.append({"id": "%s_body_%d" % [id, i], "type": "body", "item": {"tower": cls, "rarity": rarity, "rolls": Towers.roll_stats(game.seed_value, salt + i, rarity)}, "price": roundi(game.economy.tower_cost(0) * float(Packs.data().prices.body_mult[rarity])), "currency": "stones", "sold": false})
 	return out
 
+func visit_stock(id: String) -> Array:
+	var stock := Pools.roll(game, id, Pools.archetype(game.seed_value, id))
+	var budget := 0
+	for offer in _stock(id, 0, true):
+		budget += int(offer.price)
+	Pools.budget_packs(stock, budget)
+	return stock
+
+func identity(id: String) -> Dictionary:
+	return Pools.definition("castle" if id == "castle" else str(traveling.get(id, {}).get("archetype", "castle")))
+
+func joined(id: String) -> bool:
+	return bool(traveling.get(id, {}).get("joined", false))
+
+func recruit_reason(id: String) -> String:
+	if not pending.is_empty():
+		return "merchant_pending"
+	if not traveling.has(id) or not active(id):
+		return "merchant_hidden"
+	if joined(id):
+		return "merchant_joined"
+	if game.stones < int(Pools.data().recruitment.stones):
+		return "merchant_stones"
+	return ""
+
+func recruit(id: String) -> bool:
+	if recruit_reason(id) != "":
+		return false
+	game.stones -= int(Pools.data().recruitment.stones)
+	_join(id)
+	game.changed.emit()
+	return true
+
+## A merchant moves into the castle: same stock, prices and sold slots; its road stall closes and frees the cell.
+func _join(id: String) -> void:
+	var m: Dictionary = traveling[id]
+	m["joined"] = true
+	m["joined_wave"] = completed_wave()
+	m["archetype"] = str(m.get("archetype", Pools.archetype(game.seed_value, id)))
+	m["restock_wave"] = completed_wave() + int(identity(id).restock.waves)
+	m["stock_cycle"] = 0
+	var cell := Vector2i(int(m.cell[0]), int(m.cell[1]))
+	if game.tower_at_cell(cell) == null:
+		game.wb.release_cell(cell)
+	_update_stalls()
+
+func restock_in(id: String) -> int:
+	return maxi(0, int(traveling.get(id, {}).get("restock_wave", completed_wave())) - completed_wave())
+
+func _restock_joined(id: String) -> void:
+	var m: Dictionary = traveling[id]
+	var cfg := identity(id)
+	if cfg.restock.rule != "unsold" or completed_wave() < int(m.restock_wave):
+		return
+	m.stock_cycle = int(m.stock_cycle) + 1
+	var rng := Towers.rng_for(game.seed_value, int(id.hash()) + int(m.stock_cycle) * 7919, 79)
+	for i in m.offers.size():
+		var old: Dictionary = m.offers[i]
+		if old.sold:
+			continue
+		# Preserve the offer kind, grade/quality, price and paid state. Refresh only
+		# identities within the same pool: no extra items or rarity farming.
+		var rank: int = Pools.QUALITIES.find(str(old.pack.quality)) if old.type == "pack" else (Pools.QUALITIES.find(str(old.item.rarity)) if old.type == "body" else int(old.item.get("tier", old.item.get("grade", 1))) - 1)
+		var fixed_cfg := cfg.duplicate(true)
+		fixed_cfg.rarity_weights = [0, 0, 0, 0, 0]
+		fixed_cfg.rarity_weights[rank] = 1
+		var fresh := Pools.roll_offer(game, id, fixed_cfg, str(old.type), rng, i, int(m.stock_cycle))
+		if old.type == "pack":
+			fresh.pack.size = old.pack.size
+		fresh.price = old.price
+		m.offers[i] = fresh
+	m.restock_wave = completed_wave() + int(cfg.restock.waves)
+
 func discover() -> void:
 	if game.world_rt == null:
 		return
@@ -59,9 +133,9 @@ func discover() -> void:
 			continue
 		var id := str(poi.id)
 		if not traveling.has(id):
-			traveling[id] = {"id": id, "cell": [poi.cell.x, poi.cell.y], "discovered_wave": completed_wave(), "expires_wave": completed_wave() + int(Packs.data().traveling.lifetime_waves), "offers": _stock(id, 0, true)}
+			traveling[id] = {"id": id, "cell": [poi.cell.x, poi.cell.y], "discovered_wave": completed_wave(), "expires_wave": completed_wave() + int(Packs.data().traveling.lifetime_waves), "archetype": Pools.archetype(game.seed_value, id), "joined": false, "offers": visit_stock(id)}
 			game.world_rt.content[id] = traveling[id]
-		if not stalls.has(id) and active(id):
+		if not stalls.has(id) and active(id) and not joined(id):
 			_stall(id, poi.cell)
 	_update_stalls()
 
@@ -72,6 +146,13 @@ func process() -> void:
 
 func on_wave_cleared() -> void:
 	refresh_castle()
+	for id in traveling:
+		if joined(str(id)):
+			_restock_joined(str(id))
+		elif completed_wave() >= int(traveling[id].expires_wave):
+			# leaving the road it settles in the castle instead of vanishing (user, 2026-11-04: "they leave the map,
+			# but they should stay as a panel"); its first restock follows its archetype's rule from here
+			_join(str(id))
 	_update_stalls()
 	game.changed.emit()
 
@@ -87,6 +168,8 @@ func active(id: String) -> bool:
 	if not traveling.has(id):
 		return false
 	var m: Dictionary = traveling[id]
+	if joined(id):
+		return true
 	return completed_wave() < int(m.expires_wave) and game.cell_visible(Vector2i(int(m.cell[0]), int(m.cell[1])))
 
 func offers_for(id: String) -> Array:
@@ -103,6 +186,14 @@ func _offer(id: String, offer_id: String) -> Dictionary:
 func reserved_slots() -> int:
 	return int(pending.get("kept", 0))
 
+func price_for(id: String, offer_id: String) -> int:
+	var o := _offer(id, offer_id)
+	if o.is_empty():
+		return 0
+	if o.type == "rune" and not o.sold:
+		return maxi(1, roundi(Pools.rune_quote(game, o.item) * float(identity(id).price_modifiers.get("rune", 1.0))))
+	return int(o.price)
+
 func offer_reason(id: String, offer_id: String) -> String:
 	if not pending.is_empty():
 		return "merchant_pending"
@@ -116,10 +207,10 @@ func offer_reason(id: String, offer_id: String) -> String:
 	if o.type == "pack" and str(o.pack.kind).begins_with("passive_") and o.pack.quality in ["rare", "epic", "legendary"] and not game.towers.is_empty() and Packs.useful_options(o.pack, game.towers).is_empty():
 		return "merchant_no_effect"
 	var need: int = int(Packs.data().sizes[o.pack.size].kept) if o.type == "pack" else 1
-	if game.armory_free_slots() < need:
+	if (game.store.free_slots() if o.type == "rune" else game.armory_free_slots()) < need:
 		return "merchant_full"
-	if game.stones < int(o.price):
-		return "merchant_stones"
+	if (game.mana if o.currency == "mana" else game.stones) < price_for(id, offer_id):
+		return "merchant_mana" if o.currency == "mana" else "merchant_stones"
 	return ""
 
 func buy_offer(id: String, offer_id: String) -> bool:
@@ -131,7 +222,17 @@ func buy_offer(id: String, offer_id: String) -> bool:
 		return false
 	if o.type in ["body", "passive"] and not game.store.put_armory(o.item.duplicate(true)):
 		return false
-	game.stones -= int(o.price)
+	var cost := price_for(id, offer_id)
+	if o.type == "rune":
+		if not game.store.put(o.item.duplicate(true)):
+			return false
+		for i in int(pow(2, int(o.item.grade) - 1)):
+			game.economy.on_rune_bought(str(o.item.rune))
+	if o.currency == "mana":
+		game.mana -= cost
+	else:
+		game.stones -= cost
+	o.price = cost
 	o.sold = true
 	if o.type == "pack":
 		pending = {"pack": o.pack.duplicate(true), "options": options, "kept": int(Packs.data().sizes[o.pack.size].kept), "merchant": id, "offer": offer_id}
@@ -183,7 +284,7 @@ func _stall(id: String, cell: Vector2i) -> void:
 func _update_stalls() -> void:
 	for id in stalls:
 		if is_instance_valid(stalls[id]):
-			stalls[id].visible = active(id)
+			stalls[id].visible = active(id) and not joined(str(id))
 
 func serialize() -> Dictionary:
 	return {"castle": castle.duplicate(true), "traveling": traveling.duplicate(true), "pending": pending.duplicate(true), "serial": serial}
@@ -207,6 +308,13 @@ func restore(blob: Dictionary, legacy := false) -> void:
 		return
 	castle = blob.castle.duplicate(true)
 	traveling = blob.traveling.duplicate(true)
+	# Additive migration: old offers, prices, purchases and escrow stay byte-for-byte.
+	for id in traveling:
+		var m: Dictionary = traveling[id]
+		if not m.has("archetype"):
+			m["archetype"] = Pools.archetype(game.seed_value, str(id))
+		if not m.has("joined"):
+			m["joined"] = false
 	pending = blob.pending.duplicate(true)
 	serial = int(blob.serial)
 	if game.world_rt != null:
@@ -214,7 +322,7 @@ func restore(blob: Dictionary, legacy := false) -> void:
 			game.world_rt.content[id] = traveling[id]
 	for id in traveling:
 		var c: Array = traveling[id].cell
-		if active(id):
+		if active(id) and not joined(str(id)):
 			_stall(id, Vector2i(int(c[0]), int(c[1])))
 	_update_stalls()
 
@@ -224,6 +332,11 @@ static func check_blob(blob, inventory: Array) -> String:
 		return "damaged merchants"
 	if not _integer(blob.get("serial")):
 		return "bad merchant serial"
+	if blob.castle.get("id") != "castle":
+		return "bad castle merchant identity"
+	for id in blob.traveling:
+		if not id is String or id == "castle" or not blob.traveling[id] is Dictionary or blob.traveling[id].get("id") != id:
+			return "bad traveling merchant identity"
 	var all_merchants: Array = [blob.castle]
 	all_merchants.append_array(blob.traveling.values())
 	for m in all_merchants:
@@ -234,9 +347,16 @@ static func check_blob(blob, inventory: Array) -> String:
 				return "bad merchant lifetime"
 			if not m.get("cell") is Array or m.cell.size() != 2 or not m.cell.all(func(n): return _integer(n)):
 				return "bad merchant cell"
+		if m.has("archetype") and (not m.archetype is String or not Pools.enabled_ids().has(m.archetype)):
+			return "bad merchant archetype"
+		if m.has("joined") and not m.joined is bool:
+			return "bad merchant recruitment"
+		if bool(m.get("joined", false)):
+			if not m.has("archetype") or not _integer(m.get("joined_wave")) or not _integer(m.get("restock_wave")) or not _integer(m.get("stock_cycle")) or int(m.restock_wave) < int(m.joined_wave):
+				return "bad merchant restock"
 		var ids := {}
 		for offer in m.offers:
-			if not offer is Dictionary or not offer.get("id") is String or ids.has(offer.id) or not offer.get("sold") is bool or not _integer(offer.get("price")) or offer.get("currency") != "stones":
+			if not offer is Dictionary or not offer.get("id") is String or ids.has(offer.id) or not offer.get("sold") is bool or not _integer(offer.get("price")) or offer.get("currency") != ("mana" if offer.get("type") == "rune" else "stones"):
 				return "damaged merchant offer"
 			ids[offer.id] = true
 			if offer.get("type") == "pack":
@@ -245,6 +365,9 @@ static func check_blob(blob, inventory: Array) -> String:
 			elif offer.get("type") == "body":
 				if not Towers.body_ok(offer.get("item")):
 					return "bad merchant body"
+			elif offer.get("type") == "rune":
+				if not _rune_ok(offer.get("item")):
+					return "bad merchant rune"
 			elif offer.get("type") != "passive" or not Towers.passive_ok(offer.get("item")):
 				return "bad merchant item"
 	var p: Dictionary = blob.pending
@@ -261,3 +384,9 @@ static func check_blob(blob, inventory: Array) -> String:
 
 static func _integer(n) -> bool:
 	return (n is int or n is float) and is_finite(float(n)) and float(n) == floorf(float(n)) and float(n) >= 0
+
+static func _rune_ok(item) -> bool:
+	if not item is Dictionary or item.size() != 3 or not item.get("rune") is String or not _integer(item.get("grade")) or int(item.grade) < 1 or int(item.grade) > 5 or item.get("grafts") != {}:
+		return false
+	var spec: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/rune_mechanics_v1.json"))
+	return spec.runes.has(item.rune)

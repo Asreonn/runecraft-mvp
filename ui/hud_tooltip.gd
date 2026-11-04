@@ -120,27 +120,52 @@ func hide_tip(owner: Control) -> void:
 
 ## Also bind permanent rich captions: Alt + a keyword starts the same top-layer tip stack.
 func bind_keywords(label: RichTextLabel, depth := -1) -> void:
+	# Remember the keyword under the mouse, so pressing Alt while already on it opens it too (user, 2026-11-04: "I
+	# can't open keywords with Alt while inspecting a rune" — the link only reacted when Alt was held before hovering).
 	label.meta_hover_started.connect(func(meta):
-		if not alt_held or not str(meta).begins_with("kw:"):
+		if str(meta).begins_with("kw:"):
+			_hovered = {"label": label, "meta": str(meta), "depth": depth}
+		_open_hovered_meta(label, str(meta), depth))
+	label.meta_hover_ended.connect(func(meta):
+		if _hovered.get("label") == label and _hovered.get("meta") == str(meta):
+			_hovered = {})
+
+
+var _hovered: Dictionary = {}          # {label, meta, depth}: the keyword link under the mouse
+
+
+func _open_hovered_meta(label: RichTextLabel, meta: String, depth: int) -> void:
+	if not alt_held or not meta.begins_with("kw:") or not is_instance_valid(label):
+		return
+	if depth < 0:
+		if locked and hud.tip_owner != label:
 			return
-		if depth < 0:
-			if locked:
-				return
-			hud.tip_owner = label
-			hud.tip_text.text = Keywords.definition(str(meta).trim_prefix("kw:"))
-			hud.tip_text.fit_content = true
-			hud.tip_text.custom_minimum_size.y = 0
-			hud.tip.visible = true
-			_place_tip(label)
-			set_alt(true)
-		else:
-			open_keyword(str(meta).trim_prefix("kw:"), depth))
+		if locked:
+			# Alt still held, moved to another keyword of the same caption: switch the tip to it (AM15)
+			while not nested.is_empty():
+				var old: PanelContainer = nested.pop_back()
+				old.visible = false
+				old.queue_free()
+		hud.tip_owner = label
+		hud.tip_text.text = Keywords.definition(meta.trim_prefix("kw:"))
+		hud.tip_text.fit_content = true
+		hud.tip_text.custom_minimum_size.y = 0
+		hud.tip.visible = true
+		_place_tip(label)
+		set_alt(true)
+	else:
+		open_keyword(meta.trim_prefix("kw:"), depth)
 
 func set_alt(held: bool) -> void:
+	var was_held := alt_held
 	alt_held = held
 	if not held:
 		if locked:
 			close_all()
+		return
+	var pending: Dictionary = _hovered if not was_held and not _hovered.is_empty() and is_instance_valid(_hovered.label) and _hovered.label.is_visible_in_tree() else {}
+	if not pending.is_empty() and int(pending.depth) < 0:
+		_open_hovered_meta(pending.label, pending.meta, -1)    # a permanent caption: its tip opens and locks
 		return
 	if hud.tip.visible:
 		locked = true
@@ -148,6 +173,8 @@ func set_alt(held: bool) -> void:
 		hud.tip.mouse_filter = Control.MOUSE_FILTER_STOP
 		hud.tip_text.mouse_filter = Control.MOUSE_FILTER_STOP
 		_tip_contents.mouse_filter = Control.MOUSE_FILTER_STOP
+	if not pending.is_empty():
+		_open_hovered_meta(pending.label, pending.meta, int(pending.depth))   # a link inside the tip stack
 
 func open_keyword(id: String, parent_depth: int) -> void:
 	if not locked or not alt_held or parent_depth < 0 or parent_depth > nested.size():

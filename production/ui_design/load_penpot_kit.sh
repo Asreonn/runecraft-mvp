@@ -9,7 +9,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 docker exec penpot-penpot-frontend-1 mkdir -p /var/www/app/images/rcmock
-for f in penpot_stone_v4 penpot_v8_kit penpot_repair9 penpot_pack12 penpot_tab12; do
+for f in penpot_stone_v4 penpot_v8_kit penpot_repair9 penpot_pack12 penpot_tab12 penpot_thin13 penpot_pack13; do
   docker cp "$f.js" "penpot-penpot-frontend-1:/var/www/app/images/rcmock/$f.svg"
 done
-echo "kits served at /images/rcmock/{penpot_stone_v4,penpot_v8_kit,penpot_repair9,penpot_pack12,penpot_tab12}.svg"
+echo "kits served at /images/rcmock/{penpot_stone_v4,penpot_v8_kit,penpot_repair9,penpot_pack12,penpot_tab12,penpot_thin13,penpot_pack13}.svg"

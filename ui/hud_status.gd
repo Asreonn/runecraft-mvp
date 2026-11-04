@@ -4,6 +4,7 @@ extends RefCounted
 ## them), this file holds the code that builds / updates them through `hud`.
 
 const S := preload("res://ui/style.gd")
+const V8 := preload("res://ui/style_v8.gd")
 const UISkin := preload("res://ui/skin.gd")
 const Slot := preload("res://ui/slot.gd")
 const Bar := preload("res://ui/bar.gd")
@@ -31,7 +32,7 @@ const COUNTER_MAX := {"mana": 9999999, "stone": 999999}
 func _top_left() -> void:
 	var plaque := Panel.new()
 	plaque.name = "ResourcesPlaqueV8"
-	plaque.position = Vector2(24, 24)
+	plaque.position = Vector2(24, V8.TOP_EDGE - V8.TOP_AIR.plaque)
 	plaque.size = Vector2(214, 116)
 	plaque.add_theme_stylebox_override("panel", UISkin.box("hud8_resources", Vector4(24, 24, 24, 24)))
 	hud.root.add_child(plaque)
@@ -88,8 +89,8 @@ func _top_center() -> void:
 	plaque.anchor_right = 0.5
 	plaque.offset_left = -272
 	plaque.offset_right = 272
-	plaque.offset_top = 24
-	plaque.offset_bottom = 108
+	plaque.offset_top = V8.TOP_EDGE - V8.TOP_AIR.plaque
+	plaque.offset_bottom = plaque.offset_top + 84
 	plaque.add_theme_stylebox_override("panel", UISkin.box("hud8_wave", Vector4(24, 24, 24, 24), Vector4(32, 20, 34, 20)))   # content clears the stone rim, with air left and right
 	hud.root.add_child(plaque)
 	var row := HBoxContainer.new()
@@ -123,7 +124,7 @@ func _top_center() -> void:
 	hud.next_row.anchor_right = 0.5
 	hud.next_row.offset_left = -98
 	hud.next_row.offset_right = 98
-	hud.next_row.offset_top = 116
+	hud.next_row.offset_top = V8.TOP_EDGE - V8.TOP_AIR.plaque + 92   # 8 px under the wave bar
 	hud.next_row.offset_bottom = 164
 	hud.next_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud.root.add_child(hud.next_row)

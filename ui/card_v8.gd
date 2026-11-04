@@ -34,7 +34,7 @@ func setup(value: Dictionary, cost: int = 0, currency: String = "stones", show_p
 	_layers.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_layers)
 	var quality: String = quality_of(item)
-	var texture_key: String = {"tower": "card8_tower_" + quality, "passive": "card8_passive_" + str(item.get("tier", 1)), "pack": "pack12_" + quality, "rune": "rune8_tile"}[kind]
+	var texture_key: String = {"tower": "card8_tower_" + quality, "passive": "card8_passive_" + str(item.get("tier", 1)), "pack": "pack13_" + quality, "rune": "rune8_tile"}[kind]
 	set_meta("card_type", kind)
 	set_meta("texture_key", texture_key)
 	frame = _picture(texture_key, Vector2.ZERO, base_size, "Frame")
@@ -43,7 +43,7 @@ func setup(value: Dictionary, cost: int = 0, currency: String = "stones", show_p
 		"passive": _passive(quality)
 		"pack": _pack(quality)
 		"rune": _rune()
-	var at: Vector2 = {"tower": Vector2(54, 172), "passive": Vector2(45, 198), "pack": Vector2(34, 158), "rune": Vector2(6, 64)}[kind]
+	var at: Vector2 = {"tower": Vector2(54, 172), "passive": Vector2(45, 198), "pack": Vector2(34, 167), "rune": Vector2(6, 64)}[kind]
 	var seat_size: Vector2 = {"tower": Vector2(68, 22), "passive": Vector2(60, 22), "pack": Vector2(60, 22), "rune": Vector2(52, 18)}[kind]
 	price_seat = Control.new()
 	price_seat.name = "PriceSeat"
@@ -64,6 +64,7 @@ func setup(value: Dictionary, cost: int = 0, currency: String = "stones", show_p
 	price_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	price_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	price_seat.add_child(price_label)
+	set_price(cost)
 	price_seat.visible = show_price
 	highlight = _picture("card8_highlight_" + kind, Vector2(0, 44) if kind == "passive" else Vector2.ZERO, Vector2(150, 172) if kind == "passive" else base_size, "SelectedHighlight")
 	highlight.visible = false
@@ -74,6 +75,10 @@ func setup(value: Dictionary, cost: int = 0, currency: String = "stones", show_p
 	_layers.add_child(overlay)
 	resized.connect(_layout)
 	_layout()
+
+func set_price(cost: int) -> void:
+	price_label.text = str(cost)
+	_fit(price_label, 12 if kind == "rune" else 13, price_label.size.x)
 
 static func quality_of(value: Dictionary) -> String:
 	if value.has("passive"):
@@ -94,7 +99,6 @@ func _tower(quality: String) -> void:
 
 func _passive(quality: String) -> void:
 	_picture("icon_pa_" + str(item.passive), Vector2(60, 27), Vector2(30, 30), "PassiveIcon")
-	_label(T.t("passive_tier", {"n": int(item.tier)}), Vector2(12, 88), Vector2(126, 16), 11, colour(quality), true)
 	var rows: Array = passive_rows(item)
 	for i: int in mini(3, rows.size()):
 		_stat(str(rows[i][0]), str(rows[i][1]), Vector2(17, 108 + i * 15), 116)
@@ -119,13 +123,13 @@ static func passive_rows(value: Dictionary) -> Array:
 	return []
 
 func _pack(quality: String) -> void:
-	_picture("icon_pk_" + str(item.kind), Vector2(44, 30), Vector2(40, 40), "KindIcon").modulate = colour(quality)
-	# pack12 sealed reliquary (Penpot): one roomy "pick K of N" line in the carved slot under the seal band,
-	# the name on the plaque — no squeezed side labels (user, 2026-11-03)
-	var pick: Label = _label(T.t("v8_pack_pick", {"k": item.get("kept", 1), "n": item.get("shown", 2)}), Vector2(24, 105), Vector2(81, 16), 11, V8.INK)
+	_picture("icon_pk_" + str(item.kind), Vector2(44.5, 42), Vector2(40, 40), "KindIcon").modulate = colour(quality)
+	# pack13 calm rune seal (Penpot): kind icon in the sigil, one roomy "pick K of N" line under the seal gem, the name
+	# on the plaque (user, 2026-11-04: "the packs are cramped and suffocating")
+	var pick: Label = _label(T.t("v8_pack_pick", {"k": item.get("kept", 1), "n": item.get("shown", 2)}), Vector2(16, 120), Vector2(97, 16), 11, V8.DIM)
 	pick.name = "PickLine"
 	pick.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title_label = _label(T.t("pack_kind_" + str(item.kind)), Vector2(13, 133), Vector2(103, 21), 12, V8.INK, true)
+	title_label = _label(T.t("pack_kind_" + str(item.kind)), Vector2(13, 141), Vector2(103, 21), 12, V8.INK, true)
 
 func _rune() -> void:
 	_picture("grade_g%d" % clampi(int(item.get("grade", 1)), 1, 5), Vector2(9, 7), Vector2(46, 46), "GradeLight")   # loot light (decision 11)

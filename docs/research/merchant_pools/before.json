@@ -1,0 +1,27 @@
+{
+  "by_archetype": {
+    "legacy": {
+      "items": 8237,
+      "mana": 0.0,
+      "stones": 129707.0,
+      "visits": 1024
+    }
+  },
+  "castle_stones_per_wave": 30.713125,
+  "legacy": true,
+  "measurement": "new finite supply at quotes; unlimited castle rune/tower catalogue excluded",
+  "seeds": 256,
+  "totals": {
+    "castle_stones": 196564.0,
+    "samples": 1024,
+    "visit_items": 8237,
+    "visit_mana": 0.0,
+    "visit_native_stones": 129707.0,
+    "visit_stones": 129707.0
+  },
+  "visit_items_per_wave": 1.28703125,
+  "visit_mana_per_wave": 0.0,
+  "visit_stones_per_wave": 20.26671875,
+  "visits_per_run": 4,
+  "waves": 25
+}

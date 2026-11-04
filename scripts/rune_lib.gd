@@ -671,9 +671,21 @@ func _pct(x: float) -> String:
 
 func op_text(o: Dictionary) -> String:
 	var t := _op_text(o)
-	if o.params.get("off_carrier", 0):
+	if o.params.get("off_carrier", 0) and o.family != "CreateGroundField":
 		t += _t("op_off_carrier", {"icd": _f(o.params.off_carrier)})
 	return t
+
+func _summon_features(o: Dictionary) -> String:
+	var p: Dictionary = o.params
+	var text := ""
+	if o.family == "SummonGolem" and p.get("slam_r", 0) > 0:
+		text += _t("op_golem_slam", {"n": _f(p.slam_every), "r": _f(p.slam_r)})
+	if o.family == "SummonHive":
+		if p.get("brood", 0):
+			text += _t("op_hive_brood")
+		if p.get("focus", 0):
+			text += _t("op_hive_focus")
+	return text
 
 func _op_text(o: Dictionary) -> String:
 	var p: Dictionary = o.params
@@ -684,8 +696,16 @@ func _op_text(o: Dictionary) -> String:
 		if o.family == "MeteorCall":
 			return _t("op_mini_meteor", {"kind": _text("mini_kind", o.family), "effects": ", ".join(nat), "delay": _f(p.delay), "icd": _f(p.icd)})
 		return _t("op_mini", {"kind": _text("mini_kind", o.family), "life": _t("op_mini_life", {"life": _f(p.life)}) if p.has("life") else "",
-			"effects": ", ".join(nat), "icd": _f(p.icd)})
+			"effects": ", ".join(nat), "icd": _f(p.icd)}) + _summon_features(o)
 	match o.family:
+		"SummonVolcano":
+			return _t("op_summon_volcano", {"life": _f(p.life), "count": _f(p.blobs), "period": _f(p.period)})
+		"SummonGolem":
+			return _t("op_summon_golem", {"life": _f(p.life), "hp": _f(p.hp), "period": _f(p.attack_s)}) + _summon_features(o)
+		"SummonHive":
+			return _t("op_summon_hive", {"life": _f(p.life), "count": _f(p.beetles), "period": _f(p.spawn_s)}) + _summon_features(o)
+		"MeteorCall":
+			return _t("op_meteor_call", {"period": _f(p.period), "delay": _f(p.delay)})
 		"Damage":
 			return _t("op_damage", {"amount": _f(p.amount), "element": element_name(p.element)})
 		"ApplyStatus":
@@ -729,7 +749,7 @@ func _op_text(o: Dictionary) -> String:
 						t += _t("op_crystal", {"count": _f(p.crystal)})
 					return t
 				"stun":
-					return _t("op_stun", {"dur": _f(p.dur)})
+					return _t("op_stun", {"dur": _f(p.dur)}) + (_t("op_target_icd", {"icd": _f(p.icd)}) if p.get("icd", 0) else "")
 				"bleed":
 					var t := _t("op_bleed", {"damage": _f(p.per_tile), "dur": _f(p.dur)})
 					if p.get("max_int", 1) > 1:
@@ -743,7 +763,7 @@ func _op_text(o: Dictionary) -> String:
 		"ManaSiphon":
 			return _t("op_siphon", {"pct": _pct(p.siphon)})
 		"ChainTransfer":
-			return _t("op_chain", {"verb": _verb_text(o.verb), "hops": _f(p.hops), "power": _f(p.power)})
+			return _t("op_chain_one" if int(p.hops) == 1 else "op_chain", {"verb": _verb_text(o.verb), "hops": _f(p.hops), "power": _f(p.power)})
 		"Pierce":
 			return _t("op_pierce", {"count": _f(p.n), "power": _f(p.power)})
 		"AreaImpact":
@@ -772,19 +792,7 @@ func describe(text_or_compiled: Variant) -> String:
 		return c.error.message
 	var n: Dictionary = c.root
 	var r: Dictionary = spec.runes[n.rune]
-	var by_path: Dictionary = {}
-	var presented_uids: Dictionary = {}
-	for o in walk(c.ops):
-		# Mini attack payloads copy recipe ops; present each authored op once.
-		if presented_uids.has(o.uid):
-			continue
-		presented_uids[o.uid] = true
-		# Python uid.rsplit('.', 2)[0]; rune and op key are the last two parts.
-		var parts: PackedStringArray = o.uid.rsplit(".", true, 2)
-		var path: String = parts[0]
-		if not by_path.has(path):
-			by_path[path] = []
-		by_path[path].append(o)
+	var by_path := presentation_index(c.ops)
 	var rej: Dictionary = {}
 	for x in c.rejected:
 		if not rej.has(x.path):
@@ -797,6 +805,8 @@ func describe(text_or_compiled: Variant) -> String:
 	if node_size(n) > 1:
 		title += _t("title_grafts", {"count": node_size(n) - 1, "depth": node_depth(n) - 1})
 	var lines: Array[String] = [title]
+	if n.has("pick"):
+		return title + "\n" + node_story(n, "r", by_path)
 	for a in r.abilities:
 		if n.has("pick") and a.id != n.pick:
 			continue
@@ -845,8 +855,11 @@ func _kid_lines(n: Dictionary, a: Dictionary, path: String, depth: int,
 		for o in by_path.get(kp, []):
 			if o.depth == depth + 1:
 				own.append(op_text(o))
-		var body := "; ".join(own) if not own.is_empty() else _t("no_contribution")
-		out.append(_t("kid_line", {"indent": ind, "rune": rune_name(k.rune) + (" · " + ability_name(k.rune, k.pick) if k.has("pick") else ""), "grade": k.grade, "carrier": car, "body": body}))
+		var body := " ".join(own) if not own.is_empty() else _t("no_contribution")
+		var limits := _story_limits(k, by_path.get(kp, []))
+		if not limits.is_empty():
+			body += " " + limits
+		out.append(_t("kid_line", {"indent": ind, "rune": rune_name(k.rune) + (" · " + ability_name(k.rune, k.pick) if k.has("pick") else ""), "grade": int(k.grade), "carrier": car, "body": body}))
 		for x in rej.get(kp, []):
 			out.append(_t("rejected_line", {"indent": ind, "family": family_name(x.family), "reason": x.reason}))
 		if notes.has(kp):
@@ -854,7 +867,7 @@ func _kid_lines(n: Dictionary, a: Dictionary, path: String, depth: int,
 		for ka in kr.abilities:
 			if ka.grade <= k.grade and (not k.has("pick") or ka.id == k.pick) and not k.grafts.get(ka.id, []).is_empty():
 				out.append(_t("nested_heading", {"indent": ind, "rune": rune_name(k.rune), "ability": ability_name(k.rune, ka.id)}))
-				out.append(ind + "    " + ability_text(k.rune, ka.id, int(k.grade)))
+				out.append(ind + "    " + story_trigger(ka, by_path.get(kp, [])))
 				out.append_array(_kid_lines(k, ka, kp, depth + 1, by_path, rej, notes))
 	return out
 
@@ -948,6 +961,9 @@ func _text(section: String, key: String) -> String:
 	return _lookup([section, key])
 
 func _t(key: String, values: Dictionary = {}) -> String:
+	if values.has("grade"):
+		values = values.duplicate()
+		values.grade = int(values.grade)
 	return _format_template(_text("templates", key), values)
 
 func rune_name(rune_id: String) -> String:
@@ -969,28 +985,148 @@ func ability_short(rune_id: String, ability_id: String, grade: int) -> String:
 func ability_text(rune_id: String, ability_id: String, grade: int) -> String:
 	return ability_short(rune_id, ability_id, grade) + "\n" + slot_trigger(rune_id, ability_id)
 
-## Compact actual effects, including all nested grafts. Shared status ops appear once,
-## so a native Poison G2 shows its effective cap 5 rather than a second base cap 2.
-func rune_summary(text_or_compiled: Variant, max_lines: int = 6) -> String:
-	var compiled: Dictionary = text_or_compiled if text_or_compiled is Dictionary and text_or_compiled.has("ops") else compile_recipe(text_or_compiled)
-	if compiled.has("error"):
-		return compiled.error.message
-	var lines: Array[String] = []
+## Index authored ops once: mini attack copies retain the original UID.
+func presentation_index(ops: Array) -> Dictionary:
+	var by_path: Dictionary = {}
 	var seen: Dictionary = {}
-	for op in walk(compiled.get("ops", [])):
+	for op in _presentation_ops(ops):
 		if seen.has(op.uid):
 			continue
 		seen[op.uid] = true
-		var source: String = rune_name(op.rune)
-		if not op.get("abilities", []).is_empty():
-			source = ability_name(op.rune, op.abilities[0])
-		if int(op.depth) > 0:
-			source = _t("summary_graft", {"source": source})
-		lines.append(_t("summary_line", {"source": source, "effect": op_text(op)}))
-	var limit := maxi(1, max_lines)
+		var path: String = op.uid.rsplit(".", true, 2)[0]
+		if not by_path.has(path):
+			by_path[path] = []
+		by_path[path].append(op)
+	return by_path
+
+func _presentation_ops(ops: Array) -> Array:
+	var out: Array = []
+	for op in ops:
+		out.append(op)
+		for slot in op.slots:
+			if slot == "attack" and op.params.get("mini", 0):
+				continue # derived half-power attack copies are explained by the summon
+			out.append_array(_presentation_ops(op.slots[slot]))
+	return out
+
+func _own_story(ops: Array) -> String:
+	var lines: Array[String] = []
+	var has_mini: bool = ops.any(func(o): return bool(o.params.get("mini", 0)))
+	for op in ops:
+		var effect := op_text(op)
+		if has_mini and op.family not in SUMMONS:
+			effect = _t("story_immediate", {"effect": effect})
+		lines.append(effect)
+		if op.params.get("mini", 0):
+			var extra: Array[String] = []
+			for attack in op.slots.get("attack", []):
+				if attack.family != "Damage":
+					extra.append(op_text(attack))
+			if not extra.is_empty():
+				lines.append(_t("story_attack", {"effect": " ".join(extra)}))
+	return " ".join(lines) if not lines.is_empty() else _t("no_contribution")
+
+## Trigger text is resolved from the compiled slot owner, including transformed thresholds.
+func story_trigger(a: Dictionary, ops: Array) -> String:
+	for op in ops:
+		if a.id not in op.abilities:
+			continue
+		var p: Dictionary = op.params
+		if a.carrier == "threshold" and op.family == "ApplyStatus":
+			match p.status:
+				"charge":
+					var electric_hit: bool = int(op.depth) == 0 and ops.any(func(o): return o.family == "Damage" and o.params.element == "electric")
+					return _t("story_charge" if electric_hit else "story_charge_stacks", {"n": _f(p.max)})
+				"cold": return _t("story_cold", {"n": _f(p.threshold)})
+				"poison": return _t("story_poison", {"n": _f(p.get("stack_threshold", p.max_stacks))})
+				"bleed": return _t("story_bleed", {"n": _f(p.max_int)})
+		if a.has("trigger_key") and a.carrier != "threshold":
+			return slot_trigger(op.rune, a.id)
+		if a.carrier == "retarget":
+			return _t("story_target_" + op.family) if op.family in ["SpawnFragments", "ChainTransfer", "Pierce"] else _t("story_target")
+	return slot_trigger(str(ops[0].rune), a.id) if not ops.is_empty() else ""
+
+## Explain omitted effects using the donor's authored operations, never rune-pair exceptions.
+func _story_limits(n: Dictionary, ops: Array) -> String:
+	var lines: Array[String] = []
+	var r: Dictionary = spec.runes[n.rune]
+	if n.has("pick"):
+		for definition in r.ops.values():
+			if definition.family in SUMMONS and not ops.any(func(o): return o.family == definition.family):
+				lines.append(_t("story_no_call" if definition.family == "MeteorCall" else "story_no_summon", {"ability": ability_name(n.rune, n.pick), "rune": rune_name(n.rune)}))
+				break
+	# A status donor can look like it carries the later status too (slow vs cold).
+	# Compare authored status identities, rather than naming a specific rune or pair.
+	var statuses: Array = []
+	for op in ops:
+		if op.family == "ApplyStatus":
+			statuses.append(op.params.status)
+	if not statuses.is_empty():
+		for a in r.abilities:
+			for key in a.ops:
+				var definition: Dictionary = r.ops[key]
+				if definition.family == "ApplyStatus" and definition.status not in statuses:
+					if int(a.grade) > int(n.grade):
+						lines.append(_t("story_locked", {"ability": ability_name(n.rune, a.id), "rune": rune_name(n.rune), "grade": int(a.grade)}))
+					elif n.has("pick"):
+						lines.append(_t("story_unpicked", {"ability": ability_name(n.rune, n.pick), "excluded": ability_name(n.rune, a.id)}))
+					return " ".join(lines)
+	return " ".join(lines)
+
+## One paragraph per branch. Nested sentences retain their event's target and actual graft power.
+func node_story(n: Dictionary, path: String, by_path: Dictionary) -> String:
+	var own: Array = by_path.get(path, [])
+	var text := _own_story(own)
+	for a in spec.runes[n.rune].abilities:
+		if int(a.grade) <= int(n.grade) and (not n.has("pick") or n.pick == a.id):
+			var branch := _branch_story(n, a, path, by_path)
+			if not branch.is_empty():
+				text += " " + branch
+	var limits := _story_limits(n, own)
+	return text + (" " + limits if not limits.is_empty() else "")
+
+func _branch_story(n: Dictionary, a: Dictionary, path: String, by_path: Dictionary) -> String:
+	var kids := sorted_kids(n.grafts.get(a.id, []))
+	if kids.is_empty():
+		return ""
+	var lines: Array[String] = [story_trigger(a, by_path.get(path, []))]
+	for i in kids.size():
+		lines.append(_t("story_effect", {"source": ability_name(kids[i].rune, kids[i].pick) if kids[i].has("pick") else rune_name(kids[i].rune), "effect": node_story(kids[i], "%s.%s%d" % [path, a.id, i], by_path)}))
+	return " ".join(lines)
+
+## Ability detail uses the same compiled owner as its node, not the donor's native numbers.
+func ability_result(ability_id: String, path: String, by_path: Dictionary) -> String:
+	var own: Array = by_path.get(path, []).filter(func(o): return ability_id in o.abilities)
+	return _own_story(own)
+
+## Real branch result for an existing socket; pending donors are never compiled as a preview.
+func ability_story(text_or_compiled: Variant, ability_id: String) -> String:
+	var c: Dictionary = text_or_compiled if text_or_compiled is Dictionary and text_or_compiled.has("ops") else compile_recipe(text_or_compiled)
+	if c.has("error"):
+		return c.error.message
+	var a: Dictionary = spec.runes[c.root.rune].ability_by_id[ability_id]
+	return _branch_story(c.root, a, "r", presentation_index(c.ops))
+
+## Hover text is capped at four paragraphs; the inspector retains the entire tree.
+func rune_summary(text_or_compiled: Variant, max_lines: int = 4) -> String:
+	var c: Dictionary = text_or_compiled if text_or_compiled is Dictionary and text_or_compiled.has("ops") else compile_recipe(text_or_compiled)
+	if c.has("error"):
+		return c.error.message
+	var by_path := presentation_index(c.ops)
+	var lines: Array[String] = [_own_story(by_path.get("r", []))]
+	for a in spec.runes[c.root.rune].abilities:
+		if c.root.has("pick") and c.root.pick != a.id:
+			continue
+		var branch := _branch_story(c.root, a, "r", by_path)
+		if not branch.is_empty():
+			lines.append(branch)
+	var limits := _story_limits(c.root, by_path.get("r", []))
+	if not limits.is_empty():
+		lines[0] += " " + limits
+	var limit := clampi(max_lines, 2, 4)
 	if lines.size() > limit:
-		var extra := lines.size() - limit
-		lines.resize(limit)
+		var extra := lines.size() - limit + 1
+		lines.resize(limit - 1)
 		lines.append(_t("summary_more", {"n": extra}))
 	return "\n".join(lines)
 
@@ -1029,7 +1165,7 @@ func picked_slot(rune_id: String, pick: String) -> String:
 	return str(spec.runes[rune_id].ability_by_id[pick].slot)
 
 func node_label(n: Dictionary) -> String:
-	var label: String = _t("rune_grade", {"rune": rune_name(n.rune), "grade": n.grade})
+	var label: String = _t("rune_grade", {"rune": rune_name(n.rune), "grade": int(n.grade)})
 	if n.has("pick"):
 		label += " · " + ability_name(n.rune, n.pick)
 	return label

@@ -9,17 +9,17 @@
         "fire_hit": {
           "name": "Ateş isabeti",
           "desc": "Mermi, vurduğu düşmana {hit} ateş hasarı verir.",
-          "short": "{hit} ateş hasarı."
+          "short": "{hit} ateş hasarı verir."
         },
         "burn": {
           "name": "Yanma",
           "desc": "İsabet, {burn_dur} sn Yanma uygular; saniyede {burn_dps} ateş hasarı verir.",
-          "short": "Yanma: {burn_dur} sn boyunca {burn_dps} hasar/sn."
+          "short": "{burn_dur} sn boyunca saniyede {burn_dps} hasar vererek yakar."
         },
         "fire_trail": {
           "name": "Ateş izi",
           "desc": "Yanan düşmanlar hareket ederken ateş izi bırakır. Her iz {trail_dur} sn sürer; üzerindeki düşmanlara saniyede {trail_dps} ateş hasarı verir.",
-          "short": "Yürüyen yanan düşman iz bırakır: {trail_dps} hasar/sn, {trail_dur} sn."
+          "short": "Yanan düşman yürüdükçe {trail_dur} sn boyunca saniyede {trail_dps} hasar veren ateş bırakır."
         }
       }
     },
@@ -30,22 +30,22 @@
         "ice_hit": {
           "name": "Buz isabeti",
           "desc": "Vurulan düşmana {hit} buz hasarı verir.",
-          "short": "{hit} buz hasarı."
+          "short": "{hit} buz hasarı verir."
         },
         "chill": {
           "name": "Yavaşlatma",
           "desc": "Düşmanı {slow_dur} sn boyunca %{slow_pct} yavaşlatır.",
-          "short": "{slow_dur} sn boyunca %{slow_pct} yavaşlatma."
+          "short": "{slow_dur} sn boyunca %{slow_pct} yavaşlatır."
         },
         "freeze": {
           "name": "Donma",
           "desc": "Her isabet 1 Soğuk ekler. {cold_threshold} Soğuk biriktiğinde düşman {freeze} sn donar.",
-          "short": "{cold_threshold} Soğukta {freeze} sn dondurur; her isabet +1 Soğuk."
+          "short": "Her isabet 1 Soğuk ekler; {cold_threshold} Soğukta {freeze} sn dondurur."
         },
         "ice_shards": {
           "name": "Buz parçaları",
           "desc": "Donmuşken ölen düşman {shards} parçaya ayrılır; parçalar yakındaki düşmanlara {shard_dmg} buz hasarı verir.",
-          "short": "Donmuş düşman ölünce {shards} parça; parça başına {shard_dmg} buz hasarı."
+          "short": "Donmuş düşman ölünce her biri {shard_dmg} buz hasarı veren {shards} parça fırlatır."
         },
         "frost_nova": {
           "name": "Çevreyi dondurma",
@@ -61,17 +61,17 @@
         "electric_hit": {
           "name": "Elektrik isabeti",
           "desc": "Vurulan düşmana {hit} elektrik hasarı verir.",
-          "short": "{hit} elektrik hasarı."
+          "short": "{hit} elektrik hasarı verir."
         },
         "chain": {
           "name": "Sekme",
           "desc": "Saldırı {chain} yakın hedefe seker (her sekmede güç ×{chain_power}).",
-          "short": "{chain} ek sekme; her sekmede güç ×{chain_power}."
+          "short": "{chain} ek düşmana seker; her sekmede güç ×{chain_power} ile çarpılır."
         },
         "overload": {
           "name": "Aşırı yük",
           "desc": "Her elektrik isabeti 1 Yük ekler. {charge_max} Yük biriktiğinde +{discharge} elektrik hasarı verir ve {shock} sn sersemletir.",
-          "short": "{charge_max} Yükte {discharge} hasar + {shock} sn sersemletme; her isabet +1 Yük."
+          "short": "Her isabet 1 Yük ekler; {charge_max} Yükte {discharge} hasar verir ve {shock} sn sersemletir."
         }
       }
     },
@@ -82,12 +82,12 @@
         "poison_tick": {
           "name": "Zehir tiki",
           "desc": "İsabet, {dur} sn Zehir uygular; saniyede {dps} zehir hasarı verir.",
-          "short": "Zehir uygular: {dur} sn boyunca {dps} hasar/sn. Tekrar isabet yığın ekler."
+          "short": "{dur} sn boyunca saniyede {dps} hasar vererek zehirler. Tekrar isabet yığın ekler."
         },
         "toxic_stack": {
           "name": "Yığılma",
           "desc": "Zehir {max_stacks} yığına kadar birikir (yığın başına +%50).",
-          "short": "Zehir sınırı: {max_stacks} yığın; ek yığın başına +%50 hasar. Tek başına aşılanınca da Zehir uygular."
+          "short": "En fazla {max_stacks} yığın Zehir biriktirir; ek yığın başına %50 hasar ekler. Tek başına aşılanınca da Zehir uygular."
         },
         "heal_suppression": {
           "name": "İyileşme baskısı",
@@ -108,22 +108,22 @@
         "water_hit": {
           "name": "Su isabeti",
           "desc": "Vurulan düşmana {hit} su hasarı verir.",
-          "short": "{hit} su hasarı."
+          "short": "{hit} su hasarı verir."
         },
         "wet": {
           "name": "Islatma",
           "desc": "{wet_dur} sn ıslatır (ıslak: elektrikten ×1,5, daha çabuk donar, yanma kısalır).",
-          "short": "{wet_dur} sn Islaklık: ×1,5 elektrik hasarı, hızlı donma, kısa yanma."
+          "short": "{wet_dur} sn ıslatır; elektrik hasarını ×1,5 ile çarpar, donmayı hızlandırır ve yanmayı kısaltır."
         },
         "push": {
           "name": "Geri itiş",
           "desc": "Hedefi yol boyunca {push} karo geri iter (yanan hedef ×1,5).",
-          "short": "{push} karo itiş; yanan düşmanda ×1,5."
+          "short": "{push} karo geri iter; yanan düşmanı ×1,5 daha uzağa iter."
         },
         "wave": {
           "name": "Dalga",
-          "desc": "Su isabeti dalga olur: {wave_r} karo içindekilere %25 hasar, ıslaklık ve itiş.",
-          "short": "{wave_r} karo çevreye %25 hasar, Islaklık ve itiş."
+          "desc": "Su isabeti dalga olur; {wave_r} karo içindekilere %25 hasar verir, onları ıslatır ve iter.",
+          "short": "{wave_r} karo çevredeki düşmanlara %25 hasar verir, onları ıslatır ve iter."
         }
       }
     },
@@ -134,22 +134,22 @@
         "stone_hit": {
           "name": "Ağır darbe",
           "desc": "Vurulan düşmana {hit} fiziksel hasar verir.",
-          "short": "{hit} fiziksel hasar."
+          "short": "{hit} fiziksel hasar verir."
         },
         "armor_shred": {
           "name": "Zırh aşındırma",
           "desc": "Zırhı 3 sn %{shred_pct} azaltır.",
-          "short": "3 sn boyunca %{shred_pct} daha az zırh."
+          "short": "Zırhı 3 sn boyunca %{shred_pct} azaltır."
         },
         "fragments": {
           "name": "Taş parçaları",
           "desc": "Çarpmada {frags} parça yakındaki düşmanlara ilk isabetin %50 hasarını verir.",
-          "short": "Çarpmada {frags} parça, her biri %50 hasar. Sekmelerden ayrıdır."
+          "short": "Yakındaki düşmanlara {frags} parça fırlatır; her biri tetikleyen isabetin %50 hasarını verir. Parçalar sekmelerden ayrıdır."
         },
         "concussion": {
           "name": "Sarsıntı",
           "desc": "İsabet {stun} sn sersemletir (aynı hedefe 2 sn'de bir).",
-          "short": "{stun} sn sersemletme; hedef başına 2 sn’de bir."
+          "short": "{stun} sn sersemletir; hedef başına en çok 2 sn’de bir uygulanır."
         }
       }
     },
@@ -160,17 +160,17 @@
         "light_beam": {
           "name": "Işın",
           "desc": "Işın, vurduğu düşmana {hit} ışık hasarı verir.",
-          "short": "{hit} ışık hasarı."
+          "short": "{hit} ışık hasarı verir."
         },
         "dazzle": {
           "name": "Kamaşma",
           "desc": "{blind_dur} sn kamaştırır: düşman saldırılarının isabeti %30 düşer.",
-          "short": "{blind_dur} sn Kamaşma: saldırı isabeti %30 azalır."
+          "short": "{blind_dur} sn kamaştırır ve saldırı isabetini %30 azaltır."
         },
         "pierce": {
           "name": "Delme",
-          "desc": "Işın {pierce} hedefi daha deler (her delişte ×0,6).",
-          "short": "{pierce} ek hedef delinir; hedef başına güç ×0,6."
+          "desc": "{pierce} ek düşmanı deler; hedef başına güç ×0,6 ile çarpılır.",
+          "short": "{pierce} ek düşmanı deler; hedef başına güç ×0,6 ile çarpılır."
         },
         "illuminate": {
           "name": "Aydınlatma",
@@ -186,17 +186,17 @@
         "bleed": {
           "name": "Kanama",
           "desc": "Kanayan düşman yürüdüğü her karo için {per_tile} hasar alır ({dur} sn). İtiş de sayılır.",
-          "short": "{dur} sn boyunca karo başına {per_tile} kanama hasarı; dururken işlemez."
+          "short": "{dur} sn boyunca gidilen karo başına {per_tile} kanama hasarı verir; dururken hasar vermez."
         },
         "intensity": {
           "name": "Yoğunluk",
           "desc": "Tekrar isabet yoğunluğu artırır (en çok {max_int}, her kat +%25).",
-          "short": "Kanama yoğunluğu sınırı: {max_int}; ek kat başına +%25 hasar."
+          "short": "Kanama yoğunluğunu en fazla {max_int} kata çıkarır; ek kat başına %25 hasar ekler."
         },
         "rupture": {
           "name": "Yırtılma",
-          "desc": "Yoğunluk tavana ulaşınca yırtılır: {rupture} kan hasarı, yoğunluk sıfırlanır.",
-          "short": "Tam yoğunlukta {rupture} kan hasarı; ardından yoğunluk sıfırlanır."
+          "desc": "Tam yoğunlukta {rupture} kan hasarı verir, ardından yoğunluğu sıfırlar.",
+          "short": "Tam yoğunlukta {rupture} kan hasarı verir, ardından yoğunluğu sıfırlar."
         }
       }
     },
@@ -206,23 +206,23 @@
       "abilities": {
         "meteor_strike": {
           "name": "Meteor çarpması",
-          "desc": "Her {period} sn hedefe gökten meteor düşer: {hit} çarpma hasarı.",
-          "short": "Her {period} sn’de {hit} meteor hasarı."
+          "desc": "Her {period} sn hedefe gökten meteor düşürür ve {hit} çarpma hasarı verir.",
+          "short": "Her {period} sn’de {hit} meteor hasarı verir."
         },
         "meteor_area": {
           "name": "Alan darbesi",
           "desc": "Çarpma {area_r} karo içindekilere %60 hasar verir.",
-          "short": "{area_r} karo çevreye %60 çarpma hasarı."
+          "short": "{area_r} karo çevredeki düşmanlara %60 çarpma hasarı verir."
         },
         "meteor_fragments": {
           "name": "Çarpma parçaları",
           "desc": "Çarpmada {frags} parça yakındaki düşmanlara ilk isabetin %50 hasarını verir.",
-          "short": "Çarpmada {frags} parça, her biri %50 hasar. Sekmelerden ayrıdır."
+          "short": "Yakındaki düşmanlara {frags} parça fırlatır; her biri tetikleyen isabetin %50 hasarını verir. Parçalar sekmelerden ayrıdır."
         },
         "meteor_shower": {
           "name": "Meteor yağmuru",
           "desc": "Ana çarpmanın çevresine {minis} küçük meteor düşer; her biri ana meteorun %40 hasarını verir.",
-          "short": "Çarpma çevresine {minis} ek meteor; her biri %40 hasar."
+          "short": "Çarpmanın çevresine {minis} ek meteor düşürür; her biri %40 hasar verir."
         }
       }
     },
@@ -232,23 +232,23 @@
       "abilities": {
         "lava_blob": {
           "name": "Lav topu",
-          "desc": "Yol kenarına {life} sn'lik volkan çağırır; her {period} sn kraterden 1,5 karo içine lav topu fışkırır: {lava} lav hasarı.",
-          "short": "{life} sn volkan: her {period} sn’de 1,5 karo içine {lava} lav hasarı."
+          "desc": "Yol kenarına {life} sn süren bir volkan çağırır; her {period} sn kraterden 1,5 karo içine {lava} lav hasarı veren lav topu fışkırtır.",
+          "short": "{life} sn süren bir volkan çağırır; her {period} sn’de 1,5 karo içindeki düşmanlara {lava} lav hasarı verir."
         },
         "splash": {
           "name": "Lav sıçraması",
           "desc": "Lav topları, çarpma noktasının {splash_r} karo çevresindeki düşmanlara %60 hasar verir.",
-          "short": "Çarpmanın {splash_r} karo çevresine %60 lav hasarı."
+          "short": "Çarpmanın {splash_r} karo çevresindeki düşmanlara %60 lav hasarı verir."
         },
         "wide_eruption": {
           "name": "Geniş püskürme",
           "desc": "Her püskürmede farklı hedeflere {blobs} lav topu gönderir.",
-          "short": "Her püskürmede farklı hedeflere {blobs} lav topu."
+          "short": "Her püskürmede farklı hedeflere {blobs} lav topu gönderir."
         },
         "lava_pool": {
           "name": "Lav birikintisi",
           "desc": "Lav topları {pool_dur} sn süren bir lav birikintisi bırakır. İçindeki düşmanlar saniyede {pool_dps} lav hasarı alır.",
-          "short": "Lav birikintisi: {pool_dur} sn boyunca {pool_dps} hasar/sn."
+          "short": "{pool_dur} sn boyunca saniyede {pool_dps} hasar veren lav birikintisi bırakır."
         }
       }
     },
@@ -259,7 +259,7 @@
         "golem_punch": {
           "name": "Golem yumruğu",
           "desc": "{life} sn süren bir golem çağırır. Golem en yakın düşmana yürür ve saniyede bir {punch} fiziksel hasar verir.",
-          "short": "{life} sn golem; düşmana yürür, saniyede {punch} yumruk hasarı."
+          "short": "{life} sn süren bir golem çağırır; düşmana yürür ve saniyede {punch} yumruk hasarı verir."
         },
         "stone_skin": {
           "name": "Taş deri",
@@ -269,7 +269,7 @@
         "ground_slam": {
           "name": "Zemin darbesi",
           "desc": "Golem her {slam_every} yumrukta bir yere vurur; {slam_r} karo içindeki düşmanlara yumruk hasarını verir.",
-          "short": "Her {slam_every} yumrukta {slam_r} karo çevreye tam yumruk hasarı."
+          "short": "Her {slam_every} yumrukta {slam_r} karo çevredeki düşmanlara tam yumruk hasarı verir."
         }
       }
     },
@@ -280,12 +280,12 @@
         "beetle_bite": {
           "name": "Böcek ısırığı",
           "desc": "{life} sn süren bir kovan kurar; en fazla {beetles} böcek çıkarır. Her ısırık {bite} fiziksel hasar verir.",
-          "short": "{life} sn kovan, en çok {beetles} böcek; ısırık başına {bite} hasar."
+          "short": "{life} sn süren bir kovan kurar; en çok {beetles} böcek çıkarır ve her ısırık {bite} hasar verir."
         },
         "brood": {
           "name": "Üreme",
           "desc": "Bir böcek düşman öldürdüğünde yeni bir böcek doğar; en fazla 2 ek böcek oluşabilir.",
-          "short": "Böcek öldürmeleri ek böcek doğurur; en çok 2 ek böcek."
+          "short": "Böcekler düşman öldürdükçe en çok 2 ek böcek doğurur."
         },
         "swarm_focus": {
           "name": "Sürü odağı",
@@ -301,17 +301,17 @@
         "mana_siphon": {
           "name": "Mana sifonu",
           "desc": "{hit} mana hasarı verir; bu olaydaki hasarın %{siphon_pct} kadarını manaya çevirir.",
-          "short": "{hit} büyü hasarı; olay hasarının %{siphon_pct} kadarı mana bütçesine girer."
+          "short": "{hit} büyü hasarı verir; olay hasarının %{siphon_pct} kadarını mana bütçesine gönderir."
         },
         "mana_mark": {
           "name": "Mana işareti",
           "desc": "Vurulan düşman {mark_dur} sn işaretlenir: bu düşmana verilen gerçek hasarın %{mark_pct_pct} payı gelir bütçesine girer. Her hasarı yalnızca en güçlü dönüştürücü işler.",
-          "short": "{mark_dur} sn işaret: tüm kulelerin hasarının %{mark_pct_pct} kadarı bir kez mana bütçesine girer."
+          "short": "{mark_dur} sn işaretler; tüm kulelerin hasarının %{mark_pct_pct} kadarını bir kez mana bütçesine gönderir."
         },
         "crystallize": {
           "name": "Kristalleşme",
           "desc": "İşaretli düşman ölünce +{crystal} mana taşı düşer.",
-          "short": "İşaretli düşman ölünce +{crystal} mana taşı."
+          "short": "İşaretli düşman ölünce +{crystal} mana taşı düşürür."
         }
       }
     }
@@ -332,7 +332,9 @@
     "spawn": "doğuşta (0,3 karo)",
     "mark": "işaretlendiğinde",
     "heal": "iyileşmeye çalıştığında",
-    "defense": "golem hasar aldığında"
+    "defense": "golem hasar aldığında",
+    "field_enter": "alana girişte",
+    "field_exit": "alandan çıkışta"
   },
   "elements": {
     "fire": "ateş",
@@ -456,38 +458,38 @@
     "incompatible_prefix": "uyumsuz: ",
     "grade_late": "G{grade}'te",
     "grade_early": "G{grade}'de",
-    "op_damage": "{amount} {element} hasarı",
-    "op_burn": "yanma {dps}/sn × {dur} sn",
-    "op_trail": "; yanarken yürüdükçe arkasında ateş izi bırakır, {dps}/sn ({dur} sn) — donukken ya da dururken bırakmaz",
-    "op_slow": "%{pct} yavaşlatma ({dur} sn)",
-    "op_cold": "{threshold} soğukta {freeze} sn donma",
-    "op_shards": ", donmuş ölümde {shards} parça × {damage}",
-    "op_nova": ", donunca {radius} karo çevre de donar",
-    "op_charge": "{max} yükte boşalma +{burst} elektrik, {stun} sn şok",
-    "op_poison": "zehir {dps}/sn × {dur} sn",
-    "op_stacks": ", {stacks} yığına kadar",
-    "op_heal_supp": ", iyileşme −%{pct}",
-    "op_contagion": ", ölünce %{pct} bulaşma",
-    "op_wet": "ıslaklık {dur} sn",
-    "op_shred": "zırh −%{pct} ({dur} sn)",
-    "op_blind": "kamaşma {dur} sn",
-    "op_lit": "aydınlatma: +%{pct} alınan hasar ({dur} sn)",
-    "op_mana_mark": "mana işareti {dur} sn: bu düşmana gerçek hasarın %{pct} payı gelir bütçesine girer",
-    "op_crystal": ", ölünce +{count} mana taşı",
-    "op_stun": "{dur} sn sersemletme",
-    "op_bleed": "kanama {damage}/karo ({dur} sn)",
-    "op_intensity": ", yoğunluk {max} kata kadar",
-    "op_rupture": ", tavanda yırtılma {damage}",
-    "op_push": "{distance} karo geri itiş",
-    "op_siphon": "bu olaydaki hasarın %{pct}'i mana",
-    "op_chain": "{verb}: {hops} hedef (her sekmede ×{power})",
-    "op_pierce": "{count} hedef delme (×{power})",
-    "op_area": "{radius} karo alan (%{pct})",
-    "op_fragments": "{count} parça (%{pct})",
-    "op_meteors": "{count} küçük meteor (%{pct})",
+    "op_damage": "{amount} {element} hasarı verir.",
+    "op_burn": "{dur} sn boyunca saniyede {dps} hasar vererek yakar.",
+    "op_trail": " Yanan düşman yürüdükçe {dur} sn boyunca saniyede {dps} hasar veren ateş izi bırakır; donmuş veya duran düşman iz bırakmaz.",
+    "op_slow": "{dur} sn boyunca %{pct} yavaşlatır.",
+    "op_cold": "{threshold} Soğukta {freeze} sn dondurur.",
+    "op_shards": " Donmuş düşman ölünce her biri {damage} hasar veren {shards} parça fırlatır.",
+    "op_nova": " Düşman donunca {radius} karo çevresindeki düşmanları da dondurur.",
+    "op_charge": "{max} Yükte +{burst} elektrik hasarı verir ve {stun} sn şok uygular.",
+    "op_poison": "{dur} sn boyunca saniyede {dps} hasar vererek zehirler.",
+    "op_stacks": " En fazla {stacks} yığın biriktirir.",
+    "op_heal_supp": " İyileşmeyi %{pct} azaltır.",
+    "op_contagion": " Ölümde zehir yığınlarının %{pct} kadarını bulaştırır.",
+    "op_wet": "{dur} sn ıslatır.",
+    "op_shred": "Zırhı {dur} sn boyunca %{pct} azaltır.",
+    "op_blind": "{dur} sn kamaştırır.",
+    "op_lit": "Alınan hasarı {dur} sn boyunca %{pct} artırır.",
+    "op_mana_mark": "{dur} sn işaretler; bu düşmana verilen gerçek hasarın %{pct} kadarını gelir bütçesine gönderir.",
+    "op_crystal": " Ölümde +{count} mana taşı düşürür.",
+    "op_stun": "{dur} sn sersemletir.",
+    "op_bleed": "{dur} sn boyunca gidilen karo başına {damage} kanama hasarı verir.",
+    "op_intensity": " Yoğunluğu en fazla {max} kata çıkarır.",
+    "op_rupture": " Tam yoğunlukta {damage} hasar veren yırtılma uygular.",
+    "op_push": "{distance} karo geri iter.",
+    "op_siphon": "Bu olaydaki hasarın %{pct} kadarını manaya çevirir.",
+    "op_chain": "{hops} ek düşmana seker; her sekmede hasar ×{power} ile çarpılır.",
+    "op_pierce": "{count} ek düşmanı ×{power} hasarla deler.",
+    "op_area": "{radius} karo içindeki düşmanlara %{pct} hasar verir.",
+    "op_fragments": "Yakındaki düşmanlara {count} parça fırlatır; her biri tetikleyen isabetin %{pct} hasarını verir.",
+    "op_meteors": "{count} küçük meteor düşürür; her biri tetikleyen isabetin %{pct} hasarını verir.",
     "lava_pool": "lav birikintisi",
-    "op_field": "{kind}, {dur} sn sürer: her saniye {effects}.",
-    "op_armor": "golem %{pct} az hasar alır",
+    "op_field": "{dur} sn süren {kind} oluşturur. Her saniye: {effects}",
+    "op_armor": "Golem %{pct} daha az hasar alır.",
     "title_grafts": "  · {count} aşı, derinlik {depth}",
     "ability_locked": "  🔒 {ability} ({unlock} açılır)",
     "ability_line": "• {ability}: {desc}",
@@ -498,17 +500,44 @@
     "cost_note": "Rünler mana ile alınır ve birleştirilir; kuleler mana taşıyla kurulur.",
     "locale_load": "Cannot load rune locale: {path}",
     "locale_invalid": "Invalid rune locale: {path}",
-    "op_mini": "{kind}{life}: {effects}; bu aşıdan kule başına aynı anda en fazla 1 tane; önceki bittikten sonra, en fazla {icd} sn arayla.",
+    "op_mini": "{kind}{life} çağırır. {effects} Bu aşıdan kule başına aynı anda en fazla 1 tane bulunur; önceki bittikten sonra en çok {icd} sn’de bir çağırır.",
     "op_mini_life": " {life} sn",
-    "op_off_carrier": " (taşıyıcı dışı: en çok {icd} sn'de bir)",
-    "op_mini_meteor": "{kind}: {effects}; {delay} sn sonra çarpar; bu aşıdan kule başına aynı anda en fazla 1 bekleyen çarpma, en fazla {icd} sn arayla.",
+    "op_off_carrier": " En çok {icd} sn’de bir uygulanır.",
+    "op_mini_meteor": "{kind} çağırır. {effects} {delay} sn sonra çarpar; bu aşıdan kule başına aynı anda en fazla 1 çarpma bekleyebilir ve en çok {icd} sn’de bir çağrılır.",
     "op_field_limits": " Kule başına toplam en fazla {cap} alan; sınırda yeni alan en eskisinin yerini alır. Bu aşıdan doğan alanlar üst üste hasar vermez. {cadence}",
     "op_field_event": "Her tetikleyen olayda oluşur; ek bekleme süresi yoktur.",
     "op_field_icd": "Bu aşı en fazla {icd} sn arayla alan oluşturur.",
     "mana_graft_note": " Buraya aşılandığında taşıyıcı yeteneğin hasarını da manaya çevirir.",
     "summary_line": "{source}: {effect}",
     "summary_graft": "Aşı · {source}",
-    "summary_more": "Denetçide {n} ek etki var."
+    "summary_more": "{n} ek dal için rünü incele.",
+    "story_charge": "Her {n} elektrik isabetinde aşırı yük boşalır.",
+    "story_cold": "Her {n} soğuk birikiminde düşman donar.",
+    "story_poison": "Zehir {n} yığına ulaşınca:",
+    "story_bleed": "Kanama {n} yoğunluğa ulaşınca:",
+    "story_target_SpawnFragments": "Her parça yakındaki bir düşmana çarpar:",
+    "story_target_ChainTransfer": "Sekilen her düşmanda:",
+    "story_target_Pierce": "Delinen her düşmanda:",
+    "story_target": "Ulaşılan her ek düşmanda:",
+    "story_no_call": "Yalnız {ability} seçildi: {rune} çağrılmaz.",
+    "story_no_summon": "Yalnız {ability} seçildi: {rune} çağrılmaz.",
+    "story_locked": "{ability} yok: {rune} bunu G{grade} seviyesinde açar.",
+    "story_effect": "{source}: {effect}",
+    "op_summon_volcano": "{life} sn yaşayan volkan çağırır; her {period} sn’de {count} lav topu fırlatır.",
+    "op_summon_golem": "{life} sn yaşayan, {hp} canlı golem çağırır; her {period} sn’de yumruk atar.",
+    "op_summon_hive": "{life} sn yaşayan, en çok {count} böcekli kovan çağırır; her {period} sn’de bir böcek çıkarır.",
+    "op_meteor_call": "Her {period} sn’de meteor çağırır; meteor {delay} sn sonra düşer.",
+    "story_unpicked": "Yalnız {ability} seçildi: {excluded} eklenmez.",
+    "op_chain_one": "{hops} düşmana daha seker; her sekmede ×{power} hasar verir.",
+    "op_target_icd": " Her hedefi en çok {icd} sn’de bir etkiler.",
+    "story_immediate": "Ayrıca tetikleyen hedefte: {effect}",
+    "story_attack": "Çağrının her saldırısında ayrıca: {effect}",
+    "slot_trigger_field_enter": "Düşman alana girince aşılar tetiklenir.",
+    "slot_trigger_field_exit": "Düşman alandan çıkınca aşılar tetiklenir.",
+    "op_golem_slam": " Her {n} yumrukta, {r} karo içindekilere yumruk hasarı veren yer darbesi vurur.",
+    "op_hive_brood": " Böcekler öldürdükçe en çok 2 ek böcek doğurur.",
+    "op_hive_focus": " Böcekler saldırılarını işaretli düşmana odaklar.",
+    "story_charge_stacks": "{n} Yük birikince aşırı yük boşalır."
   },
   "status_ops": {
     "frozen": "frozen",
@@ -524,6 +553,19 @@
     "MeteorCall": "MeteorCall"
   },
   "ui": {
+    "camp_name": "Düşman kampı {n}",
+    "camp_none": "Yok",
+    "camp_wave": "Dalga {n}",
+    "camp_wave_next": "Sonraki dalga {n}",
+    "camp_waiting": "Bekliyor",
+    "camp_sending": "Birlik gönderiyor",
+    "camp_exhausted": "Birlikleri tükendi",
+    "camp_kind_normal": "Asker",
+    "camp_kind_fast": "Koşucu",
+    "camp_kind_brute": "İri birlik",
+    "camp_kind_boss": "Baş düşman",
+    "camp_total": "İçerideki birlik: {n}",
+    "camp_next": "Sıradaki kamp: {name}",
     "ability_locked_at": "G{g} seviyesinde açılır.",
     "ability_no_donors": "Henüz verici yok — bu yeteneğin yuvasına bir rün bırak.",
     "build": "İNŞA",
@@ -752,13 +794,13 @@
     "body_use": "Seçip keşfedilmiş boş yapı hücresine tıklayarak ücretsiz yerleştir. Eşit veya düşük nadirlikte kuleye bırakarak gövdeyi değiştir; rünler ve ilerleme korunur.",
     "body_place_hint": "Kule gövdesini yerleştir / yükselt",
     "body_tip_inv": "Gövdeyi seç, ardından yapı hücresine veya kuleye tıkla. Yerleştirmek veya değiştirmek için sürükle.",
-    "pack_kind_tower_sharpshooter": "Keskin Nişancı Kulesi",
-    "pack_kind_tower_volley": "Salvo Kulesi",
-    "pack_kind_tower_siege": "Kuşatma Kulesi",
-    "pack_kind_tower_nova": "Nova Kulesi",
-    "pack_kind_tower_focus": "Odak Kulesi",
-    "pack_kind_tower_trapper": "Tuzakçı Kulesi",
-    "pack_kind_tower_any": "Herhangi Kule",
+    "pack_kind_tower_sharpshooter": "Uzakgöz",
+    "pack_kind_tower_volley": "Yaylım",
+    "pack_kind_tower_siege": "Kuşatma",
+    "pack_kind_tower_nova": "Dalga",
+    "pack_kind_tower_focus": "Kavur",
+    "pack_kind_tower_trapper": "Kapan",
+    "pack_kind_tower_any": "Herhangi kule",
     "merchant_no_effect": "Yerleştirilmiş kuleler henüz bu temayı kullanamıyor.",
     "tab_towers": "Kuleler",
     "armory": "Cephanelik",
@@ -848,6 +890,15 @@
     "passive_field_icd": "bekleme (sn)",
     "passive_field_shards": "donmuş ölüm parçaları",
     "passive_field_fragments": "çarpma parçaları",
-    "passive_field_pierce": "ek delinen hedef"
+    "passive_field_pierce": "ek delinen hedef",
+    "merchant_tower_smith": "Kule Ustası",
+    "merchant_runesmith": "Rün Ustası",
+    "merchant_charm_seller": "Tılsımcı",
+    "merchant_pack_trader": "Paket Tüccarı",
+    "merchant_artifact_keeper": "Artefakt Bekçisi",
+    "merchant_passives": "Pasifler",
+    "merchant_recruit": "Kaleye kat",
+    "merchant_joined": "Katıldı",
+    "merchant_restock_in": "{n} dalga sonra yenilenir"
   }
 }

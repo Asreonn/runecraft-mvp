@@ -159,11 +159,12 @@ func _run() -> void:
 				k += 1
 			spawn_t += interval
 		while not queue.is_empty() and queue[0][0] <= game.now:
-			var q = queue.pop_front()
-			game._spawn(q[1])
+			var q = queue[0]
+			if not game.try_spawn(q[1], start_s):
+				break
+			queue.pop_front()
 			var e = game.enemies.back()
 			e.base_speed *= speed_mult
-			e.s = start_s
 			e.set_meta("born", game.now)
 			spawned += 1
 		await process_frame

@@ -2,7 +2,7 @@ extends "res://tests/run_all.gd"
 ## Large world + exploration checks, with a real renderer and window size (also runs --headless for logic):
 ##   gamescope --backend headless -w W -h H -- godot --path . --resolution WxH --script res://tests/world/run_world.gd -- [--shots DIR] [--cam 45|30|dynamic]
 ## Covers: start area explored, the camera never explores, nothing of unexplored cells is drawn (terrain, props,
-## enemies, rift), fog covers every unexplored cell, entries do not move with exploration, the scout wisp
+## enemies, camps), fog covers every unexplored cell, entries do not move with exploration, the scout wisp
 ## explores (over water and plateaus), towers never target fogged enemies, mouse → cell mapping at this aspect,
 ## camera view stays inside the world, save / load of exploration (v3), v2 saves load on the classic map,
 ## corrupt exploration data is rejected.
@@ -65,7 +65,7 @@ func _world_run() -> void:
 	_done()
 
 
-## Captures only: the wisp explores the wave-1 entry, then enemies rise out of the rift and walk the explored route.
+## Captures only: the wisp explores the wave-1 entry, then enemies depart the camp and walk the explored route.
 func _wave_shots() -> void:
 	var g = await fresh_game()
 	var rt = g.world_rt
@@ -75,13 +75,13 @@ func _wave_shots() -> void:
 	for _i in 12:
 		rt.process(0.1, 0.0)
 		await process_frame
-	check(rt.rift.visible, "rift visible once its entry cell is explored")
+	check(g.camps.nodes[0].visible, "camp visible once its entry cell is explored")
 	g.cam_rig.focus(g.cell_world(ec), 18.0)
 	g.cam_rig.snap_now()
 	g.paused = false
 	g.start_wave()
 	await _wait(0.6)
-	await _shot("rift_emerge")
+	await _shot("camp_departure")
 	check(not g.enemies.is_empty() and g.enemies[0].visible, "enemies at an explored entry are drawn from the start")
 	await _wait(2.5)
 	await _shot("enemies_on_route")
@@ -226,7 +226,8 @@ func _leak_checks(g, rt) -> void:
 			if not rt.vis.is_explored(c) and not rt.fog.covers(c):
 				uncovered += 1
 	check(uncovered == 0, "fog covers every unexplored cell", str(uncovered))
-	check(rt.rift.visible == rt.vis.is_explored(rt.entry_cell(maxi(1, g.wave + 1))), "entry rift drawn only when its cell is explored")
+	for camp in g.camps.camps:
+		check(g.camps.nodes[int(camp.id)].visible == rt.vis.is_explored(camp.cell), "camp drawn only when its cell is explored: %d" % camp.id)
 
 
 func _mouse_checks(g) -> void:

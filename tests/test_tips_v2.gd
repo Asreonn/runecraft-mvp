@@ -95,6 +95,29 @@ func _state_checks(g, t) -> void:
 	tips.update(0.3, Vector2(-100, -100))
 	t.check(not hud.tip.visible and tips.nested.is_empty(), "pointer departure closes branch")
 	tips.set_alt(false)
+	# inspector caption: hovering a keyword FIRST and pressing Alt afterwards opens it (AM4)
+	var caption: RichTextLabel = hud.inspector.detail
+	hud.inspect(g.rl.parse("fire3"))
+	await t.process_frame
+	hud.tips.close_all()
+	caption.meta_hover_started.emit("kw:burn")
+	t.check(not hud.tip.visible or not tips.locked, "hovering a caption keyword without Alt opens nothing locked")
+	tips.set_alt(true)
+	await t.process_frame
+	t.check(tips.locked and hud.tip.visible and hud.tip_owner == caption, "Alt pressed while already on a caption keyword opens and locks its tip")
+	caption.meta_hover_ended.emit("kw:burn")
+	caption.meta_hover_started.emit("kw:trail")
+	await t.process_frame
+	t.check(tips.locked and hud.tip_text.text == preload("res://ui/keyword_text.gd").definition("trail"), "with Alt held, moving to another caption keyword switches the tip")
+	hud.tip_text.meta_hover_started.emit("kw:field")
+	await t.process_frame
+	t.check(tips.nested.size() == 1 and hud.tip_text.text == preload("res://ui/keyword_text.gd").definition("trail"), "a keyword inside the open tip opens a nested tip and keeps the parent")
+	tips.set_alt(false)
+	caption.meta_hover_ended.emit("kw:trail")
+	tips.set_alt(true)
+	t.check(not hud.tip.visible, "Alt after leaving the keyword opens nothing")
+	tips.set_alt(false)
+	hud.inspector.hide_inspector()
 	t.check(not hud.tabs.has("menu") and hud.menu_button.icon == UISkin.tex("icon_menu"), "menu button replaces tab")
 	g.paused = false
 	hud.menu_button.pressed.emit()
@@ -129,7 +152,7 @@ func _state_checks(g, t) -> void:
 	hud.refresh()
 	await t.process_frame
 	var ring = hud.tower_ring
-	t.check(ring.buttons.size() == 3 and ring.buttons[0].icon == UISkin.tex("icon_act_remove") and ring.buttons[1].icon == UISkin.tex("icon_act_sell") and ring.buttons[2].icon == UISkin.tex("icon_link"), "Remove/Sell/Add passive actions without Inspect")
+	t.check(ring.buttons.is_empty() and hud.card_ui.remove_btn.icon == UISkin.tex("icon_act_remove") and hud.card_ui.sell_btn.icon == UISkin.tex("icon_act_sell"), "Remove rune and Sell on the tower card, no world buttons (AM12)")
 	t.check(ring.get_children().all(func(child): return not child is PanelContainer), "no name plate")
 	t.check(hud.tower_card.visible and not hud.tower_name.text.is_empty(), "automatic bottom-left tower identity")
 	g.start_wave()

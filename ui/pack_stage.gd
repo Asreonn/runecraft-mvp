@@ -164,7 +164,7 @@ func sync() -> void:
 		front.hide()
 		var back: TextureRect = TextureRect.new()
 		back.name = "Back"
-		back.texture = V8.tex("pack12_" + str(pack.quality))
+		back.texture = V8.tex("pack13_" + str(pack.quality))
 		back.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		back.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		back.mouse_filter = Control.MOUSE_FILTER_IGNORE

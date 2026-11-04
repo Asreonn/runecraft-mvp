@@ -34,10 +34,10 @@ Status labels used here and in `TODO.md`:
 | 11 | **Rune readability (UI v6):** the rune is shown as a **radial stone tree** — the main rune in the middle, its abilities on an engraved glyph ring, donor runes branching outward through carved grooves, nested donors further out. The Craft tab shows abilities + direct donors; the floating Inspector shows the whole recipe. No metadata subtitles ("14 runes · depth 3"). **Grade reads like loot rarity**: the slot behind the rune glows grey / green / blue / purple / gold (G1–G5). Rune icons are renders of the in-game 3D voxel runes. | decided by the user's feedback; implemented |
 | 12 | **Rune Mechanics v2** (user brief 2026-11-01): unlimited grafts and nested donors stay; numeric power falls with **depth ×0.72** per graft level and with **width**: on one event (or one sub-event slot) grafted contributions of the same effect family are ranked strongest first and scaled **×0.75^rank**, with **no floor**. Host ops are never scaled; utility statuses keep strongest-wins; **activation is separate from power** (hop / pierce / fragment counts, durations, radii never scale). Propagators get one extra generation per authored recipe level (hard cap 8), propagation stops when the event budget is spent, and every target of a propagator receives its payload before nested sub-events run. Details: `RUNE_MECHANICS.md` §5, measurements `reports/mechanics_v2_measure.md`. | decided (brief); implemented in Godot and the Python reference, tested; numbers provisional |
 | 13 | **Large world** (user brief 2026-11-01): 64×64 deterministic world (configurable, `data/world_v1.json`), castle near one edge, one long precomputed route (2.6–4.2 × width), 1–2 rivers with bridges, 4–9 plateaus, mountains, forests, explorable side regions and future content points (merchant / chest / event ids). The **classic 22×14 map stays available** (`--world classic`; old v1/v2 saves load on it). | decided (brief); implemented, 300/300 seeds valid |
-| 14 | **Enemy entries:** the whole route is precomputed; wave n enters at a fixed distance from the castle that depends only on the wave number (24 → 34 → 46 → 60 → 76 → 96 tiles at waves 1 / 4 / 7 / 10 / 14 / 18). **Exploration never moves an entry.** Enemies under fog are simulated but not drawn; at an explored entry they rise out of a visible rift. | implemented; stage distances provisional |
+| 14 | **Enemy entries:** the whole route is precomputed; wave n enters at a fixed distance from the castle that depends only on the wave number (24 → 34 → 46 → 60 → 76 → 96 tiles at waves 1 / 4 / 7 / 10 / 14 / 18). **Exploration never moves an entry.** Enemies under fog are simulated but not drawn. **AM10 supersedes the single moving rift:** the stage entries are permanent camps; unlocked camps partition each wave and send front → rear (see AM9–AM10 below). | implemented; stage distances provisional |
 | 15 | **Fog of war v1:** exploration is a data layer (unexplored / explored; "currently visible" reserved) separate from its drawing. Look per the user's feedback: a **flat, opaque, minimal slab** with soft tile-by-tile mist tones; only the **border moves** (edge tiles heave as 2×2 blocks, small cubes bubble up). Unexplored terrain, path, props and content are not drawn at all. Only the **scout wisp** (right-click the ground with nothing selected) and the start area explore; the camera never does. **Towers target only explored cells** (Claude's choice; a restriction, not a bonus — confirm or change). | implemented; the tower rule awaits confirmation |
 | 16 | **Every graft works** (user, 2026-11-01: "summons can't be grafted … make everything possible, but not too strong"). Nothing is rejected for compatibility any more. **Grafted summons** (Volcano, Golem, Hive, Meteor) arrive as **mini summons** at the event's target: half lifetime, half damage (the donor's own Damage of that ability after depth / carrier falloff), volcano 1 blob, hive 1 beetle, golem without slam; one per graft node at a time (cooldown = life + 2 s, meteor 2 × period). A family the carrier does not natively allow (push on a burn tick, pierce on a tick, chain on stone skin, …) runs **off-carrier**: damage / control numbers ×0.5 and at most once every 2 s per tower and graft node. Measured (Python, no-kill wave): a G5 mini summon on Fire G3 adds +1.5 … +4.6 DPS, 7–21 % of the same rune as a native host. Principle 3 ("the vehicle never travels") now has this one exception. Spec: `graft_everywhere`. | decided by the user; implemented in Godot and the Python reference, compiler parity 714/714, tested |
-| 17 | **Faster, more crowded pace** (user, 2026-11-02: "more enemies, faster towers, higher stack requirements, the same balance, more to look at"). In data `scale`: tower attack ×2, power of each attack ×0.40, enemies per wave ×1.5, enemy HP ×0.67. Thresholds ×1.5, except Ice: Ice cold threshold 3 → **4** (the research's 5 broke freeze combos); Electric charge 3 → 5; Poison stacks and Blood intensity ×1.5. Burn, poison and bleed damage per second are compensated. Waves arrive in packs of one kind (decision W01). Research: `docs/research/scale_v1/REPORT.md`, 1,984 waves. Balance stays close on average (kill rate within 3.8 points), not per setup. Frame rate in the late-game stress test: iGPU 65 → 45 fps (accepted "for now"), NVIDIA 260 → 287 fps. The Python reference does not model `scale`; it is a Godot runtime layer. | decided by the user; implemented; tested |
+| 17 | **Faster, more crowded pace** (user, 2026-11-02: "more enemies, faster towers, higher stack requirements, the same balance, more to look at"). In data `scale`: tower attack ×2, power of each attack ×0.40, enemies per wave ×1.5, enemy HP ×0.67. Thresholds ×1.5, except Ice: Ice cold threshold 3 → **4** (the research's 5 broke freeze combos); Electric charge 3 → 5; Poison stacks and Blood intensity ×1.5. Burn, poison and bleed damage per second are compensated. The W01 kind order and authored timing remain; **AM9 makes every release lane-admitted** (see below). Research: `docs/research/scale_v1/REPORT.md`, 1,984 waves. Balance stays close on average (kill rate within 3.8 points), not per setup. Frame rate in the late-game stress test: iGPU 65 → 45 fps (accepted "for now"), NVIDIA 260 → 287 fps. The Python reference does not model `scale`; it is a Godot runtime layer. | decided by the user; implemented; tested |
 | 18 | **Economy principle** (user, 2026-11-02): investing in Mana is a strong strategic choice, never a tax required to reach the end. A player without Mana can still build strong setups; a Mana player gives up early combat power for more combinations later. The economy exists to force interesting decisions on the way to the late-game power fantasy, not to block it. Targets: income multiplier versus a no-Mana player of ×1.7 / ×2.1 / ×2.5 for 1 / 2 / 3 Mana investments; a no-Mana player earns roughly 12,000–15,000 mana by wave 25 (first target). Mana marks keep converting other towers' damage, limited by the damage dealt to the marked enemy and by an income budget, with diminishing returns; several Mana grafts never convert the same damage twice. Kills and wave completion pay more, passive income less; early wave calls are never penalised. Measurements use a real purchase flow with a castle that can fall. | decided; in progress (TODO §R) |
 | 19 | **Closed and pending mechanics** (user, 2026-11-02): **M02 is cancelled for good** — a frozen death never starts a new root event by itself; chains stay limited by the recipe structure and the event budget (do not ask again). **T02 is closed**: the proposal to lower Poison G5's max stacks (5 → 3) is rejected; the cap keeps its pre-pace base 5, which decision 17's stack scaling (×1.5) makes **8** in data (reconciled in decision 20). **T01 waits**: the old ice numbers are not applied; first measure the real trigger rates and freeze durations of ice combos under the current pace (threshold 4) and M01. **M09 is approved** as infrastructure: field enter/exit events usable by future rune abilities; existing fire/ice/other fields are not rewired to it; no new rune or UI. **Tower class icons**: one Penpot icon per class showing its attack character. **Economy v2 values are kept**: one Mana investment ×1.64 is inside the wanted ×1.5–2 band; three investments need not reach ×2.5; before any new numbers, study net return, lost defence and affordable builds. No new numbers for economy, ice or combat scale without test results. |
 | 20 | **Passive decisions and the Poison G5 cap** (user, 2026-11-02, from `docs/research/passive_v2/REPORT.md`). **Echo T3** alternates 5 / 4 attacks (twice in 9); T1 / T2 / T4 / T5 stay 6 / 5 / 4 / 3 (`echo.cycle` in `data/towers_v1.json`). The rhythm is deterministic from the tower's attack count, which saves now store (older saves start at 0, so a load never gives an early Echo). **Echo on damage-over-time** no longer keeps a doubled program for the status' life: burn / poison / bleed store the canonical program, and an Echo application leaves **one** deferred right for the next natural tick (bleed: the next walked tile; fire trail: the next trail's first field delivery). The right lives until that application's own end, is not stacked or extended by another Echo or by refreshes, and ICD / budget rejections use it up; immediate events of the Echo application (threshold, rupture) still repeat at once. **Breaking Point on poison** lowers only the threshold (`stack_threshold`); the stack cap stays the compiled `max_stacks` (cold / charge / bleed unchanged: their cap is their threshold). **Poison G5 max stacks = 8** is kept: decision 17 scaled the base 5 by ×1.5; T02 was the rejected 5 → 3 cut and is not reopened. Threshold and cap are separate numbers: never change both by accident. Tests: `tests/test_passive_v2.gd` (Echo rhythm and save, Echo-DoT acceptance N / E 3 / 4 / 5 → 4 / 5, ten seconds 11 grafts, Breaking Point G1 … G5). | decided by the user; implemented in Godot (the Python reference has no tower passives); tested |
@@ -465,3 +465,86 @@ nadirlik kendi renginde iner.
   yüzey ortası ve dudaklar doğal boyutta tekrar eder, hiçbir benekli yüzey sündürülmez. Yeni
   yüzeyler tekrar edilebilir orta bölgeyle Penpot'ta üretilir (ör. `tab12_on/off`).
 - **Derece ışığı** (karar 11) tüm rün/kule/pasif yuvalarında zorunludur.
+
+
+### AM9–AM10 — Düşman şeritleri ve kamplar (2026-11-04, c1 çalışma kopyası)
+
+**Kullanıcı kararı:** modeller ayrık ve daha küçük olsun; yol üzerinde birkaç şerit,
+alan rünlerinin anlamını koruyan yoğunluk; doğuş noktaları sıralı çalışan kamplar,
+sağ altta kamp incelemesi. GPU kabulü Claude'da bekliyor.
+
+**Uygulanan geçici seçim:** tek karo (2 dünya birimi) yolda **3 şerit**;
+yanal konum −0,16 / 0 / +0,16 karo, kaynak model ölçeğine **×0,28**.
+Minimum merkez aralığı 0,16 karo; büyük gövdelerde iki çevrel çemberin toplamı
++0,02 karo. Köşelerde 0,4 karoluk kuadratik dönüş ve türevin normali kullanılır.
+`s` ve `path_point(s)` merkez yol ilerlemesi olarak kalır. Vuruş, zincir ve
+alan sorguları gerçek yanal konumu görür; meteor/hücre alanları mevcut hücre
+hedeflemesini korur. İtme de süpürülmüş boşluk kontrolünden geçer; kanın
+hareket hasarı yalnız gerçekleşen `s` mesafesini sayar.
+
+W01 zamanlaması **şerit farkındalıklı** tutulur: boş şerit yoksa birlik
+kampın içinde kalır, çıkış kuyruğu ve kamp sayacı birlikte azalır. Öndeki
+birlikten daha hızlı bir birlik başka şeritte ilerleyebilir; aynı şeritte
+sıraya girer. Otomatik şerit değiştirme yoktur. Dalga tür/adet, temel HP,
+hız ve taş sayıları, rün yarıçapları ve ortak mekanik spec'i değişmez.
+Bu trafik/yerleşim katmanı, karar 17'deki runtime ölçek gibi Python rün
+referansında yoktur; derleyici paritesi değişmez.
+
+Büyük dünyada mevcut 1/4/7/10/14/18 aşama girişleri sabit kamplardır.
+Dalga n'de açılmış kamplar, dalganın aynı sıralı listesini eşit sayıya yakın
+ardışık dilimler olarak paylaşır. Kale tarafındaki kamp önce gönderir;
+iç rezervi bitince arkadaki başlar (yürüyenlerin ölmesi beklenmez).
+Keşif bu sırayı veya girişleri değiştirmez; sis altındaki kamplar çizilmez
+ve seçilmez. Klasik haritada tek kamp, gerçek `map.spawn` hücresinde bütün
+dalgayı gönderir. Dalga bittiğinde rezervler sonraki dalga için hazırlanır.
+Kart mevcut Penpot taş panelini kullanır, sağ alta sabittir; EN/TR eşittir.
+
+Kayıt hâlâ **yalnız dalgalar arasında**, v7'ye eklenen isteğe bağlı `camps`
+alanıyla tamamlanan/sonraki dalgayı saklar. Rezerv, sıra ve bekleme durumları
+aynı seed + dalgadan yeniden kurulur. Eski kayıtta alan yoksa aynı hazırlık
+uygulanır; eşya/para taşınması yoktur. Çatışma ortası `serialize()` mevcut
+kesilmiş dalgayı tekrar oynatma sözleşmesini korur; yarım rezerv kaydetmez.
+
+**Ölçüm ile karar ayrı:** `tools/enemy_lane_probe.gd` aynı seed ve 1/5/11/20
+dalgalarını öldürmesiz, tüm hedef merkezlerine 0,25 sn arayla sanal AoE
+uygulayarak önce/sonra kıyaslar; mevcut 11 alan yarıçapı, vuruş sayısına
+göre ağırlıklı ortalamada ±%15 kabulüne tabidir. Dalga bazında sapma olabilir;
+tam rapor `docs/reports/enemy_lanes.md`. Bu, her kule kombinasyonunun dengesi
+veya GPU görsel kabulü değildir. Çubuklar kompaktlaştırılır; dört kamera
+köşesi ve 8/24/40 yakınlaştırmada ekran dikdörtgenleri çakışınca yukarı alınır.
+
+## AM8 — Kaleye katılan tüccarlar ve ayrı havuzlar (2026-11-04, c2 görev kopyası)
+
+**Kullanıcı kararı:** Keşfedilen tüccarlar kaleye katılabilir, mevcut ‹ › / sayfa
+seçicisiyle açılır ve kendi ürün/nadirlik havuzlarını taşır. Kale genel mağaza
+olarak kalır. Alt yardımcı açıklamalar yoktur; nadirlik kartta yalnız renktir.
+Artefakt satıcısı geleceğe ayrılmıştır, sahte artefakt üretilmez.
+
+**Uygulandı, öneri olan kurallar:** İlk ziyarette “Kaleye kat” ücretsiz sözleşmedir
+(`data/merchants_v1.json`, `provisional: true`). Katılmayan gezgin mevcut üç dalgalık
+ziyaretini sürdürür. Katılan tüccarın teklifleri ve alınmış yuvaları aynen kalır;
+yol tezgâhı kapanır, kale seçicisinden kalıcı erişilir. Kule/rün ustası iki,
+tılsımcı üç, paketçi bir tamamlanan dalgada yalnız **satılmamış** teklifleri
+aynı ürün türü, derece, paket boyutu ve taş fiyatıyla yeniler. Rün fiyatları
+mevcut rün kimliği ve alım sayacından canlı hesaplanır; alınan rünün ödenmiş
+fiyatı ayrıca korunur. Satılan yuva tekrar
+ürün vermez. Bu, yeni sınırsız arz eklemeden kalıcı uzmanlaşma önerisidir;
+normal, tükenen stokları tekrar doldurma için kullanıcı denge kararı gerekir.
+
+Veri ürün ağırlıklarını stok boyuna paylaştırır; her uzman tanımlayıcı ürününü
+mutlaka alır. Paketlerin alt havuzu da uzmana göre kule / pasif / genel olabilir.
+Fiyat çarpanları veridedir. Yeni ziyaretlerin toplam **taş fiyat kotası**, aynı
+seed/POI'nin eski ziyaret kotasına tam eşitlenir; farkı yalnız paket fiyatları
+paylaşır. Bu fiyat kotası eşitliğidir, aynı savaş gücü veya eşya sayısı iddiası
+**değildir**. Yeni rün tekleri mana kullanır: mevcut G1 alım artışı + bütün
+birleştirme ücretleriyle fiyatlanır ve alım sayacına gereken G1 adedi eklenir.
+Kalenin sınırsız G1/kule rafı, dalgalık paketleri, gelir ve mekanik sayıları değişmez.
+Öncesi/sonrası ölçüm ve kabul sınırları `research/merchant_pools/REPORT.md` içindedir.
+
+**Kayıt:** Üst biçim v7 kalır; tüccara eklenen `archetype`, `joined`,
+`joined_wave`, `restock_wave`, `stock_cycle` alanları doğrulanır. Eski v6/v7
+ziyaretlerine arketip ve katılmamış durumu eklenir; teklifler, fiyatlar, sold
+bayrakları ve ödenmiş paket seçenekleri yeniden üretilmez. Eski ürün türleri
+kazanılmış teklif olarak korunur; arketip dışındaki eski bir tek ürün de
+satılmamış yenilemede aynı tür/derece kalır. v5 ve öncesinin mevcut geçişi korunur.
+Başsız kabul görsel kabul değildir; beş viewport GPU incelemesi Claude'a kalır.

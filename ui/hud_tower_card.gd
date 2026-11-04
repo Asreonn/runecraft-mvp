@@ -1,6 +1,7 @@
 extends RefCounted
-## Selected-tower card (bottom left): socket, name, DPS / mana. Remove / Sell and passive slots live below
-## the selected tower; the full rune inspector remains available by right-clicking its socket.
+## Selected-tower card (bottom left): socket, name, DPS / mana, passive slots and the tower actions Remove rune / Sell
+## (user, 2026-11-04: actions belong in this inspect panel, not in the world under the tower); the full rune inspector
+## remains available by right-clicking its socket.
 ## Part of the HUD, split out of hud.gd: hud.gd keeps every public member (tests, game.gd and the inspector use
 ## them), this file holds the code that builds / updates them through `hud`.
 
@@ -22,6 +23,8 @@ var class_icon: TextureRect
 var class_label: Label
 var rarity_label: Label
 var passive_slots: Array = []
+var remove_btn: Button
+var sell_btn: Button
 
 
 func _init(h) -> void:
@@ -64,6 +67,14 @@ func _tower_card() -> void:
 	rarity_label = S.label("", 12)
 	rarity_label.visible = false
 	class_row.add_child(rarity_label)
+	remove_btn = _action("icon_act_remove", "stone", func(t): hud.game.unsocket(t), func(_t): return T.t("remove"))
+	class_row.add_child(remove_btn)
+	sell_btn = _action("icon_act_sell", "danger", func(t): hud.game.sell_tower(t), func(t): return T.t("sell_refund", {"n": hud.game.economy.tower_refund(t)}))
+	sell_btn.custom_minimum_size = Vector2(70, 30)
+	sell_btn.icon_alignment = HORIZONTAL_ALIGNMENT_LEFT          # icon + refund text side by side (centred icon hides text)
+	sell_btn.add_theme_constant_override("h_separation", 4)
+	sell_btn.add_theme_font_size_override("font_size", 13)
+	class_row.add_child(sell_btn)
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 16)
 	layout.add_child(h)
@@ -150,6 +161,28 @@ func _tower_card() -> void:
 	h.add_child(passives)
 
 
+func _action(icon: String, kind: String, act: Callable, tip: Callable) -> Button:
+	var b := Button.new()
+	preload("res://ui/style_v8.gd").skin_button(b, kind)
+	b.custom_minimum_size = Vector2(30, 30)                      # no taller than the title row: the card never overflows
+	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	b.icon = UISkin.tex(icon)
+	b.expand_icon = true
+	b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	b.vertical_icon_alignment = VERTICAL_ALIGNMENT_CENTER
+	b.add_theme_constant_override("icon_max_width", 16)
+	b.focus_mode = Control.FOCUS_NONE
+	b.pressed.connect(func():
+		var t = hud.game.selected_tower
+		if t != null and is_instance_valid(t):
+			act.call(t))
+	b.mouse_entered.connect(func():
+		var t = hud.game.selected_tower
+		if t != null: hud.show_tip(tip.call(t), b))
+	b.mouse_exited.connect(func(): hud.hide_tip(b))
+	return b
+
+
 func refresh(t) -> void:
 	class_icon.texture = UISkin.tex("icon_cl_" + str(t.tower_class))
 	class_label.text = T.t("class_" + t.tower_class)
@@ -161,6 +194,8 @@ func refresh(t) -> void:
 	for i in passive_slots.size():
 		passive_slots[i].locked = i >= t.passives.size()
 		passive_slots[i].set_node(t.passives[i] if i < t.passives.size() else null)
+	remove_btn.disabled = t.rune == null
+	sell_btn.text = "+%d" % hud.game.economy.tower_refund(t)
 	hud.tower_info.visible = true
 	hud.tower_info.tooltip_text = ""
 	if hud.tip_owner == hud.tower_info:

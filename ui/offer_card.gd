@@ -20,11 +20,11 @@ var locked: bool = false:
 		locked = value
 		disabled = dim or locked
 
-func setup(value: Dictionary, cost: int, base: bool = false) -> void:
+func setup(value: Dictionary, cost: int, base: bool = false, currency: String = "stones") -> void:
 	item = value.duplicate(true)
 	card_face = CardV8.new()
 	card_face.name = "CardFace"
-	card_face.setup(item, cost)
+	card_face.setup(item, cost, currency)
 	custom_minimum_size = card_face.base_size
 	size = custom_minimum_size
 	size_flags_horizontal = Control.SIZE_SHRINK_CENTER
@@ -40,7 +40,7 @@ func setup(value: Dictionary, cost: int, base: bool = false) -> void:
 	type_label.hide()
 	add_child(type_label)
 	set_meta("card_type", card_face.kind)
-	set_meta("texture_key", "card8_passive_" + str(item.tier) if item.has("passive") else "card8_tower_" + str(item.get("rarity", "common")))
+	set_meta("texture_key", card_face.get_meta("texture_key"))
 	pressed.connect(func() -> void:
 		if on_click.is_valid(): on_click.call(false))
 	mouse_entered.connect(_show_tip)

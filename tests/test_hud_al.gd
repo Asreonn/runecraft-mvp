@@ -1,6 +1,6 @@
 extends RefCounted
 ## AL (2026-11-03): full-width top tabs, merchant selector (one merchant at a time, tab → castle), runes first,
-## pack12 face with one pick line, grade light behind runes.
+## pack13 rune seal with one pick line, grade light behind runes.
 
 
 func run(g, t) -> void:
@@ -46,7 +46,7 @@ func run(g, t) -> void:
 	t.check(not packs.is_empty(), "castle merchant shows packs")
 	for pack in packs:
 		var face = pack.card_face
-		t.check(face.frame.texture == preload("res://ui/style_v8.gd").tex("pack12_" + str(pack.pack.quality)), "pack uses the sealed pack12 face")
+		t.check(face.frame.texture == preload("res://ui/style_v8.gd").tex("pack13_" + str(pack.pack.quality)), "pack uses the calm pack13 rune seal")
 		var pick: Label = face.find_child("PickLine", true, false)
 		t.check(pick != null and pick.get_minimum_size().x <= pick.size.x + 0.5, "pick line fits its carved slot", pick.text if pick != null else "")
 		t.check(face.title_label.get_minimum_size().x <= face.title_label.size.x + 0.5, "pack name fits its plaque", face.title_label.text)

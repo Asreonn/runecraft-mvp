@@ -1,6 +1,7 @@
 extends Control
 ## Selected tower actions live below its base in screen space. The automatic bottom-left card carries
-## the tower identity; this strip only contains Remove rune, Sell and the existing passive drop targets.
+## the tower identity and its actions (Remove rune / Sell, user 2026-11-04); this strip only shows the tower's open
+## passive slots under its base while it is selected.
 
 const Towers := preload("res://scripts/towers.gd")
 const Slot := preload("res://ui/slot.gd")
@@ -11,7 +12,7 @@ const RV := preload("res://ui/rune_view.gd")
 const T := preload("res://ui/i18n.gd")
 const HW := preload("res://ui/hud_widgets.gd")
 const COIN := 48.0
-const ARC := [Vector2(-82, 0), Vector2(34, 0), Vector2(-24, 0)]
+const ARC := [Vector2(-24, 0)]
 
 var hud
 var game
@@ -27,15 +28,13 @@ func setup(h) -> void:
 	game = h.game
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_preset(Control.PRESET_TOP_LEFT)
-	var defs := [["remove", func(): game.unsocket(_tower)],
-		["sell", func(): game.sell_tower(_tower)],
-		["bag", func(): hud.select_tab("craft", false)]]
+	var defs := []
 	for i in defs.size():
 		var b := Button.new()
 		b.custom_minimum_size = Vector2(COIN, COIN)
 		b.size = Vector2(COIN, COIN)
-		preload("res://ui/style_v8.gd").skin_button(b, "danger" if i == 1 else "stone")
-		b.icon = UISkin.tex("icon_link" if i == 2 else "icon_act_" + defs[i][0])
+		preload("res://ui/style_v8.gd").skin_button(b, "danger")
+		b.icon = UISkin.tex("icon_act_" + defs[i][0])
 		b.expand_icon = true
 		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		b.vertical_icon_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -50,7 +49,7 @@ func setup(h) -> void:
 		b.mouse_entered.connect(func():
 			_hover = k
 			HW.pop(b, 1.08)
-			hud.show_tip(T.t("remove") if k == 0 else (T.t("passive_equip") if k == 2 else T.t("sell_refund", {"n": game.economy.tower_refund(_tower)})), b))
+			hud.show_tip(T.t("sell_refund", {"n": game.economy.tower_refund(_tower)}), b))
 		b.mouse_exited.connect(func():
 			if _hover == k:
 				_hover = -1
@@ -61,10 +60,6 @@ func setup(h) -> void:
 	sell_lbl.add_theme_color_override("font_outline_color", Color("#100F14"))
 	sell_lbl.add_theme_constant_override("outline_size", 5)
 	sell_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var badge := HW.tex_rect("badge8", Vector2(58, 24))
-	badge.position = Vector2(-5, 40)
-	buttons[1].add_child(badge)
-	buttons[1].add_child(sell_lbl)
 	visible = false
 
 
@@ -79,9 +74,7 @@ func refresh() -> void:
 	visible = t != null
 	if t == null:
 		return
-	buttons[0].disabled = t.rune == null
 	_passives()
-	sell_lbl.text = "+%d" % game.economy.tower_refund(t)
 
 
 func _pop_in() -> void:
@@ -105,7 +98,7 @@ func _process(_dt: float) -> void:
 	var a: Vector2 = hud.viewport_to_ui(game.cam.unproject_position(_tower.global_position)) + Vector2(0, 18)
 	var vp: Vector2 = hud.ui_rect().size
 	var free_right: float = vp.x - (32.0 if hud.panel_collapsed else hud.PANEL_W + 16.0)
-	var half_w := maxf(84, float(passive_slots.size()) * 25)
+	var half_w := maxf(30, float(passive_slots.size()) * 25)
 	a.x = clampf(a.x, half_w + 8, maxf(half_w + 8, free_right - half_w - 8))
 	var strip_h := 106.0 if not passive_slots.is_empty() else COIN
 	a.y = clampf(a.y, 110, vp.y - strip_h - 8)

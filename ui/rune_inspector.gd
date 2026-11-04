@@ -60,7 +60,14 @@ func _init(g, h) -> void:
 	UISkin.button(close_btn, "coin")
 	close_btn.icon = UISkin.tex("icon_close")
 	close_btn.expand_icon = true
-	close_btn.add_theme_constant_override("icon_max_width", 22)
+	close_btn.add_theme_constant_override("icon_max_width", 20)
+	close_btn.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER          # the coin skin's content margins pushed the × off-centre
+	close_btn.vertical_icon_alignment = VERTICAL_ALIGNMENT_CENTER
+	# the same coin textures with equal content margins (the shared coin box has a deeper bottom margin, which pushed
+	# the × up). Built fresh: a duplicate() of the scripted TexBox loses its texture and left only the bare icon.
+	for state in {"normal": "coin_normal", "hover": "coin_hover", "pressed": "coin_active", "hover_pressed": "coin_active"}.keys():
+		var key: String = {"normal": "coin_normal", "hover": "coin_hover", "pressed": "coin_active", "hover_pressed": "coin_active"}[state]
+		close_btn.add_theme_stylebox_override(state, UISkin.box(key, Vector4(-1, -1, -1, -1), Vector4(4, 4, 4, 4)))
 	close_btn.custom_minimum_size = Vector2(44, 44)
 	close_btn.tooltip_text = T.t("close_hint")
 	close_btn.pressed.connect(hide_inspector)

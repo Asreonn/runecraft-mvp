@@ -71,7 +71,7 @@ func _scale_run() -> void:
 	g.select_tower(tower)
 	await _wait(0.3)
 	var foot: Vector2 = g.cam.unproject_position(tower.global_position)
-	check(absf(_rect(hud.tower_ring.buttons[0]).position.y - foot.y) < 170, "world action strip stays attached to selected tower")
+	check(screen.encloses(_rect(hud.card_ui.sell_btn)) and _rect(hud.tower_card).encloses(_rect(hud.card_ui.sell_btn)), "scaled tower actions stay inside the tower card")
 	hud.show_tip("Scale tooltip", hud.sock_slot)
 	await _wait(0.1)
 	check(screen.encloses(_rect(hud.tip)), "scaled tooltip fits physical viewport")

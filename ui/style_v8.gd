@@ -19,7 +19,12 @@ const LINK := Color("#E2B26A")
 const GROOVE := Color("#1A1820")
 const RARITY := {"common": Color("#8B909C"), "uncommon": Color("#58C153"), "rare": Color("#3B95EA"), "epic": Color("#A35EE9"), "legendary": Color("#E9A12B")}
 const PANEL_WIDTH := 604.0
-const PANEL_TOP := 76.0
+## Every top HUD element shares one visible top edge (user, 2026-11-04: "align the top edges, a bit higher"). The
+## Penpot plaques carry 4.5 px of transparent air above their stone rim (resources, wave bar), the menu button 1 px
+## and the tabs none, so each offset subtracts its own air.
+const TOP_EDGE := 16.0
+const TOP_AIR := {"plaque": 4.0, "button": 1.0, "tab": 0.0}
+const PANEL_TOP := 68.0
 const EDGE := 24.0
 const PAD := 26.0
 

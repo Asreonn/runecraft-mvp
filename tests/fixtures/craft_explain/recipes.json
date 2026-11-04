@@ -1,0 +1,18 @@
+[
+  "electric4{overload:[meteor3:meteor_fragments{meteor_fragments:[electric2:chain{chain:[ice2:chill]}]}]}",
+  "fire3{burn:[water3:push]}",
+  "ice4{freeze:[fire3:fire_trail{fire_trail:[ice2:chill]}]}",
+  "water5{wave:[stone3:fragments]}",
+  "light5{pierce:[blood4:rupture]}",
+  "poison4{toxic_stack:[golem2:stone_skin],heal_suppression:[mana3:mana_mark],contagion:[electric2:chain]}",
+  "volcano4{lava_blob:[hive3:swarm_focus],lava_pool:[poison1:poison_tick]}",
+  "golem3{stone_skin:[water2:wet],ground_slam:[light3:pierce]}",
+  "hive3{brood:[mana5:crystallize],swarm_focus:[blood1:bleed]}",
+  "meteor5{meteor_shower:[volcano1:lava_blob]}",
+  "ice5{ice_shards:[light1:light_beam],frost_nova:[stone5:concussion]}",
+  "blood4{intensity:[fire2:burn],rupture:[stone2:armor_shred]}",
+  "fire1",
+  "ice4{ice_hit:[ice4:chill]}",
+  "water3{wet:[stone2:armor_shred],push:[blood1:bleed{bleed:[ice2:chill]}]}",
+  "fire2{burn:[electric4:overload{overload:[water3:push]}]}"
+]

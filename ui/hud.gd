@@ -86,6 +86,7 @@ var menu_layer: CanvasLayer
 var menu_open := false
 var _menu_focus: Control
 # tower card
+var camp_inspector
 var tower_card: Control
 var tower_ring: Control                 # the selected tower's options, around the tower in the world (tower_ring.gd)
 var counters: Dictionary = {}           # top-left stock counters: key -> [number label, small label]
@@ -136,6 +137,9 @@ func setup(g) -> void:
 	status._top_center()
 	_right_panel()
 	card_ui._tower_card()
+	camp_inspector = preload("res://ui/camp_inspector.gd").new()
+	root.add_child(camp_inspector)
+	camp_inspector.setup(game)
 	status._toast()
 	status._banner()
 	inspector = RuneInspector.new(game, self)
@@ -228,7 +232,7 @@ func _right_panel() -> void:
 	right_panel.anchor_right = 1.0
 	right_panel.offset_left = -PANEL_W - 24
 	right_panel.offset_right = -24
-	right_panel.offset_top = 76
+	right_panel.offset_top = V8.PANEL_TOP
 	right_panel.offset_bottom = 1056
 	right_panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	root.add_child(right_panel)
@@ -250,8 +254,8 @@ func _right_panel() -> void:
 		button.anchor_right = 1.0
 		button.offset_left = -PANEL_W - 24 + i * (tab_w + TAB_GAP)
 		button.offset_right = button.offset_left + tab_w
-		button.offset_top = 24
-		button.offset_bottom = 70
+		button.offset_top = V8.TOP_EDGE - V8.TOP_AIR.tab
+		button.offset_bottom = button.offset_top + 46
 		for state in ["normal", "hover"]:
 			button.add_theme_stylebox_override(state, V8.box("tab12_off", 14))   # repeats across, never stretched
 		for state in ["pressed", "hover_pressed", "focus"]:
@@ -345,7 +349,7 @@ func _fit_panel() -> void:
 		if art.get_meta("texture_key", "") != texture_key:
 			art.add_theme_stylebox_override("panel", V8.box(texture_key))
 			art.set_meta("texture_key", texture_key)
-		right_panel.offset_bottom = 76.0 + minf(ui_rect().size.y - 76.0 - 24.0, ceilf(page.get_combined_minimum_size().y) + 2.0 * PAD + 4.0)
+		right_panel.offset_bottom = V8.PANEL_TOP + minf(ui_rect().size.y - V8.PANEL_TOP - 24.0, ceilf(page.get_combined_minimum_size().y) + 2.0 * PAD + 4.0)
 
 
 ## Kept for bots/save tools: collapsed now means completely closed, with no handle.
@@ -472,6 +476,8 @@ var _shown_speed := -1.0
 
 
 func _process(dt: float) -> void:
+	# Runs after the camera rig, including paused zoom / Q-E turns.
+	game.lanes.layout_bars()
 	# root has an explicit scaled size now; follow a viewport that changed without signalling us (reparent, probes)
 	if root != null and not root.size.is_equal_approx(ui_rect().size):
 		_resize_ui()
@@ -538,6 +544,7 @@ func _update_live(dt: float) -> void:
 		HW.set_text(tower_dps, T.t("dps", {"n": "%.1f" % game.tower_dps(st)}) if st.rune != null else "")
 		HW.set_text(tower_mana, T.t("mana_rate", {"n": "%.1f" % mr}) if st.rune != null and mr >= 0.05 else "")
 		tower_mana.visible = tower_mana.text != ""
+	camp_inspector.refresh()
 	HW.set_text(toast, game.message if game.message_t > 0.0 else "")
 	toast.modulate.a = clampf(game.message_t, 0.0, 1.0)
 
@@ -681,8 +688,8 @@ func _build_menu() -> void:
 	menu_button.anchor_right = 1.0
 	menu_button.offset_left = -70
 	menu_button.offset_right = -24
-	menu_button.offset_top = 24
-	menu_button.offset_bottom = 70
+	menu_button.offset_top = V8.TOP_EDGE - V8.TOP_AIR.button
+	menu_button.offset_bottom = menu_button.offset_top + 46
 	root.add_child(menu_button)
 	menu_layer = CanvasLayer.new()
 	menu_layer.layer = 80

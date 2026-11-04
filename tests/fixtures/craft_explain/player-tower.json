@@ -1,0 +1,57 @@
+{
+  "grade": 4,
+  "grafts": {
+    "chain": [
+      {
+        "grade": 2,
+        "grafts": {
+          "burn": [
+            {
+              "grade": 2,
+              "grafts": {},
+              "pick": "chill",
+              "rune": "ice"
+            }
+          ]
+        },
+        "pick": "burn",
+        "rune": "fire"
+      }
+    ],
+    "electric_hit": [
+      {
+        "grade": 2,
+        "grafts": {},
+        "pick": "mana_siphon",
+        "rune": "mana"
+      }
+    ],
+    "overload": [
+      {
+        "grade": 3,
+        "grafts": {
+          "meteor_fragments": [
+            {
+              "grade": 2,
+              "grafts": {
+                "chain": [
+                  {
+                    "grade": 2,
+                    "grafts": {},
+                    "pick": "chill",
+                    "rune": "ice"
+                  }
+                ]
+              },
+              "pick": "chain",
+              "rune": "electric"
+            }
+          ]
+        },
+        "pick": "meteor_fragments",
+        "rune": "meteor"
+      }
+    ]
+  },
+  "rune": "electric"
+}

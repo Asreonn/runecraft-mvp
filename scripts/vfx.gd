@@ -244,7 +244,7 @@ func burst(at: Vector3, el: String, scale := 1.0) -> void:
 
 
 func tick(e, el: String) -> void:
-	particles(e.global_position + Vector3(0, 0.55, 0), col(el, "hot"), col(el), 4, 0.9, 0.06, 0.45, 1.5, 40.0)
+	particles(e.global_position + Vector3(0, 0.30, 0), col(el, "hot"), col(el), 4, 0.14, 0.025, 0.22, 0.3, 12.0)
 
 
 func puff(at: Vector3, c: Color) -> void:
@@ -262,18 +262,18 @@ func freeze(e, _dur: float) -> void:
 	if rec != null and is_instance_valid(rec.node):
 		rec.born_ms = Time.get_ticks_msec()          # a re-freeze snaps again; the shell itself just stays
 		return
-	var shell := cube(0.75, add_mat(Color(0.7, 0.9, 1.0), 0.35, false))
-	shell.position = Vector3(0, 0.38, 0)
+	var shell := cube(0.23, add_mat(Color(0.7, 0.9, 1.0), 0.35, false))
+	shell.position = Vector3(0, 0.12, 0)
 	e.add_child(shell)
 	rec = {"node": shell, "age": 0.0, "life": INF, "kind": "shell", "e": e, "born_ms": Time.get_ticks_msec()}
 	e.set_meta("ice_shell", rec)
 	fx.append(rec)
-	particles(e.global_position + Vector3(0, 0.5, 0), Color(0.9, 0.97, 1.0), col("ice"), 10, 1.6, 0.07, 0.4)
+	particles(e.global_position + Vector3(0, 0.20, 0), Color(0.9, 0.97, 1.0), col("ice"), 6, 0.14, 0.025, 0.2, 0.3, 12.0)
 
 
 func stun(e) -> void:
-	var star := cube(0.12, add_mat(Color(1.0, 0.9, 0.5), 1.0))
-	star.position = Vector3(0, 1.05, 0)
+	var star := cube(0.06, add_mat(Color(1.0, 0.9, 0.5), 1.0))
+	star.position = Vector3(0, 0.38, 0)
 	e.add_child(star)
 	fx.append({"node": star, "age": 0.0, "life": 0.5, "kind": "spin"})
 
@@ -290,8 +290,8 @@ func mark(e, r: float, dur: float) -> void:
 	mi.position = Vector3(0, 0.08, 0)
 	mi.scale = Vector3(1, 0.05, 1)
 	e.add_child(mi)
-	var gem := cube(0.16, add_mat(col("arcane", "hot"), 1.0))
-	gem.position = Vector3(0, 1.25, 0)
+	var gem := cube(0.07, add_mat(col("arcane", "hot"), 1.0))
+	gem.position = Vector3(0, 0.44, 0)
 	gem.rotation_degrees = Vector3(45, 0, 45)
 	e.add_child(gem)
 	fx.append({"node": mi, "age": 0.0, "life": dur, "kind": "free_after"})
@@ -553,7 +553,7 @@ func _update_fx(dt: float) -> void:
 					if is_instance_valid(e):
 						e.remove_meta("ice_shell")
 						if e.alive:                     # thaw: a few shards fall away, the enemy is no longer frozen
-							particles(e.global_position + Vector3(0, 0.45, 0), Color(0.9, 0.97, 1.0), col("ice"), 8, 1.3, 0.06, 0.3, -6.0)
+							particles(e.global_position + Vector3(0, 0.20, 0), Color(0.9, 0.97, 1.0), col("ice"), 6, 0.14, 0.025, 0.2, 0.3, 12.0)
 					f.age = f.life                      # removed below, this frame
 					f.life = 0.0
 				else:

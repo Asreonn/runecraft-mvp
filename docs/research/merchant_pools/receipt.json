@@ -1,0 +1,9 @@
+{
+  "baseline_merchants_sha256": "1dbc171bc1f3d8385a7f2aae7fa5bcc27bef9aca302cada38fca13c8d970a72e",
+  "baseline_shop_sha256": "9d004a07daa567d33d2cc65681dcb5b01d4d1fb93669d859d38e746b836759dc",
+  "probe_sha256": "a7caba38ffc62ad95a30699bf656da502679a490a482771b54b5027c51852889",
+  "mechanics_unchanged": true,
+  "shop_unchanged": true,
+  "native_stone_delta_pct": 1.1541397148958854,
+  "kept_item_delta_pct": 2.828699769333487
+}

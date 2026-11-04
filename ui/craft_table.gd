@@ -102,7 +102,8 @@ func _init(g, h) -> void:
 	status.name = "RecipeV8"
 	status.bbcode_enabled = true
 	status.scroll_active = false
-	status.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	status.mouse_filter = Control.MOUSE_FILTER_PASS
+	hud.tips.bind_keywords(status)
 	status.add_theme_font_override("normal_font", S.font("medium"))
 	status.add_theme_font_size_override("normal_font_size", 12)
 	status.add_theme_color_override("default_color", V8.DIM)
@@ -250,8 +251,10 @@ func update_cost() -> void:
 		for ability_id in game.craft.pending:
 			for donor in game.craft.pending[ability_id]:
 				recipe.append("%s → %s" % [game.rl.node_label(donor), game.rl.ability_name(b.rune, ability_id)])
-	status.text = Keywords.format(" · ".join(recipe))
+	status.text = Keywords.format(game.rl.rune_summary(b, 2) if b != null and game.craft.pending.is_empty() else " · ".join(recipe))
 	status.tooltip_text = why
+	if b != null:
+		status.tooltip_text += "\n" + game.rl.rune_summary(b)
 	craft_btn.disabled = b == null or game.craft.pending.is_empty() or game.craft.output != null or game.inv_free_slots() == 0 or game.mana < fee
 	craft_btn.tooltip_text = why if craft_btn.disabled else ""
 
@@ -263,7 +266,7 @@ func _slot_tip(a: Dictionary, locked: bool) -> String:
 	if locked:
 		return t + "[color=#8C877D]%s[/color]" % T.t("tip_ability_locked", {"g": int(a.grade)})
 	t += "[color=#C4BEB0]%s[/color]\n" % game.rl.ability_text(b.rune, a.id, int(b.grade))
-	t += "[color=#8C877D]%s[/color]\n" % game.rl.carrier_name(a.carrier)
+	t += game.rl.ability_story(b, a.id) + "\n"
 	var existing: Array = b.grafts.get(a.id, [])
 	var pend: Array = game.craft.pending.get(a.id, [])
 	if existing.is_empty() and pend.is_empty():

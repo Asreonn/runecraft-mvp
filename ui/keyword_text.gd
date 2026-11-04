@@ -77,7 +77,9 @@ static func _decorate(text: String, re: RegEx, lang: String, numbers_colored := 
 		var word: String = text.substr(m.get_start(), m.get_end() - m.get_start())
 		var id: String = str(_aliases[lang].get(_fold(word, lang), ""))
 		if id != "":
-			out += "[url=kw:%s][color=#%s]%s[/color][/url]" % [id, color(id), word]
+			var title: String = str(glossary()[id][lang].name)
+			var meta: String = id if _fold(word, lang) == _fold(title, lang) else "%s|%s" % [id, word.uri_encode()]
+			out += "[url=kw:%s][color=#%s]%s[/color][/url]" % [meta, color(id), word]
 		elif numbers_colored:
 			out += word
 		else:
@@ -86,8 +88,13 @@ static func _decorate(text: String, re: RegEx, lang: String, numbers_colored := 
 	return out + text.substr(at)
 
 static func definition(id: String) -> String:
-	if not glossary().has(id):
+	if id.is_empty():
 		return ""
 	var lang := T.lang if T.lang in ["en", "tr"] else "en"
-	var entry: Dictionary = glossary()[id][lang]
-	return format("[b]%s[/b]\n%s" % [entry.name, entry.definition], lang)
+	var parts := id.split("|", false, 1)
+	var keyword_id: String = parts[0]
+	if not glossary().has(keyword_id):
+		return ""
+	var entry: Dictionary = glossary()[keyword_id][lang]
+	var title: String = parts[1].uri_decode() if parts.size() > 1 else str(entry.name)
+	return format("[b]%s[/b]\n%s" % [title, entry.definition], lang)
