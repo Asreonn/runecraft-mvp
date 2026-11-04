@@ -56,6 +56,11 @@ var locked: bool = false:
 		if locked != value:
 			locked = value
 			queue_redraw()
+var conceal: bool = false:           # an arriving item is still in flight (craft ritual): keep the well empty
+	set(value):
+		if conceal != value:
+			conceal = value
+			queue_redraw()
 
 
 func _init(g, k: String, i: Variant = -1, sz := Vector2(58, 58)) -> void:
@@ -164,6 +169,7 @@ func _draw() -> void:
 		st = "drop"
 	if bad_t > 0.05 or no_effect:
 		st = "invalid"
+	# square slots (user, 2026-11-03: "it put diamonds everywhere, the earlier squares were good")
 	if drop_t > 0.01 or bad_t > 0.01:          # square rune light around a slot that can (or cannot) take the drag
 		var a := maxf(drop_t, bad_t) * (0.55 + 0.25 * sin(pulse * 6.0))
 		draw_texture_rect(UISkin.tex("slot5_glow_bad" if bad_t > drop_t else "slot5_glow"), r.grow(r.size.x * 0.25), false, Color(1, 1, 1, a))
@@ -176,7 +182,7 @@ func _draw() -> void:
 		if locked:
 			var ls := minf(14.0, size.x * 0.3)
 			draw_texture_rect(UISkin.tex("icon_lock"), Rect2(r.end - Vector2(ls + 3.0, ls + 3.0), Vector2(ls, ls)), false, Color(1, 1, 1, 0.7))
-	elif node != null:
+	elif node != null and not conceal:
 		Icon.draw(self, well, node, game, dim, hover_t)
 	elif locked:
 		var ls := minf(22.0, size.x * 0.4)
@@ -187,9 +193,9 @@ func _draw() -> void:
 		var ts := f.get_string_size(hint, HORIZONTAL_ALIGNMENT_CENTER, -1, fs)
 		draw_string(f, Vector2(roundf((size.x - ts.x) * 0.5), roundf(size.y * 0.5 + fs * 0.35)), hint, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(S.TEXT_MUTED, 0.8 + 0.2 * drop_t))
 	if stack_pending > 0:
-		W.badge(self, "+%d" % stack_pending, Vector2(size.x - 1, size.y - 16), "badge_rune")
+		W.badge(self, "+%d" % stack_pending, Vector2(size.x - 1, size.y - 16), "badge8")
 	if stack_existing > 0:
-		W.badge(self, "%d" % stack_existing, Vector2(size.x - 1, 1), "badge_dark")
+		W.badge(self, "%d" % stack_existing, Vector2(size.x - 1, 1), "badge8")
 
 
 static var _boxes: Dictionary = {}
@@ -234,6 +240,7 @@ func _get_drag_data(_p: Vector2) -> Variant:
 		game.selected_body = -1
 		game.changed.emit()
 	var prev := Control.new()
+	prev.scale = Vector2.ONE * game.hud.ui_scale_factor
 	prev.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var holder := Control.new()
 	holder.set_script(load("res://ui/drag_preview.gd"))

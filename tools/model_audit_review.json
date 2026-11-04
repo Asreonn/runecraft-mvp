@@ -1,0 +1,2192 @@
+{
+  "props/deco_boulder_large.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 150,
+        "x_max": 42,
+        "y_min": 130,
+        "y_max": 130,
+        "z_min": 230,
+        "z_max": 72
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "props/deco_bush_block_a.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 196,
+        "x_max": 56,
+        "y_min": 196,
+        "y_max": 49,
+        "z_min": 240,
+        "z_max": 196
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "props/deco_bush_block_b.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 130,
+        "x_max": 54,
+        "y_min": 150,
+        "y_max": 42,
+        "z_min": 290,
+        "z_max": 234
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "props/deco_bush_block_c.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 200,
+        "x_max": 72,
+        "y_min": 200,
+        "y_max": 54,
+        "z_min": 140,
+        "z_max": 100
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "props/deco_bush_cluster.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 121,
+        "y_min": 121,
+        "y_max": 81,
+        "z_min": 317,
+        "z_max": 100
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "props/deco_bush_single.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 121,
+        "x_max": 121,
+        "y_min": 121,
+        "y_max": 121,
+        "z_min": 121,
+        "z_max": 121
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "props/deco_bush_stack.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 121,
+        "x_max": 81,
+        "y_min": 121,
+        "y_max": 81,
+        "z_min": 187,
+        "z_max": 64
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "props/deco_crate.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 100,
+        "x_max": 100,
+        "y_min": 100,
+        "y_max": 100,
+        "z_min": 100,
+        "z_max": 100
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "props/deco_fence.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 30,
+        "x_max": 30,
+        "y_min": 90,
+        "y_max": 90,
+        "z_min": 27,
+        "z_max": 27
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "props/deco_flower_clover_blue.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 12,
+        "x_max": 12,
+        "y_min": 12,
+        "y_max": 24,
+        "z_min": 48,
+        "z_max": 36
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "props/deco_flower_clover_red.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 12,
+        "x_max": 12,
+        "y_min": 12,
+        "y_max": 24,
+        "z_min": 48,
+        "z_max": 36
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "props/deco_flower_clover_white.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 12,
+        "x_max": 12,
+        "y_min": 12,
+        "y_max": 24,
+        "z_min": 48,
+        "z_max": 36
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "props/deco_flower_pair.glb": {
+    "multiple_components": {
+      "value": [
+        36,
+        35
+      ],
+      "reason": "Aynı modelde iki ayrı, zemine bağlı çiçek: 35 ve 36 voxel; havada kopuk parça yok."
+    },
+    "thin_tips": {
+      "value": 2,
+      "reason": "Çiçek sapı/petali, çim ucu veya saz sapı. Mevcut küçük zemin örtüsü üreticisinin kasıtlı 1-voxel ayrıntısı; kule/rün biçimlerine yayılmadı."
+    },
+    "canvas_contact": {
+      "value": {
+        "x_min": 3,
+        "x_max": 3,
+        "y_min": 3,
+        "y_max": 3,
+        "z_min": 2,
+        "z_max": 33
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    },
+    "rare_palette_slots": {
+      "value": {
+        "21": 2
+      },
+      "reason": "Çiçeğin sarı merkezi veya kısa yeşil sapı; üreticinin adlandırılmış palet slotu, renk kaçağı değil."
+    }
+  },
+  "props/deco_flower_single.glb": {
+    "thin_tips": {
+      "value": 1,
+      "reason": "Çiçek sapı/petali, çim ucu veya saz sapı. Mevcut küçük zemin örtüsü üreticisinin kasıtlı 1-voxel ayrıntısı; kule/rün biçimlerine yayılmadı."
+    },
+    "canvas_contact": {
+      "value": {
+        "x_min": 3,
+        "x_max": 3,
+        "y_min": 3,
+        "y_max": 3,
+        "z_min": 1,
+        "z_max": 33
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    },
+    "rare_palette_slots": {
+      "value": {
+        "19": 2,
+        "21": 1
+      },
+      "reason": "Çiçeğin sarı merkezi veya kısa yeşil sapı; üreticinin adlandırılmış palet slotu, renk kaçağı değil."
+    }
+  },
+  "props/deco_flower_tiny_white.glb": {
+    "thin_tips": {
+      "value": 5,
+      "reason": "Çiçek sapı/petali, çim ucu veya saz sapı. Mevcut küçük zemin örtüsü üreticisinin kasıtlı 1-voxel ayrıntısı; kule/rün biçimlerine yayılmadı."
+    },
+    "canvas_contact": {
+      "value": {
+        "x_min": 1,
+        "x_max": 1,
+        "y_min": 1,
+        "y_max": 1,
+        "z_min": 1,
+        "z_max": 5
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    },
+    "rare_palette_slots": {
+      "value": {
+        "21": 1
+      },
+      "reason": "Çiçeğin sarı merkezi veya kısa yeşil sapı; üreticinin adlandırılmış palet slotu, renk kaçağı değil."
+    }
+  },
+  "props/deco_flower_tiny_yellow.glb": {
+    "thin_tips": {
+      "value": 5,
+      "reason": "Çiçek sapı/petali, çim ucu veya saz sapı. Mevcut küçük zemin örtüsü üreticisinin kasıtlı 1-voxel ayrıntısı; kule/rün biçimlerine yayılmadı."
+    },
+    "canvas_contact": {
+      "value": {
+        "x_min": 1,
+        "x_max": 1,
+        "y_min": 1,
+        "y_max": 1,
+        "z_min": 1,
+        "z_max": 5
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    },
+    "rare_palette_slots": {
+      "value": {
+        "19": 2
+      },
+      "reason": "Çiçeğin sarı merkezi veya kısa yeşil sapı; üreticinin adlandırılmış palet slotu, renk kaçağı değil."
+    }
+  },
+  "props/deco_grass_cube.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 36,
+        "x_max": 36,
+        "y_min": 36,
+        "y_max": 36,
+        "z_min": 36,
+        "z_max": 36
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "props/deco_grass_tiny.glb": {
+    "multiple_components": {
+      "value": [
+        4,
+        3,
+        2,
+        2
+      ],
+      "reason": "Dört ayrı zemine bağlı çim sapı: 2, 4, 2 ve 3 voxel. Üreticide tanımlı küçük zemin örtüsü."
+    },
+    "thin_tips": {
+      "value": 8,
+      "reason": "Çiçek sapı/petali, çim ucu veya saz sapı. Mevcut küçük zemin örtüsü üreticisinin kasıtlı 1-voxel ayrıntısı; kule/rün biçimlerine yayılmadı."
+    },
+    "canvas_contact": {
+      "value": {
+        "x_min": 2,
+        "x_max": 3,
+        "y_min": 4,
+        "y_max": 2,
+        "z_min": 4,
+        "z_max": 1
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    },
+    "near_symmetry": {
+      "value": {
+        "0": 10
+      },
+      "reason": "Dört farklı boydaki sapın kasıtlı doğal dağılımı; tümü zemine bağlı."
+    }
+  },
+  "props/deco_log_short.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 21,
+        "x_max": 21,
+        "y_min": 42,
+        "y_max": 42,
+        "z_min": 42,
+        "z_max": 42
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "props/deco_reeds.glb": {
+    "thin_tips": {
+      "value": 4,
+      "reason": "Çiçek sapı/petali, çim ucu veya saz sapı. Mevcut küçük zemin örtüsü üreticisinin kasıtlı 1-voxel ayrıntısı; kule/rün biçimlerine yayılmadı."
+    },
+    "canvas_contact": {
+      "value": {
+        "x_min": 5,
+        "x_max": 5,
+        "y_min": 7,
+        "y_max": 7,
+        "z_min": 35
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "props/deco_rock_block_a.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 80,
+        "x_max": 110,
+        "y_min": 48,
+        "y_max": 54,
+        "z_min": 446,
+        "z_max": 168
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "props/deco_rock_block_b.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 42,
+        "x_max": 49,
+        "y_max": 49,
+        "z_min": 293,
+        "z_max": 64
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "props/deco_rock_block_c.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 60,
+        "x_max": 80,
+        "y_min": 48,
+        "y_max": 50,
+        "z_min": 682,
+        "z_max": 132
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "props/deco_rock_mountain_a.glb": {
+    "canvas_contact": {
+      "value": {
+        "z_min": 1936,
+        "z_max": 16
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "props/deco_rock_mountain_b.glb": {
+    "canvas_contact": {
+      "value": {
+        "z_min": 1764,
+        "z_max": 16
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "props/deco_rock_outcrop.glb": {
+    "canvas_contact": {
+      "value": {
+        "z_min": 484,
+        "z_max": 9
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "props/deco_stone_cube.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 64,
+        "x_max": 64,
+        "y_min": 64,
+        "y_max": 64,
+        "z_min": 64,
+        "z_max": 64
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "props/deco_stone_pair.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 64,
+        "x_max": 25,
+        "y_min": 64,
+        "y_max": 25,
+        "z_min": 89,
+        "z_max": 64
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "props/deco_tree_box_big.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 288,
+        "x_max": 324,
+        "y_max": 240,
+        "z_min": 56,
+        "z_max": 676
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "props/deco_tree_box_big_cool.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 288,
+        "x_max": 324,
+        "y_max": 240,
+        "z_min": 56,
+        "z_max": 676
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "props/deco_tree_box_big_warm.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 288,
+        "x_max": 324,
+        "y_max": 240,
+        "z_min": 56,
+        "z_max": 676
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "props/deco_tree_box_side.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 225,
+        "x_max": 713,
+        "y_min": 651,
+        "y_max": 651,
+        "z_min": 25,
+        "z_max": 483
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "props/deco_tree_box_side_cool.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 225,
+        "x_max": 713,
+        "y_min": 651,
+        "y_max": 651,
+        "z_min": 25,
+        "z_max": 483
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "props/deco_tree_box_side_warm.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 225,
+        "x_max": 713,
+        "y_min": 651,
+        "y_max": 651,
+        "z_min": 25,
+        "z_max": 483
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "props/deco_tree_box_small.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 247,
+        "x_max": 247,
+        "y_min": 247,
+        "y_max": 247,
+        "z_min": 12,
+        "z_max": 169
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "props/deco_tree_box_small_cool.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 247,
+        "x_max": 247,
+        "y_min": 247,
+        "y_max": 247,
+        "z_min": 12,
+        "z_max": 169
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "props/deco_tree_box_small_warm.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 247,
+        "x_max": 247,
+        "y_min": 247,
+        "y_max": 247,
+        "z_min": 12,
+        "z_max": 169
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "props/deco_tree_box_tall.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 861,
+        "x_max": 861,
+        "y_min": 861,
+        "y_max": 861,
+        "z_min": 25,
+        "z_max": 441
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "props/deco_tree_box_tall_cool.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 861,
+        "x_max": 861,
+        "y_min": 861,
+        "y_max": 861,
+        "z_min": 25,
+        "z_max": 441
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "props/deco_tree_box_tall_warm.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 861,
+        "x_max": 861,
+        "y_min": 861,
+        "y_max": 861,
+        "z_min": 25,
+        "z_max": 441
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "props/deco_tree_cubes_a.glb": {
+    "canvas_contact": {
+      "value": {
+        "z_min": 36,
+        "z_max": 428
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "props/deco_tree_cubes_a_cool.glb": {
+    "canvas_contact": {
+      "value": {
+        "z_min": 36,
+        "z_max": 428
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "props/deco_tree_cubes_a_warm.glb": {
+    "canvas_contact": {
+      "value": {
+        "z_min": 36,
+        "z_max": 428
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "props/deco_tree_cubes_b.glb": {
+    "canvas_contact": {
+      "value": {
+        "y_min": 324,
+        "z_min": 36,
+        "z_max": 324
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "props/deco_tree_cubes_b_cool.glb": {
+    "canvas_contact": {
+      "value": {
+        "y_min": 324,
+        "z_min": 36,
+        "z_max": 324
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "props/deco_tree_cubes_b_warm.glb": {
+    "canvas_contact": {
+      "value": {
+        "y_min": 324,
+        "z_min": 36,
+        "z_max": 324
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "props/deco_tree_cubes_c.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 424,
+        "y_max": 256,
+        "z_min": 36,
+        "z_max": 196
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "props/deco_tree_cubes_c_cool.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 424,
+        "y_max": 256,
+        "z_min": 36,
+        "z_max": 196
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "props/deco_tree_cubes_c_warm.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 424,
+        "y_max": 256,
+        "z_min": 36,
+        "z_max": 196
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "props/deco_tree_round.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 714,
+        "x_max": 714,
+        "y_min": 714,
+        "y_max": 714,
+        "z_min": 64,
+        "z_max": 676
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "props/deco_tree_round_cool.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 714,
+        "x_max": 714,
+        "y_min": 714,
+        "y_max": 714,
+        "z_min": 64,
+        "z_max": 676
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "props/deco_tree_round_warm.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 714,
+        "x_max": 714,
+        "y_min": 714,
+        "y_max": 714,
+        "z_min": 64,
+        "z_max": 676
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "props/deco_wood_marker.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 15,
+        "x_max": 15,
+        "y_min": 30,
+        "y_max": 30,
+        "z_min": 2
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/ates_g1.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 144,
+        "x_max": 144,
+        "y_min": 144,
+        "y_max": 144,
+        "z_min": 144,
+        "z_max": 144
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/ates_g2.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 196,
+        "x_max": 196,
+        "y_min": 196,
+        "y_max": 196,
+        "z_min": 196,
+        "z_max": 196
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/ates_g3.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 196,
+        "x_max": 196,
+        "y_min": 196,
+        "y_max": 196,
+        "z_min": 196,
+        "z_max": 196
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/ates_g4.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 360,
+        "x_max": 360,
+        "y_min": 360,
+        "y_max": 360,
+        "z_min": 360,
+        "z_max": 360
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/ates_g5.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 324,
+        "x_max": 324,
+        "y_min": 324,
+        "y_max": 324,
+        "z_min": 324,
+        "z_max": 324
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/buz_g1.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 144,
+        "x_max": 144,
+        "y_min": 144,
+        "y_max": 144,
+        "z_min": 144,
+        "z_max": 144
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/buz_g2.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 196,
+        "x_max": 196,
+        "y_min": 196,
+        "y_max": 196,
+        "z_min": 196,
+        "z_max": 196
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/buz_g3.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 196,
+        "x_max": 196,
+        "y_min": 196,
+        "y_max": 196,
+        "z_min": 196,
+        "z_max": 196
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/buz_g4.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 360,
+        "x_max": 360,
+        "y_min": 360,
+        "y_max": 360,
+        "z_min": 360,
+        "z_max": 360
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/buz_g5.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 324,
+        "x_max": 324,
+        "y_min": 324,
+        "y_max": 324,
+        "z_min": 324,
+        "z_max": 324
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/elektrik_g1.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 144,
+        "x_max": 144,
+        "y_min": 144,
+        "y_max": 144,
+        "z_min": 144,
+        "z_max": 144
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/elektrik_g2.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 196,
+        "x_max": 196,
+        "y_min": 196,
+        "y_max": 196,
+        "z_min": 196,
+        "z_max": 196
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/elektrik_g3.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 196,
+        "x_max": 196,
+        "y_min": 196,
+        "y_max": 196,
+        "z_min": 196,
+        "z_max": 196
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/elektrik_g4.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 360,
+        "x_max": 360,
+        "y_min": 360,
+        "y_max": 360,
+        "z_min": 360,
+        "z_max": 360
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/elektrik_g5.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 324,
+        "x_max": 324,
+        "y_min": 324,
+        "y_max": 324,
+        "z_min": 324,
+        "z_max": 324
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/golem_g1.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 144,
+        "x_max": 144,
+        "y_min": 144,
+        "y_max": 144,
+        "z_min": 144,
+        "z_max": 144
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/golem_g2.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 196,
+        "x_max": 196,
+        "y_min": 196,
+        "y_max": 196,
+        "z_min": 196,
+        "z_max": 196
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/golem_g3.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 196,
+        "x_max": 196,
+        "y_min": 196,
+        "y_max": 196,
+        "z_min": 196,
+        "z_max": 196
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/golem_g4.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 360,
+        "x_max": 360,
+        "y_min": 360,
+        "y_max": 360,
+        "z_min": 360,
+        "z_max": 360
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/golem_g5.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 324,
+        "x_max": 324,
+        "y_min": 324,
+        "y_max": 324,
+        "z_min": 324,
+        "z_max": 324
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/isik_g1.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 144,
+        "x_max": 144,
+        "y_min": 144,
+        "y_max": 144,
+        "z_min": 144,
+        "z_max": 144
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/isik_g2.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 196,
+        "x_max": 196,
+        "y_min": 196,
+        "y_max": 196,
+        "z_min": 196,
+        "z_max": 196
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/isik_g3.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 196,
+        "x_max": 196,
+        "y_min": 196,
+        "y_max": 196,
+        "z_min": 196,
+        "z_max": 196
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/isik_g4.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 360,
+        "x_max": 360,
+        "y_min": 360,
+        "y_max": 360,
+        "z_min": 360,
+        "z_max": 360
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/isik_g5.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 324,
+        "x_max": 324,
+        "y_min": 324,
+        "y_max": 324,
+        "z_min": 324,
+        "z_max": 324
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/kan_g1.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 144,
+        "x_max": 144,
+        "y_min": 144,
+        "y_max": 144,
+        "z_min": 144,
+        "z_max": 144
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/kan_g2.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 196,
+        "x_max": 196,
+        "y_min": 196,
+        "y_max": 196,
+        "z_min": 196,
+        "z_max": 196
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/kan_g3.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 196,
+        "x_max": 196,
+        "y_min": 196,
+        "y_max": 196,
+        "z_min": 196,
+        "z_max": 196
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/kan_g4.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 360,
+        "x_max": 360,
+        "y_min": 360,
+        "y_max": 360,
+        "z_min": 360,
+        "z_max": 360
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/kan_g5.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 324,
+        "x_max": 324,
+        "y_min": 324,
+        "y_max": 324,
+        "z_min": 324,
+        "z_max": 324
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/kovan_g1.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 144,
+        "x_max": 144,
+        "y_min": 144,
+        "y_max": 144,
+        "z_min": 144,
+        "z_max": 144
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/kovan_g2.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 196,
+        "x_max": 196,
+        "y_min": 196,
+        "y_max": 196,
+        "z_min": 196,
+        "z_max": 196
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/kovan_g3.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 196,
+        "x_max": 196,
+        "y_min": 196,
+        "y_max": 196,
+        "z_min": 196,
+        "z_max": 196
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/kovan_g4.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 360,
+        "x_max": 360,
+        "y_min": 360,
+        "y_max": 360,
+        "z_min": 360,
+        "z_max": 360
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/kovan_g5.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 324,
+        "x_max": 324,
+        "y_min": 324,
+        "y_max": 324,
+        "z_min": 324,
+        "z_max": 324
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/mana_g1.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 144,
+        "x_max": 144,
+        "y_min": 144,
+        "y_max": 144,
+        "z_min": 144,
+        "z_max": 144
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/mana_g2.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 196,
+        "x_max": 196,
+        "y_min": 196,
+        "y_max": 196,
+        "z_min": 196,
+        "z_max": 196
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/mana_g3.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 196,
+        "x_max": 196,
+        "y_min": 196,
+        "y_max": 196,
+        "z_min": 196,
+        "z_max": 196
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/mana_g4.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 360,
+        "x_max": 360,
+        "y_min": 360,
+        "y_max": 360,
+        "z_min": 360,
+        "z_max": 360
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/mana_g5.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 324,
+        "x_max": 324,
+        "y_min": 324,
+        "y_max": 324,
+        "z_min": 324,
+        "z_max": 324
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/meteor_g1.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 144,
+        "x_max": 144,
+        "y_min": 144,
+        "y_max": 144,
+        "z_min": 144,
+        "z_max": 144
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/meteor_g2.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 196,
+        "x_max": 196,
+        "y_min": 196,
+        "y_max": 196,
+        "z_min": 196,
+        "z_max": 196
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/meteor_g3.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 196,
+        "x_max": 196,
+        "y_min": 196,
+        "y_max": 196,
+        "z_min": 196,
+        "z_max": 196
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/meteor_g4.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 360,
+        "x_max": 360,
+        "y_min": 360,
+        "y_max": 360,
+        "z_min": 360,
+        "z_max": 360
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/meteor_g5.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 324,
+        "x_max": 324,
+        "y_min": 324,
+        "y_max": 324,
+        "z_min": 324,
+        "z_max": 324
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/su_g1.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 144,
+        "x_max": 144,
+        "y_min": 144,
+        "y_max": 144,
+        "z_min": 144,
+        "z_max": 144
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/su_g2.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 196,
+        "x_max": 196,
+        "y_min": 196,
+        "y_max": 196,
+        "z_min": 196,
+        "z_max": 196
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/su_g3.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 196,
+        "x_max": 196,
+        "y_min": 196,
+        "y_max": 196,
+        "z_min": 196,
+        "z_max": 196
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/su_g4.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 360,
+        "x_max": 360,
+        "y_min": 360,
+        "y_max": 360,
+        "z_min": 360,
+        "z_max": 360
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/su_g5.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 324,
+        "x_max": 324,
+        "y_min": 324,
+        "y_max": 324,
+        "z_min": 324,
+        "z_max": 324
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/tas_g1.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 144,
+        "x_max": 144,
+        "y_min": 144,
+        "y_max": 144,
+        "z_min": 144,
+        "z_max": 144
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/tas_g2.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 196,
+        "x_max": 196,
+        "y_min": 196,
+        "y_max": 196,
+        "z_min": 196,
+        "z_max": 196
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/tas_g3.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 196,
+        "x_max": 196,
+        "y_min": 196,
+        "y_max": 196,
+        "z_min": 196,
+        "z_max": 196
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/tas_g4.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 360,
+        "x_max": 360,
+        "y_min": 360,
+        "y_max": 360,
+        "z_min": 360,
+        "z_max": 360
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/tas_g5.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 324,
+        "x_max": 324,
+        "y_min": 324,
+        "y_max": 324,
+        "z_min": 324,
+        "z_max": 324
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/volkan_g1.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 144,
+        "x_max": 144,
+        "y_min": 144,
+        "y_max": 144,
+        "z_min": 144,
+        "z_max": 144
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/volkan_g2.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 196,
+        "x_max": 196,
+        "y_min": 196,
+        "y_max": 196,
+        "z_min": 196,
+        "z_max": 196
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/volkan_g3.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 196,
+        "x_max": 196,
+        "y_min": 196,
+        "y_max": 196,
+        "z_min": 196,
+        "z_max": 196
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/volkan_g4.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 360,
+        "x_max": 360,
+        "y_min": 360,
+        "y_max": 360,
+        "z_min": 360,
+        "z_max": 360
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/volkan_g5.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 324,
+        "x_max": 324,
+        "y_min": 324,
+        "y_max": 324,
+        "z_min": 324,
+        "z_max": 324
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/zehir_g1.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 144,
+        "x_max": 144,
+        "y_min": 144,
+        "y_max": 144,
+        "z_min": 144,
+        "z_max": 144
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/zehir_g2.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 196,
+        "x_max": 196,
+        "y_min": 196,
+        "y_max": 196,
+        "z_min": 196,
+        "z_max": 196
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/zehir_g3.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 196,
+        "x_max": 196,
+        "y_min": 196,
+        "y_max": 196,
+        "z_min": 196,
+        "z_max": 196
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/zehir_g4.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 360,
+        "x_max": 360,
+        "y_min": 360,
+        "y_max": 360,
+        "z_min": 360,
+        "z_max": 360
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "runes/zehir_g5.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 324,
+        "x_max": 324,
+        "y_min": 324,
+        "y_max": 324,
+        "z_min": 324,
+        "z_max": 324
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "summons/bug.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 12,
+        "x_max": 6,
+        "y_min": 9,
+        "y_max": 9,
+        "z_min": 24,
+        "z_max": 6
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    },
+    "rare_palette_slots": {
+      "value": {
+        "11": 2
+      },
+      "reason": "Böceğin iki parlak göz voxeli; kovan ailesinin tanımlı palet slotu."
+    }
+  },
+  "summons/golem.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 106,
+        "x_max": 106,
+        "y_min": 8,
+        "y_max": 48,
+        "z_min": 40,
+        "z_max": 88
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "summons/hive.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 100,
+        "x_max": 100,
+        "y_min": 84,
+        "y_max": 100,
+        "z_min": 64,
+        "z_max": 16
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    },
+    "near_symmetry": {
+      "value": {
+        "1": 96
+      },
+      "reason": "Ön giriş oyuğu ve farklı yükseklikte bal damlaları; simetri zorunluluğu yok."
+    }
+  },
+  "summons/lava_blob.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 20,
+        "x_max": 21,
+        "y_min": 21,
+        "y_max": 21,
+        "z_min": 21,
+        "z_max": 21
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    },
+    "near_symmetry": {
+      "value": {
+        "0": 2
+      },
+      "reason": "Üreticide tek yan voxelin çıkarıldığı lav çentiği; yönlü organik biçim, kopuk parça değil."
+    }
+  },
+  "summons/meteor_rock.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 118,
+        "x_max": 4,
+        "y_min": 119,
+        "y_max": 126,
+        "z_min": 122,
+        "z_max": 4
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "summons/volcano.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 136,
+        "x_max": 136,
+        "y_min": 136,
+        "y_max": 136,
+        "z_min": 900,
+        "z_max": 64
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "tiles/bridge_crossing.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 122,
+        "x_max": 122,
+        "y_min": 170,
+        "y_max": 170,
+        "z_min": 2500,
+        "z_max": 36
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "tiles/bridge_crossing_b.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 122,
+        "x_max": 122,
+        "y_min": 170,
+        "y_max": 170,
+        "z_min": 2500,
+        "z_max": 36
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "tiles/bridge_crossing_posts.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 122,
+        "x_max": 122,
+        "y_min": 170,
+        "y_max": 170,
+        "z_min": 2500,
+        "z_max": 1080
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "tiles/bridge_crossing_posts_b.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 122,
+        "x_max": 122,
+        "y_min": 170,
+        "y_max": 170,
+        "z_min": 2500,
+        "z_max": 1080
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "tiles/grass.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 200,
+        "x_max": 200,
+        "y_min": 200,
+        "y_max": 200,
+        "z_min": 2500,
+        "z_max": 2500
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "tiles/grass_b.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 200,
+        "x_max": 200,
+        "y_min": 200,
+        "y_max": 200,
+        "z_min": 2500,
+        "z_max": 2500
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "tiles/path_corner.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 200,
+        "x_max": 170,
+        "y_min": 200,
+        "y_max": 170,
+        "z_min": 2500,
+        "z_max": 1000
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "tiles/path_corner_b.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 200,
+        "x_max": 170,
+        "y_min": 200,
+        "y_max": 170,
+        "z_min": 2500,
+        "z_max": 1000
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "tiles/path_cross.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 170,
+        "x_max": 170,
+        "y_min": 170,
+        "y_max": 170,
+        "z_min": 2500,
+        "z_max": 400
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "tiles/path_cross_b.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 170,
+        "x_max": 170,
+        "y_min": 170,
+        "y_max": 170,
+        "z_min": 2500,
+        "z_max": 400
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "tiles/path_end.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 200,
+        "x_max": 200,
+        "y_min": 170,
+        "y_max": 200,
+        "z_min": 2500,
+        "z_max": 1300
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "tiles/path_end_b.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 200,
+        "x_max": 200,
+        "y_min": 170,
+        "y_max": 200,
+        "z_min": 2500,
+        "z_max": 1300
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "tiles/path_straight.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 200,
+        "x_max": 200,
+        "y_min": 170,
+        "y_max": 170,
+        "z_min": 2500,
+        "z_max": 1000
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "tiles/path_straight_b.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 200,
+        "x_max": 200,
+        "y_min": 170,
+        "y_max": 170,
+        "z_min": 2500,
+        "z_max": 1000
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "tiles/path_straight_specks.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 200,
+        "x_max": 200,
+        "y_min": 170,
+        "y_max": 170,
+        "z_min": 2500,
+        "z_max": 1000
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "tiles/path_straight_specks_b.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 200,
+        "x_max": 200,
+        "y_min": 170,
+        "y_max": 170,
+        "z_min": 2500,
+        "z_max": 1000
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "tiles/path_t.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 200,
+        "x_max": 170,
+        "y_min": 170,
+        "y_max": 170,
+        "z_min": 2500,
+        "z_max": 700
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "tiles/path_t_b.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 200,
+        "x_max": 170,
+        "y_min": 170,
+        "y_max": 170,
+        "z_min": 2500,
+        "z_max": 700
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "tiles/plateau_grass_l1.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 1400,
+        "x_max": 1400,
+        "y_min": 1400,
+        "y_max": 1400,
+        "z_min": 2500,
+        "z_max": 2500
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "tiles/plateau_grass_l1_b.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 1400,
+        "x_max": 1400,
+        "y_min": 1400,
+        "y_max": 1400,
+        "z_min": 2500,
+        "z_max": 2500
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "tiles/river_corner.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 200,
+        "x_max": 122,
+        "y_min": 200,
+        "y_max": 122,
+        "z_min": 2500,
+        "z_max": 1200
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "tiles/river_corner_b.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 200,
+        "x_max": 122,
+        "y_min": 200,
+        "y_max": 122,
+        "z_min": 2500,
+        "z_max": 1200
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "tiles/river_cross.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 122,
+        "x_max": 122,
+        "y_min": 122,
+        "y_max": 122,
+        "z_min": 2500,
+        "z_max": 576
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "tiles/river_cross_b.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 122,
+        "x_max": 122,
+        "y_min": 122,
+        "y_max": 122,
+        "z_min": 2500,
+        "z_max": 576
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "tiles/river_end.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 200,
+        "x_max": 200,
+        "y_min": 122,
+        "y_max": 200,
+        "z_min": 2500,
+        "z_max": 1512
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "tiles/river_end_b.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 200,
+        "x_max": 200,
+        "y_min": 122,
+        "y_max": 200,
+        "z_min": 2500,
+        "z_max": 1512
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "tiles/river_landing.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 122,
+        "x_max": 122,
+        "y_min": 170,
+        "y_max": 200,
+        "z_min": 2500,
+        "z_max": 76
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "tiles/river_landing_b.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 122,
+        "x_max": 122,
+        "y_min": 170,
+        "y_max": 200,
+        "z_min": 2500,
+        "z_max": 76
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "tiles/river_straight.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 122,
+        "x_max": 122,
+        "y_min": 200,
+        "y_max": 200,
+        "z_min": 2500,
+        "z_max": 1200
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "tiles/river_straight_b.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 122,
+        "x_max": 122,
+        "y_min": 200,
+        "y_max": 200,
+        "z_min": 2500,
+        "z_max": 1200
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "tiles/river_t.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 122,
+        "x_max": 122,
+        "y_min": 200,
+        "y_max": 122,
+        "z_min": 2500,
+        "z_max": 888
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "tiles/river_t_b.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 122,
+        "x_max": 122,
+        "y_min": 200,
+        "y_max": 122,
+        "z_min": 2500,
+        "z_max": 888
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "tiles/stairs_stone.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 872,
+        "x_max": 872,
+        "y_min": 200,
+        "y_max": 1400,
+        "z_min": 2500,
+        "z_max": 800
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "tiles/stairs_stone_b.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 872,
+        "x_max": 872,
+        "y_min": 200,
+        "y_max": 1400,
+        "z_min": 2500,
+        "z_max": 800
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "units/castle.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 228,
+        "x_max": 228,
+        "y_min": 276,
+        "y_max": 228,
+        "z_min": 5776,
+        "z_max": 4
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    },
+    "near_symmetry": {
+      "value": {
+        "0": 1284,
+        "1": 584
+      },
+      "reason": "Kapı, iki ışıklı pencere, dört ok yarığı ve yönlü bayrak kasıtlı asimetri; köşe mazgalının kesilme denetimi ayrıca geçiyor."
+    }
+  },
+  "units/enemy_boss.glb": {
+    "canvas_contact": {
+      "value": {
+        "z_min": 224,
+        "z_max": 270
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  },
+  "units/enemy_brute.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_max": 18,
+        "y_min": 128,
+        "y_max": 128,
+        "z_min": 144
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    },
+    "rare_palette_slots": {
+      "value": {
+        "31": 2
+      },
+      "reason": "İki tek-voxel göz bebeği; yanlış palet rengi değil."
+    }
+  },
+  "units/enemy_fast.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 6,
+        "x_max": 36,
+        "y_min": 24,
+        "y_max": 24,
+        "z_min": 24
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    },
+    "rare_palette_slots": {
+      "value": {
+        "31": 2
+      },
+      "reason": "İki tek-voxel göz bebeği; yanlış palet rengi değil."
+    }
+  },
+  "units/enemy_normal.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_max": 22,
+        "z_min": 48,
+        "z_max": 36
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    },
+    "rare_palette_slots": {
+      "value": {
+        "31": 2
+      },
+      "reason": "İki tek-voxel göz bebeği; yanlış palet rengi değil."
+    }
+  },
+  "units/tower.glb": {
+    "canvas_contact": {
+      "value": {
+        "x_min": 100,
+        "x_max": 100,
+        "y_min": 100,
+        "y_max": 100,
+        "z_min": 1440,
+        "z_max": 196
+      },
+      "reason": "SIZE kenarında biten tam kübik yüzey; GLB yüzleri VOX ile eşleşiyor. Kutulu siluet, karo kenarı ve zemin teması kasıtlı; üretici kutularında sınır aşımı yok. Kenar teması tek başına kırpılma kanıtı değil."
+    }
+  }
+}

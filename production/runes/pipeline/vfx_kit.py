@@ -209,7 +209,9 @@ def meteor_rock():
     """Falls along -Z, flaming trail rises behind it (+Z, +X)."""
     v = vol(22, 14, 26)
     rock = np.full((12, 12, 12), CB, np.uint8)
-    for (x, y, z, s) in ((0, 0, 0, 3), (9, 0, 9, 3), (0, 9, 9, 3), (9, 9, 0, 3), (0, 0, 9, 2), (9, 9, 9, 2), (4, 0, 4, 2), (0, 5, 0, 2)):
+    # The old (9,9,9,2) cut was sealed inside the 12-cube. Omit that
+    # invisible pocket; retain the established exterior silhouette.
+    for (x, y, z, s) in ((0, 0, 0, 3), (9, 0, 9, 3), (0, 9, 9, 3), (9, 9, 0, 3), (0, 0, 9, 2), (4, 0, 4, 2), (0, 5, 0, 2)):
         rock[x:x + s, y:y + s, z:z + s] = 0
     v[1:13, 1:13, 0:12] = rock
     v = shade_tb(v, CB, CT, CD)
@@ -268,8 +270,10 @@ def golem():
     box(v, 8, 14, 1, 2, 14, 16, R2)
     box(v, 10, 12, 1, 2, 14, 16, HOT)
     for x0 in (3, 15):                                  # shoulder blocks
-        box(v, x0 - 1, x0 + 5, 1, 11, 19, 23, FB)
+        box(v, x0 - 1, x0 + 5, 1, 11, 19, 23, FT)
         box(v, x0 + 1, x0 + 3, 0, 1, 20, 22, GEM)
+    # Shoulders are broad light frame plates. Use the existing top tone for
+    # each whole plate: a one-voxel highlight band adds needless small faces.
     return v
 
 

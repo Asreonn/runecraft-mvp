@@ -1,0 +1,38 @@
+[
+  {
+    "output": "assets/ui/craft_penpot.png",
+    "source_media_name": "v8art btn gold normal 384x50",
+    "media_id": "c1a4c94c-be1e-476e-ad17-d29cc19bb048",
+    "sha256": "b02e42e78586cadfb454b4a8577ac14bb837cb970fad6201e0be54f0c198e8ad"
+  },
+  {
+    "output": "assets/ui/cancel_penpot.png",
+    "source_media_name": "v8art btn stone normal 156x50",
+    "media_id": "790accf9-7aa8-4842-bcb6-024f45784e27",
+    "sha256": "0138661e0418080723efcc3ab572aeb75ed7f8fd9f9543d6e390c94c80281963"
+  },
+  {
+    "output": "assets/ui/start_penpot.png",
+    "source_media_name": "v8art btn gold normal 196x48",
+    "media_id": "f93a1574-2388-457e-abd8-d9985756c7d3",
+    "sha256": "cd2cea417f60327a82c052e3e780bd8dc00d1709ecdb9b075f350a5068ad89d7"
+  },
+  {
+    "output": "assets/ui/menu_penpot.png",
+    "source_media_name": "v8art btn stone normal 46x46",
+    "media_id": "9eb51a9c-4409-4383-89b4-aa30b98b986e",
+    "sha256": "55b4492d25055d2feedaafc45db14ca5681469542f786256c6a7d2b10f16e0e8"
+  },
+  {
+    "output": "assets/ui/speed_penpot.png",
+    "source_media_name": "v8art btn stone normal 40x40",
+    "media_id": "7b945578-5786-4bc9-a54e-eddcd643277c",
+    "sha256": "b11b1feb230134d06bd924e6445d7428000463ec0ab77a37bbae90bf3c9cf4e7"
+  },
+  {
+    "output": "assets/ui/speed_pressed_penpot.png",
+    "source_media_name": "v8art btn stone pressed 40x40",
+    "media_id": "81ba89f1-82f8-48f0-a652-2bda716197d9",
+    "sha256": "c75c3f9959f68a245ddb7c5ba79ab455a8bd461dbf7e66cbd07ec6843f6a7703"
+  }
+]

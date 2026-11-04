@@ -10,7 +10,8 @@ extends Control
 signal confirmed
 
 const S := preload("res://ui/style.gd")
-const Slot := preload("res://ui/slot.gd")
+const Slot := preload("res://ui/arena_slot_v8.gd")
+const V8 := preload("res://ui/style_v8.gd")
 const UISkin := preload("res://ui/skin.gd")
 const T := preload("res://ui/i18n.gd")
 
@@ -65,6 +66,7 @@ func open_for(slot: String, idx: int, from_pos = null) -> bool:
 	selected_pick = ""
 	from = from_pos if from_pos is Vector2 else centre
 	centre_slot = Slot.new(game, "pick", -1, Vector2(64, 64))
+	centre_slot.arena_kind = "host"
 	centre_slot.set_node(donor)
 	centre_slot.tooltip_fn = func(): return game.hud.tip_for(donor) if game.hud else ""
 	add_child(centre_slot)
@@ -87,18 +89,18 @@ func open_for(slot: String, idx: int, from_pos = null) -> bool:
 		s.tooltip_fn = func(): return _tip(id, locked, int(a.grade))
 		add_child(s)
 		var txt: String = game.rl.ability_name(donor.rune, id) if not locked else T.t("grade_short", {"g": int(a.grade)})
-		var l := S.label(txt, 11, S.TEXT_MUTED if locked else S.TRIM_LIGHT, "bold")
+		var l := S.label(txt, 13, S.TEXT_MUTED if locked else S.TRIM_LIGHT, "bold")
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		l.size = Vector2(92, 16)
+		l.size = Vector2(132, 24)
 		l.clip_text = true
 		l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		l.add_theme_constant_override("outline_size", 4)
+		l.add_theme_constant_override("outline_size", 2)
 		l.add_theme_color_override("font_outline_color", Color(0.06, 0.06, 0.08, 0.95))
 		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(l)
 		rows.append({"ability": id, "slot": s, "label": l, "locked": locked, "ang": -PI * 0.5 + TAU * float(i) / maxf(all.size(), 1)})
 	close_btn = Button.new()
-	UISkin.button(close_btn, "btn_bad")
+	V8.skin_button(close_btn, "stone")
 	close_btn.text = T.t("cancel")
 	close_btn.add_theme_font_size_override("font_size", 13)
 	close_btn.custom_minimum_size = Vector2(96, 34)
@@ -106,6 +108,7 @@ func open_for(slot: String, idx: int, from_pos = null) -> bool:
 	close_btn.tooltip_text = T.t("pick_cancel")
 	close_btn.pressed.connect(cancel)
 	add_child(close_btn)
+	close_btn.visible = table == null # the table has the sole Cancel action while this ring is open
 	open_t = 0.0
 	visible = true
 	set_process(true)
@@ -196,7 +199,7 @@ func _preview_text(pick: String) -> String:
 	for a in game.spec.runes[host.rune].abilities:
 		if a.id == ability:
 			carrier = str(a.carrier)
-	var lines := [game.rl.ability_desc(donor.rune, pick, int(donor.grade)), "[color=#C4BEB0]%s[/color]" % game.rl.slot_trigger(donor.rune, pick), T.t("graft_conversion"), game.rl.slot_trigger(host.rune, ability), game.rl.picked_export_preview(donor, pick, carrier)]
+	var lines := [game.rl.ability_short(donor.rune, pick, int(donor.grade)), "[color=#C4BEB0]%s[/color]" % game.rl.slot_trigger(donor.rune, pick), T.t("graft_conversion"), game.rl.slot_trigger(host.rune, ability), game.rl.picked_export_preview(donor, pick, carrier)]
 	var split: Array = game.store.pick_split(donor, pick)
 	var back: Array = split[1]
 	if not back.is_empty():
@@ -225,8 +228,8 @@ func _layout() -> void:
 		r.slot.position = (p - Vector2(CH, CH) * 0.5).round()
 		r.slot.modulate.a = ki
 		var below: bool = sin(r.ang) > -0.2
-		var lp := p + Vector2(-46, CH * 0.5 + 1.0 if below else -CH * 0.5 - 17.0)
-		lp.x = clampf(lp.x, 0.0, size.x - 92.0)
+		var lp := p + Vector2(-66, CH * 0.5 + 5.0 if below else -CH * 0.5 - 29.0)
+		lp.x = clampf(lp.x, 0.0, size.x - 132.0)
 		r.label.position = lp.round()
 		r.label.modulate.a = ki
 	if is_instance_valid(close_btn):
@@ -283,24 +286,22 @@ func _input(ev: InputEvent) -> void:
 
 
 func _draw() -> void:
-	var k := _ease(open_t)
-	var col: Color = S.FAMILY_TINT.get(str(donor.get("rune", "")), S.RUNE)
-	var c: Vector2 = from.lerp(centre, k)
-	# the donor's own disc: dark stone well + the engraved circle turning the other way, lit in the donor colour
-	draw_circle(c, (R + CH * 0.5 + 6.0) * k, Color(0.06, 0.06, 0.08, 0.86 * k))
-	draw_set_transform(c, -spin * 0.5, Vector2.ONE * k)
-	var d := (R + CH * 0.5) * 2.0
-	draw_texture_rect(UISkin.tex("craft_circle"), Rect2(Vector2(-d, -d) * 0.5, Vector2(d, d)), false, Color(1, 1, 1, 0.9))   # the arena's own circle
+	var amount: float = _ease(open_t)
+	var centre_at: Vector2 = from.lerp(centre, amount)
+	# Every ornament is a Penpot texture. The only drawn primitives are the permitted
+	# two-pixel graft links laid over a five-pixel carved groove.
+	draw_set_transform(centre_at, -spin * TAU / 90.0, Vector2.ONE * amount)
+	draw_texture_rect(UISkin.tex("craft_circle"), Rect2(Vector2(-110, -110), Vector2(220, 220)), false)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
-	draw_arc(c, (R + CH * 0.5 + 4.0) * k, 0.0, TAU, 64, Color(col, 0.55 + 0.25 * sin(spin * 3.0)), 2.0, true)
-	# conduit from the socket the rune was dropped on
+
 	if from.distance_to(centre) > 4.0:
-		draw_line(from, c, Color(col, 0.35 * k), 2.0, true)
-	# spokes to the open choices; the selected one burns
-	for r in rows:
-		if r.locked:
+		draw_line(from, centre_at, Color("#1A1820"), 5.0, true)
+		draw_line(from, centre_at, Color(Color("#E2B26A"), amount), 2.0, true)
+	for row: Dictionary in rows:
+		if row.locked:
 			continue
-		var p: Vector2 = r.slot.position + Vector2(CH, CH) * 0.5
-		var sel: bool = r.ability == selected_pick
-		draw_line(c.lerp(p, 0.42), c.lerp(p, 0.7), Color(S.BEVEL_DARK, 0.9 * k), 4.0, true)
-		draw_line(c.lerp(p, 0.42), c.lerp(p, 0.7), Color(col, (0.9 if sel else 0.35) * k), 2.0 if sel else 1.0, true)
+		var point: Vector2 = row.slot.position + Vector2(CH, CH) * 0.5
+		var start: Vector2 = centre_at.lerp(point, 0.42)
+		var end: Vector2 = centre_at.lerp(point, 0.7)
+		draw_line(start, end, Color("#1A1820"), 5.0, true)
+		draw_line(start, end, Color(Color("#E2B26A"), amount * (1.0 if row.ability == selected_pick else 0.55)), 2.0, true)

@@ -1,0 +1,18 @@
+{
+  "panel9_v2": "rcui__panel9_v2",
+  "btn9_stone_normal": "rcui__btn9_stone_normal",
+  "btn9_stone_hover": "rcui__btn9_stone_hover",
+  "btn9_stone_pressed": "rcui__btn9_stone_pressed",
+  "btn9_stone_focus": "rcui__btn9_stone_focus",
+  "btn9_stone_disabled": "rcui__btn9_stone_disabled",
+  "btn9_gold_normal": "rcui__btn9_gold_normal",
+  "btn9_gold_hover": "rcui__btn9_gold_hover",
+  "btn9_gold_pressed": "rcui__btn9_gold_pressed",
+  "btn9_gold_focus": "rcui__btn9_gold_focus",
+  "btn9_gold_disabled": "rcui__btn9_gold_disabled",
+  "btn9_danger_normal": "rcui__btn9_danger_normal",
+  "btn9_danger_hover": "rcui__btn9_danger_hover",
+  "btn9_danger_pressed": "rcui__btn9_danger_pressed",
+  "btn9_danger_focus": "rcui__btn9_danger_focus",
+  "btn9_danger_disabled": "rcui__btn9_danger_disabled"
+}

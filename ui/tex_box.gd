@@ -3,6 +3,9 @@ extends StyleBox
 ## the source texture is sampled with doubled margins, so borders keep their designed thickness while
 ## the art stays HD (the canvas stretch then scales it up crisply on bigger screens).
 
+var tile_center_x := false
+var tile_center_y := false
+var tile_details := false # panel stone blocks repeat at their exported size
 var texture: Texture2D
 var margin := Vector4(16, 16, 16, 16)       # left, top, right, bottom (1x)
 var tex_scale := 2.0
@@ -41,4 +44,43 @@ func _draw(rid: RID, rect: Rect2) -> void:
 			var dst := Rect2(r.position + Vector2(xs[i], ys[j]), Vector2(xs[i + 1] - xs[i], ys[j + 1] - ys[j]))
 			var src := Rect2(Vector2(us[i], vs[j]), Vector2(us[i + 1] - us[i], vs[j + 1] - vs[j]))
 			if dst.size.x > 0.01 and dst.size.y > 0.01 and src.size.x > 0.01 and src.size.y > 0.01:
-				RenderingServer.canvas_item_add_texture_rect_region(rid, dst, rid_t, src, modulate)
+				# panels: stone edges in whole runs, flat face repeated; faces (tile_center_x/y): the middle column/row
+				# repeats at its exported size, top and bottom lips included, so no strip of the face is stretched
+				var across: bool = i == 1 and (tile_details or tile_center_x)
+				var down: bool = j == 1 and (tile_details or tile_center_y)
+				if across or down:
+					_draw_tiles(rid, dst, src, across, down, tile_details and not (i == 1 and j == 1))
+				else:
+					RenderingServer.canvas_item_add_texture_rect_region(rid, dst, rid_t, src, modulate)
+
+
+## Whole stone runs only: the edge pattern repeats a whole number of times, each copy fitted slightly to the
+## length, so a short side never ends in half a stone (user, 2026-11-03: broken stones on the small top plaques).
+## The face (centre) repeats at its exact exported size instead: its grain must never stretch into streaks
+## (user, 2026-11-03), and a cut copy at the far end is invisible on a speckled surface.
+func _draw_tiles(rid: RID, dst: Rect2, src: Rect2, horizontal: bool, vertical: bool, whole_runs := true) -> void:
+	var natural := src.size / tex_scale
+	if not whole_runs:
+		var y := 0.0
+		while y < dst.size.y - 0.01:
+			var x := 0.0
+			var tall := minf(natural.y, dst.size.y - y) if vertical else dst.size.y
+			while x < dst.size.x - 0.01:
+				var wide := minf(natural.x, dst.size.x - x) if horizontal else dst.size.x
+				var sample := Vector2(wide * tex_scale if horizontal else src.size.x, tall * tex_scale if vertical else src.size.y)
+				RenderingServer.canvas_item_add_texture_rect_region(rid, Rect2(dst.position + Vector2(x, y), Vector2(wide, tall)), texture.get_rid(), Rect2(src.position, sample), modulate)
+				x += wide
+			y += tall
+		return
+	# far shorter than one stone run (a slim bar's side): show the run's middle unsquashed instead of crushing it
+	var along := 0 if horizontal else 1
+	if dst.size[along] < natural[along] * 0.75:
+		var keep := src.size
+		keep[along] = dst.size[along] * tex_scale
+		RenderingServer.canvas_item_add_texture_rect_region(rid, dst, texture.get_rid(), Rect2(src.position + (src.size - keep) * 0.5, keep), modulate)
+		return
+	var count := Vector2i(maxi(1, roundi(dst.size.x / natural.x)) if horizontal else 1, maxi(1, roundi(dst.size.y / natural.y)) if vertical else 1)
+	var step := Vector2(dst.size.x / count.x, dst.size.y / count.y)
+	for j in count.y:
+		for i in count.x:
+			RenderingServer.canvas_item_add_texture_rect_region(rid, Rect2(dst.position + Vector2(i * step.x, j * step.y), step), texture.get_rid(), src, modulate)

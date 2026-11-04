@@ -72,4 +72,4 @@ func _notification(what: int) -> void:
 
 
 func _gui_input_cam(ev: InputEvent) -> bool:
-	return game.cam_rig != null and game.cam_rig.handle_input(ev)
+	return game.cam_rig != null and game.cam_rig.handle_input(ev.xformed_by(get_global_transform_with_canvas()))

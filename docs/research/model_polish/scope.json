@@ -1,0 +1,375 @@
+{
+  "protected": {
+    "production/vox/user/": {
+      "files": 2,
+      "changed": [],
+      "added": []
+    },
+    "production/vox/final/": {
+      "files": 2,
+      "changed": [],
+      "added": []
+    },
+    "production/approved_models/": {
+      "files": 2,
+      "changed": [],
+      "added": []
+    },
+    "production/exports/claude_mvp_v1/": {
+      "files": 10,
+      "changed": [],
+      "added": []
+    },
+    "production/exports/claude_runes_v4/": {
+      "files": 272,
+      "changed": [],
+      "added": []
+    },
+    "production/exports/claude_terrain_v13/": {
+      "files": 178,
+      "changed": [],
+      "added": []
+    },
+    "production/mesh_originals/": {
+      "files": 164,
+      "changed": [],
+      "added": []
+    },
+    "data/": {
+      "files": 7,
+      "changed": [],
+      "added": []
+    },
+    "rules/": {
+      "files": 8,
+      "changed": [],
+      "added": []
+    },
+    "assets/units/tower.glb": {
+      "files": 1,
+      "changed": [],
+      "added": []
+    }
+  },
+  "changed_files": [
+    "TODO.md",
+    "assets/summons/golem.glb",
+    "assets/summons/meteor_rock.glb",
+    "assets/units/castle.glb",
+    "docs/research/model_polish/README.md",
+    "docs/research/model_polish/after_detail_castle.png",
+    "docs/research/model_polish/after_detail_golem.png",
+    "docs/research/model_polish/after_summons.png",
+    "docs/research/model_polish/after_units.png",
+    "docs/research/model_polish/audit.json",
+    "docs/research/model_polish/audit_before.json",
+    "docs/research/model_polish/before_after_meteor.png",
+    "docs/research/model_polish/before_after_summons.png",
+    "docs/research/model_polish/before_after_units.png",
+    "docs/research/model_polish/before_detail_ates_g3.png",
+    "docs/research/model_polish/before_detail_ates_g5.png",
+    "docs/research/model_polish/before_detail_castle.png",
+    "docs/research/model_polish/before_detail_deco_crate.png",
+    "docs/research/model_polish/before_detail_deco_tree_cubes_b.png",
+    "docs/research/model_polish/before_detail_golem.png",
+    "docs/research/model_polish/before_detail_meteor_rock.png",
+    "docs/research/model_polish/before_detail_tower.png",
+    "docs/research/model_polish/before_props.png",
+    "docs/research/model_polish/before_runes.png",
+    "docs/research/model_polish/before_summons.png",
+    "docs/research/model_polish/before_tiles.png",
+    "docs/research/model_polish/before_units.png",
+    "production/exports/claude_mvp_v3/optimized/units/castle.glb",
+    "production/exports/claude_mvp_v3/provenance.json",
+    "production/exports/claude_mvp_v3/raw/units/castle.export.json",
+    "production/exports/claude_mvp_v3/raw/units/castle.glb",
+    "production/exports/claude_mvp_v3/sources/units/castle.vox",
+    "production/exports/claude_runes_v6/optimized/summons/golem.glb",
+    "production/exports/claude_runes_v6/provenance.json",
+    "production/exports/claude_runes_v6/raw/summons/golem.export.json",
+    "production/exports/claude_runes_v6/raw/summons/golem.glb",
+    "production/exports/claude_runes_v6/sources/summons/golem.vox",
+    "production/exports/claude_runes_v8/golem.provenance.json",
+    "production/exports/claude_runes_v8/meteor_rock.provenance.json",
+    "production/exports/claude_runes_v8/optimized/summons/golem.glb",
+    "production/exports/claude_runes_v8/optimized/summons/meteor_rock.glb",
+    "production/exports/claude_runes_v8/raw/summons/golem.export.json",
+    "production/exports/claude_runes_v8/raw/summons/golem.glb",
+    "production/exports/claude_runes_v8/raw/summons/meteor_rock.export.json",
+    "production/exports/claude_runes_v8/raw/summons/meteor_rock.glb",
+    "production/exports/claude_runes_v8/sources/summons/golem.vox",
+    "production/exports/claude_runes_v8/sources/summons/meteor_rock.vox",
+    "production/exports/model_polish_manifest.json",
+    "production/runes/pipeline/vfx_kit.py",
+    "production/units/pipeline/mvp_kit.py",
+    "tests/python/test_model_audit.py",
+    "tools/model_audit.py",
+    "tools/model_audit_review.json",
+    "tools/model_polish_generate.py",
+    "tools/model_polish_handoff.py",
+    "tools/model_polish_preview.py",
+    "tools/optimize_meshes.gd"
+  ],
+  "binary_changes": [
+    {
+      "path": "assets/summons/golem.glb",
+      "before_sha256": "00d85abc6a2751c0bfd1d8784c7c6290ad6243c4d85b4caa3a631084e8d939ae",
+      "after_sha256": "65c12fd84a50e9aa4189c8da6932749df55729f66c27565594305dce7d6b135b"
+    },
+    {
+      "path": "assets/summons/meteor_rock.glb",
+      "before_sha256": "0964a3a038bc217770a01d296325a8e04aa3faa088e93010a0ca1d79ae049e90",
+      "after_sha256": "4353e6fae32b92bfe9fd3630d532831857df6b08d589661ed9680d0d0d12dec1"
+    },
+    {
+      "path": "assets/units/castle.glb",
+      "before_sha256": "5a5bf36bdcc046f013a93bd2a49fef159cba615e0a0d6f586bfa14233e9907db",
+      "after_sha256": "66c547c3f71b19e3d2d257d3f743eb8ac89e533d54e7484cf14110e891110802"
+    },
+    {
+      "path": "docs/research/model_polish/after_detail_castle.png",
+      "before_sha256": null,
+      "after_sha256": "406e125449fd0daa2fb539deb9aa31460cd1277e23e3294b8d7ad2bfde9b8bbe"
+    },
+    {
+      "path": "docs/research/model_polish/after_detail_golem.png",
+      "before_sha256": null,
+      "after_sha256": "73a4dfbc8ae530aa651be726964fc18842ef975e1458e386b3075bdc398b44ae"
+    },
+    {
+      "path": "docs/research/model_polish/after_summons.png",
+      "before_sha256": null,
+      "after_sha256": "dc04a43e447e5cba76f2ea5bb455b6380114a2830c23b63ce342826c51113d97"
+    },
+    {
+      "path": "docs/research/model_polish/after_units.png",
+      "before_sha256": null,
+      "after_sha256": "014ce3de42de5dd920e3ec9b732fd698f98d9a13ecfa91d0318a2b50cf38775b"
+    },
+    {
+      "path": "docs/research/model_polish/before_after_meteor.png",
+      "before_sha256": null,
+      "after_sha256": "fb1ebe58292732945207e89b436cd19fb569ea89ae708fb512d189a2ad5e5d7a"
+    },
+    {
+      "path": "docs/research/model_polish/before_after_summons.png",
+      "before_sha256": null,
+      "after_sha256": "42d32ffbd994e68eeb58e35efbf11a15533b12c84e81a1bdf44e1ac758618dda"
+    },
+    {
+      "path": "docs/research/model_polish/before_after_units.png",
+      "before_sha256": null,
+      "after_sha256": "79f47953c74ff2f88d0da9a0dcf8941b0c854691ae634b7bcb929bc5fc58cf17"
+    },
+    {
+      "path": "docs/research/model_polish/before_detail_ates_g3.png",
+      "before_sha256": null,
+      "after_sha256": "b13d5cde4ddf13ec6b076b0b4421923f7accd2bb1c34bb2cf8e6324a18235415"
+    },
+    {
+      "path": "docs/research/model_polish/before_detail_ates_g5.png",
+      "before_sha256": null,
+      "after_sha256": "f90f441ec4c6621a54ee6d79a125beaf2115f1a7efa343ecfa38e2223396cd4e"
+    },
+    {
+      "path": "docs/research/model_polish/before_detail_castle.png",
+      "before_sha256": null,
+      "after_sha256": "2addd523b505e8e9f1c97c156171f8e6df8e66db6e5fd7de450524571dad7132"
+    },
+    {
+      "path": "docs/research/model_polish/before_detail_deco_crate.png",
+      "before_sha256": null,
+      "after_sha256": "934318894123e8087193611016372efbe5dd4826628235ae56e2f376896c879a"
+    },
+    {
+      "path": "docs/research/model_polish/before_detail_deco_tree_cubes_b.png",
+      "before_sha256": null,
+      "after_sha256": "ac09383f433fe13a4412003c81b5c5bd184d20ce67e0cf4ca67b51ec6c458bdf"
+    },
+    {
+      "path": "docs/research/model_polish/before_detail_golem.png",
+      "before_sha256": null,
+      "after_sha256": "98a9d1ad05896d9e9bb8fa60beac3ca80e01bc8087a1cfe26e6226201c53be28"
+    },
+    {
+      "path": "docs/research/model_polish/before_detail_meteor_rock.png",
+      "before_sha256": null,
+      "after_sha256": "d21ca6202ec72cc278957f7876278323d88066887298554a422e9aa94d21018f"
+    },
+    {
+      "path": "docs/research/model_polish/before_detail_tower.png",
+      "before_sha256": null,
+      "after_sha256": "e206466082501d5d106f80d2a703291ddf8131f29ecaffd7c72f30ad07a309bc"
+    },
+    {
+      "path": "docs/research/model_polish/before_props.png",
+      "before_sha256": null,
+      "after_sha256": "155fbc5d122ec1a8db55e4a30dbc0f37853fde9e6e571e194478b0910105ae07"
+    },
+    {
+      "path": "docs/research/model_polish/before_runes.png",
+      "before_sha256": null,
+      "after_sha256": "6769fafb47bc878f05fdc7d809fe2dde94a3094c3524324370d1b4eeb15dbd73"
+    },
+    {
+      "path": "docs/research/model_polish/before_summons.png",
+      "before_sha256": null,
+      "after_sha256": "19d907a905f5dd9c7222a18425a1a9ded1a330b2010af4cfdc3c3fc2cfd9ff88"
+    },
+    {
+      "path": "docs/research/model_polish/before_tiles.png",
+      "before_sha256": null,
+      "after_sha256": "9234db1e5667a12b0fd12593f82e2e30de7f43da85dfd859cf5d3c592632a313"
+    },
+    {
+      "path": "docs/research/model_polish/before_units.png",
+      "before_sha256": null,
+      "after_sha256": "5e858e4cf07317e1a6f247b623ad1f06cd41d1eefd0f3c8fd5ee6f8f6a262579"
+    },
+    {
+      "path": "production/exports/claude_mvp_v3/optimized/units/castle.glb",
+      "before_sha256": null,
+      "after_sha256": "66c547c3f71b19e3d2d257d3f743eb8ac89e533d54e7484cf14110e891110802"
+    },
+    {
+      "path": "production/exports/claude_mvp_v3/raw/units/castle.glb",
+      "before_sha256": null,
+      "after_sha256": "0755fb8f51dce66005e86bdc35f025cf74a1e29b9eb954533853b77c4921ab58"
+    },
+    {
+      "path": "production/exports/claude_mvp_v3/sources/units/castle.vox",
+      "before_sha256": null,
+      "after_sha256": "364e2e294b6866f091bc6fe70e088df0d840ecb8f07c374edd01588ff9af0bd0"
+    },
+    {
+      "path": "production/exports/claude_runes_v6/optimized/summons/golem.glb",
+      "before_sha256": null,
+      "after_sha256": "65c12fd84a50e9aa4189c8da6932749df55729f66c27565594305dce7d6b135b"
+    },
+    {
+      "path": "production/exports/claude_runes_v6/raw/summons/golem.glb",
+      "before_sha256": null,
+      "after_sha256": "759387edfedfbff4f81c5d2076d23e8144b8b3ec5f806ded5403e5fc6b41265f"
+    },
+    {
+      "path": "production/exports/claude_runes_v6/sources/summons/golem.vox",
+      "before_sha256": null,
+      "after_sha256": "270ea8b92fce06e2d9122bfa0cbe7d37814ae2654a107c31a9f1056cad52d118"
+    },
+    {
+      "path": "production/exports/claude_runes_v8/optimized/summons/golem.glb",
+      "before_sha256": null,
+      "after_sha256": "65c12fd84a50e9aa4189c8da6932749df55729f66c27565594305dce7d6b135b"
+    },
+    {
+      "path": "production/exports/claude_runes_v8/optimized/summons/meteor_rock.glb",
+      "before_sha256": null,
+      "after_sha256": "4353e6fae32b92bfe9fd3630d532831857df6b08d589661ed9680d0d0d12dec1"
+    },
+    {
+      "path": "production/exports/claude_runes_v8/raw/summons/golem.glb",
+      "before_sha256": null,
+      "after_sha256": "759387edfedfbff4f81c5d2076d23e8144b8b3ec5f806ded5403e5fc6b41265f"
+    },
+    {
+      "path": "production/exports/claude_runes_v8/raw/summons/meteor_rock.glb",
+      "before_sha256": null,
+      "after_sha256": "a659fdb69c4d26b21e345d71441c2ef139e89e80a3d98cd47d6f08dd59b01a54"
+    },
+    {
+      "path": "production/exports/claude_runes_v8/sources/summons/golem.vox",
+      "before_sha256": null,
+      "after_sha256": "270ea8b92fce06e2d9122bfa0cbe7d37814ae2654a107c31a9f1056cad52d118"
+    },
+    {
+      "path": "production/exports/claude_runes_v8/sources/summons/meteor_rock.vox",
+      "before_sha256": null,
+      "after_sha256": "e63486ecc7ddea190448c7320858d4c0a9ac1a07e8591ce7586b795b13d3e3bd"
+    }
+  ],
+  "images": {
+    "before_tiles.png": [
+      1600,
+      2052
+    ],
+    "before_props.png": [
+      1600,
+      3192
+    ],
+    "before_units.png": [
+      1600,
+      456
+    ],
+    "before_summons.png": [
+      1600,
+      456
+    ],
+    "before_runes.png": [
+      1600,
+      3876
+    ],
+    "before_detail_castle.png": [
+      1600,
+      428
+    ],
+    "before_detail_tower.png": [
+      1600,
+      428
+    ],
+    "before_detail_golem.png": [
+      1600,
+      428
+    ],
+    "before_detail_meteor_rock.png": [
+      1600,
+      428
+    ],
+    "before_detail_deco_tree_cubes_b.png": [
+      1600,
+      428
+    ],
+    "before_detail_deco_crate.png": [
+      1600,
+      428
+    ],
+    "before_detail_ates_g3.png": [
+      1600,
+      428
+    ],
+    "before_detail_ates_g5.png": [
+      1600,
+      428
+    ],
+    "after_units.png": [
+      1600,
+      456
+    ],
+    "after_summons.png": [
+      1600,
+      456
+    ],
+    "after_detail_castle.png": [
+      1600,
+      428
+    ],
+    "after_detail_golem.png": [
+      1600,
+      428
+    ],
+    "before_after_units.png": [
+      1600,
+      856
+    ],
+    "before_after_summons.png": [
+      1600,
+      856
+    ],
+    "before_after_meteor.png": [
+      1600,
+      856
+    ]
+  },
+  "baseline_files": 7997,
+  "baseline_tree_sha256": "969760ab3fac304f7d698830af36a9592a3f0a2d633700d9931a52063d102434",
+  "excluded": "engine caches, Python bytecode, tests/artifacts logs; retained in task copy but not in source patch"
+}

@@ -198,14 +198,26 @@ static func _modify(o: Dictionary, d: Dictionary, i: int) -> void:
 			if o.family == "ApplyStatus" and float(p.get("trail_dps", 0.0)) > 0.0:
 				p.trail_r = float(p.trail_r) + float(d.radius[i])
 				p["expanded"] = float(d.radius[i])
-			if o.family == "SpawnFragments":
-				p.n = int(p.n) + int(d.fragments[i])
+			_spread_count(str(o.family), p, int(d.fragments[i]))
 		"life":
 			if p.has("life"):
 				var old := float(p.life)
 				_mul(p, "life", float(d.mult[i]))
 				if p.get("mini", 0) and p.has("icd"):
 					p.icd = float(p.icd) + float(p.life) - old
+
+
+## One spread bonus for all authored propagation counts, including carried native payloads.
+## A zero/missing count means the ability is locked: supports must not unlock it.
+static func _spread_count(family: String, params: Dictionary, extra: int) -> void:
+	var key: String = "hops" if family == "ChainTransfer" else ("n" if family in ["Pierce", "SpawnFragments"] else "")
+	if key != "" and int(params.get(key, 0)) > 0:
+		params[key] = int(params[key]) + extra
+	if int(params.get("shards", 0)) > 0:
+		params.shards = int(params.shards) + extra
+	for payload in params.get("native", []):
+		if payload is Dictionary:
+			_spread_count(str(payload.get("family", "")), payload, extra)
 
 
 static func has_effect(compiled: Dictionary, item: Dictionary) -> bool:

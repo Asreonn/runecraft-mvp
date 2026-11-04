@@ -337,3 +337,131 @@ forwarder for tools; there is no menu tab. The right panel, crafting and merchan
 Tower world actions are Remove / Sell followed by passive slots below the tower base; identity remains in
 the automatic bottom-left card, with no world name plaque or Inspect action. Socket right-click still opens
 the full rune inspector. Screen-edge clamping and avoidance of the bottom-left card keep targets reachable.
+
+
+## UI v8 — onaylı Penpot HUD uygulaması (2026-11-03)
+
+**Karar kaynağı:** `ui_overhaul/STYLE_V8.md` (kullanıcının v8 kararları ve kesin koordinatları).
+Önceki UI v6/v7 yerleşim notlarıyla çelişirse v8 geçerlidir: oyun başlangıcında kapalı tek sağ panel,
+Craft C (tezgâh + rünler + ortak cephanelik) ve Merchant B, bağımsız sağ üst menü; kamera kaymaz.
+Panel 604 px, sağdan 24 px ve y=76; 1920×1080'de x=1292, yükseklik en fazla980 px.
+Eski çökertme tutamacı ve bağımsız tüccar kayması kaldırıldı. Kart yüzleri ve seçim vurguları
+Penpot kit8 dokularıdır; nadirlik kartta yalnız renktir. Seçili kule bilgi kartında da nadirlik sözcüğü
+yoktur, sınıf amblemi nadirlik rengindedir (karar 3; yerleşim tablosundaki çelişkili satır düzeltildi).
+
+**Uygulama:** `ui/style_v8.gd` ortak stil, `card_v8.gd` ortak kule/pasif/paket/rün yüzü;
+oyma arena katmanları ayrı hızlarla döner ve sekiz anahtar glif merkeze bakar. Mevcut craft,
+seçilmiş yetenek, iç içe aşı, envantere otomatik teslim ve ücretli paket escrow işlemleri kullanılır.
+Oyun sayıları, tek mekanik spec ve Python referansı değiştirilmedi.
+
+**Kabul durumu:** CPU sonuçları görev `REPORT.md` dosyasında; GPU matrisi ve beş viewport
+ekran görüntüsü Claude'un host kabul kapısıdır. Başsız test gerçek görsel kabul yerine geçmez.
+Ritüelin kısa tap/chime/hum/bell sinyalleri `ritual_audio_v8.gd` içinde üretilir; gerçek çıkışta ses dengesi host kabulüdür.
+
+
+## UI v8 — son kullanıcı düzeltmesi: eski yuvarlak tezgâh (2026-11-03)
+
+**Karar:** Açık Claude oturumunda kullanıcı eski yuvarlak büyü çemberinin geri gelmesini seçti.
+Bu seçim, yukarıdaki v8 sekizgen arena ve elmas yuva notlarının yerine geçer.
+Ortada ana rün, çevresinde kare yetenek yuvaları; dolu yuvanın dışında donörün aynı
+Penpot `craft_circle` tasarımından küçük çemberi ve kendi aşılarında daha küçük çemberler vardır.
+Ana etkileşim hedefleri sabittir; yalnız görsel dallar arena içine sığdırılır.
+Çok küçük dalların ayrıntıları tam tarif denetçisinde kalır; mekanik derinlik sınırlanmaz.
+
+**Çerçeve düzeltmesi:** `panel8` Penpot ihracatının köşeleri korunur; kenar ve yüzey
+parçaları doğal ölçülerinde tekrarlanır. Böylece kaynakta kısa olan taşlar uzun
+sağ panelde ve kaynak/kule levhalarında sündürülmez. Yeni UI çizimi üretilmedi.
+
+**Kabul:** Devam görevinin ölçümleri `tests/artifacts/claude-resume-20261103/REPORT.md`
+dosyasına kaydedilir; başsız başarı görsel veya fiziksel ses kabulü sayılmaz.
+
+
+### Penpot aktarımındaki eksikler (kullanıcı düzeltmesi, 2026-11-03)
+
+Canlı S1–S5 ile karşılaştırmada iki ayrı kaynak kutusu, büyük kule kartı ve
+ikon/kısayol rozetleri olmayan sekmelerin tasarımdan saptığı doğrulandı.
+Yedi mevcut Penpot görsel dolgusu `production/ui_design/hud8_media.json`
+manifestiyle `pull_penpot_exports.sh --manifest …` üzerinden alındı; medya kimliği
+ve SHA-256 makbuzları manifestin yanında. Kaynaklar artık tek 196×104 levhada;
+kule kartı 332×182; dalga levhası 462×84. Sağ panel Craft/kale/gezgin için kendi
+tam boy ihracatını kullanır. Metin ve canlı değerler Godot'ta kalır.
+Sekmeler ikon + başlık + C/B rozeti taşır. Rarity sözcüğü geri eklenmez,
+çember yuvarlak ve yuvalar kare kalır: bunlar daha sonraki kullanıcı kararlarıdır.
+
+
+## Oyun testi düzeltmesi — Yayılım yayılmaları da artırır (2026-11-03)
+
+**Kullanıcı kararı:** Yayılım pasifinin parça bonusu yalnız meteor/taş parçalarına
+değil elektrik sekmelerine, delme hedeflerine ve açılmış buzun donmuş-ölüm
+parçalarına da uygulanır. Yarıçap bonusu ve mevcut kademe değerleri aynıdır
+(adet bonusu I–V: 0/0/1/1/2). Pasif kilitli bir yeteneği açmaz; örneğin Buz G2
+yavaşlatması buz parçaları üretmez. Aşıların içindeki uygun yayılmalar da
+etkilenir. Zincir Ustası kendi yayılma gücü bonusunu korur.
+
+Bu, `scripts/towers.gd` kule-pasif katmanıdır. Python rün referansında kule
+pasifleri bulunmadığından ortak rün spec'i/derleyici sayıları değişmez; bu
+bilinçli fark karar 20 ile aynıdır. Kayıt ve eşya biçimi değişmez.
+
+
+### AJ — Son görsel kabul düzeltmesi (2026-11-03)
+
+Kullanıcı gerçek oyunda panel altlarının kesildiğini gösterdi. Eski tam boy
+Penpot slab PNG'lerinin kendi alt kenarı eksikti: negatif yosun/outline sınırları
+SVG grubunun hizalanmasına dahil olup alt çerçeveyi dışa aktarımda kesiyordu.
+`penpot_repair9.js` görünmez tam SVG kutusu ve güvenli iç payla mevcut taş
+kitini Penpot'ta dışa aktarır. Yeni `panel9_v2` ve 15 düğme durumu gerçek
+9-dilimdir; örnekleme kenarları ile içerik payı ayrıdır. Önceki "tam PNG
+doğrudan kullanıldı, o hâlde kenar tamdır" kabulü yetersizdi.
+
+Craft siyah isim şeritleri kaldırılır; yazı satırları fontun tam yüksekliğini
+alır. Yaprak donör büyük yuvada görünür; yalnız kendi aşısı olan donöre
+daha okunur küçük çember açılır. Boş minyatür çemberler kaldırılır.
+Rün/pasif ipuçları kısa sonuç açıklaması gösterir; aynı kartın fotoğrafını
+tekrar etmek yerine seçili kulenin gerçek değişimi açıklanır. Eski ayrıntılı
+tarif/denetçi API'leri korunur. Kullanıcının kaydı yalnız proje içi kopyayla
+incelenir ve orijinal dosya hash'i korunur.
+
+
+### AJ8–AJ9 — Özgün Penpot düğmesi ve craft ritüeli (2026-11-03)
+
+Kullanıcı sarı Penpot düğmesinin birebir kullanılmasını istedi. Craft için
+`v8art btn gold normal 384x50`, İptal için `v8art btn stone normal 156x50`
+medyası doğrudan alındı; doğal boyutta tam yüz olarak çizilir, generik doku
+tile edilmez. Dalga/menü/hız düğmelerinin tasarımdaki doğal boyut medyaları
+da aynıdır. Yeniden boyutlanan menü satırları ve paneller 9-dilimi kullanır.
+`original_button_media.receipt.json` gerçek Penpot medya kimliği ve hash'ini taşır.
+
+Kullanıcı mevcut craft animasyonunu kısa/basit buldu: görsel dizi **1,95 sn**
+enerji toplama → kavisli donör çekimi → sonuç rünü gösterimi → envantere uçuş
+olarak uzatıldı (`ui/craft_ritual.gd`). İşlem görselden önce tek seferde atomik
+tamamlanır; animasyon eşyayı veya ücreti tutmaz, tekrar uygulayamaz. Aynı
+Penpot çember/rün/halka/zerre görselleri kullanılır; görsel düğüm süre sonunda
+kapanır. Klip otomatik gerçek render çekimidir; insan eliyle fare hissi kabulü
+yerine geçmez.
+
+### AK — Craft ritüeli masanın içinde, UI ışığı additive (2026-11-03)
+
+AJ9'un 1,95 sn'lik ayrı kaplaması (ikinci disk kopyası, düz turuncu halka, ilk
+karede kaybolan soketler, zaten dolu yuvaya iniş) geçersizdir. Kullanıcı
+"eskisi gibi ama daha cilalı" istedi: ritüel **gerçek masada** oynar (disk
+`charge` ile hızlanır, glifleri aile renginde yanar), **2,46 sn**: toplama →
+donör çekimi (ışık izi) → kısa tutulan an → patlama → sonuç **derece ışığında**
+(ışınlar yalnız G3+, G5 ışık sütunu) → envantere uçuş; hedef yuva varışa kadar
+boş görünür (`slot.conceal`). İşlem hâlâ görselden önce atomiktir. UI ışık
+efektleri (`ui/ui_fx.gd`, ritüel, HUD kıvılcımları, paket açılışı) additive
+karışımla ve yalnız Penpot VFX dokularıyla çizilir; kalıcı parlama yoktur
+(istisna: ritüel açıkken dönen legendary ışınları). Paket açılışında her
+nadirlik kendi renginde iner.
+
+### AL — Paket yüzü v12, tüccar seçici, tekrar eden taş yüzeyler (2026-11-03)
+
+- **Paket kartı** `pack12_<nadirlik>` (Penpot `penpot_pack12.js`, 129×196): mühürlü rün sandığı;
+  sayılar tek satır "K / N seç" olarak oyulmuş yuvada, yan yazılar yok. `pack8_*` geçersiz.
+- **Tüccar seçici:** bir anda tek tüccar; başlıkta ‹ › ve sayfa işaretleri yalnız birden çok
+  tüccar varken. Sıra: kale, sonra keşif sırası. Üst Tüccar sekmesi / B her zaman kaleyi açar.
+  Rünler tüccar listesinin en üstündedir.
+- **Sekmeler** panel genişliğini eşit paylaşır (menü düğmesine kadar).
+- **9-dilim:** taş kenarlar tam sayıda tekrar (yarım taş yok; çok kısa kenar ezilmez, kırpılır);
+  yüzey ortası ve dudaklar doğal boyutta tekrar eder, hiçbir benekli yüzey sündürülmez. Yeni
+  yüzeyler tekrar edilebilir orta bölgeyle Penpot'ta üretilir (ör. `tab12_on/off`).
+- **Derece ışığı** (karar 11) tüm rün/kule/pasif yuvalarında zorunludur.

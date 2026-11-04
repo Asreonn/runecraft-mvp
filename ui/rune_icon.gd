@@ -25,7 +25,7 @@ static func draw(ci: CanvasItem, well: Rect2, node, game, dim := false, lift := 
 		ci.draw_string(f, Vector2(well.end.x - 12, well.end.y - 2), text, HORIZONTAL_ALIGNMENT_RIGHT, -1, fs, Color("#ECE6D6"))
 		return
 	var g := clampi(int(node.grade), 1, 5)
-	ci.draw_texture_rect(UISkin.tex("grade_g%d" % g), well, false, Color(0.7, 0.7, 0.72) if dim else Color.WHITE)
+	ci.draw_texture_rect(UISkin.tex("grade_g%d" % g), well, false, Color(0.7, 0.7, 0.72) if dim else Color.WHITE)   # loot light (decision 11)
 	var s := minf(well.size.x, well.size.y) * (0.84 + 0.04 * lift)
 	var r := Rect2(well.get_center() - Vector2(s, s) * 0.5 - Vector2(0, 2.0 * lift), Vector2(s, s))
 	ci.draw_texture_rect(UISkin.tex("rune_%s_g%d" % [node.rune, g]), r, false, Color(0.55, 0.55, 0.6) if dim else Color.WHITE)
@@ -39,8 +39,7 @@ static func draw(ci: CanvasItem, well: Rect2, node, game, dim := false, lift := 
 	for i in mini(donors.size(), 3):
 		var dc: Dictionary = game.rune_colors(donors[i].rune)
 		var p := Vector2(well.end.x - 6.0 - i * 8.0, well.position.y + 6.0)
-		ci.draw_colored_polygon(PackedVector2Array([p + Vector2(0, -4.5), p + Vector2(4.5, 0), p + Vector2(0, 4.5), p + Vector2(-4.5, 0)]), Color("#100F14"))
-		ci.draw_colored_polygon(PackedVector2Array([p + Vector2(0, -3), p + Vector2(3, 0), p + Vector2(0, 3), p + Vector2(-3, 0)]), Color(dc.core))
+		ci.draw_texture_rect(UISkin.tex("seal8"), Rect2(p - Vector2(5, 5), Vector2(10, 10)), false, Color(dc.core))
 	var total: int = game.rl.node_size(node) - 1
 	if total > 3:
 		var f := preload("res://ui/style.gd").font("bold")

@@ -1,0 +1,337 @@
+extends RefCounted
+## v8 contracts exercised without a renderer. Pixel/real-pointer acceptance stays in tests/ui/run_ui.gd.
+const V8 := preload("res://ui/style_v8.gd")
+const Card := preload("res://ui/card_v8.gd")
+const Offer := preload("res://ui/offer_card.gd")
+const Pack := preload("res://ui/pack_view.gd")
+const QUALITIES := ["common", "uncommon", "rare", "epic", "legendary"]
+
+func run(g, t) -> void:
+	var hud = g.hud
+	t.context = "v8/shell"
+	t.check(hud.panel_collapsed and not hud.right_panel.visible, "run starts with panel closed")
+	t.check(hud.panel_handle == null, "obsolete collapse handle absent")
+	t.check(hud.tabs.size() == 2 and hud.tabs.has("craft") and hud.tabs.has("shop"), "only Craft and Merchant tabs")
+	var camera: Transform3D = g.cam.global_transform
+	var target: Vector3 = g.cam_rig._target
+	hud.tabs.craft.pressed.emit()
+	t.check(not hud.panel_collapsed and hud.current_tab == "craft" and hud.pages.craft.visible, "Craft tab opens")
+	hud.tabs.craft.pressed.emit()
+	t.check(hud.panel_collapsed and not hud.right_panel.visible, "active Craft tab closes")
+	_key(hud, KEY_C)
+	t.check(not hud.panel_collapsed and hud.current_tab == "craft", "C opens Craft")
+	_key(hud, KEY_B)
+	t.check(not hud.panel_collapsed and hud.current_tab == "shop" and hud.merchant_panel.is_open, "B switches to Merchant")
+	_key(hud, KEY_B)
+	t.check(hud.panel_collapsed and not hud.merchant_panel.is_open, "B closes active Merchant")
+	hud.open_merchant()
+	t.check(hud.current_tab == "shop" and hud.merchant_panel.is_open, "open_merchant API opens shared panel")
+	hud.close_merchant()
+	t.check(hud.panel_collapsed and not hud.merchant_panel.is_open, "close_merchant API closes shared panel")
+	hud.select_tab("merchant", false)
+	t.check(hud.current_tab == "shop" and hud.merchant_panel.is_open, "merchant tab alias remains callable")
+	_key(hud, KEY_ESCAPE)
+	t.check(hud.panel_collapsed and not hud.menu_open, "Esc closes side panel first")
+	g.select_tower(null)
+	g.selected_body = -1
+	_key(hud, KEY_ESCAPE)
+	t.check(hud.menu_open, "next Esc opens menu when nothing else is open")
+	_key(hud, KEY_ESCAPE)
+	t.check(not hud.menu_open, "Esc closes menu")
+	hud.select_tab("craft", false)
+	hud.select_tab("craft", false)
+	t.check(not hud.panel_collapsed, "nonanimated explicit selection is idempotent for bots")
+	await t.process_frame
+	await t.process_frame
+	var rect: Rect2 = hud.right_panel.get_global_rect()
+	var screen: Rect2 = hud.root.get_viewport_rect()
+	t.check(is_equal_approx(rect.size.x, 604.0) and is_equal_approx(rect.position.y, 76.0), "panel width604 and y76")
+	t.check(is_equal_approx(rect.end.x, screen.end.x - 24.0), "side panel keeps24 pixel right inset")
+	if screen.size.is_equal_approx(Vector2(1920, 1080)):
+		t.check(is_equal_approx(rect.position.x, 1292.0), "1080p panel x1292")
+	t.check(rect.size.y <= 980.0 and screen.encloses(rect), "content height at most980 and inside viewport")
+	t.check(hud.pages.craft.find_children("*", "ScrollContainer", true, false).is_empty(), "Craft has no scroll container")
+	t.check(hud.merchant_panel.find_children("*", "ScrollContainer", true, false).is_empty(), "Merchant has no scroll container")
+	t.check(hud.inv_grid.columns == 8 and hud.inv_slots.size() == 24, "rune inventory8 by3")
+	t.check(hud.armory_slots.size() == 12 and hud.armory_slots.all(func(slot): return hud.pages.craft.is_ancestor_of(slot)), "shared armory12 lives under Craft")
+	t.check(hud.inv_slots.all(func(slot): return hud.pages.craft.get_global_rect().encloses(slot.get_global_rect())), "every inventory slot inside unscrolled Craft")
+	t.check(g.cam.global_transform.is_equal_approx(camera) and g.cam_rig._target.is_equal_approx(target), "shell operations preserve camera")
+	await _geometry(g, t)
+	await _viewport_sweep(g, t)
+	var previous_mana: float = g.mana
+	g.mana = 0.0
+	hud.refresh()
+	g.mana = 1.0
+	hud.refresh()
+	var rune_card = hud.shop_slots["fire"]
+	var expected_reason: String = preload("res://ui/i18n.gd").t("v8_need_more", {"n": g.rune_cost("fire") - 1})
+	t.check(rune_card.visual.overlay.find_children("*", "Label", true, false).any(func(label): return label.text == expected_reason), "blocked rune missing-currency count updates before affordability changes")
+	g.mana = previous_mana
+	hud.refresh()
+	# Old saves retain recovered storage beyond the nominal shared capacity.
+	var original_armory: Array = g.armory.duplicate(true)
+	g.armory.fill({"passive": "echo", "tier": 1})
+	g.armory.append({"passive": "echo", "tier": 1})
+	g.store.invalidate_armory()
+	hud.refresh()
+	var pager: Control = hud.armory_grid.get_meta("pager")
+	t.check(hud.armory_slots.size() == 13 and pager.visible, "legacy armory overflow retains all indexed slots and offers pages")
+	pager.get_child(1).pressed.emit()
+	t.check(hud.armory_slots[12].visible and hud.armory_slots[12].node != null, "legacy recovered item remains reachable without scroll")
+	g.armory.assign(original_armory)
+	g.store.invalidate_armory()
+	hud.refresh()
+	t.check(not pager.visible and hud.armory_slots.size() == 12, "ordinary armory returns to twelve slots without pager")
+	for quality: String in ["common", "uncommon", "rare", "epic", "legendary"]:
+		var sound: AudioStreamWAV = preload("res://ui/ritual_audio_v8.gd").cue(quality)
+		var peak := 0
+		for i: int in sound.data.size() / 2:
+			peak = maxi(peak, absi(sound.data.decode_s16(i * 2)))
+		t.check(sound.loop_mode == AudioStreamWAV.LOOP_DISABLED and sound.get_length() > 0.05 and sound.get_length() < 1.0 and peak > 100 and peak < 32767, "short non-silent non-clipping ritual cue: " + quality)
+	_arena(g, t)
+	_cards(g, t)
+	await _feedback(g, t)
+	await _ritual(g, t)
+	_locales(t)
+	t.finish()
+
+func _geometry(g, t) -> void:
+	t.context = "v8/geometry"
+	var hud = g.hud
+	hud.select_tab("craft", false)
+	await t.process_frame
+	await t.process_frame
+	var panel: Rect2 = hud.right_panel.get_global_rect()
+	t.check(hud.pages.craft.get_combined_minimum_size().y <= 928.0, "actual Craft minimum content height fits928 inside frame", str(hud.pages.craft.get_combined_minimum_size()))
+	for i: int in hud.armory_slots.size():
+		var slot: Control = hud.armory_slots[i]
+		t.check(panel.encloses(slot.get_global_rect()), "armory slot enclosed by side panel: %d" % i, str(slot.get_global_rect()))
+	hud.open_merchant("castle")
+	await t.process_frame
+	await t.process_frame
+	panel = hud.right_panel.get_global_rect()
+	var contents: Control = hud.merchant_panel.get_node("MerchantContents")
+	t.check(hud.merchant_panel.get_combined_minimum_size().y <= 928.0 and contents.get_combined_minimum_size().y <= 928.0, "actual Merchant and inner list minimum height fit928 inside frame", "%s / %s" % [hud.merchant_panel.get_combined_minimum_size(), contents.get_combined_minimum_size()])
+	t.check(hud.tower_shop_slots.size() == 6 and hud.merchant_panel.singles.get_child_count() == 6, "castle has six tower cards")
+	t.check(hud.merchant_panel.offers.get_child_count() == 4, "castle has four pack cards")
+	t.check(hud.shop_slots.size() == 13, "castle has thirteen rune cards")
+	var products: Array = hud.tower_shop_slots.values() + hud.merchant_panel.offers.get_children() + hud.shop_slots.values()
+	for i: int in products.size():
+		var product: Control = products[i]
+		t.check(product.is_visible_in_tree() and panel.encloses(product.get_global_rect()), "merchant card enclosed by side panel: %d" % i, "%s %s" % [product.name, product.get_global_rect()])
+	hud.select_tab("craft", false)
+	await t.process_frame
+	await t.process_frame
+
+func _viewport_sweep(g, t) -> void:
+	# A disabled-render viewport exercises the existing HUD at the same physical sizes
+	# and canvas_items/expand mapping as the GPU matrix, without opening another window.
+	var hud = g.hud
+	var parent: Node = hud.get_parent()
+	var probe := SubViewport.new()
+	probe.name = "V8HeadlessLayoutProbe"
+	probe.disable_3d = true
+	probe.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	probe.size_2d_override_stretch = true
+	t.root.add_child(probe)
+	hud.reparent(probe)
+	var sizes: Array[Vector2i] = [Vector2i(1920, 1080), Vector2i(1280, 720), Vector2i(1440, 1080), Vector2i(2560, 1080), Vector2i(1080, 1920)]
+	for physical: Vector2i in sizes:
+		t.context = "v8/viewport_%dx%d" % [physical.x, physical.y]
+		var factor: float = minf(float(physical.x) / 1920.0, float(physical.y) / 1080.0)
+		var canvas := Vector2i(roundi(float(physical.x) / factor), roundi(float(physical.y) / factor))
+		probe.size = physical
+		probe.size_2d_override = canvas
+		hud.select_tab("craft", false)
+		await t.process_frame
+		await t.process_frame
+		var screen: Rect2 = hud.root.get_viewport_rect()
+		var rect: Rect2 = hud.right_panel.get_global_rect()
+		t.check(screen.size.is_equal_approx(Vector2(canvas)), "probe exposes expanded logical canvas", "%s expected%s" % [screen.size, canvas])
+		t.check(is_equal_approx(rect.size.x, 604.0) and is_equal_approx(rect.position.y, 76.0) and is_equal_approx(rect.end.x, screen.end.x - 24.0) and rect.size.y <= 980.0 and screen.encloses(rect), "Craft panel geometry fits expanded canvas", str(rect))
+		if physical == Vector2i(1920, 1080):
+			t.check(rect.position.is_equal_approx(Vector2(1292, 76)), "mandatory1920 panel origin1292 by76", str(rect))
+		t.check(hud.pages.craft.get_combined_minimum_size().y <= 928.0, "actual Craft content fits928 without scrolling")
+		t.check(hud.inv_slots.all(func(slot): return rect.encloses(slot.get_global_rect())), "all24 rune slots enclosed")
+		t.check(hud.armory_slots.all(func(slot): return rect.encloses(slot.get_global_rect())), "all12 armory slots enclosed")
+		hud.open_merchant("castle")
+		await t.process_frame
+		await t.process_frame
+		rect = hud.right_panel.get_global_rect()
+		t.check(hud.merchant_panel.get_node("MerchantContents").get_combined_minimum_size().y <= 928.0, "actual Merchant content fits928 without scrolling")
+		t.check(hud.tower_shop_slots.values().all(func(card): return card.is_visible_in_tree() and rect.encloses(card.get_global_rect())), "all6 tower cards enclosed")
+		t.check(hud.merchant_panel.offers.get_children().all(func(card): return card.is_visible_in_tree() and rect.encloses(card.get_global_rect())), "all4 pack cards enclosed")
+		t.check(hud.shop_slots.values().all(func(card): return card.is_visible_in_tree() and rect.encloses(card.get_global_rect())), "all13 rune cards enclosed")
+		t.check(screen.encloses(hud.menu_button.get_global_rect()) and hud.tabs.values().all(func(tab): return screen.encloses(tab.get_global_rect())), "tabs and standalone menu stay on canvas")
+		hud.set_panel_collapsed(true, false, false)
+		t.check(not hud.right_panel.is_visible_in_tree(), "closed panel releases full play area")
+	hud.reparent(parent)
+	probe.queue_free()
+	hud.select_tab("craft", false)
+	await t.process_frame
+	await t.process_frame
+
+func _key(hud, code: int) -> void:
+	var event := InputEventKey.new()
+	event.keycode = code
+	event.pressed = true
+	hud._input(event)
+
+func _arena(g, t) -> void:
+	t.context = "v8/arena"
+	var table = g.hud.table
+	t.check(preload("res://ui/skin.gd").tex("craft_circle").get_width() > 4, "restored round circle uses existing Penpot export")
+	t.check(g.hud.right_panel.get_node("PanelArt").get_theme_stylebox("panel").texture == V8.tex("panel9_v2"), "craft panel uses complete Penpot nine-slice texture")
+	t.check(table.craft_btn.get_theme_stylebox("normal").texture == V8.tex("craft_penpot") and table.craft_btn.get_theme_stylebox("normal").margin == Vector4.ZERO, "Craft uses the exact unsliced Penpot screen artwork")
+	t.check(table.cancel_btn.get_theme_stylebox("normal").texture == V8.tex("cancel_penpot") and table.cancel_btn.size == Vector2(156, 50), "Cancel uses the exact original Penpot artwork and dimensions")
+	g.inventory.fill(null)
+	g.craft = {"base": t.node("ice", 5), "pending": {}, "output": null}
+	g.store.invalidate()
+	g.hud.refresh()
+	var centre := Vector2(276, 200)
+	var angles := [-90.0, -18.0, 54.0, 126.0, 198.0]
+	for i: int in table.ab_slots.size():
+		var slot: Control = table.ab_slots[i].slot
+		var p: Vector2 = slot.position + slot.size * 0.5 - centre
+		t.check(is_equal_approx(p.length(), 94.0) and absf(wrapf(p.angle() - deg_to_rad(angles[i]), -PI, PI)) < 0.001, "ability socket matches restored round radius94 and angle: %d" % i)
+	g.craft.base = g.rl.parse("ice5{freeze:[fire3:fire_trail{fire_trail:[ice2:chill{chill:[water1:water_hit{water_hit:[poison2:toxic_stack]}]}]}]}")
+	g.store.invalidate()
+	g.hud.refresh()
+	t.check(table.nested_circles.size() == 3, "three nested graft circles survive beyond old two-level cutoff")
+	var previous := 1000.0
+	for circle in table.nested_circles:
+		t.check(circle.radius < previous, "each graft circle shrinks from its parent")
+		previous = circle.radius
+		var radius: float = circle.radius * table.nested_fit * 1.25
+		var bounds := Rect2(table._nested_point(circle.centre) - Vector2.ONE * radius, Vector2.ONE * radius * 2.0)
+		t.check(Rect2(0, 0, 552, 400).encloses(bounds), "nested circle remains inside arena")
+	g.craft_clear()
+
+func _cards(g, t) -> void:
+	t.context = "v8/cards"
+	for i: int in QUALITIES.size():
+		var quality: String = QUALITIES[i]
+		var tower := Offer.new()
+		tower.setup({"tower": "volley", "rarity": quality, "rolls": {"attack": 1.0, "power": 1.0, "range_add": 0.0}}, 17)
+		var face = tower.card_face
+		t.check(face.frame.texture == V8.tex("card8_tower_" + quality) and tower.get_meta("texture_key") == "card8_tower_" + quality, "tower frame per rarity: " + quality)
+		t.check(not tower.type_label.visible and face.price_seat.visible and face.price_label.text == "17", "tower price seat and no helper subtitle: " + quality)
+		t.check(face.price_seat.position == Vector2(54, 172) and face.get_node("Layers/ClassEmblem").position == Vector2(68, 34), "tower authoritative layers: " + quality)
+		tower.free()
+		var passive := Card.new()
+		passive.setup({"passive": "echo", "tier": i + 1}, 23)
+		t.check(passive.frame.texture == V8.tex("card8_passive_%d" % (i + 1)), "passive frame per tier: %d" % (i + 1))
+		t.check(passive.price_seat.position == Vector2(45, 198) and passive.get_node("Layers/PassiveIcon").position == Vector2(60, 27), "passive authoritative layers: %d" % (i + 1))
+		passive.free()
+		var pack := Pack.new()
+		pack.setup({"kind": "passive_wild", "size": "small", "quality": quality}, 31, {"shown": 2, "kept": 1})
+		t.check(pack.card_face.frame.texture == V8.tex("pack12_" + quality), "pack frame per quality: " + quality)
+		t.check(pack.card_face.price_seat.position == Vector2(34, 158), "pack authoritative price layers: " + quality)
+		pack.free()
+	var rune := Card.new()
+	rune.setup({"rune": "fire", "grade": 1}, 13, "mana")
+	t.check(rune.frame.texture == V8.tex("rune8_tile") and rune.price_seat.position == Vector2(6, 64), "rune card texture and price seat")
+	rune.free()
+	var face := Card.new()
+	face.setup({"passive": "echo", "tier": 5}, 0, "stones", false)
+	t.check(not face.price_seat.visible, "ritual hides price seat contents")
+	face.set_selected(true)
+	t.check(face.highlight.visible and face.highlight.texture == V8.tex("card8_highlight_passive"), "selection uses approved highlight texture")
+	face.set_offer_state(true)
+	t.check(face.overlay.get_node("SoldStamp").texture == V8.tex("stamp8_sold") and is_equal_approx(face.overlay.get_child(0).color.a, 0.55), "Sold stamp plus55 percent dim")
+	face.set_offer_state(false, "blocked")
+	t.check(face.overlay.has_node("BlockedLock") and is_equal_approx(face.overlay.get_child(0).color.a, 0.45), "Blocked lock plus45 percent dim")
+	face.free()
+
+func _feedback(g, t) -> void:
+	t.context = "v8/feedback"
+	var hud = g.hud
+	g.craft_clear()
+	g.inventory.fill(null)
+	g.inventory[0] = t.node("fire", 3)
+	g.inventory[1] = t.node("ice", 2)
+	g.craft_set_base(0)
+	hud.table.picker.open_for("fire_hit", 1)
+	hud.table.picker.select_pick("chill")
+	hud.table.picker.confirmed.emit()
+	hud.refresh()
+	hud.table._process(0.02)
+	var graft_nodes: Array = hud.table.feedback_layer.get_children().filter(func(child): return str(child.name).begins_with("GraftSpark"))
+	t.check(not graft_nodes.is_empty(), "fresh graft spawns link spark")
+	hud.table._craft()
+	var craft_nodes: Array = hud.table.feedback_layer.get_children().filter(func(child): return str(child.name).begins_with("Craft"))
+	t.check(not craft_nodes.is_empty(), "craft spawns donor pull and spark feedback")
+	var source: Control = hud.inv_slots[0]
+	hud.animate_purchase({"rune": "fire", "grade": 1, "grafts": {}}, source)
+	var flight: Node = hud.fx_layer.get_node_or_null("PurchaseFeedback")
+	t.check(flight != null, "purchase feedback node spawns")
+	if flight != null:
+		var textures: Array = flight.find_children("*", "TextureRect", true, false).map(func(pic): return pic.texture)
+		if flight is TextureRect:
+			textures.append(flight.texture)
+		t.check(textures.has(V8.tex("vfx8_spark")) and textures.has(V8.tex("vfx8_trail")), "purchase flies approved spark plus trail")
+	await t.create_timer(0.8).timeout
+	t.check(craft_nodes.any(func(child): return is_instance_valid(child)), "craft ritual stays visible through charge and convergence")
+	await t.create_timer(1.8).timeout
+	t.check(not is_instance_valid(flight), "purchase feedback frees itself")
+	t.check(craft_nodes.all(func(child): return not is_instance_valid(child)), "craft feedback frees itself")
+	t.check(graft_nodes.all(func(child): return not is_instance_valid(child)), "fresh graft feedback stops and frees itself")
+
+func _ritual(g, t) -> void:
+	t.context = "v8/ritual"
+	g.armory.fill(null)
+	g.stones = 99999
+	var m = g.merchants
+	m.castle.offers = [{"id": "v8_ritual", "type": "pack", "pack": {"kind": "passive_wild", "size": "mega", "quality": "legendary"}, "price": 80, "currency": "stones", "sold": false}]
+	t.check(m.buy_offer("castle", "v8_ritual"), "paid ritual fixture opens")
+	var stage = g.hud.pack_stage
+	stage.sync()
+	t.check(is_equal_approx(stage.get_node("RitualScrim").color.a, 0.72), "ritual dims world72 percent")
+	t.check(stage.cards.all(func(card): return is_equal_approx(float(card.get_meta("card_scale")), 1.3)), "ritual cards use1.3 scale")
+	t.check(stage._pack_art.has_node("BrokenSeal"), "opened Penpot pack carries broken seal")
+	var tower = t.build(g)
+	g.select_tower(tower)
+	g.hud.refresh()
+	t.check(g.hud.card_ui.passive_slots.all(func(slot): return slot.locked and not str(slot.tooltip_fn.call()).is_empty()), "common tower locks both absent passive slots without indexing them")
+	if tower != null:
+		tower.set_rune(t.node("fire", 3, {"fire_hit": [t.node("ice", 2)]}))
+		var fits: String = stage._fits({"passive": "echo", "tier": 1})
+		t.check(fits.contains(g.rl.rune_name("fire")), "fits line names a placed tower with a matching effect")
+		tower.set_rune(null)
+		t.check(stage._fits({"passive": "echo", "tier": 1}) == preload("res://ui/i18n.gd").t("v8_fits_none"), "fits line excludes placed towers without matching effects")
+	var pending: Dictionary = m.pending.duplicate(true)
+	stage.request_close()
+	t.check(stage.discard_question.visible and m.pending == pending, "Esc request never loses paid options")
+	stage.discard_question.hide()
+	await t.create_timer(2.0).timeout
+	t.check(stage.revealed == stage.cards.size(), "real staggered flips reveal all cards")
+	t.check(stage.cards.all(func(card): return card.get_node("Fits").visible and not card.get_node("Fits").text.is_empty()), "each revealed ritual card has fits line")
+	for i: int in stage.cards.size():
+		if Card.quality_of(m.pending.options[i]) == "legendary":
+			var rays: TextureRect = stage.cards[i].get_node_or_null("LegendaryRays")
+			if t.check(rays != null and rays.texture == V8.tex("vfx8_rays"), "legendary reveal uses soft Penpot rays"):
+				var before_rotation: float = rays.rotation
+				stage._process(1.0)
+				t.check(rays.rotation > before_rotation, "legendary rays rotate slowly")
+	stage._select(0)
+	t.check(stage.selected == [0] and m.pending == pending, "partial mega selection preserves paid escrow")
+	var faces: Array = stage.cards[0].find_children("*", "Control", true, false).filter(func(n): return n.get_script() == Card)
+	if t.check(faces.size() == 1, "ritual reuses shared card face"):
+		var face = faces[0]
+		t.check(face.highlight.visible and face.highlight.texture == V8.tex("card8_highlight_" + face.kind), "ritual selected card uses bone highlight")
+		t.check(not face.price_seat.visible, "ritual has no price text")
+	stage._select(2)
+	t.check(m.pending.is_empty() and not stage.visible and g.armory.count(null) == g.ARMORY_SIZE - 2, "final pick auto resolves exactly two paid items")
+
+func _locales(t) -> void:
+	t.context = "v8/locales"
+	var en: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://scripts/locale/en.json"))
+	var tr: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://scripts/locale/tr.json"))
+	var en_keys: Array = en.ui.keys()
+	var tr_keys: Array = tr.ui.keys()
+	en_keys.sort()
+	tr_keys.sort()
+	t.check(en_keys == tr_keys, "English Turkish UI key parity")
+	for locale: Dictionary in [en, tr]:
+		var text: String = JSON.stringify(locale.ui).to_lower()
+		t.check(not text.contains("goes to the armory") and not text.contains("cephaneliğe gider") and not text.contains("mana stone ·"), "obsolete helper subtitles removed from locale")

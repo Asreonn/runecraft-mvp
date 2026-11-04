@@ -114,7 +114,7 @@ var drop_ghost: Node3D
 var drop_ghost_key := ""
 var args := {}
 var settings := {"lang": "en", "numbers": true, "fullscreen": false, "cam_speed": 1.0, "edge_pan": false,
-	"max_fps": "vsync", "show_fps": false, "panel_collapsed": false}
+	"max_fps": "vsync", "show_fps": false, "panel_collapsed": true, "ui_scale": 1.0}
 ## Frame-rate limit choices (Menu → Settings): "vsync" = the monitor's rate; a number = that cap with vsync off
 ## (lower input delay); "0" = unlimited.
 const FPS_LIMITS := ["vsync", "30", "60", "120", "144", "240", "0"]
@@ -1011,7 +1011,7 @@ func _unhandled_input(ev: InputEvent) -> void:
 				select_tower(null)
 			KEY_N:
 				start_wave()
-			KEY_C, KEY_HOME:
+			KEY_HOME:
 				center_on_castle()
 			KEY_F:
 				hud.select_tab("craft")
@@ -1069,7 +1069,7 @@ func _load_settings() -> void:
 
 
 func apply_setting(key: String, value) -> void:
-	settings[key] = value
+	settings[key] = clampf(float(value), 0.8, 1.0) if key == "ui_scale" else value
 	ui_settings_version += 1
 	changed.emit()
 	_apply_settings()
@@ -1079,8 +1079,10 @@ func apply_setting(key: String, value) -> void:
 
 
 func _apply_settings() -> void:
-	if hud != null and hud.right_panel != null and hud.panel_collapsed != bool(settings.get("panel_collapsed", false)):
-		hud.set_panel_collapsed(bool(settings.get("panel_collapsed", false)), true, false)
+	if hud != null and hud.root != null and not is_equal_approx(hud.ui_scale_factor, clampf(float(settings.get("ui_scale", 1.0)), 0.8, 1.0)):
+		hud.apply_ui_scale(float(settings.get("ui_scale", 1.0)))
+	if hud != null and hud.right_panel != null and hud.panel_collapsed != bool(settings.get("panel_collapsed", true)):
+		hud.set_panel_collapsed(bool(settings.get("panel_collapsed", true)), true, false)
 	if cam_rig:
 		cam_rig.pan_speed = 1.15 * float(settings.get("cam_speed", 1.0))
 		cam_rig.edge_margin = 24.0 if settings.get("edge_pan", false) else 0.0

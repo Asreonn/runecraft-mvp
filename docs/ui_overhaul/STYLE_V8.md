@@ -1,4 +1,31 @@
+Current playtest repair (2026-11-03, TODO AJ): the existing full-screen slab exports
+have a clipped lower lip caused by SVG bounds alignment. Resizable surfaces now use
+Penpot `panel9_v2` with 36px source margins and separate content padding. Buttons use
+`btn9_<stone|gold|danger>_<normal|hover|pressed|focus|disabled>`; corners stay fixed and
+stone detail repeats at native scale. Export source: `penpot_repair9.js`; receipts:
+`repair9_media.receipt.json`. No hand-drawn replacement images.
+Craft names are full-height labels beside the host sockets, without black strips.
+Leaf donors stay in the large socket; only donors with grafts get an expanded small
+circle. The old round magic artwork stays. Tooltips lead with actual effects and
+contextual passive changes; they do not repeat the merchant card image.
+
 # RuneCraft UI v8 — style sheet and layout spec (1920×1080)
+
+Latest override (user, 2026-11-03, open Claude session): restore the earlier **round**
+Penpot `craft_circle`, square sockets and successively smaller nested donor circles.
+The octagon/diamond arena specification below is historical for the arena only.
+Current arena: 552×400, host centre (276, 220), disc 230, socket radius 88,
+square sockets 50. Main interaction targets stay fixed. Decorative donor branches
+shrink recursively and fit within the well; full deep details stay in the inspector.
+Full screen art is pulled directly from Penpot image fills via
+`pull_penpot_exports.sh --manifest production/ui_design/hud8_media.json`:
+resources 196×104, tower inspector 332×182, wave 462×84, Craft 604×953,
+Merchant 604×964, traveling Merchant 604×577, hotkey badge 20×18.
+The matching plate is used on each surface. Shared fallback `panel8` edges repeat
+at native design size; full screen plates avoid the former 160×160 art stretch.
+Resource rows share one plate. The compact tower card has its socket/name left,
+stats/DPS centre, two passive slots vertically right. Tab icons and C/B badges
+come from Penpot; dark ink remains readable on both light tab states.
 
 Source of truth:
 - the Penpot file: pages "01 Foundations", "03 Components" (Kit v8 · merchant cards), "05 Screens" (S1–S5);
@@ -90,7 +117,7 @@ Sheet contents:
 | buttons | `btn8_{gold,stone}_{normal,hover,pressed}`, `btn8_danger_normal`, `btn8_disabled` 120×48 | 9-slice margins 14 |
 | badges | `badge8` 64×26, `seat8` 68×22 | |
 | cards | `card8_tower_<rarity>` 176×202, `card8_passive_<1..5>` 150×228, `pack8_<quality>` 129×196, `rune8_tile` 64×88, `stamp8_sold` 156×64, `card8_highlight_{tower,passive,pack,rune}` | |
-| arena | `arena8_well` 552×400, `arena8_band` 336×336, `arena8_star` 268×268, `arena8_inner` 195×195, `arena8_plinth` 120×120, `socket8_{normal,valid,locked}` 64×64, `seal8` 64×64, `runekey_0..31` 24×24 | R = 128, centre (276, 196) in the well |
+| arena | `arena8_well` 552×400, `arena8_band` 336×336, `arena8_star` 268×268, `arena8_inner` 195×195, `arena8_plinth` 120×120, `socket8_{normal,valid,locked}` 64×64, `seal8` 64×64, `runekey_0..31` 24×24 | R = 128, centre (276, 212) in the well (16 px low, so the donor circles above the top socket fit) |
 | vfx | `vfx8_spark` 16×16, `vfx8_trail` 64×12, `vfx8_rays` 512×512 | |
 
 ### Card layer coordinates (1×, origin = card top-left; the textures are the empty frames)
@@ -114,7 +141,7 @@ The coordinates are authoritative; the preview PNGs may lag behind.
 | Name | centred, y 175 | |
 | Price | seat (45, 198) 60×22 | |
 
-**Pack** `pack8_<quality>`, 129×196. Octagon window centre (64.5, 50); iron band y 92–112 with the gem seal at the centre; plaque y 132–154; seat y 158–180.
+**Pack** `pack12_<quality>` (supersedes `pack8_*`, 2026-11-03), 129×196: sealed rune reliquary. Kind medallion centre (64.5, 50); rune band r 33.5–44.5; ribbon x 58.5–70.5 to the band; iron band y 86–100 with the wax seal + gem at (64.5, 93); carved pick slot y 105–121 ("Pick K of N", one line); plaque y 132–154; seat (34, 158) 60×22.
 | Layer | Position / size | Style |
 |---|---|---|
 | Kind icon | 40 at (44, 30) | tinted by quality |
@@ -143,15 +170,16 @@ The coordinates are authoritative; the preview PNGs may lag behind.
 | Start wave | gold 196×48, centred under the wave bar (8 px gap), between waves only |
 | Tabs | Craft (C), Merchant (B): 156×46, gap 6, y = 24. With a panel open they start at the panel's left edge; the menu button (46×46) sits alone at x = 1850 |
 | Side panel | `panel8`, width 604, x = 1292, y = 76, height = content (≤ 980); no scrolling |
-| Tower card | bottom-left (24, bottom 24) when a tower is selected: class emblem, name, rarity word in rarity colour, rune socket 72 + "Fire G3", stats (attack speed ×, damage ×, range tiles), DPS in gold, 2 passive slots |
+| Tower card | bottom-left (24, bottom 24) when a tower is selected: class emblem tinted by rarity (no rarity word, decision 3), name, rune socket 72 + "Fire G3", stats (attack speed ×, damage ×, range tiles), DPS in gold, 2 passive slots |
 | Tower actions | under the tower in screen space: remove rune, add passive, sell (danger + refund badge); 48×48 stone buttons, gap 10 |
 
 **Craft tab** (padding 26, gap 16):
 1. Arena 552×400, built from layers (well, band, star, inner, plinth):
-   - the 5 ability sockets sit at radius 100 (inside the octagon; the band outline stays whole), angles −90 / −18 / 54 / 126 / 198;
+   - the 5 ability sockets are **squares** 56×56 (`slot5_*`, user 2026-11-03: "the earlier squares were good") at radius 100 (inside the octagon; the band outline stays whole), angles −90 / −18 / 54 / 126 / 198;
+   - every grafted socket shows its newest donor as a **nested small rune circle** (the earlier table, user 2026-11-03) at radius 158: abilities as square boxes, the picked one lit, its own grafts as smaller circles further out; the socket badge keeps the total;
    - the host rune is 64 px on the plinth;
    - ability icons are 24 px in the family tint, with small dark name tags inward (side sockets: under the socket);
-   - grafts: `seal8` with the donor rune (30) and the picked ability icon (14), linked by a 2 px #E2B26A line over a dark groove;
+   - grafts: the nested donor circle above, linked to its socket by a 2 px #E2B26A line over a dark groove;
    - while dragging, valid sockets use `socket8_valid` and locked ones use `socket8_locked`.
 2. Recipe line: coloured keywords.
 3. Craft (gold, with mana fee) 384 + Cancel (stone) 156, gap 12.

@@ -1,7 +1,7 @@
 extends Control
-## A right-side overlay. Camera targets and every other HUD anchor stay untouched.
+## Merchant content inside the shared v8 shell. No second panel or slide.
 const S := preload("res://ui/style.gd")
-const UI := preload("res://ui/skin.gd")
+const V8 := preload("res://ui/style_v8.gd")
 const HW := preload("res://ui/hud_widgets.gd")
 const M := preload("res://ui/merchant_skin.gd")
 const T := preload("res://ui/i18n.gd")
@@ -16,53 +16,86 @@ var title: Label
 var lifetime: Label
 var singles: Control
 var offers: GridContainer
-var body_offers: VBoxContainer
+var body_offers: GridContainer
 var buttons: Dictionary = {}
 var _stock_signature := ""
-var _slide: Tween
+var _castle_sections: Array[Control] = []
+var _contract_heading: Control
+var _footnote: Label
+var _contents: VBoxContainer
+var _prev: TextureButton
+var _next: TextureButton
+var _dots: HBoxContainer
+var _title_clip: Control
+var _shown_id := ""
 
 func setup(h) -> void:
 	hud = h
 	name = "MerchantPanel"
-	anchor_left = 1.0; anchor_right = 1.0
-	anchor_top = 0.0; anchor_bottom = 1.0
-	offset_left = 16; offset_right = M.WIDTH + 16
-	offset_top = 68; offset_bottom = -16
-	mouse_filter = Control.MOUSE_FILTER_STOP
-	var art := PanelContainer.new()
-	art.set_anchors_preset(Control.PRESET_FULL_RECT)
-	art.add_theme_stylebox_override("panel", M.panel_box())
-	add_child(art)
-	var contents := VBoxContainer.new()
-	contents.add_theme_constant_override("separation", 8)
-	art.add_child(contents)
-	var header := HBoxContainer.new()
-	var plate := PanelContainer.new()
-	plate.add_theme_stylebox_override("panel", M.header_box())
-	plate.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	plate.custom_minimum_size = Vector2(0, 56)
-	title = S.label("", 18, S.TEXT, "head")
-	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	plate.add_child(title)
-	header.add_child(plate)
-	header.add_child(HW.btn("", "btn", Vector2(42, 42), "close", close_panel))
-	contents.add_child(header)
-	lifetime = S.label("", 13, S.GOLD)
-	contents.add_child(lifetime)
-	var scroll := ScrollContainer.new()
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	contents.add_child(scroll)
+	custom_minimum_size = Vector2(552, 0)
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var list := VBoxContainer.new()
-	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	list.add_theme_constant_override("separation", 10)
-	scroll.add_child(list)
-	list.add_child(M.section(T.t("merchant_singles")))
-	singles = VBoxContainer.new()
-	singles.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	list.add_child(singles)
+	_contents = list
+	list.minimum_size_changed.connect(update_minimum_size)
+	list.name = "MerchantContents"
+	list.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	list.add_theme_constant_override("separation", 14)
+	add_child(list)
+	# Discovered merchants share one header: ‹ Castle Merchant › with a pager. One merchant is shown at a time;
+	# the top Merchant tab always returns to the castle (user, 2026-11-03).
+	var header := HBoxContainer.new()
+	header.name = "MerchantSelector"
+	header.custom_minimum_size.y = 30
+	header.add_theme_constant_override("separation", 6)
+	header.add_child(HW.icon("shop", 24))
+	_prev = _arrow(true)
+	header.add_child(_prev)
+	_title_clip = Control.new()
+	_title_clip.name = "TitleSlide"
+	_title_clip.clip_contents = true
+	_title_clip.custom_minimum_size = Vector2(250, 30)
+	_title_clip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	header.add_child(_title_clip)
+	title = S.label("", 18, V8.INK, "head")
+	title.position = Vector2(0, -1)
+	title.size = Vector2(250, 23)
+	title.clip_text = true
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	_title_clip.add_child(title)
+	_dots = HBoxContainer.new()
+	_dots.name = "Pager"
+	_dots.position = Vector2(0, 22)
+	_dots.size = Vector2(250, 8)
+	_dots.alignment = BoxContainer.ALIGNMENT_CENTER
+	_dots.add_theme_constant_override("separation", 5)
+	_title_clip.add_child(_dots)
+	_next = _arrow(false)
+	header.add_child(_next)
+	var spacer := Control.new()
+	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	header.add_child(spacer)
+	lifetime = S.label("", 11, V8.DIM)
+	lifetime.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	header.add_child(lifetime)
+	list.add_child(header)
+	# runes first: they are bought most often (user, 2026-11-03)
+	var runes: Control = hud.pages_ui.rune_shop()
+	list.add_child(runes)
+	_castle_sections.append(runes)
+	var towers_section := VBoxContainer.new()
+	towers_section.add_theme_constant_override("separation", 0)
+	list.add_child(towers_section)
+	_castle_sections.append(towers_section)
+	var head := HW.title(T.t("v8_armory_tower"), 14)
+	towers_section.add_child(head)
+	singles = GridContainer.new()
+	singles.name = "Towers3x2"
+	singles.columns = 3
+	singles.add_theme_constant_override("h_separation", 12)
+	singles.add_theme_constant_override("v_separation", 12)
+	towers_section.add_child(singles)
 	for cls in Towers.data().classes:
 		var item := {"tower": cls, "rarity": "common", "rolls": {"attack": 1.0, "power": 1.0, "range_add": 0.0}}
 		var card := OfferCard.new()
@@ -70,63 +103,147 @@ func setup(h) -> void:
 		card.hud = hud
 		card.setup(item, hud.game.tower_cost(), true)
 		card.on_click = func(_dbl):
-			var before: Array = hud.game.armory.duplicate()
+			var destination: int = hud.game.armory.find(null)
 			if hud.game.buy_base_tower(cls):
-				var bought: Dictionary = item
-				for i in hud.game.armory.size():
-					if before[i] == null and hud.game.armory[i] != null:
-						bought = hud.game.armory[i]
-						break
-				hud.animate_purchase(bought, card)
+				hud.animate_purchase(hud.game.armory[destination], card)
 		card.tooltip_fn = func():
 			var reason: String = hud.game.buy_base_tower_reason(cls)
 			return M.body_tip(item) + ("\n" + T.t(reason) if reason != "" else "")
 		hud.tower_shop_slots[cls] = card
 		hud.tower_shop_prices[cls] = card.price_label
 		singles.add_child(card)
-	body_offers = VBoxContainer.new()
+	_contract_heading = HW.title(T.t("v8_contracts"), 14)
+	list.add_child(_contract_heading)
+	body_offers = GridContainer.new()
+	body_offers.columns = 3
+	body_offers.add_theme_constant_override("h_separation", 12)
 	list.add_child(body_offers)
-	list.add_child(M.section(T.t("merchant_packs")))
+	var packs_section := VBoxContainer.new()
+	packs_section.add_theme_constant_override("separation", 0)
+	list.add_child(packs_section)
+	packs_section.add_child(HW.title(T.t("merchant_packs"), 14))
 	offers = GridContainer.new()
-	offers.columns = 2
+	offers.name = "Packs4"
+	offers.columns = 4
 	offers.add_theme_constant_override("h_separation", 12)
-	offers.add_theme_constant_override("v_separation", 10)
-	list.add_child(offers)
+	packs_section.add_child(offers)
+	_footnote = S.label(T.t("v8_travel_footnote"), 11, V8.DIM)
+	_footnote.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	list.add_child(_footnote)
 	visibility_changed.connect(func(): if not visible: hud.hide_tip(hud.tip_owner))
+	refresh()
 
-func open_panel(id := "castle") -> void:
+func _arrow(back: bool) -> TextureButton:
+	var arrow := TextureButton.new()
+	arrow.name = "PrevMerchant" if back else "NextMerchant"
+	arrow.texture_normal = V8.tex("icon_chev_right")
+	arrow.flip_h = back
+	arrow.ignore_texture_size = true
+	arrow.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+	arrow.custom_minimum_size = Vector2(24, 24)
+	arrow.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	arrow.modulate = V8.INK
+	arrow.mouse_entered.connect(func(): arrow.modulate = S.GOLD)
+	arrow.mouse_exited.connect(func(): arrow.modulate = V8.INK)
+	arrow.tooltip_text = T.t("merchant_prev" if back else "merchant_next")
+	arrow.pressed.connect(func(): cycle(-1 if back else 1))
+	return arrow
+
+
+## Castle first, then every discovered merchant that is still here, in discovery order.
+func merchant_ids() -> Array[String]:
+	var ids: Array[String] = ["castle"]
+	if hud == null or hud.game.merchants == null:
+		return ids
+	var ms = hud.game.merchants
+	var found: Array = ms.traveling.keys().filter(func(id): return ms.active(str(id)))
+	found.sort_custom(func(a, b):
+		var wa := int(ms.traveling[a].discovered_wave)
+		var wb := int(ms.traveling[b].discovered_wave)
+		return wa < wb or wa == wb and str(a) < str(b))
+	for id in found:
+		ids.append(str(id))
+	return ids
+
+
+func cycle(step: int) -> void:
+	var ids := merchant_ids()
+	if ids.size() < 2:
+		return
+	show_merchant(ids[posmod(ids.find(merchant_id) + step, ids.size())], step)
+
+
+func show_merchant(id: String, direction := 0) -> void:
+	if id == merchant_id and _shown_id == id:
+		return
 	merchant_id = id
-	is_open = true
-	visible = true
 	_stock_signature = ""
 	refresh()
-	_slide_to(-M.WIDTH - 16.0, -16.0)
+	if direction != 0:
+		title.position.x = 36.0 * signf(direction)
+		title.modulate.a = 0.0
+		var slide := create_tween().set_parallel(true)
+		slide.tween_property(title, "position:x", 0.0, 0.2).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		slide.tween_property(title, "modulate:a", 1.0, 0.16)
+		_contents.modulate.a = 0.55
+		create_tween().tween_property(_contents, "modulate:a", 1.0, 0.18)
+	hud._fit_panel()
+
+
+func _title_for(id: String, ids: Array[String]) -> String:
+	if id == "castle":
+		return T.t("merchant_castle")
+	var travel: Array = ids.filter(func(other): return other != "castle")
+	var base: String = T.t("merchant_traveling")
+	return base if travel.size() < 2 else "%s %s" % [base, ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"][mini(travel.find(id), 7)]]
+
+
+func _sync_selector(ids: Array[String]) -> void:
+	var many := ids.size() > 1
+	_prev.visible = many
+	_next.visible = many
+	_dots.visible = many
+	# a single merchant reads as a plain heading; with several, the name sits centred between the arrows
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER if many else HORIZONTAL_ALIGNMENT_LEFT
+	if _dots.get_child_count() != ids.size():
+		for old in _dots.get_children():
+			_dots.remove_child(old)
+			old.queue_free()
+		for i in ids.size():
+			_dots.add_child(HW.tex_rect("vfx8_spark", Vector2(8, 8)))
+	var at := ids.find(merchant_id)
+	for i in _dots.get_child_count():
+		_dots.get_child(i).modulate = S.GOLD if i == at else Color(S.TEXT_MUTED, 0.55)
+
+
+func open_panel(id := "castle") -> void:
+	hud.open_merchant(id)
 
 func close_panel() -> void:
-	is_open = false
-	hud.hide_tip(hud.tip_owner)
-	_slide_to(16.0, M.WIDTH + 16.0)
-
-func _slide_to(left: float, right: float) -> void:
-	if _slide != null and _slide.is_running():
-		_slide.kill()
-	_slide = create_tween().set_parallel(true)
-	_slide.tween_property(self, "offset_left", left, M.SLIDE_SECONDS).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	_slide.tween_property(self, "offset_right", right, M.SLIDE_SECONDS).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	hud.close_merchant()
 
 func refresh() -> void:
 	if hud == null or hud.game.merchants == null:
 		return
 	var ms = hud.game.merchants
-	title.text = T.t("merchant_castle" if merchant_id == "castle" else "merchant_traveling")
-	singles.visible = merchant_id == "castle"
-	lifetime.visible = merchant_id != "castle"
-	if merchant_id != "castle":
-		lifetime.text = T.t("merchant_leaves", {"n": ms.remaining_waves(merchant_id)})
+	var ids := merchant_ids()
+	if not ids.has(merchant_id):          # the merchant left: fall back to the castle
+		merchant_id = "castle"
+		_stock_signature = ""
+	_shown_id = merchant_id
+	title.text = _title_for(merchant_id, ids)
+	_sync_selector(ids)
+	var castle: bool = merchant_id == "castle"
+	for section in _castle_sections:
+		section.visible = castle
+	_contract_heading.visible = not castle
+	body_offers.visible = not castle
+	_footnote.visible = not castle
+	lifetime.text = T.t("v8_restock") if castle else T.t("merchant_leaves", {"n": ms.remaining_waves(merchant_id)})
 	var stock: Array = ms.offers_for(merchant_id)
-	var sig := var_to_str(stock)
-	if sig != _stock_signature:
-		_stock_signature = sig
+	var signature := var_to_str([merchant_id, stock])
+	if signature != _stock_signature:
+		_stock_signature = signature
 		for parent in [offers, body_offers]:
 			for old in parent.get_children():
 				parent.remove_child(old)
@@ -134,35 +251,55 @@ func refresh() -> void:
 		buttons.clear()
 		for offer in stock:
 			var id := str(offer.id)
-			var b: Button
+			var button: Button
 			if offer.type == "pack":
 				var tablet := PackView.new()
 				tablet.hud = hud
 				tablet.setup(offer.pack, int(offer.price), Packs.data().sizes[offer.pack.size])
 				tablet.currency = str(offer.currency)
-				b = tablet
-				offers.add_child(b)
+				button = tablet
+				offers.add_child(button)
 			else:
 				var card := OfferCard.new()
 				card.hud = hud
 				card.setup(offer.item, int(offer.price))
-				b = card
-				body_offers.add_child(card)
-			b.pressed.connect(func():
+				button = card
+				body_offers.add_child(button)
+			button.pressed.connect(func():
 				var destination: int = hud.game.armory.find(null)
 				if ms.buy_offer(merchant_id, id):
 					if offer.type != "pack":
-						hud.animate_purchase(hud.game.armory[destination], b)
+						hud.animate_purchase(hud.game.armory[destination], button)
+					else:
+						hud.flash_tab("craft")
 					hud.pack_stage.sync()
 					refresh())
-			buttons[id] = b
+			buttons[id] = button
+	# Missing-currency counts change even while affordability remains false.
+	for rune_card in hud.shop_slots.values():
+		rune_card._sync()
+	for cls in hud.tower_shop_slots:
+		var reason: String = hud.game.buy_base_tower_reason(cls)
+		var card = hud.tower_shop_slots[cls]
+		if card.has_method("set_offer_state"):
+			card.set_offer_state(false, _reason_text(reason, hud.game.tower_cost()))
 	for offer in stock:
-		var b: Button = buttons[str(offer.id)]
+		var button: Button = buttons[str(offer.id)]
 		var reason: String = ms.offer_reason(merchant_id, str(offer.id))
-		b.disabled = reason != ""
-		var tip := M.pack_name(offer.pack) if offer.type == "pack" else (M.body_tip(offer.item) if offer.item.has("tower") else preload("res://ui/hud_towers.gd").passive_tip(offer.item))
-		tip += "\n" + T.t("merchant_price", {"n": int(offer.price), "currency": T.t("merchant_currency_" + str(offer.currency))})
+		button.disabled = reason != ""
+		if button.has_method("set_offer_state"):
+			button.set_offer_state(bool(offer.sold), _reason_text(reason, int(offer.price)) if not offer.sold else "")
+		var text: String = M.pack_name(offer.pack) if offer.type == "pack" else (M.body_tip(offer.item) if offer.item.has("tower") else preload("res://ui/hud_towers.gd").passive_tip(offer.item))
 		if reason != "":
-			tip += "\n" + T.t(reason)
-		b.set("tooltip_fn", func(): return tip)
-		b.tooltip_text = ""
+			text += "\n" + T.t(reason)
+		button.set("tooltip_fn", func(): return text)
+
+func _reason_text(reason: String, cost: int) -> String:
+	if reason == "merchant_stones":
+		return T.t("v8_need_more", {"n": maxi(0, cost - hud.game.stones)})
+	if reason == "merchant_pending": # short on the card; the tooltip keeps the full sentence
+		return T.t("v8_pack_open")
+	return T.t(reason) if reason != "" else ""
+
+func _get_minimum_size() -> Vector2:
+	return _contents.get_combined_minimum_size() if is_instance_valid(_contents) else Vector2(552, 0)

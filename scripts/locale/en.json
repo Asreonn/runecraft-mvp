@@ -8,15 +8,18 @@
       "abilities": {
         "fire_hit": {
           "name": "Fire Hit",
-          "desc": "Projectile dealing {hit} fire damage."
+          "desc": "Projectile dealing {hit} fire damage.",
+          "short": "{hit} fire damage."
         },
         "burn": {
           "name": "Burn",
-          "desc": "Hits apply Burn for {burn_dur} s, dealing {burn_dps} fire damage per second."
+          "desc": "Hits apply Burn for {burn_dur} s, dealing {burn_dps} fire damage per second.",
+          "short": "Burn: {burn_dps} damage/s for {burn_dur} s."
         },
         "fire_trail": {
           "name": "Fire Trail",
-          "desc": "Burning enemies leave a fire trail while moving. Each trail lasts {trail_dur} s and deals {trail_dps} fire damage per second to enemies on it."
+          "desc": "Burning enemies leave a fire trail while moving. Each trail lasts {trail_dur} s and deals {trail_dps} fire damage per second to enemies on it.",
+          "short": "Moving burning enemies leave fire: {trail_dps} damage/s, {trail_dur} s."
         }
       }
     },
@@ -26,23 +29,28 @@
       "abilities": {
         "ice_hit": {
           "name": "Ice Hit",
-          "desc": "{hit} ice damage."
+          "desc": "{hit} ice damage.",
+          "short": "{hit} ice damage."
         },
         "chill": {
           "name": "Chill",
-          "desc": "Slows by {slow_pct}% for {slow_dur} s."
+          "desc": "Slows by {slow_pct}% for {slow_dur} s.",
+          "short": "{slow_pct}% slow for {slow_dur} s."
         },
         "freeze": {
           "name": "Freeze",
-          "desc": "Every hit adds 1 cold; at {cold_threshold} cold it freezes for {freeze} s."
+          "desc": "Every hit adds 1 cold; at {cold_threshold} cold it freezes for {freeze} s.",
+          "short": "Freeze for {freeze} s at {cold_threshold} cold; each hit adds 1."
         },
         "ice_shards": {
           "name": "Ice Shards",
-          "desc": "Enemies killed while frozen split into {shards} shards, dealing {shard_dmg} ice damage to nearby enemies."
+          "desc": "Enemies killed while frozen split into {shards} shards, dealing {shard_dmg} ice damage to nearby enemies.",
+          "short": "Frozen death: {shards} shards, {shard_dmg} ice damage each."
         },
         "frost_nova": {
           "name": "Frost Nova",
-          "desc": "When an enemy freezes, enemies within {nova_r} tiles also freeze for half the duration."
+          "desc": "When an enemy freezes, enemies within {nova_r} tiles also freeze for half the duration.",
+          "short": "Freeze spreads within {nova_r} tiles, at half duration."
         }
       }
     },
@@ -52,15 +60,18 @@
       "abilities": {
         "electric_hit": {
           "name": "Electric Hit",
-          "desc": "{hit} electric damage."
+          "desc": "{hit} electric damage.",
+          "short": "{hit} electric damage."
         },
         "chain": {
           "name": "Bounce",
-          "desc": "Bounces to {chain} nearby targets (power ×{chain_power} per bounce)."
+          "desc": "Bounces to {chain} nearby targets (power ×{chain_power} per bounce).",
+          "short": "{chain} extra bounce(s); power ×{chain_power} per bounce."
         },
         "overload": {
           "name": "Overload",
-          "desc": "Each electric hit adds 1 charge; at {charge_max} charges: +{discharge} electric damage and {shock} s shock."
+          "desc": "Each electric hit adds 1 charge; at {charge_max} charges: +{discharge} electric damage and {shock} s shock.",
+          "short": "At {charge_max} charges: {discharge} damage + {shock} s stun; each hit adds 1."
         }
       }
     },
@@ -70,19 +81,23 @@
       "abilities": {
         "poison_tick": {
           "name": "Poison Tick",
-          "desc": "Hits apply Poison for {dur} s, dealing {dps} poison damage per second."
+          "desc": "Hits apply Poison for {dur} s, dealing {dps} poison damage per second.",
+          "short": "Applies Poison: {dps} damage/s for {dur} s. Repeated hits build stacks."
         },
         "toxic_stack": {
           "name": "Toxic Stacks",
-          "desc": "Poison stacks up to {max_stacks} times (+50% per stack)."
+          "desc": "Poison stacks up to {max_stacks} times (+50% per stack).",
+          "short": "Poison cap: {max_stacks} stacks; each extra stack adds 50% damage. Grafted alone, also applies Poison."
         },
         "heal_suppression": {
           "name": "Healing Suppression",
-          "desc": "Poisoned enemies receive {heal_supp_pct}% less healing."
+          "desc": "Poisoned enemies receive {heal_supp_pct}% less healing.",
+          "short": "Poison reduces healing by {heal_supp_pct}%."
         },
         "contagion": {
           "name": "Contagion",
-          "desc": "On poisoned death, {contagion_pct}% of stacks spread to the nearest enemy (no explosion)."
+          "desc": "On poisoned death, {contagion_pct}% of stacks spread to the nearest enemy (no explosion).",
+          "short": "Poisoned death spreads {contagion_pct}% of stacks to the nearest enemy."
         }
       }
     },
@@ -92,19 +107,23 @@
       "abilities": {
         "water_hit": {
           "name": "Water Hit",
-          "desc": "{hit} water damage."
+          "desc": "{hit} water damage.",
+          "short": "{hit} water damage."
         },
         "wet": {
           "name": "Soak",
-          "desc": "Wets for {wet_dur} s (wet: ×1.5 electric damage, freezes sooner, shorter burns)."
+          "desc": "Wets for {wet_dur} s (wet: ×1.5 electric damage, freezes sooner, shorter burns).",
+          "short": "Wet for {wet_dur} s: ×1.5 electric damage, faster freeze, shorter burn."
         },
         "push": {
           "name": "Push",
-          "desc": "Pushes the target back {push} tiles along the path (×1.5 against burning targets)."
+          "desc": "Pushes the target back {push} tiles along the path (×1.5 against burning targets).",
+          "short": "Push {push} tiles; ×1.5 against burning enemies."
         },
         "wave": {
           "name": "Wave",
-          "desc": "Water hits become waves: 25% damage, wet and push within {wave_r} tiles."
+          "desc": "Water hits become waves: 25% damage, wet and push within {wave_r} tiles.",
+          "short": "Within {wave_r} tiles: 25% damage, Wet and push."
         }
       }
     },
@@ -114,19 +133,23 @@
       "abilities": {
         "stone_hit": {
           "name": "Heavy Hit",
-          "desc": "{hit} physical damage."
+          "desc": "{hit} physical damage.",
+          "short": "{hit} physical damage."
         },
         "armor_shred": {
           "name": "Armor Shred",
-          "desc": "Reduces armor by {shred_pct}% for 3 s."
+          "desc": "Reduces armor by {shred_pct}% for 3 s.",
+          "short": "{shred_pct}% less armor for 3 s."
         },
         "fragments": {
           "name": "Stone Fragments",
-          "desc": "On impact, {frags} fragments hit nearby enemies for 50% of the original damage."
+          "desc": "On impact, {frags} fragments hit nearby enemies for 50% of the original damage.",
+          "short": "{frags} impact fragments, 50% damage each. Separate from chain bounces."
         },
         "concussion": {
           "name": "Concussion",
-          "desc": "Hits stun for {stun} s (once per target every 2 s)."
+          "desc": "Hits stun for {stun} s (once per target every 2 s).",
+          "short": "Stun for {stun} s; once per target every 2 s."
         }
       }
     },
@@ -136,19 +159,23 @@
       "abilities": {
         "light_beam": {
           "name": "Beam",
-          "desc": "Beam dealing {hit} light damage."
+          "desc": "Beam dealing {hit} light damage.",
+          "short": "{hit} light damage."
         },
         "dazzle": {
           "name": "Dazzle",
-          "desc": "Blinds for {blind_dur} s: enemy attack accuracy drops by 30%."
+          "desc": "Blinds for {blind_dur} s: enemy attack accuracy drops by 30%.",
+          "short": "Blind for {blind_dur} s: 30% lower attack accuracy."
         },
         "pierce": {
           "name": "Pierce",
-          "desc": "Pierces extra targets: {pierce} (×0.6 per pierce)."
+          "desc": "Pierces extra targets: {pierce} (×0.6 per pierce).",
+          "short": "{pierce} extra pierced targets; power ×0.6 per target."
         },
         "illuminate": {
           "name": "Illuminate",
-          "desc": "Hits illuminate for 3 s: targets take +{lit_pct}% damage from all towers."
+          "desc": "Hits illuminate for 3 s: targets take +{lit_pct}% damage from all towers.",
+          "short": "For 3 s, target takes {lit_pct}% more damage from all towers."
         }
       }
     },
@@ -158,15 +185,18 @@
       "abilities": {
         "bleed": {
           "name": "Bleed",
-          "desc": "Bleeding enemies take {per_tile} damage per tile moved for {dur} s. Pushes count too."
+          "desc": "Bleeding enemies take {per_tile} damage per tile moved for {dur} s. Pushes count too.",
+          "short": "{per_tile} bleed damage/tile for {dur} s; standing still deals none."
         },
         "intensity": {
           "name": "Intensity",
-          "desc": "Repeated hits increase intensity (up to {max_int}, +25% per level)."
+          "desc": "Repeated hits increase intensity (up to {max_int}, +25% per level).",
+          "short": "Bleed intensity cap: {max_int}; each extra level adds 25% damage."
         },
         "rupture": {
           "name": "Rupture",
-          "desc": "At maximum intensity: {rupture} blood damage, then intensity resets."
+          "desc": "At maximum intensity: {rupture} blood damage, then intensity resets.",
+          "short": "At full intensity: {rupture} blood damage, then reset."
         }
       }
     },
@@ -176,19 +206,23 @@
       "abilities": {
         "meteor_strike": {
           "name": "Meteor Strike",
-          "desc": "A meteor falls on the target every {period} s: {hit} impact damage."
+          "desc": "A meteor falls on the target every {period} s: {hit} impact damage.",
+          "short": "{hit} meteor damage every {period} s."
         },
         "meteor_area": {
           "name": "Area Impact",
-          "desc": "Impacts deal 60% damage within {area_r} tiles."
+          "desc": "Impacts deal 60% damage within {area_r} tiles.",
+          "short": "60% impact damage within {area_r} tiles."
         },
         "meteor_fragments": {
           "name": "Impact Fragments",
-          "desc": "On impact, {frags} fragments hit nearby enemies for 50% of the original damage."
+          "desc": "On impact, {frags} fragments hit nearby enemies for 50% of the original damage.",
+          "short": "{frags} impact fragments, 50% damage each. Separate from chain bounces."
         },
         "meteor_shower": {
           "name": "Meteor Shower",
-          "desc": "{minis} small meteors land around the main impact, each dealing 40% of its damage."
+          "desc": "{minis} small meteors land around the main impact, each dealing 40% of its damage.",
+          "short": "{minis} extra meteors around impact, 40% damage each."
         }
       }
     },
@@ -198,19 +232,23 @@
       "abilities": {
         "lava_blob": {
           "name": "Lava Blob",
-          "desc": "Summons a volcano for {life} s; every {period} s it spits a lava blob within 1.5 tiles: {lava} lava damage."
+          "desc": "Summons a volcano for {life} s; every {period} s it spits a lava blob within 1.5 tiles: {lava} lava damage.",
+          "short": "Volcano for {life} s: {lava} lava damage every {period} s, within 1.5 tiles."
         },
         "splash": {
           "name": "Lava Splash",
-          "desc": "Lava blobs deal 60% of their damage to enemies within {splash_r} tiles of impact."
+          "desc": "Lava blobs deal 60% of their damage to enemies within {splash_r} tiles of impact.",
+          "short": "60% lava damage within {splash_r} tiles of impact."
         },
         "wide_eruption": {
           "name": "Wide Eruption",
-          "desc": "Each eruption sends {blobs} lava blobs at different targets."
+          "desc": "Each eruption sends {blobs} lava blobs at different targets.",
+          "short": "{blobs} lava blobs per eruption, at different targets."
         },
         "lava_pool": {
           "name": "Lava Pool",
-          "desc": "Lava blobs leave a pool for {pool_dur} s. Enemies in it take {pool_dps} lava damage per second."
+          "desc": "Lava blobs leave a pool for {pool_dur} s. Enemies in it take {pool_dps} lava damage per second.",
+          "short": "Lava pool: {pool_dps} damage/s for {pool_dur} s."
         }
       }
     },
@@ -220,15 +258,18 @@
       "abilities": {
         "golem_punch": {
           "name": "Golem Punch",
-          "desc": "Summons a golem for {life} s; it walks to the nearest enemy and deals {punch} physical damage every second."
+          "desc": "Summons a golem for {life} s; it walks to the nearest enemy and deals {punch} physical damage every second.",
+          "short": "Golem for {life} s; walks to enemies and punches for {punch} damage/s."
         },
         "stone_skin": {
           "name": "Stone Skin",
-          "desc": "Golems take {armor_pct}% less damage."
+          "desc": "Golems take {armor_pct}% less damage.",
+          "short": "Golem takes {armor_pct}% less damage. Requires a damageable summon."
         },
         "ground_slam": {
           "name": "Ground Slam",
-          "desc": "Every {slam_every} punches, the golem slams enemies within {slam_r} tiles for its punch damage."
+          "desc": "Every {slam_every} punches, the golem slams enemies within {slam_r} tiles for its punch damage.",
+          "short": "Every {slam_every} punches: full punch damage within {slam_r} tiles."
         }
       }
     },
@@ -238,15 +279,18 @@
       "abilities": {
         "beetle_bite": {
           "name": "Beetle Bite",
-          "desc": "Creates a hive for {life} s with up to {beetles} beetles. Each bite deals {bite} physical damage."
+          "desc": "Creates a hive for {life} s with up to {beetles} beetles. Each bite deals {bite} physical damage.",
+          "short": "Hive for {life} s, up to {beetles} beetles; {bite} damage/bite."
         },
         "brood": {
           "name": "Brood",
-          "desc": "Beetles that kill spawn another beetle (up to +2)."
+          "desc": "Beetles that kill spawn another beetle (up to +2).",
+          "short": "Beetle kills spawn more beetles, up to 2 extra."
         },
         "swarm_focus": {
           "name": "Swarm Focus",
-          "desc": "Beetles attack a single marked target together."
+          "desc": "Beetles attack a single marked target together.",
+          "short": "All beetles focus the marked enemy."
         }
       }
     },
@@ -256,15 +300,18 @@
       "abilities": {
         "mana_siphon": {
           "name": "Mana Siphon",
-          "desc": "{hit} mana damage; converts {siphon_pct}% of damage in this event into mana."
+          "desc": "{hit} mana damage; converts {siphon_pct}% of damage in this event into mana.",
+          "short": "{hit} arcane damage; {siphon_pct}% of event damage enters the mana budget."
         },
         "mana_mark": {
           "name": "Mana Mark",
-          "desc": "Hits mark for {mark_dur} s: {mark_pct_pct}% of real damage to this enemy enters the income budget. Only the strongest converter processes each hit."
+          "desc": "Hits mark for {mark_dur} s: {mark_pct_pct}% of real damage to this enemy enters the income budget. Only the strongest converter processes each hit.",
+          "short": "Mark for {mark_dur} s: {mark_pct_pct}% of all towers’ damage enters the mana budget once."
         },
         "crystallize": {
           "name": "Crystallize",
-          "desc": "Marked enemies drop +{crystal} mana stones on death."
+          "desc": "Marked enemies drop +{crystal} mana stones on death.",
+          "short": "+{crystal} mana stone on marked death."
         }
       }
     }
@@ -366,31 +413,31 @@
     "default": "bounces"
   },
   "templates": {
-    "slot_trigger_freeze": "Grafts here: donor effects trigger on the enemy when it freezes.",
-    "slot_trigger_burn_tick": "Grafts here: donor effects trigger on the burning enemy on every burn tick.",
-    "slot_trigger_frozen_death": "Grafts here: When a frozen enemy dies, donor effects trigger on enemies hit by its shards.",
-    "slot_trigger_discharge": "Grafts here: donor effects trigger on the charged enemy when its charge discharges.",
-    "slot_trigger_poison_tick": "Grafts here: donor effects trigger on the poisoned enemy on every poison tick.",
+    "slot_trigger_freeze": "Grafts trigger when the enemy freezes.",
+    "slot_trigger_burn_tick": "Grafts trigger on each burn tick.",
+    "slot_trigger_frozen_death": "Grafts hit nearby enemies on a frozen death.",
+    "slot_trigger_discharge": "Grafts trigger on discharge.",
+    "slot_trigger_poison_tick": "Grafts trigger on each poison tick.",
     "slot_trigger_poison_cap": "Grafts here: donor effects trigger on the poisoned enemy when its poison stacks reach the cap.",
     "slot_trigger_bleed_cap": "Grafts here: donor effects trigger on the bleeding enemy when its bleed intensity reaches the cap.",
     "slot_trigger_stun": "Grafts here: donor effects trigger on the enemy when this ability stuns it.",
-    "slot_trigger_crystal_death": "Grafts here: When the marked enemy dies and crystallizes, donor effects trigger on a nearby enemy.",
-    "slot_trigger_projectile_hit": "Grafts here: donor effects trigger on every hit, on the enemy hit.",
-    "slot_trigger_dot_tick": "Grafts here: donor effects trigger on the affected enemy on every damage tick.",
-    "slot_trigger_status_apply": "Grafts here: donor effects trigger on the enemy when this status is applied.",
-    "slot_trigger_threshold": "Grafts here: donor effects trigger on the affected enemy when this ability reaches its threshold.",
-    "slot_trigger_retarget": "Grafts here: donor effects trigger on each new enemy reached by this effect.",
-    "slot_trigger_impact_area": "Grafts here: donor effects trigger on every enemy hit by this area effect.",
+    "slot_trigger_crystal_death": "Grafts trigger on marked death.",
+    "slot_trigger_projectile_hit": "Grafts trigger on each hit.",
+    "slot_trigger_dot_tick": "Grafts trigger on each damage tick.",
+    "slot_trigger_status_apply": "Grafts trigger when this status is applied.",
+    "slot_trigger_threshold": "Grafts trigger at the threshold.",
+    "slot_trigger_retarget": "Grafts trigger on each extra target.",
+    "slot_trigger_impact_area": "Grafts trigger on enemies hit by the area.",
     "slot_trigger_movement": "Grafts here: donor effects trigger on the bleeding enemy whenever it moves one tile.",
     "slot_trigger_impact_hit": "Grafts here: donor effects trigger on each enemy hit by this impact.",
-    "slot_trigger_entity_attack": "Grafts here: donor effects trigger on the enemy hit by each summon attack.",
-    "slot_trigger_field": "Grafts here: donor effects hit each enemy on the field once per second.",
-    "slot_trigger_defense": "Grafts here: donor effects trigger on the attacking enemy when the summon takes a hit.",
-    "slot_trigger_spawn": "Grafts here: donor effects trigger on the target when a summon is born, or on its first attack if no target exists at birth.",
-    "slot_trigger_mark": "Grafts here: donor effects trigger on the enemy when the swarm selects its focus target.",
-    "slot_trigger_death": "Grafts here: donor effects trigger when an enemy affected by this ability dies.",
-    "slot_trigger_heal": "Grafts here: donor effects trigger on the affected enemy when it receives healing.",
-    "slot_trigger_forced_move": "Grafts here: donor effects trigger on the enemy when this ability pushes it.",
+    "slot_trigger_entity_attack": "Grafts trigger on each summon attack.",
+    "slot_trigger_field": "Grafts trigger on enemies in the field each second.",
+    "slot_trigger_defense": "Grafts trigger when the summon takes damage.",
+    "slot_trigger_spawn": "Grafts trigger on the enemy that caused the birth.",
+    "slot_trigger_mark": "Grafts trigger on the marked enemy.",
+    "slot_trigger_death": "Grafts trigger when the affected enemy dies.",
+    "slot_trigger_heal": "Grafts trigger when the affected enemy heals.",
+    "slot_trigger_forced_move": "Grafts trigger on the pushed enemy.",
     "spec_load": "Cannot load rune mechanics: {path}",
     "error": "{code}: {message}",
     "parse_unparsable": "unparsable recipe: {text}",
@@ -458,7 +505,10 @@
     "op_field_limits": " At most {cap} fields per tower in total; new fields replace the oldest at the limit. Overlapping fields from this graft do not stack. {cadence}",
     "op_field_event": "Created by each triggering event; no extra cooldown.",
     "op_field_icd": "Created at most once every {icd} s by this graft.",
-    "mana_graft_note": " Also converts the host ability’s damage when grafted here."
+    "mana_graft_note": " Also converts the host ability’s damage when grafted here.",
+    "summary_line": "{source}: {effect}",
+    "summary_graft": "Graft · {source}",
+    "summary_more": "+{n} more effects in the inspector."
   },
   "status_ops": {
     "frozen": "freeze",
@@ -479,7 +529,7 @@
     "build": "BUILD",
     "castle_fell": "THE CASTLE FELL",
     "close_hint": "Close (Esc)",
-    "controls_help": "Camera: WASD / arrows · wheel zoom · middle-drag · Q/E rotate\nSpace pause · 1/2/3 speed · B merchant · N next wave\nTab: Toggle panel · F: Craft · T: Towers",
+    "controls_help": "Camera: WASD / arrows · wheel zoom · middle-drag · Q/E rotate · Home castle\nSpace pause · 1/2/3 speed · N next wave\nC Craft · B Merchant · Tab panel · Esc close / menu",
     "craft": "Craft",
     "details": "Details",
     "dps": "{n} DPS",
@@ -545,6 +595,8 @@
     "save_game": "Save game",
     "sell": "Sell",
     "sell_refund": "Sell  +{n} ◆",
+    "set_ui_scale": "UI scale",
+    "set_ui_scale_note": "Scales panels, buttons and text together. World and camera stay unchanged.",
     "set_cam_speed": "Camera speed",
     "set_edge_pan": "Edge scrolling",
     "set_fullscreen": "Fullscreen",
@@ -553,8 +605,6 @@
     "set_numbers": "Damage numbers",
     "settings": "Settings",
     "start_now": "Start now ▸",
-    "status_need_base": "Drop a rune in the centre.",
-    "status_need_graft": "Add a rune to an ability.",
     "status_need_mana": "Needs {n} mana.",
     "status_ready": "{n} graft(s) ready",
     "status_take_output": "Take the output rune first.",
@@ -630,8 +680,8 @@
     "passive_value_breaking_point": "Threshold −{n} (min 1) · event damage ×{m}",
     "passive_expanse": "Bloom",
     "passive_abbr_expanse": "BL",
-    "passive_family_expanse": "areas, fields, fragments",
-    "passive_value_expanse": "Radius +{r} · fragments +{n}",
+    "passive_family_expanse": "splash radius, ground fields and propagation counts",
+    "passive_value_expanse": "Radius +{r} tiles · propagation count +{n}",
     "passive_soul_tether": "Undying",
     "passive_abbr_soul_tether": "UN",
     "passive_family_soul_tether": "summon lifetime",
@@ -674,6 +724,8 @@
     "merchant_invalid": "Offer unavailable.",
     "merchant_castle": "Castle Merchant",
     "merchant_traveling": "Traveling Merchant",
+    "merchant_prev": "Previous merchant",
+    "merchant_next": "Next merchant",
     "merchant_leaves": "Leaves in {n} waves",
     "merchant_singles": "Towers",
     "merchant_packs": "Packs",
@@ -721,6 +773,81 @@
     "panel_collapse": "Collapse panel (Tab)",
     "graft_conversion": "Grafted here:",
     "tip_alt": "Hold Alt to explore keywords.",
-    "menu_open": "Menu (Esc)"
+    "menu_open": "Menu (Esc)",
+    "v8_tab_craft": "Craft (C)",
+    "v8_tab_shop": "Merchant (B)",
+    "v8_wave": "Wave {n}",
+    "v8_armory_tower": "Towers",
+    "v8_armory_passive": "Passives",
+    "v8_contracts": "Contracts",
+    "v8_restock": "Restocks each wave",
+    "v8_travel_footnote": "Leaves after the last wave shown.",
+    "v8_stat_attack": "Attack speed",
+    "v8_stat_power": "Damage",
+    "v8_stat_range": "Range",
+    "v8_pack_show": "show {n}",
+    "v8_pack_keep": "keep {n}",
+    "v8_pack_pick": "Pick {k} of {n}",
+    "v8_pack_title": "{kind} Pack",
+    "v8_pack_summary": "{quality} · {size} · choose {n} of {m}",
+    "v8_keep_name": "Keep {name}",
+    "v8_fits": "fits {names}",
+    "v8_fits_none": "fits no placed tower",
+    "v8_fits_tower": "fits any rune",
+    "v8_effect_tick": "Tick speed",
+    "v8_effect_targets": "Targets",
+    "v8_effect_control": "Control",
+    "v8_effect_threshold": "Threshold",
+    "v8_effect_radius": "Radius",
+    "v9_effect_spread": "Spread count",
+    "v8_effect_fragments": "Fragments",
+    "v8_effect_life": "Lifetime",
+    "v8_effect_cycle": "Attacks",
+    "v8_effect_kill": "Per kill",
+    "v8_effect_cap": "Cap",
+    "v8_effect_ramp": "Ramp",
+    "v8_effect_mana": "Mana / kill",
+    "v8_seconds": "{n} s",
+    "v8_sold": "SOLD",
+    "v8_start_wave": "Start wave",
+    "v8_need_more": "need {n} more",
+    "v8_bag_full": "Bag full",
+    "v8_pack_open": "Pack open",
+    "v8_armory_page": "Recovered items · page {n} / {max}",
+    "passive_note_expanse": "Adds to existing propagation; locked abilities stay locked.",
+    "passive_context": "On this tower:",
+    "passive_context_none_area": "No effect: no area, ground field, fire trail, fragments, bounces, pierce or frozen-death shards.",
+    "passive_context_same": "No extra benefit: an equal or stronger copy is active.",
+    "passive_context_active": "Active on this tower.",
+    "passive_context_echo": "Repeats graft effects; {n} graft operation(s) available.",
+    "passive_context_change_short": "{field}: {a} → {b}",
+    "passive_context_change": "{source} · {field}: {a} → {b}",
+    "passive_context_bounces": "Chain bounces unchanged: {n}.",
+    "passive_context_shards": "Frozen-death shards unchanged: {n}.",
+    "passive_context_more": "+{n} more changed values.",
+    "passive_field_hops": "bounces",
+    "passive_field_n": "targets / fragments",
+    "passive_field_r": "radius (tiles)",
+    "passive_field_trail_r": "trail radius (tiles)",
+    "passive_field_power": "power",
+    "passive_field_pct": "strength",
+    "passive_field_dur": "duration (s)",
+    "passive_field_freeze": "freeze (s)",
+    "passive_field_stun": "stun (s)",
+    "passive_field_dist": "push (tiles)",
+    "passive_field_tick_rate": "tick speed",
+    "passive_field_threshold": "cold threshold",
+    "passive_field_max": "charge threshold",
+    "passive_field_stack_threshold": "poison threshold",
+    "passive_field_max_int": "intensity threshold",
+    "passive_field_burst": "discharge damage",
+    "passive_field_rupture": "rupture damage",
+    "passive_field_shard_dmg": "shard damage",
+    "passive_field_amount": "damage",
+    "passive_field_life": "lifetime (s)",
+    "passive_field_icd": "cooldown (s)",
+    "passive_field_shards": "frozen-death shards",
+    "passive_field_fragments": "impact fragments",
+    "passive_field_pierce": "extra pierced targets"
   }
 }

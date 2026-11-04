@@ -641,7 +641,7 @@
     "fragments": {
       "en": {
         "name": "Fragments",
-        "definition": "Secondary hits sent to nearby enemies after an impact or frozen death.",
+        "definition": "Extra hits created by impact-fragment effects, separate from chain bounces and frozen-death shards. Bloom increases each existing propagation count.",
         "aliases": [
           "Fragments",
           "fragment",
@@ -654,7 +654,7 @@
       },
       "tr": {
         "name": "Parçalar",
-        "definition": "Çarpma veya donmuş ölüm sonrası yakındaki düşmanlara giden ikincil isabetler.",
+        "definition": "Çarpma parçası etkisinin ek isabetleri; sekmelerden ve donmuş ölüm parçalarından ayrıdır. Yayılma var olan her yayılma sayısını artırır.",
         "aliases": [
           "Parçalar",
           "fragment",

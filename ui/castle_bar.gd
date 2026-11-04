@@ -26,10 +26,10 @@ func _process(_dt: float) -> void:
 	if game == null or game.cam == null or game.wb == null:
 		return
 	var top: Vector3 = game.wb.castle_pos + Vector3(0, 3.4, 0)
-	var vp := get_viewport_rect().size
+	var vp: Vector2 = game.hud.ui_rect().size
 	if game.cam.is_position_behind(top):
 		visible = false
 		return
-	var p: Vector2 = game.cam.unproject_position(top)
+	var p: Vector2 = game.hud.viewport_to_ui(game.cam.unproject_position(top))
 	visible = Rect2(Vector2.ZERO, vp).grow(-20).has_point(p)
 	bar.position = p - bar.size * 0.5

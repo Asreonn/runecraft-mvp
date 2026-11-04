@@ -18,7 +18,7 @@ func run(g, t) -> void:
 		for rid in g.spec.runes:
 			for a in g.spec.runes[rid].abilities:
 				for grade in range(int(a.grade), 6):
-					var own: String = g.rl.ability_desc(rid, a.id, grade)
+					var own: String = g.rl.ability_short(rid, a.id, grade)
 					var combined: String = g.rl.ability_text(rid, a.id, grade)
 					t.check(combined.begins_with(own + "\n") and not own.contains("?") and not own.contains("{"), "%s/%s/%s/G%d: own effect first, resolved values" % [lang, rid, a.id, grade])
 					var it := {"kind": "ability", "rune": rid, "ability": a.id, "carrier": a.carrier, "state": "empty", "grade": grade, "kids": []}
@@ -27,10 +27,11 @@ func run(g, t) -> void:
 			var node := {"rune": rid, "grade": 5, "grafts": {}}
 			var hover := plain(g.hud.tip_for(node))
 			var desc: String = g.rl.describe(node)
+			t.check(hover.contains(g.rl.rune_summary(node)), "%s/%s hover shows compact compiled effects" % [lang, rid])
 			for a in g.spec.runes[rid].abilities:
-				var own: String = g.rl.ability_desc(rid, a.id, 5)
 				var graft: String = g.rl.slot_trigger(rid, a.id)
-				t.check(hover.find(own) >= 0 and hover.find(own) < hover.find(graft, hover.find(own)) and desc.find(own) >= 0 and desc.find(own) < desc.find(graft, desc.find(own)), "%s/%s/%s: hover/describe own effect" % [lang, rid, a.id])
+				var reference: String = g.rl.ability_desc(rid, a.id, 5)
+				t.check(desc.find(reference) >= 0 and desc.find(reference) < desc.find(graft, desc.find(reference)), "%s/%s/%s: reference description own effect before graft" % [lang, rid, a.id])
 		for id in K.glossary():
 			var entry: Dictionary = K.glossary()[id][lang]
 			var linked := K.format(entry.name + " 12.5", lang)
@@ -40,7 +41,7 @@ func run(g, t) -> void:
 		g.craft.base = {"rune": "fire", "grade": 3, "grafts": {}}
 		var a: Dictionary = g.rl.spec.runes.fire.ability_by_id.fire_trail
 		var host_tip := plain(g.hud.table._slot_tip(a, false))
-		var own: String = g.rl.ability_desc("fire", "fire_trail", 3)
+		var own: String = g.rl.ability_short("fire", "fire_trail", 3)
 		t.check(host_tip.find(own) >= 0 and host_tip.find(own) < host_tip.find(g.rl.slot_trigger("fire", "fire_trail")), "%s craft socket tooltip own effect first" % lang)
 		var picker = g.hud.table.picker
 		picker.donor = {"rune": "fire", "grade": 3, "grafts": {}}
@@ -113,13 +114,14 @@ func _state_checks(g, t) -> void:
 	var esc := InputEventKey.new()
 	esc.keycode = KEY_ESCAPE
 	esc.pressed = true
+	hud.set_panel_collapsed(true, false, false)
 	hud._input(esc)
 	t.check(hud.menu_open, "Esc opens menu with no overlay")
 	hud._input(esc)
 	t.check(not hud.menu_open, "Esc closes menu")
 	await t.process_frame
 	var screen: Rect2 = hud.root.get_viewport_rect()
-	t.check(screen.encloses(hud.menu_button.get_global_rect()) and not hud.menu_button.get_global_rect().intersects(hud.right_panel.get_global_rect()) and not hud.menu_button.get_global_rect().intersects(hud.panel_handle.get_global_rect()), "menu fits free top right area")
+	t.check(screen.encloses(hud.menu_button.get_global_rect()) and not hud.menu_button.get_global_rect().intersects(hud.right_panel.get_global_rect()), "menu fits free top right area")
 	t.check(screen.encloses(hud.menu_modal.get_global_rect()) and hud.menu_modal.get_global_rect().get_center().distance_to(screen.get_center()) < 2, "modal centered inside viewport")
 	var tower = t.build(g)
 	tower.set_rune(g.rl.parse("hive3{beetle_bite:[volcano3]}"))
@@ -127,7 +129,7 @@ func _state_checks(g, t) -> void:
 	hud.refresh()
 	await t.process_frame
 	var ring = hud.tower_ring
-	t.check(ring.buttons.size() == 2 and ring.buttons[0].icon == UISkin.tex("icon_act_remove") and ring.buttons[1].icon == UISkin.tex("icon_act_sell"), "Remove/Sell actions without Inspect")
+	t.check(ring.buttons.size() == 3 and ring.buttons[0].icon == UISkin.tex("icon_act_remove") and ring.buttons[1].icon == UISkin.tex("icon_act_sell") and ring.buttons[2].icon == UISkin.tex("icon_link"), "Remove/Sell/Add passive actions without Inspect")
 	t.check(ring.get_children().all(func(child): return not child is PanelContainer), "no name plate")
 	t.check(hud.tower_card.visible and not hud.tower_name.text.is_empty(), "automatic bottom-left tower identity")
 	g.start_wave()

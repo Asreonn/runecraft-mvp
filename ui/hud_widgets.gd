@@ -27,7 +27,7 @@ static func btn(text: String, kind := "btn", sz := Vector2(0, 44), icon := "", c
 	var b := Button.new()
 	b.text = text
 	b.custom_minimum_size = sz
-	UISkin.button(b, kind)
+	preload("res://ui/style_v8.gd").skin_button(b, "gold" if kind in ["btn_gold", "btn_rune"] else ("danger" if kind == "btn_bad" else "stone"))
 	b.add_theme_font_override("font", S.font("bold"))
 	b.add_theme_font_size_override("font_size", 15)
 	if icon != "":
@@ -41,6 +41,13 @@ static func btn(text: String, kind := "btn", sz := Vector2(0, 44), icon := "", c
 			for k in ["icon_normal_color", "icon_hover_color", "icon_pressed_color", "icon_hover_pressed_color", "icon_focus_color"]:
 				b.add_theme_color_override(k, Color("#1E1D24") if kind != "btn_bad" else Color("#2A1214"))
 			b.add_theme_color_override("icon_disabled_color", Color("#3E3C44"))
+	var style = preload("res://ui/style_v8.gd")
+	if sz == Vector2(40, 40):
+		style.skin_screen_button(b, "speed_penpot", "speed_pressed_penpot")
+	elif sz == Vector2(46, 46):
+		style.skin_screen_button(b, "menu_penpot")
+	elif sz == Vector2(196, 48) and kind == "btn_gold":
+		style.skin_screen_button(b, "start_penpot")
 	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	if cb.is_valid():
 		b.pressed.connect(cb)

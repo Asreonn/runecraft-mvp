@@ -355,7 +355,7 @@ func node_center(it) -> Vector2:
 		_layout()
 	for n in _nodes:
 		if is_same(n.item, it):
-			return get_global_transform() * (n.c as Vector2)
+			return get_global_transform_with_canvas() * (n.c as Vector2)
 	return Vector2(-1, -1)
 
 

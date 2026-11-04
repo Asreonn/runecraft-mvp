@@ -1,0 +1,98 @@
+[
+  {
+    "output": "assets/ui/panel9_v2.png",
+    "source_media_name": "rcui__panel9_v2",
+    "media_id": "1579d4b5-ada8-4881-a28b-ddc549f453d7",
+    "sha256": "214176fdbe6541ca0b87cd6bae16eac7adc82deeff7def3dd8ac0a398d65021c"
+  },
+  {
+    "output": "assets/ui/btn9_stone_normal.png",
+    "source_media_name": "rcui__btn9_stone_normal",
+    "media_id": "4f0f5278-9cb9-47a7-8f78-b2600d64d330",
+    "sha256": "b1acd8a57900edd7dc54640faf59f471a19a3d2ce9913fe5fbb276b326c91d48"
+  },
+  {
+    "output": "assets/ui/btn9_stone_hover.png",
+    "source_media_name": "rcui__btn9_stone_hover",
+    "media_id": "c3fd9e14-2aa8-4543-b7ec-a540fbb08c00",
+    "sha256": "6a861ad0d1ed33cd446d978c8160c196312f6dcc83796138c862317443903151"
+  },
+  {
+    "output": "assets/ui/btn9_stone_pressed.png",
+    "source_media_name": "rcui__btn9_stone_pressed",
+    "media_id": "34759107-22ac-43f9-94f6-49ccda6c2470",
+    "sha256": "07d29f0e32b1522a314177fbe406186c27a423b636d202af985dcbb30b1cb746"
+  },
+  {
+    "output": "assets/ui/btn9_stone_focus.png",
+    "source_media_name": "rcui__btn9_stone_focus",
+    "media_id": "32d57c80-ca78-4209-b0a3-79a97cc6a748",
+    "sha256": "a19fd7991dfb8a2cc57c5a43104d672472ff6349b02a19f5e3d6c259ea2b4184"
+  },
+  {
+    "output": "assets/ui/btn9_stone_disabled.png",
+    "source_media_name": "rcui__btn9_stone_disabled",
+    "media_id": "6d79d388-2f7e-4f2c-89c7-73bd816f741b",
+    "sha256": "019d8e5aba2d45bb82c563dd547232ac5eaf5214383a21a8e3d927e5b2d497d0"
+  },
+  {
+    "output": "assets/ui/btn9_gold_normal.png",
+    "source_media_name": "rcui__btn9_gold_normal",
+    "media_id": "e59158a8-07a7-4415-a4ac-f25ec502ee5f",
+    "sha256": "0c01e7ce74f25d87cf1a522314e74dcc6c27ce90839da240539e5ea82581b0f0"
+  },
+  {
+    "output": "assets/ui/btn9_gold_hover.png",
+    "source_media_name": "rcui__btn9_gold_hover",
+    "media_id": "4b3cdbc3-ee66-45db-a66c-7256df080c42",
+    "sha256": "038e24de6bb41c4985f15a2377d120064b8081e9546600d6f6160f015f5fdbda"
+  },
+  {
+    "output": "assets/ui/btn9_gold_pressed.png",
+    "source_media_name": "rcui__btn9_gold_pressed",
+    "media_id": "9e9ceee2-10d9-4086-9a84-6d85b089a84c",
+    "sha256": "4bcc6828887a6129311aee88e7ca736d33e723e4ebeb8d116a92b801f2e9e22b"
+  },
+  {
+    "output": "assets/ui/btn9_gold_focus.png",
+    "source_media_name": "rcui__btn9_gold_focus",
+    "media_id": "4a95b8ab-ed98-4a17-9063-21f99e032811",
+    "sha256": "6110a3b0c659b1bb2da306d156b6f666196e353ff36dc5fe15ac0bef75cdcdf3"
+  },
+  {
+    "output": "assets/ui/btn9_gold_disabled.png",
+    "source_media_name": "rcui__btn9_gold_disabled",
+    "media_id": "24682ef4-9b94-4e36-bc3f-bafa7c949587",
+    "sha256": "03638769ddaa48dcec7a8a2bdeabbc13912faa5a313306fbe462ed2ecad0d1c9"
+  },
+  {
+    "output": "assets/ui/btn9_danger_normal.png",
+    "source_media_name": "rcui__btn9_danger_normal",
+    "media_id": "f369ffe7-d9f3-48b4-a6b4-18746400a570",
+    "sha256": "0be84705c8f24153b98357c769e6ee7b3b90ff51526ceedd94f78058e192eb4b"
+  },
+  {
+    "output": "assets/ui/btn9_danger_hover.png",
+    "source_media_name": "rcui__btn9_danger_hover",
+    "media_id": "a9c70885-b7ff-447b-816b-95045fd12f59",
+    "sha256": "fe0b824d5718d0e475ec2a825d2f01fbe4bd3a87ad9ef912e708d1ad36732c84"
+  },
+  {
+    "output": "assets/ui/btn9_danger_pressed.png",
+    "source_media_name": "rcui__btn9_danger_pressed",
+    "media_id": "957404b9-6d1f-42c6-ab1e-5a873a6b6e0b",
+    "sha256": "2fc060e570fd4d54a3a68d8aed8da6f21c4171660b6fae2a0d65c0af0a1894e4"
+  },
+  {
+    "output": "assets/ui/btn9_danger_focus.png",
+    "source_media_name": "rcui__btn9_danger_focus",
+    "media_id": "5731f349-5a69-4910-9686-57e726ca74d3",
+    "sha256": "9913acd3430b81372f7aa99caf8d09bc43d7561ac3d85df1328590a63910236e"
+  },
+  {
+    "output": "assets/ui/btn9_danger_disabled.png",
+    "source_media_name": "rcui__btn9_danger_disabled",
+    "media_id": "d2801688-c4ec-4497-a0fc-2f7a76b0dc05",
+    "sha256": "4754656fe6005754b63efda1c371c4d0ae15723233d196b21e27950fd0039707"
+  }
+]

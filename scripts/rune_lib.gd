@@ -962,9 +962,37 @@ func ability_name(rune_id: String, ability_id: String) -> String:
 func ability_desc(rune_id: String, ability_id: String, grade: int) -> String:
 	return _format_template(_lookup(["runes", rune_id, "abilities", ability_id, "desc"]), _tmpl(spec.runes[rune_id], grade))
 
-## Shared own-effect-first presentation used by hover, inspector, craft and describe output.
+## The full reference remains in ability_desc/describe; ordinary UI uses the concise result.
+func ability_short(rune_id: String, ability_id: String, grade: int) -> String:
+	return _format_template(_lookup(["runes", rune_id, "abilities", ability_id, "short"]), _tmpl(spec.runes[rune_id], grade))
+
 func ability_text(rune_id: String, ability_id: String, grade: int) -> String:
-	return ability_desc(rune_id, ability_id, grade) + "\n" + slot_trigger(rune_id, ability_id)
+	return ability_short(rune_id, ability_id, grade) + "\n" + slot_trigger(rune_id, ability_id)
+
+## Compact actual effects, including all nested grafts. Shared status ops appear once,
+## so a native Poison G2 shows its effective cap 5 rather than a second base cap 2.
+func rune_summary(text_or_compiled: Variant, max_lines: int = 6) -> String:
+	var compiled: Dictionary = text_or_compiled if text_or_compiled is Dictionary and text_or_compiled.has("ops") else compile_recipe(text_or_compiled)
+	if compiled.has("error"):
+		return compiled.error.message
+	var lines: Array[String] = []
+	var seen: Dictionary = {}
+	for op in walk(compiled.get("ops", [])):
+		if seen.has(op.uid):
+			continue
+		seen[op.uid] = true
+		var source: String = rune_name(op.rune)
+		if not op.get("abilities", []).is_empty():
+			source = ability_name(op.rune, op.abilities[0])
+		if int(op.depth) > 0:
+			source = _t("summary_graft", {"source": source})
+		lines.append(_t("summary_line", {"source": source, "effect": op_text(op)}))
+	var limit := maxi(1, max_lines)
+	if lines.size() > limit:
+		var extra := lines.size() - limit
+		lines.resize(limit)
+		lines.append(_t("summary_more", {"n": extra}))
+	return "\n".join(lines)
 
 ## Presentation only: the event carrier defines when this graft socket fires.
 ## Authored trigger_key metadata may override a carrier's default without rune-pair rules.

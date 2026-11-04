@@ -30,40 +30,31 @@ func _shop_page(content: Rect2) -> Control:
 
 
 func rune_shop() -> VBoxContainer:
-	var v := VBoxContainer.new()
-	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	v.add_child(HW.title(T.t("runes")))
+	var page := VBoxContainer.new()
+	page.add_theme_constant_override("separation", 0)
+	page.add_child(HW.title(T.t("runes"), 14))
 	var grid := GridContainer.new()
-	grid.columns = 4
-	grid.add_theme_constant_override("h_separation", 12)
-	grid.add_theme_constant_override("v_separation", 10)
+	grid.name = "MerchantRunes7"
+	grid.columns = 7
+	grid.add_theme_constant_override("h_separation", 8)
+	grid.add_theme_constant_override("v_separation", 8)
 	for rid in hud.game.spec.runes:
-		var cell := VBoxContainer.new()
-		cell.add_theme_constant_override("separation", 2)
-		var sl = Slot.new(hud.game, "shop", -1, Vector2(84, 76))
-		sl.set_node({"rune": rid, "grade": 1, "grafts": {}})
-		hud.shop_slots[rid] = sl
-		sl.on_click = func(_dbl):
+		var button := preload("res://ui/rune_offer_v8.gd").new()
+		button.hud = hud
+		button.setup({"rune": rid, "grade": 1, "grafts": {}}, hud.game.rune_cost(rid))
+		hud.shop_slots[rid] = button
+		hud.shop_prices[rid] = button.price_label
+		button.pressed.connect(func():
 			var destination: int = hud.game.inventory.find(null)
-			if not sl.dim and hud.game.buy_rune(rid):
-				hud.animate_purchase(hud.game.inventory[destination], sl)
-		sl.tooltip_fn = func():
-			var reason := "merchant_full" if hud.game.inv_free_slots() < 1 else ("merchant_mana" if hud.game.mana < hud.game.rune_cost(rid) else "")
-			return hud.tip_for(sl.node) + "\n" + T.t("merchant_price", {"n": hud.game.rune_cost(rid), "currency": T.t("merchant_currency_mana")}) + "\n" + (T.t(reason) if reason != "" else T.t("tip_shop"))
-		cell.add_child(sl)
-		var ch := HBoxContainer.new()
-		ch.alignment = BoxContainer.ALIGNMENT_CENTER
-		ch.add_theme_constant_override("separation", 3)
-		ch.add_child(HW.icon("mana", 14))
-		var price = S.label(str(hud.game.rune_cost(rid)), 13, S.MANA.lightened(0.3), "bold")
-		hud.shop_prices[rid] = price
-		ch.add_child(price)
-		cell.add_child(ch)
-		grid.add_child(cell)
-	v.add_child(grid)
-	hud.shop_count = S.label("", 13, S.TEXT_DIM, "bold")
-	v.add_child(hud.shop_count)
-	return v
+			if hud.game.buy_rune(rid):
+				hud.animate_purchase(hud.game.inventory[destination], button))
+		button.tooltip_fn = func(): return hud.tip_for(button.node)
+		grid.add_child(button)
+	page.add_child(grid)
+	hud.shop_count = S.label("", 12)
+	hud.shop_count.visible = false
+	page.add_child(hud.shop_count)
+	return page
 
 
 func _menu_page(content: Rect2) -> Control:
@@ -105,6 +96,26 @@ func _menu_page(content: Rect2) -> Control:
 	sl.value_changed.connect(func(x): hud.game.apply_setting("cam_speed", x))
 	sh.add_child(sl)
 	hud.settings_box.add_child(sh)
+	var scale_row := HBoxContainer.new()
+	scale_row.name = "UIScaleSetting"
+	scale_row.add_child(S.label(T.t("set_ui_scale"), 14, S.TEXT, "medium"))
+	var scale_value := S.label("%d%%" % roundi(float(hud.game.settings.get("ui_scale", 1.0)) * 100), 14, S.TEXT, "bold")
+	scale_value.custom_minimum_size.x = 42
+	var scale_slider := HSlider.new()
+	scale_slider.name = "UIScaleSlider"
+	scale_slider.min_value = 0.8
+	scale_slider.max_value = 1.0
+	scale_slider.step = 0.05
+	scale_slider.value = float(hud.game.settings.get("ui_scale", 1.0))
+	scale_slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scale_slider.custom_minimum_size = Vector2(110, 24)
+	scale_slider.tooltip_text = T.t("set_ui_scale_note")
+	scale_slider.value_changed.connect(func(value):
+		scale_value.text = "%d%%" % roundi(value * 100)
+		hud.game.apply_setting("ui_scale", value))
+	scale_row.add_child(scale_slider)
+	scale_row.add_child(scale_value)
+	hud.settings_box.add_child(scale_row)
 	var lh := HBoxContainer.new()
 	lh.add_child(S.label(T.t("set_language"), 14, S.TEXT, "medium"))
 	var lo := OptionButton.new()

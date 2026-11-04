@@ -72,14 +72,23 @@ def shade(v, body, top, bottom=None):
 
 def crenel(v, x0, x1, y0, y1, z, s, step=4):
     """Merlons along the rim of a rectangle at height z (2 voxels tall, every other block)."""
-    for x in range(x0, x1, step):
+    def segments(lo, hi):
+        span = hi - lo
+        # A partial last merlon needs a symmetric corner treatment. Corner
+        # posts are complete 2x2 squares; the middle merlon keeps its 4x2 size.
+        # Exact-multiple wall/keep rims retain their established pattern.
+        if span % step:
+            mid = lo + (span - step) // 2
+            return [(lo, lo + 2), (mid, mid + step), (hi - 2, hi)]
+        return [(p, p + step) for p in range(lo, hi, step)
+                if ((p - lo) // step) % 2 == 0]
+
+    for a, b in segments(x0, x1):
         for y in (y0, y1 - 2):
-            if ((x - x0) // step) % 2 == 0:
-                box(v, x, min(x + step, x1), y, y + 2, z, z + 3, s)
-    for y in range(y0, y1, step):
+            box(v, a, b, y, y + 2, z, z + 3, s)
+    for a, b in segments(y0, y1):
         for x in (x0, x1 - 2):
-            if ((y - y0) // step) % 2 == 0:
-                box(v, x, x + 2, y, min(y + step, y1), z, z + 3, s)
+            box(v, x, x + 2, a, b, z, z + 3, s)
 
 
 def castle():

@@ -23,38 +23,35 @@ func _init(h) -> void:
 	hud = h
 
 
-## Top left: two fixed-size stock counters, not bars (mana and stones have no maximum to fill). Each chip is sized
-## for its largest shown value (mana 9 999 999, stones 999 999) so it never jumps as the number grows. Castle HP
-## lives only in its bar above the castle (castle_bar.gd).
+## Top left: both currencies on the single 214×116 Penpot resources plaque. Values keep fixed boxes,
+## with smaller type for long totals so growing resources never shift the HUD. Castle HP stays above the castle.
 const COUNTER_MAX := {"mana": 9999999, "stone": 999999}
 
 
 func _top_left() -> void:
-	var v := VBoxContainer.new()
-	v.position = Vector2(20, 18)
-	v.add_theme_constant_override("separation", 8)
-	hud.root.add_child(v)
+	var plaque := Panel.new()
+	plaque.name = "ResourcesPlaqueV8"
+	plaque.position = Vector2(24, 24)
+	plaque.size = Vector2(214, 116)
+	plaque.add_theme_stylebox_override("panel", UISkin.box("hud8_resources", Vector4(24, 24, 24, 24)))
+	hud.root.add_child(plaque)
 	for k in ["mana", "stone"]:
-		var chip := HW.chip()
-		chip.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-		var h := HBoxContainer.new()
-		h.add_theme_constant_override("separation", 8)
-		h.add_child(HW.icon(k, 26))
-		var big := S.label("0", 20, S.TRIM_LIGHT, "bold")
-		var widest := str(COUNTER_MAX[k])
-		var w: float = big.get_theme_font("font").get_string_size(widest, HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x
-		big.custom_minimum_size = Vector2(ceilf(w) + 2.0, 0)
+		var y := 28.0 if k == "mana" else 62.0      # more air above and below the two rows (user, 2026-11-03)
+		var icon := HW.icon(k, 26)
+		icon.position = Vector2(24, y + 0.5)
+		plaque.add_child(icon)
+		var big := S.label("0", 22, S.TRIM_LIGHT, "bold")
 		big.clip_text = true
-		h.add_child(big)
+		big.position = Vector2(60, y)
+		big.size = Vector2(57 if k == "mana" else 112, 27)
+		plaque.add_child(big)
 		var small: Label = null
-		if k == "mana":                                     # income rate, fixed width too ("+999.9/s")
-			small = S.label("", 13, S.TEXT_MUTED, "bold")
-			small.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-			var ws: float = small.get_theme_font("font").get_string_size("+999.9/s", HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x
-			small.custom_minimum_size = Vector2(ceilf(ws) + 2.0, 0)
-			h.add_child(small)
-		chip.add_child(h)
-		v.add_child(chip)
+		if k == "mana":
+			small = S.label("", 13, S.TEXT_DIM, "bold")
+			small.clip_text = true
+			small.position = Vector2(128, y + 5.5)
+			small.size = Vector2(56, 20)
+			plaque.add_child(small)
 		hud.counters[k] = [big, small]
 	hud.castle_bar = preload("res://ui/castle_bar.gd").new()
 	hud.root.add_child(hud.castle_bar)
@@ -67,69 +64,71 @@ func _top_left() -> void:
 func update_counters(shown_mana: float, shown_stones: float) -> void:
 	var g = hud.game
 	var c: Dictionary = hud.counters
-	HW.set_text(c.mana[0], "%d" % mini(roundi(shown_mana), COUNTER_MAX.mana))
-	HW.set_text(c.mana[1], "+%.1f/s" % g.economy.mana_rate())
-	HW.set_text(c.stone[0], "%d" % mini(roundi(shown_stones), COUNTER_MAX.stone))
+	_counter_value(c.mana[0], "%d" % mini(roundi(shown_mana), COUNTER_MAX.mana), 22)
+	_counter_value(c.mana[1], "+%.1f/s" % g.economy.mana_rate(), 13)
+	_counter_value(c.stone[0], "%d" % mini(roundi(shown_stones), COUNTER_MAX.stone), 22)
 	hud.castle_bar.refresh()
 
 
+func _counter_value(label: Label, value: String, font_size: int) -> void:
+	if label.text == value:
+		return
+	label.text = value
+	label.tooltip_text = value
+	var font := label.get_theme_font("font")
+	while font_size > 10 and font.get_string_size(value, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x > label.size.x:
+		font_size -= 1
+	label.add_theme_font_size_override("font_size", font_size)
+
+
 func _top_center() -> void:
-	var h := HBoxContainer.new()
-	h.name = "WaveRow"
-	h.add_theme_constant_override("separation", 12)
-	h.alignment = BoxContainer.ALIGNMENT_CENTER
-	h.anchor_left = 0.5; h.anchor_right = 0.5
-	h.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	h.offset_top = 10
-	hud.root.add_child(h)
-	hud.wave_lbl = S.label("W1", 44, S.TRIM_LIGHT, "head")
-	hud.wave_lbl.add_theme_constant_override("shadow_offset_y", 3)
-	hud.wave_lbl.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
-	hud.wave_lbl.add_theme_constant_override("outline_size", 6)
-	hud.wave_lbl.add_theme_color_override("font_outline_color", Color(0.06, 0.06, 0.08, 0.85))
-	h.add_child(hud.wave_lbl)
-	var chip := HW.chip()
-	chip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	var ch := HBoxContainer.new()
-	ch.add_theme_constant_override("separation", 6)
-	ch.add_child(HW.icon("enemy", 22))
-	hud.left_lbl = S.label("0", 18, S.TEXT, "bold")
-	hud.left_lbl.custom_minimum_size = Vector2(30, 0)
-	ch.add_child(hud.left_lbl)
-	chip.add_child(ch)
-	h.add_child(chip)
-	var sep := ColorRect.new()
-	sep.color = Color(0.06, 0.06, 0.08, 0.5)
-	sep.custom_minimum_size = Vector2(2, 30)
-	sep.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	h.add_child(sep)
-	var pause = HW.btn("", "coin", Vector2(42, 42), "pause", func(): hud.game.toggle_pause())
+	var plaque := PanelContainer.new()
+	plaque.name = "WavePlaque"
+	plaque.anchor_left = 0.5
+	plaque.anchor_right = 0.5
+	plaque.offset_left = -272
+	plaque.offset_right = 272
+	plaque.offset_top = 24
+	plaque.offset_bottom = 108
+	plaque.add_theme_stylebox_override("panel", UISkin.box("hud8_wave", Vector4(24, 24, 24, 24), Vector4(32, 20, 34, 20)))   # content clears the stone rim, with air left and right
+	hud.root.add_child(plaque)
+	var row := HBoxContainer.new()
+	row.name = "WaveRow"
+	row.add_theme_constant_override("separation", 6)
+	plaque.add_child(row)
+	hud.wave_lbl = S.label("", 22, S.TRIM_LIGHT, "head")
+	hud.wave_lbl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(hud.wave_lbl)
+	row.add_child(HW.icon("enemy", 20))
+	hud.left_lbl = S.label("0", 16, S.TEXT, "bold")
+	hud.left_lbl.custom_minimum_size.x = 20
+	hud.left_lbl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(hud.left_lbl)
+	hud.next_lbl = S.label("", 12, S.TEXT_DIM, "bold")
+	hud.next_lbl.custom_minimum_size.x = 50
+	hud.next_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hud.next_lbl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(hud.next_lbl)
+	var pause: Button = HW.btn("", "btn", Vector2(40, 40), "pause", func(): hud.game.toggle_pause())
 	pause.add_theme_constant_override("icon_max_width", 20)
 	hud.ctrl_btns.append(pause)
-	h.add_child(pause)
-	for x in [1.0, 2.0, 3.0]:
-		var b = HW.btn("%d×" % int(x), "coin", Vector2(42, 42), "", func(): hud.game.set_speed(x))
-		b.add_theme_font_size_override("font_size", 15)
-		hud.ctrl_btns.append(b)
-		h.add_child(b)
-	# between waves: remaining time + start now
-	hud.next_row = HBoxContainer.new()
-	hud.next_row.add_theme_constant_override("separation", 10)
-	hud.next_row.anchor_left = 0.5; hud.next_row.anchor_right = 0.5
-	hud.next_row.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	hud.next_row.offset_top = 68
+	row.add_child(pause)
+	for speed: float in [1.0, 2.0, 3.0]:
+		var button: Button = HW.btn("%d×" % int(speed), "btn", Vector2(40, 40), "", func(): hud.game.set_speed(speed))
+		button.add_theme_font_size_override("font_size", 13)
+		hud.ctrl_btns.append(button)
+		row.add_child(button)
+	hud.next_row = Control.new()
+	hud.next_row.anchor_left = 0.5
+	hud.next_row.anchor_right = 0.5
+	hud.next_row.offset_left = -98
+	hud.next_row.offset_right = 98
+	hud.next_row.offset_top = 116
+	hud.next_row.offset_bottom = 164
+	hud.next_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud.root.add_child(hud.next_row)
-	var rc := HW.chip()
-	rc.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	var rh := HBoxContainer.new()
-	rh.add_theme_constant_override("separation", 6)
-	rh.add_child(HW.icon("hourglass", 20))
-	hud.next_lbl = S.label(T.t("remaining", {"s": 20}), 14, S.TEXT, "bold")
-	rh.add_child(hud.next_lbl)
-	rc.add_child(rh)
-	hud.next_row.add_child(rc)
-	hud.start_btn = HW.btn(T.t("start_now"), "btn_rune", Vector2(124, 38), "", func(): hud.game.start_wave())
-	hud.start_btn.add_theme_font_size_override("font_size", 14)
+	hud.start_btn = HW.btn(T.t("v8_start_wave"), "btn_gold", Vector2(196, 48), "", func(): hud.game.start_wave())
+	hud.start_btn.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	hud.next_row.add_child(hud.start_btn)
 
 

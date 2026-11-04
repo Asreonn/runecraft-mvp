@@ -42,7 +42,17 @@ static func box(name: String, margins := Vector4(-1, -1, -1, -1), content := Vec
 			if name.begins_with(k):
 				key = k
 		m = NINE.get(key, Vector4(12, 12, 12, 12))
-	return TexBox.new().setup(tex(name), m, content)
+	# All resizable panels share the repaired Penpot export: its full bottom lip is inside the SVG.
+	# Keep content padding independent from the source sampling margins.
+	var panel := name == "panel8" or name == "panel9_v2" or name.begins_with("hud8_") and name != "hud8_hotkey"
+	var source_name := "panel9_v2" if panel else name
+	var draw_margins := Vector4(36, 36, 36, 36) if panel else m
+	var inset := (m if content.x < 0 else content)
+	var result = TexBox.new().setup(tex(source_name), draw_margins, inset)
+	result.tile_details = panel
+	# light-stone faces (tabs, buttons) repeat across instead of stretching their grain; heights stay authored
+	result.tile_center_x = true
+	return result
 
 
 ## Button skin from Penpot states: kind = "btn" | "btn_rune" | "btn_gold" | "btn_bad" | "coin"

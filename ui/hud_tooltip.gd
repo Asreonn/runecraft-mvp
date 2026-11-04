@@ -3,6 +3,7 @@ extends RefCounted
 ## Part of the HUD, split out of hud.gd: hud.gd keeps every public member (tests, game.gd and the inspector use
 ## them), this file holds the code that builds / updates them through `hud`.
 
+const V8 := preload("res://ui/style_v8.gd")
 const Keywords := preload("res://ui/keyword_text.gd")
 const S := preload("res://ui/style.gd")
 const UISkin := preload("res://ui/skin.gd")
@@ -23,6 +24,7 @@ var alt_held := false
 var nested: Array[PanelContainer] = []
 var _outside_time := 0.0
 var _viewport := Vector2.ZERO
+var _tip_contents: VBoxContainer
 
 
 func _init(h) -> void:
@@ -31,22 +33,26 @@ func _init(h) -> void:
 
 func _tooltip() -> void:
 	hud.tip = PanelContainer.new()
-	hud.tip.add_theme_stylebox_override("panel", UISkin.box("plaque", Vector4(22, 22, 22, 22), Vector4(18, 14, 18, 14)))
+	hud.tip.add_theme_stylebox_override("panel", UISkin.box("panel9_v2", Vector4(36, 36, 36, 36), Vector4(24, 24, 24, 24)))
 	hud.tip.custom_minimum_size = Vector2(348, 0)
 	hud.tip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud.tip.visible = false
 	hud.tip_text = RichTextLabel.new()
 	hud.tip_text.bbcode_enabled = true
 	hud.tip_text.fit_content = true
-	hud.tip_text.custom_minimum_size = Vector2(312, 0)
+	hud.tip_text.custom_minimum_size = Vector2(300, 0)
 	hud.tip_text.add_theme_font_override("normal_font", S.font("body"))
 	hud.tip_text.add_theme_font_override("bold_font", S.font("bold"))
 	hud.tip_text.add_theme_font_size_override("normal_font_size", 14)
-	hud.tip_text.add_theme_font_size_override("bold_font_size", 16)
+	hud.tip_text.add_theme_font_size_override("bold_font_size", 15)
 	hud.tip_text.add_theme_color_override("default_color", S.TEXT_DIM)
 	hud.tip_text.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bind_keywords(hud.tip_text, 0)
-	hud.tip.add_child(hud.tip_text)
+	_tip_contents = VBoxContainer.new()
+	_tip_contents.add_theme_constant_override("separation", 8)
+	_tip_contents.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_tip_contents.add_child(hud.tip_text)
+	hud.tip.add_child(_tip_contents)
 	hud.tip_layer = CanvasLayer.new()
 	hud.tip_layer.layer = 100
 	hud.add_child(hud.tip_layer)
@@ -54,24 +60,17 @@ func _tooltip() -> void:
 	hud.tip_layer.add_child(hud.tip)
 
 
-func tip_for(node) -> String:
+func tip_for(node, tower = null) -> String:
 	if node == null:
 		return ""
 	if node.has("tower"):
 		return Keywords.format(preload("res://ui/merchant_skin.gd").body_tip(node))
 	if node.has("passive"):
-		return Keywords.format(preload("res://ui/hud_towers.gd").passive_tip(node))
+		return Keywords.format(preload("res://ui/hud_towers.gd").passive_tip(node, tower if tower != null else hud.game.selected_tower))
 	var rl = hud.game.rl
 	var g := int(node.grade)
 	var out := "[b][color=#%s]%s[/color][/b]\n" % [RV.grade_color(g).lerp(S.TRIM_LIGHT, 0.4).to_html(false), rl.node_label(node)]
-	out += rl.rune_identity(node.rune)
-	for a in hud.game.spec.runes[node.rune].abilities:
-		if int(a.grade) > g or node.has("pick") and node.pick != a.id:
-			continue
-		out += "\n\n[b]%s[/b]\n%s" % [rl.ability_name(node.rune, a.id), rl.ability_text(node.rune, a.id, g)]
-	# Converted donor values come from the actual compiled tree, including depth / carrier / width.
-	if rl.node_size(node) > 1:
-		out += "\n\n" + rl.describe(node)
+	out += "\n\n" + rl.rune_summary(node, 6)
 	out += "\n" + T.t("tip_alt")
 	return Keywords.format(out)
 
@@ -81,7 +80,7 @@ func show_tip(text: String, owner: Control) -> void:
 		return
 	hud.tip_owner = owner
 	hud.tip_text.fit_content = true
-	hud.tip_text.custom_minimum_size = Vector2(312, 0)
+	hud.tip_text.custom_minimum_size = Vector2(300, 0)
 	hud.tip_text.text = Keywords.format(text)
 	hud.tip.visible = true
 	hud.tip.modulate.a = 1.0
@@ -95,15 +94,15 @@ func show_tip(text: String, owner: Control) -> void:
 
 
 func _place_tip(owner: Control) -> void:
-	var vp: Vector2 = hud.root.get_viewport_rect().size
+	var vp: Vector2 = hud.ui_rect().size
 	var width := minf(348.0, vp.x - 16.0)
 	hud.tip.custom_minimum_size = Vector2(width, 0)
-	hud.tip_text.custom_minimum_size.x = width - 36.0
+	hud.tip_text.custom_minimum_size.x = width - 48.0
 	hud.tip.reset_size()
 	var max_h := minf(vp.y - 16.0, vp.y * 0.6)
 	if hud.tip.size.y > max_h:
 		hud.tip_text.fit_content = false
-		hud.tip_text.custom_minimum_size.y = max_h - 28.0
+		hud.tip_text.custom_minimum_size.y = maxf(48.0, max_h - 48.0)
 		hud.tip.size.y = max_h
 	var r := owner.get_global_rect()
 	var p := Vector2(r.position.x - hud.tip.size.x - 12.0, r.position.y)
@@ -148,6 +147,7 @@ func set_alt(held: bool) -> void:
 		_outside_time = 0.0
 		hud.tip.mouse_filter = Control.MOUSE_FILTER_STOP
 		hud.tip_text.mouse_filter = Control.MOUSE_FILTER_STOP
+		_tip_contents.mouse_filter = Control.MOUSE_FILTER_STOP
 
 func open_keyword(id: String, parent_depth: int) -> void:
 	if not locked or not alt_held or parent_depth < 0 or parent_depth > nested.size():
@@ -165,13 +165,13 @@ func open_keyword(id: String, parent_depth: int) -> void:
 	var panel := PanelContainer.new()
 	panel.theme = hud.root.theme
 	panel.set_meta("keyword", id)
-	panel.add_theme_stylebox_override("panel", UISkin.box("plaque", Vector4(22, 22, 22, 22), Vector4(18, 14, 18, 14)))
+	panel.add_theme_stylebox_override("panel", UISkin.box("panel9_v2", Vector4(36, 36, 36, 36), Vector4(24, 24, 24, 24)))
 	panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	panel.custom_minimum_size = Vector2(300, 0)
 	var label := RichTextLabel.new()
 	label.bbcode_enabled = true
 	label.fit_content = true
-	label.custom_minimum_size = Vector2(264, 0)
+	label.custom_minimum_size = Vector2(252, 0)
 	label.mouse_filter = Control.MOUSE_FILTER_STOP
 	label.add_theme_font_override("normal_font", S.font("body"))
 	label.add_theme_font_override("bold_font", S.font("bold"))
@@ -188,19 +188,19 @@ func open_keyword(id: String, parent_depth: int) -> void:
 		_place_nested(parent_depth)
 
 func _clamp(panel: Control, point: Vector2) -> Vector2:
-	var vp: Vector2 = hud.root.get_viewport_rect().size
+	var vp: Vector2 = hud.ui_rect().size
 	return Vector2(clampf(point.x, 8, maxf(8, vp.x - panel.size.x - 8)), clampf(point.y, 8, maxf(8, vp.y - panel.size.y - 8))).round()
 
 func _place_nested(index: int) -> void:
 	var panel := nested[index]
 	var parent: Control = hud.tip if index == 0 else nested[index - 1]
-	var vp: Vector2 = hud.root.get_viewport_rect().size
+	var vp: Vector2 = hud.ui_rect().size
 	panel.reset_size()
 	var label: RichTextLabel = panel.get_child(0)
 	var max_h := vp.y - 16.0
 	if panel.size.y > max_h:
 		label.fit_content = false
-		label.custom_minimum_size.y = max_h - 28.0
+		label.custom_minimum_size.y = max_h - 48.0
 		panel.size.y = max_h
 	var r := parent.get_global_rect()
 	var point := Vector2(r.end.x + 6, r.position.y + 22)
@@ -212,7 +212,7 @@ func _place_nested(index: int) -> void:
 func update(dt: float, pointer: Vector2) -> void:
 	if not hud.tip.visible:
 		return
-	var vp: Vector2 = hud.root.get_viewport_rect().size
+	var vp: Vector2 = hud.ui_rect().size
 	if locked:
 		if vp != _viewport:
 			hud.tip.position = _clamp(hud.tip, hud.tip.position)
@@ -243,3 +243,4 @@ func close_all() -> void:
 	hud.tip_owner = null
 	hud.tip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud.tip_text.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_tip_contents.mouse_filter = Control.MOUSE_FILTER_IGNORE

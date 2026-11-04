@@ -1,0 +1,58 @@
+extends RefCounted
+## AL (2026-11-03): full-width top tabs, merchant selector (one merchant at a time, tab → castle), runes first,
+## pack12 face with one pick line, grade light behind runes.
+
+
+func run(g, t) -> void:
+	var hud = g.hud
+	t.context = "al/tabs"
+	var craft_tab: Control = hud.tabs.craft
+	var shop_tab: Control = hud.tabs.shop
+	hud.select_tab("craft", false)
+	var panel: Rect2 = hud.right_panel.get_global_rect()
+	var menu: Rect2 = hud.menu_button.get_global_rect()
+	t.check(is_equal_approx(craft_tab.get_global_rect().position.x, panel.position.x), "first tab starts at the panel edge")
+	t.check(absf(shop_tab.get_global_rect().end.x - (menu.position.x - hud.TAB_GAP)) <= 1.0, "last tab ends one gap before the menu button", str(shop_tab.get_global_rect()))
+	t.check(is_equal_approx(craft_tab.size.x, shop_tab.size.x), "tabs share the width equally")
+	t.check(craft_tab.get_node("HotkeyBadge").position.x + 20.0 <= craft_tab.size.x, "hotkey badge stays inside its tab")
+
+	t.context = "al/merchant"
+	var mp = hud.merchant_panel
+	var ms = g.merchants
+	var castle_cell: Vector2i = g.map.castle
+	ms.traveling["al_test"] = {"id": "al_test", "cell": [castle_cell.x, castle_cell.y], "discovered_wave": 0, "expires_wave": 999, "offers": ms.castle.offers.duplicate(true)}
+	t.check(ms.active("al_test"), "fixture traveling merchant is active")
+	hud.open_merchant("castle")
+	t.check(mp.merchant_ids() == ["castle", "al_test"], "selector lists castle first, then discovered merchants", str(mp.merchant_ids()))
+	t.check(mp._prev.visible and mp._next.visible and mp._dots.get_child_count() == 2, "arrows and pager appear with two merchants")
+	var contents: VBoxContainer = mp._contents
+	t.check(contents.get_child(1).find_child("MerchantRunes7", true, false) != null, "runes come first under the header")
+	mp.cycle(1)
+	t.check(mp.merchant_id == "al_test" and mp.title.text.begins_with(preload("res://ui/i18n.gd").t("merchant_traveling")), "next arrow switches to the traveling merchant")
+	t.check(not mp.singles.get_parent().visible, "castle-only sections hide for a traveling merchant")
+	mp.cycle(1)
+	t.check(mp.merchant_id == "castle", "selector wraps around to the castle")
+	mp.cycle(-1)
+	hud.tab_pressed("shop")
+	t.check(mp.merchant_id == "castle" and hud.current_tab == "shop" and not hud.panel_collapsed, "Merchant tab always returns to the castle merchant")
+	hud.tab_pressed("shop")
+	t.check(hud.panel_collapsed, "pressing Merchant again on the castle closes the panel")
+	ms.traveling.erase("al_test")
+	hud.open_merchant("castle")
+	t.check(not mp._prev.visible and mp.merchant_ids() == ["castle"], "a single merchant shows no selector")
+
+	t.context = "al/packs"
+	var packs: Array = mp.offers.get_children()
+	t.check(not packs.is_empty(), "castle merchant shows packs")
+	for pack in packs:
+		var face = pack.card_face
+		t.check(face.frame.texture == preload("res://ui/style_v8.gd").tex("pack12_" + str(pack.pack.quality)), "pack uses the sealed pack12 face")
+		var pick: Label = face.find_child("PickLine", true, false)
+		t.check(pick != null and pick.get_minimum_size().x <= pick.size.x + 0.5, "pick line fits its carved slot", pick.text if pick != null else "")
+		t.check(face.title_label.get_minimum_size().x <= face.title_label.size.x + 0.5, "pack name fits its plaque", face.title_label.text)
+
+	t.context = "al/grade"
+	var rune_card = hud.shop_slots.values()[0]
+	var light: TextureRect = rune_card.visual.find_child("GradeLight", true, false)
+	t.check(light != null and light.texture == preload("res://ui/style_v8.gd").tex("grade_g1"), "shop rune shows its grade light")
+	t.finish()

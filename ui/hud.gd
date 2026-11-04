@@ -1,12 +1,7 @@
 extends CanvasLayer
-## RuneCraft HUD v4 — every texture is a Penpot export (page "HUD v3 · Stone", boards "rcui / *").
-##  top-left   : naked bars (castle HP, mana, mana stone) — no panel behind them
-##  top-centre : big wave counter "W3" + enemies-left chip + naked pause / 1× 2× 3× stones;
-##               between waves a small row underneath: "Remaining 12s" + "Start now"
-##  right      : tabbed stone panel — CRAFT (rune table + inventory) · TOWERS (armory + merchant) ·
-##  menu       : independent centered pause modal (resume, settings, save, load, quit)
-##  bottom-left: selected tower card
-## All UI motion runs in real time (game speed only scales the simulation).
+## RuneCraft HUD v8 — Penpot floating plaques and one closed-by-default side panel.
+## Craft owns the workbench and both inventories; Merchant shares the same shell.
+## The camera always uses the full viewport. Menu and paid-pack ritual are independent modals.
 
 const S := preload("res://ui/style.gd")
 const UISkin := preload("res://ui/skin.gd")
@@ -19,11 +14,15 @@ const RV := preload("res://ui/rune_view.gd")
 const T := preload("res://ui/i18n.gd")
 const HW := preload("res://ui/hud_widgets.gd")
 
-const PANEL_X := 1464
-const PANEL_W := 440
+const V8 := preload("res://ui/style_v8.gd")
+const Fx := preload("res://ui/ui_fx.gd")
+const PANEL_X := 1292
+const PANEL_W := 604
 const PAD := 26
+const TAB_GAP := 6.0
 
 var game
+var ui_scale_factor := 1.0
 var root: Control
 var world_input: Control
 var fx_layer: Control
@@ -46,7 +45,7 @@ var pages := {}
 var current_tab := "craft"
 var right_panel: Control
 var panel_handle: Button
-var panel_collapsed := false
+var panel_collapsed := true
 var craft_scroll: ScrollContainer
 var rune_shop_scroll: ScrollContainer
 var _panel_slide: Tween
@@ -147,6 +146,7 @@ func setup(g) -> void:
 	fx_layer = Control.new()
 	fx_layer.set_anchors_preset(Control.PRESET_FULL_RECT)
 	fx_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	fx_layer.material = Fx.additive()             # sparks are light; child sprites keep their own blending
 	fx_layer.draw.connect(_draw_fx)
 	fx_canvas = CanvasLayer.new()
 	fx_canvas.layer = 90
@@ -155,19 +155,51 @@ func setup(g) -> void:
 	shown_mana = game.mana
 	shown_stones = game.stones
 	game.changed.connect(func(): _dirty = true)     # coalesced: at most one refresh per frame
-	select_tab("craft", false)
 	merchant_panel = preload("res://ui/merchant_panel.gd").new()
-	root.add_child(merchant_panel)
+	pages["shop"].add_child(merchant_panel)
 	merchant_panel.setup(self)
 	pack_stage = preload("res://ui/pack_stage.gd").new()
 	root.add_child(pack_stage)
 	pack_stage.setup(self)
 	refresh()
 	_intro()
-	set_panel_collapsed(bool(game.settings.get("panel_collapsed", false)), false, false)
+	select_tab("craft", false)
+	game.settings["panel_collapsed"] = true
+	set_panel_collapsed(true, false, false)
+	get_viewport().size_changed.connect(_resize_ui)
+	apply_ui_scale(float(game.settings.get("ui_scale", 1.0)))
 
 
 # ------------------------------------------------------------------ helpers
+
+## Canvas scale only: the world/camera keep the full viewport and their original projection.
+func ui_rect() -> Rect2:
+	return Rect2(Vector2.ZERO, get_viewport().get_visible_rect().size / ui_scale_factor)
+
+func viewport_to_ui(point: Vector2) -> Vector2:
+	return point / ui_scale_factor
+
+func apply_ui_scale(value: float) -> void:
+	ui_scale_factor = clampf(value, 0.8, 1.0)
+	scale = Vector2.ONE * ui_scale_factor
+	for canvas in [tip_layer, menu_layer, fx_canvas]:
+		if canvas != null: canvas.scale = scale
+	_resize_ui()
+	if tip != null: tips.close_all()
+
+func _resize_ui() -> void:
+	if root == null: return
+	root.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+	root.size = ui_rect().size
+	if fx_layer != null:
+		fx_layer.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+		fx_layer.size = root.size
+	if veil != null:
+		veil.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+		veil.size = root.size
+	_fit_panel()
+	_layout_menu()
+
 
 # ------------------------------------------------------------------ builders
 
@@ -190,122 +222,146 @@ func _veil() -> void:
 
 
 func _right_panel() -> void:
-	var holder := Control.new()
-	right_panel = holder
-	holder.name = "RightPanel"
-	# anchored to the right edge so wider / narrower screens keep the panel flush (1920×1080 is the reference)
-	holder.anchor_left = 1.0; holder.anchor_right = 1.0; holder.anchor_top = 0.0; holder.anchor_bottom = 1.0
-	holder.offset_left = -PANEL_W - 16; holder.offset_right = -16; holder.offset_top = 16; holder.offset_bottom = -16
-	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root.add_child(holder)
-	panel_handle = HW.btn("", "btn", Vector2(32, 64), "", func(): set_panel_collapsed(not panel_collapsed))
-	panel_handle.name = "PanelHandle"
-	panel_handle.position = Vector2(-32, 84)
-	panel_handle.focus_mode = Control.FOCUS_NONE
-	holder.add_child(panel_handle)
-	var panel := Panel.new()                  # Penpot panel art as a 9-slice, so the panel follows the screen height
-	panel.add_theme_stylebox_override("panel", UISkin.box("panel_right", Vector4(40, 40, 40, 40)))
+	right_panel = Control.new()
+	right_panel.name = "RightPanel"
+	right_panel.anchor_left = 1.0
+	right_panel.anchor_right = 1.0
+	right_panel.offset_left = -PANEL_W - 24
+	right_panel.offset_right = -24
+	right_panel.offset_top = 76
+	right_panel.offset_bottom = 1056
+	right_panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	root.add_child(right_panel)
+	var panel := Panel.new()
+	panel.name = "PanelArt"
+	panel.add_theme_stylebox_override("panel", V8.box("hud8_craft_panel"))
 	panel.set_anchors_preset(Control.PRESET_FULL_RECT)
-	panel.offset_top = 40
-	panel.mouse_filter = Control.MOUSE_FILTER_STOP
-	holder.add_child(panel)
-	var group := ButtonGroup.new()
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	right_panel.add_child(panel)
 	var i := 0
-	for k in [["craft", T.t("tab_craft"), "craft"], ["shop", T.t("tab_towers"), "shop"]]:
-		var b := Button.new()
-		b.toggle_mode = true
-		b.button_group = group
-		b.text = k[1]
-		b.icon = UISkin.tex("icon_" + k[2])
-		b.expand_icon = true
-		b.custom_minimum_size = Vector2(140, 44)
-		b.add_theme_constant_override("icon_max_width", 22)
-		b.add_theme_constant_override("h_separation", 8)
-		b.add_theme_stylebox_override("normal", UISkin.box("tab_idle", Vector4(-1, -1, -1, -1), Vector4(14, 8, 14, 4)))
-		b.add_theme_stylebox_override("hover", UISkin.box("tab_hover", Vector4(-1, -1, -1, -1), Vector4(14, 6, 14, 4)))
-		b.add_theme_stylebox_override("pressed", UISkin.box("tab_active", Vector4(-1, -1, -1, -1), Vector4(14, 2, 14, 6)))
-		b.add_theme_stylebox_override("hover_pressed", UISkin.box("tab_active", Vector4(-1, -1, -1, -1), Vector4(14, 2, 14, 6)))
-		b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
-		b.add_theme_font_override("font", S.font("head"))
-		b.add_theme_font_size_override("font_size", 16)
-		b.add_theme_color_override("font_color", S.TRIM_LIGHT)
-		b.add_theme_color_override("font_hover_color", Color.WHITE)
-		b.add_theme_color_override("font_pressed_color", Color("#24232A"))
-		b.add_theme_color_override("font_hover_pressed_color", Color("#24232A"))
-		b.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.6))
-		b.add_theme_constant_override("outline_size", 3)
-		b.position = Vector2(i * 148, 0)
-		b.size = Vector2(140, 44)
-		var key: String = k[0]
-		b.pressed.connect(func(): select_tab(key))
-		holder.add_child(b)
-		tabs[key] = b
+	# Tabs always share the full width from the panel's left edge to the menu button, however many there are.
+	var tab_keys := ["craft", "shop"]
+	var tab_w: float = floorf((PANEL_W - 46.0 - TAB_GAP * tab_keys.size()) / tab_keys.size())
+	for key in tab_keys:
+		var button := HW.btn("", "btn", Vector2(tab_w, 46), "", func(): tab_pressed(key))
+		button.name = "Tab_" + key
+		button.toggle_mode = true
+		button.anchor_left = 1.0
+		button.anchor_right = 1.0
+		button.offset_left = -PANEL_W - 24 + i * (tab_w + TAB_GAP)
+		button.offset_right = button.offset_left + tab_w
+		button.offset_top = 24
+		button.offset_bottom = 70
+		for state in ["normal", "hover"]:
+			button.add_theme_stylebox_override(state, V8.box("tab12_off", 14))   # repeats across, never stretched
+		for state in ["pressed", "hover_pressed", "focus"]:
+			button.add_theme_stylebox_override(state, V8.box("tab12_on", 14))
+		# Both Penpot tab faces are light stone; selection is the engraved underline.
+		for state in ["font_color", "font_hover_color", "font_focus_color"]:
+			button.add_theme_color_override(state, V8.DEEP)
+		for state in ["font_pressed_color", "font_hover_pressed_color"]:
+			button.add_theme_color_override(state, V8.INK)
+		button.add_theme_color_override("font_shadow_color", Color(1, 1, 1, 0.0))
+		button.add_theme_font_override("font", S.font("head"))
+		var glyph := HW.icon("craft" if key == "craft" else "shop", 20)
+		glyph.name = "TabIcon"
+		glyph.position = Vector2(10, 13)
+		glyph.modulate = V8.DEEP
+		button.add_child(glyph)
+		var caption := S.label(T.t("v8_tab_" + key).get_slice(" (", 0), 13, V8.DEEP, "bold")
+		caption.name = "TabCaption"
+		caption.clip_text = true
+		caption.position = Vector2(38, 14)
+		caption.size = Vector2(tab_w - 38 - 36, 20)
+		button.add_child(caption)
+		var badge := HW.tex_rect("hud8_hotkey", Vector2(20, 18))
+		badge.name = "HotkeyBadge"
+		badge.position = Vector2(tab_w - 30, 13)
+		var hotkey := S.label("C" if key == "craft" else "B", 9, S.GOLD, "bold")
+		hotkey.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		hotkey.position = Vector2(0, 1)
+		hotkey.size = Vector2(20, 16)
+		badge.add_child(hotkey)
+		button.add_child(badge)
+
+		root.add_child(button)
+		tabs[key] = button
 		i += 1
-	var content := Rect2(PAD, 40 + PAD, PANEL_W - 2 * PAD, 1008 - 2 * PAD)
+	var content := Rect2(PAD, PAD, PANEL_W - 2 * PAD, 928)
 	pages["craft"] = craft_ui._craft_page(content)
-	pages["shop"] = _shop_entry_page(content)
-	for k in pages:
-		holder.add_child(pages[k])
+	pages["shop"] = _page(content)
+	for key in ["craft", "shop"]:
+		right_panel.add_child(pages[key])
+		pages[key].minimum_size_changed.connect(_fit_panel.call_deferred)
 
 
 func _page(content: Rect2) -> VBoxContainer:
-	var v := VBoxContainer.new()
-	v.set_anchors_preset(Control.PRESET_FULL_RECT)
-	v.offset_left = content.position.x
-	v.offset_top = content.position.y
-	v.offset_right = -PAD
-	v.offset_bottom = -PAD
-	v.add_theme_constant_override("separation", 8)
-	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	return v
+	var page := VBoxContainer.new()
+	page.set_anchors_preset(Control.PRESET_FULL_RECT)
+	page.offset_left = content.position.x
+	page.offset_top = content.position.y
+	page.offset_right = -PAD
+	page.offset_bottom = -PAD
+	page.add_theme_constant_override("separation", 8)
+	page.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return page
 
 
+## Old "shop" identifier and new "merchant" both select the same tab.
+## animate=false is the idempotent public API for callers restoring a surface.
 func select_tab(key: String, animate := true) -> void:
-	if key == "menu":   # public bot/dev API retained; menu is no longer a tab
+	if key == "menu":
 		open_menu()
 		return
+	if key in ["merchant", "towers", "armory"]:
+		key = "shop"
+	if not tabs.has(key):
+		return
 	close_menu()
-	set_panel_collapsed(false, animate)
-	if merchant_panel != null and merchant_panel.is_open:
-		close_merchant()
+	if animate and not panel_collapsed and current_tab == key:
+		set_panel_collapsed(true, animate)
+		return
+	if key != "craft" and table != null and table.picker.visible:
+		table.picker.cancel()
 	current_tab = key
-	tabs[key].button_pressed = true
-	for k in tabs:
-		var p: Control = pages[k]
-		var on: bool = k == key
-		if on and not p.visible and animate:
-			p.modulate.a = 0.0
-			p.offset_left = PAD + 18
-			p.offset_right = -PAD + 18
-			var tw := create_tween().set_parallel(true)
-			tw.tween_property(p, "modulate:a", 1.0, 0.16)
-			tw.tween_property(p, "offset_left", float(PAD), 0.2).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-			tw.tween_property(p, "offset_right", float(-PAD), 0.2).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-		p.visible = on
+	set_panel_collapsed(false, animate)
+	for tab in tabs:
+		tabs[tab].button_pressed = tab == key
+		pages[tab].visible = tab == key
+	if merchant_panel != null:
+		merchant_panel.is_open = key == "shop"
+		merchant_panel.visible = key == "shop"
+		if key == "shop":
+			merchant_panel.refresh()
+	_fit_panel()
 	_dirty = true
 
 
-## Only the right panel moves; world/camera/centre anchors always use the whole viewport.
-func set_panel_collapsed(value: bool, animate := true, persist := true) -> void:
-	var changed_state := panel_collapsed != value
+func _fit_panel() -> void:
+	if right_panel != null and pages.has(current_tab):
+		var page: Control = pages[current_tab]
+		var art := right_panel.get_node("PanelArt")
+		var texture_key := "hud8_craft_panel" if current_tab == "craft" else ("hud8_merchant_panel" if merchant_panel == null or merchant_panel.merchant_id == "castle" else "hud8_travel_panel")
+		if art.get_meta("texture_key", "") != texture_key:
+			art.add_theme_stylebox_override("panel", V8.box(texture_key))
+			art.set_meta("texture_key", texture_key)
+		right_panel.offset_bottom = 76.0 + minf(ui_rect().size.y - 76.0 - 24.0, ceilf(page.get_combined_minimum_size().y) + 2.0 * PAD + 4.0)
+
+
+## Kept for bots/save tools: collapsed now means completely closed, with no handle.
+func set_panel_collapsed(value: bool, _animate := true, persist := true) -> void:
+	var changed_state: bool = panel_collapsed != value
 	panel_collapsed = value
 	if right_panel == null:
 		return
-	if _panel_slide != null and _panel_slide.is_running():
-		_panel_slide.kill()
-	var left := 0.0 if value else -float(PANEL_W) - 16.0
-	var right := float(PANEL_W) if value else -16.0
-	if animate and changed_state:
-		_panel_slide = create_tween().set_parallel(true)
-		_panel_slide.tween_property(right_panel, "offset_left", left, 0.24).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-		_panel_slide.tween_property(right_panel, "offset_right", right, 0.24).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	else:
-		right_panel.offset_left = left
-		right_panel.offset_right = right
-	panel_handle.text = "‹" if value else "›"
-	panel_handle.tooltip_text = T.t("panel_expand" if value else "panel_collapse")
+	right_panel.visible = not value
+	if not value:
+		_fit_panel()
+	for key in tabs:
+		tabs[key].button_pressed = not value and key == current_tab
+	if merchant_panel != null:
+		merchant_panel.is_open = not value and current_tab == "shop"
 	if value:
-		close_merchant()
 		hide_tip(tip_owner)
 		if table != null and table.picker.visible:
 			table.picker.cancel()
@@ -337,7 +393,7 @@ func _intro() -> void:
 
 func on_drag_start(source_kind := "") -> void:
 	if source_kind == "socket":
-		select_tab("craft")
+		select_tab("craft", false)
 	drag_hint = ""
 	drag_hint_owner = null
 
@@ -370,18 +426,26 @@ func inspect(node, src := {}) -> void:
 ## Shared own-effect-first tooltips, decorated from the keyword glossary and clamped by hud_tooltip.gd.
 # ------------------------------------------------------------------ UI sparks
 
+## A landing flash + ring, then a short spray of sparks that slow down (grade-up, arrivals).
 func burst_at(p: Vector2, c := S.RUNE) -> void:
-	for i in 18:
-		var a := TAU * i / 18.0 + randf() * 0.3
-		ui_sparks.append({"p": p, "v": Vector2(cos(a), sin(a)) * randf_range(80, 220), "t": 0.0, "life": randf_range(0.35, 0.6), "c": c})
+	Fx.land(fx_layer, p, c, 72.0)
+	for i in 14:
+		var a := TAU * i / 14.0 + randf() * 0.35
+		ui_sparks.append({"p": p + Vector2(cos(a), sin(a)) * 10.0, "v": Vector2(cos(a), sin(a)) * randf_range(90, 240), "t": 0.0,
+			"life": randf_range(0.32, 0.62), "c": c.lightened(randf_range(0.0, 0.35)), "size": randf_range(8.0, 16.0), "rot": randf() * TAU})
 
 
 func _draw_fx() -> void:
-	var spark := UISkin.tex("vfx_spark")
+	var spark := UISkin.tex("vfx8_spark")
+	var glow := UISkin.tex("vfx_glow")
 	for s in ui_sparks:
 		var u: float = s.t / s.life
-		var sz := 14.0 * (1.0 - u) + 4.0
-		fx_layer.draw_texture_rect(spark, Rect2(s.p - Vector2(sz, sz) * 0.5, Vector2(sz, sz)), false, Color(s.c, 1.0 - u))
+		var a := (1.0 - u) * (1.0 - u)
+		var sz: float = s.size * (1.0 - 0.6 * u)
+		fx_layer.draw_texture_rect(glow, Rect2(s.p - Vector2(sz, sz) * 1.1, Vector2(sz, sz) * 2.2), false, Color(s.c, 0.3 * a))
+		fx_layer.draw_set_transform(s.p, s.rot + u * 2.0)
+		fx_layer.draw_texture_rect(spark, Rect2(-Vector2(sz, sz) * 0.5, Vector2(sz, sz)), false, Color(s.c, a))
+		fx_layer.draw_set_transform(Vector2.ZERO)
 
 
 # ------------------------------------------------------------------ refresh
@@ -408,6 +472,9 @@ var _shown_speed := -1.0
 
 
 func _process(dt: float) -> void:
+	# root has an explicit scaled size now; follow a viewport that changed without signalling us (reparent, probes)
+	if root != null and not root.size.is_equal_approx(ui_rect().size):
+		_resize_ui()
 	if _dirty or refresh_ui.needed():
 		refresh(false)
 	if not root.get_viewport().gui_is_dragging() and drag_hint_owner != null:
@@ -420,7 +487,7 @@ func _process(dt: float) -> void:
 			var sp: Dictionary = ui_sparks[i]
 			sp.t += dt
 			sp.p += sp.v * dt
-			sp.v *= 0.92
+			sp.v *= exp(-dt * 5.0)
 			if sp.t >= sp.life:
 				ui_sparks.remove_at(i)
 		_fx_dirty = true
@@ -436,7 +503,7 @@ func _update_live(dt: float) -> void:
 	shown_mana = lerpf(shown_mana, game.mana, clampf(dt * 8.0, 0.0, 1.0)) if dt > 0 else game.mana
 	shown_stones = lerpf(shown_stones, float(game.stones), clampf(dt * 8.0, 0.0, 1.0)) if dt > 0 else float(game.stones)
 	status.update_counters(shown_mana, shown_stones)
-	HW.set_text(wave_lbl, ("W%d" % maxi(game.wave, 1)) if game.wave_state != "lost" else T.t("lost"))
+	HW.set_text(wave_lbl, T.t("v8_wave", {"n": maxi(game.wave, 1)}) if game.wave_state != "lost" else T.t("lost"))
 	HW.set_text(left_lbl, str(game.remaining() if game.wave_state != "build" else game.wave_plan_count(game.wave + 1)))
 	var building: bool = game.wave_state == "build"
 	if building != next_row.visible:
@@ -444,8 +511,7 @@ func _update_live(dt: float) -> void:
 		if building:
 			next_row.modulate.a = 0.0
 			create_tween().tween_property(next_row, "modulate:a", 1.0, 0.3)
-	if building:
-		HW.set_text(next_lbl, T.t("remaining", {"s": ceili(game.countdown)}))
+	HW.set_text(next_lbl, T.t("remaining", {"s": ceili(game.countdown)}) if building else "")
 	if game.wave_state != _last_wave_state:
 		if game.wave_state == "spawning":
 			status.show_banner(T.t("wave_banner", {"n": game.wave}))
@@ -486,8 +552,10 @@ func show_banner(t: String, c := S.TRIM_LIGHT) -> void:
 
 
 func show_structure_of(which: String, ability := "") -> void:
-	set_panel_collapsed(false)
-	select_tab("craft")
+	if which == "tower" and is_instance_valid(game.selected_tower) and game.selected_tower.rune != null:
+		inspect(game.selected_tower.rune, {"kind": "tower", "tower": game.selected_tower})
+		return
+	select_tab("craft", false)
 	craft_ui.show_structure_of(which, ability)
 	# the structure tree sits under the rune table in the craft scroll: bring it into view (AF7 layout)
 	if craft_scroll != null and struct_tree != null:
@@ -509,87 +577,88 @@ func _shop_entry_page(content: Rect2) -> Control:
 	preload("res://ui/hud_armory.gd").build(self, v)
 	return v
 
+## Top tab / hotkey: the Merchant tab always shows the castle merchant; pressing it again on the castle closes.
+func tab_pressed(key: String) -> void:
+	if key == "shop" and merchant_panel != null and merchant_panel.merchant_id != "castle":
+		merchant_panel.merchant_id = "castle"
+		merchant_panel._stock_signature = ""
+		select_tab("shop", false)
+		return
+	select_tab(key)
+
+
 func open_merchant(id := "castle") -> void:
-	set_panel_collapsed(false)
 	if merchant_panel == null:
 		return
-	close_menu()
-	merchant_panel.open_panel(id)
+	merchant_panel.merchant_id = id
+	merchant_panel._stock_signature = ""
+	select_tab("shop", false)
 
 func close_merchant() -> void:
 	if merchant_panel != null:
-		merchant_panel.close_panel()
+		merchant_panel.is_open = false
+	if current_tab == "shop":
+		set_panel_collapsed(true)
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.keycode == KEY_ALT:
 		tips.set_alt(event.pressed)
+	if not event is InputEventKey or not event.pressed or event.echo:
+		return
 	if menu_open:
-		if event is InputEventKey:
-			if event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
-				close_menu()
-				get_viewport().set_input_as_handled()
+		if event.keycode == KEY_ESCAPE:
+			close_menu()
+			get_viewport().set_input_as_handled()
 		return
-	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_TAB:
-		if inspector != null and inspector.visible:
-			return
-		if pack_stage != null and pack_stage.visible:
-			return
-		set_panel_collapsed(not panel_collapsed)
-		get_viewport().set_input_as_handled()
-		return
-	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
-		if pack_stage != null and pack_stage.visible:
+	if pack_stage != null and pack_stage.visible:
+		if event.keycode == KEY_ESCAPE:
 			pack_stage.request_close()
 			get_viewport().set_input_as_handled()
-		elif merchant_panel != null and merchant_panel.is_open:
-			close_merchant()
-			get_viewport().set_input_as_handled()
-		elif inspector.visible or table.picker.visible:
-			return
-		elif game.selected_tower != null or game.selected_body >= 0:
-			return   # existing game Esc cancels selection first
+		return
+	if inspector != null and inspector.visible or table.picker.visible:
+		return
+	if event.keycode in [KEY_C, KEY_B, KEY_TAB]:
+		if event.keycode == KEY_TAB:
+			set_panel_collapsed(not panel_collapsed)
 		else:
+			tab_pressed("craft" if event.keycode == KEY_C else "shop")
+		get_viewport().set_input_as_handled()
+	elif event.keycode == KEY_ESCAPE:
+		if not panel_collapsed:
+			set_panel_collapsed(true)
+			get_viewport().set_input_as_handled()
+		elif game.selected_tower == null and game.selected_body < 0:
 			open_menu()
 			get_viewport().set_input_as_handled()
 
 
-## Animate an already delivered item. Storage changes happen synchronously before this cosmetic feedback.
+## Storage already owns the delivered item; this short texture effect has no gameplay state.
 func animate_purchase(item: Dictionary, source: Control) -> void:
-	var armory: bool = item.has("tower") or item.has("passive")
-	var key := "shop" if armory else "craft"
-	var bag: Array = game.armory if armory else game.inventory
-	var slots: Array = armory_slots if armory else inv_slots
-	var index := -1
-	for i in bag.size():
-		if is_same(bag[i], item):
-			index = i
-			break
-	if index < 0:
-		index = bag.find(item)
-	var start: Vector2 = source.get_global_rect().get_center()
-	var target: Control = panel_handle if panel_collapsed else tabs[key]
-	var shown: bool = not panel_collapsed and current_tab == key and (merchant_panel == null or not merchant_panel.is_open) and (pack_stage == null or not pack_stage.visible)
-	if shown and index >= 0 and index < slots.size():
+	var target: Control = tabs["craft"]
+	var bag: Array = game.armory if item.has("tower") or item.has("passive") else game.inventory
+	var slots: Array = armory_slots if item.has("tower") or item.has("passive") else inv_slots
+	var index: int = bag.find(item)
+	if not panel_collapsed and current_tab == "craft" and index >= 0 and index < slots.size():
 		target = slots[index]
-		if key == "shop":
-			var parent := target.get_parent()
-			while parent != null and not parent is ScrollContainer:
-				parent = parent.get_parent()
-			if parent is ScrollContainer:
-				parent.ensure_control_visible(target)
 	else:
-		flash_tab(key)
-	var ghost = Slot.new(game, "flight", -1, Vector2(52, 52))
-	ghost.set_node(item.duplicate(true))
-	ghost.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	ghost.position = start - Vector2(26, 26)
-	ghost.size = Vector2(52, 52)
-	fx_layer.add_child(ghost)
-	var dest: Vector2 = target.get_global_rect().get_center() - Vector2(26, 26)
-	var tw := create_tween().set_parallel(true)
-	tw.tween_property(ghost, "position", dest, 0.34).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	tw.tween_property(ghost, "scale", Vector2(0.65, 0.65), 0.34)
-	tw.chain().tween_callback(ghost.queue_free)
+		flash_tab("craft")
+	# the bought item's light arcs to where it went and lands there (rune: its grade light; armory: gold)
+	var col: Color = Fx.grade_light(int(item.get("grade", 1))) if item.has("rune") and not item.has("passive") else S.GOLD
+	var from: Vector2 = source.get_global_rect().get_center()
+	var to: Vector2 = target.get_global_rect().get_center()
+	var feedback := Control.new()
+	feedback.name = "PurchaseFeedback"
+	feedback.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	fx_layer.add_child(feedback)
+	Fx.bolt(feedback, from, to, col, 0.5, 0.0, -minf(80.0, from.distance_to(to) * 0.25))
+	var tween := create_tween()
+	tween.tween_interval(0.5)
+	tween.tween_callback(func():
+		Fx.land(fx_layer, to, col, 56.0)
+		if target is Slot:
+			Fx.pop(target, 0.14))
+	tween.tween_interval(0.4)
+	tween.tween_callback(feedback.queue_free)
 
 
 func flash_tab(key: String) -> void:
@@ -599,21 +668,21 @@ func flash_tab(key: String) -> void:
 	var tw := create_tween()
 	_tab_flashes[key] = tw
 	for i in 2:
-		tw.tween_property(button, "modulate", Color(1.7, 1.45, 1.9), 0.12)
+		tw.tween_property(button, "modulate", Color(1.55, 1.4, 1.1), 0.12)   # warm rune light, not violet
 		tw.tween_property(button, "modulate", Color.WHITE, 0.2)
 
 
 ## Independent modal: reusable when the right panel is replaced by drawers.
 func _build_menu() -> void:
-	menu_button = HW.btn("", "btn", Vector2(44, 40), "menu", open_menu)
+	menu_button = HW.btn("", "btn", Vector2(46, 46), "menu", open_menu)
 	menu_button.name = "MenuButton"
 	menu_button.tooltip_text = T.t("menu_open")
 	menu_button.anchor_left = 1.0
 	menu_button.anchor_right = 1.0
-	menu_button.offset_left = -PANEL_W - 72
-	menu_button.offset_right = -PANEL_W - 28
-	menu_button.offset_top = 16
-	menu_button.offset_bottom = 56
+	menu_button.offset_left = -70
+	menu_button.offset_right = -24
+	menu_button.offset_top = 24
+	menu_button.offset_bottom = 70
 	root.add_child(menu_button)
 	menu_layer = CanvasLayer.new()
 	menu_layer.layer = 80
@@ -623,7 +692,7 @@ func _build_menu() -> void:
 	menu_modal = PanelContainer.new()
 	menu_modal.theme = root.theme
 	menu_modal.name = "MenuModal"
-	menu_modal.add_theme_stylebox_override("panel", UISkin.box("panel_float", Vector4(34, 34, 34, 34), Vector4(32, 28, 32, 28)))
+	menu_modal.add_theme_stylebox_override("panel", V8.box("panel8"))
 	menu_modal.mouse_filter = Control.MOUSE_FILTER_STOP
 	var scroll := ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -641,7 +710,7 @@ func _build_menu() -> void:
 func _layout_menu() -> void:
 	if menu_modal == null:
 		return
-	var vp: Vector2 = root.get_viewport_rect().size
+	var vp: Vector2 = ui_rect().size
 	menu_modal.size = Vector2(minf(520, vp.x - 32), minf(850, vp.y - 64))
 	menu_modal.position = ((vp - menu_modal.size) * 0.5).round()
 
@@ -649,7 +718,7 @@ func open_menu() -> void:
 	if menu_modal == null or menu_open:
 		return
 	tips.close_all()
-	close_merchant()
+	set_panel_collapsed(true)
 	menu_open = true
 	_menu_focus = root.get_viewport().gui_get_focus_owner()
 	veil.visible = true

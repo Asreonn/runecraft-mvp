@@ -1,0 +1,8 @@
+{
+  "craft_penpot": "v8art btn gold normal 384x50",
+  "cancel_penpot": "v8art btn stone normal 156x50",
+  "start_penpot": "v8art btn gold normal 196x48",
+  "menu_penpot": "v8art btn stone normal 46x46",
+  "speed_penpot": "v8art btn stone normal 40x40",
+  "speed_pressed_penpot": "v8art btn stone pressed 40x40"
+}

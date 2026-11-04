@@ -1,0 +1,9 @@
+{
+  "hud8_resources": "v8art dark slab hud / resources 196x104",
+  "hud8_tower": "v8art dark slab hud / tower inspector 332x182",
+  "hud8_wave": "v8art dark slab hud / wave bar 462x84",
+  "hud8_craft_panel": "v8art dark slab craft panel 604x953",
+  "hud8_merchant_panel": "v8art dark slab merchant 604x964",
+  "hud8_travel_panel": "v8art dark slab travel 604x577",
+  "hud8_hotkey": "v8art hotkey 20x18"
+}

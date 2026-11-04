@@ -3,24 +3,38 @@ extends SceneTree
 ## triangles). Every surface here is one flat material colour, so coplanar faces with the same normal can merge
 ## into rectangles without changing a single pixel of colour or lighting.
 ##   godot --headless --path . --script res://tools/optimize_meshes.gd [-- --only tiles/grass.glb]
+## Optional --source-root / --out-root keep new versioned batches separate from
+## historical inputs and exports (defaults preserve the original invocation).
 ## Reads the untouched high-poly originals from production/mesh_originals/<dir>/ and writes res://assets/<dir>/.
 ## A surface that is not a clean axis-aligned voxel surface is copied unchanged (reported as "kept").
 
 const DIRS := ["tiles", "props", "units", "runes", "summons"]
 var src_root := ""
 var report := []
+var dst_root := ""
+var best_cover := false
 
 
 func _initialize() -> void:
 	src_root = ProjectSettings.globalize_path("res://").path_join("production/mesh_originals")
+	dst_root = ProjectSettings.globalize_path("res://assets")
 	var only := ""
 	var a := OS.get_cmdline_user_args()
 	for i in a.size():
 		if a[i] == "--only" and i + 1 < a.size():
 			only = a[i + 1]
+	for i in a.size():
+		if a[i] == "--best-cover":
+			best_cover = true
+		if a[i] == "--source-root" and i + 1 < a.size():
+			src_root = ProjectSettings.globalize_path(a[i + 1])
+		if a[i] == "--out-root" and i + 1 < a.size():
+			dst_root = ProjectSettings.globalize_path(a[i + 1])
 	var before := 0
 	var after := 0
 	for dir in DIRS:
+		if not DirAccess.dir_exists_absolute(src_root.path_join(dir)):
+			continue
 		for f in DirAccess.get_files_at(src_root.path_join(dir)):
 			if not f.ends_with(".glb"):
 				continue
@@ -51,7 +65,7 @@ func _optimize(rel: String) -> Array:
 		for s in m.get_surface_count():
 			var arrays: Array = m.surface_get_arrays(s)
 			var n_in := _tri_count(arrays)
-			var merged = remesh(arrays)
+			var merged = remesh(arrays, best_cover)
 			if merged == null:
 				merged = arrays
 				tri[2] += 1
@@ -63,7 +77,8 @@ func _optimize(rel: String) -> Array:
 	var wdoc := GLTFDocument.new()
 	var wst := GLTFState.new()
 	wdoc.append_from_scene(scene, wst)
-	var dst := ProjectSettings.globalize_path("res://assets/" + rel)
+	var dst := dst_root.path_join(rel)
+	DirAccess.make_dir_recursive_absolute(dst.get_base_dir())
 	if wdoc.write_to_filesystem(wst, dst) != OK:
 		push_error("write failed " + dst)
 	scene.free()
@@ -143,7 +158,7 @@ static func _grid(verts: PackedVector3Array, axis: int):
 
 
 ## Merge one flat-colour surface. Returns new surface arrays, or null to keep the original.
-static func remesh(arrays: Array):
+static func remesh(arrays: Array, choose_best_cover := false):
 	var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 	var norms = arrays[Mesh.ARRAY_NORMAL]
 	if arrays[Mesh.ARRAY_COLOR] != null or arrays[Mesh.ARRAY_TEX_UV] != null or norms == null or verts.size() < 3:
@@ -212,7 +227,8 @@ static func remesh(arrays: Array):
 		var vv := (ax + 2) % 3
 		var normal := Vector3.ZERO
 		normal[ax] = float(dir)
-		for r in _greedy(planes[key]):
+		var rects := _best_greedy(planes[key]) if choose_best_cover else _greedy(planes[key])
+		for r in rects:
 			var corners := []
 			for cxy in [Vector2i(r.position.x, r.position.y), Vector2i(r.end.x, r.position.y), Vector2i(r.end.x, r.end.y), Vector2i(r.position.x, r.end.y)]:
 				var g := Vector3.ZERO
@@ -273,3 +289,30 @@ static func _greedy(cells: Dictionary) -> Array:
 				used[Vector2i(x, y)] = true
 		rects.append(Rect2i(c.x, c.y, w, h))
 	return rects
+
+
+## Exact alternate scan orders reduce fragmentation on small new polish batches.
+## All eight signed/transposed covers contain precisely the same unit face cells.
+## Existing callers retain the original row-major cover unless --best-cover is set.
+static func _best_greedy(cells: Dictionary) -> Array:
+	var best := _greedy(cells)
+	for swap in [false, true]:
+		for sx in [-1, 1]:
+			for sy in [-1, 1]:
+				var transformed := {}
+				for c in cells:
+					var p: Vector2i = Vector2i(c.y, c.x) if swap else c
+					transformed[Vector2i(sx * p.x, sy * p.y)] = true
+				var cover := _greedy(transformed)
+				if cover.size() >= best.size():
+					continue
+				var restored := []
+				for r in cover:
+					var pos := Vector2i(r.position.x if sx > 0 else 1 - r.end.x, r.position.y if sy > 0 else 1 - r.end.y)
+					var size: Vector2i = r.size
+					if swap:
+						pos = Vector2i(pos.y, pos.x)
+						size = Vector2i(size.y, size.x)
+					restored.append(Rect2i(pos, size))
+				best = restored
+	return best

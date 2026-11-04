@@ -105,7 +105,8 @@ func _integrated_ui(t) -> void:
 	t.check(hud.craft_ui._can_drop_on_inv(base_drag), "UI accepts base drag with room for all remaining inputs")
 	hud.craft_ui._drop_on_inv(4, base_drag)
 	t.check(g.craft.base == null and g.craft.pending.is_empty(), "UI base drag cancels remaining table")
-	# Settings persist collapse without changing the save or camera target.
+	# Settings persist closure without changing the save or camera target.
+	hud.select_tab("craft", false)
 	var target: Vector3 = g.cam_rig._target
 	var save_before: Dictionary = g.serialize()
 	hud.set_panel_collapsed(true, false)
@@ -120,17 +121,17 @@ func _integrated_ui(t) -> void:
 	await t.process_frame
 	var viewport_rect: Rect2 = hud.root.get_viewport_rect()
 	t.check(hud.inv_slots.all(func(slot): return viewport_rect.encloses(slot.get_global_rect())), "all rune inventory slots fit headless viewport geometry")
-	t.check(hud.craft_scroll.get_global_rect().encloses(hud.table.craft_btn.get_global_rect()), "craft action is inside its scroll viewport at initial position")
-	t.check(hud.craft_scroll.get_global_rect().encloses(hud.table.cancel_btn.get_global_rect()), "Cancel action is inside its scroll viewport at initial position")
-	t.check(hud.rune_shop_scroll.get_global_rect().end.y <= hud.pages.craft.get_global_rect().end.y + 1.0, "compact rune shop fits below fixed inventory")
+	t.check(hud.pages.craft.get_global_rect().encloses(hud.table.craft_btn.get_global_rect()), "craft action fits the unscrolled Craft page")
+	t.check(hud.pages.craft.get_global_rect().encloses(hud.table.cancel_btn.get_global_rect()), "Cancel action fits the unscrolled Craft page")
+	t.check(hud.craft_scroll == null and hud.rune_shop_scroll == null, "Craft and merchant need no scroll containers")
 	var rune_cards_ok: bool = not hud.shop_slots.is_empty()
 	for card in hud.shop_slots.values():
-		rune_cards_ok = rune_cards_ok and hud.pages.craft.is_ancestor_of(card) and not hud.merchant_panel.is_ancestor_of(card)
-	t.check(rune_cards_ok, "mana rune shop descendants stay on craft page")
+		rune_cards_ok = rune_cards_ok and hud.merchant_panel.is_ancestor_of(card) and not hud.pages.craft.is_ancestor_of(card)
+	t.check(rune_cards_ok, "mana rune shop descendants belong to merchant")
 	var tower_cards_ok: bool = not hud.tower_shop_slots.is_empty()
 	for card in hud.tower_shop_slots.values():
-		tower_cards_ok = tower_cards_ok and hud.merchant_panel.singles.is_ancestor_of(card) and card.type_label.text == preload("res://ui/i18n.gd").t("offer_type_tower")
-	t.check(tower_cards_ok, "stone tower cards belong to merchant and show tower type")
+		tower_cards_ok = tower_cards_ok and hud.merchant_panel.singles.is_ancestor_of(card) and not card.type_label.visible
+	t.check(tower_cards_ok, "stone tower cards belong to merchant without helper type subtitles")
 	var tr = preload("res://ui/i18n.gd")
 	var skin = preload("res://ui/merchant_skin.gd")
 	var old_lang: String = tr.lang

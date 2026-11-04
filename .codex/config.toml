@@ -1,0 +1,14 @@
+[mcp_servers.goxel]
+command = "node"
+args = ["/home/asreonn/uwu/Scripts/games/godot/project-TD/production/voxel-tools/Goxel-MCP/dist/index.js"]
+
+[mcp_servers.goxel.env]
+GOXEL_MCP_WORKSPACE = "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/goxel"
+
+[mcp_servers.magicavoxel]
+command = "/home/asreonn/Projects/voxel-tools/magicavoxel-mcp/.venv/bin/python"
+args = ["/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tools/voxel/magicavoxel_preserve.py"]
+
+[mcp_servers.magicavoxel.env]
+VOX_DIR = "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/vox/user"
+EXPORT_DIR = "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports"

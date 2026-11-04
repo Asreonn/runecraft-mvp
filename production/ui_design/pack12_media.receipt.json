@@ -1,0 +1,32 @@
+[
+  {
+    "output": "assets/ui/pack12_common.png",
+    "source_media_name": "rcui__pack12_common",
+    "media_id": "d34cf213-f9f9-45aa-97bb-cfb89debfb2f",
+    "sha256": "b19044450bf7c58543103e3bed26d55b7b95641ace4751fa3b816f0b4353a516"
+  },
+  {
+    "output": "assets/ui/pack12_uncommon.png",
+    "source_media_name": "rcui__pack12_uncommon",
+    "media_id": "7ddf575b-7d1c-4799-8ad9-7a940ddcd7c6",
+    "sha256": "9c256b981e7dd073c60dee9ff1c66b3c795ffa43b639011e4cb89fa920aad715"
+  },
+  {
+    "output": "assets/ui/pack12_rare.png",
+    "source_media_name": "rcui__pack12_rare",
+    "media_id": "8ab61222-eea1-41c1-873a-85de3ad0e0e4",
+    "sha256": "faeabb38f1b6cab0c68a085f6df8218835a4a0d204a4fae02a1ca9f4de35367d"
+  },
+  {
+    "output": "assets/ui/pack12_epic.png",
+    "source_media_name": "rcui__pack12_epic",
+    "media_id": "7852cb52-00b4-4e9a-9d43-b2e446f79950",
+    "sha256": "71490647630c78b4e2a63b169c7862c5ca76a59b16fcf625e81125596453a958"
+  },
+  {
+    "output": "assets/ui/pack12_legendary.png",
+    "source_media_name": "rcui__pack12_legendary",
+    "media_id": "c063cd4e-af10-44de-93db-72a3417b3c2d",
+    "sha256": "e2fe274f240604b24e80344b1ab90ce4745a6d5a915d5946b398e5a637012acd"
+  }
+]

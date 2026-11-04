@@ -1,0 +1,44 @@
+[
+  {
+    "output": "assets/ui/hud8_resources.png",
+    "source_media_name": "v8art dark slab hud / resources 196x104",
+    "media_id": "840ded4c-d21f-4501-8fcd-87b472ffbf0b",
+    "sha256": "3c9d8ada502017eacc8e5e0d61c7a5c3526daa5cd631e2c6c2edd0fad1c14169"
+  },
+  {
+    "output": "assets/ui/hud8_tower.png",
+    "source_media_name": "v8art dark slab hud / tower inspector 332x182",
+    "media_id": "53bd32e5-fc8d-4896-a858-ad9be40fd752",
+    "sha256": "2801af5828f9d91c904f94334e68e7098c07c69e1f94c50cca17f9c84754ddd1"
+  },
+  {
+    "output": "assets/ui/hud8_wave.png",
+    "source_media_name": "v8art dark slab hud / wave bar 462x84",
+    "media_id": "6efbe1d4-4df5-4253-b92e-562e1d2b23b7",
+    "sha256": "acb5e3e69f8a83887d5b70aa55100e8e9b020c72e985176fc1a6633f35eade2f"
+  },
+  {
+    "output": "assets/ui/hud8_craft_panel.png",
+    "source_media_name": "v8art dark slab craft panel 604x953",
+    "media_id": "849ca7e4-5397-40b0-80cf-d4e4e7e8d0e5",
+    "sha256": "37469a5f0f2f9b2b3cd57829042b06808ce1a4cfb3c13bf035b2b92eeacb917a"
+  },
+  {
+    "output": "assets/ui/hud8_merchant_panel.png",
+    "source_media_name": "v8art dark slab merchant 604x964",
+    "media_id": "84852115-1f16-45c3-832e-ec1e26caff1b",
+    "sha256": "a39357a5b96e311cb2132cd221c98f5b563efeb4d0d24bd508f4965a57e63629"
+  },
+  {
+    "output": "assets/ui/hud8_travel_panel.png",
+    "source_media_name": "v8art dark slab travel 604x577",
+    "media_id": "63343af4-d8b0-44d3-96ce-7e39a328b854",
+    "sha256": "ba607fc5893093820aa4f2fa1ba89d0e338e2473bddf67c0d62618b92b753a14"
+  },
+  {
+    "output": "assets/ui/hud8_hotkey.png",
+    "source_media_name": "v8art hotkey 20x18",
+    "media_id": "48f33fae-1f4a-43fc-9f54-35094b67419a",
+    "sha256": "113db66265a1959cd4f7c27eba93b74301963d3f786700ac3f2ffbce4e916a2d"
+  }
+]

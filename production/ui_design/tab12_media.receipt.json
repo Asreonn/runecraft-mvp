@@ -1,0 +1,14 @@
+[
+  {
+    "output": "assets/ui/tab12_off.png",
+    "source_media_name": "rcui__tab12_off",
+    "media_id": "6f311637-f85d-4539-9cc7-d465f259240f",
+    "sha256": "e29f5860b42cf021fc484484da135b7a999d70017143b2bb3f06968ef25cd956"
+  },
+  {
+    "output": "assets/ui/tab12_on.png",
+    "source_media_name": "rcui__tab12_on",
+    "media_id": "cf99fc7a-c1fa-45c4-b74b-bb7f04004c49",
+    "sha256": "b606641993b27f437af97c2bf53ebc42d61c2b13f4c74f40b850040de1ff233d"
+  }
+]
