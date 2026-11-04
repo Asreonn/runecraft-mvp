@@ -198,7 +198,7 @@ func _arena(g, t) -> void:
 	t.context = "v8/arena"
 	var table = g.hud.table
 	t.check(preload("res://ui/skin.gd").tex("craft_circle").get_width() > 4, "restored round circle uses existing Penpot export")
-	t.check(g.hud.right_panel.get_node("PanelArt").get_theme_stylebox("panel").texture.resource_path.get_file().begins_with("panel13_thin") or g.hud.right_panel.get_node("PanelArt").get_theme_stylebox("panel").texture in [V8.tex("panel13_thin_a"), V8.tex("panel13_thin_b"), V8.tex("panel13_thin_c")], "craft panel uses a thin Penpot frame with corner moss (AM17)")
+	t.check(g.hud.right_panel.get_node("PanelArt").get_theme_stylebox("panel").texture == V8.tex("panel13_thin") and g.hud.right_panel.get_node("PanelArt").has_node("StoneDecor"), "craft panel: thin Penpot frame + seam moss decals (AM17 / AO3)")
 	t.check(table.craft_btn.get_theme_stylebox("normal").texture == V8.tex("btn13_gold_normal") and table.craft_btn.get_theme_stylebox("disabled").texture == V8.tex("btn13_disabled"), "Craft is the gold stone brick button (AN3, any width)")
 	t.check(table.cancel_btn.get_theme_stylebox("normal").texture == V8.tex("btn13_stone_normal") and table.cancel_btn.size == Vector2(156, 50) and table.cancel_btn.has_node("StoneDecor"), "Cancel is the stone brick button with seeded cracks")
 	g.inventory.fill(null)

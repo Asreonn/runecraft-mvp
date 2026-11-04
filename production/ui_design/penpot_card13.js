@@ -280,3 +280,87 @@ S4.runeTopBoard = async (x, y, upload = false) => {
   if (upload) await penpot.uploadMediaData('rcui__rune8_tile_top', await bd.export({type: 'png', scale: 2}), 'image/png');
   return bd.id;
 };
+
+// ---- organic moss v2 (user, 2026-11-04: "the moss on the right panel looks very bad; the top ones should vary") ----
+// A clump of overlapping round blobs hugging a stone edge: one dark outline under the whole clump (outline pass),
+// three greens, a few highlight specks and short drips. `seed` varies the shape; w sets the width.
+T13.mossClump = (w, seed, edge = 'top') => {
+  // blocky voxel moss (user, 2026-11-04: "I didn't like the round moss — straighter, like the game, blocky"):
+  // a stepped skyline of square-edged columns (2–4 px) in three greens, a dark outline pass under the whole clump,
+  // lighter top cubes, and straight 2 px drips. No curves.
+  const M = S4.MOSS, O = S4.OUT, r = S4.mul(9000 + seed * 131), h = 16, base = 9;
+  const cols = []; let x = 1;
+  while (x < w - 1) { const cw = Math.min(2 + Math.floor(r() * 3), w - 1 - x); const top = base - 2 - Math.floor(r() * 5); cols.push([x, top, cw]); x += cw; }
+  const rect = (x0, y0, ww, hh, fill, op = 1) => `<rect x="${x0}" y="${y0}" width="${ww}" height="${hh}" fill="${fill}" fill-opacity="${op}"/>`;
+  let o = cols.map(([cx, top, cw]) => rect(cx - 1, top - 1, cw + 2, base + 3 - top, O, 0.55)).join('');           // outline pass
+  o += cols.map(([cx, top, cw]) => rect(cx, top, cw, base + 1 - top, M[2])).join('');                            // body
+  o += cols.map(([cx, top, cw]) => rect(cx, top, cw, 2, M[1])).join('');                                         // lit top row
+  o += cols.filter(() => r() < 0.4).map(([cx, top, cw]) => rect(cx, top, Math.min(2, cw), 1, M[0])).join('');   // highlight cubes
+  o += rect(1, base, w - 2, 2, M[3]);                                                                            // shaded base on the stone
+  for (let k = 0; k < 1 + Math.floor(r() * 2); k++) { const dx = 2 + Math.floor(r() * (w - 4)), dh = 2 + Math.floor(r() * 4); o += rect(dx, base + 2, 2, dh, M[3]) + rect(dx, base + 2 + dh, 2, 1, O, 0.4); }
+  const svg = S4.svg(w, h + 4, o);
+  if (edge === 'top') return svg;
+  const rot = edge === 'left' ? 90 : edge === 'right' ? -90 : 180;
+  return S4.svg(h + 4, w, `<g transform="translate(${(h + 4) / 2} ${w / 2}) rotate(${rot}) translate(${-w / 2} ${-(h + 4) / 2})">${o}</g>`);
+};
+// six top variants (14–30 px wide) + one side clump, for ui/stone_decor.gd; the corner variants use them as well
+S4.mossV2 = () => [[14, 1], [18, 2], [22, 3], [26, 4], [30, 5], [20, 6]].map(([w, s], i) => ['moss13_top_' + (i + 1), T13.mossClump(w, s), w, 20])
+  .concat([['moss13_side_1', T13.mossClump(18, 7, 'left'), 20, 18]]);
+S4.mossV2Boards = async (x0, y0, upload = false) => {
+  const out = [];
+  for (const [i, [key, svg, w, h]] of S4.mossV2().entries()) {
+    const old = penpot.currentPage.root.children.find(sh => sh.name === 'rcui / ' + key);
+    if (old) old.remove();
+    const bd = S4.frameBoard(svg, 'rcui / ' + key, w, h);
+    bd.x = x0 + i * 40; bd.y = y0;
+    if (upload) await penpot.uploadMediaData('rcui__' + key, await bd.export({type: 'png', scale: 2}), 'image/png');
+    out.push(key);
+  }
+  return out;
+};
+// organic clumps on the panel corners too (replacing the flat tufts): inline a clump svg at (x, y)
+T13.inline = (svg, x, y) => `<g transform="translate(${x} ${y})">${svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '')}</g>`;
+T13.MOSS_VARIANTS = {
+  a: (w, h, r) => T13.inline(T13.mossClump(18, 11), 12, -7) + T13.inline(T13.mossClump(16, 12, 'right'), w - 13, 14),
+  b: (w, h, r) => T13.inline(T13.mossClump(18, 13), w - 31, -7) + T13.inline(T13.mossClump(16, 14, 'bottom'), 14, h - 10),
+  c: (w, h, r) => T13.inline(T13.mossClump(16, 15, 'left'), -7, h - 32) + T13.inline(T13.mossClump(14, 16), 15, -7) + T13.inline(T13.mossClump(16, 17, 'bottom'), w - 30, h - 10),
+};
+
+
+// ---- seam moss v4 (user, 2026-11-04: "too big; smaller, between the bricks; maybe hanging; design the vertical and
+// the horizontal separately"). Tiny blocky pieces the game places on real brick joints (ui/panel13_seams.json):
+// horizontal = sits on the top band at a joint, sometimes with a hanging drip; vertical = grows along a side joint.
+T13.seamMossH = (w, seed, hang) => {
+  const M = S4.MOSS, O = S4.OUT, r = S4.mul(7000 + seed * 97), rect = (x, y, ww, hh, f, op = 1) => `<rect x="${x}" y="${y}" width="${ww}" height="${hh}" fill="${f}" fill-opacity="${op}"/>`;
+  const cols = []; let x = 1;
+  while (x < w - 1) { const cw = Math.min(1 + Math.floor(r() * 2), w - 1 - x); cols.push([x, 4 - Math.floor(r() * 3), cw]); x += cw; }
+  let o = cols.map(([cx, top, cw]) => rect(cx - 0.6, top - 0.6, cw + 1.2, 6.2 - top, O, 0.5)).join('');
+  o += cols.map(([cx, top, cw]) => rect(cx, top, cw, 5 - top, M[2])).join('') + cols.map(([cx, top, cw]) => rect(cx, top, cw, 1, M[1])).join('');
+  o += rect(1, 5, w - 2, 1, M[3]);
+  if (hang) { const dx = Math.floor(w / 2 - 1 + (r() - 0.5) * 2); o += rect(dx, 6, 2, hang, M[3]) + rect(dx, 6 + hang, 2, 1, O, 0.4); }
+  return S4.svg(w, 7 + (hang || 0), o);
+};
+T13.seamMossV = (h, seed) => {
+  const M = S4.MOSS, O = S4.OUT, r = S4.mul(7500 + seed * 89), rect = (x, y, ww, hh, f, op = 1) => `<rect x="${x}" y="${y}" width="${ww}" height="${hh}" fill="${f}" fill-opacity="${op}"/>`;
+  const rows = []; let y = 1;
+  while (y < h - 1) { const rh = Math.min(1 + Math.floor(r() * 2), h - 1 - y); rows.push([y, 1 + Math.floor(r() * 2), rh]); y += rh; }
+  let o = rows.map(([ry, left, rh]) => rect(left - 0.6, ry - 0.6, 5.2 - left, rh + 1.2, O, 0.5)).join('');
+  o += rows.map(([ry, left, rh]) => rect(left, ry, 4 - left, rh, M[2])).join('') + rows.map(([ry, left, rh]) => rect(left, ry, 1, rh, M[1])).join('');
+  return S4.svg(6, h, o);
+};
+S4.seamMoss = () => [
+  ['moss14_h_1', T13.seamMossH(6, 1, 0), 6, 7], ['moss14_h_2', T13.seamMossH(8, 2, 0), 8, 7], ['moss14_h_3', T13.seamMossH(10, 3, 3), 10, 10],
+  ['moss14_h_4', T13.seamMossH(8, 4, 5), 8, 12], ['moss14_h_5', T13.seamMossH(12, 5, 0), 12, 7],
+  ['moss14_v_1', T13.seamMossV(7, 1), 6, 7], ['moss14_v_2', T13.seamMossV(10, 2), 6, 10], ['moss14_v_3', T13.seamMossV(13, 3), 6, 13]];
+S4.seamMossBoards = async (x0, y0, upload = false) => {
+  const out = [];
+  for (const [i, [key, svg, w, h]] of S4.seamMoss().entries()) {
+    const old = penpot.currentPage.root.children.find(sh => sh.name === 'rcui / ' + key);
+    if (old) old.remove();
+    const bd = S4.frameBoard(svg, 'rcui / ' + key, w, h);
+    bd.x = x0 + i * 24; bd.y = y0;
+    if (upload) await penpot.uploadMediaData('rcui__' + key, await bd.export({type: 'png', scale: 2}), 'image/png');
+    out.push(key);
+  }
+  return out;
+};

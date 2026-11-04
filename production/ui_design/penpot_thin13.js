@@ -25,6 +25,7 @@ T13.run = (x0, y0, len, thick, r, horiz, tones = T13.TONES) => {
     const tone = tones[Math.floor(r() * tones.length)];
     o += horiz ? T13.block(x0 + pos, y0, seg, thick, r, tone, false) : T13.block(x0, y0 + pos, thick, seg, r, tone, true);
     pos += seg;
+    if (T13._seams && pos < len - 0.5) T13._seams.push({horiz, at: (horiz ? x0 : y0) + pos, band: horiz ? y0 : x0, thick});   // brick joints, for seam moss
   }
   return o;
 };

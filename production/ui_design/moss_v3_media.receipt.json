@@ -1,0 +1,62 @@
+[
+  {
+    "output": "assets/ui/moss13_top_1.png",
+    "source_media_name": "rcui__moss13_top_1",
+    "media_id": "3a1eda4b-b3a2-401f-8fe3-0799d9c7a00f",
+    "sha256": "995ef667afc1859cca95f16c7dda49295fab80cae08fe408eb3163269e58a1c1"
+  },
+  {
+    "output": "assets/ui/moss13_top_2.png",
+    "source_media_name": "rcui__moss13_top_2",
+    "media_id": "8929114f-9aae-421b-9ccd-1f834a647b9f",
+    "sha256": "8ded22ce889286f5f34bc097bdfcd3e67accd5d04106f1f2edad2b65f61e58f2"
+  },
+  {
+    "output": "assets/ui/moss13_top_3.png",
+    "source_media_name": "rcui__moss13_top_3",
+    "media_id": "3dc538a6-8a35-495e-9502-e6b6490fc86a",
+    "sha256": "fecc45ef5f7741a53cba8a989fb016cac1338890b160eb6d4d593dc901a96074"
+  },
+  {
+    "output": "assets/ui/moss13_top_4.png",
+    "source_media_name": "rcui__moss13_top_4",
+    "media_id": "8fcadb7e-b1b1-4665-9fc5-74fa83c211be",
+    "sha256": "9c2f2a3a7d93a86fff05a4a7b73465f0e21afeeb3041aa9dd93dcfd94f8e478a"
+  },
+  {
+    "output": "assets/ui/moss13_top_5.png",
+    "source_media_name": "rcui__moss13_top_5",
+    "media_id": "ac135247-8a77-44b3-8b55-534310485e04",
+    "sha256": "c9a0312f7a3db0284a619bcd040d94966362e1f02e3264df7f7b30b0fe17cfb6"
+  },
+  {
+    "output": "assets/ui/moss13_top_6.png",
+    "source_media_name": "rcui__moss13_top_6",
+    "media_id": "d016ff3b-e867-4a8a-8d8f-a5f3e929157d",
+    "sha256": "768e09f0cd9743ea77af28036efdd11e02046dac44d84b3570141e97dfde7386"
+  },
+  {
+    "output": "assets/ui/moss13_side_1.png",
+    "source_media_name": "rcui__moss13_side_1",
+    "media_id": "7a92a12f-da7a-4bff-96c9-ee231279d4a6",
+    "sha256": "e9833fcf0ea8fcce6b437dc45d4ed61b8b3058483418a7c24308849b39b951a9"
+  },
+  {
+    "output": "assets/ui/panel13_thin_a.png",
+    "source_media_name": "rcui__panel13_thin_a",
+    "media_id": "bba823ad-acaa-4780-ade4-fb459f1d87a6",
+    "sha256": "5ab4b62551bf1b32e4c36a07f8f5056c43e3536b99ac16755e14dde396f91385"
+  },
+  {
+    "output": "assets/ui/panel13_thin_b.png",
+    "source_media_name": "rcui__panel13_thin_b",
+    "media_id": "48d3d835-8ddb-4a55-afec-ce937f8a9b24",
+    "sha256": "6d5643b6ef675ff02d1b0e0edb471c1314e9552a37c50ebcb831e78d85714370"
+  },
+  {
+    "output": "assets/ui/panel13_thin_c.png",
+    "source_media_name": "rcui__panel13_thin_c",
+    "media_id": "6ed37ac5-c085-486c-9dc9-78abc93c9303",
+    "sha256": "5e188c0a932969278d47f6b595065937adbc6ac65b87785a956a78f3ba534cf6"
+  }
+]

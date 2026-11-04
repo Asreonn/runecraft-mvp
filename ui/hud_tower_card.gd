@@ -40,6 +40,7 @@ func _tower_card() -> void:
 	hud.root.add_child(hud.tower_card)
 	var bg := Panel.new()
 	bg.add_theme_stylebox_override("panel", preload("res://ui/style_v8.gd").box("hud8_tower"))
+	preload("res://ui/stone_decor.gd").attach(bg, "moss", "tower_card")
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	bg.mouse_filter = Control.MOUSE_FILTER_STOP
 	hud.tower_card.add_child(bg)

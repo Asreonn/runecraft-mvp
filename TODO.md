@@ -678,11 +678,11 @@ Kullanıcı: "c1'in işini kalite kontrolden geçir, gerekenleri yap; oyun UI'ı
 - [x] AN9 / AN10 birleştirildi (c1): tek kamp 5 dalga, tek ordu akışı (en uzun ara 6,5 → 0,2 sn), kamp tükenince yıkılır, sonraki devralır; son kamp 5'er dalgalık döngüyle yenilenir (geçici seçim); VFX düşman boyutunda (116/116 ölçüm). **Denge notu:** sık ordu nedeniyle AoE hedef yoğunluğu %22–113 arttı — playtest gerek
 
 ## AO — Ölçek sabit %80, düzenli ordu, kale tüccarı sade, hasar ayarı, duraklatma hatası (kullanıcı, 2026-11-04)
-- [ ] AO1 Arayüz ölçeği ayarı oyundan ve koddan tamamen kalksın; arayüz doğrudan %80 boyutunda tasarlansın (varsayılan %80, ayar yok)
-- [ ] AO2 %80'de paketleri küçültmeye gerek kalmaz: kule kartları ve diğer tekil ürünler aynı boyda, küçük paketler daha büyük
-- [ ] AO3 Sağ panelde yosunlar çok kötü duruyor; üsttekiler varyantlı olsun
-- [ ] AO4 Ordu değişikliği güzel ama daha düzenli gelsinler: şu an zikzak geliyorlar
-- [ ] AO5 Kale tüccarında daha az paket olsun; kalede sıradan (common) şeyler olsun, çok nadir bir üst derece
-- [ ] AO6 Düşmanlar artık daha toplu geldiği için hasar ayarlamaları gerekecek; ayrıca aşı hasar azaltması azaltılacak, çünkü artık eskisi gibi bütün özellikler eklenmiyor, tek özellik aşılanıyor
-- [ ] AO7 Karar: kuleler yalnız keşfedilmiş hücreleri hedeflemeye devam etsin (keep)
-- [ ] AO8 Hata: oyun durdurulamıyor
+- [x] AO1 Arayüz ölçeği ayarı oyundan ve koddan tamamen kalksın; arayüz doğrudan %80 boyutunda tasarlansın (varsayılan %80, ayar yok) — ayar, göç, kaydırıcı ve EN/TR metinleri koddan kalktı; HUD sabit `DESIGN_SCALE = 0.8` tasarım boyutunda; testler HUD uzayında (`hud.ui_rect()`) ölçer, %100 sabitleme ve ölçek takımı (`run_scale`) kaldırıldı
+- [x] AO2 %80'de paketleri küçültmeye gerek kalmaz: kule kartları ve diğer tekil ürünler aynı boyda, küçük paketler daha büyük — tüccarda kule kartları, paketler ve tekil pasifler tek ortak genişlikte (satırda 3); genişlik panele sığan en büyük değer; kule paketleri ve rün paketleri iki satır alt alta; sağ panel her zaman kule kartının alt çizgisine kadar uzun (kullanıcı: "boşluk olabilir, artefakt / daha çok rün gelecek")
+- [x] AO3 Sağ panelde yosunlar çok kötü duruyor; üsttekiler varyantlı olsun — kullanıcı önce yuvarlak, sonra iri bloklu yosunu beğenmedi → son hâli: küçük bloklu yosun yalnız tuğla aralarında; yatay (`moss14_h_*`, bazıları sarkan) ve dikey (`moss14_v_*`) ayrı tasarım; konumlar panelin gerçek tuğla derzlerinden (`ui/panel13_seams.json`, üretici kaydeder) 9-dilim tekrarıyla eşlenir; tüm HUD panellerinde
+- [~] AO4 Ordu değişikliği güzel ama daha düzenli gelsinler: şu an zikzak geliyorlar — Codex c1 `work/army_balance/` (düzenli saflar; gruplu düşman için hasar ayarı + aşı hasar azaltmasının düşürülmesi, ölçümlü, Godot + Python eşliği)
+- [x] AO5 Kale tüccarında daha az paket olsun; kalede sıradan (common) şeyler olsun, çok nadir bir üst derece — kale 6 → 4 paket; kale paket kalitesi ağırlıklı: sıradan %88, nadir olmayan %10, nadir %2 (`shop_v1.json castle.quality_weights`), testli
+- [~] AO6 Düşmanlar artık daha toplu geldiği için hasar ayarlamaları gerekecek; ayrıca aşı hasar azaltması azaltılacak, çünkü artık eskisi gibi bütün özellikler eklenmiyor, tek özellik aşılanıyor — Codex c1 `work/army_balance/` (düzenli saflar; gruplu düşman için hasar ayarı + aşı hasar azaltmasının düşürülmesi, ölçümlü, Godot + Python eşliği)
+- [x] AO7 Karar: kuleler yalnız keşfedilmiş hücreleri hedeflemeye devam etsin (keep) — karar korunuyor: kuleler yalnız keşfedilmiş hücreleri hedefler (Codex görevinde de değişmeyecek diye belirtildi)
+- [x] AO8 Hata: oyun durdurulamıyor — sebep: tıklanan düğme klavye odağını tutuyor ve Boşluk tuşunu yutuyordu → Boşluk artık arayüzden önce HUD girişinde duraklatır, düğmeler odak almaz; testli

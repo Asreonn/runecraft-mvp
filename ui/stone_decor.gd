@@ -1,80 +1,120 @@
-extends Control
-## Seeded stone decals laid over a surface, never tiled (user, 2026-11-04): cracks on the brick buttons ("add varied
-## cracks to the buttons, like the moss") and moss along the edges of big panels ("the big right panel only has two
-## moss tufts"). Penpot sprites rcui / crack13_a..d and moss13_*; positions come from a seed, so every button and panel
-## breaks / grows differently and nothing repeats as a pattern. Purely visual: ignores the mouse.
+extends Node2D
+## Seeded stone decals laid over a surface, never tiled (user, 2026-11-04):
+## - cracks on the brick buttons ("add varied cracks to the buttons, like the moss");
+## - moss in the joints between the frame bricks ("smaller, between the bricks, maybe hanging; design the vertical
+##   and the horizontal separately"): Penpot sprites rcui / moss14_h_* (top band, some hanging) and moss14_v_* (side
+##   bands), placed on the real joints of rcui / panel13_thin (ui/panel13_seams.json) mapped through the nine-slice.
+## A Node2D so containers (the wave plaque is a PanelContainer) never lay it out; it draws in its host's coordinates.
 const UISkin := preload("res://ui/skin.gd")
 const CRACKS := ["crack13_a", "crack13_b", "crack13_c", "crack13_d"]
+const MOSS_H := ["moss14_h_1", "moss14_h_2", "moss14_h_3", "moss14_h_4", "moss14_h_5"]
+const MOSS_V := ["moss14_v_1", "moss14_v_2", "moss14_v_3"]
+const BAND := 8.0          # frame air: the stone bands start 8 px inside the 160 board (and the panel)
 
-var mode := "cracks"        # "cracks" (buttons) | "moss" (big panels)
+var mode := "cracks"        # "cracks" (buttons) | "moss" (frames)
 var seed_value := 0
-var inset := Vector4(6, 6, 6, 8)   # keep decals on the stone (left, top, right, bottom)
+var host: Control
+static var _seams: Dictionary = {}
 
 
-static func attach(host: Control, kind: String, key: String) -> Control:
-	var decor: Control = host.get_node_or_null("StoneDecor")
+static func attach(target: Control, kind: String, key: String) -> Node2D:
+	var decor: Node2D = target.get_node_or_null("StoneDecor")
 	if decor == null:
 		decor = load("res://ui/stone_decor.gd").new()
 		decor.name = "StoneDecor"
-		host.add_child(decor)
+		target.add_child(decor)
+		target.resized.connect(decor.queue_redraw)
+		target.visibility_changed.connect(decor.queue_redraw)
+	decor.host = target
 	decor.mode = kind
 	decor.seed_value = abs(hash(key))
-	decor.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	decor.queue_redraw()
 	return decor
 
 
-func _init() -> void:
-	mouse_filter = Control.MOUSE_FILTER_IGNORE
-
-
-func _notification(what: int) -> void:
-	if what == NOTIFICATION_RESIZED:
-		queue_redraw()
-
-
 func _draw() -> void:
+	if host == null or not is_instance_valid(host):
+		return
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed_value
 	if mode == "cracks":
-		_cracks(rng)
+		_cracks(rng, host.size)
 	else:
-		_moss(rng)
+		_moss(rng, host.size)
 
 
 ## 1–2 hairline cracks near the button's ends (the middle carries the label).
-func _cracks(rng: RandomNumberGenerator) -> void:
+func _cracks(rng: RandomNumberGenerator, size: Vector2) -> void:
 	if size.x < 30.0 or size.y < 20.0:
 		return
-	var n := 1 + rng.randi() % 2
-	for i in n:
+	for i in 1 + rng.randi() % 2:
 		var tex: Texture2D = UISkin.tex(CRACKS[rng.randi() % CRACKS.size()])
 		if tex == null:
 			continue
 		var s: Vector2 = tex.get_size() * 0.5            # 2x exports
 		var left: bool = (i == 0) == (rng.randf() < 0.5)
-		var x: float = inset.x + rng.randf() * maxf(1.0, size.x * 0.22) if left else size.x - inset.z - s.x - rng.randf() * maxf(1.0, size.x * 0.22)
-		var y: float = inset.y if rng.randf() < 0.6 else size.y - inset.w - s.y
+		var x: float = 6.0 + rng.randf() * maxf(1.0, size.x * 0.22) if left else size.x - 6.0 - s.x - rng.randf() * maxf(1.0, size.x * 0.22)
+		var y: float = 6.0 if rng.randf() < 0.6 else size.y - 8.0 - s.y
 		draw_texture_rect(tex, Rect2(Vector2(x, y).round(), s), false, Color(1, 1, 1, 0.85))
 
 
-## Moss tufts along the top band (every 110–220 px), a clump on one side, grass on the bottom band.
-func _moss(rng: RandomNumberGenerator) -> void:
-	var tufts := ["moss13_tuft_s", "moss13_tuft_l"]
-	var x := 30.0 + rng.randf() * 60.0
-	while x < size.x - 60.0:
-		var tex: Texture2D = UISkin.tex(tufts[rng.randi() % 2])
+static func seams() -> Dictionary:
+	if _seams.is_empty():
+		var parsed = JSON.parse_string(FileAccess.get_file_as_string("res://ui/panel13_seams.json"))
+		_seams = parsed if parsed is Dictionary else {"board": 160, "margin": 24, "top": [], "bottom": [], "left": [], "right": []}
+	return _seams
+
+
+## Where a board joint `s` (0..160) lands on an edge of `length`, following TexBox: the margins are drawn once, the
+## middle repeats in whole copies fitted to the length (tile_details). `copy` picks which repeat.
+static func map_joint(s: float, length: float, copy: int) -> float:
+	var d: Dictionary = seams()
+	var board: float = float(d.board)
+	var m: float = float(d.margin)
+	if s < m:
+		return s
+	if s > board - m:
+		return length - (board - s)
+	var natural := board - 2.0 * m
+	var middle := length - 2.0 * m
+	var count := maxi(1, roundi(middle / natural))
+	var step := middle / float(count)
+	return m + float(clampi(copy, 0, count - 1)) * step + (s - m) * step / natural
+
+
+## Small moss in a few joints: top band pieces (some hanging over the band), side pieces on the left / right joints.
+func _moss(rng: RandomNumberGenerator, size: Vector2) -> void:
+	var d: Dictionary = seams()
+	var natural: float = float(d.board) - 2.0 * float(d.margin)
+	var top_joints: Array = d.top
+	var side_joints: Array = d.left + d.right
+	if top_joints.is_empty():
+		return
+	# top: about one piece per 140 px, each on a distinct joint copy
+	var copies_x := maxi(1, roundi((size.x - 2.0 * float(d.margin)) / natural))
+	var n_top := clampi(roundi(size.x / 140.0), 1, 8)
+	var used := {}
+	for i in n_top:
+		var s: float = float(top_joints[rng.randi() % top_joints.size()])
+		var copy := rng.randi() % copies_x
+		var x := map_joint(s, size.x, copy)
+		var key := roundi(x / 12.0)
+		if used.has(key):
+			continue
+		used[key] = true
+		var tex: Texture2D = UISkin.tex(MOSS_H[rng.randi() % MOSS_H.size()])
 		if tex != null:
-			draw_texture_rect(tex, Rect2(Vector2(x, -4.0).round(), tex.get_size() * 0.5), false)
-		x += 110.0 + rng.randf() * 110.0
-	var clump: Texture2D = UISkin.tex("moss13_clump")
-	if clump != null and size.y > 160.0:
-		var cs: Vector2 = clump.get_size() * 0.5
-		var right: bool = rng.randf() < 0.5
-		var cy := 60.0 + rng.randf() * maxf(1.0, size.y - 160.0)
-		draw_texture_rect(clump, Rect2(Vector2(size.x - cs.x - 1.0 if right else 1.0, cy).round(), cs), false)
-	var grass: Texture2D = UISkin.tex("moss13_grass")
-	if grass != null:
-		var gs: Vector2 = grass.get_size() * 0.5
-		var gx := 40.0 + rng.randf() * maxf(1.0, size.x - 80.0 - gs.x)
-		draw_texture_rect(grass, Rect2(Vector2(gx, size.y - gs.y - 2.0).round(), gs), false)
+			var ts: Vector2 = tex.get_size() * 0.5
+			draw_texture_rect(tex, Rect2(Vector2(x - ts.x * 0.5, BAND - 6.0).round(), ts), false)   # base row on the band top
+	# sides: 0–2 vertical pieces on side joints (tall panels only)
+	if size.y >= 120.0 and not side_joints.is_empty():
+		var copies_y := maxi(1, roundi((size.y - 2.0 * float(d.margin)) / natural))
+		for i in rng.randi() % 3:
+			var right: bool = rng.randf() < 0.5
+			var joints: Array = d.right if right else d.left
+			var y := map_joint(float(joints[rng.randi() % joints.size()]), size.y, rng.randi() % copies_y)
+			var tex: Texture2D = UISkin.tex(MOSS_V[rng.randi() % MOSS_V.size()])
+			if tex != null:
+				var ts: Vector2 = tex.get_size() * 0.5
+				var x: float = size.x - BAND - ts.x * 0.5 if right else BAND - ts.x * 0.5   # across the band's outer edge
+				draw_texture_rect(tex, Rect2(Vector2(x, y - ts.y * 0.5).round(), ts), false)

@@ -53,9 +53,8 @@ static func box(name: String, margins := Vector4(-1, -1, -1, -1), content := Vec
 	var draw_margins := Vector4(24, 24, 24, 24) if panel else m
 	# moss variants (user, 2026-11-04): moss only on the corners (drawn once, never repeated along an edge); each
 	# fixed HUD panel gets its own corner set. Corner art is 40 px; tooltips keep the plain 24 px frame (small sizes).
-	if panel and name != "panel9_v2":
-		source_name = "panel13_thin_" + str(MOSS_VARIANT.get(name, ["a", "b", "c"][abs(hash(name)) % 3]))
-		draw_margins = Vector4(40, 40, 40, 40)
+	# moss is no longer baked into corner variants: small seam moss is laid on the real brick joints by
+	# ui/stone_decor.gd (user, 2026-11-04: "smaller, between the bricks")
 	var inset := (m if content.x < 0 else content)
 	var result = TexBox.new().setup(tex(source_name), draw_margins, inset)
 	result.tile_details = panel

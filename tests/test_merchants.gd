@@ -81,6 +81,14 @@ func run(g, t) -> void:
 	t.check(not m.castle.offers.is_empty() and m.traveling.is_empty() and m.pending.is_empty(), "v5 gets fresh castle and undiscovered traveling merchants")
 	if g.world_rt != null:
 		_traveling(g, t)
+	# AO5: castle packs are mostly common, a higher grade only rarely (weighted roll from data)
+	var cfg: Dictionary = Packs.data().castle
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 12345
+	var counts := {"common": 0, "uncommon": 0, "rare": 0}
+	for i in 10000:
+		counts[g.merchants._pick_quality(cfg, rng)] += 1
+	t.check(counts.common >= 8500 and counts.common <= 9100 and counts.rare >= 100 and counts.rare <= 320, "castle pack quality: about 88 / 10 / 2 percent", str(counts))
 	t.finish()
 
 func _traveling(g, t) -> void:

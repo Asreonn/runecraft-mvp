@@ -35,6 +35,21 @@ func refresh_castle() -> void:
 	if cell != null:
 		castle["cell"] = cell
 
+## Castle packs are mostly common with a rare higher grade (user, 2026-11-04, AO5): weighted by `quality_weights`
+## when present, uniform otherwise (traveling stock keeps its own table).
+static func _pick_quality(cfg: Dictionary, rng: RandomNumberGenerator) -> String:
+	var weights: Array = cfg.get("quality_weights", [])
+	if weights.size() != cfg.qualities.size():
+		return str(cfg.qualities[rng.randi_range(0, cfg.qualities.size() - 1)])
+	var total := 0.0
+	for w in weights: total += float(w)
+	var roll := rng.randf() * total
+	for i in weights.size():
+		roll -= float(weights[i])
+		if roll <= 0.0:
+			return str(cfg.qualities[i])
+	return str(cfg.qualities.back())
+
 func _stock(id: String, wave: int, travel: bool) -> Array:
 	var cfg: Dictionary = Packs.data().traveling if travel else Packs.data().castle
 	var salt := int(id.hash()) if travel else wave
@@ -43,7 +58,7 @@ func _stock(id: String, wave: int, travel: bool) -> Array:
 	var out := []
 	for i in int(cfg.slots):
 		var kind: String = str(kinds[rng.randi_range(0, kinds.size() - 1)])
-		var pack := {"kind": kind, "size": cfg.sizes[rng.randi_range(0, cfg.sizes.size() - 1)], "quality": cfg.qualities[rng.randi_range(0, cfg.qualities.size() - 1)]}
+		var pack := {"kind": kind, "size": cfg.sizes[rng.randi_range(0, cfg.sizes.size() - 1)], "quality": _pick_quality(cfg, rng)}
 		out.append({"id": "%s_%d_pack_%d" % [id, salt, i], "type": "pack", "pack": pack, "price": Packs.price(pack, game.economy.tower_cost(0)), "currency": "stones", "sold": false})
 	if travel:
 		for i in 2:

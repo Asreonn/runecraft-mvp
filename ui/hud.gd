@@ -355,7 +355,9 @@ func _fit_panel() -> void:
 		if art.get_meta("texture_key", "") != texture_key:
 			art.add_theme_stylebox_override("panel", V8.box(texture_key))
 			art.set_meta("texture_key", texture_key)
-		right_panel.offset_bottom = V8.PANEL_TOP + minf(ui_rect().size.y - V8.PANEL_TOP - 24.0, ceilf(page.get_combined_minimum_size().y) + 2.0 * PAD + 4.0)
+		# always down to the shared bottom line of the tower card (user, 2026-11-04: "the right panel's bottom aligned
+		# with the inspect panel's bottom; gaps are fine — artifacts and more runes will come")
+		right_panel.offset_bottom = ui_rect().size.y - 24.0
 
 
 ## Kept for bots/save tools: collapsed now means completely closed, with no handle.

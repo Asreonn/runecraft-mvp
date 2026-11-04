@@ -229,6 +229,11 @@
       "common",
       "uncommon",
       "rare"
+    ],
+    "quality_weights": [
+      88,
+      10,
+      2
     ]
   },
   "traveling": {

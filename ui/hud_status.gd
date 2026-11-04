@@ -35,6 +35,7 @@ func _top_left() -> void:
 	plaque.position = Vector2(24, V8.TOP_EDGE - V8.TOP_AIR.plaque)
 	plaque.size = Vector2(214, 116)
 	plaque.add_theme_stylebox_override("panel", UISkin.box("hud8_resources", Vector4(24, 24, 24, 24)))
+	preload("res://ui/stone_decor.gd").attach(plaque, "moss", "resources")
 	hud.root.add_child(plaque)
 	for k in ["mana", "stone"]:
 		var y := 28.0 if k == "mana" else 62.0      # more air above and below the two rows (user, 2026-11-03)
@@ -92,6 +93,7 @@ func _top_center() -> void:
 	plaque.offset_top = V8.TOP_EDGE - V8.TOP_AIR.plaque
 	plaque.offset_bottom = plaque.offset_top + 84
 	plaque.add_theme_stylebox_override("panel", UISkin.box("hud8_wave", Vector4(24, 24, 24, 24), Vector4(32, 20, 34, 20)))   # content clears the stone rim, with air left and right
+	preload("res://ui/stone_decor.gd").attach(plaque, "moss", "wave_bar")
 	hud.root.add_child(plaque)
 	var row := HBoxContainer.new()
 	row.name = "WaveRow"
