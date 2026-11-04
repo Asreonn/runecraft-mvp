@@ -3,7 +3,15 @@ extends SceneTree
 ## Run with --world classic --seed 3 --investments 0..3 --out /absolute/file.json.
 ## Fixed 50 ms game steps, speed=1. Headless acceleration changes wall time only.
 const Towers = preload("res://scripts/towers.gd")
+## Explicit controlled comparison retains the historical classic horizon, outside runtime rules.
+class EconomyCamps extends "res://scripts/enemy_camps.gd":
+	func last_wave() -> int: return 1000
+	func reserve_start(id: int, n: int) -> int:
+		return ((maxi(1, n) - 1) / WAVES_PER_CAMP) * WAVES_PER_CAMP + 1
+
 var game
+var economy_reference: bool = false
+var explore: bool = false
 var overrides: Dictionary = {}
 var bot_seed := 3
 var mana_mode := "root"
@@ -44,7 +52,9 @@ func _initialize() -> void:
 	var i := 0
 	while i < args.size():
 		var key: String = args[i]
-		if key == "--wait": waiting = true
+		if key == "--economy-reference": economy_reference = true
+		elif key == "--explore": explore = true
+		elif key == "--wait": waiting = true
 		elif key == "--early": waiting = false
 		elif key == "--passives": buy_passives = true
 		elif key in values:
@@ -104,11 +114,17 @@ func _run() -> void:
 	if overrides.has("graft_base"): game.spec.economy.graft_fee["base_mana"] = overrides.graft_base
 	if overrides.has("graft_growth"): game.spec.economy.graft_fee["growth"] = overrides.graft_growth
 	game.rl.spec.economy = game.spec.economy.duplicate(true)
-	_require(game.world_kind == "classic", "Bot requires --world classic")
+	if economy_reference:
+		for section in ["per_wave", "per_camp", "per_map"]:
+			for axis in game.campaign.cfg.ramp[section]: game.campaign.cfg.ramp[section][axis] = 1.0
+		game.campaign.cfg.ramp.boss = {"hp": 1.0, "escort": 1.0}
+		for node in game.camps.nodes: node.free()
+		game.camps = EconomyCamps.new(game)
+	_require(not explore or game.world_rt != null, "exploration requires large world")
 	_require(game.mana == 80.0 and game.stones == 6 and game.castle_hp == 20 and not game.sandbox)
 	if failed: return
 	var frames := 0
-	while game.wave_state != "lost":
+	while game.wave_state not in ["lost", "travel"]:
 		if frames % 10 == 0:
 			_shop()
 			if failed: return
@@ -123,6 +139,7 @@ func _run() -> void:
 				if game.wave >= max_waves: break
 			if not waiting:
 				var wallet_before: float = game.mana
+				_explore_order()
 				game.start_wave()
 				early_income += game.mana-wallet_before
 		var dt: float = 0.05 * game.time_mult()
@@ -142,6 +159,7 @@ func _run() -> void:
 	if game.wave_state == "lost": _snapshot(true)
 	var result := {"seed":game.seed_value,"world":game.world_kind,"dt":0.05,"investments":investments,"wait":waiting,
 		"runtime_script_sha256":runtime_hashes,"mana_mode":mana_mode,"root_indices":root_indices,"effective_spec_sha256":JSON.stringify(game.spec).sha256_text(),"overrides":overrides,"effective_economy":game.spec.economy,"effective_towers":Towers.data(),"scale":game.spec.get("scale",{}),"build_order":build_order,"class_order":class_order,"passive_purchases_enabled":buy_passives,
+		"economy_reference":economy_reference,"exploring":explore,"exploration_spent":_exploration_spent(),"map_index":game.campaign.run.map_index,
 		"start_mana":80,"start_stones":6,"start_hp":20,"lost_wave":game.wave if game.wave_state == "lost" else null,
 		"purchases":actions,"mana_investments":bought,"waves":rows,"snapshots":rows.filter(func(r): return int(r.wave) in [5,10,15,20,25]),"towers_sha256":towers_hash,"spec_sha256":spec_hash}
 	if out != "":
@@ -150,7 +168,7 @@ func _run() -> void:
 			_require(false,"cannot write result: "+out)
 			return
 		f.store_string(JSON.stringify(result,"  "))
-	print("BOT_RESULT investments=%d completed=%d lost=%s gross=%.2f spending=%.2f hp=%d" % [investments,rows.size() - (1 if game.wave_state == "lost" else 0),str(result.lost_wave),game.mana+spent-80.0,spent,game.castle_hp])
+	print("BOT_RESULT investments=%d completed=%d lost=%s gross=%.2f spending=%.2f hp=%d" % [investments,rows.size() - (1 if game.wave_state == "lost" else 0),str(result.lost_wave),game.mana+spent+_exploration_spent()-80.0,spent,game.castle_hp])
 	root.remove_child(game)
 	game.combat.minis.combat = null
 	game.free()
@@ -310,11 +328,11 @@ func _snapshot(lost: bool) -> void:
 			if inv.first_break_even_wave == null and income >= float(inv.payments[0].cumulative_cost): inv.first_break_even_wave=game.wave
 			inv.final_upgrade_payback_wave = inv.payback_wave
 	var sources := {"passive":passive_income,"early":early_income,"kill":float(game.combat.stats.get("kill",0))*float(game.spec.economy.mana_per_kill),"clear":clear_income,"rune":game.economy.total_rune_income}
-	sources["residual"] = game.mana+spent-80.0-passive_income-early_income-float(sources.kill)-clear_income-game.economy.total_rune_income
+	sources["residual"] = game.mana+spent+_exploration_spent()-80.0-passive_income-early_income-float(sources.kill)-clear_income-game.economy.total_rune_income
 	var delta_sources: Dictionary = {}
 	for source in sources: delta_sources[source] = float(sources[source])-float(income_start[source])
-	var row := {"cumulative_elapsed":game.now,"income_sources":delta_sources,"cumulative_income_sources":sources,"wave":game.wave,"lost":lost,"gross_mana":gross,"cumulative_gross":game.mana+spent-80.0,"net_mana":game.mana-mana_start,
-		"wallet":game.mana,"spending":spent-spending_start,"cumulative_spending":spent,"rune_income":game.economy.total_rune_income-rune_start,
+	var row := {"cumulative_elapsed":game.now,"income_sources":delta_sources,"cumulative_income_sources":sources,"wave":game.wave,"lost":lost,"gross_mana":gross,"cumulative_gross":game.mana+spent+_exploration_spent()-80.0,"net_mana":game.mana-mana_start,
+		"exploration_spent":_exploration_spent(),"wallet":game.mana,"spending":spent-spending_start,"cumulative_spending":spent,"rune_income":game.economy.total_rune_income-rune_start,
 		"cumulative_rune_income":game.economy.total_rune_income,"stones":game.stones,"stones_gained":game.stones-stones_start+stone_spent-stone_spending_start,
 		"stone_spending":stone_spent-stone_spending_start,"hp":game.castle_hp,"kills":float(game.combat.stats.get("kill",0))-kills_start,
 		"leaks":float(game.combat.stats.get("leak",0))-leaks_start,"real_damage":game.combat.damage_real-damage_start,
@@ -391,3 +409,11 @@ func _root_investment(t, cost: float) -> void:
 	inv.payback_wave = game.wave if earned >= float(inv.cost) else null
 	inv.final_upgrade_payback_wave = inv.payback_wave
 	inv["total_mana_cost"] = inv.cost
+
+
+func _exploration_spent() -> float:
+	return float(game.world_rt.probe.mana_spent) if game.world_rt != null else 0.0
+
+## Reference exploring policy: at most twelve tiles toward a not-yet-reached camp/POI per wave.
+func _explore_order() -> void:
+	if explore: preload("res://tools/exploration_policy.gd").order(game)

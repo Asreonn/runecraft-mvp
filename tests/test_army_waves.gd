@@ -3,6 +3,11 @@ const Probe := preload("res://tools/camp_wave_probe.gd")
 
 func run(g, t) -> void:
 	t.context = "army_waves"
+	# AN9 baseline is a composition/cadence contract; campaign threat is tested separately.
+	var ramp: Dictionary = g.campaign.cfg.ramp.duplicate(true)
+	for section in ["per_wave", "per_camp", "per_map"]:
+		for axis in g.campaign.cfg.ramp[section]: g.campaign.cfg.ramp[section][axis] = 1.0
+	g.campaign.cfg.ramp.boss = {"hp": 1.0, "escort": 1.0}
 	var baseline: Array = JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/camp_wave_baseline.json"))
 	var rows := []
 	for before in baseline:
@@ -22,4 +27,5 @@ func run(g, t) -> void:
 	var f := FileAccess.open("res://tests/artifacts/camp-waves-after.json", FileAccess.WRITE)
 	f.store_string(JSON.stringify(rows, "  ")); f.close()
 	g.camps.preview(g.wave + 1)
+	g.campaign.cfg.ramp = ramp
 	t.finish()

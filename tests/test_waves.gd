@@ -3,6 +3,11 @@ extends RefCounted
 
 func run(game, t) -> void:
 	t.context = "waves"
+	# Validate the shared BASE composition independently of the campaign layer.
+	var ramp: Dictionary = game.campaign.cfg.ramp.duplicate(true)
+	for section in ["per_wave", "per_camp", "per_map"]:
+		for axis in game.campaign.cfg.ramp[section]: game.campaign.cfg.ramp[section][axis] = 1.0
+	game.campaign.cfg.ramp.boss = {"hp": 1.0, "escort": 1.0}
 	var enemy_types: Dictionary = preload("res://scripts/enemy.gd").TYPES
 	for kind in {"normal": [1.0, 1.0, 1], "fast": [0.55, 1.65, 1], "brute": [2.6, 0.7, 3], "boss": [12.0, 0.55, 10]}:
 		var expected: Array = {"normal": [1.0, 1.0, 1], "fast": [0.55, 1.65, 1], "brute": [2.6, 0.7, 3], "boss": [12.0, 0.55, 10]}[kind]
@@ -33,4 +38,5 @@ func run(game, t) -> void:
 		var continuous := true
 		for gap in gaps: continuous = continuous and float(gap) <= game.ARMY_MAX_GAP
 		t.check(continuous, "wave %d: authored stream has no long pack gaps" % n)
+	game.campaign.cfg.ramp = ramp
 	t.finish()

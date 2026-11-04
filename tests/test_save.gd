@@ -152,7 +152,7 @@ func _armory_saves(t) -> void:
 	game.armory[3] = passive.duplicate(true)
 	game.base_tower_serial = 19
 	var raw: Dictionary = game.serialize()
-	t.check(int(raw.version) == 7, "armory saves use v7")
+	t.check(int(raw.version) == 8, "campaign saves use v8")
 	var expected: Array = game.armory.duplicate(true)
 	game = await t.fresh_game()
 	t.check(game.restore(JSON.parse_string(JSON.stringify(raw))), "v7 armory JSON restore")

@@ -81,6 +81,9 @@ func identity(id: String) -> Dictionary:
 func joined(id: String) -> bool:
 	return bool(traveling.get(id, {}).get("joined", false))
 
+func recruit_cost() -> int:
+	return int(Pools.data().recruitment.stones)
+
 func recruit_reason(id: String) -> String:
 	if not pending.is_empty():
 		return "merchant_pending"
@@ -88,14 +91,16 @@ func recruit_reason(id: String) -> String:
 		return "merchant_hidden"
 	if joined(id):
 		return "merchant_joined"
-	if game.stones < int(Pools.data().recruitment.stones):
+	if game.stones < recruit_cost():
 		return "merchant_stones"
 	return ""
 
 func recruit(id: String) -> bool:
-	if recruit_reason(id) != "":
+	var why: String = recruit_reason(id)
+	if why != "":
+		game.notify(preload("res://ui/i18n.gd").t(why))
 		return false
-	game.stones -= int(Pools.data().recruitment.stones)
+	game.stones -= recruit_cost()
 	_join(id)
 	game.changed.emit()
 	return true
@@ -150,7 +155,7 @@ func discover() -> void:
 		if not traveling.has(id):
 			traveling[id] = {"id": id, "cell": [poi.cell.x, poi.cell.y], "discovered_wave": completed_wave(), "expires_wave": completed_wave() + int(Packs.data().traveling.lifetime_waves), "archetype": Pools.archetype(game.seed_value, id), "joined": false, "offers": visit_stock(id)}
 			game.world_rt.content[id] = traveling[id]
-		if not stalls.has(id) and active(id) and not joined(id):
+		if not stalls.has(id) and active(id) and not joined(id) and remaining_waves(id) > 0:
 			_stall(id, poi.cell)
 	_update_stalls()
 
@@ -164,10 +169,13 @@ func on_wave_cleared() -> void:
 	for id in traveling:
 		if joined(str(id)):
 			_restock_joined(str(id))
-		elif completed_wave() >= int(traveling[id].expires_wave):
-			# leaving the road it settles in the castle instead of vanishing (user, 2026-11-04: "they leave the map,
-			# but they should stay as a panel"); its first restock follows its archetype's rule from here
-			_join(str(id))
+		elif remaining_waves(str(id)) == 0 and stalls.has(id):
+			# The road stall leaves; its page persists until the player explicitly pays to join.
+			stalls[id].queue_free()
+			stalls.erase(id)
+			var c: Array = traveling[id].cell
+			var cell := Vector2i(int(c[0]), int(c[1]))
+			if game.tower_at_cell(cell) == null: game.wb.release_cell(cell)
 	_update_stalls()
 	game.changed.emit()
 
@@ -185,7 +193,7 @@ func active(id: String) -> bool:
 	var m: Dictionary = traveling[id]
 	if joined(id):
 		return true
-	return completed_wave() < int(m.expires_wave) and game.cell_visible(Vector2i(int(m.cell[0]), int(m.cell[1])))
+	return game.cell_visible(Vector2i(int(m.cell[0]), int(m.cell[1])))
 
 func offers_for(id: String) -> Array:
 	if not active(id):
@@ -299,7 +307,7 @@ func _stall(id: String, cell: Vector2i) -> void:
 func _update_stalls() -> void:
 	for id in stalls:
 		if is_instance_valid(stalls[id]):
-			stalls[id].visible = active(id) and not joined(str(id))
+			stalls[id].visible = id == "castle" or (active(id) and not joined(str(id)) and remaining_waves(str(id)) > 0)
 
 func serialize() -> Dictionary:
 	return {"castle": castle.duplicate(true), "traveling": traveling.duplicate(true), "pending": pending.duplicate(true), "serial": serial}
@@ -338,7 +346,7 @@ func restore(blob: Dictionary, legacy := false) -> void:
 			game.world_rt.content[id] = traveling[id]
 	for id in traveling:
 		var c: Array = traveling[id].cell
-		if active(id) and not joined(str(id)):
+		if active(id) and not joined(str(id)) and remaining_waves(str(id)) > 0:
 			_stall(id, Vector2i(int(c[0]), int(c[1])))
 	_update_stalls()
 

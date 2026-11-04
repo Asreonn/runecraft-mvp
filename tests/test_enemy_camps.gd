@@ -5,8 +5,8 @@ const Probe := preload("res://tools/enemy_lane_probe.gd")
 func run(g, t) -> void:
 	t.context = "enemy_camps"
 	var camps = g.camps
-	# Every camp owns exactly five consecutive waves. Only the last slot repeats.
-	for n in range(1, camps.camps.size() * 5 + 11):
+	# Every camp owns exactly five consecutive waves. No final reserve refill.
+	for n in range(1, camps.last_wave() + 1):
 		var owner: int = mini((n - 1) / 5, camps.camps.size() - 1)
 		camps.prepare(n, g.wave_plan(n), true)
 		var active_count := 0
@@ -22,10 +22,13 @@ func run(g, t) -> void:
 		var initial: int = camps.inspect(owner).total
 		for i in g.wave_plan_count(n): camps.sent()
 		t.check(camps.active == -1 and camps.inspect(owner).total == initial - g.wave_plan_count(n), "wave %d: whole wave consumes only its camp" % n)
+		t.check(camps.inspect(owner).status == "waiting", "reserve exhaustion alone never destroys champion camp")
+		if n % 5 == 0: camps.champion_killed()
+		t.check(camps.finish_wave(), "wave resolves after champion gate")
 		t.check(camps.inspect(owner).status == ("destroyed" if n % 5 == 0 else "waiting"), "wave %d: destruction only at reserve exhaustion" % n)
 		if n % 5 == 0:
 			camps.preview(n + 1)
-			t.check(camps.owner(n + 1) == mini(owner + 1, camps.camps.size() - 1), "destruction advances next wave; final camp repeats")
+			t.check(camps.owner(n + 1) == mini(owner + 1, camps.camps.size() - 1), "destruction advances next wave; final camp stays empty")
 			if owner < camps.camps.size() - 1:
 				t.check(camps.inspect(owner).status == "destroyed" and not camps.nodes[owner].get_child(0).visible, "destroyed camp props remain removed")
 	# Real destruction tween, not only the next-wave reconstruction.
@@ -33,6 +36,7 @@ func run(g, t) -> void:
 	g.world_rt.vis.explore(camps.camps[0].cell); camps.update_visibility()
 	var effects: int = g.vfx.fx.size()
 	for i in g.wave_plan_count(5): camps.sent()
+	camps.champion_killed(); camps.finish_wave()
 	t.check(g.vfx.fx.size() == effects + 1 and camps.nodes[0].has_meta("collapse"), "explored camp emits dust and starts collapse")
 	await t.create_timer(0.7).timeout
 	t.check(is_equal_approx(camps.nodes[0].scale.y, 0.03) and not camps.nodes[0].get_child(0).visible and camps.at_cell(camps.camps[0].cell) == 0, "real collapse removes props; destroyed inspector stays selectable")
@@ -44,6 +48,7 @@ func run(g, t) -> void:
 			camps.prepare(5 if mode == "destroyed" else 1, g.wave_plan(5 if mode == "destroyed" else 1), mode != "waiting")
 			if mode == "destroyed":
 				for i in g.wave_plan_count(5): camps.sent()
+				camps.champion_killed(); camps.finish_wave()
 			g.selected_camp = 0
 			g.hud.camp_inspector.refresh()
 			var row: Dictionary = camps.inspect(0)
@@ -71,7 +76,7 @@ func run(g, t) -> void:
 	t.check(g.selected_camp == -1, "right click clears camp")
 	g.cam.global_transform = camera_transform
 	# Mid-chain save/load, both within a reserve and across a destruction boundary.
-	for completed in [3, 5, 13, 25, 30, 33]:
+	for completed in [3, 5, 13, 25]:
 		g.wave = completed; g.wave_state = "build"; camps.preview(completed + 1)
 		var reserves := []
 		for c in camps.camps: reserves.append(camps.inspect(c.id))
@@ -109,8 +114,9 @@ func run(g, t) -> void:
 	t.root.add_child(classic); classic.paused = true
 	classic.camps.prepare(5, classic.wave_plan(5), true)
 	for i in classic.wave_plan_count(5): classic.camps.sent()
+	classic.camps.champion_killed(); classic.camps.finish_wave()
 	t.check(classic.camps.inspect(0).status == "destroyed", "classic single camp destroys after five waves")
 	classic.camps.preview(6)
-	t.check(classic.camps.inspect(0).waves_left == 5 and classic.camps.inspect(0).status == "waiting", "classic final camp refills five waves")
+	t.check(classic.camps.inspect(0).waves_left == 0 and classic.camps.inspect(0).status == "destroyed", "classic final camp never refills")
 	t.root.remove_child(classic); classic.free()
 	t.finish()

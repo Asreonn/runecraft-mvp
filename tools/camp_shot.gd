@@ -1,6 +1,7 @@
 extends SceneTree
 ## HUD-free frames of the enemy camps (AQ10 camp dressing: gate on the road, tents beside it).
-##   gamescope --backend headless -w 1920 -h 1080 -- godot --path . --resolution 1920x1080 --script res://tools/camp_shot.gd -- --out DIR
+##   gamescope --backend headless -w 1920 -h 1080 -- godot --path . --resolution 1920x1080 --script res://tools/camp_shot.gd -- --out DIR [--next-map]
+## --next-map: first plays the map-won transition (AQ4) and shoots the new map's camps.
 
 var out := "tests/artifacts/camp_shot"
 
@@ -20,6 +21,12 @@ func _run() -> void:
 	await process_frame
 	var g = scene
 	DirAccess.make_dir_recursive_absolute(out)
+	if "--next-map" in OS.get_cmdline_user_args():
+		var before: int = g.campaign.map_seed()
+		await g._next_map()
+		for _f in 120:
+			await process_frame
+		print("CAMP_SHOT next map seed %d -> %d, map %d, nodes %d" % [before, g.campaign.map_seed(), int(g.campaign.run.get("map_index", 0)), get_node_count()])
 	g.hud.visible = false
 	for n in g.hud.get_children():
 		if n is CanvasItem:

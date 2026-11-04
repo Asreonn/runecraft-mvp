@@ -16,7 +16,7 @@ static func measure(g, n: int) -> Dictionary:
 	var stones := 0
 	for kind in schedule[0]:
 		counts[kind] += 1
-		hp += g.wave_hp(n) * float(Enemy.TYPES[kind].hp)
+		hp += g.wave_hp(n) * float(Enemy.TYPES[kind].hp) * g.campaign.multiplier(n, "hp", kind == "boss")
 		stones += int(Enemy.TYPES[kind].stones)
 	var times := []
 	var origins := []

@@ -61,7 +61,7 @@ func run(g, t) -> void:
 	m.castle.offers = [_offer("save_pack", "small")]
 	t.check(m.buy_offer("castle", "save_pack"), "open paid pack for save fixture")
 	var d: Dictionary = g.serialize()
-	t.check(int(d.version) == 7 and g.saves.check(d) == "", "v6 save including paid unopened pack validates")
+	t.check(int(d.version) == 8 and g.saves.check(d) == "", "v6 save including paid unopened pack validates")
 	_corrupt_saves(g, t, d)
 	var pending: Dictionary = m.pending.duplicate(true)
 	var merchant_state: Dictionary = m.serialize().duplicate(true)
@@ -141,9 +141,9 @@ func _traveling(g, t) -> void:
 	t.check(m.traveling[id] == state, "discovery timing stock and purchases survive round trip", "expected=" + var_to_str(state) + " actual=" + var_to_str(m.traveling[id]))
 	g.wave = int(state.expires_wave)
 	m.on_wave_cleared()
-	t.check(m.joined(id) and not m.offers_for(id).is_empty(), "after N road waves the merchant settles in the castle (AM18)")
+	t.check(not m.joined(id) and not m.offers_for(id).is_empty(), "after N road waves page remains and AQ8 paid recruitment is still required")
 	t.check(m.at_cell(poi.cell) == "", "departed traveling stall is hidden and unclickable")
-	t.check(m.offers_for(id) == state.offers, "the settled merchant keeps its road stock, prices and sold slots")
+	t.check(m.offers_for(id) == state.offers, "unjoined merchant page keeps road stock, prices and sold slots")
 	g.wave = int(state.expires_wave)
 	g.wave_state = "fighting"
 	t.check(m.active(id) and m.remaining_waves(id) == 1, "merchant remains through final wave until completion")

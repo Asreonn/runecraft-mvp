@@ -85,7 +85,7 @@ func run(g, t) -> void:
 		var m := fixture(g, id, archetype)
 		var original: Array = m.offers.duplicate(true)
 		var stones: int = g.stones
-		t.check(ms.recruit(id) and ms.joined(id) and g.stones == stones and m.offers == original, archetype + " free first contract preserves offers and currency")
+		t.check(ms.recruit(id) and ms.joined(id) and g.stones == stones - ms.recruit_cost() and m.offers == original, archetype + " paid contract preserves offers and charges stones once")
 		var before: Dictionary = g.serialize()
 		t.check(not ms.recruit(id) and g.serialize() == before, archetype + " cannot recruit twice")
 		g.wave = int(m.restock_wave) - 1
@@ -173,20 +173,29 @@ func run(g, t) -> void:
 	ms = g.merchants
 	t.check(ms.pending == legacy_paid and ms.confirm_pack([]), "old paid traveling pack options and keep count survive migration")
 	t.check(ms.traveling.pending_visitor.offers == old_offers and ms.recruit("pending_visitor") and ms.traveling.pending_visitor.offers == old_offers, "migration and recruitment retain old offers, prices and sold flags")
-	# Expired/hidden travelers cannot be recruited and no currency disappears.
+	# Expired road visitors retain their page and can explicitly pay to join.
 	var expired := fixture(g, "expired_fixture", "tower_smith")
 	expired.expires_wave = g.wave
 	before = g.serialize()
-	t.check(not ms.recruit("expired_fixture") and not ms.recruit("missing") and g.serialize() == before, "expired or unknown visitors cannot join")
-	# AM18: a visitor whose road time ends settles in the castle with its stock instead of vanishing
+	t.check(ms.recruit("expired_fixture") and not ms.recruit("missing") , "expired road visitor retains a paid page; unknown visitor cannot join")
+	# AQ8 supersedes AM18 free auto-join: road time ends, page stays, payment is explicit.
 	var leaving := fixture(g, "leaving_fixture", "runesmith")
 	leaving.expires_wave = g.wave + 1
 	var leaving_offers: Array = leaving.offers.duplicate(true)
 	var stones_before: int = g.stones
 	g.wave = int(leaving.expires_wave)
 	ms.on_wave_cleared()
-	t.check(ms.joined("leaving_fixture") and ms.active("leaving_fixture") and g.stones == stones_before, "a merchant leaving the road joins the castle for free")
-	t.check(ms.traveling.leaving_fixture.offers.size() == leaving_offers.size(), "the settled merchant keeps its stock")
+	t.check(not ms.joined("leaving_fixture") and ms.active("leaving_fixture") and g.stones == stones_before, "expired visitor keeps page without free auto-join")
+	t.check(ms.traveling.leaving_fixture.offers.size() == leaving_offers.size(), "unjoined merchant keeps stock until paid recruitment")
+	var poor := fixture(g, "poor_fixture", "runesmith")
+	g.stones = ms.recruit_cost() - 1
+	before = g.serialize()
+	t.check(ms.recruit_reason("poor_fixture") == "merchant_stones" and not ms.recruit("poor_fixture") and g.serialize() == before, "insufficient stones never joins or charges")
+	g.hud.merchant_panel.merchant_id = "poor_fixture"
+	g.hud.merchant_panel.refresh()
+	t.check(g.hud.merchant_panel.recruit_button.text.contains(str(ms.recruit_cost())) and g.hud.merchant_panel.recruit_button.tooltip_text == T.t("merchant_stones"), "join UI shows exact price and insufficient-stones reason")
+	g.stones = ms.recruit_cost()
+	t.check(ms.recruit("poor_fixture") and g.stones == 0, "exact joining price succeeds once")
 	for lang in ["en", "tr"]:
 		T.load_lang(lang)
 		t.check(Pools.data().archetypes.values().all(func(cfg): return T.has(str(cfg.name_key))) and T.has("merchant_recruit") and T.has("merchant_restock_in"), "merchant locale parity: " + lang)

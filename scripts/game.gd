@@ -46,6 +46,9 @@ var map: Dictionary
 var wb
 var world_kind := "large"               # "large" (64×64, fog, scout wisp) or "classic" (22×14, no fog)
 var world_size := 0                      # 0 = data/world_v1.json
+var campaign
+var _world_nodes: Array[Node] = []
+var _map_worker: Thread = null
 var world_rt = null                      # world_runtime.gd in the large world
 var combat
 var vfx
@@ -162,6 +165,10 @@ func _ready() -> void:
 		var lw: Dictionary = loaded.get("world", {}) if loaded.get("world") is Dictionary else {}
 		world_kind = str(lw.get("kind", "classic"))     # v1/v2 saves were made on the classic map
 		world_size = int(lw.get("size", 0))
+	campaign = preload("res://scripts/world/campaign.gd").new(self)
+	campaign.run.seed = seed_value
+	if loaded != null and loaded.get("run") is Dictionary:
+		campaign.restore(loaded.run)
 	_build_world()
 	lanes = preload("res://scripts/enemy_lanes.gd").new(self)
 	camps = preload("res://scripts/enemy_camps.gd").new(self)
@@ -192,6 +199,13 @@ func _ready() -> void:
 		get_tree().create_timer(secs, true, false, true).timeout.connect(get_tree().quit)
 
 
+func _exit_tree() -> void:
+	# Scene reload/quit never leaves a worker using script state after its owner is gone.
+	if _map_worker != null and _map_worker.is_started():
+		_map_worker.wait_to_finish()
+	_map_worker = null
+
+
 func _parse_args(a: PackedStringArray) -> Dictionary:
 	var out := {}
 	var i := 0
@@ -208,16 +222,17 @@ func _parse_args(a: PackedStringArray) -> Dictionary:
 
 # ------------------------------------------------------------------ world
 
-func _build_world() -> void:
+func _build_world(prepared: Dictionary = {}) -> void:
+	var before: Array[Node] = get_children()
 	wb = WorldBuilder.new()
 	if world_kind == "large":
 		world_rt = WorldRuntime.new(self, world_size)
 		world_size = world_rt.size
-		map = world_rt.generate(seed_value)
+		map = prepared if not prepared.is_empty() else world_rt.generate(seed_value)
 		world_rt.make_visibility(map)
 		wb.build(map, self, world_rt.vis)
 	else:
-		map = MapGen.generate(seed_value, 22, 14)
+		map = prepared if not prepared.is_empty() else MapGen.generate(seed_value, 22, 14)
 		wb.build(map, self)
 	_setup_env()
 	vfx = VfxScript.new()
@@ -240,6 +255,7 @@ func _build_world() -> void:
 	cover_ov = Overlay.new(); add_child(cover_ov)
 	drop_ov = Overlay.new(); add_child(drop_ov)
 	drop_ov.pulse_amp = 0.45
+	_world_nodes = get_children().filter(func(n): return not before.has(n))
 
 
 func _setup_env() -> void:
@@ -412,7 +428,7 @@ func element_color(el: String, which := "mid") -> Color:
 ## Game speed only scales the simulation (enemies, towers, combat, world VFX). Engine.time_scale stays 1,
 ## so the HUD, craft table, camera and tweens always run in real time.
 func time_mult() -> float:
-	return 0.0 if paused or wave_state == "lost" else speed
+	return 0.0 if paused or wave_state in ["lost", "travel"] else speed
 
 
 func _process(real_dt: float) -> void:
@@ -509,16 +525,96 @@ func _waves(dt: float) -> void:
 			if enemies.is_empty():
 				wave_state = "build"
 				countdown = 15.0
-				camps.preview(wave + 1)
+				if not camps.finish_wave():
+					wave -= 1
+					camps.preview(wave + 1)
+					notify(T.t("campaign_boss_retry"))
+					changed.emit()
+					return
 				economy.on_wave_cleared()
 				merchants.on_wave_cleared()
 				var reward := wave_clear_reward(wave)
 				add_mana(reward, wb.castle_pos, "wave_clear")
+				if wave >= camps.last_wave():
+					wave_state = "travel"
+					if hud != null:
+						hud.veil.visible = true
+						var focus: Control = get_viewport().gui_get_focus_owner()
+						if focus != null: focus.release_focus()
+					notify(T.t("campaign_won", {"n": campaign.run.map_index}))
+					_next_map.call_deferred()
+					changed.emit()
+					return
+				camps.preview(wave + 1)
 				if world_rt != null:
 					world_rt.update_rift()
 				notify(T.t("msg_wave_cleared_reward", {"n": wave, "reward": reward}))
 				changed.emit()
 
+
+
+## A short victory beat, then release the old map before allocating the next one.
+func _next_map() -> void:
+	await get_tree().create_timer(1.0).timeout
+	campaign.run.carry = {"mana": mana, "stones": stones, "artifacts": []} # future artifact hook
+	campaign.run.map_index = int(campaign.run.map_index) + 1
+	seed_value = campaign.map_seed()
+	# One CPU worker computes pure map data while the main thread keeps the victory HUD responsive.
+	# No scene nodes, GLBs, resources or shared RNG enter the worker.
+	var started: int = Time.get_ticks_usec()
+	_map_worker = Thread.new()
+	var generate: Callable = preload("res://scripts/world/world_gen.gd").generate.bind(seed_value, world_size, world_size, int(world_rt.apron)) if world_rt != null else MapGen.generate.bind(seed_value, 22, 14)
+	var prepared: Dictionary = {}
+	if _map_worker.start(generate) == OK:
+		while _map_worker.is_alive(): await get_tree().process_frame
+		prepared = _map_worker.wait_to_finish()
+	_map_worker = null
+	campaign.generation_ms = (Time.get_ticks_usec() - started) / 1000.0
+	if not prepared.is_empty() and world_rt != null: prepared["_staged_terrain"] = true
+	wave = 0 # merchant setup must roll the new map's wave-zero stock
+	rebuild_map(prepared)
+	wave_state = "travel"
+	var terrain_started: int = Time.get_ticks_usec()
+	if world_rt != null:
+		while not wb.terrain.ready_for_play: await get_tree().process_frame
+		campaign.max_terrain_slice_ms = wb.terrain.max_setup_slice_ms
+	campaign.terrain_ms = (Time.get_ticks_usec() - terrain_started) / 1000.0
+	wave = 0
+	now = 0.0
+	next_eid = 0
+	next_tid = 0
+	passive_pack_serial = 0
+	wave_state = "build"
+	countdown = 20.0
+	if hud != null: hud.veil.visible = false
+	castle_hp = castle_max
+	camps.preview(1)
+	notify(T.t("campaign_started", {"n": campaign.run.map_index}))
+	changed.emit()
+
+## Also used when restoring a save of a different campaign map to an existing game.
+func rebuild_map(prepared: Dictionary = {}) -> void:
+	var started: int = Time.get_ticks_usec()
+	_clear_run()
+	_drop_ghost(null)
+	hovered_tower = null
+	drop_tower = null
+	_cover_sig = -1
+	_cover_cells.clear()
+	for node in camps.nodes + merchants.stalls.values() + _world_nodes:
+		if is_instance_valid(node):
+			remove_child(node)
+			node.free()
+	_world_nodes.clear()
+	world_rt = null
+	_build_world(prepared)
+	lanes = preload("res://scripts/enemy_lanes.gd").new(self)
+	camps = preload("res://scripts/enemy_camps.gd").new(self)
+	merchants = Merchants.new(self)
+	merchants.setup()
+	if hud != null:
+		hud.merchant_panel.merchant_id = "castle"
+	campaign.rebuild_ms = (Time.get_ticks_usec() - started) / 1000.0
 
 func wave_clear_reward(n: int) -> float:
 	var reward: Dictionary = spec.economy.wave_clear_mana
@@ -582,10 +678,10 @@ func wave_schedule(n: int) -> Array:
 		for j in take:
 			kinds.append(k)
 			gaps.append(minf(inner, ARMY_MAX_GAP))
-	if n % 5 == 0:
+	if campaign.boss_wave(n):
 		kinds.append("boss")
 		gaps.append(ARMY_MAX_GAP)
-	return [kinds, gaps]
+	return campaign.schedule(n, kinds, gaps)
 
 
 func wave_hp(n: int) -> float:
@@ -609,7 +705,7 @@ func remaining() -> int:
 
 ## Same count as wave_plan(n).size(), without building the list.
 func wave_plan_count(n: int) -> int:
-	return roundi(mini(6 + n * 2, 34) * pace("enemy_count")) + (1 if n % 5 == 0 else 0)
+	return roundi(roundi(mini(6 + n * 2, 34) * pace("enemy_count")) * campaign.multiplier(n, "count")) + (1 if campaign.boss_wave(n) else 0)
 
 
 ## Admission API for custom streams; blocked troops stay queued by the caller.
@@ -626,7 +722,7 @@ func _spawn(kind: String, entry := -1.0, lane_id := 99) -> void:
 	var e := Node3D.new()
 	e.set_script(EnemyScript)
 	add_child(e)
-	e.setup(next_eid, kind, wave_hp(wave), wb.curve)
+	e.setup(next_eid, kind, wave_hp(wave) * campaign.multiplier(wave, "hp", kind == "boss"), wb.curve)
 	next_eid += 1
 	e.s = entry if entry >= 0.0 else (world_rt.entry_s(wave) if world_rt != null else 0.0)
 	if lane_id == 99:
@@ -643,6 +739,7 @@ func _spawn(kind: String, entry := -1.0, lane_id := 99) -> void:
 
 
 func on_enemy_killed(e) -> void:
+	if e.kind == "boss": camps.champion_killed()
 	add_mana(float(spec.economy.mana_per_kill), e.global_position, "kill")
 	add_stones(int(e.stones), e.global_position)
 
@@ -1012,6 +1109,7 @@ func sell_tower(t) -> bool:
 ## One owner for world clicks (the HUD's full-screen world_input and _unhandled_input both call it).
 ## Left: build / select. Right: cancel the build mode or selection; with nothing to cancel, send the scout wisp.
 func world_click(button: int, screen_pos: Vector2) -> void:
+	if wave_state == "travel": return
 	if not merchants.pending.is_empty():
 		return
 	var c = mouse_cell_at(screen_pos)
@@ -1042,6 +1140,7 @@ func center_on_castle() -> void:
 
 
 func _unhandled_input(ev: InputEvent) -> void:
+	if wave_state == "travel": return
 	if ev is InputEventMouseButton and ev.pressed:
 		if ev.button_index in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT]:
 			world_click(ev.button_index, ev.position)
@@ -1167,7 +1266,7 @@ func load_game(path := SAVE_PATH) -> bool:
 		return false
 	var dw: Dictionary = d.get("world", {}) if d.get("world") is Dictionary else {}
 	var same_world: bool = str(dw.get("kind", "classic")) == world_kind and (world_rt == null or int(dw.get("size", 0)) == world_rt.size)
-	if int(d.seed) == seed_value and same_world:
+	if int(d.seed) == seed_value and same_world and int(d.get("run", {}).get("map_index", 1)) == int(campaign.run.map_index):
 		_clear_run()
 		return saves.restore(d)
 	pending_load = d

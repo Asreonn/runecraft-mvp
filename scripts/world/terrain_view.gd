@@ -9,6 +9,8 @@ const GLB := preload("res://scripts/glb.gd")
 const WB := preload("res://scripts/world_builder.gd")
 const CHUNK := 16
 
+var ready_for_play: bool = false
+var max_setup_slice_ms: float = 0.0
 var _vis: RefCounted
 var _cells: Dictionary = {}            # cell -> Array of [rel, Transform3D, small: bool]
 var _mesh_cache: Dictionary = {}       # rel -> Array of [Mesh, local Transform3D]
@@ -33,6 +35,10 @@ func setup(m: Dictionary, vis: RefCounted) -> void:
 	_chunk_batches.clear()
 	draw_calls = 0
 	instances = 0
+	ready_for_play = false
+	if bool(m.get("_staged_terrain", false)):
+		_populate_staged.call_deferred(m)
+		return
 	for t in m.tiles + m.get("apron_tiles", []):
 		_add(t.cell, "tiles/%s.glb" % t.id, Transform3D(Basis(Vector3.UP, t.rot * PI * 0.5), WB.cell_to_world(t.cell)), false)
 	for p in m.props + m.get("apron_props", []):
@@ -40,6 +46,34 @@ func setup(m: Dictionary, vis: RefCounted) -> void:
 	_vis.take_dirty_chunks("terrain")      # register
 	for k in _vis.chunks():
 		_rebuild(k)
+	ready_for_play = true
+
+
+## Map transitions populate batches over frames; normal boot/restore keeps the synchronous API.
+func _populate_staged(m: Dictionary) -> void:
+	var started: int = Time.get_ticks_usec()
+	var count: int = 0
+	for t in m.tiles + m.get("apron_tiles", []):
+		_add(t.cell, "tiles/%s.glb" % t.id, Transform3D(Basis(Vector3.UP, t.rot * PI * 0.5), WB.cell_to_world(t.cell)), false)
+		count += 1
+		if count % 512 == 0:
+			max_setup_slice_ms = maxf(max_setup_slice_ms, (Time.get_ticks_usec() - started) / 1000.0)
+			await get_tree().process_frame
+			started = Time.get_ticks_usec()
+	for p in m.props + m.get("apron_props", []):
+		_add(p.cell, "props/%s.glb" % p.id, Transform3D(Basis(Vector3.UP, p.rot * PI * 0.5), WB.prop_position(p)), not p.large)
+		count += 1
+		if count % 512 == 0:
+			max_setup_slice_ms = maxf(max_setup_slice_ms, (Time.get_ticks_usec() - started) / 1000.0)
+			await get_tree().process_frame
+			started = Time.get_ticks_usec()
+	_vis.take_dirty_chunks("terrain")
+	for k in _vis.chunks():
+		_rebuild(k)
+		max_setup_slice_ms = maxf(max_setup_slice_ms, (Time.get_ticks_usec() - started) / 1000.0)
+		await get_tree().process_frame
+		started = Time.get_ticks_usec()
+	ready_for_play = true
 
 
 func _add(c: Vector2i, rel: String, xf: Transform3D, small: bool) -> void:
@@ -49,6 +83,7 @@ func _add(c: Vector2i, rel: String, xf: Transform3D, small: bool) -> void:
 
 
 func process_terrain() -> void:
+	if not ready_for_play: return
 	if not _vis.has_dirty_chunks("terrain"):
 		return
 	var todo := {}

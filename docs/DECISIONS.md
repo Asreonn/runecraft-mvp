@@ -634,3 +634,50 @@ Dalga ortası `serialize()` son tamamlanan dalgayı kaydeder; yarım çatışmay
 kesilmiş dalgayı tekrar oynatır. Disk kaydı hâlâ yalnız dalgalar arasındadır.
 Godot'a özgü kamp/trafik/VFX katmanı değişmiştir; ortak mekanik spec ve Python
 referansındaki rün sayıları değişmemiştir.
+
+
+### AQ3–AQ6 / AQ8–AQ9 — Keşif bedeli ve ardışık haritalar (2026-11-04, c1 çalışma kopyası)
+
+**Kullanıcı kararı:** Işığın hareketi mana harcar; her kampın beşinci dalgası
+şampiyon dövüşüdür. Son kamp yıkılınca aynı karo seti ve üreticiyle başka haritaya
+doğrudan geçilir. Kamplar kendi içlerinde, birbirlerine ve haritaya göre zorlaşır.
+Yalnız artefaktlar taşınacak; artefakt sistemi henüz olmadığından şimdilik mana ve
+mana taşı da taşınır. Tüccara katılım ücretlidir. Q7 gelir azaltma önerisi geçersizdir:
+keşif giderine rağmen harcanabilir mana artırılır.
+
+**Uygulandı; sayı seçimi geçici:** `world_v1.json probe.mana_per_tile = 2`.
+Hareket edilen gerçek mesafe ödenir; kısmi uçuşta cüzdan sıfırda durur, hedef
+iptal edilir ve EN/TR bildirim çıkar. Hedefte mevcut mana sayı efekti toplam
+rotanın tahmini bedelini gösterir. Yenilenme 1,5 → 2,5/sn; dalga temizleme
+40 + 5n → 65 + 7n; öldürme ve Mana rünü katsayıları aynı kalır.
+
+`campaign.ramp`: kamp içi HP ×1,04 / adet ×1,01; kamp başına HP ×1,08 /
+adet ×1,02; harita başına HP ×1,60 / adet ×1,08; şampiyon HP ×1,20 /
+son dalga eskortu ×1,10. Bunlar temel dalga/HP sayılarına ek katmandır; AP
+savaş ayarı ayrı kalır. Haritada dalga numarası yeniden 1'den başlar; yeni harita
+öncekinin başlangıcından zor, sonundan kolaydır. Şampiyon ölmeden ve tüm ordu
+bitmeden kamp yıkılmaz. Kaçan şampiyonun son dalgası aynı kamp üzerinden yeniden
+çağrılır; temizleme ödülü verilmez. Kale normal kaçak hasarını korur.
+
+AQ4, AN9'un **son kampı tekrar doldurma** seçimini geçersiz kılar. Harita tohumu
+`(run.seed + (map_index-1)*104729) mod 2147483647` olur. Yeni haritada kurulmuş
+kuleler, envanter/cephanelik rünleri, gövdeler/pasifler, craft, keşif ve tüccarlar
+sıfırlanır; başlangıç kale sağlığı ve sayaçlar yenilenir. Para aynen kalır;
+`run.carry.artifacts = []` geleceğe ayrılmış boş kancadır. Envanterin taşınmaması,
+kullanıcının yalnız artefakt + geçici para aktarımı sözünün varsayılan yorumudur.
+
+**Kayıt v8:** run tohumu, harita indeksi ve boş taşıma alanı eklenir. Eski v1–v7
+kayıtları aynı tohum/haritada **harita 1** olarak açılır; yükleme sırasında sahip
+olunan hiçbir eşya veya para silinmez. Eski sonsuz dalga kaydı da korunur; sonraki
+başarılı temizlemede harita zincirine girer. Disk kaydı geçiş sırasında kapalıdır.
+
+**Tüccar:** Katılım 12 taş; yetersizlikte `merchant_stones`, düğmede fiyat.
+AQ8, AM8'in ücretsiz ilk katılımını ve AM18'in ücretsiz otomatik yerleşmesini
+geçersiz kılar. Süresi dolan yol tezgâhı gizlenir; keşfedilmiş sayfası ve stoğu
+kalır, oyuncu açıkça ödeme yapınca kalıcı katılım/yenileme başlar. Eski kayıtta
+zaten katılmış tüccardan geriye dönük ücret alınmaz.
+
+**Referans sınırı:** Kamp/harita/keşif Godot dünya katmanıdır; Python savaş
+referansında dünya veya dalga-sonu ekonomi modeli bulunmaz. İkisi aynı mechanics
+JSON'unu okumaya devam eder; rün katsayıları ve derleyici değişmez. Render/GPU
+kabulü Claude'da yapılır. Ölçümler ve açık savaş dengesi sınırı görev raporundadır.

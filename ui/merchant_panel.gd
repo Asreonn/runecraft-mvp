@@ -342,7 +342,10 @@ func refresh() -> void:
 		section.visible = castle and str(section.get_meta("catalogue_kind", "")) in Pools.definition("castle").catalogue
 	var recruited: bool = ms.joined(merchant_id)
 	recruit_button.visible = not castle and not recruited
-	recruit_button.disabled = ms.recruit_reason(merchant_id) != ""
+	recruit_button.text = T.t("merchant_recruit_price", {"n": ms.recruit_cost()})
+	var recruit_why: String = ms.recruit_reason(merchant_id)
+	recruit_button.disabled = recruit_why != ""
+	recruit_button.tooltip_text = T.t(recruit_why) if recruit_why != "" else ""
 	_identity_icon.texture = V8.tex(str(ms.identity(merchant_id).icon))
 	lifetime.text = T.t("v8_restock") if castle else T.t("merchant_restock_in", {"n": ms.restock_in(merchant_id)}) if recruited else ""
 	var stock: Array = ms.offers_for(merchant_id)

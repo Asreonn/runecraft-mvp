@@ -10,6 +10,10 @@ var target := Vector2.ZERO
 var speed := 5.0                       # tiles / s (simulation time: follows game speed and pause)
 var sight_radius := 3.5
 var height := 1.9
+var mana_per_tile: float = 0.0
+var mana_spent: float = 0.0
+var tiles_flown: float = 0.0
+const T = preload("res://ui/i18n.gd")
 var _since_reveal := 0.0
 var _step := 0.5
 var _core: MeshInstance3D
@@ -26,6 +30,7 @@ func setup(g, start: Vector2, cfg: Dictionary) -> void:
 	sight_radius = float(cfg.get("sight_radius", sight_radius))
 	height = float(cfg.get("height", height))
 	_step = float(cfg.get("reveal_step_tiles", _step))
+	mana_per_tile = maxf(0.0, float(cfg.get("mana_per_tile", 0.0)))
 	_core = _cube(0.34, Color("#BFF4FF"), 3.2)
 	_halo = _cube(0.62, Color("#7FD3FF"), 1.2, 0.28)
 	var light := OmniLight3D.new()
@@ -73,8 +78,18 @@ func _cube(s: float, c: Color, glow: float, alpha := 1.0) -> MeshInstance3D:
 func command(c: Vector2i) -> void:
 	var sz: Vector2i = game.map.size
 	target = Vector2(clampi(c.x, 0, sz.x - 1), clampi(c.y, 0, sz.y - 1))
+	_update_marker(true)
+
+
+func _update_marker(show_price: bool) -> void:
 	_marker.visible = target.distance_to(pos) > 0.05
 	_marker.global_position = game.cell_world(Vector2i(target)) + Vector3(0, 0.06, 0)
+	if _marker.visible and show_price:
+		game.vfx.float_text(_marker.global_position + Vector3(0, 0.5, 0), "−%d" % ceili(trip_cost()), Color("#7FD3FF"), 28)
+
+
+func trip_cost() -> float:
+	return pos.distance_to(target) * mana_per_tile
 
 
 func moving() -> bool:
@@ -87,7 +102,17 @@ func step(dt: float) -> Array[Vector2i]:
 	if moving() and dt > 0.0:
 		var d := pos.distance_to(target)
 		var mv := minf(d, speed * dt)
+		var affordable: float = maxf(0.0, game.mana) / mana_per_tile if mana_per_tile > 0.0 else INF
+		var stopped: bool = affordable < mv
+		mv = minf(mv, affordable)
 		pos = pos.move_toward(target, mv)
+		var cost: float = mv * mana_per_tile
+		game.mana = maxf(0.0, game.mana - cost)
+		mana_spent += cost
+		tiles_flown += mv
+		if stopped:
+			target = pos
+			game.notify(T.t("probe_no_mana"))
 		_since_reveal += mv
 		if _since_reveal >= _step or not moving():
 			_since_reveal = 0.0
@@ -115,7 +140,7 @@ func _place() -> void:
 
 
 func serialize() -> Dictionary:
-	return {"pos": [pos.x, pos.y], "target": [target.x, target.y]}
+	return {"pos": [pos.x, pos.y], "target": [target.x, target.y], "mana_spent": mana_spent, "tiles_flown": tiles_flown}
 
 
 func restore(d: Variant) -> void:
@@ -123,5 +148,8 @@ func restore(d: Variant) -> void:
 		var sz: Vector2i = game.map.size
 		pos = Vector2(clampf(float(d.pos[0]), 0, sz.x - 1), clampf(float(d.pos[1]), 0, sz.y - 1))
 		target = pos
+		mana_spent = maxf(0.0, float(d.get("mana_spent", 0.0)))
+		tiles_flown = maxf(0.0, float(d.get("tiles_flown", 0.0)))
 		if d.get("target") is Array and d.target.size() == 2:
-			command(Vector2i(roundi(float(d.target[0])), roundi(float(d.target[1]))))
+			target = Vector2(clampf(float(d.target[0]), 0, sz.x - 1), clampf(float(d.target[1]), 0, sz.y - 1))
+		_update_marker(false)

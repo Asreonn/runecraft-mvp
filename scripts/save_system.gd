@@ -5,6 +5,7 @@ const T := preload("res://ui/i18n.gd")
 ## seed. Saving is only allowed between waves (build phase), so a load always resumes at a clean "next wave"
 ## point — no wave can be skipped or replayed for extra resources. `serialize()` itself works at any time: during
 ## a wave it records the last completed wave (the interrupted wave would be played again).
+## Format version 8 adds run seed, map index and the empty artifact carry hook.
 ## Format version 7 separates rune inventory and armory; migrated overflow is preserved.
 ## Format version 6 adds merchant stock, lifetime, paid pack escrow and tower body inventory.
 ## Format version 5 preserves selected donor ability (`pick`); absent picks remain legacy.
@@ -13,7 +14,7 @@ const T := preload("res://ui/i18n.gd")
 ## block: they were made on the classic 22×14 map and load on it (explicit migration). Corrupt / unknown / incomplete files are
 ## rejected without touching the running game.
 
-const VERSION := 7
+const VERSION := 8
 const REQUIRED := ["seed", "wave", "mana", "stones", "castle_hp", "inventory", "towers"]
 
 var game
@@ -32,6 +33,7 @@ func serialize() -> Dictionary:
 			"attacks": t.attacks})
 	var mid_wave: bool = game.wave_state in ["spawning", "fighting"]
 	return {"version": VERSION, "game": "runecraft-mvp", "seed": game.seed_value,
+		"run": game.campaign.serialize(),
 		"wave": game.wave - 1 if mid_wave else game.wave,
 		"mana": game.mana, "stones": game.stones, "castle_hp": game.castle_hp,
 		"countdown": game.countdown if not mid_wave else 20.0,
@@ -50,6 +52,11 @@ func check(d) -> String:
 	var v := int(d.get("version", 0))
 	if v < 1 or v > VERSION:
 		return "unsupported save version %s" % str(d.get("version", "?"))
+	if v >= 8:
+		if not preload("res://scripts/world/campaign.gd").check_blob(d.get("run")):
+			return "damaged campaign"
+		var expected_seed: int = posmod(int(d.run.seed) + (int(d.run.map_index) - 1) * 104729, 2147483647)
+		if int(d.get("seed", -1)) != expected_seed: return "campaign seed mismatch"
 	for k in REQUIRED:
 		if not d.has(k):
 			return "missing '%s'" % k
@@ -229,7 +236,7 @@ static func ints(v):
 
 
 func save(path: String) -> bool:
-	if game.wave_state in ["spawning", "fighting"]:
+	if game.wave_state in ["spawning", "fighting", "travel"]:
 		game.notify(T.t("save_between_waves"))
 		return false
 	if game.wave_state == "lost":
@@ -271,6 +278,12 @@ func read(path: String):
 func restore(d: Dictionary) -> bool:
 	if check(d) != "":
 		return false
+	var old_index: int = int(game.campaign.run.map_index)
+	var other_seed: bool = game.seed_value != int(d.seed)
+	game.seed_value = int(d.seed)
+	game.campaign.restore(d.get("run", {}) if int(d.version) >= 8 else {})
+	if other_seed or old_index != int(game.campaign.run.map_index):
+		game.rebuild_map()
 	game.merchants.pending = {}
 	game.next_tid = 0
 	game.wave = int(d.wave)

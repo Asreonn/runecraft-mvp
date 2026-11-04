@@ -4,10 +4,64 @@
   "size": 64,
   "apron": 24,
   "start_reveal_radius": 7.5,
-  "probe": {"speed_tiles_s": 5.0, "sight_radius": 3.5, "height": 1.9, "reveal_step_tiles": 0.5},
+  "probe": {
+    "speed_tiles_s": 5.0,
+    "sight_radius": 3.5,
+    "height": 1.9,
+    "reveal_step_tiles": 0.5,
+    "mana_per_tile": 2.0
+  },
   "entry": {
     "note": "Distance (path tiles, measured back from the castle) where enemies of a wave enter. Exploration never changes it; only the wave number (progress) does.",
-    "stages": [[1, 24], [4, 34], [7, 46], [10, 60], [14, 76], [18, 96]]
+    "stages": [
+      [
+        1,
+        24
+      ],
+      [
+        4,
+        34
+      ],
+      [
+        7,
+        46
+      ],
+      [
+        10,
+        60
+      ],
+      [
+        14,
+        76
+      ],
+      [
+        18,
+        96
+      ]
+    ]
   },
-  "fog": {"towers_target_explored_only": true}
+  "fog": {
+    "towers_target_explored_only": true
+  },
+  "campaign": {
+    "ramp": {
+      "per_wave": {
+        "hp": 1.04,
+        "count": 1.01
+      },
+      "per_camp": {
+        "hp": 1.08,
+        "count": 1.02
+      },
+      "per_map": {
+        "hp": 1.6,
+        "count": 1.08
+      },
+      "boss": {
+        "hp": 1.2,
+        "escort": 1.1
+      }
+    },
+    "note": "AQ: local waves reset on each map; these provisional multipliers compose with base combat numbers."
+  }
 }

@@ -553,6 +553,16 @@
     "MeteorCall": "MeteorCall"
   },
   "ui": {
+    "probe_no_mana": "Işık durdu — mana yetmedi.",
+    "merchant_recruit_price": "Katıl · {n} ◆",
+    "campaign_plaque": "Harita {map} · Dalga {wave}",
+    "campaign_boss": "Boss",
+    "campaign_boss_banner": "Kamp {n} şampiyonu",
+    "campaign_won": "Harita {n} kazanıldı!",
+    "campaign_started": "Harita {n}",
+    "campaign_next_map": "Sonraki harita",
+    "campaign_boss_retry": "Şampiyon kaçtı. Kampı yıkmak için onu yen.",
+
     "camp_name": "Düşman kampı {n}",
     "camp_none": "Yok",
     "camp_wave": "Dalga {n}",

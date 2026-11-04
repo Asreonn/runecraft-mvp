@@ -1,5 +1,5 @@
 extends RefCounted
-## One camp owns five complete waves, nearest castle first. The final camp refills in five-wave cycles.
+## One camp owns five waves, nearest castle first. Its champion must die before destruction.
 ## Reserves are derived from the unchanged wave plan; exploration never changes ownership.
 const WAVES_PER_CAMP := 5
 const Rules := preload("res://scripts/world/world_rules.gd")
@@ -11,6 +11,7 @@ var camps: Array = []
 var nodes: Array = []
 var current_wave := 0
 var active := -1
+var boss_dead: bool = false
 
 func _init(g) -> void:
 	game = g
@@ -32,9 +33,30 @@ func _init(g) -> void:
 		n.name = "EnemyCamp%d" % (idx + 1)
 		n.position = p
 		game.add_child(n)
-		camps[idx]["cells"] = Dressing.build(game, n, float(e.s), c)   # gate on the road, tents beside (AQ10)
+		camps[idx]["cells"] = _setup_props(n, float(e.s), c)
 		nodes.append(n)
 	preview(1)
+
+## Camp art (AQ10): gate across the road, tents / fire / crates beside it (scripts/camp_dressing.gd). Returns the cells
+## it took from `buildable`; reserve and victory logic have no model dependency.
+func _setup_props(n: Node3D, s: float, c: Vector2i) -> Array:
+	return Dressing.build(game, n, s, c)
+
+func last_wave() -> int:
+	return camps.size() * WAVES_PER_CAMP
+
+func finish_wave() -> bool:
+	var id: int = owner(current_wave)
+	if current_wave % WAVES_PER_CAMP == 0:
+		for e in game.enemies:
+			if e.alive and not e.leaked: return false
+		if not boss_dead: return false
+		if not camps[id].troops.is_empty(): return false
+		_destroy(id)
+	return true
+
+func champion_killed() -> void:
+	if current_wave % WAVES_PER_CAMP == 0: boss_dead = true
 
 func owner(n: int) -> int:
 	return mini((maxi(1, n) - 1) / WAVES_PER_CAMP, camps.size() - 1)
@@ -43,11 +65,11 @@ func plan(n: int) -> Array:
 	return [owner(n)]
 
 func reserve_start(id: int, n: int) -> int:
-	# Only the final camp repeats. All nearer camps stay destroyed permanently.
-	return (maxi(id, (maxi(1, n) - 1) / WAVES_PER_CAMP) if id == camps.size() - 1 else id) * WAVES_PER_CAMP + 1
+	return id * WAVES_PER_CAMP + 1
 
 func prepare(n: int, troops: Array, sending: bool) -> void:
 	current_wave = maxi(1, n)
+	boss_dead = false
 	var selected := owner(current_wave)
 	active = selected if sending else -1
 	for c in camps:
@@ -58,8 +80,8 @@ func prepare(n: int, troops: Array, sending: bool) -> void:
 		c.waves_left = maxi(0, int(c.end_wave) - maxi(first, current_wave) + 1)
 		for wave in range(maxi(first, current_wave), int(c.end_wave) + 1):
 			c.troops.append_array(troops if wave == current_wave else game.wave_plan(wave))
-		c.status = "destroyed" if id < selected else ("attacking" if sending and id == selected else "waiting")
-		if id < selected:
+		c.status = "destroyed" if id < selected or first < current_wave - WAVES_PER_CAMP + 1 else ("attacking" if sending and id == selected else "waiting")
+		if c.status == "destroyed":
 			c.waves_left = 0
 			c.troops.clear()
 		_sync_props(id)
@@ -121,8 +143,7 @@ func sent() -> void:
 		c.waves_left -= 1
 		var id := active
 		active = -1
-		if c.troops.is_empty(): _destroy(id)
-		else: c.status = "waiting"
+		c.status = "waiting"
 
 func inspect(id: int) -> Dictionary:
 	if id < 0 or id >= camps.size():
@@ -134,7 +155,7 @@ func inspect(id: int) -> Dictionary:
 	var next := mini(id + 1, camps.size() - 1)
 	return {"name": T.t("camp_name", {"n": id + 1}), "wave": current_wave,
 		"counts": counts, "total": c.troops.size(), "status": c.status, "waves_left": c.waves_left,
-		"next": T.t("camp_name", {"n": next + 1})}
+		"next": T.t("campaign_next_map") if id == camps.size() - 1 else T.t("camp_name", {"n": next + 1})}
 
 ## Saves remain between waves. This is the deterministic next-wave reserve, including for interrupted snapshots.
 func serialize(completed_wave: int) -> Dictionary:

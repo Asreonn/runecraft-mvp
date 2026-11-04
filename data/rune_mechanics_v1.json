@@ -518,7 +518,7 @@
    "formula": "see economy.shop (multiplicative)",
    "superseded": "4 + 2*(n-1) (until 2026-10-31)"
   },
-  "mana_regen_per_s": 1.5,
+  "mana_regen_per_s": 2.5,
   "mana_per_kill": 8,
   "stones_per_kill": {
    "normal": 1,
@@ -548,8 +548,8 @@
    "tower_price_max_mult": 3.0
   },
   "wave_clear_mana": {
-   "base": 40,
-   "per_wave": 5
+   "base": 65,
+   "per_wave": 7
   }
  },
  "craft_ui": {

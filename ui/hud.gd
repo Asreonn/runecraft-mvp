@@ -517,7 +517,15 @@ func _update_live(dt: float) -> void:
 	shown_mana = lerpf(shown_mana, game.mana, clampf(dt * 8.0, 0.0, 1.0)) if dt > 0 else game.mana
 	shown_stones = lerpf(shown_stones, float(game.stones), clampf(dt * 8.0, 0.0, 1.0)) if dt > 0 else float(game.stones)
 	status.update_counters(shown_mana, shown_stones)
-	HW.set_text(wave_lbl, T.t("v8_wave", {"n": maxi(game.wave, 1)}) if game.wave_state != "lost" else T.t("lost"))
+	var plaque_text: String = T.t("campaign_plaque", {"map": game.campaign.run.map_index, "wave": maxi(game.wave, 1)}) + (" · " + T.t("campaign_boss") if game.campaign.boss_wave(game.wave) else "") if game.wave_state != "lost" else T.t("lost")
+	if wave_lbl.text != plaque_text:
+		wave_lbl.clip_text = true
+		wave_lbl.custom_minimum_size.x = 170.0
+		var plaque_font_size: int = 22
+		while plaque_font_size > 10 and wave_lbl.get_theme_font("font").get_string_size(plaque_text, HORIZONTAL_ALIGNMENT_LEFT, -1, plaque_font_size).x > 170.0:
+			plaque_font_size -= 1
+		wave_lbl.add_theme_font_size_override("font_size", plaque_font_size)
+		HW.set_text(wave_lbl, plaque_text)
 	HW.set_text(left_lbl, str(game.remaining() if game.wave_state != "build" else game.wave_plan_count(game.wave + 1)))
 	var building: bool = game.wave_state == "build"
 	if building != next_row.visible:
@@ -528,12 +536,12 @@ func _update_live(dt: float) -> void:
 	HW.set_text(next_lbl, T.t("remaining", {"s": ceili(game.countdown)}) if building else "")
 	if game.wave_state != _last_wave_state:
 		if game.wave_state == "spawning":
-			status.show_banner(T.t("wave_banner", {"n": game.wave}))
+			status.show_banner(T.t("campaign_boss_banner", {"n": game.camps.owner(game.wave) + 1}) if game.campaign.boss_wave(game.wave) else T.t("wave_banner", {"n": game.wave}))
 		elif game.wave_state == "build" and game.wave > 0:
 			status.show_banner(T.t("wave_cleared"), S.GOOD)
 		elif game.wave_state == "lost":
 			status.show_banner(T.t("castle_fell"), S.BAD)
-		var mid: bool = game.wave_state in ["spawning", "fighting"]
+		var mid: bool = game.wave_state in ["spawning", "fighting", "travel"]
 		save_btn.disabled = mid
 		save_btn.tooltip_text = T.t("save_between_waves") if mid else ""
 		_last_wave_state = game.wave_state

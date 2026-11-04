@@ -553,6 +553,16 @@
     "MeteorCall": "Meteor Call"
   },
   "ui": {
+    "probe_no_mana": "Wisp stopped — not enough mana.",
+    "merchant_recruit_price": "Join · {n} ◆",
+    "campaign_plaque": "Map {map} · Wave {wave}",
+    "campaign_boss": "Boss",
+    "campaign_boss_banner": "Camp {n} champion",
+    "campaign_won": "Map {n} won!",
+    "campaign_started": "Map {n}",
+    "campaign_next_map": "Next map",
+    "campaign_boss_retry": "Champion escaped. Defeat it to clear the camp.",
+
     "camp_name": "Enemy camp {n}",
     "camp_none": "None",
     "camp_wave": "Wave {n}",
