@@ -1,7 +1,7 @@
 {
   "id": "runecraft_terrain_v2",
   "version": 2,
-  "notes": "v2 sampled from the user's target-art reference (Tower Defense Terrain Guide): saturated grass, peach path with darker edge band, strong blue water with light rim, pale sand, cube bushes. '_b' colours are the alternate checkerboard tile tone that makes the grid readable without drawn lines. v1 kept in design/_superseded/. v2.1: earth/stone ground, levels, box trees, block rocks/bushes, clover flowers (user's second reference). v2.2: yellow-lime canopy rejected by user -> deep leaf greens; pines, earth/stone grounds removed. v2.3: tree colour variants (warm/cool) within the deep-green family; stone mountains removed. v2.4: deeper river (bank walls, glints, deep centre), mountain rock props, tiny grass/flower decor.",
+  "notes": "v2 sampled from the user's target-art reference (Tower Defense Terrain Guide): saturated grass, peach path with darker edge band, strong blue water with light rim, pale sand, cube bushes. '_b' colours are the alternate checkerboard tile tone that makes the grid readable without drawn lines. v1 kept in design/_superseded/. v2.1: earth/stone ground, levels, box trees, block rocks/bushes, clover flowers (user's second reference). v2.2: yellow-lime canopy rejected by user -> deep leaf greens; pines, earth/stone grounds removed. v2.3: tree colour variants (warm/cool) within the deep-green family; stone mountains removed. v2.4: deeper river (bank walls, glints, deep centre), mountain rock props, tiny grass/flower decor. v2.5: enemy camp colours (tent_red, tent_red_dark, tent_cream, fire_orange) for the camp gate / tents / fire (AQ10).",
   "colors": {
     "grass": {
       "index": 1,
@@ -272,6 +272,26 @@
       "index": 54,
       "hex": "#7E5130",
       "role": "thin seam between bridge boards (walkable wood)"
+    },
+    "tent_red": {
+      "index": 55,
+      "hex": "#B83E4A",
+      "role": "enemy camp tent canvas (matches enemy_normal mid red)"
+    },
+    "tent_red_dark": {
+      "index": 56,
+      "hex": "#8A2A3A",
+      "role": "enemy camp tent skirt / door shadow (enemy_normal dark)"
+    },
+    "tent_cream": {
+      "index": 57,
+      "hex": "#E3DACB",
+      "role": "enemy camp tent stripes, bone cloth"
+    },
+    "fire_orange": {
+      "index": 58,
+      "hex": "#F39A3C",
+      "role": "camp fire flame (enemy_fast orange)"
     }
   }
 }

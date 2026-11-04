@@ -4183,11 +4183,175 @@
         "colours": 4
       },
       "status": "PASS"
+    },
+    "camp_gate": {
+      "id": "camp_gate",
+      "file": "generated/decorations/camp_gate.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          14,
+          66,
+          46
+        ],
+        "palette_indices": [
+          14,
+          15,
+          16,
+          55
+        ],
+        "floating_voxels": 0,
+        "colours": 4
+      },
+      "status": "PASS"
+    },
+    "camp_tent_a": {
+      "id": "camp_tent_a",
+      "file": "generated/decorations/camp_tent_a.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          28,
+          24,
+          20
+        ],
+        "palette_indices": [
+          16,
+          55,
+          56,
+          57
+        ],
+        "floating_voxels": 0,
+        "colours": 4
+      },
+      "status": "PASS"
+    },
+    "camp_tent_b": {
+      "id": "camp_tent_b",
+      "file": "generated/decorations/camp_tent_b.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          34,
+          34,
+          38
+        ],
+        "palette_indices": [
+          16,
+          55,
+          56,
+          57
+        ],
+        "floating_voxels": 0,
+        "colours": 4
+      },
+      "status": "PASS"
+    },
+    "camp_fire": {
+      "id": "camp_fire",
+      "file": "generated/decorations/camp_fire.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          16,
+          16,
+          12
+        ],
+        "palette_indices": [
+          16,
+          18,
+          21,
+          58
+        ],
+        "floating_voxels": 0,
+        "colours": 4
+      },
+      "status": "PASS"
     }
   },
   "summary": {
-    "total": 87,
-    "pass": 87,
+    "total": 91,
+    "pass": 91,
     "fail": 0
   }
 }

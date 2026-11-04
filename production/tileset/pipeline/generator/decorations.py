@@ -531,6 +531,105 @@ for _base in ("deco_tree_box_tall", "deco_tree_box_side", "deco_tree_box_big", "
                           placement=_src["placement"] + f"; {_name} green variant"))
 
 
+# ---- enemy camp (AQ10, user 2026-11-04: "a simple camp area, a few tiles: a gate on the path, tents around it")
+# Props stay separate (<= 4 colours each) and scripts/camp_dressing.gd lays them out along the path:
+# the gate straddles the path cell, tents / fire / crates sit on the neighbouring cells. VOX X = along the path,
+# Y = across it (the gate's opening), Z up.
+def p_camp_gate(pal):
+    """Palisade gate across the path: two log towers, a lintel with spikes, a hanging red banner.
+    66 across (opening 50 = one full tile, so every lane walks through), 14 deep, 46 high."""
+    W, D, H, POST, TOP = 66, 14, 46, 8, 36
+    v = Volume(D, W, H)
+    for y0 in (0, W - POST):
+        for k, y in enumerate(range(y0, y0 + POST, 4)):          # vertical logs, alternating tones
+            col = pal["wood"] if k % 2 == 0 else pal["wood_light"]
+            v.fill_box(0, y, 0, D, y + 4, H - 4, col)
+            v.fill_box(2, y + 1, H - 4, D - 2, y + 3, H, col)        # pointed log tips
+        v.fill_box(0, y0, 10, D, y0 + POST, 13, pal["wood_dark"])    # lashing bands
+        v.fill_box(0, y0, 26, D, y0 + POST, 29, pal["wood_dark"])
+    v.fill_box(2, POST, TOP, D - 2, W - POST, TOP + 6, pal["wood"])   # lintel
+    v.fill_box(2, POST, TOP, D - 2, W - POST, TOP + 1, pal["wood_dark"])
+    for y in range(POST + 2, W - POST - 2, 6):                       # spikes along the lintel
+        v.fill_box(5, y, TOP + 6, D - 5, y + 3, TOP + 9, pal["wood_light"])
+    cy = W // 2
+    for x in (2, D - 3):                                             # banner on both faces
+        v.fill_box(x, cy - 7, 20, x + 1, cy + 7, TOP, pal["tent_red"])
+        v.carve_box(x, cy - 2, 20, x + 1, cy + 2, 23)                # swallow-tail notch
+        v.fill_box(x, cy - 7, TOP - 3, x + 1, cy + 7, TOP, pal["wood_dark"])
+    return v.v
+
+
+def _ridge_tent(pal, L, W, H, stripe):
+    """A-frame tent: stepped triangle across Y, ridge along X, dark door at the front (X = 0)."""
+    v = Volume(L, W, H + 2)
+    half = W // 2
+    for z in range(H):
+        w = max(1, round(half * (1 - z / H)))
+        v.fill_box(1, half - w, z, L - 1, half + w, z + 1, pal["tent_red"])
+    v.fill_box(1, 0, 0, L - 1, W, 2, pal["tent_red_dark"])           # skirt shadow
+    for x in stripe:                                                  # cloth seams across the roof
+        for z in range(2, H):
+            w = max(1, round(half * (1 - z / H)))
+            v.fill_box(x, half - w, z, x + 2, half + w, z + 1, pal["tent_cream"])
+    for z in range(0, H * 2 // 3):                                    # door: dark triangle on the front face
+        w = max(0, round(half * 0.55 * (1 - z / (H * 2 / 3))))
+        if w:
+            v.fill_box(1, half - w, z, 2, half + w, z + 1, pal["tent_red_dark"])
+    v.fill_box(0, half - 1, H - 2, L, half + 1, H + 1, pal["wood_dark"])   # ridge pole, sticking out
+    v.fill_box(0, half - 1, 0, 2, half + 1, H - 2, pal["wood_dark"])       # front pole
+    v.fill_box(L - 2, half - 1, 0, L, half + 1, H - 2, pal["wood_dark"])   # back pole
+    return v.v
+
+
+def p_camp_tent_a(pal):
+    return _ridge_tent(pal, 28, 24, 18, stripe=(9, 17))
+
+
+def p_camp_tent_b(pal):
+    """Chief's tent: stepped square pyramid in red / cream panels, a pole with a small pennant."""
+    S, H = 34, 26
+    v = Volume(S, S, H + 12)
+    c = S // 2
+    for z in range(H):
+        h = max(2, round(c * (1 - z / (H + 4))))
+        v.fill_box(c - h, c - h, z, c + h, c + h, z + 1, pal["tent_red"])
+        for t in range(c - h, c + h):                                 # cream bands on all four faces
+            if (t // 4) % 3 == 0:
+                v.fill_box(c - h, t, z, c - h + 1, t + 1, z + 1, pal["tent_cream"])
+                v.fill_box(c + h - 1, t, z, c + h, t + 1, z + 1, pal["tent_cream"])
+                v.fill_box(t, c - h, z, t + 1, c - h + 1, z + 1, pal["tent_cream"])
+                v.fill_box(t, c + h - 1, z, t + 1, c + h, z + 1, pal["tent_cream"])
+    for z in range(12):                                               # door: dark opening on the front face (X low)
+        h = max(2, round(c * (1 - z / (H + 4))))
+        w = 5 if z < 9 else 5 - (z - 8) * 2
+        v.fill_box(c - h, c - w, z, c - h + 1, c + w, z + 1, pal["tent_red_dark"])
+    v.fill_box(c - 1, c - 1, H - 2, c + 1, c + 1, H + 12, pal["wood_dark"])   # pole
+    v.fill_box(c - 1, c + 1, H + 7, c + 1, c + 8, H + 11, pal["tent_red"])  # pennant
+    return v.v
+
+
+def p_camp_fire(pal):
+    """Ring of stones, crossed logs, a chunky flame."""
+    v = Volume(16, 16, 12)
+    for (x, y) in ((0, 5), (0, 9), (13, 5), (13, 9), (5, 0), (9, 0), (5, 13), (9, 13), (2, 2), (11, 2), (2, 11), (11, 11)):
+        v.fill_box(x, y, 0, x + 3, y + 3, 3, pal["stone_dark"])
+    v.fill_box(3, 7, 0, 13, 9, 2, pal["wood_dark"])
+    v.fill_box(7, 3, 1, 9, 13, 3, pal["wood_dark"])
+    v.fill_box(5, 5, 2, 11, 11, 5, pal["fire_orange"])
+    v.fill_box(6, 6, 5, 10, 10, 8, pal["fire_orange"])
+    v.fill_box(7, 7, 4, 9, 9, 11, pal["petal_yellow"])
+    v.fill_box(6, 7, 8, 8, 9, 10, pal["petal_yellow"])
+    return v.v
+
+
+PROPS += [
+    _p("camp_gate", p_camp_gate, "enemy camp: across the camp's path cell (code orients it to the path)"),
+    _p("camp_tent_a", p_camp_tent_a, "enemy camp: neighbouring cells of the camp's path cell"),
+    _p("camp_tent_b", p_camp_tent_b, "enemy camp: neighbouring cells of the camp's path cell"),
+    _p("camp_fire", p_camp_fire, "enemy camp: between the tents"),
+]
+
+
 def validate_prop(vol, pal_idx, problems, errors):
     for p in problems:
         errors.append(f"parse: {p}")

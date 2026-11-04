@@ -4,6 +4,7 @@ extends RefCounted
 const WAVES_PER_CAMP := 5
 const Rules := preload("res://scripts/world/world_rules.gd")
 const GLB := preload("res://scripts/glb.gd")
+const Dressing := preload("res://scripts/camp_dressing.gd")
 const T := preload("res://ui/i18n.gd")
 var game
 var camps: Array = []
@@ -31,13 +32,7 @@ func _init(g) -> void:
 		n.name = "EnemyCamp%d" % (idx + 1)
 		n.position = p
 		game.add_child(n)
-		# Existing editable props only. Put small stores on either shoulder, leaving lanes clear.
-		for side in [-1, 1]:
-			var prop := GLB.instance("props/deco_crate.glb" if side == -1 else "props/deco_wood_marker.glb")
-			prop.scale = Vector3.ONE * 0.45
-			var shoulder: Vector3 = game.lanes.position_at(float(e.s), side * 0.425) - game.path_point(float(e.s))
-			prop.position = shoulder
-			n.add_child(prop)
+		camps[idx]["cells"] = Dressing.build(game, n, float(e.s), c)   # gate on the road, tents beside (AQ10)
 		nodes.append(n)
 	preview(1)
 
@@ -92,11 +87,18 @@ func _sync_props(id: int) -> void:
 	var tween = n.get_meta("collapse") if n.has_meta("collapse") else null
 	if tween != null and tween.is_valid(): tween.kill()
 	if n.has_meta("collapse"): n.remove_meta("collapse")
-	n.scale = Vector3.ONE if camps[id].status != "destroyed" else Vector3(1, 0.03, 1)
-	for prop in n.get_children(): prop.visible = camps[id].status != "destroyed"
+	var standing: bool = camps[id].status != "destroyed"
+	n.scale = Vector3.ONE if standing else Vector3(1, 0.03, 1)
+	for prop in n.get_children():
+		prop.visible = standing and not (prop.has_meta("cell") and game.tower_at_cell(prop.get_meta("cell")) != null)
+	if not standing and not camps[id].get("cells", []).is_empty():
+		Dressing.release(game, camps[id].cells)
+		camps[id].cells = []
 
 func _destroy(id: int) -> void:
 	camps[id].status = "destroyed"
+	Dressing.release(game, camps[id].get("cells", []))
+	camps[id].cells = []
 	var n: Node3D = nodes[id]
 	if n.visible:
 		# Existing dust particles; hidden camps never disclose their destruction through fog.
