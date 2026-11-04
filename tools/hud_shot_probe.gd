@@ -2,14 +2,12 @@ extends SceneTree
 ## Real-render HUD screenshots: top bars, craft tab and merchant tab (castle + a discovered traveling merchant).
 ## gamescope … godot --path . --resolution WxH --script res://tools/hud_shot_probe.gd -- --out DIR [--scale 0.9]
 var out := "tests/artifacts/hud_shots"
-var ui_scale := 1.0
 
 
 func _initialize() -> void:
 	var args := OS.get_cmdline_user_args()
 	for i in args.size():
 		if args[i] == "--out" and i + 1 < args.size(): out = args[i + 1]
-		if args[i] == "--scale" and i + 1 < args.size(): ui_scale = float(args[i + 1])
 	_run.call_deferred()
 
 
@@ -32,8 +30,6 @@ func _run() -> void:
 	g.paused = true
 	g.mana = 802.0
 	g.stones = 90
-	if not is_equal_approx(ui_scale, 1.0) and g.hud.has_method("apply_ui_scale"):
-		g.hud.apply_ui_scale(ui_scale)
 	g.inventory[0] = {"rune": "fire", "grade": 1, "grafts": {}}
 	g.inventory[1] = {"rune": "ice", "grade": 3, "grafts": {}}
 	g.inventory[2] = {"rune": "electric", "grade": 5, "grafts": {}}

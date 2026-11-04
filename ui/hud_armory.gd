@@ -55,7 +55,7 @@ static func build(hud, parent: Control) -> void:
 	_artifacts(hud, parent)
 
 ## Artifacts: a decorative row for the coming artifact system — heading + eight sealed slots, no interaction yet
-## (user, 2026-11-04). Shown at UI scale <= 90 % (default 85 %), whose extra height it uses; hidden at 100 %.
+## (user, 2026-11-04), in the room of the 80 % design.
 static func _artifacts(hud, parent: Control) -> void:
 	var box := VBoxContainer.new()
 	box.name = "ArtifactsRow"
@@ -70,7 +70,6 @@ static func _artifacts(hud, parent: Control) -> void:
 		sl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		cells.add_child(sl)
 	box.add_child(cells)
-	box.visible = false                                     # refresh() shows it once the canvas has the room
 	parent.add_child(box)
 	hud.set_meta("artifacts_row", box)
 
@@ -150,7 +149,7 @@ static func refresh(hud) -> void:
 		hud.armory_slots[i].set_node(g.armory[i], g.selected_body == i)
 	var artifacts: Control = hud.get_meta("artifacts_row") if hud.has_meta("artifacts_row") else null
 	if artifacts != null:
-		artifacts.visible = float(hud.ui_scale_factor) <= 0.9   # the room the smaller UI opens (default 85 %)
+		artifacts.visible = true                                # the fixed 80 % design always has its room
 	if hud.armory_count != null:
 		hud.armory_count.text = "%d / %d" % [g.armory.size() - g.armory.count(null), g.ARMORY_SIZE]
 	for cls in hud.tower_shop_slots:

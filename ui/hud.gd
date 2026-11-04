@@ -22,7 +22,10 @@ const PAD := 26
 const TAB_GAP := 6.0
 
 var game
-var ui_scale_factor := 1.0
+## The whole HUD is designed at 80 % of its authored 1920 × 1080 coordinates (user, 2026-11-04: "remove the UI scale
+## setting from the game and the code; design the UI like this, default 80 %"). Not a setting: one fixed design size.
+const DESIGN_SCALE := 0.8
+var ui_scale_factor := DESIGN_SCALE   # read-only mirror of DESIGN_SCALE for code that maps screen <-> HUD points
 var root: Control
 var world_input: Control
 var fx_layer: Control
@@ -171,7 +174,7 @@ func setup(g) -> void:
 	game.settings["panel_collapsed"] = true
 	set_panel_collapsed(true, false, false)
 	get_viewport().size_changed.connect(_resize_ui)
-	apply_ui_scale(float(game.settings.get("ui_scale", 1.0)))
+	_apply_design_scale()
 
 
 # ------------------------------------------------------------------ helpers
@@ -183,8 +186,8 @@ func ui_rect() -> Rect2:
 func viewport_to_ui(point: Vector2) -> Vector2:
 	return point / ui_scale_factor
 
-func apply_ui_scale(value: float) -> void:
-	ui_scale_factor = clampf(value, 0.8, 1.0)
+func _apply_design_scale() -> void:
+	ui_scale_factor = DESIGN_SCALE
 	scale = Vector2.ONE * ui_scale_factor
 	for canvas in [tip_layer, menu_layer, fx_canvas]:
 		if canvas != null: canvas.scale = scale
@@ -614,6 +617,12 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.keycode == KEY_ALT:
 		tips.set_alt(event.pressed)
 	if not event is InputEventKey or not event.pressed or event.echo:
+		return
+	# Space is the pause key everywhere (AO8: a clicked button kept keyboard focus and swallowed Space, so the game
+	# could not be paused). Taken here, before the GUI; the menu modal keeps owning pause while it is open.
+	if event.keycode == KEY_SPACE and not menu_open:
+		game.toggle_pause()
+		get_viewport().set_input_as_handled()
 		return
 	if menu_open:
 		if event.keycode == KEY_ESCAPE:

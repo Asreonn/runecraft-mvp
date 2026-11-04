@@ -96,26 +96,6 @@ func _menu_page(content: Rect2) -> Control:
 	sl.value_changed.connect(func(x): hud.game.apply_setting("cam_speed", x))
 	sh.add_child(sl)
 	hud.settings_box.add_child(sh)
-	var scale_row := HBoxContainer.new()
-	scale_row.name = "UIScaleSetting"
-	scale_row.add_child(S.label(T.t("set_ui_scale"), 14, S.TEXT, "medium"))
-	var scale_value := S.label("%d%%" % roundi(float(hud.game.settings.get("ui_scale", 1.0)) * 100), 14, S.TEXT, "bold")
-	scale_value.custom_minimum_size.x = 42
-	var scale_slider := HSlider.new()
-	scale_slider.name = "UIScaleSlider"
-	scale_slider.min_value = 0.8
-	scale_slider.max_value = 1.0
-	scale_slider.step = 0.05
-	scale_slider.value = float(hud.game.settings.get("ui_scale", 1.0))
-	scale_slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scale_slider.custom_minimum_size = Vector2(110, 24)
-	scale_slider.tooltip_text = T.t("set_ui_scale_note")
-	scale_slider.value_changed.connect(func(value):
-		scale_value.text = "%d%%" % roundi(value * 100)
-		hud.game.apply_setting("ui_scale", value))
-	scale_row.add_child(scale_slider)
-	scale_row.add_child(scale_value)
-	hud.settings_box.add_child(scale_row)
 	var lh := HBoxContainer.new()
 	lh.add_child(S.label(T.t("set_language"), 14, S.TEXT, "medium"))
 	var lo := OptionButton.new()

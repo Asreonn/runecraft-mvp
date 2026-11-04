@@ -85,7 +85,7 @@ func _state_checks(g, t) -> void:
 		var label: RichTextLabel = hud.tip_text if index == 0 else tips.nested[index - 1].get_child(0)
 		label.meta_hover_started.emit("kw:" + id)
 		await t.process_frame
-		t.check(tips.nested.size() == index + 1 and hud.root.get_viewport_rect().encloses(tips.nested.back().get_global_rect()), "nested depth %d inside viewport" % (index + 1))
+		t.check(tips.nested.size() == index + 1 and hud.ui_rect().encloses(tips.nested.back().get_global_rect()), "nested depth %d inside viewport" % (index + 1))
 	tips.update(0.01, tips.nested.back().get_global_rect().get_center())
 	t.check(tips.locked, "deepest tip retains branch")
 	tips.set_alt(false)
@@ -143,7 +143,7 @@ func _state_checks(g, t) -> void:
 	hud._input(esc)
 	t.check(not hud.menu_open, "Esc closes menu")
 	await t.process_frame
-	var screen: Rect2 = hud.root.get_viewport_rect()
+	var screen: Rect2 = hud.ui_rect()
 	t.check(screen.encloses(hud.menu_button.get_global_rect()) and not hud.menu_button.get_global_rect().intersects(hud.right_panel.get_global_rect()), "menu fits free top right area")
 	t.check(screen.encloses(hud.menu_modal.get_global_rect()) and hud.menu_modal.get_global_rect().get_center().distance_to(screen.get_center()) < 2, "modal centered inside viewport")
 	var tower = t.build(g)

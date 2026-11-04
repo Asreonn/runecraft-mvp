@@ -12,7 +12,7 @@
       "icon": "icon_shop",
       "enabled": false,
       "product_mix": {
-        "pack": 6
+        "pack": 4
       },
       "rarity_weights": [
         1,
@@ -21,7 +21,7 @@
         0,
         0
       ],
-      "stock_size": 6,
+      "stock_size": 4,
       "restock": {
         "rule": "replace",
         "waves": 1

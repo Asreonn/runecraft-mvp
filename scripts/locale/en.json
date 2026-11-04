@@ -640,8 +640,6 @@
     "save_game": "Save game",
     "sell": "Sell",
     "sell_refund": "Sell  +{n} ◆",
-    "set_ui_scale": "UI scale",
-    "set_ui_scale_note": "Scales panels, buttons and text together. World and camera stay unchanged.",
     "set_cam_speed": "Camera speed",
     "set_edge_pan": "Edge scrolling",
     "set_fullscreen": "Fullscreen",

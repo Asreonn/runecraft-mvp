@@ -676,3 +676,13 @@ Kullanıcı: "c1'in işini kalite kontrolden geçir, gerekenleri yap; oyun UI'ı
 - [x] AN11 Her tüccarda garanti tekil ürünler (kule / rün) olsun; paketler kule paketleri ve rün (pasif) paketleri olarak kategorize; her tüccarda hepsi olmak zorunda değil ama okunabilirlik için içerik kategorili, boş kategori başlığı hiç görünmesin — Codex c2 `work/merchant_cats/` — c2 birleştirildi: her arketipte garanti tekiller (`single_guarantee`), sıra Rünler → Kuleler → Kule paketleri | Rün paketleri, boş kategori başlığı ve boşluğu hiç yok, taş kotası tam eşit; başsız 7619/7619
 - [x] AN12 (kullanıcı, 2026-11-04) Küçülen arayüzde sağ panelin altında kalan boşluk: tüccara daha çok ürün sığsın, daha rahat görünsün; tezgâhta kule ve pasif rün yuvaları artsın; en altta şimdilik etkileşimsiz, başlıklı artefakt satırı — cephanelik 12 → 16 (8 kule + 8 pasif, satır adı yerine simge, ad ipucunda), kale paketi 4 → 6 (kullanıcı isteği; `data/shop_v1.json` + `merchants_v1.json`); 4'ten çok paket tek satırda, kartlar sığacak kadar küçülür (yüz de birlikte); "Artefaktlar" başlığı + 8 mühürlü yuva %90 ve altı ölçekte görünür. Yan bulgu (c2 düzeni): bir kez genişleyen paket satırı geri daralmıyordu → her yerleşimden sonra panel genişliğine sabitleniyor
 - [x] AN9 / AN10 birleştirildi (c1): tek kamp 5 dalga, tek ordu akışı (en uzun ara 6,5 → 0,2 sn), kamp tükenince yıkılır, sonraki devralır; son kamp 5'er dalgalık döngüyle yenilenir (geçici seçim); VFX düşman boyutunda (116/116 ölçüm). **Denge notu:** sık ordu nedeniyle AoE hedef yoğunluğu %22–113 arttı — playtest gerek
+
+## AO — Ölçek sabit %80, düzenli ordu, kale tüccarı sade, hasar ayarı, duraklatma hatası (kullanıcı, 2026-11-04)
+- [ ] AO1 Arayüz ölçeği ayarı oyundan ve koddan tamamen kalksın; arayüz doğrudan %80 boyutunda tasarlansın (varsayılan %80, ayar yok)
+- [ ] AO2 %80'de paketleri küçültmeye gerek kalmaz: kule kartları ve diğer tekil ürünler aynı boyda, küçük paketler daha büyük
+- [ ] AO3 Sağ panelde yosunlar çok kötü duruyor; üsttekiler varyantlı olsun
+- [ ] AO4 Ordu değişikliği güzel ama daha düzenli gelsinler: şu an zikzak geliyorlar
+- [ ] AO5 Kale tüccarında daha az paket olsun; kalede sıradan (common) şeyler olsun, çok nadir bir üst derece
+- [ ] AO6 Düşmanlar artık daha toplu geldiği için hasar ayarlamaları gerekecek; ayrıca aşı hasar azaltması azaltılacak, çünkü artık eskisi gibi bütün özellikler eklenmiyor, tek özellik aşılanıyor
+- [ ] AO7 Karar: kuleler yalnız keşfedilmiş hücreleri hedeflemeye devam etsin (keep)
+- [ ] AO8 Hata: oyun durdurulamıyor

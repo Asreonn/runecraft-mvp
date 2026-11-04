@@ -16,7 +16,7 @@ var is_open := false
 var title: Label
 var lifetime: Label
 var singles: Control
-var offers: HBoxContainer
+var offers: BoxContainer
 var body_offers: GridContainer
 var buttons: Dictionary = {}
 var _stock_signature := ""
@@ -127,14 +127,14 @@ func setup(h) -> void:
 		hud.tower_shop_slots[cls] = card
 		hud.tower_shop_prices[cls] = card.price_label
 		singles.add_child(card)
-	offers = HBoxContainer.new()
+	offers = VBoxContainer.new()                   # tower packs, then rune packs: one row of three each
 	offers.name = "PackCategories"
 	offers.add_theme_constant_override("separation", 12)
 	list.add_child(offers)
 	for kind in ["tower_pack", "rune_pack"]:
 		var section := _section(kind, "merchant_" + kind + "s")
 		offers.add_child(section)
-		product_grids[kind] = _grid(section, kind, 4)
+		product_grids[kind] = _grid(section, kind, 3)
 	resized.connect(_layout_stock)
 	visibility_changed.connect(func(): if not visible: hud.hide_tip(hud.tip_owner))
 	refresh()
@@ -184,10 +184,9 @@ func _layout_stock() -> void:
 	var gap := roundi(12.0 + roomy * 12.0)
 	var card_gap := roundi(12.0 + roomy * 6.0)
 	var rune_gap := roundi(8.0 + roomy * 6.0)
-	var signature := var_to_str([roomy, pack_cards().size(), _live(product_grids.tower_pack).size(), _live(product_grids.rune_pack).size(), size.x])
-	if signature == _layout_signature:
-		return
-	_layout_signature = signature
+	var signature := var_to_str([_stock_signature, roomy, hud.ui_rect().size.y, pack_cards().size(), _live(product_grids.tower_pack).size(), _live(product_grids.rune_pack).size(), _live(product_grids.body).size(), _live(product_grids.passive).size(), size.x])
+	if signature != _layout_signature:
+		_layout_signature = signature
 	_contents.add_theme_constant_override("separation", gap)
 	for section in product_sections.values():
 		section.add_theme_constant_override("separation", roundi(2.0 + roomy * 8.0))
@@ -197,41 +196,36 @@ func _layout_stock() -> void:
 	for grid in [product_grids.rune, _rune_catalogue.get_node("MerchantRunes7")]:
 		grid.add_theme_constant_override("h_separation", rune_gap)
 		grid.add_theme_constant_override("v_separation", rune_gap)
-	var tower_count: int = _live(product_grids.tower_pack).size()
-	var rune_count: int = _live(product_grids.rune_pack).size()
-	var both := tower_count > 0 and rune_count > 0
-	# Allocate four native-width pack columns across the two headings. This
-	# also fits legacy six-pack consignments in two rows without scaling art.
-	var tower_cols := clampi(tower_count, 1, 3) if both else 4
-	var rune_cols := 4 - tower_cols if both else 4
-	# More than four packs (castle has six since 2026-11-04) on a short canvas (100 % UI scale): one row, the
-	# cards shrunk just enough to fit 552 px, instead of a second row the panel has no height for. At 85 % they
-	# keep their natural size in two rows.
-	var total: int = tower_count + rune_count
-	var pack_scale := 1.0
-	# natural size only when two pack rows really fit (measured: 6 packs need ~1214 px, 85 % gives ~1122)
-	if total > 4:
-		pack_scale = minf(1.0, (552.0 - float(total - 1) * 8.0 - (12.0 if both else 0.0)) / (float(total) * 129.0))
-		tower_cols = maxi(1, tower_count) if both else total
-		rune_cols = maxi(1, rune_count) if both else total
-	for card in pack_cards():
-		card.custom_minimum_size = Vector2(129, 196) * pack_scale
-		card.size = card.custom_minimum_size
-		var face: Control = card.get("card_face")
-		if face != null:            # the face keeps its own natural minimum otherwise and overlaps its neighbour
-			face.custom_minimum_size = card.custom_minimum_size
-			face.size = card.custom_minimum_size
-	product_grids.tower_pack.columns = tower_cols
-	product_grids.rune_pack.columns = rune_cols
+	# One card width for every big card (user, 2026-11-04: "bring the towers and the other individual items to the same
+	# size, and the small packs bigger"): tower cards, packs and single passives share width W, three per row; W is
+	# the largest that fits the panel's height (80 % UI: big cards; 100 %: smaller, never scrolling).
 	for kind in ["tower_pack", "rune_pack"]:
-		var section: Control = product_sections[kind]
-		var cols: int = product_grids[kind].columns
-		var gap_x := 8 if pack_scale < 1.0 else 12
-		product_grids[kind].add_theme_constant_override("h_separation", gap_x)
-		section.custom_minimum_size.x = cols * 129.0 * pack_scale + (cols - 1) * gap_x if both else 0
-		section.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		product_grids[kind].columns = 3
+		product_grids[kind].add_theme_constant_override("h_separation", 12)
+		product_sections[kind].custom_minimum_size.x = 0
+	var room: float = hud.ui_rect().size.y - V8.PANEL_TOP - 24.0 - 2.0 * 26.0 - 4.0
+	var width := 176.0
+	for w in [176.0, 168.0, 160.0, 152.0, 144.0, 136.0, 128.0, 120.0, 112.0, 104.0, 96.0]:
+		width = w
+		_size_cards(w)
+		if _contents.get_combined_minimum_size().y <= room:
+			break
+	set_meta("card_width", width)
 	_clamp_width.call_deferred()
 	hud._fit_panel.call_deferred()
+
+## Every big card (tower body, pack, single passive) at width `w`, its face scaled with it.
+func _size_cards(w: float) -> void:
+	var cards: Array = pack_cards() + _live(product_grids.body) + _live(product_grids.passive) + _live(singles)
+	for card in cards:
+		var face: Control = card.get("card_face")
+		if face == null:
+			continue
+		var natural: Vector2 = face.base_size
+		var s: Vector2 = (natural * (w / natural.x)).round()
+		card.custom_minimum_size = s
+		card.size = s
+		face.custom_minimum_size = s          # anchored full-rect: the card's size drives it
 
 ## A container grown once (cards at natural size before the first layout pass) never shrinks back by itself under a
 ## plain Control: pin the contents to the panel width after every layout.
@@ -393,6 +387,7 @@ func refresh() -> void:
 					refresh())
 			buttons[id] = button
 	_layout_stock()
+	_layout_stock.call_deferred()      # again once section visibility has settled (the card width depends on it)
 	# Missing-currency counts change even while affordability remains false.
 	for rune_card in hud.shop_slots.values():
 		rune_card._sync()

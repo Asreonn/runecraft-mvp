@@ -22,6 +22,7 @@ var type_label: Label
 var card_face: Control
 
 func setup(value: Dictionary, cost: int, counts: Dictionary) -> void:
+	focus_mode = Control.FOCUS_NONE   # mouse cards: never keep keyboard focus (Space must pause, AO8)
 	pack = value.duplicate(true)
 	price = cost
 	shown = int(counts.get("shown", 2))

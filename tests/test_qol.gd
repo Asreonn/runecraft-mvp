@@ -119,7 +119,7 @@ func _integrated_ui(t) -> void:
 	t.check(hud.tip.get_parent() == hud.tip_layer and hud.tip_layer.get_parent() == hud and hud.tip_layer.layer > hud.layer, "tooltip belongs to independent higher HUD canvas")
 	await t.process_frame
 	await t.process_frame
-	var viewport_rect: Rect2 = hud.root.get_viewport_rect()
+	var viewport_rect: Rect2 = hud.ui_rect()
 	t.check(hud.inv_slots.all(func(slot): return viewport_rect.encloses(slot.get_global_rect())), "all rune inventory slots fit headless viewport geometry")
 	t.check(hud.pages.craft.get_global_rect().encloses(hud.table.craft_btn.get_global_rect()), "craft action fits the unscrolled Craft page")
 	t.check(hud.pages.craft.get_global_rect().encloses(hud.table.cancel_btn.get_global_rect()), "Cancel action fits the unscrolled Craft page")

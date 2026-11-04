@@ -220,7 +220,7 @@
     "note": "Placeholder: former 40 mana small passive pack maps to one base tower cost in mana stone; no balance tuning."
   },
   "castle": {
-    "slots": 6,
+    "slots": 4,
     "sizes": [
       "small",
       "large"

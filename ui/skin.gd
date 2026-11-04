@@ -78,6 +78,7 @@ static func button(b: Button, kind := "btn", font_col := Color("#1E1D24")) -> vo
 		var c := Vector4(14, 6, 14, 10) if kind != "coin" else Vector4(4, 4, 4, 6)
 		b.add_theme_stylebox_override(st, box(tname, Vector4(14, 14, 14, 14) if kind != "coin" else Vector4(-1, -1, -1, -1), c))
 	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	b.focus_mode = Control.FOCUS_NONE          # mouse UI: no keyboard focus that could swallow Space (AO8)
 	for k in ["font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color"]:
 		b.add_theme_color_override(k, font_col)
 	b.add_theme_color_override("font_disabled_color", Color("#3E3C44"))

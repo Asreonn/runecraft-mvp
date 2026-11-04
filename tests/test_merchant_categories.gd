@@ -46,8 +46,7 @@ func _layout(g, t) -> void:
 	var measured := []
 	for lang in ["en", "tr"]:
 		T.load_lang(lang)
-		for scale_value in [1.0, 0.85]:
-			hud.apply_ui_scale(scale_value)
+		for scale_value in [hud.DESIGN_SCALE]:   # one fixed design size (AO1)
 			for archetype in archetypes:
 				var cfg := Pools.definition(archetype)
 				var id: String = "castle" if archetype == "castle" else "layout_" + archetype
@@ -99,14 +98,13 @@ func _layout(g, t) -> void:
 			await _settle(t)
 			t.check(panel.visible_sections().is_empty() and not panel.offers.visible and panel._contents.get_combined_minimum_size().y == panel._contents.get_child(0).get_combined_minimum_size().y, "%s %.2f empty stock hides all headings and gaps" % [lang, scale_value])
 			t.check(panel.find_children("*", "ScrollContainer", true, false).is_empty(), "merchant stays unscrolled")
-			t.check(panel._contents.get_theme_constant("separation") == (24 if scale_value == 0.85 else 12) and panel.singles.get_theme_constant("v_separation") == (18 if scale_value == 0.85 else 12), "scale change updates section and card breathing room")
-			t.check(panel._rune_catalogue.get_node("MerchantRunes7").get_theme_constant("v_separation") == (14 if scale_value == 0.85 else 8), "scale change updates rune grid spacing")
+			t.check(panel._contents.get_theme_constant("separation") == 24 and panel.singles.get_theme_constant("v_separation") == 18, "the 80 percent design uses the roomy section and card gaps")
+			t.check(panel._rune_catalogue.get_node("MerchantRunes7").get_theme_constant("v_separation") == 14, "the 80 percent design uses the roomy rune grid gap")
 	var file := FileAccess.open("res://tests/artifacts/merchant-layout.json", FileAccess.WRITE)
 	file.store_string(JSON.stringify(measured, "  "))
 	file.close()
 	hud.reparent(parent)
 	probe.queue_free()
-	hud.apply_ui_scale(1.0)
 	T.load_lang("en")
 	for id in g.merchants.traveling.keys():
 		if str(id).begins_with("layout_") or id == "empty_categories": g.merchants.traveling.erase(id)
@@ -138,12 +136,10 @@ func _migration(g, t) -> void:
 		t.check(_stones(stock) == _stones(original) and after.mana == before.mana and after.stones == before.stones and after.merchants.pending == before.merchants.pending and after.merchants.serial == before.merchants.serial, archetype + " migration preserves stone quote, wallet and paid escrow")
 		t.check(g.saves.check(after) == "" and g.restore(JSON.parse_string(JSON.stringify(after))) and g.serialize() == after, archetype + " migration validates and is idempotent on repeated load")
 		g.hud.open_merchant(id)
-		for scale_value in [1.0, 0.85]:
-			g.hud.apply_ui_scale(scale_value)
+		for scale_value in [g.hud.DESIGN_SCALE]:
 			await _settle(t)
 			var panel = g.hud.merchant_panel
 			t.check(panel.buttons.values().all(func(card): return g.hud.pages.shop.get_global_rect().grow(0.5).encloses(card.get_global_rect())), archetype + " migrated seven-product worst stock fits at scale " + str(scale_value))
-		g.hud.apply_ui_scale(1.0)
 		t.check(g.merchants.confirm_pack([]), archetype + " migrated paid pack remains resolvable")
 
 func _settle(t) -> void:

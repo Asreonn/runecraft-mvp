@@ -21,6 +21,7 @@ var locked: bool = false:
 		disabled = dim or locked
 
 func setup(value: Dictionary, cost: int, base: bool = false, currency: String = "stones") -> void:
+	focus_mode = Control.FOCUS_NONE   # mouse cards: never keep keyboard focus (Space must pause, AO8)
 	item = value.duplicate(true)
 	card_face = CardV8.new()
 	card_face.name = "CardFace"

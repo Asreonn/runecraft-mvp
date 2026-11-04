@@ -39,6 +39,7 @@ static func box(key: String, margins: float = 24.0) -> StyleBox:
 ## are laid over it by ui/stone_decor.gd (every button cracks differently).
 static func skin_button(button: Button, kind: String = "stone") -> void:
 	var family: String = kind if kind in ["stone", "gold", "danger"] else "stone"
+	button.focus_mode = Control.FOCUS_NONE          # mouse UI: no keyboard focus that could swallow Space / Enter (AO8)
 	for state in ["normal", "hover", "pressed", "hover_pressed", "disabled", "focus"]:
 		var suffix: String = {"hover_pressed": "pressed", "focus": "hover"}.get(state, state)
 		var key: String = "btn13_disabled" if state == "disabled" else "btn13_%s_%s" % [family, suffix]

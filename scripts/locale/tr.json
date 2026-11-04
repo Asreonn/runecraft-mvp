@@ -640,8 +640,6 @@
     "save_game": "Oyunu kaydet",
     "sell": "Sat",
     "sell_refund": "Sat  +{n} ◆",
-    "set_ui_scale": "Arayüz ölçeği",
-    "set_ui_scale_note": "Panel, düğme ve yazıları birlikte küçültür. Dünya ve kamera değişmez.",
     "set_cam_speed": "Kamera hızı",
     "set_edge_pan": "Kenardan kaydırma",
     "set_fullscreen": "Tam ekran",

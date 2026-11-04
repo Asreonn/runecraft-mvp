@@ -9,8 +9,19 @@ const QUALITIES := ["common", "uncommon", "rare", "epic", "legendary"]
 func run(g, t) -> void:
 	var hud = g.hud
 	t.context = "v8/shell"
+	# AO8: Space pauses even when a button was clicked last (focus used to swallow it)
+	var was_paused: bool = g.paused
+	var focused: Button = g.hud.tabs.values()[0]
+	t.check(focused.focus_mode == Control.FOCUS_NONE, "HUD buttons take no keyboard focus")
+	var space := InputEventKey.new()
+	space.keycode = KEY_SPACE
+	space.pressed = true
+	g.hud._input(space)
+	t.check(g.paused != was_paused, "Space toggles pause from the HUD input, before the GUI")
+	g.hud._input(space)
+	t.check(g.paused == was_paused, "Space toggles back")
 	var fresh = load("res://scripts/game.gd").new()
-	t.check(is_equal_approx(float(fresh.settings.ui_scale), 0.85) and int(fresh.settings.ui_scale_rev) == fresh.UI_SCALE_REV, "shipped UI scale default is 85 percent (AN7)")
+	t.check(not fresh.settings.has("ui_scale") and is_equal_approx(load("res://ui/hud.gd").DESIGN_SCALE, 0.8), "no UI scale setting; the HUD is designed at a fixed 80 percent (AO1)")
 	fresh.free()
 	t.check(hud.panel_collapsed and not hud.right_panel.visible, "run starts with panel closed")
 	t.check(hud.panel_handle == null, "obsolete collapse handle absent")
@@ -47,12 +58,12 @@ func run(g, t) -> void:
 	await t.process_frame
 	await t.process_frame
 	var rect: Rect2 = hud.right_panel.get_global_rect()
-	var screen: Rect2 = hud.root.get_viewport_rect()
+	var screen: Rect2 = hud.ui_rect()
 	t.check(is_equal_approx(rect.size.x, 604.0) and is_equal_approx(rect.position.y, V8.PANEL_TOP), "panel width604 at the shared top")
 	t.check(is_equal_approx(rect.end.x, screen.end.x - 24.0), "side panel keeps24 pixel right inset")
 	if screen.size.is_equal_approx(Vector2(1920, 1080)):
 		t.check(is_equal_approx(rect.position.x, 1292.0), "1080p panel x1292")
-	t.check(rect.size.y <= 980.0 and screen.encloses(rect), "content height at most980 and inside viewport")
+	t.check(rect.size.y <= _panel_max(hud) and screen.encloses(rect), "content height within the panel room and inside the HUD")
 	t.check(hud.pages.craft.find_children("*", "ScrollContainer", true, false).is_empty(), "Craft has no scroll container")
 	t.check(hud.merchant_panel.find_children("*", "ScrollContainer", true, false).is_empty(), "Merchant has no scroll container")
 	t.check(hud.inv_grid.columns == 8 and hud.inv_slots.size() == 24, "rune inventory8 by3")
@@ -105,7 +116,7 @@ func _geometry(g, t) -> void:
 	await t.process_frame
 	await t.process_frame
 	var panel: Rect2 = hud.right_panel.get_global_rect()
-	t.check(hud.pages.craft.get_combined_minimum_size().y <= 928.0, "actual Craft minimum content height fits928 inside frame", str(hud.pages.craft.get_combined_minimum_size()))
+	t.check(hud.pages.craft.get_combined_minimum_size().y <= _panel_max(hud) - 52.0, "actual Craft minimum content fits the panel without scrolling", str(hud.pages.craft.get_combined_minimum_size()))
 	for i: int in hud.armory_slots.size():
 		var slot: Control = hud.armory_slots[i]
 		t.check(panel.encloses(slot.get_global_rect()), "armory slot enclosed by side panel: %d" % i, str(slot.get_global_rect()))
@@ -117,7 +128,7 @@ func _geometry(g, t) -> void:
 	var merchant_budget: float = hud.ui_rect().size.y - V8.PANEL_TOP - 24.0 - 2.0 * hud.PAD - 4.0
 	t.check(hud.merchant_panel.get_combined_minimum_size().y <= merchant_budget and contents.get_combined_minimum_size().y <= merchant_budget, "actual Merchant and inner list fit available logical height inside frame", "%s / %s" % [hud.merchant_panel.get_combined_minimum_size(), contents.get_combined_minimum_size()])
 	t.check(hud.tower_shop_slots.size() == 6 and hud.merchant_panel.singles.get_child_count() == 6, "castle has six tower cards")
-	t.check(hud.merchant_panel.pack_cards().size() == 6, "castle has six pack cards (2026-11-04)")
+	t.check(hud.merchant_panel.pack_cards().size() == 4, "castle has four pack cards (user: fewer packs, AO5)")
 	t.check(hud.shop_slots.size() == 13, "castle has thirteen rune cards")
 	var products: Array = hud.tower_shop_slots.values() + hud.merchant_panel.pack_cards() + hud.shop_slots.values()
 	for i: int in products.size():
@@ -149,13 +160,14 @@ func _viewport_sweep(g, t) -> void:
 		hud.select_tab("craft", false)
 		await t.process_frame
 		await t.process_frame
-		var screen: Rect2 = hud.root.get_viewport_rect()
+		var canvas_rect: Rect2 = hud.root.get_viewport_rect()
+		var screen: Rect2 = hud.ui_rect()             # HUD space: the canvas at the fixed 80 % design size (AO1)
 		var rect: Rect2 = hud.right_panel.get_global_rect()
-		t.check(screen.size.is_equal_approx(Vector2(canvas)), "probe exposes expanded logical canvas", "%s expected%s" % [screen.size, canvas])
-		t.check(is_equal_approx(rect.size.x, 604.0) and is_equal_approx(rect.position.y, V8.PANEL_TOP) and is_equal_approx(rect.end.x, screen.end.x - 24.0) and rect.size.y <= 980.0 and screen.encloses(rect), "Craft panel geometry fits expanded canvas", str(rect))
+		t.check(canvas_rect.size.is_equal_approx(Vector2(canvas)), "probe exposes expanded logical canvas", "%s expected%s" % [canvas_rect.size, canvas])
+		t.check(is_equal_approx(rect.size.x, 604.0) and is_equal_approx(rect.position.y, V8.PANEL_TOP) and is_equal_approx(rect.end.x, screen.end.x - 24.0) and rect.size.y <= _panel_max(hud) and screen.encloses(rect), "Craft panel geometry fits expanded canvas", str(rect))
 		if physical == Vector2i(1920, 1080):
-			t.check(rect.position.is_equal_approx(Vector2(1292, V8.PANEL_TOP)), "mandatory1920 panel origin1292 at the shared top", str(rect))
-		t.check(hud.pages.craft.get_combined_minimum_size().y <= 928.0, "actual Craft content fits928 without scrolling")
+			t.check(rect.position.is_equal_approx(Vector2(screen.end.x - 24.0 - 604.0, V8.PANEL_TOP)), "1920 panel origin at the right inset and the shared top", str(rect))
+		t.check(hud.pages.craft.get_combined_minimum_size().y <= _panel_max(hud) - 52.0, "actual Craft content fits without scrolling")
 		t.check(hud.inv_slots.all(func(slot): return rect.encloses(slot.get_global_rect())), "all24 rune slots enclosed")
 		t.check(hud.armory_slots.all(func(slot): return rect.encloses(slot.get_global_rect())), "all12 armory slots enclosed")
 		hud.open_merchant("castle")
@@ -352,3 +364,7 @@ func _locales(t) -> void:
 	for locale: Dictionary in [en, tr]:
 		var text: String = JSON.stringify(locale.ui).to_lower()
 		t.check(not text.contains("goes to the armory") and not text.contains("cephaneliğe gider") and not text.contains("mana stone ·"), "obsolete helper subtitles removed from locale")
+
+## Panel room in HUD space: canvas height at the 80 % design size minus the top and bottom insets.
+func _panel_max(hud) -> float:
+	return hud.ui_rect().size.y - V8.PANEL_TOP - 24.0

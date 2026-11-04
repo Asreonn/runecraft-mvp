@@ -117,10 +117,7 @@ var drop_ghost: Node3D
 var drop_ghost_key := ""
 var args := {}
 var settings := {"lang": "en", "numbers": true, "fullscreen": false, "cam_speed": 1.0, "edge_pan": false,
-	"max_fps": "vsync", "show_fps": false, "panel_collapsed": true, "ui_scale": 0.85, "ui_scale_rev": 2}
-## UI scale default 85 % (user, 2026-11-04: "the interface could be 85 % of today; set the default to that"). Settings
-## saved before this revision move to 0.85 once; a value the player picks later is kept.
-const UI_SCALE_REV := 2
+	"max_fps": "vsync", "show_fps": false, "panel_collapsed": true}
 ## Frame-rate limit choices (Menu → Settings): "vsync" = the monitor's rate; a number = that cap with vsync off
 ## (lower input delay); "0" = unlimited.
 const FPS_LIMITS := ["vsync", "30", "60", "120", "144", "240", "0"]
@@ -1114,13 +1111,12 @@ func _load_settings() -> void:
 		var d = JSON.parse_string(FileAccess.get_file_as_string(SETTINGS_PATH))
 		if d is Dictionary:
 			settings.merge(d, true)
-			if int(d.get("ui_scale_rev", 1)) < UI_SCALE_REV:
-				settings["ui_scale"] = 0.85
-				settings["ui_scale_rev"] = UI_SCALE_REV
+			settings.erase("ui_scale")       # the UI scale setting is gone (fixed design size, AO1)
+			settings.erase("ui_scale_rev")
 
 
 func apply_setting(key: String, value) -> void:
-	settings[key] = clampf(float(value), 0.8, 1.0) if key == "ui_scale" else value
+	settings[key] = value
 	ui_settings_version += 1
 	changed.emit()
 	_apply_settings()
@@ -1130,8 +1126,6 @@ func apply_setting(key: String, value) -> void:
 
 
 func _apply_settings() -> void:
-	if hud != null and hud.root != null and not is_equal_approx(hud.ui_scale_factor, clampf(float(settings.get("ui_scale", 1.0)), 0.8, 1.0)):
-		hud.apply_ui_scale(float(settings.get("ui_scale", 1.0)))
 	if hud != null and hud.right_panel != null and hud.panel_collapsed != bool(settings.get("panel_collapsed", true)):
 		hud.set_panel_collapsed(bool(settings.get("panel_collapsed", true)), true, false)
 	if cam_rig:

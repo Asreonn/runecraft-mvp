@@ -18,6 +18,7 @@ var locked := false:
 		_sync()
 
 func setup(item: Dictionary, cost: int) -> void:
+	focus_mode = Control.FOCUS_NONE   # mouse cards: never keep keyboard focus (Space must pause, AO8)
 	node = item
 	custom_minimum_size = Vector2(64, 88)
 	for state in ["normal", "hover", "pressed", "disabled", "focus"]:
