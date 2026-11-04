@@ -40,6 +40,7 @@ func setup(g, start: Vector2, cfg: Dictionary) -> void:
 	light.shadow_enabled = false
 	add_child(light)
 	_marker = MeshInstance3D.new()
+	_marker.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var q := BoxMesh.new()
 	q.size = Vector3(0.9, 0.04, 0.9)
 	_marker.mesh = q

@@ -211,11 +211,14 @@ func _build_castle(path: Array) -> void:
 
 
 func _add_skirt() -> void:
-	# soil block under the whole tiled area (never visible from inside the camera bounds, but keeps shadows sane)
+	# Soil stays below the lowest terrain plane; the sun points down, so its shadow
+	# cannot reach an above-ground receiver.
 	var mi := MeshInstance3D.new()
 	var bm := BoxMesh.new()
 	bm.size = Vector3(bounds.size.x, 1.4, bounds.size.y)
 	mi.mesh = bm
+	mi.name = "SoilSkirt"
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var m := StandardMaterial3D.new()
 	m.albedo_color = Color("#8A5E36")
 	mi.material_override = m

@@ -84,6 +84,7 @@ func cube(size: float, m: Material) -> MeshInstance3D:
 
 func particles(at: Vector3, c1: Color, c2: Color, amount := 16, vel := 2.2, size := 0.08, life := 0.5, gravity := -5.0, spread := 180.0, dir := Vector3.UP) -> void:
 	var e := CPUParticles3D.new()
+	e.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var m := StandardMaterial3D.new()
 	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	m.vertex_color_use_as_albedo = true
@@ -311,6 +312,7 @@ func mark(e, r: float, dur: float) -> void:
 	tm.rings = 48
 	tm.ring_segments = 3
 	mi.mesh = tm
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	mi.material_override = add_mat(col("arcane"), 0.75)
 	mi.position = Vector3(0, 0.08, 0)
 	mi.scale = Vector3(1, 0.05, 1)
@@ -344,6 +346,7 @@ func meteor(at: Vector3, delay: float, cb: Callable) -> void:
 	var cm := CylinderMesh.new()
 	cm.top_radius = 0.3 * CONTACT_SCALE; cm.bottom_radius = 0.3 * CONTACT_SCALE; cm.height = 0.02
 	shadow.mesh = cm
+	shadow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	shadow.material_override = add_mat(Color(0.15, 0.05, 0.0), 0.35, false)
 	shadow.position = Vector3(at.x, 0.05, at.z)
 	shadow.scale = Vector3(0.2, 1, 0.2)

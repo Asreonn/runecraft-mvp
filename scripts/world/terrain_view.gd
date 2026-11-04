@@ -8,12 +8,24 @@ extends Node3D
 const GLB := preload("res://scripts/glb.gd")
 const WB := preload("res://scripts/world_builder.gd")
 const CHUNK := 16
+const Faces := preload("res://scripts/world/terrain_faces.gd")
+static var _faces := Faces.new()       # same lifetime as GLB prototypes, across map views
+var _tile_geometry := {}              # cell -> [mesh, world transform, shared oriented profile]
+var _face_masks := {}                 # static mesh/adjacency certificates
+var _draw_masks := {}                 # visibility-revision cache
+var _mask_revision := -1
+var _geometry_dirty := true
+var face_prepare_ms := 0.0
+var max_face_slice_ms := 0.0
+const SETUP_BUDGET_US := 3000
+var setup_slice_max_ms := {}
 
 var ready_for_play: bool = false
 var max_setup_slice_ms: float = 0.0
 var _vis: RefCounted
 var _cells: Dictionary = {}            # cell -> Array of [rel, Transform3D, small: bool]
-var _mesh_cache: Dictionary = {}       # rel -> Array of [Mesh, local Transform3D]
+static var _mesh_cache: Dictionary = {} # rel -> [Mesh, local Transform3D, batch key, small batch key]
+static var _catalog_prepared := false
 var _chunk_nodes: Dictionary = {}      # chunk -> Node3D
 var _chunk_batches: Dictionary = {}    # chunk -> mesh key -> persistent batch
 var _removed_small: Dictionary = {}    # cell -> true
@@ -27,6 +39,11 @@ func setup(m: Dictionary, vis: RefCounted) -> void:
 	_vis = vis
 	_cells.clear()
 	_removed_small.clear()
+	_tile_geometry.clear()
+	_face_masks.clear()
+	_draw_masks.clear()
+	_mask_revision = -1
+	_geometry_dirty = true
 	# Retire old map chunks synchronously from the tree before names/groups are reused.
 	for node in _chunk_nodes.values():
 		remove_child(node)
@@ -36,6 +53,10 @@ func setup(m: Dictionary, vis: RefCounted) -> void:
 	draw_calls = 0
 	instances = 0
 	ready_for_play = false
+	max_setup_slice_ms = 0.0
+	setup_slice_max_ms.clear()
+	max_face_slice_ms = 0.0
+	face_prepare_ms = 0.0
 	if bool(m.get("_staged_terrain", false)):
 		_populate_staged.call_deferred(m)
 		return
@@ -56,21 +77,26 @@ func _populate_staged(m: Dictionary) -> void:
 	for t in m.tiles + m.get("apron_tiles", []):
 		_add(t.cell, "tiles/%s.glb" % t.id, Transform3D(Basis(Vector3.UP, t.rot * PI * 0.5), WB.cell_to_world(t.cell)), false)
 		count += 1
-		if count % 512 == 0:
-			max_setup_slice_ms = maxf(max_setup_slice_ms, (Time.get_ticks_usec() - started) / 1000.0)
+		if count % 8 == 0 and Time.get_ticks_usec() - started >= SETUP_BUDGET_US:
+			_record_setup_slice(started, "tiles")
 			await get_tree().process_frame
 			started = Time.get_ticks_usec()
 	for p in m.props + m.get("apron_props", []):
 		_add(p.cell, "props/%s.glb" % p.id, Transform3D(Basis(Vector3.UP, p.rot * PI * 0.5), WB.prop_position(p)), not p.large)
 		count += 1
-		if count % 512 == 0:
-			max_setup_slice_ms = maxf(max_setup_slice_ms, (Time.get_ticks_usec() - started) / 1000.0)
+		if count % 8 == 0 and Time.get_ticks_usec() - started >= SETUP_BUDGET_US:
+			_record_setup_slice(started, "props")
 			await get_tree().process_frame
 			started = Time.get_ticks_usec()
+	_record_setup_slice(started, "populate_tail")
+	await get_tree().process_frame
+	# Prepare BEFORE the first chunk, sharing the transition's frame budget.
+	await _prepare_faces_staged()
+	started = Time.get_ticks_usec()
 	_vis.take_dirty_chunks("terrain")
 	for k in _vis.chunks():
 		_rebuild(k)
-		max_setup_slice_ms = maxf(max_setup_slice_ms, (Time.get_ticks_usec() - started) / 1000.0)
+		_record_setup_slice(started, "chunks")
 		await get_tree().process_frame
 		started = Time.get_ticks_usec()
 	ready_for_play = true
@@ -80,6 +106,7 @@ func _add(c: Vector2i, rel: String, xf: Transform3D, small: bool) -> void:
 	if not _cells.has(c):
 		_cells[c] = []
 	_cells[c].append([rel, xf, small])
+	if rel.begins_with("tiles/"): _geometry_dirty = true
 
 
 func process_terrain() -> void:
@@ -110,7 +137,8 @@ func remove_small(c: Vector2i) -> void:
 	if _removed_small.has(c):
 		return
 	_removed_small[c] = true
-	_rebuild(Vector2i(floori(c.x / float(CHUNK)), floori(c.y / float(CHUNK))))
+	if ready_for_play:
+		_rebuild(Vector2i(floori(c.x / float(CHUNK)), floori(c.y / float(CHUNK))))
 
 
 func _meshes(rel: String) -> Array:
@@ -125,13 +153,19 @@ func _meshes(rel: String) -> Array:
 			if cur is Node3D:
 				xf = (cur as Node3D).transform * xf
 			cur = cur.get_parent()
-		out.append([(mi as MeshInstance3D).mesh, xf])
+		var mesh := (mi as MeshInstance3D).mesh
+		var key := "%d|%d|" % [mesh.get_instance_id(), int(rel.begins_with("tiles/"))]
+		out.append([mesh, xf, key + "0", key + "1"])
 	proto.free()
 	_mesh_cache[rel] = out
 	return out
 
 
 func _rebuild(k: Vector2i) -> void:
+	if _geometry_dirty: _prepare_faces()
+	if _mask_revision != _vis.revision:
+		_draw_masks.clear()
+		_mask_revision = _vis.revision
 	var node: Node3D = _chunk_nodes.get(k)
 	var batches: Dictionary = _chunk_batches.get(k, {})
 	for batch: MultiMeshInstance3D in batches.values():
@@ -156,9 +190,16 @@ func _rebuild(k: Vector2i) -> void:
 				if not explored and not is_tile:
 					continue                     # fog border: ground tile only, never props
 				for mx in _meshes(e[0]):
-					var key := "%d|%d|%d" % [(mx[0] as Mesh).get_instance_id(), int(is_tile), int(e[2])]
+					# Diagnostic fixtures may inject the original [mesh, transform] pair.
+					if mx.size() == 2:
+						var prefix := "%d|%d|" % [(mx[0] as Mesh).get_instance_id(), int(is_tile)]
+						mx.append(prefix + "0")
+						mx.append(prefix + "1")
+					var key: String = mx[3] if e[2] else mx[2]
 					if not groups.has(key):
-						groups[key] = [mx[0], [], is_tile, e[2]]
+						groups[key] = [mx[0], [], is_tile, e[2], 31 if is_tile else 0]
+					# One shared mask for the existing batch: no extra variants/batches per tile.
+					if is_tile: groups[key][4] &= _tile_mask(c)
 					groups[key][1].append((e[1] as Transform3D) * (mx[1] as Transform3D))
 	if groups.is_empty():
 		for batch: MultiMeshInstance3D in batches.values():
@@ -179,6 +220,7 @@ func _rebuild(k: Vector2i) -> void:
 			mmi.multimesh.transform_format = MultiMesh.TRANSFORM_3D
 			mmi.multimesh.mesh = g[0]
 			mmi.set_meta("tile", g[2])
+			if g[2]: mmi.set_meta("source_mesh", g[0])
 			if g[2] or g[3]:
 				mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			if g[3]:
@@ -186,6 +228,9 @@ func _rebuild(k: Vector2i) -> void:
 			node.add_child(mmi)
 			batches[key] = mmi
 		var mm := mmi.multimesh
+		var draw_mesh: Mesh = _faces.variant(g[0], g[4]) if g[2] else g[0]
+		if mm.mesh != draw_mesh: mm.mesh = draw_mesh
+		if g[2]: mmi.set_meta("face_mask", g[4])
 		mm.instance_count = g[1].size()
 		var buf := PackedFloat32Array()         # one upload (row-major 3×4 per instance) instead of N calls
 		buf.resize(g[1].size() * 12)
@@ -203,3 +248,123 @@ func _rebuild(k: Vector2i) -> void:
 	for key in batches:
 		if not groups.has(key):
 			(batches[key] as MultiMeshInstance3D).multimesh.instance_count = 0
+
+
+## Certify touching full-width boundary quads once, from mesh data. AABB overlap alone
+## is insufficient (stairs, bridge posts and river banks can have visible holes).
+func _begin_faces() -> void:
+	_tile_geometry.clear()
+	_face_masks.clear()
+	_draw_masks.clear()
+
+
+func _prepare_cell(c: Vector2i) -> void:
+	var tiles := []
+	for e in _cells[c]:
+		if (e[0] as String).begins_with("tiles/"): tiles.append(e)
+	if tiles.size() != 1: return
+	var parts := _meshes(tiles[0][0])
+	if parts.size() != 1: return
+	var xf: Transform3D = tiles[0][1] * parts[0][1]
+	if not xf.basis.y.is_equal_approx(Vector3.UP): return
+	if absf(xf.basis.determinant() - 1.0) > Faces.EPS or not xf.basis.is_equal_approx(xf.basis.orthonormalized()): return
+	if Vector2(xf.origin.x, xf.origin.z).distance_to(Vector2(c.x * 2.0, -c.y * 2.0)) > Faces.EPS: return
+	var local_xf := Transform3D(xf.basis, Vector3(0.0, xf.origin.y, 0.0))
+	_tile_geometry[c] = [parts[0][0], xf, _faces.profile(parts[0][0], local_xf)]
+
+
+func _prepare_mask(c: Vector2i) -> void:
+	var p: Dictionary = _tile_geometry[c][2]
+	var mask: int = p.bottom
+	for d in 4:
+		var wd: int = p.world_sides[d]
+		if wd < 0: continue
+		var neighbour: Array = _tile_geometry.get(c + Faces.DIRS[wd], [])
+		if not neighbour.is_empty(): mask |= _faces.coverage(p, neighbour[2]) & (1 << d)
+	_face_masks[c] = mask
+
+
+func _prepare_faces() -> void:
+	var start := Time.get_ticks_usec()
+	_warm_catalog()
+	_begin_faces()
+	for c in _cells: _prepare_cell(c)
+	for c in _tile_geometry: _prepare_mask(c)
+	_geometry_dirty = false
+	face_prepare_ms = (Time.get_ticks_usec() - start) / 1000.0
+	max_face_slice_ms = face_prepare_ms
+
+
+## A later map can introduce a tile/prop absent from the boot seed. Resolve the
+## finite shipped catalog during synchronous boot, so a first GLB decode or face
+## scan cannot become an indivisible transition slice. No scene instances survive
+## here beyond the existing GLB prototypes and shared mesh resources.
+func _warm_catalog() -> void:
+	if _catalog_prepared: return
+	for folder in ["tiles", "props"]:
+		for file in DirAccess.get_files_at(ProjectSettings.globalize_path("res://assets/" + folder)):
+			if not file.ends_with(".glb"): continue
+			var parts := _meshes(folder + "/" + file)
+			if folder != "tiles" or parts.size() != 1: continue
+			for turn in 4:
+				var xf: Transform3D = Transform3D(Basis(Vector3.UP, turn * PI * 0.5), Vector3.ZERO) * parts[0][1]
+				xf.origin.x = 0.0
+				xf.origin.z = 0.0
+				_faces.profile(parts[0][0], xf)
+	_catalog_prepared = true
+
+
+func _prepare_faces_staged() -> void:
+	var started := Time.get_ticks_usec()
+	_begin_faces()
+	var count := 0
+	for c in _cells:
+		_prepare_cell(c)
+		count += 1
+		if count % 8 == 0 and Time.get_ticks_usec() - started >= SETUP_BUDGET_US:
+			_record_face_slice(started)
+			await get_tree().process_frame
+			started = Time.get_ticks_usec()
+	for c in _tile_geometry:
+		_prepare_mask(c)
+		count += 1
+		if count % 8 == 0 and Time.get_ticks_usec() - started >= SETUP_BUDGET_US:
+			_record_face_slice(started)
+			await get_tree().process_frame
+			started = Time.get_ticks_usec()
+	_geometry_dirty = false
+	_record_face_slice(started)
+	await get_tree().process_frame
+
+
+func _record_face_slice(started: int) -> void:
+	var ms := (Time.get_ticks_usec() - started) / 1000.0
+	face_prepare_ms += ms
+	max_face_slice_ms = maxf(max_face_slice_ms, ms)
+	_record_setup_slice(started, "faces")
+
+
+func _record_setup_slice(started: int, phase: String) -> void:
+	var ms := (Time.get_ticks_usec() - started) / 1000.0
+	max_setup_slice_ms = maxf(max_setup_slice_ms, ms)
+	setup_slice_max_ms[phase] = maxf(float(setup_slice_max_ms.get(phase, 0.0)), ms)
+
+
+func _world_side(xf: Transform3D, local_side: int) -> int:
+	var normal: Vector3 = xf.basis * Faces.NORMALS[local_side]
+	for d in 4:
+		if normal.distance_to(Faces.NORMALS[d]) <= Faces.EPS: return d
+	return -1
+
+
+func _tile_mask(c: Vector2i) -> int:
+	if _draw_masks.has(c): return _draw_masks[c]
+	var mask: int = _face_masks.get(c, 0)
+	if _vis.explored_count != _vis.rect.get_area():
+		for d in 4:
+			if not mask & (1 << d): continue
+			var nc: Vector2i = c + Faces.DIRS[_tile_geometry[c][2].world_sides[d]]
+			if not _vis.is_explored(nc) and _vis.explored_neighbours(nc) == 0:
+				mask &= ~(1 << d)
+	_draw_masks[c] = mask
+	return mask
