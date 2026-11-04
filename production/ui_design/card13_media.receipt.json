@@ -1,0 +1,68 @@
+[
+  {
+    "output": "assets/ui/card13_passive_1.png",
+    "source_media_name": "rcui__card13_passive_1",
+    "media_id": "ab6c6ea8-4f5f-45bd-9eff-43735b6dd83c",
+    "sha256": "d3e0f336a381980e136544a58718c396e065ad8480444d1bb0fbead96a0b4816"
+  },
+  {
+    "output": "assets/ui/card13_passive_2.png",
+    "source_media_name": "rcui__card13_passive_2",
+    "media_id": "df5f5e9c-24ad-466c-8ed3-e01e73f91302",
+    "sha256": "783c85aa981e6800463eac84387679d954a0f029ba91c11b887beb620cd41070"
+  },
+  {
+    "output": "assets/ui/card13_passive_3.png",
+    "source_media_name": "rcui__card13_passive_3",
+    "media_id": "d33de93f-c435-4c06-bdc4-7fe83cddc129",
+    "sha256": "ad948f85ad17439f72a31f73c84bdb22fed1c9641a635c83aaaad9bdb274256f"
+  },
+  {
+    "output": "assets/ui/card13_passive_4.png",
+    "source_media_name": "rcui__card13_passive_4",
+    "media_id": "d3bf5166-1faa-4d27-82d2-48f76ebe66ee",
+    "sha256": "708c87dc3fcf85a60bc293b89c7ccf8c988803544607d9ab3e89f105771f015e"
+  },
+  {
+    "output": "assets/ui/card13_passive_5.png",
+    "source_media_name": "rcui__card13_passive_5",
+    "media_id": "0a169a98-72af-4756-b757-0c90d2a9522a",
+    "sha256": "a950593ccd7bea0bca0490fc96cf97d698c6fcc4c8c42ab9952b230db00786f4"
+  },
+  {
+    "output": "assets/ui/panel13_thin_a.png",
+    "source_media_name": "rcui__panel13_thin_a",
+    "media_id": "b557b57e-86e4-4e26-af45-acba3536b250",
+    "sha256": "f86d0fc81ce9c8aee039617dd5ac1d9ea408efa20a168a8050c1418c643ac553"
+  },
+  {
+    "output": "assets/ui/panel13_thin_b.png",
+    "source_media_name": "rcui__panel13_thin_b",
+    "media_id": "e4bf3ee0-9477-4cef-9bcb-53810291c82a",
+    "sha256": "4d88f73aadbdbac788c41e6452947c55bfaf9958d45a8064a8e942f38a04be83"
+  },
+  {
+    "output": "assets/ui/panel13_thin_c.png",
+    "source_media_name": "rcui__panel13_thin_c",
+    "media_id": "f0a6799a-f4df-4b06-9037-c10537df6782",
+    "sha256": "f7166aeed4695dec8da93f6f1fb7aa411f08cf010876e1314fc5a54f12db096e"
+  },
+  {
+    "output": "assets/ui/card13_rim_passive.png",
+    "source_media_name": "rcui__card13_rim_passive",
+    "media_id": "02ef35a7-f712-4e77-b6e1-f4802e93b011",
+    "sha256": "bba440833feea6848948d668b4545e22ec16e66a18e73bb69e65a10c399b6773"
+  },
+  {
+    "output": "assets/ui/card13_rim_pack.png",
+    "source_media_name": "rcui__card13_rim_pack",
+    "media_id": "022df370-81c5-4930-8a7e-815bdec2a6d1",
+    "sha256": "6dc1ca1c94180090ca07fda6b86c12f6c7df947a9229141622665cc75c3deeef"
+  },
+  {
+    "output": "assets/ui/card13_backlight.png",
+    "source_media_name": "rcui__card13_backlight",
+    "media_id": "a4c4df41-69cb-453f-b688-b65f13df58db",
+    "sha256": "b6cc4442e7d7be7f9b2e3a4041aba4e23609184f38cfcdd346d1b9788e7fa7ec"
+  }
+]

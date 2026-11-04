@@ -181,7 +181,7 @@ func _arena(g, t) -> void:
 	t.context = "v8/arena"
 	var table = g.hud.table
 	t.check(preload("res://ui/skin.gd").tex("craft_circle").get_width() > 4, "restored round circle uses existing Penpot export")
-	t.check(g.hud.right_panel.get_node("PanelArt").get_theme_stylebox("panel").texture == V8.tex("panel13_thin"), "craft panel uses the thin Penpot frame (AM17)")
+	t.check(g.hud.right_panel.get_node("PanelArt").get_theme_stylebox("panel").texture.resource_path.get_file().begins_with("panel13_thin") or g.hud.right_panel.get_node("PanelArt").get_theme_stylebox("panel").texture in [V8.tex("panel13_thin_a"), V8.tex("panel13_thin_b"), V8.tex("panel13_thin_c")], "craft panel uses a thin Penpot frame with corner moss (AM17)")
 	t.check(table.craft_btn.get_theme_stylebox("normal").texture == V8.tex("craft_penpot") and table.craft_btn.get_theme_stylebox("normal").margin == Vector4.ZERO, "Craft uses the exact unsliced Penpot screen artwork")
 	t.check(table.cancel_btn.get_theme_stylebox("normal").texture == V8.tex("cancel_penpot") and table.cancel_btn.size == Vector2(156, 50), "Cancel uses the exact original Penpot artwork and dimensions")
 	g.inventory.fill(null)
@@ -220,8 +220,18 @@ func _cards(g, t) -> void:
 		tower.free()
 		var passive := Card.new()
 		passive.setup({"passive": "echo", "tier": i + 1}, 23)
-		t.check(passive.frame.texture == V8.tex("card8_passive_%d" % (i + 1)), "passive frame per tier: %d" % (i + 1))
-		t.check(passive.price_seat.position == Vector2(45, 198) and passive.get_node("Layers/PassiveIcon").position == Vector2(60, 27), "passive authoritative layers: %d" % (i + 1))
+		t.check(passive.frame.texture == V8.tex("card13_passive_%d" % (i + 1)), "passive frame per tier: %d" % (i + 1))
+		t.check(passive.price_seat.position == Vector2(45, 202) and passive.get_node("Layers/PassiveIcon").position == Vector2(60, 35), "passive authoritative layers: %d" % (i + 1))
+		var glow: TextureRect = passive.get_node("Layers/BackLight")
+		t.check(glow.texture == V8.tex("card13_backlight") and glow.material is CanvasItemMaterial and glow.get_index() == 0 and glow.size == passive.base_size * 1.5, "card back light sits behind the face, additive, 1.5x: %d" % (i + 1))
+		var seat: Control = passive.price_seat
+		var group_l: float = seat.get_child(0).position.x
+		var group_r: float = passive.price_label.position.x + passive.price_label.get_theme_font("font").get_string_size(passive.price_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, passive.price_label.get_theme_font_size("font_size")).x
+		t.check(absf(group_l - (seat.size.x - group_r)) <= 1.5, "price icon + number centred in the seat: %d" % (i + 1), "%.1f / %.1f" % [group_l, seat.size.x - group_r])
+		passive.set_hover(true)
+		t.check(passive.highlight.visible and passive.highlight.modulate.a < 0.6, "hover shows the rim faintly: %d" % (i + 1))
+		passive.set_selected(true)
+		t.check(passive.highlight.modulate.a == 1.0, "selected lights the rim fully: %d" % (i + 1))
 		passive.free()
 		var pack := Pack.new()
 		pack.setup({"kind": "passive_wild", "size": "small", "quality": quality}, 31, {"shown": 2, "kept": 1})
@@ -236,7 +246,7 @@ func _cards(g, t) -> void:
 	face.setup({"passive": "echo", "tier": 5}, 0, "stones", false)
 	t.check(not face.price_seat.visible, "ritual hides price seat contents")
 	face.set_selected(true)
-	t.check(face.highlight.visible and face.highlight.texture == V8.tex("card8_highlight_passive"), "selection uses approved highlight texture")
+	t.check(face.highlight.visible and face.highlight.texture == V8.tex("card13_rim_passive"), "selection lights the card rim (card13_rim)")
 	face.set_offer_state(true)
 	t.check(face.overlay.get_node("SoldStamp").texture == V8.tex("stamp8_sold") and is_equal_approx(face.overlay.get_child(0).color.a, 0.55), "Sold stamp plus55 percent dim")
 	face.set_offer_state(false, "blocked")
@@ -318,7 +328,7 @@ func _ritual(g, t) -> void:
 	var faces: Array = stage.cards[0].find_children("*", "Control", true, false).filter(func(n): return n.get_script() == Card)
 	if t.check(faces.size() == 1, "ritual reuses shared card face"):
 		var face = faces[0]
-		t.check(face.highlight.visible and face.highlight.texture == V8.tex("card8_highlight_" + face.kind), "ritual selected card uses bone highlight")
+		t.check(face.highlight.visible and face.highlight.texture == V8.tex(("card13_rim_" if face.kind in ["passive", "pack"] else "card8_highlight_") + face.kind) and face.highlight.modulate.a == 1.0, "ritual selected card lights its own rim")
 		t.check(not face.price_seat.visible, "ritual has no price text")
 	stage._select(2)
 	t.check(m.pending.is_empty() and not stage.visible and g.armory.count(null) == g.ARMORY_SIZE - 2, "final pick auto resolves exactly two paid items")

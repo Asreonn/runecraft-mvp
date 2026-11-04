@@ -1,0 +1,130 @@
+// RuneCraft v13: passive cards that come out of packs + moss variants for the thin frames.
+// User, 2026-11-04: "the packs are nice now; now handle the passive rune cards that come out of them. This black design
+// is nice but a bit detached from the game — make the cards a bit more from the game"; "make a few moss alternatives —
+// on the sides, below, top variants".
+// Run INSIDE Penpot after penpot_stone_v4.js, penpot_v8_kit.js, penpot_repair9.js and penpot_thin13.js.
+const S4 = storage.S4, T13 = storage.T13;
+const P = S4.P2;
+
+// ---- moss: top tufts (S4.moss), side clumps and bottom grass, irregular -----------------------------------------
+T13.mossSide = (x, y, h, r, side) => { // a vertical clump hugging a side band; grows inward a little
+  const M = S4.MOSS; let o = '';
+  const n = 1 + Math.floor(r() * 2);
+  for (let i = 0; i < n; i++) {
+    const my = y + r() * Math.max(1, h - 18), mh = 10 + r() * 12, mx = side === 'left' ? x - 1 : x - 6;
+    o += `<rect x="${mx.toFixed(0)}" y="${my.toFixed(0)}" width="7" height="${mh.toFixed(0)}" fill="${M[2]}"/><rect x="${(mx + 1).toFixed(0)}" y="${(my + 2).toFixed(0)}" width="5" height="${(mh - 4).toFixed(0)}" fill="${M[1]}"/>`;
+    o += `<rect x="${mx.toFixed(0)}" y="${my.toFixed(0)}" width="7" height="${mh.toFixed(0)}" fill="none" stroke="${S4.OUT}" stroke-opacity="0.35" stroke-width="0.8"/>`;
+  }
+  return o;
+};
+T13.mossBottom = (x, y, w, r) => { // short grass blades growing up from the bottom band
+  const M = S4.MOSS; let o = '';
+  for (let i = 0; i < Math.max(2, Math.floor(w / 6)); i++) {
+    const gx = x + r() * w, gh = 3 + r() * 6;
+    o += `<rect x="${gx.toFixed(0)}" y="${(y - gh).toFixed(1)}" width="2" height="${gh.toFixed(1)}" fill="${M[r() < 0.5 ? 1 : 2]}"/>`;
+  }
+  return o + `<rect x="${x.toFixed(0)}" y="${(y - 2).toFixed(0)}" width="${w.toFixed(0)}" height="3" fill="${M[2]}"/>`;
+};
+// Moss only on the corners: the nine-slice corners are drawn once, the edges repeat — moss on an edge tile repeats as a
+// visible pattern on long panels. Every tuft stays inside the 32 px corner zones of the 144 slab (= 40 px of the 160
+// board with its 8 px air; the game uses nine-slice margins 40 for these variants). Variant a / b / c: different corners.
+T13.tuft = (x, y, w) => { // a fixed-size moss tuft on a top band (x .. x + w), with one drip
+  const M = S4.MOSS;
+  return `<rect x="${x}" y="${y - 2}" width="${w}" height="7" fill="${M[2]}"/><rect x="${x + 2}" y="${y - 5}" width="${w - 5}" height="5" fill="${M[1]}"/><rect x="${x + 3}" y="${y - 5}" width="${Math.max(2, w - 10)}" height="2" fill="${M[0]}"/><rect x="${x + Math.round(w * 0.6)}" y="${y + 5}" width="2" height="5" fill="${M[3]}"/><rect x="${x}" y="${y - 2}" width="${w}" height="7" fill="none" stroke="${S4.OUT}" stroke-opacity="0.35" stroke-width="0.8"/>`;
+};
+T13.clump = (x, y, h) => { // a vertical clump on a side band (y .. y + h)
+  const M = S4.MOSS;
+  return `<rect x="${x}" y="${y}" width="7" height="${h}" fill="${M[2]}"/><rect x="${x + 1}" y="${y + 2}" width="5" height="${h - 4}" fill="${M[1]}"/><rect x="${x}" y="${y}" width="7" height="${h}" fill="none" stroke="${S4.OUT}" stroke-opacity="0.35" stroke-width="0.8"/>`;
+};
+T13.grass = (x, y, w, r) => { // short blades growing up from the bottom band (x .. x + w)
+  const M = S4.MOSS; let o = `<rect x="${x}" y="${y - 2}" width="${w}" height="3" fill="${M[2]}"/>`;
+  for (let i = 0; i < Math.floor(w / 4); i++) { const gx = x + 1 + i * 4 + Math.floor(r() * 2), gh = 3 + Math.floor(r() * 5); o += `<rect x="${gx}" y="${y - 2 - gh}" width="2" height="${gh}" fill="${M[i % 2 ? 1 : 2]}"/>`; }
+  return o;
+};
+T13.MOSS_VARIANTS = {
+  a: (w, h, r) => T13.tuft(14, 1, 16) + T13.clump(w - 7, 15, 14),
+  b: (w, h, r) => T13.tuft(w - 30, 1, 16) + T13.grass(14, h - 6, 16, r),
+  c: (w, h, r) => T13.clump(0, h - 30, 14) + T13.tuft(16, 1, 12) + T13.grass(w - 30, h - 6, 16, r),
+};
+T13.panelVariant = (v) => {
+  const svg = T13.slab(144, 144, 'thin13-panel-' + v, {moss: false});
+  const r = S4.mul(S4.fnv('thin13-moss-' + v));
+  return storage.R9.wrap(svg.replace('</svg>', T13.MOSS_VARIANTS[v](144, 144, r) + '</svg>'), 160, 160, 8);
+};
+
+// ---- passive card v13 (150 × 228): the tower cards' light stone, one airy dark interior -------------------------
+// User, 2026-11-04: "still feels cramped" -> one continuous interior instead of two boxes, smaller sigil, even gaps.
+// Layout contract (1x px): full rectangle silhouette (nothing sticks out; no empty transparent corners)
+//   frame t 8 (S4.blockFrame, the tower cards' stone) · interior y 8–194 · sigil centre (75, 50): stone ring r 23–32
+//   with runes in the tier colour, dark centre r 21 (passive icon 30 × 30 by code at (60, 35)) · tier gem (75, 84)
+//   stats straight on the interior: three rows at y 102 + 16 i (x 22, width 106) · faint divider y 152
+//   name plaque y 160–182 · seat (45, 198) 60 × 22 on the bottom stone
+S4.passive13 = (w, h, tier) => {
+  const q = S4.Q[tier - 1], col = S4.RAR[q], n = tier, r = S4.mul(S4.fnv('passive13-' + tier)), t = 8, cx = w / 2, cy = 50;
+  let b = `<defs><radialGradient id="c13g${tier}" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="${col}" stop-opacity="${(0.09 + 0.045 * n).toFixed(3)}"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></radialGradient></defs>`;
+  b += `<polygon points="${P(S4.ch(0, 0, w, h, 8))}" fill="#B3AEB9" stroke="#100F14" stroke-width="2"/>`;
+  b += S4.blockFrame(0, 0, w, h - 30, t, r) + S4.run(0, h - 30, w, 30, r, true, 'bottom');
+  b += S4.darkWell(P(S4.ch(t, t, w - 2 * t, h - 30 - t, 6)), 'c13w' + tier);
+  b += `<ellipse cx="${cx}" cy="${cy}" rx="52" ry="40" fill="url(#c13g${tier})"/>`;
+  // light stone sigil ring with carved runes (game stone, not black), dark centre for the icon
+  b += `<circle cx="${cx}" cy="${cy}" r="32" fill="#A9A5AF" stroke="#100F14" stroke-width="1.6"/>`;
+  b += `<circle cx="${cx}" cy="${cy}" r="32" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="30 200" transform="rotate(200 ${cx} ${cy})"/>`;
+  for (let i = 0; i < 10; i++) {
+    const a = (i * 36 - 90) * Math.PI / 180, x = cx + Math.cos(a) * 27, y = cy + Math.sin(a) * 27;
+    b += S4.glyphK(x, y, (cx - x) / 27, (cy - y) / 27, 2.3, (i * 5 + n * 7) % S4.RUNES, 0.85).split(`stroke="${S4.INK}"`).join(`stroke="${S4.shade(col, 0.75)}"`);
+  }
+  b += `<circle cx="${cx}" cy="${cy}" r="21" fill="#15141B" stroke="#08080B" stroke-width="1.5"/>`;
+  b += `<circle cx="${cx}" cy="${cy}" r="18.5" fill="none" stroke="${col}" stroke-opacity="${(0.4 + 0.08 * n).toFixed(2)}" stroke-width="1.1"/>`;
+  if (n >= 4) for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2, x = cx + Math.cos(a) * 32, y = cy + Math.sin(a) * 32; b += `<polygon points="${P(S4.dia(x, y, 3.2, cx, cy))}" fill="${col}" stroke="#100F14" stroke-width="0.9"/>`; }
+  b += `<polygon points="${P(S4.poly(cx, 84, 8, 7, 22.5))}" fill="#A9A5AF" stroke="#100F14" stroke-width="1.2"/>` + S4.gemCut(cx, 84, 4.4, col, false);
+  // a faint divider between the stats and the name; the plaque carries the tier line
+  b += `<rect x="30" y="152" width="${w - 60}" height="1" fill="#FFFFFF" fill-opacity="0.07"/>`;
+  b += `<polygon points="${P(S4.ch(14, 160, w - 28, 22, 4))}" fill="#121117" stroke="#08080B" stroke-width="1.2"/><rect x="22" y="160" width="${w - 44}" height="1.6" fill="${col}" fill-opacity="0.85"/>`;
+  b += S4.seat(45, 202, 60, 22)   /* centred in the 30 px bottom band (198–228), clear of the interior */;
+  b += S4.moss(16, 3, 26, r, 0.6);
+  return S4.svg(w, h, b);
+};
+// Preview / export boards "rcui / card13_passive_<tier>" on the current page at (x, y).
+S4.passive13Boards = async (x0, y0, upload = false) => {
+  const out = [];
+  for (let tier = 1; tier <= 5; tier++) {
+    const key = 'card13_passive_' + tier;
+    const old = penpot.currentPage.root.children.find(s => s.name === 'rcui / ' + key);
+    if (old) old.remove();
+    const b = S4.frameBoard(S4.passive13(150, 228, tier), 'rcui / ' + key, 150, 228);
+    b.x = x0 + (tier - 1) * 162; b.y = y0;
+    if (upload) await penpot.uploadMediaData('rcui__' + key, await b.export({type: 'png', scale: 2}), 'image/png');
+    out.push({key, id: b.id});
+  }
+  return out;
+};
+
+// ---- card VFX sprites (user, 2026-11-04: "add back light vfx, selected, hover to the cards") ---------------------
+// Selected = the card's own rim lights up (decision: border highlight, never a separate yellow frame). Drawn INSIDE
+// the silhouette so it never leaks past the card; the game shows it full for selected and faint for hover.
+S4.rim13 = (w, h, c) => {
+  const sh = (i) => P(S4.ch(i, i, w - 2 * i, h - 2 * i, Math.max(2, c - i * 0.6)));
+  return S4.svg(w, h,
+    `<polygon points="${sh(1.2)}" fill="none" stroke="#FFF4D2" stroke-opacity="0.95" stroke-width="2.4"/>`
+    + `<polygon points="${sh(4)}" fill="none" stroke="#F2C14E" stroke-opacity="0.45" stroke-width="3"/>`
+    + `<polygon points="${sh(7.5)}" fill="none" stroke="#F2C14E" stroke-opacity="0.18" stroke-width="4"/>`);
+};
+// Back light: one soft white glow the game tints with the rarity colour (additive), placed 1.5× behind the card.
+S4.backlight13 = (s = 256) => {
+  const c = s / 2;
+  return S4.svg(s, s, `<defs><radialGradient id="bl13" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.85"/><stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0.32"/><stop offset="0.75" stop-color="#FFFFFF" stop-opacity="0.08"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient></defs><ellipse cx="${c}" cy="${c}" rx="${c}" ry="${c}" fill="url(#bl13)"/>`);
+};
+S4.vfx13Boards = async (x0, y0, upload = false) => {
+  const items = [['card13_rim_passive', S4.rim13(150, 228, 8), 150, 228], ['card13_rim_pack', S4.rim13(129, 196, 12), 129, 196], ['card13_backlight', S4.backlight13(256), 256, 256]];
+  const out = [];
+  for (let i = 0; i < items.length; i++) {
+    const [key, svg, w, h] = items[i];
+    const old = penpot.currentPage.root.children.find(s => s.name === 'rcui / ' + key);
+    if (old) old.remove();
+    const b = S4.frameBoard(svg, 'rcui / ' + key, w, h);
+    b.x = x0 + i * 280; b.y = y0;
+    if (upload) await penpot.uploadMediaData('rcui__' + key, await b.export({type: 'png', scale: 2}), 'image/png');
+    out.push({key, id: b.id});
+  }
+  return out;
+};

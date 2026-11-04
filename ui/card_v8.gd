@@ -12,6 +12,10 @@ var kind: String = "tower"
 var base_size: Vector2 = Vector2(176, 202)
 var frame: TextureRect
 var highlight: TextureRect
+var backlight: TextureRect           # soft rarity glow behind the card (additive), brighter on hover
+var _hover := false
+var _selected := false
+var _glow_t := 0.0
 var price_label: Label
 var price_seat: Control
 var title_label: Label
@@ -34,16 +38,23 @@ func setup(value: Dictionary, cost: int = 0, currency: String = "stones", show_p
 	_layers.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_layers)
 	var quality: String = quality_of(item)
-	var texture_key: String = {"tower": "card8_tower_" + quality, "passive": "card8_passive_" + str(item.get("tier", 1)), "pack": "pack13_" + quality, "rune": "rune8_tile"}[kind]
+	var texture_key: String = {"tower": "card8_tower_" + quality, "passive": "card13_passive_" + str(item.get("tier", 1)), "pack": "pack13_" + quality, "rune": "rune8_tile"}[kind]
 	set_meta("card_type", kind)
 	set_meta("texture_key", texture_key)
+	# back light (user, 2026-11-04: "add back light vfx, selected, hover to the cards"): Penpot rcui / card13_backlight,
+	# tinted with the rarity colour, additive, 1.5x behind the card; rarer cards glow more, rare+ breathe slowly
+	backlight = _picture("card13_backlight", -base_size * 0.25, base_size * 1.5, "BackLight")
+	var additive := CanvasItemMaterial.new()
+	additive.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	backlight.material = additive
+	backlight.modulate = Color(V8.RARITY.get(quality, V8.RARITY.common), _glow_base())
 	frame = _picture(texture_key, Vector2.ZERO, base_size, "Frame")
 	match kind:
 		"tower": _tower(quality)
 		"passive": _passive(quality)
 		"pack": _pack(quality)
 		"rune": _rune()
-	var at: Vector2 = {"tower": Vector2(54, 172), "passive": Vector2(45, 198), "pack": Vector2(34, 167), "rune": Vector2(6, 64)}[kind]
+	var at: Vector2 = {"tower": Vector2(54, 172), "passive": Vector2(45, 202), "pack": Vector2(34, 167), "rune": Vector2(6, 64)}[kind]
 	var seat_size: Vector2 = {"tower": Vector2(68, 22), "passive": Vector2(60, 22), "pack": Vector2(60, 22), "rune": Vector2(52, 18)}[kind]
 	price_seat = Control.new()
 	price_seat.name = "PriceSeat"
@@ -64,9 +75,11 @@ func setup(value: Dictionary, cost: int = 0, currency: String = "stones", show_p
 	price_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	price_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	price_seat.add_child(price_label)
+	price_label.set_meta("card", self)       # outside price updates go through set_price (keeps the group centred)
 	set_price(cost)
 	price_seat.visible = show_price
-	highlight = _picture("card8_highlight_" + kind, Vector2(0, 44) if kind == "passive" else Vector2.ZERO, Vector2(150, 172) if kind == "passive" else base_size, "SelectedHighlight")
+	# selected = the card's own rim lights up (Penpot rim follows the silhouette); hover shows the same rim faintly
+	highlight = _picture("card13_rim_" + kind if kind in ["passive", "pack"] else "card8_highlight_" + kind, Vector2.ZERO, base_size, "SelectedHighlight")
 	highlight.visible = false
 	overlay = Control.new()
 	overlay.name = "OfferOverlay"
@@ -78,6 +91,24 @@ func setup(value: Dictionary, cost: int = 0, currency: String = "stones", show_p
 
 func set_price(cost: int) -> void:
 	price_label.text = str(cost)
+	_centre_price()
+
+## Icon + number are centred together in the seat (user, 2026-11-04: "fix the price spot's alignment"); before, the icon
+## sat on the left edge and the number was centred in what was left.
+func _centre_price() -> void:
+	if price_seat == null or price_label == null or price_seat.get_child_count() < 2:
+		return
+	var icon: Control = price_seat.get_child(0)
+	var font: Font = price_label.get_theme_font("font")
+	var fs: int = price_label.get_theme_font_size("font_size")
+	var text_w: float = font.get_string_size(price_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	var gap := 4.0
+	var group: float = icon.size.x + gap + text_w
+	var x0: float = roundf((price_seat.size.x - group) * 0.5)
+	icon.position = Vector2(x0, roundf((price_seat.size.y - icon.size.y) * 0.5))
+	price_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	price_label.position = Vector2(x0 + icon.size.x + gap, 0)
+	price_label.size = Vector2(maxf(text_w + 2.0, 8.0), price_seat.size.y)
 	_fit(price_label, 12 if kind == "rune" else 13, price_label.size.x)
 
 static func quality_of(value: Dictionary) -> String:
@@ -98,11 +129,12 @@ func _tower(quality: String) -> void:
 	title_label = _label(T.t("class_" + str(item.tower)), Vector2(12, 149), Vector2(152, 20), 13, V8.INK, true)
 
 func _passive(quality: String) -> void:
-	_picture("icon_pa_" + str(item.passive), Vector2(60, 27), Vector2(30, 30), "PassiveIcon")
+	# card13 passive (Penpot): icon in the light stone sigil, stats in the window under the tier gem, name on the plaque
+	_picture("icon_pa_" + str(item.passive), Vector2(60, 35), Vector2(30, 30), "PassiveIcon")
 	var rows: Array = passive_rows(item)
 	for i: int in mini(3, rows.size()):
-		_stat(str(rows[i][0]), str(rows[i][1]), Vector2(17, 108 + i * 15), 116)
-	title_label = _label(T.t("passive_" + str(item.passive)), Vector2(10, 175), Vector2(130, 20), 12, V8.INK, true)
+		_stat(str(rows[i][0]), str(rows[i][1]), Vector2(22, 102 + i * 16), 106)
+	title_label = _label(T.t("passive_" + str(item.passive)), Vector2(16, 161), Vector2(118, 20), 12, V8.INK, true)
 
 static func passive_rows(value: Dictionary) -> Array:
 	var d: Dictionary = Towers.data().passives[str(value.passive)]
@@ -167,8 +199,45 @@ func _picture(key: String, at: Vector2, extent: Vector2, node_name: String) -> T
 	return picture
 
 func set_selected(value: bool) -> void:
+	_selected = value
+	_refresh_states()
+
+func _ready() -> void:
+	var host := get_parent()
+	if host is BaseButton:                 # interactive faces (merchant, ritual, offers) react to hover
+		host.mouse_entered.connect(func() -> void: set_hover(true))
+		host.mouse_exited.connect(func() -> void: set_hover(false))
+	pivot_offset = size * 0.5
+	_refresh_states()
+
+func set_hover(value: bool) -> void:
+	if _hover == value:
+		return
+	_hover = value
+	pivot_offset = size * 0.5
+	var tw := create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.tween_property(self, "scale", Vector2.ONE * (1.03 if value else 1.0), 0.12)
+	_refresh_states()
+
+## Glow strength by rarity: common barely, legendary clearly (decision: rare light is subtle and well made).
+func _glow_base() -> float:
+	return [0.14, 0.2, 0.28, 0.36, 0.46][QUALITIES.find(quality_of(item)) if QUALITIES.has(quality_of(item)) else 0]
+
+func _refresh_states() -> void:
 	if highlight != null:
-		highlight.visible = value
+		highlight.visible = _selected or _hover
+		highlight.modulate.a = 1.0 if _selected else 0.45
+	set_process(backlight != null and (_hover or _selected or QUALITIES.find(quality_of(item)) >= 2))
+	if backlight != null and not is_processing():
+		backlight.modulate.a = _glow_base()
+
+func _process(dt: float) -> void:
+	if backlight == null:
+		return
+	_glow_t += dt
+	var breathe := 0.0 if QUALITIES.find(quality_of(item)) < 2 else 0.25 * sin(_glow_t * 1.6)
+	var lift := 1.7 if _hover else (1.35 if _selected else 1.0)
+	backlight.modulate.a = clampf(_glow_base() * lift * (1.0 + breathe), 0.0, 0.9)
 
 func set_offer_state(sold: bool, reason: String = "") -> void:
 	var signature: String = var_to_str([sold, reason])

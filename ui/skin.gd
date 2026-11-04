@@ -34,6 +34,8 @@ static func tex(name: String) -> Texture2D:
 	return _tex[name]
 
 
+const MOSS_VARIANT := {"hud8_resources": "a", "hud8_wave": "b", "hud8_tower": "c", "panel8": "b"}
+
 static func box(name: String, margins := Vector4(-1, -1, -1, -1), content := Vector4(-1, -1, -1, -1)) -> StyleBox:
 	var m := margins
 	if m.x < 0:
@@ -49,6 +51,11 @@ static func box(name: String, margins := Vector4(-1, -1, -1, -1), content := Vec
 	# band + 14 px corner stones in a 160 board with 8 px air -> 24 px nine-slice margins; one flat face colour
 	var source_name := "panel13_thin" if panel else name
 	var draw_margins := Vector4(24, 24, 24, 24) if panel else m
+	# moss variants (user, 2026-11-04): moss only on the corners (drawn once, never repeated along an edge); each
+	# fixed HUD panel gets its own corner set. Corner art is 40 px; tooltips keep the plain 24 px frame (small sizes).
+	if panel and name != "panel9_v2":
+		source_name = "panel13_thin_" + str(MOSS_VARIANT.get(name, ["a", "b", "c"][abs(hash(name)) % 3]))
+		draw_margins = Vector4(40, 40, 40, 40)
 	var inset := (m if content.x < 0 else content)
 	var result = TexBox.new().setup(tex(source_name), draw_margins, inset)
 	result.tile_details = panel

@@ -94,7 +94,9 @@ func refresh(force := false) -> void:
 			var cost: int = g.rune_cost(rid)
 			if prices.get(rid, -1) != cost:
 				prices[rid] = cost
-				hud.shop_prices[rid].text = str(cost)
+				var price_lbl: Label = hud.shop_prices[rid]
+				if price_lbl.has_meta("card"): price_lbl.get_meta("card").set_price(cost)
+				else: price_lbl.text = str(cost)
 				affordable.erase(rid)
 	if money_changed or inv_changed or wave_changed or settings_changed:
 		for rid in prices:

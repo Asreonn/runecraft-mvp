@@ -121,7 +121,9 @@ static func refresh(hud) -> void:
 		var blocked: bool = g.buy_base_tower_reason(cls) != ""
 		hud.tower_shop_slots[cls].dim = blocked
 		hud.tower_shop_slots[cls].locked = blocked
-		hud.tower_shop_prices[cls].text = str(g.tower_cost())
+		var price_lbl: Label = hud.tower_shop_prices[cls]
+		if price_lbl.has_meta("card"): price_lbl.get_meta("card").set_price(g.tower_cost())
+		else: price_lbl.text = str(g.tower_cost())
 
 static func passive_slot(tower) -> int:
 	return tower.passives.find(null) if tower != null else -1
