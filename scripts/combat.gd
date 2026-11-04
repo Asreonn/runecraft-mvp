@@ -12,6 +12,7 @@ var game                      # game.gd (now, enemies, add_mana, add_stones, vfx
 var BUD: Dictionary
 var INTER: Dictionary = {}
 var membership
+var freeze_reapply_immunity_s := 0.0
 var field_policy: Dictionary
 var field_event_counts: Dictionary = {}
 var fields: Array = []        # Dictionaries
@@ -25,6 +26,10 @@ var conv_audit: Dictionary = {}
 
 var v2 := true                 # Rune Mechanics v2 (spec coefficients.model); v1 stays selectable for measurements
 var minis                      # decision 16: mini summons + rate-limited (off-carrier) grafts (minis.gd)
+var intent_field_depth := 0
+var intent_measure := false
+var intent_actors: Dictionary = {}
+var intent_deaths: Array = []
 var stats: Dictionary = {}     # event counters for tests / tools/sandbox.gd ("freeze", "kill_frozen", "prop.ChainTransfer.hit", ...)
 
 
@@ -35,6 +40,7 @@ func count(key: String, n := 1.0) -> void:
 func _init(g, spec_dict: Dictionary) -> void:
 	game = g
 	BUD = spec_dict.budgets
+	freeze_reapply_immunity_s = float(spec_dict.get("statuses", {}).get("cold", {}).get("reapply_immunity_s", 0.0))
 	field_policy = spec_dict.field_events
 	membership = preload("res://scripts/field_membership.gd").new(self)
 	field_event_counts = membership.counts
@@ -50,7 +56,7 @@ func ctx_new(tower_id: int, gen := 0, budget = null, power := 1.0) -> Dictionary
 
 
 func child_ctx(ctx: Dictionary, gen: int, power: float) -> Dictionary:
-	return {"gen": gen, "budget": ctx.budget, "power": power, "carried": [], "tower": ctx.tower, "event_damage": 0.0, "mini_attack": ctx.get("mini_attack", false)}
+	return {"gen": gen, "budget": ctx.budget, "power": power, "carried": [], "tower": ctx.tower, "event_damage": 0.0, "mini_attack": ctx.get("mini_attack", false), "intent_origin": ctx.get("intent_origin", "direct"), "intent_uid": ctx.get("intent_uid", "unattributed")}
 
 
 func tower_owner(id: int):
@@ -208,6 +214,7 @@ func apply_payload(payload: Array, e, ctx: Dictionary, event_pos: Variant = null
 		if not e.alive and o.family != "ManaSiphon" and not _positional_field(o, ctx):
 			continue
 		graft_trigger(o, e, ctx)
+		if intent_measure: ctx["intent_uid"] = str(o.uid)
 		match o.family:
 			"Damage":
 				deal(e, float(o.params.amount) * float(ctx.power), o.params.element, ctx)
@@ -217,7 +224,14 @@ func apply_payload(payload: Array, e, ctx: Dictionary, event_pos: Variant = null
 				if o.params.get("delivery", "") != "event_position":
 					make_field(e.tile_pos(), o, ctx)
 				elif _positional_field(o, ctx):
-					make_field(e.tile_pos() if event_pos == null else event_pos, o, ctx)
+					# A picked/grafted ability whose own slot is "trail" (e.g. fire_trail) is authored to
+					# follow a moving target, not to drop one puddle at the hit point. Generic on the
+					# ability's authored slot, not on any rune/element - any future trail-shaped ability
+					# gets the same target-follows-with-a-strip behavior for free.
+					if str(o.params.get("tick_slot", "")) == "trail" and e.alive:
+						_grant_trailing(e, o, ctx)
+					else:
+						make_field(e.tile_pos() if event_pos == null else event_pos, o, ctx)
 			"ForceMove":
 				push(e, o, ctx)
 
@@ -264,6 +278,7 @@ func graft_trigger(o: Dictionary, e, ctx: Dictionary) -> void:
 	if int(o.get("depth", 0)) <= 0:
 		return
 	count("graft_trigger")
+	if intent_measure: count("intent.event.uid." + str(o.uid))
 	var tower := int(ctx.get("tower", -1))
 	if tower < 0:
 		return
@@ -353,6 +368,12 @@ func _converter_candidate(candidates: Dictionary, op: Dictionary, owner: int, pc
 
 # ------------------------------------------------------------------ damage / death
 
+func intent_actor(e) -> Dictionary:
+	if not intent_actors.has(e.eid):
+		intent_actors[e.eid] = {"ticks": 0, "burn_ticks": 0, "freezes": 0, "poison_cap": false, "bled_tiles": 0.0}
+	return intent_actors[e.eid]
+
+
 func deal(e, amount: float, element: String, ctx: Dictionary) -> void:
 	if not e.alive or amount <= 0.0:
 		return
@@ -364,11 +385,16 @@ func deal(e, amount: float, element: String, ctx: Dictionary) -> void:
 		amount *= 1.0 + float(v.pct)
 	if element == "electric" and e.has("wet"):
 		amount *= float(INTER.wet_conducts.effect.damage_mult)
+		if intent_measure: count("intent.wet_electric_bonus")
 	damage_total += amount
 	count("dmg." + element, amount)
 	count("tower.%d" % int(ctx.tower), amount)
 	var real := minf(amount, maxf(e.hp, 0.0))       # damage that actually removed HP (no overkill)
 	count("real." + element, real)
+	if intent_measure:
+		count("intent.real.tower.%d" % int(ctx.tower), real)
+		count("intent.real.origin." + ("field" if intent_field_depth > 0 else str(ctx.get("intent_origin", "direct"))), real)
+		count("intent.real.uid." + str(ctx.get("intent_uid", "unattributed")), real)
 	damage_real += real
 	# Each HP hit converts once. Marks earn only on their own victim, never neighbours.
 	var candidates: Dictionary = {}
@@ -405,6 +431,10 @@ func kill(e, ctx: Dictionary) -> void:
 	e.alive = false
 	membership.remove_enemy(e, "died", ctx.budget)
 	count("kill")
+	if intent_measure:
+		var record: Dictionary = intent_actor(e).duplicate()
+		record.merge({"eid": e.eid, "s": e.s, "time": game.now, "kind": e.kind})
+		intent_deaths.append(record)
 	if game.now < e.frozen_until:
 		count("kill_frozen")
 	game.on_enemy_killed(e)
@@ -439,6 +469,7 @@ func kill(e, ctx: Dictionary) -> void:
 		if float(v.op.params.get("contagion", 0)) > 0:
 			var tgt = nearest(e.tile_pos(), {e.eid: true}, 1.5)
 			if tgt != null:
+				if intent_measure: count("intent.contagion_spread")
 				var stacks := maxi(1, ceili(float(v.stacks) * float(v.op.params.contagion)))
 				var proot := ctx_new(int(v.tower), 0, death_budget)
 				game.vfx.link(e.global_position, tgt.global_position, "poison", "bulaşma")
@@ -463,6 +494,7 @@ func apply_status(e, o: Dictionary, ctx: Dictionary, stacks := 1) -> void:
 	var p: Dictionary = o.params
 	var s: String = p.status
 	count("status." + s)
+	if intent_measure and s == "burn" and ctx.get("intent_chain", false): count("intent.chain_burn_applied")
 	if ctx.get("mini_attack", false):
 		count("mini_payload.status." + s)
 	# Damage-over-time statuses are one instance PER TOWER (two towers with the same recipe both burn / poison /
@@ -494,7 +526,7 @@ func apply_status(e, o: Dictionary, ctx: Dictionary, stacks := 1) -> void:
 				cur.gen = mini(cur.gen, int(ctx.gen))
 			else:
 				e.st[key] = {"op": canon, "dps": float(p.dps), "left": dur, "rate": tick_rate(int(ctx.tower), o), "next": 1.0 / tick_rate(int(ctx.tower), o), "gen": int(ctx.gen),
-					"last_drop": _cellv(e.tile_pos()), "tower": ctx.tower, "spread": false}
+					"last_drop_pos": e.tile_pos(), "last_drop_t": now, "tower": ctx.tower, "spread": false}
 		"slow", "wet", "shred", "blind", "lit":
 			e.st[key] = {"op": o, "pct": float(p.get("pct", 0.0)), "left": float(p.dur)}
 			var subs: Array = o.slots.get("apply", []) + o.slots.get("lit", [])
@@ -583,6 +615,7 @@ func apply_status(e, o: Dictionary, ctx: Dictionary, stacks := 1) -> void:
 						run_event(bs, e, e.tile_pos(), child_ctx(ctx, ctx.gen, 1.0))
 					if float(p.get("rupture", 0)) > 0:
 						cur.int = 1
+						if intent_measure: count("intent.rupture")
 						game.vfx.burst(e.global_position, "blood", 1.2)
 						deal(e, float(p.rupture), "blood", ctx)
 						var rs: Array = o.slots.get("rupture", [])
@@ -602,19 +635,74 @@ func apply_status(e, o: Dictionary, ctx: Dictionary, stacks := 1) -> void:
 						var rs: Array = o.slots.get("rupture", [])
 						if not rs.is_empty() and e.alive:
 							run_event(rs, e, e.tile_pos(), child_ctx(ctx, ctx.gen, 1.0))
+	if intent_measure and s == "poison" and e.st.has(key) and int(e.st[key].stacks) >= int(p.get("max_stacks", 1)):
+		intent_actor(e).poison_cap = true
 	if echoed and e.st.has(key):
 		_echo_grant(e.st[key], app_dur, s == "burn" and float(p.get("trail_dps", 0)) > 0)
 
 
+## Shared drop used by movement (distance step) and the standing/frozen timer: same strip, refreshed not stacked
+## (add_field merges same-cell/tower/kind pieces), inside the normal field budget.
+func _burn_drop_trail(e, v: Dictionary, bp: Dictionary, event_budget = null) -> void:
+	v.last_drop_pos = e.tile_pos()
+	v.last_drop_t = game.now
+	var nat := [{"family": "Damage", "uid": "native.trail", "params": {"amount": float(bp.trail_dps), "element": "fire"}, "slots": {}}]
+	var tf := {"pos": e.tile_pos(), "r": float(bp.trail_r), "left": float(bp.trail_dur), "dur": float(bp.trail_dur),
+		"native": nat, "subs": v.op.slots.get("trail", []), "gen": v.gen, "kind": "fire_trail",
+		"tower": v.tower, "expand": float(bp.get("expanded", 0.0)), "next_tick": game.now + 0.3}.merged(field_event_data(v.op))
+	if v.has("echo_trail_until"):                 # this drop's first field delivery runs its grafts once more
+		var until: float = float(v.echo_trail_until)
+		v.erase("echo_trail_until")
+		if game.now <= until + 1e-6:
+			tf["echo_once_until"] = until
+		else:
+			count("echo.deferred_expired")
+	add_field(tf, event_budget)
+
+
+## A picked ability whose own slot is "trail" (generic authored property, any rune) gives the
+## TARGET a trailing condition instead of one field at the hit point: while it lasts, the target
+## drops the authored field (make_field reads the op's own r/dur/native/kind/subs - same shape a
+## native trail or a stationary field use) behind it by distance, with a standing/frozen timer so
+## it never goes cold. Field grafts under the ability's own slot (e.g. fire_trail:[ice3:chill])
+## keep applying to whoever stands in any dropped piece, because every drop is the same op.
+func _grant_trailing(e, o: Dictionary, ctx: Dictionary) -> void:
+	var key: String = "trailing|" + o.uid
+	var dur: float = float(o.params.get("dur", 1.0))
+	count("status.trailing")
+	var cur = e.st.get(key)
+	if cur:
+		cur.left = maxf(cur.left, dur)
+	else:
+		e.st[key] = {"op": o, "left": dur, "last_drop_pos": e.tile_pos(), "last_drop_t": game.now,
+			"tower": int(ctx.tower), "gen": int(ctx.gen), "power": float(ctx.power)}
+	make_field(e.tile_pos(), o, ctx)  # the first piece lands at the hit point right away
+
+
+func _trailing_drop(e, v: Dictionary) -> void:
+	v.last_drop_pos = e.tile_pos()
+	v.last_drop_t = game.now
+	make_field(e.tile_pos(), v.op, ctx_new(int(v.tower), int(v.gen), null, float(v.power)))
+
+
 func freeze(e, o: Dictionary, dur: float, ctx: Dictionary, nova: bool) -> void:
+	if freeze_reapply_immunity_s > 0.0 and e.frozen_by != null and game.now < e.frozen_until + freeze_reapply_immunity_s:
+		count("freeze.reapply_denied")
+		return
 	count("freeze_nova" if nova else "freeze")
+	if intent_measure: intent_actor(e).freezes += 1
 	e.frozen_until = maxf(e.frozen_until, game.now + dur)
 	e.frozen_by = o
 	e.frozen_tower = int(ctx.tower)
 	game.vfx.freeze(e, dur)
 	var subs: Array = o.slots.get("freeze", [])
 	if not subs.is_empty() and not nova:
+		# Measurement bug fix (pre-existing): a picked trail-slot ability's field kind is "fire_field"
+		# (CreateGroundField.kind), not the element id "fire" - the stat key was never hit, so this
+		# counter always read 0 regardless of whether a trail actually opened on freeze.
+		var fields_before := float(stats.get("field.created.fire_field", 0))
 		effect_event(subs, e, ctx)
+		if intent_measure: count("intent.freeze_trail_fields", float(stats.get("field.created.fire_field", 0)) - fields_before)
 
 
 func tick_statuses(e, dt: float) -> void:
@@ -624,6 +712,17 @@ func tick_statuses(e, dt: float) -> void:
 		var v: Dictionary = e.st[key]
 		v.left -= dt
 		var s: String = key.get_slice("|", 0)
+		if s == "burn":
+			var bp: Dictionary = v.op.params
+			# Standing still (slow/blocked) or frozen: the enemy isn't moving, so move()'s distance step never
+			# fires. Refresh the same strip piece on a short timer instead, so the ground under it keeps burning.
+			if float(bp.get("trail_dps", 0)) > 0 and v.get("last_drop_t", null) != null \
+					and game.now - float(v.last_drop_t) >= float(bp.trail_dur) * 0.5:
+				_burn_drop_trail(e, v, bp)
+		elif s == "trailing":
+			# Same standing/frozen refresh as a native burn trail, for any picked trail-slot ability.
+			if game.now - float(v.last_drop_t) >= float(v.op.params.get("dur", 1.0)) * 0.5:
+				_trailing_drop(e, v)
 		if s == "burn" or s == "poison":
 			var rate := tick_rate(int(v.tower), v.op)
 			v.next *= float(v.get("rate", rate)) / rate
@@ -631,6 +730,10 @@ func tick_statuses(e, dt: float) -> void:
 			v.next -= dt
 			while v.next <= 1e-9 and v.left > -dt:          # accelerated clocks may have several due ticks
 				count("tick." + s)
+				if intent_measure:
+					var actor: Dictionary = intent_actor(e)
+					actor.ticks += 1
+					if s == "burn": actor.burn_ticks += 1
 				v.next += 1.0 / rate
 				var op: Dictionary = v.op
 				var dmg: float
@@ -646,6 +749,9 @@ func tick_statuses(e, dt: float) -> void:
 				v.spread = true
 				var root := ctx_new(v.tower, gen)
 				root.carried = [op]
+				if intent_measure:
+					root["intent_origin"] = "dot"
+					root["intent_uid"] = str(op.uid)
 				root["reaction_queue"] = []
 				root["conv"] = {"real": 0.0}
 				root["converters"] = op.slots.get("tick", []).filter(func(o): return o.family == "ManaSiphon")
@@ -693,10 +799,15 @@ func move(e, dist: float, forced: bool, event_budget = null) -> void:
 			var p: Dictionary = v.op.params
 			var dmg: float = float(p.per_tile) * tick_rate(int(v.tower), v.op) * dist * (1.0 + float(p.get("int_step", 0.25)) * (v.int - 1))
 			var c := ctx_new(v.tower, v.gen)
+			if intent_measure:
+				intent_actor(e).bled_tiles += dist
+				c["intent_origin"] = "dot"
+				c["intent_uid"] = str(v.op.uid)
 			deal(e, dmg, "blood", c)
 			v.acc += dist * tick_rate(int(v.tower), v.op)
 			while v.acc >= 1.0 and e.alive:
 				count("tick.bleed")
+				if intent_measure: intent_actor(e).ticks += 1
 				v.acc -= 1.0
 				game.vfx.tick(e, "blood")
 				var subs: Array = v.op.slots.get("move", [])
@@ -706,20 +817,15 @@ func move(e, dist: float, forced: bool, event_budget = null) -> void:
 					run_event(subs, e, e.tile_pos(), c)
 		elif key.begins_with("burn|") and not forced:
 			var bp: Dictionary = v.op.params
-			if float(bp.get("trail_dps", 0)) > 0 and _cellv(e.tile_pos()) != v.last_drop:
-				v.last_drop = _cellv(e.tile_pos())
-				var nat := [{"family": "Damage", "uid": "native.trail", "params": {"amount": float(bp.trail_dps), "element": "fire"}, "slots": {}}]
-				var tf := {"pos": e.tile_pos(), "r": float(bp.trail_r), "left": float(bp.trail_dur), "dur": float(bp.trail_dur),
-					"native": nat, "subs": v.op.slots.get("trail", []), "gen": v.gen, "kind": "fire_trail",
-					"tower": v.tower, "expand": float(bp.get("expanded", 0.0)), "next_tick": game.now + 0.3}.merged(field_event_data(v.op))
-				if v.has("echo_trail_until"):                 # this drop's first field delivery runs its grafts once more
-					var until: float = float(v.echo_trail_until)
-					v.erase("echo_trail_until")
-					if game.now <= until + 1e-6:
-						tf["echo_once_until"] = until
-					else:
-						count("echo.deferred_expired")
-				add_field(tf, event_budget)
+			# Continuous strip while burning: a new piece drops every `trail_r` of travel (step ~= field radius), so
+			# the strip reads as one trail, not isolated puddles. `_burn_drop_trail` also covers the standing /
+			# frozen case on a short timer so the trail never goes cold under the enemy.
+			if float(bp.get("trail_dps", 0)) > 0 and v.get("last_drop_pos", null) != null \
+					and (v.last_drop_pos as Vector2).distance_to(e.tile_pos()) >= float(bp.trail_r):
+				_burn_drop_trail(e, v, bp, event_budget)
+		elif key.begins_with("trailing|") and not forced:
+			if (v.last_drop_pos as Vector2).distance_to(e.tile_pos()) >= float(v.op.params.r):
+				_trailing_drop(e, v)
 
 
 func push(e, o: Dictionary, ctx: Dictionary) -> void:
@@ -844,6 +950,7 @@ func update_fields(dt: float) -> void:
 					subs = _echo_ops(subs)
 					echo_once = true
 			var delivered := false
+			if intent_measure: count("intent.field_tick_batches")
 			for e in alive():
 				var k := "%d|%s|%d" % [e.eid, f.kind, f.tower]
 				if picked:
@@ -852,11 +959,13 @@ func update_fields(dt: float) -> void:
 					touched[k] = true
 					delivered = true
 					count("field.hit")
+					if intent_measure: intent_field_depth += 1
 					if picked:
 						count("field.picked_tick." + str(f.kind))
 						run_event(f.native + subs, e, e.tile_pos(), ctx_new(f.tower, int(f.gen) + 1, batch, float(f.power)))
 					else:
 						run_event(f.native + subs, e, e.tile_pos(), ctx_new(f.tower, f.gen))
+					if intent_measure: intent_field_depth -= 1
 			if echo_once and delivered:
 				f.erase("echo_once_until")
 				count("echo.deferred_used")
@@ -888,6 +997,9 @@ func propagate(p: Dictionary, carry: Array, target, pos: Vector2, ctx: Dictionar
 				count("prop.ChainTransfer.hit")
 				visited[n.eid] = true
 				var c := child_ctx(ctx, ctx.gen + 1, float(ctx.power) * pow(float(P.power), k))
+				if intent_measure:
+					count("intent.chain.tower.%d" % int(ctx.tower))
+					c["intent_chain"] = true
 				game.vfx.link(cur.global_position, n.global_position, _carry_element(carry), (str(p.get("verb", "")) if str(p.get("verb", "")) != "" else "seker"))
 				_transfer(deferred, carry, p.slots.get("jump", []), n, c)
 				cur = n
@@ -902,11 +1014,13 @@ func propagate(p: Dictionary, carry: Array, target, pos: Vector2, ctx: Dictionar
 				_transfer(deferred, carry, p.slots.get("pierce", []), n, c)
 		"AreaImpact":
 			var c := child_ctx(ctx, ctx.gen + 1, float(ctx.power) * float(P.frac))
+			if intent_measure: count("intent.impact_batches")
 			game.vfx.area(Vector3(pos.x * 2.0, 0.05, pos.y * 2.0), float(P.r), _carry_element(carry))
 			for n in alive():
 				var inside: bool = (n.tile_pos() - pos).length() <= float(P.r)
 				if not inside and not visited.has(n.eid):
 					continue
+				if intent_measure: count("intent.impact_targets")
 				if not visited.has(n.eid):
 					count("prop.AreaImpact.hit")
 					_transfer(deferred, carry, p.slots.get("area", []), n, c)

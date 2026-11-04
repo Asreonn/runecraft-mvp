@@ -9,6 +9,13 @@ func run(g, t) -> void:
 		for axis in g.campaign.cfg.ramp[section]: g.campaign.cfg.ramp[section][axis] = 1.0
 	g.campaign.cfg.ramp.boss = {"hp": 1.0, "escort": 1.0}
 	var baseline: Array = JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/camp_wave_baseline.json"))
+	# Frozen AN9 transport regression runs at its original troop profile.
+	# AP's live count/threat contract is tested in test_army_feel.gd.
+	var live_scale: Dictionary = g.spec.scale.duplicate(true)
+	var live_initial_hp: float = g.spec.waves.get("initial_hp_mult", 1.0)
+	g.spec.scale.enemy_count = 1.5
+	g.spec.scale.enemy_hp = 0.67
+	g.spec.waves.initial_hp_mult = 1.0
 	var rows := []
 	for before in baseline:
 		var n := int(before.wave)
@@ -26,6 +33,8 @@ func run(g, t) -> void:
 		t.check(same_camp, "wave %d wholly from its one camp" % n)
 	var f := FileAccess.open("res://tests/artifacts/camp-waves-after.json", FileAccess.WRITE)
 	f.store_string(JSON.stringify(rows, "  ")); f.close()
+	g.spec.scale = live_scale
+	g.spec.waves.initial_hp_mult = live_initial_hp
 	g.camps.preview(g.wave + 1)
 	g.campaign.cfg.ramp = ramp
 	t.finish()

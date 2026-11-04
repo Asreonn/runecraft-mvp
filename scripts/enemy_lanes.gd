@@ -6,12 +6,26 @@ const OFFSET := 0.16
 const MIN_GAP := 0.16
 const MODEL_SCALE := 0.28
 const CORNER_RADIUS := 0.4
+const RADII := {"normal": 0.062, "fast": 0.053, "brute": 0.088, "boss": 0.126}
 
 var game
 var curve: Curve3D
 var corners: Array = []
 var corner_at: Dictionary = {}
 var serial := 0
+var rank_serial := 0
+
+## A whole rank leaves together. The small lateral clearance lets sequential movement
+## turn through a corner without adjacent circumscribed footprints pinning one another.
+static func rank_offset(kind: String) -> float:
+	return maxf(OFFSET + 0.01, radius(kind) * 2.0 + 0.03)
+
+func admit_rank(kind: String, count: int, s: float) -> Array:
+	var lanes: Array = [0] if count == 1 else ([-1, 1] if count == 2 else [-1, 0, 1])
+	for lane in lanes:
+		if not clear_at({"kind": kind}, s, float(lane) * rank_offset(kind)):
+			return []
+	return lanes
 
 func _init(g) -> void:
 	game = g
@@ -30,8 +44,12 @@ func _init(g) -> void:
 func position_at(s: float, offset: float) -> Vector3:
 	var p := curve.sample_baked(clampf(s * 2.0, 0.0, curve.get_baked_length()))
 	var tangent := curve.sample_baked(clampf(s * 2.0 + 0.04, 0.0, curve.get_baked_length())) - curve.sample_baked(maxf(0.0, s * 2.0 - 0.04))
-	var nearby: Array = [corner_at[roundi(s)]] if corner_at.has(roundi(s)) else []
-	for c in nearby:
+	# Classic's diagonal apron entry gives every bend a fractional distance. Its
+	# smoothing window can cross a rounded bucket boundary; inspect both neighbours.
+	var bucket := roundi(s)
+	for key in range(bucket - 1, bucket + 2):
+		if not corner_at.has(key): continue
+		var c: Dictionary = corner_at[key]
 		if absf(s - float(c.s)) >= CORNER_RADIUS:
 			continue
 		var t := clampf((s - float(c.s) + CORNER_RADIUS) / (2.0 * CORNER_RADIUS), 0.0, 1.0)
@@ -45,7 +63,7 @@ func position_at(s: float, offset: float) -> Vector3:
 
 static func radius(kind: String) -> float:
 	# Circumscribed footprints of the existing GLBs, including the boss's 1.15 source scale.
-	return {"normal": 0.062, "fast": 0.053, "brute": 0.088, "boss": 0.126}.get(kind, 0.10)
+	return RADII.get(kind, 0.10)
 
 static func gap(a, b) -> float:
 	return maxf(MIN_GAP, radius(a.kind) + radius(b.kind) + 0.02)
@@ -53,11 +71,12 @@ static func gap(a, b) -> float:
 func clear_at(e, s: float, offset: float) -> bool:
 	var p := position_at(s, offset)
 	for other in game.enemies:
-		if other == e or not other.alive or other.leaked or other.navigation == null:
+		if (e is Object and other == e) or not other.alive or other.leaked or other.navigation == null:
 			continue
 		if absf(other.s - s) > 1.5:
 			continue
-		if Vector2(p.x - other.position.x, p.z - other.position.z).length() * 0.5 < gap(e, other) - 0.00001:
+		var separation := (gap(e, other) - 0.00001) * 2.0
+		if Vector2(p.x - other.position.x, p.z - other.position.z).length_squared() < separation * separation:
 			return false
 	return true
 
@@ -82,6 +101,25 @@ func admission(kind: String, s: float) -> int:
 ## Queuing is intentional: overtaking happens only in another already clear lane.
 func advance(e, distance: float) -> float:
 	var start: float = e.s
+	if distance > 0.0 and e.has_meta("army_rank"):
+		var tail: float = e.s
+		var cohesive := true
+		var speed: float = e.speed_factor(game.now)
+		var members := []
+		for other in game.enemies:
+			if other.alive and not other.leaked and other.get_meta("army_rank", -1) == e.get_meta("army_rank"):
+				members.append(other)
+				tail = minf(tail, other.s)
+				cohesive = cohesive and is_equal_approx(other.hp, other.max_hp) and is_equal_approx(speed, other.speed_factor(game.now))
+		cohesive = cohesive and members.size() == int(e.get_meta("army_rank_size", members.size()))
+		# Marching ranks dissolve on damage, control, forced displacement or casualties.
+		# Otherwise surviving halves can form a cyclic traffic barrier around another rank.
+		if not cohesive:
+			for member in members: member.remove_meta("army_rank")
+		elif e.s - tail <= maxf(0.04, distance + 0.0001):
+			distance = minf(distance, maxf(0.0, tail + distance - e.s))
+	elif distance < 0.0:
+		e.remove_meta("army_rank")
 	var steps := maxi(1, ceili(absf(distance) / 0.06))
 	var step := distance / steps
 	for i in steps:

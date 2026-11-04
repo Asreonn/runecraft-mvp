@@ -511,12 +511,24 @@ func _waves(dt: float) -> void:
 			spawn_timer -= dt
 			if spawn_timer <= 0.0 and not to_spawn.is_empty():
 				var entry: float = camps.spawn_s()
-				var lane_id: int = lanes.admission(str(to_spawn[0]), entry)
-				if lane_id != 99:
-					var k: String = to_spawn.pop_front()
-					_spawn(k, entry, lane_id)
-					camps.sent()
-					spawn_timer += float(spawn_gaps.pop_front()) if not spawn_gaps.is_empty() else 0.65
+				var kind: String = str(to_spawn[0])
+				var count := 1
+				while kind != "boss" and count < lanes.COUNT and count < to_spawn.size() and to_spawn[count] == kind:
+					count += 1
+				var slots: Array = lanes.admit_rank(kind, count, entry)
+				if not slots.is_empty():
+					var delay := 0.0
+					for lane_id in slots:
+						_spawn(str(to_spawn.pop_front()), entry, int(lane_id))
+						var e = enemies.back()
+						e.lateral_offset = float(lane_id) * lanes.rank_offset(kind)
+						e.set_meta("army_rank", lanes.rank_serial)
+						e.set_meta("army_rank_size", count)
+						e.sync_position()
+						camps.sent()
+						delay += float(spawn_gaps.pop_front())
+					lanes.rank_serial += 1
+					spawn_timer += minf(delay, 0.6)
 				else:
 					spawn_timer = 0.0
 			if to_spawn.is_empty():
@@ -661,21 +673,13 @@ func wave_schedule(n: int) -> Array:
 	for r in spec.waves.packs:
 		if n >= int(r[0]):
 			rule = r
-	var size := int(rule[1])
 	var inner := float(rule[2])
 	
 	var kinds := []
 	var gaps := []
-	var pi := 0
-	var pattern: Array = spec.waves.pattern
-	while kinds.size() < count:
-		var k: String = pattern[pi % pattern.size()]
-		pi += 1
-		var take := mini(size, int(left.get(k, 0)))
-		if take <= 0:
-			continue
-		left[k] -= take
-		for j in take:
+	# One contiguous kind block: full ranks, then the remainder, then the next kind.
+	for k in ["normal", "fast", "brute"]:
+		for j in int(left[k]):
 			kinds.append(k)
 			gaps.append(minf(inner, ARMY_MAX_GAP))
 	if campaign.boss_wave(n):
@@ -687,7 +691,7 @@ func wave_schedule(n: int) -> Array:
 func wave_hp(n: int) -> float:
 	if sandbox_hp > 0.0:
 		return sandbox_hp * pace("enemy_hp")
-	return 14.0 * pow(1.22, n - 1) * pace("enemy_hp")
+	return float(spec.waves.get("hp_base", 14.0)) * pow(float(spec.waves.get("hp_growth", 1.22)), n - 1) * pace("enemy_hp") * (float(spec.waves.get("initial_hp_mult", 1.0)) if n == 1 else 1.0)
 
 
 ## Global pace multipliers (spec "scale"; 1.0 = the classic pace).

@@ -122,8 +122,8 @@
         },
         "wave": {
           "name": "Wave",
-          "desc": "Water hits become waves that deal 25% damage, wet and push enemies within {wave_r} tiles.",
-          "short": "Deals 25% damage, wets and pushes enemies within {wave_r} tiles."
+          "desc": "Water hits become waves that deal {wave_frac_pct}% damage, wet and push enemies within {wave_r} tiles.",
+          "short": "Deals {wave_frac_pct}% damage, wets and pushes enemies within {wave_r} tiles."
         }
       }
     },
@@ -211,8 +211,8 @@
         },
         "meteor_area": {
           "name": "Area Impact",
-          "desc": "Impacts deal 60% damage within {area_r} tiles.",
-          "short": "Deals 60% impact damage to enemies within {area_r} tiles."
+          "desc": "Impacts deal {area_frac_pct}% damage within {area_r} tiles.",
+          "short": "Deals {area_frac_pct}% impact damage to enemies within {area_r} tiles."
         },
         "meteor_fragments": {
           "name": "Impact Fragments",
@@ -237,8 +237,8 @@
         },
         "splash": {
           "name": "Lava Splash",
-          "desc": "Lava blobs deal 60% of their damage to enemies within {splash_r} tiles of impact.",
-          "short": "Deals 60% lava damage to enemies within {splash_r} tiles of impact."
+          "desc": "Lava blobs deal {splash_frac_pct}% of their damage to enemies within {splash_r} tiles of impact.",
+          "short": "Deals {splash_frac_pct}% lava damage to enemies within {splash_r} tiles of impact."
         },
         "wide_eruption": {
           "name": "Wide Eruption",

@@ -66,7 +66,7 @@ func _run() -> void:
 	for path in ["res://scripts/game.gd", "res://scripts/combat.gd", "res://scripts/economy.gd", "res://scripts/rune_lib.gd", "res://scripts/rune_store.gd", "res://scripts/tower.gd", "res://scripts/towers.gd", "res://tools/econ_bot.gd", "res://tools/persona_bot.gd", "res://data/rune_mechanics_v1.json", "res://data/towers_v1.json"]:
 		runtime_hashes[path] = FileAccess.get_sha256(path)
 	seed(bot_seed)
-	game = load("res://main.tscn").instantiate()
+	game = _create_game()
 	root.add_child(game)
 	current_scene = game
 	game.set_process(false)

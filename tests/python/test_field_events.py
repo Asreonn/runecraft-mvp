@@ -209,7 +209,7 @@ class FieldEvents(unittest.TestCase):
         e = w.enemies[0]
         w.apply_status(e, burn, sim.Ctx(0, {'left':10}))
         self.assertEqual(w.stats['damage'], 0)
-        w.move(e, 0.4, False)
+        w.move(e, float(burn.params["trail_r"]) + 0.05, False)
         self.assertEqual(len(w.fields), 1)
         f = w.fields[0]
         self.assertEqual(f.kind, 'fire_trail')

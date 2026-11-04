@@ -1,0 +1,45 @@
+"""AO6 policy and compiler behavior, including economy isolation and single area scaling."""
+import copy
+from pathlib import Path
+import sys
+import unittest
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'rules/python'))
+import resolver as r
+
+
+class ArmyBalance(unittest.TestCase):
+    def test_approved_coefficient_selection(self):
+        c = r.SPEC['coefficients']
+        self.assertEqual((c['depth_damage'], c['depth_economy'], c['width_decay'], c['depth_control']), (.80, .72, .75, .85))
+        self.assertEqual([r.SPEC['carriers'][x]['coef'] for x in ('dot_tick', 'status_apply', 'field', 'impact_area')], [.45, .60, .30, .60])
+
+    def test_compiled_economy_rates_preserved(self):
+        ops = r.compile_recipe('fire3{fire_hit:[mana3:mana_siphon]}').ops
+        siphon = next(o for o in ops if o.family == 'ManaSiphon')
+        self.assertAlmostEqual(siphon.params['siphon'], r.grade_stats(r.SPEC['runes']['mana'], 3)['siphon'] * .72)
+
+    def test_area_applied_once_to_nested_field_and_not_direct_dot_or_radius(self):
+        spec = copy.deepcopy(r.SPEC)
+        spec['coefficients']['area_secondary_damage'] = .6
+        unscaled = copy.deepcopy(spec)
+        unscaled['coefficients']['area_secondary_damage'] = 1.
+        def walk(ops):
+            for op in ops:
+                yield op
+                for children in op.slots.values(): yield from walk(children)
+        for recipe in ['meteor3', 'fire3', 'volcano4', 'fire5{fire_hit:[fire3:fire_trail]}']:
+            a = list(walk(r.compile_recipe(recipe, spec).ops))
+            b = list(walk(r.compile_recipe(recipe, unscaled).ops))
+            for op, old in zip(a, b):
+                self.assertEqual(op.uid, old.uid)
+                for key in ('r', 'dur', 'hops', 'n', 'dps', 'amount'):
+                    self.assertEqual(op.params.get(key), old.params.get(key))
+                if op.family == 'AreaImpact': self.assertAlmostEqual(op.params['frac'], old.params['frac'] * .6)
+                if op.family == 'CreateGroundField':
+                    for n, prior in zip(op.params['native'], old.params['native']):
+                        if n['family'] == 'Damage': self.assertAlmostEqual(n['amount'], prior['amount'] * .6)
+                if op.family == 'ApplyStatus' and 'trail_dps' in op.params:
+                    self.assertAlmostEqual(op.params['trail_dps'], old.params['trail_dps'] * .6)
+
+
+if __name__ == '__main__': unittest.main()

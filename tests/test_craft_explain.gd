@@ -28,6 +28,15 @@ func _find(n: Dictionary, recipe: String, rl) -> Dictionary:
 					return found
 	return {}
 
+func _effect(item: Dictionary, family: String, status := "") -> Dictionary:
+	for op in item.by_path.get(item.path, []):
+		if op.family == family and (status == "" or op.params.get("status", "") == status):
+			return op
+	return {}
+
+func _share(rl, value: float, lang: String) -> String:
+	return ("%s%%" if lang == "en" else "%%%s") % rl._pct(value)
+
 func run(g, t) -> void:
 	t.context = "craft-explain/golden"
 	var old_lang: String = g.rl.locale_id
@@ -67,13 +76,20 @@ func run(g, t) -> void:
 		var frag := _find(model, "meteor3:meteor_fragments{meteor_fragments:[electric2:chain{chain:[ice2:chill]}]}", g.rl)
 		t.check(not frag.is_empty(), "%s saved fragment node is inspectable" % lang)
 		if not frag.is_empty():
+			var fragment_op := _effect(frag, "SpawnFragments")
+			var native_fragment: Dictionary = g.rl.walk(g.rl.compile_recipe("meteor3").ops).filter(func(op): return op.family == "SpawnFragments")[0]
+			var actual_share := _share(g.rl, float(fragment_op.params.frac), lang)
+			var native_share := _share(g.rl, float(native_fragment.params.frac), lang)
 			var donor_text := plain(RV.describe(g, frag))
-			t.check(donor_text.contains("18%" if lang == "en" else "%18") and not donor_text.contains("50%" if lang == "en" else "%50"), "%s graft detail has only the actual fragment share" % lang)
+			t.check(donor_text.contains(actual_share) and (actual_share == native_share or not donor_text.contains(native_share)), "%s graft detail has only the actual fragment share" % lang)
 			var ab: Dictionary = frag.kids[0]
 			var ability_text := plain(RV.describe(g, ab))
-			t.check(not ability_text.contains("50%" if lang == "en" else "%50"), "%s nested ability detail never reintroduces native fragment share" % lang)
-		t.check(branch.contains("15.4%" if lang == "en" else "%15,4") and branch.contains("1.8" if lang == "en" else "1,8") and branch.contains("No Freeze" if lang == "en" else "Donma yok"), "%s saved branch explicitly slows, does not freeze" % lang)
-		t.check(branch.contains("not called" if lang == "en" else "çağrılmaz") and branch.contains("2 s" if lang == "en" else "2 sn"), "%s chosen fragments exclude meteor and expose cooldown" % lang)
+			t.check(ability_text.contains(actual_share) and (actual_share == native_share or not ability_text.contains(native_share)), "%s nested ability detail keeps actual fragment share" % lang)
+			var chill := _find(frag, "ice2:chill", g.rl)
+			var slow := _effect(chill, "ApplyStatus", "slow")
+			t.check(branch.contains(g.rl.op_text(slow)) and branch.contains("No Freeze" if lang == "en" else "Donma yok"), "%s saved branch explicitly slows by actual amount/duration, does not freeze" % lang)
+			var cooldown: String = g.rl._f(float(fragment_op.params.off_carrier)) + (" s" if lang == "en" else " sn")
+			t.check(branch.contains("not called" if lang == "en" else "çağrılmaz") and branch.contains(cooldown), "%s chosen fragments exclude meteor and expose actual cooldown" % lang)
 		g.craft.base = saved
 		g.craft.pending = {}
 		g.hud.table.rebuild()

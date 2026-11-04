@@ -60,7 +60,9 @@ func run(game: Node, t: Variant) -> void:
 	check(not field.is_empty(), "example delivers field")
 	if not field.is_empty():
 		check(field.params.kind == "fire_field" and field.params.delivery == "event_position" and field.params.tick_slot == "trail", "event field metadata")
-		check(field.slots.has("trail") and field.slots.trail.size() == 1 and field.slots.trail[0].params.status == "slow", "selected slot payload")
+		# Default mode (picked_plus_hit): the picked "chill" status rides with donor ice2's own G1 hit.
+		var trail_status = field.slots.trail.filter(func(o): return o.family == "ApplyStatus")
+		check(field.slots.has("trail") and field.slots.trail.size() == 2 and trail_status.size() == 1 and trail_status[0].params.status == "slow", "selected slot payload")
 		check(field.slot_meta.trail.carrier == "field", "field slot metadata")
 	var burn: Dictionary = rl.compile_recipe("fire1{fire_hit:[fire5:burn]}")
 	check(not burn.ops[-1].params.has("trail_dps"), "picked burn excludes trail")

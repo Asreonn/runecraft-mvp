@@ -38,7 +38,7 @@
  },
  "coefficients": {
   "model": "v2",
-  "depth_damage": 0.72,
+  "depth_damage": 0.8,
   "depth_control": 0.85,
   "sibling_same_damage": [
    1.0,
@@ -133,7 +133,14 @@
    "depth_damage": 0.7,
    "note": "Rune Mechanics v1 (until 2026-11-01): depth x0.7, sibling_same_damage only for same-element Damage at one depth (floor 0.125 -> unbounded width), fixed max_generation. Selectable with model = \"v1\" for measurements."
   },
-  "note_v2": "Rune Mechanics v2 (2026-11-01): depth x0.72 per graft level on damage-class numbers (damage, DoT, field damage, propagator power/frac, Mana siphon/mark), control x0.85 (unchanged). Width: every op list (one event or one sub-event slot) groups GRAFTED ops by effect family (Damage+element, each DoT/proc status, field kind, push, Mana siphon, each propagator family); sorted strongest first, rank r is scaled by width_decay^r. No floor: a family on one event is bounded by 1/(1-0.75) = 4x its strongest graft. Host (depth 0) ops are never scaled. Utility statuses (slow, wet, shred, blind, lit, stun, mana mark) are not width-scaled: strongest wins at runtime. Activation (hops, pierce count, fragments, durations, radii) is never scaled - only strength."
+  "note_v2": "Rune Mechanics v2 (2026-11-01): damage depth x0.80 (economy x0.72) per graft level on damage-class numbers (damage, DoT, field damage, propagator power/frac, Mana siphon/mark), control x0.85 (unchanged). Width: every op list (one event or one sub-event slot) groups GRAFTED ops by effect family (Damage+element, each DoT/proc status, field kind, push, Mana siphon, each propagator family); sorted strongest first, rank r is scaled by width_decay^r. No floor: a family on one event is bounded by 1/(1-0.75) = 4x its strongest graft. Host (depth 0) ops are never scaled. Utility statuses (slow, wet, shred, blind, lit, stun, mana mark) are not width-scaled: strongest wins at runtime. Activation (hops, pierce count, fragments, durations, radii) is never scaled - only strength.",
+  "depth_economy": 0.72,
+  "economy_params": [
+   "siphon",
+   "mark_pct"
+  ],
+  "area_secondary_damage": 1.0,
+  "ap_note": "AP round 2: damage depth .80, economy .72, control .85, width .75 retained for A/B. Field off-carrier ICD .25s, other families2s. Cold reapply immunity .65s after freeze end. Default picked pending user choice."
  },
  "budgets": {
   "applications_per_root_event": 16,
@@ -268,7 +275,7 @@
   },
   "dot_tick": {
    "tr": "her tikte",
-   "coef": 0.35,
+   "coef": 0.45,
    "allows": [
     "Damage",
     "ApplyStatus",
@@ -279,7 +286,7 @@
   },
   "status_apply": {
    "tr": "durum her uygulandığında",
-   "coef": 0.5,
+   "coef": 0.6,
    "allows": [
     "Damage",
     "ApplyStatus",
@@ -328,7 +335,7 @@
   },
   "field": {
    "tr": "alanın içindekilere (her sn)",
-   "coef": 0.2,
+   "coef": 0.3,
    "allows": [
     "Damage",
     "ApplyStatus",
@@ -574,7 +581,8 @@
   },
   "cold": {
    "tr": "soğuk",
-   "kind": "load"
+   "kind": "load",
+   "reapply_immunity_s": 0.4
   },
   "frozen": {
    "tr": "donma",
@@ -635,33 +643,36 @@
    "identity_tr": "Doğrudan ısı → yanma → yanan düşmanın arkasında ateş izi.",
    "grades": {
     "1": {
-     "hit": 10.0
+     "hit": 3.0
     },
     "2": {
-     "hit": 11.0,
-     "burn_dps": 1.68,
-     "burn_dur": 3
+     "hit": 8.108,
+     "burn_dps": 2.162,
+     "burn_dur": 4.0
     },
     "3": {
-     "hit": 12.0,
-     "burn_dps": 2.01,
-     "burn_dur": 3,
-     "trail_dps": 0.67,
-     "trail_dur": 1.0
+     "hit": 21.914,
+     "burn_dps": 5.844,
+     "burn_dur": 5.0,
+     "trail_dps": 8.766,
+     "trail_dur": 4.0,
+     "trail_r": 0.6
     },
     "4": {
-     "hit": 13.0,
-     "burn_dps": 2.35,
-     "burn_dur": 3,
-     "trail_dps": 1.01,
-     "trail_dur": 1.5
+     "hit": 59.227,
+     "burn_dps": 15.794,
+     "burn_dur": 5.0,
+     "trail_dps": 23.691,
+     "trail_dur": 4.5,
+     "trail_r": 0.7
     },
     "5": {
-     "hit": 17.0,
-     "burn_dps": 3.02,
-     "burn_dur": 4,
-     "trail_dps": 1.34,
-     "trail_dur": 2.0
+     "hit": 160.073,
+     "burn_dps": 42.686,
+     "burn_dur": 6.0,
+     "trail_dps": 64.029,
+     "trail_dur": 5.0,
+     "trail_r": 0.8
     }
    },
    "ops": {
@@ -677,7 +688,7 @@
      "dur": "$burn_dur",
      "trail_dps": "$trail_dps",
      "trail_dur": "$trail_dur",
-     "trail_r": 0.35
+     "trail_r": "$trail_r"
     }
    },
    "abilities": [
@@ -736,7 +747,7 @@
       "field": {
        "family": "CreateGroundField",
        "kind": "fire_field",
-       "r": 0.35,
+       "r": "$trail_r",
        "dur": "$trail_dur",
        "native": [
         {
@@ -767,35 +778,35 @@
    "identity_tr": "Buz vuruşu → yavaşlatma → donma → donmuş ölümde parçalar → çevreyi dondurma.",
    "grades": {
     "1": {
-     "hit": 6.0
+     "hit": 2.0
     },
     "2": {
-     "hit": 9.0,
-     "slow": 0.25,
-     "slow_dur": 1.8
+     "hit": 5.405,
+     "slow": 0.35,
+     "slow_dur": 2.5
     },
     "3": {
-     "hit": 12.0,
-     "slow": 0.3,
-     "slow_dur": 2.0,
-     "cold_threshold": 4,
-     "freeze": 1.0
+     "hit": 14.609,
+     "slow": 0.4,
+     "slow_dur": 3.0,
+     "cold_threshold": 2,
+     "freeze": 1.2
     },
     "4": {
-     "hit": 18.0,
-     "slow": 0.35,
-     "slow_dur": 2.2,
-     "cold_threshold": 4,
-     "freeze": 1.1,
+     "hit": 39.485,
+     "slow": 0.45,
+     "slow_dur": 3.5,
+     "cold_threshold": 2,
+     "freeze": 1.6,
      "shards": 3,
      "shard_dmg": 10.0
     },
     "5": {
-     "hit": 26.0,
-     "slow": 0.4,
-     "slow_dur": 2.5,
-     "cold_threshold": 4,
-     "freeze": 1.2,
+     "hit": 106.715,
+     "slow": 0.5,
+     "slow_dur": 4.0,
+     "cold_threshold": 1,
+     "freeze": 2.5,
      "shards": 3,
      "shard_dmg": 17.0,
      "nova_r": 0.7
@@ -950,33 +961,33 @@
    "identity_tr": "Elektrik vuruşu → sekme → aşırı yük (boşalma + şok).",
    "grades": {
     "1": {
-     "hit": 9.0
+     "hit": 8.0
     },
     "2": {
-     "hit": 9.5,
-     "chain": 1,
-     "chain_power": 0.6
+     "hit": 21.622,
+     "chain": 2,
+     "chain_power": 0.7
     },
     "3": {
-     "hit": 10.0,
-     "chain": 2,
-     "chain_power": 0.65
+     "hit": 58.437,
+     "chain": 3,
+     "chain_power": 0.72
     },
     "4": {
-     "hit": 11.0,
-     "chain": 2,
-     "chain_power": 0.7,
-     "charge_max": 5,
-     "discharge": 7.5,
-     "shock": 0.3
+     "hit": 157.938,
+     "chain": 4,
+     "chain_power": 0.75,
+     "charge_max": 3,
+     "discharge": 40.0,
+     "shock": 0.4
     },
     "5": {
-     "hit": 12.0,
-     "chain": 3,
-     "chain_power": 0.75,
-     "charge_max": 5,
-     "discharge": 12.0,
-     "shock": 0.4
+     "hit": 426.861,
+     "chain": 5,
+     "chain_power": 0.78,
+     "charge_max": 3,
+     "discharge": 100.0,
+     "shock": 0.5
     }
    },
    "ops": {
@@ -1078,31 +1089,31 @@
    "identity_tr": "Zehir DoT → yığılma → iyileşme baskısı → ölümde bulaşma. Patlamaz, yerde alan bırakmaz (v4).",
    "grades": {
     "1": {
-     "dps": 2.23,
-     "dur": 3,
+     "dps": 0.7,
+     "dur": 4.0,
      "max_stacks": 2
     },
     "2": {
-     "dps": 2.46,
-     "dur": 4,
-     "max_stacks": 5
+     "dps": 1.892,
+     "dur": 5.0,
+     "max_stacks": 3
     },
     "3": {
-     "dps": 3.13,
-     "dur": 4,
-     "max_stacks": 5,
+     "dps": 5.113,
+     "dur": 5.0,
+     "max_stacks": 4,
      "heal_supp": 0.3
     },
     "4": {
-     "dps": 3.83,
-     "dur": 5,
-     "max_stacks": 6,
+     "dps": 13.82,
+     "dur": 6.0,
+     "max_stacks": 5,
      "heal_supp": 0.3,
      "contagion": 0.5
     },
     "5": {
-     "dps": 4.91,
-     "dur": 5,
+     "dps": 37.35,
+     "dur": 7.0,
      "max_stacks": 8,
      "heal_supp": 0.4,
      "contagion": 0.5
@@ -1230,24 +1241,24 @@
    "identity_tr": "Su vuruşu → ıslatma → geri itiş → dalga.",
    "grades": {
     "1": {
-     "hit": 6.0
+     "hit": 7.0
     },
     "2": {
-     "hit": 9.0,
+     "hit": 18.919,
      "wet_dur": 3
     },
     "3": {
-     "hit": 13.0,
+     "hit": 51.132,
      "wet_dur": 3,
      "push": 0.35
     },
     "4": {
-     "hit": 20.0,
+     "hit": 138.196,
      "wet_dur": 3,
      "push": 0.45
     },
     "5": {
-     "hit": 22.0,
+     "hit": 373.503,
      "wet_dur": 4,
      "push": 0.55,
      "wave_r": 0.4
@@ -1367,24 +1378,24 @@
    "identity_tr": "Ağır darbe → zırh aşındırma → parçalar → sarsıntı.",
    "grades": {
     "1": {
-     "hit": 14.0
+     "hit": 18.0
     },
     "2": {
-     "hit": 20.0,
+     "hit": 48.649,
      "shred": 0.08
     },
     "3": {
-     "hit": 22.0,
+     "hit": 131.483,
      "shred": 0.12,
      "frags": 2
     },
     "4": {
-     "hit": 28.0,
+     "hit": 355.361,
      "shred": 0.16,
      "frags": 2
     },
     "5": {
-     "hit": 30.0,
+     "hit": 960.438,
      "shred": 0.2,
      "frags": 3,
      "stun": 0.4
@@ -1512,24 +1523,24 @@
    "identity_tr": "Işın → kamaşma → delme → aydınlatma işareti.",
    "grades": {
     "1": {
-     "hit": 8.0
+     "hit": 16.0
     },
     "2": {
-     "hit": 12.0,
+     "hit": 43.243,
      "blind_dur": 1.5
     },
     "3": {
-     "hit": 13.0,
+     "hit": 116.874,
      "blind_dur": 1.5,
      "pierce": 1
     },
     "4": {
-     "hit": 16.0,
+     "hit": 315.877,
      "blind_dur": 2.0,
      "pierce": 2
     },
     "5": {
-     "hit": 21.0,
+     "hit": 853.722,
      "blind_dur": 2.0,
      "pierce": 2,
      "lit": 0.15
@@ -1656,31 +1667,31 @@
    "identity_tr": "Yürüdükçe kanama → yoğunluk → yırtılma.",
    "grades": {
     "1": {
-     "per_tile": 2.68,
-     "dur": 3,
+     "per_tile": 1.2,
+     "dur": 4.0,
      "max_int": 2
     },
     "2": {
-     "per_tile": 2.76,
-     "dur": 4,
-     "max_int": 5
+     "per_tile": 3.243,
+     "dur": 5.0,
+     "max_int": 3
     },
     "3": {
-     "per_tile": 3.77,
-     "dur": 4,
-     "max_int": 5
+     "per_tile": 8.766,
+     "dur": 5.0,
+     "max_int": 4
     },
     "4": {
-     "per_tile": 5.03,
-     "dur": 5,
-     "max_int": 5,
-     "rupture": 26.0
+     "per_tile": 23.691,
+     "dur": 6.0,
+     "max_int": 4,
+     "rupture": 45.0
     },
     "5": {
-     "per_tile": 8.34,
-     "dur": 5,
-     "max_int": 6,
-     "rupture": 41.0
+     "per_tile": 64.029,
+     "dur": 7.0,
+     "max_int": 5,
+     "rupture": 110.0
     }
    },
    "ops": {
@@ -1779,32 +1790,32 @@
    "identity_tr": "Gökten meteor → alan darbesi → parçalar → meteor yağmuru.",
    "grades": {
     "1": {
-     "hit": 18.0,
+     "hit": 10.0,
      "period": 3.0,
      "delay": 0.8
     },
     "2": {
-     "hit": 26.0,
+     "hit": 27.027,
      "period": 3.0,
      "delay": 0.8,
      "area_r": 0.45
     },
     "3": {
-     "hit": 28.0,
+     "hit": 73.046,
      "period": 3.0,
      "delay": 0.8,
      "area_r": 0.55,
      "frags": 2
     },
     "4": {
-     "hit": 30.0,
+     "hit": 197.423,
      "period": 2.8,
      "delay": 0.8,
      "area_r": 0.65,
      "frags": 2
     },
     "5": {
-     "hit": 32.0,
+     "hit": 533.576,
      "period": 2.6,
      "delay": 0.8,
      "area_r": 0.75,
@@ -1942,41 +1953,41 @@
    "grades": {
     "1": {
      "life": 6,
-     "lava": 17.0,
+     "lava": 9.0,
      "period": 2.5,
      "blobs": 1
     },
     "2": {
      "life": 7,
-     "lava": 21.0,
+     "lava": 24.324,
      "period": 2.2,
      "blobs": 1,
      "splash_r": 0.3
     },
     "3": {
      "life": 8,
-     "lava": 23.0,
+     "lava": 65.742,
      "period": 2.0,
      "blobs": 2,
      "splash_r": 0.3
     },
     "4": {
      "life": 10,
-     "lava": 34.0,
+     "lava": 177.681,
      "period": 1.8,
      "blobs": 2,
      "splash_r": 0.3,
-     "pool_dps": 3.0,
-     "pool_dur": 1.5
+     "pool_dps": 29.613,
+     "pool_dur": 4.0
     },
     "5": {
      "life": 12,
-     "lava": 39.0,
+     "lava": 480.219,
      "period": 1.6,
      "blobs": 2,
      "splash_r": 0.3,
-     "pool_dps": 3.5,
-     "pool_dur": 1.5
+     "pool_dps": 80.036,
+     "pool_dur": 4.0
     }
    },
    "ops": {
@@ -2144,13 +2155,13 @@
     },
     "2": {
      "hp": 75,
-     "punch": 10.0,
+     "punch": 21.622,
      "life": 11,
      "armor": 0.1
     },
     "3": {
      "hp": 90,
-     "punch": 11.0,
+     "punch": 58.437,
      "life": 12,
      "armor": 0.1,
      "slam_r": 0.6,
@@ -2158,7 +2169,7 @@
     },
     "4": {
      "hp": 110,
-     "punch": 17.0,
+     "punch": 157.938,
      "life": 14,
      "armor": 0.1,
      "slam_r": 0.6,
@@ -2166,7 +2177,7 @@
     },
     "5": {
      "hp": 135,
-     "punch": 25.0,
+     "punch": 426.861,
      "life": 15,
      "armor": 0.1,
      "slam_r": 0.7,
@@ -2296,27 +2307,27 @@
     },
     "2": {
      "life": 11,
-     "bite": 4.0,
+     "bite": 9.459,
      "beetles": 3,
      "brood": 1
     },
     "3": {
      "life": 12,
-     "bite": 5.0,
+     "bite": 25.566,
      "beetles": 3,
      "brood": 1,
      "focus": 1
     },
     "4": {
      "life": 14,
-     "bite": 6.5,
+     "bite": 69.098,
      "beetles": 4,
      "brood": 1,
      "focus": 1
     },
     "5": {
      "life": 16,
-     "bite": 9.0,
+     "bite": 186.752,
      "beetles": 5,
      "brood": 1,
      "focus": 1
@@ -2461,12 +2472,12 @@
      "income_cap": 2
     },
     "2": {
-     "hit": 6.5,
+     "hit": 12.162,
      "siphon": 0.3,
      "income_cap": 3
     },
     "3": {
-     "hit": 10.0,
+     "hit": 32.871,
      "siphon": 0.35,
      "mark_pct": 0.15,
      "mark_r": 1.0,
@@ -2474,7 +2485,7 @@
      "income_cap": 4
     },
     "4": {
-     "hit": 15.0,
+     "hit": 88.84,
      "siphon": 0.4,
      "mark_pct": 0.2,
      "mark_r": 1.2,
@@ -2482,7 +2493,7 @@
      "income_cap": 5.5
     },
     "5": {
-     "hit": 22.0,
+     "hit": 240.109,
      "siphon": 0.5,
      "mark_pct": 0.25,
      "mark_r": 1.4,
@@ -2593,7 +2604,7 @@
    "control": 0.6,
    "economy": 0.5
   },
-  "method": "rules/python/balance.py fits damage stats to target(g)=g1_dps*per_grade^(g-1)*role on the reference pack (hp 1000, no deaths); damage stats strictly grow grade to grade",
+  "method": "AP round 2 candidate: shared grade growth 1.22^5, family hit shape, separately measured ticks/fields/control. Values provisional pending intent checks; no campaign ramp.",
   "why": "A grade-up costs two runes of the grade below, towers are limited by mana stone, so each grade must feel ~1.5x stronger per tower."
  },
  "graft_everywhere": {
@@ -2634,11 +2645,14 @@
   "off_carrier": {
    "power": 0.5,
    "icd_s": 2.0,
-   "note": "A family the carrier does not allow keeps working: damage- and control-class numbers x power, and params.off_carrier = icd_s: the op runs at most once per icd_s per tower and graft node (every event it is skipped otherwise)."
+   "note": "A family the carrier does not allow keeps working: damage- and control-class numbers x power, and params.off_carrier = icd_s: the op runs at most once per icd_s per tower and graft node (every event it is skipped otherwise).",
+   "family_icd_s": {
+    "CreateGroundField": 0.25
+   }
   }
  },
  "waves": {
-  "note": "Wave timing (research W01, user-approved 2026-11-02, docs/research/sandbox_research/REPORT.md §2): the same enemies per wave arrive in packs, so neighbour-based runes (chain, area, shards, nova, fields, contagion) have neighbours. packs[i] = [first wave, pack size, gap inside a pack (s), pack period (s)]; a pack holds one kind (pattern cycles over the kinds still left); a boss comes last, alone.",
+  "note": "AP/AN9: kind totals use the pattern and scale.enemy_count; one camp owns five whole waves, contiguous kind ranks, no pack pauses. packs only supplies maximum release cadence.",
   "packs": [
    [
     1,
@@ -2671,14 +2685,17 @@
    "normal",
    "fast",
    "brute"
-  ]
+  ],
+  "hp_base": 14.0,
+  "hp_growth": 1.22,
+  "initial_hp_mult": 1.09
  },
  "scale": {
-  "note": "Global pace (research Q1, 2026-11-02): attack_speed multiplies every tower's attack rate, hit_damage the power of each attack event (root event power; DoT dps and field dps are per second and unchanged), enemy_count the enemies per wave, enemy_hp every enemy's HP. 1.0 = the current game. Applied 2026-11-02 (user-approved, research docs/research/scale_v1/REPORT.md 'compensated40', ice threshold 4): attack x2, hit x0.40, enemies x1.5, HP x0.67; thresholds x1.5; burn / poison / bleed dps compensated.",
+  "note": "AP round 2 candidate: retain crowd count 2.25 and HP .4466667, attack x2 and hit .25; shared 1.22^5 grade curve with family-shaped hits and DoTs. Python omits runtime scale. No campaign ramp.",
   "attack_speed": 2,
-  "hit_damage": 0.4,
-  "enemy_count": 1.5,
-  "enemy_hp": 0.67
+  "hit_damage": 0.25,
+  "enemy_count": 2.25,
+  "enemy_hp": 0.446666666666667
  },
  "event_phases": {
   "order": {
@@ -2749,5 +2766,6 @@
    "field_expired"
   ],
   "allow_dead": false
- }
+ },
+ "graft_pick_mode": "picked_plus_hit"
 }

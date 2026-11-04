@@ -90,9 +90,16 @@ def run_scenarios():
                 check(f"{sid} root rune {ex['root_rune']}", c.root.rune == ex["root_rune"])
             if "towers" not in sc:
                 continue
-            s = sim.simulate(sc["towers"])
+            # Structural scenario triggers need targets that survive tuned high-grade hits.
+            # Kills remain finite and are measured separately by the real AP probes.
+            # A crystal target must survive the Mana hit so a later tower can
+            # damage its mark, then die while marked. 120 HP is now a one-shot.
+            s = sim.simulate(sc["towers"], hp=1000 if "stones" in ex.get("sim_pos", []) else 1_000_000)
             for k in ex.get("sim_pos", []):
                 check(f"{sid} {k} > 0", stat(s, k) > 0, str(stat(s, k)))
+            if "stones" in ex.get("sim_pos", []):
+                check(f"{sid} crystal stones exceed ordinary kill bounty",
+                      s["stones"] > s["kills"], f"{s['stones']} stones / {s['kills']} kills")
             for k in ex.get("sim_zero", []):
                 check(f"{sid} {k} == 0", stat(s, k) == 0, str(stat(s, k)))
             for k, mx in ex.get("sim_max", {}).items():
@@ -100,7 +107,7 @@ def run_scenarios():
             if "summons_only" in ex:
                 check(f"{sid} summons only {ex['summons_only']}", set(s["summons"]) <= set(ex["summons_only"]), str(s["summons"]))
             if "compare_to" in sc:
-                b = sim.simulate(sc["compare_to"])
+                b = sim.simulate(sc["compare_to"], hp=1_000_000)
                 for k in ex.get("greater", []):
                     check(f"{sid} {k} greater than alone", stat(s, k) > stat(b, k), f"{stat(s, k)} vs {stat(b, k)}")
                 for k in ex.get("less_per_tower", []):
@@ -182,8 +189,8 @@ def run_invariants():
     # 8. hand-computed numbers from the plan (formula check with current stats)
     c = resolver.compile_recipe("fire3{burn:[electric1]}")
     el = [o for o in resolver._walk(c.ops) if o.family == "Damage" and o.params["element"] == "electric"][0]
-    exp = resolver.grade_stats(SPEC["runes"]["electric"], 1)["hit"] * SPEC["coefficients"]["depth_damage"] * 0.35
-    check(f"graft damage = hit×depth×0.35 ({exp:.2f})", abs(el.params["amount"] - exp) < 1e-9, str(el.params["amount"]))
+    exp = resolver.grade_stats(SPEC["runes"]["electric"], 1)["hit"] * SPEC["coefficients"]["depth_damage"] * SPEC["carriers"]["dot_tick"]["coef"]
+    check(f"graft damage = hit×spec depth×carrier ({exp:.2f})", abs(el.params["amount"] - exp) < 1e-9, str(el.params["amount"]))
 
 
 

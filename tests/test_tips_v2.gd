@@ -48,17 +48,22 @@ func run(g, t) -> void:
 		picker.host = {"rune": "ice", "grade": 3, "grafts": {}}
 		picker.ability = "freeze"
 		var picked_tip := plain(picker._tip("fire_trail", false, 3))
-		t.check(picked_tip.find(own) >= 0 and picked_tip.find(own) < picked_tip.find(T.t("graft_conversion")) and picked_tip.contains("0.2" if lang == "en" else "0,2"), "%s ring preview shows own effect then actual converted damage" % lang)
+		var field: Dictionary = g.rl.compile_recipe("ice3{freeze:[fire3:fire_trail]}")
+		var field_op: Dictionary = g.rl.walk(field.ops).filter(func(o): return o.family == "CreateGroundField")[0]
+		t.check(picked_tip.find(own) >= 0 and picked_tip.find(own) < picked_tip.find(T.t("graft_conversion")) and picked_tip.contains(g.rl.op_text(field_op)), "%s ring preview shows own effect then actual converted damage" % lang)
 		var c: Dictionary = g.rl.compile_recipe("hive3{beetle_bite:[volcano3]}")
 		var mini: Dictionary = g.rl.walk(c.ops).filter(func(o): return o.family == "SummonVolcano")[0]
 		t.check(mini.params.life == 4 and mini.params.icd == 6 and mini.params.blobs == 1, "%s hive-bite volcano: life 4s, ICD 6s, one blob" % lang)
 		var line: String = g.rl.op_text(mini)
 		t.check(line.contains("4") and line.contains("6") and line.contains("1") and (line.contains("per tower") if lang == "en" else line.contains("kule başına")), "%s mini shared concurrency/lifetime/ICD wording" % lang)
-		var field: Dictionary = g.rl.compile_recipe("ice3{freeze:[fire3:fire_trail]}")
-		var field_op: Dictionary = g.rl.walk(field.ops).filter(func(o): return o.family == "CreateGroundField")[0]
 		line = g.rl.op_text(field_op)
-		t.check(line.contains(str(int(g.spec.budgets.fields_per_tower))) and line.contains("2") and field_op.params.dur == 1 and field_op.params.off_carrier == 2, "%s threshold trail lifetime, field cap and ICD" % lang)
-		t.check(line.contains("0.2") if lang == "en" else line.contains("0,2"), "%s threshold trail converted DPS" % lang)
+		var trail_stats: Dictionary = g.rl.grade_stats("fire", 3)
+		# CreateGroundField has its own family-specific ICD override (graft_everywhere.off_carrier.family_icd_s);
+		# the shared off_carrier.icd_s is only the fallback for families without one.
+		var off_carrier_icd: float = float(g.rl.spec.graft_everywhere.off_carrier.get("family_icd_s", {}).get("CreateGroundField", g.rl.spec.graft_everywhere.off_carrier.icd_s))
+		t.check(line.contains(str(int(g.spec.budgets.fields_per_tower))) and line.contains(g.rl._f(off_carrier_icd)) and line.contains(g.rl._f(float(trail_stats.trail_dur))) and field_op.params.dur == trail_stats.trail_dur and field_op.params.off_carrier == off_carrier_icd, "%s threshold trail lifetime, field cap and ICD follow shared spec" % lang)
+		var expected_dps: float = float(trail_stats.trail_dps) * float(g.rl.spec.coefficients.depth_damage) * float(g.rl.spec.graft_everywhere.off_carrier.power) * float(g.rl.spec.coefficients.get("area_secondary_damage", 1.0))
+		t.check(is_equal_approx(float(field_op.params.native[0].amount), expected_dps) and line.contains(g.rl._f(expected_dps)), "%s threshold trail converted DPS" % lang)
 	g.rl.set_locale("res://scripts/locale/%s.json" % old_lang)
 	T.load_lang(old_lang)
 	g.craft.base = null

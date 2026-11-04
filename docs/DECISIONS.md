@@ -1,6 +1,6 @@
 # RuneCraft — current decisions (authoritative)
 
-Last update: 2026-11-03 (playtest QoL AF1 / AF3–AF10, CPU verified; GPU acceptance pending; Mechanics v3; "Rune Mechanics v2 + Large World & Cubic Fog v1"; before: Craft UI / Rune Inspector / UX-QA revision and "Hata Düzeltme, Mekanik Revizyon ve Dokümantasyon Senkronizasyonu", 2026-10-31).
+Last update: 2026-11-04 (AP battle-feel candidate; headless measurements in army_balance, GPU acceptance pending; earlier playtest QoL and Mechanics v3).
 
 **Precedence.** This file wins over every other document: `RUNE_MECHANICS.md`, the reports, the GDD and briefs in
 `source_package/`, and older TODO wording. Older documents are kept for history. Where they disagree, the
@@ -35,7 +35,7 @@ Status labels used here and in `TODO.md`:
 | 12 | **Rune Mechanics v2** (user brief 2026-11-01): unlimited grafts and nested donors stay; numeric power falls with **depth ×0.72** per graft level and with **width**: on one event (or one sub-event slot) grafted contributions of the same effect family are ranked strongest first and scaled **×0.75^rank**, with **no floor**. Host ops are never scaled; utility statuses keep strongest-wins; **activation is separate from power** (hop / pierce / fragment counts, durations, radii never scale). Propagators get one extra generation per authored recipe level (hard cap 8), propagation stops when the event budget is spent, and every target of a propagator receives its payload before nested sub-events run. Details: `RUNE_MECHANICS.md` §5, measurements `reports/mechanics_v2_measure.md`. | decided (brief); implemented in Godot and the Python reference, tested; numbers provisional |
 | 13 | **Large world** (user brief 2026-11-01): 64×64 deterministic world (configurable, `data/world_v1.json`), castle near one edge, one long precomputed route (2.6–4.2 × width), 1–2 rivers with bridges, 4–9 plateaus, mountains, forests, explorable side regions and future content points (merchant / chest / event ids). The **classic 22×14 map stays available** (`--world classic`; old v1/v2 saves load on it). | decided (brief); implemented, 300/300 seeds valid |
 | 14 | **Enemy entries:** the whole route is precomputed; wave n enters at a fixed distance from the castle that depends only on the wave number (24 → 34 → 46 → 60 → 76 → 96 tiles at waves 1 / 4 / 7 / 10 / 14 / 18). **Exploration never moves an entry.** Enemies under fog are simulated but not drawn. **AN9 supersedes the moving rift and AM10 wave partition:** stage entries are permanent camps. One camp owns five complete consecutive waves, nearest castle first; the final camp repeats five-wave reserves (see AN9–AN10 below). | implemented; stage distances provisional |
-| 15 | **Fog of war v1:** exploration is a data layer (unexplored / explored; "currently visible" reserved) separate from its drawing. Look per the user's feedback: a **flat, opaque, minimal slab** with soft tile-by-tile mist tones; only the **border moves** (edge tiles heave as 2×2 blocks, small cubes bubble up). Unexplored terrain, path, props and content are not drawn at all. Only the **scout wisp** (right-click the ground with nothing selected) and the start area explore; the camera never does. **Towers target only explored cells** (Claude's choice; a restriction, not a bonus — confirm or change). | implemented; the tower rule awaits confirmation |
+| 15 | **Fog of war v1:** exploration is a data layer (unexplored / explored; "currently visible" reserved) separate from its drawing. Look per the user's feedback: a **flat, opaque, minimal slab** with soft tile-by-tile mist tones; only the **border moves** (edge tiles heave as 2×2 blocks, small cubes bubble up). Unexplored terrain, path, props and content are not drawn at all. Only the **scout wisp** (right-click the ground with nothing selected) and the start area explore; the camera never does. **Towers target only explored cells** (AO7: explicitly confirmed by the user, 2026-11-04). | implemented; decided |
 | 16 | **Every graft works** (user, 2026-11-01: "summons can't be grafted … make everything possible, but not too strong"). Nothing is rejected for compatibility any more. **Grafted summons** (Volcano, Golem, Hive, Meteor) arrive as **mini summons** at the event's target: half lifetime, half damage (the donor's own Damage of that ability after depth / carrier falloff), volcano 1 blob, hive 1 beetle, golem without slam; one per graft node at a time (cooldown = life + 2 s, meteor 2 × period). A family the carrier does not natively allow (push on a burn tick, pierce on a tick, chain on stone skin, …) runs **off-carrier**: damage / control numbers ×0.5 and at most once every 2 s per tower and graft node. Measured (Python, no-kill wave): a G5 mini summon on Fire G3 adds +1.5 … +4.6 DPS, 7–21 % of the same rune as a native host. Principle 3 ("the vehicle never travels") now has this one exception. Spec: `graft_everywhere`. | decided by the user; implemented in Godot and the Python reference, compiler parity 714/714, tested |
 | 17 | **Faster, more crowded pace** (user, 2026-11-02: "more enemies, faster towers, higher stack requirements, the same balance, more to look at"). In data `scale`: tower attack ×2, power of each attack ×0.40, enemies per wave ×1.5, enemy HP ×0.67. Thresholds ×1.5, except Ice: Ice cold threshold 3 → **4** (the research's 5 broke freeze combos); Electric charge 3 → 5; Poison stacks and Blood intensity ×1.5. Burn, poison and bleed damage per second are compensated. The W01 kind order remains; **AM9 makes every release lane-admitted; AN9 removes the long pack gaps for a continuous army** (see below). Research: `docs/research/scale_v1/REPORT.md`, 1,984 waves. Balance stays close on average (kill rate within 3.8 points), not per setup. Frame rate in the late-game stress test: iGPU 65 → 45 fps (accepted "for now"), NVIDIA 260 → 287 fps. The Python reference does not model `scale`; it is a Godot runtime layer. | decided by the user; implemented; tested |
 | 18 | **Economy principle** (user, 2026-11-02): investing in Mana is a strong strategic choice, never a tax required to reach the end. A player without Mana can still build strong setups; a Mana player gives up early combat power for more combinations later. The economy exists to force interesting decisions on the way to the late-game power fantasy, not to block it. Targets: income multiplier versus a no-Mana player of ×1.7 / ×2.1 / ×2.5 for 1 / 2 / 3 Mana investments; a no-Mana player earns roughly 12,000–15,000 mana by wave 25 (first target). Mana marks keep converting other towers' damage, limited by the damage dealt to the marked enemy and by an income budget, with diminishing returns; several Mana grafts never convert the same damage twice. Kills and wave completion pay more, passive income less; early wave calls are never penalised. Measurements use a real purchase flow with a castle that can fall. | decided; in progress (TODO §R) |
@@ -681,3 +681,50 @@ zaten katılmış tüccardan geriye dönük ücret alınmaz.
 referansında dünya veya dalga-sonu ekonomi modeli bulunmaz. İkisi aynı mechanics
 JSON'unu okumaya devam eder; rün katsayıları ve derleyici değişmez. Render/GPU
 kabulü Claude'da yapılır. Ölçümler ve açık savaş dengesi sınırı görev raporundadır.
+
+### AP1–AP6 / AO4 — Savaş hissi denge adayı (2026-11-04)
+
+**Kullanıcı kararı:** TASK2 kapsamındaki savaş sayıları ayarlanabilir; aşı yalnız
+tek seçilmiş yetenek taşır. **Aşağıdaki sayılar uygulanan, geçici denge adayıdır;**
+görsel his/FPS veya bütün tariflerde katkı kabulü anlamına gelmez. Bu bölüm
+karar 12/17 ve crafting v3 notundaki eski sayısal değerlerin yerine geçer.
+
+- Birlik sayısı ölçeği 1,5 → 2,25; HP 0,67 → 0,4466667; ilk dalga HP ×1,09.
+  Temel HP 14 ve dalgalık büyüme 1,22 değişmeden ortak veriye taşındı.
+  Saldırı hızı ×2 kalır; isabet gücü ×0,40 → ×0,25. Doğrudan hasar değerleri
+  beş dalgalık kademe bandının HP büyümesini izler. Kamp/keşif ilerleme işi
+  bu kopyanın dışında; onun çarpanları bu temel değerlerin üzerine uygulanır.
+- Buz G3/G4/G5: eşik 2/1/1, donma 2/2,2/2,5 sn. G2 hâlâ yalnız yavaşlatır.
+  AF2'de ana kulenin saldırısı tekrar donma olayını başlatır; iz kendi başına
+  soğuk üretmez. M02 yasağı (donmuş ölümden yeni kök olay yok) sürer.
+- Elektrik G2–G5: 2/3/4/5 ek sekme; menzil ve kademe kilitleri korunur.
+  Ateş/zehir/kan ve alan süre/hasarları ortak spec'te; saniyelik tik, kanın
+  mesafe saati, nesil/olay/alan bütçeleri korunur. Zehir G5 tavanı hâlâ 8.
+- Aşı hasar derinliği 0,72 → 0,80; ekonomi ayrı 0,72; kontrol 0,85 ve
+  aynı aile genişliği 0,75 korunur. Tik/durum/alan katsayıları
+  0,35/0,50/0,20 → 0,45/0,60/0,30. Alanın genel hasar katsayısı 1,0:
+  ayrıca bir alan cezası uygulanmaz. Godot ve Python aynı spec'i derler.
+- AO4: aynı türler üçlü saf halinde birlikte çıkar; eksik saflar simetriktir.
+  Hasar/kontrol/itme/kayıp saf bağını çözer, bireysel hareketi korur.
+  Artan ordu için başsız kabul sınırı en çok 1 sn doğal kabul arası ve dört
+  alt gruptur; önceki 0,75 sn/üç grup sınırının artışı açık bir ödünleşimdir.
+
+**Kasıtlı referans farkı:** Python sürekli yarıçaplı hedefleme kullanır;
+Godot'un runtime hız/HP ölçeği, hücre sorguları ve saf trafiği yoktur. Bu yüzden
+aynı AF2'nin Python hasar artışı daha küçüktür; referans testi gerçek alan
+hasarı ve göreli kontrol artışını, Godot eşli deneyi +%15 hasar/öldürme veya
++5 yüzde puanı kontrol eşiğini ayrı sınar. Bu, derleyici paritesi istisnası değildir.
+
+Kaynak ölçümleri `tests/artifacts/army_balance/`; Türkçe devralma raporu görev
+kökündeki `REPORT.md`, aktarım yaması `army_balance.diff`. Kayıt şeması v7
+kalır, eşya/para geçişi gerekmez. Savunma/iyileşme koşulu bulunmayan veya
+anlamlı katkı eşiğinin altında kalan tarifler raporda açıkça listelenir.
+
+**Son ölçüm (karar değil):** Başsız Godot 8440/8440; Python 42 birim test,
+203 mekanik kontrol, 403 monotonluk eklemesi (en kötü düşüş %0),
+derleyici paritesi 2185/171/29. Sandbox 52 sn: 63 öldürme / 0 kaçak.
+AP5 katkı eşiği geçenler 144 → 123 / 229; sıfır katkı 51 → 51.
+Dolayısıyla genel kombo hedefi sağlanmadı. Klasik p95 en kötü 13,092 ms;
+büyük harita 17,494 ms ve ilk kurulum tek-adım tepesi 80,02 ms ile CPU
+kapısı açık. Editör TCP soketi nedeniyle import geçmedi; GPU çalıştırılmadı.
+Bu sonuçlar adayın bütün kabul kapılarını geçtiği anlamına gelmez.

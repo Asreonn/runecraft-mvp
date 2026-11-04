@@ -237,7 +237,9 @@ def _scale(params: dict, depth: int, spec: dict) -> dict:
     out = {}
     for k, v in params.items():
         if isinstance(v, (int, float)) and not isinstance(v, bool):
-            if k in c["damage_params"]:
+            if k in c.get("economy_params", []) and model(spec) != "v1":
+                v = v * c["depth_economy"] ** depth
+            elif k in c["damage_params"]:
                 v = v * kd
             elif k in c["control_params"]:
                 v = v * kc
@@ -293,15 +295,39 @@ def compile_recipe(recipe, spec: dict = SPEC) -> Compiled:
     ops = _compile_node(root, 0, 1.0, None, "", "r", rejected, notes, spec)
     if model(spec) == "v2":
         _widen(ops, spec)
+    _area_balance(ops, spec)
     _plan_event(ops, spec)
     return Compiled(root, canonical(root, spec), ops, rejected, notes)
+
+
+def _area_balance(ops: list, spec: dict) -> None:
+    """AO6: one spec coefficient for area carry and ground damage, once after depth/width.
+
+    Activation, radii, single-target hits/DoT and economy rates keep their authored values.
+    Like any AreaImpact fraction, area carry also scales its carried ForceMove distance.
+    """
+    factor = spec["coefficients"].get("area_secondary_damage", 1.0)
+    for op in ops:
+        p = op.params
+        if op.family == "AreaImpact":
+            p["frac"] *= factor
+        elif op.family == "CreateGroundField":
+            for native in p.get("native", []):
+                if native["family"] == "Damage":
+                    native["amount"] *= factor
+        elif op.family == "ApplyStatus" and "trail_dps" in p:
+            p["trail_dps"] *= factor
+        for children in op.slots.values():
+            _area_balance(children, spec)
 
 
 def _compile_node(n: Node, depth: int, coef: float, carrier, verb: str, path: str,
                   rejected, notes, spec) -> list:
     r = spec["runes"][n.rune]
     stats = grade_stats(r, n.grade)
-    open_abs = [a for a in r["abilities"] if a["grade"] <= n.grade and (not n.pick or a["id"] == n.pick)]
+    mode = spec.get("graft_pick_mode", "picked")
+    expanded = bool(n.pick) and depth > 0 and mode == "all_open"
+    open_abs = [a for a in r["abilities"] if a["grade"] <= n.grade and (not n.pick or expanded or a["id"] == n.pick)]
     if depth > 0 and not n.pick:
         locked = [a for a in r["abilities"] if a["grade"] > n.grade]
         if locked:
@@ -311,7 +337,14 @@ def _compile_node(n: Node, depth: int, coef: float, carrier, verb: str, path: st
     built: dict[str, Op] = {}
     order = []
     for a in open_abs:
-        definitions = a["graft_export"] if n.pick else {key: r["ops"][key] for key in a["ops"]}
+        definitions = a["graft_export"] if n.pick and (not expanded or a["id"] == n.pick) else {key: r["ops"][key] for key in a["ops"]}
+        definitions = dict(definitions)
+        if n.pick and depth > 0 and mode == "picked_plus_hit":
+            for base in r["abilities"]:
+                if base["grade"] == 1:
+                    for key in base["ops"]:
+                        if r["ops"][key]["family"] == "Damage":
+                            definitions.setdefault(key, r["ops"][key])
         for key, d in definitions.items():
             if key not in built:
                 params = _resolve({k: v for k, v in d.items() if k != "family"}, stats)
@@ -335,11 +368,12 @@ def _compile_node(n: Node, depth: int, coef: float, carrier, verb: str, path: st
                 _make_mini(op, built, spec)
                 if n.pick:
                     op.params["picked"] = 1
-                    op.params.update(_resolve(open_abs[0].get("graft_mini_set", {}), stats))
+                    owner = r["ability_by_id"][n.pick] if n.pick in op.abilities else next(a for a in open_abs if a["id"] in op.abilities)
+                    op.params.update(_resolve(owner.get("graft_mini_set", {}), stats))
             elif op.family not in spec["carriers"][carrier]["allows"]:
                 oc = spec["graft_everywhere"]["off_carrier"]
                 op.params = _mul(op.params, oc["power"], spec)
-                op.params["off_carrier"] = oc["icd_s"]
+                op.params["off_carrier"] = oc.get("family_icd_s", {}).get(op.family, oc["icd_s"])
         out.append(op)
     kept = {id(o) for o in out}
     # attach this node's own grafts
@@ -637,13 +671,18 @@ def describe(recipe, spec: dict = SPEC) -> str:
     return "\n".join(lines)
 
 
-def _tmpl(r: dict, g: int) -> dict:
+def _tmpl(r: dict, g: int, spec: dict = SPEC) -> dict:
     stats = grade_stats(r, g)
     t = {}
     for k, v in stats.items():
+        if k in ('trail_dps', 'pool_dps'):
+            v *= spec['coefficients'].get('area_secondary_damage', 1.0)
         t[k] = _f(v) if isinstance(v, (int, float)) else v
         if isinstance(v, (int, float)):
             t[k + "_pct"] = _pct(v)
+    for key, op in r['ops'].items():
+        if op['family'] == 'AreaImpact' and isinstance(op['frac'], (int, float)):
+            t[key + '_frac_pct'] = _pct(op['frac'] * spec['coefficients'].get('area_secondary_damage', 1.0))
     return _Default(t)
 
 
@@ -652,7 +691,7 @@ def _node_lines(n: Node, path: str, depth: int, by_path, rej, notes, spec) -> li
     out = []
     ind = "    " * depth
     if depth == 0:
-        t = _tmpl(r, n.grade)
+        t = _tmpl(r, n.grade, spec)
         for a in r["abilities"]:
             if n.pick and a["id"] != n.pick:
                 continue

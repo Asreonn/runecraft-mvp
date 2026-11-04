@@ -265,7 +265,9 @@ func _scale(params: Dictionary, depth: int) -> Dictionary:
 	for k in params:
 		var v = params[k]
 		if v is int or v is float:
-			if k in c.damage_params:
+			if k in c.get("economy_params", []) and model() != "v1":
+				v = v * pow(float(c.depth_economy), depth)
+			elif k in c.damage_params:
 				v = v * kd
 			elif k in c.control_params:
 				v = v * kc
@@ -330,20 +332,37 @@ func compile_recipe(text_or_node: Variant) -> Dictionary:
 	var ops := _compile_node(root, 0, 1.0, "", "", "r", rejected, notes)
 	if model() == "v2":
 		_widen(ops)
+	_area_balance(ops)
 	_plan_event(ops)
 	if ops.is_empty():
 		return _error("empty", canonical(root))
 	return {"canonical": canonical(root), "ops": ops, "rejected": rejected, "notes": notes, "root": root}
 
+## AO6: applied exactly once after graft depth/width; twin of resolver._area_balance.
+func _area_balance(ops: Array) -> void:
+	var factor := float(spec.coefficients.get("area_secondary_damage", 1.0))
+	for op in ops:
+		var p: Dictionary = op.params
+		if op.family == "AreaImpact":
+			p.frac *= factor
+		elif op.family == "CreateGroundField":
+			for native in p.get("native", []):
+				if native.family == "Damage": native.amount *= factor
+		elif op.family == "ApplyStatus" and p.has("trail_dps"):
+			p.trail_dps *= factor
+		for children in op.slots.values(): _area_balance(children)
+
 func _compile_node(n: Dictionary, depth: int, coef: float, carrier: String,
 		verb: String, path: String, rejected: Array, notes: Array) -> Array:
 	var r: Dictionary = spec.runes[n.rune]
 	var stats := grade_stats(r, n.grade)
+	var mode: String = spec.get("graft_pick_mode", "picked")
+	var expanded: bool = n.has("pick") and depth > 0 and mode == "all_open"
 	var open_abs: Array = []
 	var locked: Array = []
 	for a in r.abilities:
 		if a.grade <= n.grade:
-			if not n.has("pick") or a.id == n.pick:
+			if not n.has("pick") or expanded or a.id == n.pick:
 				open_abs.append(a)
 		else:
 			locked.append(a)
@@ -353,8 +372,15 @@ func _compile_node(n: Dictionary, depth: int, coef: float, carrier: String,
 	var built: Dictionary = {}
 	var order: Array = []
 	for a in open_abs:
-		var definitions: Dictionary = a.graft_export if n.has("pick") else r.ops
-		var keys: Array = definitions.keys() if n.has("pick") else a.ops
+		var selected_export: bool = n.has("pick") and (not expanded or a.id == n.pick)
+		var definitions: Dictionary = a.graft_export.duplicate() if selected_export else r.ops
+		if n.has("pick") and depth > 0 and mode == "picked_plus_hit":
+			for base in r.abilities:
+				if base.grade == 1:
+					for key in base.ops:
+						if r.ops[key].family == "Damage" and not definitions.has(key):
+							definitions[key] = r.ops[key]
+		var keys: Array = definitions.keys() if selected_export else a.ops
 		for key in keys:
 			if not built.has(key):
 				var d: Dictionary = definitions[key]
@@ -382,14 +408,14 @@ func _compile_node(n: Dictionary, depth: int, coef: float, carrier: String,
 				_make_mini(op, built, order)
 				if n.has("pick"):
 					op.params["picked"] = 1
-					var chosen: Dictionary = r.ability_by_id[n.pick]
+					var chosen: Dictionary = r.ability_by_id[n.pick if n.pick in op.abilities else op.abilities[0]]
 					var overrides: Dictionary = _resolve(chosen.get("graft_mini_set", {}), stats)
 					for key in overrides:
 						op.params[key] = overrides[key]
 			elif op.family not in spec.carriers[carrier].allows:
 				var oc: Dictionary = spec.graft_everywhere.off_carrier
 				op.params = _mul(op.params, float(oc.power))
-				op.params["off_carrier"] = oc.icd_s
+				op.params["off_carrier"] = oc.get("family_icd_s", {}).get(op.family, oc.icd_s)
 		out.append(op)
 		# UID membership is equivalent to Python's id(o) membership: one dict
 		# per op key is built, and both arrays retain that very same dictionary.
@@ -824,9 +850,15 @@ func _tmpl(r: Dictionary, g: int) -> Dictionary:
 	for k in stats:
 		var v = stats[k]
 		var numeric: bool = v is int or v is float or v is bool
+		if numeric and k in ["trail_dps", "pool_dps"]:
+			v = float(v) * float(spec.coefficients.get("area_secondary_damage", 1.0))
 		t[k] = _f(float(v)) if numeric else v
 		if numeric:
 			t[k + "_pct"] = _pct(float(v))
+	for key in r.ops:
+		var op: Dictionary = r.ops[key]
+		if op.family == "AreaImpact" and (op.frac is float or op.frac is int):
+			t[key + "_frac_pct"] = _pct(float(op.frac) * float(spec.coefficients.get("area_secondary_damage", 1.0)))
 	return t
 
 func _format_template(template: String, values: Dictionary) -> String:

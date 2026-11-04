@@ -40,7 +40,8 @@ func run(g, t) -> void:
 	t.check(raw == before, "support application preserves canonical compiler output")
 	# Exercise the combat target loop, not only the transformed dictionary.
 	var targets: Array = []
-	for i in 5:
+	var enough_targets: int = int(_first(raw, "ChainTransfer").params.hops) + int(Towers.value([passive], "expanse", "fragments")) + 1
+	for i in enough_targets:
 		g._spawn("normal")
 		var enemy = g.enemies.back()
 		enemy.hp = 100000.0
@@ -52,7 +53,7 @@ func run(g, t) -> void:
 		g.combat.stats.clear()
 		var event: Dictionary = Towers.apply(raw, [passive] if active else [])
 		g.combat.run_event(event.ops, targets[0], targets[0].tile_pos(), g.combat.ctx_new(0))
-		var expected := 3 if active else 1
+		var expected: int = int(_first(raw, "ChainTransfer").params.hops) + (int(Towers.value([passive], "expanse", "fragments")) if active else 0)
 		t.check(int(g.combat.stats.get("prop.ChainTransfer.hit", 0)) == expected, "actual electric event hits %d additional targets" % expected, str(g.combat.stats))
 		var slowed: int = targets.filter(func(enemy): return enemy.has("slow")).size()
 		t.check(slowed == expected, "carried Chill reaches each of %d additional targets" % expected)

@@ -1,0 +1,37 @@
+{
+ "world": "classic",
+ "seed": 3,
+ "duration": 90,
+ "warmup": 0,
+ "speed": 3,
+ "enemies": {
+  "mode": "waves",
+  "from": 5,
+  "break": 0
+ },
+ "towers": [
+  {
+   "recipe": "electric4{electric_hit:[mana2:mana_siphon],chain:[fire2:burn{burn:[ice2:chill]}],overload:[meteor3:meteor_fragments{meteor_fragments:[electric2:chain{chain:[ice2:chill]}]}]}",
+   "at": 6,
+   "class": "sharpshooter",
+   "rarity": "common"
+  },
+  {
+   "recipe": "light3",
+   "at": 10,
+   "class": "sharpshooter",
+   "rarity": "common"
+  },
+  {
+   "recipe": "meteor3",
+   "at": 14,
+   "class": "sharpshooter",
+   "rarity": "common"
+  }
+ ],
+ "evidence": {
+  "recipe_source": "tests/artifacts/am4/player-save.json",
+  "sha256": "751b207a10de8de838a9e5b14f08fd372aa1bd1e0598471751051b8d0f0fb963",
+  "save_modified": false
+ }
+}

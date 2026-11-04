@@ -25,8 +25,10 @@ static func measure(g, n: int) -> Dictionary:
 	while not g.to_spawn.is_empty() and clock < 300.0:
 		g._waves(1.0 / 60.0)
 		if g.next_eid != serial:
-			times.append(snappedf(clock, 0.000001))
-			origins.append(g.enemies.back().s)
+			for e in g.enemies:
+				if e.eid < serial: continue
+				times.append(snappedf(clock, 0.000001))
+				origins.append(e.s)
 			serial = g.next_eid
 		g.enemies.sort_custom(func(a, b): return a.s > b.s)
 		for e in g.enemies:

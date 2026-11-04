@@ -6,6 +6,9 @@ const RADII := [0.3, 0.4, 0.45, 0.55, 0.6, 0.65, 0.7, 0.75, 1.0, 1.2, 1.4]
 
 static func legacy_schedule(game, n: int) -> Array:
 	var kinds: Array = game.wave_plan(n)
+	# Frozen AN9 input retains W01's alternating kind blocks after AO4 groups kinds.
+	var historical: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/army_balance_before.json"))
+	if historical.schedules.has(str(n)): kinds = historical.schedules[str(n)][0].duplicate()
 	var rule: Array = game.spec.waves.packs[0]
 	for r in game.spec.waves.packs:
 		if n >= int(r[0]): rule = r
@@ -41,10 +44,20 @@ static func measure(game, n: int, legacy: bool, merged_baseline := false) -> Dic
 	var old_camps: Array = game.camps.camps.filter(func(c): return n >= int(c.unlock))
 	var min_screen := INF
 	var length: float = game.wb.curve.get_baked_length() * 0.5
+	if not legacy and not merged_baseline:
+		game.wave = n
+		game.to_spawn = kinds
+		game.spawn_gaps = gaps
+		game.spawn_timer = 0.0
+		game.wave_state = "spawning"
 	while frames < 6000:
 		frames += 1
 		timer -= 0.05
-		if not kinds.is_empty() and timer <= 0.000001:
+		if not legacy and not merged_baseline:
+			var old_id: int = game.next_eid
+			game._waves(0.05)
+			spawned += game.next_eid - old_id
+		elif not kinds.is_empty() and timer <= 0.000001:
 			var s: float = game.world_rt.entry_s(n) if legacy and game.world_rt != null else (0.0 if legacy else game.camps.spawn_s())
 			if merged_baseline:
 				# AM10's exact contiguous per-wave partition. Isolated measurement baseline only.
@@ -82,15 +95,17 @@ static func measure(game, n: int, legacy: bool, merged_baseline := false) -> Dic
 				game.enemies.erase(e)
 				e.free()
 		if frames % 5 == 0:
+			var positions := {}
+			for e in game.enemies: positions[e.eid] = Vector2(e.position.x, e.position.z) * 0.5
 			for e in game.enemies:
 				attacks += 1
 				max_offset = maxf(max_offset, absf(e.lateral_offset))
 				for other in game.enemies:
-					var d: float = e.tile_pos().distance_to(other.tile_pos())
+					var d: float = positions[e.eid].distance_to(positions[other.eid])
 					if e != other:
 						min_gap = minf(min_gap, d)
 						# Exact orthographic ground projection at 45° pitch/yaw, 1080p, size 24.
-						var dp: Vector3 = (e.world_pos() - other.world_pos())
+						var dp: Vector3 = e.position - other.position
 						var screen := Vector2((dp.x - dp.z) / sqrt(2.0), (dp.x + dp.z) * 0.5) * (1080.0 / 24.0)
 						min_screen = minf(min_screen, screen.length())
 						if not legacy and d < game.lanes.gap(e, other) - 0.0001: violations += 1
@@ -100,6 +115,8 @@ static func measure(game, n: int, legacy: bool, merged_baseline := false) -> Dic
 	var means := []
 	for h in hits: means.append(float(h) / maxi(1, attacks))
 	clear(game)
+	if not legacy and not merged_baseline:
+		game.wave_state = "build"
 	return {"wave": n, "legacy": legacy, "merged_baseline": merged_baseline, "spawned": spawned, "attacks": attacks, "targets_per_hit": means,
 		"radii": RADII, "minimum_gap_tiles": min_gap, "gap_violations": violations,
 		"maximum_offset_tiles": max_offset, "minimum_screen_distance_1080p_size24": min_screen,

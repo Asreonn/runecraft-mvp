@@ -1,5 +1,5 @@
 extends RefCounted
-## Rune Mechanics v2 in the Godot compiler / combat: depth ×0.72, width ×0.75^rank per effect family on one
+## Rune Mechanics v2 in the Godot compiler / combat: spec depth, width ×0.75^rank per effect family on one
 ## event (no floor), host ops never scaled, utility statuses not width-scaled, generation allowance per depth.
 
 func _sum(ops: Array, fam: String, key: String, min_depth := 1) -> Array:
@@ -29,7 +29,7 @@ func run(game, t) -> void:
 	var hd: float = _sum(host.ops, "Damage", "amount", 0)[0]
 	var hd64: float = _sum(rl.compile_recipe("fire3{fire_hit:[%s]}" % ",".join(PackedStringArray(_n("fire1", 64)))).ops, "Damage", "amount", 0)[0] - d64[0]
 	t.check(absf(hd - hd64) < 1e-9, "host damage is never width-scaled")
-	# depth: a donor's damage is base × 0.72^depth (× carrier coefficient 1 on fire_hit)
+	# Depth follows the shared mechanics spec (AO6: 0.80, carrier 1 on fire_hit).
 	var base: float = rl.grade_stats(game.spec.runes.fire, 1).hit
 	var nest: Dictionary = rl.compile_recipe("fire1{fire_hit:[fire1{fire_hit:[fire1]}]}")
 	var depths := {}
@@ -37,7 +37,7 @@ func run(game, t) -> void:
 		if o.family == "Damage":
 			depths[int(o.depth)] = float(o.params.amount)
 	# both donors land on the same hit event, so the deeper (weaker) one also takes the rank-1 width factor 0.75
-	t.check(absf(depths.get(1, 0.0) - base * pow(0.72, 1)) < 1e-6 and absf(depths.get(2, 0.0) - base * pow(0.72, 2) * 0.75) < 1e-6, "depth factor 0.72 per graft level (+ width rank on one event)", str(depths))
+	t.check(absf(depths.get(1, 0.0) - base * float(c.depth_damage)) < 1e-6 and absf(depths.get(2, 0.0) - base * pow(float(c.depth_damage), 2) * float(c.width_decay)) < 1e-6, "spec depth per graft level (+ width rank on one event)", str(depths))
 	# utility statuses are not width-scaled (strongest wins at runtime)
 	var slows: Array = []
 	for o in rl.walk(rl.compile_recipe("fire3{fire_hit:[ice2,ice2,ice2]}").ops):
@@ -60,7 +60,7 @@ func run(game, t) -> void:
 	for k in e.st:
 		if str(k).begins_with("burn|"):
 			burn_left = float(e.st[k].left)
-	t.check(absf(burn_left - 3.0) < 1e-6, "burn keeps its full 3 s (not doused by a later Wet of the same hit)", str(burn_left))
+	t.check(absf(burn_left - float(rl.grade_stats(game.spec.runes.fire, 3).burn_dur)) < 1e-6, "burn keeps its full authored duration (not doused by later Wet of same hit)", str(burn_left))
 	t.finish()
 
 

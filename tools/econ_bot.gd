@@ -102,7 +102,7 @@ func _run() -> void:
 	spec_hash = FileAccess.get_sha256("res://data/rune_mechanics_v1.json")
 	towers_hash = FileAccess.get_sha256("res://data/towers_v1.json")
 	seed(bot_seed)
-	game = load("res://main.tscn").instantiate()
+	game = _create_game()
 	root.add_child(game)
 	current_scene = game
 	game.set_process(false)
@@ -174,6 +174,10 @@ func _run() -> void:
 	game.free()
 	await process_frame
 	quit()
+
+## Research subclasses can select a historical scheduler without changing purchase policy.
+func _create_game() -> Node:
+	return load("res://main.tscn").instantiate()
 
 func _idx(rid: String, grade: int) -> int:
 	for i in game.inventory.size():

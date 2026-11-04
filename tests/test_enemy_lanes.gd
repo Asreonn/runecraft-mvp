@@ -2,7 +2,17 @@ extends RefCounted
 const Probe := preload("res://tools/enemy_lane_probe.gd")
 const Enemy := preload("res://scripts/enemy.gd")
 
+## Base-wave contract: run with the campaign ramp neutral (as test_army_waves.gd); the ramp has its own test_campaign.gd.
 func run(g, t) -> void:
+	var ramp: Dictionary = g.campaign.cfg.ramp.duplicate(true)
+	for section in ["per_wave", "per_camp", "per_map"]:
+		for axis in g.campaign.cfg.ramp[section]: g.campaign.cfg.ramp[section][axis] = 1.0
+	g.campaign.cfg.ramp.boss = {"hp": 1.0, "escort": 1.0}
+	await _run_base(g, t)
+	g.campaign.cfg.ramp = ramp
+
+
+func _run_base(g, t) -> void:
 	t.context = "enemy_lanes"
 	# Every corner and lane: sweep footprints against the union of path tiles, not just the centreline.
 	var bounded := true
@@ -22,13 +32,22 @@ func run(g, t) -> void:
 	t.check(bounded, "lane model footprints stay on path tiles through every corner")
 	t.check(smooth, "corner lane positions continuous without snaps")
 	var results := []
+	var historical: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/army_feel_before.json"))
+	var live_count: float = g.spec.scale.enemy_count
 	for n in [1, 5, 11, 20]:
+		var expected_live: int = roundi(mini(6 + n * 2, 34) * live_count) + (1 if n % 5 == 0 else 0)
+		t.check(g.wave_plan_count(n) == expected_live, "wave %d live W01 count follows shared pace spec" % n)
+		# The old schedule is frozen at its historical pace. Normalize the live
+		# schedule to that same count while comparing formation/AoE geometry;
+		# AP tests separately measure the denser army's threat and live counts.
+		g.spec.scale.enemy_count = float(historical.scale.enemy_count)
 		var before := Probe.measure(g, n, false, true)
 		var after := Probe.measure(g, n, false)
 		results.append({"before": before, "after": after})
 		t.check(before.complete and after.complete, "wave %d probe finishes" % n)
-		t.check(after.spawned == before.spawned and after.spawned == g.wave_plan_count(n), "wave %d totals conserved" % n)
+		t.check(after.spawned == before.spawned and after.spawned == g.wave_plan_count(n), "wave %d totals conserved at frozen baseline pace" % n)
 		t.check(before.gap_violations == 0 and after.gap_violations == 0, "wave %d no overlap including overtaking / corners" % n, str(after.minimum_gap_tiles))
+		g.spec.scale.enemy_count = live_count
 		print("LANE_MEASURE " + JSON.stringify(results.back()))
 	# Aggregate hit-weighted comparison uses the same waves and every shipped area radius.
 	for j in Probe.RADII.size():

@@ -99,6 +99,7 @@ func step(dt: float) -> void:
 						var shared: Dictionary = attack_ctx(m.tower, float(m.power))
 						var count: int = int(P.get("blobs", 1)) if P.get("picked", 0) else 1
 						for i in count:
+							if combat.intent_measure: combat.count("intent.lava_blobs")
 							var target = near[i % near.size()]
 							var tid: int = target.get_instance_id()
 							var ops: Array = m.nat + (m.op.slots.get("extra_blobs", []) if i > 0 else [])

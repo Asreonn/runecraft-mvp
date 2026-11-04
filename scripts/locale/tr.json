@@ -122,8 +122,8 @@
         },
         "wave": {
           "name": "Dalga",
-          "desc": "Su isabeti dalga olur; {wave_r} karo içindekilere %25 hasar verir, onları ıslatır ve iter.",
-          "short": "{wave_r} karo çevredeki düşmanlara %25 hasar verir, onları ıslatır ve iter."
+          "desc": "Su isabeti dalga olur; {wave_r} karo içindekilere %{wave_frac_pct} hasar verir, onları ıslatır ve iter.",
+          "short": "{wave_r} karo çevredeki düşmanlara %{wave_frac_pct} hasar verir, onları ıslatır ve iter."
         }
       }
     },
@@ -211,8 +211,8 @@
         },
         "meteor_area": {
           "name": "Alan darbesi",
-          "desc": "Çarpma {area_r} karo içindekilere %60 hasar verir.",
-          "short": "{area_r} karo çevredeki düşmanlara %60 çarpma hasarı verir."
+          "desc": "Çarpma {area_r} karo içindekilere %{area_frac_pct} hasar verir.",
+          "short": "{area_r} karo çevredeki düşmanlara %{area_frac_pct} çarpma hasarı verir."
         },
         "meteor_fragments": {
           "name": "Çarpma parçaları",
@@ -237,8 +237,8 @@
         },
         "splash": {
           "name": "Lav sıçraması",
-          "desc": "Lav topları, çarpma noktasının {splash_r} karo çevresindeki düşmanlara %60 hasar verir.",
-          "short": "Çarpmanın {splash_r} karo çevresindeki düşmanlara %60 lav hasarı verir."
+          "desc": "Lav topları, çarpma noktasının {splash_r} karo çevresindeki düşmanlara %{splash_frac_pct} hasar verir.",
+          "short": "Çarpmanın {splash_r} karo çevresindeki düşmanlara %{splash_frac_pct} lav hasarı verir."
         },
         "wide_eruption": {
           "name": "Geniş püskürme",

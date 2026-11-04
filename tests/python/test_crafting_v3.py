@@ -79,10 +79,29 @@ class CraftingV3(unittest.TestCase):
         ops = list(r._walk(c.ops))
         self.assertFalse(any(o.rune == 'mana' for o in ops))
         self.assertTrue(any(o.rune == 'water' for o in ops))
+        # Default mode (picked_plus_hit): the picked ability plus the donor's own G1 element
+        # hit ride along as sibling depth-1 ops (decision: a picked field/trail should be
+        # worth picking, so its donor's hit is never silently dropped).
         burn = r.compile_recipe('fire5{fire_hit:[fire5:burn]}')
         graft = [o for o in burn.ops if o.depth == 1]
-        self.assertEqual(len(graft),1)
-        self.assertNotIn('trail_dps',graft[0].params)
+        self.assertEqual(len(graft),2)
+        status = next(o for o in graft if o.family == 'ApplyStatus')
+        hit = next(o for o in graft if o.family == 'Damage')
+        self.assertNotIn('trail_dps',status.params)
+        self.assertGreater(hit.params['amount'],0)
+        # Explicit legacy coverage: `picked` alone still exports only the chosen ability.
+        original = r.SPEC.get('graft_pick_mode')
+        try:
+            r.SPEC['graft_pick_mode'] = 'picked'
+            legacy = r.compile_recipe('fire5{fire_hit:[fire5:burn]}')
+            legacy_graft = [o for o in legacy.ops if o.depth == 1]
+            self.assertEqual(len(legacy_graft),1)
+            self.assertNotIn('trail_dps',legacy_graft[0].params)
+        finally:
+            if original is None:
+                r.SPEC.pop('graft_pick_mode', None)
+            else:
+                r.SPEC['graft_pick_mode'] = original
 
     def test_example_freeze_creates_field_and_slows_inside(self):
         rec = 'ice4{freeze:[fire3:fire_trail{fire_trail:[ice2:chill]}]}'
@@ -131,7 +150,9 @@ class CraftingV3(unittest.TestCase):
 
     def test_picked_off_carrier_icd_and_mini_upgrade(self):
         c = r.compile_recipe('fire3{burn:[water5:push]}')
-        op = next(o for o in r._walk(c.ops) if o.rune == 'water')
+        # picked_plus_hit also rides the donor's G1 water hit alongside the picked push;
+        # the off_carrier ICD belongs to the picked ForceMove op specifically.
+        op = next(o for o in r._walk(c.ops) if o.rune == 'water' and o.family == 'ForceMove')
         self.assertEqual(op.params['off_carrier'],2)
         w = sim.World([],count=1,hp=1000)
         e = w.enemies[0]

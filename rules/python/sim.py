@@ -370,7 +370,10 @@ class World:
             elif f == "ApplyStatus":
                 self.apply_status(e, o, ctx)
             elif f == "CreateGroundField":
-                self.make_field(event_pos if positional and event_pos is not None else e.x, o, ctx)
+                if positional and str(o.params.get("tick_slot", "")) == "trail" and e.alive:
+                    self.grant_trailing(e, o, ctx)
+                else:
+                    self.make_field(event_pos if positional and event_pos is not None else e.x, o, ctx)
             elif f == "ForceMove":
                 self.push(e, o, ctx)
         # a reaction (e.g. the freeze of a lethal hit) carries the hit's HP that no converter took yet: its own
@@ -588,7 +591,7 @@ class World:
                 cur["gen"] = min(cur["gen"], ctx.gen)
             else:
                 e.st[key] = {"op": o, "dps": p["dps"], "left": dur, "next": 1.0, "gen": ctx.gen,
-                             "last_drop": e.x, "tower": ctx.tower}
+                             "last_drop": e.x, "last_drop_t": self.t, "tower": ctx.tower}
         elif s == "mana_mark":
             e.st[key] = {"op": o, "left": p["dur"], "tower": ctx.tower}
             subs = o.slots.get("mark", [])
@@ -668,6 +671,10 @@ class World:
                 e.st[key] = {"op": o, "int": 1, "left": p["dur"], "acc": 0.0, "gen": ctx.gen, "tower": ctx.tower}
 
     def freeze(self, e: Enemy, o, dur, ctx: Ctx, nova=False):
+        immunity = float(SPEC.get("statuses", {}).get("cold", {}).get("reapply_immunity_s", 0.0))
+        if immunity > 0 and e.frozen_by is not None and self.t < e.frozen_until + immunity:
+            self.stats["freeze_immune"] = self.stats.get("freeze_immune", 0) + 1
+            return
         e.frozen_until = max(e.frozen_until, self.t + dur)
         e.frozen_by = o
         e.frozen_tower = ctx.tower
@@ -683,6 +690,20 @@ class World:
             v = e.st[key]
             v["left"] -= dt
             s = key[0]
+            if s == "burn":
+                p = v["op"].params
+                # Standing still / frozen: move() never fires its distance step, so refresh the same strip
+                # piece on a short timer instead (matches scripts/combat.gd tick_statuses).
+                if p.get("trail_dps") and self.t - v.get("last_drop_t", -1e9) >= p.get("trail_dur", 1.0) * 0.5:
+                    v["last_drop"] = e.x
+                    v["last_drop_t"] = self.t
+                    self.add_field(Field(e.x - 0.15, p["trail_r"], p["trail_dur"],
+                                         [_dmg_op(p["trail_dps"], "fire", "trail")], v["op"].slots.get("trail", []),
+                                         v["gen"], "fire_trail", v["tower"], next_tick=self.t + 0.3,
+                                         **self.field_event_data(v["op"])), "burn")
+            elif s == "trailing":
+                if self.t - v.get("last_drop_t", -1e9) >= v["op"].params.get("dur", 1.0) * 0.5:
+                    self.trailing_drop(e, v)
             if s in ("burn", "poison"):
                 v["next"] -= dt
                 if v["next"] <= 1e-9 and v["left"] > -dt:
@@ -740,10 +761,14 @@ class World:
                 p = v["op"].params
                 if p.get("trail_dps") and abs(e.x - v["last_drop"]) >= p.get("trail_r", 0.35):
                     v["last_drop"] = e.x
+                    v["last_drop_t"] = self.t
                     self.add_field(Field(e.x - 0.15, p["trail_r"], p["trail_dur"],
                                          [_dmg_op(p["trail_dps"], "fire", "trail")], v["op"].slots.get("trail", []),
                                          v["gen"], "fire_trail", v["tower"], next_tick=self.t + 0.3,
                                          **self.field_event_data(v["op"])), "burn", event_budget=event_budget)
+            if key[0] == "trailing" and e.alive and not forced:
+                if abs(e.x - v["last_drop"]) >= v["op"].params["r"]:
+                    self.trailing_drop(e, v)
 
     def push(self, e: Enemy, o, ctx: Ctx):
         subs = o.slots.get("push", [])
@@ -776,6 +801,26 @@ class World:
                 event_meta[carrier] = o.slot_meta.get(slot, {})
                 event_entries.setdefault(carrier, []).append({"ops":children, "meta":o.slot_meta.get(slot, {})})
         return dict(event_ops=event_ops, event_meta=event_meta, event_entries=event_entries)
+
+    def grant_trailing(self, e: Enemy, o, ctx: Ctx):
+        # A picked ability whose own slot is "trail" (generic authored property, e.g. fire_trail)
+        # gives the TARGET a trailing condition instead of one field at the hit point: Godot parity
+        # in scripts/combat.gd _grant_trailing/_trailing_drop.
+        key = ("trailing", o.uid)
+        dur = o.params.get("dur", 1.0)
+        cur = e.st.get(key)
+        if cur:
+            cur["left"] = max(cur["left"], dur)
+        else:
+            e.st[key] = {"op": o, "left": dur, "last_drop": e.x, "last_drop_t": self.t,
+                         "tower": ctx.tower, "gen": ctx.gen, "power": ctx.power}
+        self.make_field(e.x, o, ctx)
+
+    def trailing_drop(self, e: Enemy, v: dict):
+        v["last_drop"] = e.x
+        v["last_drop_t"] = self.t
+        self.make_field(e.x, v["op"], Ctx(gen=v["gen"], budget={"left": BUD["applications_per_root_event"]},
+                                           tower=v["tower"], power=v["power"]))
 
     def make_field(self, x, o, ctx: Ctx):
         p = o.params
