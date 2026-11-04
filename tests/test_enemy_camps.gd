@@ -5,78 +5,112 @@ const Probe := preload("res://tools/enemy_lane_probe.gd")
 func run(g, t) -> void:
 	t.context = "enemy_camps"
 	var camps = g.camps
+	# Every camp owns exactly five consecutive waves. Only the last slot repeats.
+	for n in range(1, camps.camps.size() * 5 + 11):
+		var owner: int = mini((n - 1) / 5, camps.camps.size() - 1)
+		camps.prepare(n, g.wave_plan(n), true)
+		var active_count := 0
+		var nearest := -1
+		var nearest_s := -INF
+		for c in camps.camps:
+			if c.status == "attacking": active_count += 1
+			if not c.troops.is_empty() and float(c.s) > nearest_s:
+				nearest = c.id; nearest_s = c.s
+		t.check(active_count == 1 and camps.active == owner and owner == nearest, "wave %d: exactly one camp, nearest with reserve" % n)
+		var left: int = 5 - (n - 1) % 5
+		t.check(camps.inspect(owner).waves_left == left, "wave %d: five-wave reserve countdown" % n)
+		var initial: int = camps.inspect(owner).total
+		for i in g.wave_plan_count(n): camps.sent()
+		t.check(camps.active == -1 and camps.inspect(owner).total == initial - g.wave_plan_count(n), "wave %d: whole wave consumes only its camp" % n)
+		t.check(camps.inspect(owner).status == ("destroyed" if n % 5 == 0 else "waiting"), "wave %d: destruction only at reserve exhaustion" % n)
+		if n % 5 == 0:
+			camps.preview(n + 1)
+			t.check(camps.owner(n + 1) == mini(owner + 1, camps.camps.size() - 1), "destruction advances next wave; final camp repeats")
+			if owner < camps.camps.size() - 1:
+				t.check(camps.inspect(owner).status == "destroyed" and not camps.nodes[owner].get_child(0).visible, "destroyed camp props remain removed")
+	# Real destruction tween, not only the next-wave reconstruction.
 	camps.prepare(5, g.wave_plan(5), true)
-	t.check(camps.plan(1).size() == 1 and camps.plan(5).size() == 2, "stage entries are permanent front/rear camps")
-	var total := 0
-	for c in camps.camps: total += c.troops.size()
-	t.check(total == g.wave_plan_count(5), "camps partition wave without cloning troops")
-	var front: int = camps.active
-	var rear: int = camps.plan(5)[1]
-	t.check(camps.camps[front].status == "sending" and camps.camps[rear].status == "waiting", "rear waits for front reserve")
-	while camps.active == front: camps.sent()
-	t.check(camps.camps[front].status == "exhausted" and camps.active == rear and camps.camps[rear].status == "sending", "front exhausted immediately activates rear")
-	while camps.active >= 0: camps.sent()
-	t.check(camps.active == -1 and camps.camps[rear].status == "exhausted", "last camp exhaustion ends sending")
-	camps.preview(5)
-	g.selected_camp = front
-	g.hud.camp_inspector.refresh()
-	var row: Dictionary = camps.inspect(front)
+	g.world_rt.vis.explore(camps.camps[0].cell); camps.update_visibility()
+	var effects: int = g.vfx.fx.size()
+	for i in g.wave_plan_count(5): camps.sent()
+	t.check(g.vfx.fx.size() == effects + 1 and camps.nodes[0].has_meta("collapse"), "explored camp emits dust and starts collapse")
+	await t.create_timer(0.7).timeout
+	t.check(is_equal_approx(camps.nodes[0].scale.y, 0.03) and not camps.nodes[0].get_child(0).visible and camps.at_cell(camps.camps[0].cell) == 0, "real collapse removes props; destroyed inspector stays selectable")
+	# Inspector status, reserve, next camp and kind counts in both languages.
+	var language: String = T.lang
+	for lang in ["en", "tr"]:
+		T.load_lang(lang)
+		for mode in ["waiting", "attacking", "destroyed"]:
+			camps.prepare(5 if mode == "destroyed" else 1, g.wave_plan(5 if mode == "destroyed" else 1), mode != "waiting")
+			if mode == "destroyed":
+				for i in g.wave_plan_count(5): camps.sent()
+			g.selected_camp = 0
+			g.hud.camp_inspector.refresh()
+			var row: Dictionary = camps.inspect(0)
+			var panel = g.hud.camp_inspector
+			var content: bool = panel.visible and panel.title.text == row.name
+			for kind in row.counts: content = content and panel.detail.text.contains(T.t("camp_kind_" + kind))
+			content = content and panel.detail.text.contains(T.t("camp_" + mode)) and panel.detail.text.contains(T.t("camp_total", {"n": row.total}))
+			t.check(content and panel.detail.text.contains(T.t("camp_waves_left", {"n": row.waves_left})) and panel.detail.text.contains(row.next), lang + " inspector: " + mode)
+	T.load_lang(language)
+	camps.preview(1)
 	var panel = g.hud.camp_inspector
-	t.check(panel.visible and panel.title.text == row.name and panel.detail.text.contains(str(row.total)) and panel.detail.text.contains(row.next), "bottom-right camp card shows name, total, next camp")
-	var kinds := true
-	for kind in row.counts: kinds = kinds and panel.detail.text.contains(T.t("camp_kind_" + kind))
-	t.check(kinds and panel.detail.text.contains(T.t("camp_waiting")), "inspector shows every troop kind and status")
-	t.check(panel.anchor_right == 1.0 and panel.anchor_bottom == 1.0 and panel.offset_right < 0.0, "camp inspector is anchored bottom-right, independent of world position")
-	var camp_cell: Vector2i = camps.camps[front].cell
-	g.world_rt.vis.explore(camp_cell)
+	t.check(panel.anchor_right == 1.0 and panel.anchor_bottom == 1.0 and panel.offset_right < 0.0, "inspector anchored bottom-right")
+	var cell: Vector2i = camps.camps[0].cell
+	var explored: bool = g.world_rt.cell_visible(cell)
 	camps.update_visibility()
+	t.check(camps.nodes[0].visible == explored and (camps.at_cell(cell) == 0) == explored, "fog gates drawing and selection, never reserve")
+	g.world_rt.vis.explore(cell); camps.update_visibility()
 	var camera_transform: Transform3D = g.cam.global_transform
-	var point: Vector3 = g.cell_world(camp_cell)
+	var point: Vector3 = g.cell_world(cell)
 	g.cam.global_position = point + Vector3(24, sqrt(2.0) * 24, 24)
 	g.cam.look_at(point)
 	g.world_click(MOUSE_BUTTON_LEFT, g.cam.unproject_position(point))
-	t.check(g.selected_camp == front and g.selected_tower == null, "actual world click selects explored camp")
+	t.check(g.selected_camp == 0 and g.selected_tower == null, "actual world click selects camp")
 	g.world_click(MOUSE_BUTTON_RIGHT, g.cam.unproject_position(point))
-	t.check(g.selected_camp == -1, "right click cancels camp selection")
+	t.check(g.selected_camp == -1, "right click clears camp")
 	g.cam.global_transform = camera_transform
-	g.select_tower(null)
-	panel.refresh()
-	t.check(not panel.visible and g.selected_camp == -1, "tower/empty selection clears camp")
-	# Between-wave save boundary: no new format or items/currency migration needed.
-	g.wave = 4
-	g.wave_state = "build"
-	camps.preview(5)
-	var saved: Dictionary = g.serialize()
-	var reserve: Dictionary = camps.inspect(front)
-	var money: Array = [g.mana, g.stones]
-	t.check(g.saves.check(saved) == "", "additive camp state validates in save v7")
-	camps.prepare(20, g.wave_plan(20), true)
-	t.check(g.restore(saved) and camps.inspect(front) == reserve, "save restore regenerates exact upcoming camp reserve")
-	t.check([g.mana, g.stones] == money, "camp save/load preserves currencies")
-	var legacy := saved.duplicate(true); legacy.erase("camps")
-	t.check(g.restore(legacy) and camps.inspect(front) == reserve, "old v7 save without camps migrates deterministically")
-	var invalid := saved.duplicate(true); invalid.camps.next_wave = 100
-	t.check(not g.restore(invalid), "corrupt camp wave rejected")
-	# Full wave through production spawn admission, including a completely blocked entry.
+	# Mid-chain save/load, both within a reserve and across a destruction boundary.
+	for completed in [3, 5, 13, 25, 30, 33]:
+		g.wave = completed; g.wave_state = "build"; camps.preview(completed + 1)
+		var reserves := []
+		for c in camps.camps: reserves.append(camps.inspect(c.id))
+		var saved: Dictionary = g.serialize()
+		var money := [g.mana, g.stones]
+		var items: Array = t.items(g)
+		camps.prepare(1, g.wave_plan(1), true)
+		t.check(g.restore(saved), "mid-chain save restores at wave %d" % completed)
+		var restored := []
+		for c in camps.camps: restored.append(camps.inspect(c.id))
+		t.check(reserves == restored and money == [g.mana, g.stones] and items == t.items(g), "reserve/order/destruction/items/currency survive load")
+		var legacy := saved.duplicate(true); legacy.erase("camps")
+		t.check(g.restore(legacy), "old v7 without camp state migrates")
+		var invalid := saved.duplicate(true); invalid.camps.next_wave += 1
+		t.check(not g.restore(invalid), "corrupt camp wave rejected atomically")
+	# Serialization during a final wave replays that wave and never skips a destroyed reserve.
+	g.wave = 5; g.wave_state = "spawning"; camps.prepare(5, g.wave_plan(5), true)
+	for i in g.wave_plan_count(5): camps.sent()
+	var interrupted: Dictionary = g.serialize()
+	t.check(interrupted.wave == 4 and g.restore(interrupted) and camps.inspect(0).status == "waiting" and camps.inspect(0).waves_left == 1, "interrupted snapshot replays final wave without skipping camp")
+	# Full production admission: blocked lanes retain the current wave AND future reserve.
 	Probe.clear(g)
 	g.wave = 0; g.wave_state = "build"; g.start_wave()
+	var reserve: int = camps.inspect(0).total
 	var all: int = g.to_spawn.size()
 	for i in 300:
 		g._waves(0.05)
 		for e in g.enemies: e.frozen_until = 1000000.0
-	t.check(g.enemies.size() > 0 and g.to_spawn.size() > 0 and g.to_spawn.size() + g.enemies.size() == all, "blocked lanes retain troops inside camp")
-	var inside := 0
-	for c in camps.camps: inside += c.troops.size()
-	t.check(inside == g.to_spawn.size(), "camp reserve matches blocked wave queue")
+	t.check(g.enemies.size() > 0 and g.to_spawn.size() > 0 and g.to_spawn.size() + g.enemies.size() == all, "blocked lanes retain all wave troops")
+	t.check(camps.inspect(0).total == reserve - g.enemies.size(), "blocked camp retains later waves too")
 	Probe.clear(g)
 	g.to_spawn.clear(); g.spawn_gaps.clear(); g.wave_state = "build"; camps.preview(g.wave + 1)
 	var classic = load("res://scripts/game.gd").new()
 	classic.world_kind = "classic"
-	t.root.add_child(classic)
-	classic.paused = true
-	classic.camps.prepare(20, classic.wave_plan(20), true)
-	t.check(classic.camps.camps.size() == 1 and classic.camps.inspect(0).total == classic.wave_plan_count(20), "classic route: single camp holds whole wave")
-	while classic.camps.active >= 0: classic.camps.sent()
-	t.check(classic.camps.inspect(0).status == "exhausted" and classic.camps.inspect(0).next == T.t("camp_none"), "single camp exhausts without a rear camp")
+	t.root.add_child(classic); classic.paused = true
+	classic.camps.prepare(5, classic.wave_plan(5), true)
+	for i in classic.wave_plan_count(5): classic.camps.sent()
+	t.check(classic.camps.inspect(0).status == "destroyed", "classic single camp destroys after five waves")
+	classic.camps.preview(6)
+	t.check(classic.camps.inspect(0).waves_left == 5 and classic.camps.inspect(0).status == "waiting", "classic final camp refills five waves")
 	t.root.remove_child(classic); classic.free()
 	t.finish()

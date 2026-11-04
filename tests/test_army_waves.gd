@@ -1,0 +1,25 @@
+extends RefCounted
+const Probe := preload("res://tools/camp_wave_probe.gd")
+
+func run(g, t) -> void:
+	t.context = "army_waves"
+	var baseline: Array = JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/camp_wave_baseline.json"))
+	var rows := []
+	for before in baseline:
+		var n := int(before.wave)
+		# JSON numbers decode as floats; troop dictionaries deliberately hold integer counts.
+		for kind in before.counts: before.counts[kind] = int(before.counts[kind])
+		var after := Probe.measure(g, n)
+		rows.append(after)
+		for key in ["counts", "total", "stones", "speed_by_kind"]:
+			t.check(after[key] == before[key], "wave %d unchanged %s" % [n, key])
+		t.check(is_equal_approx(float(after.hp_total), float(before.hp_total)), "wave %d unchanged total HP" % n)
+		t.check(after.complete and after.groups_over_0_6s <= 3 and after.maximum_gap_seconds <= 0.75 + 0.00001, "wave %d continuous army: <=3 groups, X=0.75s unblocked admission" % n, str(after.maximum_gap_seconds))
+		var origin: float = g.camps.camps[g.camps.owner(n)].s
+		var same_camp := true
+		for s in after.origins: same_camp = same_camp and is_equal_approx(float(s), origin)
+		t.check(same_camp, "wave %d wholly from its one camp" % n)
+	var f := FileAccess.open("res://tests/artifacts/camp-waves-after.json", FileAccess.WRITE)
+	f.store_string(JSON.stringify(rows, "  ")); f.close()
+	g.camps.preview(g.wave + 1)
+	t.finish()

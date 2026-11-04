@@ -114,3 +114,33 @@ comparing author changes with the baseline.
 ## Main-project acceptance entry points
 
 From the game root: `bash tests/python/run.sh` (scenarios, monotonicity, compiler parity), `bash tests/rendered.sh` (gamescope UI/world at five sizes), `bash tools/import_check.sh`, `python3 tools/verify_layout.py`. Outputs stay in `tests/artifacts/`. The migration report records sandbox/host gates and known pre-existing dummy-renderer shutdown leaks; a passing assertion count does not override a failing shell exit.
+
+
+## AN9–AN10: camp chain, continuous army and contact VFX
+
+`test_enemy_camps.gd` checks one route-nearest camp, five-wave reserves, permanent
+front-camp destruction, the final camp's five-wave refill, fog selection, EN/TR
+inspector content and v7 save/load both within and across camp boundaries.
+`test_army_waves.gd` compares 35 real admitted waves with the measured AM9 baseline
+in `fixtures/camp_wave_baseline.json`. It checks counts/kinds, HP, speed and stones,
+one source camp, at most three groups (gap >0.6 s), and maximum gap X=0.75 s at
+1/60 s on seed 3 without tower-imposed blockages. Frozen/blocked lanes intentionally
+wait rather than creating overlapping models.
+
+`test_vfx_sizes.gd` measures all 32 effect profiles on four enemy bodies. Mesh
+bounds, maximum pop/sprite/shell expansion, whole-life particle travel, transverse
+beam/arc/trail bounds and actual trail length are included. The body radii are
+AM9's conservative model footprints converted from tiles to world units. Cosmetic
+radius must fit body radius +0.03 world units; true gameplay-area indicators are
+reported separately and keep their radius. The particle envelope conservatively
+uses full velocity in the horizontal direction plus the mesh bounding sphere;
+gravity is vertical. This CPU bound does not prove brightness/readability on a GPU.
+
+`tools/camp_wave_measure.gd` and `tools/vfx_size_measure.gd` emit the same JSON tables
+without the suite. Their optional user argument labels output `before` or `after`;
+the latter tool accepts a second, read-only script path for a prior VFX source.
+`tools/camp_balance_sandbox.gd` inherits the existing combat sandbox, with optional
+`--vfx-baseline PATH` to compare cosmetics using identical combat input. The fixture
+is `fixtures/camp_vfx_combat.json`. All direct Godot calls must use project-local
+XDG directories, the shared lock and timeout required by `work/locks/COMMON.md`.
+The normal `tests/run.sh` wrapper already configures XDG.

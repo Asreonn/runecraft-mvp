@@ -1,0 +1,5 @@
+{"world":"classic","seed":3,"duration":60,"warmup":8,"speed":3,
+ "enemies":{"interval":0.36,"kinds":["normal","fast","brute"],"hp":100},
+ "towers":[{"recipe":"ice5{ice_shards:[electric3{chain:[ice3]}]}","at":7.0},
+ {"recipe":"light3","at":10.0},{"recipe":"volcano3","at":13.0},
+ {"recipe":"meteor3","at":16.0}]}

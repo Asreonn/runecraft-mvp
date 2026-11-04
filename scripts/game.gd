@@ -552,7 +552,8 @@ func wave_plan(n: int) -> Array:
 	return wave_schedule(n)[0]
 
 
-## Preserve the authored kind totals and order; AM9 makes the authored timing lane-aware with admission and swept spacing.
+## Preserve W01 kind totals/order. AN9 removes long pack pauses: one continuous lane-admitted army.
+const ARMY_MAX_GAP := 0.24
 func wave_schedule(n: int) -> Array:
 	var count := roundi(mini(6 + n * 2, 34) * pace("enemy_count"))
 	var left := {"normal": 0, "fast": 0, "brute": 0}
@@ -569,7 +570,7 @@ func wave_schedule(n: int) -> Array:
 			rule = r
 	var size := int(rule[1])
 	var inner := float(rule[2])
-	var period := float(rule[3])
+	
 	var kinds := []
 	var gaps := []
 	var pi := 0
@@ -583,10 +584,10 @@ func wave_schedule(n: int) -> Array:
 		left[k] -= take
 		for j in take:
 			kinds.append(k)
-			gaps.append(inner if j < take - 1 else maxf(inner, period - inner * (take - 1)))
+			gaps.append(minf(inner, ARMY_MAX_GAP))
 	if n % 5 == 0:
 		kinds.append("boss")
-		gaps.append(0.85)
+		gaps.append(ARMY_MAX_GAP)
 	return [kinds, gaps]
 
 

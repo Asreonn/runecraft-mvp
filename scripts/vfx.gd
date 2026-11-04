@@ -3,6 +3,17 @@ extends Node3D
 ## lightning (midpoint displacement), CPUParticles3D bursts, Label3D numbers. Colours come from
 ## the rune palette of the damage element. Chain/hop visuals follow the HOST carrier verb.
 
+const Lanes := preload("res://scripts/enemy_lanes.gd")
+const CONTACT_SCALE := Lanes.MODEL_SCALE
+# Full particle travel and expanding glows must fit even the smallest runner, not just their initial mesh.
+const BURST_SCALE := 0.06
+const beam_width := 0.26 * CONTACT_SCALE
+const trail_width := 0.24 * CONTACT_SCALE
+const TRAIL_LENGTH := 0.8 * CONTACT_SCALE
+
+static func hit_point(e) -> Vector3:
+	return e.global_position + Vector3(0, (0.78 if e.kind == "boss" else 0.45) * CONTACT_SCALE, 0)
+
 const GLB := preload("res://scripts/glb.gd")
 
 var game
@@ -108,6 +119,18 @@ func particles(at: Vector3, c1: Color, c2: Color, amount := 16, vel := 2.2, size
 	fx.append({"node": e, "age": 0.0, "life": life + 0.2, "kind": "free"})
 
 
+## Local enemy-contact cosmetics. World construction/camp dust uses particles() without this reduction.
+func enemy_particles(at: Vector3, c1: Color, c2: Color, amount := 16, vel := 2.2, size := 0.08, life := 0.5, gravity := -5.0, spread := 180.0, dir := Vector3.UP) -> void:
+	var grain := maxf(0.012, size * CONTACT_SCALE)
+	var speed := vel * (CONTACT_SCALE if vel <= 0.2 else BURST_SCALE)
+	# Keep a visible grain while bounding its whole travel by the smallest enemy + margin.
+	var envelope := Lanes.radius("fast") * 2.0 + 0.026
+	speed = minf(speed, maxf(0.0, envelope - grain * sqrt(3.0) * 0.5) / life)
+	particles(at, c1, c2, amount, speed, grain, life, gravity * BURST_SCALE, spread, dir)
+
+static func arc_amplitude(a: Vector3, b: Vector3, jag: float) -> float:
+	return minf(jag * a.distance_to(b), 0.02)
+
 ## Expanding ground ring: Penpot sprite (rcui / vfx_ring) lying flat on the ground.
 func ring(at: Vector3, c: Color, radius: float, life := 0.45) -> void:
 	sprite(Vector3(at.x, at.y + 0.08, at.z), "vfx_ring", c, radius * 2.0, life, 0.0, true)
@@ -115,6 +138,7 @@ func ring(at: Vector3, c: Color, radius: float, life := 0.45) -> void:
 
 ## Hit flash: a voxel cube core plus a billboard glow + spark sprite (Penpot exports rcui / vfx_glow, vfx_spark).
 func flash(at: Vector3, c: Color, size := 0.5, life := 0.14) -> void:
+	size *= BURST_SCALE
 	var mi := cube(size * 0.6, add_mat(c, 0.9).duplicate())
 	mi.position = at
 	add_child(mi)
@@ -163,37 +187,37 @@ func sprite(at: Vector3, tex_name: String, c: Color, size: float, life: float, r
 
 func projectile(from: Vector3, target, el: String, rune_id: String, cb: Callable) -> void:
 	var c := col(el)
-	var core := cube(0.24, add_mat(col(el, "hot"), 1.0))
-	var halo := cube(0.46, add_mat(c, 0.32))
+	var core := cube(0.24 * CONTACT_SCALE, add_mat(col(el, "hot"), 1.0))
+	var halo := cube(0.46 * CONTACT_SCALE, add_mat(c, 0.32))
 	core.add_child(halo)
 	core.position = from
 	add_child(core)
 	var lob := 0.0
 	if rune_id in ["stone", "poison", "blood"]:
 		lob = 1.2
-	movers.append({"node": core, "from": from, "target": target, "to": target.global_position + Vector3(0, 0.45, 0),
+	movers.append({"node": core, "from": from, "target": target, "to": hit_point(target),
 		"t": 0.0, "dur": maxf(0.18, from.distance_to(target.global_position) / 15.0), "lob": lob, "cb": cb,
 		"trail": [], "c": c, "hot": col(el, "hot"), "el": el, "spin": rune_id == "stone"})
-	particles(from, col(el, "hot"), c, 6, 1.2, 0.06, 0.25, 0.0)
+	enemy_particles(from, col(el, "hot"), c, 6, 1.2, 0.06, 0.25, 0.0)
 
 
 func beam(a: Vector3, b: Vector3, el: String) -> void:
 	links.append({"kind": "beam", "a": a, "b": b, "age": 0.0, "life": 0.18, "c": col(el), "hot": col(el, "hot")})
 	flash(b, col(el, "hot"), 0.35, 0.12)
-	particles(b, col(el, "hot"), col(el), 8, 2.0, 0.06, 0.35)
+	enemy_particles(b, col(el, "hot"), col(el), 8, 2.0, 0.06, 0.35)
 
 
 func link(a: Vector3, b: Vector3, el: String, verb: String) -> void:
 	var c := col(el)
-	a.y = maxf(a.y, 0.5); b.y = maxf(b.y, 0.45)
+	a.y += 0.45 * CONTACT_SCALE; b.y += 0.45 * CONTACT_SCALE
 	if "lav" in verb:
 		var blob := GLB.instance("summons/lava_blob.glb")
-		blob.scale = Vector3.ONE * 0.5
+		blob.scale = Vector3.ONE * 0.5 * CONTACT_SCALE
 		add_child(blob)
 		movers.append({"node": blob, "from": a, "to": b, "target": null, "t": 0.0, "dur": 0.32, "lob": 1.0,
 			"cb": Callable(), "trail": [], "c": col("lava"), "hot": col("lava", "hot"), "el": "lava", "spin": true})
 	elif "mermi" in verb or "vuruş" in verb or "ısırık" in verb:
-		var core := cube(0.13, add_mat(col(el, "hot"), 1.0))
+		var core := cube(0.13 * CONTACT_SCALE, add_mat(col(el, "hot"), 1.0))
 		add_child(core)
 		movers.append({"node": core, "from": a, "to": b, "target": null, "t": 0.0, "dur": 0.16, "lob": 0.25,
 			"cb": Callable(), "trail": [], "c": c, "hot": col(el, "hot"), "el": el, "spin": false})
@@ -203,16 +227,17 @@ func link(a: Vector3, b: Vector3, el: String, verb: String) -> void:
 		shard(a, null, 0, el, b)
 	elif "durum" in verb or "alev" in verb or "atla" in verb or "bulaşma" in verb:
 		links.append({"kind": "bolt", "a": a, "b": b, "age": 0.0, "life": 0.35, "c": c, "hot": col(el, "hot"),
-			"jag": 0.22, "w": 0.16, "seed": rng.randi(), "pts": []})
-		particles(b, col(el, "hot"), c, 8, 1.6, 0.07, 0.4, 1.0)
+			"jag": 0.22 * CONTACT_SCALE, "w": 0.16 * CONTACT_SCALE, "seed": rng.randi(), "pts": []})
+		enemy_particles(b, col(el, "hot"), c, 8, 1.6, 0.07, 0.4, 1.0)
 	else:
 		links.append({"kind": "bolt", "a": a, "b": b, "age": 0.0, "life": 0.3, "c": col("electric"), "hot": Color(0.95, 0.92, 1.0),
-			"jag": 0.11, "w": 0.13, "seed": rng.randi(), "pts": []})
+			"jag": 0.11 * CONTACT_SCALE, "w": 0.13 * CONTACT_SCALE, "seed": rng.randi(), "pts": []})
 		flash(b, col("electric", "hot"), 0.3, 0.1)
 
 
 ## Area impacts flash the grid cells they touch (cells whose square intersects the impact circle).
 func area(at: Vector3, r: float, el: String) -> void:
+	ring(at, col(el), r * 2.0, 0.45)
 	var tp := Vector2(at.x, -at.z) * 0.5
 	var c0 := Vector2i(roundi(tp.x), roundi(tp.y))
 	var k := int(ceil(r + 0.5))
@@ -222,7 +247,7 @@ func area(at: Vector3, r: float, el: String) -> void:
 			var q := Vector2(clampf(tp.x, c.x - 0.5, c.x + 0.5), clampf(tp.y, c.y - 0.5, c.y + 0.5))
 			if (q - tp).length() <= r or c == c0:
 				cell_flash(c, col(el), 0.45, 0.04 * (absi(dx) + absi(dy)))   # mid tone: "hot" ice is near-white
-	particles(at + Vector3(0, 0.2, 0), col(el, "hot"), col(el), 18, 3.0, 0.09, 0.5, -6.0, 70.0)
+	enemy_particles(at + Vector3(0, 0.2, 0), col(el, "hot"), col(el), 18, 3.0, 0.09, 0.5, -6.0, 70.0)
 
 
 func cell_flash(c: Vector2i, colr: Color, life := 0.45, delay := 0.0) -> void:
@@ -239,16 +264,16 @@ func cell_flash(c: Vector2i, colr: Color, life := 0.45, delay := 0.0) -> void:
 
 
 func burst(at: Vector3, el: String, scale := 1.0) -> void:
-	particles(at + Vector3(0, 0.45, 0), col(el, "hot"), col(el), int(14 * scale), 2.6 * scale, 0.08, 0.45)
-	flash(at + Vector3(0, 0.45, 0), col(el, "hot"), 0.45 * scale, 0.14)
+	enemy_particles(at + Vector3(0, 0.45 * CONTACT_SCALE, 0), col(el, "hot"), col(el), int(14 * scale), 2.6 * scale, 0.08, 0.45)
+	flash(at + Vector3(0, 0.45 * CONTACT_SCALE, 0), col(el, "hot"), 0.45 * scale, 0.14)
 
 
 func tick(e, el: String) -> void:
-	particles(e.global_position + Vector3(0, 0.30, 0), col(el, "hot"), col(el), 4, 0.14, 0.025, 0.22, 0.3, 12.0)
+	enemy_particles(e.global_position + Vector3(0, 0.30 * CONTACT_SCALE, 0), col(el, "hot"), col(el), 4, 0.14, 0.025, 0.22, 0.3, 12.0)
 
 
 func puff(at: Vector3, c: Color) -> void:
-	particles(at + Vector3(0, 0.6, 0), c, Color(c, 0.5), 10, 1.0, 0.12, 0.7, 1.2, 60.0)
+	enemy_particles(at + Vector3(0, 0.6 * CONTACT_SCALE, 0), c, Color(c, 0.5), 10, 1.0, 0.12, 0.7, 1.2, 60.0)
 
 
 ## One ice shell per enemy, alive exactly while the enemy is frozen (e.frozen_until): a re-freeze extends it instead
@@ -262,18 +287,18 @@ func freeze(e, _dur: float) -> void:
 	if rec != null and is_instance_valid(rec.node):
 		rec.born_ms = Time.get_ticks_msec()          # a re-freeze snaps again; the shell itself just stays
 		return
-	var shell := cube(0.23, add_mat(Color(0.7, 0.9, 1.0), 0.35, false))
-	shell.position = Vector3(0, 0.12, 0)
+	var shell := cube(minf(0.23, Lanes.radius(e.kind) * 2.0), add_mat(Color(0.7, 0.9, 1.0), 0.35, false))
+	shell.position = hit_point(e) - e.global_position
 	e.add_child(shell)
 	rec = {"node": shell, "age": 0.0, "life": INF, "kind": "shell", "e": e, "born_ms": Time.get_ticks_msec()}
 	e.set_meta("ice_shell", rec)
 	fx.append(rec)
-	particles(e.global_position + Vector3(0, 0.20, 0), Color(0.9, 0.97, 1.0), col("ice"), 6, 0.14, 0.025, 0.2, 0.3, 12.0)
+	enemy_particles(e.global_position + Vector3(0, 0.20 * CONTACT_SCALE, 0), Color(0.9, 0.97, 1.0), col("ice"), 6, 0.14, 0.025, 0.2, 0.3, 12.0)
 
 
 func stun(e) -> void:
-	var star := cube(0.06, add_mat(Color(1.0, 0.9, 0.5), 1.0))
-	star.position = Vector3(0, 0.38, 0)
+	var star := cube(0.06 * CONTACT_SCALE, add_mat(Color(1.0, 0.9, 0.5), 1.0))
+	star.position = Vector3(0, 0.38 * CONTACT_SCALE, 0)
 	e.add_child(star)
 	fx.append({"node": star, "age": 0.0, "life": 0.5, "kind": "spin"})
 
@@ -281,7 +306,7 @@ func stun(e) -> void:
 func mark(e, r: float, dur: float) -> void:
 	var mi := MeshInstance3D.new()
 	var tm := TorusMesh.new()
-	tm.inner_radius = r * 2.0 - 0.07
+	tm.inner_radius = r * 2.0 - 0.07 * CONTACT_SCALE
 	tm.outer_radius = r * 2.0
 	tm.rings = 48
 	tm.ring_segments = 3
@@ -290,8 +315,8 @@ func mark(e, r: float, dur: float) -> void:
 	mi.position = Vector3(0, 0.08, 0)
 	mi.scale = Vector3(1, 0.05, 1)
 	e.add_child(mi)
-	var gem := cube(0.07, add_mat(col("arcane", "hot"), 1.0))
-	gem.position = Vector3(0, 0.44, 0)
+	var gem := cube(0.07 * CONTACT_SCALE, add_mat(col("arcane", "hot"), 1.0))
+	gem.position = Vector3(0, 0.44 * CONTACT_SCALE, 0)
 	gem.rotation_degrees = Vector3(45, 0, 45)
 	e.add_child(gem)
 	fx.append({"node": mi, "age": 0.0, "life": dur, "kind": "free_after"})
@@ -299,25 +324,25 @@ func mark(e, r: float, dur: float) -> void:
 
 
 func push(e) -> void:
-	particles(e.global_position + Vector3(0, 0.3, 0), Color(0.85, 0.97, 1.0), col("water"), 12, 2.2, 0.08, 0.45, -5.0, 60.0)
+	enemy_particles(e.global_position + Vector3(0, 0.3 * CONTACT_SCALE, 0), Color(0.85, 0.97, 1.0), col("water"), 12, 2.2, 0.08, 0.45, -5.0, 60.0)
 
 
 func shard(from: Vector3, target, i: int, el := "ice", to := Vector3.ZERO) -> void:
 	var c := col(el)
-	var n := cube(0.12, add_mat(col(el, "hot"), 1.0))
+	var n := cube(0.12 * CONTACT_SCALE, add_mat(col(el, "hot"), 1.0))
 	add_child(n)
-	var dest: Vector3 = target.global_position + Vector3(0, 0.4, 0) if target != null else (to if to != Vector3.ZERO else from + Vector3(cos(i * 2.1), 0, sin(i * 2.1)) * 1.0)
-	movers.append({"node": n, "from": from + Vector3(0, 0.4, 0), "to": dest, "target": null, "t": 0.0, "dur": 0.3,
+	var dest: Vector3 = hit_point(target) if target != null else (to if to != Vector3.ZERO else from + Vector3(cos(i * 2.1), 0, sin(i * 2.1)) * 1.0)
+	movers.append({"node": n, "from": from + Vector3(0, 0.4 * CONTACT_SCALE, 0), "to": dest, "target": null, "t": 0.0, "dur": 0.3,
 		"lob": 0.6, "cb": Callable(), "trail": [], "c": c, "hot": col(el, "hot"), "el": el, "spin": true})
 
 
 func meteor(at: Vector3, delay: float, cb: Callable) -> void:
 	var rock := GLB.instance("summons/meteor_rock.glb")
-	rock.scale = Vector3.ONE * 0.8
+	rock.scale = Vector3.ONE * 0.8 * CONTACT_SCALE * 0.5
 	add_child(rock)
 	var shadow := MeshInstance3D.new()
 	var cm := CylinderMesh.new()
-	cm.top_radius = 0.6; cm.bottom_radius = 0.6; cm.height = 0.02
+	cm.top_radius = 0.3 * CONTACT_SCALE; cm.bottom_radius = 0.3 * CONTACT_SCALE; cm.height = 0.02
 	shadow.mesh = cm
 	shadow.material_override = add_mat(Color(0.15, 0.05, 0.0), 0.35, false)
 	shadow.position = Vector3(at.x, 0.05, at.z)
@@ -329,8 +354,8 @@ func meteor(at: Vector3, delay: float, cb: Callable) -> void:
 
 
 func mini_meteor(at: Vector3) -> void:
-	particles(at + Vector3(0, 0.3, 0), col("lava", "hot"), col("impact"), 10, 2.4, 0.09, 0.45)
-	ring(at, col("impact"), 0.9, 0.35)
+	enemy_particles(at + Vector3(0, 0.3 * CONTACT_SCALE, 0), col("lava", "hot"), col("impact"), 10, 2.4, 0.09, 0.45)
+	flash(at, col("impact"), 0.45, 0.35)
 
 
 func summon(rel: String, pos: Vector3, sc: float, owner := -1) -> Node3D:
@@ -341,8 +366,8 @@ func summon(rel: String, pos: Vector3, sc: float, owner := -1) -> Node3D:
 	n.scale = Vector3.ONE * 0.01
 	add_child(n)
 	var tw := create_tween()
-	tw.tween_property(n, "scale", Vector3.ONE * sc, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	particles(pos + Vector3(0, 0.3, 0), Color(1, 0.95, 0.8), Color(0.7, 0.6, 0.45), 16, 2.0, 0.1, 0.5, -4.0, 70.0)
+	tw.tween_property(n, "scale", Vector3.ONE * sc * CONTACT_SCALE, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	enemy_particles(pos + Vector3(0, 0.3 * CONTACT_SCALE, 0), Color(1, 0.95, 0.8), Color(0.7, 0.6, 0.45), 16, 2.0, 0.1, 0.5, -4.0, 70.0)
 	return n
 
 
@@ -356,14 +381,14 @@ func unsummon(n: Node3D) -> void:
 
 
 func eruption(at: Vector3) -> void:
-	particles(at + Vector3(0, 1.0, 0), col("lava", "hot"), Color(0.3, 0.25, 0.25), 12, 2.4, 0.12, 0.7, -3.0, 25.0)
+	enemy_particles(at + Vector3(0, 1.0, 0), col("lava", "hot"), Color(0.3, 0.25, 0.25), 12, 2.4, 0.12, 0.7, -3.0, 25.0)
 
 
 func lava_blob(from: Vector3, target, flight: float, cb: Callable) -> void:
 	var blob := GLB.instance("summons/lava_blob.glb")
-	blob.scale = Vector3.ONE * 0.6
+	blob.scale = Vector3.ONE * 0.6 * CONTACT_SCALE
 	add_child(blob)
-	movers.append({"node": blob, "from": from, "target": target, "to": target.global_position + Vector3(0, 0.3, 0),
+	movers.append({"node": blob, "from": from, "target": target, "to": hit_point(target),
 		"t": 0.0, "dur": flight, "lob": 1.6, "cb": cb, "trail": [], "c": col("lava"), "hot": col("lava", "hot"),
 		"el": "lava", "spin": true})
 
@@ -375,8 +400,8 @@ func punch(n: Node3D) -> void:
 
 
 func focus(e) -> void:
-	var m := cube(0.14, add_mat(Color(1.0, 0.35, 0.3), 1.0))
-	m.position = Vector3(0, 1.15, 0)
+	var m := cube(0.14 * CONTACT_SCALE, add_mat(Color(1.0, 0.35, 0.3), 1.0))
+	m.position = Vector3(0, 1.15 * CONTACT_SCALE, 0)
 	m.rotation_degrees = Vector3(45, 0, 45)
 	e.add_child(m)
 	fx.append({"node": m, "age": 0.0, "life": 2.5, "kind": "spin"})
@@ -417,7 +442,7 @@ func field_start(f: Dictionary) -> void:
 	create_tween().tween_property(root, "scale", Vector3.ONE, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	field_nodes[int(f.fid)] = {"node": root, "mat": m, "f": f}
 	if f.kind in ["fire_trail", "fire_field", "lava_pool"]:
-		particles(root.position + Vector3(0, 0.1, 0), col(_el_of(f.kind), "hot"), c, 6, 0.8, 0.07, 0.6, 1.5, 25.0)
+		enemy_particles(root.position + Vector3(0, 0.1, 0), col(_el_of(f.kind), "hot"), c, 6, 0.8, 0.07, 0.6, 1.5, 25.0)
 
 
 func _el_of(kind: String) -> String:
@@ -497,7 +522,7 @@ func _update_movers(dt: float) -> void:
 	for m in movers.duplicate():
 		m.t += dt
 		if m.target != null and is_instance_valid(m.target) and m.target.alive:
-			m.to = m.target.global_position + Vector3(0, 0.45, 0)
+			m.to = hit_point(m.target)
 		var u := clampf(m.t / m.dur, 0.0, 1.0)
 		var p: Vector3 = m.from.lerp(m.to, u)
 		p.y += sin(u * PI) * m.lob
@@ -509,6 +534,15 @@ func _update_movers(dt: float) -> void:
 		m.trail.append(p)
 		if m.trail.size() > 9:
 			m.trail.pop_front()
+		var tail_length := 0.0
+		for i in range(m.trail.size() - 1, 0, -1):
+			var segment: float = m.trail[i].distance_to(m.trail[i - 1])
+			if tail_length + segment > TRAIL_LENGTH:
+				var edge: Vector3 = m.trail[i].lerp(m.trail[i - 1], (TRAIL_LENGTH - tail_length) / segment)
+				m.trail = m.trail.slice(i)
+				m.trail.push_front(edge)
+				break
+			tail_length += segment
 		if m.has("shadow"):
 			var sh: Node3D = m.shadow
 			sh.scale = Vector3.ONE * lerpf(0.2, 1.0, u)
@@ -519,10 +553,8 @@ func _update_movers(dt: float) -> void:
 			if m.has("shadow"):
 				m.shadow.queue_free()
 			var big: bool = m.get("big", false)
-			particles(m.to, m.hot, m.c, 22 if big else 9, 3.6 if big else 2.0, 0.1 if big else 0.07, 0.55 if big else 0.35)
+			enemy_particles(m.to, m.hot, m.c, 22 if big else 9, 3.6 if big else 2.0, 0.1 if big else 0.07, 0.55 if big else 0.35)
 			flash(m.to, m.hot, 0.9 if big else 0.32, 0.16)
-			if big:
-				ring(m.to, m.c, 1.6, 0.5)
 			if m.cb.is_valid():
 				m.cb.call()
 
@@ -540,7 +572,7 @@ func _update_fx(dt: float) -> void:
 		match f.kind:
 			"sprite":
 				var k := minf(t, 1.0)
-				n.scale = Vector3.ONE * ((0.6 + 0.8 * k) if not f.flat else (0.3 + 1.0 * (1.0 - pow(1.0 - k, 3.0))))
+				n.scale = Vector3.ONE * ((0.6 + 0.8 * k) if not f.flat else (0.3 + 0.7 * (1.0 - pow(1.0 - k, 3.0))))
 				f.mat.albedo_color.a = 1.0 - k
 			"pop":
 				n.scale = Vector3.ONE * (1.0 + t * 1.5)
@@ -553,7 +585,7 @@ func _update_fx(dt: float) -> void:
 					if is_instance_valid(e):
 						e.remove_meta("ice_shell")
 						if e.alive:                     # thaw: a few shards fall away, the enemy is no longer frozen
-							particles(e.global_position + Vector3(0, 0.20, 0), Color(0.9, 0.97, 1.0), col("ice"), 6, 0.14, 0.025, 0.2, 0.3, 12.0)
+							enemy_particles(e.global_position + Vector3(0, 0.20 * CONTACT_SCALE, 0), Color(0.9, 0.97, 1.0), col("ice"), 6, 0.14, 0.025, 0.2, 0.3, 12.0)
 					f.age = f.life                      # removed below, this frame
 					f.life = 0.0
 				else:
@@ -571,16 +603,16 @@ func _draw_links(dt: float) -> void:
 	link_mesh.clear_surfaces()
 	for m in movers:
 		if m.trail.size() > 1:
-			_strip(m.trail, 0.24 if not m.get("big", false) else 0.5, m.c, 0.6, false, true)
-			_strip(m.trail, 0.08 if not m.get("big", false) else 0.16, m.hot, 0.95, true, true)
+			_strip(m.trail, trail_width if not m.get("big", false) else 0.25 * CONTACT_SCALE, m.c, 0.6, false, true)
+			_strip(m.trail, (0.08 if not m.get("big", false) else 0.16) * CONTACT_SCALE, m.hot, 0.95, true, true)
 	for l in links.duplicate():
 		l.age += dt
 		var t: float = l.age / l.life
 		var env: float = (1.0 - smoothstep(0.5, 1.0, t))
 		if l.kind == "beam":
 			var pts := [l.a, l.b]
-			_strip(pts, 0.26, l.c, 0.5 * env, false, false)
-			_strip(pts, 0.08, l.hot, env, true, false)
+			_strip(pts, beam_width, l.c, 0.5 * env, false, false)
+			_strip(pts, 0.08 * CONTACT_SCALE, l.hot, env, true, false)
 		else:
 			if l.pts.is_empty() or int(l.age * 18.0) != l.get("frame", -1):
 				l.frame = int(l.age * 18.0)
@@ -599,7 +631,7 @@ func _displace(a: Vector3, b: Vector3, levels: int, jag: float, r: RandomNumberG
 	var dir := (b - a).normalized()
 	var s1 := dir.cross(Vector3.UP if absf(dir.y) < 0.95 else Vector3.RIGHT).normalized()
 	var s2 := dir.cross(s1).normalized()
-	var amp := jag * a.distance_to(b)
+	var amp := arc_amplitude(a, b, jag)
 	for _l in levels:
 		var out := []
 		for i in pts.size() - 1:

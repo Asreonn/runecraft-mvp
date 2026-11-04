@@ -43,7 +43,7 @@ func refresh() -> void:
 	_signature = signature
 	title.text = str(row.name)
 	var lines := [T.t("camp_wave_next" if game.wave_state == "build" else "camp_wave", {"n": row.wave}),
-		T.t("camp_" + str(row.status))]
+		T.t("camp_" + str(row.status)), T.t("camp_waves_left", {"n": row.waves_left})]
 	for kind in row.counts:
 		lines.append(T.t("camp_kind_" + kind) + "  " + str(row.counts[kind]))
 	lines.append(T.t("camp_total", {"n": row.total}))

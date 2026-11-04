@@ -21,10 +21,10 @@ static func legacy_schedule(game, n: int) -> Array:
 	if kinds.back() == "boss": gaps[-1] = 0.85
 	return [kinds, gaps]
 
-static func measure(game, n: int, legacy: bool) -> Dictionary:
+static func measure(game, n: int, legacy: bool, merged_baseline := false) -> Dictionary:
 	clear(game)
 	game.lanes.serial = 0
-	var schedule: Array = legacy_schedule(game, n) if legacy else game.wave_schedule(n)
+	var schedule: Array = legacy_schedule(game, n) if legacy or merged_baseline else game.wave_schedule(n)
 	var kinds: Array = schedule[0].duplicate()
 	var gaps: Array = schedule[1].duplicate()
 	game.camps.prepare(n, kinds, true)
@@ -37,6 +37,8 @@ static func measure(game, n: int, legacy: bool) -> Dictionary:
 	var max_offset := 0.0
 	var spawned := 0
 	var frames := 0
+	var original_total := kinds.size()
+	var old_camps: Array = game.camps.camps.filter(func(c): return n >= int(c.unlock))
 	var min_screen := INF
 	var length: float = game.wb.curve.get_baked_length() * 0.5
 	while frames < 6000:
@@ -44,6 +46,10 @@ static func measure(game, n: int, legacy: bool) -> Dictionary:
 		timer -= 0.05
 		if not kinds.is_empty() and timer <= 0.000001:
 			var s: float = game.world_rt.entry_s(n) if legacy and game.world_rt != null else (0.0 if legacy else game.camps.spawn_s())
+			if merged_baseline:
+				# AM10's exact contiguous per-wave partition. Isolated measurement baseline only.
+				var bucket: int = mini(old_camps.size() - 1, spawned * old_camps.size() / maxi(1, original_total))
+				s = float(old_camps[bucket].s)
 			var lane: int = 0 if legacy else game.lanes.admission(str(kinds[0]), s)
 			if lane != 99:
 				var e := Enemy.new()
@@ -61,7 +67,7 @@ static func measure(game, n: int, legacy: bool) -> Dictionary:
 				e.sync_position()
 				spawned += 1
 				timer = maxf(0.0, timer) + float(gaps.pop_front())
-				if not legacy: game.camps.sent()
+				if not legacy and not merged_baseline: game.camps.sent()
 			else:
 				timer = 0.0
 		game.enemies.sort_custom(func(a, b): return a.s > b.s)
@@ -94,7 +100,7 @@ static func measure(game, n: int, legacy: bool) -> Dictionary:
 	var means := []
 	for h in hits: means.append(float(h) / maxi(1, attacks))
 	clear(game)
-	return {"wave": n, "legacy": legacy, "spawned": spawned, "attacks": attacks, "targets_per_hit": means,
+	return {"wave": n, "legacy": legacy, "merged_baseline": merged_baseline, "spawned": spawned, "attacks": attacks, "targets_per_hit": means,
 		"radii": RADII, "minimum_gap_tiles": min_gap, "gap_violations": violations,
 		"maximum_offset_tiles": max_offset, "minimum_screen_distance_1080p_size24": min_screen,
 		"seconds": frames * 0.05, "complete": kinds.is_empty() and frames < 6000}

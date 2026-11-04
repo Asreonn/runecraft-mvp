@@ -1,6 +1,7 @@
 extends RefCounted
-## Stable camps at the existing stage entries. Each wave is partitioned, never duplicated.
-## Near-castle camp sends first; unlocked rear camps wait until its reserve is empty.
+## One camp owns five complete waves, nearest castle first. The final camp refills in five-wave cycles.
+## Reserves are derived from the unchanged wave plan; exploration never changes ownership.
+const WAVES_PER_CAMP := 5
 const Rules := preload("res://scripts/world/world_rules.gd")
 const GLB := preload("res://scripts/glb.gd")
 const T := preload("res://ui/i18n.gd")
@@ -19,11 +20,13 @@ func _init(g) -> void:
 			var s := float(Rules.entry_index(game.world_rt.cfg, game.map.path.size(), int(stage[0])))
 			if entries.is_empty() or not is_equal_approx(s, float(entries.back().s)):
 				entries.append({"s": s, "unlock": int(stage[0])})
+	# s increases toward the castle: sort by route distance, not spatial distance or exploration.
+	entries.sort_custom(func(a, b): return float(a.s) > float(b.s))
 	for e in entries:
 		var idx := camps.size()
 		var p: Vector3 = game.path_point(e.s)
 		var c := Vector2i(roundi(p.x * 0.5), roundi(-p.z * 0.5))
-		camps.append({"id": idx, "s": e.s, "cell": c, "unlock": e.unlock, "troops": [], "status": "waiting"})
+		camps.append({"id": idx, "s": e.s, "cell": c, "unlock": e.unlock, "troops": [], "status": "waiting", "waves_left": 5, "end_wave": 5})
 		var n := Node3D.new()
 		n.name = "EnemyCamp%d" % (idx + 1)
 		n.position = p
@@ -38,25 +41,34 @@ func _init(g) -> void:
 		nodes.append(n)
 	preview(1)
 
+func owner(n: int) -> int:
+	return mini((maxi(1, n) - 1) / WAVES_PER_CAMP, camps.size() - 1)
+
 func plan(n: int) -> Array:
-	var rows: Array = []
-	for c in camps:
-		if n >= int(c.unlock):
-			rows.append(c.id)
-	return rows
+	return [owner(n)]
+
+func reserve_start(id: int, n: int) -> int:
+	# Only the final camp repeats. All nearer camps stay destroyed permanently.
+	return (maxi(id, (maxi(1, n) - 1) / WAVES_PER_CAMP) if id == camps.size() - 1 else id) * WAVES_PER_CAMP + 1
 
 func prepare(n: int, troops: Array, sending: bool) -> void:
-	current_wave = n
-	var ids := plan(n)
-	active = int(ids[0]) if sending and not ids.is_empty() else -1
+	current_wave = maxi(1, n)
+	var selected := owner(current_wave)
+	active = selected if sending else -1
 	for c in camps:
+		var id := int(c.id)
+		var first := reserve_start(id, current_wave)
+		c.end_wave = first + WAVES_PER_CAMP - 1
 		c.troops = []
-		c.status = "waiting"
-	# Contiguous slices preserve the authored kind order and the final boss.
-	for i in troops.size():
-		var bucket := mini(ids.size() - 1, i * ids.size() / maxi(1, troops.size()))
-		camps[int(ids[bucket])].troops.append(troops[i])
-	_activate_nonempty()
+		c.waves_left = maxi(0, int(c.end_wave) - maxi(first, current_wave) + 1)
+		for wave in range(maxi(first, current_wave), int(c.end_wave) + 1):
+			c.troops.append_array(troops if wave == current_wave else game.wave_plan(wave))
+		c.status = "destroyed" if id < selected else ("attacking" if sending and id == selected else "waiting")
+		if id < selected:
+			c.waves_left = 0
+			c.troops.clear()
+		_sync_props(id)
+	update_visibility()
 
 func preview(n: int) -> void:
 	prepare(n, game.wave_plan(n), false)
@@ -75,18 +87,40 @@ func at_cell(c: Vector2i) -> int:
 func spawn_s() -> float:
 	return float(camps[active].s) if active >= 0 else (game.world_rt.entry_s(game.wave) if game.world_rt != null else 0.0)
 
-func _activate_nonempty() -> void:
-	var ids := plan(current_wave)
-	while active >= 0 and camps[active].troops.is_empty():
-		camps[active].status = "exhausted"
-		var next := ids.find(active) + 1
-		active = int(ids[next]) if next < ids.size() else -1
-	if active >= 0: camps[active].status = "sending"
+func _sync_props(id: int) -> void:
+	var n: Node3D = nodes[id]
+	var tween = n.get_meta("collapse") if n.has_meta("collapse") else null
+	if tween != null and tween.is_valid(): tween.kill()
+	if n.has_meta("collapse"): n.remove_meta("collapse")
+	n.scale = Vector3.ONE if camps[id].status != "destroyed" else Vector3(1, 0.03, 1)
+	for prop in n.get_children(): prop.visible = camps[id].status != "destroyed"
+
+func _destroy(id: int) -> void:
+	camps[id].status = "destroyed"
+	var n: Node3D = nodes[id]
+	if n.visible:
+		# Existing dust particles; hidden camps never disclose their destruction through fog.
+		game.vfx.particles(n.position + Vector3(0, 0.12, 0), Color(0.65, 0.58, 0.47), Color(0.3, 0.28, 0.25), 12, 0.65, 0.07, 0.55, -0.3, 70.0)
+	var tw := n.create_tween()
+	n.set_meta("collapse", tw)
+	tw.tween_property(n, "scale", Vector3(1, 0.03, 1), 0.6)
+	tw.tween_callback(func():
+		for prop in n.get_children(): prop.visible = false
+	)
 
 func sent() -> void:
 	if active < 0: return
-	camps[active].troops.pop_front()
-	_activate_nonempty()
+	var c: Dictionary = camps[active]
+	c.troops.pop_front()
+	# The current wave is at the front of the reserve; future waves remain inside.
+	var future := 0
+	for n in range(current_wave + 1, int(c.end_wave) + 1): future += game.wave_plan_count(n)
+	if c.troops.size() == future:
+		c.waves_left -= 1
+		var id := active
+		active = -1
+		if c.troops.is_empty(): _destroy(id)
+		else: c.status = "waiting"
 
 func inspect(id: int) -> Dictionary:
 	if id < 0 or id >= camps.size():
@@ -95,11 +129,10 @@ func inspect(id: int) -> Dictionary:
 	var counts := {"normal": 0, "fast": 0, "brute": 0, "boss": 0}
 	for kind in c.troops:
 		counts[kind] += 1
-	var ids := plan(current_wave)
-	var next: int = ids.find(id) + 1 if ids.has(id) else -1
+	var next := mini(id + 1, camps.size() - 1)
 	return {"name": T.t("camp_name", {"n": id + 1}), "wave": current_wave,
-		"counts": counts, "total": c.troops.size(), "status": c.status,
-		"next": T.t("camp_name", {"n": int(ids[next]) + 1}) if next >= 0 and next < ids.size() else T.t("camp_none")}
+		"counts": counts, "total": c.troops.size(), "status": c.status, "waves_left": c.waves_left,
+		"next": T.t("camp_name", {"n": next + 1})}
 
 ## Saves remain between waves. This is the deterministic next-wave reserve, including for interrupted snapshots.
 func serialize(completed_wave: int) -> Dictionary:

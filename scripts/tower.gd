@@ -312,7 +312,7 @@ func _deliver(t) -> void:
 		"beam_ramp":
 			var ctx := root_ctx()
 			ctx.power *= lerpf(float(d.ramp_from), float(d.ramp_to), clampf(lock_time / float(d.ramp_s), 0.0, 1.0))
-			game.vfx.beam(_muzzle(), t.global_position + Vector3(0, 0.45, 0), rdef.element)
+			game.vfx.beam(_muzzle(), game.vfx.hit_point(t), rdef.element)
 			game.combat.run_event(hit_ops, t, t.tile_pos(), ctx)
 		"trap":
 			_lay_trap(t)
@@ -361,7 +361,7 @@ func _fire(t) -> void:
 	var g := rune_gen
 	var el: String = rdef.element
 	if kind == "beam":
-		game.vfx.beam(_muzzle(), t.global_position + Vector3(0, 0.45, 0), el)
+		game.vfx.beam(_muzzle(), game.vfx.hit_point(t), el)
 		game.combat.run_event(ops, t, t.tile_pos(), ctx)
 		return
 	# capture the target's id, not the target: the enemy may be freed while the bolt flies

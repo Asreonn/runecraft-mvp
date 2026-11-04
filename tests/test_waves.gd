@@ -30,4 +30,7 @@ func run(game, t) -> void:
 		for gap in gaps:
 			positive = positive and float(gap) > 0.0
 		t.check(positive, "wave %d: positive lane-admitted cadence" % n)
+		var continuous := true
+		for gap in gaps: continuous = continuous and float(gap) <= game.ARMY_MAX_GAP
+		t.check(continuous, "wave %d: authored stream has no long pack gaps" % n)
 	t.finish()

@@ -1,0 +1,32 @@
+{
+  "data/rune_mechanics_v1.json": {
+    "before_sha256": "64023e354061f44ebe416aa105daf0577d80f498734544ba7696298986a1ca87",
+    "after_sha256": "64023e354061f44ebe416aa105daf0577d80f498734544ba7696298986a1ca87",
+    "unchanged": true
+  },
+  "data/world_v1.json": {
+    "before_sha256": "30e45e5eb4bd4331a60faa5571507fd9b4c2acd4a7ad3885c84a80de2d2d8544",
+    "after_sha256": "30e45e5eb4bd4331a60faa5571507fd9b4c2acd4a7ad3885c84a80de2d2d8544",
+    "unchanged": true
+  },
+  "scripts/enemy.gd": {
+    "before_sha256": "081e978aa00301b7a5af2f18de1ebc10c900bbdd6424ada96e2615b651e748f0",
+    "after_sha256": "081e978aa00301b7a5af2f18de1ebc10c900bbdd6424ada96e2615b651e748f0",
+    "unchanged": true
+  },
+  "scripts/enemy_lanes.gd": {
+    "before_sha256": "88f9d2fa70189ca8f721eb69464fddad75f29a9534979a9fdff969b9d0015d49",
+    "after_sha256": "88f9d2fa70189ca8f721eb69464fddad75f29a9534979a9fdff969b9d0015d49",
+    "unchanged": true
+  },
+  "scripts/game.gd": {
+    "before_sha256": "41e5366a8ab503624f802ed2b525928cc3fb62f4f0b72aad983dab1aba764647",
+    "after_sha256": "92ddb9823a4fdc3eaae77b22b0f9b7de70c1ef45739c07b6502bdb6050bec2f8",
+    "unchanged": false
+  },
+  "scripts/vfx.gd": {
+    "before_sha256": "5f2c7bb985836d5a82c2c825b3f448b4a9bf61a6e79c00c38717501e8275acaa",
+    "after_sha256": "f4c4e39d6f11175ec61084b34014b2a18bbb421a6d01d95badc656b4cf9ec2af",
+    "unchanged": false
+  }
+}
