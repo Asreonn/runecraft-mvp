@@ -860,6 +860,7 @@
     "v8_need_more": "{n} daha gerekli",
     "v8_bag_full": "Çanta dolu",
     "v8_pack_open": "Paket açık",
+    "v8_artifacts": "Artefaktlar",
     "v8_armory_page": "Kurtarılan eşyalar · sayfa {n} / {max}",
     "passive_note_expanse": "Var olan yayılmalara eklenir; kilitli yetenekleri açmaz.",
     "passive_context": "Bu kulede:",

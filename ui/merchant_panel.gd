@@ -161,7 +161,12 @@ func _grid(section: Control, grid_name: String, columns: int) -> GridContainer:
 	return grid
 
 func pack_cards() -> Array:
-	return product_grids.tower_pack.get_children() + product_grids.rune_pack.get_children()
+	return _live(product_grids.tower_pack) + _live(product_grids.rune_pack)
+
+## Children that will still exist next frame: a restock frees old cards with queue_free, and counting those made
+## the pack columns wrong for one layout pass.
+func _live(grid: Node) -> Array:
+	return grid.get_children().filter(func(c: Node) -> bool: return not c.is_queued_for_deletion())
 
 func visible_sections() -> Array[String]:
 	var result: Array[String] = []
@@ -179,7 +184,7 @@ func _layout_stock() -> void:
 	var gap := roundi(12.0 + roomy * 12.0)
 	var card_gap := roundi(12.0 + roomy * 6.0)
 	var rune_gap := roundi(8.0 + roomy * 6.0)
-	var signature := var_to_str([roomy, pack_cards().size(), product_grids.tower_pack.get_child_count(), size.x])
+	var signature := var_to_str([roomy, pack_cards().size(), _live(product_grids.tower_pack).size(), _live(product_grids.rune_pack).size(), size.x])
 	if signature == _layout_signature:
 		return
 	_layout_signature = signature
@@ -192,21 +197,49 @@ func _layout_stock() -> void:
 	for grid in [product_grids.rune, _rune_catalogue.get_node("MerchantRunes7")]:
 		grid.add_theme_constant_override("h_separation", rune_gap)
 		grid.add_theme_constant_override("v_separation", rune_gap)
-	var tower_count: int = product_grids.tower_pack.get_child_count()
-	var rune_count: int = product_grids.rune_pack.get_child_count()
+	var tower_count: int = _live(product_grids.tower_pack).size()
+	var rune_count: int = _live(product_grids.rune_pack).size()
 	var both := tower_count > 0 and rune_count > 0
 	# Allocate four native-width pack columns across the two headings. This
 	# also fits legacy six-pack consignments in two rows without scaling art.
 	var tower_cols := clampi(tower_count, 1, 3) if both else 4
 	var rune_cols := 4 - tower_cols if both else 4
+	# More than four packs (castle has six since 2026-11-04) on a short canvas (100 % UI scale): one row, the
+	# cards shrunk just enough to fit 552 px, instead of a second row the panel has no height for. At 85 % they
+	# keep their natural size in two rows.
+	var total: int = tower_count + rune_count
+	var pack_scale := 1.0
+	# natural size only when two pack rows really fit (measured: 6 packs need ~1214 px, 85 % gives ~1122)
+	if total > 4:
+		pack_scale = minf(1.0, (552.0 - float(total - 1) * 8.0 - (12.0 if both else 0.0)) / (float(total) * 129.0))
+		tower_cols = maxi(1, tower_count) if both else total
+		rune_cols = maxi(1, rune_count) if both else total
+	for card in pack_cards():
+		card.custom_minimum_size = Vector2(129, 196) * pack_scale
+		card.size = card.custom_minimum_size
+		var face: Control = card.get("card_face")
+		if face != null:            # the face keeps its own natural minimum otherwise and overlaps its neighbour
+			face.custom_minimum_size = card.custom_minimum_size
+			face.size = card.custom_minimum_size
 	product_grids.tower_pack.columns = tower_cols
 	product_grids.rune_pack.columns = rune_cols
 	for kind in ["tower_pack", "rune_pack"]:
 		var section: Control = product_sections[kind]
 		var cols: int = product_grids[kind].columns
-		section.custom_minimum_size.x = cols * 129 + (cols - 1) * 12 if both else 0
+		var gap_x := 8 if pack_scale < 1.0 else 12
+		product_grids[kind].add_theme_constant_override("h_separation", gap_x)
+		section.custom_minimum_size.x = cols * 129.0 * pack_scale + (cols - 1) * gap_x if both else 0
 		section.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_clamp_width.call_deferred()
 	hud._fit_panel.call_deferred()
+
+## A container grown once (cards at natural size before the first layout pass) never shrinks back by itself under a
+## plain Control: pin the contents to the panel width after every layout.
+func _clamp_width() -> void:
+	if is_instance_valid(_contents):
+		var w: float = size.x if size.x > 0.0 else 552.0
+		_contents.size = Vector2(w, _contents.get_combined_minimum_size().y)
+		offers.size.x = w
 
 func _arrow(back: bool) -> TextureButton:
 	var arrow := TextureButton.new()

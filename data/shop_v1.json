@@ -220,7 +220,7 @@
     "note": "Placeholder: former 40 mana small passive pack maps to one base tower cost in mana stone; no balance tuning."
   },
   "castle": {
-    "slots": 4,
+    "slots": 6,
     "sizes": [
       "small",
       "large"
@@ -249,7 +249,7 @@
     ]
   },
   "armory": {
-    "size": 12,
+    "size": 16,
     "placeholder": true,
     "note": "Initial capacity; not balance-proven."
   }

@@ -56,7 +56,7 @@ func run(g, t) -> void:
 	t.check(hud.pages.craft.find_children("*", "ScrollContainer", true, false).is_empty(), "Craft has no scroll container")
 	t.check(hud.merchant_panel.find_children("*", "ScrollContainer", true, false).is_empty(), "Merchant has no scroll container")
 	t.check(hud.inv_grid.columns == 8 and hud.inv_slots.size() == 24, "rune inventory8 by3")
-	t.check(hud.armory_slots.size() == 12 and hud.armory_slots.all(func(slot): return hud.pages.craft.is_ancestor_of(slot)), "shared armory12 lives under Craft")
+	t.check(hud.armory_slots.size() == g.ARMORY_SIZE and g.ARMORY_SIZE == 16 and hud.armory_slots.all(func(slot): return hud.pages.craft.is_ancestor_of(slot)), "shared armory (8 towers + 8 passives = 16) lives under Craft")
 	t.check(hud.inv_slots.all(func(slot): return hud.pages.craft.get_global_rect().encloses(slot.get_global_rect())), "every inventory slot inside unscrolled Craft")
 	t.check(g.cam.global_transform.is_equal_approx(camera) and g.cam_rig._target.is_equal_approx(target), "shell operations preserve camera")
 	await _geometry(g, t)
@@ -78,13 +78,13 @@ func run(g, t) -> void:
 	g.store.invalidate_armory()
 	hud.refresh()
 	var pager: Control = hud.armory_grid.get_meta("pager")
-	t.check(hud.armory_slots.size() == 13 and pager.visible, "legacy armory overflow retains all indexed slots and offers pages")
+	t.check(hud.armory_slots.size() == g.ARMORY_SIZE + 1 and pager.visible, "legacy armory overflow retains all indexed slots and offers pages")
 	pager.get_child(1).pressed.emit()
-	t.check(hud.armory_slots[12].visible and hud.armory_slots[12].node != null, "legacy recovered item remains reachable without scroll")
+	t.check(hud.armory_slots[g.ARMORY_SIZE].visible and hud.armory_slots[g.ARMORY_SIZE].node != null, "legacy recovered item remains reachable without scroll")
 	g.armory.assign(original_armory)
 	g.store.invalidate_armory()
 	hud.refresh()
-	t.check(not pager.visible and hud.armory_slots.size() == 12, "ordinary armory returns to twelve slots without pager")
+	t.check(not pager.visible and hud.armory_slots.size() == g.ARMORY_SIZE, "ordinary armory returns to its full capacity without pager")
 	for quality: String in ["common", "uncommon", "rare", "epic", "legendary"]:
 		var sound: AudioStreamWAV = preload("res://ui/ritual_audio_v8.gd").cue(quality)
 		var peak := 0
@@ -117,7 +117,7 @@ func _geometry(g, t) -> void:
 	var merchant_budget: float = hud.ui_rect().size.y - V8.PANEL_TOP - 24.0 - 2.0 * hud.PAD - 4.0
 	t.check(hud.merchant_panel.get_combined_minimum_size().y <= merchant_budget and contents.get_combined_minimum_size().y <= merchant_budget, "actual Merchant and inner list fit available logical height inside frame", "%s / %s" % [hud.merchant_panel.get_combined_minimum_size(), contents.get_combined_minimum_size()])
 	t.check(hud.tower_shop_slots.size() == 6 and hud.merchant_panel.singles.get_child_count() == 6, "castle has six tower cards")
-	t.check(hud.merchant_panel.pack_cards().size() == 4, "castle has four pack cards")
+	t.check(hud.merchant_panel.pack_cards().size() == 6, "castle has six pack cards (2026-11-04)")
 	t.check(hud.shop_slots.size() == 13, "castle has thirteen rune cards")
 	var products: Array = hud.tower_shop_slots.values() + hud.merchant_panel.pack_cards() + hud.shop_slots.values()
 	for i: int in products.size():

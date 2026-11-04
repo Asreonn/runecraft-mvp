@@ -75,9 +75,12 @@ func _layout(g, t) -> void:
 					var frame: Rect2 = hud.right_panel.get_global_rect()
 					var content: Rect2 = hud.pages.shop.get_global_rect()
 					var enclosed := true
+					var outside := ""
 					for card in cards:
-						enclosed = enclosed and card.is_visible_in_tree() and content.grow(0.5).encloses(card.get_global_rect())
-					t.check(enclosed and frame.encloses(content) and hud.root.get_global_rect().encloses(frame), label + " every card fits panel interior and screen", "%s content %s min %s" % [frame, content, panel._contents.get_combined_minimum_size()])
+						var ok: bool = card.is_visible_in_tree() and content.grow(0.5).encloses(card.get_global_rect())
+						if not ok and outside == "": outside = "%s %s" % [card.name, card.get_global_rect()]
+						enclosed = enclosed and ok
+					t.check(enclosed and frame.encloses(content) and hud.root.get_global_rect().encloses(frame), label + " every card fits panel interior and screen", "%s content %s min %s first outside %s" % [frame, content, panel._contents.get_combined_minimum_size(), outside])
 					var separated := true
 					for i in cards.size():
 						for j in range(i + 1, cards.size()):

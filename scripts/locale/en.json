@@ -860,6 +860,7 @@
     "v8_need_more": "need {n} more",
     "v8_bag_full": "Bag full",
     "v8_pack_open": "Pack open",
+    "v8_artifacts": "Artifacts",
     "v8_armory_page": "Recovered items · page {n} / {max}",
     "passive_note_expanse": "Adds to existing propagation; locked abilities stay locked.",
     "passive_context": "On this tower:",

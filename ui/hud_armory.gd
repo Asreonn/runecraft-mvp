@@ -4,6 +4,10 @@ const Slot := preload("res://ui/slot.gd")
 const T := preload("res://ui/i18n.gd")
 const HW := preload("res://ui/hud_widgets.gd")
 
+const ROW := 8                 # slots per row (user, 2026-11-04: "more tower and passive slots in the workbench")
+const PAGE := ROW * 2
+const ROW_ICONS := {"tower": "icon_tower", "passive": "icon_pk_passive_wild"}
+
 static func build(hud, parent: Control) -> void:
 	var header := HBoxContainer.new()
 	header.add_child(HW.title(T.t("armory"), 15))
@@ -14,7 +18,7 @@ static func build(hud, parent: Control) -> void:
 	for direction in [-1, 1]:
 		var button: Button = HW.btn("‹" if direction < 0 else "›", "btn", Vector2(28, 28), "", func():
 			var current: int = int(hud.armory_grid.get_meta("page", 0))
-			var pages: int = maxi(1, ceili(float(hud.game.armory.size()) / 12.0))
+			var pages: int = maxi(1, ceili(float(hud.game.armory.size()) / float(PAGE)))
 			hud.armory_grid.set_meta("page", posmod(current + direction, pages))
 			refresh(hud))
 		pager.add_child(button)
@@ -30,16 +34,45 @@ static func build(hud, parent: Control) -> void:
 		var row := HBoxContainer.new()
 		row.name = category.capitalize() + "Row"
 		row.add_theme_constant_override("separation", 8)
-		var label := HW.title(T.t("v8_armory_" + category), 13)
-		label.custom_minimum_size.x = 92
+		# an icon instead of the word, so eight slots fit the 552 px row; the name stays in its tooltip
+		var label := TextureRect.new()
+		label.name = "RowIcon"
+		label.texture = preload("res://ui/skin.gd").tex(ROW_ICONS[category])
+		label.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		label.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		label.custom_minimum_size = Vector2(24, 24)
 		label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		label.modulate = Color("#B9B2C4")
+		label.tooltip_text = T.t("v8_armory_" + category)
+		label.mouse_filter = Control.MOUSE_FILTER_STOP
 		row.add_child(label)
 		var cells := HBoxContainer.new()
 		cells.name = "Cells"
-		cells.add_theme_constant_override("separation", 8)
+		cells.add_theme_constant_override("separation", 6)
 		row.add_child(cells)
 		hud.armory_grid.add_child(row)
 	_sync_slots(hud)
+	_artifacts(hud, parent)
+
+## Artifacts: a decorative row for the coming artifact system — heading + eight sealed slots, no interaction yet
+## (user, 2026-11-04). Shown at UI scale <= 90 % (default 85 %), whose extra height it uses; hidden at 100 %.
+static func _artifacts(hud, parent: Control) -> void:
+	var box := VBoxContainer.new()
+	box.name = "ArtifactsRow"
+	box.add_theme_constant_override("separation", 4)
+	box.add_child(HW.title(T.t("v8_artifacts"), 15))
+	var cells := HBoxContainer.new()
+	cells.add_theme_constant_override("separation", 6)
+	cells.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for i in ROW:
+		var sl := Slot.new(hud.game, "artifact", -1, Vector2(58, 58))
+		sl.locked = true
+		sl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		cells.add_child(sl)
+	box.add_child(cells)
+	box.visible = false                                     # refresh() shows it once the canvas has the room
+	parent.add_child(box)
+	hud.set_meta("artifacts_row", box)
 
 static func _sync_slots(hud) -> void:
 	while hud.armory_slots.size() > hud.game.armory.size():
@@ -70,14 +103,14 @@ static func _sync_slots(hud) -> void:
 			return hud.tips.tip_for(item) + ("\n" + T.t("passive_tip_inv") if item.has("passive") else "")
 		sl.drop_hint = func(_d): return T.t("drop_move")
 		hud.armory_slots.append(sl)
-		hud.armory_grid.get_child((i / 6) % 2).get_node("Cells").add_child(sl)
+		hud.armory_grid.get_child((i / ROW) % 2).get_node("Cells").add_child(sl)
 
 static func refresh(hud) -> void:
 	var g = hud.game
 	_sync_slots(hud)
-	# Legacy saves can own >12 recovered items. Page those slots without deleting,
+	# Legacy saves can own more recovered items than one page. Page those slots without deleting,
 	# reindexing ownership or making the ordinary two-row layout scroll.
-	var pages: int = maxi(1, ceili(float(g.armory.size()) / 12.0))
+	var pages: int = maxi(1, ceili(float(g.armory.size()) / float(PAGE)))
 	var current: int = clampi(int(hud.armory_grid.get_meta("page", 0)), 0, pages - 1)
 	hud.armory_grid.set_meta("page", current)
 	var pager: Control = hud.armory_grid.get_meta("pager")
@@ -94,13 +127,13 @@ static func refresh(hud) -> void:
 		else:
 			passive_indices.append(i)
 	var ordered: Array = tower_indices + passive_indices + empties
-	var visible_indices: Array = ordered.slice(current * 12, (current + 1) * 12)
-	var first: Array = visible_indices.filter(func(i): return g.armory[i] != null and g.armory[i].has("tower")).slice(0, 6)
-	var second: Array = visible_indices.filter(func(i): return g.armory[i] != null and g.armory[i].has("passive")).slice(0, 6)
+	var visible_indices: Array = ordered.slice(current * PAGE, (current + 1) * PAGE)
+	var first: Array = visible_indices.filter(func(i): return g.armory[i] != null and g.armory[i].has("tower")).slice(0, ROW)
+	var second: Array = visible_indices.filter(func(i): return g.armory[i] != null and g.armory[i].has("passive")).slice(0, ROW)
 	var remainder: Array = visible_indices.filter(func(i): return not first.has(i) and not second.has(i))
-	while first.size() < 6 and not remainder.is_empty():
+	while first.size() < ROW and not remainder.is_empty():
 		first.append(remainder.pop_front())
-	while second.size() < 6 and not remainder.is_empty():
+	while second.size() < ROW and not remainder.is_empty():
 		second.append(remainder.pop_front())
 	for i in hud.armory_slots.size():
 		hud.armory_slots[i].visible = visible_indices.has(i)
@@ -115,6 +148,9 @@ static func refresh(hud) -> void:
 			cells.move_child(slot, order)
 	for i in hud.armory_slots.size():
 		hud.armory_slots[i].set_node(g.armory[i], g.selected_body == i)
+	var artifacts: Control = hud.get_meta("artifacts_row") if hud.has_meta("artifacts_row") else null
+	if artifacts != null:
+		artifacts.visible = float(hud.ui_scale_factor) <= 0.9   # the room the smaller UI opens (default 85 %)
 	if hud.armory_count != null:
 		hud.armory_count.text = "%d / %d" % [g.armory.size() - g.armory.count(null), g.ARMORY_SIZE]
 	for cls in hud.tower_shop_slots:
