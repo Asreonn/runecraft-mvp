@@ -18,8 +18,8 @@
         },
         "fire_trail": {
           "name": "Ateş izi",
-          "desc": "Yanan düşmanlar hareket ederken ateş izi bırakır. Her iz {trail_dur} sn sürer; üzerindeki düşmanlara saniyede {trail_dps} ateş hasarı verir.",
-          "short": "Yanan düşman yürüdükçe {trail_dur} sn boyunca saniyede {trail_dps} hasar veren ateş bırakır."
+          "desc": "Yanan düşman yürüdükçe kesintisiz yanan bir şerit bırakır; dururken veya donmuşken altındaki ateş yenilenir. Her parça {trail_dur} sn sürer ve saniyede {trail_dps} ateş hasarı verir.",
+          "short": "Yanan düşman yürüdükçe kesintisiz yanan şerit bırakır; dururken veya donmuşken altını yeniler. Her parça {trail_dur} sn boyunca saniyede {trail_dps} hasar verir."
         }
       }
     },
@@ -39,8 +39,8 @@
         },
         "freeze": {
           "name": "Donma",
-          "desc": "Her isabet 1 Soğuk ekler. {cold_threshold} Soğuk biriktiğinde düşman {freeze} sn donar.",
-          "short": "Her isabet 1 Soğuk ekler; {cold_threshold} Soğukta {freeze} sn dondurur."
+          "desc": "Her isabet 1 Soğuk ekler. {cold_threshold} Soğuk biriktiğinde düşman {freeze} sn donar. Çözüldükten sonra {freeze_immunity} sn yeniden donamaz.",
+          "short": "Her isabet 1 Soğuk ekler; {cold_threshold} Soğukta {freeze} sn dondurur. Çözüldükten sonra {freeze_immunity} sn yeniden donamaz."
         },
         "ice_shards": {
           "name": "Buz parçaları",
@@ -65,7 +65,7 @@
         },
         "chain": {
           "name": "Sekme",
-          "desc": "Saldırı {chain} yakın hedefe seker (her sekmede güç ×{chain_power}).",
+          "desc": "{chain} ek yakın hedefe seker (her sekmede güç ×{chain_power}).",
           "short": "{chain} ek düşmana seker; her sekmede güç ×{chain_power} ile çarpılır."
         },
         "overload": {
@@ -77,7 +77,7 @@
     },
     "poison": {
       "name": "Zehir",
-      "identity": "Zehir DoT → yığılma → iyileşme baskısı → ölümde bulaşma. Patlamaz, yerde alan bırakmaz (v4).",
+      "identity": "Doğrudan vuruş hasarı olmadan süreli zehir → yığınlar → iyileşme baskısı → ölümde bulaşma.",
       "abilities": {
         "poison_tick": {
           "name": "Zehir tiki",
@@ -181,7 +181,7 @@
     },
     "blood": {
       "name": "Kan",
-      "identity": "Yürüdükçe kanama → yoğunluk → yırtılma.",
+      "identity": "Doğrudan vuruş hasarı olmadan hareket hasarı → yoğunluk → yırtılma.",
       "abilities": {
         "bleed": {
           "name": "Kanama",
@@ -460,9 +460,9 @@
     "grade_early": "G{grade}'de",
     "op_damage": "{amount} {element} hasarı verir.",
     "op_burn": "{dur} sn boyunca saniyede {dps} hasar vererek yakar.",
-    "op_trail": " Yanan düşman yürüdükçe {dur} sn boyunca saniyede {dps} hasar veren ateş izi bırakır; donmuş veya duran düşman iz bırakmaz.",
+    "op_trail": " Yürüdükçe kesintisiz yanan şerit bırakır; dururken veya donmuşken hedefin altını yeniler. Her parça {dur} sn boyunca saniyede {dps} hasar verir.",
     "op_slow": "{dur} sn boyunca %{pct} yavaşlatır.",
-    "op_cold": "{threshold} Soğukta {freeze} sn dondurur.",
+    "op_cold": "{threshold} Soğukta {freeze} sn dondurur. Çözüldükten sonra {immunity} sn donma bağışıklığı vardır.",
     "op_shards": " Donmuş düşman ölünce her biri {damage} hasar veren {shards} parça fırlatır.",
     "op_nova": " Düşman donunca {radius} karo çevresindeki düşmanları da dondurur.",
     "op_charge": "{max} Yükte +{burst} elektrik hasarı verir ve {stun} sn şok uygular.",
@@ -490,7 +490,7 @@
     "lava_pool": "lav birikintisi",
     "op_field": "{dur} sn süren {kind} oluşturur. Her saniye: {effects}",
     "op_armor": "Golem %{pct} daha az hasar alır.",
-    "title_grafts": "  · {count} aşı, derinlik {depth}",
+    "title_grafts": "  · {count} aşı",
     "ability_locked": "  🔒 {ability} ({unlock} açılır)",
     "ability_line": "• {ability}: {desc}",
     "no_contribution": "katkı yok",
@@ -537,7 +537,8 @@
     "op_golem_slam": " Her {n} yumrukta, {r} karo içindekilere yumruk hasarı veren yer darbesi vurur.",
     "op_hive_brood": " Böcekler öldürdükçe en çok 2 ek böcek doğurur.",
     "op_hive_focus": " Böcekler saldırılarını işaretli düşmana odaklar.",
-    "story_charge_stacks": "{n} Yük birikince aşırı yük boşalır."
+    "story_charge_stacks": "{n} Yük birikince aşırı yük boşalır.",
+    "op_trailing": "Hedef {dur} sn boyunca yürüdükçe kesintisiz yanan şerit bırakır; dururken veya donmuşken altındaki ateş yenilenir. Her parça {dur} sn sürer. Her saniye: {effects}"
   },
   "status_ops": {
     "frozen": "frozen",
@@ -557,12 +558,11 @@
     "merchant_recruit_price": "Katıl · {n} ◆",
     "campaign_plaque": "Harita {map} · Dalga {wave}",
     "campaign_boss": "Boss",
-    "campaign_boss_banner": "Kamp {n} şampiyonu",
-    "campaign_won": "Harita {n} kazanıldı!",
+    "campaign_boss_banner": "{n}. kamp şampiyonu · kampı temizlemek için yen",
+    "campaign_won": "{n}. harita kazanıldı! Sonraki haritaya mana ve taş taşınır; kuleler ve iki çanta yeniden başlar.",
     "campaign_started": "Harita {n}",
     "campaign_next_map": "Sonraki harita",
     "campaign_boss_retry": "Şampiyon kaçtı. Kampı yıkmak için onu yen.",
-
     "camp_name": "Düşman kampı {n}",
     "camp_none": "Yok",
     "camp_wave": "Dalga {n}",
@@ -617,12 +617,12 @@
     "msg_castle_fell": "Kale düştü! Dalga {n}.",
     "msg_combine_cost": "Birleştirme {n} mana.",
     "msg_combine_same": "Birleştirmek için aynı tür ve seviyede iki rün gerekir.",
-    "msg_crafted": "Üretildi — sonucu çıktı rününde oku.",
+    "msg_crafted": "Üretildi — sonuç rün çantanda.",
     "msg_early_call": "Erken çağrı: +{n} mana",
     "msg_forged": "{rune} G{g} dövüldü.",
     "msg_graft_rejected": "Aşı reddedildi: {why}",
     "msg_intro": "İlk dalga geliyor — tüccardan bir kule al ve rün tak.",
-    "msg_intro_wisp": "İlk dalga geliyor — tüccardan bir kule al ve rün tak. Keşif ışığını göndermek için sise sağ tıkla.",
+    "msg_intro_wisp": "1. dalga yaklaşıyor — tüccardan kule al ve rün tak. Sağ tıkla keşif ışığını gönder; uçuş karo başına 2 mana harcar.",
     "msg_inv_full": "Envanter dolu — önce bir yuva boşalt.",
     "msg_load_failed": "Yüklenemiyor: {why}.",
     "msg_loaded": "Oyun yüklendi — sıradaki dalga {n}.",
@@ -760,7 +760,7 @@
     "passive_note_swift_decay": "Kanama zamana değil yürünen mesafeye bağlı: karo başına hasar ×{x}, kanama aşıları her {d} karoda. Duran düşman kanamaz.",
     "passive_note_breaking_point": "Zehir: eşik {n} yığın erken dolar; yığın tavanı değişmez.",
     "msg_wave_cleared_reward": "{n}. dalga temizlendi: +{reward} mana.",
-    "pick_title": "Aktarılacak yeteneği seç",
+    "pick_title": "Donör yeteneği + element vuruşu seç",
     "pick_confirm": "Onayla",
     "pick_cancel": "İptal",
     "pick_locked": "G{g} seviyesinde açılır",
@@ -826,7 +826,7 @@
     "cancel": "İptal",
     "panel_expand": "Paneli aç (Tab)",
     "panel_collapse": "Paneli kapat (Tab)",
-    "graft_conversion": "Buraya aşılandığında:",
+    "graft_conversion": "Buraya aşılanınca: donörün element vuruşu + seçilen yetenek (donörün doğrudan vuruşu varsa).",
     "tip_alt": "Kavramları incelemek için Alt tuşunu basılı tut.",
     "menu_open": "Menü (Esc)",
     "v8_tab_craft": "Üret (C)",
@@ -911,8 +911,9 @@
     "merchant_pack_trader": "Paket Tüccarı",
     "merchant_artifact_keeper": "Artefakt Bekçisi",
     "merchant_passives": "Pasifler",
-    "merchant_recruit": "Kaleye kat",
+    "merchant_recruit": "Katıl · 12 ◆",
     "merchant_joined": "Katıldı",
-    "merchant_restock_in": "{n} dalga sonra yenilenir"
+    "merchant_restock_in": "{n} dalga sonra yenilenir",
+    "player_turn_stopped": "Tur karar noktasında durdu; bu işlem uygulanmadı."
   }
 }

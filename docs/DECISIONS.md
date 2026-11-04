@@ -728,3 +728,27 @@ Dolayısıyla genel kombo hedefi sağlanmadı. Klasik p95 en kötü 13,092 ms;
 büyük harita 17,494 ms ve ilk kurulum tek-adım tepesi 80,02 ms ile CPU
 kapısı açık. Editör TCP soketi nedeniyle import geçmedi; GPU çalıştırılmadı.
 Bu sonuçlar adayın bütün kabul kapılarını geçtiği anlamına gelmez.
+
+### AU — Başsız oyuncu turları ve açıklamalar (2026-11-05)
+
+**Uygulama; yeni denge kararı değil.** Oyuncu açıklamaları ortak verinin çalışan
+sayılarını kullanır. Seçimli aşı önizlemesi gerçek derleyiciden donörün varsa
+kendi kademesindeki element vuruşunu ve seçilen yeteneği gösterir. Doğal/aşılı
+iz, yürürken kesintisiz yanan şerit bırakmayı ve duran/donmuş hedefin altını
+yenilemeyi anlatır. Dalga levhası yapı evresinde sıradaki dalgayı gösterir.
+Mekanik sayıları, ücretler ve derleyici kuralları değiştirilmez.
+
+`tools/play_turn.gd` gerçek UI işlemlerini ve sabit adımla oyunun savaş/mermi
+işlemcilerini kullanır. Gözlem yalnız keşfedilmiş hücre ve POI'lerden kurulur.
+Şema v8 korunur; araç kaydındaki isteğe bağlı `player_turn` eki işlem günlüğüdür.
+Normal kayıt sistemi uçuşları/aktif alanları/saldırı beklemelerini saklamadığından, eşya
+imhası veya kaynak çoğaltma yaratmadan aynı geçici durumu elde etmek için, araç
+devam ederken günlüğü başlangıçtan tekrar oynatır ve gerçek kayıt görüntüsüne
+eşitliğini sınar. Uyuşmazlıkta yeni işlem uygulanmaz. Terminal veya süreyle
+kesilen turda gerçek serializer + günlük birlikte kullanılır; bu özellik normal
+oyunun yalnız dalga arasında disk kaydı kararını değiştirmez. Günlük uzadıkça
+devam maliyeti artar; her çağrının duvar saati ve simülasyon sınırı vardır.
+
+Altı dalgalık betik kabulü kör oyuncu değerlendirmesi değildir. Kör oturum yalnız
+`docs/PLAYER_GUIDE.md` ve kendi `observation.json` çıktısını okuyacaktır. GPU ve
+arayüzün görsel kabulü bu görevde yürütülmez.

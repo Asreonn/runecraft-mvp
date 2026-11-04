@@ -333,7 +333,7 @@
     "graft": {
       "en": {
         "name": "Graft",
-        "definition": "A Graft connects one picked Donor ability to a Host ability. The Host event delivers the converted effects.",
+        "definition": "A Graft connects a picked Donor ability and the donor’s element hit, if it has one, to a Host ability. The Host event delivers their converted effects.",
         "aliases": [
           "Graft",
           "grafts",
@@ -346,7 +346,7 @@
       },
       "tr": {
         "name": "Aşı",
-        "definition": "Aşı, Donörün seçilmiş bir yeteneğini Taşıyıcı yeteneğe bağlar. Taşıyıcı olay dönüştürülmüş etkileri uygular.",
+        "definition": "Aşı, Donörün seçilen yeteneğiyle varsa element vuruşunu Taşıyıcı yeteneğe bağlar. Taşıyıcı olay dönüştürülmüş etkileri uygular.",
         "aliases": [
           "Aşı",
           "grafts",
@@ -363,7 +363,7 @@
     "donor": {
       "en": {
         "name": "Donor",
-        "definition": "A Donor is the rune that contributes a Pick to a Graft. Only the picked ability and its branch travel in new grafts.",
+        "definition": "A Donor contributes its picked ability, that ability’s branch, and its own grade’s element hit if it has one. Other ability branches return to inventory.",
         "aliases": [
           "Donor",
           "donor’s",
@@ -373,7 +373,7 @@
       },
       "tr": {
         "name": "Donör",
-        "definition": "Donör, Aşıya Seçim sağlayan ründür. Yeni aşılarda yalnız seçilen yetenek ve dalı taşınır.",
+        "definition": "Donör seçilen yeteneğini, o yeteneğin dalını ve varsa kendi kademesindeki element vuruşunu taşır. Diğer yetenek dalları envantere döner.",
         "aliases": [
           "Donör",
           "donor’s",
@@ -407,7 +407,7 @@
     "pick": {
       "en": {
         "name": "Pick",
-        "definition": "A Pick is the one Donor ability selected for a new Graft; other branches return to inventory.",
+        "definition": "A Pick chooses one Donor ability for a Graft. The donor’s element hit also travels if present; unpicked branches return to inventory.",
         "aliases": [
           "Pick",
           "picked",
@@ -418,7 +418,7 @@
       },
       "tr": {
         "name": "Seçim",
-        "definition": "Seçim, yeni Aşı için belirlenen tek Donör yeteneğidir; diğer dallar envantere döner.",
+        "definition": "Seçim, Aşı için bir Donör yeteneği belirler. Varsa donörün element vuruşu da taşınır; seçilmeyen dallar envantere döner.",
         "aliases": [
           "Seçim",
           "picked",
@@ -535,7 +535,7 @@
     "trail": {
       "en": {
         "name": "Trail",
-        "definition": "A Trail is a Field left behind by a moving burning enemy. It damages enemies standing on it.",
+        "definition": "A Trail is a continuous burning strip left as a burning enemy walks. A grafted Trail makes its target leave the same strip while walking. Fire refreshes beneath standing or frozen targets and damages enemies on it.",
         "aliases": [
           "Trail",
           "fire trail",
@@ -548,7 +548,7 @@
       },
       "tr": {
         "name": "İz",
-        "definition": "İz, hareket eden yanan düşmanın geride bıraktığı bir Alandır. Üzerinde duran düşmanlara hasar verir.",
+        "definition": "İz, yanan düşman yürüdükçe geride kalan kesintisiz yanan şerittir. Aşılı İz de hedefin yürürken aynı şeridi bırakmasını sağlar. Duran veya donmuş hedefin altındaki ateş yenilenir ve üzerindekilere hasar verir.",
         "aliases": [
           "İz",
           "fire trail",

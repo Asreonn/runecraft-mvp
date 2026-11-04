@@ -53,7 +53,7 @@ func run(g, t) -> void:
 	var original_plaque_width: float = g.hud.wave_lbl.get_parent().get_parent().size.x
 	for lang in ["en", "tr"]:
 		T.load_lang(lang)
-		g.wave = 30
+		g.wave = 29 # build phase previews the upcoming champion wave 30
 		g.hud._update_live(0.0)
 		await t.process_frame
 		var plaque: Control = g.hud.wave_lbl.get_parent().get_parent()

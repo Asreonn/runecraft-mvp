@@ -18,8 +18,8 @@
         },
         "fire_trail": {
           "name": "Fire Trail",
-          "desc": "Burning enemies leave a fire trail while moving. Each trail lasts {trail_dur} s and deals {trail_dps} fire damage per second to enemies on it.",
-          "short": "Moving burning enemies leave fire that deals {trail_dps} damage per second for {trail_dur} s."
+          "desc": "Burning enemies leave a continuous burning strip as they walk, refreshed beneath them while standing or frozen. Each piece lasts {trail_dur} s and deals {trail_dps} fire damage per second.",
+          "short": "Leaves a continuous burning strip while the burning enemy walks; refreshes it while standing or frozen. Each piece deals {trail_dps} damage per second for {trail_dur} s."
         }
       }
     },
@@ -39,8 +39,8 @@
         },
         "freeze": {
           "name": "Freeze",
-          "desc": "Every hit adds 1 cold; at {cold_threshold} cold it freezes for {freeze} s.",
-          "short": "Freezes for {freeze} s at {cold_threshold} cold; each hit adds 1 cold."
+          "desc": "Every hit adds 1 cold; at {cold_threshold} cold it freezes for {freeze} s. After thawing, cannot freeze again for {freeze_immunity} s.",
+          "short": "Freezes for {freeze} s at {cold_threshold} cold; each hit adds 1 cold. After thawing, cannot freeze again for {freeze_immunity} s."
         },
         "ice_shards": {
           "name": "Ice Shards",
@@ -65,7 +65,7 @@
         },
         "chain": {
           "name": "Bounce",
-          "desc": "Bounces to {chain} nearby targets (power ×{chain_power} per bounce).",
+          "desc": "Bounces to {chain} additional nearby targets (power ×{chain_power} per bounce).",
           "short": "Bounces to {chain} more enemies with ×{chain_power} power per bounce."
         },
         "overload": {
@@ -77,7 +77,7 @@
     },
     "poison": {
       "name": "Poison",
-      "identity": "Poison damage over time → stacks → healing suppression → spread on death. No explosions or ground fields (v4).",
+      "identity": "Damage over time, without a direct hit → stacks → healing suppression → spread on death.",
       "abilities": {
         "poison_tick": {
           "name": "Poison Tick",
@@ -181,7 +181,7 @@
     },
     "blood": {
       "name": "Blood",
-      "identity": "Bleed while moving → intensity → rupture.",
+      "identity": "Movement damage, without a direct hit → intensity → rupture.",
       "abilities": {
         "bleed": {
           "name": "Bleed",
@@ -460,9 +460,9 @@
     "grade_early": "at G{grade}",
     "op_damage": "Deals {amount} {element} damage.",
     "op_burn": "Burns for {dur} s, dealing {dps} damage per second.",
-    "op_trail": " Moving burning enemies leave a fire trail that deals {dps} damage per second for {dur} s; frozen or standing enemies leave none.",
+    "op_trail": " Leaves a continuous burning strip while walking; refreshes it beneath the target while standing or frozen. Each piece deals {dps} damage per second for {dur} s.",
     "op_slow": "Slows by {pct}% for {dur} s.",
-    "op_cold": "Freezes for {freeze} s at {threshold} cold.",
+    "op_cold": "Freezes for {freeze} s at {threshold} cold. After thawing, freeze immunity lasts {immunity} s.",
     "op_shards": " On frozen death, fires {shards} shards that each deal {damage} damage.",
     "op_nova": " On freeze, also freezes enemies within {radius} tiles.",
     "op_charge": "At {max} charges, deals +{burst} electric damage and shocks for {stun} s.",
@@ -490,7 +490,7 @@
     "lava_pool": "lava pool",
     "op_field": "Creates {kind} for {dur} s. Each second: {effects}",
     "op_armor": "The golem takes {pct}% less damage.",
-    "title_grafts": "  · {count} grafts, depth {depth}",
+    "title_grafts": "  · {count} grafts",
     "ability_locked": "  🔒 {ability} (unlocks {unlock})",
     "ability_line": "• {ability}: {desc}",
     "no_contribution": "no contribution",
@@ -537,7 +537,8 @@
     "op_golem_slam": " Every {n} punches, slams enemies within {r} tiles for punch damage.",
     "op_hive_brood": " Beetle kills can spawn up to 2 extra beetles.",
     "op_hive_focus": " Beetles focus their attacks on the marked enemy.",
-    "story_charge_stacks": "At {n} charge stacks, discharges."
+    "story_charge_stacks": "At {n} charge stacks, discharges.",
+    "op_trailing": "For {dur} s, the target leaves a continuous burning strip while it walks, refreshed beneath it while standing or frozen. Each piece lasts {dur} s. Each second: {effects}"
   },
   "status_ops": {
     "frozen": "freeze",
@@ -557,12 +558,11 @@
     "merchant_recruit_price": "Join · {n} ◆",
     "campaign_plaque": "Map {map} · Wave {wave}",
     "campaign_boss": "Boss",
-    "campaign_boss_banner": "Camp {n} champion",
-    "campaign_won": "Map {n} won!",
+    "campaign_boss_banner": "Camp {n} champion · defeat it to clear the camp",
+    "campaign_won": "Map {n} won! Next map keeps mana and stones; towers and both inventories start afresh.",
     "campaign_started": "Map {n}",
     "campaign_next_map": "Next map",
     "campaign_boss_retry": "Champion escaped. Defeat it to clear the camp.",
-
     "camp_name": "Enemy camp {n}",
     "camp_none": "None",
     "camp_wave": "Wave {n}",
@@ -617,12 +617,12 @@
     "msg_castle_fell": "The castle has fallen! Wave {n}.",
     "msg_combine_cost": "Combining costs {n} mana.",
     "msg_combine_same": "Combine needs two runes of the same type and grade.",
-    "msg_crafted": "Crafted — read the result on the output rune.",
+    "msg_crafted": "Crafted — the result is in your rune inventory.",
     "msg_early_call": "Early call: +{n} mana",
     "msg_forged": "{rune} G{g} forged.",
     "msg_graft_rejected": "Graft rejected: {why}",
     "msg_intro": "Wave 1 incoming — buy a tower from the merchant and socket a rune.",
-    "msg_intro_wisp": "Wave 1 incoming — buy a tower from the merchant and socket a rune. Right-click the fog to send your scout wisp.",
+    "msg_intro_wisp": "Wave 1 incoming — buy a tower from the merchant and socket a rune. Right-click to send the scout wisp; flying costs 2 mana per tile.",
     "msg_inv_full": "Inventory is full — free a slot first.",
     "msg_load_failed": "Cannot load: {why}.",
     "msg_loaded": "Game loaded — wave {n} next.",
@@ -760,7 +760,7 @@
     "passive_note_swift_decay": "Bleed counts tiles walked, not time: damage per tile ×{x}, bleed grafts every {d} tile. A standing enemy does not bleed.",
     "passive_note_breaking_point": "Poison: the threshold fills {n} stack earlier; the stack cap stays the same.",
     "msg_wave_cleared_reward": "Wave {n} cleared: +{reward} mana.",
-    "pick_title": "Choose donor ability",
+    "pick_title": "Choose donor ability + element hit",
     "pick_confirm": "Confirm",
     "pick_cancel": "Cancel",
     "pick_locked": "Unlocks at G{g}",
@@ -826,7 +826,7 @@
     "cancel": "Cancel",
     "panel_expand": "Expand panel (Tab)",
     "panel_collapse": "Collapse panel (Tab)",
-    "graft_conversion": "Grafted here:",
+    "graft_conversion": "Grafted here: donor element hit + picked ability (if the donor has a direct hit).",
     "tip_alt": "Hold Alt to explore keywords.",
     "menu_open": "Menu (Esc)",
     "v8_tab_craft": "Craft (C)",
@@ -911,8 +911,9 @@
     "merchant_pack_trader": "Pack Trader",
     "merchant_artifact_keeper": "Artifact Keeper",
     "merchant_passives": "Passives",
-    "merchant_recruit": "Recruit",
+    "merchant_recruit": "Join · 12 ◆",
     "merchant_joined": "Joined",
-    "merchant_restock_in": "Refresh in {n} waves"
+    "merchant_restock_in": "Refresh in {n} waves",
+    "player_turn_stopped": "Turn stopped at a decision; this action was not applied."
   }
 }

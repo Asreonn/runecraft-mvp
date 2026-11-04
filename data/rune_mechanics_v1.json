@@ -489,8 +489,8 @@
  },
  "economy": {
   "currencies": {
-   "mana": "Savaşta +1,5/sn; öldürme +8; dalga temizleme 40+5×dalga. Hazırlık geliri geri sayımla sınırlı, erken çağrı kalanını öder.",
-   "mana_stone": "Düşmanlar öldükçe düşer ve toplanır (normal 1, iri 3, boss 10). Kule inşası."
+   "mana": "Savaşta +2,5/sn; öldürme +8; dalga temizleme 65+7×dalga. Hazırlık geliri geri sayımla sınırlı, erken çağrı kalanını öder. Keşif uçuşu karo başına 2 mana harcar.",
+   "mana_stone": "Düşman öldürünce kazanılır (normal/hızlı 1, iri 3, boss 10). Kule gövdeleri, pasifler, paketler ve tüccar katılımı için harcanır."
   },
   "rune_buy_g1_mana": {
    "default": 40,
@@ -702,7 +702,7 @@
      "slot": "event",
      "carrier": "projectile_hit",
      "source": "user",
-     "desc_tr": "{hit} ateş hasarlı mermi.",
+     "desc_tr": "Mermi, vurduğu düşmana {hit} ateş hasarı verir.",
      "graft_export": {
       "hit": {
        "family": "Damage",
@@ -721,7 +721,7 @@
      "slot": "tick",
      "carrier": "dot_tick",
      "source": "user",
-     "desc_tr": "İsabet yakar: {burn_dps}/sn × {burn_dur} sn.",
+     "desc_tr": "İsabet, {burn_dur} sn Yanma uygular; saniyede {burn_dps} ateş hasarı verir.",
      "trigger_key": "slot_trigger_burn_tick",
      "graft_export": {
       "burn": {
@@ -742,7 +742,7 @@
      "slot": "trail",
      "carrier": "field",
      "source": "user",
-     "desc_tr": "Yanan düşman arkasında {trail_dur} sn yanan iz bırakır; izdeki düşmanlar {trail_dps}/sn ateş hasarı alır.",
+     "desc_tr": "Yanan düşman yürüdükçe kesintisiz yanan bir şerit bırakır; dururken veya donmuşken altındaki ateş yenilenir. Her parça {trail_dur} sn sürer ve saniyede {trail_dps} ateş hasarı verir.",
      "graft_export": {
       "field": {
        "family": "CreateGroundField",
@@ -846,7 +846,7 @@
      "slot": "event",
      "carrier": "projectile_hit",
      "source": "user",
-     "desc_tr": "{hit} buz hasarı.",
+     "desc_tr": "Vurulan düşmana {hit} buz hasarı verir.",
      "graft_export": {
       "hit": {
        "family": "Damage",
@@ -865,7 +865,7 @@
      "slot": "apply",
      "carrier": "status_apply",
      "source": "user",
-     "desc_tr": "%{slow_pct} yavaşlatır ({slow_dur} sn).",
+     "desc_tr": "Düşmanı {slow_dur} sn boyunca %{slow_pct} yavaşlatır.",
      "graft_export": {
       "slow": {
        "family": "ApplyStatus",
@@ -885,7 +885,7 @@
      "slot": "freeze",
      "carrier": "threshold",
      "source": "user",
-     "desc_tr": "Her isabet 1 soğuk; {cold_threshold} soğukta {freeze} sn donar.",
+     "desc_tr": "Her isabet 1 Soğuk ekler. {cold_threshold} Soğuk biriktiğinde düşman {freeze} sn donar. Çözüldükten sonra {freeze_immunity} sn yeniden donamaz.",
      "trigger_key": "slot_trigger_freeze",
      "graft_export": {
       "cold": {
@@ -907,7 +907,7 @@
      "slot": "shards",
      "carrier": "retarget",
      "source": "user",
-     "desc_tr": "Donmuşken ölen düşman {shards} parçaya ayrılır; yakındakilere {shard_dmg} buz hasarı.",
+     "desc_tr": "Donmuşken ölen düşman {shards} parçaya ayrılır; parçalar yakındaki düşmanlara {shard_dmg} buz hasarı verir.",
      "trigger_key": "slot_trigger_frozen_death",
      "graft_export": {
       "cold": {
@@ -1020,7 +1020,7 @@
      "slot": "event",
      "carrier": "projectile_hit",
      "source": "v4",
-     "desc_tr": "{hit} elektrik hasarı.",
+     "desc_tr": "Vurulan düşmana {hit} elektrik hasarı verir.",
      "graft_export": {
       "hit": {
        "family": "Damage",
@@ -1039,7 +1039,7 @@
      "slot": "jump",
      "carrier": "retarget",
      "source": "v4",
-     "desc_tr": "Saldırı {chain} yakın hedefe seker (her sekmede güç ×{chain_power}).",
+     "desc_tr": "{chain} ek yakın hedefe seker (her sekmede güç ×{chain_power}).",
      "graft_export": {
       "chain": {
        "family": "ChainTransfer",
@@ -1058,7 +1058,7 @@
      "slot": "discharge",
      "carrier": "threshold",
      "source": "v4+proposal",
-     "desc_tr": "Her elektrik isabeti 1 yük; {charge_max} yükte boşalır: +{discharge} elektrik ve {shock} sn şok.",
+     "desc_tr": "Her elektrik isabeti 1 Yük ekler. {charge_max} Yük biriktiğinde +{discharge} elektrik hasarı verir ve {shock} sn sersemletir.",
      "trigger_key": "slot_trigger_discharge",
      "graft_export": {
       "charge": {
@@ -1142,7 +1142,7 @@
      "slot": "tick",
      "carrier": "dot_tick",
      "source": "v4",
-     "desc_tr": "İsabet zehirler: {dps}/sn × {dur} sn.",
+     "desc_tr": "İsabet, {dur} sn Zehir uygular; saniyede {dps} zehir hasarı verir.",
      "trigger_key": "slot_trigger_poison_tick",
      "graft_export": {
       "poison": {
@@ -1296,7 +1296,7 @@
      "slot": "event",
      "carrier": "projectile_hit",
      "source": "v4",
-     "desc_tr": "{hit} su hasarı.",
+     "desc_tr": "Vurulan düşmana {hit} su hasarı verir.",
      "graft_export": {
       "hit": {
        "family": "Damage",
@@ -1352,7 +1352,7 @@
      "slot": "area",
      "carrier": "impact_area",
      "source": "proposal",
-     "desc_tr": "Su isabeti dalga olur: {wave_r} karo içindekilere %25 hasar, ıslaklık ve itiş.",
+     "desc_tr": "Su isabeti dalga olur; {wave_r} karo içindekilere %{wave_frac_pct} hasar verir, onları ıslatır ve iter.",
      "graft_export": {
       "wave": {
        "family": "AreaImpact",
@@ -1436,7 +1436,7 @@
      "slot": "event",
      "carrier": "projectile_hit",
      "source": "v4",
-     "desc_tr": "{hit} fiziksel hasar.",
+     "desc_tr": "Vurulan düşmana {hit} fiziksel hasar verir.",
      "graft_export": {
       "hit": {
        "family": "Damage",
@@ -1475,7 +1475,7 @@
      "slot": "fragment",
      "carrier": "retarget",
      "source": "v4",
-     "desc_tr": "Çarpmada {frags} parça yakındakilere isabetin %50'sini taşır.",
+     "desc_tr": "Çarpmada {frags} parça yakındaki düşmanlara ilk isabetin %50 hasarını verir.",
      "graft_export": {
       "frags": {
        "family": "SpawnFragments",
@@ -1581,7 +1581,7 @@
      "slot": "event",
      "carrier": "projectile_hit",
      "source": "v4",
-     "desc_tr": "{hit} ışık hasarlı ışın.",
+     "desc_tr": "Işın, vurduğu düşmana {hit} ışık hasarı verir.",
      "graft_export": {
       "hit": {
        "family": "Damage",
@@ -1620,7 +1620,7 @@
      "slot": "pierce",
      "carrier": "retarget",
      "source": "v4",
-     "desc_tr": "Işın {pierce} hedefi daha deler (her delişte ×0,6).",
+     "desc_tr": "{pierce} ek düşmanı deler; hedef başına güç ×0,6 ile çarpılır.",
      "graft_export": {
       "pierce": {
        "family": "Pierce",
@@ -1759,7 +1759,7 @@
      "slot": "rupture",
      "carrier": "impact_hit",
      "source": "proposal",
-     "desc_tr": "Yoğunluk tavana ulaşınca yırtılır: {rupture} kan hasarı, yoğunluk sıfırlanır.",
+     "desc_tr": "Tam yoğunlukta {rupture} kan hasarı verir, ardından yoğunluğu sıfırlar.",
      "graft_export": {
       "bleed": {
        "family": "ApplyStatus",
@@ -1863,7 +1863,7 @@
      "slot": "event",
      "carrier": "impact_hit",
      "source": "v4",
-     "desc_tr": "Her {period} sn hedefe gökten meteor düşer: {hit} çarpma hasarı.",
+     "desc_tr": "Her {period} sn hedefe gökten meteor düşürür ve {hit} çarpma hasarı verir.",
      "graft_export": {
       "call": {
        "family": "MeteorCall",
@@ -1887,7 +1887,7 @@
      "slot": "area",
      "carrier": "impact_area",
      "source": "v4",
-     "desc_tr": "Çarpma {area_r} karo içindekilere %60 hasar verir.",
+     "desc_tr": "Çarpma {area_r} karo içindekilere %{area_frac_pct} hasar verir.",
      "graft_export": {
       "area": {
        "family": "AreaImpact",
@@ -1906,7 +1906,7 @@
      "slot": "fragment",
      "carrier": "retarget",
      "source": "v4",
-     "desc_tr": "{frags} parça yakındakilere %50 taşır.",
+     "desc_tr": "Çarpmada {frags} parça yakındaki düşmanlara ilk isabetin %50 hasarını verir.",
      "graft_export": {
       "frags": {
        "family": "SpawnFragments",
@@ -1925,7 +1925,7 @@
      "slot": "mini",
      "carrier": "impact_hit",
      "source": "proposal",
-     "desc_tr": "Ana meteorun çevresine {minis} küçük meteor düşer (%40).",
+     "desc_tr": "Ana çarpmanın çevresine {minis} küçük meteor düşer; her biri ana meteorun %40 hasarını verir.",
      "graft_export": {
       "shower": {
        "family": "MultiImpact",
@@ -2035,7 +2035,7 @@
      "slot": "event",
      "carrier": "entity_attack",
      "source": "user",
-     "desc_tr": "Yol kenarına {life} sn'lik volkan çağırır; her {period} sn kraterden 1,5 karo içine lav topu fışkırır: {lava} lav hasarı.",
+     "desc_tr": "Yol kenarına {life} sn süren bir volkan çağırır; her {period} sn kraterden 1,5 karo içine {lava} lav hasarı veren lav topu fışkırtır.",
      "chain_verb": "lav topu düşmandan düşmana zıplayarak",
      "graft_export": {
       "summon": {
@@ -2063,7 +2063,7 @@
      "slot": "area",
      "carrier": "impact_area",
      "source": "v4",
-     "desc_tr": "Top düştüğü yerde {splash_r} karo sıçrar (%60).",
+     "desc_tr": "Lav topları, çarpma noktasının {splash_r} karo çevresindeki düşmanlara %{splash_frac_pct} hasar verir.",
      "graft_export": {
       "splash": {
        "family": "AreaImpact",
@@ -2082,7 +2082,7 @@
      "slot": "extra_blobs",
      "carrier": "entity_attack",
      "source": "v4",
-     "desc_tr": "Her fışkırmada {blobs} top farklı hedeflere.",
+     "desc_tr": "Her püskürmede farklı hedeflere {blobs} lav topu gönderir.",
      "chain_verb": "ek toplar düşmandan düşmana zıplayarak",
      "graft_export": {
       "summon": {
@@ -2113,7 +2113,7 @@
      "slot": "field",
      "carrier": "field",
      "source": "proposal",
-     "desc_tr": "Top düştüğü yerde {pool_dur} sn lav birikintisi: {pool_dps}/sn.",
+     "desc_tr": "Lav topları {pool_dur} sn süren bir lav birikintisi bırakır. İçindeki düşmanlar saniyede {pool_dps} lav hasarı alır.",
      "graft_export": {
       "pool": {
        "family": "CreateGroundField",
@@ -2216,7 +2216,7 @@
      "slot": "event",
      "carrier": "entity_attack",
      "source": "v4",
-     "desc_tr": "{life} sn'lik golem çağırır; en yakın düşmana yürür, saniyede bir {punch} fiziksel vurur.",
+     "desc_tr": "{life} sn süren bir golem çağırır. Golem en yakın düşmana yürür ve saniyede bir {punch} fiziksel hasar verir.",
      "chain_verb": "yumruk şok dalgası yandakine geçerek",
      "graft_export": {
       "summon": {
@@ -2262,7 +2262,7 @@
      "slot": "slam",
      "carrier": "impact_area",
      "source": "v4",
-     "desc_tr": "Her {slam_every}. vuruş {slam_r} karo zemin darbesidir.",
+     "desc_tr": "Golem her {slam_every} yumrukta bir yere vurur; {slam_r} karo içindeki düşmanlara yumruk hasarını verir.",
      "graft_export": {
       "summon": {
        "family": "SummonGolem",
@@ -2362,7 +2362,7 @@
      "slot": "event",
      "carrier": "entity_attack",
      "source": "v4",
-     "desc_tr": "{life} sn'lik kovan kurar; en çok {beetles} böcek, ısırık başına {bite} hasar.",
+     "desc_tr": "{life} sn süren bir kovan kurar; en fazla {beetles} böcek çıkarır. Her ısırık {bite} fiziksel hasar verir.",
      "chain_verb": "ısırık yandakine sıçrayarak",
      "graft_export": {
       "summon": {
@@ -2391,7 +2391,7 @@
      "slot": "birth",
      "carrier": "spawn",
      "source": "proposal",
-     "desc_tr": "Öldüren böcek yeni böcek doğurur (en çok +2).",
+     "desc_tr": "Bir böcek düşman öldürdüğünde yeni bir böcek doğar; en fazla 2 ek böcek oluşabilir.",
      "graft_export": {
       "summon": {
        "family": "SummonHive",
@@ -2533,7 +2533,7 @@
      "slot": "event",
      "carrier": "projectile_hit",
      "source": "user",
-     "desc_tr": "{hit} mana hasarı; bu olaydaki hasarın %{siphon_pct}'i mana olur. Aşılandığı yetenekte ana rünün hasarını da manaya çevirir.",
+     "desc_tr": "{hit} mana hasarı verir; bu olaydaki hasarın %{siphon_pct} kadarını manaya çevirir.",
      "graft_export": {
       "hit": {
        "family": "Damage",
@@ -2556,7 +2556,7 @@
      "slot": "mark",
      "carrier": "status_apply",
      "source": "user",
-     "desc_tr": "Vurulan düşman {mark_dur} sn işaretlenir: bu düşmana hangi kuleden gelirse gelsin verilen gerçek hasarın %{mark_pct_pct} payı gelir bütçesine girer. Aynı hasarı yalnızca en güçlü dönüştürücü işler.",
+     "desc_tr": "Vurulan düşman {mark_dur} sn işaretlenir: bu düşmana verilen gerçek hasarın %{mark_pct_pct} payı gelir bütçesine girer. Her hasarı yalnızca en güçlü dönüştürücü işler.",
      "graft_export": {
       "mark": {
        "family": "ApplyStatus",

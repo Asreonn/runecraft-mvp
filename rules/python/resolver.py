@@ -673,7 +673,7 @@ def describe(recipe, spec: dict = SPEC) -> str:
 
 def _tmpl(r: dict, g: int, spec: dict = SPEC) -> dict:
     stats = grade_stats(r, g)
-    t = {}
+    t = {"freeze_immunity": _f(spec.get("statuses", {}).get("cold", {}).get("reapply_immunity_s", 0.0))}
     for k, v in stats.items():
         if k in ('trail_dps', 'pool_dps'):
             v *= spec['coefficients'].get('area_secondary_damage', 1.0)

@@ -1,0 +1,60 @@
+extends RefCounted
+const Session = preload("res://tools/player_session.gd")
+const CLI = preload("res://tools/play_turn.gd")
+func run(_g, t) -> void:
+	t.context = "player-turn"
+	var s = Session.new(t)
+	s.start(3)
+	var obs: Dictionary = s.observation()
+	t.check(obs.keywords.size() == preload("res://ui/keyword_text.gd").glossary().size() and obs.keywords.trail.text.contains("burning strip"), "Alt glossary is readable without mouse input")
+	t.check(obs.hud.mana == 80 and obs.hud.stones == 6 and obs.hud.wave == 0, "new run starts at real zero-progress wallet")
+	var hidden: int = 0
+	var exposed := {}
+	var visible_ok := true
+	var hidden_ok := true
+	for cell in obs.map.cells:
+		var c := Vector2i(int(cell.cell[0]), int(cell.cell[1]))
+		exposed[c] = true
+		visible_ok = visible_ok and s.game.cell_visible(c)
+	for y in s.game.map.size.y:
+		for x in s.game.map.size.x:
+			var c := Vector2i(x, y)
+			if not s.game.cell_visible(c):
+				hidden += 1
+				hidden_ok = hidden_ok and not exposed.has(c)
+	t.check(visible_ok and hidden_ok and hidden > 0, "all cells match explored mask; every hidden cell excluded")
+	for poi in obs.map.pois:
+		t.check(s.game.cell_visible(Vector2i(int(poi.cell[0]), int(poi.cell[1]))), "POI visible")
+	var hidden_pois: int = 0
+	for poi in s.game.map.pois:
+		if not s.game.cell_visible(poi.cell):
+			hidden_pois += 1
+			t.check(not str(obs).contains(str(poi.id)), "no hidden POI identifier in any observation section")
+	t.check(hidden_pois > 0, "hidden POI test is non-vacuous")
+	var actions: Array = [{"type": "buy_rune", "rune": "fire"}, {"type": "wait", "seconds": 0.5}]
+	await s.turn(actions)
+	var native: Dictionary = s.game.serialize()
+	var observed: Dictionary = s.observation()
+	var tape: Array = s.journal.duplicate(true)
+	var path: String = "res://tests/artifacts/player-native-roundtrip.json"
+	t.check(s.game.save_game(path), "uses real native save writer")
+	t.check(s.game.saves.read(path) != null, "uses real native save reader")
+	s.close()
+	await t.process_frame
+	var resumed = Session.new(t)
+	resumed.start(3)
+	for turn in tape: await resumed.turn(turn.actions, turn.cap)
+	t.check(CLI.normalized(resumed.game.serialize()) == CLI.normalized(native), "replay reconstructs native snapshot exactly")
+	t.check(CLI.normalized(resumed.observation()) == CLI.normalized(observed), "roundtrip player observation equality")
+	var wallet: float = resumed.game.mana
+	var bad: Dictionary = await resumed.turn([{"type": "buy_rune", "rune": "unknown"}, {"type": "buy_rune", "rune": "stone"}])
+	t.check(not bad.results[0].ok and bad.results[0].reason != "" and bad.results[1].not_applied, "refused and unapplied actions are both explicit")
+	t.check(resumed.game.mana == wallet, "refused action cannot spend money")
+	var first_denial: Dictionary = resumed.apply({"type": "buy_rune", "rune": "fire"})
+	var second_denial: Dictionary = resumed.apply({"type": "buy_rune", "rune": "fire"})
+	t.check(not first_denial.ok and first_denial == second_denial and first_denial.reason == preload("res://ui/i18n.gd").t("msg_need_mana", {"n": resumed.game.rune_cost("fire")}), "repeated rejection keeps exact native reason")
+	for malformed in [{"type": "socket", "tower": -1, "inventory": 999}, {"type": "graft", "ability": "burn", "inventory": 0}, {"type": "buy_tower", "class": []}, {"type": "wait", "seconds": -1}, {"type": "buy_rune", "rune": "fire", "grant": 100}]:
+		t.check(not resumed.apply(malformed).ok, "malformed request rejected " + str(malformed))
+	resumed.close()
+	await t.process_frame
+	t.finish()

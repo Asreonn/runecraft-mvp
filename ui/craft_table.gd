@@ -254,7 +254,7 @@ func update_cost() -> void:
 	status.text = Keywords.format(game.rl.rune_summary(b, 2) if b != null and game.craft.pending.is_empty() else " · ".join(recipe))
 	status.tooltip_text = why
 	if b != null:
-		status.tooltip_text += "\n" + game.rl.rune_summary(b)
+		status.tooltip_text += "\n" + game.rl.rune_summary(game.store.merged())
 	craft_btn.disabled = b == null or game.craft.pending.is_empty() or game.craft.output != null or game.inv_free_slots() == 0 or game.mana < fee
 	craft_btn.tooltip_text = why if craft_btn.disabled else ""
 

@@ -695,6 +695,10 @@ func _f(x: float) -> String:
 func _pct(x: float) -> String:
 	return _f(x * 100)
 
+## Keep fractional cooldowns such as 0.25 s exact in player-facing text.
+func _seconds(x: float) -> String:
+	return _fixed(x, 2).trim_suffix("0").trim_suffix("0").trim_suffix(".").replace(".", _locale.decimal)
+
 func op_text(o: Dictionary) -> String:
 	var t := _op_text(o)
 	if o.params.get("off_carrier", 0) and o.family != "CreateGroundField":
@@ -744,7 +748,7 @@ func _op_text(o: Dictionary) -> String:
 				"slow":
 					return _t("op_slow", {"pct": _pct(p.pct), "dur": _f(p.dur)})
 				"cold":
-					var t := _t("op_cold", {"threshold": _f(p.threshold), "freeze": _f(p.freeze)})
+					var t := _t("op_cold", {"threshold": _f(p.threshold), "freeze": _f(p.freeze), "immunity": _f(float(spec.statuses.cold.get("reapply_immunity_s", 0.0)))})
 					if p.get("shards", 0):
 						t += _t("op_shards", {"shards": _f(p.shards), "damage": _f(p.shard_dmg)})
 					if p.get("nova_r", 0):
@@ -803,7 +807,7 @@ func _op_text(o: Dictionary) -> String:
 			for x in p.get("native", []):
 				native_texts.append(_op_text({"family": x.family, "params": x, "rune": o.rune, "grade": o.grade, "depth": o.depth, "verb": ""}))
 			var kind: String = _t("lava_pool") if p.kind == "lava_pool" else (ability_name("fire", "fire_trail") if p.kind == "fire_field" else p.kind)
-			return _t("op_field", {"kind": kind, "dur": _f(p.dur), "effects": ", ".join(native_texts)}) + _t("op_field_limits", {"cap": int(spec.budgets.fields_per_tower), "cadence": _t("op_field_icd", {"icd": _f(p.off_carrier)}) if p.get("off_carrier", 0) else _t("op_field_event")})
+			return _t("op_trailing" if p.get("tick_slot", "") == "trail" else "op_field", {"kind": kind, "dur": _f(p.dur), "effects": ", ".join(native_texts)}) + _t("op_field_limits", {"cap": int(spec.budgets.fields_per_tower), "cadence": _t("op_field_icd", {"icd": _seconds(p.off_carrier)}) if p.get("off_carrier", 0) else _t("op_field_event")})
 		"ModifyIncomingDamage":
 			return _t("op_armor", {"pct": _pct(p.pct)})
 	return _text("family_ops", o.family) if _locale.family_ops.has(o.family) else o.family
@@ -845,7 +849,7 @@ func describe(text_or_compiled: Variant) -> String:
 	return "\n".join(lines)
 
 func _tmpl(r: Dictionary, g: int) -> Dictionary:
-	var t: Dictionary = {}
+	var t: Dictionary = {"freeze_immunity": _f(float(spec.statuses.cold.get("reapply_immunity_s", 0.0)))}
 	var stats := grade_stats(r, g)
 	for k in stats:
 		var v = stats[k]
