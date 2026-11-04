@@ -214,9 +214,9 @@ func _cards(g, t) -> void:
 		var tower := Offer.new()
 		tower.setup({"tower": "volley", "rarity": quality, "rolls": {"attack": 1.0, "power": 1.0, "range_add": 0.0}}, 17)
 		var face = tower.card_face
-		t.check(face.frame.texture == V8.tex("card8_tower_" + quality) and tower.get_meta("texture_key") == "card8_tower_" + quality, "tower frame per rarity: " + quality)
+		t.check(face.frame.texture == V8.tex("card13_tower_" + quality) and tower.get_meta("texture_key") == "card13_tower_" + quality, "tower frame per rarity: " + quality)
 		t.check(not tower.type_label.visible and face.price_seat.visible and face.price_label.text == "17", "tower price seat and no helper subtitle: " + quality)
-		t.check(face.price_seat.position == Vector2(54, 172) and face.get_node("Layers/ClassEmblem").position == Vector2(68, 34), "tower authoritative layers: " + quality)
+		t.check(face.price_seat.position == Vector2(54, 176) and face.get_node("Layers/ClassEmblem").position == Vector2(70, 32), "tower authoritative layers: " + quality)
 		tower.free()
 		var passive := Card.new()
 		passive.setup({"passive": "echo", "tier": i + 1}, 23)
@@ -240,7 +240,7 @@ func _cards(g, t) -> void:
 		pack.free()
 	var rune := Card.new()
 	rune.setup({"rune": "fire", "grade": 1}, 13, "mana")
-	t.check(rune.frame.texture == V8.tex("rune8_tile") and rune.price_seat.position == Vector2(6, 64), "rune card texture and price seat")
+	t.check(rune.frame.texture == V8.tex("rune13_tile") and rune.price_seat.position == Vector2(6, 67), "rune card texture and price seat")
 	rune.free()
 	var face := Card.new()
 	face.setup({"passive": "echo", "tier": 5}, 0, "stones", false)
@@ -328,7 +328,7 @@ func _ritual(g, t) -> void:
 	var faces: Array = stage.cards[0].find_children("*", "Control", true, false).filter(func(n): return n.get_script() == Card)
 	if t.check(faces.size() == 1, "ritual reuses shared card face"):
 		var face = faces[0]
-		t.check(face.highlight.visible and face.highlight.texture == V8.tex(("card13_rim_" if face.kind in ["passive", "pack"] else "card8_highlight_") + face.kind) and face.highlight.modulate.a == 1.0, "ritual selected card lights its own rim")
+		t.check(face.highlight.visible and face.highlight.texture == V8.tex("card13_rim_" + face.kind) and face.highlight.modulate.a == 1.0, "ritual selected card lights its own rim")
 		t.check(not face.price_seat.visible, "ritual has no price text")
 	stage._select(2)
 	t.check(m.pending.is_empty() and not stage.visible and g.armory.count(null) == g.ARMORY_SIZE - 2, "final pick auto resolves exactly two paid items")

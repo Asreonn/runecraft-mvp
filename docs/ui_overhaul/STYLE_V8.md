@@ -142,6 +142,11 @@ The coordinates are authoritative; the preview PNGs may lag behind.
 | Name | centred, y 175 | |
 | Price | seat (45, 198) 60×22 | |
 
+**Cards v13 (user, 2026-11-04: "add the new stone style to the tower and rune cards too"; "still cramped").** One language for every card: the tower cards' light stone blocks as a thin frame (8; rune tile 5), ONE continuous dark interior (no boxes inside boxes), the price centred in a bottom stone band (icon + number centred as a group), the name on a plaque inside the interior. Effects: `card13_backlight` (rarity colour, additive, 1.5× behind; rare+ breathe; brighter on hover), selected = `card13_rim_<kind>` full, hover = same rim faint + 1.03× lift.
+- **Tower** `card13_tower_<rarity>` 176×202: merlons y 0–14 (gem (88, 8)), interior y 22–172; emblem 36 at (70, 32); stats y 80 / 96 / 112 (x 22, w 132); divider y 128; plaque y 136–158; band y 172–202; seat (54, 176) 68×22.
+- **Passive** `card13_passive_<tier>` 150×228: interior y 8–198; sigil (75, 50) stone ring r 23–32, icon 30 at (60, 35); tier gem (75, 84); stats y 102 + 16 i (x 22, w 106); divider y 152; plaque y 160–182; seat (45, 202) 60×22.
+- **Rune tile** `rune13_tile` 64×88: interior (5, 5) 54×57; grade light 46 at (9, 10); rune 42 at (11, 12); seat (6, 67) 52×18.
+
 **Pack** `pack13_<quality>` (supersedes `pack12_*`, user 2026-11-04: "cramped and suffocating, gaps at the corners, white outer frame"), 129×196: calm rune seal, one chamfered silhouette (12) with everything masked to it, dark slate face, one inner line in the quality colour. Sigil centre (64.5, 62): dark disc r 34, rune ring r 40.5–51.5; kind icon 40×40 at (44.5, 42); seal gem (64.5, 110); "Pick K of N" line y 120–136 (one line, dim ink); plaque y 140–162; seat (34, 167) 60×22. No moss on the seal.
 | Layer | Position / size | Style |
 |---|---|---|

@@ -1,0 +1,10 @@
+{
+  "card13_tower_common": "rcui__card13_tower_common",
+  "card13_tower_uncommon": "rcui__card13_tower_uncommon",
+  "card13_tower_rare": "rcui__card13_tower_rare",
+  "card13_tower_epic": "rcui__card13_tower_epic",
+  "card13_tower_legendary": "rcui__card13_tower_legendary",
+  "rune13_tile": "rcui__rune13_tile",
+  "card13_rim_tower": "rcui__card13_rim_tower",
+  "card13_rim_rune": "rcui__card13_rim_rune"
+}

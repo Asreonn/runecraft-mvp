@@ -1,0 +1,50 @@
+[
+  {
+    "output": "assets/ui/card13_tower_common.png",
+    "source_media_name": "rcui__card13_tower_common",
+    "media_id": "4957c981-e685-4315-8a2b-d22477fcd8e4",
+    "sha256": "cfd0a2f45a992d2f27eb72d3a26eab8e9a1fee1452949343b1e9628b4ed849cb"
+  },
+  {
+    "output": "assets/ui/card13_tower_uncommon.png",
+    "source_media_name": "rcui__card13_tower_uncommon",
+    "media_id": "e88bc0f5-1453-45df-99cd-54cb73576c60",
+    "sha256": "d822cfecfd51651796543d030d77a36cfd52722182956a82bce932ba5f0bbe61"
+  },
+  {
+    "output": "assets/ui/card13_tower_rare.png",
+    "source_media_name": "rcui__card13_tower_rare",
+    "media_id": "568db140-9039-448b-aeae-0113d1207568",
+    "sha256": "bc6bea31766e9ca62018147a78414cd7fc63f428de29f6cd1673bec81d89e0d6"
+  },
+  {
+    "output": "assets/ui/card13_tower_epic.png",
+    "source_media_name": "rcui__card13_tower_epic",
+    "media_id": "6fb0b641-8e75-466b-8635-789c2b3bc8a8",
+    "sha256": "f39e05c250705edc3bd3ca4c5072d0d8a1a5b8c8f257f1ad19fed9c3a60d357c"
+  },
+  {
+    "output": "assets/ui/card13_tower_legendary.png",
+    "source_media_name": "rcui__card13_tower_legendary",
+    "media_id": "8346b2ed-e7ab-4f35-a627-6d37f6c73037",
+    "sha256": "1d032f6fdb635e61a36de2aad687dee469da6eafac9d0779a72833f1305e62bb"
+  },
+  {
+    "output": "assets/ui/rune13_tile.png",
+    "source_media_name": "rcui__rune13_tile",
+    "media_id": "34b38888-69c9-4ba9-9e9b-fb42df1d3af0",
+    "sha256": "73938f0ae075dd0aa67288a0b89540521c25197340bda64694d5ce53346bfd8c"
+  },
+  {
+    "output": "assets/ui/card13_rim_tower.png",
+    "source_media_name": "rcui__card13_rim_tower",
+    "media_id": "1ca3913f-f5cd-4d55-b470-ecc1eb95658f",
+    "sha256": "1569b29df5d333ff5a911c66582d9264cc61c3c69949c06066a636eba385bef9"
+  },
+  {
+    "output": "assets/ui/card13_rim_rune.png",
+    "source_media_name": "rcui__card13_rim_rune",
+    "media_id": "3c6969fd-f3f7-42cc-8a9e-2d3856315d48",
+    "sha256": "85129a3ffca3bae8b76c780adfef5cfb68590f3258c05560ded287d88d12d782"
+  }
+]

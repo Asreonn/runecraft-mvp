@@ -38,7 +38,7 @@ func setup(value: Dictionary, cost: int = 0, currency: String = "stones", show_p
 	_layers.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_layers)
 	var quality: String = quality_of(item)
-	var texture_key: String = {"tower": "card8_tower_" + quality, "passive": "card13_passive_" + str(item.get("tier", 1)), "pack": "pack13_" + quality, "rune": "rune8_tile"}[kind]
+	var texture_key: String = {"tower": "card13_tower_" + quality, "passive": "card13_passive_" + str(item.get("tier", 1)), "pack": "pack13_" + quality, "rune": "rune13_tile"}[kind]
 	set_meta("card_type", kind)
 	set_meta("texture_key", texture_key)
 	# back light (user, 2026-11-04: "add back light vfx, selected, hover to the cards"): Penpot rcui / card13_backlight,
@@ -54,7 +54,7 @@ func setup(value: Dictionary, cost: int = 0, currency: String = "stones", show_p
 		"passive": _passive(quality)
 		"pack": _pack(quality)
 		"rune": _rune()
-	var at: Vector2 = {"tower": Vector2(54, 172), "passive": Vector2(45, 202), "pack": Vector2(34, 167), "rune": Vector2(6, 64)}[kind]
+	var at: Vector2 = {"tower": Vector2(54, 176), "passive": Vector2(45, 202), "pack": Vector2(34, 167), "rune": Vector2(6, 67)}[kind]
 	var seat_size: Vector2 = {"tower": Vector2(68, 22), "passive": Vector2(60, 22), "pack": Vector2(60, 22), "rune": Vector2(52, 18)}[kind]
 	price_seat = Control.new()
 	price_seat.name = "PriceSeat"
@@ -79,7 +79,7 @@ func setup(value: Dictionary, cost: int = 0, currency: String = "stones", show_p
 	set_price(cost)
 	price_seat.visible = show_price
 	# selected = the card's own rim lights up (Penpot rim follows the silhouette); hover shows the same rim faintly
-	highlight = _picture("card13_rim_" + kind if kind in ["passive", "pack"] else "card8_highlight_" + kind, Vector2.ZERO, base_size, "SelectedHighlight")
+	highlight = _picture("card13_rim_" + kind, Vector2.ZERO, base_size, "SelectedHighlight")
 	highlight.visible = false
 	overlay = Control.new()
 	overlay.name = "OfferOverlay"
@@ -120,13 +120,14 @@ static func colour(quality: String) -> Color:
 	return V8.RARITY.get(quality, V8.INK)
 
 func _tower(quality: String) -> void:
-	_picture("icon_cl_" + str(item.tower), Vector2(68, 34), Vector2(40, 40), "ClassEmblem").modulate = colour(quality)
+	# card13 tower (Penpot): battlements stay; one interior with the emblem, stats and the name plaque (user, 2026-11-04)
+	_picture("icon_cl_" + str(item.tower), Vector2(70, 32), Vector2(36, 36), "ClassEmblem").modulate = colour(quality)
 	var rolls: Dictionary = item.get("rolls", {})
 	var cls: Dictionary = Towers.data().classes.get(str(item.tower), {})
-	_stat("v8_stat_attack", "%.2f×" % (float(rolls.get("attack", 1.0)) * float(cls.get("attack", 1.0))), Vector2(20, 82), 136)
-	_stat("v8_stat_power", "%.2f×" % (float(rolls.get("power", 1.0)) * float(cls.get("power", 1.0))), Vector2(20, 97), 136)
-	_stat("v8_stat_range", "%+.2f" % (float(rolls.get("range_add", 0.0)) + float(cls.get("range_add", 0.0))), Vector2(20, 112), 136)
-	title_label = _label(T.t("class_" + str(item.tower)), Vector2(12, 149), Vector2(152, 20), 13, V8.INK, true)
+	_stat("v8_stat_attack", "%.2f×" % (float(rolls.get("attack", 1.0)) * float(cls.get("attack", 1.0))), Vector2(22, 80), 132)
+	_stat("v8_stat_power", "%.2f×" % (float(rolls.get("power", 1.0)) * float(cls.get("power", 1.0))), Vector2(22, 96), 132)
+	_stat("v8_stat_range", "%+.2f" % (float(rolls.get("range_add", 0.0)) + float(cls.get("range_add", 0.0))), Vector2(22, 112), 132)
+	title_label = _label(T.t("class_" + str(item.tower)), Vector2(18, 137), Vector2(140, 20), 13, V8.INK, true)
 
 func _passive(quality: String) -> void:
 	# card13 passive (Penpot): icon in the light stone sigil, stats in the window under the tier gem, name on the plaque
@@ -164,8 +165,8 @@ func _pack(quality: String) -> void:
 	title_label = _label(T.t("pack_kind_" + str(item.kind)), Vector2(13, 141), Vector2(103, 21), 12, V8.INK, true)
 
 func _rune() -> void:
-	_picture("grade_g%d" % clampi(int(item.get("grade", 1)), 1, 5), Vector2(9, 7), Vector2(46, 46), "GradeLight")   # loot light (decision 11)
-	_picture("rune_%s_g%d" % [item.rune, int(item.get("grade", 1))], Vector2(11, 9), Vector2(42, 42), "RuneIcon")
+	_picture("grade_g%d" % clampi(int(item.get("grade", 1)), 1, 5), Vector2(9, 10), Vector2(46, 46), "GradeLight")   # loot light (decision 11)
+	_picture("rune_%s_g%d" % [item.rune, int(item.get("grade", 1))], Vector2(11, 12), Vector2(42, 42), "RuneIcon")
 
 func _stat(key: String, value: String, at: Vector2, width: float) -> void:
 	_label(T.t(key), at, Vector2(width * 0.68, 15), 10, V8.DIM)

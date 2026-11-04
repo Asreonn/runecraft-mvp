@@ -128,3 +128,62 @@ S4.vfx13Boards = async (x0, y0, upload = false) => {
   }
   return out;
 };
+
+// ---- tower card v13 (176 × 202) and rune tile v13 (64 × 88): the same airy stone language -----------------------
+// User, 2026-11-04: "shouldn't we add the new stone style to the tower cards and rune cards too?" Battlements stay
+// (the user's favourite part); frame 8; one interior; price centred in the bottom stone band; no corner brackets.
+// Tower layout contract (1x px): merlons y 0–14 (gem on the middle one, (88, 8)) · top band y 14–22 · interior
+//   y 22–172: emblem 36 × 36 at (70, 32), stats rows at y 80 / 96 / 112 (x 22, width 132), divider y 128, name plaque
+//   y 136–158 · bottom band y 172–202 · seat (54, 176) 68 × 22
+S4.TOWER13 = {mh: 14, t: 8, band: 30};
+S4.tower13Shape = (w, h) => { // battlement silhouette as a point list (for the frame fill and the rim)
+  const {mh} = S4.TOWER13, mw = (w - 40) / 5, pts = [[0, h], [0, 0]];
+  for (let i = 0; i < 5; i++) { const x0 = i * (mw + 10), x1 = x0 + mw; if (i > 0) pts.push([x0, mh], [x0, 0]); pts.push([x1, 0]); if (i < 4) pts.push([x1, mh]); }
+  pts.push([w, 0], [w, h]);
+  return pts;
+};
+S4.tower13 = (w, h, q) => {
+  const col = S4.RAR[q], n = S4.RANK[q], r = S4.mul(S4.fnv('tower13' + q)), {mh, t, band} = S4.TOWER13, cx = w / 2;
+  const mw = (w - 40) / 5;
+  let b = `<defs><radialGradient id="t13g${q}" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="${col}" stop-opacity="${(0.12 + 0.05 * n).toFixed(2)}"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></radialGradient></defs>`;
+  for (let i = 0; i < 5; i++) b += S4.block(i * (mw + 10), 0, mw, mh + 3, r, S4.ROCK[(i + 1) % 4], 3);
+  b += S4.run(0, mh, w, t, r, true, 'top') + S4.run(0, mh + t, h - mh - t - band, t, r, false, 'left') + S4.run(w - t, mh + t, h - mh - t - band, t, r, false, 'right') + S4.run(0, h - band, w, band, r, true, 'bottom');
+  b += S4.darkWell(P(S4.ch(t, mh + t, w - 2 * t, h - mh - t - band, 5)), 't13w' + q);
+  b += `<ellipse cx="${cx}" cy="50" rx="58" ry="34" fill="url(#t13g${q})"/>`;
+  b += `<polygon points="${P(S4.ch(t + 3, mh + t + 3, w - 2 * t - 6, h - mh - t - band - 6, 4))}" fill="none" stroke="${col}" stroke-opacity="0.45" stroke-width="1.1"/>`;
+  b += `<rect x="34" y="128" width="${w - 68}" height="1" fill="#FFFFFF" fill-opacity="0.07"/>`;
+  b += `<polygon points="${P(S4.ch(16, 136, w - 32, 22, 4))}" fill="#121117" stroke="#08080B" stroke-width="1.2"/><rect x="24" y="136" width="${w - 48}" height="1.6" fill="${col}" fill-opacity="0.85"/>`;
+  b += S4.seat(54, 176, 68, 22) + S4.gemCut(cx, 8, 6.5, col);
+  b += S4.moss(6, 2, 24, r, 0.5);
+  return S4.svg(w, h, b);
+};
+// Rune tile layout contract: frame 5 · interior (5, 5) 54 × 57 (grade light 46 at (9, 10), rune 42 at (11, 12)) ·
+//   bottom band y 64–88 · seat (6, 67) 52 × 18
+S4.rune13 = (w = 64, h = 88) => {
+  const r = S4.mul(S4.fnv('rune13')), t = 5, band = 24;
+  let b = `<polygon points="${P(S4.ch(0, 0, w, h, 7))}" fill="#B3AEB9" stroke="#100F14" stroke-width="1.6"/>`;
+  b += T13.run(0, 0, w, t, r, true) + T13.run(0, t, h - t - band, t, r, false) + T13.run(w - t, t, h - t - band, t, r, false) + S4.run(0, h - band, w, band, r, true, 'bottom');
+  b += S4.darkWell(P(S4.ch(t, t, w - 2 * t, h - t - band - 2, 5)), 'r13w');
+  b += S4.seat(6, 67, 52, 18);
+  return S4.svg(w, h, b);
+};
+S4.rimTower13 = (w, h) => {
+  const pts = S4.tower13Shape(w, h).map(([x, y]) => [Math.min(Math.max(x, 1.2), w - 1.2), Math.min(Math.max(y, 1.2), h - 1.2)]);
+  return S4.svg(w, h, `<polygon points="${P(pts)}" fill="none" stroke="#FFF4D2" stroke-opacity="0.95" stroke-width="2.4" stroke-linejoin="round"/>`
+    + `<polygon points="${P(pts)}" fill="none" stroke="#F2C14E" stroke-opacity="0.35" stroke-width="7" stroke-linejoin="round"/>`);
+};
+S4.towerRune13Boards = async (x0, y0, upload = false) => {
+  const items = S4.Q.map((q, i) => ['card13_tower_' + q, S4.tower13(176, 202, q), 176, 202]);
+  items.push(['rune13_tile', S4.rune13(64, 88), 64, 88], ['card13_rim_tower', S4.rimTower13(176, 202), 176, 202], ['card13_rim_rune', S4.rim13(64, 88, 7), 64, 88]);
+  const out = [];
+  for (let i = 0; i < items.length; i++) {
+    const [key, svg, w, h] = items[i];
+    const old = penpot.currentPage.root.children.find(s => s.name === 'rcui / ' + key);
+    if (old) old.remove();
+    const bd = S4.frameBoard(svg, 'rcui / ' + key, w, h);
+    bd.x = x0 + i * 190; bd.y = y0;
+    if (upload) await penpot.uploadMediaData('rcui__' + key, await bd.export({type: 'png', scale: 2}), 'image/png');
+    out.push({key, id: bd.id});
+  }
+  return out;
+};
