@@ -1,0 +1,115 @@
+{
+  "note": "Claude's intent combos (user 2026-11-04: 'make a few 2-3 tower, big graft-tree combos and measure whether the game can do what it is meant to'). Each build states what the player expects to SEE; the checks are the acceptance bar for the next balance round. Recipes compile today (rules/python/resolver.py). Measure in the real Godot sandbox (tools/sandbox.sh) on a crowded lane: ranks of 3, normal enemies + a few brutes, HP of the matching wave band (G4-G5 builds: waves 16-25), plus one boss pass for C.",
+  "identity": {
+    "single_heavy": ["stone", "light"],
+    "crowd": ["electric", "meteor", "volcano", "water"],
+    "dot": ["fire", "poison", "blood"],
+    "control": ["ice"],
+    "summon": ["golem", "hive"],
+    "economy": ["mana"],
+    "rule": "Same grade curve for everyone, but each family keeps its own shape: single_heavy hits >= 1.6x a crowd rune's hit and kills elites / bosses fastest; crowd runes hit less per target but reach >= 3-5 targets per attack; dot runes have a small hit and their ticks deal >= 50% of their own damage; control runes deal the least damage and own freeze / slow time. Ice G5 near-permanent freeze is OK as the top-grade OP (user), a little lower than 88% frozen share is fine."
+  },
+  "builds": [
+    {
+      "id": "A_frozen_inferno",
+      "tr": "Donan cehennem (kullanıcının AF2 fikri, büyütülmüş)",
+      "towers": [
+        "ice5{freeze:[fire4:fire_trail{fire_trail:[ice3:chill]}], ice_shards:[electric3:chain]}",
+        "fire4{burn:[poison3:poison_tick], fire_trail:[ice2:chill]}"
+      ],
+      "expect_tr": "Grup girişte donar; donan düşmanın altında ateş izi açılır; izden geçen yavaşlar ve yanar; parçalar sekerek komşuyu da soğutur; ikinci kule yanan grubu zehirle bitirir. Grup ilerleyemeden yanarak ölür.",
+      "checks": {
+        "freeze_events_per_min": ">= 20",
+        "trail_fields_opened_on_freeze": "> 0 and >= 0.5 x freezes",
+        "enemies_slowed_or_frozen_time_share": ">= 0.40",
+        "dot_plus_field_damage_share": ">= 0.30",
+        "kills_before_reaching_second_tower_share": ">= 0.5",
+        "combo_vs_hosts_alone_damage_gain": ">= +25%"
+      }
+    },
+    {
+      "id": "B_storm_chain",
+      "tr": "Fırtına zinciri (kalabalık kimliği)",
+      "towers": [
+        "electric5{chain:[fire3:burn, water2:wet], overload:[stone3:fragments]}",
+        "water5{wet:[electric4:chain], wave:[ice3:freeze]}"
+      ],
+      "expect_tr": "Her elektrik saldırısı 5+ düşmana ulaşır; ulaşılan her hedef yanar ve ıslanır; ıslak hedefe elektrik daha çok vurur; su dalgası grubu iter ve dondurur. Kalabalık ne kadar sıkışıksa o kadar iyi.",
+      "checks": {
+        "electric_targets_per_attack": ">= 5",
+        "burn_applied_per_chain_target": ">= 0.8",
+        "wet_electric_bonus_triggers": "> 0",
+        "damage_per_target_vs_single_heavy": "<= 0.6",
+        "total_damage_vs_single_heavy_in_crowd": ">= 1.5"
+      }
+    },
+    {
+      "id": "C_stone_breaker",
+      "tr": "Taş kırıcı (tek hedef / boss kimliği)",
+      "towers": [
+        "stone5{stone_hit:[light4:dazzle], armor_shred:[blood3:bleed]}",
+        "light5{light_beam:[stone4:armor_shred], pierce:[fire3:burn]}"
+      ],
+      "expect_tr": "Ağır tek vuruşlar; zırh kırılınca diğer kulenin vuruşu da artar; boss ve brute en hızlı burada erir. Kalabalıkta zinciri geçmez, bossa karşı bütün kombolardan iyidir.",
+      "checks": {
+        "stone_hit_vs_ice_hit_same_grade": ">= 2.0",
+        "stone_hit_vs_electric_hit_same_grade": ">= 1.6",
+        "boss_ttk_vs_B_storm_chain": "<= 0.6",
+        "shred_uptime_on_boss": ">= 0.6"
+      }
+    },
+    {
+      "id": "D_plague",
+      "tr": "Salgın (süreli hasar kimliği)",
+      "towers": [
+        "poison5{toxic_stack:[blood4:rupture], contagion:[fire3:burn]}",
+        "blood5{intensity:[poison3:poison_tick], rupture:[ice3:freeze]}"
+      ],
+      "expect_tr": "Vuruşlar küçük; asıl hasar tiklerden ve yürürken kanamadan gelir; tavanda kan patlar; ölen zehirli düşman zehri ve yanmayı yanındakine bulaştırır. Tikler can barında açıkça görülür.",
+      "checks": {
+        "dot_damage_share": ">= 0.70",
+        "ticks_before_death_median": ">= 3",
+        "contagion_spreads_per_min": "> 0",
+        "rupture_triggers_per_min": "> 0"
+      }
+    },
+    {
+      "id": "E_volcanic_ground",
+      "tr": "Volkanik zemin (alan ve çağrı)",
+      "towers": [
+        "volcano5{lava_blob:[electric3:chain], lava_pool:[ice3:chill]}",
+        "meteor5{meteor_area:[fire4:fire_trail], meteor_fragments:[poison2:toxic_stack]}"
+      ],
+      "expect_tr": "Lav topları düşmandan düşmana zıplar; düşen yerde lav birikintisi açılır ve içindekiler yavaşlar; meteor alanı ateş izi bırakır; zemin alanları bir safın birkaçına birden değer.",
+      "checks": {
+        "enemies_per_impact": ">= 3",
+        "enemies_per_field_tick": ">= 2",
+        "lava_blob_hops_per_blob": ">= 1",
+        "field_damage_share": ">= 0.25"
+      }
+    },
+    {
+      "id": "F_deep_tree",
+      "tr": "Derin ağaç (3 seviye iç içe, tek kule)",
+      "towers": [
+        "fire5{fire_hit:[electric5:chain{chain:[ice4:freeze{freeze:[water3:push]}]}], burn:[poison4:contagion{contagion:[blood3:bleed]}], fire_trail:[volcano3:splash]}"
+      ],
+      "expect_tr": "Her katman gerçekten çalışır: ateş isabeti seker, sekilen hedef donabilir, donan itilir; yanma tikinde ölen bulaştırır, bulaşan kanar; ateş izi sıçrar. Derin katmanlar küçük ama sıfır değil.",
+      "checks": {
+        "every_layer_event_count": "> 0 for each of the 6 graft nodes",
+        "each_deep_layer_damage_or_control_share": ">= 0.05",
+        "deep_tree_vs_host_alone": ">= +40%",
+        "cost_mana": "3571 today (record power per 1000 mana)"
+      }
+    }
+  ],
+  "graft_rule_ab": {
+    "why_tr": "Kullanıcı: 'önceden elektriğe ateş ekleyince sekmeye hem ateş hasarı hem yanma hem etrafını yakma veriyordu; şimdi sadece yanma'. Bugün seçimli aşı yalnız seçilen yeteneği taşıyor (electric3{chain:[fire3:fire_trail]} sekmede 0,2/sn × 1 sn iz, 2 sn'de bir).",
+    "variants": {
+      "picked": "today: only the picked ability's export",
+      "picked_plus_hit": "Claude's proposal: the picked ability at full power PLUS the donor's element hit (its G1-line damage at the donor's grade), so a graft always carries the element's identity",
+      "all_open": "legacy: every open ability of the donor (pre-v3)"
+    },
+    "measure": "all six builds and the 229 graft setups under each variant; power per mana, monotonicity, parity. Do NOT pick the default: the user decides from the table."
+  }
+}
