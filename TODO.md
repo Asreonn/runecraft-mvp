@@ -756,3 +756,16 @@ Kullanıcı: "Codex'e önce açıklamalarını güncellemesini söyle; bitince b
 - [ ] AU5 GPU arayüz takımı (`tests/ui/run_ui.gd`) AO1'deki sabit %80 tasarım ölçeğinden beri ekran koordinatı yerine tasarım koordinatıyla ölçüyor: 1080p'de 109–110/165 (birleştirmeden önceki commit'te de aynı; güncel `01_v8_craft.png` düzgün — örn. test "24 yuvadan 21'i ekran dışında" diyor, görüntüde 24'ü de ekranda. Not: Claude önce klasörde kalmış 2026-11-03 tarihli eski `01_craft_full.png`'ye bakmıştı, kullanıcı yakaladı; eski görüntüler takımdan önce temizlenmeli) — test HUD uzayına (`hud.ui_rect()`) taşınmalı, sonra beş çözünürlük kabulü
 - [ ] AU6 Alt bildirim yazısı ("Wave 1 incoming … flying costs 2 mana per tile") 1080p'de çift / gölgeli görünüyor ve sonu sağ panelin altına giriyor (`tests/artifacts/ui-1920x1080/01_v8_craft.png`) — sönme animasyonu karesi mi gerçek çift çizim mi bakılacak; yazı panele girmemeli
 
+## AV — Sağ panel arayüz geliştirmeleri (kullanıcı, 2026-11-05)
+Kullanıcı: "Rün slot sayısını 32'ye çıkar; armory kısmında tower ve pasif rünleri 2 katına çıkar, artifactleri de 2 katına çıkar; sağdan soldan alanı tam kullansınlar, ikonları kaldır, boşluklar even olsun. Merchant kısmında daha fazla rün slotu ekle, ileride eklenecek rünler için şimdiden yer olsun. Ana merchantta paketleri kaldıralım, burada paket alınmasın. Paketler için ikonun etrafındaki rün dekorunu çok az küçült; 'pick 1 of 2' gibi yazıları aşağıdaki isme yakın, biraz yüksekte, daha minik yazsın; kaç tane ve kaç tane seçimli olduğunu görsel olarak gösterelim — ikonun altındaki boncuktan 2'lilerde 2, 4'lülerde 4 tane; 2 seçmelilerde ikonun arkasında duplicate gibi bir silüet. Tower kısmında ileride çok tower geleceği için biraz daraltıp tek panele 4 tane sığacak şekle getir, cost ve ismini yükseklik olarak ortala. Rünlerin arkaplan ışığında etrafında siyahlık var, tam yuva boyutunda yapılmıyor; slotların frame'i ve arkaplanı farklı; arkaplan tam cell size, ışık arkaplanla aynı size'da, üstünde frame dış size'ıyla aynı."
+- [ ] AV1 Rün çantası 24 → 32 — Codex c2 `work/ui_v15/` (01:55'te kullanım sınırı açılınca başlar)
+- [ ] AV2 Cephanelik kule 8 → 16, pasif 8 → 16; artefakt satırı 8 → 16 (etkileşimsiz)
+- [ ] AV3 Izgaralar sağ panelin tam iç genişliğini kullansın, satır başı ikonları kalksın, boşluklar eşit
+- [ ] AV4 Tüccar rün ızgarası gelecekteki rünlere yer bıraksın (ör. satırda 8)
+- [ ] AV5 Kale (ana) tüccarında paket yok; gezgin tüccarlar paket satmaya devam eder
+- [ ] AV6 Paket kartı: ikon çevresi rün dekoru çok az küçük (~%6–8); "pick K of N" ismin hemen üstünde, küçük yazı; seçenek sayısı ikon altında N boncuk; 2 seçmeli pakette ikonun arkasında silik ikinci silüet
+- [ ] AV7 Tüccar kule kartları daha dar, satırda 4; isim ve fiyat dikeyde ortalı
+- [ ] AV8 Yuva ışığı tam hücreyi doldursun: arkaplan (tam hücre) → ışık (aynı boyut) → ikon → çerçeve (aynı dış boyut, üstte); siyah halka kalmasın
+- [ ] AV9 GPU arayüz takımını HUD tasarım uzayına taşı (AU5) — aynı işte
+- Not: kör oyun testi ana kodla oynadığı için AV işi test bitene kadar ana projeye birleştirilmeyecek
+
