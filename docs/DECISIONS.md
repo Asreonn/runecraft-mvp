@@ -548,3 +548,36 @@ bayrakları ve ödenmiş paket seçenekleri yeniden üretilmez. Eski ürün tür
 kazanılmış teklif olarak korunur; arketip dışındaki eski bir tek ürün de
 satılmamış yenilemede aynı tür/derece kalır. v5 ve öncesinin mevcut geçişi korunur.
 Başsız kabul görsel kabul değildir; beş viewport GPU incelemesi Claude'a kalır.
+
+
+## AN8 / AN11 — Tekil ürün garantisi ve tüccar kategorileri (2026-11-04, c2 görev kopyası)
+
+**Kullanıcı kararı:** Her gerçek tüccar kule ve/veya rün tekleri satar. Paketler
+kule paketleri ile rün/pasif paketleri olarak ayrılır; boş başlık ve onun boşluğu
+çizilmez. %85 ölçeğin ek mantıksal yüksekliği tüccar/rün aralıklarında kullanılır.
+Geleceğe ayrılmış devre dışı artefakt arketipi hâlâ ürün üretmez.
+
+**Uygulanan yerleşim önerisi:** Okuma sırası Rünler → Kuleler → Kule paketleri →
+Rün paketleri. Son iki bölüm aynı satırda soldan sağa durur; %100 ölçekte kale
+kataloğunu küçültmeden sığdırmak için dört paket sütununu paylaşır. Pasif tekleri
+Rünler başlığının altında ayrı kart ızgarasındadır; alt açıklama eklenmez.
+`tower_any` herhangi bir kule sınıfıdır; `passive_wild` herhangi bir pasiftir.
+Bu paketlerden aktif rün çıkmaz; havuz içerikleri değiştirilmez.
+
+**Veri:** Kalenin mevcut sınırsız 13 G1 rün / 6 kule kataloğu korunur. Diğer
+etkin arketiplerde `single_guarantee` alt sınırı stok ağırlıklarından bağımsızdır.
+Tılsımcı 3 paket + 2 pasif + 1 rün; paketçi 4 paket + 1 kule + 1 rün sunar.
+Kule/rün ustası aynı karışımı korur. Ziyaret taş kotası aynı seed/POI'nin eski
+kotasıyla yine tam eşitlenir. Bu, eşit eşya adedi veya güç ölçümü değildir;
+azalan paket seçeneği ve artan mana teklifi arz değişikliğidir.
+
+**Kayıt geçişi:** Şema v7 kalır; mevcut teklif türleri kullanılır. Eski tılsımcı
+ve paketçi stoğunda hiç kule/rün teklifi yoksa `legacy_single: rune` kuralı tek
+bir mana fiyatlı rün ekler. Eski teklifler, satılan yuvalar, taş fiyatları,
+cüzdan, seri ve ödenmiş paket emaneti korunur. Tekil teklif zaten varsa
+(satılmış olsa da) ek yapılmaz; tekrar yüklemek yeni ürün üretmez. Eski stok
+6 yerine 7 ürün olabilir; yeni ziyaretlerin boyu 6 kalır.
+
+**Kabul sınırı:** Gerçek Control geometrisi başsız sınanır; görsel/GPU kabulü
+bu görevde çalıştırılmaz ve Claude'un birleştirme sonrası kontrolünü bekler.
+Ölçümler ve tam sonuçlar görevdeki `REPORT.md` içindedir.

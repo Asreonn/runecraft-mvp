@@ -201,6 +201,8 @@ func _resize_ui() -> void:
 	if veil != null:
 		veil.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 		veil.size = root.size
+	if merchant_panel != null:
+		merchant_panel._layout_stock()
 	_fit_panel()
 	_layout_menu()
 
@@ -242,6 +244,7 @@ func _right_panel() -> void:
 	panel.set_anchors_preset(Control.PRESET_FULL_RECT)
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	right_panel.add_child(panel)
+	preload("res://ui/stone_decor.gd").attach(panel, "moss", "right_panel")   # moss along the big panel's edges (AN1)
 	var i := 0
 	# Tabs always share the full width from the panel's left edge to the menu button, however many there are.
 	var tab_keys := ["craft", "shop"]

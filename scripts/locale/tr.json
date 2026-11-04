@@ -771,6 +771,8 @@
     "merchant_leaves": "{n} dalga sonra ayrılır",
     "merchant_singles": "Kuleler",
     "merchant_packs": "Paketler",
+    "merchant_tower_packs": "Kule paketleri",
+    "merchant_rune_packs": "Rün paketleri",
     "merchant_open": "Tüccarı ziyaret et · B",
     "merchant_price": "{n} {currency}",
     "merchant_currency_mana": "mana",

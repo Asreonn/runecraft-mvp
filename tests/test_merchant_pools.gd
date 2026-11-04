@@ -108,7 +108,7 @@ func run(g, t) -> void:
 		var panel = g.hud.merchant_panel
 		t.check(panel.merchant_id == id and not panel.recruit_button.visible and panel._identity_icon.texture != null and panel.title.text.contains(T.t(cfg_name(archetype))), archetype + " permanent page has identity and no recruitment button")
 		for kind in panel.product_sections:
-			t.check(panel.product_sections[kind].visible == m.offers.any(func(o): return o.type == kind), archetype + " shows only sold product section " + str(kind))
+			t.check(panel.product_sections[kind].visible == m.offers.any(func(o): return Pools.section_for(o) == kind), archetype + " shows only sold product section " + str(kind))
 		t.check(panel.buttons.size() == m.offers.size() and panel.find_children("*", "Label", true, false).all(func(label): return not label.text.contains("Leaves after")), archetype + " uses offer cards without footer helper")
 	# Buying high-grade runes preserves native costs, price growth and separate bags.
 	var rune_m: Dictionary = ms.traveling.resident_runesmith
@@ -138,7 +138,7 @@ func run(g, t) -> void:
 	t.fill_armory(g, false)
 	# Recruitment is blocked while paid pack selection is pending, without consuming it.
 	var visiting := fixture(g, "pending_visitor", "pack_trader")
-	var pack: Dictionary = visiting.offers[0]
+	var pack: Dictionary = visiting.offers.filter(func(o): return o.type == "pack")[0]
 	t.check(ms.buy_offer("pending_visitor", pack.id), "pending recruitment fixture opens a paid pack")
 	before = g.serialize()
 	t.check(not ms.recruit("pending_visitor") and g.serialize() == before, "recruitment preserves unresolved pack escrow atomically")

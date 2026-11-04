@@ -37,6 +37,19 @@ static func kinds(cfg: Dictionary, rng: RandomNumberGenerator) -> Array[String]:
 	fractions.sort_custom(func(a, b): return a.fraction > b.fraction)
 	for i in int(cfg.stock_size) - out.size():
 		out.append(fractions[i % fractions.size()].kind)
+	# Explicit minima survive later weight edits; never depend on lucky seeds.
+	var minimum: Dictionary = cfg.get("single_guarantee", {})
+	for kind in minimum:
+		while out.count(kind) < int(minimum[kind]):
+			var replaced := false
+			for i in out.size():
+				if out.count(out[i]) > int(minimum.get(out[i], 0)):
+					out[i] = str(kind)
+					replaced = true
+					break
+			assert(replaced, "Merchant single guarantees exceed stock size")
+			if not replaced:
+				break
 	for i in range(out.size() - 1, 0, -1):
 		var j := rng.randi_range(0, i)
 		var old := out[i]
@@ -118,3 +131,27 @@ static func budget_packs(stock: Array, target: int) -> void:
 		used += amount
 	for i in remaining - used:
 		packs[i % packs.size()].price += 1
+
+## tower_any is any tower class, never a passive. passive_wild is any passive,
+## never a tower or an active rune. Both pools keep their authored contents.
+static func section_for(offer: Dictionary) -> String:
+	match str(offer.type):
+		"rune", "passive": return "rune"
+		"body": return "body"
+		"pack": return "tower_pack" if str(offer.pack.kind).begins_with("tower_") else "rune_pack"
+	return ""
+
+## Additive migration of old pack/passive-only consignments. Preserve every old
+## id, item, sold flag, quote and paid escrow; a mana single leaves stone quota
+## exactly unchanged. Existing body/rune singles (even sold) need no migration.
+static func migrate_singles(game, id: String, archetype_id: String, stock: Array) -> void:
+	var cfg := definition(archetype_id)
+	if not cfg.has("legacy_single") or stock.any(func(o): return o.type in ["rune", "body"]):
+		return
+	var rng := Towers.rng_for(game.seed_value, int(id.hash()), 83)
+	var offer := roll_offer(game, id, cfg, str(cfg.legacy_single), rng, stock.size(), 0)
+	offer.id = id + "_single_v1"
+	# Offer ids are opaque; keep migration collision-free even in edited saves.
+	while stock.any(func(o): return str(o.id) == str(offer.id)):
+		offer.id += "_"
+	stock.append(offer)

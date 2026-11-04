@@ -38,7 +38,7 @@ func setup(value: Dictionary, cost: int = 0, currency: String = "stones", show_p
 	_layers.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_layers)
 	var quality: String = quality_of(item)
-	var texture_key: String = {"tower": "card13_tower_" + quality, "passive": "card13_passive_" + str(item.get("tier", 1)), "pack": "pack13_" + quality, "rune": "rune13_tile"}[kind]
+	var texture_key: String = {"tower": "card13_tower_" + quality, "passive": "card13_passive_" + str(item.get("tier", 1)), "pack": "pack13_" + quality, "rune": "rune8_tile"}[kind]
 	set_meta("card_type", kind)
 	set_meta("texture_key", texture_key)
 	# back light (user, 2026-11-04: "add back light vfx, selected, hover to the cards"): Penpot rcui / card13_backlight,
@@ -47,6 +47,7 @@ func setup(value: Dictionary, cost: int = 0, currency: String = "stones", show_p
 	var additive := CanvasItemMaterial.new()
 	additive.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 	backlight.material = additive
+	backlight.set_meta("decor_overflow", true)   # a glow may spill past its panel; layout checks skip it
 	backlight.modulate = Color(V8.RARITY.get(quality, V8.RARITY.common), _glow_base())
 	frame = _picture(texture_key, Vector2.ZERO, base_size, "Frame")
 	match kind:
@@ -54,7 +55,7 @@ func setup(value: Dictionary, cost: int = 0, currency: String = "stones", show_p
 		"passive": _passive(quality)
 		"pack": _pack(quality)
 		"rune": _rune()
-	var at: Vector2 = {"tower": Vector2(54, 176), "passive": Vector2(45, 202), "pack": Vector2(34, 167), "rune": Vector2(6, 67)}[kind]
+	var at: Vector2 = {"tower": Vector2(54, 176), "passive": Vector2(45, 202), "pack": Vector2(34, 167), "rune": Vector2(6, 64)}[kind]
 	var seat_size: Vector2 = {"tower": Vector2(68, 22), "passive": Vector2(60, 22), "pack": Vector2(60, 22), "rune": Vector2(52, 18)}[kind]
 	price_seat = Control.new()
 	price_seat.name = "PriceSeat"
@@ -121,13 +122,13 @@ static func colour(quality: String) -> Color:
 
 func _tower(quality: String) -> void:
 	# card13 tower (Penpot): battlements stay; one interior with the emblem, stats and the name plaque (user, 2026-11-04)
-	_picture("icon_cl_" + str(item.tower), Vector2(70, 32), Vector2(36, 36), "ClassEmblem").modulate = colour(quality)
+	_picture("icon_cl_" + str(item.tower), Vector2(70, 36), Vector2(36, 36), "ClassEmblem").modulate = colour(quality)
 	var rolls: Dictionary = item.get("rolls", {})
 	var cls: Dictionary = Towers.data().classes.get(str(item.tower), {})
-	_stat("v8_stat_attack", "%.2f×" % (float(rolls.get("attack", 1.0)) * float(cls.get("attack", 1.0))), Vector2(22, 80), 132)
-	_stat("v8_stat_power", "%.2f×" % (float(rolls.get("power", 1.0)) * float(cls.get("power", 1.0))), Vector2(22, 96), 132)
-	_stat("v8_stat_range", "%+.2f" % (float(rolls.get("range_add", 0.0)) + float(cls.get("range_add", 0.0))), Vector2(22, 112), 132)
-	title_label = _label(T.t("class_" + str(item.tower)), Vector2(18, 137), Vector2(140, 20), 13, V8.INK, true)
+	_stat("v8_stat_attack", "%.2f×" % (float(rolls.get("attack", 1.0)) * float(cls.get("attack", 1.0))), Vector2(22, 84), 132)
+	_stat("v8_stat_power", "%.2f×" % (float(rolls.get("power", 1.0)) * float(cls.get("power", 1.0))), Vector2(22, 100), 132)
+	_stat("v8_stat_range", "%+.2f" % (float(rolls.get("range_add", 0.0)) + float(cls.get("range_add", 0.0))), Vector2(22, 116), 132)
+	title_label = _label(T.t("class_" + str(item.tower)), Vector2(18, 141), Vector2(140, 20), 13, V8.INK, true)
 
 func _passive(quality: String) -> void:
 	# card13 passive (Penpot): icon in the light stone sigil, stats in the window under the tier gem, name on the plaque
@@ -165,8 +166,12 @@ func _pack(quality: String) -> void:
 	title_label = _label(T.t("pack_kind_" + str(item.kind)), Vector2(13, 141), Vector2(103, 21), 12, V8.INK, true)
 
 func _rune() -> void:
-	_picture("grade_g%d" % clampi(int(item.get("grade", 1)), 1, 5), Vector2(9, 10), Vector2(46, 46), "GradeLight")   # loot light (decision 11)
-	_picture("rune_%s_g%d" % [item.rune, int(item.get("grade", 1))], Vector2(11, 12), Vector2(42, 42), "RuneIcon")
+	# the earlier rune8 tile (user, 2026-11-04: "the old rune slots were better") with the frame as a separate TOP layer:
+	# tile (dark well) -> grade light -> rune -> rune8_tile_top (same tile, transparent window), so the light never
+	# covers the rim (AN4 / AN5)
+	_picture("grade_g%d" % clampi(int(item.get("grade", 1)), 1, 5), Vector2(9, 7), Vector2(46, 46), "GradeLight")   # loot light (decision 11)
+	_picture("rune_%s_g%d" % [item.rune, int(item.get("grade", 1))], Vector2(11, 9), Vector2(42, 42), "RuneIcon")
+	_picture("rune8_tile_top", Vector2.ZERO, base_size, "FrameTop")
 
 func _stat(key: String, value: String, at: Vector2, width: float) -> void:
 	_label(T.t(key), at, Vector2(width * 0.68, 15), 10, V8.DIM)
@@ -251,7 +256,8 @@ func set_offer_state(sold: bool, reason: String = "") -> void:
 	if not sold and reason == "":
 		return
 	var dim: ColorRect = ColorRect.new()
-	dim.color = Color(V8.SCRIM, 0.55 if sold else 0.45)
+	# blocked: a light veil so the stats stay readable (user, 2026-11-04: "the texts faded badly"); sold: darker
+	dim.color = Color(V8.SCRIM, 0.55 if sold else 0.3)
 	dim.size = base_size
 	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	overlay.add_child(dim)
@@ -272,23 +278,44 @@ func set_offer_state(sold: bool, reason: String = "") -> void:
 		sold_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		overlay.add_child(sold_text)
 	else:
+		# lock + reason as ONE dark plaque over the card's picture (emblem / sigil / rune), never over the stats
+		# (user, 2026-11-04: "the lock and 'need 4 more' are badly aligned over the stats")
+		var centre: Vector2 = {"tower": Vector2(88, 54), "passive": Vector2(75, 50), "pack": Vector2(64.5, 62), "rune": Vector2(32, 30)}[kind]
+		var small: bool = base_size.x < 100
+		var plaque := Panel.new()
+		plaque.name = "BlockedPlaque"
+		plaque.add_theme_stylebox_override("panel", V8.box("seat8", 6))
+		plaque.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		plaque.size = Vector2(base_size.x - 12, 34) if small else Vector2(base_size.x - 28, 26)
+		plaque.position = (centre - plaque.size * 0.5).round()
+		overlay.add_child(plaque)
 		var lock_icon: TextureRect = TextureRect.new()
 		lock_icon.name = "BlockedLock"
 		lock_icon.texture = UI.tex("icon_lock")
 		lock_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		lock_icon.size = Vector2(26, 26)
-		lock_icon.position = Vector2(base_size.x * 0.5 - 13, base_size.y * 0.5 - 32)
+		lock_icon.size = Vector2(12, 12) if small else Vector2(16, 16)
 		lock_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		overlay.add_child(lock_icon)
-		var why: Label = S.label(reason, 11 if base_size.x >= 100 else 9, V8.BLOCKED_INK, "bold")
-		why.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		plaque.add_child(lock_icon)
+		var why: Label = S.label(reason, 9 if small else 11, V8.BLOCKED_INK, "bold")
 		why.clip_text = true
 		why.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		why.max_lines_visible = 3
-		why.position = Vector2(4 if base_size.x < 100 else 8, base_size.y * 0.5)
-		why.size = Vector2(base_size.x - (8 if base_size.x < 100 else 16), base_size.y * 0.5 - 4)
-		why.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		overlay.add_child(why)
+		why.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		plaque.add_child(why)
+		if small:   # rune tile: lock on top, reason under it
+			lock_icon.position = Vector2((plaque.size.x - 12) * 0.5, 3)
+			why.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			why.position = Vector2(2, 15)
+			why.size = Vector2(plaque.size.x - 4, 16)
+			_fit(why, 9, why.size.x)
+		else:       # one line: lock + reason, centred as a group
+			_fit(why, 11, plaque.size.x - 34)
+			var font: Font = why.get_theme_font("font")
+			var tw: float = font.get_string_size(reason, HORIZONTAL_ALIGNMENT_LEFT, -1, why.get_theme_font_size("font_size")).x
+			var group: float = minf(16.0 + 5.0 + tw, plaque.size.x - 12.0)
+			var x0: float = roundf((plaque.size.x - group) * 0.5)
+			lock_icon.position = Vector2(x0, (plaque.size.y - 16) * 0.5)
+			why.position = Vector2(x0 + 21, 0)
+			why.size = Vector2(group - 21, plaque.size.y)
 
 ## Shrinks the font (down to 8 px) until the text fits the plaque width, so long names stay whole instead of trimmed.
 func _fit(label: Label, font_size: int, width: float) -> void:

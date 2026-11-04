@@ -16,15 +16,25 @@ T13.block = (x, y, w, h, r, tone, vert) => {
   o += `<polyline points="${P([[x + 0.6, y + h - c], [x + 0.6, y + c], [x + c, y + 0.6], [x + w - c, y + 0.6]])}" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1"/>`;
   return o + `<polygon points="${P(face)}" fill="none" stroke="${O}" stroke-opacity="0.85" stroke-width="1.2" stroke-linejoin="round"/>`;
 };
-T13.run = (x0, y0, len, thick, r, horiz) => {
+// Smaller stones (user, 2026-11-04: "the stone bricks could be a bit smaller"): 12–26 px runs (were 22–44).
+T13.LIGHT = ['#C4C0C8', '#B7B3BC', '#ABA7B1', '#A09CA6'];   // the cards' lighter, game-like stone
+T13.run = (x0, y0, len, thick, r, horiz, tones = T13.TONES) => {
   let o = '', pos = 0;
   while (pos < len - 0.5) {
-    const seg = Math.min(22 + r() * 22, len - pos), tone = T13.TONES[Math.floor(r() * 4)];
+    let seg = 12 + r() * 14; if (len - pos - seg < 8) seg = len - pos;   // no sliver at the end
+    const tone = tones[Math.floor(r() * tones.length)];
     o += horiz ? T13.block(x0 + pos, y0, seg, thick, r, tone, false) : T13.block(x0, y0 + pos, thick, seg, r, tone, true);
     pos += seg;
   }
   return o;
 };
+// A small-brick wall (staggered rows), for bands thicker than one stone (card price bands).
+T13.wall = (x, y, w, h, r, tones = T13.LIGHT, row = 15) => {
+  let o = '', yy = y, k = 0;
+  while (yy < y + h - 0.5) { const hh = Math.min(row, y + h - yy); const off = k % 2 ? 7 : 0; if (off) o += T13.block(x, yy, off, hh, r, tones[Math.floor(r() * tones.length)], false); o += T13.run(x + off, yy, w - off, hh, r, true, tones); yy += hh; k++; }
+  return o;
+};
+T13.frame = (x, y, w, h, t, r, tones = T13.LIGHT) => T13.run(x, y, w, t, r, true, tones) + T13.run(x, y + h - t, w, t, r, true, tones) + T13.run(x, y + t, h - 2 * t, t, r, false, tones) + T13.run(x + w - t, y + t, h - 2 * t, t, r, false, tones);
 T13.slab = (w, h, name, o = {}) => {
   const S = storage.S4, P = S.P2, F = o.frame || 8, C = o.corner || 14, r = S.mul(S.fnv(name));
   let b = `<polygon points="${P(S.ch(F * 0.5, F * 0.5, w - F, h - F, C * 0.3))}" fill="${S.V8.FACE}"/>`;

@@ -9,6 +9,9 @@ const QUALITIES := ["common", "uncommon", "rare", "epic", "legendary"]
 func run(g, t) -> void:
 	var hud = g.hud
 	t.context = "v8/shell"
+	var fresh = load("res://scripts/game.gd").new()
+	t.check(is_equal_approx(float(fresh.settings.ui_scale), 0.85) and int(fresh.settings.ui_scale_rev) == fresh.UI_SCALE_REV, "shipped UI scale default is 85 percent (AN7)")
+	fresh.free()
 	t.check(hud.panel_collapsed and not hud.right_panel.visible, "run starts with panel closed")
 	t.check(hud.panel_handle == null, "obsolete collapse handle absent")
 	t.check(hud.tabs.size() == 2 and hud.tabs.has("craft") and hud.tabs.has("shop"), "only Craft and Merchant tabs")
@@ -111,11 +114,12 @@ func _geometry(g, t) -> void:
 	await t.process_frame
 	panel = hud.right_panel.get_global_rect()
 	var contents: Control = hud.merchant_panel.get_node("MerchantContents")
-	t.check(hud.merchant_panel.get_combined_minimum_size().y <= 928.0 and contents.get_combined_minimum_size().y <= 928.0, "actual Merchant and inner list minimum height fit928 inside frame", "%s / %s" % [hud.merchant_panel.get_combined_minimum_size(), contents.get_combined_minimum_size()])
+	var merchant_budget: float = hud.ui_rect().size.y - V8.PANEL_TOP - 24.0 - 2.0 * hud.PAD - 4.0
+	t.check(hud.merchant_panel.get_combined_minimum_size().y <= merchant_budget and contents.get_combined_minimum_size().y <= merchant_budget, "actual Merchant and inner list fit available logical height inside frame", "%s / %s" % [hud.merchant_panel.get_combined_minimum_size(), contents.get_combined_minimum_size()])
 	t.check(hud.tower_shop_slots.size() == 6 and hud.merchant_panel.singles.get_child_count() == 6, "castle has six tower cards")
-	t.check(hud.merchant_panel.offers.get_child_count() == 4, "castle has four pack cards")
+	t.check(hud.merchant_panel.pack_cards().size() == 4, "castle has four pack cards")
 	t.check(hud.shop_slots.size() == 13, "castle has thirteen rune cards")
-	var products: Array = hud.tower_shop_slots.values() + hud.merchant_panel.offers.get_children() + hud.shop_slots.values()
+	var products: Array = hud.tower_shop_slots.values() + hud.merchant_panel.pack_cards() + hud.shop_slots.values()
 	for i: int in products.size():
 		var product: Control = products[i]
 		t.check(product.is_visible_in_tree() and panel.encloses(product.get_global_rect()), "merchant card enclosed by side panel: %d" % i, "%s %s" % [product.name, product.get_global_rect()])
@@ -158,9 +162,10 @@ func _viewport_sweep(g, t) -> void:
 		await t.process_frame
 		await t.process_frame
 		rect = hud.right_panel.get_global_rect()
-		t.check(hud.merchant_panel.get_node("MerchantContents").get_combined_minimum_size().y <= 928.0, "actual Merchant content fits928 without scrolling")
+		var merchant_budget: float = hud.ui_rect().size.y - V8.PANEL_TOP - 24.0 - 2.0 * hud.PAD - 4.0
+		t.check(hud.merchant_panel.get_node("MerchantContents").get_combined_minimum_size().y <= merchant_budget, "actual Merchant content fits available logical height without scrolling")
 		t.check(hud.tower_shop_slots.values().all(func(card): return card.is_visible_in_tree() and rect.encloses(card.get_global_rect())), "all6 tower cards enclosed")
-		t.check(hud.merchant_panel.offers.get_children().all(func(card): return card.is_visible_in_tree() and rect.encloses(card.get_global_rect())), "all4 pack cards enclosed")
+		t.check(hud.merchant_panel.pack_cards().all(func(card): return card.is_visible_in_tree() and rect.encloses(card.get_global_rect())), "all4 pack cards enclosed")
 		t.check(hud.shop_slots.values().all(func(card): return card.is_visible_in_tree() and rect.encloses(card.get_global_rect())), "all13 rune cards enclosed")
 		t.check(screen.encloses(hud.menu_button.get_global_rect()) and hud.tabs.values().all(func(tab): return screen.encloses(tab.get_global_rect())), "tabs and standalone menu stay on canvas")
 		hud.set_panel_collapsed(true, false, false)
@@ -182,8 +187,8 @@ func _arena(g, t) -> void:
 	var table = g.hud.table
 	t.check(preload("res://ui/skin.gd").tex("craft_circle").get_width() > 4, "restored round circle uses existing Penpot export")
 	t.check(g.hud.right_panel.get_node("PanelArt").get_theme_stylebox("panel").texture.resource_path.get_file().begins_with("panel13_thin") or g.hud.right_panel.get_node("PanelArt").get_theme_stylebox("panel").texture in [V8.tex("panel13_thin_a"), V8.tex("panel13_thin_b"), V8.tex("panel13_thin_c")], "craft panel uses a thin Penpot frame with corner moss (AM17)")
-	t.check(table.craft_btn.get_theme_stylebox("normal").texture == V8.tex("craft_penpot") and table.craft_btn.get_theme_stylebox("normal").margin == Vector4.ZERO, "Craft uses the exact unsliced Penpot screen artwork")
-	t.check(table.cancel_btn.get_theme_stylebox("normal").texture == V8.tex("cancel_penpot") and table.cancel_btn.size == Vector2(156, 50), "Cancel uses the exact original Penpot artwork and dimensions")
+	t.check(table.craft_btn.get_theme_stylebox("normal").texture == V8.tex("btn13_gold_normal") and table.craft_btn.get_theme_stylebox("disabled").texture == V8.tex("btn13_disabled"), "Craft is the gold stone brick button (AN3, any width)")
+	t.check(table.cancel_btn.get_theme_stylebox("normal").texture == V8.tex("btn13_stone_normal") and table.cancel_btn.size == Vector2(156, 50) and table.cancel_btn.has_node("StoneDecor"), "Cancel is the stone brick button with seeded cracks")
 	g.inventory.fill(null)
 	g.craft = {"base": t.node("ice", 5), "pending": {}, "output": null}
 	g.store.invalidate()
@@ -216,7 +221,7 @@ func _cards(g, t) -> void:
 		var face = tower.card_face
 		t.check(face.frame.texture == V8.tex("card13_tower_" + quality) and tower.get_meta("texture_key") == "card13_tower_" + quality, "tower frame per rarity: " + quality)
 		t.check(not tower.type_label.visible and face.price_seat.visible and face.price_label.text == "17", "tower price seat and no helper subtitle: " + quality)
-		t.check(face.price_seat.position == Vector2(54, 176) and face.get_node("Layers/ClassEmblem").position == Vector2(70, 32), "tower authoritative layers: " + quality)
+		t.check(face.price_seat.position == Vector2(54, 176) and face.get_node("Layers/ClassEmblem").position == Vector2(70, 36), "tower authoritative layers: " + quality)
 		tower.free()
 		var passive := Card.new()
 		passive.setup({"passive": "echo", "tier": i + 1}, 23)
@@ -240,7 +245,7 @@ func _cards(g, t) -> void:
 		pack.free()
 	var rune := Card.new()
 	rune.setup({"rune": "fire", "grade": 1}, 13, "mana")
-	t.check(rune.frame.texture == V8.tex("rune13_tile") and rune.price_seat.position == Vector2(6, 67), "rune card texture and price seat")
+	t.check(rune.frame.texture == V8.tex("rune8_tile") and rune.price_seat.position == Vector2(6, 64) and rune.get_node("Layers/FrameTop").get_index() > rune.get_node("Layers/GradeLight").get_index(), "rune card texture and price seat")
 	rune.free()
 	var face := Card.new()
 	face.setup({"passive": "echo", "tier": 5}, 0, "stones", false)
@@ -250,7 +255,9 @@ func _cards(g, t) -> void:
 	face.set_offer_state(true)
 	t.check(face.overlay.get_node("SoldStamp").texture == V8.tex("stamp8_sold") and is_equal_approx(face.overlay.get_child(0).color.a, 0.55), "Sold stamp plus55 percent dim")
 	face.set_offer_state(false, "blocked")
-	t.check(face.overlay.has_node("BlockedLock") and is_equal_approx(face.overlay.get_child(0).color.a, 0.45), "Blocked lock plus45 percent dim")
+	var plaque: Control = face.overlay.get_node_or_null("BlockedPlaque")
+	t.check(plaque != null and plaque.has_node("BlockedLock") and is_equal_approx(face.overlay.get_child(0).color.a, 0.3), "Blocked: lock + reason in one plaque, light 30 percent veil (AN6)")
+	t.check(plaque != null and Rect2(Vector2.ZERO, face.base_size).encloses(plaque.get_rect()), "blocked plaque stays inside the card")
 	face.free()
 
 func _feedback(g, t) -> void:

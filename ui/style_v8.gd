@@ -34,11 +34,17 @@ static func tex(key: String) -> Texture2D:
 static func box(key: String, margins: float = 24.0) -> StyleBox:
 	return UI.box(key, Vector4(margins, margins, margins, margins))
 
+## Every button is ONE stone brick (Penpot rcui / btn13_*, user 2026-11-04: "the button itself like a brick"; "make
+## their width adjustable"): nine-slice margins 14 with a flat face centre, so any width works; seeded hairline cracks
+## are laid over it by ui/stone_decor.gd (every button cracks differently).
 static func skin_button(button: Button, kind: String = "stone") -> void:
+	var family: String = kind if kind in ["stone", "gold", "danger"] else "stone"
 	for state in ["normal", "hover", "pressed", "hover_pressed", "disabled", "focus"]:
-		var suffix: String = "pressed" if state == "hover_pressed" else state
-		var key := "btn10_%s_%s" % [kind, suffix]
-		button.add_theme_stylebox_override(state, UI.box(key, Vector4(16, 14, 16, 14), Vector4(12, 6, 12, 6)))
+		var suffix: String = {"hover_pressed": "pressed", "focus": "hover"}.get(state, state)
+		var key: String = "btn13_disabled" if state == "disabled" else "btn13_%s_%s" % [family, suffix]
+		button.add_theme_stylebox_override(state, UI.box(key, Vector4(14, 14, 14, 14), Vector4(12, 6, 12, 8)))
+	if not button.has_meta("no_cracks"):
+		preload("res://ui/stone_decor.gd").attach(button, "cracks", str(button.name) + ":" + family + ":" + str(button.get_instance_id() % 7))
 	for key in ["font_color", "font_hover_color", "font_focus_color", "font_pressed_color", "font_hover_pressed_color", "icon_normal_color", "icon_hover_color", "icon_focus_color", "icon_pressed_color"]:
 		button.add_theme_color_override(key, Color("#3A2A0A") if kind == "gold" else Color("#2B2730"))
 	# btn8_disabled is light stone: a dark muted ink stays readable (MUTED vanished on it)
@@ -50,13 +56,14 @@ static func skin_button(button: Button, kind: String = "stone") -> void:
 
 ## Exact artwork already used on the Penpot screen, kept at its designed dimensions.
 ## State feedback changes tint only; the face is never rebuilt from a generic tile.
+## The screen buttons (Craft, Cancel, Start wave, menu, speed) use the same stone brick as every other button now
+## (AN3: one adjustable family instead of fixed-size pictures); `key` still names their role for tests and tools.
 static func skin_screen_button(button: Button, key: String, pressed_key := "") -> void:
-	for state in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
-		var source: String = pressed_key if state in ["pressed", "hover_pressed"] and pressed_key != "" else key
-		var face = UI.TexBox.new().setup(tex(source), Vector4.ZERO, Vector4(10, 4, 10, 4))
-		if state == "hover": face.modulate = Color(1.06, 1.06, 1.06)
-		if state in ["pressed", "hover_pressed"]: face.modulate = Color(0.94, 0.94, 0.94)
-		if state == "disabled": face.modulate = Color(0.72, 0.72, 0.72)
-		button.add_theme_stylebox_override(state, face)
+	var kind := "gold" if key in ["craft_penpot", "start_penpot"] else "stone"
+	skin_button(button, kind)
 	button.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	if key in ["speed_penpot", "menu_penpot"]:
+		button.set_meta("no_cracks", true)                # tiny square buttons: no room for a crack
+		var decor := button.get_node_or_null("StoneDecor")
+		if decor != null: decor.queue_free()
 	button.set_meta("penpot_face", key)

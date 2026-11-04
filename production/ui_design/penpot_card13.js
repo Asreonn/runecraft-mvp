@@ -63,7 +63,7 @@ S4.passive13 = (w, h, tier) => {
   const q = S4.Q[tier - 1], col = S4.RAR[q], n = tier, r = S4.mul(S4.fnv('passive13-' + tier)), t = 8, cx = w / 2, cy = 50;
   let b = `<defs><radialGradient id="c13g${tier}" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="${col}" stop-opacity="${(0.09 + 0.045 * n).toFixed(3)}"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></radialGradient></defs>`;
   b += `<polygon points="${P(S4.ch(0, 0, w, h, 8))}" fill="#B3AEB9" stroke="#100F14" stroke-width="2"/>`;
-  b += S4.blockFrame(0, 0, w, h - 30, t, r) + S4.run(0, h - 30, w, 30, r, true, 'bottom');
+  b += T13.frame(0, 0, w, h - 30 + t, t, r) + T13.wall(0, h - 30, w, 30, r);   // small bricks (AN2 / AN6)
   b += S4.darkWell(P(S4.ch(t, t, w - 2 * t, h - 30 - t, 6)), 'c13w' + tier);
   b += `<ellipse cx="${cx}" cy="${cy}" rx="52" ry="40" fill="url(#c13g${tier})"/>`;
   // light stone sigil ring with carved runes (game stone, not black), dark centre for the icon
@@ -132,10 +132,10 @@ S4.vfx13Boards = async (x0, y0, upload = false) => {
 // ---- tower card v13 (176 × 202) and rune tile v13 (64 × 88): the same airy stone language -----------------------
 // User, 2026-11-04: "shouldn't we add the new stone style to the tower cards and rune cards too?" Battlements stay
 // (the user's favourite part); frame 8; one interior; price centred in the bottom stone band; no corner brackets.
-// Tower layout contract (1x px): merlons y 0–14 (gem on the middle one, (88, 8)) · top band y 14–22 · interior
-//   y 22–172: emblem 36 × 36 at (70, 32), stats rows at y 80 / 96 / 112 (x 22, width 132), divider y 128, name plaque
-//   y 136–158 · bottom band y 172–202 · seat (54, 176) 68 × 22
-S4.TOWER13 = {mh: 14, t: 8, band: 30};
+// Tower layout contract (1x px): merlons y 0–18 (gem on the middle one, (88, 12), housing 1.5–22.5) · top band y 18–26 · interior
+//   y 26–172: emblem 36 × 36 at (70, 36), stats rows at y 84 / 100 / 116 (x 22, width 132), divider y 132, name plaque
+//   y 140–162 · bottom band y 172–202 · seat (54, 176) 68 × 22
+S4.TOWER13 = {mh: 18, t: 8, band: 30};   // merlons 18 tall: clearly crenellated, never read as a cut wall row
 S4.tower13Shape = (w, h) => { // battlement silhouette as a point list (for the frame fill and the rim)
   const {mh} = S4.TOWER13, mw = (w - 40) / 5, pts = [[0, h], [0, 0]];
   for (let i = 0; i < 5; i++) { const x0 = i * (mw + 10), x1 = x0 + mw; if (i > 0) pts.push([x0, mh], [x0, 0]); pts.push([x1, 0]); if (i < 4) pts.push([x1, mh]); }
@@ -146,14 +146,14 @@ S4.tower13 = (w, h, q) => {
   const col = S4.RAR[q], n = S4.RANK[q], r = S4.mul(S4.fnv('tower13' + q)), {mh, t, band} = S4.TOWER13, cx = w / 2;
   const mw = (w - 40) / 5;
   let b = `<defs><radialGradient id="t13g${q}" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="${col}" stop-opacity="${(0.12 + 0.05 * n).toFixed(2)}"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></radialGradient></defs>`;
-  for (let i = 0; i < 5; i++) b += S4.block(i * (mw + 10), 0, mw, mh + 3, r, S4.ROCK[(i + 1) % 4], 3);
-  b += S4.run(0, mh, w, t, r, true, 'top') + S4.run(0, mh + t, h - mh - t - band, t, r, false, 'left') + S4.run(w - t, mh + t, h - mh - t - band, t, r, false, 'right') + S4.run(0, h - band, w, band, r, true, 'bottom');
+  for (let i = 0; i < 5; i++) b += T13.block(i * (mw + 10), 0, mw, mh + 1, r, T13.LIGHT[(i + 1) % 4], false);   // each merlon ONE whole stone (user: "they look cut in half")
+  b += T13.run(0, mh, w, t, r, true, T13.LIGHT) + T13.run(0, mh + t, h - mh - t - band, t, r, false, T13.LIGHT) + T13.run(w - t, mh + t, h - mh - t - band, t, r, false, T13.LIGHT) + T13.wall(0, h - band, w, band, r);
   b += S4.darkWell(P(S4.ch(t, mh + t, w - 2 * t, h - mh - t - band, 5)), 't13w' + q);
-  b += `<ellipse cx="${cx}" cy="50" rx="58" ry="34" fill="url(#t13g${q})"/>`;
+  b += `<ellipse cx="${cx}" cy="54" rx="58" ry="34" fill="url(#t13g${q})"/>`;
   b += `<polygon points="${P(S4.ch(t + 3, mh + t + 3, w - 2 * t - 6, h - mh - t - band - 6, 4))}" fill="none" stroke="${col}" stroke-opacity="0.45" stroke-width="1.1"/>`;
-  b += `<rect x="34" y="128" width="${w - 68}" height="1" fill="#FFFFFF" fill-opacity="0.07"/>`;
-  b += `<polygon points="${P(S4.ch(16, 136, w - 32, 22, 4))}" fill="#121117" stroke="#08080B" stroke-width="1.2"/><rect x="24" y="136" width="${w - 48}" height="1.6" fill="${col}" fill-opacity="0.85"/>`;
-  b += S4.seat(54, 176, 68, 22) + S4.gemCut(cx, 8, 6.5, col);
+  b += `<rect x="34" y="132" width="${w - 68}" height="1" fill="#FFFFFF" fill-opacity="0.07"/>`;
+  b += `<polygon points="${P(S4.ch(16, 140, w - 32, 22, 4))}" fill="#121117" stroke="#08080B" stroke-width="1.2"/><rect x="24" y="140" width="${w - 48}" height="1.6" fill="${col}" fill-opacity="0.85"/>`;
+  b += S4.seat(54, 176, 68, 22) + S4.gemCut(cx, 12, 5.5, col);   // housing top at y 1.5: never clipped by the card edge
   b += S4.moss(6, 2, 24, r, 0.5);
   return S4.svg(w, h, b);
 };
@@ -162,7 +162,7 @@ S4.tower13 = (w, h, q) => {
 S4.rune13 = (w = 64, h = 88) => {
   const r = S4.mul(S4.fnv('rune13')), t = 5, band = 24;
   let b = `<polygon points="${P(S4.ch(0, 0, w, h, 7))}" fill="#B3AEB9" stroke="#100F14" stroke-width="1.6"/>`;
-  b += T13.run(0, 0, w, t, r, true) + T13.run(0, t, h - t - band, t, r, false) + T13.run(w - t, t, h - t - band, t, r, false) + S4.run(0, h - band, w, band, r, true, 'bottom');
+  b += T13.run(0, 0, w, t, r, true, T13.LIGHT) + T13.run(0, t, h - t - band, t, r, false, T13.LIGHT) + T13.run(w - t, t, h - t - band, t, r, false, T13.LIGHT) + T13.wall(0, h - band, w, band, r, T13.LIGHT, 12);
   b += S4.darkWell(P(S4.ch(t, t, w - 2 * t, h - t - band - 2, 5)), 'r13w');
   b += S4.seat(6, 67, 52, 18);
   return S4.svg(w, h, b);
@@ -186,4 +186,97 @@ S4.towerRune13Boards = async (x0, y0, upload = false) => {
     out.push({key, id: bd.id});
   }
   return out;
+};
+
+// ---- buttons v13 (user, 2026-11-04: "bring this solidity to the buttons; make their width adjustable — the current
+// ones are not, so Codex broke them and used different buttons"). 148 × 52 exports (2 px air) for a nine-slice with
+// margins 14: a thin small-brick frame (6) around a FLAT face, so the centre repeats seamlessly at any width.
+// kinds stone / gold / danger; states normal / hover / pressed; plus disabled.
+S4.btn13 = (kind, state) => {
+  // ONE stone brick (user, 2026-11-04: "no lots of borders on the buttons; the button itself should be like a brick"):
+  // a single block with a dark outline, a lit top edge, a bottom lip (bevel) and chipped corners. The face only varies
+  // vertically, so the nine-slice centre repeats seamlessly at any width; chips and grain stay in the 14 px corners.
+  const w = 144, h = 48, dis = kind === 'disabled';
+  const tones = {stone: ['#C9C5CD', '#D6D2DA', '#BDB9C2'], gold: ['#EDBE52', '#F5CD6C', '#D9A63E'], danger: ['#C9C5CD', '#D6D2DA', '#BDB9C2']};
+  const si = {normal: 0, hover: 1, pressed: 2}[state] ?? 0, face = dis ? '#A29EA8' : tones[kind][si];
+  const lip = dis ? 3 : (state === 'pressed' ? 2 : 5), top = state === 'pressed' ? 3 : 0, id = 'b13' + kind + state;
+  const body = [[4, top], [w - 4, top], [w, top + 4], [w, h - 4], [w - 4, h], [4, h], [0, h - 4], [0, top + 4]];
+  let b = `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${S4.shade(face, 1.08)}"/><stop offset="1" stop-color="${S4.shade(face, 0.9)}"/></linearGradient></defs>`;
+  b += `<polygon points="${P(body)}" fill="url(#${id})"/>`;
+  b += `<rect x="3" y="${h - lip}" width="${w - 6}" height="${lip}" fill="${S4.shade(face, 0.62)}"/>`;                // bottom lip
+  b += `<polyline points="${P([[1.2, h - lip - 3], [1.2, top + 4], [4, top + 1.2], [w - 4, top + 1.2]])}" fill="none" stroke="#FFFFFF" stroke-opacity="${state === 'pressed' ? 0.15 : 0.45}" stroke-width="1.4"/>`;
+  // chipped corners and a few pits, kept inside the 14 px nine-slice corners
+  const r = S4.mul(S4.fnv('b13' + kind));
+  for (const [cx, cy] of [[6, top + 5], [w - 7, top + 6], [8, h - lip - 6], [w - 9, h - lip - 5]]) b += `<rect x="${(cx + r() * 3 - 1.5).toFixed(1)}" y="${(cy + r() * 2 - 1).toFixed(1)}" width="1.6" height="1.6" fill="#000000" fill-opacity="0.22"/>`;
+  b += `<polygon points="${P([[w - 4, top], [w - 10, top], [w, top + 7], [w, top + 4]])}" fill="#000000" fill-opacity="0.12"/>`;
+  for (let i = 0; i < 46; i++) { const gx = 3 + r() * (w - 6), gy = top + 3 + r() * (h - top - lip - 6), sz = 1 + r() * 1.2; b += `<rect x="${gx.toFixed(1)}" y="${gy.toFixed(1)}" width="${sz.toFixed(1)}" height="${sz.toFixed(1)}" fill="${r() < 0.6 ? '#000000' : '#FFFFFF'}" fill-opacity="${(0.07 + r() * 0.06).toFixed(2)}"/>`; }
+  b += `<polyline points="${P([[w - 13, top + 1], [w - 11, top + 6], [w - 14, top + 10]])}" fill="none" stroke="${S4.OUT}" stroke-opacity="0.45" stroke-width="1"/>`;   // a corner crack
+  if (kind === 'danger' && !dis) b += `<rect x="12" y="${h - lip - 5}" width="${w - 24}" height="2" fill="#E4505E"/>`;
+  b += `<polygon points="${P(body)}" fill="none" stroke="${S4.OUT}" stroke-width="1.8" stroke-linejoin="round"/>`;
+  return storage.R9.wrap(S4.svg(w, h, b), 148, 52, 2);
+};
+S4.btn13Boards = async (x0, y0, upload = false) => {
+  const keys = [];
+  for (const k of ['stone', 'gold', 'danger']) for (const s of ['normal', 'hover', 'pressed']) keys.push([`btn13_${k}_${s}`, k, s]);
+  keys.push(['btn13_disabled', 'disabled', 'normal']);
+  const out = [];
+  for (let i = 0; i < keys.length; i++) {
+    const [key, k, s] = keys[i];
+    const old = penpot.currentPage.root.children.find(sh => sh.name === 'rcui / ' + key);
+    if (old) old.remove();
+    const bd = S4.frameBoard(S4.btn13(k, s), 'rcui / ' + key, 148, 52);
+    bd.x = x0 + (i % 5) * 160; bd.y = y0 + Math.floor(i / 5) * 64;
+    if (upload) await penpot.uploadMediaData('rcui__' + key, await bd.export({type: 'png', scale: 2}), 'image/png');
+    out.push({key, id: bd.id});
+  }
+  return out;
+};
+// Moss decals for big panels: placed by the game along the edges (positions seeded per panel), never tiled.
+S4.mossDecals = () => [['moss13_tuft_s', T13.tuft(2, 6, 14), 18, 18], ['moss13_tuft_l', T13.tuft(2, 6, 24), 28, 18], ['moss13_clump', T13.clump(2, 2, 16), 11, 20], ['moss13_grass', T13.grass(2, 12, 18, S4.mul(7)), 22, 14]];
+S4.mossBoards = async (x0, y0, upload = false) => {
+  const out = [];
+  for (const [i, [key, body, w, h]] of S4.mossDecals().entries()) {
+    const old = penpot.currentPage.root.children.find(sh => sh.name === 'rcui / ' + key);
+    if (old) old.remove();
+    const bd = S4.frameBoard(S4.svg(w, h, body), 'rcui / ' + key, w, h);
+    bd.x = x0 + i * 40; bd.y = y0;
+    if (upload) await penpot.uploadMediaData('rcui__' + key, await bd.export({type: 'png', scale: 2}), 'image/png');
+    out.push({key, id: bd.id});
+  }
+  return out;
+};
+// Rune tile (the user prefers the earlier rune8 tile in the merchant): a TOP layer of the same tile with a transparent
+// window, so the grade light sits behind the frame (AN4 / AN5). Same 64 × 88 geometry as S4.runeTile.
+S4.runeTileTop = (w = 64, h = 88) => {
+  const outer = P(S4.ch(0, 0, w, h, 9)), win = P(S4.ch(6, 6, w - 12, w - 12, 6));
+  return S4.svg(w, h, `<path d="M${outer.split(' ').join(' L')} Z M${win.split(' ').join(' L')} Z" fill="#B3AEB9" fill-rule="evenodd" stroke="#100F14" stroke-width="1.8"/>`
+    + `<polyline points="${P([[2, h - 12], [2, 10], [10, 2], [w - 10, 2]])}" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1.2"/>`
+    + `<polygon points="${win}" fill="none" stroke="#08080B" stroke-width="1.6"/>` + S4.seat(6, h - 24, w - 12, 18));
+};
+
+// Crack decals for the stone buttons (user, 2026-11-04: "add varied cracks to the buttons, like the moss"): the game
+// scatters 1–2 of these per button at seeded spots, so every button breaks differently without per-button exports.
+S4.crackDecals = () => {
+  const O = S4.OUT, L = (pts, op = 0.55, wd = 1) => `<polyline points="${P(pts)}" fill="none" stroke="${O}" stroke-opacity="${op}" stroke-width="${wd}" stroke-linejoin="round"/>`;
+  const hi = (pts) => `<polyline points="${P(pts.map(([x, y]) => [x + 0.8, y + 0.8]))}" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="0.8"/>`;
+  const a = [[1, 1], [4, 5], [3, 9], [6, 13]], b = [[1, 2], [6, 4], [9, 3], [12, 6]], c = [[2, 1], [4, 4], [3, 7], [7, 9], [6, 12]], d = [[1, 6], [4, 5], [6, 2], [9, 3]];
+  return [['crack13_a', L(a) + hi(a) + L([[4, 5], [7, 6]], 0.4, 0.8), 10, 15], ['crack13_b', L(b) + hi(b), 14, 8], ['crack13_c', L(c) + hi(c) + L([[3, 7], [1, 9]], 0.4, 0.8), 9, 14], ['crack13_d', L(d) + hi(d) + `<rect x="9.5" y="5" width="1.4" height="1.4" fill="${O}" fill-opacity="0.3"/>`, 12, 8]];
+};
+S4.decalBoards = async (x0, y0, upload = false) => {
+  const out = [];
+  for (const [i, [key, body, w, h]] of [...S4.mossDecals(), ...S4.crackDecals()].entries()) {
+    const old = penpot.currentPage.root.children.find(sh => sh.name === 'rcui / ' + key);
+    if (old) old.remove();
+    const bd = S4.frameBoard(S4.svg(w, h, body), 'rcui / ' + key, w, h);
+    bd.x = x0 + i * 40; bd.y = y0;
+    if (upload) await penpot.uploadMediaData('rcui__' + key, await bd.export({type: 'png', scale: 2}), 'image/png');
+    out.push(key);
+  }
+  return out;
+};
+S4.runeTopBoard = async (x, y, upload = false) => {
+  const old = penpot.currentPage.root.children.find(sh => sh.name === 'rcui / rune8_tile_top'); if (old) old.remove();
+  const bd = S4.frameBoard(S4.runeTileTop(64, 88), 'rcui / rune8_tile_top', 64, 88); bd.x = x; bd.y = y;
+  if (upload) await penpot.uploadMediaData('rcui__rune8_tile_top', await bd.export({type: 'png', scale: 2}), 'image/png');
+  return bd.id;
 };

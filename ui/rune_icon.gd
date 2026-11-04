@@ -4,7 +4,8 @@ const UISkin := preload("res://ui/skin.gd")
 ## green, blue, purple, gold, brightest at the bottom), the Penpot rune cube on top, and donor-coloured graft marks at
 ## the top-right. No grade pips and nothing round: the grade reads from the light colour.
 
-static func draw(ci: CanvasItem, well: Rect2, node, game, dim := false, lift := 0.0) -> void:
+## `frame` (optional) draws the slot rim as a top layer: called after the light + icon, before marks / tier text.
+static func draw(ci: CanvasItem, well: Rect2, node, game, dim := false, lift := 0.0, frame := Callable()) -> void:
 	if node == null:
 		return
 	if node.has("tower"):
@@ -13,12 +14,14 @@ static func draw(ci: CanvasItem, well: Rect2, node, game, dim := false, lift := 
 		ci.draw_texture_rect(UISkin.tex("grade_g%d" % (skin.QUALITIES.find(rarity) + 1)), well, false)
 		var side := minf(well.size.x, well.size.y) * 0.66
 		ci.draw_texture_rect(UISkin.tex("icon_cl_" + str(node.tower)), Rect2(well.get_center() - Vector2.ONE * side * 0.5, Vector2.ONE * side), false, skin.colour(rarity))
+		if frame.is_valid(): frame.call()
 		return
 	if node.has("passive"):
 		var tier := clampi(int(node.tier), 1, 5)
 		ci.draw_texture_rect(UISkin.tex("grade_g%d" % tier), well, false)
 		var side := minf(well.size.x, well.size.y) * 0.65
 		ci.draw_texture_rect(UISkin.tex("icon_pa_" + str(node.passive)), Rect2(well.get_center() - Vector2.ONE * side * 0.5, Vector2.ONE * side), false)
+		if frame.is_valid(): frame.call()
 		var f := preload("res://ui/style.gd").font("bold")
 		var text: String = ["I", "II", "III", "IV", "V"][tier - 1]
 		var fs := maxi(10, int(well.size.x * 0.2))
@@ -29,6 +32,7 @@ static func draw(ci: CanvasItem, well: Rect2, node, game, dim := false, lift := 
 	var s := minf(well.size.x, well.size.y) * (0.84 + 0.04 * lift)
 	var r := Rect2(well.get_center() - Vector2(s, s) * 0.5 - Vector2(0, 2.0 * lift), Vector2(s, s))
 	ci.draw_texture_rect(UISkin.tex("rune_%s_g%d" % [node.rune, g]), r, false, Color(0.55, 0.55, 0.6) if dim else Color.WHITE)
+	if frame.is_valid(): frame.call()
 	# graft marks: small diamonds in the donors' colours (first 3 direct donors) + the recipe size when it is bigger
 	var donors := []
 	for ab in node.grafts:

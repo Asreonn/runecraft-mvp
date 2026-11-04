@@ -6,6 +6,7 @@ extends StyleBox
 var tile_center_x := false
 var tile_center_y := false
 var tile_details := false # panel stone blocks repeat at their exported size
+var draw_center := true    # false: frame only (drawn as a top layer over a light / icon in the well, AN4)
 var texture: Texture2D
 var margin := Vector4(16, 16, 16, 16)       # left, top, right, bottom (1x)
 var tex_scale := 2.0
@@ -43,6 +44,8 @@ func _draw(rid: RID, rect: Rect2) -> void:
 		for i in 3:
 			var dst := Rect2(r.position + Vector2(xs[i], ys[j]), Vector2(xs[i + 1] - xs[i], ys[j + 1] - ys[j]))
 			var src := Rect2(Vector2(us[i], vs[j]), Vector2(us[i + 1] - us[i], vs[j + 1] - vs[j]))
+			if i == 1 and j == 1 and not draw_center:
+				continue
 			if dst.size.x > 0.01 and dst.size.y > 0.01 and src.size.x > 0.01 and src.size.y > 0.01:
 				# panels: stone edges in whole runs, flat face repeated; faces (tile_center_x/y): the middle column/row
 				# repeats at its exported size, top and bottom lips included, so no strip of the face is stretched

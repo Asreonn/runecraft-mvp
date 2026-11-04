@@ -42,7 +42,7 @@ func run(g, t) -> void:
 	t.check(not mp._prev.visible and mp.merchant_ids() == ["castle"], "a single merchant shows no selector")
 
 	t.context = "al/packs"
-	var packs: Array = mp.offers.get_children()
+	var packs: Array = mp.pack_cards()
 	t.check(not packs.is_empty(), "castle merchant shows packs")
 	for pack in packs:
 		var face = pack.card_face

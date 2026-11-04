@@ -771,6 +771,8 @@
     "merchant_leaves": "Leaves in {n} waves",
     "merchant_singles": "Towers",
     "merchant_packs": "Packs",
+    "merchant_tower_packs": "Tower packs",
+    "merchant_rune_packs": "Rune packs",
     "merchant_open": "Visit merchant · B",
     "merchant_price": "{n} {currency}",
     "merchant_currency_mana": "mana",

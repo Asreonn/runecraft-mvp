@@ -315,6 +315,7 @@ func restore(blob: Dictionary, legacy := false) -> void:
 			m["archetype"] = Pools.archetype(game.seed_value, str(id))
 		if not m.has("joined"):
 			m["joined"] = false
+		Pools.migrate_singles(game, str(id), str(m.archetype), m.offers)
 	pending = blob.pending.duplicate(true)
 	serial = int(blob.serial)
 	if game.world_rt != null:

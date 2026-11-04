@@ -72,11 +72,11 @@ static func button(b: Button, kind := "btn", font_col := Color("#1E1D24")) -> vo
 		if kind == "coin":
 			tname = "coin_%s" % {"normal": "normal", "hover": "hover", "pressed": "active", "disabled": "normal"}[states[st]]
 		elif states[st] == "disabled":
-			tname = "btn_disabled"
-		else:
-			tname = "%s_%s" % [kind, states[st]]
+			tname = "btn13_disabled"
+		else:   # every rectangular button is the btn13 stone brick (AN3)
+			tname = "btn13_%s_%s" % [{"btn_gold": "gold", "btn_bad": "danger"}.get(kind, "stone"), states[st]]
 		var c := Vector4(14, 6, 14, 10) if kind != "coin" else Vector4(4, 4, 4, 6)
-		b.add_theme_stylebox_override(st, box(tname, Vector4(-1, -1, -1, -1), c))
+		b.add_theme_stylebox_override(st, box(tname, Vector4(14, 14, 14, 14) if kind != "coin" else Vector4(-1, -1, -1, -1), c))
 	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	for k in ["font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color"]:
 		b.add_theme_color_override(k, font_col)

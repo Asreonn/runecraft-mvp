@@ -77,6 +77,11 @@ func fresh_game() -> Node:
 			break
 	if not check(game != null, "fresh scene ready", "missing game root child with res://scripts/game.gd"):
 		return null
+	# Layout fixtures and the STYLE_V8 coordinates are authored at 100 % UI scale; the shipped default is 85 % (AN7,
+	# checked in test_v8). Pin 100 % without writing the player's settings file.
+	game.settings["ui_scale"] = 1.0
+	if game.get("hud") != null and game.hud.has_method("apply_ui_scale"):
+		game.hud.apply_ui_scale(1.0)
 	# Freeze simulation so real frame time cannot affect item/economy assertions.
 	game.set("paused", true)
 	game.set("mana", 99999.0)

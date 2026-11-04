@@ -5,6 +5,7 @@ const V8 := preload("res://ui/style_v8.gd")
 const HW := preload("res://ui/hud_widgets.gd")
 const M := preload("res://ui/merchant_skin.gd")
 const T := preload("res://ui/i18n.gd")
+const Pools := preload("res://scripts/merchant_pools.gd")
 const Packs := preload("res://scripts/packs.gd")
 const OfferCard := preload("res://ui/offer_card.gd")
 const Towers := preload("res://scripts/towers.gd")
@@ -15,15 +16,13 @@ var is_open := false
 var title: Label
 var lifetime: Label
 var singles: Control
-var offers: GridContainer
+var offers: HBoxContainer
 var body_offers: GridContainer
 var buttons: Dictionary = {}
 var _stock_signature := ""
 var _castle_sections: Array[Control] = []
-var _contract_heading: Control
 var recruit_button: Button
 var _identity_icon: TextureRect
-var _packs_section: Control
 var product_sections: Dictionary = {}
 var product_grids: Dictionary = {}
 var _contents: VBoxContainer
@@ -32,6 +31,9 @@ var _next: TextureButton
 var _dots: HBoxContainer
 var _title_clip: Control
 var _shown_id := ""
+var _rune_catalogue: Control
+var _tower_catalogue: Control
+var _layout_signature := ""
 
 func setup(h) -> void:
 	hud = h
@@ -90,22 +92,25 @@ func setup(h) -> void:
 	recruit_button.add_theme_font_size_override("font_size", 11)
 	header.add_child(recruit_button)
 	list.add_child(header)
-	# runes first: they are bought most often (user, 2026-11-03)
-	var runes: Control = hud.pages_ui.rune_shop()
-	list.add_child(runes)
-	_castle_sections.append(runes)
-	var towers_section := VBoxContainer.new()
-	towers_section.add_theme_constant_override("separation", 0)
-	list.add_child(towers_section)
-	_castle_sections.append(towers_section)
-	var head := HW.title(T.t("v8_armory_tower"), 14)
-	towers_section.add_child(head)
-	singles = GridContainer.new()
-	singles.name = "Towers3x2"
-	singles.columns = 3
-	singles.add_theme_constant_override("h_separation", 12)
-	singles.add_theme_constant_override("v_separation", 12)
-	towers_section.add_child(singles)
+	# Four content categories. Packs share a row so the full castle catalogue
+	# remains readable at 100%; reading order is tower packs, then rune packs.
+	for kind in ["rune", "body"]:
+		var section := _section(kind, "runes" if kind == "rune" else "merchant_singles")
+		list.add_child(section)
+	_rune_catalogue = hud.pages_ui.rune_shop()
+	# The category owns the heading; the catalogue supplies only its cards.
+	_rune_catalogue.get_child(0).hide()
+	product_sections.rune.add_child(_rune_catalogue)
+	_rune_catalogue.set_meta("catalogue_kind", "rune")
+	_castle_sections.append(_rune_catalogue)
+	product_grids.rune = _grid(product_sections.rune, "RuneSingles", 7)
+	product_grids.passive = _grid(product_sections.rune, "PassiveSingles", 3)
+	_tower_catalogue = _grid(product_sections.body, "Towers3x2", 3)
+	singles = _tower_catalogue
+	singles.set_meta("catalogue_kind", "body")
+	_castle_sections.append(singles)
+	product_grids.body = _grid(product_sections.body, "TowerSingles", 3)
+	body_offers = product_grids.body
 	for cls in Towers.data().classes:
 		var item := {"tower": cls, "rarity": "common", "rolls": {"attack": 1.0, "power": 1.0, "range_add": 0.0}}
 		var card := OfferCard.new()
@@ -122,35 +127,86 @@ func setup(h) -> void:
 		hud.tower_shop_slots[cls] = card
 		hud.tower_shop_prices[cls] = card.price_label
 		singles.add_child(card)
-	# Specialist sections use the same authoritative card face as the general store.
-	for kind in ["rune", "body", "passive"]:
-		var section := VBoxContainer.new()
-		section.name = "MerchantSection_" + kind
-		section.add_theme_constant_override("separation", 0)
-		section.add_child(HW.title(T.t({"rune": "runes", "body": "merchant_singles", "passive": "merchant_passives"}[kind]), 14))
-		var grid := GridContainer.new()
-		grid.columns = 7 if kind == "rune" else 3
-		grid.add_theme_constant_override("h_separation", 12)
-		grid.add_theme_constant_override("v_separation", 12)
-		section.add_child(grid)
-		list.add_child(section)
-		product_sections[kind] = section
-		product_grids[kind] = grid
-	body_offers = product_grids.body
-	_contract_heading = product_sections.body.get_child(0)
-	var packs_section := VBoxContainer.new()
-	_packs_section = packs_section
-	packs_section.add_theme_constant_override("separation", 0)
-	list.add_child(packs_section)
-	packs_section.add_child(HW.title(T.t("merchant_packs"), 14))
-	offers = GridContainer.new()
-	offers.name = "Packs4"
-	offers.columns = 4
-	offers.add_theme_constant_override("h_separation", 12)
-	offers.add_theme_constant_override("v_separation", 12)
-	packs_section.add_child(offers)
+	offers = HBoxContainer.new()
+	offers.name = "PackCategories"
+	offers.add_theme_constant_override("separation", 12)
+	list.add_child(offers)
+	for kind in ["tower_pack", "rune_pack"]:
+		var section := _section(kind, "merchant_" + kind + "s")
+		offers.add_child(section)
+		product_grids[kind] = _grid(section, kind, 4)
+	resized.connect(_layout_stock)
 	visibility_changed.connect(func(): if not visible: hud.hide_tip(hud.tip_owner))
 	refresh()
+
+func _section(kind: String, title_key: String) -> VBoxContainer:
+	var section := VBoxContainer.new()
+	section.name = "MerchantSection_" + kind
+	section.set_meta("title_key", title_key)
+	section.add_theme_constant_override("separation", 6)
+	var heading := HW.title(T.t(title_key), 14)
+	heading.name = "Heading"
+	heading.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	section.add_child(heading)
+	product_sections[kind] = section
+	return section
+
+func _grid(section: Control, grid_name: String, columns: int) -> GridContainer:
+	var grid := GridContainer.new()
+	grid.name = grid_name
+	grid.columns = columns
+	grid.add_theme_constant_override("h_separation", 12)
+	grid.add_theme_constant_override("v_separation", 12)
+	section.add_child(grid)
+	return grid
+
+func pack_cards() -> Array:
+	return product_grids.tower_pack.get_children() + product_grids.rune_pack.get_children()
+
+func visible_sections() -> Array[String]:
+	var result: Array[String] = []
+	for kind in ["rune", "body", "tower_pack", "rune_pack"]:
+		if product_sections[kind].visible:
+			result.append(kind)
+	return result
+
+func _layout_stock() -> void:
+	if hud == null or product_grids.is_empty() or offers == null:
+		return
+	# ui_rect is already divided by the global UI scale. Spend the extra
+	# logical height on breathing room; don't enlarge or redraw card faces.
+	var roomy := clampf((hud.ui_rect().size.y - 1080.0) / (1080.0 / 0.85 - 1080.0), 0.0, 1.0)
+	var gap := roundi(12.0 + roomy * 12.0)
+	var card_gap := roundi(12.0 + roomy * 6.0)
+	var rune_gap := roundi(8.0 + roomy * 6.0)
+	var signature := var_to_str([roomy, pack_cards().size(), product_grids.tower_pack.get_child_count(), size.x])
+	if signature == _layout_signature:
+		return
+	_layout_signature = signature
+	_contents.add_theme_constant_override("separation", gap)
+	for section in product_sections.values():
+		section.add_theme_constant_override("separation", roundi(2.0 + roomy * 8.0))
+	for grid in product_grids.values() + [singles]:
+		grid.add_theme_constant_override("v_separation", card_gap)
+	# Three native tower cards consume 528px; horizontal spacing must fit 552px.
+	for grid in [product_grids.rune, _rune_catalogue.get_node("MerchantRunes7")]:
+		grid.add_theme_constant_override("h_separation", rune_gap)
+		grid.add_theme_constant_override("v_separation", rune_gap)
+	var tower_count: int = product_grids.tower_pack.get_child_count()
+	var rune_count: int = product_grids.rune_pack.get_child_count()
+	var both := tower_count > 0 and rune_count > 0
+	# Allocate four native-width pack columns across the two headings. This
+	# also fits legacy six-pack consignments in two rows without scaling art.
+	var tower_cols := clampi(tower_count, 1, 3) if both else 4
+	var rune_cols := 4 - tower_cols if both else 4
+	product_grids.tower_pack.columns = tower_cols
+	product_grids.rune_pack.columns = rune_cols
+	for kind in ["tower_pack", "rune_pack"]:
+		var section: Control = product_sections[kind]
+		var cols: int = product_grids[kind].columns
+		section.custom_minimum_size.x = cols * 129 + (cols - 1) * 12 if both else 0
+		section.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hud._fit_panel.call_deferred()
 
 func _arrow(back: bool) -> TextureButton:
 	var arrow := TextureButton.new()
@@ -256,7 +312,7 @@ func refresh() -> void:
 	_sync_selector(ids)
 	var castle: bool = merchant_id == "castle"
 	for section in _castle_sections:
-		section.visible = castle
+		section.visible = castle and str(section.get_meta("catalogue_kind", "")) in Pools.definition("castle").catalogue
 	var recruited: bool = ms.joined(merchant_id)
 	recruit_button.visible = not castle and not recruited
 	recruit_button.disabled = ms.recruit_reason(merchant_id) != ""
@@ -264,12 +320,15 @@ func refresh() -> void:
 	lifetime.text = T.t("v8_restock") if castle else T.t("merchant_restock_in", {"n": ms.restock_in(merchant_id)}) if recruited else ""
 	var stock: Array = ms.offers_for(merchant_id)
 	for kind in product_sections:
-		product_sections[kind].visible = stock.any(func(o): return o.type == kind)
-	_packs_section.visible = stock.any(func(o): return o.type == "pack")
+		product_sections[kind].get_node("Heading").text = T.t(str(product_sections[kind].get_meta("title_key")))
+		product_sections[kind].visible = (castle and kind in Pools.definition("castle").catalogue) or stock.any(func(o): return Pools.section_for(o) == kind)
+	for kind in product_grids:
+		product_grids[kind].visible = stock.any(func(o): return str(o.type) == kind if kind in ["rune", "body", "passive"] else Pools.section_for(o) == kind)
+	offers.visible = product_sections.tower_pack.visible or product_sections.rune_pack.visible
 	var signature := var_to_str([merchant_id, stock])
 	if signature != _stock_signature:
 		_stock_signature = signature
-		for parent in [offers] + product_grids.values():
+		for parent in product_grids.values():
 			for old in parent.get_children():
 				parent.remove_child(old)
 				old.queue_free()
@@ -283,7 +342,7 @@ func refresh() -> void:
 				tablet.setup(offer.pack, ms.price_for(merchant_id, id), Packs.data().sizes[offer.pack.size])
 				tablet.currency = str(offer.currency)
 				button = tablet
-				offers.add_child(button)
+				product_grids[Pools.section_for(offer)].add_child(button)
 			else:
 				var card := OfferCard.new()
 				card.hud = hud
@@ -300,6 +359,7 @@ func refresh() -> void:
 					hud.pack_stage.sync()
 					refresh())
 			buttons[id] = button
+	_layout_stock()
 	# Missing-currency counts change even while affordability remains false.
 	for rune_card in hud.shop_slots.values():
 		rune_card._sync()

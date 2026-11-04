@@ -154,7 +154,7 @@ func _overflow(holder: Control) -> Array:
 	while not stack.is_empty():
 		var c = stack.pop_back()
 		for ch in c.get_children():
-			if ch is Control and ch.is_visible_in_tree():
+			if ch is Control and ch.is_visible_in_tree() and not ch.has_meta("decor_overflow") and ch.name != "StoneDecor":
 				var r: Rect2 = ch.get_global_rect()
 				if r.size.x > 0.5 and r.size.y > 0.5 and not box.encloses(r):
 					bad.append("%s %s" % [ch.get_class(), r])
@@ -231,7 +231,7 @@ func _layout_checks(g, vp: Vector2) -> void:
 		check(o.is_empty(), "%s page: nothing overflows" % tab, str(o.slice(0, 3)))
 		if tab == "shop":
 			check(hud.armory_slots.size() == g.ARMORY_SIZE and hud.armory_slots.all(func(slot): return hud.pages.craft.is_ancestor_of(slot)), "Craft owns every shared armory slot")
-			var products: Array = hud.tower_shop_slots.values() + hud.merchant_panel.offers.get_children() + hud.shop_slots.values()
+			var products: Array = hud.tower_shop_slots.values() + hud.merchant_panel.pack_cards() + hud.shop_slots.values()
 			check(products.all(func(product): return product.is_visible_in_tree() and hud.right_panel.get_global_rect().encloses(product.get_global_rect())), "all castle merchant cards fit unscrolled panel")
 		await _shot(tab)
 	hud.settings_box.visible = false

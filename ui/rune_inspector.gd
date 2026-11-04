@@ -42,7 +42,8 @@ func _init(g, h) -> void:
 	veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(veil)
 	panel = Panel.new()
-	panel.add_theme_stylebox_override("panel", UISkin.box("panel_float", Vector4(34, 34, 34, 34)))
+	panel.add_theme_stylebox_override("panel", UISkin.box("hud8_inspector"))   # thin calm frame like every HUD panel (AN17)
+	preload("res://ui/stone_decor.gd").attach(panel, "moss", "inspector")   # moss along the big panel's edges (AN1)
 	panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(panel)
 	# header: rune on its grade light, name, one line of identity
@@ -122,7 +123,9 @@ func _draw_icon() -> void:
 		return
 	var r := Rect2(Vector2.ZERO, icon_rect.size)
 	icon_rect.draw_style_box(UISkin.box("slot5_selected", Vector4(12, 12, 12, 12)), r)
-	preload("res://ui/rune_icon.gd").draw(icon_rect, r.grow(-r.size.x * 8.0 / 56.0), node, game)
+	var rim = UISkin.box("slot5_selected", Vector4(12, 12, 12, 12))
+	rim.draw_center = false                                  # frame over the grade light (AN4)
+	preload("res://ui/rune_icon.gd").draw(icon_rect, r.grow(-r.size.x * 8.0 / 56.0), node, game, false, 0.0, func() -> void: icon_rect.draw_style_box(rim, r))
 
 
 ## source: {"kind": "tower", "tower": t} | {"kind": "item"} — what the shown rune belongs to (for re-validation).

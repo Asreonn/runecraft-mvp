@@ -59,7 +59,10 @@
         "pack": 1,
         "body": 1
       },
-      "pack_kinds": "tower"
+      "pack_kinds": "tower",
+      "single_guarantee": {
+        "body": 2
+      }
     },
     "runesmith": {
       "name_key": "merchant_runesmith",
@@ -85,15 +88,19 @@
         "pack": 1,
         "rune": 1
       },
-      "pack_kinds": "all"
+      "pack_kinds": "all",
+      "single_guarantee": {
+        "rune": 2
+      }
     },
     "charm_seller": {
       "name_key": "merchant_charm_seller",
       "icon": "icon_pa_echo",
       "enabled": true,
       "product_mix": {
-        "pack": 4,
-        "passive": 2
+        "pack": 3,
+        "passive": 2,
+        "rune": 1
       },
       "rarity_weights": [
         0,
@@ -109,16 +116,23 @@
       },
       "price_modifiers": {
         "pack": 1,
-        "passive": 1
+        "passive": 1,
+        "rune": 1
       },
-      "pack_kinds": "passive"
+      "pack_kinds": "passive",
+      "single_guarantee": {
+        "rune": 1
+      },
+      "legacy_single": "rune"
     },
     "pack_trader": {
       "name_key": "merchant_pack_trader",
       "icon": "icon_pk_tower_any",
       "enabled": true,
       "product_mix": {
-        "pack": 6
+        "pack": 4,
+        "body": 1,
+        "rune": 1
       },
       "rarity_weights": [
         0,
@@ -133,9 +147,16 @@
         "waves": 1
       },
       "price_modifiers": {
-        "pack": 1
+        "pack": 1,
+        "body": 1,
+        "rune": 1
       },
-      "pack_kinds": "all"
+      "pack_kinds": "all",
+      "single_guarantee": {
+        "body": 1,
+        "rune": 1
+      },
+      "legacy_single": "rune"
     },
     "artifact_keeper": {
       "name_key": "merchant_artifact_keeper",

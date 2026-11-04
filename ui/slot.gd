@@ -183,7 +183,9 @@ func _draw() -> void:
 			var ls := minf(14.0, size.x * 0.3)
 			draw_texture_rect(UISkin.tex("icon_lock"), Rect2(r.end - Vector2(ls + 3.0, ls + 3.0), Vector2(ls, ls)), false, Color(1, 1, 1, 0.7))
 	elif node != null and not conceal:
-		Icon.draw(self, well, node, game, dim, hover_t)
+		# the frame is a separate top layer: the grade light / icon stay behind it, never over the rim (user, 2026-11-04);
+		# graft marks and the tier numeral still sit above the frame
+		Icon.draw(self, well, node, game, dim, hover_t, func() -> void: draw_style_box(_frame_box(st), r))
 	elif locked:
 		var ls := minf(22.0, size.x * 0.4)
 		draw_texture_rect(UISkin.tex("icon_lock"), Rect2(r.get_center() - Vector2(ls, ls) * 0.5, Vector2(ls, ls)), false, Color(1, 1, 1, 0.55))
@@ -199,6 +201,15 @@ func _draw() -> void:
 
 
 static var _boxes: Dictionary = {}
+static var _frames: Dictionary = {}
+
+func _frame_box(st: String) -> StyleBox:
+	if not _frames.has(st):
+		var b = UISkin.box("slot5_" + st, Vector4(12, 12, 12, 12))
+		b.draw_center = false
+		_frames[st] = b
+	return _frames[st]
+
 
 
 func _box(st: String) -> StyleBox:
