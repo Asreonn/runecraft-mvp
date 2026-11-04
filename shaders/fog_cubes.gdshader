@@ -5,17 +5,14 @@ shader_type spatial;
 //   kind 0 = slab (static), 1 = border bubble (looping), 2 = reveal piece (shrinks away once),
 //   kind 3 = edge block (the border tiles themselves: heave up and down, breathe); 3..4 = the transition rings
 //   behind the border, motion 4 - kind
-// Colour: tile by tile, muted mist tones (cool grey, lavender, sage, warm) blending softly into each other, so
-// the flat slab never reads as one dead plane.
+// Colour (simple, user 2026-11-04: "remove the fog's shading, keep its render simple, a bit lighter"): one light mist
+// tone, a tiny per-tile step (one hash, no noise) so the grid still reads, sides barely darker than the top.
 render_mode unshaded, cull_back, shadows_disabled;
 
 uniform float fog_time = 0.0;
 uniform float reveal_seconds = 0.7;
-uniform vec4 tone_a : source_color = vec4(0.75, 0.78, 0.81, 1.0);   // cool grey
-uniform vec4 tone_b : source_color = vec4(0.79, 0.75, 0.83, 1.0);   // lavender grey
-uniform vec4 tone_c : source_color = vec4(0.74, 0.79, 0.74, 1.0);   // sage grey
-uniform vec4 tone_d : source_color = vec4(0.81, 0.78, 0.72, 1.0);   // warm stone grey
-uniform float side_shade = 0.78;
+uniform vec4 tone : source_color = vec4(0.86, 0.86, 0.89, 1.0);    // light mist grey
+uniform float side_shade = 0.94;
 
 varying float v_top;
 varying float v_shade;
@@ -65,21 +62,8 @@ float hash2(vec2 p) {
 	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
 }
 
-float vnoise(vec2 p) {
-	vec2 i = floor(p);
-	vec2 f = fract(p);
-	f = f * f * (3.0 - 2.0 * f);
-	return mix(mix(hash2(i), hash2(i + vec2(1, 0)), f.x), mix(hash2(i + vec2(0, 1)), hash2(i + vec2(1, 1)), f.x), f.y);
-}
-
 void fragment() {
-	// tile-by-tile colour: each 2×2 cell picks its tone from slow world noise (neighbours stay close, so the
-	// transitions are soft) plus a small per-tile step, which keeps the grid-aligned, voxel feel
 	vec2 cell = floor(v_world.xz * 0.5 + 0.5);
-	float n1 = vnoise(cell * 0.21);
-	float n2 = vnoise(cell * 0.13 + 17.0);
-	vec3 tone = mix(mix(tone_a.rgb, tone_b.rgb, smoothstep(0.25, 0.75, n1)), mix(tone_c.rgb, tone_d.rgb, smoothstep(0.25, 0.75, n1)), smoothstep(0.3, 0.7, n2));
-	tone *= 0.97 + 0.06 * hash2(cell);
-	vec3 c = tone * mix(side_shade, 1.0, v_top) * v_shade;
-	ALBEDO = c * (1.0 + 0.07 * v_edge);         // moving border blocks catch a little more light at the crest
+	vec3 c = tone.rgb * (0.985 + 0.03 * hash2(cell)) * mix(side_shade, 1.0, v_top) * v_shade;
+	ALBEDO = c * (1.0 + 0.04 * v_edge);         // moving border blocks catch a little more light at the crest
 }
