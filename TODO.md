@@ -758,7 +758,7 @@ Kullanıcı: "Codex'e önce açıklamalarını güncellemesini söyle; bitince b
 
 ## AV — Sağ panel arayüz geliştirmeleri (kullanıcı, 2026-11-05)
 Kullanıcı: "Rün slot sayısını 32'ye çıkar; armory kısmında tower ve pasif rünleri 2 katına çıkar, artifactleri de 2 katına çıkar; sağdan soldan alanı tam kullansınlar, ikonları kaldır, boşluklar even olsun. Merchant kısmında daha fazla rün slotu ekle, ileride eklenecek rünler için şimdiden yer olsun. Ana merchantta paketleri kaldıralım, burada paket alınmasın. Paketler için ikonun etrafındaki rün dekorunu çok az küçült; 'pick 1 of 2' gibi yazıları aşağıdaki isme yakın, biraz yüksekte, daha minik yazsın; kaç tane ve kaç tane seçimli olduğunu görsel olarak gösterelim — ikonun altındaki boncuktan 2'lilerde 2, 4'lülerde 4 tane; 2 seçmelilerde ikonun arkasında duplicate gibi bir silüet. Tower kısmında ileride çok tower geleceği için biraz daraltıp tek panele 4 tane sığacak şekle getir, cost ve ismini yükseklik olarak ortala. Rünlerin arkaplan ışığında etrafında siyahlık var, tam yuva boyutunda yapılmıyor; slotların frame'i ve arkaplanı farklı; arkaplan tam cell size, ışık arkaplanla aynı size'da, üstünde frame dış size'ıyla aynı."
-- [ ] AV1 Rün çantası 24 → 32 — Codex c2 `work/ui_v15/` (01:55'te kullanım sınırı açılınca başlar)
+- [ ] AV1 Rün çantası 24 → 32 — **Claude** (kullanıcı: "Dekorasyon değil, bu UI'ı sen yap demiştim, Penpot gerekiyor"; c2'ye verilen iş başlamadan durduruldu) `work/ui_v15/`
 - [ ] AV2 Cephanelik kule 8 → 16, pasif 8 → 16; artefakt satırı 8 → 16 (etkileşimsiz)
 - [ ] AV3 Izgaralar sağ panelin tam iç genişliğini kullansın, satır başı ikonları kalksın, boşluklar eşit
 - [ ] AV4 Tüccar rün ızgarası gelecekteki rünlere yer bıraksın (ör. satırda 8)
@@ -767,5 +767,14 @@ Kullanıcı: "Rün slot sayısını 32'ye çıkar; armory kısmında tower ve pa
 - [ ] AV7 Tüccar kule kartları daha dar, satırda 4; isim ve fiyat dikeyde ortalı
 - [ ] AV8 Yuva ışığı tam hücreyi doldursun: arkaplan (tam hücre) → ışık (aynı boyut) → ikon → çerçeve (aynı dış boyut, üstte); siyah halka kalmasın
 - [ ] AV9 GPU arayüz takımını HUD tasarım uzayına taşı (AU5) — aynı işte
+- [ ] AV10 Rünlerin altındaki küçük grade boncuğu kesik görünüyor → tam görünsün (Claude)
+- [ ] AV11 Kilitli yuvalar: her çantanın son 8'i kilitli (rün 24/32, kule 8/16, pasif 8/16; artefakt hariç), ileride başka yollarla açılabilir — tek açma kancası; eski kayıtta eşya kaybı yok (Claude)
+- [ ] AV12 Penpot: yuva katmanları ayrı dışa aktarım — arkaplan (tam hücre), ışık / nadirlik (aynı boyut), çerçeve (aynı dış boyut, ortası boş) (Claude)
+- [ ] AV13 Penpot: çerçeve yosunları — yatay (üst) ve alt kenar yosunları artsın, daha çok varyant (Claude)
 - Not: kör oyun testi ana kodla oynadığı için AV işi test bitene kadar ana projeye birleştirilmeyecek
+
+## AW — Dekorasyon: uzaklaşınca kaybolmasın, küçük, ızgara dışı, doğal öbekler (kullanıcı, 2026-11-05)
+Kullanıcı: "Zoomout yapınca dekorasyonlar kayboluyor, onu istemiyorum; dekorasyonları daha küçük ve offgrid yapabilir misin, daha naturalistic olsunlar — ağaç dışındaki şeyler: çiçek, çalı, rock vs.; ağaçlarla çakışmasın; grid offsetinde olmak zorunda değil, daha kümeli olabilir, örneğin çiçek kümesi ufak."
+- [~] AW1 Uzaklaşınca küçük dekorasyon gizlenmesi kaldırıldı; küçük parçalar karo içinde rastgele yer + serbest açı + %45–85 ölçek, aynı aileden 1–4 parçalık öbekler (çiçek / çalı / taş), ağaç / kaya komşusuna bakan kenarda geniş pay; karo başına ayrı tohum (harita, tüccar, kayıtlar aynı kalır) — Claude ilk uygulamayı yazdı, test / ayar / çakışma denetimleri Codex c2 `work/deco_v2/`
+
 
