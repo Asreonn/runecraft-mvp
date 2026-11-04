@@ -752,4 +752,5 @@ Kullanıcı: "Codex'e önce açıklamalarını güncellemesini söyle; bitince b
 - [~] AU1 Bütün oyuncu metinleri (rün / yetenek ipuçları, aşı açıklaması ve önizlemesi, ipuçları, tüccar / keşif / kamp / boss / harita mesajları) yeni dengeyle EN + TR doğru olsun; sayı / kural değişmez — Codex c2 `work/desc_play/`
 - [~] AU2 Kör oyuncu için tur tur oyun aracı (`tools/play_turn.gd`: yeni oyun / kayıttan devam, eylemler UI ile aynı, yalnız oyuncunun gördüğü gözlem, sisli hücre yok) + `docs/PLAYER_GUIDE.md` — Codex c2 `work/desc_play/`
 - [ ] AU3 Kör oyun testi: bağlamsız yeni bir oturum yalnız oyun içi metinler ve aracı kullanarak sıfırdan bir haritayı bitirir; ekonomi, istenen kombolarin yapılabilirliği, soket dengesi, pasifler, kule türleri, neye yöneliniyor / ne kâr getirmiyor, sayılar — AU1 + AU2 birleştirilince
+- [~] AU4 (kullanıcı: "diğer Codex de yenilendi, ona da görev ver") Büyük harita kalabalık ordu CPU'su (AP1 / AP12: adım p95 17,49 ms > 16,7; ilk dalga tepe 80 ms; 2. turun kesintisiz iz şeridi ölçülmedi) — ölç, profil çıkar, oyun sonucunu birebir koruyarak genel düzelt; hedef 3× p95 ≤ 14 ms, tepe ≤ 33 ms — Codex c1 `work/cpu_crowd/`
 
