@@ -682,6 +682,8 @@
     "fps_unlimited": "Unlimited",
     "towers": "Towers",
     "passive_pack": "Passive pack · {n} mana stone",
+    "passive_no_socket": "This tower has no passive slots.",
+    "passive_slot_missing": "That passive slot doesn't exist on this tower.",
     "passive_only": "Passive runes belong in passive slots.",
     "passive_empty": "Passive slot · drag a passive here",
     "passive_equip": "Equip passive",

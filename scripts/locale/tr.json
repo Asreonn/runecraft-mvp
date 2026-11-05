@@ -682,6 +682,8 @@
     "fps_unlimited": "Sınırsız",
     "towers": "Kuleler",
     "passive_pack": "Pasif paketi · {n} mana taşı",
+    "passive_no_socket": "Bu kulenin pasif yuvası yok.",
+    "passive_slot_missing": "Bu kulede o pasif yuvası yok.",
     "passive_only": "Pasif rünler pasif yuvalarına takılır.",
     "passive_empty": "Pasif yuvası · buraya bir pasif sürükle",
     "passive_equip": "Pasifi tak",

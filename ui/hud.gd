@@ -563,7 +563,8 @@ func _update_live(dt: float) -> void:
 		tower_mana.visible = tower_mana.text != ""
 	camp_inspector.refresh()
 	HW.set_text(toast, game.message if game.message_t > 0.0 else "")
-	toast.modulate.a = clampf(game.message_t, 0.0, 1.0)
+	# fully opaque, then a short final fade (a long partial-alpha fade shows the outline through the glyphs)
+	toast.modulate.a = clampf(game.message_t / 0.35, 0.0, 1.0)
 
 # ------------------------------------------------------------------ forwarders (public API kept on hud)
 

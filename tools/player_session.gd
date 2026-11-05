@@ -145,6 +145,9 @@ func apply(a: Variant) -> Dictionary:
 		"socket_passive":
 			if t != null and arm >= 0:
 				var slot: int = _slot(a, "slot", t.passives.size())
+				if t.passives.is_empty(): fallback = "passive_no_socket"
+				elif slot < 0: fallback = "passive_slot_missing"
+				elif not Towers.passive_ok(game.armory[arm]): fallback = "passive_only"
 				if slot >= 0: ok = game.equip_passive(t, slot, arm)
 		"unsocket_passive":
 			if t != null:

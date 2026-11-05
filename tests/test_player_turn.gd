@@ -1,6 +1,7 @@
 extends RefCounted
 const Session = preload("res://tools/player_session.gd")
 const CLI = preload("res://tools/play_turn.gd")
+const T = preload("res://ui/i18n.gd")
 func run(_g, t) -> void:
 	t.context = "player-turn"
 	var s = Session.new(t)
@@ -57,6 +58,29 @@ func run(_g, t) -> void:
 		t.check(not resumed.apply(malformed).ok, "malformed request rejected " + str(malformed))
 	resumed.close()
 	await t.process_frame
+	# AY5: a refused socket names the real reason instead of the generic "Offer unavailable."
+	var sp = Session.new(t)
+	sp.start(3)
+	var pg = sp.game
+	var bought: Dictionary = sp.apply({"type": "buy_tower", "class": "sharpshooter"})
+	var tower_slot: int = -1
+	for i in pg.armory.size():
+		if pg.armory[i] is Dictionary and pg.armory[i].has("tower"): tower_slot = i
+	var placed: Dictionary = {"ok": false}
+	for cell in pg.map.buildable:
+		if pg.cell_visible(cell):
+			placed = sp.apply({"type": "build", "armory": tower_slot, "cell": [cell.x, cell.y]})
+			if placed.ok: break
+	var built = pg.towers[pg.towers.size() - 1] if not pg.towers.is_empty() else null
+	var pid: String = str(preload("res://scripts/towers.gd").data().passives.keys()[0])
+	var free_slot: int = pg.armory.find(null)
+	pg.armory[free_slot] = {"kind": "passive", "passive": pid, "tier": 1}
+	if bought.ok and placed.ok and built != null and built.passives.is_empty():
+		var refused: Dictionary = sp.apply({"type": "socket_passive", "tower": built.tid, "slot": 0, "armory": free_slot})
+		t.check(not refused.ok and refused.reason == T.t("passive_no_socket"), "socket on a tower without passive slots names that reason", str(refused))
+	else:
+		t.check(false, "socket refusal fixture builds a socketless common tower", "%s %s" % [bought, placed])
+	sp.close()
 	# A persistent tool must not run the normal deferred map timer outside a turn/lock.
 	var travel = Session.new(t)
 	travel.start(3)

@@ -137,11 +137,15 @@ func _top_center() -> void:
 
 func _toast() -> void:
 	hud.toast = S.label("", 17, S.TEXT, "bold")
-	# centred on the whole screen (as if the right panel were not there), narrow enough to clear the tower card
-	hud.toast.anchor_left = 0.5; hud.toast.anchor_right = 0.5; hud.toast.anchor_top = 1.0; hud.toast.anchor_bottom = 1.0
-	hud.toast.offset_top = -64; hud.toast.offset_bottom = -30; hud.toast.offset_left = -470; hud.toast.offset_right = 470
+	# AU6: centred on the play area left of the right panel and wrapped inside it, so a long hint never runs under
+	# the panel; a thin outline (the old 6 px one doubled the glyphs at 0.8 design scale)
+	hud.toast.anchor_left = 0.0; hud.toast.anchor_right = 1.0; hud.toast.anchor_top = 1.0; hud.toast.anchor_bottom = 1.0
+	hud.toast.offset_left = 48; hud.toast.offset_right = -hud.PANEL_W - 24 - 48
+	hud.toast.offset_top = -92; hud.toast.offset_bottom = -30
 	hud.toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	hud.toast.add_theme_constant_override("outline_size", 6)
+	hud.toast.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+	hud.toast.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	hud.toast.add_theme_constant_override("outline_size", 3)
 	hud.toast.add_theme_color_override("font_outline_color", Color(0.06, 0.06, 0.08, 0.9))
 	hud.root.add_child(hud.toast)
 
