@@ -535,7 +535,7 @@
   },
   "start": {
    "mana": 80,
-   "mana_stone": 6,
+   "mana_stone": 18,
    "castle_hp": 20
   },
   "mana_income": {
@@ -547,12 +547,12 @@
    "rune_price_growth": 1.08,
    "rune_price_max_mult": 2.0,
    "rune_price_decay_keep": 0.5,
-   "tower_cost_base": 4,
-   "tower_cost_growth": 1.15,
+   "tower_cost_base": 8,
+   "tower_cost_growth": 1.2,
    "tower_sell_refund": 0.5,
-   "note": "Rune base x min(growth^recent_buys,2); cleared waves retain floor(buys*0.5). Tower base x min(growth^owned,3); selling refunds 50% of min(paid,rebuild). Approved growth/caps 2026-11-02.",
-   "source": "user decision + proposal values 2026-10-31",
-   "tower_price_max_mult": 3.0
+   "note": "Rune base x min(growth^recent_buys,2); cleared waves retain floor(buys*0.5). Tower base x min(growth^owned,5); selling refunds 50% of min(paid,rebuild). 2026-11-05 (user: stones piled up unused, 443 by wave 10 in the blind run): base 4->8, growth 1.15->1.2, cap x3->x5; start stones = two towers (8+10). Before: base 4, growth 1.15, cap x3, start 6.",
+   "source": "user decision 2026-11-05 (stone sink) + proposal values",
+   "tower_price_max_mult": 5.0
   },
   "wave_clear_mana": {
    "base": 65,

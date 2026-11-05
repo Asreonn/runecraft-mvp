@@ -81,9 +81,11 @@ Earlier measurement tables below describe the previous economy and are historica
 ### Shop and non-Mana income
 
 - Rune price = base (40, summon 60) × min(1.08^k, 2), with recent per-rune buys k;
-  clearing a wave retains floor(k × 0.5). Tower stone price = round(4 × min(1.15^owned, 3)).
+  clearing a wave retains floor(k × 0.5). Tower stone price = round(8 × min(1.2^owned, 5)) (2026-11-05, user: stones piled up unused;
+  was round(4 × min(1.15^owned, 3))). Merchant packs/bodies scale from it; joining a traveling
+  merchant costs 24 stones (was 12).
 - Selling refunds 50% of min(actual price paid, rebuilding after the sale), rounded down.
-- Starting resources remain 80 mana / 6 stones / 20 castle HP.
+- Starting resources: 80 mana / **18 stones** (two towers: 8 + 10; was 6) / 20 castle HP.
 - Passive income is 1.5 mana/s; a kill pays 8 mana. Clearing wave n pays 40 + 5n mana once.
 - Preparation regen is limited to the existing countdown (initial 20s, then 15s), which auto-starts
   the next wave. An early call pays **all remaining countdown × regen**, including fractions;

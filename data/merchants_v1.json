@@ -3,7 +3,7 @@
   "provisional": true,
   "recruitment": {
     "rule": "paid_join",
-    "stones": 12
+    "stones": 24
   },
   "consignment_stone_budget": "legacy_visit",
   "archetypes": {
