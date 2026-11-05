@@ -160,3 +160,32 @@ Seed 3 ölçümü için `--benchmark --waves 25` eklenir; önce sunucu oturumu
 biter, sonra aynı girdiler eski yolda ölçülür. Böylece eski yolun beklemesi
 kalıcı sürecin ömür sınırını tüketmez. Her Godot çağrısının kendi sert sınırı
 vardır; bu uzun ölçümün dış `bg.sh`/`timeout` sınırını da yeterince büyük tut.
+
+### AP12 headless CPU and outcome regression
+
+`test_crowd_cpu.gd` compares indexed traffic with the frozen pre-AP12 scanner,
+including corner/bucket boundaries, rank dissolution and forced movement. Its
+900-actor local-candidate guard is independent of host timing; its 250 ms CPU
+bound is deliberately generous.
+
+The complete 120-row replay uses the live campaign ramp and fixed 50 ms simulation
+steps at both speeds. Run it under the shared Godot lock, `nice` and a hard timeout:
+
+```bash
+bash tools/bg.sh start crowd-regression 1800 -- flock /home/asreonn/uwu/Scripts/games/godot/project-TD/work/locks/godot.lock timeout 1200 nice -n 10 env RUNE_CROWD_EXPECT=tests/fixtures/crowd_cpu_outcomes.json bash tools/crowd_cpu_probe.sh tests/artifacts/cpu_crowd/regression.json
+bash tools/bg.sh wait crowd-regression 1750
+```
+
+The checked-in outcome fixture records the original round-2 code: all event
+counters, real damage, kills/leaks, membership observations, step count and a
+SHA256 of every step's actors/events. Equality is exact. The additional CPU guard
+uses p95 <= 50 ms / max <= 150 ms after the map's first step. The product target
+(p95 <= 14 ms / max <= 33 ms at 3x) is reported separately in
+`tests/artifacts/cpu_crowd/equality.json`. This is process wall time, including
+manual VFX callbacks and HUD work, with no rendered/GPU acceptance.
+
+`RUNE_CROWD_BUILD` / `RUNE_CROWD_WAVE` select diagnostic subsets;
+`RUNE_CROWD_RESUME=1` resumes completed rows, and `RUNE_CROWD_SCAN=1` selects
+the frozen scanner for baseline diagnostics. The normal equality command requires
+all 120 rows. Never refresh the outcome fixture merely to hide a regression;
+intentional balance changes need their own reviewed baseline update.

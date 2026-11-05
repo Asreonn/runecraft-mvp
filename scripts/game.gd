@@ -446,6 +446,7 @@ func _process(real_dt: float) -> void:
 	# Preparation income ends with the countdown. Early calls pay its unused part.
 	mana += mana_regen * (minf(dt, maxf(0.0, countdown)) if wave_state == "build" else dt)
 	_waves(dt)
+	if lanes.has_method("begin_step"): lanes.begin_step()
 	var movers := enemies.duplicate()
 	movers.sort_custom(func(a, b): return a.s > b.s)
 	for e in movers:
@@ -466,6 +467,7 @@ func _process(real_dt: float) -> void:
 	combat.minis.step(dt)
 	for t in towers:
 		t.step(dt)
+	if lanes.has_method("end_step"): lanes.end_step()
 	_cleanup_dead()
 	_update_ghost()
 

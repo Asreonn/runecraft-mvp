@@ -15,6 +15,54 @@ var corner_at: Dictionary = {}
 var serial := 0
 var rank_serial := 0
 
+# A step-local route broad phase. clear_at's exact world-space predicate is unchanged.
+# Outside game._process (fixtures, direct spawns and VFX callbacks), use the live scan.
+var _indexed := false
+var _route_buckets: Dictionary = {}
+var _rank_members: Dictionary = {}
+var _sweep_actor
+var _sweep_s := PackedFloat64Array()
+var _sweep_positions: Array[Vector2] = []
+var _sweep_clearance2 := PackedFloat64Array()
+
+func begin_step() -> void:
+	_route_buckets.clear()
+	_rank_members.clear()
+	for e in game.enemies:
+		if not e.alive or e.leaked:
+			continue
+		var bucket := floori(e.s)
+		if not _route_buckets.has(bucket): _route_buckets[bucket] = []
+		_route_buckets[bucket].append(e)
+		if e.has_meta("army_rank"):
+			var rank: int = int(e.get_meta("army_rank"))
+			if not _rank_members.has(rank): _rank_members[rank] = []
+			_rank_members[rank].append(e)
+	_indexed = true
+
+func end_step() -> void:
+	_indexed = false
+	_route_buckets.clear()
+	_rank_members.clear()
+
+func _relocate(e, previous_s: float) -> void:
+	if not _indexed or floori(previous_s) == floori(e.s):
+		return
+	var old: Array = _route_buckets.get(floori(previous_s), [])
+	old.erase(e)
+	var bucket := floori(e.s)
+	if not _route_buckets.has(bucket): _route_buckets[bucket] = []
+	_route_buckets[bucket].append(e)
+
+func _near_route(s: float) -> Array:
+	if not _indexed:
+		return game.enemies
+	var candidates: Array = []
+	# Includes both ends of the original abs(other.s - s) <= 1.5 test.
+	for bucket in range(floori(s - 1.5), floori(s + 1.5) + 1):
+		candidates.append_array(_route_buckets.get(bucket, []))
+	return candidates
+
 ## A whole rank leaves together. The small lateral clearance lets sequential movement
 ## turn through a corner without adjacent circumscribed footprints pinning one another.
 static func rank_offset(kind: String) -> float:
@@ -70,12 +118,20 @@ static func gap(a, b) -> float:
 
 func clear_at(e, s: float, offset: float) -> bool:
 	var p := position_at(s, offset)
-	for other in game.enemies:
+	if _indexed and _sweep_actor == e:
+		for i in _sweep_s.size():
+			if absf(_sweep_s[i] - s) > 1.5: continue
+			var at: Vector2 = _sweep_positions[i]
+			if Vector2(p.x - at.x, p.z - at.y).length_squared() < _sweep_clearance2[i]:
+				return false
+		return true
+	var own_radius := radius(e.kind)
+	for other in _near_route(s):
 		if (e is Object and other == e) or not other.alive or other.leaked or other.navigation == null:
 			continue
 		if absf(other.s - s) > 1.5:
 			continue
-		var separation := (gap(e, other) - 0.00001) * 2.0
+		var separation := (maxf(MIN_GAP, own_radius + radius(other.kind) + 0.02) - 0.00001) * 2.0
 		if Vector2(p.x - other.position.x, p.z - other.position.z).length_squared() < separation * separation:
 			return false
 	return true
@@ -106,7 +162,8 @@ func advance(e, distance: float) -> float:
 		var cohesive := true
 		var speed: float = e.speed_factor(game.now)
 		var members := []
-		for other in game.enemies:
+		var peers: Array = _rank_members.get(int(e.get_meta("army_rank")), []) if _indexed else game.enemies
+		for other in peers:
 			if other.alive and not other.leaked and other.get_meta("army_rank", -1) == e.get_meta("army_rank"):
 				members.append(other)
 				tail = minf(tail, other.s)
@@ -120,6 +177,21 @@ func advance(e, distance: float) -> float:
 			distance = minf(distance, maxf(0.0, tail + distance - e.s))
 	elif distance < 0.0:
 		e.remove_meta("army_rank")
+	if _indexed:
+		# Other actors do not move during this synchronous sweep. Reuse one
+		# conservative candidate set for all substeps and binary-search probes.
+		_sweep_actor = e
+		_sweep_s.clear()
+		_sweep_positions.clear()
+		_sweep_clearance2.clear()
+		var own_radius := radius(e.kind)
+		for bucket in range(floori(minf(start, start + distance) - 1.5), floori(maxf(start, start + distance) + 1.5) + 1):
+			for other in _route_buckets.get(bucket, []):
+				if other == e or not other.alive or other.leaked or other.navigation == null: continue
+				_sweep_s.append(other.s) # Float64: keep the live route predicate's exact precision.
+				_sweep_positions.append(Vector2(other.position.x, other.position.z))
+				var separation := (maxf(MIN_GAP, own_radius + radius(other.kind) + 0.02) - 0.00001) * 2.0
+				_sweep_clearance2.append(separation * separation)
 	var steps := maxi(1, ceili(absf(distance) / 0.06))
 	var step := distance / steps
 	for i in steps:
@@ -136,6 +208,11 @@ func advance(e, distance: float) -> float:
 			e.s = lerpf(e.s, next, low)
 			break
 		e.s = next
+	_sweep_actor = null
+	_sweep_s.clear()
+	_sweep_positions.clear()
+	_sweep_clearance2.clear()
+	_relocate(e, start)
 	return absf(e.s - start)
 
 ## Billboards use a compact fixed width. If projection aligns neighbours, lift the later bar just enough.
