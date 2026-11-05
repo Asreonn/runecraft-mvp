@@ -758,19 +758,19 @@ Kullanıcı: "Codex'e önce açıklamalarını güncellemesini söyle; bitince b
 
 ## AV — Sağ panel arayüz geliştirmeleri (kullanıcı, 2026-11-05)
 Kullanıcı: "Rün slot sayısını 32'ye çıkar; armory kısmında tower ve pasif rünleri 2 katına çıkar, artifactleri de 2 katına çıkar; sağdan soldan alanı tam kullansınlar, ikonları kaldır, boşluklar even olsun. Merchant kısmında daha fazla rün slotu ekle, ileride eklenecek rünler için şimdiden yer olsun. Ana merchantta paketleri kaldıralım, burada paket alınmasın. Paketler için ikonun etrafındaki rün dekorunu çok az küçült; 'pick 1 of 2' gibi yazıları aşağıdaki isme yakın, biraz yüksekte, daha minik yazsın; kaç tane ve kaç tane seçimli olduğunu görsel olarak gösterelim — ikonun altındaki boncuktan 2'lilerde 2, 4'lülerde 4 tane; 2 seçmelilerde ikonun arkasında duplicate gibi bir silüet. Tower kısmında ileride çok tower geleceği için biraz daraltıp tek panele 4 tane sığacak şekle getir, cost ve ismini yükseklik olarak ortala. Rünlerin arkaplan ışığında etrafında siyahlık var, tam yuva boyutunda yapılmıyor; slotların frame'i ve arkaplanı farklı; arkaplan tam cell size, ışık arkaplanla aynı size'da, üstünde frame dış size'ıyla aynı."
-- [ ] AV1 Rün çantası 24 → 32 — **Claude** (kullanıcı: "Dekorasyon değil, bu UI'ı sen yap demiştim, Penpot gerekiyor"; c2'ye verilen iş başlamadan durduruldu) `work/ui_v15/`
-- [ ] AV2 Cephanelik kule 8 → 16, pasif 8 → 16; artefakt satırı 8 → 16 (etkileşimsiz)
-- [ ] AV3 Izgaralar sağ panelin tam iç genişliğini kullansın, satır başı ikonları kalksın, boşluklar eşit
-- [ ] AV4 Tüccar rün ızgarası gelecekteki rünlere yer bıraksın (ör. satırda 8)
-- [ ] AV5 Kale (ana) tüccarında paket yok; gezgin tüccarlar paket satmaya devam eder
-- [ ] AV6 Paket kartı: ikon çevresi rün dekoru çok az küçük (~%6–8); "pick K of N" ismin hemen üstünde, küçük yazı; seçenek sayısı ikon altında N boncuk; 2 seçmeli pakette ikonun arkasında silik ikinci silüet
-- [ ] AV7 Tüccar kule kartları daha dar, satırda 4; isim ve fiyat dikeyde ortalı
-- [ ] AV8 Yuva ışığı tam hücreyi doldursun: arkaplan (tam hücre) → ışık (aynı boyut) → ikon → çerçeve (aynı dış boyut, üstte); siyah halka kalmasın
+- [x] AV1 (kullanıcı düzeltmesi: eklenen 8 yuva kaldırıldı, çanta **24** kalıyor) Rün çantası 24 → 32 — **Claude** (kullanıcı: "Dekorasyon değil, bu UI'ı sen yap demiştim, Penpot gerekiyor"; c2'ye verilen iş başlamadan durduruldu) `work/ui_v15/`
+- [~] AV2 Cephanelik kule 8 → 16, pasif 8 → 16 (pasif rünler rünlerin hemen altında, sonra kuleler; "Armory" başlığı yok); artefakt satırı 8 → 16 (etkileşimsiz) — `work/ui_v15`'te hazır, birleştirilmedi
+- [~] AV3 Izgaralar sağ panelin tam iç genişliğini kullansın, satır başı ikonları kalksın, boşluklar eşit — `work/ui_v15`'te hazır, birleştirilmedi
+- [~] AV4 Tüccar rün ızgarası gelecekteki rünlere yer bıraksın (ör. satırda 8) — `work/ui_v15`'te hazır, birleştirilmedi
+- [~] AV5 Kale (ana) tüccarında paket yok; gezgin tüccarlar paket satmaya devam eder — `work/ui_v15`'te hazır, birleştirilmedi
+- [~] AV6 Paket kartı: ikon çevresi rün dekoru çok az küçük (~%6–8); "pick K of N" ismin hemen üstünde, küçük yazı; seçenek sayısı ikon altında N boncuk; 2 seçmeli pakette ikonun arkasında silik ikinci silüet — `work/ui_v15`'te hazır, birleştirilmedi
+- [~] AV7 Tüccar kule kartları daha dar, satırda 4; isim ve fiyat dikeyde ortalı — `work/ui_v15`'te hazır, birleştirilmedi
+- [~] AV8 Yuva ışığı tam hücreyi doldursun: arkaplan (tam hücre) → ışık (aynı boyut) → ikon → çerçeve (aynı dış boyut, üstte); siyah halka kalmasın — `work/ui_v15`'te hazır, birleştirilmedi
 - [ ] AV9 GPU arayüz takımını HUD tasarım uzayına taşı (AU5) — aynı işte
-- [ ] AV10 Rünlerin altındaki küçük grade boncuğu kesik görünüyor → tam görünsün (Claude)
-- [ ] AV11 Kilitli yuvalar: her çantanın son 8'i kilitli (rün 24/32, kule 8/16, pasif 8/16; artefakt hariç), ileride başka yollarla açılabilir — tek açma kancası; eski kayıtta eşya kaybı yok (Claude)
-- [ ] AV12 Penpot: yuva katmanları ayrı dışa aktarım — arkaplan (tam hücre), ışık / nadirlik (aynı boyut), çerçeve (aynı dış boyut, ortası boş) (Claude)
-- [ ] AV13 Penpot: çerçeve yosunları — yatay (üst) ve alt kenar yosunları artsın, daha çok varyant (Claude)
+- [~] AV10 (kontrol edilecek) Rünlerin altındaki küçük grade boncuğu kesik görünüyor → tam görünsün (Claude)
+- [~] AV11 Kilitli yuvalar: her çantanın son 8'i kilitli (rün 24/32, kule 8/16, pasif 8/16; artefakt hariç), ileride başka yollarla açılabilir — tek açma kancası; eski kayıtta eşya kaybı yok (Claude) — `work/ui_v15`'te hazır, birleştirilmedi
+- [~] AV12 Penpot: yuva katmanları ayrı dışa aktarım — arkaplan (tam hücre), ışık / nadirlik (aynı boyut), çerçeve (aynı dış boyut, ortası boş) (Claude) — `work/ui_v15`'te hazır, birleştirilmedi
+- [~] AV13 (Penpot'ta çizildi ve dışa aktarıldı; koda bağlanmadı: `ui/stone_decor.gd` hâlâ moss14) Penpot: çerçeve yosunları — yatay (üst) ve alt kenar yosunları artsın, daha çok varyant (Claude)
 - Not: kör oyun testi ana kodla oynadığı için AV işi test bitene kadar ana projeye birleştirilmeyecek
 
 ## AW — Dekorasyon: uzaklaşınca kaybolmasın, küçük, ızgara dışı, doğal öbekler (kullanıcı, 2026-11-05)
@@ -801,5 +801,5 @@ Kullanıcı: "Başlatma; mana taşı harcamalarını arttır, başta iki kulelik
 - [x] AZ2 Kule fiyatı round(4 × min(1,15ⁿ, 3)) → **round(8 × min(1,2ⁿ, 5))**: ilk 12 kule 103 → 288 taş (8, 10, 12, 14, 17, 20, 24, 29, 34, 40, 40, 40); tüccar paket / gövde fiyatları bu tabandan türediği için 2 katına çıktı; gezgin tüccara katılım 12 → 24 taş
 - [x] AZ3 Başlangıç taşı 6 → **18** (iki kule: 8 + 10)
 - [x] AZ4 Tek kaynak `data/rune_mechanics_v1.json` (Python aynı dosyayı okur) + `data/merchants_v1.json`; DECISIONS güncel; testler: Godot 9180/9180, Python mekanik 203/203 + derleyici paritesi 2185/2185 geçti
-- [ ] AZ5 Öldürme başına taş geliri (normal/hızlı 1, iri 3, boss 10) değişmedi — kör test yeniden oynanınca 10. dalgadaki birikim ölçülecek; hâlâ fazlaysa gelir de düşürülecek
+- [x] AZ5 Öldürme başına taş geliri (normal/hızlı 1, iri 3, boss 10) **aynı kalacak** (kullanıcı kararı, 2026-11-05); birikim yalnız harcama tarafıyla çözülüyor — kör test yeniden oynanınca 10. dalgadaki birikim ölçülecek
 
