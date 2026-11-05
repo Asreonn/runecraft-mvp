@@ -518,7 +518,7 @@ func _update_live(dt: float) -> void:
 	shown_stones = lerpf(shown_stones, float(game.stones), clampf(dt * 8.0, 0.0, 1.0)) if dt > 0 else float(game.stones)
 	status.update_counters(shown_mana, shown_stones)
 	var shown_wave: int = game.wave + 1 if game.wave_state == "build" else maxi(game.wave, 1)
-	var plaque_text: String = T.t("campaign_plaque", {"map": game.campaign.run.map_index, "wave": shown_wave}) + (" · " + T.t("campaign_boss") if game.campaign.boss_wave(shown_wave) else "") if game.wave_state != "lost" else T.t("lost")
+	var plaque_text: String = T.t("campaign_plaque", {"map": int(game.campaign.run.map_index), "wave": shown_wave}) + (" · " + T.t("campaign_boss") if game.campaign.boss_wave(shown_wave) else "") if game.wave_state != "lost" else T.t("lost")
 	if wave_lbl.text != plaque_text:
 		wave_lbl.clip_text = true
 		wave_lbl.custom_minimum_size.x = 170.0

@@ -86,6 +86,7 @@ func run(g, t) -> void:
 	var saved: Dictionary = g.serialize()
 	var path: Array = g.map.path.duplicate()
 	t.check(g.restore(saved) and g.map.path == path and int(g.campaign.run.map_index) == 2, "v8 reload retains map index/seed and deterministic geometry")
+	t.check(g.restore(JSON.parse_string(JSON.stringify(saved))) and g.campaign.run.map_index is int and g.campaign.run.seed is int, "a JSON reload keeps map index and seed integers (no \"Map 1.0\" plaque)")
 	var samples: Array = [{"index": 2, "seed": g.seed_value, "nodes": t.get_node_count(), "orphans": Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT), "memory": OS.get_static_memory_usage(), "rebuild_ms": g.campaign.rebuild_ms, "generation_ms": g.campaign.generation_ms, "terrain_ms": g.campaign.terrain_ms, "max_terrain_slice_ms": g.campaign.max_terrain_slice_ms}]
 	for index in range(3, 5):
 		old_nodes = g._world_nodes.duplicate() + g.camps.nodes + g.merchants.stalls.values()

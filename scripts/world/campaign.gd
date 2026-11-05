@@ -64,3 +64,6 @@ static func check_blob(blob: Variant) -> bool:
 func restore(blob: Dictionary) -> void:
 	# v1-v7 saves retain every item/currency on their existing map; only a future victory clears it.
 	run = blob.duplicate(true) if not blob.is_empty() else {"seed": game.seed_value, "map_index": 1, "carry": {"mana": game.mana, "stones": game.stones, "artifacts": []}}
+	# JSON loads every number as a float; keep the integer fields integers (the plaque showed "Map 1.0" after a load)
+	run.seed = int(run.get("seed", game.seed_value))
+	run.map_index = int(run.get("map_index", 1))
