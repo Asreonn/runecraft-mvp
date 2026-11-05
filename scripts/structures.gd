@@ -1,0 +1,488 @@
+extends RefCounted
+## One data registry, one persistent transaction/decision protocol for optional map content.
+const T = preload("res://ui/i18n.gd")
+const Towers = preload("res://scripts/towers.gd")
+const Dressing = preload("res://scripts/structure_dressing.gd")
+static var _data: Dictionary = {}
+var game
+var dressing
+var local_meta: Dictionary = {"bosses": {}, "shown": [], "decision": {}}
+
+static func data() -> Dictionary:
+	if _data.is_empty():
+		_data = JSON.parse_string(FileAccess.get_file_as_string("res://data/structures_v1.json"))
+	return _data
+
+## Future artifacts set campaign.run.modifiers[feature] = true. No artifact engine is implied.
+static func feature_active(feature: String, modifiers: Dictionary = {}) -> bool:
+	return bool(modifiers.get(feature, data().get(feature, {}).get("enabled", false)))
+
+func feature_enabled(feature: String) -> bool:
+	return feature_active(feature, game.campaign.run.get("modifiers", {}))
+
+func is_seraph(p: Dictionary) -> bool:
+	var saved: Dictionary = game.world_rt.content.get(str(p.id), {}) if game.world_rt != null else {}
+	return feature_enabled("seraph") and bool(saved.get("seraph", p.get("seraph", false)))
+
+func _init(g) -> void:
+	game = g
+
+func setup() -> void:
+	local_meta = {"bosses": {}, "shown": [], "decision": {}}
+	dressing = Dressing.new()
+	dressing.setup(game)
+	meta()
+	for p in game.map.get("pois", []):
+		if data().kinds.has(str(p.kind)): state(str(p.id))
+	refresh()
+
+func dispose() -> void:
+	if is_open(): game.set_menu_pause(false)
+	if dressing != null: dressing.dispose()
+
+func meta() -> Dictionary:
+	if game.world_rt == null: return local_meta
+	if not game.world_rt.content.has("_structures"):
+		game.world_rt.content["_structures"] = {"bosses": {}, "shown": [], "decision": {}}
+	return game.world_rt.content._structures
+
+func poi(id: String) -> Dictionary:
+	for p in game.map.get("pois", []):
+		if str(p.id) == id and data().kinds.has(str(p.kind)): return p
+	return {}
+
+func state(id: String) -> Dictionary:
+	if game.world_rt == null or poi(id).is_empty(): return {}
+	if not game.world_rt.content.has(id):
+		game.world_rt.content[id] = {"used": false, "vanished": false, "seraph": bool(poi(id).get("seraph", false)), "seraph_result": "", "rights": int(data().seraph.normal_rights), "depth": 0, "paid": false, "offers": [], "pending": [], "history": []}
+	return game.world_rt.content[id]
+
+func is_open() -> bool:
+	return not meta().decision.is_empty()
+
+func at_cell(cell: Vector2i) -> String:
+	if dressing == null: return ""
+	return dressing.at_cell(cell)
+
+func refresh() -> void:
+	if dressing != null: dressing.refresh()
+	if game.hud != null and game.hud.structure_decision != null:
+		game.hud.structure_decision.refresh()
+
+func _changed() -> void:
+	refresh()
+	game.changed.emit()
+
+func _open(d: Dictionary) -> void:
+	if game.hud != null and game.hud.menu_open: game.hud.close_menu()
+	meta().decision = d
+	game.set_menu_pause(true)
+	_changed()
+
+func _close() -> void:
+	meta().decision = {}
+	game.set_menu_pause(false)
+	_changed()
+	# The final camp's reveal is resolved before the normal map transition.
+	if game.wave_state == "build" and game.wave >= game.camps.last_wave():
+		game.complete_map()
+
+func restore() -> void:
+	if is_open(): game.set_menu_pause(true)
+	refresh()
+
+func hidden_candidates(exclude: String = "") -> Array:
+	var out: Array = []
+	for p in game.map.get("pois", []):
+		if not data().kinds.has(str(p.kind)) or str(p.id) == exclude or game.cell_visible(p.cell): continue
+		var s := state(str(p.id))
+		if not s.used and not s.vanished and str(p.id) not in meta().shown: out.append(p)
+	return out
+
+func _rng(id: String, stream: String) -> RandomNumberGenerator:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash("%s/%s/%s/structures_v1" % [game.seed_value, id, stream])
+	return rng
+
+func _offers(id: String, stream: String) -> Array:
+	var candidates := hidden_candidates(id)
+	var rng := _rng(id, stream)
+	# Shuffle locally, then stable distinct-kind priority. Never touch the shared world/combat RNG.
+	for i in range(candidates.size() - 1, 0, -1):
+		var j := rng.randi_range(0, i)
+		var hold = candidates[i]; candidates[i] = candidates[j]; candidates[j] = hold
+	var picked: Array = []
+	var kinds: Array = []
+	for p in candidates:
+		if p.kind not in kinds:
+			picked.append(str(p.id)); kinds.append(p.kind)
+		if picked.size() >= int(data().reveal.offered): break
+	for p in candidates:
+		if picked.size() >= int(data().reveal.offered): break
+		if str(p.id) not in picked: picked.append(str(p.id))
+	for target in picked:
+		meta().shown.append(target)
+	return picked
+
+func after_camp(boss_wave: int) -> bool:
+	if not feature_enabled("boss_reveal") or game.world_rt == null or not game.campaign.boss_wave(boss_wave): return false
+	var key := str(boss_wave)
+	if meta().bosses.has(key): return is_open()
+	var offers := _offers("", "boss_" + key)
+	meta().bosses[key] = {"offers": offers, "picked": ""}
+	if offers.is_empty(): return false
+	_open({"mode": "reveal", "boss": key, "offers": offers})
+	return true
+
+func _reveal(id: String) -> bool:
+	var p := poi(id)
+	if p.is_empty() or game.cell_visible(p.cell) or state(id).used: return false
+	var cells = game.world_rt.vis.reveal_disk(Vector2(p.cell), float(data().reveal.radius))
+	game.world_rt._on_revealed(cells)
+	return true
+
+func interact(id: String) -> bool:
+	var p := poi(id)
+	if is_open() or p.is_empty() or not game.cell_visible(p.cell) or not game.merchants.pending.is_empty(): return false
+	var s := state(id)
+	if s.used or s.vanished: return false
+	if is_seraph(p) and s.seraph_result == "":
+		_open({"mode": "seraph", "poi": id})
+	else:
+		_enter(id)
+	return true
+
+func _tribe_offers(id: String) -> void:
+	var s := state(id)
+	s.offers = s.offers.filter(func(target):
+		var q := poi(str(target))
+		return not q.is_empty() and not game.cell_visible(q.cell) and not state(str(target)).used)
+	if s.offers.is_empty() and int(s.rights) > 0: s.offers = _offers(id, "tribe_%d" % int(s.rights))
+
+func _enter(id: String) -> void:
+	var p := poi(id)
+	var s := state(id)
+	if p.kind == "tribe": _tribe_offers(id)
+	_open({"mode": "structure", "poi": id})
+
+func _curse_candidates() -> Array:
+	var out: Array = []
+	for id in data().curses:
+		var c: Dictionary = data().curses[id]
+		if game.structure_run.curses.count(id) >= int(c.max_stacks): continue
+		if c.axis == "inventory":
+			var limit: int = game.inventory_limit() - int(c.locked_slots)
+			var safe: bool = limit >= 0 and game.unplaced_runes.is_empty() and game.craft.base == null and game.craft.output == null and game.craft.pending.is_empty()
+			for i in range(maxi(0, limit), game.inventory.size()):
+				if game.inventory[i] != null: safe = false
+			if not safe: continue
+		out.append(id)
+	return out
+
+func modifier(axis: String) -> float:
+	var m := 1.0
+	for id in game.structure_run.curses:
+		var c: Dictionary = data().curses[id]
+		if c.axis == axis: m *= float(c.get("multiplier", 1.0))
+	return m
+
+func locked_slots() -> int:
+	var n := 0
+	for id in game.structure_run.curses:
+		var c: Dictionary = data().curses[id]
+		if c.axis == "inventory": n += int(c.locked_slots)
+	return n
+
+func seraph_text() -> String:
+	var win: int = roundi(float(data().seraph.win_chance) * 100.0)
+	return T.t("structure_seraph", {"win": win, "loss": 100 - win})
+
+func curse_name(id: String) -> String:
+	var cfg: Dictionary = data().curses[id]
+	var n: int = int(cfg.locked_slots) if cfg.axis == "inventory" else roundi(absf(float(cfg.multiplier) - 1.0) * 100.0)
+	return T.t("structure_curse_" + id, {"n": n})
+
+func apply_curse(id: String) -> void:
+	game.structure_run.curses.append(id)
+	game.castle_max = maxi(1, roundi(float(game.spec.economy.start.castle_hp) * modifier("castle")))
+	game.castle_hp = mini(game.castle_hp, game.castle_max)
+	game.store.invalidate()
+
+func _altar_targets() -> Array:
+	var out: Array = []
+	if "blessing" not in data().altar.options: return out
+	for i in game.inventory.size():
+		var n = game.inventory[i]
+		if n != null and not n.get("blessed", false): out.append({"inventory": i})
+	for tower in game.towers:
+		if tower.rune != null and not tower.rune.get("blessed", false): out.append({"tower": tower.tid})
+	return out
+
+func _target(t: Dictionary):
+	if t.has("inventory"):
+		var i := int(t.inventory)
+		return game.inventory[i] if i >= 0 and i < game.inventory.size() else null
+	for tower in game.towers:
+		if tower.tid == int(t.get("tower", -1)): return tower.rune
+	return null
+
+func _roll_reward(id: String, ordinal: String, kind: String = "") -> Dictionary:
+	var rng := _rng(id, ordinal)
+	if kind == "":
+		var pool: Array = data().pools[str(poi(id).kind)]
+		kind = str(pool[Towers.weighted(rng, pool.map(func(x): return x.weight))].kind)
+	var out := {"kind": kind}
+	var cfg: Dictionary = data().rewards[kind]
+	if cfg.has("amount"): out.amount = int(cfg.amount)
+	match kind:
+		"rune":
+			var ids: Array = game.spec.runes.keys()
+			out.item = {"rune": ids[rng.randi_range(0, ids.size() - 1)], "grade": int(cfg.grade), "grafts": {}}
+		"passive":
+			var ids: Array = Towers.data().passives.keys()
+			out.item = {"passive": ids[rng.randi_range(0, ids.size() - 1)], "tier": int(cfg.tier)}
+		"body":
+			var ids: Array = Towers.data().classes.keys()
+			out.item = {"tower": ids[rng.randi_range(0, ids.size() - 1)], "rarity": cfg.rarity, "rolls": Towers.roll_stats(game.seed_value, int(rng.randi()), str(cfg.rarity))}
+	return out
+
+func _room(rewards: Array) -> bool:
+	var runes := 0
+	var bodies := 0
+	var passives := 0
+	for reward in rewards:
+		match str(reward.kind):
+			"rune": runes += 1
+			"body": bodies += 1
+			"passive": passives += 1
+	return game.inv_free_slots() >= runes and game.armory_free_slots("tower") >= bodies and game.armory_free_slots("passive") >= passives and game.armory.count(null) >= bodies + passives + game.merchants.reserved_slots()
+
+func _grant(rewards: Array, id: String) -> void:
+	for reward in rewards:
+		match str(reward.kind):
+			"mana": game.mana += int(reward.amount)
+			"stones": game.stones += int(reward.amount)
+			"trap": game.mana = maxf(0.0, game.mana - int(reward.amount))
+			"rune": game.store.put(reward.item)
+			"body", "passive": game.store.put_armory(reward.item)
+			"artifact_token": game.structure_run.artifact_tokens.append({"map_seed": game.seed_value, "poi": id, "depth": state(id).depth + 1})
+
+func _spend_right(id: String) -> void:
+	var s := state(id)
+	s.rights = maxi(0, int(s.rights) - 1)
+	if int(s.rights) == 0: s.used = true
+
+func _receipt(id: String, lines: Array) -> void:
+	_open({"mode": "receipt", "poi": id, "lines": lines})
+
+func _reward_name(r: Dictionary) -> String:
+	if r.has("item"):
+		if r.kind == "rune": return "%s G%d" % [game.rl.rune_name(str(r.item.rune)), int(r.item.grade)]
+		if r.kind == "passive": return T.t("structure_reward_passive") + " · " + T.t("passive_" + str(r.item.passive))
+		return T.t("structure_reward_body") + " · " + T.t("class_" + str(r.item.tower))
+	return T.t("structure_reward_" + str(r.kind), {"n": r.get("amount", "")})
+
+func choose(index: int) -> bool:
+	if not is_open(): return false
+	var d: Dictionary = meta().decision
+	var view := decision_view()
+	if index < 0 or index >= view.options.size() or bool(view.options[index].get("disabled", false)): return false
+	if d.mode == "reveal":
+		var id: String = str(d.offers[index])
+		if not _reveal(id): return false
+		meta().bosses[d.boss].picked = id
+		_close()
+		return true
+	var id: String = str(d.poi)
+	var p := poi(id)
+	var s := state(id)
+	if d.mode == "receipt":
+		if s.used: _close()
+		else: _enter(id)
+		return true
+	if d.mode == "seraph":
+		if p.kind == "tribe":
+			if hidden_candidates(id).is_empty() or game.stones < int(data().tribe.stones_cost): return false
+			game.stones -= int(data().tribe.stones_cost)
+			s.paid = true
+		# Exactly one immutable per-POI stream; persisted before any reward operation.
+		if s.seraph_result == "":
+			s.seraph_result = "win" if _rng(id, "seraph").randf() < float(data().seraph.win_chance) else "loss"
+			s.rights = int(data().seraph.win_rights) if s.seraph_result == "win" else 0
+		if s.seraph_result == "loss":
+			s.used = true; s.vanished = true
+			_receipt(id, [T.t("structure_seraph_loss")])
+		else: _enter(id)
+		return true
+	match str(data().kinds[p.kind].handler):
+		"tribe":
+			var target: String = str(s.offers[index])
+			if not s.paid and game.stones < int(data().tribe.stones_cost): return false
+			if not _reveal(target): return false
+			if not s.paid:
+				game.stones -= int(data().tribe.stones_cost); s.paid = true
+			s.offers.remove_at(index)
+			_spend_right(id)
+			if not s.used: _tribe_offers(id)
+			if s.offers.is_empty(): s.used = true
+			if s.used: _close()
+			else: _changed()
+		"altar":
+			var target: Dictionary = d.targets[index]
+			var rune = _target(target)
+			var curses := _curse_candidates()
+			if rune == null or rune.get("blessed", false) or curses.is_empty(): return false
+			var curse: String = str(curses[_rng(id, "curse_%d" % int(s.rights)).randi_range(0, curses.size() - 1)])
+			if not game.rl.bless(rune): return false
+			apply_curse(curse)
+			for tower in game.towers:
+				if target.has("tower") and tower.tid == int(target.tower): tower.set_rune(rune)
+			game.store.invalidate()
+			_spend_right(id)
+			_receipt(id, [T.t("structure_blessed"), curse_name(curse)])
+		"caravan", "cave", "runestone":
+			var cost := 0.0
+			if p.kind == "cave": cost = float(data().cave.depth_costs[int(s.depth)])
+			if game.mana < cost: return false
+			if s.pending.is_empty():
+				var count: int = int(s.rights) if p.kind != "runestone" else 1
+				for n in count:
+					var kind: String = str(data().pools.runestone[index]) if p.kind == "runestone" else ""
+					s.pending.append(_roll_reward(id, "%s/%s/%s" % [int(s.depth), int(s.rights), n], kind))
+			if not _room(s.pending):
+				game.notify(T.t("structure_full")); _changed(); return false
+			game.mana -= cost
+			_grant(s.pending, id)
+			var lines: Array = s.pending.map(func(r): return _reward_name(r))
+			s.history.append({"depth": s.depth, "cost": cost, "rewards": s.pending.duplicate(true)})
+			s.pending = []
+			if p.kind == "cave":
+				s.depth = int(s.depth) + 1
+				if int(s.depth) >= data().cave.depth_costs.size(): s.used = true
+			elif p.kind == "caravan": s.used = true
+			else: _spend_right(id)
+			_receipt(id, lines)
+		_:
+			return false
+	_changed()
+	return true
+
+func cancel() -> bool:
+	if not is_open(): return false
+	var d: Dictionary = meta().decision
+	if d.mode in ["reveal", "receipt"]: return false
+	if d.mode == "structure" and poi(str(d.poi)).kind == "cave": state(str(d.poi)).used = true
+	_close()
+	return true
+
+## Public allowlisted view: reveal offers expose names only, never coordinates/IDs or hidden outcomes.
+func decision_view() -> Dictionary:
+	if not is_open(): return {}
+	var d: Dictionary = meta().decision
+	var out := {"title": T.t("structure_reveal"), "line": T.t("structure_reveal_line"), "options": [], "cancel": false}
+	if d.mode == "reveal":
+		for id in d.offers:
+			out.options.append({"label": T.t("structure_" + str(poi(str(id)).kind))})
+		return out
+	var id: String = str(d.poi)
+	var p := poi(id)
+	var s := state(id)
+	out.title = T.t("structure_" + str(p.kind))
+	out.line = T.t("structure_line_" + str(p.kind), {"mult": data().blessing.multiplier})
+	out.cancel = d.mode != "receipt"
+	if d.mode == "seraph":
+		out.line = seraph_text()
+		out.options.append({"label": T.t("structure_try"), "icon": "seal8", "disabled": p.kind == "tribe" and (hidden_candidates(id).is_empty() or game.stones < int(data().tribe.stones_cost)), "cost": T.t("structure_stones_cost", {"n": int(data().tribe.stones_cost)}) if p.kind == "tribe" else ""})
+		return out
+	if d.mode == "receipt":
+		out.line = "\n".join(d.lines)
+		out.options.append({"label": T.t("structure_continue")})
+		return out
+	match str(p.kind):
+		"tribe":
+			for target in s.offers:
+				var q := poi(str(target))
+				out.options.append({"label": T.t("structure_" + str(q.kind)), "cost": T.t("structure_stones_cost", {"n": int(data().tribe.stones_cost)}) if not s.paid else "", "icon": "icon_stone", "disabled": game.cell_visible(q.cell) or state(str(target)).used or (not s.paid and game.stones < int(data().tribe.stones_cost))})
+		"altar":
+			d.targets = _altar_targets()
+			for target in d.targets:
+				var rune = _target(target)
+				out.options.append({"label": T.t("structure_target_inventory" if target.has("inventory") else "structure_target_tower", {"n": int(target.inventory) + 1 if target.has("inventory") else int(target.tower), "rune": game.rl.rune_name(str(rune.rune)), "grade": int(rune.grade)}), "cost": T.t("structure_curse_cost"), "icon": "rune_%s_g%d" % [rune.rune, int(rune.grade)], "disabled": _curse_candidates().is_empty()})
+		"cave":
+			if int(s.depth) < data().cave.depth_costs.size():
+				var cost: int = int(data().cave.depth_costs[int(s.depth)])
+				out.options.append({"label": T.t("structure_descend", {"n": int(s.depth) + 1}), "cost": T.t("structure_cost", {"n": cost}), "icon": "icon_mana", "disabled": game.mana < cost})
+		"caravan": out.options.append({"label": T.t("structure_search")})
+		"runestone":
+			if not s.pending.is_empty(): out.options.append({"label": T.t("structure_claim")})
+			else:
+				for kind in data().pools.runestone:
+					out.options.append({"label": T.t("structure_pick_" + str(kind)), "cost": ("+%d" % int(data().rewards[kind].amount)) if kind in ["mana", "stones"] else ("G%d" % int(data().rewards.rune.grade)), "icon": "icon_mana" if kind == "mana" else ("icon_stone" if kind == "stones" else "rune_fire_g1")})
+	return out
+
+static func check_blob(run: Variant, world: Variant) -> String:
+	if not run is Dictionary or not run.get("curses") is Array or not run.get("artifact_tokens") is Array: return "damaged structure run"
+	for curse in run.curses:
+		if not curse is String or not data().curses.has(curse) or run.curses.count(curse) > int(data().curses[curse].max_stacks): return "damaged curses"
+	for token in run.artifact_tokens:
+		if not token is Dictionary or not token.get("poi") is String or not _integer(token.get("map_seed")) or not _integer(token.get("depth")): return "damaged relic tokens"
+	if not world is Dictionary: return "damaged structure world"
+	if str(world.get("kind", "classic")) == "classic": return ""
+	if not world.get("content") is Dictionary: return "damaged structure content"
+	for id in world.content:
+		var s: Variant = world.content[id]
+		if not s is Dictionary: return "damaged structure entry"
+		if str(id) == "_structures":
+			if not s.get("shown") is Array or not s.get("bosses") is Dictionary or not s.get("decision") is Dictionary: return "damaged structure decisions"
+			for target in s.shown:
+				if not target is String: return "damaged shown structure"
+			for boss in s.bosses.values():
+				if not boss is Dictionary or not boss.get("offers") is Array or not boss.get("picked") is String: return "damaged boss reveal"
+			var d: Dictionary = s.decision
+			if not d.is_empty():
+				if d.get("mode") not in ["reveal", "seraph", "structure", "receipt"]: return "unknown structure decision"
+				if d.mode == "reveal":
+					if not d.get("offers") is Array or not d.get("boss") is String: return "damaged reveal decision"
+				else:
+					if not d.get("poi") is String: return "damaged POI decision"
+					if d.mode == "receipt" and not d.get("lines") is Array: return "damaged receipt"
+		elif s.has("seraph_result"):
+			if s.has("seraph") and not s.seraph is bool: return "damaged Seraph variant"
+			for key in ["used", "vanished", "paid"]:
+				if not s.get(key) is bool: return "damaged structure flags"
+			if s.seraph_result not in ["", "win", "loss"]: return "damaged Seraph outcome"
+			for key in ["rights", "depth"]:
+				if not _integer(s.get(key)): return "damaged structure progress"
+			if int(s.rights) > int(data().seraph.win_rights) or int(s.depth) > data().cave.depth_costs.size(): return "structure progress outside bounds"
+			for key in ["offers", "pending", "history"]:
+				if not s.get(key) is Array: return "damaged structure rewards"
+			for reward in s.pending:
+				if not reward is Dictionary or not data().rewards.has(str(reward.get("kind", ""))): return "unknown structure reward"
+				var kind: String = reward.kind
+				if kind in ["mana", "stones", "trap"] and not _integer(reward.get("amount")): return "damaged structure amount"
+				if kind in ["rune", "passive", "body"] and not reward.get("item") is Dictionary: return "missing structure item"
+				if kind == "passive" and not Towers.passive_ok(reward.item): return "damaged structure passive"
+				if kind == "body" and not Towers.body_ok(reward.item): return "damaged structure body"
+	var content: Dictionary = world.content
+	var metadata: Dictionary = content.get("_structures", {})
+	var refs: Array = []
+	if not metadata.is_empty():
+		refs.append_array(metadata.shown)
+		for boss in metadata.bosses.values():
+			refs.append_array(boss.offers)
+			if boss.picked != "": refs.append(boss.picked)
+		var decision: Dictionary = metadata.decision
+		if not decision.is_empty():
+			if decision.mode == "reveal":
+				if not metadata.bosses.has(decision.boss) or decision.offers.is_empty(): return "damaged boss reference"
+				refs.append_array(decision.offers)
+			else: refs.append(decision.poi)
+	for id in content:
+		var entry: Dictionary = content[id]
+		if entry.has("seraph_result"): refs.append_array(entry.offers)
+	for id in refs:
+		if not id is String or not content.has(id) or not content[id].has("seraph_result"): return "unknown structure reference"
+	return ""
+
+static func _integer(value: Variant) -> bool:
+	return (value is int or value is float) and is_finite(float(value)) and float(value) == floorf(float(value)) and float(value) >= 0.0

@@ -33,7 +33,7 @@ func rune_cost(rid: String) -> int:
 	var base := float(game.spec.economy.rune_buy_g1_mana[game.spec.runes[rid].buy])
 	var k := float(rune_buys.get(rid, 0.0))
 	var mult := minf(pow(float(s.get("rune_price_growth", 1.0)), k), float(s.get("rune_price_max_mult", 1.0)))
-	return roundi(base * mult)
+	return roundi(base * mult * (game.structures.modifier("merchant") if game.structures != null else 1.0))
 
 
 func on_rune_bought(rid: String) -> void:
@@ -50,10 +50,10 @@ func on_wave_cleared() -> void:
 			rune_buys[rid] = k
 
 
-func tower_cost(bought: int = -1) -> int:
+func tower_cost(bought: int = -1, with_curses := true) -> int:
 	var s := _shop()
 	var n: int = bought if bought >= 0 else tower_buys
-	return roundi(float(s.get("tower_cost_base", 4)) * minf(pow(float(s.get("tower_cost_growth", 1.0)), n), float(s.get("tower_price_max_mult", 3.0))))
+	return roundi(float(s.get("tower_cost_base", 4)) * minf(pow(float(s.get("tower_cost_growth", 1.0)), n), float(s.get("tower_price_max_mult", 3.0))) * (game.structures.modifier("merchant") if with_curses and game.structures != null else 1.0))
 
 
 ## Refund = share of min(price paid, price to rebuild after the sale), so a sell -> rebuy cycle always costs stones.

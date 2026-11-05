@@ -83,13 +83,13 @@ func refresh(force := false) -> void:
 			hud.inv_slots[i].set_node(g.inventory[i], i == hud.sel_inv)
 			if g.inventory[i] != null:
 				used += 1
-		hud.inv_count.text = "%d / %d" % [used, g.inv_unlocked]
-		var fill := float(used) / float(maxi(1, g.inv_unlocked))
+		hud.inv_count.text = "%d / %d" % [used, g.inventory_limit()]
+		var fill := float(used) / float(maxi(1, g.inventory_limit()))
 		if hud.inv_bar.value != fill:
 			hud.inv_bar.value = fill
 			hud.inv_bar.queue_redraw()
-		hud.inv_count.add_theme_color_override("font_color", S.BAD if used >= g.inv_unlocked else (S.GOLD if used >= g.inv_unlocked - 2 else S.TEXT_DIM))
-		hud.shop_count.text = T.t("inventory_count", {"n": used, "max": g.inv_unlocked})
+		hud.inv_count.add_theme_color_override("font_color", S.BAD if used >= g.inventory_limit() else (S.GOLD if used >= g.inventory_limit() - 2 else S.TEXT_DIM))
+		hud.shop_count.text = T.t("inventory_count", {"n": used, "max": g.inventory_limit()})
 	if inv_changed or wave_changed or settings_changed:
 		for rid in hud.shop_prices:
 			var cost: int = g.rune_cost(rid)

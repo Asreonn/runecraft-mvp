@@ -5,6 +5,7 @@ const T := preload("res://ui/i18n.gd")
 ## seed. Saving is only allowed between waves (build phase), so a load always resumes at a clean "next wave"
 ## point — no wave can be skipped or replayed for extra resources. `serialize()` itself works at any time: during
 ## a wave it records the last completed wave (the interrupted wave would be played again).
+## Format version 9 adds map content revision, structure decisions, curses and relic tokens.
 ## Format version 8 adds run seed, map index and the empty artifact carry hook.
 ## Format version 7 separates rune inventory and armory; migrated overflow is preserved.
 ## Format version 6 adds merchant stock, lifetime, paid pack escrow and tower body inventory.
@@ -14,7 +15,7 @@ const T := preload("res://ui/i18n.gd")
 ## block: they were made on the classic 22×14 map and load on it (explicit migration). Corrupt / unknown / incomplete files are
 ## rejected without touching the running game.
 
-const VERSION := 8
+const VERSION := 9
 const REQUIRED := ["seed", "wave", "mana", "stones", "castle_hp", "inventory", "towers"]
 
 var game
@@ -33,7 +34,7 @@ func serialize() -> Dictionary:
 			"attacks": t.attacks})
 	var mid_wave: bool = game.wave_state in ["spawning", "fighting"]
 	return {"version": VERSION, "game": "runecraft-mvp", "seed": game.seed_value,
-		"run": game.campaign.serialize(),
+		"run": game.campaign.serialize(), "structure_run": game.structure_run.duplicate(true),
 		"wave": game.wave - 1 if mid_wave else game.wave,
 		"mana": game.mana, "stones": game.stones, "castle_hp": game.castle_hp,
 		"countdown": game.countdown if not mid_wave else 20.0,
@@ -53,6 +54,9 @@ func check(d) -> String:
 	var v := int(d.get("version", 0))
 	if v < 1 or v > VERSION:
 		return "unsupported save version %s" % str(d.get("version", "?"))
+	if v >= 9:
+		var structure_error: String = preload("res://scripts/structures.gd").check_blob(d.get("structure_run"), d.get("world"))
+		if structure_error != "": return structure_error
 	if v >= 8:
 		if not preload("res://scripts/world/campaign.gd").check_blob(d.get("run")):
 			return "damaged campaign"
@@ -99,6 +103,18 @@ func check(d) -> String:
 		var why: String = preload("res://scripts/merchants.gd").check_blob(d.get("merchants"), d.armory if v >= 7 else d.inventory)
 		if why != "":
 			return why
+	if v >= 9:
+		for state in d.get("world", {}).get("content", {}).values():
+			if not state is Dictionary or not state.has("seraph_result"): continue
+			for reward in state.pending:
+				if reward.kind == "rune" and not _node_ok(reward.item): return "damaged structure rune"
+	if v >= 9 and str(d.get("world", {}).get("kind", "classic")) == "large":
+		var generated: Dictionary = game.map if game.seed_value == int(d.seed) and game.world_size == int(d.world.size) and game.campaign.run.modifiers == d.run.get("modifiers", {}) else preload("res://scripts/world/world_gen.gd").generate(int(d.seed), int(d.world.size), int(d.world.size), int(d.world.apron), true, d.run.get("modifiers", {}))
+		var ids: Array = []
+		for p in generated.get("pois", []):
+			if preload("res://scripts/structures.gd").data().kinds.has(str(p.kind)): ids.append(str(p.id))
+		for id in d.world.content:
+			if d.world.content[id].has("seraph_result") and str(id) not in ids: return "structure absent from saved map"
 	var serials := {}
 	for t in d.towers:
 		if not t is Dictionary:
@@ -202,6 +218,7 @@ func _all_nodes(d: Dictionary) -> Array:
 func _node_ok(n, allow_pick := true) -> bool:
 	if not n is Dictionary or n.has("passive") or not game.spec.runes.has(str(n.get("rune", ""))):
 		return false
+	if n.has("blessed") and not n.blessed is bool: return false
 	var g := int(n.get("grade", 0))
 	if g < 1 or g > 5 or not n.get("grafts", {}) is Dictionary:
 		return false
@@ -224,7 +241,7 @@ static func ints(v):
 	if v is Dictionary:
 		var o := {}
 		for k in v:
-			o[k] = int(v[k]) if k in ["grade", "tier", "price", "paid", "kept", "serial", "wave", "discovered_wave", "expires_wave", "joined_wave", "restock_wave", "stock_cycle"] and v[k] != null else ints(v[k])
+			o[k] = int(v[k]) if k in ["grade", "tier", "rights", "depth", "map_seed", "price", "paid", "kept", "serial", "wave", "discovered_wave", "expires_wave", "joined_wave", "restock_wave", "stock_cycle"] and v[k] != null and not v[k] is bool else ints(v[k])
 			if k == "cell" and v[k] is Array:
 				o[k] = v[k].map(func(x): return int(x))
 			if k == "rolls" and v[k] is Dictionary:
@@ -279,11 +296,14 @@ func read(path: String):
 func restore(d: Dictionary) -> bool:
 	if check(d) != "":
 		return false
+	if game.structures != null: game.structures.dispose()
+	game.structure_run = d.structure_run.duplicate(true) if int(d.version) >= 9 else {"curses": [], "artifact_tokens": []}
+	var old_modifiers: Dictionary = game.campaign.run.modifiers.duplicate(true)
 	var old_index: int = int(game.campaign.run.map_index)
 	var other_seed: bool = game.seed_value != int(d.seed)
 	game.seed_value = int(d.seed)
 	game.campaign.restore(d.get("run", {}) if int(d.version) >= 8 else {})
-	if other_seed or old_index != int(game.campaign.run.map_index):
+	if other_seed or old_index != int(game.campaign.run.map_index) or old_modifiers != game.campaign.run.modifiers:
 		game.rebuild_map()
 	game.merchants.pending = {}
 	game.next_tid = 0
@@ -316,6 +336,14 @@ func restore(d: Dictionary) -> bool:
 			game.unplaced_runes.append(item)
 	if game.world_rt != null and d.get("world") is Dictionary and str(d.world.get("kind", "")) == "large":
 		game.world_rt.restore(d.world)          # exploration first: towers stand on explored cells
+	if int(d.version) < 9 and game.world_rt != null:
+		for key in game.world_rt.content.keys():
+			if str(key) == "_structures" or (game.world_rt.content[key] is Dictionary and game.world_rt.content[key].has("seraph_result")): game.world_rt.content.erase(key)
+	game.structures.dispose()
+	game.structures = preload("res://scripts/structures.gd").new(game)
+	game.structures.setup()
+	game.castle_max = maxi(1, roundi(float(game.spec.economy.start.castle_hp) * game.structures.modifier("castle")))
+	game.castle_hp = mini(game.castle_hp, game.castle_max)
 	for t in d.towers:
 		var want := Vector2i(int(t.cell[0]), int(t.cell[1]))
 		var cell = want if game.wb.buildable.has(want) else _nearest_buildable(want)
@@ -366,6 +394,7 @@ func restore(d: Dictionary) -> bool:
 	game.selected_tower = null
 	game.selected_camp = -1
 	game.camps.restore(d.get("camps", {}), game.wave)
+	game.structures.restore()
 	game.store.invalidate()
 	game.store.invalidate_armory()
 	game.notify(T.t("msg_loaded", {"n": game.wave + 1}))

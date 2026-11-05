@@ -37,7 +37,7 @@ func _init(g, world_size := 0) -> void:
 
 
 func generate(seed_value: int) -> Dictionary:
-	return WorldGen.generate(seed_value, size, size, apron)
+	return WorldGen.generate(seed_value, size, size, apron, true, game.campaign.run.modifiers)
 
 
 func rect() -> Rect2i:
@@ -85,6 +85,7 @@ func _on_revealed(cells: Array[Vector2i]) -> void:
 	update_rift()
 	if game.camps != null:
 		game.camps.update_visibility()
+	if game.structures != null: game.structures.refresh()
 
 
 func cell_visible(c: Vector2i) -> bool:

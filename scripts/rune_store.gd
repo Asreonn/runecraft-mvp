@@ -59,7 +59,7 @@ func _inv() -> Array:
 func free_slots() -> int:
 	var n := 0
 	var inv := _inv()
-	for i in mini(game.inv_unlocked, inv.size()):        # locked cells never count (AV11)
+	for i in mini(game.inventory_limit(), inv.size()):        # locked cells never count (AV11)
 		if inv[i] == null:
 			n += 1
 	return n
@@ -71,7 +71,7 @@ func put(node) -> bool:
 	if free_slots() <= 0:
 		return false
 	var inv := _inv()
-	for i in mini(game.inv_unlocked, inv.size()):
+	for i in mini(game.inventory_limit(), inv.size()):
 		if inv[i] == null:
 			inv[i] = node
 			return _moved(true, false)
@@ -237,6 +237,8 @@ func combine(a: int, b: int) -> bool:
 	game.mana -= fee
 	var out := {"rune": ra.rune, "grade": int(ra.grade) + 1, "grafts": {}}
 	for src in [ra, rb]:
+		if src.get("blessed", false):
+			out["blessed"] = true
 		for ab in src.grafts:
 			if not out.grafts.has(ab):
 				out.grafts[ab] = []

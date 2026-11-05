@@ -265,16 +265,18 @@ func _validate(m: Dictionary, seed: int, w: int, h: int) -> void:
 	var in_regions := 0
 	for j in range(m.pois.size()):
 		var p: Dictionary = m.pois[j]
-		_check("poi_ids", p.id == "poi_%d_%d" % [seed, j] and not ids.has(p.id))
+		_check("poi_ids", str(p.id).begins_with("poi_%d_" % seed) and not ids.has(p.id))
 		ids[p.id] = true
-		_check("poi_kind", p.kind in ["merchant", "chest", "event"])
+		_check("poi_kind", p.kind == "merchant" or preload("res://scripts/data_override.gd").load_json("res://data/structures_v1.json").kinds.has(p.kind))
 		kinds[p.kind] = true
 		var c: Vector2i = p.cell
 		_check("poi_open_unique", _inside(c, w, h) and not cells.has(c) and not path_set.has(c) and not river.has(c) and not stairs.has(c) and not blocked.has(c) and not mountains.has(c) and not large.has(c) and not buildable.has(c))
-		cells[c] = true
+		for footprint_cell in p.get("cells", [c]):
+			_check("poi_footprint", not cells.has(footprint_cell) and not buildable.has(footprint_cell) and not large.has(footprint_cell) and not path_set.has(footprint_cell) and not river.has(footprint_cell) and not blocked.has(footprint_cell) and tiles[footprint_cell].level == tiles[c].level)
+			cells[footprint_cell] = true
 		_check("poi_region_reference", region_ids.has(p.region))
 		if region_ids.has(p.region) and region_ids[p.region].has(c): in_regions += 1
-	_check("poi_all_kinds", kinds.size() == 3)
+	_check("poi_merchant_and_structure", kinds.has("merchant") and kinds.size() >= 2)
 	_check("poi_mostly_in_regions", in_regions > m.pois.size() / 2)
 	# Traverse the enemy route using actual tile connections, from spawn to castle.
 	var walked := {m.spawn: true}

@@ -9,6 +9,7 @@ var locale_keys_used: Dictionary = {}
 var _verb_keys: Dictionary = {"": "default"}
 
 var spec: Dictionary
+var blessing: Dictionary
 ## Summon families: the host runtime at depth 0, mini summons when grafted (decision 16).
 const SUMMONS := ["SummonVolcano", "SummonGolem", "SummonHive", "MeteorCall"]
 var _token := RegEx.new()
@@ -23,6 +24,7 @@ func _init(spec_path: String = "") -> void:
 	var data = preload("res://scripts/data_override.gd").load_json(spec_path)
 	assert(data is Dictionary, _t("spec_load", {"path": spec_path}))
 	spec = data
+	blessing = preload("res://scripts/data_override.gd").load_json("res://data/structures_v1.json").get("blessing", {})
 	for rid in spec.runes:
 		var r: Dictionary = spec.runes[rid]
 		r.id = rid
@@ -35,7 +37,7 @@ func _init(spec_path: String = "") -> void:
 		for ability in spec.runes[rid].abilities:
 			if not ability.get("chain_verb", "").is_empty():
 				_verb_keys[ability.chain_verb] = "ability." + rid + "." + ability.id
-	_token.compile("[a-z_]+\\p{Nd}|[a-z_]+|[{}\\[\\]:,]")
+	_token.compile("[a-z_]+\\p{Nd}|[a-z_]+|[{}\\[\\]:,!]")
 	_node_token.compile("^([a-z_]+)(\\p{Nd})$")
 	# Python's Unicode str whitespace includes U+001C..001F, unlike PCRE's \\s.
 	_whitespace.compile("[\\x{0009}-\\x{000d}\\x{001c}-\\x{0020}\\x{0085}\\x{00a0}\\x{1680}\\x{2000}-\\x{200a}\\x{2028}\\x{2029}\\x{202f}\\x{205f}\\x{3000}]+")
@@ -130,6 +132,9 @@ func _parse_node(ctx: Dictionary) -> Dictionary:
 	if _peek(ctx) == ":":
 		_take(ctx, ":")
 		n["pick"] = _take(ctx)
+	if _peek(ctx) == "!":
+		_take(ctx, "!")
+		n["blessed"] = true
 	if _peek(ctx) == "{":
 		_take(ctx, "{")
 		while _peek(ctx) != "}":
@@ -160,6 +165,8 @@ func validate(n: Dictionary) -> Dictionary:
 	if not spec.runes.has(n.get("rune", "")):
 		return _error("unknown_rune", str(n.get("rune", "")))
 	var r: Dictionary = spec.runes[n.rune]
+	if n.has("blessed") and not n.blessed is bool:
+		return _error("syntax", "invalid blessing marker")
 	if n.has("pick"):
 		var chosen: Variant = r.ability_by_id.get(n.pick)
 		if chosen == null:
@@ -196,6 +203,8 @@ func canonical(n: Dictionary) -> String:
 	var base := "%s%d" % [n.rune, n.grade]
 	if n.has("pick"):
 		base += ":" + str(n.pick)
+	if n.get("blessed", false):
+		base += "!"
 	return base + ("{" + ",".join(parts) + "}" if not parts.is_empty() else "")
 
 func sorted_kids(kids: Array) -> Array:
@@ -333,10 +342,57 @@ func compile_recipe(text_or_node: Variant) -> Dictionary:
 	if model() == "v2":
 		_widen(ops)
 	_area_balance(ops)
+	_apply_blessings(ops, root)
 	_plan_event(ops)
 	if ops.is_empty():
 		return _error("empty", canonical(root))
 	return {"canonical": canonical(root), "ops": ops, "rejected": rejected, "notes": notes, "root": root}
+
+## A permanent identity marker, never a multiplier stack. Caller pays the Altar curse separately.
+func bless(node: Dictionary) -> bool:
+	if node.get("blessed", false) or validate(node).has("error"):
+		return false
+	node["blessed"] = true
+	return true
+
+
+func _blessed_paths(node: Dictionary, path: String, paths: Array) -> void:
+	if node.get("blessed", false):
+		paths.append(path)
+	for ability in node.grafts:
+		var kids := sorted_kids(node.grafts[ability])
+		for i in kids.size():
+			_blessed_paths(kids[i], "%s.%s%d" % [path, ability, i], paths)
+
+
+## One terminal-strength pass after compilation. Fractions and propagator power carry an already
+## blessed payload: scaling those too would compound once per chain/area/graft layer.
+func _blessing_params(params: Dictionary, main: bool) -> void:
+	var factor := float(blessing.multiplier)
+	for key in params:
+		var v = params[key]
+		if (v is int or v is float) and (key in blessing.damage_params or (main and key in blessing.main_effect_params)):
+			params[key] = minf(float(v) * factor, 1.0) if key == "pct" else float(v) * factor
+		elif key == "native" and v is Array:
+			for native in v:
+				_blessing_params(native, false)
+
+
+func _apply_blessings(ops: Array, root: Dictionary) -> void:
+	var paths: Array = []
+	_blessed_paths(root, "r", paths)
+	if paths.is_empty():
+		return
+	for op in walk(ops):
+		var source: String = op.uid.get_slice(".", 0)
+		var uid_parts: PackedStringArray = op.uid.split(".")
+		uid_parts.resize(uid_parts.size() - 2)
+		source = ".".join(uid_parts)
+		for path in paths:
+			if source == path or source.begins_with(path + "."):
+				_blessing_params(op.params, op.depth == 0 and root.get("blessed", false))
+				break                         # union of marked subtrees, never factor^depth
+
 
 ## AO6: applied exactly once after graft depth/width; twin of resolver._area_balance.
 func _area_balance(ops: Array) -> void:
@@ -843,7 +899,7 @@ func describe(text_or_compiled: Variant) -> String:
 		if a.grade > n.grade:
 			lines.append(_t("ability_locked", {"ability": ability_name(n.rune, a.id), "unlock": gde(a.grade)}))
 			continue
-		lines.append(_t("ability_line", {"ability": ability_name(n.rune, a.id), "desc": ability_desc(n.rune, a.id, n.grade)}))
+		lines.append(_t("ability_line", {"ability": ability_name(n.rune, a.id), "desc": ability_result(a.id, "r", by_path) if n.get("blessed", false) else ability_desc(n.rune, a.id, n.grade)}))
 		lines.append(slot_trigger(n.rune, a.id))
 		lines.append_array(_kid_lines(n, a, "r", 0, by_path, rej, notes))
 	return "\n".join(lines)

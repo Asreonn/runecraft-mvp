@@ -59,12 +59,12 @@ func _stock(id: String, wave: int, travel: bool) -> Array:
 	for i in int(cfg.slots):
 		var kind: String = str(kinds[rng.randi_range(0, kinds.size() - 1)])
 		var pack := {"kind": kind, "size": cfg.sizes[rng.randi_range(0, cfg.sizes.size() - 1)], "quality": _pick_quality(cfg, rng)}
-		out.append({"id": "%s_%d_pack_%d" % [id, salt, i], "type": "pack", "pack": pack, "price": Packs.price(pack, game.economy.tower_cost(0)), "currency": "stones", "sold": false})
+		out.append({"id": "%s_%d_pack_%d" % [id, salt, i], "type": "pack", "pack": pack, "price": Packs.price(pack, game.economy.tower_cost(0, false)), "currency": "stones", "sold": false})
 	if travel:
 		for i in 2:
 			var cls: String = str(Towers.data().classes.keys()[rng.randi_range(0, Towers.data().classes.size() - 1)])
 			var rarity: String = str(cfg.body_rarities[i % cfg.body_rarities.size()])
-			out.append({"id": "%s_body_%d" % [id, i], "type": "body", "item": {"tower": cls, "rarity": rarity, "rolls": Towers.roll_stats(game.seed_value, salt + i, rarity)}, "price": roundi(game.economy.tower_cost(0) * float(Packs.data().prices.body_mult[rarity])), "currency": "stones", "sold": false})
+			out.append({"id": "%s_body_%d" % [id, i], "type": "body", "item": {"tower": cls, "rarity": rarity, "rolls": Towers.roll_stats(game.seed_value, salt + i, rarity)}, "price": roundi(game.economy.tower_cost(0, false) * float(Packs.data().prices.body_mult[rarity])), "currency": "stones", "sold": false})
 	return out
 
 func visit_stock(id: String) -> Array:
@@ -214,8 +214,8 @@ func price_for(id: String, offer_id: String) -> int:
 	if o.is_empty():
 		return 0
 	if o.type == "rune" and not o.sold:
-		return maxi(1, roundi(Pools.rune_quote(game, o.item) * float(identity(id).price_modifiers.get("rune", 1.0))))
-	return int(o.price)
+		return maxi(1, roundi(Pools.rune_quote(game, o.item) * float(identity(id).price_modifiers.get("rune", 1.0)) * (game.structures.modifier("merchant") if game.structures != null else 1.0)))
+	return roundi(int(o.price) * (game.structures.modifier("merchant") if game.structures != null and not o.sold else 1.0))
 
 func offer_reason(id: String, offer_id: String) -> String:
 	if not pending.is_empty():

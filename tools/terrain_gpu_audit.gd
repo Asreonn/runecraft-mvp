@@ -267,7 +267,7 @@ func _decor_counts() -> void:
 			for poi in before.get("pois", []): blocked[poi.cell] = true
 			for p in before.props + before.apron_props:
 				if p.large: large.append(p)
-				elif not blocked.has(p.cell): original_small.append([p.cell, p.id, p.rot, p.level])
+				elif not p.get("companion", false) and not blocked.has(p.cell): original_small.append([p.cell, p.id, p.rot, p.level])
 			var row := {"world": kind, "seed": seed_value, "hashes": hashes,
 				"large_hash": JSON.stringify(large).sha256_text(), "heads_hash": JSON.stringify(original_small).sha256_text(),
 				"before": _decor_map_census(before), "after": _decor_map_census(after)}

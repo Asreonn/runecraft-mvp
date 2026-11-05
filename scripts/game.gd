@@ -54,6 +54,8 @@ var world_size := 0                      # 0 = data/world_v1.json
 var campaign
 var _world_nodes: Array[Node] = []
 var _map_worker: Thread = null
+var structures
+var structure_run: Dictionary = {"curses": [], "artifact_tokens": []}
 var world_rt = null                      # world_runtime.gd in the large world
 var combat
 var vfx
@@ -179,6 +181,8 @@ func _ready() -> void:
 	camps = preload("res://scripts/enemy_camps.gd").new(self)
 	merchants = Merchants.new(self)
 	merchants.setup()
+	structures = preload("res://scripts/structures.gd").new(self)
+	structures.setup()
 	hud = HudScript.new()
 	add_child(hud)
 	hud.setup(self)
@@ -554,7 +558,8 @@ func _waves(dt: float) -> void:
 				merchants.on_wave_cleared()
 				var reward := wave_clear_reward(wave)
 				add_mana(reward, wb.castle_pos, "wave_clear")
-				if wave >= camps.last_wave():
+				var deciding: bool = structures.after_camp(wave)
+				if wave >= camps.last_wave() and not deciding:
 					wave_state = "travel"
 					if hud != null:
 						hud.veil.visible = true
@@ -572,6 +577,14 @@ func _waves(dt: float) -> void:
 
 
 
+func complete_map() -> void:
+	if wave_state != "build" or wave < camps.last_wave(): return
+	wave_state = "travel"
+	if hud != null: hud.veil.visible = true
+	notify(T.t("campaign_won", {"n": campaign.run.map_index}))
+	_next_map.call_deferred()
+	changed.emit()
+
 ## A short victory beat, then release the old map before allocating the next one.
 func _next_map() -> void:
 	await get_tree().create_timer(1.0).timeout
@@ -582,7 +595,7 @@ func _next_map() -> void:
 	# No scene nodes, GLBs, resources or shared RNG enter the worker.
 	var started: int = Time.get_ticks_usec()
 	_map_worker = Thread.new()
-	var generate: Callable = preload("res://scripts/world/world_gen.gd").generate.bind(seed_value, world_size, world_size, int(world_rt.apron)) if world_rt != null else MapGen.generate.bind(seed_value, 22, 14)
+	var generate: Callable = preload("res://scripts/world/world_gen.gd").generate.bind(seed_value, world_size, world_size, int(world_rt.apron), true, campaign.run.modifiers.duplicate(true)) if world_rt != null else MapGen.generate.bind(seed_value, 22, 14)
 	var prepared: Dictionary = {}
 	if _map_worker.start(generate) == OK:
 		while _map_worker.is_alive(): await get_tree().process_frame
@@ -614,6 +627,7 @@ func _next_map() -> void:
 ## Also used when restoring a save of a different campaign map to an existing game.
 func rebuild_map(prepared: Dictionary = {}) -> void:
 	var started: int = Time.get_ticks_usec()
+	if structures != null: structures.dispose()
 	_clear_run()
 	_drop_ghost(null)
 	hovered_tower = null
@@ -631,6 +645,8 @@ func rebuild_map(prepared: Dictionary = {}) -> void:
 	camps = preload("res://scripts/enemy_camps.gd").new(self)
 	merchants = Merchants.new(self)
 	merchants.setup()
+	structures = preload("res://scripts/structures.gd").new(self)
+	structures.setup()
 	if hud != null:
 		hud.merchant_panel.merchant_id = "castle"
 	campaign.rebuild_ms = (Time.get_ticks_usec() - started) / 1000.0
@@ -641,6 +657,7 @@ func wave_clear_reward(n: int) -> float:
 
 
 func start_wave() -> void:
+	if structures != null and structures.is_open(): return
 	if wave_state != "build":
 		return
 	wave += 1
@@ -865,6 +882,7 @@ func body_range(item: Dictionary, c: Vector2i) -> float:
 
 ## Compatibility predicate for bot builds; paid body placement does not need stones.
 func can_place(c: Vector2i) -> bool:
+	if structures != null and structures.at_cell(c) != "": return false
 	return wb.buildable.has(c) and cell_visible(c) and merchants.at_cell(c) == "" and stones >= tower_cost()
 
 
@@ -1120,6 +1138,7 @@ func sell_tower(t) -> bool:
 ## One owner for world clicks (the HUD's full-screen world_input and _unhandled_input both call it).
 ## Left: build / select. Right: cancel the build mode or selection; with nothing to cancel, send the scout wisp.
 func world_click(button: int, screen_pos: Vector2) -> void:
+	if structures != null and structures.is_open(): return
 	if wave_state == "travel": return
 	if not merchants.pending.is_empty():
 		return
@@ -1130,6 +1149,8 @@ func world_click(button: int, screen_pos: Vector2) -> void:
 		if selected_body >= 0:
 			var target = tower_under(screen_pos)
 			use_tower_body(selected_body, target.cell if target != null else c)
+		elif structures != null and structures.at_cell(c) != "":
+			structures.interact(structures.at_cell(c))
 		elif camps.at_cell(c) >= 0:
 			select_camp(camps.at_cell(c))
 		elif merchants.at_cell(c) != "":
@@ -1151,6 +1172,7 @@ func center_on_castle() -> void:
 
 
 func _unhandled_input(ev: InputEvent) -> void:
+	if structures != null and structures.is_open(): return
 	if wave_state == "travel": return
 	if ev is InputEventMouseButton and ev.pressed:
 		if ev.button_index in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT]:
@@ -1361,12 +1383,16 @@ func unlock_slots(bag: String, n: int) -> void:
 	changed.emit()
 
 
+func inventory_limit() -> int:
+	return maxi(0, inv_unlocked - (structures.locked_slots() if structures != null else 0))
+
+
 func inv_open(i: int) -> bool:
-	return i >= 0 and i < inv_unlocked
+	return i >= 0 and i < inventory_limit()
 
 
 func first_free_inv() -> int:
-	for i in mini(inv_unlocked, inventory.size()):
+	for i in mini(inventory_limit(), inventory.size()):
 		if inventory[i] == null:
 			return i
 	return -1
@@ -1484,7 +1510,7 @@ func craft_fee() -> int:
 		for d in craft.pending[ab]:
 			n += rl.node_size(d)
 			fee += rl.graft_fee(n)
-	return roundi(fee)
+	return roundi(fee * (structures.modifier("graft") if structures != null else 1.0))
 
 
 func do_craft() -> bool:

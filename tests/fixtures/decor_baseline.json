@@ -1,9 +1,9 @@
 {
   "source_sha256": {
-    "scripts/map_gen.gd": "a290e41c3fffd48ec102e77a10cff195bd89fe9845b8704f456d02ad065a37e2",
-    "scripts/world/world_gen.gd": "f2d98f9f3732b2522f3b3a0c01fcdc1d1230b30442eba21a1b89b37659fc9c16"
+    "scripts/map_gen.gd": "8c73b331f7510c21cd1ce9e38fc670e20c4bab3e0a5860a6bc6ba1d1e76d26a6",
+    "scripts/world/world_gen.gd": "95d7cb7b4350dfb57e443a61fe638ddfb12cd8fa487339c091b05a5d1635feac"
   },
-  "scope": "repo_base generator and runtime setup snapshots; small transforms/companions and POI decor clearance may differ",
+  "scope": "structures v1 placement baseline; legacy terrain, trees, camps and merchant snapshots verified unchanged",
   "rows": [
     {
       "camp_cells_hash": "8a44235bb4aaa2e32179f1fe62eea56ea5d8f2923d9347e9a3c13d67941145e3",
@@ -85,7 +85,7 @@
         "blocked": "12ad4d4a7b61eb06ec0deacefdc9f08b6e4fd94e71f72491c604fb02f74682a3",
         "bridge": "6996a1b36d620bac08148d8d4c0871b2ae48148d607969472b03a734cf20fd3f",
         "bridges": "069e48635d758cf455ed3851d4edf03085201b50939b2f4bac4f75b0303ddf00",
-        "buildable": "d25680d0d14404bf4cc9a62525dbaec38bc1ea50b6eec93150a1fef61de5e599",
+        "buildable": "9fb25d4328cc4e644ba28d36397c203a16551d50566147ca2554d2a80a77b526",
         "castle": "9fc52db9162515227f4151c6a1c2a725943b0bc15052aa9db86eaaefe5e61f56",
         "castle_edge": "46e17247bdbcc9a0ea338eba3ed0aec4fabc7dd11f48c81c0932e9c226615fa1",
         "mountains": "a6f0c79dd7d5d0b551c0a63ad239feaafccb93130babb949cc4d125888c6d90a",
@@ -93,14 +93,15 @@
         "path_len": "b8aed072d29403ece56ae9641638ddd50d420f950bde0eefc092ee8879554141",
         "path_world": "8827f21f487a24dce272ea2835f4f593d8c49a06c64c179d13d950b3139c1a4d",
         "plateaus": "fa38253a4a9b24653854fcc52cc29292ceb46200de5f06a5e5493652789a298a",
-        "pois": "47c2a7f781becef0ff1aaa580bd48755bfbac078ac4dc5bd5a6b25eaee7a2556",
+        "pois": "1591c60f9d25e6b3d17a8b788f266c3efa713c4e43274853b31db23bbc07e6e0",
         "regions": "aa07e8e30f6cc551c730f8bea0181ee8b80f253fc50c36cc7dd4c1f9d22eef22",
         "river": "341dc119daa2f498ae56f6c733e27cbbf2c1857675f7bcee68284bf11940d433",
         "size": "860f6587474a00d1f53ca8f31f1eea971a0708c13096e88593a4912f26fd5ad6",
         "spawn": "3856dfb04b9fc74bd181fac3285df524b28ddb873542b8be82b5dc109eef39a9",
+        "structures_revision": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
         "tiles": "5b9fa3ff6abad0564af6027e87d3911a2647bc8ee1a5033cc7fcd399e7e43d26"
       },
-      "heads_hash": "f0497d5bafc2a0e565fb7ec553ad82d26f346821c0ea3dca4b4d69c9f48cbbe8",
+      "heads_hash": "668343a90abd866183a593677210683b064938173933ecacfa57b8743ece3b43",
       "large_hash": "7a26b0ef7462529d56330fd9ed72ee1a456e4b231faff93fbb0a06cccd225682",
       "merchants_hash": "9030db8daf32982cbe13bf049a4e5eaf96adc5e41f753f5d124d7fb207c350d1",
       "seed": 3,
@@ -114,7 +115,7 @@
         "blocked": "851b95ca0147accda2ab454e9c8e92126f68c9eb917c8e7cad2705aeea7e168e",
         "bridge": "4b0362ed2c6e174726505c1382099648e5746d312fabc79937c119b61a25bc84",
         "bridges": "626108e4cc96482d14d117f94d5bfd7b607313709e41287930a366ba11aa6245",
-        "buildable": "6fabfc5a956cd975bce5b5c74d1b54dfe5c8ff7b9ae846a50a8fd8ba62efc7d6",
+        "buildable": "8ff5c4d99983aed4979178ce17a60e5b2624ad730a4087385f3afcfd18c5da44",
         "castle": "f7665cf6d1f40737df9c5d8a29d117176c2986f0d5ae2b7f3282931ab8ef6231",
         "castle_edge": "c44926e20290c13324a8ecdf2353f7f67537d68d18e3fc2eb296c5a465be69d6",
         "mountains": "5fe35c892f4a795a22adf7d9e2fdfccbedbae4d3d4c58d065f860352abed6772",
@@ -122,14 +123,15 @@
         "path_len": "7b69759630f869f2723875f873935fed29d2d12b10ef763c1c33b8e0004cb405",
         "path_world": "3a577f194632823174c858be198ab9e0746ba4246235f93ff9d7f4e4c6c4edb8",
         "plateaus": "d5c4220d7007ef511c90dadf9c0904ac35d9e748c2aaf1e2065b067a43614bc8",
-        "pois": "51672dbb9e0c6547c84f3b23829fd5a230c664518e1fce58286c7b55201e1335",
+        "pois": "f8bc2bb622e5c5d8f7ef30d53df8bdf2d41b26949b896ea7f7474cf6e9673088",
         "regions": "85fa9efc344497d45b04091033279cf638ee4dc0cad69413de2d3ed627b3b57d",
         "river": "bb90c79c5b7bdd98ab1522927f1d4333e6e1de57f1b0d14a3d90f019a142cd40",
         "size": "860f6587474a00d1f53ca8f31f1eea971a0708c13096e88593a4912f26fd5ad6",
         "spawn": "c29a27e7800e654f1b00259463aed80739d304dc3a018992b78b98c003437d69",
+        "structures_revision": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
         "tiles": "6a76edd429fab8b34b54cf392fbcde26915125929e1feff783b0691f5ca8a132"
       },
-      "heads_hash": "f8631b2d23d14dd93e724f0945424df1443aaf6e416570232e4ec8e24660ed55",
+      "heads_hash": "2b1673db0a4a29e277c09acaa84f9333b0656f5645cf6da671076c796570bddc",
       "large_hash": "375a2af5b116d49afab044dcab35081a17a869170a097ef4b047dbc8d81acc82",
       "merchants_hash": "b3ecc4adce07e65bede170be75a7ea9c3726dc670f99ab38d7ec78f4814e554d",
       "seed": 7,
@@ -143,7 +145,7 @@
         "blocked": "ebc24c50aa9be6c439060cc5a5f12968d4360b0009119184a5c8fe5ffcdc2355",
         "bridge": "fd403998508ab574f58b58d5cc9b0c57e4c161b1482530138e33b974196745c0",
         "bridges": "8c38596d9c7773d1298907a68c7408f89c116116210bd1222aa5d1b0f118910c",
-        "buildable": "0f715e28e085c527fbc441ce75f3061ef1b38a584d3278be7b2df52acc34400c",
+        "buildable": "c214d722b324c90461c399ecfb8a9c913732236f9cbbc0c1c3d00098f164e70e",
         "castle": "93af1060bec49456526cb5766b280c06b668e15600ca259fbd3e27504b448192",
         "castle_edge": "8814d42d1a23da44546fe23864eecf6fe203ee647c9297d6c6a751d65f59392d",
         "mountains": "96b25bbc975e02595ca555322b4e188ccd73bda5130fdaa509c710a6e02305e0",
@@ -151,19 +153,21 @@
         "path_len": "284de502c9847342318c17d474733ef468fbdbe252cddf6e4b4be0676706d9d0",
         "path_world": "e94daec556c7d3b5e1f482ac8259c382e5700d0e77a706e714e658498005eaff",
         "plateaus": "3d128928997ce903b878d955378ee6d6b1d1f1256b6170d6e1248726983870ee",
-        "pois": "e12014e39f381f1247f7a344a823c2d6e4b687f948072108364275a1847fa0cb",
+        "pois": "19e766530651bf4f9bc019737a996b2176a95e75b663103f4dfc002ced145bfd",
         "regions": "7c499fbb63532e4883ad2806fa326ea40c8fb7948b0da415377c2aecd60b6301",
         "river": "c3812da2adc2d9946ae79f2e10f637e147c30be99d712f04f2d6bbd34a5088aa",
         "size": "860f6587474a00d1f53ca8f31f1eea971a0708c13096e88593a4912f26fd5ad6",
         "spawn": "53c4e6fe9d3cebf316133f3abf2d7d92d2e8e5cc70f1733ae05ec66ad78059b4",
+        "structures_revision": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
         "tiles": "1bc1226a126cbcfd37bca2a3b867cbfb68fefb4c88dac6ce07eac1f1e5ee0c66"
       },
-      "heads_hash": "6689125453a4fb6f4efb131ca9168d17c58f3dea5c65e4e703f4350ab792df38",
+      "heads_hash": "7eff04812a93983902a837ce8f6b1ab6192fd9f8fe4c6a7b1a94d5c2291b7d5c",
       "large_hash": "fe200bdeb98fe9c81752bcc03256ae5f83792f53bd6c181c01f3ae59efd40934",
       "merchants_hash": "fe3a1d55dc011c4174bad484a770bd7e052fae3055b135b596e0a82a76677986",
       "seed": 54776,
       "world": "large"
     }
   ],
-  "note_2026_11_05": "merchants_hash regenerated by Claude after the AZ stone-price change and the AV5 castle-without-packs stock; generator/camp hashes unchanged (reference = repo_base generators)"
+  "note_2026_11_05": "merchants_hash regenerated by Claude after the AZ stone-price change and the AV5 castle-without-packs stock; generator/camp hashes unchanged (reference = repo_base generators)",
+  "note_structures_v1": "Yapı ayak izleri chest/event yer tutucularının yerine geçer; buildable/pois ve küçük dekor başlıkları terrain_gpu_audit.gd ile yeniden ölçüldü. update_structure_baselines.py arazi, büyük props, kamp ve tüccar sapmasını reddeder; bu alanların önceki hashleri değişmedi."
 }

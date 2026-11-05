@@ -69,7 +69,7 @@ static func roll_offer(game, id: String, cfg: Dictionary, kind: String, rng: Ran
 	var rank := Towers.weighted(rng, cfg.rarity_weights)
 	var quality: String = QUALITIES[rank]
 	var offer := {"id": "%s_pool_%d_%d" % [id, cycle, slot], "type": kind, "sold": false, "currency": "stones", "price": 0}
-	var base: int = game.economy.tower_cost(0)
+	var base: int = game.economy.tower_cost(0, false)
 	match kind:
 		"pack":
 			var pool: Array = Packs.data().kinds.keys().filter(func(k): return cfg.pack_kinds == "all" or Packs.data().kinds[k].type == cfg.pack_kinds)

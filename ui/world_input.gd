@@ -10,6 +10,14 @@ func _gui_input(ev: InputEvent) -> void:
 	if _gui_input_cam(ev):
 		accept_event()
 		return
+	if ev is InputEventMouseMotion:
+		var c = game.mouse_cell_at(get_global_transform_with_canvas() * ev.position)
+		var id: String = game.structures.at_cell(c) if c != null and game.structures != null else ""
+		tooltip_text = ""
+		if id != "":
+			var poi: Dictionary = game.structures.poi(id)
+			tooltip_text = T.t("structure_" + str(poi.kind))
+			if game.structures.is_seraph(poi): tooltip_text += "\n" + game.structures.seraph_text()
 	if ev is InputEventMouseButton and ev.pressed and ev.button_index in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT]:
 		game.world_click(ev.button_index, get_global_transform_with_canvas() * ev.position)
 		accept_event()

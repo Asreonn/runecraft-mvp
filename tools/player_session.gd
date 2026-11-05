@@ -90,6 +90,7 @@ func apply(a: Variant) -> Dictionary:
 		"craft_base": ["type", "inventory"], "graft": ["type", "ability", "inventory", "pick"],
 		"craft": ["type"], "cancel_craft": ["type"], "remove_pending": ["type", "ability", "index"],
 		"ungraft": ["type", "ability", "index"], "scout": ["type", "cell"],
+		"interact_poi": ["type", "poi"], "choose": ["type", "index"], "cancel": ["type"],
 		"start_wave": ["type"], "early_call": ["type"], "speed": ["type", "value"], "wait": ["type", "seconds"]}
 	if not schemas.has(type):
 		return _refused("merchant_invalid")
@@ -99,12 +100,13 @@ func apply(a: Variant) -> Dictionary:
 	for key in schemas[type]:
 		if not a.has(key):
 			return _refused("merchant_invalid")
-	for key in ["rune", "class", "merchant", "offer", "ability", "pick"]:
+	for key in ["rune", "class", "merchant", "offer", "ability", "pick", "poi"]:
 		if a.has(key) and not a[key] is String:
 			return _refused("merchant_invalid")
+	if game.structures.is_open() and type not in ["choose", "cancel"]: return _refused("structure_pending")
 	if game.wave_state in ["lost", "travel"]:
 		return _refused("lost" if game.wave_state == "lost" else "campaign_next_map")
-	if not game.merchants.pending.is_empty() and type not in ["pick_pack", "open_pack"]:
+	if not game.merchants.pending.is_empty() and type not in ["pick_pack", "open_pack"] and not (game.structures.is_open() and type in ["choose", "cancel"]):
 		return _refused("merchant_pending")
 	var t = _tower(a)
 	var idx: int = _slot(a, "inventory", game.inventory.size())
@@ -114,6 +116,11 @@ func apply(a: Variant) -> Dictionary:
 	var fallback: String = "merchant_invalid"
 	var notification_before: int = game.notification_serial
 	match type:
+		"interact_poi": ok = game.structures.interact(str(a.poi))
+		"choose":
+			var choice: int = _slot(a, "index", game.structures.decision_view().get("options", []).size())
+			if choice >= 0: ok = game.structures.choose(choice)
+		"cancel": ok = game.structures.cancel()
 		"buy_rune":
 			if not game.spec.runes.has(a.rune): return _refused("merchant_invalid")
 			ok = game.buy_rune(a.rune)
@@ -188,6 +195,7 @@ func apply(a: Variant) -> Dictionary:
 	return {"ok": false, "reason": game.message if game.notification_serial != notification_before else T.t(fallback)}
 
 func tick() -> void:
+	if game.structures.is_open(): return
 	var real_dt: float = STEP / game.speed
 	game._process(real_dt)
 	# Projectiles deliver their real callbacks here; omitting VFX would remove projectile damage.
@@ -243,15 +251,15 @@ func turn(actions: Array, cap: float = MAX_SECONDS, record: bool = true) -> Dict
 				tick()
 				if game.wave_state in ["spawning", "fighting"]:
 					fighting = true; fought_wave = game.wave
-				if game.wave_state in ["lost", "travel"] or (fighting and game.wave_state == "build"): break
+				if game.structures.is_open() or game.wave_state in ["lost", "travel"] or (fighting and game.wave_state == "build"): break
 				if ticks % 16 == 0: await tree.process_frame
 		if game.wave_state in ["spawning", "fighting"]:
 			fighting = true; fought_wave = game.wave
-		if game.wave_state in ["lost", "travel"] or (fighting and game.wave_state == "build"): break
+		if game.structures.is_open() or game.wave_state in ["lost", "travel"] or (fighting and game.wave_state == "build"): break
 	for i in range(results.size(), actions.size()):
-		results.append({"action": actions[i], "ok": false, "reason": T.t("merchant_pending") if not game.merchants.pending.is_empty() else T.t("player_turn_stopped"), "not_applied": true})
+		results.append({"action": actions[i], "ok": false, "reason": T.t("structure_pending") if game.structures.is_open() else (T.t("merchant_pending") if not game.merchants.pending.is_empty() else T.t("player_turn_stopped")), "not_applied": true})
 	if stop != "refused":
-		while game.merchants.pending.is_empty() and (game.wave_state in ["spawning", "fighting"] or (game.wave_state == "build" and game.world_rt != null and game.world_rt.probe.moving())) and elapsed + STEP <= cap + 1e-9:
+		while not game.structures.is_open() and game.merchants.pending.is_empty() and (game.wave_state in ["spawning", "fighting"] or (game.wave_state == "build" and game.world_rt != null and game.world_rt.probe.moving())) and elapsed + STEP <= cap + 1e-9:
 			tick()
 			if game.wave_state in ["spawning", "fighting"]:
 				fighting = true; fought_wave = game.wave
@@ -261,6 +269,7 @@ func turn(actions: Array, cap: float = MAX_SECONDS, record: bool = true) -> Dict
 		_wave_result(before, fought_wave)
 	if game.wave_state == "lost": stop = "castle_lost"
 	elif game.wave_state == "travel": stop = "map_won"
+	elif game.structures.is_open(): stop = "structure_choice"
 	elif not game.merchants.pending.is_empty(): stop = "pack_choice"
 	elif elapsed + STEP > cap + 1e-9 and (game.wave_state in ["spawning", "fighting"] or (game.world_rt != null and game.world_rt.probe.moving())): stop = "simulation_cap"
 	if record:
@@ -305,6 +314,7 @@ func observation() -> Dictionary:
 	var cells: Array = []
 	var pois: Array = []
 	var build_cells: Array = []
+	var structures: Array = []
 	# Construct from an allowlist, never serialize a map and redact it afterward.
 	for y in game.map.size.y:
 		for x in game.map.size.x:
@@ -315,7 +325,12 @@ func observation() -> Dictionary:
 			if buildable and game.merchants.at_cell(c) == "": build_cells.append([x, y])
 	for poi in game.map.get("pois", []):
 		if game.cell_visible(poi.cell):
-			pois.append({"id": poi.id, "kind": poi.kind, "cell": [poi.cell.x, poi.cell.y]})
+			var row := {"id": poi.id, "kind": poi.kind, "cell": [poi.cell.x, poi.cell.y]}
+			if game.structures.data().kinds.has(str(poi.kind)):
+				var state: Dictionary = game.structures.state(str(poi.id))
+				row.merge({"used": state.used, "seraph": game.structures.is_seraph(poi), "vanished": state.vanished})
+				structures.append(row.duplicate(true))
+			pois.append(row)
 	for camp in game.camps.camps:
 		if game.cell_visible(camp.cell):
 			pois.append({"id": "camp_%d" % camp.id, "kind": "camp", "cell": [camp.cell.x, camp.cell.y], "inspect": game.camps.inspect(int(camp.id))})
@@ -353,7 +368,7 @@ func observation() -> Dictionary:
 	for id in Keywords.glossary():
 		keywords[id] = {"name": Keywords.glossary()[id][lang].name, "text": plain(Keywords.definition(id))}
 	var hud := {"mana": game.mana, "mana_rate": game.economy.mana_rate(), "stones": game.stones, "wave": game.wave, "next_wave": next, "camp": game.camps.owner(next) + 1, "boss_next": game.campaign.boss_wave(next), "map_index": int(game.campaign.run.map_index), "castle_hp": game.castle_hp, "castle_max": game.castle_max, "speed": game.speed, "countdown": game.countdown, "phase": game.wave_state, "wave_plaque": T.t("lost") if game.wave_state == "lost" else T.t("campaign_plaque", {"map": game.campaign.run.map_index, "wave": next}) + (" · " + T.t("campaign_boss") if game.campaign.boss_wave(next) else "")}
-	return {"schema": 1, "language": lang, "decision": stop, "simulated_seconds": elapsed, "hud": hud, "map": {"size": [game.map.size.x, game.map.size.y], "cells": cells, "pois": pois}, "shop": shop, "merchants": merchants, "inventory": inventory, "armory": armory, "towers": placed, "craft": craft, "pack_choice": pending, "keywords": keywords, "last_wave": last_wave, "message": game.message, "results": results, "actions": action_list(build_cells)}
+	return {"schema": 1, "structures": structures, "structure_choice": game.structures.decision_view(), "curses": game.structure_run.curses.map(func(id): return game.structures.curse_name(str(id))), "artifact_tokens": game.structure_run.artifact_tokens.map(func(_token): return T.t("structure_reward_artifact_token")), "language": lang, "decision": stop, "simulated_seconds": elapsed, "hud": hud, "map": {"size": [game.map.size.x, game.map.size.y], "cells": cells, "pois": pois}, "shop": shop, "merchants": merchants, "inventory": inventory, "armory": armory, "towers": placed, "craft": craft, "pack_choice": pending, "keywords": keywords, "last_wave": last_wave, "message": game.message, "results": results, "actions": action_list(build_cells)}
 
 func action_list(build_cells: Array) -> Array:
 	var bodies: Array = []
@@ -383,8 +398,12 @@ func action_list(build_cells: Array) -> Array:
 		for tower in game.towers:
 			if game.can_use_tower_body(arm, tower.cell): legal.append([tower.cell.x, tower.cell.y])
 		build_options.append({"armory": arm, "cell": legal})
+	var visible_pois: Array = []
+	for p in game.map.get("pois", []):
+		if game.structures.data().kinds.has(str(p.kind)) and game.cell_visible(p.cell) and not game.structures.state(str(p.id)).used: visible_pois.append(str(p.id))
 	var rows: Array = []
 	var domains := {
+		"interact_poi": {"poi": visible_pois}, "choose": {"index": "structure_choice.options zero-based index"}, "cancel": {},
 		"buy_rune": {"rune": game.spec.runes.keys()}, "buy_tower": {"class": Towers.data().classes.keys()},
 		"buy_offer": {"merchant+offer": "merchants[].id + offers[].id"}, "join_merchant": {"merchant": game.merchants.traveling.keys()},
 		"open_pack": {}, "pick_pack": {"indices": "unique pack_choice.options[].index; length <= pack_choice.kept; [] discards"},
@@ -397,8 +416,10 @@ func action_list(build_cells: Array) -> Array:
 		"scout": {"cell": {"x": [0, game.map.size.x - 1], "y": [0, game.map.size.y - 1]}}, "start_wave": {}, "early_call": {}, "speed": {"value": [1, 2, 3]}, "wait": {"seconds": {"min_exclusive": 0, "max": MAX_SECONDS}}}
 	for key in domains:
 		var why := ""
-		if not game.merchants.pending.is_empty() and key not in ["open_pack", "pick_pack"]: why = T.t("merchant_pending")
+		if not game.merchants.pending.is_empty() and key not in ["open_pack", "pick_pack"] and not (game.structures.is_open() and key in ["choose", "cancel"]): why = T.t("merchant_pending")
 		elif key in ["open_pack", "pick_pack"] and game.merchants.pending.is_empty(): why = T.t("merchant_invalid")
+		if game.structures.is_open() and key not in ["choose", "cancel"]: why = T.t("structure_pending")
+		elif key in ["choose", "cancel"] and not game.structures.is_open(): why = T.t("merchant_invalid")
 		if game.wave_state == "lost": why = T.t("lost")
 		elif game.wave_state == "travel": why = T.t("campaign_next_map")
 		var row := {"type": key, "arguments": domains[key], "refused_reason": why}

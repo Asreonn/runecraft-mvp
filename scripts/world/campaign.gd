@@ -4,7 +4,7 @@ const Rules = preload("res://scripts/world/world_rules.gd")
 const WAVES_PER_CAMP: int = 5
 var game
 var cfg: Dictionary
-var run: Dictionary = {"seed": 0, "map_index": 1, "carry": {"mana": 0.0, "stones": 0, "artifacts": []}}
+var run: Dictionary = {"seed": 0, "map_index": 1, "modifiers": {}, "carry": {"mana": 0.0, "stones": 0, "artifacts": []}}
 var rebuild_ms: float = 0.0
 var generation_ms: float = 0.0
 var terrain_ms: float = 0.0
@@ -55,6 +55,11 @@ static func check_blob(blob: Variant) -> bool:
 	for k in ["seed", "map_index"]:
 		if not (blob.get(k) is int or blob.get(k) is float) or not is_finite(float(blob[k])) or float(blob[k]) != floorf(float(blob[k])): return false
 	if int(blob.map_index) < 1 or int(blob.map_index) > 1000000 or int(blob.seed) < 0 or int(blob.seed) >= 2147483647: return false
+	if not blob.get("modifiers", {}) is Dictionary: return false
+	for feature in blob.get("modifiers", {}):
+		# Dictionary dot access creates StringName keys; in-memory snapshots must be as
+		# loadable as their JSON form (which turns those same keys into Strings).
+		if not (feature is String or feature is StringName) or not blob.modifiers[feature] is bool: return false
 	var carry: Variant = blob.get("carry")
 	if not carry is Dictionary or not carry.get("artifacts") is Array or not carry.artifacts.is_empty(): return false
 	for k in ["mana", "stones"]:
@@ -63,7 +68,8 @@ static func check_blob(blob: Variant) -> bool:
 
 func restore(blob: Dictionary) -> void:
 	# v1-v7 saves retain every item/currency on their existing map; only a future victory clears it.
-	run = blob.duplicate(true) if not blob.is_empty() else {"seed": game.seed_value, "map_index": 1, "carry": {"mana": game.mana, "stones": game.stones, "artifacts": []}}
+	run = blob.duplicate(true) if not blob.is_empty() else {"seed": game.seed_value, "map_index": 1, "modifiers": {}, "carry": {"mana": game.mana, "stones": game.stones, "artifacts": []}}
 	# JSON loads every number as a float; keep the integer fields integers (the plaque showed "Map 1.0" after a load)
+	run["modifiers"] = run.get("modifiers", {})
 	run.seed = int(run.get("seed", game.seed_value))
 	run.map_index = int(run.get("map_index", 1))

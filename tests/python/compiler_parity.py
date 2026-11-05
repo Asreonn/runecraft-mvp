@@ -48,6 +48,12 @@ def main():
                     'fire3{fire_hit:[meteor3{meteor_strike:[ice3]}]}',
                     'fire3{fire_hit:[golem3{golem_punch:[hive3{beetle_bite:[ice3]}]}]}',
                     'fire3{fire_hit:[water3,water3,water3,water3,water3]}'])
+    # Altar marker, every base grade, nested unions, picked fields and mini payloads.
+    recipes.update(f'{rid}{grade}!' for rid in resolver.SPEC['runes'] for grade in range(1, 6))
+    recipes.update(['fire3!{burn:[electric3!{chain:[ice3!]}]}',
+                    'fire3{fire_hit:[golem3!{golem_punch:[fire3:fire_trail]}]}',
+                    'ice5!{freeze:[fire3:fire_trail!]}',
+                    'fire3{fire_hit:[ice3!,water3]}'])
     recipes = sorted(recipes)
     artifacts = ROOT/'tests/artifacts'
     artifacts.mkdir(parents=True, exist_ok=True)

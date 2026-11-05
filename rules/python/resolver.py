@@ -29,6 +29,7 @@ def load_spec(path: Path = SPEC_PATH) -> dict:
 
 
 SPEC = load_spec()
+BLESSING = load_data(ROOT / "data" / "structures_v1.json")["blessing"]
 HOST_ONLY = {"SummonVolcano", "SummonGolem", "SummonHive", "MeteorCall"}   # summons: host runtime at depth 0, mini summons when grafted
 PAYLOAD = {"Damage", "ApplyStatus", "ForceMove", "CreateGroundField", "ModifyIncomingDamage", "ManaSiphon"}
 PROPAGATORS = {"ChainTransfer", "Pierce", "AreaImpact", "SpawnFragments", "MultiImpact"}
@@ -48,17 +49,20 @@ class Node:
     grade: int
     grafts: dict = field(default_factory=dict)  # ability_id -> [Node]
 
-    pick: str = ""  # trailing field preserves every legacy positional Node API
+    pick: str = ""  # trailing fields preserve every legacy positional Node API
+    blessed: bool = False
 
     def to_json(self) -> dict:
         out = {"rune": self.rune, "grade": self.grade, "grafts": {a: [k.to_json() for k in kids] for a, kids in self.grafts.items()}}
         if self.pick:
             out["pick"] = self.pick
+        if self.blessed:
+            out["blessed"] = True
         return out
 
     @classmethod
     def from_json(cls, data):
-        return cls(data["rune"], int(data["grade"]), {a: [cls.from_json(k) for k in kids] for a, kids in data.get("grafts", {}).items()}, data.get("pick", ""))
+        return cls(data["rune"], int(data["grade"]), {a: [cls.from_json(k) for k in kids] for a, kids in data.get("grafts", {}).items()}, data.get("pick", ""), data.get("blessed", False))
 
     def size(self) -> int:
         return 1 + sum(c.size() for cs in self.grafts.values() for c in cs)
@@ -67,7 +71,7 @@ class Node:
         return 1 + max((c.depth() for cs in self.grafts.values() for c in cs), default=0)
 
 
-_TOKEN = re.compile(r"\s*([a-z_]+\d|[a-z_]+|[{}\[\]:,])")
+_TOKEN = re.compile(r"\s*([a-z_]+\d|[a-z_]+|[{}\[\]:,!])")
 
 
 def parse(text: str, spec: dict = SPEC) -> Node:
@@ -101,6 +105,9 @@ def parse(text: str, spec: dict = SPEC) -> Node:
         if peek() == ":":
             take(":")
             n.pick = take()
+        if peek() == "!":
+            take("!")
+            n.blessed = True
         if peek() == "{":
             take("{")
             while peek() != "}":
@@ -128,6 +135,8 @@ def parse(text: str, spec: dict = SPEC) -> Node:
 
 def validate(n: Node, spec: dict = SPEC) -> None:
     r = spec["runes"][n.rune]
+    if not isinstance(n.blessed, bool):
+        raise RecipeError("syntax", "invalid blessing marker")
     ability_by_id = {a["id"]: a for a in r["abilities"]}
     if n.pick:
         picked = ability_by_id.get(n.pick)
@@ -152,7 +161,7 @@ def validate(n: Node, spec: dict = SPEC) -> None:
 
 def canonical(n: Node, spec: dict = SPEC) -> str:
     r = spec["runes"][n.rune]
-    s = f"{n.rune}{n.grade}" + (f":{n.pick}" if n.pick else "")
+    s = f"{n.rune}{n.grade}" + (f":{n.pick}" if n.pick else "") + ("!" if n.blessed else "")
     parts = []
     for a in r["abilities"]:  # ability order = grade order, fixed by spec
         kids = n.grafts.get(a["id"])
@@ -297,8 +306,46 @@ def compile_recipe(recipe, spec: dict = SPEC) -> Compiled:
     if model(spec) == "v2":
         _widen(ops, spec)
     _area_balance(ops, spec)
+    _apply_blessings(ops, root, spec)
     _plan_event(ops, spec)
     return Compiled(root, canonical(root, spec), ops, rejected, notes)
+
+
+def bless(node: Node) -> bool:
+    """One permanent blessing identity; paying its curse is the structure transaction's job."""
+    if node.blessed:
+        return False
+    validate(node)
+    node.blessed = True
+    return True
+
+
+def _apply_blessings(ops, root, spec):
+    paths = []
+
+    def collect(node, path):
+        if node.blessed:
+            paths.append(path)
+        for ability, kids in node.grafts.items():
+            for i, kid in enumerate(sorted_kids(kids, spec)):
+                collect(kid, f"{path}.{ability}{i}")
+
+    def scale(params, main):
+        for key, value in params.items():
+            if isinstance(value, (int, float)) and not isinstance(value, bool) and (key in BLESSING["damage_params"] or (main and key in BLESSING["main_effect_params"])):
+                value *= BLESSING["multiplier"]
+                params[key] = min(value, 1.0) if key == "pct" else value
+            elif key == "native" and isinstance(value, list):
+                for native in value:
+                    scale(native, False)
+
+    collect(root, "r")
+    if not paths:
+        return
+    for op in _walk(ops):
+        source = op.uid.rsplit(".", 2)[0]
+        if any(source == path or source.startswith(path + ".") for path in paths):
+            scale(op.params, op.depth == 0 and root.blessed)
 
 
 def _area_balance(ops: list, spec: dict) -> None:
@@ -699,7 +746,8 @@ def _node_lines(n: Node, path: str, depth: int, by_path, rej, notes, spec) -> li
             if a["grade"] > n.grade:
                 out.append(f"  🔒 {a['tr']} ({gde(a['grade'])} açılır)")
                 continue
-            out.append(f"• {a['tr']}: {a['desc_tr'].format_map(t)}")
+            desc = "; ".join(op_text(op, spec) for op in by_path.get("r", []) if a["id"] in op.abilities) if n.blessed else a["desc_tr"].format_map(t)
+            out.append(f"• {a['tr']}: {desc}")
             out += _kid_lines(n, a, path, depth, by_path, rej, notes, spec)
         return out
     return out

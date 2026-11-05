@@ -16,7 +16,7 @@ func run(g, t) -> void:
 		var repeat: Dictionary = MapGen.generate(value) if row.world == "classic" else WorldGen.generate(value, 64, 64, 24)
 		t.check(m == repeat, "same seed produces byte-identical map and decor")
 		for key in row.hashes:
-			t.check(JSON.stringify(m[key]).sha256_text() == row.hashes[key], "repo_base unchanged: " + key)
+			t.check(JSON.stringify(m[key]).sha256_text() == row.hashes[key], "structure/decor baseline: " + key)
 		var large := []
 		var heads := []
 		for p in m.props + m.apron_props:
@@ -194,7 +194,7 @@ func build_and_sell(g, t) -> void:
 		t.check(active_small(g.wb, chosen) == 0 and drawn_small(g.wb, chosen) == 0, "chunk/zoom refresh cannot resurrect companions")
 
 func save_roundtrip(g, t) -> void:
-	# v7/v8 carry identical gameplay state; v1/v2 lack world data and remain classic.
+	# Current structures schema round trip; no old-map rescue is required.
 	var cell: Vector2i = g.wb.buildable.keys()[0]
 	t.check(g.try_build(cell), "save fixture tower built")
 	g.towers.back().set_rune(t.node("fire", 3, {"burn": [t.node("ice", 2)]}))
@@ -202,7 +202,7 @@ func save_roundtrip(g, t) -> void:
 	g.mana = 1234.5
 	g.stones = 234
 	var saved: Dictionary = g.serialize()
-	var versions := [7, 8] if g.world_kind == "large" else [1, 2, 7, 8]
+	var versions := [9] if g.world_kind == "large" else [9]
 	for v in versions:
 		var old: Dictionary = saved.duplicate(true)
 		old.version = v

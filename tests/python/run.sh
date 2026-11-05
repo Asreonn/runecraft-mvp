@@ -8,6 +8,7 @@ python3 tests/python/test_profile_bot.py 2>&1 | tee tests/artifacts/python-profi
 python3 tests/python/test_player_transport.py 2>&1 | tee tests/artifacts/python-player-transport.log
 python3 tests/python/test_army_feel.py 2>&1 | tee tests/artifacts/python-army-feel.log
 python3 tests/python/test_army_balance.py 2>&1 | tee tests/artifacts/python-army-balance.log
+python3 tests/python/test_altar_blessing.py 2>&1 | tee tests/artifacts/python-altar-blessing.log
 python3 tests/python/test_crafting_v3.py 2>&1 | tee tests/artifacts/python-crafting-v3.log
 python3 tests/python/test_mechanics.py | tee tests/artifacts/python-mechanics.log
 python3 tests/python/test_mechanics_v3.py 2>&1 | tee tests/artifacts/python-mechanics-v3.log

@@ -111,6 +111,7 @@ var drag_hint_owner = null
 var _dirty := false
 var merchant_panel
 var pack_stage
+var structure_decision
 var refresh_ui = preload("res://ui/hud_refresh.gd").new(self)
 
 # parts of the HUD (code split out of this file; the members above stay here)
@@ -168,6 +169,9 @@ func setup(g) -> void:
 	pack_stage = preload("res://ui/pack_stage.gd").new()
 	root.add_child(pack_stage)
 	pack_stage.setup(self)
+	structure_decision = preload("res://ui/structure_decision.gd").new()
+	menu_layer.add_child(structure_decision)
+	structure_decision.setup(game)
 	refresh()
 	_intro()
 	select_tab("craft", false)
@@ -472,6 +476,8 @@ func refresh(force := true) -> void:
 		merchant_panel.refresh()
 	if pack_stage != null:
 		pack_stage.sync()
+	if structure_decision != null:
+		structure_decision.refresh()
 	if force:
 		_update_live(0.0)
 
@@ -626,6 +632,15 @@ func close_merchant() -> void:
 		set_panel_collapsed(true)
 
 func _input(event: InputEvent) -> void:
+	if structure_decision != null and structure_decision.visible:
+		if event is InputEventKey and event.pressed and not event.echo:
+			if event.keycode == KEY_ESCAPE:
+				game.structures.cancel()
+				structure_decision.refresh()
+			# Let GUI focus navigation and explicit buttons work; consume world shortcuts here.
+			if event.keycode not in [KEY_TAB, KEY_ENTER, KEY_KP_ENTER, KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT]:
+				get_viewport().set_input_as_handled()
+		return
 	if event is InputEventKey and event.keycode == KEY_ALT:
 		tips.set_alt(event.pressed)
 	if not event is InputEventKey or not event.pressed or event.echo:
@@ -746,6 +761,8 @@ func _layout_menu() -> void:
 	menu_modal.position = ((vp - menu_modal.size) * 0.5).round()
 
 func open_menu() -> void:
+	if structure_decision != null and structure_decision.visible:
+		return
 	if menu_modal == null or menu_open:
 		return
 	tips.close_all()
@@ -773,5 +790,5 @@ func close_menu() -> void:
 
 
 func _unhandled_input(_event: InputEvent) -> void:
-	if menu_open:
+	if menu_open or (structure_decision != null and structure_decision.visible):
 		get_viewport().set_input_as_handled()

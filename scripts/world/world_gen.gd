@@ -5,7 +5,7 @@ const DIRS: Array[Vector2i] = [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vecto
 const EDGES: Array[String] = ["east", "west", "north", "south"]
 
 
-static func generate(seed: int, w: int = 64, h: int = 64, apron: int = 6) -> Dictionary:
+static func generate(seed: int, w: int = 64, h: int = 64, apron: int = 6, structures_enabled: bool = true, modifiers: Dictionary = {}) -> Dictionary:
 	# Below this size the requested route, clearings and terrain may not fit.
 	if w < 32 or h < 32 or apron < 0:
 		return {}
@@ -193,15 +193,19 @@ static func generate(seed: int, w: int = 64, h: int = 64, apron: int = 6) -> Dic
 		poi_cells[cell] = true
 		pois.append({"id": "poi_%d_%d" % [seed, i], "kind": kinds[i % 3], "cell": cell, "region": region.id})
 		buildable.erase(cell)
+	if structures_enabled:
+		_replace_structures(pois, buildable, poi_cells, lookup, large, regions, path_set, blocked_set, path[-1], seed, Vector2i(w, h), modifiers)
 	MapGen.decorate_map(props, apron_props, seed, poi_cells)
 	var path_world: Array[Vector3] = []
 	for cell in path:
 		path_world.append(Vector3(cell.x * 2.0, 0.0, -cell.y * 2.0))
-	return {"size": Vector2i(w, h), "apron": apron, "spawn": path[0], "castle": path[-1], "path": path,
+	var result := {"size": Vector2i(w, h), "apron": apron, "spawn": path[0], "castle": path[-1], "path": path,
 		"path_world": path_world, "river": river, "bridge": bridges[0], "bridges": bridges, "castle_edge": edge,
 		"path_len": path.size(), "plateaus": plateaus, "mountains": mountains, "tiles": tiles,
 		"buildable": buildable, "blocked": blocked, "props": props, "apron_tiles": apron_tiles,
 		"apron_props": apron_props, "regions": regions, "pois": pois}
+	if structures_enabled: result["structures_revision"] = 1
+	return result
 
 
 
@@ -391,3 +395,99 @@ static func _regions(path: Dictionary, forbidden: Dictionary, w: int, h: int, rn
 			used[c] = true
 			for d in DIRS: used[c + d] = true
 	return result
+
+
+## Retain the original placement RNG and merchant anchors, then replace reserved chest/event identities with
+## data-driven structures in an independent stream. The exclusion switch is for baseline audits only.
+static func _replace_structures(pois: Array[Dictionary], buildable: Array[Vector2i], occupied: Dictionary,
+		lookup: Dictionary, large: Dictionary, regions: Array[Dictionary], path: Dictionary,
+		blocked: Dictionary, castle: Vector2i, seed_value: int, world_size: Vector2i, modifiers: Dictionary) -> void:
+	var cfg: Dictionary = preload("res://scripts/data_override.gd").load_json("res://data/structures_v1.json")
+	var world_cfg: Dictionary = preload("res://scripts/world/world_rules.gd").config()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash([seed_value, "structures_v1"])
+	var candidates: Array[Dictionary] = []
+	for region in regions:
+		for c: Vector2i in region.cells:
+			candidates.append({"cell": c, "region": region.id})
+	var old_anchors: Array[Vector2i] = []
+	var total := 0.0
+	for kind in cfg.kinds: total += float(cfg.kinds[kind].weight)
+	for poi in pois:
+		if poi.kind == "merchant": continue
+		var roll := rng.randf() * total
+		var kind: String = cfg.kinds.keys()[0]
+		for k: String in cfg.kinds:
+			roll -= float(cfg.kinds[k].weight)
+			if roll <= 0.0:
+				kind = k
+				break
+		var dims: Array = cfg.kinds[kind].footprint
+		var footprint := Vector2i(int(dims[0]), int(dims[1]))
+		var old_cell: Vector2i = poi.cell
+		old_anchors.append(old_cell)
+		# Preserve original anchor if it fits, otherwise take the nearest valid clearing. Ties have fixed order.
+		candidates.sort_custom(func(a, b):
+			var da: int = (a.cell - old_cell).length_squared()
+			var db: int = (b.cell - old_cell).length_squared()
+			return da < db if da != db else (a.cell.y < b.cell.y if a.cell.y != b.cell.y else a.cell.x < b.cell.x))
+		occupied.erase(old_cell)
+		var placed := false
+		for candidate in candidates:
+			var cells: Array[Vector2i] = []
+			var start: Vector2i = candidate.cell
+			var level: int = int(lookup[start].level)
+			var valid := true
+			for y in footprint.y:
+				for x in footprint.x:
+					var c := start + Vector2i(x, y)
+					cells.append(c)
+					if not MapGen._inside(c, world_size.x, world_size.y) or not lookup.has(c) or occupied.has(c) or large.has(c) or blocked.has(c) or MapGen._near(c, path, 3):
+						valid = false
+						continue
+					var tile: Dictionary = lookup[c]
+					if int(tile.mask) != 0 or int(tile.water) != 0 or int(tile.level) != level or str(tile.id).begins_with("stairs"):
+						valid = false
+					if Vector2(c - castle).length() <= float(world_cfg.start_reveal_radius): valid = false
+			if not valid: continue
+			var front := Vector2i.ZERO
+			var approach := Vector2i.ZERO
+			var front_directions := [Vector2i.DOWN, Vector2i.RIGHT, Vector2i.UP, Vector2i.LEFT] if footprint.x == footprint.y else [Vector2i.DOWN, Vector2i.UP]
+			for direction in front_directions:
+				var edge: Vector2i = start + Vector2i(footprint.x / 2, footprint.y / 2)
+				if direction.x < 0: edge.x = start.x - 1
+				elif direction.x > 0: edge.x = start.x + footprint.x
+				elif direction.y < 0: edge.y = start.y - 1
+				else: edge.y = start.y + footprint.y
+				if MapGen._inside(edge, world_size.x, world_size.y) and lookup.has(edge) and not occupied.has(edge) and not large.has(edge) and not blocked.has(edge):
+					var tile: Dictionary = lookup[edge]
+					if int(tile.water) == 0 and int(tile.level) == level:
+						front = direction
+						approach = edge
+						break
+			if front == Vector2i.ZERO: continue
+			poi.kind = kind
+			poi.cell = start
+			poi.region = candidate.region
+			poi["footprint"] = dims.duplicate()
+			poi["cells"] = cells
+			poi["front"] = front
+			poi["approach"] = approach
+			var chance: float = float(cfg.seraph.chance) if preload("res://scripts/structures.gd").feature_active("seraph", modifiers) else 0.0
+			poi["seraph"] = rng.randf() < chance # Keep placement RNG identical when the feature is off.
+			# Keep the chosen entry side free from structures placed later in this pass.
+			occupied[approach] = true
+			for c in cells:
+				occupied[c] = true
+				buildable.erase(c)
+			placed = true
+			break
+		# Side clearings normally have ample space. If a future data footprint cannot fit, omit that POI,
+		# never leave a chest/event placeholder or create a fictitious interaction.
+		if not placed: poi["omit"] = true
+	for i in range(pois.size() - 1, -1, -1):
+		if pois[i].get("omit", false): pois.remove_at(i)
+	# Reclaim obsolete placeholder anchors; keep tile-order iteration for merchant/camp callers.
+	for c in old_anchors:
+		if not occupied.has(c) and not buildable.has(c): buildable.append(c)
+	buildable.sort_custom(func(a, b): return a.y < b.y if a.y != b.y else a.x < b.x)
