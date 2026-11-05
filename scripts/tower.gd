@@ -252,6 +252,13 @@ func period() -> float:
 	return float(rdef.get("attack_s", game.spec.reference.attack_period_s)) / (game.pace("attack_speed") * attack_speed())
 
 
+
+## Leftover of a cooldown that ran out: the overshoot inside this step when it crossed zero
+## now, or half a step when it had already been waiting (the trigger came somewhere inside
+## the step). Attack rates then do not depend on the simulation step.
+static func carry(t: float, dt: float) -> float:
+	return t if t > -dt else -0.5 * dt
+
 func step(dt: float) -> void:
 	if rune == null:
 		return
@@ -268,7 +275,7 @@ func step(dt: float) -> void:
 				t = _attack_target(shape)
 			if t != null:
 				_begin_attack()
-				timer = period()
+				timer = period() + carry(timer, dt)
 				_deliver(t)
 		return
 	# Summons and meteors keep their native delivery, including their own target selection.
@@ -283,7 +290,7 @@ func step(dt: float) -> void:
 					t = pick()
 				if t != null:
 					_begin_attack()
-					timer = float(summon.params.period) / (game.pace("attack_speed") * attack_speed())
+					timer = float(summon.params.period) / (game.pace("attack_speed") * attack_speed()) + carry(timer, dt)
 					_meteor(t)
 		"volcano":
 			_volcano(dt)
@@ -411,15 +418,15 @@ func _volcano(dt: float) -> void:
 	entity.next -= dt
 	if entity.left <= 0.0:
 		game.vfx.unsummon(entity.node)
+		timer = 1.0 + carry(entity.left, dt)
 		entity = null
-		timer = 1.0
 		return
 	var vp := Vector2(entity.pos.x, entity.pos.z) * 0.5
 	var near: Array = game.combat.alive().filter(func(e): return (e.tile_pos() - vp).length() <= float(P.reach) and game.cell_visible(e.cell()))
 	near.sort_custom(func(a, b): return (a.tile_pos() - vp).length() < (b.tile_pos() - vp).length())
 	_lock(near[0] if not near.is_empty() else null, dt)
 	if entity.next <= 0.0:
-		entity.next = float(P.period) / (game.pace("attack_speed") * attack_speed())
+		entity.next = float(P.period) / (game.pace("attack_speed") * attack_speed()) + carry(entity.next, dt)
 		if near.is_empty():
 			return
 		_begin_attack()
@@ -451,8 +458,8 @@ func _golem(dt: float) -> void:
 	entity.cd -= dt
 	if entity.left <= 0.0:
 		game.vfx.unsummon(entity.node)
+		timer = 1.5 + carry(entity.left, dt)
 		entity = null
-		timer = 1.5
 		return
 	var t = entity.target
 	if t == null or not t.alive or t.leaked:
@@ -472,7 +479,7 @@ func _golem(dt: float) -> void:
 	_lock(t, dt)
 	if d.length() <= 1.0 and entity.cd <= 0.0:
 		_begin_attack()
-		entity.cd = float(P.attack_s) / (game.pace("attack_speed") * attack_speed())
+		entity.cd = float(P.attack_s) / (game.pace("attack_speed") * attack_speed()) + carry(entity.cd, dt)
 		entity.n += 1
 		game.vfx.punch(n)
 		if float(P.get("slam_r", 0)) > 0 and int(P.get("slam_every", 0)) > 0 and entity.n % int(P.slam_every) == 0:
@@ -508,12 +515,12 @@ func _hive(dt: float) -> void:
 		for b in beetles:
 			game.vfx.unsummon(b.node)
 		beetles.clear()
+		timer = 1.5 + carry(entity.left, dt)
 		entity = null
-		timer = 1.5
 		return
 	var cap := int(P.beetles) + int(entity.extra)
 	if entity.spawn <= 0.0 and beetles.size() < cap:
-		entity.spawn = float(P.spawn_s) / attack_speed()
+		entity.spawn = float(P.spawn_s) / attack_speed() + carry(entity.spawn, dt)
 		_spawn_beetle()
 	var hp := Vector2(entity.pos.x, entity.pos.z) * 0.5
 	var mark = null
@@ -543,7 +550,7 @@ func _hive(dt: float) -> void:
 				b.pos += d.normalized() * minf(d.length() - 0.2, float(P.speed) * 2.0 * dt)
 			if d.length() <= 0.6 and b.cd <= 0.0:
 				_begin_attack()
-				b.cd = float(P.bite_s) / (game.pace("attack_speed") * attack_speed())
+				b.cd = float(P.bite_s) / (game.pace("attack_speed") * attack_speed()) + carry(b.cd, dt)
 				game.combat.first_contact(b, t, root_ctx())
 				var was: bool = t.alive
 				game.combat.run_event(hit_ops, t, t.tile_pos(), root_ctx())

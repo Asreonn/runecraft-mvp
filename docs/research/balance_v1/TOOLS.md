@@ -136,3 +136,12 @@ yeni büyük dünya kampanyası için profil aracı gerekir. `intent_combo_probe
 sabit sınıf/ücretsiz kurulum testidir; eşit bütçe sorusu için tek başına yeterli değildir.
 `army_*probe*`, bot_v2/v3, economy_v2, army_balance raporları tarihsel karşılaştırma olarak
 kalır; bugünkü kamp/şampiyon/tüccar/armory/AZ fiyat kabulü yerine geçmez.
+
+## Hız (BA8, 2026-11-05)
+
+- `python3 tools/profile_bot.py ... --jobs 3`: üç kampanya aynı anda (yuva 1 ortak Godot kilidi,
+  yuva 2..N `work/locks/sim_slotK.lock`, en çok 4). Sonuçlar sıralı koşuyla birebir aynıdır.
+- `--dt 1/30` veya `--dt 0.05` (=1/20) yalnız keşif içindir: tek gidişat 1/60'tan ayrılır, çok
+  tohumlu ortalamalar birkaç yüzde içinde kalır (`tools/dt_equivalence.py`). Kabul sayıları 1/60.
+- `tools/sim_profile.gd`: bir profil kampanyasının duvar süresini bölüm bölüm yazar
+  (`<out>.prof.json`); `SIM_PROFILE_LANES=1` şerit çağrı sayılarını ekler.

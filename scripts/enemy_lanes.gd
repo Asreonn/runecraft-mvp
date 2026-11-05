@@ -7,6 +7,7 @@ const MIN_GAP := 0.16
 const MODEL_SCALE := 0.28
 const CORNER_RADIUS := 0.4
 const RADII := {"normal": 0.062, "fast": 0.053, "brute": 0.088, "boss": 0.126}
+const MAX_RADIUS := 0.126 # max(RADII) and the 0.10 fallback
 
 var game
 var curve: Curve3D
@@ -89,7 +90,21 @@ func _init(g) -> void:
 			corners.append(corner)
 			corner_at[roundi(distance)] = corner
 
+# position_at is pure for one route. Movement, sync and the visual refresh ask for the
+# same point in a row; a one-entry memo returns the identical vector.
+var _memo_s := NAN
+var _memo_offset := NAN
+var _memo_p := Vector3.ZERO
+
 func position_at(s: float, offset: float) -> Vector3:
+	if s == _memo_s and offset == _memo_offset:
+		return _memo_p
+	_memo_p = _position_at(s, offset)
+	_memo_s = s
+	_memo_offset = offset
+	return _memo_p
+
+func _position_at(s: float, offset: float) -> Vector3:
 	var p := curve.sample_baked(clampf(s * 2.0, 0.0, curve.get_baked_length()))
 	var tangent := curve.sample_baked(clampf(s * 2.0 + 0.04, 0.0, curve.get_baked_length())) - curve.sample_baked(maxf(0.0, s * 2.0 - 0.04))
 	# Classic's diagonal apron entry gives every bend a fractional distance. Its
@@ -185,12 +200,26 @@ func advance(e, distance: float) -> float:
 		_sweep_positions.clear()
 		_sweep_clearance2.clear()
 		var own_radius := radius(e.kind)
+		# Every probe of this sweep lies within `reach` (world units, x/z) of the start
+		# point: the route moves <= 2 world units per tile (corner arcs included) and the
+		# lateral normal turns at most 180°. Actors farther than clearance + reach can never
+		# fail clear_at's test, so dropping them leaves every result unchanged.
+		var p0 := position_at(start, e.lateral_offset)
+		var reach := absf(distance) * 2.0 + absf(e.lateral_offset) * 4.0 + 0.05
+		# The widest separation any kind can need: a cheap first cut before reading the actor.
+		var widest := (maxf(MIN_GAP, own_radius + MAX_RADIUS + 0.02) - 0.00001) * 2.0 + reach
+		widest *= widest
 		for bucket in range(floori(minf(start, start + distance) - 1.5), floori(maxf(start, start + distance) + 1.5) + 1):
 			for other in _route_buckets.get(bucket, []):
-				if other == e or not other.alive or other.leaked or other.navigation == null: continue
-				_sweep_s.append(other.s) # Float64: keep the live route predicate's exact precision.
-				_sweep_positions.append(Vector2(other.position.x, other.position.z))
+				var op: Vector3 = other.position
+				var d2 := Vector2(p0.x - op.x, p0.z - op.z).length_squared()
+				if d2 >= widest or other == e or not other.alive or other.leaked or other.navigation == null: continue
+				var at := Vector2(op.x, op.z)
 				var separation := (maxf(MIN_GAP, own_radius + radius(other.kind) + 0.02) - 0.00001) * 2.0
+				var limit := separation + reach
+				if d2 >= limit * limit: continue
+				_sweep_s.append(other.s) # Float64: keep the live route predicate's exact precision.
+				_sweep_positions.append(at)
 				_sweep_clearance2.append(separation * separation)
 	var steps := maxi(1, ceili(absf(distance) / 0.06))
 	var step := distance / steps

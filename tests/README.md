@@ -176,7 +176,10 @@ bash tools/bg.sh start crowd-regression 1800 -- flock /home/asreonn/uwu/Scripts/
 bash tools/bg.sh wait crowd-regression 1750
 ```
 
-The checked-in outcome fixture records the original round-2 code: all event
+The checked-in outcome fixture was regenerated on 2026-11-05 (BA8) after cooldowns started
+carrying their step overshoot and the structures (BB) were merged. The lane speedups of the
+same change were checked against the previous fixture first (120/120 rows equal). Totals vs
+the previous fixture over the ten builds: kills 6,626 → 6,664, CPU budgets unchanged. It records all event
 counters, real damage, kills/leaks, membership observations, step count and a
 SHA256 of every step's actors/events. Equality is exact. The additional CPU guard
 uses p95 <= 50 ms / max <= 150 ms after the map's first step. The product target

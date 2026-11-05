@@ -12,7 +12,8 @@ extends SceneTree
 ##    "enemies": {"interval": 0.8, "kinds": ["normal"], "hp": 60, "speed_mult": 1.0, "pack": 1, "pack_gap": 0.25},
 ##    "towers": [{"recipe": "ice5", "at": 6.0}, {"recipe": "electric3{chain:[ice2]}", "at": 8.0}],
 ##    "spec": {"budgets.chain_range_tiles": 2.0, "runes.ice.grades.3.freeze": 1.5}}
-## "at" = distance along the enemy path in tiles where the tower should stand (nearest buildable cell beside it).
+## "at" = distance along the enemy path in tiles where the tower should stand (nearest buildable cell beside it);
+## a negative "at" counts back from the castle end (real-wave mode on large maps spawns at the camps).
 ## The report has kills / leaks, enemy density (spacing, neighbours within chain range), damage per tower and
 ## element, and event counters (freezes, frozen kills, shards, chain hops, statuses, pushes, mini summons, ...).
 
@@ -268,7 +269,10 @@ func _path_s(t) -> float:
 func _place_towers(list: Array) -> Array:
 	var placed := []
 	for spec_t in list:
-		var want: Vector3 = game.path_point(float(spec_t.get("at", 6.0)))
+		var at := float(spec_t.get("at", 6.0))
+		if at < 0.0:                         # negative: tiles back from the castle end of the path
+			at += game.wb.curve.get_baked_length() * 0.5
+		var want: Vector3 = game.path_point(at)
 		var best = null
 		var bd := INF
 		for c in game.wb.buildable.keys():

@@ -76,6 +76,13 @@ func spawn(o: Dictionary, target, pos: Vector2, ctx: Dictionary) -> void:
 	list.append(m)
 
 
+
+## Leftover of a cooldown that ran out: the overshoot inside this step when it crossed zero
+## now, or half a step when it had already been waiting (the trigger came somewhere inside
+## the step). Attack rates then do not depend on the simulation step.
+static func carry(t: float, dt: float) -> float:
+	return t if t > -dt else -0.5 * dt
+
 func step(dt: float) -> void:
 	for m in list.duplicate():
 		m.left -= dt
@@ -88,7 +95,7 @@ func step(dt: float) -> void:
 		match m.kind:
 			"volcano":
 				if m.cd <= 0.0:
-					m.cd = float(P.period) / _speed(int(m.tower))
+					m.cd = float(P.period) / _speed(int(m.tower)) + carry(m.cd, dt)
 					var near: Array = combat.alive().filter(func(e): return (e.tile_pos() - mp).length() <= float(P.reach) and game.cell_visible(e.cell()))
 					near.sort_custom(func(a, b): return (a.tile_pos() - mp).length() < (b.tile_pos() - mp).length())
 					if not P.get("picked", 0):
@@ -151,7 +158,7 @@ func _melee(m: Dictionary, p: Vector3, within: float, reach: float, every: float
 	else:
 		m.bpos = p
 	if d.length() <= reach_w and m.cd <= 0.0:
-		m.cd = every / _speed(int(m.tower))
+		m.cd = every / _speed(int(m.tower)) + carry(m.cd, dt)
 		game.vfx.punch(m.node if m.kind == "golem" else m.bug)
 		combat.first_contact(m, t, combat.ctx_new(m.tower, 0, null, float(m.power)))
 		var ctx: Dictionary = attack_ctx(m.tower, float(m.power))

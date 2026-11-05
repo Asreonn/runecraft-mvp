@@ -794,3 +794,69 @@ mevcut `take_cell` ile bütün eşlikçileri kaldırır. Satış dekoru geri get
 Kayıt şeması değişmez; oynanış haritası ve tüccar/kamp yerleri tabanla aynıdır.
 Başsız kanıt, sayaçlar ve sınırlar görevdeki `REPORT.md` dosyasındadır; maksimum
 uzaklaştırmada iGPU FPS ve doğal görünüm Claude'un host kabul kapısıdır.
+
+### BB — Overhaul v1 keşif yapıları (2026-11-05, görev kopyası)
+
+**Kullanıcı kararı; CHANGES.md düzeltmeleri önceliklidir:** v1 §8'in beş yapısı
+keşifte bulunur; Göçebe Kabile bilgi için **mana taşı** alır. Merkez karar ekranı
+oyunu durdurur. Mağara en fazla **10 derinlik**, kat başına veride artan mana
+bedeli kullanır. Sunak seçenek listesi gelecekte eser eklenmesine açıktır;
+bugün yalnız kutsama + bağlı lanet sunulur. v2 ocakları ve eser motoru kapsam dışıdır.
+
+**Seraph ve kamp sonrası bilgi varsayılan mekanik değildir.** Veride
+`seraph.enabled: false`, `boss_reveal.enabled: false`. Ortak kapı
+`campaign.run.modifiers[feature] = true` / `structures.feature_enabled(feature)`;
+gelecek eser burayı açar. Seraph'ın etkin doğuş olasılığı kapalıyken sıfır,
+açıkken verideki geçici %12'dir. Kapalı haritada varyant/sancak çıkmaz. Özellik
+etkinken açık risk onayı, ilk onayda bir kez zar, kayıtlı sonuç ve çift ödül
+hakları korunur. Boss bilgisi etkinken yalnız gerçek/gizli/kullanılmamış POI'ler
+sunulur; varsayılan oyunda keşif sis ve Kabile üzerinden yapılır.
+
+**Uygulama; bütün yeni sayılar geçici:** `data/structures_v1.json` ve
+`placeholder: true`; eski denge spec'i değişmez. Yapı türü veri kayıtçısı ve tek
+ortak işlem denetleyicisi kullanılır. Her ayrı Sunak kutsaması ayrı lanet alır;
+lanetler eser yuvası kullanmaz. Aynı lanetin veri sınırı ve güvenli lanet
+kalmayınca işlem reddi ilk saha varsayımıdır, denge kararı değildir.
+
+Kutsama `blessed: true` / kanonik `!` işaretiyle korunur. Derleyici derinlik ve
+genişlik uyguladıktan sonra kutsanmış alt ağaçların birleşimindeki somut hasarı
+bir kez çarpar; taşıyıcı oranlarını tekrar çarpmaz. Kökün ana güç parametreleri
+aynı veriyi kullanır. Süre/yarıçap/aktivasyon adetleri ve temel fiyatlar değişmez.
+Godot ve Python aynı yapı verisini okur; hücre/sürekli hedefleme ve runtime
+scale farkları korunur.
+
+Kayıt v9; koşu değiştiricileri, lanetler, tokenlar, açık karar/ganimet,
+kullanımlar, Seraph sonucu ve derinlik saklanır. Yapılara özel eski harita
+üretim/kurtarma yolu kaldırıldı. Var olan eski kayıt okuyucusu eski sürümü
+kabul ederse yapı ilerlemesi boş başlar; eski harita düzeni için yeni bir
+uyumluluk garantisi verilmez. Geliştirme evresinde bu kurtarma gerekli değildir.
+Ödül eşyaları kapasite yoksa kayıtlı emanette bekler; para ve haklar atomik
+işlemden önce harcanmaz. Mağaradan ayrılmak kullanımı bitirir; ganimet kalır.
+`artifact_token` yalnız “Kadim eser — yakında” makbuzudur. Başsız ölçümler görev
+`REPORT.md` dosyasındadır; GPU/görsel kabulü Claude'un host kapısıdır.
+
+## Simülasyon adımı ve test hızı — BA8 (2026-11-05, Claude)
+
+- **Bekleme sayaçları artığı taşır.** Kule atışı, meteor, volkan püskürmesi, golem / böcek
+  vuruşu, kovan doğuşu, çağrı bitişi ve yer alanlarının 1 sn tiki, sayaç sıfırı geçtiğinde
+  bu adımın taşan kısmını bir sonraki beklemeye ekler (`tower.gd` / `minis.gd` `carry`;
+  `combat.gd` alan tiki). Önce artık atılıyordu: her atış sonraki adım sınırına kayıyordu,
+  bu yüzden atış hızı adım boyuna (ve oyun hızına: ×3 hız = 3/60 sn adım) bağlıydı. Sayaç
+  hedef beklerken zaten sıfırın altındaysa yarım adım sayılır (tetik adımın içinde bir
+  yerde oldu). Bu oyun sayısı değişikliği değil, adım bağımsızlığı düzeltmesidir; 60 Hz
+  sonuçları da çok az değişir (tahmini ≈ +%0,5 atış hızı: yarım adım / 1,5 sn).
+- **Kalabalık hareketi hızlandırıldı, sonuç birebir aynı.** `enemy_lanes.gd`: bir süpürmenin
+  hiçbir sondasına yetişemeyecek kadar uzak adaylar baştan elenir (sınır: rota karo başına en
+  çok 2 dünya birimi + yanal normalin dönüşü + 0,05), konum hesabı tek girdili bellekle
+  tekrar kullanılır; `enemy.gd` yavaşlatma döngüsü dizi kurmaz. 12 dalgalık ortalama profil
+  koşusu (tohum 3, 1/60) değişiklik öncesi ve sonrası bayt bayt aynı.
+- **Kaba adım yalnız araştırma için.** `tools/dt_equivalence.py` (gerçek dalgalar, sabit
+  kuleler, `--fixed-fps 60/30/20`): tek koşular kaotik (aynı adımda bile tohumlar arası
+  kaçak 0–25), 4 tohumun ortalamasında 1/20 sn hasarda +%0,5 / +%1,5, öldürmede −%1,8 /
+  +%4,0. Bu yüzden 1/30 ve 1/20 (`profile_bot --dt`) çok tohumlu keşif içindir; kabul ve
+  rapor sayıları 1/60'ta doğrulanır. Ateş izi / çağrılar / kalabalık şeritleri hâlâ adıma
+  biraz duyarlı (tek tohumda +%24'e kadar); ×2 / ×3 oyun hızında alt adım (≤ 1/60) açık bir
+  tasarım sorusudur (kalabalık CPU bütçesi ×3'te).
+- **Paralel profil koşusu.** `tools/profile_bot.py --jobs N` (≤ 4): yuva 1 ortak Godot kilidi,
+  yuva 2..N `work/locks/sim_slotK.lock`. Her koşu kendi deterministik sürecidir; sonuç sıra
+  ile aynı, yalnız duvar süresi kısalır. Varsayılan 1 (sıralı).

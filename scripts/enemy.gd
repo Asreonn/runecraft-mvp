@@ -142,8 +142,9 @@ func speed_factor(now: float) -> float:
 	if now < frozen_until or now < stun_until:
 		return 0.0
 	var slow := 0.0
-	for v in get_all("slow"):
-		slow = maxf(slow, v.pct)
+	for k in st:
+		if k.begins_with("slow|"):
+			slow = maxf(slow, st[k].pct)
 	return maxf(0.2, 1.0 - slow)
 
 

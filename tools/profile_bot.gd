@@ -49,6 +49,8 @@ func _initialize() -> void:
 	# allowed integration steps to the exact constants before recording/replaying.
 	if is_equal_approx(simulation_step,1.0/60.0): simulation_step=1.0/60.0
 	elif is_equal_approx(simulation_step,0.05): simulation_step=0.05
+	elif is_equal_approx(simulation_step,1.0/30.0): simulation_step=1.0/30.0
+	elif is_equal_approx(simulation_step,1.0/20.0): simulation_step=1.0/20.0
 	else: quit(2); return
 	persona={"novice":"novice","average":"builder","expert":"crafter_v2"}[profile]
 	policy.seed=bot_seed*1009+20261102

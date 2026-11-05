@@ -935,7 +935,7 @@ func update_fields(dt: float) -> void:
 			game.vfx.field_end(f)
 			continue
 		if game.now + 0.0001 >= f.next_tick:
-			f.next_tick = game.now + 1.0
+			f.next_tick = maxf(f.next_tick, game.now - dt) + 1.0  # keep the overshoot: 1 s ticks at any step
 			var picked: bool = bool(f.get("picked", false))
 			if picked and int(f.gen) >= int(BUD.max_generation_hard):
 				continue
