@@ -54,6 +54,10 @@ func run(_g, t) -> void:
 	var first_denial: Dictionary = resumed.apply({"type": "buy_rune", "rune": "fire"})
 	var second_denial: Dictionary = resumed.apply({"type": "buy_rune", "rune": "fire"})
 	t.check(not first_denial.ok and first_denial == second_denial and first_denial.reason == preload("res://ui/i18n.gd").t("msg_need_mana", {"n": resumed.game.rune_cost("fire")}), "repeated rejection keeps exact native reason")
+	t.check(resumed.apply({"type": "speed", "value": 3.0}).ok and resumed.game.speed == 3.0, "JSON float speed value is accepted")
+	var slow: Dictionary = resumed.apply({"type": "speed", "value": 5})
+	t.check(not slow.ok and slow.reason == preload("res://ui/i18n.gd").t("speed_invalid"), "invalid speed names its own reason")
+	resumed.apply({"type": "speed", "value": 1})
 	for malformed in [{"type": "socket", "tower": -1, "inventory": 999}, {"type": "graft", "ability": "burn", "inventory": 0}, {"type": "buy_tower", "class": []}, {"type": "wait", "seconds": -1}, {"type": "buy_rune", "rune": "fire", "grant": 100}]:
 		t.check(not resumed.apply(malformed).ok, "malformed request rejected " + str(malformed))
 	resumed.close()

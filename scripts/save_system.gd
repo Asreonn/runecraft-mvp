@@ -115,6 +115,10 @@ func check(d) -> String:
 			if preload("res://scripts/structures.gd").data().kinds.has(str(p.kind)): ids.append(str(p.id))
 		for id in d.world.content:
 			if d.world.content[id].has("seraph_result") and str(id) not in ids: return "structure absent from saved map"
+		for id in ids:
+			if not d.world.content.has(str(id)): return "missing structure entry"
+			var entry: Variant = d.world.content[str(id)]
+			if not entry is Dictionary or not entry.has("seraph_result"): return "damaged structure entry"
 	var serials := {}
 	for t in d.towers:
 		if not t is Dictionary:
@@ -241,7 +245,7 @@ static func ints(v):
 	if v is Dictionary:
 		var o := {}
 		for k in v:
-			o[k] = int(v[k]) if k in ["grade", "tier", "rights", "depth", "map_seed", "price", "paid", "kept", "serial", "wave", "discovered_wave", "expires_wave", "joined_wave", "restock_wave", "stock_cycle"] and v[k] != null and not v[k] is bool else ints(v[k])
+			o[k] = int(v[k]) if k in ["grade", "tier", "rights", "depth", "map_seed", "price", "paid", "kept", "serial", "wave", "discovered_wave", "expires_wave", "joined_wave", "restock_wave", "stock_cycle", "amount"] and v[k] != null and not v[k] is bool else ints(v[k])
 			if k == "cell" and v[k] is Array:
 				o[k] = v[k].map(func(x): return int(x))
 			if k == "rolls" and v[k] is Dictionary:

@@ -145,7 +145,9 @@ func interact(id: String) -> bool:
 	var p := poi(id)
 	if is_open() or p.is_empty() or not game.cell_visible(p.cell) or not game.merchants.pending.is_empty(): return false
 	var s := state(id)
-	if s.used or s.vanished: return false
+	if s.used or s.vanished:
+		game.notify(T.t("structure_seraph_loss" if s.vanished else "structure_used"))
+		return false
 	if is_seraph(p) and s.seraph_result == "":
 		_open({"mode": "seraph", "poi": id})
 	else:
@@ -285,6 +287,15 @@ func _reward_name(r: Dictionary) -> String:
 func choose(index: int) -> bool:
 	if not is_open(): return false
 	var d: Dictionary = meta().decision
+	# A stored/open decision is not a second right to an already consumed POI.
+	# Receipts remain valid after consumption so the player can acknowledge them.
+	if d.mode in ["structure", "seraph"]:
+		var target_id: String = str(d.get("poi", ""))
+		if poi(target_id).is_empty(): return false
+		var target_state := state(target_id)
+		if target_state.used or target_state.vanished:
+			game.notify(T.t("structure_seraph_loss" if target_state.vanished else "structure_used"))
+			return false
 	var view := decision_view()
 	if index < 0 or index >= view.options.size() or bool(view.options[index].get("disabled", false)): return false
 	if d.mode == "reveal":
@@ -429,6 +440,7 @@ static func check_blob(run: Variant, world: Variant) -> String:
 	if not world is Dictionary: return "damaged structure world"
 	if str(world.get("kind", "classic")) == "classic": return ""
 	if not world.get("content") is Dictionary: return "damaged structure content"
+	if not world.content.has("_structures"): return "missing structure metadata"
 	for id in world.content:
 		var s: Variant = world.content[id]
 		if not s is Dictionary: return "damaged structure entry"
@@ -482,6 +494,10 @@ static func check_blob(run: Variant, world: Variant) -> String:
 		if entry.has("seraph_result"): refs.append_array(entry.offers)
 	for id in refs:
 		if not id is String or not content.has(id) or not content[id].has("seraph_result"): return "unknown structure reference"
+	var active: Dictionary = metadata.get("decision", {})
+	if active.get("mode") in ["structure", "seraph"]:
+		var entry: Dictionary = content[active.poi]
+		if entry.used or entry.vanished: return "spent structure decision"
 	return ""
 
 static func _integer(value: Variant) -> bool:

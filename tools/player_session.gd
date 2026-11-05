@@ -185,7 +185,9 @@ func apply(a: Variant) -> Dictionary:
 			ok = game.wave_state == "build"
 			if ok: game.start_wave()
 		"speed":
-			if a.value in [1, 2, 3]:
+			# JSON numbers arrive as floats; Array.has would not match 3.0 against 3.
+			fallback = "speed_invalid"
+			if (a.value is int or a.value is float) and float(a.value) in [1.0, 2.0, 3.0]:
 				game.set_speed(float(a.value))
 				ok = true
 		"wait":
