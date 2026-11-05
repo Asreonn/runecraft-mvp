@@ -630,6 +630,236 @@ PROPS += [
 ]
 
 
+
+# ---- exploration structures (BA5, user 2026-11-05: "while the work runs, simply produce these structures like the
+# enemy camps; sizes can vary 1x1, 1x3, 2x2, 3x3, 3x2 ... as long as they are not too big"). Overhaul v1 §8 kit:
+# Nomad Tribe, Ancient Altar, Abandoned Caravan, Mysterious Cave, Sacred Rune Stone, plus the Seraph standard that
+# marks the risky variant (§7). Each structure is a few separate props (<= 4 colours each) that a dressing script
+# lays out on its footprint, like scripts/camp_dressing.gd. VOX X = front -> back (doors / mouths face X = 0).
+def _disc(r):
+    """Boolean disc of radius r (stepped, blocky)."""
+    n = 2 * r
+    yy, xx = np.mgrid[0:n, 0:n]
+    return (xx - r + 0.5) ** 2 + (yy - r + 0.5) ** 2 <= r * r
+
+
+def p_poi_tribe_yurt(pal):
+    """Round felt yurt (friendly blue, not the enemy red): wall with dark trim bands, cream dome, door, crown ring."""
+    R, H = 16, 28
+    v = Volume(2 * R + 2, 2 * R + 2, H)
+    wall = np.zeros((2 * R + 2, 2 * R + 2), bool)
+    wall[1:-1, 1:-1] = _disc(R)
+    v.extrude_mask(wall, 0, 14, pal["felt_blue"])
+    v.extrude_mask(wall, 0, 2, pal["felt_blue_dark"])
+    v.extrude_mask(wall, 11, 13, pal["felt_blue_dark"])
+    for k, z in enumerate(range(14, 25)):                     # stepped dome
+        r = max(3, round(R * (1 - (k + 1) / 13)))
+        m = np.zeros_like(wall)
+        m[1 + R - r:1 + R + r, 1 + R - r:1 + R + r] = _disc(r)
+        v.extrude_mask(m, z, z + 1, pal["tent_cream"])
+    for k in range(0, 2 * R, 8):                               # roof ribs
+        v.fill_box(1 + k, R, 14, 3 + k, R + 2, 15, pal["felt_blue_dark"])
+    v.fill_box(1 + R - 3, 1 + R - 3, 24, 1 + R + 3, 1 + R + 3, 27, pal["wood_dark"])   # crown ring
+    v.carve_box(1 + R - 1, 1 + R - 1, 25, 1 + R + 1, 1 + R + 1, 27)
+    v.fill_box(0, 1 + R - 4, 0, 3, 1 + R + 4, 10, pal["wood_dark"])                    # door on the front
+    return v.v
+
+
+def p_poi_tribe_totem(pal):
+    """Carved totem pole: dark base, banded pole, a blue face block with yellow eyes, two plank wings."""
+    v = Volume(10, 20, 46)
+    v.fill_box(1, 6, 0, 9, 14, 4, pal["wood_dark"])
+    v.fill_box(2, 7, 4, 8, 13, 34, pal["wood"])
+    for z in (10, 18, 26):
+        v.fill_box(2, 7, z, 8, 13, z + 2, pal["wood_dark"])
+    v.fill_box(1, 6, 34, 9, 14, 44, pal["felt_blue"])
+    v.fill_box(0, 7, 39, 1, 9, 41, pal["petal_yellow"])        # eyes on the front face
+    v.fill_box(0, 11, 39, 1, 13, 41, pal["petal_yellow"])
+    v.fill_box(0, 8, 35, 1, 12, 36, pal["wood_dark"])          # mouth
+    v.fill_box(3, 0, 36, 7, 20, 38, pal["wood"])               # wings (a plank through the head)
+    v.fill_box(3, 0, 38, 7, 2, 40, pal["wood"])
+    v.fill_box(3, 18, 38, 7, 20, 40, pal["wood"])
+    v.fill_box(3, 8, 44, 7, 12, 46, pal["petal_yellow"])       # crest
+    return v.v
+
+
+def p_poi_altar(pal):
+    """Ancient altar: a three-step stone dais and a rune slab whose carved lines and top glow violet."""
+    S = 56
+    v = Volume(S, S, 34)
+    for k, (inset, col) in enumerate(((0, "stone_dark"), (6, "stone"), (12, "stone_dark"))):
+        v.fill_box(inset, inset, 4 * k, S - inset, S - inset, 4 * k + 4, pal[col])
+        v.fill_box(inset, inset, 4 * k + 3, S - inset, S - inset, 4 * k + 4, pal["stone_light"] if col == "stone" else pal[col])
+    c = S // 2
+    v.fill_box(c - 6, c - 9, 12, c + 6, c + 9, 32, pal["stone"])           # slab (thin along X, wide across Y)
+    v.fill_box(c - 6, c - 9, 31, c + 6, c + 9, 32, pal["stone_light"])
+    for x in (c - 6, c + 5):                                               # carved rune on both faces
+        v.fill_box(x, c - 1, 15, x + 1, c + 1, 29, pal["altar_purple"])
+        v.fill_box(x, c - 6, 22, x + 1, c + 6, 24, pal["altar_purple"])
+        v.fill_box(x, c - 5, 17, x + 1, c - 3, 21, pal["altar_purple"])
+        v.fill_box(x, c + 3, 25, x + 1, c + 5, 29, pal["altar_purple"])
+    v.fill_box(c - 3, c - 6, 32, c + 3, c + 6, 34, pal["altar_purple"])     # glowing top stone
+    return v.v
+
+
+def _pillar(pal, h, broken):
+    v = Volume(12, 12, h + 2)
+    v.fill_box(0, 0, 0, 12, 12, 3, pal["stone_light"])
+    v.fill_box(2, 2, 3, 10, 10, h, pal["stone"])
+    v.fill_box(2, 2, 8, 10, 10, 9, pal["stone_light"])
+    if broken:                                                 # jagged top + moss
+        v.carve_box(2, 6, h - 4, 6, 10, h)
+        v.fill_box(6, 2, h - 1, 10, 6, h + 2, pal["moss"])
+        v.fill_box(2, 2, h - 5, 6, 6, h - 4, pal["moss"])
+    else:
+        v.fill_box(1, 1, h, 11, 11, h + 2, pal["stone_light"])
+        v.fill_box(2, 8, h - 3, 4, 10, h, pal["moss"])
+    return v.v
+
+
+def p_poi_altar_pillar_a(pal):
+    return _pillar(pal, 30, False)
+
+
+def p_poi_altar_pillar_b(pal):
+    return _pillar(pal, 18, True)
+
+
+def p_poi_caravan_wagon(pal):
+    """Abandoned wagon: plank bed tipped onto its broken rear wheel, torn canvas hoops, shafts resting on the ground."""
+    L, W = 60, 32
+    v = Volume(L, W, 34)
+    for x0 in (8, 40):                                         # wheels: square-ish discs on both sides
+        for y0 in (0, W - 3):
+            if x0 == 40 and y0 == 0:
+                continue                                       # this one broke off: it lies flat below
+            v.fill_box(x0 + 2, y0, 0, x0 + 10, y0 + 3, 12, pal["wood_dark"])
+            v.fill_box(x0, y0, 2, x0 + 12, y0 + 3, 10, pal["wood_dark"])
+            v.carve_box(x0 + 4, y0, 4, x0 + 8, y0 + 3, 8)
+            v.fill_box(x0 + 5, y0, 4, x0 + 7, y0 + 3, 8, pal["wood"])     # spokes: a cross, so the hub holds
+            v.fill_box(x0 + 4, y0, 5, x0 + 8, y0 + 3, 7, pal["wood"])
+    v.fill_box(38, 0, 0, 52, 4, 2, pal["wood_dark"])           # the broken wheel on the ground
+    for x in range(4, 56):                                     # bed sags toward the broken corner
+        drop = 0 if x < 34 else (x - 34) // 6
+        v.fill_box(x, 3, 10 - drop, x + 1, W - 3, 14 - drop, pal["wood"])
+        if x % 6 == 0:
+            v.fill_box(x, 3, 13 - drop, x + 1, W - 3, 14 - drop, pal["plank_seam"])
+    v.fill_box(4, 3, 14, 56, 5, 18, pal["wood"])               # side boards
+    v.fill_box(4, W - 5, 14, 34, W - 3, 18, pal["wood"])
+    for x0 in (10, 22, 34):                                    # canvas hoops; the back one is torn away
+        for z in range(18, 30):
+            w = round((W // 2 - 4) * (1 - ((z - 18) / 13) ** 2))
+            v.fill_box(x0, W // 2 - w, z, x0 + 8, W // 2 + w, z + 1, pal["tent_cream"])
+    v.carve_box(26, W // 2 - 2, 22, 34, W // 2 + 6, 30)        # a tear in the canvas
+    v.fill_box(0, 8, 0, 4, 10, 2, pal["wood_dark"])            # shafts down on the ground in front
+    v.fill_box(0, W - 10, 0, 4, W - 8, 2, pal["wood_dark"])
+    v.fill_box(2, 8, 2, 6, 10, 10, pal["wood_dark"])
+    v.fill_box(2, W - 10, 2, 6, W - 8, 10, pal["wood_dark"])
+    return v.v
+
+
+def p_poi_caravan_cargo(pal):
+    """Spilled cargo: two crates (one tipped), a barrel with dark hoops."""
+    v = Volume(34, 22, 14)
+    v.fill_box(0, 0, 0, 12, 12, 12, pal["wood"])
+    for e in (0, 11):
+        v.fill_box(e, 0, 0, e + 1, 12, 12, pal["plank_seam"])
+    v.fill_box(0, 0, 11, 12, 12, 12, pal["wood_light"])
+    v.fill_box(14, 10, 0, 24, 20, 8, pal["wood"])             # tipped crate, lower
+    v.fill_box(14, 10, 7, 24, 20, 8, pal["plank_seam"])
+    m = np.zeros((34, 22), bool)
+    m[25:33, 2:10] = _disc(4)
+    v.extrude_mask(m, 0, 11, pal["wood_light"])
+    v.extrude_mask(m, 2, 3, pal["wood_dark"])
+    v.extrude_mask(m, 8, 9, pal["wood_dark"])
+    return v.v
+
+
+def p_poi_cave(pal):
+    """Mysterious cave: a blocky rock mound with a dark arched mouth and a faint rune-blue crystal inside."""
+    L, W, H = 64, 72, 40
+    v = Volume(L, W, H)
+    rng = np.random.default_rng(57)
+    for (x0, y0, x1, y1, z1, col) in ((6, 4, 60, 68, 22, "rock"), (12, 10, 56, 62, 32, "rock"),
+                                     (20, 18, 50, 52, 40, "rock"), (2, 0, 22, 26, 14, "rock_dark"),
+                                     (2, 46, 24, 72, 18, "rock_dark"), (40, 4, 64, 30, 26, "rock_dark")):
+        v.fill_box(x0, y0, 0, x1, y1, z1, pal[col])
+    for _ in range(10):                                        # chunky ledges
+        x, y = int(rng.integers(8, 52)), int(rng.integers(6, 60))
+        z = int(np.argmax(v.v[x, y, ::-1] > 0))
+        top = H - z if v.v[x, y].any() else 0
+        v.fill_box(x, y, max(0, top - 3), x + 6, y + 6, min(H, top + 2), pal["rock_dark"])
+    c = W // 2
+    for z in range(0, 27):                                     # tall arched mouth on the front face, 24 deep
+        half = 13 if z < 16 else round(13 * (1 - ((z - 16) / 11) ** 2))
+        if half > 0:
+            v.carve_box(0, c - half, z, 24, c + half, z + 1)
+    v.fill_box(22, c - 13, 0, 26, c + 13, 27, pal["cave_dark"])            # back wall in shadow
+    v.fill_box(6, c - 13, 0, 24, c + 13, 1, pal["cave_dark"])              # dark floor
+    v.fill_box(16, c - 6, 1, 19, c - 3, 8, pal["marker_rune"])             # crystals
+    v.fill_box(18, c + 2, 1, 21, c + 5, 6, pal["marker_rune"])
+    v.fill_box(19, c - 2, 1, 21, c + 1, 11, pal["marker_rune"])
+    v.fill_box(6, c - 15, 25, 12, c + 15, 30, pal["rock_dark"])            # lintel over the mouth
+    for y in (c - 9, c - 1, c + 7):                                        # stalactites under it
+        v.fill_box(6, y, 20 if y == c - 1 else 22, 9, y + 2, 25, pal["rock_dark"])
+    return v.v
+
+
+def p_poi_runestone(pal):
+    """Sacred rune stone: a tall stepped monolith on a plinth, a gold rune carved down the front, a glowing gem."""
+    v = Volume(22, 22, 56)
+    v.fill_box(0, 0, 0, 22, 22, 4, pal["stone_dark"])
+    v.fill_box(4, 5, 4, 18, 17, 44, pal["stone_light"])
+    v.fill_box(5, 6, 44, 17, 16, 50, pal["stone_light"])
+    v.fill_box(7, 8, 50, 15, 14, 54, pal["stone_light"])
+    v.fill_box(4, 5, 4, 18, 17, 6, pal["stone_dark"])
+    c = 11
+    for x in (4, 17):                                          # rune on the front and the back face
+        v.fill_box(x, c - 1, 12, x + 1, c + 1, 40, pal["gold"])
+        v.fill_box(x, c - 5, 30, x + 1, c + 5, 32, pal["gold"])
+        v.fill_box(x, c - 4, 18, x + 1, c - 2, 24, pal["gold"])
+        v.fill_box(x, c + 2, 22, x + 1, c + 4, 28, pal["gold"])
+        v.fill_box(x, c - 3, 36, x + 1, c + 3, 38, pal["gold"])
+    v.fill_box(4, c - 2, 44, 6, c + 2, 48, pal["marker_rune"])           # gem
+    return v.v
+
+
+def p_poi_seraph_standard(pal):
+    """Seraph standard beside a risky structure (v1 §7: 'a small angel / seal motif, no beams or neon'):
+    a pale pole, a gold halo and two broad stepped white wings, readable from the far camera."""
+    v = Volume(6, 44, 62)
+    c = 22
+    v.fill_box(0, c - 4, 0, 6, c + 4, 3, pal["stone_light"])
+    v.fill_box(1, c - 2, 3, 5, c + 2, 50, pal["stone_light"])
+    for k in range(8):                                         # wings: feathers step down and out
+        top = 48 - k * 2
+        v.fill_box(1, c + 2, top - 5, 5, c + 6 + k * 2, top, pal["petal_white"])
+        v.fill_box(1, c - 6 - k * 2, top - 5, 5, c - 2, top, pal["petal_white"])
+    for k in range(0, 8, 3):                                   # gold wing tips
+        top = 48 - k * 2
+        v.fill_box(1, c + 4 + k * 2, top - 2, 5, c + 6 + k * 2, top, pal["gold"])
+        v.fill_box(1, c - 6 - k * 2, top - 2, 5, c - 4 - k * 2, top, pal["gold"])
+    ring = [(y, z) for y in range(c - 7, c + 7) for z in range(49, 62)
+            if 20 <= (y - c + 0.5) ** 2 + (z - 55 + 0.5) ** 2 <= 42]
+    for y, z in ring:
+        v.fill_box(1, y, z, 5, y + 1, z + 1, pal["gold"])
+    v.fill_box(1, c - 2, 50, 5, c + 2, 52, pal["gold"])         # the pole meets the halo
+    return v.v
+
+
+PROPS += [
+    _p("poi_tribe_yurt", p_poi_tribe_yurt, "Nomad Tribe (2x2): 2 yurts"),
+    _p("poi_tribe_totem", p_poi_tribe_totem, "Nomad Tribe (2x2): totem between the yurts"),
+    _p("poi_altar", p_poi_altar, "Ancient Altar (2x2): centre"),
+    _p("poi_altar_pillar_a", p_poi_altar_pillar_a, "Ancient Altar: standing pillar at a corner"),
+    _p("poi_altar_pillar_b", p_poi_altar_pillar_b, "Ancient Altar: broken pillar at a corner"),
+    _p("poi_caravan_wagon", p_poi_caravan_wagon, "Abandoned Caravan (2x1): the wagon"),
+    _p("poi_caravan_cargo", p_poi_caravan_cargo, "Abandoned Caravan: spilled cargo beside it"),
+    _p("poi_cave", p_poi_cave, "Mysterious Cave (2x2): rock mound, mouth to the front"),
+    _p("poi_runestone", p_poi_runestone, "Sacred Rune Stone (1x1)"),
+    _p("poi_seraph_standard", p_poi_seraph_standard, "Seraph variant: beside any risky POI"),
+]
+
 def validate_prop(vol, pal_idx, problems, errors):
     for p in problems:
         errors.append(f"parse: {p}")

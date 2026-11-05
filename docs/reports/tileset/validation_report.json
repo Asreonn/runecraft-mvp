@@ -4347,11 +4347,418 @@
         "colours": 4
       },
       "status": "PASS"
+    },
+    "poi_tribe_yurt": {
+      "id": "poi_tribe_yurt",
+      "file": "generated/decorations/poi_tribe_yurt.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          34,
+          34,
+          28
+        ],
+        "palette_indices": [
+          16,
+          57,
+          59,
+          60
+        ],
+        "floating_voxels": 0,
+        "colours": 4
+      },
+      "status": "PASS"
+    },
+    "poi_tribe_totem": {
+      "id": "poi_tribe_totem",
+      "file": "generated/decorations/poi_tribe_totem.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          10,
+          20,
+          46
+        ],
+        "palette_indices": [
+          14,
+          16,
+          21,
+          59
+        ],
+        "floating_voxels": 0,
+        "colours": 4
+      },
+      "status": "PASS"
+    },
+    "poi_altar": {
+      "id": "poi_altar",
+      "file": "generated/decorations/poi_altar.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          56,
+          56,
+          34
+        ],
+        "palette_indices": [
+          17,
+          18,
+          29,
+          61
+        ],
+        "floating_voxels": 0,
+        "colours": 4
+      },
+      "status": "PASS"
+    },
+    "poi_altar_pillar_a": {
+      "id": "poi_altar_pillar_a",
+      "file": "generated/decorations/poi_altar_pillar_a.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          12,
+          12,
+          32
+        ],
+        "palette_indices": [
+          17,
+          29,
+          52
+        ],
+        "floating_voxels": 0,
+        "colours": 3
+      },
+      "status": "PASS"
+    },
+    "poi_altar_pillar_b": {
+      "id": "poi_altar_pillar_b",
+      "file": "generated/decorations/poi_altar_pillar_b.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          12,
+          12,
+          20
+        ],
+        "palette_indices": [
+          17,
+          29,
+          52
+        ],
+        "floating_voxels": 0,
+        "colours": 3
+      },
+      "status": "PASS"
+    },
+    "poi_caravan_wagon": {
+      "id": "poi_caravan_wagon",
+      "file": "generated/decorations/poi_caravan_wagon.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          60,
+          32,
+          34
+        ],
+        "palette_indices": [
+          14,
+          16,
+          54,
+          57
+        ],
+        "floating_voxels": 0,
+        "colours": 4
+      },
+      "status": "PASS"
+    },
+    "poi_caravan_cargo": {
+      "id": "poi_caravan_cargo",
+      "file": "generated/decorations/poi_caravan_cargo.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          34,
+          22,
+          14
+        ],
+        "palette_indices": [
+          14,
+          15,
+          16,
+          54
+        ],
+        "floating_voxels": 0,
+        "colours": 4
+      },
+      "status": "PASS"
+    },
+    "poi_cave": {
+      "id": "poi_cave",
+      "file": "generated/decorations/poi_cave.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          64,
+          72,
+          40
+        ],
+        "palette_indices": [
+          25,
+          34,
+          36,
+          62
+        ],
+        "floating_voxels": 0,
+        "colours": 4
+      },
+      "status": "PASS"
+    },
+    "poi_runestone": {
+      "id": "poi_runestone",
+      "file": "generated/decorations/poi_runestone.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          22,
+          22,
+          56
+        ],
+        "palette_indices": [
+          18,
+          25,
+          29,
+          63
+        ],
+        "floating_voxels": 0,
+        "colours": 4
+      },
+      "status": "PASS"
+    },
+    "poi_seraph_standard": {
+      "id": "poi_seraph_standard",
+      "file": "generated/decorations/poi_seraph_standard.vox",
+      "exists": true,
+      "errors": [],
+      "checks": {
+        "independent_parser": {
+          "parser": "production/tools/voxel/vox_scene.py",
+          "version_ok": true,
+          "dims_match": true,
+          "voxels_match": true,
+          "colors_match": true
+        },
+        "vox_version": 200,
+        "chunks": [
+          "LAYR",
+          "NOTE",
+          "RGBA",
+          "SIZE",
+          "XYZI",
+          "nGRP",
+          "nSHP",
+          "nTRN",
+          "rOBJ"
+        ],
+        "dimensions": [
+          6,
+          44,
+          62
+        ],
+        "palette_indices": [
+          20,
+          29,
+          63
+        ],
+        "floating_voxels": 0,
+        "colours": 3
+      },
+      "status": "PASS"
     }
   },
   "summary": {
-    "total": 91,
-    "pass": 91,
+    "total": 101,
+    "pass": 101,
     "fail": 0
   }
 }
