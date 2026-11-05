@@ -4,6 +4,9 @@ cd "$(dirname -- "${BASH_SOURCE[0]}")/../.."
 mkdir -p tests/artifacts
 export PYTHONDONTWRITEBYTECODE=1
 python3 tests/python/test_balance_tools.py 2>&1 | tee tests/artifacts/python-balance-tools.log
+python3 tests/python/test_profile15.py 2>&1 | tee tests/artifacts/python-profile15.log
+python3 tests/python/test_craft15.py 2>&1 | tee tests/artifacts/python-craft15.log
+python3 tests/python/test_phase15_metrics.py 2>&1 | tee tests/artifacts/python-phase15-metrics.log
 python3 tests/python/test_profile_bot.py 2>&1 | tee tests/artifacts/python-profile-bot.log
 python3 tests/python/test_player_transport.py 2>&1 | tee tests/artifacts/python-player-transport.log
 python3 tests/python/test_army_feel.py 2>&1 | tee tests/artifacts/python-army-feel.log

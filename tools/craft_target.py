@@ -26,7 +26,7 @@ sys.path.insert(0, str(ROOT / 'rules/python'))
 from balance_combat import run_probe, write_csv, project_output, LOCK  # noqa: E402
 from resolver import Node, SPEC, graft_fee  # noqa: E402
 
-DEFAULT_PROFILES = ROOT / 'work/balance_v15/repo/tests/artifacts/balance_v15/profiles'
+DEFAULT_PROFILES = ROOT / 'tests/artifacts/balance_v15/profiles'
 LAYOUTS = (('A', 12, 1, 'branch'), ('B', 6, 2, 'chain'), ('C', 4, 3, 'chain'), ('D', 3, 4, 'chain'))
 WIDE = (('C', 4, 3, 'branch'), ('D', 3, 4, 'branch'))
 BANDS = ((1, 1), (1, 6), (1, 11), (1, 16), (1, 21), (2, 1), (2, 6), (2, 11), (2, 16), (2, 21))

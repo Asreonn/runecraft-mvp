@@ -1,5 +1,43 @@
 # Campaign profile measurement
 
+## Phase 1.5 policy and evidence contract
+
+The default seed set is **3,7,11,19,23**. Every mode now defaults to the
+player-server step **1/60**; historical `--dt 0.05` is explicit opt-in only.
+No difficulty outcome is part of the policy. The target ordering is evaluated
+after behaviour and ledger validation, never used to adjust gameplay numbers.
+
+Expert no longer reaches the historical persona's fixed five-position limit.
+Its rolling tower plan grows with the camp, map, castle damage, recent/live
+leaks and incoming boss; the public wave plan records the enemy composition.
+Stone/focus positions address bosses, Ice/trapper adds control and electric /
+fire positions cover crowds. Large spare wallets allow another complete intent
+investment only when at most one existing intent remains unfinished. The plan
+has no fixed tower-count ceiling. Actual building still needs a legal visible
+cell and the real stone cost. Paid runes returned by an intent replacement are
+resocketed into later bodies rather than accumulating unused while new G1s
+are bought. An unaffordable intent falls through to grade upgrades or required
+firing positions. The six authored intent families rotate (A,F,B,C,D,E), retaining
+selected donor picks, including depth-two and depth-three trees. Native body
+packs, eligible passives, merchants, and the conservative idle-tower relocation
+remain enabled. This is a deterministic informed policy, not a blind human.
+
+Schema 2 adds all successful purchases/orders with `reason` and `logical_wave`,
+plus a `decisions` stream including **failed** attempts and before/after banks.
+Each wave owns half-open `purchase_range` and `decision_range` slices, and
+records start/end banks, exact income/outflow/sinks, real HP damage, defence
+forecast and complete tower recipes/rarities/passives. W5/10/15/20/25
+`checkpoints` expose both start and end wallets and cumulative investment.
+Wallets are accessible cash, not an invented total campaign allowance; already
+spent resources must be reported separately by a crafting comparison.
+The Python validator checks every wave's conservation and sink sum, log range
+partition, action attribution, reasons and final resource conservation. The
+eight pure regression checks live in `tests/python/test_profile15.py`.
+
+The paragraphs below describe the Phase 1 lineage; the 0.05 quick-mode and
+three-seed defaults mentioned there are superseded by the Phase 1.5 defaults
+above. Historical result claims remain historical, not new-run evidence.
+
 ```bash
 python3 tools/profile_bot.py --quick --seeds 3,7,11 --out tests/artifacts/balance/profiles
 python3 tools/profile_bot.py --smoke --profiles novice --seeds 3 --repeat-check --out tests/artifacts/profile-smoke

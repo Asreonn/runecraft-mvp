@@ -52,6 +52,32 @@ def validate(result: dict) -> None:
                     - result['spent'][resource] - result['final_wallet'][resource])
         if abs(residual) > 0.001:
             raise ValueError(f'{resource} accounting residual {residual}')
+    if result.get('schema', 1) < 2:
+        return
+    purchases, decisions = result['purchases'], result['decisions']
+    for action in purchases:
+        if not action.get('reason') or 'logical_wave' not in action:
+            raise ValueError('Purchase/order missing policy reason or logical wave')
+    purchase_cursor = decision_cursor = 0
+    for wave in result['waves']:
+        first, end = wave['purchase_range']
+        d_first, d_end = wave['decision_range']
+        if first != purchase_cursor or d_first != decision_cursor or not (first <= end <= len(purchases)) or not (d_first <= d_end <= len(decisions)):
+            raise ValueError('Wave decision/purchase ranges do not partition logs')
+        purchase_cursor, decision_cursor = end, d_end
+        for action in purchases[first:end]:
+            if action['map'] != wave['map'] or action['logical_wave'] != wave['wave']:
+                raise ValueError('Wave contains an action from another map/wave')
+        for decision in decisions[d_first:d_end]:
+            if not decision.get('reason') or decision['map'] != wave['map'] or decision['wave'] != wave['wave']:
+                raise ValueError('Decision missing reason or wrong wave')
+        for resource in ('mana', 'stones'):
+            residual = wave['wallet_start'][resource] + wave['earned'][resource] - wave['spent'][resource] - wave['wallet_end'][resource]
+            sink_total = sum(sink[resource] for sink in wave['sinks'].values())
+            if abs(residual) > 0.001 or abs(sink_total-wave['spent'][resource]) > 0.001:
+                raise ValueError(f'Wave {wave["map"]}/{wave["wave"]}: bad {resource} ledger/sink sum')
+    if purchase_cursor != len(purchases) or decision_cursor != len(decisions):
+        raise ValueError('Unattributed action/decision after final wave')
 
 
 def diagnostics(path: Path) -> dict:
@@ -68,17 +94,17 @@ def main() -> int:
     mode.add_argument('--full', action='store_true', help='Full campaign horizon; same policy coverage as quick')
     parser.add_argument('--smoke', action='store_true', help='Only two attempts; explicitly censored')
     parser.add_argument('--out', required=True)
-    parser.add_argument('--seeds', default='3,7,11')
+    parser.add_argument('--seeds', default='3,7,11,19,23')
     parser.add_argument('--profiles', default=','.join(PROFILES))
     parser.add_argument('--maps', type=int, default=3)
     parser.add_argument('--timeout', type=int, help='Engine seconds per run; quick defaults 1200, full 1800')
-    parser.add_argument('--dt', type=float, help='Step: 1/60 (acceptance), or research 1/30, 0.05 (=1/20). Quick defaults 0.05, full/default/smoke 1/60. '
+    parser.add_argument('--dt', type=float, help='Step: 1/60 (acceptance), or research 1/30, 0.05 (=1/20). Default 1/60 in every mode (Phase 1.5). '
                         'Coarse steps match 1/60 only as multi-seed means (tools/dt_equivalence.py); single trajectories differ')
     parser.add_argument('--repeat-check', action='store_true', help='Replay each seed/profile and require identical JSON')
     parser.add_argument('--jobs', type=int, default=1, help=f'Parallel campaigns (1..{MAX_JOBS}); default sequential')
     args = parser.parse_args()
     if args.dt is None:
-        args.dt = 0.05 if args.quick and not args.smoke else 1/60
+        args.dt = 1/60
     if not any(abs(args.dt - v) < 1e-9 for v in (1/60, 1/30, 0.05)):
         parser.error('--dt must be 1/60, 1/30 or 0.05')
     timeout_s = args.timeout if args.timeout is not None else (1200 if args.quick else 1800)
