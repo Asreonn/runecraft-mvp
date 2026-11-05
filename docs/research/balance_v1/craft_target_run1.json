@@ -1,0 +1,1954 @@
+{
+ "metadata": {
+  "schema": 1,
+  "dt": 0.05,
+  "ladder": [
+   1.0,
+   1.5,
+   2.0,
+   3.0,
+   4.0,
+   6.0,
+   8.0,
+   12.0,
+   16.0,
+   24.0
+  ],
+  "jobs": 4,
+  "conditions": [
+   {
+    "profile": "average",
+    "seed": 3,
+    "map_index": 1,
+    "start_wave": 16
+   },
+   {
+    "profile": "expert",
+    "seed": 7,
+    "map_index": 1,
+    "start_wave": 16
+   }
+  ],
+  "budget": "cash at band start + defence invested so far (towers, runes, combines, grafts, packs, single offers); exploration and joins excluded",
+  "hp_ladder": "test-only enemy HP multiplier applied at spawn; never written to data",
+  "limits": [
+   "Layout rebuilt from the budget, common bodies, generic placement policy; no passives.",
+   "Kill income during the band is banked, not reinvested.",
+   "Coarse research step 0.05; use --validate for 1/60 on the threshold rungs."
+  ]
+ },
+ "conditions": [
+  {
+   "profile": "average",
+   "seed": 3,
+   "map_index": 1,
+   "start_wave": 16
+  },
+  {
+   "profile": "expert",
+   "seed": 7,
+   "map_index": 1,
+   "start_wave": 16
+  }
+ ],
+ "summary": [
+  {
+   "id": "average-3-m1w16-generic-A-branch",
+   "layout": "A",
+   "shape": "branch",
+   "recipe_set": "generic",
+   "profile": "average",
+   "seed": 3.0,
+   "band": "m1.0 W16.0-20.0",
+   "affordable": true,
+   "spent_mana": 9368.0,
+   "unspent_mana": 360.529236952416,
+   "spent_stones": 288,
+   "unspent_stones": 849,
+   "first_leak_mult": 3.0,
+   "first_loss_mult": 6.0,
+   "max_won_mult": 4.0,
+   "base_leaks": 0,
+   "base_castle_hp": 20,
+   "base_damage": 143115.00488801,
+   "base_controlled_share": 0.0,
+   "base_frozen_share": 0.0,
+   "base_graft_firing_share": 0.833333333333333,
+   "base_clear_s": 246.250000000022
+  },
+  {
+   "id": "average-3-m1w16-generic-B-chain",
+   "layout": "B",
+   "shape": "chain",
+   "recipe_set": "generic",
+   "profile": "average",
+   "seed": 3.0,
+   "band": "m1.0 W16.0-20.0",
+   "affordable": true,
+   "spent_mana": 9091.0,
+   "unspent_mana": 637.529236952416,
+   "spent_stones": 81,
+   "unspent_stones": 1056,
+   "first_leak_mult": 3.0,
+   "first_loss_mult": 6.0,
+   "max_won_mult": 4.0,
+   "base_leaks": 0,
+   "base_castle_hp": 20,
+   "base_damage": 143115.00488802,
+   "base_controlled_share": 0.0,
+   "base_frozen_share": 0.0,
+   "base_graft_firing_share": 0.833333333333333,
+   "base_clear_s": 241.350000000021
+  },
+  {
+   "id": "average-3-m1w16-generic-C-chain",
+   "layout": "C",
+   "shape": "chain",
+   "recipe_set": "generic",
+   "profile": "average",
+   "seed": 3.0,
+   "band": "m1.0 W16.0-20.0",
+   "affordable": true,
+   "spent_mana": 6799.0,
+   "unspent_mana": 2929.52923695242,
+   "spent_stones": 44,
+   "unspent_stones": 1093,
+   "first_leak_mult": 2.0,
+   "first_loss_mult": 6.0,
+   "max_won_mult": 4.0,
+   "base_leaks": 0,
+   "base_castle_hp": 20,
+   "base_damage": 143115.00488802,
+   "base_controlled_share": 0.0,
+   "base_frozen_share": 0.0,
+   "base_graft_firing_share": 0.75,
+   "base_clear_s": 292.850000000032
+  },
+  {
+   "id": "average-3-m1w16-generic-D-chain",
+   "layout": "D",
+   "shape": "chain",
+   "recipe_set": "generic",
+   "profile": "average",
+   "seed": 3.0,
+   "band": "m1.0 W16.0-20.0",
+   "affordable": true,
+   "spent_mana": 5291.0,
+   "unspent_mana": 4437.52923695242,
+   "spent_stones": 30,
+   "unspent_stones": 1107,
+   "first_leak_mult": 1.5,
+   "first_loss_mult": 4.0,
+   "max_won_mult": 3.0,
+   "base_leaks": 0,
+   "base_castle_hp": 20,
+   "base_damage": 143115.00488802,
+   "base_controlled_share": 0.0,
+   "base_frozen_share": 0.0,
+   "base_graft_firing_share": 1.0,
+   "base_clear_s": 329.800000000041
+  },
+  {
+   "id": "average-3-m1w16-synergy-A-branch",
+   "layout": "A",
+   "shape": "branch",
+   "recipe_set": "synergy",
+   "profile": "average",
+   "seed": 3.0,
+   "band": "m1.0 W16.0-20.0",
+   "affordable": true,
+   "spent_mana": 9608.0,
+   "unspent_mana": 120.529236952416,
+   "spent_stones": 288,
+   "unspent_stones": 849,
+   "first_leak_mult": 1.5,
+   "first_loss_mult": 2.0,
+   "max_won_mult": 1.5,
+   "base_leaks": 0,
+   "base_castle_hp": 20,
+   "base_damage": 143115.004888069,
+   "base_controlled_share": 0.0191156890211142,
+   "base_frozen_share": 0.0,
+   "base_graft_firing_share": 0.833333333333333,
+   "base_clear_s": 334.700000000042
+  },
+  {
+   "id": "average-3-m1w16-synergy-B-chain",
+   "layout": "B",
+   "shape": "chain",
+   "recipe_set": "synergy",
+   "profile": "average",
+   "seed": 3.0,
+   "band": "m1.0 W16.0-20.0",
+   "affordable": true,
+   "spent_mana": 9223.0,
+   "unspent_mana": 505.529236952416,
+   "spent_stones": 81,
+   "unspent_stones": 1056,
+   "first_leak_mult": 6.0,
+   "first_loss_mult": 12.0,
+   "max_won_mult": 8.0,
+   "base_leaks": 0,
+   "base_castle_hp": 20,
+   "base_damage": 143115.004888015,
+   "base_controlled_share": 0.226216668134561,
+   "base_frozen_share": 0.212733579748171,
+   "base_graft_firing_share": 0.666666666666667,
+   "base_clear_s": 409.550000000059
+  },
+  {
+   "id": "average-3-m1w16-synergy-C-chain",
+   "layout": "C",
+   "shape": "chain",
+   "recipe_set": "synergy",
+   "profile": "average",
+   "seed": 3.0,
+   "band": "m1.0 W16.0-20.0",
+   "affordable": true,
+   "spent_mana": 9126.0,
+   "unspent_mana": 602.529236952416,
+   "spent_stones": 44,
+   "unspent_stones": 1093,
+   "first_leak_mult": 6.0,
+   "first_loss_mult": 12.0,
+   "max_won_mult": 8.0,
+   "base_leaks": 0,
+   "base_castle_hp": 20,
+   "base_damage": 143115.004888021,
+   "base_controlled_share": 0.191535539880214,
+   "base_frozen_share": 0.175667236560199,
+   "base_graft_firing_share": 0.25,
+   "base_clear_s": 223.050000000016
+  },
+  {
+   "id": "average-3-m1w16-synergy-D-chain",
+   "layout": "D",
+   "shape": "chain",
+   "recipe_set": "synergy",
+   "profile": "average",
+   "seed": 3.0,
+   "band": "m1.0 W16.0-20.0",
+   "affordable": true,
+   "spent_mana": 7478.0,
+   "unspent_mana": 2250.52923695242,
+   "spent_stones": 30,
+   "unspent_stones": 1107,
+   "first_leak_mult": 4.0,
+   "first_loss_mult": 12.0,
+   "max_won_mult": 8.0,
+   "base_leaks": 0,
+   "base_castle_hp": 20,
+   "base_damage": 143115.004888021,
+   "base_controlled_share": 0.168882845773567,
+   "base_frozen_share": 0.153686189038092,
+   "base_graft_firing_share": 0.333333333333333,
+   "base_clear_s": 222.200000000016
+  },
+  {
+   "id": "expert-7-m1w16-generic-A-branch",
+   "layout": "A",
+   "shape": "branch",
+   "recipe_set": "generic",
+   "profile": "expert",
+   "seed": 7.0,
+   "band": "m1.0 W16.0-20.0",
+   "affordable": true,
+   "spent_mana": 9368.0,
+   "unspent_mana": 116.39029228562,
+   "spent_stones": 288,
+   "unspent_stones": 849,
+   "first_leak_mult": 3.0,
+   "first_loss_mult": 6.0,
+   "max_won_mult": 4.0,
+   "base_leaks": 0,
+   "base_castle_hp": 20,
+   "base_damage": 143115.004888009,
+   "base_controlled_share": 0.0,
+   "base_frozen_share": 0.0,
+   "base_graft_firing_share": 0.916666666666667,
+   "base_clear_s": 256.550000000024
+  },
+  {
+   "id": "expert-7-m1w16-generic-B-chain",
+   "layout": "B",
+   "shape": "chain",
+   "recipe_set": "generic",
+   "profile": "expert",
+   "seed": 7.0,
+   "band": "m1.0 W16.0-20.0",
+   "affordable": true,
+   "spent_mana": 9091.0,
+   "unspent_mana": 393.39029228562,
+   "spent_stones": 81,
+   "unspent_stones": 1056,
+   "first_leak_mult": 3.0,
+   "first_loss_mult": 8.0,
+   "max_won_mult": 6.0,
+   "base_leaks": 0,
+   "base_castle_hp": 20,
+   "base_damage": 143115.00488802,
+   "base_controlled_share": 0.0,
+   "base_frozen_share": 0.0,
+   "base_graft_firing_share": 0.833333333333333,
+   "base_clear_s": 244.100000000021
+  },
+  {
+   "id": "expert-7-m1w16-generic-C-chain",
+   "layout": "C",
+   "shape": "chain",
+   "recipe_set": "generic",
+   "profile": "expert",
+   "seed": 7.0,
+   "band": "m1.0 W16.0-20.0",
+   "affordable": true,
+   "spent_mana": 6799.0,
+   "unspent_mana": 2685.39029228562,
+   "spent_stones": 44,
+   "unspent_stones": 1093,
+   "first_leak_mult": 3.0,
+   "first_loss_mult": 6.0,
+   "max_won_mult": 4.0,
+   "base_leaks": 0,
+   "base_castle_hp": 20,
+   "base_damage": 143115.00488802,
+   "base_controlled_share": 0.0,
+   "base_frozen_share": 0.0,
+   "base_graft_firing_share": 1.0,
+   "base_clear_s": 269.350000000027
+  },
+  {
+   "id": "expert-7-m1w16-generic-D-chain",
+   "layout": "D",
+   "shape": "chain",
+   "recipe_set": "generic",
+   "profile": "expert",
+   "seed": 7.0,
+   "band": "m1.0 W16.0-20.0",
+   "affordable": true,
+   "spent_mana": 5291.0,
+   "unspent_mana": 4193.39029228562,
+   "spent_stones": 30,
+   "unspent_stones": 1107,
+   "first_leak_mult": 2.0,
+   "first_loss_mult": 4.0,
+   "max_won_mult": 3.0,
+   "base_leaks": 0,
+   "base_castle_hp": 20,
+   "base_damage": 143115.004888016,
+   "base_controlled_share": 0.0,
+   "base_frozen_share": 0.0,
+   "base_graft_firing_share": 1.0,
+   "base_clear_s": 277.150000000029
+  },
+  {
+   "id": "expert-7-m1w16-synergy-A-branch",
+   "layout": "A",
+   "shape": "branch",
+   "recipe_set": "synergy",
+   "profile": "expert",
+   "seed": 7.0,
+   "band": "m1.0 W16.0-20.0",
+   "affordable": true,
+   "spent_mana": 9218.0,
+   "unspent_mana": 266.39029228562,
+   "spent_stones": 288,
+   "unspent_stones": 849,
+   "first_leak_mult": 1.5,
+   "first_loss_mult": 2.0,
+   "max_won_mult": 1.5,
+   "base_leaks": 0,
+   "base_castle_hp": 20,
+   "base_damage": 143115.004888068,
+   "base_controlled_share": 0.0183295916337733,
+   "base_frozen_share": 0.0,
+   "base_graft_firing_share": 0.916666666666667,
+   "base_clear_s": 332.200000000041
+  },
+  {
+   "id": "expert-7-m1w16-synergy-B-chain",
+   "layout": "B",
+   "shape": "chain",
+   "recipe_set": "synergy",
+   "profile": "expert",
+   "seed": 7.0,
+   "band": "m1.0 W16.0-20.0",
+   "affordable": true,
+   "spent_mana": 9223.0,
+   "unspent_mana": 261.39029228562,
+   "spent_stones": 81,
+   "unspent_stones": 1056,
+   "first_leak_mult": 6.0,
+   "first_loss_mult": 12.0,
+   "max_won_mult": 8.0,
+   "base_leaks": 0,
+   "base_castle_hp": 20,
+   "base_damage": 143115.004888015,
+   "base_controlled_share": 0.239524367462738,
+   "base_frozen_share": 0.221064667768034,
+   "base_graft_firing_share": 0.5,
+   "base_clear_s": 369.20000000005
+  },
+  {
+   "id": "expert-7-m1w16-synergy-C-chain",
+   "layout": "C",
+   "shape": "chain",
+   "recipe_set": "synergy",
+   "profile": "expert",
+   "seed": 7.0,
+   "band": "m1.0 W16.0-20.0",
+   "affordable": true,
+   "spent_mana": 9126.0,
+   "unspent_mana": 358.39029228562,
+   "spent_stones": 44,
+   "unspent_stones": 1093,
+   "first_leak_mult": 6.0,
+   "first_loss_mult": 16.0,
+   "max_won_mult": 12.0,
+   "base_leaks": 0,
+   "base_castle_hp": 20,
+   "base_damage": 143115.00488802,
+   "base_controlled_share": 0.15522907601709,
+   "base_frozen_share": 0.137332992065258,
+   "base_graft_firing_share": 0.25,
+   "base_clear_s": 224.250000000017
+  },
+  {
+   "id": "expert-7-m1w16-synergy-D-chain",
+   "layout": "D",
+   "shape": "chain",
+   "recipe_set": "synergy",
+   "profile": "expert",
+   "seed": 7.0,
+   "band": "m1.0 W16.0-20.0",
+   "affordable": true,
+   "spent_mana": 7478.0,
+   "unspent_mana": 2006.39029228562,
+   "spent_stones": 30,
+   "unspent_stones": 1107,
+   "first_leak_mult": 6.0,
+   "first_loss_mult": 12.0,
+   "max_won_mult": 8.0,
+   "base_leaks": 0,
+   "base_castle_hp": 20,
+   "base_damage": 143115.004888021,
+   "base_controlled_share": 0.164758456128268,
+   "base_frozen_share": 0.148243888144388,
+   "base_graft_firing_share": 0.333333333333333,
+   "base_clear_s": 223.300000000017
+  }
+ ],
+ "rungs": {
+  "average-3-m1w16-generic-A-branch": [
+   {
+    "hp_mult": 1.0,
+    "complete_band": true,
+    "leaked": 0,
+    "castle_hp": 20,
+    "controlled_share": 0.0,
+    "frozen_share": 0.0,
+    "graft_firing_share": 0.833333333333333,
+    "duration_s": 246.250000000022
+   },
+   {
+    "hp_mult": 1.5,
+    "complete_band": true,
+    "leaked": 0,
+    "castle_hp": 20,
+    "controlled_share": 0.0,
+    "frozen_share": 0.0,
+    "graft_firing_share": 0.833333333333333,
+    "duration_s": 286.050000000031
+   },
+   {
+    "hp_mult": 2.0,
+    "complete_band": true,
+    "leaked": 0,
+    "castle_hp": 20,
+    "controlled_share": 0.0,
+    "frozen_share": 0.0,
+    "graft_firing_share": 1.0,
+    "duration_s": 329.550000000041
+   },
+   {
+    "hp_mult": 3.0,
+    "complete_band": true,
+    "leaked": 1,
+    "castle_hp": 18,
+    "controlled_share": 0.0,
+    "frozen_share": 0.0,
+    "graft_firing_share": 1.0,
+    "duration_s": 374.050000000051
+   },
+   {
+    "hp_mult": 4.0,
+    "complete_band": true,
+    "leaked": 12,
+    "castle_hp": 7,
+    "controlled_share": 0.0,
+    "frozen_share": 0.0,
+    "graft_firing_share": 1.0,
+    "duration_s": 397.100000000056
+   },
+   {
+    "hp_mult": 6.0,
+    "complete_band": false,
+    "leaked": 21,
+    "castle_hp": 0,
+    "controlled_share": 0.0,
+    "frozen_share": 0.0,
+    "graft_firing_share": 1.0,
+    "duration_s": 413.30000000006
+   }
+  ],
+  "average-3-m1w16-generic-B-chain": [
+   {
+    "hp_mult": 1.0,
+    "complete_band": true,
+    "leaked": 0,
+    "castle_hp": 20,
+    "controlled_share": 0.0,
+    "frozen_share": 0.0,
+    "graft_firing_share": 0.833333333333333,
+    "duration_s": 241.350000000021
+   },
+   {
+    "hp_mult": 1.5,
+    "complete_band": true,
+    "leaked": 0,
+    "castle_hp": 20,
+    "controlled_share": 0.0,
+    "frozen_share": 0.0,
+    "graft_firing_share": 0.833333333333333,
+    "duration_s": 281.30000000003
+   },
+   {
+    "hp_mult": 2.0,
+    "complete_band": true,
+    "leaked": 0,
+    "castle_hp": 20,
+    "controlled_share": 0.0,
+    "frozen_share": 0.0,
+    "graft_firing_share": 0.833333333333333,
+    "duration_s": 305.400000000035
+   },
+   {
+    "hp_mult": 3.0,
+    "complete_band": true,
+    "leaked": 1,
+    "castle_hp": 18,
+    "controlled_share": 0.0,
+    "frozen_share": 0.0,
+    "graft_firing_share": 1.0,
+    "duration_s": 353.100000000046
+   },
+   {
+    "hp_mult": 4.0,
+    "complete_band": true,
+    "leaked": 1,
+    "castle_hp": 18,
+    "controlled_share": 0.0,
+    "frozen_share": 0.0,
+    "graft_firing_share": 1.0,
+    "duration_s": 386.400000000054
+   },
+   {
+    "hp_mult": 6.0,
+    "complete_band": false,
+    "leaked": 20,
+    "castle_hp": 0,
+    "controlled_share": 0.0,
+    "frozen_share": 0.0,
+    "graft_firing_share": 1.0,
+    "duration_s": 424.600000000062
+   }
+  ],
+  "average-3-m1w16-generic-C-chain": [
+   {
+    "hp_mult": 1.0,
+    "complete_band": true,
+    "leaked": 0,
+    "castle_hp": 20,
+    "controlled_share": 0.0,
+    "frozen_share": 0.0,
+    "graft_firing_share": 0.75,
+    "duration_s": 292.850000000032
+   },
+   {
+    "hp_mult": 1.5,
+    "complete_band": true,
+    "leaked": 0,
+    "castle_hp": 20,
+    "controlled_share": 0.0,
+    "frozen_share": 0.0,
+    "graft_firing_share": 1.0,
+    "duration_s": 340.700000000043
+   },
+   {
+    "hp_mult": 2.0,
+    "complete_band": true,
+    "leaked": 1,
+    "castle_hp": 18,
+    "controlled_share": 0.0,
+    "frozen_share": 0.0,
+    "graft_firing_share": 1.0,
+    "duration_s": 394.550000000055
+   },
+   {
+    "hp_mult": 3.0,
+    "complete_band": true,
+    "leaked": 6,
+    "castle_hp": 13,
+    "controlled_share": 0.0,
+    "frozen_share": 0.0,
+    "graft_firing_share": 1.0,
+    "duration_s": 411.650000000059
+   },
+   {
+    "hp_mult": 4.0,
+    "complete_band": true,
+    "leaked": 17,
+    "castle_hp": 2,
+    "controlled_share": 0.0,
+    "frozen_share": 0.0,
+    "graft_firing_share": 1.0,
+    "duration_s": 461.700000000071
+   },
+   {
+    "hp_mult": 6.0,
+    "complete_band": false,
+    "leaked": 21,
+    "castle_hp": 0,
+    "controlled_share": 0.0,
+    "frozen_share": 0.0,
+    "graft_firing_share": 1.0,
+    "duration_s": 374.650000000051
+   }
+  ],
+  "average-3-m1w16-generic-D-chain": [
+   {
+    "hp_mult": 1.0,
+    "complete_band": true,
+    "leaked": 0,
+    "castle_hp": 20,
+    "controlled_share": 0.0,
+    "frozen_share": 0.0,
+    "graft_firing_share": 1.0,
+    "duration_s": 329.800000000041
+   },
+   {
+    "hp_mult": 1.5,
+    "complete_band": true,
+    "leaked": 1,
+    "castle_hp": 18,
+    "controlled_share": 0.0,
+    "frozen_share": 0.0,
+    "graft_firing_share": 1.0,
+    "duration_s": 398.250000000056
+   },
+   {
+    "hp_mult": 2.0,
+    "complete_band": true,
+    "leaked": 1,
+    "castle_hp": 18,
+    "controlled_share": 0.0,
+    "frozen_share": 0.0,
+    "graft_firing_share": 1.0,
+    "duration_s": 411.350000000059
+   },
+   {
+    "hp_mult": 3.0,
+    "complete_band": true,
+    "leaked": 18,
+    "castle_hp": 1,
+    "controlled_share": 0.0,
+    "frozen_share": 0.0,
+    "graft_firing_share": 1.0,
+    "duration_s": 457.50000000007
+   },
+   {
+    "hp_mult": 4.0,
+    "complete_band": false,
+    "leaked": 20,
+    "castle_hp": 0,
+    "controlled_share": 0.0,
+    "frozen_share": 0.0,
+    "graft_firing_share": 1.0,
+    "duration_s": 369.35000000005
+   }
+  ],
+  "average-3-m1w16-synergy-A-branch": [
+   {
+    "hp_mult": 1.0,
+    "complete_band": true,
+    "leaked": 0,
+    "castle_hp": 20,
+    "controlled_share": 0.0191156890211142,
+    "frozen_share": 0.0,
+    "graft_firing_share": 0.833333333333333,
+    "duration_s": 334.700000000042
+   },
+   {
+    "hp_mult": 1.5,
+    "complete_band": true,
+    "leaked": 2,
+    "castle_hp": 17,
+    "controlled_share": 0.0242756801033301,
+    "frozen_share": 0.0,
+    "graft_firing_share": 1.0,
+    "duration_s": 404.100000000058
+   },
+   {
+    "hp_mult": 2.0,
+    "complete_band": false,
+    "leaked": 20,
+    "castle_hp": 0,
+    "controlled_share": 0.0225375726728058,
+    "frozen_share": 0.0,
+    "graft_firing_share": 1.0,
+    "duration_s": 399.000000000056
+   }
+  ],
+  "average-3-m1w16-synergy-B-chain": [
+   {
+    "hp_mult": 1.0,
+    "complete_band": true,
+    "leaked": 0,
+    "castle_hp": 20,
+    "controlled_share": 0.226216668134561,
+    "frozen_share": 0.212733579748171,
+    "graft_firing_share": 0.666666666666667,
+    "duration_s": 409.550000000059
+   },
+   {
+    "hp_mult": 1.5,
+    "complete_band": true,
+    "leaked": 0,
+    "castle_hp": 20,
+    "controlled_share": 0.236091352399414,
+    "frozen_share": 0.220081864460594,
+    "graft_firing_share": 0.833333333333333,
+    "duration_s": 490.100000000077
+   },
+   {
+    "hp_mult": 2.0,
+    "complete_band": true,
+    "leaked": 0,
+    "castle_hp": 20,
+    "controlled_share": 0.243810842567051,
+    "frozen_share": 0.226814553730181,
+    "graft_firing_share": 0.833333333333333,
+    "duration_s": 555.650000000042
+   },
+   {
+    "hp_mult": 3.0,
+    "complete_band": true,
+    "leaked": 0,
+    "castle_hp": 20,
+    "controlled_share": 0.257813836689297,
+    "frozen_share": 0.237793783520543,
+    "graft_firing_share": 0.833333333333333,
+    "duration_s": 650.949999999956
+   },
+   {
+    "hp_mult": 4.0,
+    "complete_band": true,
+    "leaked": 0,
+    "castle_hp": 20,
+    "controlled_share": 0.268661278493924,
+    "frozen_share": 0.247239417771211,
+    "graft_firing_share": 0.833333333333333,
+    "duration_s": 734.849999999879
+   },
+   {
+    "hp_mult": 6.0,
+    "complete_band": true,
+    "leaked": 1,
+    "castle_hp": 18,
+    "controlled_share": 0.290589013862557,
+    "frozen_share": 0.265159768471321,
+    "graft_firing_share": 1.0,
+    "duration_s": 882.599999999745
+   },
+   {
+    "hp_mult": 8.0,
+    "complete_band": true,
+    "leaked": 18,
+    "castle_hp": 1,
+    "controlled_share": 0.295156032424617,
+    "frozen_share": 0.26816169264079,
+    "graft_firing_share": 1.0,
+    "duration_s": 964.84999999967
+   },
+   {
+    "hp_mult": 12.0,
+    "complete_band": false,
+    "leaked": 20,
+    "castle_hp": 0,
+    "controlled_share": 0.301611922309895,
+    "frozen_share": 0.274016242001606,
+    "graft_firing_share": 1.0,
+    "duration_s": 1083.09999999956
+   }
+  ],
+  "average-3-m1w16-synergy-C-chain": [
+   {
+    "hp_mult": 1.0,
+    "complete_band": true,
+    "leaked": 0,
+    "castle_hp": 20,
+    "controlled_share": 0.191535539880214,
+    "frozen_share": 0.175667236560199,
+    "graft_firing_share": 0.25,
+    "duration_s": 223.050000000016
+   },
+   {
+    "hp_mult": 1.5,
+    "complete_band": true,
+    "leaked": 0,
+    "castle_hp": 20,
+    "controlled_share": 0.197818015397339,
+    "frozen_share": 0.176012932465756,
+    "graft_firing_share": 0.25,
+    "duration_s": 306.500000000035
+   },
+   {
+    "hp_mult": 2.0,
+    "complete_band": true,
+    "leaked": 0,
+    "castle_hp": 20,
+    "controlled_share": 0.193029346729139,
+    "frozen_share": 0.171309117451138,
+    "graft_firing_share": 0.25,
+    "duration_s": 394.000000000055
+   },
+   {
+    "hp_mult": 3.0,
+    "complete_band": true,
+    "leaked": 0,
+    "castle_hp": 20,
+    "controlled_share": 0.203052723983898,
+    "frozen_share": 0.180734158620668,
+    "graft_firing_share": 0.75,
+    "duration_s": 514.05000000008
+   },
+   {
+    "hp_mult": 4.0,
+    "complete_band": true,
+    "leaked": 0,
+    "castle_hp": 20,
+    "controlled_share": 0.208578260170469,
+    "frozen_share": 0.184713341573685,
+    "graft_firing_share": 0.75,
+    "duration_s": 637.999999999967
+   },
+   {
+    "hp_mult": 6.0,
+    "complete_band": true,
+    "leaked": 2,
+    "castle_hp": 17,
+    "controlled_share": 0.210694107113029,
+    "frozen_share": 0.187369852615384,
+    "graft_firing_share": 1.0,
+    "duration_s": 808.599999999812
+   },
+   {
+    "hp_mult": 8.0,
+    "complete_band": true,
+    "leaked": 10,
+    "castle_hp": 9,
+    "controlled_share": 0.219488446069198,
+    "frozen_share": 0.193845448373329,
+    "graft_firing_share": 1.0,
+    "duration_s": 909.099999999721
+   },
+   {
+    "hp_mult": 12.0,
+    "complete_band": false,
+    "leaked": 20,
+    "castle_hp": 0,
+    "controlled_share": 0.234506396925692,
+    "frozen_share": 0.20954808123925,
+    "graft_firing_share": 1.0,
+    "duration_s": 1084.64999999956
+   }
+  ],
+  "average-3-m1w16-synergy-D-chain": [
+   {
+    "hp_mult": 1.0,
+    "complete_band": true,
+    "leaked": 0,
+    "castle_hp": 20,
+    "controlled_share": 0.168882845773567,
+    "frozen_share": 0.153686189038092,
+    "graft_firing_share": 0.333333333333333,
+    "duration_s": 222.200000000016
+   },
+   {
+    "hp_mult": 1.5,
+    "complete_band": true,
+    "leaked": 0,
+    "castle_hp": 20,
+    "controlled_share": 0.181363642765071,
+    "frozen_share": 0.160687877635071,
+    "graft_firing_share": 0.333333333333333,
+    "duration_s": 314.600000000037
+   },
+   {
+    "hp_mult": 2.0,
+    "complete_band": true,
+    "leaked": 0,
+    "castle_hp": 20,
+    "controlled_share": 0.178622933945029,
+    "frozen_share": 0.15694778771958,
+    "graft_firing_share": 0.333333333333333,
+    "duration_s": 391.900000000055
+   },
+   {
+    "hp_mult": 3.0,
+    "complete_band": true,
+    "leaked": 0,
+    "castle_hp": 20,
+    "controlled_share": 0.188377044593149,
+    "frozen_share": 0.164750645661438,
+    "graft_firing_share": 0.666666666666667,
+    "duration_s": 513.000000000081
+   },
+   {
+    "hp_mult": 4.0,
+    "complete_band": true,
+    "leaked": 1,
+    "castle_hp": 18,
+    "controlled_share": 0.192319875184546,
+    "frozen_share": 0.168887876671207,
+    "graft_firing_share": 1.0,
+    "duration_s": 661.249999999946
+   },
+   {
+    "hp_mult": 6.0,
+    "complete_band": true,
+    "leaked": 1,
+    "castle_hp": 18,
+    "controlled_share": 0.202863694740538,
+    "frozen_share": 0.178535966707732,
+    "graft_firing_share": 1.0,
+    "duration_s": 855.899999999769
+   },
+   {
+    "hp_mult": 8.0,
+    "complete_band": true,
+    "leaked": 18,
+    "castle_hp": 1,
+    "controlled_share": 0.199179304817492,
+    "frozen_share": 0.177433975866812,
+    "graft_firing_share": 1.0,
+    "duration_s": 981.599999999655
+   },
+   {
+    "hp_mult": 12.0,
+    "complete_band": false,
+    "leaked": 20,
+    "castle_hp": 0,
+    "controlled_share": 0.210120844166518,
+    "frozen_share": 0.18856022145247,
+    "graft_firing_share": 1.0,
+    "duration_s": 842.299999999782
+   }
+  ],
+  "expert-7-m1w16-generic-A-branch": [
+   {
+    "hp_mult": 1.0,
+    "complete_band": true,
+    "leaked": 0,
+    "castle_hp": 20,
+    "controlled_share": 0.0,
+    "frozen_share": 0.0,
+    "graft_firing_share": 0.916666666666667,
+    "duration_s": 256.550000000024
+   },
+   {
+    "hp_mult": 1.5,
+    "complete_band": true,
+    "leaked": 0,
+    "castle_hp": 20,
+    "controlled_share": 0.0,
+    "frozen_share": 0.0,
+    "graft_firing_share": 0.916666666666667,
+    "duration_s": 284.35000000003
+   },
+   {
+    "hp_mult": 2.0,
+    "complete_band": true,
+    "leaked": 0,
+    "castle_hp": 20,
+    "controlled_share": 0.0,
+    "frozen_share": 0.0,
+    "graft_firing_share": 1.0,
+    "duration_s": 318.400000000038
+   },
+   {
+    "hp_mult": 3.0,
+    "complete_band": true,
+    "leaked": 1,
+    "castle_hp": 18,
+    "controlled_share": 0.0,
+    "frozen_share": 0.0,
+    "graft_firing_share": 1.0,
+    "duration_s": 366.900000000049
+   },
+   {
+    "hp_mult": 4.0,
+    "complete_band": true,
+    "leaked": 2,
+    "castle_hp": 17,
+    "controlled_share": 0.0,
+    "frozen_share": 0.0,
+    "graft_firing_share": 1.0,
+    "duration_s": 393.450000000055
+   },
+   {
+    "hp_mult": 6.0,
+    "complete_band": false,
+    "leaked": 20,
+    "castle_hp": 0,
+    "controlled_share": 0.0,
+    "frozen_share": 0.0,
+    "graft_firing_share": 1.0,
+    "duration_s": 428.650000000063
+   }
+  ],
+  "expert-7-m1w16-generic-B-chain": [
+   {
+    "hp_mult": 1.0,
+    "complete_band": true,
+    "leaked": 0,
+    "castle_hp": 20,
+    "controlled_share": 0.0,
+    "frozen_share": 0.0,
+    "graft_firing_share": 0.833333333333333,
+    "duration_s": 244.100000000021
+   },
+   {
+    "hp_mult": 1.5,
+    "complete_band": true,
+    "leaked": 0,
+    "castle_hp": 20,
+    "controlled_share": 0.0,
+    "frozen_share": 0.0,
+    "graft_firing_share": 0.833333333333333,
+    "duration_s": 261.100000000025
+   },
+   {
+    "hp_mult": 2.0,
+    "complete_band": true,
+    "leaked": 0,
+    "castle_hp": 20,
+    "controlled_share": 0.0,
+    "frozen_share": 0.0,
+    "graft_firing_share": 0.833333333333333,
+    "duration_s": 298.450000000034
+   },
+   {
+    "hp_mult": 3.0,
+    "complete_band": true,
+    "leaked": 1,
+    "castle_hp": 18,
+    "controlled_share": 0.0,
+    "frozen_share": 0.0,
+    "graft_firing_share": 1.0,
+    "duration_s": 348.300000000045
+   },
+   {
+    "hp_mult": 4.0,
+    "complete_band": true,
+    "leaked": 1,
+    "castle_hp": 18,
+    "controlled_share": 0.0,
+    "frozen_share": 0.0,
+    "graft_firing_share": 1.0,
+    "duration_s": 368.90000000005
+   },
+   {
+    "hp_mult": 6.0,
+    "complete_band": true,
+    "leaked": 11,
+    "castle_hp": 8,
+    "controlled_share": 0.0,
+    "frozen_share": 0.0,
+    "graft_firing_share": 1.0,
+    "duration_s": 427.650000000063
+   },
+   {
+    "hp_mult": 8.0,
+    "complete_band": false,
+    "leaked": 20,
+    "castle_hp": 0,
+    "controlled_share": 0.0,
+    "frozen_share": 0.0,
+    "graft_firing_share": 1.0,
+    "duration_s": 436.400000000065
+   }
+  ],
+  "expert-7-m1w16-generic-C-chain": [
+   {
+    "hp_mult": 1.0,
+    "complete_band": true,
+    "leaked": 0,
+    "castle_hp": 20,
+    "controlled_share": 0.0,
+    "frozen_share": 0.0,
+    "graft_firing_share": 1.0,
+    "duration_s": 269.350000000027
+   },
+   {
+    "hp_mult": 1.5,
+    "complete_band": true,
+    "leaked": 0,
+    "castle_hp": 20,
+    "controlled_share": 0.0,
+    "frozen_share": 0.0,
+    "graft_firing_share": 1.0,
+    "duration_s": 303.350000000035
+   },
+   {
+    "hp_mult": 2.0,
+    "complete_band": true,
+    "leaked": 0,
+    "castle_hp": 20,
+    "controlled_share": 0.0,
+    "frozen_share": 0.0,
+    "graft_firing_share": 1.0,
+    "duration_s": 331.500000000041
+   },
+   {
+    "hp_mult": 3.0,
+    "complete_band": true,
+    "leaked": 1,
+    "castle_hp": 18,
+    "controlled_share": 0.0,
+    "frozen_share": 0.0,
+    "graft_firing_share": 1.0,
+    "duration_s": 381.650000000053
+   },
+   {
+    "hp_mult": 4.0,
+    "complete_band": true,
+    "leaked": 4,
+    "castle_hp": 15,
+    "controlled_share": 0.0,
+    "frozen_share": 0.0,
+    "graft_firing_share": 1.0,
+    "duration_s": 413.00000000006
+   },
+   {
+    "hp_mult": 6.0,
+    "complete_band": false,
+    "leaked": 21,
+    "castle_hp": 0,
+    "controlled_share": 0.0,
+    "frozen_share": 0.0,
+    "graft_firing_share": 1.0,
+    "duration_s": 441.900000000066
+   }
+  ],
+  "expert-7-m1w16-generic-D-chain": [
+   {
+    "hp_mult": 1.0,
+    "complete_band": true,
+    "leaked": 0,
+    "castle_hp": 20,
+    "controlled_share": 0.0,
+    "frozen_share": 0.0,
+    "graft_firing_share": 1.0,
+    "duration_s": 277.150000000029
+   },
+   {
+    "hp_mult": 1.5,
+    "complete_band": true,
+    "leaked": 0,
+    "castle_hp": 20,
+    "controlled_share": 0.0,
+    "frozen_share": 0.0,
+    "graft_firing_share": 1.0,
+    "duration_s": 324.250000000039
+   },
+   {
+    "hp_mult": 2.0,
+    "complete_band": true,
+    "leaked": 1,
+    "castle_hp": 18,
+    "controlled_share": 0.0,
+    "frozen_share": 0.0,
+    "graft_firing_share": 1.0,
+    "duration_s": 354.600000000046
+   },
+   {
+    "hp_mult": 3.0,
+    "complete_band": true,
+    "leaked": 6,
+    "castle_hp": 13,
+    "controlled_share": 0.0,
+    "frozen_share": 0.0,
+    "graft_firing_share": 1.0,
+    "duration_s": 406.750000000058
+   },
+   {
+    "hp_mult": 4.0,
+    "complete_band": false,
+    "leaked": 20,
+    "castle_hp": 0,
+    "controlled_share": 0.0,
+    "frozen_share": 0.0,
+    "graft_firing_share": 1.0,
+    "duration_s": 437.250000000065
+   }
+  ],
+  "expert-7-m1w16-synergy-A-branch": [
+   {
+    "hp_mult": 1.0,
+    "complete_band": true,
+    "leaked": 0,
+    "castle_hp": 20,
+    "controlled_share": 0.0183295916337733,
+    "frozen_share": 0.0,
+    "graft_firing_share": 0.916666666666667,
+    "duration_s": 332.200000000041
+   },
+   {
+    "hp_mult": 1.5,
+    "complete_band": true,
+    "leaked": 18,
+    "castle_hp": 1,
+    "controlled_share": 0.0202868628647091,
+    "frozen_share": 0.0,
+    "graft_firing_share": 1.0,
+    "duration_s": 398.850000000056
+   },
+   {
+    "hp_mult": 2.0,
+    "complete_band": false,
+    "leaked": 20,
+    "castle_hp": 0,
+    "controlled_share": 0.019317696469371,
+    "frozen_share": 0.0,
+    "graft_firing_share": 1.0,
+    "duration_s": 396.850000000056
+   }
+  ],
+  "expert-7-m1w16-synergy-B-chain": [
+   {
+    "hp_mult": 1.0,
+    "complete_band": true,
+    "leaked": 0,
+    "castle_hp": 20,
+    "controlled_share": 0.239524367462738,
+    "frozen_share": 0.221064667768034,
+    "graft_firing_share": 0.5,
+    "duration_s": 369.20000000005
+   },
+   {
+    "hp_mult": 1.5,
+    "complete_band": true,
+    "leaked": 0,
+    "castle_hp": 20,
+    "controlled_share": 0.250810558057439,
+    "frozen_share": 0.229806531913109,
+    "graft_firing_share": 0.833333333333333,
+    "duration_s": 465.400000000072
+   },
+   {
+    "hp_mult": 2.0,
+    "complete_band": true,
+    "leaked": 0,
+    "castle_hp": 20,
+    "controlled_share": 0.266033009178791,
+    "frozen_share": 0.245394810054149,
+    "graft_firing_share": 0.833333333333333,
+    "duration_s": 546.550000000051
+   },
+   {
+    "hp_mult": 3.0,
+    "complete_band": true,
+    "leaked": 0,
+    "castle_hp": 20,
+    "controlled_share": 0.277657379986601,
+    "frozen_share": 0.25528947643298,
+    "graft_firing_share": 0.833333333333333,
+    "duration_s": 676.149999999933
+   },
+   {
+    "hp_mult": 4.0,
+    "complete_band": true,
+    "leaked": 0,
+    "castle_hp": 20,
+    "controlled_share": 0.297021944889107,
+    "frozen_share": 0.273573548940309,
+    "graft_firing_share": 1.0,
+    "duration_s": 770.899999999847
+   },
+   {
+    "hp_mult": 6.0,
+    "complete_band": true,
+    "leaked": 3,
+    "castle_hp": 16,
+    "controlled_share": 0.308595008102396,
+    "frozen_share": 0.283158854857167,
+    "graft_firing_share": 1.0,
+    "duration_s": 905.899999999724
+   },
+   {
+    "hp_mult": 8.0,
+    "complete_band": true,
+    "leaked": 15,
+    "castle_hp": 4,
+    "controlled_share": 0.306425198433483,
+    "frozen_share": 0.280042942616662,
+    "graft_firing_share": 1.0,
+    "duration_s": 1070.04999999957
+   },
+   {
+    "hp_mult": 12.0,
+    "complete_band": false,
+    "leaked": 20,
+    "castle_hp": 0,
+    "controlled_share": 0.316361760674648,
+    "frozen_share": 0.289485913657732,
+    "graft_firing_share": 1.0,
+    "duration_s": 929.249999999703
+   }
+  ],
+  "expert-7-m1w16-synergy-C-chain": [
+   {
+    "hp_mult": 1.0,
+    "complete_band": true,
+    "leaked": 0,
+    "castle_hp": 20,
+    "controlled_share": 0.15522907601709,
+    "frozen_share": 0.137332992065258,
+    "graft_firing_share": 0.25,
+    "duration_s": 224.250000000017
+   },
+   {
+    "hp_mult": 1.5,
+    "complete_band": true,
+    "leaked": 0,
+    "castle_hp": 20,
+    "controlled_share": 0.187301372641306,
+    "frozen_share": 0.167143747980399,
+    "graft_firing_share": 0.25,
+    "duration_s": 299.650000000034
+   },
+   {
+    "hp_mult": 2.0,
+    "complete_band": true,
+    "leaked": 0,
+    "castle_hp": 20,
+    "controlled_share": 0.192514710577542,
+    "frozen_share": 0.170032614149186,
+    "graft_firing_share": 0.25,
+    "duration_s": 370.00000000005
+   },
+   {
+    "hp_mult": 3.0,
+    "complete_band": true,
+    "leaked": 0,
+    "castle_hp": 20,
+    "controlled_share": 0.197498994234482,
+    "frozen_share": 0.173327075232015,
+    "graft_firing_share": 1.0,
+    "duration_s": 479.800000000075
+   },
+   {
+    "hp_mult": 4.0,
+    "complete_band": true,
+    "leaked": 0,
+    "castle_hp": 20,
+    "controlled_share": 0.203201698515387,
+    "frozen_share": 0.1789157820254,
+    "graft_firing_share": 1.0,
+    "duration_s": 572.250000000027
+   },
+   {
+    "hp_mult": 6.0,
+    "complete_band": true,
+    "leaked": 1,
+    "castle_hp": 18,
+    "controlled_share": 0.223028964853701,
+    "frozen_share": 0.197306011824876,
+    "graft_firing_share": 1.0,
+    "duration_s": 776.499999999842
+   },
+   {
+    "hp_mult": 8.0,
+    "complete_band": true,
+    "leaked": 1,
+    "castle_hp": 18,
+    "controlled_share": 0.236064750589583,
+    "frozen_share": 0.208512918896955,
+    "graft_firing_share": 1.0,
+    "duration_s": 839.749999999784
+   },
+   {
+    "hp_mult": 12.0,
+    "complete_band": true,
+    "leaked": 6,
+    "castle_hp": 13,
+    "controlled_share": 0.248979868918774,
+    "frozen_share": 0.21699477900215,
+    "graft_firing_share": 1.0,
+    "duration_s": 1009.69999999963
+   },
+   {
+    "hp_mult": 16.0,
+    "complete_band": false,
+    "leaked": 20,
+    "castle_hp": 0,
+    "controlled_share": 0.255481391731803,
+    "frozen_share": 0.223131224890435,
+    "graft_firing_share": 1.0,
+    "duration_s": 1074.99999999957
+   }
+  ],
+  "expert-7-m1w16-synergy-D-chain": [
+   {
+    "hp_mult": 1.0,
+    "complete_band": true,
+    "leaked": 0,
+    "castle_hp": 20,
+    "controlled_share": 0.164758456128268,
+    "frozen_share": 0.148243888144388,
+    "graft_firing_share": 0.333333333333333,
+    "duration_s": 223.300000000017
+   },
+   {
+    "hp_mult": 1.5,
+    "complete_band": true,
+    "leaked": 0,
+    "castle_hp": 20,
+    "controlled_share": 0.178002861660778,
+    "frozen_share": 0.158362828525816,
+    "graft_firing_share": 0.333333333333333,
+    "duration_s": 304.250000000035
+   },
+   {
+    "hp_mult": 2.0,
+    "complete_band": true,
+    "leaked": 0,
+    "castle_hp": 20,
+    "controlled_share": 0.183418387463476,
+    "frozen_share": 0.159575067310768,
+    "graft_firing_share": 0.666666666666667,
+    "duration_s": 370.70000000005
+   },
+   {
+    "hp_mult": 3.0,
+    "complete_band": true,
+    "leaked": 0,
+    "castle_hp": 20,
+    "controlled_share": 0.19310465432197,
+    "frozen_share": 0.168748441924894,
+    "graft_firing_share": 1.0,
+    "duration_s": 486.050000000076
+   },
+   {
+    "hp_mult": 4.0,
+    "complete_band": true,
+    "leaked": 0,
+    "castle_hp": 20,
+    "controlled_share": 0.200493369316689,
+    "frozen_share": 0.17594355501976,
+    "graft_firing_share": 1.0,
+    "duration_s": 613.44999999999
+   },
+   {
+    "hp_mult": 6.0,
+    "complete_band": true,
+    "leaked": 1,
+    "castle_hp": 18,
+    "controlled_share": 0.214848510094947,
+    "frozen_share": 0.188766169484005,
+    "graft_firing_share": 1.0,
+    "duration_s": 767.34999999985
+   },
+   {
+    "hp_mult": 8.0,
+    "complete_band": true,
+    "leaked": 8,
+    "castle_hp": 11,
+    "controlled_share": 0.223839440848817,
+    "frozen_share": 0.197222471352321,
+    "graft_firing_share": 1.0,
+    "duration_s": 842.199999999782
+   },
+   {
+    "hp_mult": 12.0,
+    "complete_band": false,
+    "leaked": 20,
+    "castle_hp": 0,
+    "controlled_share": 0.240396048549935,
+    "frozen_share": 0.212101430663377,
+    "graft_firing_share": 1.0,
+    "duration_s": 1031.54999999961
+   }
+  ]
+ },
+ "host_grades": {
+  "average-3-m1w16-generic-A-branch": [
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   3
+  ],
+  "average-3-m1w16-generic-B-chain": [
+   5,
+   5,
+   5,
+   5,
+   5,
+   4
+  ],
+  "average-3-m1w16-generic-C-chain": [
+   5,
+   5,
+   5,
+   5
+  ],
+  "average-3-m1w16-generic-D-chain": [
+   5,
+   5,
+   5
+  ],
+  "average-3-m1w16-synergy-A-branch": [
+   4,
+   4,
+   4,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3
+  ],
+  "average-3-m1w16-synergy-B-chain": [
+   5,
+   4,
+   4,
+   4,
+   4,
+   4
+  ],
+  "average-3-m1w16-synergy-C-chain": [
+   5,
+   5,
+   5,
+   4
+  ],
+  "average-3-m1w16-synergy-D-chain": [
+   5,
+   5,
+   5
+  ],
+  "expert-7-m1w16-generic-A-branch": [
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   3
+  ],
+  "expert-7-m1w16-generic-B-chain": [
+   5,
+   5,
+   5,
+   5,
+   5,
+   4
+  ],
+  "expert-7-m1w16-generic-C-chain": [
+   5,
+   5,
+   5,
+   5
+  ],
+  "expert-7-m1w16-generic-D-chain": [
+   5,
+   5,
+   5
+  ],
+  "expert-7-m1w16-synergy-A-branch": [
+   4,
+   4,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3
+  ],
+  "expert-7-m1w16-synergy-B-chain": [
+   5,
+   4,
+   4,
+   4,
+   4,
+   4
+  ],
+  "expert-7-m1w16-synergy-C-chain": [
+   5,
+   5,
+   5,
+   4
+  ],
+  "expert-7-m1w16-synergy-D-chain": [
+   5,
+   5,
+   5
+  ]
+ },
+ "validate_60hz": {
+  "agree": 29,
+  "total": 32,
+  "rows": [
+   {
+    "id": "average-3-m1w16-generic-A-branch",
+    "hp_mult": 4.0,
+    "complete_coarse": true,
+    "complete_60": true,
+    "leaks_coarse": 12,
+    "leaks_60": 11,
+    "castle_coarse": 7,
+    "castle_60": 8
+   },
+   {
+    "id": "average-3-m1w16-generic-A-branch",
+    "hp_mult": 6.0,
+    "complete_coarse": false,
+    "complete_60": false,
+    "leaks_coarse": 21,
+    "leaks_60": 20,
+    "castle_coarse": 0,
+    "castle_60": 0
+   },
+   {
+    "id": "average-3-m1w16-generic-B-chain",
+    "hp_mult": 4.0,
+    "complete_coarse": true,
+    "complete_60": true,
+    "leaks_coarse": 1,
+    "leaks_60": 1,
+    "castle_coarse": 18,
+    "castle_60": 18
+   },
+   {
+    "id": "average-3-m1w16-generic-B-chain",
+    "hp_mult": 6.0,
+    "complete_coarse": false,
+    "complete_60": false,
+    "leaks_coarse": 20,
+    "leaks_60": 20,
+    "castle_coarse": 0,
+    "castle_60": 0
+   },
+   {
+    "id": "average-3-m1w16-generic-C-chain",
+    "hp_mult": 4.0,
+    "complete_coarse": true,
+    "complete_60": true,
+    "leaks_coarse": 17,
+    "leaks_60": 17,
+    "castle_coarse": 2,
+    "castle_60": 2
+   },
+   {
+    "id": "average-3-m1w16-generic-C-chain",
+    "hp_mult": 6.0,
+    "complete_coarse": false,
+    "complete_60": false,
+    "leaks_coarse": 21,
+    "leaks_60": 20,
+    "castle_coarse": 0,
+    "castle_60": 0
+   },
+   {
+    "id": "average-3-m1w16-generic-D-chain",
+    "hp_mult": 3.0,
+    "complete_coarse": true,
+    "complete_60": true,
+    "leaks_coarse": 18,
+    "leaks_60": 18,
+    "castle_coarse": 1,
+    "castle_60": 1
+   },
+   {
+    "id": "average-3-m1w16-generic-D-chain",
+    "hp_mult": 4.0,
+    "complete_coarse": false,
+    "complete_60": false,
+    "leaks_coarse": 20,
+    "leaks_60": 21,
+    "castle_coarse": 0,
+    "castle_60": 0
+   },
+   {
+    "id": "average-3-m1w16-synergy-A-branch",
+    "hp_mult": 1.5,
+    "complete_coarse": true,
+    "complete_60": true,
+    "leaks_coarse": 2,
+    "leaks_60": 2,
+    "castle_coarse": 17,
+    "castle_60": 17
+   },
+   {
+    "id": "average-3-m1w16-synergy-A-branch",
+    "hp_mult": 2.0,
+    "complete_coarse": false,
+    "complete_60": false,
+    "leaks_coarse": 20,
+    "leaks_60": 20,
+    "castle_coarse": 0,
+    "castle_60": 0
+   },
+   {
+    "id": "average-3-m1w16-synergy-B-chain",
+    "hp_mult": 8.0,
+    "complete_coarse": true,
+    "complete_60": false,
+    "leaks_coarse": 18,
+    "leaks_60": 20,
+    "castle_coarse": 1,
+    "castle_60": 0
+   },
+   {
+    "id": "average-3-m1w16-synergy-B-chain",
+    "hp_mult": 12.0,
+    "complete_coarse": false,
+    "complete_60": false,
+    "leaks_coarse": 20,
+    "leaks_60": 20,
+    "castle_coarse": 0,
+    "castle_60": 0
+   },
+   {
+    "id": "average-3-m1w16-synergy-C-chain",
+    "hp_mult": 8.0,
+    "complete_coarse": true,
+    "complete_60": true,
+    "leaks_coarse": 10,
+    "leaks_60": 8,
+    "castle_coarse": 9,
+    "castle_60": 11
+   },
+   {
+    "id": "average-3-m1w16-synergy-C-chain",
+    "hp_mult": 12.0,
+    "complete_coarse": false,
+    "complete_60": false,
+    "leaks_coarse": 20,
+    "leaks_60": 20,
+    "castle_coarse": 0,
+    "castle_60": 0
+   },
+   {
+    "id": "average-3-m1w16-synergy-D-chain",
+    "hp_mult": 8.0,
+    "complete_coarse": true,
+    "complete_60": false,
+    "leaks_coarse": 18,
+    "leaks_60": 20,
+    "castle_coarse": 1,
+    "castle_60": 0
+   },
+   {
+    "id": "average-3-m1w16-synergy-D-chain",
+    "hp_mult": 12.0,
+    "complete_coarse": false,
+    "complete_60": false,
+    "leaks_coarse": 20,
+    "leaks_60": 20,
+    "castle_coarse": 0,
+    "castle_60": 0
+   },
+   {
+    "id": "expert-7-m1w16-generic-A-branch",
+    "hp_mult": 4.0,
+    "complete_coarse": true,
+    "complete_60": true,
+    "leaks_coarse": 2,
+    "leaks_60": 3,
+    "castle_coarse": 17,
+    "castle_60": 16
+   },
+   {
+    "id": "expert-7-m1w16-generic-A-branch",
+    "hp_mult": 6.0,
+    "complete_coarse": false,
+    "complete_60": false,
+    "leaks_coarse": 20,
+    "leaks_60": 21,
+    "castle_coarse": 0,
+    "castle_60": 0
+   },
+   {
+    "id": "expert-7-m1w16-generic-B-chain",
+    "hp_mult": 6.0,
+    "complete_coarse": true,
+    "complete_60": true,
+    "leaks_coarse": 11,
+    "leaks_60": 9,
+    "castle_coarse": 8,
+    "castle_60": 10
+   },
+   {
+    "id": "expert-7-m1w16-generic-B-chain",
+    "hp_mult": 8.0,
+    "complete_coarse": false,
+    "complete_60": false,
+    "leaks_coarse": 20,
+    "leaks_60": 21,
+    "castle_coarse": 0,
+    "castle_60": 0
+   },
+   {
+    "id": "expert-7-m1w16-generic-C-chain",
+    "hp_mult": 4.0,
+    "complete_coarse": true,
+    "complete_60": true,
+    "leaks_coarse": 4,
+    "leaks_60": 6,
+    "castle_coarse": 15,
+    "castle_60": 13
+   },
+   {
+    "id": "expert-7-m1w16-generic-C-chain",
+    "hp_mult": 6.0,
+    "complete_coarse": false,
+    "complete_60": false,
+    "leaks_coarse": 21,
+    "leaks_60": 20,
+    "castle_coarse": 0,
+    "castle_60": 0
+   },
+   {
+    "id": "expert-7-m1w16-generic-D-chain",
+    "hp_mult": 3.0,
+    "complete_coarse": true,
+    "complete_60": true,
+    "leaks_coarse": 6,
+    "leaks_60": 6,
+    "castle_coarse": 13,
+    "castle_60": 13
+   },
+   {
+    "id": "expert-7-m1w16-generic-D-chain",
+    "hp_mult": 4.0,
+    "complete_coarse": false,
+    "complete_60": false,
+    "leaks_coarse": 20,
+    "leaks_60": 19,
+    "castle_coarse": 0,
+    "castle_60": 0
+   },
+   {
+    "id": "expert-7-m1w16-synergy-A-branch",
+    "hp_mult": 1.5,
+    "complete_coarse": true,
+    "complete_60": true,
+    "leaks_coarse": 18,
+    "leaks_60": 18,
+    "castle_coarse": 1,
+    "castle_60": 1
+   },
+   {
+    "id": "expert-7-m1w16-synergy-A-branch",
+    "hp_mult": 2.0,
+    "complete_coarse": false,
+    "complete_60": false,
+    "leaks_coarse": 20,
+    "leaks_60": 20,
+    "castle_coarse": 0,
+    "castle_60": 0
+   },
+   {
+    "id": "expert-7-m1w16-synergy-B-chain",
+    "hp_mult": 8.0,
+    "complete_coarse": true,
+    "complete_60": false,
+    "leaks_coarse": 15,
+    "leaks_60": 20,
+    "castle_coarse": 4,
+    "castle_60": 0
+   },
+   {
+    "id": "expert-7-m1w16-synergy-B-chain",
+    "hp_mult": 12.0,
+    "complete_coarse": false,
+    "complete_60": false,
+    "leaks_coarse": 20,
+    "leaks_60": 20,
+    "castle_coarse": 0,
+    "castle_60": 0
+   },
+   {
+    "id": "expert-7-m1w16-synergy-C-chain",
+    "hp_mult": 12.0,
+    "complete_coarse": true,
+    "complete_60": true,
+    "leaks_coarse": 6,
+    "leaks_60": 14,
+    "castle_coarse": 13,
+    "castle_60": 5
+   },
+   {
+    "id": "expert-7-m1w16-synergy-C-chain",
+    "hp_mult": 16.0,
+    "complete_coarse": false,
+    "complete_60": false,
+    "leaks_coarse": 20,
+    "leaks_60": 20,
+    "castle_coarse": 0,
+    "castle_60": 0
+   },
+   {
+    "id": "expert-7-m1w16-synergy-D-chain",
+    "hp_mult": 8.0,
+    "complete_coarse": true,
+    "complete_60": true,
+    "leaks_coarse": 8,
+    "leaks_60": 1,
+    "castle_coarse": 11,
+    "castle_60": 18
+   },
+   {
+    "id": "expert-7-m1w16-synergy-D-chain",
+    "hp_mult": 12.0,
+    "complete_coarse": false,
+    "complete_60": false,
+    "leaks_coarse": 20,
+    "leaks_60": 20,
+    "castle_coarse": 0,
+    "castle_60": 0
+   }
+  ]
+ }
+}

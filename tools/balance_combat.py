@@ -28,7 +28,8 @@ def write_csv(rows, path):
         writer.writerows(flat)
 
 
-def run_probe(script, manifest, outdir, stem, timeout=1200):
+def run_probe(script, manifest, outdir, stem, timeout=1200, lock=None):
+    lock = lock or LOCK
     outdir = project_output(outdir)
     manifest_path = outdir / (stem + '-manifest.json')
     output = outdir / (stem + '.json')
@@ -45,7 +46,7 @@ def run_probe(script, manifest, outdir, stem, timeout=1200):
     name = f'{stem}-{os.getpid()}-{time.time_ns()}'
     # A second bounded allowance covers waiting for another authorized headless job.
     command = ['bash', 'tools/bg.sh', 'start', name, str(timeout * 2 + 45), '--',
-               'flock', '-w', str(timeout), str(LOCK), 'timeout', '--kill-after=5', str(timeout),
+               'flock', '-w', str(timeout), str(lock), 'timeout', '--kill-after=5', str(timeout),
                'nice', '-n', '10', godot, '--headless', '--path', str(ROOT),
                '--script', 'res://' + script.removeprefix('res://'), '--', '--world', 'classic', '--seed', '3']
     subprocess.run(command, cwd=ROOT, env=env, check=True, timeout=10)
