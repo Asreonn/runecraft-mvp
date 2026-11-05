@@ -4,7 +4,7 @@ extends RefCounted
 ## active entry to the castle. The entry depends on the wave number only — exploring never moves it.
 
 static func config() -> Dictionary:
-	return JSON.parse_string(FileAccess.get_file_as_string("res://data/world_v1.json"))
+	return preload("res://scripts/data_override.gd").load_json("res://data/world_v1.json")
 
 
 ## Path tiles from the castle where wave `n` enters (progress hook: later stages move the entry outward).

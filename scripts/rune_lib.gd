@@ -20,7 +20,7 @@ func _init(spec_path: String = "") -> void:
 	set_locale(get_script().resource_path.get_base_dir().path_join("locale/tr.json"))
 	if spec_path.is_empty():
 		spec_path = get_script().resource_path.get_base_dir().path_join("data/rune_mechanics_v1.json")
-	var data = JSON.parse_string(FileAccess.get_file_as_string(spec_path))
+	var data = preload("res://scripts/data_override.gd").load_json(spec_path)
 	assert(data is Dictionary, _t("spec_load", {"path": spec_path}))
 	spec = data
 	for rid in spec.runes:

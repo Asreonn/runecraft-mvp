@@ -138,7 +138,7 @@ func _ready() -> void:
 	_load_settings()
 	if args.has("lang"):
 		settings["lang"] = str(args["lang"])
-	spec = JSON.parse_string(FileAccess.get_file_as_string("res://data/rune_mechanics_v1.json"))
+	spec = preload("res://scripts/data_override.gd").load_json("res://data/rune_mechanics_v1.json")
 	colors = JSON.parse_string(FileAccess.get_file_as_string("res://data/rune_colors_v4.json")).runes
 	rl = load("res://scripts/rune_lib.gd").new("res://data/rune_mechanics_v1.json")
 	rl.set_locale("res://scripts/locale/%s.json" % settings.get("lang", "en"))

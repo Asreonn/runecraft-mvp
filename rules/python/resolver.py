@@ -14,13 +14,14 @@ import math
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
+from data_override import load_data
 
 ROOT = Path(__file__).resolve().parents[2]
 SPEC_PATH = ROOT / "data" / "rune_mechanics_v1.json"
 
 
 def load_spec(path: Path = SPEC_PATH) -> dict:
-    spec = json.loads(path.read_text(encoding="utf-8"))
+    spec = load_data(path)
     for rid, r in spec["runes"].items():
         r["id"] = rid
         r["ability_by_id"] = {a["id"]: a for a in r["abilities"]}

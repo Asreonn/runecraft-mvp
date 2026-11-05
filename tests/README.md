@@ -189,3 +189,10 @@ manual VFX callbacks and HUD work, with no rendered/GPU acceptance.
 the frozen scanner for baseline diagnostics. The normal equality command requires
 all 120 rows. Never refresh the outcome fixture merely to hide a regression;
 intentional balance changes need their own reviewed baseline update.
+
+## Balance measurement toolkit (Phase 1)
+
+Headless, serialized, read-only experiments: see [balance_v1/TOOLS.md](../docs/research/balance_v1/TOOLS.md).
+Run `bash tools/balance_suite.sh --quick --out tests/artifacts/balance_v1/candidate`;
+use `--override FILE.json` for an in-memory candidate and `--full` for the broader sampled grid.
+Do not wrap the suite in an outer Godot lock: each engine stage owns that same lock.

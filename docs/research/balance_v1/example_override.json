@@ -1,0 +1,10 @@
+{
+  "files": {
+    "data/rune_mechanics_v1.json": {
+      "scale": {"hit_damage": 0.5}
+    },
+    "data/towers_v1.json": {
+      "classes": {"volley": {"targets": 4}}
+    }
+  }
+}

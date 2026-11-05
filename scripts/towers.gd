@@ -6,7 +6,7 @@ static var _data: Dictionary = {}
 
 static func data() -> Dictionary:
 	if _data.is_empty():
-		_data = JSON.parse_string(FileAccess.get_file_as_string("res://data/towers_v1.json"))
+		_data = preload("res://scripts/data_override.gd").load_json("res://data/towers_v1.json")
 	return _data
 
 
