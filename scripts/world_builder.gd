@@ -41,12 +41,21 @@ func summon_ok(c: Vector2i) -> bool:
 	return buildable.has(c)
 
 
+## Grid props turn in quarter steps; small decor (map_gen._decorate) carries a free yaw and a scale.
+static func prop_xform(p: Dictionary) -> Transform3D:
+	var basis := Basis(Vector3.UP, float(p.yaw) if p.has("yaw") else p.rot * PI * 0.5)
+	if p.has("scale"):
+		basis = basis.scaled(Vector3.ONE * float(p.scale))
+	return Transform3D(basis, prop_position(p))
+
+
 static func prop_position(p: Dictionary) -> Vector3:
 	var c: Vector2i = p.cell
 	var a: Vector2i = p.anchor
 	var f: Vector2i = p.foot
-	var x := c.x * TILE - TILE * 0.5 + (a.x + f.x * 0.5) * VOX
-	var z := -c.y * TILE + TILE * 0.5 - (a.y + f.y * 0.5) * VOX
+	var centre: Vector2 = p.get("center", Vector2(a) + Vector2(f) * 0.5)
+	var x := c.x * TILE - TILE * 0.5 + centre.x * VOX
+	var z := -c.y * TILE + TILE * 0.5 - centre.y * VOX
 	return Vector3(x, float(p.get("level", 0)) * LEVEL_H, z)
 
 
@@ -77,8 +86,7 @@ func build(m: Dictionary, parent: Node3D, v = null) -> void:
 	var props := Node3D.new(); props.name = "Props"; root.add_child(props)
 	for p in m.props:
 		var n := GLB.instance("props/%s.glb" % p.id)
-		n.position = prop_position(p)
-		n.rotation_degrees.y = p.rot * 90.0
+		n.transform = prop_xform(p)
 		props.add_child(n)
 		if not p.large:
 			if not small_props.has(p.cell):
@@ -88,7 +96,7 @@ func build(m: Dictionary, parent: Node3D, v = null) -> void:
 	for t in m.get("apron_tiles", []):
 		_batch("tiles/%s.glb" % t.id, Transform3D(Basis(Vector3.UP, t.rot * PI * 0.5), cell_to_world(t.cell)))
 	for p in m.get("apron_props", []):
-		_batch("props/%s.glb" % p.id, Transform3D(Basis(Vector3.UP, p.rot * PI * 0.5), prop_position(p)))
+		_batch("props/%s.glb" % p.id, prop_xform(p))
 	_flush_batches()
 	var ap: int = int(m.get("apron", 0))
 	var sz: Vector2i = m.size

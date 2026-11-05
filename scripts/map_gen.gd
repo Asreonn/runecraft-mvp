@@ -197,6 +197,7 @@ static func generate(seed: int, w: int = 22, h: int = 14, apron: int = 8) -> Dic
 		if rng.randf() < 0.35:
 			var ids: Array[String] = SMALL if rng.randf() < 0.5 else TINY
 			_place(cell, ids[rng.randi_range(0, ids.size() - 1)], false, tile.level, target, reserved, rng)
+	decorate_map(props, apron_props, seed)
 	var path_world: Array[Vector3] = []
 	for cell in path:
 		path_world.append(Vector3(cell.x * 2.0, 0.0, -cell.y * 2.0))
@@ -485,6 +486,93 @@ static func _place(cell: Vector2i, id: String, large: bool, level: int, output: 
 	output.append(prop)
 	reserved[cell] = [reservation(prop)]
 	return true
+
+
+## Visual-only postpass: all map RNG draws (including POIs and later large rocks) are finished.
+## One original prop survives per source cell; companions have a separate, bounded budget.
+const DECOR_FAMILIES := {
+	"flower": ["deco_flower_tiny_white", "deco_flower_tiny_yellow", "deco_grass_tiny",
+		"deco_flower_clover_white", "deco_flower_clover_red", "deco_flower_clover_blue"],
+	"bush": ["deco_bush_single", "deco_grass_tiny"],
+	"stone": ["deco_stone_pair", "deco_grass_tiny"],
+}
+const DECOR_MAX_PER_CELL := 4
+const DECOR_EXTRA_RATIO := 0.5
+const DECOR_GAP := 1.5                 # voxels between conservative enclosing circles
+
+
+static func decor_family(id: String) -> String:
+	if id.begins_with("deco_bush"):
+		return "bush"
+	if id.begins_with("deco_stone") or id.begins_with("deco_rock"):
+		return "stone"
+	return "flower"
+
+
+static func decorate_map(props: Array[Dictionary], apron_props: Array[Dictionary], seed: int, blocked: Dictionary = {}) -> void:
+	var large := {}
+	for p in props + apron_props:
+		if p.large: large[p.cell] = true
+	for output in [props, apron_props]:
+		# POIs are chosen after props. Clear their whole cell without moving any gameplay feature.
+		for i in range(output.size() - 1, -1, -1):
+			if not output[i].large and blocked.has(output[i].cell): output.remove_at(i)
+		var heads: Array[Dictionary] = []
+		for p in output:
+			# Reeds belong to the authored river bank; never scatter companions into water.
+			if not p.large and p.id != "deco_reeds": heads.append(p)
+		var budget := floori(heads.size() * DECOR_EXTRA_RATIO)
+		for head in heads:
+			budget -= _decorate(output, head, seed, large, budget)
+
+
+static func _decorate(output: Array[Dictionary], head: Dictionary, seed: int, large: Dictionary, budget: int) -> int:
+	var cell: Vector2i = head.cell
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash([seed, cell.x, cell.y, 7717])
+	var lo := Vector2(4, 4)
+	var hi := Vector2(46, 46)
+	if large.has(cell + Vector2i(-1, 0)): lo.x = 14
+	if large.has(cell + Vector2i(1, 0)): hi.x = 36
+	if large.has(cell + Vector2i(0, -1)): lo.y = 14
+	if large.has(cell + Vector2i(0, 1)): hi.y = 36
+	var fam: Array = DECOR_FAMILIES[decor_family(str(head.id))]
+	# Coherent four-cell patches mix single plants with occasional dense clumps.
+	var patch := float(posmod(hash([seed, floori(cell.x / 4.0), floori(cell.y / 4.0), 991]), 1000)) / 999.0
+	var extras := mini(budget, rng.randi_range(1, DECOR_MAX_PER_CELL - 1)) if rng.randf() < lerpf(0.08, 0.38, patch) else 0
+	var centre := Vector2(rng.randf_range(lo.x + 8, hi.x - 8), rng.randf_range(lo.y + 8, hi.y - 8))
+	var placed := []
+	var added := 0
+	for i in range(1 + extras):
+		var p: Dictionary = head if i == 0 else {"cell": cell, "id": str(fam[rng.randi_range(0, fam.size() - 1)]),
+			"rot": 0, "level": head.level, "large": false}
+		var foot: Vector2i = FOOTPRINTS[str(p.id)]
+		var sc := rng.randf_range(0.6, 0.8) if i == 0 else rng.randf_range(0.45, 0.65)
+		# A free yaw needs the DIAGONAL, not the largest side. Include the source pivot's voxel rounding.
+		var unscaled_radius := Vector2(foot).length() * 0.5 + 1.0
+		sc = minf(sc, (minf(hi.x - lo.x, hi.y - lo.y) * 0.5 - 0.5) / unscaled_radius)
+		var radius := unscaled_radius * sc
+		for attempt in 12:
+			var at := centre if i == 0 else centre + Vector2(rng.randf_range(-10.0, 10.0), rng.randf_range(-10.0, 10.0))
+			at = at.clamp(lo + Vector2.ONE * radius, hi - Vector2.ONE * radius)
+			var clear := true
+			for q in placed:
+				if at.distance_to(q[0]) < radius + q[1] + DECOR_GAP:
+					clear = false
+					break
+			if not clear: continue
+			p.foot = foot
+			p.anchor = Vector2i((at - Vector2(foot) * 0.5).round())  # legacy data shape
+			p.center = at                                          # continuous tile-local position
+			p.yaw = rng.randf() * TAU
+			p.scale = sc
+			placed.append([at, radius])
+			if i > 0:
+				p.companion = true
+				output.append(p)
+				added += 1
+			break
+	return added
 
 
 static func _forest(cell: Vector2i, depth: int, level: int, output: Array[Dictionary], reserved: Dictionary, rng: RandomNumberGenerator) -> void:

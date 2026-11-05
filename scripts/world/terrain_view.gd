@@ -31,8 +31,6 @@ var _chunk_batches: Dictionary = {}    # chunk -> mesh key -> persistent batch
 var _removed_small: Dictionary = {}    # cell -> true
 var draw_calls := 0                    # MultiMeshInstances alive (perf reports)
 var instances := 0
-var small_visible := true              # small props (grass, flowers, stones) are hidden when zoomed far out
-const SMALL_HIDE_ZOOM := 26.0          # camera ortho size above which small props are hidden
 
 
 func setup(m: Dictionary, vis: RefCounted) -> void:
@@ -63,7 +61,7 @@ func setup(m: Dictionary, vis: RefCounted) -> void:
 	for t in m.tiles + m.get("apron_tiles", []):
 		_add(t.cell, "tiles/%s.glb" % t.id, Transform3D(Basis(Vector3.UP, t.rot * PI * 0.5), WB.cell_to_world(t.cell)), false)
 	for p in m.props + m.get("apron_props", []):
-		_add(p.cell, "props/%s.glb" % p.id, Transform3D(Basis(Vector3.UP, p.rot * PI * 0.5), WB.prop_position(p)), not p.large)
+		_add(p.cell, "props/%s.glb" % p.id, WB.prop_xform(p), not p.large)
 	_vis.take_dirty_chunks("terrain")      # register
 	for k in _vis.chunks():
 		_rebuild(k)
@@ -82,7 +80,7 @@ func _populate_staged(m: Dictionary) -> void:
 			await get_tree().process_frame
 			started = Time.get_ticks_usec()
 	for p in m.props + m.get("apron_props", []):
-		_add(p.cell, "props/%s.glb" % p.id, Transform3D(Basis(Vector3.UP, p.rot * PI * 0.5), WB.prop_position(p)), not p.large)
+		_add(p.cell, "props/%s.glb" % p.id, WB.prop_xform(p), not p.large)
 		count += 1
 		if count % 8 == 0 and Time.get_ticks_usec() - started >= SETUP_BUDGET_US:
 			_record_setup_slice(started, "props")
@@ -123,14 +121,9 @@ func process_terrain() -> void:
 			_rebuild(k)
 
 
-## Level of detail for the orthographic camera (its distance never changes, its size does).
-func set_zoom(ortho_size: float) -> void:
-	var want := ortho_size <= SMALL_HIDE_ZOOM
-	if want == small_visible:
-		return
-	small_visible = want
-	for n in get_tree().get_nodes_in_group("terrain_small"):
-		(n as Node3D).visible = want
+## Camera compatibility hook. Decor visibility belongs only to fog and cell occupation.
+func set_zoom(_ortho_size: float) -> void:
+	pass
 
 
 func remove_small(c: Vector2i) -> void:
@@ -242,7 +235,7 @@ func _rebuild(k: Vector2i) -> void:
 			buf[j + 8] = bs.x.z; buf[j + 9] = bs.y.z; buf[j + 10] = bs.z.z; buf[j + 11] = xf.origin.z
 			j += 12
 		mm.buffer = buf
-		mmi.visible = small_visible if g[3] else true
+		mmi.visible = true
 		draw_calls += 1
 		instances += g[1].size()
 	for key in batches:

@@ -774,3 +774,23 @@ onay yeniden oluşturulur. Disk kaydının bildirimi canlı oyun durumunu
 değiştirmez. Normal oyunun dalgalar arası kayıt kuralı ve eşyaları değişmez.
 AU'daki her turda baştan tekrar oynatma sınırı yalnız eski `--load` yolunda
 kalır. Süreç ömrü sert sınırlıdır; uzun aradan sonra aynı dizinden sürdürülebilir.
+
+### AW — Küçük dünya dekorları (2026-11-05, c2 çalışma kopyası)
+
+**Kullanıcı kararı:** Küçük dekor uzak zoomda kaybolmaz; çiçek, küçük çalı ve
+taşlar daha küçük, hücre merkezinden bağımsız ve yer yer kümeli olur. Ağaçlar
+ve oynanış yerleşimi korunur. Sis hâlâ keşfedilmemiş dekoru gizler.
+
+**Uygulanan görsel ayar (GPU/görsel kabulü bekliyor):** Harita RNG'sinden ayrı,
+hücre tohumlu son geçiş; serbest yaw ve sürekli hücre içi konum. Ana küçük
+model ×0,60–0,80; eşlikçi ×0,45–0,65 (dar alanda taşın ölçeği ayrıca küçülür).
+En fazla dört küçük model/hücre; harita ve apron için ayrı ayrı en fazla %50
+ek örnek. Dört hücrelik alanlar küme olasılığını değiştirir; yalnız çim/çiçek
+yerine çalı/taş aileleri de kullanılır. Su kıyısının sazları mevcut bantlarında,
+ağaç ve büyük engeller eski dönüş/ölçeklerinde kalır.
+
+POI hücresindeki küçük dekor son geçişte temizlenir; kamp/tüccar/inşa hücreleri
+mevcut `take_cell` ile bütün eşlikçileri kaldırır. Satış dekoru geri getirmez.
+Kayıt şeması değişmez; oynanış haritası ve tüccar/kamp yerleri tabanla aynıdır.
+Başsız kanıt, sayaçlar ve sınırlar görevdeki `REPORT.md` dosyasındadır; maksimum
+uzaklaştırmada iGPU FPS ve doğal görünüm Claude'un host kabul kapısıdır.

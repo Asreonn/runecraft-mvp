@@ -82,7 +82,7 @@ func _run() -> void:
 		"path_length": {"min": lengths.min() if not lengths.is_empty() else 0, "max": lengths.max() if not lengths.is_empty() else 0, "avg": _average(lengths)},
 		"castle_edges": edge_counts, "river_counts": river_counts, "old_generator_seeds": 20,
 		"old_generator_ok": old_before == _failure_total(), "timing_samples": n}
-	var file := FileAccess.open("res://tests/world/validation_report.json", FileAccess.WRITE)
+	var file := FileAccess.open("res://tests/artifacts/world-validation.json", FileAccess.WRITE)
 	if file == null:
 		printerr("Cannot write validation report")
 		quit(2)
@@ -236,8 +236,8 @@ func _validate(m: Dictionary, seed: int, w: int, h: int) -> void:
 	for p: Dictionary in m.props + m.apron_props:
 		_check("prop_shape", p.has_all(["cell", "id", "rot", "anchor", "foot", "level", "large"]) and p.cell is Vector2i and p.anchor is Vector2i and p.foot is Vector2i and p.large is bool)
 		_check("prop_assets", _asset("props", p.id))
-		_check("prop_cells", not prop_cells.has(p.cell) and all_tiles.has(p.cell))
-		prop_cells[p.cell] = true
+		_check("prop_cells", all_tiles.has(p.cell) and (not prop_cells.has(p.cell) or (not p.large and not prop_cells[p.cell])))
+		prop_cells[p.cell] = p.large
 		if p.large: large[p.cell] = true
 		_check("prop_clearance", not path_set.has(p.cell) and not stairs.has(p.cell) and not blocked.has(p.cell) and (not river.has(p.cell) or p.id == "deco_reeds"))
 	for p: Dictionary in m.props: _check("prop_inside", _inside(p.cell, w, h))

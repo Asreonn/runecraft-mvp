@@ -4,6 +4,7 @@ extends SceneTree
 var game: Node
 var _tri_cache := {}
 var _start_target := Vector3.ZERO
+var _decor_reader: Node
 
 func _initialize() -> void:
 	_run.call_deferred()
@@ -21,7 +22,8 @@ func triangles(mesh: Mesh) -> int:
 func census(terrain: Node) -> Dictionary:
 	var r := {"batches": 0, "instances": 0, "triangles": 0, "tile_triangles": 0,
 		"caster_batches": 0, "caster_instances": 0, "caster_triangles": 0,
-		"map_tile_triangles": 0, "apron_tile_triangles": 0, "map_tiles": 0, "apron_tiles": 0}
+		"map_tile_triangles": 0, "apron_tile_triangles": 0, "map_tiles": 0, "apron_tiles": 0,
+		"small_instances": 0, "small_triangles": 0}
 	for holder in terrain.get_children():
 		for b: MultiMeshInstance3D in holder.get_children():
 			var mm := b.multimesh
@@ -30,6 +32,9 @@ func census(terrain: Node) -> Dictionary:
 			r.batches += mm.mesh.get_surface_count()
 			r.instances += mm.instance_count
 			r.triangles += tris
+			if b.is_in_group("terrain_small"):
+				r.small_instances += mm.instance_count
+				r.small_triangles += tris
 			if b.get_meta("tile", false):
 				r.tile_triangles += tris
 				var buffer := mm.buffer
@@ -90,6 +95,8 @@ func intersects(box: AABB, cam: Camera3D, size: float, aspect: float) -> bool:
 
 func chunk_matrix(terrain: Node, cam: Camera3D) -> Array:
 	var rows := []
+	# Historical --baseline scripts can retain their old LOD; the active view has no cutoff.
+	var cutoff: float = terrain.get_script().get_script_constant_map().get("SMALL_HIDE_ZOOM", INF)
 	# Repartition source instances by their AUTHORING cell, exactly like terrain._rebuild.
 	for width in [8, 16, 32]:
 		var groups := {}
@@ -116,7 +123,7 @@ func chunk_matrix(terrain: Node, cam: Camera3D) -> Array:
 			var submitted := 0
 			var in_view := 0
 			for g in groups.values():
-				if g.small and size > terrain.SMALL_HIDE_ZOOM: continue
+				if g.small and size > cutoff: continue
 				if intersects(g.aabb, cam, size, 1920.0 / 1080.0):
 					draws += g.surfaces
 					submitted += g.boxes.size()
@@ -127,6 +134,9 @@ func chunk_matrix(terrain: Node, cam: Camera3D) -> Array:
 	return rows
 
 func _run() -> void:
+	if "--decor-counts" in OS.get_cmdline_user_args():
+		_decor_counts()
+		return
 	create_timer(90.0).timeout.connect(func():
 		push_error("terrain audit watchdog")
 		quit(1))
@@ -213,3 +223,102 @@ func _run() -> void:
 	summary.scene_casters.erase("paths")
 	print("TERRAIN_AUDIT " + JSON.stringify(summary))
 	quit()
+
+
+## Generator census without a GPU or game scene. Reference scripts are read-only; temporary copies
+## (needed to redirect the old world's MapGen preload) and all measurements stay in tests/artifacts.
+func _decor_counts() -> void:
+	var cli := OS.get_cmdline_user_args()
+	var ri := cli.find("--reference-root")
+	var oi := cli.find("--out")
+	if ri < 0 or oi < 0:
+		printerr("--decor-counts --reference-root ROOT --out tests/artifacts/FILE.json required")
+		quit(2)
+		return
+	var folder := "res://tests/artifacts/deco_reference"
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(folder))
+	var sources := {}
+	for pair in [["map_gen.gd", "scripts/map_gen.gd"], ["world_gen.gd", "scripts/world/world_gen.gd"]]:
+		var source := FileAccess.get_file_as_string(cli[ri + 1].path_join(pair[1]))
+		sources[pair[1]] = source.sha256_text()
+		var f := FileAccess.open(folder.path_join(pair[0]), FileAccess.WRITE)
+		f.store_string(source.replace("res://scripts/map_gen.gd", folder.path_join("map_gen.gd")))
+		f.close()
+	seed(3)
+	game = load("res://main.tscn").instantiate()
+	root.add_child(game)
+	game.paused = true
+	game.set_process(false)
+	var old_map = load(folder.path_join("map_gen.gd"))
+	var old_world = load(folder.path_join("world_gen.gd"))
+	var map_gen = load("res://scripts/map_gen.gd")
+	var world_gen = load("res://scripts/world/world_gen.gd")
+	var rows := []
+	for kind in ["classic", "large"]:
+		for seed_value in [3, 7, 54776]:
+			var before: Dictionary = old_map.generate(seed_value) if kind == "classic" else old_world.generate(seed_value, 64, 64, 24)
+			var after: Dictionary = map_gen.generate(seed_value) if kind == "classic" else world_gen.generate(seed_value, 64, 64, 24)
+			var hashes := {}
+			for key in before:
+				if key not in ["props", "apron_props"]: hashes[key] = JSON.stringify(before[key]).sha256_text()
+			var large := []
+			var original_small := []
+			var blocked := {}
+			for poi in before.get("pois", []): blocked[poi.cell] = true
+			for p in before.props + before.apron_props:
+				if p.large: large.append(p)
+				elif not blocked.has(p.cell): original_small.append([p.cell, p.id, p.rot, p.level])
+			var row := {"world": kind, "seed": seed_value, "hashes": hashes,
+				"large_hash": JSON.stringify(large).sha256_text(), "heads_hash": JSON.stringify(original_small).sha256_text(),
+				"before": _decor_map_census(before), "after": _decor_map_census(after)}
+			game.seed_value = seed_value
+			game.world_kind = kind
+			game.campaign.run.seed = seed_value
+			game.rebuild_map(before)
+			if game.world_rt != null:
+				for t in before.tiles: game.world_rt.vis.explore(t.cell)
+				game.wb.on_explored(before.buildable, func(_c): return false)
+				game.merchants.discover()
+			row["merchants_hash"] = JSON.stringify(game.merchants.serialize()).sha256_text()
+			var camps := []
+			for camp in game.camps.camps: camps.append([camp.cell, camp.cells])
+			row["camp_cells_hash"] = JSON.stringify(camps).sha256_text()
+			rows.append(row)
+	var result := {"source_sha256": sources, "scope": "generated map and apron; original mesh triangles, before face culling; no GPU counters", "rows": rows}
+	var f := FileAccess.open(cli[oi + 1], FileAccess.WRITE)
+	f.store_string(JSON.stringify(result, "\t"))
+	f.close()
+	print("DECOR_COUNTS " + JSON.stringify(result))
+	_decor_reader.free()
+	game.free()
+	for proto in load("res://scripts/glb.gd")._cache.values(): proto.free()
+	load("res://scripts/glb.gd")._cache.clear()
+	quit()
+
+
+func _decor_map_census(m: Dictionary) -> Dictionary:
+	var result := {}
+	if _decor_reader == null: _decor_reader = load("res://scripts/world/terrain_view.gd").new()
+	for pair in [["map", "tiles", "props"], ["apron", "apron_tiles", "apron_props"]]:
+		var row := {"small_instances": 0, "small_triangles": 0, "instances": 0, "triangles": 0, "small_cells": 0, "clump_cells": 0, "max_per_cell": 0}
+		var cells := {}
+		for p in m[pair[2]]:
+			var tri := 0
+			var parts: Array = _decor_reader._meshes("props/%s.glb" % p.id)
+			for part in parts: tri += triangles(part[0])
+			row.instances += parts.size()
+			row.triangles += tri
+			if not p.large:
+				row.small_instances += parts.size()
+				row.small_triangles += tri
+				cells[p.cell] = int(cells.get(p.cell, 0)) + 1
+		for t in m[pair[1]]:
+			for part in _decor_reader._meshes("tiles/%s.glb" % t.id):
+				row.instances += 1
+				row.triangles += triangles(part[0])
+		row.small_cells = cells.size()
+		for n in cells.values():
+			if n > 1: row.clump_cells += 1
+			row.max_per_cell = maxi(row.max_per_cell, n)
+		result[pair[0]] = row
+	return result

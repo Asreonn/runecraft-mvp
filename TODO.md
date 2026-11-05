@@ -775,7 +775,8 @@ Kullanıcı: "Rün slot sayısını 32'ye çıkar; armory kısmında tower ve pa
 
 ## AW — Dekorasyon: uzaklaşınca kaybolmasın, küçük, ızgara dışı, doğal öbekler (kullanıcı, 2026-11-05)
 Kullanıcı: "Zoomout yapınca dekorasyonlar kayboluyor, onu istemiyorum; dekorasyonları daha küçük ve offgrid yapabilir misin, daha naturalistic olsunlar — ağaç dışındaki şeyler: çiçek, çalı, rock vs.; ağaçlarla çakışmasın; grid offsetinde olmak zorunda değil, daha kümeli olabilir, örneğin çiçek kümesi ufak."
-- [~] AW1 Uzaklaşınca küçük dekorasyon gizlenmesi kaldırıldı; küçük parçalar karo içinde rastgele yer + serbest açı + %45–85 ölçek, aynı aileden 1–4 parçalık öbekler (çiçek / çalı / taş), ağaç / kaya komşusuna bakan kenarda geniş pay; karo başına ayrı tohum (harita, tüccar, kayıtlar aynı kalır) — Claude ilk uygulamayı yazdı, test / ayar / çakışma denetimleri Codex c2 `work/deco_v2/`
+- [x] AW1 Uzaklaşınca küçük dekor gizlenmesi kaldırıldı; küçük parçalar serbest konum / açı, ana ×0,60–0,80, eşlikçi ×0,45–0,65; çiçek / çalı / taş öbekleri (hücre başına en çok 4, ek örnek ≤%50); ağaç / büyük engel / POI çakışması yok — Codex c2, birleştirildi (`docs/research/deco_v2/REPORT.md`): 64×64'te küçük örnek +%31–35, toplam ham üçgen +%4–5; tohum 3 / 7 / 54776 determinizm ve eski kayıtlar korunur
+- [ ] AW4 Claude: maksimum uzaklaştırmada iGPU FPS ve görsel doğallık kabulü (gerekirse ek örnek bütçesi %50 → %25)
 
 
 

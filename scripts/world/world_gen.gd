@@ -193,6 +193,7 @@ static func generate(seed: int, w: int = 64, h: int = 64, apron: int = 6) -> Dic
 		poi_cells[cell] = true
 		pois.append({"id": "poi_%d_%d" % [seed, i], "kind": kinds[i % 3], "cell": cell, "region": region.id})
 		buildable.erase(cell)
+	MapGen.decorate_map(props, apron_props, seed, poi_cells)
 	var path_world: Array[Vector3] = []
 	for cell in path:
 		path_world.append(Vector3(cell.x * 2.0, 0.0, -cell.y * 2.0))
