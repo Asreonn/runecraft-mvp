@@ -28,7 +28,8 @@ func setup(value: Dictionary, cost: int = 0, currency: String = "stones", show_p
 	item = value.duplicate(true)
 	_currency = currency
 	kind = "passive" if item.has("passive") else ("tower" if item.has("tower") else ("rune" if item.has("rune") else "pack"))
-	base_size = {"tower": Vector2(176, 202), "passive": Vector2(150, 228), "pack": Vector2(129, 196), "rune": Vector2(64, 88)}[kind]
+	# v15 layered cards (user, 2026-11-05): tower and passive share one narrow size so four fit a row
+	base_size = {"tower": Vector2(132, 180), "passive": Vector2(132, 180), "pack": Vector2(129, 196), "rune": Vector2(64, 88)}[kind]
 	custom_minimum_size = base_size
 	size = base_size
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -38,7 +39,8 @@ func setup(value: Dictionary, cost: int = 0, currency: String = "stones", show_p
 	_layers.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_layers)
 	var quality: String = quality_of(item)
-	var texture_key: String = {"tower": "card13_tower_" + quality, "passive": "card13_passive_" + str(item.get("tier", 1)), "pack": "pack13_" + quality, "rune": "rune8_tile"}[kind]
+	var tier := clampi(int(item.get("tier", 1)), 1, 5)
+	var texture_key: String = {"tower": "tower15_window", "passive": "passive15_window", "pack": "pack15_body_" + quality, "rune": "slot15_bg"}[kind]
 	set_meta("card_type", kind)
 	set_meta("texture_key", texture_key)
 	# back light (user, 2026-11-04: "add back light vfx, selected, hover to the cards"): Penpot rcui / card13_backlight,
@@ -50,13 +52,33 @@ func setup(value: Dictionary, cost: int = 0, currency: String = "stones", show_p
 	backlight.set_meta("decor_overflow", true)   # a glow may spill past its panel; layout checks skip it
 	backlight.modulate = Color(V8.RARITY.get(quality, V8.RARITY.common), _glow_base())
 	frame = _picture(texture_key, Vector2.ZERO, base_size, "Frame")
+	# Penpot v15 layers, bottom to top: window / body → light → (content in the per-kind builders) → frame → rim → badges
+	match kind:
+		"tower":
+			_picture("tower15_glow_" + quality, Vector2.ZERO, base_size, "Glow")
+			_picture("tower15_frame", Vector2.ZERO, base_size, "Stone")
+			_picture("tower15_rim_" + quality, Vector2.ZERO, base_size, "Rim")
+			_picture("gem15_" + quality, Vector2(base_size.x * 0.5 - 8, 4), Vector2(16, 16), "Gem")
+		"passive":
+			_picture("passive15_glow_%d" % tier, Vector2.ZERO, base_size, "Glow")
+			_picture("passive15_frame", Vector2.ZERO, base_size, "Stone")
+			_picture("passive15_rim_%d" % tier, Vector2.ZERO, base_size, "Rim")
+			_picture("medallion15_%d" % tier, Vector2(base_size.x * 0.5 - 32, 12), Vector2(64, 64), "Medallion")
+			_picture("gem15_" + quality, Vector2(base_size.x * 0.5 - 7, 68), Vector2(14, 14), "Gem")
+		"pack":
+			_picture("pack15_ring_" + quality, Vector2(base_size.x * 0.5 - 56, 6), Vector2(112, 112), "Ring")
+			_picture("pack15_plaque_" + quality, Vector2(base_size.x * 0.5 - 44, 143), Vector2(88, 18), "Plaque")
+			_picture("pack15_frame_" + quality, Vector2.ZERO, base_size, "Rim")
+		"rune":
+			_picture("slot15_glow_g%d" % clampi(int(item.get("grade", 1)), 1, 5), Vector2.ZERO, Vector2(64, 64), "GradeLight")
 	match kind:
 		"tower": _tower(quality)
 		"passive": _passive(quality)
 		"pack": _pack(quality)
 		"rune": _rune()
-	var at: Vector2 = {"tower": Vector2(54, 176), "passive": Vector2(45, 202), "pack": Vector2(34, 167), "rune": Vector2(6, 64)}[kind]
-	var seat_size: Vector2 = {"tower": Vector2(68, 22), "passive": Vector2(60, 22), "pack": Vector2(60, 22), "rune": Vector2(52, 18)}[kind]
+	var at: Vector2 = {"tower": Vector2(36, 157), "passive": Vector2(36, 157), "pack": Vector2(34.5, 168), "rune": Vector2(7, 64)}[kind]
+	var seat_size: Vector2 = {"tower": Vector2(60, 20), "passive": Vector2(60, 20), "pack": Vector2(60, 20), "rune": Vector2(50, 18)}[kind]
+	_picture("seat15", at, seat_size, "SeatArt")           # the cost badge is its own Penpot layer, centred in the band
 	price_seat = Control.new()
 	price_seat.name = "PriceSeat"
 	price_seat.position = at
@@ -121,22 +143,22 @@ static func colour(quality: String) -> Color:
 	return V8.RARITY.get(quality, V8.INK)
 
 func _tower(quality: String) -> void:
-	# card13 tower (Penpot): battlements stay; one interior with the emblem, stats and the name plaque (user, 2026-11-04)
-	_picture("icon_cl_" + str(item.tower), Vector2(70, 36), Vector2(36, 36), "ClassEmblem").modulate = colour(quality)
+	# v15 narrow tower card: emblem, name and the three stats centred in the window; cost in the bottom band
+	_picture("icon_cl_" + str(item.tower), Vector2(base_size.x * 0.5 - 14, 32), Vector2(28, 28), "ClassEmblem").modulate = colour(quality)
 	var rolls: Dictionary = item.get("rolls", {})
 	var cls: Dictionary = Towers.data().classes.get(str(item.tower), {})
-	_stat("v8_stat_attack", "%.2f×" % (float(rolls.get("attack", 1.0)) * float(cls.get("attack", 1.0))), Vector2(22, 84), 132)
-	_stat("v8_stat_power", "%.2f×" % (float(rolls.get("power", 1.0)) * float(cls.get("power", 1.0))), Vector2(22, 100), 132)
-	_stat("v8_stat_range", "%+.2f" % (float(rolls.get("range_add", 0.0)) + float(cls.get("range_add", 0.0))), Vector2(22, 116), 132)
-	title_label = _label(T.t("class_" + str(item.tower)), Vector2(18, 141), Vector2(140, 20), 13, V8.INK, true)
+	title_label = _label(T.t("class_" + str(item.tower)), Vector2(10, 64), Vector2(base_size.x - 20, 20), 13, V8.INK, true)
+	_stat("v8_stat_attack", "%.2f×" % (float(rolls.get("attack", 1.0)) * float(cls.get("attack", 1.0))), Vector2(14, 88), base_size.x - 28)
+	_stat("v8_stat_power", "%.2f×" % (float(rolls.get("power", 1.0)) * float(cls.get("power", 1.0))), Vector2(14, 103), base_size.x - 28)
+	_stat("v8_stat_range", "%+.2f" % (float(rolls.get("range_add", 0.0)) + float(cls.get("range_add", 0.0))), Vector2(14, 118), base_size.x - 28)
 
 func _passive(quality: String) -> void:
-	# card13 passive (Penpot): icon in the light stone sigil, stats in the window under the tier gem, name on the plaque
-	_picture("icon_pa_" + str(item.passive), Vector2(60, 35), Vector2(30, 30), "PassiveIcon")
+	# v15 passive card: icon in the medallion, name and effect rows under it; cost in the bottom band
+	_picture("icon_pa_" + str(item.passive), Vector2(base_size.x * 0.5 - 15, 29), Vector2(30, 30), "PassiveIcon")
+	title_label = _label(T.t("passive_" + str(item.passive)), Vector2(10, 86), Vector2(base_size.x - 20, 20), 13, V8.INK, true)
 	var rows: Array = passive_rows(item)
-	for i: int in mini(3, rows.size()):
-		_stat(str(rows[i][0]), str(rows[i][1]), Vector2(22, 102 + i * 16), 106)
-	title_label = _label(T.t("passive_" + str(item.passive)), Vector2(16, 161), Vector2(118, 20), 12, V8.INK, true)
+	for i: int in mini(2, rows.size()):
+		_stat(str(rows[i][0]), str(rows[i][1]), Vector2(14, 108 + i * 15), base_size.x - 28)
 
 static func passive_rows(value: Dictionary) -> Array:
 	var d: Dictionary = Towers.data().passives[str(value.passive)]
@@ -157,21 +179,26 @@ static func passive_rows(value: Dictionary) -> Array:
 	return []
 
 func _pack(quality: String) -> void:
-	_picture("icon_pk_" + str(item.kind), Vector2(44.5, 42), Vector2(40, 40), "KindIcon").modulate = colour(quality)
-	# pack13 calm rune seal (Penpot): kind icon in the sigil, one roomy "pick K of N" line under the seal gem, the name
-	# on the plaque (user, 2026-11-04: "the packs are cramped and suffocating")
-	var pick: Label = _label(T.t("v8_pack_pick", {"k": item.get("kept", 1), "n": item.get("shown", 2)}), Vector2(16, 120), Vector2(97, 16), 11, V8.DIM)
+	# v15 pack: kind icon in the ring (a faint silhouette behind it when two are picked; the pair is centred as one),
+	# one bead per option under the ring, a small "pick K of N" line clear of beads and plaque, the name on the plaque
+	var kept: int = int(item.get("kept", 1))
+	var shown: int = int(item.get("shown", 2))
+	var off := 3.0 if kept > 1 else 0.0
+	if kept > 1:
+		var sil := _picture("icon_pk_" + str(item.kind), Vector2(44.5 + off, 42 - off), Vector2(40, 40), "KindSilhouette")
+		sil.modulate = Color(colour(quality), 0.32)
+	_picture("icon_pk_" + str(item.kind), Vector2(44.5 - off, 42 + off), Vector2(40, 40), "KindIcon").modulate = colour(quality)
+	for k in shown:
+		_picture("bead15_" + quality, Vector2(base_size.x * 0.5 - 6 + (k - (shown - 1) * 0.5) * 15.0, 112), Vector2(12, 12), "Bead%d" % k)
+	var pick: Label = _label(T.t("v8_pack_pick", {"k": kept, "n": shown}), Vector2(14, 126), Vector2(base_size.x - 28, 13), 9, V8.DIM)
 	pick.name = "PickLine"
 	pick.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title_label = _label(T.t("pack_kind_" + str(item.kind)), Vector2(13, 141), Vector2(103, 21), 12, V8.INK, true)
+	title_label = _label(T.t("pack_kind_" + str(item.kind)), Vector2(base_size.x * 0.5 - 44, 143), Vector2(88, 18), 12, V8.INK, true)
 
 func _rune() -> void:
-	# the earlier rune8 tile (user, 2026-11-04: "the old rune slots were better") with the frame as a separate TOP layer:
-	# tile (dark well) -> grade light -> rune -> rune8_tile_top (same tile, transparent window), so the light never
-	# covers the rim (AN4 / AN5)
-	_picture("grade_g%d" % clampi(int(item.get("grade", 1)), 1, 5), Vector2(9, 7), Vector2(46, 46), "GradeLight")   # loot light (decision 11)
+	# v15 rune card: slot15 background + grade light (both the full 64 cell) → rune → the single-stone card frame on top
 	_picture("rune_%s_g%d" % [item.rune, int(item.get("grade", 1))], Vector2(11, 9), Vector2(42, 42), "RuneIcon")
-	_picture("rune8_tile_top", Vector2.ZERO, base_size, "FrameTop")
+	_picture("rune15_card_frame", Vector2.ZERO, base_size, "FrameTop")
 
 func _stat(key: String, value: String, at: Vector2, width: float) -> void:
 	_label(T.t(key), at, Vector2(width * 0.68, 15), 10, V8.DIM)

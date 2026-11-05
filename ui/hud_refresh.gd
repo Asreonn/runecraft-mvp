@@ -79,16 +79,17 @@ func refresh(force := false) -> void:
 		counts.inventory += 1
 		var used := 0
 		for i in g.INV_SIZE:
+			hud.inv_slots[i].locked = not g.inv_open(i)        # AV11: the last cells stay sealed until unlocked
 			hud.inv_slots[i].set_node(g.inventory[i], i == hud.sel_inv)
 			if g.inventory[i] != null:
 				used += 1
-		hud.inv_count.text = "%d / %d" % [used, g.INV_SIZE]
-		var fill := float(used) / float(g.INV_SIZE)
+		hud.inv_count.text = "%d / %d" % [used, g.inv_unlocked]
+		var fill := float(used) / float(maxi(1, g.inv_unlocked))
 		if hud.inv_bar.value != fill:
 			hud.inv_bar.value = fill
 			hud.inv_bar.queue_redraw()
-		hud.inv_count.add_theme_color_override("font_color", S.BAD if used >= g.INV_SIZE else (S.GOLD if used >= g.INV_SIZE - 2 else S.TEXT_DIM))
-		hud.shop_count.text = T.t("inventory_count", {"n": used, "max": g.INV_SIZE})
+		hud.inv_count.add_theme_color_override("font_color", S.BAD if used >= g.inv_unlocked else (S.GOLD if used >= g.inv_unlocked - 2 else S.TEXT_DIM))
+		hud.shop_count.text = T.t("inventory_count", {"n": used, "max": g.inv_unlocked})
 	if inv_changed or wave_changed or settings_changed:
 		for rid in hud.shop_prices:
 			var cost: int = g.rune_cost(rid)

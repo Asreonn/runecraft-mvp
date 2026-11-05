@@ -42,17 +42,26 @@ func run(g, t) -> void:
 	t.check(not mp._prev.visible and mp.merchant_ids() == ["castle"], "a single merchant shows no selector")
 
 	t.context = "al/packs"
+	t.check(mp.pack_cards().is_empty(), "castle merchant shows no packs (AV5)")
+	# packs live at traveling merchants: a fixture merchant with two pack offers
+	var pack_offers := [
+		{"id": "al_pack_s", "type": "pack", "pack": {"kind": "passive_wild", "size": "small", "quality": "common"}, "price": 8, "currency": "stones", "sold": false},
+		{"id": "al_pack_m", "type": "pack", "pack": {"kind": "passive_wild", "size": "mega", "quality": "rare"}, "price": 16, "currency": "stones", "sold": false}]
+	ms.traveling["al_packs"] = {"id": "al_packs", "cell": [castle_cell.x, castle_cell.y], "discovered_wave": 0, "expires_wave": 999, "offers": pack_offers}
+	hud.open_merchant("al_packs")
 	var packs: Array = mp.pack_cards()
-	t.check(not packs.is_empty(), "castle merchant shows packs")
+	t.check(packs.size() == 2, "traveling merchant shows its packs", str(packs.size()))
 	for pack in packs:
 		var face = pack.card_face
-		t.check(face.frame.texture == preload("res://ui/style_v8.gd").tex("pack13_" + str(pack.pack.quality)), "pack uses the calm pack13 rune seal")
+		t.check(face.frame.texture == preload("res://ui/style_v8.gd").tex("pack15_body_" + str(pack.pack.quality)), "pack uses the v15 layered pack body")
 		var pick: Label = face.find_child("PickLine", true, false)
 		t.check(pick != null and pick.get_minimum_size().x <= pick.size.x + 0.5, "pick line fits its carved slot", pick.text if pick != null else "")
 		t.check(face.title_label.get_minimum_size().x <= face.title_label.size.x + 0.5, "pack name fits its plaque", face.title_label.text)
 
+	ms.traveling.erase("al_packs")
+	hud.open_merchant("castle")
 	t.context = "al/grade"
 	var rune_card = hud.shop_slots.values()[0]
 	var light: TextureRect = rune_card.visual.find_child("GradeLight", true, false)
-	t.check(light != null and light.texture == preload("res://ui/style_v8.gd").tex("grade_g1"), "shop rune shows its grade light")
+	t.check(light != null and light.texture == preload("res://ui/style_v8.gd").tex("slot15_glow_g1"), "shop rune shows its v15 grade light")
 	t.finish()

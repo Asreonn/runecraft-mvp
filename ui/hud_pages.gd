@@ -35,7 +35,7 @@ func rune_shop() -> VBoxContainer:
 	page.add_child(HW.title(T.t("runes"), 14))
 	var grid := GridContainer.new()
 	grid.name = "MerchantRunes7"
-	grid.columns = 7
+	grid.columns = 8                       # AV4: room for the runes still to come (user, 2026-11-05)
 	grid.add_theme_constant_override("h_separation", 8)
 	grid.add_theme_constant_override("v_separation", 8)
 	for rid in hud.game.spec.runes:
@@ -45,7 +45,7 @@ func rune_shop() -> VBoxContainer:
 		hud.shop_slots[rid] = button
 		hud.shop_prices[rid] = button.price_label
 		button.pressed.connect(func():
-			var destination: int = hud.game.inventory.find(null)
+			var destination: int = hud.game.first_free_inv()
 			if hud.game.buy_rune(rid):
 				hud.animate_purchase(hud.game.inventory[destination], button))
 		button.tooltip_fn = func(): return hud.tip_for(button.node)

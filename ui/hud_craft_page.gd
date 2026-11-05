@@ -27,7 +27,7 @@ func _init(h) -> void:
 func _craft_page(content: Rect2) -> Control:
 	var page: VBoxContainer = hud._page(content)
 	page.name = "CraftPage"
-	page.add_theme_constant_override("separation", 16)
+	page.add_theme_constant_override("separation", 8)
 	hud.table = CraftTable.new(hud.game, hud)
 	page.add_child(hud.table)
 	# Structure API remains available to tools; the full inspector owns the expanded tree.
@@ -59,14 +59,14 @@ func _craft_page(content: Rect2) -> Control:
 	hud.inv_bar.visible = false
 	hidden.add_child(hud.inv_bar)
 	page.add_child(heading)
-	hud.inv_grid = GridContainer.new()
+	hud.inv_grid = preload("res://ui/even_grid.gd").new()
 	hud.inv_grid.name = "Runes8x3"
 	hud.inv_grid.columns = 8
-	hud.inv_grid.add_theme_constant_override("h_separation", 8)
-	hud.inv_grid.add_theme_constant_override("v_separation", 8)
+	hud.inv_grid.gap = 8.0
+	hud.inv_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	for i in hud.game.INV_SIZE:
-		var slot := Slot.new(hud.game, "inv", i, Vector2(58, 58))
-		slot.can_drop = func(d): return _can_drop_on_inv(d)
+		var slot := Slot.new(hud.game, "inv", i, Vector2(40, 40))
+		slot.can_drop = func(d): return hud.game.inv_open(i) and _can_drop_on_inv(d)
 		slot.on_drop = func(d): _drop_on_inv(i, d)
 		slot.on_click = func(dbl): _click_inv(i, dbl)
 		slot.drop_hint = func(d): return _inv_hint(i, d)

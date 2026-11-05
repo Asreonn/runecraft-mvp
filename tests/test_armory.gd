@@ -58,7 +58,10 @@ func run(g, t) -> void:
 		g.armory[2] = null
 		t.check(g.remove_passive(tower, 0, 2) and g.armory[2] == passive and tower.passives[0] == null, "unsocket returns only to armory")
 		t.check(g.equip_passive(tower, 0, 2) and g.armory[2] == null, "equip takes armory index")
-		# Paid pack escrow reserves only armory capacity, including overflow returns.
+		# Paid pack escrow reserves only armory capacity, including overflow returns. A tower pack needs tower room:
+		# free one body cell (the fixture's bodies follow the passives).
+		g.armory[int(g.armory_unlocked.passive)] = null
+		g.store.invalidate_armory()
 		var offer := {"id": "escrow", "type": "pack", "pack": {"kind": "tower_any", "size": "small", "quality": "common"}, "price": 1, "currency": "stones", "sold": false}
 		g.merchants.castle.offers = [offer]
 		t.check(g.merchants.buy_offer("castle", "escrow") and g.armory_free_slots() == 0, "paid pack reserves last armory slot")

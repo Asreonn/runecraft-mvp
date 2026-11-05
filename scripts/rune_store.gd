@@ -58,8 +58,9 @@ func _inv() -> Array:
 
 func free_slots() -> int:
 	var n := 0
-	for x in _inv():
-		if x == null:
+	var inv := _inv()
+	for i in mini(game.inv_unlocked, inv.size()):        # locked cells never count (AV11)
+		if inv[i] == null:
 			n += 1
 	return n
 
@@ -70,21 +71,33 @@ func put(node) -> bool:
 	if free_slots() <= 0:
 		return false
 	var inv := _inv()
-	for i in inv.size():
+	for i in mini(game.inv_unlocked, inv.size()):
 		if inv[i] == null:
 			inv[i] = node
 			return _moved(true, false)
 	return false
 
 
-func free_armory_slots() -> int:
-	var used: int = game.armory.size() - game.armory.count(null)
+## Free usable armory cells. kind "tower" | "passive" counts that kind's own unlocked cells (AV2 / AV11: 16 + 16
+## cells, the last 8 of each locked); "" keeps the old shared answer (the smaller of the two kinds' room).
+func free_armory_slots(kind: String = "") -> int:
+	if kind == "":
+		return mini(free_armory_slots("tower"), free_armory_slots("passive"))
+	var used := 0
+	for x in game.armory:
+		if x != null and (x.has("tower") if kind == "tower" else x.has("passive")):
+			used += 1
 	var reserved: int = game.merchants.reserved_slots() if game.merchants != null else 0
-	return maxi(0, game.ARMORY_SIZE - used - reserved)
+	var room: int = mini(int(game.armory_unlocked.get(kind, 0)), game.ARMORY_PER_KIND) - used
+	return maxi(0, mini(room, game.armory.count(null)) - reserved)   # never more than the physically empty cells
+
+
+static func armory_kind(item) -> String:
+	return "tower" if item is Dictionary and item.has("tower") else "passive"
 
 
 func put_armory(item) -> bool:
-	if not (Towers.body_ok(item) or Towers.passive_ok(item)) or free_armory_slots() < 1:
+	if not (Towers.body_ok(item) or Towers.passive_ok(item)) or free_armory_slots(armory_kind(item)) < 1:
 		return false
 	for i in game.armory.size():
 		if game.armory[i] == null:
@@ -501,7 +514,7 @@ func equip_passive(t, slot: int, idx: int) -> bool:
 func remove_passive(t, slot: int, idx := -1) -> bool:
 	if t == null or not t in game.towers or slot < 0 or slot >= t.passives.size() or t.passives[slot] == null:
 		return false
-	if free_armory_slots() == 0:
+	if free_armory_slots("passive") == 0:
 		game.notify(T.t("merchant_full"))
 		return false
 	if idx >= 0 and idx < game.armory.size() and game.armory[idx] == null:

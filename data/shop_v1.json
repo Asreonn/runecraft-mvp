@@ -220,7 +220,7 @@
     "note": "Placeholder: former 40 mana small passive pack maps to one base tower cost in mana stone; no balance tuning."
   },
   "castle": {
-    "slots": 4,
+    "slots": 0,
     "sizes": [
       "small",
       "large"
@@ -234,7 +234,8 @@
       88,
       10,
       2
-    ]
+    ],
+    "note": "AV5 (user 2026-11-05): the castle merchant sells no packs; traveling merchants keep theirs."
   },
   "traveling": {
     "slots": 4,
@@ -254,8 +255,18 @@
     ]
   },
   "armory": {
-    "size": 16,
+    "size": 32,
+    "per_kind": 16,
+    "unlocked": {
+      "tower": 8,
+      "passive": 8
+    },
     "placeholder": true,
-    "note": "Initial capacity; not balance-proven."
+    "note": "AV2/AV11 (user 2026-11-05): 16 tower + 16 passive cells, the last 8 of each locked until a later unlock method (game.unlock_slots)."
+  },
+  "inventory": {
+    "size": 24,
+    "unlocked": 24,
+    "note": "AV11: lockable rune cells (all 24 open; user 2026-11-05 removed the 8 extra rune cells). game.unlock_slots('inv', n) is the hook."
   }
 }

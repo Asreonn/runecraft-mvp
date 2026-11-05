@@ -37,7 +37,8 @@ func serialize() -> Dictionary:
 		"wave": game.wave - 1 if mid_wave else game.wave,
 		"mana": game.mana, "stones": game.stones, "castle_hp": game.castle_hp,
 		"countdown": game.countdown if not mid_wave else 20.0,
-		"inventory": game.inventory.duplicate(true), "armory": game.armory.duplicate(true), "towers": tw, "craft": game.craft.duplicate(true),
+		"inventory": game.inventory.duplicate(true), "armory": game.armory.duplicate(true), "towers": tw,
+		"unlocked": {"inv": game.inv_unlocked, "tower": int(game.armory_unlocked.tower), "passive": int(game.armory_unlocked.passive)}, "craft": game.craft.duplicate(true),
 		"economy": game.economy.serialize(), "next_tid": game.next_tid, "chosen_class": game.chosen_class,
 		"passive_pack_serial": game.passive_pack_serial, "base_tower_serial": game.base_tower_serial, "unplaced_items": game.unplaced_runes.duplicate(true),
 		"merchants": game.merchants.serialize(),
@@ -300,6 +301,7 @@ func restore(d: Dictionary) -> bool:
 			game.inventory[i] = null
 		else:
 			game.inventory[i] = item
+	_restore_unlocked(d.get("unlocked", {}))
 	var c = d.get("craft", {})
 	game.craft = {"base": c.get("base"), "pending": c.get("pending", {}) if c.get("pending") is Dictionary else {}, "output": c.get("output")}
 	game.economy.restore(d.get("economy", {}))
@@ -389,3 +391,24 @@ func _restore_armory_item(item: Dictionary) -> void:
 		game.armory[free] = item.duplicate(true)
 	else:
 		game.armory.append(item.duplicate(true))
+
+
+## AV11 lockable cells: saved counts (or the data defaults for older saves), never fewer than the items held —
+## a save that already owns more items than the unlocked count opens just enough cells to keep every one.
+func _restore_unlocked(u) -> void:
+	var Packs := preload("res://scripts/packs.gd")
+	var u_d: Dictionary = u if u is Dictionary else {}
+	var base_inv: int = int(Packs.data().get("inventory", {}).get("unlocked", game.INV_SIZE))
+	var base_arm: Dictionary = Packs.data().get("armory", {}).get("unlocked", {"tower": game.ARMORY_PER_KIND, "passive": game.ARMORY_PER_KIND})
+	var last := -1
+	for i in game.inventory.size():
+		if game.inventory[i] != null:
+			last = i
+	game.inv_unlocked = clampi(maxi(int(u_d.get("inv", base_inv)), last + 1), 0, game.INV_SIZE)
+	for kind in ["tower", "passive"]:
+		var held := 0
+		for x in game.armory:
+			if x != null and (x.has("tower") if kind == "tower" else x.has("passive")):
+				held += 1
+		game.armory_unlocked[kind] = clampi(maxi(int(u_d.get(kind, base_arm.get(kind, game.ARMORY_PER_KIND))), held), 0, game.ARMORY_PER_KIND)
+

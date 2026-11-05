@@ -268,7 +268,8 @@ func _items(g, t) -> void:
 	t.check(g.equip_passive(tower, 0, 0) and g.armory[0] == null, "equip passive")
 	g.armory[1] = {"rune": "fire", "grade": 1, "grafts": {}}
 	t.check(not g.equip_passive(tower, 0, 1), "normal rune rejected by passive slot")
-	for i in g.ARMORY_SIZE:
+	# "full" = every unlocked passive cell (AV2 / AV11 per-kind capacity)
+	for i in int(g.armory_unlocked.passive):
 		g.armory[i] = _passive("echo", 1)
 	var before: Dictionary = g.serialize()
 	t.check(not g.remove_passive(tower, 0) and g.serialize() == before, "full inventory removal is atomic")

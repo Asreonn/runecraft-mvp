@@ -8,7 +8,7 @@ func _offer(id := "fixture", size := "mega") -> Dictionary:
 func run(g, t) -> void:
 	t.context = "merchants"
 	var m = g.merchants
-	t.check(m != null and not m.castle.offers.is_empty(), "permanent castle merchant has stock")
+	t.check(m != null and m.castle.offers.all(func(o): return o.type != "pack"), "permanent castle merchant sells no packs (AV5)")
 	var stall: Vector2i = Vector2i(int(m.castle.cell[0]), int(m.castle.cell[1]))
 	t.check(g.cell_visible(stall) and not g.wb.path_set.has(stall) and not g.wb.buildable.has(stall), "castle stall occupies explored non-path cell")
 	t.check(m.at_cell(stall) == "castle", "castle stall is clickable world target")
@@ -78,7 +78,7 @@ func run(g, t) -> void:
 	g._clear_run()
 	t.check(g.restore(legacy), "v5 still loads")
 	m = g.merchants
-	t.check(not m.castle.offers.is_empty() and m.traveling.is_empty() and m.pending.is_empty(), "v5 gets fresh castle and undiscovered traveling merchants")
+	t.check(m.castle.has("offers") and m.traveling.is_empty() and m.pending.is_empty(), "v5 gets fresh castle and undiscovered traveling merchants")
 	if g.world_rt != null:
 		_traveling(g, t)
 	# AO5: castle packs are mostly common, a higher grade only rarely (weighted roll from data)

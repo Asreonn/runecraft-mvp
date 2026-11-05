@@ -137,10 +137,10 @@ func _top_center() -> void:
 
 func _toast() -> void:
 	hud.toast = S.label("", 17, S.TEXT, "bold")
-	# AU6: centred on the play area left of the right panel and wrapped inside it, so a long hint never runs under
-	# the panel; a thin outline (the old 6 px one doubled the glyphs at 0.8 design scale)
+	# AU6: centred between the bottom-left tower card (24..356) and the right panel, wrapped inside that room, so a
+	# long hint never runs under either; a thin outline (the old 6 px one doubled the glyphs at 0.8 design scale)
 	hud.toast.anchor_left = 0.0; hud.toast.anchor_right = 1.0; hud.toast.anchor_top = 1.0; hud.toast.anchor_bottom = 1.0
-	hud.toast.offset_left = 48; hud.toast.offset_right = -hud.PANEL_W - 24 - 48
+	hud.toast.offset_left = 356 + 32; hud.toast.offset_right = -hud.PANEL_W - 24 - 32
 	hud.toast.offset_top = -92; hud.toast.offset_bottom = -30
 	hud.toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hud.toast.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM

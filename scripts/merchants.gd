@@ -230,7 +230,8 @@ func offer_reason(id: String, offer_id: String) -> String:
 	if o.type == "pack" and str(o.pack.kind).begins_with("passive_") and o.pack.quality in ["rare", "epic", "legendary"] and not game.towers.is_empty() and Packs.useful_options(o.pack, game.towers).is_empty():
 		return "merchant_no_effect"
 	var need: int = int(Packs.data().sizes[o.pack.size].kept) if o.type == "pack" else 1
-	if (game.store.free_slots() if o.type == "rune" else game.armory_free_slots()) < need:
+	var kind: String = "tower" if o.type == "body" or (o.type == "pack" and not str(o.pack.kind).begins_with("passive_")) else "passive"
+	if (game.store.free_slots() if o.type == "rune" else game.armory_free_slots(kind)) < need:
 		return "merchant_full"
 	if (game.mana if o.currency == "mana" else game.stones) < price_for(id, offer_id):
 		return "merchant_mana" if o.currency == "mana" else "merchant_stones"

@@ -30,12 +30,14 @@ var spin_speed := 0.18
 var charge := 0.0                # 0..1+ set by the craft ritual: spins the disc up
 var punch := 0.0                 # 0..1 disc punch on the ritual burst, decays here
 # Restored round table. Nested branches are fitted together into the 552×400 arena.
-const CIRCLE_C := Vector2(276, 200)
+## The arena centre / button row follow the table height (user, 2026-11-05: "centre the room above the craft buttons";
+## the table takes all the height the bags below leave): see _layout().
+var CIRCLE_C := Vector2(276, 200)
 const DISC_D := 250.0
 const SLOT_R := 94.0
 const AB := 50.0                  # ability socket size
 const SAT_D := 140.0              # donor circle centre distance from the arena centre
-const ROW_Y := 438.0
+var ROW_Y := 362.0
 var nested_circles: Array = []  # cached visual branches; full recipe remains in the inspector
 var nested_fit := 1.0
 var nested_offset := Vector2.ZERO
@@ -48,7 +50,9 @@ var branch_obstacles: Array[Rect2] = []
 func _init(g, h) -> void:
 	game = g
 	hud = h
-	custom_minimum_size = Vector2(552, 488)
+	custom_minimum_size = Vector2(552, 340)
+	size_flags_vertical = Control.SIZE_EXPAND_FILL
+	resized.connect(_layout)
 	feedback_layer = Control.new()
 	feedback_layer.name = "CraftFeedbackV8"
 	feedback_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -225,6 +229,7 @@ func update_cost() -> void:
 	legacy_take_btn.visible = game.craft.output != null
 	legacy_take_btn.disabled = game.inv_free_slots() == 0
 	var why := ""
+	var ready := false
 	if picker != null and picker.visible:
 		cancel_btn.disabled = false
 		status.text = Keywords.format(picker.status_text())
@@ -245,14 +250,17 @@ func update_cost() -> void:
 		for ab in game.craft.pending:
 			k += game.craft.pending[ab].size()
 		why = T.t("status_ready", {"n": k})
+		ready = true
 	var recipe: Array[String] = []
 	if b != null:
 		recipe.append(game.rl.node_label(b))
 		for ability_id in game.craft.pending:
 			for donor in game.craft.pending[ability_id]:
 				recipe.append("%s → %s" % [game.rl.node_label(donor), game.rl.ability_name(b.rune, ability_id)])
-	status.text = Keywords.format(game.rl.rune_summary(b, 2) if b != null and game.craft.pending.is_empty() else " · ".join(recipe))
-	status.tooltip_text = why
+	# User, 2026-11-05: "remove the recipe line" — the table shows only a short reason when crafting is blocked;
+	# the full recipe stays in the tooltip.
+	status.text = ""                     # user, 2026-11-05: no text above the craft buttons; reasons stay in tooltips
+	status.tooltip_text = " · ".join(recipe) + ("\n" + why if why != "" else "")
 	if b != null:
 		status.tooltip_text += "\n" + game.rl.rune_summary(game.store.merged())
 	craft_btn.disabled = b == null or game.craft.pending.is_empty() or game.craft.output != null or game.inv_free_slots() == 0 or game.mana < fee
@@ -279,6 +287,11 @@ func _slot_tip(a: Dictionary, locked: bool) -> String:
 
 
 func _layout() -> void:
+	# Buttons on the table's bottom edge; the arena (top label ≈ 140 px above the centre, disc 125 below) is
+	# centred in the room left above them.
+	ROW_Y = maxf(300.0, size.y - 50.0)
+	CIRCLE_C.y = roundf(140.0 + (ROW_Y - 8.0 - 265.0) * 0.5)
+	queue_redraw()
 	if picker != null:
 		picker.position = Vector2.ZERO
 		picker.size = Vector2(552, 400)
@@ -306,7 +319,7 @@ func _layout() -> void:
 		legacy_take_btn.position = Vector2(396, ROW_Y - 40)
 		legacy_take_btn.size = Vector2(156, 32)
 	if status != null:
-		status.position = Vector2(0, 400)
+		status.position = Vector2(0, 338)
 		status.size = Vector2(552, 32)
 
 
@@ -327,7 +340,7 @@ func _pop(control: Control) -> void:
 func _craft() -> void:
 	# Commit before animating. A failed craft never consumes input, and the animation
 	# cannot accidentally commit a new recipe changed by another input path.
-	var destination: int = game.inventory.find(null)
+	var destination: int = game.first_free_inv()
 	var host: Dictionary = game.craft.base.duplicate(true) if game.craft.base != null else {}
 	var donors: Array = []
 	var ghosts: Array = []

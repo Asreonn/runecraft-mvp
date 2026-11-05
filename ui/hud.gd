@@ -65,14 +65,14 @@ var struct_src := "base"                # which rune the structure view shows: b
 var struct_pick = null                  # picked tree item
 var struct_node = null
 var _struct_sig := ""
-var inv_grid: GridContainer
+var inv_grid: Container          # ui/even_grid.gd (AV3)
 var inv_title: Label
 var inv_count: Label
 var inv_bar
 var inv_slots: Array = []
 var sel_inv := -1
 var armory_slots: Array = []
-var armory_grid: GridContainer
+var armory_grid: Container       # ui/even_grid.gd (AV3)
 var tower_shop_slots := {}
 var tower_shop_prices := {}
 var armory_count: Label

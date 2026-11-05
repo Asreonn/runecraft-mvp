@@ -1,0 +1,536 @@
+[
+  {
+    "output": "work/ui_v15/repo/assets/ui/bead15_common.png",
+    "source_media_name": "rcui__bead15_common",
+    "media_id": "cbfecee0-9c3f-4a28-a33b-d88a57ce0924",
+    "sha256": "703cfb7947427d7ea899d1dab3e94fc2a781bef51e2036093ae27699fba299b2"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/bead15_epic.png",
+    "source_media_name": "rcui__bead15_epic",
+    "media_id": "1daad893-74ce-4586-b85d-7af2566cc9da",
+    "sha256": "5470cdb4df2009f7a342d70e315e33d8e441a6e6ef6b1f05d596d94912b62190"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/bead15_legendary.png",
+    "source_media_name": "rcui__bead15_legendary",
+    "media_id": "9915bdff-0f10-4838-bf6a-f6deafea99d4",
+    "sha256": "016eef446b2bb979314c826275fc8df622f685ff95a33d3cb7b5d5e6f8bebc7d"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/bead15_rare.png",
+    "source_media_name": "rcui__bead15_rare",
+    "media_id": "6003b4db-a866-4c6b-bf83-f62696f745de",
+    "sha256": "1707e87d4a0c82164f978c2ef84e02b137b5288a7a57a40927c6afd13ab3c033"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/bead15_uncommon.png",
+    "source_media_name": "rcui__bead15_uncommon",
+    "media_id": "a795630b-2305-4b9e-85cb-2d6ef7f58742",
+    "sha256": "82e5a21ee7f418e097b5e78bcc94cb9a97e21970cc2588754771379f5808f66f"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/gem15_common.png",
+    "source_media_name": "rcui__gem15_common",
+    "media_id": "776a6135-094c-4012-b8bd-bea9cb5cfd2f",
+    "sha256": "9a4b54f6fb149da9ad1800fd6536b7f6569047796e430e33ea9d5d485f7258af"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/gem15_epic.png",
+    "source_media_name": "rcui__gem15_epic",
+    "media_id": "b1f8bd4d-3d45-44a8-babe-f79160046ea9",
+    "sha256": "2df002ab1d5a5d362e7aec7fddd35a939a3e36d7709092d9d2f4fbcefd2deb90"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/gem15_legendary.png",
+    "source_media_name": "rcui__gem15_legendary",
+    "media_id": "2f5af30f-d0f0-4f29-9e15-cdad10f9ad0b",
+    "sha256": "647d44f7f8009b8452a4e25fffb8b27b65f6e60897c4a15b45cba7b29b05a678"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/gem15_rare.png",
+    "source_media_name": "rcui__gem15_rare",
+    "media_id": "29debab2-7439-49ec-badc-d075ef957842",
+    "sha256": "7df9b7e34ea2fa806ebf51ad3fc9d56198d8b08cbc28305a17c7f824df7b3dc7"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/gem15_uncommon.png",
+    "source_media_name": "rcui__gem15_uncommon",
+    "media_id": "673901ef-0020-4516-b40d-79f8fcdadd33",
+    "sha256": "0df05736831ca79d91b785108eeb62185b5a8b97b529dd2a59a9d3a0dab931e3"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/medallion15_1.png",
+    "source_media_name": "rcui__medallion15_1",
+    "media_id": "7611a3d5-f824-4d37-b7d7-cca360062560",
+    "sha256": "7aa5f99fefa40d981b25c9dc1c7adfaa362d2de4de56752e79b2f1f6efe5a3d2"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/medallion15_2.png",
+    "source_media_name": "rcui__medallion15_2",
+    "media_id": "6b45610f-d915-49c5-9b34-e47235793da1",
+    "sha256": "f837650efd7e2419e787b78b6e1c74980cd1ea6d1da1b8b3bee13d86b888bb81"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/medallion15_3.png",
+    "source_media_name": "rcui__medallion15_3",
+    "media_id": "abb0bfaa-0edc-4055-9777-8f4508208bf9",
+    "sha256": "77d94df235ca59be84cd8b25ac08249eeebd080a1aae9091e1f56f989d867fe5"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/medallion15_4.png",
+    "source_media_name": "rcui__medallion15_4",
+    "media_id": "17aed1a5-988a-496d-a60c-0ce11bdae778",
+    "sha256": "b9fd51e039d1721ff272a6bbcc4e5d2472a1fb931f74a41c13d8930333783102"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/medallion15_5.png",
+    "source_media_name": "rcui__medallion15_5",
+    "media_id": "a9e1f27f-f951-4238-a018-ac1d0c676af0",
+    "sha256": "0c3ced73a6d218e433fe2e76711f8955935a6b39ae9b9ec81c6cc467ea0d2f31"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/moss15_b_1.png",
+    "source_media_name": "rcui__moss15_b_1",
+    "media_id": "a82a8ced-783f-4e40-b34f-e6bacf3ddf90",
+    "sha256": "d4955f8143d9941455ee6b694ad348471459c4c4cffc5077d1f1ba8763f0fde7"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/moss15_b_2.png",
+    "source_media_name": "rcui__moss15_b_2",
+    "media_id": "5f27ab19-91e9-4b80-b8e8-aaf44afaaf84",
+    "sha256": "32bc418f213a11e06cce80bc04419771b215375b0c6d7b50300070f56a9f8f99"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/moss15_b_3.png",
+    "source_media_name": "rcui__moss15_b_3",
+    "media_id": "bce7b6c0-db0e-47fe-8449-83299122501a",
+    "sha256": "ed9e0d1cf879c96bfae651446bd379443090b5678ef0eca1203ea348d38db798"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/moss15_b_4.png",
+    "source_media_name": "rcui__moss15_b_4",
+    "media_id": "6ca1cedc-6211-4c2d-9b7b-f1d2a59560c0",
+    "sha256": "1ff32c45ec2858eb025c5b779c494f98efe9852790c9f3e9e9ccca9e50d72cea"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/moss15_b_5.png",
+    "source_media_name": "rcui__moss15_b_5",
+    "media_id": "22b61195-759e-43e2-a752-ede6865830d2",
+    "sha256": "39677b0355e3d9a59b484592dbec8c6d9cb9e1447bdc87c7667187b9969aa82f"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/moss15_b_6.png",
+    "source_media_name": "rcui__moss15_b_6",
+    "media_id": "1a61e55b-538d-4623-8813-804e7a396ae5",
+    "sha256": "ee460fb4d05e6a0e7350425cd19604c0ec78067206c0e2f55460c5400a7951e2"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/moss15_h_1.png",
+    "source_media_name": "rcui__moss15_h_1",
+    "media_id": "8586ca6f-5a99-48c1-ad42-d1d96104c6a4",
+    "sha256": "34f7e86263a05bd28bb34a35a1dc5bdd5e28fb385cd2654f4acb7355f42cbc41"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/moss15_h_2.png",
+    "source_media_name": "rcui__moss15_h_2",
+    "media_id": "d9c7e66f-7af2-4b95-9923-d59ef63c12dc",
+    "sha256": "d2272c67d390073fc9d08acbcc4e2222f3e195748bc4b826fb87cdd5d553ef4c"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/moss15_h_3.png",
+    "source_media_name": "rcui__moss15_h_3",
+    "media_id": "62e41ba7-cbac-4e17-a290-b4bbf4b163d1",
+    "sha256": "3fb1f13ad5c527238762cafed91baf81e8a6a34657e449271559ea8d829f9a2c"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/moss15_h_4.png",
+    "source_media_name": "rcui__moss15_h_4",
+    "media_id": "faa13c96-aea2-4958-b4fe-ef9cf93881f3",
+    "sha256": "e6be95550f5b0edbead2caca42179aad2fa66a804cdabe5c5b9099ddb4dab86b"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/moss15_h_5.png",
+    "source_media_name": "rcui__moss15_h_5",
+    "media_id": "55f95077-58a6-42a9-bb14-3cabeab7dbe2",
+    "sha256": "b244fd1e1b7b6969a3c7337b5622509d0030e7af85210eb9c17fb2318f31ab73"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/moss15_h_6.png",
+    "source_media_name": "rcui__moss15_h_6",
+    "media_id": "2043c6a2-c6cf-49d2-8bbd-8f3c4b93f26e",
+    "sha256": "995f73f4f12c323fa68cbaac2a8b031fc93991da377dc83ae144d75cad83556f"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/moss15_h_7.png",
+    "source_media_name": "rcui__moss15_h_7",
+    "media_id": "8411e9ce-0854-43f0-a3e2-a82c5de23a0f",
+    "sha256": "f336688c73ec662c1f6341bdc2f3c2fd31030034466ebeff93201a3471965554"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/moss15_h_8.png",
+    "source_media_name": "rcui__moss15_h_8",
+    "media_id": "ec3d0dd5-280f-4643-8b39-1c57f92fa94d",
+    "sha256": "8cdfe9b2bd75bd6b348843b54ad8470cc2362dbe56d59fbe8000c4dabf7c6776"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/pack15_body_common.png",
+    "source_media_name": "rcui__pack15_body_common",
+    "media_id": "231bcd29-aa29-4cd3-94a0-0bed2addb340",
+    "sha256": "3464fb0f17b07670621bf7c890ab16597fb866ba1c26db7987865d81e03140d5"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/pack15_body_epic.png",
+    "source_media_name": "rcui__pack15_body_epic",
+    "media_id": "832ac6b5-50f0-4bb5-9042-fe374b11df5a",
+    "sha256": "dcc29bc2e0e41ec75bdbd622211fda5fdf09ee805c96df77760c4f148a69d3ba"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/pack15_body_legendary.png",
+    "source_media_name": "rcui__pack15_body_legendary",
+    "media_id": "d861db92-da29-4a23-96e9-5fe8e4fb47b8",
+    "sha256": "5c41c754a3d8f969eb06fe4a8efe588f969faeba4f7285a4ecafd6da8cbe4efe"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/pack15_body_rare.png",
+    "source_media_name": "rcui__pack15_body_rare",
+    "media_id": "56f478c5-0ded-496b-bb6e-5e5cb8a5993e",
+    "sha256": "80d5327024f13e2bb992095eb65f7c10d503e37f582b0d1ff973c24b85241b96"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/pack15_body_uncommon.png",
+    "source_media_name": "rcui__pack15_body_uncommon",
+    "media_id": "45eb0299-ff93-4e48-ae30-cef4c259307b",
+    "sha256": "670b7ad1e8519479d251bd16344010a76377d9d56ec24725715557f8431bd9e1"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/pack15_frame_common.png",
+    "source_media_name": "rcui__pack15_frame_common",
+    "media_id": "f9ee0da6-5e9f-43ca-830e-cef759785044",
+    "sha256": "7a9967d92a4174d04d665e9e24122e9ab7ba6b8c3ab5d023df1c5fceb2285a3c"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/pack15_frame_epic.png",
+    "source_media_name": "rcui__pack15_frame_epic",
+    "media_id": "790075e5-4df9-488c-9929-578a59cbbed1",
+    "sha256": "2b72e0e57c250e1563f51d059b7b3b002f3667c5facbdaf134b777442f4c8a94"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/pack15_frame_legendary.png",
+    "source_media_name": "rcui__pack15_frame_legendary",
+    "media_id": "e5366896-ec53-47fc-ae07-cfbe4dc7b0de",
+    "sha256": "0a550b05067a109489d64e8dd6a8b96ddfe274aae365068749b617feab0c03a8"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/pack15_frame_rare.png",
+    "source_media_name": "rcui__pack15_frame_rare",
+    "media_id": "f690c79b-a8dc-4abc-a6f3-783793975707",
+    "sha256": "c2437717422faefa67f1325aa38a40c20ac16dbcb718daee2203cb0a50a8aecb"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/pack15_frame_uncommon.png",
+    "source_media_name": "rcui__pack15_frame_uncommon",
+    "media_id": "b15dc4f0-471a-4134-b38c-135a330f519a",
+    "sha256": "dabd64bee9e5af553c1cbd1c5be9b187ca94bcec453f051e130306e9e02c621e"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/pack15_plaque_common.png",
+    "source_media_name": "rcui__pack15_plaque_common",
+    "media_id": "45d05b0a-9d0f-494c-9f36-87e05b7067bd",
+    "sha256": "031d46b737ffb00e46ffef6c34a16f0887b9e164d545e55b5a33678b151e6ad7"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/pack15_plaque_epic.png",
+    "source_media_name": "rcui__pack15_plaque_epic",
+    "media_id": "6dfe8e58-8f8f-48ae-9ef9-f83cdee2c696",
+    "sha256": "4bbb54eca041b7ae29b0dc9a1c06b98983b2683e0393687d9974dbcb4c55b930"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/pack15_plaque_legendary.png",
+    "source_media_name": "rcui__pack15_plaque_legendary",
+    "media_id": "b12a5f10-45d6-414d-a10a-97014c6c653c",
+    "sha256": "63f2dd87af3dfe6ada0b766fcc9694fb76b04406a55cd51e41bc8780079fe8af"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/pack15_plaque_rare.png",
+    "source_media_name": "rcui__pack15_plaque_rare",
+    "media_id": "ddfaf881-a2fe-499e-a455-65de6f674be9",
+    "sha256": "e29aadc7104c33e962d9839acaf1fac81368be92e49a3cf6c6c347b0af2883c2"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/pack15_plaque_uncommon.png",
+    "source_media_name": "rcui__pack15_plaque_uncommon",
+    "media_id": "588f923f-5b49-4161-96b5-b579f09341ef",
+    "sha256": "c6c68dbd08d097fe0e380c7d366f0fca6d329798cd023080894f52963a0f775a"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/pack15_ring_common.png",
+    "source_media_name": "rcui__pack15_ring_common",
+    "media_id": "ff3db437-ffc8-494f-9b37-08e32e5f362b",
+    "sha256": "7c1d18475f57745e06b134bbf38ff652e8ae00f14e7c7d35eed9b299c1cd465a"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/pack15_ring_epic.png",
+    "source_media_name": "rcui__pack15_ring_epic",
+    "media_id": "7e17c970-e3be-4abc-bea5-53cd8f4ed9ef",
+    "sha256": "58aa59269170e53c6d8074c55c6d62263062564f8f0a7b52991cd54edaf08310"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/pack15_ring_legendary.png",
+    "source_media_name": "rcui__pack15_ring_legendary",
+    "media_id": "08561d96-cb97-4a39-a289-9f3e1b1bd096",
+    "sha256": "a0332a72174fd90757ce61e5ae23552f5cfcb8f67a9b554fbe5c4a0ae2f1b19c"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/pack15_ring_rare.png",
+    "source_media_name": "rcui__pack15_ring_rare",
+    "media_id": "b650a1f2-b405-44a3-9d6c-328851d5ea0a",
+    "sha256": "af9a7bd6c2796df3dbd8e4b8eedc90103b52491bfcafc32442fc6707c1b41fea"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/pack15_ring_uncommon.png",
+    "source_media_name": "rcui__pack15_ring_uncommon",
+    "media_id": "bef963b9-58cb-436e-afdf-becb516d4019",
+    "sha256": "e4d8f326cbf780be653ad7557312d056db41ce7930141b351a40ac036700252e"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/passive15_frame.png",
+    "source_media_name": "rcui__passive15_frame",
+    "media_id": "9925cc4e-0d94-4ace-856a-c3635af94526",
+    "sha256": "d5765576a0f32e040b8150b0ddc98d45a2c1a5010a943cccf9894b087e4cc992"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/passive15_glow_1.png",
+    "source_media_name": "rcui__passive15_glow_1",
+    "media_id": "0a56a525-a816-4bd6-97cb-5bbab3b1f658",
+    "sha256": "36be2956d183908975195921a528097c11447c580f43e779880994007ea72175"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/passive15_glow_2.png",
+    "source_media_name": "rcui__passive15_glow_2",
+    "media_id": "dac900f4-ac8e-456e-b337-cf7692ecd2d5",
+    "sha256": "8d2f36e6ff95fd5d539134e1445dc89323a913e25e9d933d921cbeed8f48bb4b"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/passive15_glow_3.png",
+    "source_media_name": "rcui__passive15_glow_3",
+    "media_id": "80747e1c-b41b-4e8a-9dbd-dbedd88c195a",
+    "sha256": "a1464e6ab0b9815e04a54db12ad3c9466a332b5e6cbb66e44bb6683dcd36a0be"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/passive15_glow_4.png",
+    "source_media_name": "rcui__passive15_glow_4",
+    "media_id": "190c9c21-d3d6-43b0-ba0c-7f6ada0712d9",
+    "sha256": "af99315d9c6140fa77b74fdeca5ac1d89cec168cfc318943cba96367123b8d51"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/passive15_glow_5.png",
+    "source_media_name": "rcui__passive15_glow_5",
+    "media_id": "609f8838-3458-4ba1-b6c9-2985cec8ef86",
+    "sha256": "8add5b2d46a4bb92cf887001854ae2fab652c8b5e2ff37ad980601c72a2556b3"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/passive15_rim_1.png",
+    "source_media_name": "rcui__passive15_rim_1",
+    "media_id": "e9afbc49-484d-46de-8019-f3a49ab7bb90",
+    "sha256": "fc861b77d8d0b6d53600cac04bb8bd0e882a6b8d33ba7cca93a7f628b25a7f51"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/passive15_rim_2.png",
+    "source_media_name": "rcui__passive15_rim_2",
+    "media_id": "91c74969-d258-4620-bef3-68ae142abb81",
+    "sha256": "1fd41a275e33f72ac4745a778f6b072f8b1de50fe0aac33ec81f84084dd3aa68"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/passive15_rim_3.png",
+    "source_media_name": "rcui__passive15_rim_3",
+    "media_id": "6cb75fbb-60ab-4212-b038-82f1444f0e92",
+    "sha256": "7929ac717f4ed6ede35ae3e7aaa66e1c811dcf3263a4ab17a04c47f0e3ecb760"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/passive15_rim_4.png",
+    "source_media_name": "rcui__passive15_rim_4",
+    "media_id": "6ed46048-edb9-49fe-a66d-47554671036a",
+    "sha256": "90369bc601e7210d9b297fb5b1c8a9ec839bc8d3dfbbe21ae7cbd144dd79070d"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/passive15_rim_5.png",
+    "source_media_name": "rcui__passive15_rim_5",
+    "media_id": "50d70d25-e71b-491f-a73d-e8dca7fac77b",
+    "sha256": "096d33372415e63b5fc54f3649fbd325243833c9152c3296a74e7da3e477564e"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/passive15_window.png",
+    "source_media_name": "rcui__passive15_window",
+    "media_id": "9a00226f-7422-459a-9a6e-674fa1774745",
+    "sha256": "fa489006f9d364de5bbf3ec0a2cac64829ce76c82fb047a9d06210422f3e8776"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/rune15_card_frame.png",
+    "source_media_name": "rcui__rune15_card_frame",
+    "media_id": "1bb157e7-5ba3-414b-8ed6-e678a2a4d342",
+    "sha256": "6321b01ebfd7223620d62d18fbcc4e1a5f766472ea79f27b32e0608e88be9aca"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/seat15.png",
+    "source_media_name": "rcui__seat15",
+    "media_id": "b24258f6-906b-4726-b09b-cd10a6f802f5",
+    "sha256": "120f23eaf0f5c8860be1c2e2671bb818f77ffa40a777ece6f52c58a919f4948b"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/slot15_bg.png",
+    "source_media_name": "rcui__slot15_bg",
+    "media_id": "c42c0eb5-2194-4e68-aaad-c84f87e20092",
+    "sha256": "d162c57efcf1689f698f2f0065cb740cb27943bb07589b9fe7f8c627b2887c2a"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/slot15_frame_drop.png",
+    "source_media_name": "rcui__slot15_frame_drop",
+    "media_id": "7710db56-04d1-4689-a1df-d73299ea3350",
+    "sha256": "525ba99b6cf2b3150b2e47c040ca6d99c686668f324580335e2f797872f30652"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/slot15_frame_hover.png",
+    "source_media_name": "rcui__slot15_frame_hover",
+    "media_id": "f978feb3-7bdc-43c3-8045-df22ab794659",
+    "sha256": "ea45e49ea1773f234d4f03496119dc3bedf5b723f891bdd06c0b097596c835f0"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/slot15_frame_invalid.png",
+    "source_media_name": "rcui__slot15_frame_invalid",
+    "media_id": "c5780a09-e5ba-4118-8caf-41282183e784",
+    "sha256": "a97963192ae0955ef241f02f36547d360251b211dde376d2829359a865169c4e"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/slot15_frame_locked.png",
+    "source_media_name": "rcui__slot15_frame_locked",
+    "media_id": "080413cd-08da-4ae6-9b1d-bb7a6287b137",
+    "sha256": "6cfa53fb85712b4b9b2cd0dd68760a266b1f66e126ce23829c0a82ac7d3834a5"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/slot15_frame_normal.png",
+    "source_media_name": "rcui__slot15_frame_normal",
+    "media_id": "031b1625-58c7-412e-ab1a-58514aae1c5d",
+    "sha256": "fd9fc4c0179903e7566c0a9f1e15c2ffb378a87180405339e90eb97a75884ee3"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/slot15_frame_output.png",
+    "source_media_name": "rcui__slot15_frame_output",
+    "media_id": "b5cebca9-1c93-402b-a4de-e7db1ffa3638",
+    "sha256": "e4b50e09322131b7cd58a1529b99790babfae83abeb34f55b5a5a0291007b7de"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/slot15_frame_pending.png",
+    "source_media_name": "rcui__slot15_frame_pending",
+    "media_id": "577e3315-4a89-483c-bab7-62d427204e77",
+    "sha256": "88277abff50c83faac2745bbecd6f6e6f24f578a9548609152041ddd41faf85a"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/slot15_frame_selected.png",
+    "source_media_name": "rcui__slot15_frame_selected",
+    "media_id": "411de9a8-0ed6-41cf-b055-c23f6f2ce214",
+    "sha256": "a58926975d9beef3f0e5f50589e7d0a64d406e57c587120580db1f0f59e32957"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/slot15_glow_g1.png",
+    "source_media_name": "rcui__slot15_glow_g1",
+    "media_id": "f07a124b-e068-4adc-94dc-87f36d13a145",
+    "sha256": "a40341898b5d0439b5fcd22d3c61d06254331405511e66f188cc8ad4daa8c06c"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/slot15_glow_g2.png",
+    "source_media_name": "rcui__slot15_glow_g2",
+    "media_id": "e97991ae-1794-4d25-be78-07d930c67619",
+    "sha256": "14b87c594261aaa2273504ca62ae7947586d52041174a2777571f8c1bc50c7e9"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/slot15_glow_g3.png",
+    "source_media_name": "rcui__slot15_glow_g3",
+    "media_id": "a44b29b2-30d4-4e58-9cde-089fc9a736c0",
+    "sha256": "3e210c77942d6083410aead002f9da86f7d3d1ccedb236a969500422c4de22f4"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/slot15_glow_g4.png",
+    "source_media_name": "rcui__slot15_glow_g4",
+    "media_id": "f07087bd-8f97-4ed0-8648-60fce6248da5",
+    "sha256": "cbed0efa0475fc47a0b8029b1134e0054ac1879119355b34b4c6d9efd9c94241"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/slot15_glow_g5.png",
+    "source_media_name": "rcui__slot15_glow_g5",
+    "media_id": "1c506b78-fc10-4b94-a18b-a8b0b944fe48",
+    "sha256": "5a737ddfaf354279468f58d5d77220e3f9ecb79f3f0e57d7b6d81448cff4fe3b"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/tower15_frame.png",
+    "source_media_name": "rcui__tower15_frame",
+    "media_id": "fdfe6e76-e89e-4fe2-9ded-bb88a84e348d",
+    "sha256": "a751ad0e35ab067b4c14b3d948d26341c910421313067ad313bbad86a6429459"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/tower15_glow_common.png",
+    "source_media_name": "rcui__tower15_glow_common",
+    "media_id": "ca2f54de-fda1-4d07-b481-fc35766e6317",
+    "sha256": "cb61ba4db7dfdd6eb19af476f6238cd78283947253c3e79d7879ee1def7f02ac"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/tower15_glow_epic.png",
+    "source_media_name": "rcui__tower15_glow_epic",
+    "media_id": "484b2ef4-ca90-4dab-993e-a64400eca548",
+    "sha256": "88176b34fe4b3363da36c51c5cff4eb307a5717e6a39a78c89c56a9574e59508"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/tower15_glow_legendary.png",
+    "source_media_name": "rcui__tower15_glow_legendary",
+    "media_id": "d160811e-aa53-4fd6-8056-5b6c494753c5",
+    "sha256": "097450409a4c423524b63dd5c4dcbfaaa528666c7963a2b0ef7b2a4836d537b3"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/tower15_glow_rare.png",
+    "source_media_name": "rcui__tower15_glow_rare",
+    "media_id": "ded49e84-7621-4a80-91f9-b72b561782bb",
+    "sha256": "4f73e3dbe64b270ed8ca3d410a284806fdefa524f5b8ae5878ebbaff94e202bc"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/tower15_glow_uncommon.png",
+    "source_media_name": "rcui__tower15_glow_uncommon",
+    "media_id": "eebce1f3-acd2-428d-a3f3-20fd8bf84477",
+    "sha256": "504db7d910e7789e588f14884f7d00553770807dacf2441ac2982fab70f4aad2"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/tower15_rim_common.png",
+    "source_media_name": "rcui__tower15_rim_common",
+    "media_id": "3be9323a-7cd2-49df-8f58-15fde5d64943",
+    "sha256": "14eea6a2524c69fd137b216371d6ca16c53c60228baaceec60a849af3cc4ba73"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/tower15_rim_epic.png",
+    "source_media_name": "rcui__tower15_rim_epic",
+    "media_id": "0ead0a84-fa26-42d5-a979-7e624bd978f8",
+    "sha256": "0e086db9d48f0653a7d948530a994f4b7f71daf906f1249c53e2a03b26492cd9"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/tower15_rim_legendary.png",
+    "source_media_name": "rcui__tower15_rim_legendary",
+    "media_id": "e0b1ee50-7cd0-4b65-83c0-09f9bc6b2c21",
+    "sha256": "733be7372b8fc0e9eecdfd8c6eab50c212adb20f6bb8438fba349f0759207f5a"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/tower15_rim_rare.png",
+    "source_media_name": "rcui__tower15_rim_rare",
+    "media_id": "8ff547f0-da46-432a-bb89-bf33af853835",
+    "sha256": "021f5d53933f5d14e3e66e887be7a93dd9f7c51e9a4912214c245d48a1290d9f"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/tower15_rim_uncommon.png",
+    "source_media_name": "rcui__tower15_rim_uncommon",
+    "media_id": "845ca56f-e16d-43f2-92f4-c43a87a39f3e",
+    "sha256": "6c3f64ace39be6084e5ebb78c3b92cab48738fdfee369ab8a45bc45240e4a6ed"
+  },
+  {
+    "output": "work/ui_v15/repo/assets/ui/tower15_window.png",
+    "source_media_name": "rcui__tower15_window",
+    "media_id": "30aaf0c0-4e46-470e-b42a-256dba5bcf0e",
+    "sha256": "682ead573d59f5235ef495d5e4182a7d9291c79281fed749f9ad5e7f5d476487"
+  }
+]

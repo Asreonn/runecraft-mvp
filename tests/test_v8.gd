@@ -67,7 +67,7 @@ func run(g, t) -> void:
 	t.check(hud.pages.craft.find_children("*", "ScrollContainer", true, false).is_empty(), "Craft has no scroll container")
 	t.check(hud.merchant_panel.find_children("*", "ScrollContainer", true, false).is_empty(), "Merchant has no scroll container")
 	t.check(hud.inv_grid.columns == 8 and hud.inv_slots.size() == 24, "rune inventory8 by3")
-	t.check(hud.armory_slots.size() == g.ARMORY_SIZE and g.ARMORY_SIZE == 16 and hud.armory_slots.all(func(slot): return hud.pages.craft.is_ancestor_of(slot)), "shared armory (8 towers + 8 passives = 16) lives under Craft")
+	t.check(hud.armory_slots.size() == g.ARMORY_SIZE and g.ARMORY_SIZE == 32 and int(g.armory_unlocked.tower) == 8 and int(g.armory_unlocked.passive) == 8 and hud.armory_slots.all(func(slot): return hud.pages.craft.is_ancestor_of(slot)), "armory 16 passive + 16 tower cells (8 + 8 unlocked, AV2 / AV11) lives under Craft")
 	t.check(hud.inv_slots.all(func(slot): return hud.pages.craft.get_global_rect().encloses(slot.get_global_rect())), "every inventory slot inside unscrolled Craft")
 	t.check(g.cam.global_transform.is_equal_approx(camera) and g.cam_rig._target.is_equal_approx(target), "shell operations preserve camera")
 	await _geometry(g, t)
@@ -88,14 +88,12 @@ func run(g, t) -> void:
 	g.armory.append({"passive": "echo", "tier": 1})
 	g.store.invalidate_armory()
 	hud.refresh()
-	var pager: Control = hud.armory_grid.get_meta("pager")
-	t.check(hud.armory_slots.size() == g.ARMORY_SIZE + 1 and pager.visible, "legacy armory overflow retains all indexed slots and offers pages")
-	pager.get_child(1).pressed.emit()
-	t.check(hud.armory_slots[g.ARMORY_SIZE].visible and hud.armory_slots[g.ARMORY_SIZE].node != null, "legacy recovered item remains reachable without scroll")
+	# no pager since AV2: a kind's grid simply grows past its 16 cells, so every recovered item stays visible
+	t.check(hud.armory_slots.size() == g.ARMORY_SIZE + 1 and hud.armory_slots[g.ARMORY_SIZE].visible and hud.armory_slots[g.ARMORY_SIZE].node != null, "legacy armory overflow keeps every indexed slot visible")
 	g.armory.assign(original_armory)
 	g.store.invalidate_armory()
 	hud.refresh()
-	t.check(not pager.visible and hud.armory_slots.size() == g.ARMORY_SIZE, "ordinary armory returns to its full capacity without pager")
+	t.check(hud.armory_slots.size() == g.ARMORY_SIZE, "ordinary armory returns to its full capacity")
 	for quality: String in ["common", "uncommon", "rare", "epic", "legendary"]:
 		var sound: AudioStreamWAV = preload("res://ui/ritual_audio_v8.gd").cue(quality)
 		var peak := 0
@@ -128,7 +126,7 @@ func _geometry(g, t) -> void:
 	var merchant_budget: float = hud.ui_rect().size.y - V8.PANEL_TOP - 24.0 - 2.0 * hud.PAD - 4.0
 	t.check(hud.merchant_panel.get_combined_minimum_size().y <= merchant_budget and contents.get_combined_minimum_size().y <= merchant_budget, "actual Merchant and inner list fit available logical height inside frame", "%s / %s" % [hud.merchant_panel.get_combined_minimum_size(), contents.get_combined_minimum_size()])
 	t.check(hud.tower_shop_slots.size() == 6 and hud.merchant_panel.singles.get_child_count() == 6, "castle has six tower cards")
-	t.check(hud.merchant_panel.pack_cards().size() == 4, "castle has four pack cards (user: fewer packs, AO5)")
+	t.check(hud.merchant_panel.pack_cards().is_empty(), "castle sells no packs (AV5)")
 	t.check(hud.shop_slots.size() == 13, "castle has thirteen rune cards")
 	var products: Array = hud.tower_shop_slots.values() + hud.merchant_panel.pack_cards() + hud.shop_slots.values()
 	for i: int in products.size():
@@ -205,7 +203,7 @@ func _arena(g, t) -> void:
 	g.craft = {"base": t.node("ice", 5), "pending": {}, "output": null}
 	g.store.invalidate()
 	g.hud.refresh()
-	var centre := Vector2(276, 200)
+	var centre: Vector2 = table.CIRCLE_C       # the ring centres in the room above the buttons (AV, user 2026-11-05)
 	var angles := [-90.0, -18.0, 54.0, 126.0, 198.0]
 	for i: int in table.ab_slots.size():
 		var slot: Control = table.ab_slots[i].slot
@@ -231,14 +229,14 @@ func _cards(g, t) -> void:
 		var tower := Offer.new()
 		tower.setup({"tower": "volley", "rarity": quality, "rolls": {"attack": 1.0, "power": 1.0, "range_add": 0.0}}, 17)
 		var face = tower.card_face
-		t.check(face.frame.texture == V8.tex("card13_tower_" + quality) and tower.get_meta("texture_key") == "card13_tower_" + quality, "tower frame per rarity: " + quality)
+		t.check(face.frame.texture == V8.tex("tower15_window") and tower.get_meta("texture_key") == "tower15_window" and face.get_node("Layers/Rim").texture == V8.tex("tower15_rim_" + quality), "tower v15 window + rim per rarity: " + quality)
 		t.check(not tower.type_label.visible and face.price_seat.visible and face.price_label.text == "17", "tower price seat and no helper subtitle: " + quality)
-		t.check(face.price_seat.position == Vector2(54, 176) and face.get_node("Layers/ClassEmblem").position == Vector2(70, 36), "tower authoritative layers: " + quality)
+		t.check(face.price_seat.position == Vector2(36, 157) and face.get_node("Layers/ClassEmblem").position == Vector2(52, 32), "tower v15 layers (132 × 180): " + quality)
 		tower.free()
 		var passive := Card.new()
 		passive.setup({"passive": "echo", "tier": i + 1}, 23)
-		t.check(passive.frame.texture == V8.tex("card13_passive_%d" % (i + 1)), "passive frame per tier: %d" % (i + 1))
-		t.check(passive.price_seat.position == Vector2(45, 202) and passive.get_node("Layers/PassiveIcon").position == Vector2(60, 35), "passive authoritative layers: %d" % (i + 1))
+		t.check(passive.frame.texture == V8.tex("passive15_window") and passive.get_node("Layers/Rim").texture == V8.tex("passive15_rim_%d" % (i + 1)), "passive v15 window + rim per tier: %d" % (i + 1))
+		t.check(passive.price_seat.position == Vector2(36, 157) and passive.get_node("Layers/PassiveIcon").position == Vector2(51, 29), "passive v15 layers (tower card size): %d" % (i + 1))
 		var glow: TextureRect = passive.get_node("Layers/BackLight")
 		t.check(glow.texture == V8.tex("card13_backlight") and glow.material is CanvasItemMaterial and glow.get_index() == 0 and glow.size == passive.base_size * 1.5, "card back light sits behind the face, additive, 1.5x: %d" % (i + 1))
 		var seat: Control = passive.price_seat
@@ -252,12 +250,12 @@ func _cards(g, t) -> void:
 		passive.free()
 		var pack := Pack.new()
 		pack.setup({"kind": "passive_wild", "size": "small", "quality": quality}, 31, {"shown": 2, "kept": 1})
-		t.check(pack.card_face.frame.texture == V8.tex("pack13_" + quality), "pack frame per quality: " + quality)
-		t.check(pack.card_face.price_seat.position == Vector2(34, 167), "pack authoritative price layers: " + quality)
+		t.check(pack.card_face.frame.texture == V8.tex("pack15_body_" + quality), "pack v15 body per quality: " + quality)
+		t.check(pack.card_face.price_seat.position == Vector2(34.5, 168), "pack v15 price seat: " + quality)
 		pack.free()
 	var rune := Card.new()
 	rune.setup({"rune": "fire", "grade": 1}, 13, "mana")
-	t.check(rune.frame.texture == V8.tex("rune8_tile") and rune.price_seat.position == Vector2(6, 64) and rune.get_node("Layers/FrameTop").get_index() > rune.get_node("Layers/GradeLight").get_index(), "rune card texture and price seat")
+	t.check(rune.frame.texture == V8.tex("slot15_bg") and rune.price_seat.position == Vector2(7, 64) and rune.get_node("Layers/FrameTop").get_index() > rune.get_node("Layers/GradeLight").get_index(), "rune card texture and price seat")
 	rune.free()
 	var face := Card.new()
 	face.setup({"passive": "echo", "tier": 5}, 0, "stones", false)

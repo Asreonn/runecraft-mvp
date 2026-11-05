@@ -10,6 +10,9 @@ var shots := ""
 var lang := "en"
 var _shot_n := 0
 var _last := Vector2.ZERO
+## AU5: every HUD layer is drawn at the fixed 0.8 design scale. Layout checks therefore measure in HUD design space
+## (hud.ui_rect(), as the headless tests do) and the synthetic mouse converts design points to viewport pixels.
+var _scale := 1.0
 
 
 func _initialize() -> void:
@@ -38,7 +41,8 @@ func _ui_run() -> void:
 		g.add_child(g.hud)
 		g.hud.setup(g)
 	await _wait(0.8)                                  # intro tweens
-	var vp: Vector2 = g.hud.root.get_viewport_rect().size
+	_scale = float(g.hud.ui_scale_factor)
+	var vp: Vector2 = g.hud.ui_rect().size            # HUD design space (AU5)
 	context = "ui[%dx%d %s]" % [DisplayServer.window_get_size().x, DisplayServer.window_get_size().y, lang]
 	print("UI canvas %s  window %s" % [vp, DisplayServer.window_get_size()])
 	await _panel_checks(g, vp)
@@ -77,7 +81,8 @@ func _shot(name: String) -> void:
 
 # ------------------------------------------------------------------ synthetic mouse
 
-func _move(p: Vector2, held := false) -> void:
+func _move(design: Vector2, held := false) -> void:
+	var p := design * _scale                 # design point -> viewport pixels (AU5)
 	root.warp_mouse(p)                      # Godot reads the drop position from the real pointer (viewport coords)
 	var e := InputEventMouseMotion.new()
 	e.position = p
@@ -90,7 +95,8 @@ func _move(p: Vector2, held := false) -> void:
 	await process_frame
 
 
-func _button(p: Vector2, idx: int, pressed: bool, dbl := false) -> void:
+func _button(design: Vector2, idx: int, pressed: bool, dbl := false) -> void:
+	var p := design * _scale
 	var e := InputEventMouseButton.new()
 	e.position = p
 	e.global_position = p
@@ -136,11 +142,16 @@ func _c(ctrl: Control) -> Vector2:
 	var p: Vector2 = ctrl.get_global_rect().get_center()
 	var w = ctrl.get_viewport()
 	if w is Window and w != root and w.is_embedded():    # a popup window (the graft picker): its own coordinates
-		p += Vector2(w.position)
+		p += Vector2(w.position) / _scale
 	return p
 
 
 # ------------------------------------------------------------------ layout
+
+## A world point the camera projects (viewport pixels) in HUD design space.
+func _w(viewport_point: Vector2) -> Vector2:
+	return viewport_point / _scale
+
 
 func _inside(r: Rect2, box: Rect2) -> bool:
 	return box.grow(1.0).encloses(r)
@@ -190,7 +201,7 @@ func _layout_checks(g, vp: Vector2) -> void:
 	check(hud.table.get_global_rect().end.y <= hud.inv_grid.get_global_rect().position.y, "Craft arena and actions sit above inventory")
 	check(hud.craft_scroll == null and hud.rune_shop_scroll == null, "Craft and merchant use no scroll containers")
 	check(hud.inv_grid.columns == 8, "runes use eight columns")
-	check(hud.pages.craft.get_combined_minimum_size().y <= 928.0, "Craft content fits928 pixels inside side panel")
+	check(hud.pages.craft.get_combined_minimum_size().y <= vp.y - V8.PANEL_TOP - 24.0 - 2.0 * hud.PAD, "Craft content fits inside the side panel", str(hud.pages.craft.get_combined_minimum_size()))
 	check(hud.armory_slots.all(func(slot): return hud.right_panel.get_global_rect().encloses(slot.get_global_rect())), "all armory slots fit unscrolled Craft panel")
 	var panel: Control = hud.root.get_node("RightPanel")
 	check(_inside(panel.get_global_rect(), screen), "right panel on screen")
@@ -353,7 +364,7 @@ func _drag_checks(g) -> void:
 	g.cam_rig.focus(t.global_position)
 	g.cam_rig.snap_now()
 	await _wait(0.1)
-	var tp: Vector2 = g.cam.unproject_position(t.global_position + Vector3(0, 0.3, 0))
+	var tp: Vector2 = _w(g.cam.unproject_position(t.global_position + Vector3(0, 0.3, 0)))
 	await _drag(_c(hud.inv_slots[6]), tp)
 	await _wait(0.2)
 	check(t.rune != null and t.rune.rune == "ice", "drag inventory → tower in the world sockets the rune")
@@ -362,25 +373,25 @@ func _drag_checks(g) -> void:
 	# its options open around it in the world
 	g.select_tower(null)
 	await _wait(0.1)
-	var rune_pt: Vector2 = g.cam.unproject_position(t.global_position + Vector3(0, t.RUNE_Y, 0))
+	var rune_pt: Vector2 = _w(g.cam.unproject_position(t.global_position + Vector3(0, t.RUNE_Y, 0)))
 	check(g.mouse_cell_at(rune_pt) != t.cell, "fixture: the rune is drawn over another ground cell")
 	await _click(rune_pt)
 	await _wait(0.1)
 	check(g.selected_tower == t, "clicking the tower's rune selects the tower")
 	var ring = hud.tower_ring
 	check(ring.buttons.is_empty() and hud.card_ui.sell_btn.is_visible_in_tree() and hud.card_ui.remove_btn.is_visible_in_tree(), "Remove rune and Sell live on the tower card, nothing in the world (AM12)")
-	var base_pt: Vector2 = g.cam.unproject_position(t.global_position)
-	var screen := Rect2(Vector2.ZERO, hud.root.get_viewport_rect().size)
+	var base_pt: Vector2 = _w(g.cam.unproject_position(t.global_position))
+	var screen: Rect2 = hud.ui_rect()
 	for button in [hud.card_ui.remove_btn, hud.card_ui.sell_btn]:
 		check(hud.tower_card.get_global_rect().encloses(button.get_global_rect()) and screen.encloses(button.get_global_rect()), "tower actions inside the tower card and the viewport")
 	check(ring.get_children().all(func(child): return not child is PanelContainer), "world actions have no tower name plaque")
 	await _shot("tower_ring")
-	await _click(Vector2(g.cam.unproject_position(t.global_position + Vector3(6, 0, 6))))
+	await _click(Vector2(_w(g.cam.unproject_position(t.global_position + Vector3(6, 0, 6)))))
 	await _wait(0.1)
 	check(g.selected_tower == null and not hud.tower_card.visible, "clicking empty ground closes the tower card")
 	# AF1: combat activity must not mount the removed world badge overlay.
 	check(not hud.get_property_list().any(func(p): return p.name == "graft_badges"), "graft activation badges are removed from the HUD")
-	await _click(g.cam.unproject_position(t.global_position + Vector3(0, 1.0, 0)))
+	await _click(_w(g.cam.unproject_position(t.global_position + Vector3(0, 1.0, 0))))
 	await _wait(0.4)
 	var n_towers: int = g.towers.size()
 	await _click(_c(hud.card_ui.sell_btn))   # scale-aware like every other click (ui scale run)
@@ -428,7 +439,7 @@ func _inspector_checks(g, vp: Vector2) -> void:
 			nested = it
 			break
 	if nested != null:
-		await _click(ins.tree.node_center(nested))
+		await _click(_w(ins.tree.node_center(nested)))
 		check(ins.picked_item == nested and ins.detail.get_parsed_text().contains(g.rl.rune_name(nested.rune)), "clicking a nested donor shows its details")
 		await _shot("inspector_nested")
 	# world is blocked: B does not open the merchant, a click in the world does not reach the game
@@ -529,10 +540,10 @@ func _tree_checks(g) -> void:
 		if ab.ability == "freeze":
 			freeze = ab
 	if check(freeze != null, "full inspector exposes Freeze branch"):
-		await _click(ins.tree.node_center(freeze))
+		await _click(_w(ins.tree.node_center(freeze)))
 		check(ins.picked_item == freeze, "full tree ability click selects it")
 		check(ins.detail.get_parsed_text().contains(g.rl.ability_name("ice", "freeze")), "inspector describes selected ability")
-		await _move(ins.tree.node_center(freeze.kids[0]))
+		await _move(_w(ins.tree.node_center(freeze.kids[0])))
 		await process_frame
 		check(ins.detail.get_parsed_text().contains(g.rl.rune_name("electric")), "nested donor tooltip names its source rune")
 	await _shot("structure_pick")
@@ -556,8 +567,8 @@ func _passive_checks(g) -> void:
 	await _wait(0.1)
 	var ring = hud.tower_ring
 	check(ring.passive_slots.size() == 1, "rare tower has one passive drop slot")
-	var screen: Rect2 = hud.root.get_viewport_rect()
-	var base_y: float = g.cam.unproject_position(tower.global_position).y
+	var screen: Rect2 = hud.ui_rect()
+	var base_y: float = _w(g.cam.unproject_position(tower.global_position)).y
 	for passive_slot in ring.passive_slots:
 		check(screen.encloses(passive_slot.get_global_rect()) and passive_slot.get_global_rect().position.y > base_y, "passive drag targets below tower inside viewport")
 	await _move(_c(hud.armory_slots[0]))
@@ -580,7 +591,7 @@ func _passive_checks(g) -> void:
 	check(g.remove_passive(tower, 0, 1), "prepare passive world drag")
 	g.select_tower(null)
 	await _wait(0.1)
-	await _drag(_c(hud.armory_slots[1]), g.cam.unproject_position(tower.global_position + Vector3(0, 0.7, 0)))
+	await _drag(_c(hud.armory_slots[1]), _w(g.cam.unproject_position(tower.global_position + Vector3(0, 0.7, 0))))
 	await _wait(0.1)
 	check(tower.passives[0] != null and tower.passives[0].passive == "expanse" and g.armory[1] == null, "passive armory drag equips on the world tower")
 	check(not hud.inv_slots[0].can_drop.call({"src": "armory", "node": {"passive": "expanse", "tier": 3}}), "rune grid rejects armory passives")
@@ -654,14 +665,14 @@ func _merchant_checks(g, vp: Vector2) -> void:
 		g.cam_rig.snap_now()
 		await _wait(0.15)
 		var before: int = g.towers.size()
-		await _drag(_c(hud.armory_slots[body_idx]), g.cam.unproject_position(g.cell_world(place)))
+		await _drag(_c(hud.armory_slots[body_idx]), _w(g.cam.unproject_position(g.cell_world(place))))
 		check(g.towers.size() == before + 1 and g.armory[body_idx] == null, "armory body drag places tower")
 	var stall: Array = g.merchants.castle.cell
 	var cell := Vector2i(int(stall[0]), int(stall[1]))
 	g.cam_rig.focus(g.cell_world(cell))
 	g.cam_rig.snap_now()
 	await _wait(0.1)
-	await _click(g.cam.unproject_position(g.cell_world(cell) + Vector3(0, 0.15, 0)))
+	await _click(_w(g.cam.unproject_position(g.cell_world(cell) + Vector3(0, 0.15, 0))))
 	await _wait(0.35)
 	check(panel.is_open and panel.merchant_id == "castle", "stall world click opens castle merchant")
 	# Discover real traveling stock: castle intentionally sells common base towers and packs.
@@ -698,14 +709,23 @@ func _merchant_checks(g, vp: Vector2) -> void:
 		var stones_before: int = g.stones
 		await _click(_c(body_card))
 		check(g.armory.count(null) == armory_before - 1 and g.inventory.count(null) == runes_before and is_equal_approx(g.mana, mana_before) and g.stones == stones_before - int(body_offer.price), "one body purchase goes directly to armory and spends stones only")
+	# AV5: the castle sells no packs; packs are bought from a traveling merchant (a pack fixture on the castle cell)
 	hud.open_merchant("castle")
+	await _wait(0.2)
+	check(panel.pack_cards().is_empty(), "castle merchant shows no packs")
+	var castle_cell: Vector2i = g.map.castle
+	var pack_id := "ui_pack_merchant"
+	g.merchants.traveling[pack_id] = {"id": pack_id, "cell": [castle_cell.x, castle_cell.y], "discovered_wave": 0, "expires_wave": 999,
+		"offers": [{"id": "ui_pack", "type": "pack", "pack": {"kind": "passive_wild", "size": "large", "quality": "uncommon"}, "price": 8, "currency": "stones", "sold": false}]}
+	g.stones = maxi(g.stones, 100)
+	hud.open_merchant(pack_id)
 	await _wait(0.35)
 	var offer = null
-	for row in g.merchants.offers_for("castle"):
+	for row in g.merchants.offers_for(pack_id):
 		if row.type == "pack" and not row.sold:
 			offer = row
 			break
-	if not check(offer != null, "castle has a pack offer"):
+	if not check(offer != null, "traveling merchant has a pack offer"):
 		return
 	# Scroll to the pack button through the actual scroll container before synthesizing a click.
 	var buy_button: Control = panel.buttons[str(offer.id)]
@@ -722,7 +742,7 @@ func _merchant_checks(g, vp: Vector2) -> void:
 	var counts: Dictionary = preload("res://scripts/packs.gd").data().sizes[offer.pack.size]
 	check(stage.cards.size() == int(counts.shown), "pack stage shows N cards", str(stage.cards.size()))
 	check(stage.revealed == int(counts.shown), "pack stage flips every card")
-	var vr: Rect2 = stage.get_viewport_rect()
+	var vr: Rect2 = g.hud.ui_rect() if g != null else stage.get_viewport_rect()
 	check(stage.get_global_rect().size.is_equal_approx(vr.size), "pack stage dim covers the viewport", str(stage.get_global_rect()))
 	check(vr.encloses(stage.counter.get_global_rect()), "pack stage counter inside viewport", str(stage.counter.get_global_rect()))
 	check(stage.confirm.text == preload("res://ui/i18n.gd").t("pack_discard"), "pack confirmation only asks to discard choices")
@@ -748,10 +768,9 @@ func _merchant_checks(g, vp: Vector2) -> void:
 	# A second purchase verifies Esc cannot silently consume an unresolved paid pack.
 	hud.open_merchant()
 	await _wait(0.35)
-	for row in g.merchants.offers_for("castle"):
-		if row.type == "pack" and not row.sold:
-			g.merchants.buy_offer("castle", str(row.id))
-			break
+	g.merchants.traveling[pack_id].offers.append({"id": "ui_pack_2", "type": "pack", "pack": {"kind": "passive_wild", "size": "small", "quality": "common"}, "price": 8, "currency": "stones", "sold": false})
+	g.stones = maxi(g.stones, 100)
+	g.merchants.buy_offer(pack_id, "ui_pack_2")
 	g.changed.emit()
 	await _wait(0.1)
 	await _key(KEY_ESCAPE)
@@ -777,9 +796,8 @@ func _panel_checks(g, vp: Vector2) -> void:
 	check(not hud.panel_collapsed and hud.current_tab == "craft", "Craft tab opens its panel")
 	var r: Rect2 = panel.get_global_rect()
 	check(_inside(r, Rect2(Vector2.ZERO, vp)), "side panel stays inside viewport", str(r))
-	if vp.is_equal_approx(Vector2(1920, 1080)):
-		check(r.position.is_equal_approx(Vector2(1292, V8.PANEL_TOP)) and is_equal_approx(r.size.x, 604.0), "v8 panel geometry is exactly x1292 at the shared top width604", str(r))
-	check(r.size.y <= 980.0, "side panel is at most 980 pixels high")
+	check(r.position.is_equal_approx(Vector2(vp.x - hud.PANEL_W - 24.0, V8.PANEL_TOP)) and is_equal_approx(r.size.x, float(hud.PANEL_W)), "v8 panel at the right edge, shared top, width604 (design space)", str(r))
+	check(r.size.y <= vp.y - V8.PANEL_TOP - 24.0 + 0.5, "side panel fits the design height", str(r))
 	var freed: Vector2 = r.get_center()
 	await _click(_c(hud.tabs.craft))
 	await _wait(0.3)

@@ -100,7 +100,15 @@ func fill_armory(g: Object, full: bool) -> void:
 	g.armory.clear()
 	g.armory.resize(g.ARMORY_SIZE)
 	if full:
-		g.armory.fill({"passive": "echo", "tier": 1})
+		# AV2 / AV11: "full" = every unlocked cell of both kinds (passives first, then tower bodies); the shared
+		# array's remaining cells stay empty, as in real play
+		var i := 0
+		for _p in int(g.armory_unlocked.passive):
+			g.armory[i] = {"passive": "echo", "tier": 1}
+			i += 1
+		for _b in int(g.armory_unlocked.tower):
+			g.armory[i] = {"tower": "volley", "rarity": "common", "rolls": preload("res://scripts/towers.gd").roll_stats(0, i, "common")}
+			i += 1
 	g.store.invalidate_armory()
 
 

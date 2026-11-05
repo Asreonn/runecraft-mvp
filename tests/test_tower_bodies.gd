@@ -69,11 +69,16 @@ func run(g, t) -> void:
 	# Defensive overflow case: stale imported slot counts must not silently discard items.
 	# Current authored rarity slots never decrease on a valid equal-or-higher upgrade.
 	t.fill_armory(g, true)
-	g.armory[0] = _body("volley", "legendary")
+	# AV2 / AV11: passives and bodies have their own capacity, so the excess passives need passive room
+	var body_at: int = int(g.armory_unlocked.passive)          # the fixture's first body cell
+	g.armory[body_at] = _body("volley", "legendary")
 	tower.passives = [{"passive": "echo", "tier": 1}, {"passive": "harvest", "tier": 2}, {"passive": "momentum", "tier": 3}, {"passive": "expanse", "tier": 4}]
 	snapshot = g.serialize()
-	t.check(not g.use_tower_body(0, cell) and g.serialize() == snapshot, "overflow exceeding consumed item slot refused atomically")
+	t.check(not g.use_tower_body(body_at, cell) and g.serialize() == snapshot, "overflow exceeding passive room refused atomically")
+	g.armory[0] = null
+	snapshot = g.serialize()
+	t.check(not g.use_tower_body(body_at, cell) and g.serialize() == snapshot, "one passive cell is not enough for two excess passives")
 	g.armory[1] = null
-	t.check(g.use_tower_body(0, cell), "overflow can use freed body slot plus free inventory slot")
-	t.check(tower.passives.size() == 2 and g.armory[0] == {"passive": "momentum", "tier": 3} and g.armory[1] == {"passive": "expanse", "tier": 4}, "excess passives return intact in slot order")
+	t.check(g.use_tower_body(body_at, cell), "overflow fits once two passive cells are free")
+	t.check(tower.passives.size() == 2 and g.armory[0] == {"passive": "momentum", "tier": 3} and g.armory[1] == {"passive": "expanse", "tier": 4}, "excess passives return intact in slot order", str(g.armory.slice(0, 3)) + " " + str(tower.passives))
 	t.finish()

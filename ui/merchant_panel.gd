@@ -103,13 +103,13 @@ func setup(h) -> void:
 	product_sections.rune.add_child(_rune_catalogue)
 	_rune_catalogue.set_meta("catalogue_kind", "rune")
 	_castle_sections.append(_rune_catalogue)
-	product_grids.rune = _grid(product_sections.rune, "RuneSingles", 7)
-	product_grids.passive = _grid(product_sections.rune, "PassiveSingles", 3)
-	_tower_catalogue = _grid(product_sections.body, "Towers3x2", 3)
+	product_grids.rune = _grid(product_sections.rune, "RuneSingles", 8)
+	product_grids.passive = _grid(product_sections.rune, "PassiveSingles", 4)
+	_tower_catalogue = _grid(product_sections.body, "Towers3x2", 4)   # AV7: four narrow cards a row
 	singles = _tower_catalogue
 	singles.set_meta("catalogue_kind", "body")
 	_castle_sections.append(singles)
-	product_grids.body = _grid(product_sections.body, "TowerSingles", 3)
+	product_grids.body = _grid(product_sections.body, "TowerSingles", 4)
 	body_offers = product_grids.body
 	for cls in Towers.data().classes:
 		var item := {"tower": cls, "rarity": "common", "rolls": {"attack": 1.0, "power": 1.0, "range_add": 0.0}}
@@ -155,7 +155,7 @@ func _grid(section: Control, grid_name: String, columns: int) -> GridContainer:
 	var grid := GridContainer.new()
 	grid.name = grid_name
 	grid.columns = columns
-	grid.add_theme_constant_override("h_separation", 12)
+	grid.add_theme_constant_override("h_separation", 8)          # 4 cards × 132 + 3 gaps = 552
 	grid.add_theme_constant_override("v_separation", 12)
 	section.add_child(grid)
 	return grid
@@ -194,18 +194,18 @@ func _layout_stock() -> void:
 		grid.add_theme_constant_override("v_separation", card_gap)
 	# Three native tower cards consume 528px; horizontal spacing must fit 552px.
 	for grid in [product_grids.rune, _rune_catalogue.get_node("MerchantRunes7")]:
-		grid.add_theme_constant_override("h_separation", rune_gap)
+		grid.add_theme_constant_override("h_separation", 5)        # 8 runes × 64 + 7 gaps fit the 552 px panel
 		grid.add_theme_constant_override("v_separation", rune_gap)
 	# One card width for every big card (user, 2026-11-04: "bring the towers and the other individual items to the same
 	# size, and the small packs bigger"): tower cards, packs and single passives share width W, three per row; W is
 	# the largest that fits the panel's height (80 % UI: big cards; 100 %: smaller, never scrolling).
 	for kind in ["tower_pack", "rune_pack"]:
-		product_grids[kind].columns = 3
-		product_grids[kind].add_theme_constant_override("h_separation", 12)
+		product_grids[kind].columns = 4
+		product_grids[kind].add_theme_constant_override("h_separation", 8)
 		product_sections[kind].custom_minimum_size.x = 0
 	var room: float = hud.ui_rect().size.y - V8.PANEL_TOP - 24.0 - 2.0 * 26.0 - 4.0
-	var width := 176.0
-	for w in [176.0, 168.0, 160.0, 152.0, 144.0, 136.0, 128.0, 120.0, 112.0, 104.0, 96.0]:
+	var width := 132.0
+	for w in [132.0, 128.0, 124.0, 120.0, 112.0, 104.0, 96.0]:
 		width = w
 		_size_cards(w)
 		if _contents.get_combined_minimum_size().y <= room:
@@ -380,7 +380,7 @@ func refresh() -> void:
 				button = card
 				product_grids[str(offer.type)].add_child(button)
 			button.pressed.connect(func():
-				var destination: int = hud.game.inventory.find(null) if offer.type == "rune" else hud.game.armory.find(null)
+				var destination: int = hud.game.first_free_inv() if offer.type == "rune" else hud.game.armory.find(null)
 				if ms.buy_offer(merchant_id, id):
 					if offer.type != "pack":
 						hud.animate_purchase(hud.game.inventory[destination] if offer.type == "rune" else hud.game.armory[destination], button)

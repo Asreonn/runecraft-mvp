@@ -173,8 +173,11 @@ func _draw() -> void:
 	if drop_t > 0.01 or bad_t > 0.01:          # square rune light around a slot that can (or cannot) take the drag
 		var a := maxf(drop_t, bad_t) * (0.55 + 0.25 * sin(pulse * 6.0))
 		draw_texture_rect(UISkin.tex("slot5_glow_bad" if bad_t > drop_t else "slot5_glow"), r.grow(r.size.x * 0.25), false, Color(1, 1, 1, a))
-	draw_style_box(_box(st), r)
+	# slot15 layers (user, 2026-11-05): background (full cell) → grade light (full cell, under the rim) → icon →
+	# frame (same outer size, centre empty) on top.
+	draw_texture_rect(UISkin.tex("slot15_bg"), r, false)
 	var well := r.grow(-r.size.x * 5.0 / 64.0)
+	var framed := false
 	if glyph != null:
 		var gs := size.x * 0.56
 		var gr := Rect2(r.get_center() - Vector2(gs, gs) * 0.5, Vector2(gs, gs))
@@ -185,7 +188,8 @@ func _draw() -> void:
 	elif node != null and not conceal:
 		# the frame is a separate top layer: the grade light / icon stay behind it, never over the rim (user, 2026-11-04);
 		# graft marks and the tier numeral still sit above the frame
-		Icon.draw(self, well, node, game, dim, hover_t, func() -> void: draw_style_box(_frame_box(st), r))
+		Icon.draw(self, well, node, game, dim, hover_t, func() -> void: _frame(st, r), r)
+		framed = true
 	elif locked:
 		var ls := minf(22.0, size.x * 0.4)
 		draw_texture_rect(UISkin.tex("icon_lock"), Rect2(r.get_center() - Vector2(ls, ls) * 0.5, Vector2(ls, ls)), false, Color(1, 1, 1, 0.55))
@@ -194,6 +198,8 @@ func _draw() -> void:
 		var fs := 22 if hint.length() <= 1 else 12
 		var ts := f.get_string_size(hint, HORIZONTAL_ALIGNMENT_CENTER, -1, fs)
 		draw_string(f, Vector2(roundf((size.x - ts.x) * 0.5), roundf(size.y * 0.5 + fs * 0.35)), hint, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(S.TEXT_MUTED, 0.8 + 0.2 * drop_t))
+	if not framed:
+		_frame(st, r)
 	if stack_pending > 0:
 		W.badge(self, "+%d" % stack_pending, Vector2(size.x - 1, size.y - 16), "badge8")
 	if stack_existing > 0:
@@ -201,15 +207,11 @@ func _draw() -> void:
 
 
 static var _boxes: Dictionary = {}
-static var _frames: Dictionary = {}
 
-func _frame_box(st: String) -> StyleBox:
-	if not _frames.has(st):
-		var b = UISkin.box("slot5_" + st, Vector4(12, 12, 12, 12))
-		b.draw_center = false
-		_frames[st] = b
-	return _frames[st]
-
+## The frame is exported at the cell's full size (128 board, 2x of 64), so it is stretched as one picture into the cell:
+## a nine-slice with 12 px margins drew the 15 px band about twice as thick and covered the icon's grade bead (AV10).
+func _frame(st: String, r: Rect2) -> void:
+	draw_texture_rect(UISkin.tex("slot15_frame_" + st), r, false)
 
 
 func _box(st: String) -> StyleBox:

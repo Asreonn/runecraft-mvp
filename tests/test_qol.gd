@@ -67,7 +67,7 @@ func _shopping(t) -> void:
 		var stones: int = g.stones
 		t.check(m.buy_offer("castle", "qol_pack") and g.stones == stones - 80, "pack pays once: " + size)
 		var kept: int = 1 if size == "small" else 2
-		t.check(m.reserved_slots() == kept and g.armory_free_slots() == g.ARMORY_SIZE - kept, "paid choices reserve exact kept capacity: " + size)
+		t.check(m.reserved_slots() == kept and g.armory_free_slots("passive") == int(g.armory_unlocked.passive) - kept, "paid choices reserve exact kept capacity: " + size)
 		var before: Dictionary = g.serialize()
 		t.check(not m.confirm_pack([0, 0]) and g.serialize() == before, "invalid selection preserves paid options: " + size)
 		var indices: Array = [0] if kept == 1 else [0, 2]

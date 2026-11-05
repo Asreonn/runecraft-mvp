@@ -29,9 +29,14 @@ const COLOR_ID := {"fire": "ates", "ice": "buz", "electric": "elektrik", "poison
 	"hive": "kovan", "mana": "mana"}
 const ELEMENT_RUNE := {"fire": "fire", "ice": "ice", "electric": "electric", "poison": "poison", "water": "water",
 	"physical": "stone", "light": "light", "blood": "blood", "impact": "meteor", "lava": "volcano", "arcane": "mana"}
-const INV_SIZE := 24
+const INV_SIZE := 24                   # rune cells (user 2026-11-05: the 8 added rune cells removed again); `inv_unlocked` stays generic
 # Placeholder capacity comes from shop data, independently of the rune inventory.
 var ARMORY_SIZE: int = int(Packs.data().get("armory", {}).get("size", 12))
+## Lockable cells (user, 2026-11-05: "the last 8 of everything locked, openable by other means later"). A bag's
+## cells past its unlocked count show the sealed look and never receive items; unlock_slots() is the one hook.
+var inv_unlocked: int = int(Packs.data().get("inventory", {}).get("unlocked", INV_SIZE))
+var armory_unlocked: Dictionary = (Packs.data().get("armory", {}).get("unlocked", {"tower": 99, "passive": 99}) as Dictionary).duplicate()
+var ARMORY_PER_KIND: int = int(Packs.data().get("armory", {}).get("per_kind", 99))
 
 signal changed
 
@@ -866,7 +871,7 @@ func can_place(c: Vector2i) -> bool:
 func buy_base_tower_reason(cls: String) -> String:
 	if not Towers.data().classes.has(cls):
 		return "merchant_invalid"
-	if armory_free_slots() < 1:
+	if armory_free_slots("tower") < 1:
 		return "merchant_full"
 	if stones < tower_cost():
 		return "merchant_stones"
@@ -1089,7 +1094,7 @@ func sell_tower(t) -> bool:
 	if store.free_slots() < (1 if t.rune != null else 0):
 		notify(T.t("msg_inv_full"))
 		return false
-	if armory_free_slots() < returns:
+	if armory_free_slots("passive") < returns:
 		notify(T.t("merchant_full"))
 		return false
 	for p in t.passives:
@@ -1339,12 +1344,32 @@ func armory_put(item) -> bool:
 	return _done(store.put_armory(item))
 
 
-func armory_free_slots() -> int:
-	return store.free_armory_slots()
+func armory_free_slots(kind: String = "") -> int:
+	return store.free_armory_slots(kind)
 
 
 func inv_free_slots() -> int:
 	return store.free_slots()
+
+
+## bag: "inv" | "tower" | "passive". Raises the usable cell count of that bag (clamped to its size).
+func unlock_slots(bag: String, n: int) -> void:
+	if bag == "inv":
+		inv_unlocked = clampi(inv_unlocked + n, 0, INV_SIZE)
+	elif armory_unlocked.has(bag):
+		armory_unlocked[bag] = clampi(int(armory_unlocked[bag]) + n, 0, ARMORY_PER_KIND)
+	changed.emit()
+
+
+func inv_open(i: int) -> bool:
+	return i >= 0 and i < inv_unlocked
+
+
+func first_free_inv() -> int:
+	for i in mini(inv_unlocked, inventory.size()):
+		if inventory[i] == null:
+			return i
+	return -1
 
 
 func all_items() -> Array:
@@ -1481,7 +1506,7 @@ func passive_pack_cost() -> int:
 func buy_passive_pack() -> bool:
 	# Public bot API: a small common wild pack, with its first choice kept automatically.
 	var cost := passive_pack_cost()
-	if stones < cost or armory_free_slots() < 1 or not merchants.pending.is_empty():
+	if stones < cost or armory_free_slots("passive") < 1 or not merchants.pending.is_empty():
 		return false
 	var pack := {"kind": "passive_wild", "size": "small", "quality": "common"}
 	var options := Packs.generate(seed_value, passive_pack_serial, pack, towers)
@@ -1511,9 +1536,8 @@ func can_use_tower_body(idx: int, c: Vector2i) -> bool:
 	for i in range(slots, t.passives.size()):
 		if t.passives[i] != null:
 			back += 1
-	var used: int = armory.size() - armory.count(null)
-	var reserved: int = merchants.reserved_slots()
-	return back == 0 or used - 1 + back + reserved <= ARMORY_SIZE
+	# excess passives return to the passive cells (AV2 / AV11 per-kind capacity); the consumed body frees a cell too
+	return back == 0 or back <= mini(store.free_armory_slots("passive"), armory.count(null) + 1 - merchants.reserved_slots())
 
 
 func use_tower_body(idx: int, c: Vector2i) -> bool:

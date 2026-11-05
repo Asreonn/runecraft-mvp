@@ -2,12 +2,14 @@ extends Node2D
 ## Seeded stone decals laid over a surface, never tiled (user, 2026-11-04):
 ## - cracks on the brick buttons ("add varied cracks to the buttons, like the moss");
 ## - moss in the joints between the frame bricks ("smaller, between the bricks, maybe hanging; design the vertical
-##   and the horizontal separately"): Penpot sprites rcui / moss14_h_* (top band, some hanging) and moss14_v_* (side
+##   and the horizontal separately"): Penpot sprites rcui / moss15_h_* (top band), moss15_b_* (bottom band) and moss14_v_* (side
 ##   bands), placed on the real joints of rcui / panel13_thin (ui/panel13_seams.json) mapped through the nine-slice.
 ## A Node2D so containers (the wave plaque is a PanelContainer) never lay it out; it draws in its host's coordinates.
 const UISkin := preload("res://ui/skin.gd")
 const CRACKS := ["crack13_a", "crack13_b", "crack13_c", "crack13_d"]
-const MOSS_H := ["moss14_h_1", "moss14_h_2", "moss14_h_3", "moss14_h_4", "moss14_h_5"]
+## v15 (user, 2026-11-05: "moss smaller and nicer, more top and bottom variants"): 8 small top pieces, 6 bottom ones
+const MOSS_H := ["moss15_h_1", "moss15_h_2", "moss15_h_3", "moss15_h_4", "moss15_h_5", "moss15_h_6", "moss15_h_7", "moss15_h_8"]
+const MOSS_B := ["moss15_b_1", "moss15_b_2", "moss15_b_3", "moss15_b_4", "moss15_b_5", "moss15_b_6"]
 const MOSS_V := ["moss14_v_1", "moss14_v_2", "moss14_v_3"]
 const BAND := 8.0          # frame air: the stone bands start 8 px inside the 160 board (and the panel)
 
@@ -106,6 +108,19 @@ func _moss(rng: RandomNumberGenerator, size: Vector2) -> void:
 		if tex != null:
 			var ts: Vector2 = tex.get_size() * 0.5
 			draw_texture_rect(tex, Rect2(Vector2(x - ts.x * 0.5, BAND - 6.0).round(), ts), false)   # base row on the band top
+	# bottom: fewer pieces than the top, on the bottom band's joints, resting across its lower edge
+	var bottom_joints: Array = d.get("bottom", [])
+	if size.y >= 60.0 and not bottom_joints.is_empty():
+		for i in clampi(roundi(size.x / 220.0), 1, 5):
+			var x := map_joint(float(bottom_joints[rng.randi() % bottom_joints.size()]), size.x, rng.randi() % copies_x)
+			var key := 10000 + roundi(x / 12.0)
+			if used.has(key):
+				continue
+			used[key] = true
+			var tex: Texture2D = UISkin.tex(MOSS_B[rng.randi() % MOSS_B.size()])
+			if tex != null:
+				var ts: Vector2 = tex.get_size() * 0.5
+				draw_texture_rect(tex, Rect2(Vector2(x - ts.x * 0.5, size.y - BAND - ts.y + 3.0).round(), ts), false)
 	# sides: 0–2 vertical pieces on side joints (tall panels only)
 	if size.y >= 120.0 and not side_joints.is_empty():
 		var copies_y := maxi(1, roundi((size.y - 2.0 * float(d.margin)) / natural))
