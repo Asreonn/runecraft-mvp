@@ -58,8 +58,11 @@ Bu bantta (harita 1, W16–20, aynı ~9,6 bin mana bütçe):
 1. **Doğru tarifle derin crafting açıkça üstün.** 4 kule × 3 katman sinerji, 12 basit kulenin
    **2–2,7 katı** düşman canına dayanıyor (kayıp 12–16× ↔ 6×). 3×4 sinerji ve 6×2 sinerji
    1,3–2 katı (8–12× ↔ 6×).
-2. **Avantaj DPS'ten değil davranıştan geliyor.** Sinerjili kurulumlar düşman zamanının
-   %16–24'ünü kontrol ediyor (donma %14–22); basit kurulumlarda bu sıfır.
+2. **Avantajın bir kısmı davranıştan geliyor.** Sinerjili kurulumlar düşman zamanının
+   %16–24'ünü kontrol ediyor (donma %14–22); basit kurulumlarda bu sıfır. *Düzeltme (kullanıcı
+   incelemesi):* bu tek başına açıklama değil — 4×3 sinerji 6×2 sinerjiden daha az kontrolle çok
+   daha hızlı temizliyor (223 ↔ 369–410 sn); ana rün grade'i, gerçek hasar, hedef seçimi ve tetik
+   sıklığı da etkili. 1×'te toplam hasarın eşit olması DPS'lerin eşit olduğunu göstermez.
 3. **Derinlik tek başına bir şey kazandırmıyor.** Basit tariflerle derinleşmek eşit (C 6×)
    veya daha kötü (D 4×): az kule, G5 sınırına dayanan ana rünler ve **2,7–4,4 bin mana
    harcanamıyor**.
@@ -70,9 +73,11 @@ Bu bantta (harita 1, W16–20, aynı ~9,6 bin mana bütçe):
    eşiği **~1,7 bin mana (%19) daha az harcayarak** alıyor (7.478 ↔ 9.223); bütçenin
    %21–24'ü elde kalıyor. Basit derin kurulumların harcanmayan parası ise verim değil,
    bütçeyi kullanamamaktır (daha zayıflar).
-6. **Derin katmanların çoğu hiç çalışmıyor.** Sinerji C/D'de aşı düğümlerinin yalnız
-   %25–33'ü bant boyunca tetiklendi. 3. ve 4. katmanlar (itiş, zehir) neredeyse hiç
-   tetiklenmiyor; kazanç ilk iki katmandan (zincir → ateş izi → donma) geliyor.
+6. **Derin katmanlar normal canda az tetikleniyor, bozuk değil.** Sinerji C/D'de 1×'te aşı
+   düğümlerinin %25–33'ü tetiklendi; düşman canı arttıkça pay yükseliyor (C: 3–4×'te %75–100, 6×'te
+   %100; D: 4×'te %100). Düşman çabuk ölünce derin tetiklere sıra gelmiyor. Tetiklenme payı katkı
+   büyüklüğü değildir; düğüm başına gerçek katkı ayrıca ölçülmeli (Faz 2.0) — o ayrım yapılmadan
+   derin katman güçlendirilmez.
 
 Kullanıcının güç basamaklarına göre: (1) çok basit kule güvenilir ve adil (6×); (2) tek katmanlı
 aşı burada rekabetçi değil (sinerji A 2×); (3) doğru derin crafting açıkça daha iyi ve yeni
@@ -91,8 +96,7 @@ kazandığı için oyun bu bantta hâlâ çok kolay (Faz 1.5 ile uyumlu).
   basamağı 60 Hz'de ayrıca koşulmadı.
 - Daha erken bantlarda (W6, W11) 12 aşılı sinerji kurulumları alınamıyor; erken oyun için daha
   küçük (ör. 6 düğümlü) kurulumlar ayrıca ölçülmeli.
-- Tasarım sorusu: 3.–4. katmanların hiç tetiklenmemesi tarifin mi (itiş/zehir donmuş düşmana
-  bağlı) yoksa olay bütçesinin mi sonucu? Faz 2'den önce ayrıca incelenmeli.
+- Düğüm başına katkı (hasar / kontrol) ölçülmedi; yalnız "en az bir kez tetiklendi" var.
 
 ## Tekrar
 

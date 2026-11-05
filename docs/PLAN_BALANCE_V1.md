@@ -43,6 +43,21 @@ kurulan derin tarifin avantajı **görünür** olmalı ve **yeni bir davranış*
 Öğrenme eğrisi: tek rün → tek aşı → iki destek mekanik → derin dallanan ağaç. Basit rünlerle ilk
 kamplar geçilebilmeli.
 
+**Üç denge kuralı (kullanıcı, 2026-11-05 15:4x — BA2.6 sonuçlarından sonra):**
+1. **Yanlış kombinasyon zayıf kalabilsin.** Sırf dört rün aşılandı diye bonus hasar, otomatik
+   sinerji veya gizli güçlendirme yok.
+2. **Doğru kombinasyon yeni davranış üretsin** (ör. elektrik zincirinin buz etkisini yayması); bu
+   keşifler güçlü olabilir.
+3. **Her ek katmanın gerçek bedeli olsun** (mana, tetik koşulu, azalan katsayı, fırsat maliyeti);
+   ama derin yetenek gerçekten tetiklendiğinde etkisi fark edilsin.
+
+İlke: **iyi tasarım yüksek yatırımın önüne geçebilsin; yüksek yatırım kötü tasarımı otomatik
+kurtarmasın.** Hedef: iyi kurulmuş 4 kule × 3 katman belirli durumlarda 12 sıradan kuleyi geçsin,
+ama üç kat derine indi diye otomatik kazanmasın (BA2.6 ölçümü buna yakın:
+`docs/research/balance_v1/CRAFT_TARGET.md`). Kötü tasarımın güçsüz olması doğru; oyuncunun
+**neden** güçsüz olduğunu anlayamaması yanlış (tetiklenmeyen yetenek ve koşulu görünmeli —
+arayüz kapalı olduğu için bu ayrı bir kullanıcı kararıdır).
+
 ## 2. Faz sırası
 
 ### Faz 0 — Açık hatalar, eski işler, arayüz kapanışı (Claude, şimdi)
@@ -79,11 +94,65 @@ Mevcut araçların (`tools/econ_bot.gd`, `persona_bot.gd`, `army_econ_bot.gd`, `
 Kabul: araçlar mevcut durumda çalışıp temel tabloyu üretir (`docs/research/balance_v1/BASELINE.md`),
 tam testler yeşil.
 
+### Faz 2.0 — Ön doğrulamalar ve hazırlık (Faz 2'den önce, küçük)
+Faz 1.5 + BA2.6 büyük ölçüde görevini yaptı; binlerce vakalık yeni araştırma yok. Yalnız:
+1. **Katman katkısı ayrımı** (`tools/craft_target`): aynı 4 kulede 2 ↔ 3 katman, aynı 3 kulede
+   3 ↔ 4 katman; yerleşim ve ana rün grade'leri sabit. Düğüm başına **gerçek hasar / kontrol
+   katkısı** ölçülsün (yalnız "en az bir kez tetiklendi" değil): tetiklenmiyor mu, tetikleniyor ama
+   önemsiz mi, yoksa düşman zaten öldüğü için fırsat mı bulamıyor? (BA2.6 ham verisi: derin düğüm
+   tetiklenme payı can arttıkça %25 → %100 çıkıyor; yani bozuk değil, fırsat sorunu olabilir.
+   Bu ayrım yapılmadan derin katman **güçlendirilmez**.)
+2. **Erken oyun erişimi:** W6–10 ve W11–15 için gerçekten alınabilen küçük crafting kurulumları
+   (ör. toplam 4–6 aşı düğümü) ↔ aynı bütçeyle basit kuleler. Oyuncunun W16'dan önce crafting'e
+   yönelmek için nedeni var mı?
+3. **Düşman türleri:** aynı 16 vaka hızlı / zırhlı / boss ağırlıklı karışımda (yalnız can çarpanı
+   değil). Hangi mekanik hangi tehdide karşı kazanıyor?
+4. **Ölçüm açıklaması:** DPS, temizleme süresi, hedef seçimi ve tetik sıklığı ayrı raporlansın.
+   (BA2.6'da 4×3 sinerji 6×2 sinerjiden daha az kontrolle çok daha hızlı temizledi: 223 ↔
+   369–410 sn. Avantajı "yalnız davranış" diye açıklamak eksik.)
+5. **Hazırlık (Claude):** Faz 1.5 kopyasının (`work/balance_v15`) düzeltilmiş uzman botu ve
+   ölçüm araçları ana kopyaya birleştirilir. Ayrıca **uzman politikası ölçülen iyi derin tarifi
+   (ör. 4×3 sinerji) gerçekten kullanmalı**: bugünkü uzman bot 12–16 kule ve en çok 3 aşıyla
+   kazanıyor. Yoksa zorluk derin crafting yapmayan bir "uzmana" göre ayarlanır.
+   `work/balance_final` (durdurulmuş eski Faz 2 adayı) yeni sonuçlarla karşılaştırılıp ya
+   aday olarak kullanılır ya silinir (kullanıcı kararı).
+6. **Hız:** ölçümler `--jobs 3–4` paralel; keşif 1/20 sn adımla **en az 5 tohumun ortalaması**
+   (tek koşu kaotik), kabul ve rapor sayıları 1/60.
+
 ### Faz 2 — Nihai kapsamlı denge (Codex c2, Faz 1 araçlarıyla)
 - Düşman statları, kule statları, rün statları, süreler, büyüklükler, maliyetler — hepsi.
 - Sorular: kule çoğaltmak mı rün aşılamak mı mantıklı; keşif / tüccar bulmak çok mu pahalı;
   hangi rün / sınıf / pasif hiç kâr getirmiyor; ekonomi (mana / taş akışı, harcama sinkleri).
-- Hedef: §0 zorluk tablosu + §1 güç basamakları. Her değişiklik eski → yeni ve ölçümle.
+- Hedef: §0 zorluk tablosu + §1 güç basamakları ve üç kural. Her değişiklik eski → yeni ve ölçümle.
+- **Zorluk nasıl artırılır:** düşman canını doğrudan 6× / 12× yapmak yok (bunlar yalnız test
+  eşikleri). Önce anlamlı düşman özellikleri, zor kamp bileşimleri ve farklı karşı-stratejiler
+  (hızlı akın, zırhlı ön saf, kontrol direnci olan boss, dağınık / yoğun ordu). Ekonomik ilerleme
+  eğrisi birlikte ayarlanır. Rün güç katsayıları **topluca yükseltilmez**, derinlik cezası
+  kaldırılmaz; yeni zorlukla test edilip yalnız aşırı güçlü / zayıf / hatalı mekanik hedefli düzeltilir.
+- **Kabul ölçütleri (öneri):** normal zorlukta iyi 4×3 sinerji ile 12 basit kule arasındaki fark
+  oyuncunun göreceği ölçüde (ör. aynı bantta kaçak ya da kale canı farkı) ortaya çıksın; kötü derin
+  tarif basit düzenden güçlü olmasın; simple rünlerle ilk iki kamp hâlâ geçilsin.
+- **Keşif yapıları (Overhaul v1, BB) bu dengeye dahil.** `data/structures_v1.json`'daki bütün sayılar
+  yer tutucu; Faz 2 bunları ölçümle bağlar:
+  - **Ödül büyüklüğü ilerlemeye göre ölçeklensin.** Bugün sabit +100 mana / +8 taş / G1 rün / T1
+    pasif: W16'da oyuncu ~9,7 bin mana yatırmışken önemsiz. Öneri: ödül = o noktadaki beklenen gelirin
+    bir payı (ör. N dalgalık gelir), harita / kamp indeksine bağlı rün grade'i ve pasif kademesi.
+  - **Maliyetler gerçek karar olsun ve taş fazlasını emsin.** Kabile 8 taş, mağara 30–435 mana
+    (geç oyunda önemsiz; taş 1.000+ birikiyor). Yapılar taş için ana harcama yeri adayı; Faz 2'nin
+    "harita 1 sonunda kazanılan taşın ≥ %50'si harcansın" öneri hedefi yapılarla birlikte ölçülür.
+  - **Sunak:** ×1,5 kutsamanın gerçek değeri `craft_target` ile (en iyi rün kutsanmış ↔ değil) ve
+    dört lanetin bedeli (tüccar ×1,2, aşı ücreti ×1,25, 4 kilitli yuva, kale canı ×0,8) aynı ölçekte;
+    kutsama + lanet net pozitif ama bedava olmasın.
+  - **Kervan / mağara havuzları:** Godot'suz beklenen değer hesabı (ağırlık × ödül − tuzak), mağara
+    derinliği başına risk ↔ getiri; "her zaman en dibe in" ya da "hiç girme" baskın strateji olmasın.
+  - **Yoğunluk ve keşif:** harita başına yapı sayısı / tür ağırlıkları, keşif ışığı mana maliyeti ↔
+    beklenen yapı getirisi ("keşif değer mi?" sorusunun cevabı).
+  - **Seraph / boss bilgisi** eser sistemine bağlı (kapalı); oranları eserlerle birlikte ayarlanır.
+  - **Araç:** profil botları yapıları kullanmalı (`player_session` `interact_poi` / `choose`); ortalama
+    ve uzman politikaları basit bir yapı politikası alır, acemi rastgele. Yoksa yapı ekonomisi
+    profil tablosuna hiç girmez.
+- **Oyun hızı ×2 / ×3:** büyük adım ateş izi / çağrı / kalabalıkta küçük sapma yaratıyor; alt adım
+  (≤ 1/60) ↔ kalabalık CPU bütçesi kararı (BA8, `docs/DECISIONS.md`).
 - Teslim: `docs/research/balance_v1/REPORT.md` (Türkçe, kapsamlı: her sayı, gerekçe, ölçüm,
   bilinen sınırlar), spec yaması, testler yeşil, Python paritesi.
 
@@ -94,6 +163,7 @@ tam testler yeşil.
 - Claude sonuçları değerlendirir, §0 tablosuyla karşılaştırır, kullanıcıya gönderir.
 
 ### Faz 4 — Overhaul v1 (denge sonrası; rakamlar yeni dengeye göre uyarlanır)
+Durum: beş yapı + ortak karar ekranı **uygulandı ve birleştirildi** (BB, 2026-11-05); sayıları Faz 2'de.
 Kullanıcı sırası: **önce yapılar (structure)**. v1 §8 beş keşif yapısı (Göçebe Kabile, Kadim Sunak,
 Terk Edilmiş Kervan, Gizemli Mağara, Kutsal Rün Taşı) + Seraph varyantı, v1 §2.2 kamp sonrası POI
 seçimi. Yapı arayüzleri **ekranın ortasında** açılır (sağ/sol panel değil) ve **oyunu durdurur**
