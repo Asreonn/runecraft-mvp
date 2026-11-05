@@ -9,3 +9,11 @@ func _parse_args(_args: PackedStringArray) -> Dictionary:
 func notify(text: String) -> void:
 	notification_serial += 1
 	super.notify(text)
+
+# The ordinary game schedules travel with call_deferred. A serving process must never
+# rebuild a world while idle (outside the shared Godot lock). Advance it at the next turn.
+func _next_map() -> void:
+	pass
+
+func resume_map_transition() -> void:
+	await super._next_map()

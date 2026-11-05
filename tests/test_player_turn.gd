@@ -57,4 +57,18 @@ func run(_g, t) -> void:
 		t.check(not resumed.apply(malformed).ok, "malformed request rejected " + str(malformed))
 	resumed.close()
 	await t.process_frame
+	# A persistent tool must not run the normal deferred map timer outside a turn/lock.
+	var travel = Session.new(t)
+	travel.start(3)
+	var carried_mana: float = travel.game.mana
+	var carried_stones: int = travel.game.stones
+	travel.game.wave_state = "travel"
+	travel.game._next_map.call_deferred()
+	await t.create_timer(1.1).timeout
+	t.check(travel.game.wave_state == "travel" and int(travel.game.campaign.run.map_index) == 1, "idle map victory never starts background generation")
+	await travel.turn([])
+	t.check(travel.game.wave_state == "build" and int(travel.game.campaign.run.map_index) == 2, "next player turn completes deferred map transition")
+	t.check(travel.game.mana == carried_mana and travel.game.stones == carried_stones, "map transition preserves carried wallet")
+	travel.close()
+	await t.process_frame
 	t.finish()

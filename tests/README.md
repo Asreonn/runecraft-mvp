@@ -144,3 +144,19 @@ the latter tool accepts a second, read-only script path for a prior VFX source.
 is `fixtures/camp_vfx_combat.json`. All direct Godot calls must use project-local
 XDG directories, the shared lock and timeout required by `work/locks/COMMON.md`.
 The normal `tests/run.sh` wrapper already configures XDG.
+
+
+Kalıcı oyuncu taşıma kabulü (başsız, ortak kilidi araç kendisi yönetir):
+
+```sh
+bash tools/bg.sh start player-server-check 1250 -- timeout 1200 nice -n 10 python3 tests/player_server.py --crash --out tests/artifacts/player-server-check
+bash tools/bg.sh wait player-server-check 60
+```
+
+Altı dalgada bütün gözlem alanlarını eski tekrar oynatma yolu ile karşılaştırır;
+boşta kilit, aynı süreç, gerçek çökme, eksik onay, ret, bozuk dosya ve istemci
+zaman aşımı kontrollerini de çalıştırır. Çıktı dizini yeni olmalıdır.
+Seed 3 ölçümü için `--benchmark --waves 25` eklenir; önce sunucu oturumu
+biter, sonra aynı girdiler eski yolda ölçülür. Böylece eski yolun beklemesi
+kalıcı sürecin ömür sınırını tüketmez. Her Godot çağrısının kendi sert sınırı
+vardır; bu uzun ölçümün dış `bg.sh`/`timeout` sınırını da yeterince büyük tut.

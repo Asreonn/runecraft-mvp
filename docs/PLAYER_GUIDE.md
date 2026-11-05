@@ -1,20 +1,38 @@
 # RuneCraft oyuncu turları
 
-Proje kökünden başlat:
+Proje kökünden kalıcı oturum başlat:
 
 ```sh
-bash tools/bg.sh start player 1250 -- bash tools/play_turn.sh --new --seed 3 --out tests/artifacts/my-run
+bash tools/bg.sh start player 1250 -- bash tools/play_turn.sh --serve --seed 3 --out tests/artifacts/my-run
+```
+
+`tests/artifacts/bg/player.log` içinde `PLAY_SERVER_READY` göründüğünde `tests/artifacts/my-run/observation.json` hazırdır. Oyuncu yalnız bu gözlemi okur; `keywords` oyundaki Alt sözlüğüdür. Seçimlerini bir JSON dizisine yaz ve gönder:
+
+```sh
+bash tools/play_turn.sh --send tests/artifacts/my-run tests/artifacts/my-run/actions.json
+```
+
+İstemci sonucu bekler ve dalga, kale sağlığı, mana, taş, öldürme, kaçak ve reddedilen işlem sayısını tek satırda yazar. Oyun aynı süreçte kaldığı için turlar arasında geçmiş tekrar oynatılmaz. Ortak Godot kilidi beklerken serbesttir; araç başsız ve düşük öncelikle çalışır.
+
+Dosya istemcisi artan sırayla `inbox/actions_1.json`, `actions_2.json`, … dosyalarını atomik yeniden adlandırmayla bırakır; `outbox/done_1`, … çıktıların hazır olduğunu bildirir. `--send` bunu kendisi yapar. `--timeout SANİYE` bekleme sınırını kısaltır. Süre dolarsa istek kutuda kalır; tekrar göndermeden önce ilgili `done` dosyasını kontrol et.
+
+Durdurmak için:
+
+```sh
+touch tests/artifacts/my-run/stop
 bash tools/bg.sh wait player 60
 ```
 
-`tests/artifacts/my-run/observation.json` oyuncu ekranıdır; `keywords` alanı oyundaki Alt sözlüğünü içerir. Seçimlerini bir JSON dizisine yaz, ardından devam et:
+Her turda gerçek kayıt ve günlük yazılır. Çökme sonrası aynı `--serve --out` komutu kaydı bir kez tekrar oynatıp devam eder. Temiz durdurmadan sonra önce `stop` dosyasını kaldır. Sert süreç ömrü 1200 saniyedir; dolduğunda aynı dizinden sürdürülebilir. `--load DOSYA` başka kayıttan başlatır. Kayıt dosyalarını araca bırak; değiştirilen kayıt reddedilir. Çıktılar proje içinde olmalıdır. Yeni oyunda `--lang en` veya `--lang tr` dili seçer.
+
+Eski tek turluk kullanım da sürer:
 
 ```sh
-bash tools/bg.sh start player-next 1250 -- bash tools/play_turn.sh --load tests/artifacts/my-run/save.json --actions tests/artifacts/my-run/actions.json --out tests/artifacts/my-run
+bash tools/bg.sh start player-new 1250 -- bash tools/play_turn.sh --new --seed 3 --out tests/artifacts/one-shot
+bash tools/bg.sh wait player-new 60
+bash tools/bg.sh start player-next 1250 -- bash tools/play_turn.sh --load tests/artifacts/one-shot/save.json --actions tests/artifacts/my-run/actions.json --out tests/artifacts/one-shot
 bash tools/bg.sh wait player-next 60
 ```
-
-Araç ortak kilit altında, düşük öncelikle ve süre sınırıyla başsız çalışır. `--lang en` veya `--lang tr` yeni oyunun dilini seçer. Çıktı klasörü proje içinde olmalıdır. Oyuncu yalnız `observation.json` okur; `save.json` araca bırakılır. Devam sırasında kayıt değiştirilirse araç bunu reddeder.
 
 İşlemler sırayla uygulanır. Ret nedenini `results` içinde görürsün; sonraki işlemler `not_applied` ile işaretlenir. Paket seçimi beklerken alışveriş veya dalga başlatma yapılamaz. Dalga çağrılmadıysa yapı evresi beklemez; `wait` zaman geçirir, `scout` keşif ışığı durana veya dalga sonuna kadar ilerler. Dalga başladıysa bir sonraki yapı evresinde durur. `map_won` sonrasında sonraki çağrı yeni haritaya geçer. `castle_lost` bitiştir. `simulation_cap` kaldığı yerden boş işlem dizisiyle sürdürülebilir.
 

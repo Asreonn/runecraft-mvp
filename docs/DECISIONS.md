@@ -752,3 +752,23 @@ devam maliyeti artar; her çağrının duvar saati ve simülasyon sınırı vard
 Altı dalgalık betik kabulü kör oyuncu değerlendirmesi değildir. Kör oturum yalnız
 `docs/PLAYER_GUIDE.md` ve kendi `observation.json` çıktısını okuyacaktır. GPU ve
 arayüzün görsel kabulü bu görevde yürütülmez.
+
+
+### AX — Kalıcı başsız oyuncu oturumu (2026-11-05)
+
+**Uygulama; denge kararı değil.** `tools/play_turn.sh --serve` aynı
+`player_session.gd` nesnesini turlar arasında tutar. Python gözetmeni ortak
+`godot.lock` dosyasını `flock` ile başlangıç/tekrar oynatma, tur ve kapanış
+sırasında tutar; gelen kutusunu beklerken bırakır. Sabit adım ve oyuncu
+eylem/gözlem beyaz listesi korunur. Başsız harita geçişi de yalnız sonraki
+turda, kilit altındayken yürür; boşta ertelenmiş dünya üretimi olmaz.
+
+Kayıt v8 ve günlük uzantısı v1 kalır; uzantıda isteğe bağlı `request_id`
+son tamamlanan isteği gösterir. Her yapı evresinde yerel oyun kaydı yazılır;
+atomik `save.json` gerçek serializer görüntüsünü ve günlüğü birlikte taşır.
+Gözlem ve `done` bundan sonra yayımlanır. Çökme sonrası günlük yalnız
+başlangıçta bir kez tekrar oynatılır, serializer eşitliği sınanır ve eksik
+onay yeniden oluşturulur. Disk kaydının bildirimi canlı oyun durumunu
+değiştirmez. Normal oyunun dalgalar arası kayıt kuralı ve eşyaları değişmez.
+AU'daki her turda baştan tekrar oynatma sınırı yalnız eski `--load` yolunda
+kalır. Süreç ömrü sert sınırlıdır; uzun aradan sonra aynı dizinden sürdürülebilir.

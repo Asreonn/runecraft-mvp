@@ -778,3 +778,11 @@ Kullanıcı: "Zoomout yapınca dekorasyonlar kayboluyor, onu istemiyorum; dekora
 - [~] AW1 Uzaklaşınca küçük dekorasyon gizlenmesi kaldırıldı; küçük parçalar karo içinde rastgele yer + serbest açı + %45–85 ölçek, aynı aileden 1–4 parçalık öbekler (çiçek / çalı / taş), ağaç / kaya komşusuna bakan kenarda geniş pay; karo başına ayrı tohum (harita, tüccar, kayıtlar aynı kalır) — Claude ilk uygulamayı yazdı, test / ayar / çakışma denetimleri Codex c2 `work/deco_v2/`
 
 
+
+
+## AX — Kör oyuncu tur aracını hızlandır (kullanıcı, 2026-11-05; Codex c1)
+- [x] AX1 Tek başsız süreçte kalıcı `--serve`, dosya gelen kutusu ve temiz durdurma; ortak Godot kilidi yalnız simülasyonda tutulsun.
+- [x] AX2 Süre sınırlı `--send` istemcisi ve tek satır oyuncu özeti.
+- [x] AX3 Her yapı evresinde gerçek kayıt + eylem günlüğü; çökme sonrası tek tekrar oynatma ile devam.
+- [x] AX4 Aynı oyuncu eylemleri ve sis beyaz listesi korundu; gerçek sunucu/tekrar 6/6 gözlem eşitliği, süreç öldürme ve eksik onay kurtarması, eski betik 90/90 ve CLI 8/8 geçti. Son tam Godot 9180/9180, Python 50 birim + 203 mekanik + derleyici paritesi geçti.
+- [~] AX5 Seed 3 betikli botla 1–25 dalga duvar sürelerini sunucu/tekrar karşılaştır; tam Godot/Python kabulü, Türkçe rapor ve yama.

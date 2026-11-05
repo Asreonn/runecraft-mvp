@@ -41,6 +41,7 @@ func start(seed_value: int, language: String = "en", origin: Dictionary = {}) ->
 	tree.root.add_child(game)
 	# No wall-clock frames can advance the game. tick() drives its ordinary game + projectile processors.
 	Engine.max_fps = 0
+	OS.low_processor_usage_mode = false
 
 func close() -> void:
 	if is_instance_valid(game):
@@ -212,6 +213,7 @@ func turn(actions: Array, cap: float = MAX_SECONDS, record: bool = true) -> Dict
 	elapsed = 0.0
 	stop = "build"
 	if game.wave_state == "travel":
+		game.resume_map_transition.call_deferred()
 		var deadline: int = Time.get_ticks_msec() + 30000
 		while game.wave_state == "travel" and Time.get_ticks_msec() < deadline:
 			await tree.process_frame
