@@ -1,0 +1,24 @@
+[
+  {
+    "id": "burn_softens_shred",
+    "if_target": "burn",
+    "on": "ApplyStatus:shred",
+    "effect": {
+      "pct_mult": 1.5
+    },
+    "source": "user-allowed"
+  },
+  {
+    "id": "frozen_refracts",
+    "if_target": "frozen",
+    "on": "Damage:light",
+    "effect": {
+      "retarget": {
+        "max_bounces": 2,
+        "range_tiles": 2.5,
+        "power": 0.7
+      }
+    },
+    "source": "user-allowed"
+  }
+]

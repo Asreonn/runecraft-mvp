@@ -1,6 +1,7 @@
 extends RefCounted
 const T := preload("res://ui/i18n.gd")
 const Probe := preload("res://tools/enemy_lane_probe.gd")
+const PreBA18 := preload("res://tests/fixtures/pre_ba18.gd")
 
 func run(g, t) -> void:
 	t.context = "enemy_camps"
@@ -98,6 +99,8 @@ func run(g, t) -> void:
 	var interrupted: Dictionary = g.serialize()
 	t.check(interrupted.wave == 4 and g.restore(interrupted) and camps.inspect(0).status == "waiting" and camps.inspect(0).waves_left == 1, "interrupted snapshot replays final wave without skipping camp")
 	# Full production admission: blocked lanes retain the current wave AND future reserve.
+	# Needs a first wave larger than one lane admits: the historical army (BA18 W1 has only 1-2 soldiers).
+	var legacy: Dictionary = PreBA18.use(g)
 	Probe.clear(g)
 	g.wave = 0; g.wave_state = "build"; g.start_wave()
 	var reserve: int = camps.inspect(0).total
@@ -108,6 +111,7 @@ func run(g, t) -> void:
 	t.check(g.enemies.size() > 0 and g.to_spawn.size() > 0 and g.to_spawn.size() + g.enemies.size() == all, "blocked lanes retain all wave troops")
 	t.check(camps.inspect(0).total == reserve - g.enemies.size(), "blocked camp retains later waves too")
 	Probe.clear(g)
+	PreBA18.restore(g, legacy)
 	g.to_spawn.clear(); g.spawn_gaps.clear(); g.wave_state = "build"; camps.preview(g.wave + 1)
 	var classic = load("res://scripts/game.gd").new()
 	classic.world_kind = "classic"

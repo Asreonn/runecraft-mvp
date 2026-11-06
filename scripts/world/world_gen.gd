@@ -181,7 +181,8 @@ static func generate(seed: int, w: int = 64, h: int = 64, apron: int = 6, struct
 			MapGen._place(cell, ids[rng.randi_range(0, ids.size() - 1)], false, tile.level, output, reserved, rng)
 	var pois: Array[Dictionary] = []
 	var kinds: Array[String] = ["merchant", "chest", "event"]
-	var poi_target := rng.randi_range(6, 14)
+	var poi_cfg: Dictionary = preload("res://scripts/world/world_rules.gd").config().get("poi", {})
+	var poi_target: int = rng.randi_range(int(poi_cfg.get("count_min", 6)), int(poi_cfg.get("count_max", 14)))
 	var poi_cells: Dictionary = {}
 	for i in range(poi_target):
 		var region: Dictionary = regions[i % regions.size()]

@@ -1,7 +1,9 @@
 extends RefCounted
+const PreBA18 := preload("res://tests/fixtures/pre_ba18.gd")
 const Probe := preload("res://tools/camp_wave_probe.gd")
 
 func run(g, t) -> void:
+	var legacy: Dictionary = PreBA18.use(g) # historical-army regression (BA18 locked data has its own contracts)
 	t.context = "army_waves"
 	# AN9 baseline is a composition/cadence contract; campaign threat is tested separately.
 	var ramp: Dictionary = g.campaign.cfg.ramp.duplicate(true)
@@ -37,4 +39,5 @@ func run(g, t) -> void:
 	g.spec.waves.initial_hp_mult = live_initial_hp
 	g.camps.preview(g.wave + 1)
 	g.campaign.cfg.ramp = ramp
+	PreBA18.restore(g, legacy)
 	t.finish()

@@ -53,9 +53,10 @@ class Layout15Tests(unittest.TestCase):
         q,s=C.quote([simple])
         self.assertEqual(q,40)
         q,s=C.quote([simple,simple])
-        self.assertEqual(q,83) # Native round(40*1.08) second purchase.
+        second=40+round(40*json.loads((ROOT/'data/rune_mechanics_v1.json').read_text())['economy']['shop']['rune_price_growth'])
+        self.assertEqual(q,second) # Native round(40*growth) second purchase (growth is balance data, BA18 1.09).
         n=dict(rune='fire',grade=2,grafts={})
-        self.assertEqual(C.quote([n]),(93,dict(runes=83,combine=10,grafts=0)))
+        self.assertEqual(C.quote([n]),(second+10,dict(runes=second,combine=10,grafts=0)))
         graft=dict(rune='fire',grade=1,grafts={'fire_hit':[dict(rune='stone',grade=1,grafts={},pick='stone_hit')]})
         self.assertEqual(C.quote([graft])[0],100)
 

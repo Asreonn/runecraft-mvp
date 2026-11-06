@@ -341,6 +341,7 @@ func compile_recipe(text_or_node: Variant) -> Dictionary:
 	var ops := _compile_node(root, 0, 1.0, "", "", "r", rejected, notes)
 	if model() == "v2":
 		_widen(ops)
+	_host_grade_scale(ops, int(root.grade))
 	_area_balance(ops)
 	_apply_blessings(ops, root)
 	_plan_event(ops)
@@ -393,6 +394,27 @@ func _apply_blessings(ops: Array, root: Dictionary) -> void:
 				_blessing_params(op.params, op.depth == 0 and root.get("blessed", false))
 				break                         # union of marked subtrees, never factor^depth
 
+
+## BA18 B: grafted damage-class numbers x (1 + k·max(0, host grade − donor grade)); twin of resolver._host_grade_scale.
+func _host_grade_scale(ops: Array, host_grade: int) -> void:
+	var k := float(spec.coefficients.get("host_grade_scale", 0.0))
+	if k == 0.0:
+		return
+	for op in ops:
+		if int(op.depth) > 0:
+			var m := 1.0 + k * maxi(0, host_grade - int(op.grade))
+			if m != 1.0:
+				_mul_damage(op.params, m)
+		for children in op.slots.values(): _host_grade_scale(children, host_grade)
+
+func _mul_damage(params: Dictionary, m: float) -> void:
+	var dmg: Array = spec.coefficients.damage_params
+	for n in params:
+		var v = params[n]
+		if (v is int or v is float) and n in dmg:
+			params[n] = v * m
+		elif n == "native" and v is Array:
+			for o in v: _mul_damage(o, m)
 
 ## AO6: applied exactly once after graft depth/width; twin of resolver._area_balance.
 func _area_balance(ops: Array) -> void:

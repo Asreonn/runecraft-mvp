@@ -27,8 +27,9 @@ func run(game, t) -> void:
 	game._waves(0.05)
 	t.check(absf(game.mana - before - reward) < 1e-7, "clear reward cannot pay twice")
 	t.check(game.wave_clear_reward(25) > reward and reward > game.wave_clear_reward(1), "clear reward grows with wave")
-	t.check(game.economy.tower_cost(1000) == 40, "tower price capped at five times base without overflow")
+	var shop: Dictionary = game.spec.economy.shop
+	t.check(game.economy.tower_cost(1000) == int(round(float(shop.tower_cost_base) * float(shop.tower_price_max_mult))), "tower price capped at tower_price_max_mult x base without overflow")
 	game.economy.rune_buys["fire"] = 1000.0
-	t.check(game.rune_cost("fire") == 80, "shop capped at twice base")
+	t.check(game.rune_cost("fire") == int(round(40.0 * float(shop.rune_price_max_mult))), "shop capped at rune_price_max_mult x base")
 	t.check(is_equal_approx(game.rl.graft_fee(2), 20.0) and is_equal_approx(game.rl.graft_fee(3), 26.0), "first graft fees remain 20 and 26")
 	t.finish()

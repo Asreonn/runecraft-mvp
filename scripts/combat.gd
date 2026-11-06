@@ -152,7 +152,22 @@ func no_spread_gen() -> int:
 	return int(BUD.max_generation_hard) if v2 else int(BUD.max_generation)
 
 
+## Classification belongs to one delivery, never to the root budget. Overflow remains a
+## shield_hit delivery: HP loss must not unlock its negative-status grafts midway through it.
+func _delivery_ctx(ctx: Dictionary, target) -> Dictionary:
+	var delivery := ctx.duplicate(false)
+	delivery["hit_event"] = "shield_hit" if target.shield > 0.0 else "hp_hit"
+	delivery["hit_target"] = target.eid
+	return delivery
+
+
+func _shield_delivery(e, ctx: Dictionary) -> bool:
+	return e.shield > 0.0 or (ctx.get("hit_event", "") == "shield_hit" and int(ctx.get("hit_target", -1)) == e.eid)
+
+
 func run_event(ops: Array, target, pos: Vector2, ctx: Dictionary) -> void:
+	if target != null:
+		ctx = _delivery_ctx(ctx, target)
 	if ctx.get("echo", false):
 		count("echo.requested_event")
 		if Towers.walk(ops).any(func(o): return int(o.get("depth", 0)) > 0):
@@ -201,9 +216,10 @@ func apply_payload(payload: Array, e, ctx: Dictionary, event_pos: Variant = null
 	if (not e.alive and float(ctx.event_damage) <= 0.0 and not has_positional) or int(ctx.budget.left) <= 0:
 		return
 	ctx.budget.left = int(ctx.budget.left) - 1
+	ctx = _delivery_ctx(ctx, e)
+	var refract := _retarget_interaction(payload, e, ctx)
 	# The compiler already scheduled this event. A local reaction queue lets a pre-damage threshold
 	# emit after the enclosing hit settles, including its actual damage on a lethal hit.
-	ctx = ctx.duplicate(false)
 	ctx["converters"] = payload.filter(func(o): return o.family == "ManaSiphon")
 	var owns_queue := not ctx.has("reaction_queue")
 	if owns_queue:
@@ -212,6 +228,9 @@ func apply_payload(payload: Array, e, ctx: Dictionary, event_pos: Variant = null
 	var before := damage_real
 	for o in payload:
 		if not e.alive and o.family != "ManaSiphon" and not _positional_field(o, ctx):
+			continue
+		if _shield_delivery(e, ctx) and o.family in ["ApplyStatus", "ForceMove"]:
+			count("shield.blocked_status" if o.family == "ApplyStatus" else "shield.blocked_push")
 			continue
 		graft_trigger(o, e, ctx)
 		if intent_measure: ctx["intent_uid"] = str(o.uid)
@@ -251,6 +270,41 @@ func apply_payload(payload: Array, e, ctx: Dictionary, event_pos: Variant = null
 	if owns_queue:
 		var dealt := damage_real - before
 		settle_reactions(ctx, dealt + float(ctx.event_damage), maxf(0.0, dealt - float(ctx.conv.real)))
+
+	if not refract.is_empty():
+		propagate(refract, payload.filter(func(o): return o.family != "CreateGroundField"), e, e.tile_pos(), ctx)
+
+
+func _retarget_states(carry: Array, ctx: Dictionary) -> Array:
+	var out: Array = []
+	for id in ctx.budget.get("interaction_retargets", {}):
+		if carry.any(func(o): return o.family + ":" + str(o.params.get("element", "")) == INTER[id].on):
+			out.append(ctx.budget.interaction_retargets[id])
+	return out
+
+
+func _interaction_target(e, status: String) -> bool:
+	return game.now < e.frozen_until if status == "frozen" else e.has(status)
+
+
+## One mutable allowance per root budget, shared by pierce and all descendant contexts.
+func _retarget_interaction(payload: Array, e, ctx: Dictionary) -> Dictionary:
+	for row in INTER.values():
+		var effect: Dictionary = row.effect
+		if not effect.has("retarget"):
+			continue
+		if not payload.any(func(o): return o.family + ":" + str(o.params.get("element", "")) == row.on):
+			continue
+		var states: Dictionary = ctx.budget.get("interaction_retargets", {})
+		ctx.budget["interaction_retargets"] = states
+		if not states.has(row.id):
+			states[row.id] = {"left": maxi(0, int(effect.retarget.max_bounces)), "visited": {}, "busy": false}
+		var state: Dictionary = states[row.id]
+		state.visited[e.eid] = true
+		if state.busy or int(state.left) <= 0 or not _interaction_target(e, row.if_target) or int(ctx.gen) >= int(BUD.max_generation_hard):
+			return {}
+		return {"uid": "interaction:" + str(row.id), "rune": "", "grade": 1, "depth": 0, "abilities": [], "family": "ChainTransfer", "params": {"hops": state.left, "power": clampf(float(effect.retarget.power), 0.0, 1.0), "interaction": row.id, "range": maxf(0.0, float(effect.retarget.range_tiles))}, "slots": {}, "verb": "kırılır"}
+	return {}
 
 
 func _audit(e, real: float, converted: float) -> void:
@@ -374,29 +428,9 @@ func intent_actor(e) -> Dictionary:
 	return intent_actors[e.eid]
 
 
-func deal(e, amount: float, element: String, ctx: Dictionary) -> void:
-	if not e.alive or amount <= 0.0:
+func _resolve_converters(e, real: float, ctx: Dictionary) -> void:
+	if real <= 0.0:
 		return
-	var armor: float = e.armor
-	for v in e.get_all("shred"):
-		armor -= float(v.pct)
-	amount *= 1.0 - maxf(0.0, armor)
-	for v in e.get_all("lit"):
-		amount *= 1.0 + float(v.pct)
-	if element == "electric" and e.has("wet"):
-		amount *= float(INTER.wet_conducts.effect.damage_mult)
-		if intent_measure: count("intent.wet_electric_bonus")
-	damage_total += amount
-	count("dmg." + element, amount)
-	count("tower.%d" % int(ctx.tower), amount)
-	var real := minf(amount, maxf(e.hp, 0.0))       # damage that actually removed HP (no overkill)
-	count("real." + element, real)
-	if intent_measure:
-		count("intent.real.tower.%d" % int(ctx.tower), real)
-		count("intent.real.origin." + ("field" if intent_field_depth > 0 else str(ctx.get("intent_origin", "direct"))), real)
-		count("intent.real.uid." + str(ctx.get("intent_uid", "unattributed")), real)
-	damage_real += real
-	# Each HP hit converts once. Marks earn only on their own victim, never neighbours.
 	var candidates: Dictionary = {}
 	var siphons: Array = ctx.get("converters", [])
 	if siphons.is_empty() and ctx.get("converter") != null:
@@ -418,6 +452,60 @@ func deal(e, amount: float, element: String, ctx: Dictionary) -> void:
 		count("conv.hp", real)
 	if audit_conv:
 		_audit(e, real, real if best != null else 0.0)
+
+
+func deal(e, amount: float, element: String, ctx: Dictionary, armor_bypass: float = 0.0) -> void:
+	if not e.alive or amount <= 0.0:
+		return
+	amount *= 1.0 - e.effective_armor() * (1.0 - clampf(armor_bypass, 0.0, 1.0))
+	var lit := 0.0
+	for v in e.get_all("lit"):
+		if float(v.get("left", 1.0)) > 0.0: lit = maxf(lit, float(v.pct))
+	amount *= 1.0 + lit
+	if element == "electric" and e.has("wet"):
+		amount *= float(INTER.wet_conducts.effect.damage_mult)
+		if intent_measure: count("intent.wet_electric_bonus")
+	damage_total += amount
+	count("dmg." + element, amount)
+	count("tower.%d" % int(ctx.tower), amount)
+
+	if e.shield > 0.0:
+		count("shield_hit")
+		var shield_dmg := minf(amount, e.shield)
+		count("dmg.shield", shield_dmg)
+		count("real.shield", shield_dmg)
+		e.shield -= shield_dmg
+		e.flash = 0.12
+		game.record_damage(int(ctx.tower), shield_dmg)
+		game.vfx.damage_number(e, shield_dmg, "shield")
+		if e.shield <= 0.0:
+			if not e.shield_broken:
+				e.shield_broken = true
+				count("shield_break")
+				game.vfx.burst(e.global_position if e.is_inside_tree() else e.position, "ice", 1.0)
+			var overflow := amount - shield_dmg
+			if overflow > 0.0:
+				count("hp_hit")
+				var real := minf(overflow, maxf(e.hp, 0.0))
+				count("real." + element, real)
+				damage_real += real
+				_resolve_converters(e, real, ctx)
+				e.hp -= overflow
+				game.record_damage(int(ctx.tower), real)
+				game.vfx.damage_number(e, overflow, element)
+				if e.hp <= 0.0:
+					kill(e, ctx)
+		return
+
+	count("hp_hit")
+	var real := minf(amount, maxf(e.hp, 0.0))       # damage that actually removed HP (no overkill)
+	count("real." + element, real)
+	if intent_measure:
+		count("intent.real.tower.%d" % int(ctx.tower), real)
+		count("intent.real.origin." + ("field" if intent_field_depth > 0 else str(ctx.get("intent_origin", "direct"))), real)
+		count("intent.real.uid." + str(ctx.get("intent_uid", "unattributed")), real)
+	damage_real += real
+	_resolve_converters(e, real, ctx)
 
 	e.hp -= amount
 	e.flash = 0.12
@@ -491,7 +579,14 @@ func kill(e, ctx: Dictionary) -> void:
 # ------------------------------------------------------------------ statuses
 
 func apply_status(e, o: Dictionary, ctx: Dictionary, stacks := 1) -> void:
+	if _shield_delivery(e, ctx):
+		count("shield.blocked_status")
+		return
 	var p: Dictionary = o.params
+	for row in INTER.values():
+		if row.on == "ApplyStatus:" + str(p.status) and row.effect.has("pct_mult") and _interaction_target(e, row.if_target):
+			p = p.duplicate(true)
+			p["pct"] = float(p.get("pct", 0.0)) * float(row.effect.pct_mult)
 	var s: String = p.status
 	count("status." + s)
 	if intent_measure and s == "burn" and ctx.get("intent_chain", false): count("intent.chain_burn_applied")
@@ -528,7 +623,8 @@ func apply_status(e, o: Dictionary, ctx: Dictionary, stacks := 1) -> void:
 				e.st[key] = {"op": canon, "dps": float(p.dps), "left": dur, "rate": tick_rate(int(ctx.tower), o), "next": 1.0 / tick_rate(int(ctx.tower), o), "gen": int(ctx.gen),
 					"last_drop_pos": e.tile_pos(), "last_drop_t": now, "tower": ctx.tower, "spread": false}
 		"slow", "wet", "shred", "blind", "lit":
-			e.st[key] = {"op": o, "pct": float(p.get("pct", 0.0)), "left": float(p.dur)}
+			e.st[key] = {"op": o, "pct": float(p.get("pct", 0.0)), "left": float(p.dur),
+				"control_resist_down": float(p.get("control_resist_down", 0.0)), "slow_pct": float(p.get("slow_pct", 0.0))}
 			var subs: Array = o.slots.get("apply", []) + o.slots.get("lit", [])
 			if not subs.is_empty():
 				run_event(subs, e, e.tile_pos(), child_ctx(ctx, ctx.gen, 1.0))
@@ -542,7 +638,7 @@ func apply_status(e, o: Dictionary, ctx: Dictionary, stacks := 1) -> void:
 				run_event(ms, e, e.tile_pos(), child_ctx(ctx, ctx.gen, 1.0))
 		"stun":
 			if now >= float(e.stun_icd.get(o.uid, -1.0)):
-				e.stun_until = maxf(e.stun_until, now + float(p.dur))
+				e.stun_until = maxf(e.stun_until, now + float(p.dur) * e.control_factor())
 				e.stun_icd[o.uid] = now + float(p.get("icd", 0.0))
 				game.vfx.stun(e)
 				var ss: Array = o.slots.get("stun", [])
@@ -578,7 +674,7 @@ func apply_status(e, o: Dictionary, ctx: Dictionary, stacks := 1) -> void:
 				game.vfx.burst(e.global_position, "electric", 1.4)
 				deal(e, float(p.burst), "electric", ctx)
 				if e.alive and float(p.get("stun", 0)) > 0:
-					e.stun_until = maxf(e.stun_until, now + float(p.stun))
+					e.stun_until = maxf(e.stun_until, now + float(p.stun) * e.control_factor())
 				var ds: Array = o.slots.get("discharge", [])
 				if not ds.is_empty() and e.alive:
 					run_event(ds, e, e.tile_pos(), child_ctx(ctx, ctx.gen, 1.0))
@@ -667,6 +763,9 @@ func _burn_drop_trail(e, v: Dictionary, bp: Dictionary, event_budget = null) -> 
 ## it never goes cold. Field grafts under the ability's own slot (e.g. fire_trail:[ice3:chill])
 ## keep applying to whoever stands in any dropped piece, because every drop is the same op.
 func _grant_trailing(e, o: Dictionary, ctx: Dictionary) -> void:
+	if _shield_delivery(e, ctx):
+		count("shield.blocked_status")
+		return
 	var key: String = "trailing|" + o.uid
 	var dur: float = float(o.params.get("dur", 1.0))
 	count("status.trailing")
@@ -686,6 +785,10 @@ func _trailing_drop(e, v: Dictionary) -> void:
 
 
 func freeze(e, o: Dictionary, dur: float, ctx: Dictionary, nova: bool) -> void:
+	if _shield_delivery(e, ctx):
+		count("shield.blocked_freeze")
+		return
+	dur *= e.control_factor()
 	if freeze_reapply_immunity_s > 0.0 and e.frozen_by != null and game.now < e.frozen_until + freeze_reapply_immunity_s:
 		count("freeze.reapply_denied")
 		return
@@ -764,7 +867,7 @@ func tick_statuses(e, dt: float) -> void:
 				if not pre.is_empty():
 					count("phase.pre_tick_damage", pre.size())
 					run_event(pre, e, e.tile_pos(), root)
-				deal(e, dmg, el, root)
+				deal(e, dmg, el, root, float(op.params.get("armor_bypass", 0.0)) if s == "poison" else 0.0)
 				game.vfx.tick(e, el)
 				if e.alive and not post.is_empty():
 					run_event(post, e, e.tile_pos(), root)
@@ -829,6 +932,9 @@ func move(e, dist: float, forced: bool, event_budget = null) -> void:
 
 
 func push(e, o: Dictionary, ctx: Dictionary) -> void:
+	if _shield_delivery(e, ctx):
+		count("shield.blocked_push")
+		return
 	var subs: Array = o.slots.get("push", [])
 	var pre := phase_ops(subs, "before_force_move", true)
 	if not pre.is_empty():
@@ -836,7 +942,7 @@ func push(e, o: Dictionary, ctx: Dictionary) -> void:
 		run_event(pre, e, e.tile_pos(), child_ctx(ctx, ctx.gen, 1.0))
 	if not e.alive:
 		return
-	var d := float(o.params.dist) * minf(1.0, float(ctx.power))
+	var d: float = float(o.params.dist) * minf(1.0, float(ctx.power)) * e.control_factor()
 	if e.has("burn"):
 		d *= float(INTER.burning_push.effect.dist_mult)
 	if game.now < e.frozen_until:
@@ -979,6 +1085,13 @@ func propagate(p: Dictionary, carry: Array, target, pos: Vector2, ctx: Dictionar
 	var visited := {}
 	if target != null:
 		visited[target.eid] = true
+	var reaction: Dictionary = ctx.budget.get("interaction_retargets", {}).get(P.get("interaction", ""), {})
+	if not reaction.is_empty():
+		visited = reaction.visited
+		reaction.busy = true
+	if p.family == "Pierce":
+		for state in _retarget_states(carry, ctx):
+			visited.merge(state.visited)
 	var origin = target
 	# v2: selected enablers merge with each target's carried payload. Remaining nested sub-events
 	# run breadth-first, so deep grafts do not consume the stronger hops' budget first.
@@ -989,11 +1102,19 @@ func propagate(p: Dictionary, carry: Array, target, pos: Vector2, ctx: Dictionar
 			for k in range(1, int(P.hops) + 1):
 				if cur == null:
 					break
+				if not reaction.is_empty() and (int(reaction.left) <= 0 or int(ctx.budget.left) <= 0 or not _interaction_target(cur, INTER[P.interaction].if_target)):
+					break
+				for state in _retarget_states(carry, ctx):
+					visited.merge(state.visited)
 				var rng: float = float(BUD.chain_range_tiles) * (float(INTER.wet_conducts.effect.chain_range_mult) if cur.has("wet") else 1.0)
-				var n = nearest(cur.tile_pos(), visited, rng, "wet")
+				if not reaction.is_empty(): rng = float(P.range)
+				var n = nearest(cur.tile_pos(), visited, rng, "wet" if reaction.is_empty() else "")
 				if n == null:
 					count("prop.ChainTransfer.no_target")
 					break
+				if not reaction.is_empty():
+					reaction.left = int(reaction.left) - 1
+					count("interaction." + str(P.interaction) + ".bounce")
 				count("prop.ChainTransfer.hit")
 				visited[n.eid] = true
 				var c := child_ctx(ctx, ctx.gen + 1, float(ctx.power) * pow(float(P.power), k))
@@ -1005,6 +1126,8 @@ func propagate(p: Dictionary, carry: Array, target, pos: Vector2, ctx: Dictionar
 				cur = n
 		"Pierce":
 			for k in range(1, int(P.n) + 1):
+				for state in _retarget_states(carry, ctx):
+					visited.merge(state.visited)
 				var n = nearest(target.tile_pos() if target != null else pos, visited, 0.9)
 				if n == null:
 					break
@@ -1048,6 +1171,7 @@ func propagate(p: Dictionary, carry: Array, target, pos: Vector2, ctx: Dictionar
 				visited[n.eid] = true
 				var c := child_ctx(ctx, ctx.gen + 1, float(ctx.power) * float(P.frac))
 				_transfer(deferred, carry, p.slots.get("mini", []), n, c)
+	if not reaction.is_empty(): reaction.busy = false
 	for d in deferred:
 		run_event(d[0], d[1], d[1].tile_pos(), d[2])
 

@@ -8,7 +8,8 @@ func run(_g, t) -> void:
 	s.start(3)
 	var obs: Dictionary = s.observation()
 	t.check(obs.keywords.size() == preload("res://ui/keyword_text.gd").glossary().size() and obs.keywords.trail.text.contains("burning strip"), "Alt glossary is readable without mouse input")
-	t.check(obs.hud.mana == 80 and obs.hud.stones == 18 and obs.hud.wave == 0, "new run starts at real zero-progress wallet")
+	var start: Dictionary = _g.spec.economy.start
+	t.check(obs.hud.mana == int(start.mana) and obs.hud.stones == int(start.mana_stone) and obs.hud.wave == 0, "new run starts at real zero-progress wallet")
 	var hidden: int = 0
 	var exposed := {}
 	var visible_ok := true

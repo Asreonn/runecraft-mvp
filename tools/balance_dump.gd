@@ -18,7 +18,10 @@ func _run() -> void:
 	for i in args.size() - 1:
 		if args[i] == "--out": out = args[i + 1]
 	assert(not out.is_empty())
-	var result := {"schema": 1, "seed": 3, "enemies": Enemy.TYPES, "waves": [], "towers": [], "runes": [], "prices": {}, "camps": [], "metadata": {"headless": true, "combat": false, "world": "large", "map_geometry": "seed3 map1; maps2/3 evaluate ramp only"}}
+	var enemy_types: Dictionary = Enemy.get_types(g.spec)
+	for kind in enemy_types:
+		enemy_types[kind]["mana"] = float(enemy_types[kind].get("mana", g.spec.economy.mana_per_kill))
+	var result := {"schema": 1, "seed": 3, "enemies": enemy_types, "waves": [], "towers": [], "runes": [], "prices": {}, "camps": [], "metadata": {"headless": true, "combat": false, "world": "large", "map_geometry": "seed3 map1; maps2/3 evaluate ramp only"}}
 	for c in g.camps.camps:
 		result.camps.append({"id": c.id + 1, "distance_s": c.s, "first_wave": int(c.id) * 5 + 1, "last_wave": (int(c.id) + 1) * 5})
 	for m in range(1, 4):
@@ -29,11 +32,11 @@ func _run() -> void:
 			var speed := {}
 			var reward := {}
 			var schedule: Array = g.wave_schedule(n)
-			for kind in Enemy.TYPES:
+			for kind in enemy_types:
 				counts[kind] = schedule[0].count(kind)
-				hp[kind] = g.wave_hp(n) * float(Enemy.TYPES[kind].hp) * g.campaign.multiplier(n, "hp", kind == "boss")
-				speed[kind] = Enemy.TYPES[kind].speed
-				reward[kind] = {"mana": g.spec.economy.mana_per_kill, "stones": Enemy.TYPES[kind].stones}
+				hp[kind] = g.wave_hp(n) * float(enemy_types[kind].hp) * g.campaign.multiplier(n, "hp", kind == "boss")
+				speed[kind] = enemy_types[kind].speed
+				reward[kind] = {"mana": enemy_types[kind].mana, "stones": enemy_types[kind].stones}
 			result.waves.append({"map": m, "wave": n, "camp": g.camps.owner(n) + 1, "boss_wave": g.campaign.boss_wave(n), "count": schedule[0].size(), "counts": counts, "hp": hp, "speed": speed, "kill_income": reward, "wave_clear_mana": g.wave_clear_reward(n), "spawn_spacing": schedule[1]})
 	g.campaign.run.map_index = 1
 	for cls in Towers.data().classes:

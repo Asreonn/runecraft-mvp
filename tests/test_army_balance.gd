@@ -2,7 +2,7 @@ extends RefCounted
 func run(g, t) -> void:
 	t.context = "army_balance"
 	var c: Dictionary = g.spec.coefficients
-	t.check(is_equal_approx(c.depth_damage, 0.8) and is_equal_approx(c.depth_economy, 0.72), "AO6 damage depth 0.80, economy depth 0.72")
+	t.check(is_equal_approx(c.depth_damage, 1.0) and is_equal_approx(c.depth_economy, 0.72) and is_equal_approx(c.host_grade_scale, 0.15), "BA18 damage depth 1.0 (user), economy depth 0.72, host grade scale 0.15")
 	t.check(is_equal_approx(c.width_decay, 0.75) and is_equal_approx(c.depth_control, 0.85), "width and control coefficients preserved")
 	for pair in [["dot_tick", 0.45], ["status_apply", 0.6], ["field", 0.3], ["impact_area", 0.6]]:
 		t.check(is_equal_approx(g.spec.carriers[pair[0]].coef, pair[1]), "AO6 spec carrier: " + str(pair[0]))

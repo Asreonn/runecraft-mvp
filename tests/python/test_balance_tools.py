@@ -96,16 +96,18 @@ class BalanceTools(unittest.TestCase):
 
     def test_godot_python_overlay_parity_and_unchanged_files(self):
         self.overlay({'files': {
-            'data/rune_mechanics_v1.json': {'economy': {'mana_regen_per_s': 987.25}, 'coefficients': {'depth_damage': 0.321}},
+            'data/rune_mechanics_v1.json': {'economy': {'mana_regen_per_s': 987.25}, 'coefficients': {'depth_damage': 0.321}, 'enemies': {'brute': {'hp': 3.14}}},
             'data/towers_v1.json': {'classes': {'volley': {'targets': 17}}},
             'data/world_v1.json': {'campaign': {'ramp': {'per_map': {'hp': 1.2345}}}},
             'data/shop_v1.json': {'prices': {'passive_mult': 1.765}},
             'data/merchants_v1.json': {'_measurement_probe': [3, 8, {'nested': 2}]},
+            'data/structures_v1.json': {'tribe': {'stones_cost': 42}},
         }})
         actual = run_godot('tools/balance_override_dump.gd', self.directory / 'godot.json', timeout=120)
         self.assertEqual(actual.pop('_readers'), {'mana_regen':987.25, 'depth_damage':0.321,
                           'volley_targets':17, 'passive_mult':1.765, 'map_hp':1.2345,
-                          'merchant_probe':[3,8,{'nested':2}]})
+                          'merchant_probe':[3,8,{'nested':2}], 'structure_cost': 42,
+                          'enemy_brute_hp': 3.14})
         for name, data in actual.items():
             self.assertEqual(data, load_data(ROOT / name), name)
 

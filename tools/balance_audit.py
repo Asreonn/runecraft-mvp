@@ -99,16 +99,16 @@ def divergences(runtime):
     result = []
     for kind, definition in runtime.get('enemies', {}).items():
         configured = spec['economy']['stones_per_kill'].get(kind)
-        result.append(dict(kind='unconsumed_spec' if configured == definition['stones'] else 'value_mismatch',
+        result.append(dict(kind='consumed_spec' if configured == definition['stones'] else 'value_mismatch',
                            subject=f'{kind} stones_per_kill', spec=configured, runtime=definition['stones'],
-                           source='scripts/enemy.gd:TYPES / scripts/game.gd:on_enemy_killed',
-                           detail='Ödül Enemy.TYPES taş değerinden okunur; economy.stones_per_kill bu yolda okunmaz.'))
+                           source='scripts/enemy.gd:get_types / scripts/game.gd:on_enemy_killed',
+                           detail='Gerçek taş ödülü economy.stones_per_kill anahtarından yüklenen tür tanımından okunur.'))
     result.extend([
-        dict(kind='hard_coded_rule', subject='wave count / composition / champion', source='scripts/game.gd:wave_schedule; scripts/world/campaign.gd:boss_wave', detail='6+2n, tavan34; fast her3, brute her5; boss her5 dalga. Spec waves.packs yalnız aralık seçer; eski paket grubu ve uzun boşluk kullanılmaz.'),
+        dict(kind='data_driven_rule', subject='wave count / composition / champion', source='scripts/game.gd:army_rule, wave_schedule; scripts/world/campaign.gd:boss_wave', detail='waves.army ve camp_patterns sayı, karışım ve aralık adaylarını belirler; eksik alanlar 6+2n, tavan34, fast her3, brute her5 değerlerini korur. Boss her5 dalga. Eski paket grubu ve dış boşluk kullanılmaz.'),
         dict(kind='documented_runtime_reference_difference', subject='runtime scale and targeting', source='docs/DECISIONS.md:12-21; scripts/tower.gd; rules/python/sim.py', detail='Python reference scale ve kule sınıfı/pasif katmanını modellemez; hücre merkezli hedefleme farklıdır. Formül DPS gerçek Godot DPS yerine kullanılamaz.'),
         dict(kind='cost_semantics', subject='reference recipe cost vs actual shopping', source='scripts/rune_lib.gd:cost; scripts/economy.gd:rune_cost', detail='rl.cost referans taban maliyetidir; gerçek alım çarpanı, dalga sonrası fiyat soğuması, paket/tüccar ve paid stone fiyatı için satın alma defteri gerekir.'),
         dict(kind='legacy_default', subject='sharpshooter neutral legacy body', source='scripts/tower.gd:class_def', detail='Boş rolls olan tarihsel sharpshooter sınıf katsayılarını atlar. Ölçüm yeni ortak gövde zarlarıyla açık sınıfı kullanır.'),
-        dict(kind='unconsumed_spec', subject='waves.packs group pause fields', source='scripts/game.gd:wave_schedule', detail='Paket boyutu ve dış boşluğu geçmiş zamanlayıcıya ait; güncel sürekli ordu yalnız packs[*][0] eşik ve [2] iç aralığını ençok0.24sn olarak okur.'),
+        dict(kind='unconsumed_spec', subject='waves.packs group pause fields', source='scripts/game.gd:wave_schedule', detail='Paket boyutu ve dış boşluğu geçmiş zamanlayıcıya ait; güncel sürekli ordu packs[*][0] eşik ve [2] iç aralığını okur. waves.army.cadence ve gap_cap override edebilir; aralık tavanı varsayılan0.24sn.'),
         dict(kind='unconsumed_spec', subject='economy.sell.tower_refund_pct_of_paid', source='scripts/economy.gd:tower_refund', detail='Gerçek oran economy.shop.tower_sell_refund alanından okunur; min(paid,rebuild) tabanına uygulanır. Eski sell/superseded mana iadesi uygulanmaz.'),
         dict(kind='stale_comment', subject='scale.note / shop.note', source='data/rune_mechanics_v1.json:scale.note, economy.shop.note', detail='scale.note içindeki No campaign ramp güncel akışı anlatmaz: campaign.ramp uygulanır. Shop notundaki owned üssünün gerçeği satın alınan gövde sayısıdır, satış azaltmaz.'),
         dict(kind='implemented_carry', subject='map carry-over', source='scripts/game.gd:_next_map / _clear_run', detail='Mana ve taş bakiyesi %100 taşınır; yeni haritada kale HP yenilenir, kuleler/rünler/armory temizlenir. Artifact taşıması henüz boş liste kancasıdır; ek oran yaması yoktur.'),
@@ -129,8 +129,9 @@ def render(data):
         if 'runtime' in d: detail += f" Spec={d['spec']}, runtime={d['runtime']}."
         out.append(f"| {d['kind']} | {d['subject']} | {detail} | `{d['source']}` |")
     out += ['', '## Düşmanlar', '', '| Tür | Can çarpanı | Hız karo/sn | Zırh | Taş/öldürme | Mana/öldürme |', '|---|---|---|---|---|---|']
+    economy = load_data(ROOT / 'data/rune_mechanics_v1.json')['economy']
     for kind, d in rt.get('enemies', {}).items():
-        out.append(f"| {kind} | {d['hp']} | {d['speed']} | {d['armor']} | {d['stones']} | {load_data(ROOT/'data/rune_mechanics_v1.json')['economy']['mana_per_kill']} |")
+        out.append(f"| {kind} | {d['hp']} | {d['speed']} | {d['armor']} | {d['stones']} | {d.get('mana', economy['mana_per_kill'])} |")
     out += ['', '## Harita / kamp / dalga çalışma zamanı', '', 'Her harita 1–3 için kamp çarpanları uygulanır. Geometri map1 seed3; sonraki haritalar burada yeniden üretilmez. Kamp mesafeleri `runtime.camps`; gerçek kampanya profilleri ayrı araçtadır.', '', '| Harita | Kamp | Dalga | Ordu | Normal HP | Brute HP | Boss HP | Temizleme mana |', '|---|---|---|---|---|---|---|---|']
     for w in rt.get('waves', []):
         out.append(f"| {w['map']} | {w['camp']} | {w['wave']} | {w['count']} | {w['hp']['normal']:.3f} | {w['hp']['brute']:.3f} | {w['hp']['boss']:.3f} | {w['wave_clear_mana']} |")

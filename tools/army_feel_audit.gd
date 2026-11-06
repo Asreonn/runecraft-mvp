@@ -2,9 +2,9 @@ extends "res://scripts/combat.gd"
 ## Instrumentation lives only in the probe subclass.
 var born := {}
 var samples := {}
-func deal(e, amount: float, element: String, ctx: Dictionary) -> void:
+func deal(e, amount: float, element: String, ctx: Dictionary, armor_bypass: float = 0.0) -> void:
 	if not born.has(e.eid): born[e.eid] = game.now
-	super.deal(e, amount, element, ctx)
+	super.deal(e, amount, element, ctx, armor_bypass)
 func kill(e, ctx: Dictionary) -> void:
 	if not samples.has(e.kind): samples[e.kind] = []
 	samples[e.kind].append(game.now-float(born.get(e.eid,game.now)))

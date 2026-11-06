@@ -1,0 +1,210 @@
+{
+  "version": 1,
+  "placeholder": true,
+  "kinds": {
+    "tribe": {
+      "weight": 1,
+      "footprint": [
+        2,
+        2
+      ],
+      "handler": "tribe"
+    },
+    "altar": {
+      "weight": 1,
+      "footprint": [
+        2,
+        2
+      ],
+      "handler": "altar"
+    },
+    "caravan": {
+      "weight": 1,
+      "footprint": [
+        2,
+        1
+      ],
+      "handler": "caravan"
+    },
+    "cave": {
+      "weight": 1,
+      "footprint": [
+        2,
+        2
+      ],
+      "handler": "cave"
+    },
+    "runestone": {
+      "weight": 1,
+      "footprint": [
+        1,
+        1
+      ],
+      "handler": "runestone"
+    }
+  },
+  "seraph": {
+    "chance": 0.12,
+    "win_chance": 0.5,
+    "normal_rights": 1,
+    "win_rights": 2,
+    "enabled": false
+  },
+  "reveal": {
+    "offered": 3,
+    "radius": 2.5
+  },
+  "tribe": {
+    "stones_cost": 8
+  },
+  "blessing": {
+    "multiplier": 1.5,
+    "damage_params": [
+      "amount",
+      "dps",
+      "per_tile",
+      "shard_dmg",
+      "burst",
+      "arc",
+      "rupture",
+      "trail_dps",
+      "field_dps",
+      "boulder_dmg"
+    ],
+    "main_effect_params": [
+      "pct",
+      "dist",
+      "pull",
+      "field_slow",
+      "paralysis",
+      "siphon",
+      "mark_pct",
+      "hp"
+    ]
+  },
+  "cave": {
+    "depth_costs": [
+      30,
+      55,
+      85,
+      120,
+      160,
+      205,
+      255,
+      310,
+      370,
+      435
+    ]
+  },
+  "rewards": {
+    "mana": {
+      "amount": 100
+    },
+    "stones": {
+      "amount": 8
+    },
+    "trap": {
+      "amount": 50
+    },
+    "rune": {
+      "grade": 1
+    },
+    "passive": {
+      "tier": 1
+    },
+    "body": {
+      "rarity": "common"
+    },
+    "artifact_token": {},
+    "empty": {}
+  },
+  "pools": {
+    "caravan": [
+      {
+        "kind": "mana",
+        "weight": 22
+      },
+      {
+        "kind": "stones",
+        "weight": 22
+      },
+      {
+        "kind": "rune",
+        "weight": 20
+      },
+      {
+        "kind": "passive",
+        "weight": 15
+      },
+      {
+        "kind": "body",
+        "weight": 15
+      },
+      {
+        "kind": "trap",
+        "weight": 6
+      }
+    ],
+    "cave": [
+      {
+        "kind": "empty",
+        "weight": 22
+      },
+      {
+        "kind": "mana",
+        "weight": 25
+      },
+      {
+        "kind": "stones",
+        "weight": 25
+      },
+      {
+        "kind": "rune",
+        "weight": 15
+      },
+      {
+        "kind": "passive",
+        "weight": 10
+      },
+      {
+        "kind": "artifact_token",
+        "weight": 3
+      }
+    ],
+    "runestone": [
+      "mana",
+      "stones",
+      "rune"
+    ]
+  },
+  "curses": {
+    "greed": {
+      "axis": "merchant",
+      "multiplier": 1.2,
+      "max_stacks": 1
+    },
+    "heavy_magic": {
+      "axis": "graft",
+      "multiplier": 1.25,
+      "max_stacks": 1
+    },
+    "sealed_bag": {
+      "axis": "inventory",
+      "locked_slots": 4,
+      "max_stacks": 1
+    },
+    "fragile_throne": {
+      "axis": "castle",
+      "multiplier": 0.8,
+      "max_stacks": 1
+    }
+  },
+  "boss_reveal": {
+    "enabled": false
+  },
+  "altar": {
+    "options": [
+      "blessing"
+    ]
+  }
+}

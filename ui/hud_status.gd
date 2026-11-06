@@ -104,11 +104,11 @@ func _top_center() -> void:
 	row.add_child(hud.wave_lbl)
 	row.add_child(HW.icon("enemy", 20))
 	hud.left_lbl = S.label("0", 16, S.TEXT, "bold")
-	hud.left_lbl.custom_minimum_size.x = 20
+	hud.left_lbl.custom_minimum_size.x = 30   # BA18 armies reach 3-digit counts; width taken from next_lbl
 	hud.left_lbl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(hud.left_lbl)
 	hud.next_lbl = S.label("", 12, S.TEXT_DIM, "bold")
-	hud.next_lbl.custom_minimum_size.x = 50
+	hud.next_lbl.custom_minimum_size.x = 40
 	hud.next_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hud.next_lbl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(hud.next_lbl)

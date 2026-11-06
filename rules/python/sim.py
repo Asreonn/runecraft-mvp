@@ -10,6 +10,8 @@ import math
 from dataclasses import dataclass, field, replace
 
 import resolver
+import enemy_support
+import enemy_auras
 from resolver import SPEC, HOST_ONLY, PAYLOAD, PROPAGATORS, compile_recipe
 
 REF = SPEC["reference"]
@@ -33,6 +35,33 @@ class Enemy:
     frozen_tower: object = None
     stun_until: float = -1.0
     stun_icd: dict = field(default_factory=dict)
+    control_resist: float = 0.0
+    support: dict = field(default_factory=dict)
+    support_next_at: float = -1.0
+    shield: float = 0.0
+    max_shield: float = 0.0
+    shield_broken: bool = False
+    haste: float = 0.0
+    aura: dict = field(default_factory=dict)
+    kind: str = "normal"
+    armor: float = None
+    base_speed: float = 1.0
+    speed_cap: float = 3.5
+    armor_cap: float = 1.0
+    control_resist_cap: float = 1.0
+
+    def strongest_status_value(self, parameter):
+        return max([0.0] + [float(v.get(parameter, 0.0)) for v in self.st.values() if v.get("left", 1.0) > 0])
+
+    def effective_control_resist(self) -> float:
+        return min(self.control_resist_cap, max(0.0, self.control_resist + self.strongest_status_value("control_resist_up") - self.strongest_status_value("control_resist_down")))
+
+    def effective_armor(self) -> float:
+        base_armor = self.armor if self.armor is not None else REF["wave"]["armor_pct"]
+        return min(self.armor_cap, max(0.0, base_armor + self.strongest_status_value("armor_up") - max((v["pct"] for v in self.get("shred") if v.get("left", 1.0) > 0.0), default=0.0)))
+
+    def control_factor(self) -> float:
+        return 1.0 - self.effective_control_resist()
 
     def has(self, status: str) -> bool:
         return any(k[0] == status for k in self.st)
@@ -79,6 +108,8 @@ class Ctx:
     converters: list = field(default_factory=list)
     conv: object = None           # {"real": HP of this event already converted to mana} (each HP converts once)
     late_conv: object = None      # {"left": enclosing hit HP no converter took}: the first reaction siphon converts it
+    hit_event: str = ""          # delivery classification; overflow does not turn shield_hit into hp_hit
+    hit_target: int = -1
 
 
 class World:
@@ -89,7 +120,7 @@ class World:
         self.seconds = seconds or REF["sim_seconds"]
         hp = hp or w["hp"]
         n = count or w["count"]
-        self.enemies = [Enemy(i, -i * w["spacing_tiles"], hp, hp) for i in range(n)]
+        self.enemies = [Enemy(i, -i * w["spacing_tiles"], hp, hp, control_resist=float(w.get("control_resist", 0.0))) for i in range(n)]
         self.fields: list[Field] = []
         self.field_event_counts = {}
         self._field_budget = None
@@ -163,21 +194,32 @@ class World:
         self.timers = [x for x in self.timers if x[0] > self.t + 1e-9]
         for _, _, fn in due:
             fn()
+        for e in list(self.alive()):
+            if e.support:
+                enemy_support.step(e, self.enemies, self.t, dt, self.stats)
+        self.aura_timer = getattr(self, 'aura_timer', 0.0) + dt
+        if self.aura_timer >= 0.2 - 1e-9:
+            self.aura_timer %= 0.2
+            enemy_auras.update_auras(self.enemies)
         # enemies: statuses + movement
         for e in list(self.alive()):
             self.tick_statuses(e, dt)
             if not e.alive:
                 continue
-            spd = REF["wave"]["speed_tiles_s"]
+            spd = REF["wave"]["speed_tiles_s"] * e.base_speed
             if self.t < e.frozen_until or self.t < e.stun_until:
                 spd = 0.0
             else:
-                slow = max([v["pct"] for v in e.get("slow")] + [0.0])
-                spd *= max(0.2, 1.0 - slow)
+                slow = max([v["pct"] for v in e.get("slow")] + [v.get("slow_pct", 0.0) for v in e.st.values()] + [0.0])
+                spd *= max(0.2, 1.0 - slow * e.control_factor()) * (1.0 + getattr(e, 'haste', 0.0))
+                if getattr(e, 'speed_cap', 0.0) > 0:
+                    spd = min(spd, e.speed_cap)
             if spd > 0:
                 self.move(e, spd * dt, forced=False)
             if e.x > 18.0 and e.alive:
                 e.leaked = True
+                if e.aura:
+                    enemy_auras.update_auras(self.enemies)
                 self.stats["leaked"] += 1
                 self.remove_enemy_from_fields(e, "leaked")
         # fields (overlapping fields of the same kind+tower do not stack: one hit per enemy per tick)
@@ -209,7 +251,15 @@ class World:
             tw.update(dt)
 
     # -- core: one event at one target
+    def delivery_ctx(self, ctx, target):
+        return replace(ctx, hit_event="shield_hit" if target.shield > 0 else "hp_hit", hit_target=target.id)
+
+    def shield_delivery(self, e, ctx):
+        return e.shield > 0 or (ctx.hit_event == "shield_hit" and ctx.hit_target == e.id)
+
     def run_event(self, ops, target, pos, ctx: Ctx, carrier="hit"):
+        if target is not None:
+            ctx = self.delivery_ctx(ctx, target)
         ops = self.gate(ops, ctx)
         for o in ops:
             if o.family in HOST_ONLY and o.params.get("mini"):
@@ -352,6 +402,8 @@ class World:
                 self.stats["rejected_events"] += 1
             return
         ctx.budget["left"] -= 1
+        ctx = self.delivery_ctx(ctx, e)
+        refract = self.retarget_interaction(payload, e, ctx)
         self.stats["applications"] += 1
         owns_queue = ctx.reaction_queue is None
         ctx = replace(ctx, reaction_queue=[] if owns_queue else ctx.reaction_queue,
@@ -391,6 +443,28 @@ class World:
         if owns_queue:
             dealt = self.stats["damage_capped"] - before
             self.settle_reactions(ctx, dealt + ctx.event_damage, max(0.0, dealt - ctx.conv["real"]))
+
+        if refract is not None:
+            self.propagate(refract, [o for o in payload if o.family != "CreateGroundField"], e, e.x, ctx)
+
+    def retarget_states(self, carry, ctx):
+        return [state for key, state in ctx.budget.get("interaction_retargets", {}).items() if any(o.family + ":" + o.params.get("element", "") == INTER[key]["on"] for o in carry)]
+
+    def interaction_target(self, e, status):
+        return self.t < e.frozen_until if status == "frozen" else e.has(status)
+
+    def retarget_interaction(self, payload, e, ctx):
+        for row in INTER.values():
+            effect = row["effect"]
+            if "retarget" not in effect or not any(o.family + ":" + o.params.get("element", "") == row["on"] for o in payload):
+                continue
+            cfg = effect["retarget"]
+            state = ctx.budget.setdefault("interaction_retargets", {}).setdefault(row["id"], {"left": max(0, int(cfg["max_bounces"])), "visited": set(), "busy": False})
+            state["visited"].add(e.id)
+            if state["busy"] or state["left"] <= 0 or not self.interaction_target(e, row["if_target"]) or ctx.gen >= BUD["max_generation_hard"]:
+                return None
+            return resolver.Op(uid="interaction:" + row["id"], rune="", grade=1, depth=0, abilities=[], family="ChainTransfer", params={"hops": state["left"], "power": min(1., max(0., float(cfg["power"]))), "interaction": row["id"], "range": max(0., float(cfg["range_tiles"]))}, slots={}, verb="kırılır")
+        return None
 
     @staticmethod
     def strongest_siphon(payload):
@@ -479,16 +553,62 @@ class World:
         return gained
 
     # -- damage
-    def deal(self, e: Enemy, amount, element, ctx: Ctx, cause=""):
+    def deal(self, e: Enemy, amount, element, ctx: Ctx, cause="", armor_bypass=0.0):
         if not e.alive or amount <= 0:
             return
-        armor = REF["wave"]["armor_pct"] - sum(v["pct"] for v in e.get("shred"))
-        amount *= 1.0 - max(0.0, armor)
-        for v in e.get("lit"):
-            amount *= 1.0 + v["pct"]
+        amount *= 1.0 - e.effective_armor() * (1.0 - min(1.0, max(0.0, armor_bypass)))
+        amount *= 1.0 + max((v["pct"] for v in e.get("lit") if v.get("left", 1.0) > 0.0), default=0.0)
         if element == "electric" and e.has("wet"):
             amount *= INTER["wet_conducts"]["effect"]["damage_mult"]
         s = self.stats
+
+        if getattr(e, 'shield', 0.0) > 0:
+            s["shield_hits"] = s.get("shield_hits", 0) + 1
+            shield_dmg = min(amount, e.shield)
+            s["shield_damage"] = s.get("shield_damage", 0.0) + shield_dmg
+            e.shield -= shield_dmg
+            if e.shield <= 0:
+                if not getattr(e, 'shield_broken', False):
+                    e.shield_broken = True
+                    s["shield_breaks"] = s.get("shield_breaks", 0) + 1
+                overflow = amount - shield_dmg
+                if overflow > 0:
+                    s["hp_hits"] = s.get("hp_hits", 0) + 1
+                    real = min(overflow, e.hp)
+                    s["damage"] += overflow
+                    s["damage_capped"] += real
+                    candidates = {}
+                    def candidate_ov(op, owner, pct, why):
+                        src = mana_node_key(owner, op.uid)
+                        if src not in candidates or pct > candidates[src]["pct"]:
+                            candidates[src] = dict(op=op, owner=owner, pct=pct, why=why, src=src)
+                    for op in ctx.converters or ([ctx.converter] if ctx.converter is not None else []):
+                        candidate_ov(op, ctx.tower, op.params["siphon"], "mana_siphon")
+                    for v in e.get("mana_mark"):
+                        candidate_ov(v["op"], v.get("tower", 0), v["op"].params["mark_pct"], "mana_mark")
+                    best = None
+                    for v in candidates.values():
+                        v["load"] = self.converter_load(v["src"], v["op"].grade)
+                        if best is None or v["pct"] > best["pct"] + 1e-12 or (abs(v["pct"] - best["pct"]) <= 1e-12 and (v["load"], v["src"]) < (best["load"], best["src"])):
+                            best = v
+                    if best is not None:
+                        raw = real * best["pct"]
+                        self.diag["mana_raw"] += raw
+                        g = self.mana_income(raw, best["src"], best["op"].grade)
+                        s["mana"] += g
+                        s[best["why"]] += g
+                        if ctx.conv is not None:
+                            ctx.conv["real"] += real
+                    s["by_element"][element] = s["by_element"].get(element, 0) + overflow
+                    s["by_tower"][ctx.tower] = s["by_tower"].get(ctx.tower, 0) + overflow
+                    ck = cause.split(".")[-1] if cause else "?"
+                    s["by_cause"][ck] = s["by_cause"].get(ck, 0) + overflow
+                    e.hp -= overflow
+                    if e.hp <= 0:
+                        self.kill(e, ctx)
+            return
+
+        s["hp_hits"] = s.get("hp_hits", 0) + 1
         real = min(amount, e.hp)
         s["damage"] += amount
         s["damage_capped"] += real
@@ -524,6 +644,8 @@ class World:
 
     def kill(self, e: Enemy, ctx: Ctx):
         e.alive = False
+        if e.kind == "mage" or e.aura:
+            enemy_auras.on_mage_death(e, self.enemies)
         self.remove_enemy_from_fields(e, "died", event_budget=ctx.budget)
         self.stats["kills"] += 1
         self.stats["stones"] += 1
@@ -568,7 +690,13 @@ class World:
 
     # -- statuses
     def apply_status(self, e: Enemy, o, ctx: Ctx, stacks=1):
+        if self.shield_delivery(e, ctx):
+            self.stats["shield_blocked_statuses"] = self.stats.get("shield_blocked_statuses", 0) + 1
+            return
         p, s = o.params, o.params["status"]
+        for row in INTER.values():
+            if row["on"] == "ApplyStatus:" + s and "pct_mult" in row["effect"] and self.interaction_target(e, row["if_target"]):
+                p = dict(p, pct=p.get("pct", 0.) * row["effect"]["pct_mult"])
         if ctx.mini_attack:
             key = "mini_payload.status." + s
             self.stats[key] = self.stats.get(key, 0) + 1
@@ -598,13 +726,14 @@ class World:
             if subs:
                 self.run_event(subs, e, e.x, Ctx(gen=ctx.gen, budget=ctx.budget, tag="apply", tower=ctx.tower, mini_attack=ctx.mini_attack), carrier="status_apply")
         elif s in ("slow", "wet", "shred", "blind", "lit"):
-            e.st[key] = {"op": o, "pct": p.get("pct", 0.0), "left": p["dur"]}
+            e.st[key] = {"op": o, "pct": p.get("pct", 0.0), "left": p["dur"],
+                         "control_resist_down": p.get("control_resist_down", 0.0), "slow_pct": p.get("slow_pct", 0.0)}
             subs = o.slots.get("apply", []) + o.slots.get("lit", [])
             if subs:
                 self.run_event(subs, e, e.x, Ctx(gen=ctx.gen, budget=ctx.budget, tag="apply", tower=ctx.tower, mini_attack=ctx.mini_attack), carrier="status_apply")
         elif s == "stun":
             if self.t >= e.stun_icd.get(o.uid, -1):
-                e.stun_until = max(e.stun_until, self.t + p["dur"])
+                e.stun_until = max(e.stun_until, self.t + p["dur"] * e.control_factor())
                 e.stun_icd[o.uid] = self.t + p.get("icd", 0)
                 subs = o.slots.get("stun", [])
                 if subs:
@@ -634,7 +763,7 @@ class World:
                 self.stats["discharges"] += 1
                 self.deal(e, p["burst"], "electric", ctx, cause="discharge")
                 if e.alive and p.get("stun"):
-                    e.stun_until = max(e.stun_until, self.t + p["stun"])
+                    e.stun_until = max(e.stun_until, self.t + p["stun"] * e.control_factor())
                 subs = o.slots.get("discharge", [])
                 if subs and e.alive:
                     self.run_event(subs, e, e.x, Ctx(gen=ctx.gen, budget=ctx.budget, tower=ctx.tower, mini_attack=ctx.mini_attack), carrier="threshold")
@@ -671,6 +800,9 @@ class World:
                 e.st[key] = {"op": o, "int": 1, "left": p["dur"], "acc": 0.0, "gen": ctx.gen, "tower": ctx.tower}
 
     def freeze(self, e: Enemy, o, dur, ctx: Ctx, nova=False):
+        if self.shield_delivery(e, ctx):
+            return
+        dur *= e.control_factor()
         immunity = float(SPEC.get("statuses", {}).get("cold", {}).get("reapply_immunity_s", 0.0))
         if immunity > 0 and e.frozen_by is not None and self.t < e.frozen_until + immunity:
             self.stats["freeze_immune"] = self.stats.get("freeze_immune", 0) + 1
@@ -728,7 +860,8 @@ class World:
                     if pre:
                         self.stats["phase.pre_tick_damage"] += len(pre)
                         self.run_event(pre, e, e.x, root, carrier="dot_tick")
-                    self.deal(e, dmg, el, root, cause=f"{s}_tick")
+                    self.deal(e, dmg, el, root, cause=f"{s}_tick",
+                              armor_bypass=op.params.get("armor_bypass", 0.0) if s == "poison" else 0.0)
                     if e.alive and post:
                         self.run_event(post, e, e.x, root, carrier="dot_tick")
                     dealt = self.stats["damage_capped"] - real0
@@ -771,6 +904,8 @@ class World:
                     self.trailing_drop(e, v)
 
     def push(self, e: Enemy, o, ctx: Ctx):
+        if self.shield_delivery(e, ctx):
+            return
         subs = o.slots.get("push", [])
         pre = self.phase_ops(subs, "before_force_move", True)
         if pre:
@@ -778,7 +913,7 @@ class World:
             self.run_event(pre, e, e.x, Ctx(ctx.gen, ctx.budget, tower=ctx.tower, mini_attack=ctx.mini_attack))
         if not e.alive:
             return
-        d = o.params["dist"] * min(1.0, ctx.power)
+        d = o.params["dist"] * min(1.0, ctx.power) * e.control_factor()
         if e.has("burn"):
             d *= INTER["burning_push"]["effect"]["dist_mult"]
         if self.t < e.frozen_until:
@@ -803,6 +938,9 @@ class World:
         return dict(event_ops=event_ops, event_meta=event_meta, event_entries=event_entries)
 
     def grant_trailing(self, e: Enemy, o, ctx: Ctx):
+        if self.shield_delivery(e, ctx):
+            self.stats["shield_blocked_statuses"] = self.stats.get("shield_blocked_statuses", 0) + 1
+            return
         # A picked ability whose own slot is "trail" (generic authored property, e.g. fire_trail)
         # gives the TARGET a trailing condition instead of one field at the hit point: Godot parity
         # in scripts/combat.gd _grant_trailing/_trailing_drop.
@@ -932,7 +1070,13 @@ class World:
     # -- propagators (carry the event payload to new targets)
     def propagate(self, p, carry, target, pos, ctx: Ctx):
         fam, P = p.family, p.params
-        visited = {target.id} if target else set()
+        reaction = ctx.budget.get("interaction_retargets", {}).get(P.get("interaction"))
+        visited = reaction["visited"] if reaction is not None else ({target.id} if target else set())
+        if reaction is not None:
+            reaction["busy"] = True
+        if fam == "Pierce":
+            for state in self.retarget_states(carry, ctx):
+                visited.update(state["visited"])
         # v2: selected enablers merge with the carried payload for one target application.
         # Remaining nested sub-events stay breadth-first. v1 delivers those after each hop.
         deferred = [] if resolver.model(SPEC) == "v2" else None
@@ -966,17 +1110,27 @@ class World:
             for k in range(1, int(P["hops"]) + 1):
                 if cur is None:
                     break
+                if reaction is not None and (reaction["left"] <= 0 or ctx.budget["left"] <= 0 or not self.interaction_target(cur, INTER[P["interaction"]]["if_target"])):
+                    break
+                for state in self.retarget_states(carry, ctx):
+                    visited.update(state["visited"])
                 rng = BUD["chain_range_tiles"] * (INTER["wet_conducts"]["effect"]["chain_range_mult"] if cur.has("wet") else 1)
-                n = self.nearest(cur.x, exclude=visited, within=rng, prefer="wet")
+                if reaction is not None:
+                    rng = P["range"]
+                n = self.nearest(cur.x, exclude=visited, within=rng, prefer="wet" if reaction is None else None)
                 if n is None:
                     break
                 visited.add(n.id)
+                if reaction is not None:
+                    reaction["left"] -= 1
                 c = nxt(ctx.power * P["power"] ** k)
                 transfer(carry, p.slots.get("jump", []), n, c, "retarget")
                 self._hop(p.verb or "seker")
                 cur = n
         elif fam == "Pierce":
             for k in range(1, int(P["n"]) + 1):
+                for state in self.retarget_states(carry, ctx):
+                    visited.update(state["visited"])
                 n = self.nearest(target.x if target else pos, exclude=visited, within=0.9)
                 if n is None:
                     break
@@ -1012,6 +1166,8 @@ class World:
                 visited.add(n.id)
                 c = nxt(ctx.power * P["frac"])
                 transfer(carry, p.slots.get("mini", []), n, c, "impact_hit")
+        if reaction is not None:
+            reaction["busy"] = False
         for ops, n, c, carrier in deferred or []:
             self.run_event(ops, n, n.x, c, carrier=carrier)
 

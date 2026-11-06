@@ -10,7 +10,9 @@ import resolver as r
 class ArmyBalance(unittest.TestCase):
     def test_approved_coefficient_selection(self):
         c = r.SPEC['coefficients']
-        self.assertEqual((c['depth_damage'], c['depth_economy'], c['width_decay'], c['depth_control']), (.80, .72, .75, .85))
+        # BA18 (user, 2026-11-06): no graft-depth damage penalty (0.80 -> 1.0); B host_grade_scale 0.15.
+        self.assertEqual((c['depth_damage'], c['depth_economy'], c['width_decay'], c['depth_control']), (1.0, .72, .75, .85))
+        self.assertEqual(c['host_grade_scale'], .15)
         self.assertEqual([r.SPEC['carriers'][x]['coef'] for x in ('dot_tick', 'status_apply', 'field', 'impact_area')], [.45, .60, .30, .60])
 
     def test_compiled_economy_rates_preserved(self):

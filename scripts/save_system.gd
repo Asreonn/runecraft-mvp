@@ -245,7 +245,7 @@ static func ints(v):
 	if v is Dictionary:
 		var o := {}
 		for k in v:
-			o[k] = int(v[k]) if k in ["grade", "tier", "rights", "depth", "map_seed", "price", "paid", "kept", "serial", "wave", "discovered_wave", "expires_wave", "joined_wave", "restock_wave", "stock_cycle", "amount"] and v[k] != null and not v[k] is bool else ints(v[k])
+			o[k] = int(v[k]) if k in ["grade", "tier", "rights", "depth", "map_seed", "price", "paid", "kept", "serial", "wave", "discovered_wave", "expires_wave", "joined_wave", "restock_wave", "stock_cycle", "amount", "stone_cost"] and v[k] != null and not v[k] is bool else ints(v[k])
 			if k == "cell" and v[k] is Array:
 				o[k] = v[k].map(func(x): return int(x))
 			if k == "rolls" and v[k] is Dictionary:

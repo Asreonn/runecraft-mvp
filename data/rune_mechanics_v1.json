@@ -38,7 +38,7 @@
  },
  "coefficients": {
   "model": "v2",
-  "depth_damage": 0.8,
+  "depth_damage": 1.0,
   "depth_control": 0.85,
   "sibling_same_damage": [
    1.0,
@@ -67,7 +67,9 @@
    "dist",
    "pull",
    "field_slow",
-   "paralysis"
+   "paralysis",
+   "control_resist_down",
+   "slow_pct"
   ],
   "note": "Durations, counts, radii are never scaled. Event coefficient (per carrier) multiplies only instant Damage of grafted contributions. Grafted propagators also carry the host payload with depth-scaled power/frac (a chain grafted at depth 1 carries ×0.7 of its own falloff).",
   "width_decay": 0.75,
@@ -140,7 +142,9 @@
    "mark_pct"
   ],
   "area_secondary_damage": 1.0,
-  "ap_note": "AP round 2: damage depth .80, economy .72, control .85, width .75 retained for A/B. Field off-carrier ICD .25s, other families2s. Cold reapply immunity .65s after freeze end. Default picked pending user choice."
+  "ap_note": "AP round 2: damage depth .80, economy .72, control .85, width .75 retained for A/B. Field off-carrier ICD .25s, other families2s. Cold reapply immunity .65s after freeze end. Default picked pending user choice.",
+  "host_grade_scale": 0.15,
+  "note_ba18": "BA18 (2026-11-06, user-locked balance 22): depth_damage 1.0 (no graft-depth damage penalty; control stays x0.85); host_grade_scale 0.15: grafted damage-class numbers x(1 + 0.15*max(0, tower host grade - donor grade)). waves.hp_base 22.4 (14 x1.6). Measured in work/balance_p2 full22_v10."
  },
  "budgets": {
   "applications_per_root_event": 16,
@@ -219,6 +223,28 @@
    },
    "source": "proposal",
    "tr": "Donmuş hedef yarı mesafe itilir."
+  },
+  {
+   "id": "burn_softens_shred",
+   "if_target": "burn",
+   "on": "ApplyStatus:shred",
+   "effect": {
+    "pct_mult": 1.5
+   },
+   "source": "user-allowed"
+  },
+  {
+   "id": "frozen_refracts",
+   "if_target": "frozen",
+   "on": "Damage:light",
+   "effect": {
+    "retarget": {
+     "max_bounces": 2,
+     "range_tiles": 2.5,
+     "power": 0.7
+    }
+   },
+   "source": "user-allowed"
   }
  ],
  "carriers": {
@@ -525,17 +551,18 @@
    "formula": "see economy.shop (multiplicative)",
    "superseded": "4 + 2*(n-1) (until 2026-10-31)"
   },
-  "mana_regen_per_s": 2.5,
-  "mana_per_kill": 8,
+  "mana_regen_per_s": 2.0,
+  "mana_per_kill": 6,
   "stones_per_kill": {
    "normal": 1,
    "fast": 1,
    "brute": 3,
-   "boss": 10
+   "boss": 10,
+   "support": 1
   },
   "start": {
    "mana": 80,
-   "mana_stone": 18,
+   "mana_stone": 20,
    "castle_hp": 20
   },
   "mana_income": {
@@ -544,19 +571,19 @@
    "source": "user decision 2026-11-02 + economy_v2 measurements"
   },
   "shop": {
-   "rune_price_growth": 1.08,
-   "rune_price_max_mult": 2.0,
+   "rune_price_growth": 1.09,
+   "rune_price_max_mult": 2.5,
    "rune_price_decay_keep": 0.5,
    "tower_cost_base": 8,
-   "tower_cost_growth": 1.2,
+   "tower_cost_growth": 1.5,
    "tower_sell_refund": 0.5,
    "note": "Rune base x min(growth^recent_buys,2); cleared waves retain floor(buys*0.5). Tower base x min(growth^owned,5); selling refunds 50% of min(paid,rebuild). 2026-11-05 (user: stones piled up unused, 443 by wave 10 in the blind run): base 4->8, growth 1.15->1.2, cap x3->x5; start stones = two towers (8+10). Before: base 4, growth 1.15, cap x3, start 6.",
    "source": "user decision 2026-11-05 (stone sink) + proposal values",
-   "tower_price_max_mult": 5.0
+   "tower_price_max_mult": 80.0
   },
   "wave_clear_mana": {
-   "base": 65,
-   "per_wave": 7
+   "base": 50,
+   "per_wave": 5
   }
  },
  "craft_ui": {
@@ -1128,7 +1155,8 @@
      "max_stacks": "$max_stacks",
      "stack_bonus": 0.5,
      "heal_supp": "$heal_supp",
-     "contagion": "$contagion"
+     "contagion": "$contagion",
+     "armor_bypass": 0.5
     }
    },
    "abilities": [
@@ -1151,7 +1179,8 @@
        "dps": "$dps",
        "dur": "$dur",
        "stack_bonus": 0.5,
-       "max_stacks": 2
+       "max_stacks": 2,
+       "armor_bypass": 0.5
       }
      }
     },
@@ -1174,7 +1203,8 @@
        "dps": "$dps",
        "dur": "$dur",
        "max_stacks": "$max_stacks",
-       "stack_bonus": 0.5
+       "stack_bonus": 0.5,
+       "armor_bypass": 0.5
       }
      }
     },
@@ -1197,7 +1227,8 @@
        "dur": "$dur",
        "heal_supp": "$heal_supp",
        "stack_bonus": 0.5,
-       "max_stacks": 2
+       "max_stacks": 2,
+       "armor_bypass": 0.5
       }
      }
     },
@@ -1220,7 +1251,8 @@
        "dur": "$dur",
        "contagion": "$contagion",
        "stack_bonus": 0.5,
-       "max_stacks": 2
+       "max_stacks": 2,
+       "armor_bypass": 0.5
       }
      }
     }
@@ -1273,7 +1305,8 @@
     "wet": {
      "family": "ApplyStatus",
      "status": "wet",
-     "dur": "$wet_dur"
+     "dur": "$wet_dur",
+     "control_resist_down": 0.2
     },
     "push": {
      "family": "ForceMove",
@@ -1320,7 +1353,8 @@
       "wet": {
        "family": "ApplyStatus",
        "status": "wet",
-       "dur": "$wet_dur"
+       "dur": "$wet_dur",
+       "control_resist_down": 0.2
       }
      }
     },
@@ -1382,21 +1416,21 @@
     },
     "2": {
      "hit": 48.649,
-     "shred": 0.08
+     "shred": 0.12
     },
     "3": {
      "hit": 131.483,
-     "shred": 0.12,
+     "shred": 0.18,
      "frags": 2
     },
     "4": {
      "hit": 355.361,
-     "shred": 0.16,
+     "shred": 0.24,
      "frags": 2
     },
     "5": {
      "hit": 960.438,
-     "shred": 0.2,
+     "shred": 0.3,
      "frags": 3,
      "stun": 0.4
     }
@@ -1556,7 +1590,9 @@
      "family": "ApplyStatus",
      "status": "blind",
      "pct": 0.3,
-     "dur": "$blind_dur"
+     "dur": "$blind_dur",
+     "control_resist_down": 0.2,
+     "slow_pct": 0.05
     },
     "pierce": {
      "family": "Pierce",
@@ -1606,7 +1642,9 @@
        "family": "ApplyStatus",
        "status": "blind",
        "pct": 0.3,
-       "dur": "$blind_dur"
+       "dur": "$blind_dur",
+       "control_resist_down": 0.2,
+       "slow_pct": 0.05
       }
      }
     },
@@ -1996,7 +2034,7 @@
      "life": "$life",
      "period": "$period",
      "blobs": "$blobs",
-     "reach": 1.5,
+     "reach": 2.5,
      "flight": 0.6
     },
     "lava": {
@@ -2035,14 +2073,14 @@
      "slot": "event",
      "carrier": "entity_attack",
      "source": "user",
-     "desc_tr": "Yol kenarına {life} sn süren bir volkan çağırır; her {period} sn kraterden 1,5 karo içine {lava} lav hasarı veren lav topu fışkırtır.",
+     "desc_tr": "Yol kenarına {life} sn süren bir volkan çağırır; her {period} sn kraterden 2,5 karo içine {lava} lav hasarı veren lav topu fışkırtır.",
      "chain_verb": "lav topu düşmandan düşmana zıplayarak",
      "graft_export": {
       "summon": {
        "family": "SummonVolcano",
        "life": "$life",
        "period": "$period",
-       "reach": 1.5,
+       "reach": 2.5,
        "flight": 0.6
       },
       "lava": {
@@ -2090,7 +2128,7 @@
        "life": "$life",
        "period": "$period",
        "blobs": "$blobs",
-       "reach": 1.5,
+       "reach": 2.5,
        "flight": 0.6
       },
       "lava": {
@@ -2686,9 +2724,374 @@
    "fast",
    "brute"
   ],
-  "hp_base": 14.0,
+  "hp_base": 22.4,
   "hp_growth": 1.22,
-  "initial_hp_mult": 1.09
+  "initial_hp_mult": 1.09,
+  "army": {
+   "camp_patterns": [
+    {
+     "base_count": 1,
+     "per_wave_count": 1,
+     "max_count": 8
+    },
+    {
+     "sequence": [
+      "fast",
+      "fast",
+      "fast",
+      "fast",
+      "normal",
+      "brute"
+     ],
+     "cadence": 0.12,
+     "base_count": 12,
+     "per_wave_count": 2,
+     "max_count": 46
+    },
+    {
+     "sequence": [
+      "brute",
+      "normal",
+      "brute",
+      "fast",
+      "brute",
+      "normal",
+      "brute",
+      "fast",
+      "support"
+     ],
+     "cadence": 0.18,
+     "base_count": 12,
+     "per_wave_count": 3,
+     "max_count": 60,
+     "formation": "sequence"
+    },
+    {
+     "sequence": [
+      "fast",
+      "brute",
+      "normal",
+      "fast",
+      "fast",
+      "brute",
+      "normal",
+      "fast",
+      "support"
+     ],
+     "cadence": 0.15,
+     "formation": "sequence"
+    },
+    {
+     "sequence": [
+      "brute",
+      "brute",
+      "fast",
+      "normal",
+      "brute",
+      "brute",
+      "fast",
+      "normal",
+      "support"
+     ],
+     "cadence": 0.24,
+     "formation": "sequence"
+    },
+    {
+     "sequence": [
+      "normal",
+      "fast",
+      "brute",
+      "fast",
+      "brute",
+      "normal",
+      "fast",
+      "brute",
+      "fast",
+      "brute",
+      "support"
+     ],
+     "cadence": 0.3,
+     "gap_cap": 0.3,
+     "formation": "sequence"
+    }
+   ]
+  },
+  "per_type_scaling": true,
+  "use_camp_templates": true,
+  "enemy_system_v2": true,
+  "camp_templates": [
+   {
+    "camp": 1,
+    "weights": {
+     "normal": 1
+    },
+    "caps": {
+     "mage": 0,
+     "shielded": 0,
+     "support": 0
+    },
+    "threat_per_wave": [
+     1.9,
+     2.85,
+     5,
+     8,
+     24
+    ],
+    "min_wave": {},
+    "wave_overrides": [
+     {
+      "weights": {
+       "normal": 1
+      }
+     },
+     {
+      "weights": {
+       "normal": 1
+      }
+     },
+     {
+      "weights": {
+       "normal": 4,
+       "fast": 1
+      }
+     },
+     {
+      "weights": {
+       "normal": 4,
+       "brute": 1
+      }
+     },
+     {
+      "weights": {
+       "normal": 1
+      }
+     }
+    ]
+   },
+   {
+    "camp": 2,
+    "weights": {
+     "normal": 3,
+     "fast": 6,
+     "brute": 1,
+     "mage": 1
+    },
+    "caps": {
+     "mage": 1,
+     "shielded": 0,
+     "support": 0
+    },
+    "threat_per_wave": [
+     30,
+     35,
+     40,
+     45,
+     68
+    ],
+    "min_wave": {
+     "mage": 9
+    },
+    "minimum": {
+     "mage": 1
+    }
+   },
+   {
+    "camp": 3,
+    "weights": {
+     "normal": 4,
+     "fast": 3,
+     "brute": 2,
+     "shielded": 1
+    },
+    "caps": {
+     "mage": 0,
+     "shielded": 2,
+     "support": 0
+    },
+    "threat_per_wave": [
+     70,
+     77,
+     84,
+     91,
+     120
+    ],
+    "min_wave": {},
+    "minimum": {
+     "shielded": 1
+    }
+   },
+   {
+    "camp": 4,
+    "weights": {
+     "normal": 4,
+     "fast": 3,
+     "brute": 2,
+     "support": 1
+    },
+    "caps": {
+     "mage": 0,
+     "shielded": 0,
+     "support": 2
+    },
+    "threat_per_wave": [
+     94,
+     102,
+     110,
+     118,
+     150
+    ],
+    "min_wave": {},
+    "minimum": {
+     "support": 1
+    }
+   },
+   {
+    "camp": 5,
+    "weights": {
+     "normal": 3,
+     "fast": 3,
+     "brute": 3,
+     "mage": 1,
+     "shielded": 1,
+     "support": 1
+    },
+    "caps": {
+     "mage": 2,
+     "shielded": 2,
+     "support": 2
+    },
+    "threat_per_wave": [
+     140,
+     154,
+     168,
+     182,
+     227
+    ],
+    "min_wave": {},
+    "wave_overrides": [
+     {
+      "caps": {
+       "mage": 2,
+       "shielded": 2,
+       "support": 0
+      },
+      "minimum": {
+       "mage": 1,
+       "shielded": 1
+      }
+     },
+     {
+      "caps": {
+       "mage": 2,
+       "shielded": 2,
+       "support": 0
+      },
+      "minimum": {
+       "mage": 1,
+       "shielded": 1
+      }
+     },
+     {
+      "caps": {
+       "mage": 0,
+       "shielded": 2,
+       "support": 2
+      },
+      "minimum": {
+       "shielded": 1,
+       "support": 1
+      }
+     },
+     {
+      "caps": {
+       "mage": 0,
+       "shielded": 2,
+       "support": 2
+      },
+      "minimum": {
+       "shielded": 1,
+       "support": 1
+      }
+     },
+     {
+      "caps": {
+       "mage": 2,
+       "shielded": 0,
+       "support": 2
+      },
+      "minimum": {
+       "mage": 1,
+       "support": 1
+      }
+     }
+    ]
+   },
+   {
+    "camp": 6,
+    "weights": {
+     "normal": 2,
+     "fast": 3,
+     "brute": 4,
+     "mage": 1,
+     "shielded": 1,
+     "support": 1
+    },
+    "caps": {
+     "mage": 2,
+     "shielded": 3,
+     "support": 2
+    },
+    "threat_per_wave": [
+     216,
+     237,
+     258,
+     279,
+     339
+    ],
+    "min_wave": {},
+    "minimum": {
+     "mage": 1,
+     "shielded": 1,
+     "support": 1
+    }
+   }
+  ],
+  "hp_curve": {
+   "mode": "table",
+   "mult": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.15,
+    1.4,
+    1.19,
+    1.9,
+    2.03,
+    1.94,
+    1.95,
+    1.79,
+    1.89,
+    1.71,
+    1.66,
+    1.62,
+    1.49,
+    1.53,
+    1.44,
+    1.47,
+    1.37,
+    1.18
+   ],
+   "note": "BA18 balance model (docs/research/balance_v1/BALANCE_MODEL.md): multiplier on hp_base*hp_growth^(n-1) per local wave n (all maps). W1-12 unchanged (no early deaths measured); W13-23 a gentle diagonal to novice capacity (dies ~W23-26); W23-30 a wall to log D - 4 log n = 1.65 so finishing map 1 is luck for average/expert bots (capacity lower bound 1.5)."
+  }
  },
  "scale": {
   "note": "AP round 2 candidate: retain crowd count 2.25 and HP .4466667, attack x2 and hit .25; shared 1.22^5 grade curve with family-shaped hits and DoTs. Python omits runtime scale. No campaign ramp.",
@@ -2767,5 +3170,229 @@
   ],
   "allow_dead": false
  },
- "graft_pick_mode": "picked_plus_hit"
+ "graft_pick_mode": "picked_plus_hit",
+ "enemies": {
+  "normal": {
+   "hp": 1.15,
+   "speed": 1.0,
+   "armor": 0.12,
+   "scaling": {
+    "hp": {
+     "camp": 0.12,
+     "wave": 0.04,
+     "map": 2.2,
+     "cap": 1000000
+    },
+    "speed": {
+     "camp": 0,
+     "cap": 2.5
+    },
+    "armor": {
+     "camp": 0.01,
+     "cap": 0.65
+    },
+    "control_resist": {
+     "camp": 0.02,
+     "cap": 0.75
+    }
+   }
+  },
+  "fast": {
+   "hp": 0.85,
+   "speed": 2.1,
+   "armor": 0.05,
+   "control_resist": 0.1,
+   "scaling": {
+    "hp": {
+     "camp": 0.06,
+     "wave": 0.04,
+     "map": 2.2,
+     "cap": 1000000
+    },
+    "speed": {
+     "camp": 0.2,
+     "cap": 3.5
+    },
+    "armor": {
+     "camp": 0,
+     "cap": 0.65
+    },
+    "control_resist": {
+     "camp": 0.02,
+     "cap": 0.75
+    }
+   }
+  },
+  "brute": {
+   "hp": 2.6,
+   "speed": 0.8,
+   "armor": 0.4,
+   "control_resist": 0.15,
+   "scaling": {
+    "hp": {
+     "camp": 0.09,
+     "wave": 0.04,
+     "map": 3.2,
+     "cap": 1000000
+    },
+    "speed": {
+     "camp": 0,
+     "cap": 2.5
+    },
+    "armor": {
+     "camp": 0.05,
+     "cap": 0.65
+    },
+    "control_resist": {
+     "camp": 0.03,
+     "cap": 0.75
+    }
+   }
+  },
+  "boss": {
+   "hp": 12.0,
+   "speed": 0.6,
+   "armor": 0.25,
+   "control_resist": 0.3,
+   "scaling": {
+    "hp": {
+     "camp": 0.08,
+     "wave": 0.04,
+     "map": 3.2,
+     "cap": 1000000
+    },
+    "speed": {
+     "camp": 0,
+     "cap": 2.5
+    },
+    "armor": {
+     "camp": 0.02,
+     "cap": 0.65
+    },
+    "control_resist": {
+     "camp": 0.03,
+     "cap": 0.75
+    }
+   }
+  },
+  "support": {
+   "hp": 1.5,
+   "speed": 1.05,
+   "armor": 0.15,
+   "stones": 1,
+   "scale": 1.0,
+   "glb": "units/enemy_normal.glb",
+   "support": {
+    "period": 4.0,
+    "radius": 2.5,
+    "heal_fraction": 0.025,
+    "heal_flat": 0.0,
+    "status_shorten": 0.2,
+    "buff_duration": 2.5,
+    "armor_up": 0.1,
+    "control_resist_up": 0.12
+   },
+   "tint": "#82b8ae",
+   "scaling": {
+    "hp": {
+     "camp": 0.06,
+     "wave": 0.04,
+     "map": 2.2,
+     "cap": 1000000
+    },
+    "speed": {
+     "camp": 0,
+     "cap": 2.5
+    },
+    "armor": {
+     "camp": 0.01,
+     "cap": 0.65
+    },
+    "control_resist": {
+     "camp": 0.02,
+     "cap": 0.75
+    },
+    "support": {
+     "period": {
+      "camp": -0.025,
+      "min": 3.5
+     },
+     "heal_fraction": {
+      "camp": 0.04,
+      "cap": 0.04
+     }
+    }
+   }
+  },
+  "mage": {
+   "scaling": {
+    "hp": {
+     "camp": 0.08,
+     "wave": 0.04,
+     "map": 2.2,
+     "cap": 1000000
+    },
+    "speed": {
+     "camp": 0,
+     "cap": 2.5
+    },
+    "armor": {
+     "camp": 0.01,
+     "cap": 0.65
+    },
+    "control_resist": {
+     "camp": 0.02,
+     "cap": 0.75
+    },
+    "aura": {
+     "haste": {
+      "camp": 0.02,
+      "cap": 0.15
+     }
+    }
+   },
+   "hp": 1.0,
+   "speed": 0.95,
+   "armor": 0.05,
+   "control_resist": 0.1,
+   "aura": {
+    "type": "haste",
+    "radius": 3,
+    "haste": 0.1
+   }
+  },
+  "shielded": {
+   "scaling": {
+    "hp": {
+     "camp": 0.07,
+     "wave": 0.04,
+     "map": 2.2,
+     "cap": 1000000
+    },
+    "speed": {
+     "camp": 0,
+     "cap": 2.5
+    },
+    "armor": {
+     "camp": 0.02,
+     "cap": 0.65
+    },
+    "control_resist": {
+     "camp": 0.02,
+     "cap": 0.75
+    },
+    "shield": {
+     "camp": 0.1,
+     "wave": 0.04,
+     "map": 3.2,
+     "cap": 1000000
+    }
+   },
+   "hp": 1.2,
+   "speed": 0.85,
+   "armor": 0.15,
+   "control_resist": 0.1,
+   "shield": 2.4
+  }
+ }
 }

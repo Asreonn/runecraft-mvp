@@ -25,15 +25,16 @@ func run(game: Node, t: Variant) -> void:
 				if op.depth == 1:
 					check(op.abilities == [ability.id], "picked ability isolation " + recipe)
 	# Independent design-table expectations, rather than comparing the compiler to its own schema.
+	# Poison carries armor_bypass since the Phase 2 counters (user: "poison ignore armour"), locked in BA18.
 	var status_rows: Array = [
 		["fire", "burn", "status dps dur"],
 		["ice", "freeze", "status per_hit threshold freeze"],
 		["ice", "ice_shards", "status per_hit threshold freeze shards shard_dmg"],
 		["ice", "frost_nova", "status per_hit threshold freeze nova_r"],
-		["poison", "poison_tick", "status dps dur max_stacks stack_bonus"],
-		["poison", "toxic_stack", "status dps dur max_stacks stack_bonus"],
-		["poison", "heal_suppression", "status dps dur heal_supp max_stacks stack_bonus"],
-		["poison", "contagion", "status dps dur contagion max_stacks stack_bonus"],
+		["poison", "poison_tick", "status dps dur max_stacks stack_bonus armor_bypass"],
+		["poison", "toxic_stack", "status dps dur max_stacks stack_bonus armor_bypass"],
+		["poison", "heal_suppression", "status dps dur heal_supp max_stacks stack_bonus armor_bypass"],
+		["poison", "contagion", "status dps dur contagion max_stacks stack_bonus armor_bypass"],
 		["blood", "bleed", "status per_tile dur"],
 		["blood", "intensity", "status per_tile dur max_int int_step"],
 		["blood", "rupture", "status per_tile dur max_int int_step rupture"],

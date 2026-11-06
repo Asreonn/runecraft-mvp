@@ -10,8 +10,86 @@ var local_meta: Dictionary = {"bosses": {}, "shown": [], "decision": {}}
 
 static func data() -> Dictionary:
 	if _data.is_empty():
-		_data = JSON.parse_string(FileAccess.get_file_as_string("res://data/structures_v1.json"))
+		_data = preload("res://scripts/data_override.gd").load_json("res://data/structures_v1.json")
 	return _data
+
+static func reset_data() -> void:
+	_data = {}
+
+## Optional progression rules are additive fractional growth of the base value.
+## Map/camp are one-based, cave depth is zero-based. Missing rules are identity.
+static func scaled_value(base: float, rule: Dictionary, map_index: int, camp: int, depth: int) -> int:
+	var growth: float = 1.0 + float(rule.get("per_map", 0.0)) * maxi(0, map_index - 1) + float(rule.get("per_camp", 0.0)) * maxi(0, camp - 1) + float(rule.get("per_depth", 0.0)) * maxi(0, depth)
+	var value: int = roundi(base * maxf(0.0, growth))
+	return clampi(value, int(rule.get("min", 0)), int(rule.get("max", 2147483647)))
+
+func progress() -> Dictionary:
+	var wave: int = maxi(1, int(game.wave) + (1 if game.wave_state == "build" else 0))
+	return {"map": int(game.campaign.run.map_index), "camp": int(game.camps.owner(wave)) + 1}
+
+func _scaled(base: float, rule: Dictionary, depth: int) -> int:
+	var p: Dictionary = progress()
+	return scaled_value(base, rule, int(p.map), int(p.camp), depth)
+
+## Both wallets are quoted separately, and the transaction and decision view use this quote.
+func costs(kind: String, depth: int = 0) -> Dictionary:
+	var rules: Dictionary = data().get("progression", {})
+	var out: Dictionary = {"mana": 0.0, "stones": 0}
+	if kind == "tribe": out.stones = _scaled(float(data().tribe.stones_cost), rules.get("tribe_stones_cost", {}), depth)
+	if kind == "cave" and depth >= 0 and depth < data().cave.depth_costs.size():
+		out.mana = float(_scaled(float(data().cave.depth_costs[depth]), rules.get("cave_mana_cost", {}), depth))
+		var stone_costs: Array = data().cave.get("depth_stones_costs", [])
+		if not stone_costs.is_empty():
+			out.stones = _scaled(float(stone_costs[mini(depth, stone_costs.size() - 1)]), rules.get("cave_stones_cost", {}), depth)
+	return out
+
+func reward_config(kind: String, depth: int = 0) -> Dictionary:
+	var cfg: Dictionary = data().rewards[kind].duplicate(true)
+	var rules: Dictionary = data().get("progression", {}).get("rewards", {}).get(kind, {})
+	if rules.is_empty(): return cfg
+	for key in ["amount", "grade", "tier"]:
+		if cfg.has(key) and not rules.get(key, {}).is_empty():
+			var scaled: int = _scaled(float(cfg[key]), rules[key], depth)
+			if key in ["grade", "tier"]: scaled = clampi(scaled, 1, 5)
+			# Preserve the JSON-loaded scalar type when a zero rule is identity.
+			if float(scaled) != float(cfg[key]): cfg[key] = scaled
+	if cfg.has("rarity") and not rules.get("rarity", {}).is_empty():
+		var rarities: Array = Towers.data().rarities.keys()
+		var rank: int = clampi(_scaled(float(rarities.find(str(cfg.rarity)) + 1), rules.get("rarity", {}), depth), 1, rarities.size())
+		cfg.rarity = str(rarities[rank - 1])
+	return cfg
+
+## Depth-specific pools are optional. The final authored pool repeats at later depths.
+func reward_pool(kind: String, depth: int = 0) -> Array:
+	var by_depth: Array = data().get("pools_by_depth", {}).get(kind, [])
+	if not by_depth.is_empty(): return by_depth[clampi(depth, 0, by_depth.size() - 1)]
+	return data().pools.get(kind, [])
+
+## One roll's public expectation, never its hidden seeded outcome. Item fields are counts.
+## Trap mana loss is conservative: runtime clips losses at the wallet's zero boundary.
+func expected_rewards(kind: String, depth: int = 0) -> Dictionary:
+	var out: Dictionary = {"mana": 0.0, "stones": 0.0, "rune": 0.0, "passive": 0.0, "body": 0.0, "trap": 0.0, "empty": 0.0, "artifact_token": 0.0}
+	var pool: Array = [{"kind": kind, "weight": 1.0}] if data().rewards.has(kind) else reward_pool(kind, depth)
+	var total: float = 0.0
+	for entry in pool:
+		if entry is Dictionary: total += maxf(0.0, float(entry.weight))
+	if total <= 0.0: return out
+	for entry in pool:
+		var reward_kind: String = str(entry.kind)
+		var probability: float = maxf(0.0, float(entry.weight)) / total
+		var cfg: Dictionary = reward_config(reward_kind, depth)
+		if reward_kind in ["mana", "stones"]: out[reward_kind] += probability * float(cfg.amount)
+		elif reward_kind == "trap":
+			out.mana -= probability * float(cfg.amount)
+			out.trap += probability
+		else: out[reward_kind] += probability
+	return out
+
+func _cost_text(quote: Dictionary) -> String:
+	var parts: Array[String] = []
+	if float(quote.mana) > 0.0: parts.append(T.t("structure_cost", {"n": int(quote.mana)}))
+	if int(quote.stones) > 0: parts.append(T.t("structure_stones_cost", {"n": int(quote.stones)}))
+	return " / ".join(parts)
 
 ## Future artifacts set campaign.run.modifiers[feature] = true. No artifact engine is implied.
 static func feature_active(feature: String, modifiers: Dictionary = {}) -> bool:
@@ -231,10 +309,10 @@ func _target(t: Dictionary):
 func _roll_reward(id: String, ordinal: String, kind: String = "") -> Dictionary:
 	var rng := _rng(id, ordinal)
 	if kind == "":
-		var pool: Array = data().pools[str(poi(id).kind)]
+		var pool: Array = reward_pool(str(poi(id).kind), int(state(id).depth))
 		kind = str(pool[Towers.weighted(rng, pool.map(func(x): return x.weight))].kind)
 	var out := {"kind": kind}
-	var cfg: Dictionary = data().rewards[kind]
+	var cfg: Dictionary = reward_config(kind, int(state(id).depth))
 	if cfg.has("amount"): out.amount = int(cfg.amount)
 	match kind:
 		"rune":
@@ -313,8 +391,9 @@ func choose(index: int) -> bool:
 		return true
 	if d.mode == "seraph":
 		if p.kind == "tribe":
-			if hidden_candidates(id).is_empty() or game.stones < int(data().tribe.stones_cost): return false
-			game.stones -= int(data().tribe.stones_cost)
+			var quote: Dictionary = costs("tribe")
+			if hidden_candidates(id).is_empty() or game.stones < int(quote.stones): return false
+			game.stones -= int(quote.stones)
 			s.paid = true
 		# Exactly one immutable per-POI stream; persisted before any reward operation.
 		if s.seraph_result == "":
@@ -328,10 +407,11 @@ func choose(index: int) -> bool:
 	match str(data().kinds[p.kind].handler):
 		"tribe":
 			var target: String = str(s.offers[index])
-			if not s.paid and game.stones < int(data().tribe.stones_cost): return false
+			var quote: Dictionary = costs("tribe")
+			if not s.paid and game.stones < int(quote.stones): return false
 			if not _reveal(target): return false
 			if not s.paid:
-				game.stones -= int(data().tribe.stones_cost); s.paid = true
+				game.stones -= int(quote.stones); s.paid = true
 			s.offers.remove_at(index)
 			_spend_right(id)
 			if not s.used: _tribe_offers(id)
@@ -352,20 +432,20 @@ func choose(index: int) -> bool:
 			_spend_right(id)
 			_receipt(id, [T.t("structure_blessed"), curse_name(curse)])
 		"caravan", "cave", "runestone":
-			var cost := 0.0
-			if p.kind == "cave": cost = float(data().cave.depth_costs[int(s.depth)])
-			if game.mana < cost: return false
+			var quote: Dictionary = costs(str(p.kind), int(s.depth))
+			if game.mana < float(quote.mana) or game.stones < int(quote.stones): return false
 			if s.pending.is_empty():
 				var count: int = int(s.rights) if p.kind != "runestone" else 1
 				for n in count:
-					var kind: String = str(data().pools.runestone[index]) if p.kind == "runestone" else ""
+					var kind: String = str(reward_pool("runestone", int(s.depth))[index]) if p.kind == "runestone" else ""
 					s.pending.append(_roll_reward(id, "%s/%s/%s" % [int(s.depth), int(s.rights), n], kind))
 			if not _room(s.pending):
 				game.notify(T.t("structure_full")); _changed(); return false
-			game.mana -= cost
+			game.mana -= float(quote.mana)
+			game.stones -= int(quote.stones)
 			_grant(s.pending, id)
 			var lines: Array = s.pending.map(func(r): return _reward_name(r))
-			s.history.append({"depth": s.depth, "cost": cost, "rewards": s.pending.duplicate(true)})
+			s.history.append({"depth": s.depth, "cost": float(quote.mana), "stone_cost": int(quote.stones), "rewards": s.pending.duplicate(true)})
 			s.pending = []
 			if p.kind == "cave":
 				s.depth = int(s.depth) + 1
@@ -398,12 +478,13 @@ func decision_view() -> Dictionary:
 	var id: String = str(d.poi)
 	var p := poi(id)
 	var s := state(id)
+	var quote: Dictionary = costs(str(p.kind), int(s.depth))
 	out.title = T.t("structure_" + str(p.kind))
 	out.line = T.t("structure_line_" + str(p.kind), {"mult": data().blessing.multiplier})
 	out.cancel = d.mode != "receipt"
 	if d.mode == "seraph":
 		out.line = seraph_text()
-		out.options.append({"label": T.t("structure_try"), "icon": "seal8", "disabled": p.kind == "tribe" and (hidden_candidates(id).is_empty() or game.stones < int(data().tribe.stones_cost)), "cost": T.t("structure_stones_cost", {"n": int(data().tribe.stones_cost)}) if p.kind == "tribe" else ""})
+		out.options.append({"label": T.t("structure_try"), "icon": "seal8", "disabled": p.kind == "tribe" and (hidden_candidates(id).is_empty() or game.stones < int(quote.stones)), "cost": _cost_text(quote) if p.kind == "tribe" else ""})
 		return out
 	if d.mode == "receipt":
 		out.line = "\n".join(d.lines)
@@ -413,7 +494,7 @@ func decision_view() -> Dictionary:
 		"tribe":
 			for target in s.offers:
 				var q := poi(str(target))
-				out.options.append({"label": T.t("structure_" + str(q.kind)), "cost": T.t("structure_stones_cost", {"n": int(data().tribe.stones_cost)}) if not s.paid else "", "icon": "icon_stone", "disabled": game.cell_visible(q.cell) or state(str(target)).used or (not s.paid and game.stones < int(data().tribe.stones_cost))})
+				out.options.append({"label": T.t("structure_" + str(q.kind)), "cost": _cost_text(quote) if not s.paid else "", "icon": "icon_stone", "disabled": game.cell_visible(q.cell) or state(str(target)).used or (not s.paid and game.stones < int(quote.stones))})
 		"altar":
 			d.targets = _altar_targets()
 			for target in d.targets:
@@ -421,14 +502,14 @@ func decision_view() -> Dictionary:
 				out.options.append({"label": T.t("structure_target_inventory" if target.has("inventory") else "structure_target_tower", {"n": int(target.inventory) + 1 if target.has("inventory") else int(target.tower), "rune": game.rl.rune_name(str(rune.rune)), "grade": int(rune.grade)}), "cost": T.t("structure_curse_cost"), "icon": "rune_%s_g%d" % [rune.rune, int(rune.grade)], "disabled": _curse_candidates().is_empty()})
 		"cave":
 			if int(s.depth) < data().cave.depth_costs.size():
-				var cost: int = int(data().cave.depth_costs[int(s.depth)])
-				out.options.append({"label": T.t("structure_descend", {"n": int(s.depth) + 1}), "cost": T.t("structure_cost", {"n": cost}), "icon": "icon_mana", "disabled": game.mana < cost})
+				out.options.append({"label": T.t("structure_descend", {"n": int(s.depth) + 1}), "cost": _cost_text(quote), "icon": "icon_mana", "disabled": game.mana < float(quote.mana) or game.stones < int(quote.stones)})
 		"caravan": out.options.append({"label": T.t("structure_search")})
 		"runestone":
 			if not s.pending.is_empty(): out.options.append({"label": T.t("structure_claim")})
 			else:
-				for kind in data().pools.runestone:
-					out.options.append({"label": T.t("structure_pick_" + str(kind)), "cost": ("+%d" % int(data().rewards[kind].amount)) if kind in ["mana", "stones"] else ("G%d" % int(data().rewards.rune.grade)), "icon": "icon_mana" if kind == "mana" else ("icon_stone" if kind == "stones" else "rune_fire_g1")})
+				for kind in reward_pool("runestone", int(s.depth)):
+					var cfg: Dictionary = reward_config(str(kind), int(s.depth))
+					out.options.append({"label": T.t("structure_pick_" + str(kind)), "cost": ("+%d" % int(cfg.amount)) if kind in ["mana", "stones"] else ("G%d" % int(cfg.grade)), "icon": "icon_mana" if kind == "mana" else ("icon_stone" if kind == "stones" else "rune_fire_g1")})
 	return out
 
 static func check_blob(run: Variant, world: Variant) -> String:

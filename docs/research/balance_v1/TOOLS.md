@@ -61,13 +61,49 @@ Bütün `data/*.json` SHA256 değerleri koşu öncesi/sonrası kontrol edilir. P
 modülü import anında SPEC önbelleği kurduğundan ortam değişkeni **importtan önce** ayarlanmalıdır.
 Kule/paket/tüccar veri önbellekleri de süreç başına sabittir: yeni aday için yeni süreç açılır.
 
-Desteklenen çalışma zamanı denge kaynakları mechanics, towers, world, shop, merchants'tir.
+Desteklenen çalışma zamanı denge kaynakları mechanics, towers, world, shop, merchants ve structures'tır.
 `keywords_v1.json`, `rune_colors_v4.json`, `prop_meta.json` sanat/metin/üretim verisidir;
 bunların envanteri alınır ama bu takım onların arayüz/üretim tüketicilerini değiştirmez.
-Enemy.TYPES gibi kod sabitleri JSON override ile değişmez. Örneğin `economy.stones_per_kill`
-yaması bu eski kullanılmayan spec anahtarını değiştirir, düşmanın gerçek taş ödülünü değiştirmez;
-denetim bunu sapma olarak gösterir. Yeni rün kimliği/silme veya şema geçişi bir sayısal
+Phase 2'de `enemies.<tür>.{hp,speed,armor,control_resist,mana}` değerleri gerçek düşman
+kurulumunda okunur; eksik alanlar özgün tür tanımını korur. `economy.stones_per_kill`
+gerçek taş ödülünün kaynağıdır (kullanıcının normal/hızlı 1, iri 3, boss 10 kararı korunur).
+`enemies.<tür>.mana` yoksa `economy.mana_per_kill` kullanılır; runtime sayı denetimi tür
+başına gerçek mana/taşı yazar. `waves.army` ve isteğe bağlı `camp_patterns`, sayı/karışım/
+aralık adaylarını açar; eksik alanlar eski schedule ile aynıdır. `sequence` türlerin
+karışımını belirler; oyun sürekli ordudaki normal → hızlı → iri blok düzenini korur.
+Yeni rün kimliği/silme veya şema geçişi bir sayısal
 A/B deneyi değildir; mevcut tüccar kayıt doğrulayıcısının özgün kimlik listesi korunur.
+
+### Yapı ölçekleme ve beklenen değer (Phase 2)
+
+`structures_v1.json` yeni isteğe bağlı alanları:
+
+- `progression.rewards.<ödül>.amount/grade/tier/rarity`: her alan bir ölçekleme kuralıdır.
+- `progression.tribe_stones_cost`, `cave_mana_cost`, `cave_stones_cost`: aynı kuralla maliyet.
+- `cave.depth_stones_costs`: mana bedeline ek taş bedelleri; kısa liste son değeri yineler.
+- `pools_by_depth.<yapı>`: sıfır tabanlı kat başına havuz listesi; son havuz yinelenir.
+
+Kural `base × max(0, 1 + per_map × (harita−1) + per_camp × (kamp−1) +
+per_depth × derinlik)` sonucunu en yakın tamsayıya yuvarlar (yarım yukarı); `min`/`max`
+isteğe bağlıdır. Harita/kamp 1, derinlik 0 ile başlar. Rün/pasif 1–5'e, gövde nadirliği
+mevcut nadirlik sırasına sınırlanır. Eksik veya sıfır kural özgün ödül değerini ve tipini
+korur. Hazırlıkta bir sonraki dalganın gerçek kamp sahibi, savaşta mevcut dalga kullanılır.
+Mana ve taş bedeli aynı `costs()` çağrısından ekrana ve işleme gider; kayıtlı bekleyen
+ödül yeniden atılmaz. Yeni isteğe bağlı `history.stone_cost` alanı eski kayıtları geçersiz kılmaz.
+
+```bash
+python3 tools/structure_value.py --maps 1,2 --camps 1,3,5 --exploration-tiles 20 --mana-per-stone 5,10,20 --output tests/artifacts/structure-value.json
+```
+
+Godot'suz araç aynı override yükleyicisini kullanır. Kervan ve her mağara katı için
+ayrı mana/taş beklentisi, tuzak kaybı, eşya alım fiyatı göstergesi ve maliyet sonrası
+vektör çıkarır. Rün göstergesi gerçek ardışık G1 fiyat artışı ve birleştirme ücretini;
+pasif/gövde göstergesi lanetsiz doğrudan tüccar liste fiyatını kullanır. Bunlar savaş
+gücü veya satış değeri değildir. `--mana-per-stone` yalnız duyarlılık varsayımıdır;
+oyunda mana/taş değişimi varmış gibi yorumlanmaz. Keşif bedeli varsayılan dünyadaki
+karo başı ücretle veya açık `--mana-per-tile` değeriyle hesaplanır; seyahat paylaşımı,
+envanter uygunluğu, sunağın lanet/kutsama ve kabilenin bilgi faydası fiyatlandırılmaz.
+Mağara raporu bütün durma katlarını karşılaştırır; son kata ödül garantisi eklemez.
 
 ## Ölçüm sözleşmesi ve sınırlar
 

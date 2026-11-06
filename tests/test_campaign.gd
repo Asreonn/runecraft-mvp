@@ -1,11 +1,13 @@
 extends RefCounted
 const T = preload("res://ui/i18n.gd")
-const Types = preload("res://scripts/enemy.gd").TYPES
+var Types: Dictionary = preload("res://scripts/enemy.gd").TYPES
 
 func threat(g, n: int) -> float:
+	# Real spawn HP: with per-type scaling the map/camp growth lives in Enemy.scaled_stats, not the ramp.
 	var total: float = 0.0
 	for kind in g.wave_plan(n):
-		total += g.wave_hp(n) * float(Types[kind].hp) * g.campaign.multiplier(n, "hp", kind == "boss")
+		var base: float = g.wave_hp(n) * g.campaign.multiplier(n, "hp", kind == "boss")
+		total += float(preload("res://scripts/enemy.gd").scaled_stats(Types[kind], base, g.spec, n, int(g.campaign.run.map_index)).hp)
 	return total
 
 func run(g, t) -> void:

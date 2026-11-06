@@ -573,6 +573,7 @@
     "camp_waiting": "Waiting",
     "camp_sending": "Sending",
     "camp_exhausted": "Exhausted",
+    "camp_kind_support": "Support",
     "camp_kind_normal": "Soldiers",
     "camp_kind_fast": "Runners",
     "camp_kind_brute": "Brutes",

@@ -64,6 +64,7 @@ var cam: Camera3D
 var cam_rig
 var font_bold: Font
 var now := 0.0
+var aura_timer: float = 0.0
 
 # economy
 var ui_money_version := 0
@@ -456,6 +457,14 @@ func _process(real_dt: float) -> void:
 	mana += mana_regen * (minf(dt, maxf(0.0, countdown)) if wave_state == "build" else dt)
 	_waves(dt)
 	if lanes.has_method("begin_step"): lanes.begin_step()
+	# Support pulses precede ordinary status aging/movement in both runtimes.
+	for actor in enemies:
+		if not actor.support.is_empty():
+			preload("res://scripts/enemy_support.gd").step(actor, enemies, now, dt, combat.stats)
+	aura_timer += dt
+	if aura_timer >= 0.20:
+		aura_timer = fmod(aura_timer, 0.20)
+		preload("res://scripts/enemy_auras.gd").update_auras(enemies)
 	var movers := enemies.duplicate()
 	movers.sort_custom(func(a, b): return a.s > b.s)
 	for e in movers:
@@ -497,6 +506,7 @@ func _cleanup_dead() -> void:
 
 func _leak(e) -> void:
 	e.leaked = true
+	if not e.aura.is_empty(): preload("res://scripts/enemy_auras.gd").update_auras(enemies)
 	combat.remove_field_enemy(e, "leaked")
 	combat.count("leak")
 	if sandbox:                               # tools/sandbox.gd: the castle never falls
@@ -526,7 +536,9 @@ func _waves(dt: float) -> void:
 				var count := 1
 				while kind != "boss" and count < lanes.COUNT and count < to_spawn.size() and to_spawn[count] == kind:
 					count += 1
-				var slots: Array = lanes.admit_rank(kind, count, entry)
+				var room: int = special_spawn_room(kind)
+				count = mini(count, room)
+				var slots: Array = lanes.admit_rank(kind, count, entry) if count > 0 else []
 				if not slots.is_empty():
 					var delay := 0.0
 					for lane_id in slots:
@@ -683,39 +695,105 @@ func wave_plan(n: int) -> Array:
 
 ## Preserve W01 kind totals/order. AN9 removes long pack pauses: one continuous lane-admitted army.
 const ARMY_MAX_GAP := 0.24
-func wave_schedule(n: int) -> Array:
-	var count := roundi(mini(6 + n * 2, 34) * pace("enemy_count"))
-	var left := {"normal": 0, "fast": 0, "brute": 0}
-	for i in count:
-		var k := "normal"
-		if n >= 2 and i % 3 == 2:
-			k = "fast"
-		if n >= 3 and i % 5 == 4:
-			k = "brute"
-		left[k] += 1
+
+func army_rule(n: int) -> Dictionary:
+	var rule: Dictionary = spec.waves.get("army", {}).duplicate(true)
+	var patterns: Array = rule.get("camp_patterns", [])
+	if not patterns.is_empty():
+		var camp_index: int = maxi(0, n - 1) / 5
+		rule.merge(patterns[camp_index % patterns.size()], true)
+	return rule
+
+func army_base_count(n: int) -> int:
+	var rule: Dictionary = army_rule(n)
+	return roundi(mini(int(rule.get("base_count", 6)) + n * int(rule.get("per_wave_count", 2)), int(rule.get("max_count", 34))) * pace("enemy_count"))
+
+func _wave_schedule_v2(n: int) -> Array:
+	var camp_idx: int = maxi(0, n - 1) / 5
+	var wave_in_camp: int = (maxi(0, n - 1) % 5) + 1
+	var run_seed: int = int(campaign.run.seed) if campaign != null else 0
+	var gen: Dictionary = preload("res://scripts/camp_threat.gd").generate_wave(camp_idx, wave_in_camp, n, campaign.map_seed() if campaign != null else run_seed, spec, campaign.multiplier(n, "count"))
+	var planned: Array = gen.troops
+	var army: Dictionary = army_rule(n)
 	var rule: Array = spec.waves.packs[0]
 	for r in spec.waves.packs:
 		if n >= int(r[0]):
 			rule = r
-	var inner := float(rule[2])
+	var inner: float = float(army.get("cadence", rule[2]))
+	var cap: float = float(army.get("gap_cap", ARMY_MAX_GAP))
+	var kinds: Array = planned
+	var gaps: Array = []
+	for _kind in kinds: gaps.append(minf(inner, cap))
+	return [kinds, gaps] # Budget multiplier was applied before drawing; do not expand again.
+
+
+func wave_schedule(n: int) -> Array:
+	if spec.waves.get("use_camp_templates", false) or spec.waves.get("enemy_system_v2", false):
+		return _wave_schedule_v2(n)
+	var army: Dictionary = army_rule(n)
+	var count: int = army_base_count(n)
+	var left := {"normal": 0, "fast": 0, "brute": 0}
+	var planned: Array = []
+	var available_types: Dictionary = EnemyScript.get_types(spec)
+	for i in count:
+		var k := "normal"
+		if n >= int(army.get("fast_from", 2)) and i % maxi(1, int(army.get("fast_every", 3))) == maxi(1, int(army.get("fast_every", 3))) - 1:
+			k = "fast"
+		if n >= int(army.get("brute_from", 3)) and i % maxi(1, int(army.get("brute_every", 5))) == maxi(1, int(army.get("brute_every", 5))) - 1:
+			k = "brute"
+		var sequence: Array = army.get("sequence", [])
+		if not sequence.is_empty(): k = str(sequence[i % sequence.size()])
+		assert(available_types.has(k) and k != "boss", "army sequence must contain a non-champion enemy kind")
+		if not left.has(k): left[k] = 0
+		left[k] += 1
+		planned.append(k)
+	var rule: Array = spec.waves.packs[0]
+	for r in spec.waves.packs:
+		if n >= int(r[0]):
+			rule = r
+	var inner: float = float(army.get("cadence", rule[2]))
+	var cap: float = float(army.get("gap_cap", ARMY_MAX_GAP))
 	
 	var kinds := []
 	var gaps := []
 	# One contiguous kind block: full ranks, then the remainder, then the next kind.
-	for k in ["normal", "fast", "brute"]:
+	for k in left:
 		for j in int(left[k]):
 			kinds.append(k)
-			gaps.append(minf(inner, ARMY_MAX_GAP))
+			gaps.append(minf(inner, cap))
+	if str(army.get("formation", "blocks")) == "sequence":
+		kinds = planned
+		gaps.clear()
+		for _kind in kinds: gaps.append(minf(inner, cap))
 	if campaign.boss_wave(n):
 		kinds.append("boss")
-		gaps.append(ARMY_MAX_GAP)
+		gaps.append(cap)
 	return campaign.schedule(n, kinds, gaps)
 
 
 func wave_hp(n: int) -> float:
 	if sandbox_hp > 0.0:
 		return sandbox_hp * pace("enemy_hp")
-	return float(spec.waves.get("hp_base", 14.0)) * pow(float(spec.waves.get("hp_growth", 1.22)), n - 1) * pace("enemy_hp") * (float(spec.waves.get("initial_hp_mult", 1.0)) if n == 1 else 1.0)
+	return float(spec.waves.get("hp_base", 14.0)) * hp_curve(n) * pace("enemy_hp") * (float(spec.waves.get("initial_hp_mult", 1.0)) if n == 1 else 1.0)
+
+
+## Local-wave HP growth. Default: exponential hp_growth^(n-1). BA18 modes: "power" (1 + (n-1)/k)^power
+## replaces it; "table" multiplies it by mult[n-1] (last value beyond the table; derived in
+## docs/research/balance_v1/BALANCE_MODEL.md). map_mult[m-1] scales one map.
+func hp_curve(n: int) -> float:
+	var c: Dictionary = spec.waves.get("hp_curve", {})
+	var g: float = pow(float(spec.waves.get("hp_growth", 1.22)), n - 1)
+	var mode := str(c.get("mode", ""))
+	if mode == "power":
+		g = pow(1.0 + float(n - 1) / float(c.k), float(c.power))
+	elif mode == "table" and not c.get("mult", []).is_empty():
+		var t: Array = c.mult
+		g *= float(t[clampi(n, 1, t.size()) - 1])
+	var mm: Array = c.get("map_mult", [])
+	var m: int = int(campaign.run.map_index) if campaign != null else 1
+	if m >= 1 and m <= mm.size():
+		g *= float(mm[m - 1])
+	return g
 
 
 ## Global pace multipliers (spec "scale"; 1.0 = the classic pace).
@@ -733,11 +811,25 @@ func remaining() -> int:
 
 ## Same count as wave_plan(n).size(), without building the list.
 func wave_plan_count(n: int) -> int:
-	return roundi(roundi(mini(6 + n * 2, 34) * pace("enemy_count")) * campaign.multiplier(n, "count")) + (1 if campaign.boss_wave(n) else 0)
+	if spec.waves.get("use_camp_templates", false) or spec.waves.get("enemy_system_v2", false):
+		return wave_schedule(n)[0].size()
+	return roundi(army_base_count(n) * campaign.multiplier(n, "count")) + (1 if campaign.boss_wave(n) else 0)
 
 
 ## Admission API for custom streams; blocked troops stay queued by the caller.
+func special_spawn_room(kind: String) -> int:
+	if not (spec.waves.get("use_camp_templates", false) or spec.waves.get("enemy_system_v2", false)) or kind not in ["mage", "shielded", "support"]:
+		return lanes.COUNT
+	var template: Dictionary = preload("res://scripts/camp_threat.gd").template_for(maxi(0, wave - 1) / 5, maxi(0, wave - 1) % 5 + 1, spec)
+	var cap: int = int(template.get("caps", {}).get(kind, 0))
+	var active := 0
+	for actor in enemies:
+		if actor.alive and not actor.leaked and actor.kind == kind: active += 1
+	return maxi(0, cap - active)
+
+
 func try_spawn(kind: String, entry := -1.0) -> bool:
+	if special_spawn_room(kind) <= 0: return false
 	var at: float = entry if entry >= 0.0 else (world_rt.entry_s(wave) if world_rt != null else camps.camps[0].s)
 	var lane_id: int = lanes.admission(kind, at)
 	if lane_id == 99: return false
@@ -750,7 +842,7 @@ func _spawn(kind: String, entry := -1.0, lane_id := 99) -> void:
 	var e := Node3D.new()
 	e.set_script(EnemyScript)
 	add_child(e)
-	e.setup(next_eid, kind, wave_hp(wave) * campaign.multiplier(wave, "hp", kind == "boss"), wb.curve)
+	e.setup(next_eid, kind, wave_hp(wave) * campaign.multiplier(wave, "hp", kind == "boss"), wb.curve, spec, wave, int(campaign.run.map_index) if campaign != null else 1)
 	next_eid += 1
 	e.s = entry if entry >= 0.0 else (world_rt.entry_s(wave) if world_rt != null else 0.0)
 	if lane_id == 99:
@@ -768,7 +860,9 @@ func _spawn(kind: String, entry := -1.0, lane_id := 99) -> void:
 
 func on_enemy_killed(e) -> void:
 	if e.kind == "boss": camps.champion_killed()
-	add_mana(float(spec.economy.mana_per_kill), e.global_position, "kill")
+	if e.kind == "mage" or not e.aura.is_empty():
+		preload("res://scripts/enemy_auras.gd").on_mage_death(e, enemies)
+	add_mana(float(e.mana_reward), e.global_position, "kill")
 	add_stones(int(e.stones), e.global_position)
 
 

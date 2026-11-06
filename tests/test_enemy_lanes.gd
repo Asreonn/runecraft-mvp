@@ -1,15 +1,18 @@
 extends RefCounted
+const PreBA18 := preload("res://tests/fixtures/pre_ba18.gd")
 const Probe := preload("res://tools/enemy_lane_probe.gd")
 const Enemy := preload("res://scripts/enemy.gd")
 
 ## Base-wave contract: run with the campaign ramp neutral (as test_army_waves.gd); the ramp has its own test_campaign.gd.
 func run(g, t) -> void:
+	var legacy: Dictionary = PreBA18.use(g) # historical-army regression (BA18 locked data has its own contracts)
 	var ramp: Dictionary = g.campaign.cfg.ramp.duplicate(true)
 	for section in ["per_wave", "per_camp", "per_map"]:
 		for axis in g.campaign.cfg.ramp[section]: g.campaign.cfg.ramp[section][axis] = 1.0
 	g.campaign.cfg.ramp.boss = {"hp": 1.0, "escort": 1.0}
 	await _run_base(g, t)
 	g.campaign.cfg.ramp = ramp
+	PreBA18.restore(g, legacy)
 
 
 func _run_base(g, t) -> void:

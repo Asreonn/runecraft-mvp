@@ -36,9 +36,9 @@ class ObservedWorld(sim.World):
         if self.ablation=='no_added_push' and o.depth>0:return
         super().push(e,o,ctx)
 
-    def deal(self,e,amount,element,ctx,cause=''):
+    def deal(self,e,amount,element,ctx,cause='',armor_bypass=0.0):
         before=self.stats['damage']
-        super().deal(e,amount,element,ctx,cause)
+        super().deal(e,amount,element,ctx,cause,armor_bypass)
         self.observed['damage_depth_'+str(ctx.gen)]+=self.stats['damage']-before
 
     def step(self):

@@ -8,7 +8,8 @@ const CASES := ["flash", "projectile", "projectile_trail", "projectile_impact", 
 
 static func measure(g, source = VFX) -> Array:
 	var rows := []
-	for kind in Enemy.TYPES:
+	var bodies := ["normal", "fast", "brute", "boss"]
+	for kind in bodies:
 		for effect in CASES:
 			var v = source.new()
 			g.add_child(v); v.setup(g, g.cam); v.set_process(false)

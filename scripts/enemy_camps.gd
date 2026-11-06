@@ -151,7 +151,7 @@ func inspect(id: int) -> Dictionary:
 	var c: Dictionary = camps[id]
 	var counts := {"normal": 0, "fast": 0, "brute": 0, "boss": 0}
 	for kind in c.troops:
-		counts[kind] += 1
+		counts[kind] = int(counts.get(kind, 0)) + 1
 	var next := mini(id + 1, camps.size() - 1)
 	return {"name": T.t("camp_name", {"n": id + 1}), "wave": current_wave,
 		"counts": counts, "total": c.troops.size(), "status": c.status, "waves_left": c.waves_left,

@@ -28,20 +28,33 @@ def project_output(value: str) -> Path:
     return path
 
 
-MAX_JOBS = 4
+MAX_JOBS = 5
+
+
+def lock_wait_seconds() -> int:
+    """Lock queue budget is independent of the engine simulation budget."""
+    return max(1, int(os.environ.get("RUNECRAFT_BALANCE_LOCK_WAIT", "1200")))
 
 
 def slot_locks(jobs: int) -> list[Path]:
     return [LOCK] + [LOCK.with_name(f'sim_slot{k}.lock') for k in range(2, jobs + 1)]
 
 
-def command(profile: str, seed: int, output: Path, smoke: bool = False, maps: int = 3, timeout_s: int = 1800, dt: float = 1/60, lock: Path = LOCK) -> list[str]:
-    return ['timeout', '--kill-after=10', str(timeout_s + 60), 'flock', str(lock), 'timeout', '--kill-after=10', str(timeout_s),
+# Early stop: run each profile only until its difficulty target is decided (novice: map-1 camp 4 start;
+# average: end of map 1; expert: end of map 2). The target test reads the same death / map facts.
+EARLY = {'novice': (1, 4), 'average': (1, 0), 'expert': (2, 0)}
+
+
+def command(profile: str, seed: int, output: Path, smoke: bool = False, maps: int = 3, timeout_s: int = 1800, dt: float = 1/60, lock: Path = LOCK, early: bool = False) -> list[str]:
+    stop_camp = 0
+    if early:
+        maps, stop_camp = min(maps, EARLY[profile][0]), EARLY[profile][1]
+    return ['timeout', '--kill-after=10', str(timeout_s + lock_wait_seconds() + 15), 'flock', '-w', str(lock_wait_seconds()), str(lock), 'timeout', '--kill-after=10', str(timeout_s),
             'nice', '-n', '10', os.environ.get('GODOT_BIN', 'godot'), '--headless',
             '--path', str(ROOT), '--log-file', str(output.with_suffix('.engine.log')),
             '--script', 'res://tools/profile_bot.gd', '--', '--profile', profile,
             '--seed', str(seed), '--out', str(output), '--attempts', '2' if smoke else '120',
-            '--maps', str(maps), '--wall-seconds', str(max(1, timeout_s - 15)), '--dt', str(dt)]
+            '--maps', str(maps), '--stop-camp', str(stop_camp), '--wall-seconds', str(max(1, timeout_s - 15)), '--dt', str(dt)]
 
 
 def validate(result: dict) -> None:
@@ -101,6 +114,8 @@ def main() -> int:
     parser.add_argument('--dt', type=float, help='Step: 1/60 (acceptance), or research 1/30, 0.05 (=1/20). Default 1/60 in every mode (Phase 1.5). '
                         'Coarse steps match 1/60 only as multi-seed means (tools/dt_equivalence.py); single trajectories differ')
     parser.add_argument('--repeat-check', action='store_true', help='Replay each seed/profile and require identical JSON')
+    parser.add_argument('--resume', action='store_true', help='Reuse validated complete runs with identical configuration; caller must verify source identity')
+    parser.add_argument('--early-stop', action='store_true', help='Stop each profile once its difficulty target is decided (research tier)')
     parser.add_argument('--jobs', type=int, default=1, help=f'Parallel campaigns (1..{MAX_JOBS}); default sequential')
     args = parser.parse_args()
     if args.dt is None:
@@ -114,6 +129,14 @@ def main() -> int:
         parser.error(f'--jobs must be 1..{MAX_JOBS}')
     output = project_output(args.out)
     output.mkdir(parents=True, exist_ok=True)
+    if args.resume:
+        prior = json.loads((output / 'summary.json').read_text())
+        expected = {'dt': args.dt, 'map_limit': args.maps, 'attempt_limit': 2 if args.smoke else 120,
+                    'mode': 'smoke' if args.smoke else 'full_campaign',
+                    'override': os.environ.get('RUNECRAFT_BALANCE_OVERRIDE', ''), 'early_stop': args.early_stop}
+        if prior.get('early_stop') is None: prior['early_stop'] = False
+        if any(prior.get(k) != v for k, v in expected.items()):
+            parser.error('Resume configuration differs from the saved summary')
     (output / 'summary.json').unlink(missing_ok=True)
     seeds = [int(s) for s in args.seeds.split(',')]
     profiles = args.profiles.split(',')
@@ -121,7 +144,7 @@ def main() -> int:
         parser.error('Unknown profile')
     summary = {'schema': 1, 'mode': 'smoke' if args.smoke else 'full_campaign',
                'override': os.environ.get('RUNECRAFT_BALANCE_OVERRIDE', ''), 'engine_timeout_seconds': timeout_s,
-               'map_limit': args.maps, 'attempt_limit': 2 if args.smoke else 120, 'dt': args.dt, 'runs': []}
+               'map_limit': args.maps, 'attempt_limit': 2 if args.smoke else 120, 'dt': args.dt, 'early_stop': args.early_stop, 'runs': []}
     env = os.environ.copy()
     for name,suffix in [('XDG_DATA_HOME','data'),('XDG_CONFIG_HOME','config'),('XDG_CACHE_HOME','cache')]:
         local = output/'userdata'/suffix
@@ -136,8 +159,8 @@ def main() -> int:
         lock = slots.get()
         try:
             with target.with_suffix('.log').open('w') as log:
-                run = subprocess.run(command(profile, seed, target, args.smoke, args.maps, timeout_s, args.dt, lock), cwd=ROOT,
-                                     stdout=log, stderr=subprocess.STDOUT, timeout=timeout_s + 70, env=env)
+                run = subprocess.run(command(profile, seed, target, args.smoke, args.maps, timeout_s, args.dt, lock, args.early_stop), cwd=ROOT,
+                                     stdout=log, stderr=subprocess.STDOUT, timeout=timeout_s + lock_wait_seconds() + 30, env=env)
         finally:
             slots.put(lock)
         if run.returncode:
@@ -145,14 +168,26 @@ def main() -> int:
 
     def job(profile: str, seed: int) -> dict:
         target = output / f'{profile}-{seed}.json'
+        cached = json.loads(target.read_text()) if args.resume and target.exists() else None
+        reusable = (cached is not None and cached.get('complete') and cached.get('stop') != 'wall_time_cap'
+                    and cached.get('profile') == profile and cached.get('seed') == seed
+                    and abs(cached.get('dt', 0) - args.dt) < 1e-9
+                    and bool(cached.get('early_stop', False)) == args.early_stop)
+        if reusable:
+            validate(cached)
         # A failed rerun must never accept a stale result.
-        target.unlink(missing_ok=True)
-        run_once(profile, seed, target)
+        if not reusable:
+            target.unlink(missing_ok=True)
+            run_once(profile, seed, target)
         diag = diagnostics(target.with_suffix('.log'))
         if not target.exists() or diag['fatal']:
             raise RuntimeError(f'{profile}/{seed} failed; see {target.with_suffix(".log")}')
         result = json.loads(target.read_text())
         if not result.get('complete',False): raise RuntimeError(f'Incomplete profile: {target}')
+        if not reusable and args.early_stop:
+            # Mark the horizon so --resume never mixes early-stopped and full campaigns.
+            result['early_stop'] = True
+            target.write_text(json.dumps(result, indent=2))
         validate(result)
         if args.repeat_check:
             repeat = target.with_name(target.stem + '-repeat.json')

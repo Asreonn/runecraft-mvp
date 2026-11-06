@@ -189,8 +189,9 @@ def run_invariants():
     # 8. hand-computed numbers from the plan (formula check with current stats)
     c = resolver.compile_recipe("fire3{burn:[electric1]}")
     el = [o for o in resolver._walk(c.ops) if o.family == "Damage" and o.params["element"] == "electric"][0]
-    exp = resolver.grade_stats(SPEC["runes"]["electric"], 1)["hit"] * SPEC["coefficients"]["depth_damage"] * SPEC["carriers"]["dot_tick"]["coef"]
-    check(f"graft damage = hit×spec depth×carrier ({exp:.2f})", abs(el.params["amount"] - exp) < 1e-9, str(el.params["amount"]))
+    host = 1 + SPEC["coefficients"].get("host_grade_scale", 0) * (3 - 1)   # BA18 B: fire3 host, electric1 donor
+    exp = resolver.grade_stats(SPEC["runes"]["electric"], 1)["hit"] * SPEC["coefficients"]["depth_damage"] * SPEC["carriers"]["dot_tick"]["coef"] * host
+    check(f"graft damage = hit×spec depth×carrier×host grade ({exp:.2f})", abs(el.params["amount"] - exp) < 1e-9, str(el.params["amount"]))
 
 
 

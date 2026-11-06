@@ -4,10 +4,10 @@ extends "res://scripts/combat.gd"
 var scope := "direct"
 var delivery := {"direct": 0.0, "area": 0.0, "field": 0.0, "propagation": 0.0}
 
-func deal(e, amount: float, element: String, ctx: Dictionary) -> void:
+func deal(e, amount: float, element: String, ctx: Dictionary, armor_bypass: float = 0.0) -> void:
 	var before: float = maxf(e.hp, 0.0)
 	var role := scope
-	super.deal(e, amount, element, ctx)
+	super.deal(e, amount, element, ctx, armor_bypass)
 	delivery[role] += maxf(0.0, before - maxf(e.hp, 0.0))
 
 func propagate(p: Dictionary, carry: Array, target, pos: Vector2, ctx: Dictionary) -> void:

@@ -305,6 +305,7 @@ def compile_recipe(recipe, spec: dict = SPEC) -> Compiled:
     ops = _compile_node(root, 0, 1.0, None, "", "r", rejected, notes, spec)
     if model(spec) == "v2":
         _widen(ops, spec)
+    _host_grade_scale(ops, root.grade, spec)
     _area_balance(ops, spec)
     _apply_blessings(ops, root, spec)
     _plan_event(ops, spec)
@@ -346,6 +347,30 @@ def _apply_blessings(ops, root, spec):
         source = op.uid.rsplit(".", 2)[0]
         if any(source == path or source.startswith(path + ".") for path in paths):
             scale(op.params, op.depth == 0 and root.blessed)
+
+
+def _host_grade_scale(ops: list, host_grade: int, spec: dict) -> None:
+    """BA18 B: a grafted op's damage-class numbers x (1 + k * max(0, host grade - donor grade)); host = tower
+    rune. k = coefficients.host_grade_scale, 0 / absent = off. Host ops (depth 0) are never scaled."""
+    k = spec["coefficients"].get("host_grade_scale", 0.0)
+    if not k:
+        return
+    dmg = spec["coefficients"]["damage_params"]
+
+    def mul(params, m):
+        for n, v in params.items():
+            if isinstance(v, (int, float)) and not isinstance(v, bool) and n in dmg:
+                params[n] = v * m
+            elif n == "native" and isinstance(v, list):
+                for o in v:
+                    mul(o, m)
+    for op in ops:
+        if op.depth > 0:
+            m = 1.0 + k * max(0, host_grade - op.grade)
+            if m != 1.0:
+                mul(op.params, m)
+        for children in op.slots.values():
+            _host_grade_scale(children, host_grade, spec)
 
 
 def _area_balance(ops: list, spec: dict) -> None:

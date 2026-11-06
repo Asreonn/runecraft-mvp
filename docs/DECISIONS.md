@@ -860,3 +860,102 @@ işlemden önce harcanmaz. Mağaradan ayrılmak kullanımı bitirir; ganimet kal
 - **Paralel profil koşusu.** `tools/profile_bot.py --jobs N` (≤ 4): yuva 1 ortak Godot kilidi,
   yuva 2..N `work/locks/sim_slotK.lock`. Her koşu kendi deterministik sürecidir; sonuç sıra
   ile aynı, yalnız duvar süresi kısalır. Varsayılan 1 (sıralı).
+
+## BA10 — Faz 2 araştırma altyapısı (2026-11-05, çalışma kopyası)
+
+**Uygulama; nihai denge kararı değil.** Düşman türlerinin HP/hız/zırh, isteğe bağlı
+`control_resist` ve tür başına mana değerleri ortak mechanics verisinden okunabilir.
+Öldürme taşları ortak spec'teki mevcut normal/hızlı=1, iri=3, boss=10 değerlerinden
+okunur. Veri belirtilmemişse eski tür varsayımları korunur.
+Kontrol direnci `[0,1]` aralığına sıkıştırılır: yavaşlatma gücü, donma/sersemletme süresi
+ve zorunlu itiş mesafesi `1−direnç` ile çarpılır; eşikler, DoT süreleri, tetik adetleri ve
+zırh kırma değişmez. Godot ve Python aynı genel kuralı uygular; Python düşmanının
+varsayılan direnci 0, isteğe bağlı `reference.wave.control_resist` teşhis girdisidir.
+Python hâlâ kampanya/tür üretimini veya runtime ölçeğini modellemez.
+`waves.army` isteğe bağlı sayım/çıkış ritmi ve dönen kamp bileşimlerini taşır.
+Eksik alanların varsayımları eski `6+2n`, tavan34, hızlı her3, iri her5 davranışıdır.
+Mevcut oyun JSON'ları henüz değiştirilmedi; nihai sayılar kabul ölçümlerini bekler.
+
+### BA10 — geçmiş monotonluk açıklamasının kaynak denetimi
+
+**Bulgu; yeni denge kararı değil.** `PHASE15_MONOTONE.md` içindeki donma↔ateş izi
+takası korunur. Ancak “donmuş hedef elektrik zincirine uygun değildir” çıkarımı
+bu kopyanın kodunda yoktur: `combat.propagate` → `nearest` yalnız ölü/kaçmış/önceden
+ziyaret edilmiş hedefi ve menzil dışını eler. Azalan iz/alt olay fırsatı zincir
+sayısını azaltabilir; bunu donmuş hedef yasağı olarak anlatmıyoruz. Eski ölçümler
+tarihsel belgededir; bu görevde beş vakayı gizli bir güçlendirmeyle düzeltme yoktur.
+
+## BA10 — karşı etkiler ve destek düşmanı (2026-11-06, denge kopyası)
+
+**Kullanıcı kararı; altyapı başsız doğrulandı, sayılar hâlâ adaydır.**
+Islaklık ve körlük genel `control_resist_down` alanını taşır; iki karşı etki birlikte
+toplanmaz, en güçlüsü kazanır. Geçici destek direnci önce eklenir, en güçlü azaltma
+çıkarılır ve sonuç [0,1] aralığına sıkıştırılır. Körlük ayrıca `slow_pct` verir.
+Yeni kontrol gücü aşıdaki mevcut derinlik/katsayı cezasına tabidir. Zehirin yalnız
+DoT tikleri `armor_bypass` kadar zırhı aşar; doğrudan Zehir öğeli hasar bu ayrıcalığı
+almaz. Taşın mevcut zırh kırması destek zırhına da uygulanır. Öneriler 08 override'ında
+0,20 / 0,05 / 0,50'dir; kaynak mechanics JSON'una henüz yazılmadı.
+
+Veri tabanlı destek rolü yaşayan yakındaki dostlarını dönemsel iyileştirir,
+kalan olumsuz etki sürelerini kısaltır ve geçici zırh/kontrol direnci verir.
+Kendine uygulamaz, ölü veya kaçmış aktörü diriltmez. Donma/sersemletme atışı bekletir;
+zaman artığı korunur, uzun bekleyiş sonrası toplu atış yapılmaz. Zehrin en güçlü
+aktif iyileşme baskısı iyileşmeden önce uygulanır. Bufflar ana tür değerini kalıcı
+değiştirmez ve kendi sürelerinde sona erer. İyileşen/engellenen gerçek HP, atış ve
+etkilenen dost sayısı savaş istatistiğine girer. Godot/Python aynı aile kuralını
+kullanır; referans hâlâ 1B sürekli hedefleme ve kampanyasız dünyadır.
+
+Kamp kompozisyonu isteğe bağlı `formation: sequence` ile authored sırayı koruyabilir;
+eski varsayılan normal→hızlı→iri blokları aynıdır. Yeni tür mevcut normal GLB'sini
+kendi materyal kopyasında tint ile kullanır. Yeni onaylı sanat üretilmedi; destek
+modeli/okunabilirliği Claude'un görsel kabulüne kalır. Taş geliri eski dört türde
+1/1/3/10, destek için normal varsayılanı 1'dir. Kayıt şeması v9 değişmez; canlı
+düşman/statuslar zaten yalnız dalgalar arası kayıt kapsamına girmez.
+
+Kontrol kanıtı: phase2 başsız 59/59, destek 18/18, V5 native politika 18/18.
+Bunlar beş tohum / 60 Hz denge kabulü veya crowd CPU/GPU kabulü değildir.
+
+## BA10 — seçilmiş element etkileşimleri ve araştırma botu düzeltmesi (2026-11-06)
+
+**Kullanıcı kararı; genel kod uygulandı, sayılar hâlâ adaydır.** Ortak `interactions` verisi, `if_target` koşulu ve aile/etki seçicisiyle yanan hedefte `ApplyStatus:shred` gücünü çarpar; Light hasarı alan önceden donmuş aktör en yakın başka yaşayan hedefe yeniden hedefleyebilir. Aday11: shred×1,5; en fazla2ışın sekmesi,2,5karo, her çıkışta güç×0,7. Bütün aynı kök olayın teslimatları ortak hak ve ziyaret kümesini kullanır; yalnız donmuş aktörden yeni sekme çıkar, donmamış alıcı hasarı alıp durdurur. Işık taşıyan native zincir/delme, aynı ışının önceden vurduğu aktöre geri dönmez. Normal uygulama bütçesi, sert nesil sınırı ve tekrar giriş koruması geçerlidir. İlgisiz zincirler değişmez; rune-pair kodu yoktur. Python aynı kuralı uygular.
+
+Shred'ın eski kodda toplandığı tespit edildi. Karar10'a uygun olarak artık en güçlü **aktif** zırh kırma kazanır; süresi bitmiş kayıt dikkate alınmaz. Bu yeni gizli hasar bonusu değildir; Godot/Python paritelidir. Kaynak mechanics JSON'u nihai denge kabulüne kadar değişmedi; yeni satırlar aday override'ında ve test fixture'ındadır.
+
+Araştırma uzmanı bir düz kökü yeniden satın almak yerine mevcut ücretli G2/G3 köke native işlemlerle donörleri ekler; aynı tam fiyat/kapsam ön kontrolü ve lanet yuvarlaması rezervde de kullanılır. İlk dört sinerji gövdesi, `craft_target` ölçümüyle aynı sharpshooter rolünü kullanır. Native81/81 işlem ve10/10 sınıf/tarif kontrolü geçti; bunlar kör oyuncu veya60Hz kampanya kabulü değildir.
+
+Canlı etkileşim testleri21/21runnerkontrolü (16asıl etkileşim iddiası), Python10/10 geçti. Yeni destek için ayrı voxel sanat ve GPU görünürlük kabulü Claude'a aittir; bu görev yalnız başsız kalır.
+
+## BA10 — Düşman v2, denge kabulü bekliyor (06 Kasım devamı)
+
+**Kullanıcı kararı:** yedi arketip; tip başına eğriler ve sınırlar; istiflenmeyen Büyücü hız aurası, ayrı havuzlu Kalkanlı, iyileştiren/temizleyen Destek; tohumlu tehdit bütçeli kamp şablonları. Nihai sayılar yalnız aday override'larında; mevcut data JSONlarına yazılmadı. Özel türler önce yalnız, sonra ikili, sonra üçlü tanıtılır.
+
+**Altyapı uygulaması:** tip modu açıkken kampanyanın ortak HP çarpanı atlanır; `wave_hp` içindeki ortak grade-bandı büyümesi korunur. Her tip HP/hız/zırh/kontrol direnci/kalkan ve isteğe bağlı aura/destek parametrelerini kendi `base/camp/wave/map/min/cap` eğrisinden alır. Zırh/direnç varsayılan toplamsal; diğer eksenler çarpımsaldır. Kalkan kendi başlangıç HP değerinden ölçeklenir; HP eğrisi ikinci kez eklenmez. Adayların zırh/direnç sınırları 0,65/0,75'tir; genel motor güvenlik sınırı tür modunda0,95. Tür modu kapalı eski yol korunur.
+
+Kamp bütçesi adet çarpanını **çekilişten önce** alır, sonra ordu tekrar çoğaltılmaz. Açık LCG akışı Godot/Python aynıdır. `wave_overrides` ile kamp içi tür ağırlıkları ve sınırlar, `minimum` ile öğretici ilk karşılaşma veriden belirlenir. Gerçek giriş, yaşayan/kaçmamış özel sayısı tavana ulaştığında kuyruğu bekletir; özel adetler normal sayı ile katlanmaz. Bütçe puanları ölçümden kalibre edilene kadar yazar önerisidir; ±%10 puan sınırı tek başına dar gerçek zorluk dağılımı kanıtlamaz.
+
+Aura0,20sn üyelik yenilemesi dünya X/Z karo kovalarını kullanır; en güçlü aktif kaynak kazanır; kendisi/mage/boss dışlanır, ölüm/kaçışta anında yenilenir. Son hareket taban×(1+haste)×(1−slow), hız sınırı sonucun üstündedir. Python1B sürekli mesafe kullanır; Godot2B hücre/rota/trafik ve runtime pace katmanları referansta hâlâ yoktur. Referansın saf tip ölçekleme yardımcısı aynı eğrileri hesaplar; normal Python rune-wave senaryosu kampanya üretmez.
+
+Kalkan varken başlayan bir **teslimat** `shield_hit` bağlamı taşır: kırılma/taşma olsa da aynı teslimatta negatif status, itiş ve hedefe bağlı ateş izi uygulanmaz. Sonraki bağımsız teslimat `hp_hit` olabilir; zincir alıcıları ayrı sınıflanır. Kırılma tek sayaçtır, yeni kök aşı olayı başlatmaz; taşan hasar gerçek HP'ye ve mana dönüşümü muhasebesine gider. Pozisyon alanı bağımsız kalır. Aynı utility statusların en güçlü aktif örneği kazanır; lit'in eski çarpılan birikimi bu mevcut karar doğrultusunda düzeltildi.
+
+**Başsız doğrulama:** hedefli phase2 suite313/313, kalkan56/56, kamp159/159, ölçekleme18/18; Python hedefli kontroller geçti. Bunlar nihai kampanya/crafting/CPU veya GPU kabulü değildir. Büyücü/Kalkanlı/Destek mevcut GLB+tint yer tutucudur; onaylı yeni voxel sanatı ve GPU okunabilirliği Claude'a kalır. Savev9 ve sahip olunan eşyalar değişmez.
+
+## BA18 — Denge kilidi ve dalga can tablosu (2026-11-06, Claude)
+
+**Kullanıcı kararı:** Faz 2 adayı 22 + bot V10 "şimdilik bu case" olarak kilitlendi ve sayıları "test yapmadan,
+matematikle" bulunup oyuna yazıldı. Override'lar artık veri dosyalarının kendisi
+(`rune_mechanics_v1`, `world_v1`, `merchants_v1`, `structures_v1`); kilit öncesi veri `tests/fixtures/pre_ba18/`.
+
+- **Aşı:** derinlik hasar cezası yok (`depth_damage` 0,80 → **1,0**; kontrol ×0,85 kalır). Yeni genel katsayı
+  `host_grade_scale` **0,15**: aşılı düğümün hasar sınıfı sayıları ×(1 + 0,15·max(0, kule ana grade'i − donör grade'i)),
+  iç içe düğümler de kule grade'ine bakar. Godot `rune_lib._host_grade_scale` = Python `resolver._host_grade_scale`,
+  parite 2254/171/29.
+- **Düşman:** `waves.hp_base` 14 → **22,4** (×1,6). `waves.hp_curve` "table": yerel dalga başına çarpan (W1–12 ×1,
+  kamp 4 ×1,8–2,0, W30 ×1,18); türetme ve kanıt `docs/research/balance_v1/BALANCE_MODEL.md` (141 kampanya, dalga
+  tabloları gerçek hasarla medyan 1,000; acemi kapasite yasası R² 0,984). Modlar: üstel (varsayılan), "power", "table",
+  `map_mult`; test `tests/test_hp_curve.gd`.
+- **Tahmin (koşulmadı):** acemi 1. harita W23–26; ortalama ve uzman için 1. haritanın sonu yazı-tura, geçerlerse
+  2. harita W20–29. Tecrübe farkı eğriyle yaratılamaz; beceriyi ödüllendiren mekaniklerden (aşı, karşı-tür, eserler)
+  gelir. Tam meta bütçesi: 6 haritada ≈ ×2, 3 haritada ≈ ×1,4 güç.
+- **Testler:** kilitli sayıları eski haliyle sabitleyen kontroller veriye bağlandı; eski ordu üzerine yazılmış kod-yolu
+  regresyonları (`army_waves`, `waves`, `army_ranks`, `enemy_lanes`, `army_feel`, `enemy_camps` engelli şerit)
+  `tests/fixtures/pre_ba18.gd` ile tarihsel orduda koşar; kamp bütçesinde tek askerden dar pencere toleransı.

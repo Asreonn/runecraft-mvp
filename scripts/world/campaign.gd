@@ -22,6 +22,9 @@ func boss_wave(n: int) -> bool:
 	return n > 0 and n % WAVES_PER_CAMP == 0
 
 func multiplier(n: int, axis: String, boss: bool = false) -> float:
+	# V2 type curves replace the shared HP ramp. Base wave grade growth stays in wave_hp.
+	if axis == "hp" and (game.spec.waves.get("per_type_scaling", false) or game.spec.waves.get("scaling_mode", "") == "per_type"):
+		return 1.0
 	var r: Dictionary = cfg.ramp
 	var w: int = maxi(0, n - 1) % WAVES_PER_CAMP
 	var c: int = maxi(0, n - 1) / WAVES_PER_CAMP
@@ -36,9 +39,10 @@ func schedule(n: int, kinds: Array, gaps: Array) -> Array:
 	var seen: int = 0
 	var troops: int = 0
 	var mult: float = multiplier(n, "count")
+	const UNMULT_KINDS := ["boss", "mage", "shielded", "support"]
 	for i in kinds.size():
-		if kinds[i] == "boss":
-			out.append("boss"); cadence.append(gaps[i])
+		if kinds[i] in UNMULT_KINDS:
+			out.append(kinds[i]); cadence.append(gaps[i])
 			continue
 		seen += 1
 		var goal: int = roundi(seen * mult)

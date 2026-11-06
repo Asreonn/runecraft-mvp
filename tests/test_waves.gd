@@ -1,7 +1,9 @@
 extends RefCounted
+const PreBA18 := preload("res://tests/fixtures/pre_ba18.gd")
 ## W01 composition is conserved; AM9 admits each troop only into a clear lane.
 
 func run(game, t) -> void:
+	var legacy: Dictionary = PreBA18.use(game) # historical-army regression (BA18 locked data has its own contracts)
 	t.context = "waves"
 	# Validate the shared BASE composition independently of the campaign layer.
 	var ramp: Dictionary = game.campaign.cfg.ramp.duplicate(true)
@@ -39,4 +41,5 @@ func run(game, t) -> void:
 		for gap in gaps: continuous = continuous and float(gap) <= game.ARMY_MAX_GAP
 		t.check(continuous, "wave %d: authored stream has no long pack gaps" % n)
 	game.campaign.cfg.ramp = ramp
+	PreBA18.restore(game, legacy)
 	t.finish()

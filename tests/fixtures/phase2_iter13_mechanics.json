@@ -1,0 +1,1089 @@
+{
+ "enemies": {
+  "normal": {
+   "hp": 1.15,
+   "speed": 1.0,
+   "armor": 0.12,
+   "scaling": {
+    "hp": {
+     "camp": 0.12,
+     "wave": 0.04,
+     "map": 2.2,
+     "cap": 1000000
+    },
+    "speed": {
+     "camp": 0,
+     "cap": 2.5
+    },
+    "armor": {
+     "camp": 0.01,
+     "cap": 0.65
+    },
+    "control_resist": {
+     "camp": 0.02,
+     "cap": 0.75
+    }
+   }
+  },
+  "fast": {
+   "hp": 0.85,
+   "speed": 2.1,
+   "armor": 0.05,
+   "control_resist": 0.1,
+   "scaling": {
+    "hp": {
+     "camp": 0.06,
+     "wave": 0.04,
+     "map": 2.2,
+     "cap": 1000000
+    },
+    "speed": {
+     "camp": 0,
+     "cap": 3.5
+    },
+    "armor": {
+     "camp": 0,
+     "cap": 0.65
+    },
+    "control_resist": {
+     "camp": 0.02,
+     "cap": 0.75
+    }
+   }
+  },
+  "brute": {
+   "hp": 2.6,
+   "speed": 0.8,
+   "armor": 0.4,
+   "control_resist": 0.15,
+   "scaling": {
+    "hp": {
+     "camp": 0.09,
+     "wave": 0.04,
+     "map": 2.2,
+     "cap": 1000000
+    },
+    "speed": {
+     "camp": 0,
+     "cap": 2.5
+    },
+    "armor": {
+     "camp": 0.035,
+     "cap": 0.65
+    },
+    "control_resist": {
+     "camp": 0.03,
+     "cap": 0.75
+    }
+   }
+  },
+  "boss": {
+   "hp": 12.0,
+   "speed": 0.6,
+   "armor": 0.25,
+   "control_resist": 0.3,
+   "scaling": {
+    "hp": {
+     "camp": 0.08,
+     "wave": 0.04,
+     "map": 2.2,
+     "cap": 1000000
+    },
+    "speed": {
+     "camp": 0,
+     "cap": 2.5
+    },
+    "armor": {
+     "camp": 0.02,
+     "cap": 0.65
+    },
+    "control_resist": {
+     "camp": 0.03,
+     "cap": 0.75
+    }
+   }
+  },
+  "support": {
+   "hp": 1.5,
+   "speed": 1.05,
+   "armor": 0.15,
+   "stones": 1,
+   "scale": 1.0,
+   "glb": "units/enemy_normal.glb",
+   "support": {
+    "period": 5.0,
+    "radius": 2.5,
+    "heal_fraction": 0.015,
+    "heal_flat": 0.0,
+    "status_shorten": 0.2,
+    "buff_duration": 2.5,
+    "armor_up": 0.1,
+    "control_resist_up": 0.12
+   },
+   "tint": "#82b8ae",
+   "scaling": {
+    "hp": {
+     "camp": 0.06,
+     "wave": 0.04,
+     "map": 2.2,
+     "cap": 1000000
+    },
+    "speed": {
+     "camp": 0,
+     "cap": 2.5
+    },
+    "armor": {
+     "camp": 0.01,
+     "cap": 0.65
+    },
+    "control_resist": {
+     "camp": 0.02,
+     "cap": 0.75
+    },
+    "support": {
+     "period": {
+      "camp": -0.025,
+      "min": 3.5
+     },
+     "heal_fraction": {
+      "camp": 0.04,
+      "cap": 0.04
+     }
+    }
+   }
+  },
+  "mage": {
+   "scaling": {
+    "hp": {
+     "camp": 0.08,
+     "wave": 0.04,
+     "map": 2.2,
+     "cap": 1000000
+    },
+    "speed": {
+     "camp": 0,
+     "cap": 2.5
+    },
+    "armor": {
+     "camp": 0.01,
+     "cap": 0.65
+    },
+    "control_resist": {
+     "camp": 0.02,
+     "cap": 0.75
+    },
+    "aura": {
+     "haste": {
+      "camp": 0.02,
+      "cap": 0.15
+     }
+    }
+   },
+   "hp": 1.0,
+   "speed": 0.95,
+   "armor": 0.05,
+   "control_resist": 0.1,
+   "aura": {
+    "type": "haste",
+    "radius": 3,
+    "haste": 0.1
+   }
+  },
+  "shielded": {
+   "scaling": {
+    "hp": {
+     "camp": 0.07,
+     "wave": 0.04,
+     "map": 2.2,
+     "cap": 1000000
+    },
+    "speed": {
+     "camp": 0,
+     "cap": 2.5
+    },
+    "armor": {
+     "camp": 0.02,
+     "cap": 0.65
+    },
+    "control_resist": {
+     "camp": 0.02,
+     "cap": 0.75
+    },
+    "shield": {
+     "camp": 0.1,
+     "wave": 0.04,
+     "map": 2.2,
+     "cap": 1000000
+    }
+   },
+   "hp": 1.2,
+   "speed": 0.85,
+   "armor": 0.15,
+   "control_resist": 0.1,
+   "shield": 1.2
+  }
+ },
+ "economy": {
+  "start": {
+   "mana_stone": 20
+  },
+  "shop": {
+   "tower_cost_growth": 1.5,
+   "tower_price_max_mult": 80.0,
+   "rune_price_growth": 1.09,
+   "rune_price_max_mult": 2.5
+  },
+  "wave_clear_mana": {
+   "base": 50,
+   "per_wave": 5
+  },
+  "mana_per_kill": 6,
+  "mana_regen_per_s": 2.0,
+  "stones_per_kill": {
+   "support": 1
+  }
+ },
+ "waves": {
+  "army": {
+   "camp_patterns": [
+    {
+     "base_count": 1,
+     "per_wave_count": 1,
+     "max_count": 8
+    },
+    {
+     "sequence": [
+      "fast",
+      "fast",
+      "fast",
+      "fast",
+      "normal",
+      "brute"
+     ],
+     "cadence": 0.12,
+     "base_count": 12,
+     "per_wave_count": 2,
+     "max_count": 46
+    },
+    {
+     "sequence": [
+      "brute",
+      "normal",
+      "brute",
+      "fast",
+      "brute",
+      "normal",
+      "brute",
+      "fast",
+      "support"
+     ],
+     "cadence": 0.18,
+     "base_count": 12,
+     "per_wave_count": 3,
+     "max_count": 60,
+     "formation": "sequence"
+    },
+    {
+     "sequence": [
+      "fast",
+      "brute",
+      "normal",
+      "fast",
+      "fast",
+      "brute",
+      "normal",
+      "fast",
+      "support"
+     ],
+     "cadence": 0.15,
+     "formation": "sequence"
+    },
+    {
+     "sequence": [
+      "brute",
+      "brute",
+      "fast",
+      "normal",
+      "brute",
+      "brute",
+      "fast",
+      "normal",
+      "support"
+     ],
+     "cadence": 0.24,
+     "formation": "sequence"
+    },
+    {
+     "sequence": [
+      "normal",
+      "fast",
+      "brute",
+      "fast",
+      "brute",
+      "normal",
+      "fast",
+      "brute",
+      "fast",
+      "brute",
+      "support"
+     ],
+     "cadence": 0.3,
+     "gap_cap": 0.3,
+     "formation": "sequence"
+    }
+   ]
+  },
+  "per_type_scaling": true,
+  "use_camp_templates": true,
+  "enemy_system_v2": true,
+  "camp_templates": [
+   {
+    "camp": 1,
+    "weights": {
+     "normal": 1
+    },
+    "caps": {
+     "mage": 0,
+     "shielded": 0,
+     "support": 0
+    },
+    "threat_per_wave": [
+     2,
+     3,
+     5,
+     8,
+     24
+    ],
+    "min_wave": {},
+    "wave_overrides": [
+     {
+      "weights": {
+       "normal": 1
+      }
+     },
+     {
+      "weights": {
+       "normal": 1
+      }
+     },
+     {
+      "weights": {
+       "normal": 4,
+       "fast": 1
+      }
+     },
+     {
+      "weights": {
+       "normal": 4,
+       "brute": 1
+      }
+     },
+     {
+      "weights": {
+       "normal": 1
+      }
+     }
+    ]
+   },
+   {
+    "camp": 2,
+    "weights": {
+     "normal": 5,
+     "fast": 4,
+     "brute": 1,
+     "mage": 1
+    },
+    "caps": {
+     "mage": 1,
+     "shielded": 0,
+     "support": 0
+    },
+    "threat_per_wave": [
+     24,
+     28,
+     32,
+     36,
+     54
+    ],
+    "min_wave": {
+     "mage": 9
+    },
+    "minimum": {
+     "mage": 1
+    }
+   },
+   {
+    "camp": 3,
+    "weights": {
+     "normal": 4,
+     "fast": 3,
+     "brute": 2,
+     "shielded": 1
+    },
+    "caps": {
+     "mage": 0,
+     "shielded": 2,
+     "support": 0
+    },
+    "threat_per_wave": [
+     50,
+     55,
+     60,
+     65,
+     86
+    ],
+    "min_wave": {},
+    "minimum": {
+     "shielded": 1
+    }
+   },
+   {
+    "camp": 4,
+    "weights": {
+     "normal": 4,
+     "fast": 3,
+     "brute": 2,
+     "support": 1
+    },
+    "caps": {
+     "mage": 0,
+     "shielded": 0,
+     "support": 2
+    },
+    "threat_per_wave": [
+     72,
+     78,
+     84,
+     90,
+     116
+    ],
+    "min_wave": {},
+    "minimum": {
+     "support": 1
+    }
+   },
+   {
+    "camp": 5,
+    "weights": {
+     "normal": 3,
+     "fast": 3,
+     "brute": 3,
+     "mage": 1,
+     "shielded": 1,
+     "support": 1
+    },
+    "caps": {
+     "mage": 2,
+     "shielded": 2,
+     "support": 2
+    },
+    "threat_per_wave": [
+     100,
+     110,
+     120,
+     130,
+     162
+    ],
+    "min_wave": {},
+    "wave_overrides": [
+     {
+      "caps": {
+       "mage": 2,
+       "shielded": 2,
+       "support": 0
+      },
+      "minimum": {
+       "mage": 1,
+       "shielded": 1
+      }
+     },
+     {
+      "caps": {
+       "mage": 2,
+       "shielded": 2,
+       "support": 0
+      },
+      "minimum": {
+       "mage": 1,
+       "shielded": 1
+      }
+     },
+     {
+      "caps": {
+       "mage": 0,
+       "shielded": 2,
+       "support": 2
+      },
+      "minimum": {
+       "shielded": 1,
+       "support": 1
+      }
+     },
+     {
+      "caps": {
+       "mage": 0,
+       "shielded": 2,
+       "support": 2
+      },
+      "minimum": {
+       "shielded": 1,
+       "support": 1
+      }
+     },
+     {
+      "caps": {
+       "mage": 2,
+       "shielded": 0,
+       "support": 2
+      },
+      "minimum": {
+       "mage": 1,
+       "support": 1
+      }
+     }
+    ]
+   },
+   {
+    "camp": 6,
+    "weights": {
+     "normal": 2,
+     "fast": 3,
+     "brute": 4,
+     "mage": 1,
+     "shielded": 1,
+     "support": 1
+    },
+    "caps": {
+     "mage": 2,
+     "shielded": 3,
+     "support": 2
+    },
+    "threat_per_wave": [
+     144,
+     158,
+     172,
+     186,
+     226
+    ],
+    "min_wave": {},
+    "minimum": {
+     "mage": 1,
+     "shielded": 1,
+     "support": 1
+    }
+   }
+  ]
+ },
+ "runes": {
+  "volcano": {
+   "ops": {
+    "summon": {
+     "reach": 2.5
+    }
+   },
+   "abilities": [
+    {
+     "id": "lava_blob",
+     "grade": 1,
+     "tr": "Lav topu",
+     "ops": [
+      "summon",
+      "lava"
+     ],
+     "slot": "event",
+     "carrier": "entity_attack",
+     "source": "user",
+     "desc_tr": "Yol kenar\u0131na {life} sn s\u00fcren bir volkan \u00e7a\u011f\u0131r\u0131r; her {period} sn kraterden 2,5 karo i\u00e7ine {lava} lav hasar\u0131 veren lav topu f\u0131\u015fk\u0131rt\u0131r.",
+     "chain_verb": "lav topu d\u00fc\u015fmandan d\u00fc\u015fmana z\u0131playarak",
+     "graft_export": {
+      "summon": {
+       "family": "SummonVolcano",
+       "life": "$life",
+       "period": "$period",
+       "reach": 2.5,
+       "flight": 0.6
+      },
+      "lava": {
+       "family": "Damage",
+       "element": "lava",
+       "amount": "$lava"
+      }
+     },
+     "graft_mini_set": {}
+    },
+    {
+     "id": "splash",
+     "grade": 2,
+     "tr": "Lav s\u0131\u00e7ramas\u0131",
+     "ops": [
+      "splash"
+     ],
+     "slot": "area",
+     "carrier": "impact_area",
+     "source": "v4",
+     "desc_tr": "Lav toplar\u0131, \u00e7arpma noktas\u0131n\u0131n {splash_r} karo \u00e7evresindeki d\u00fc\u015fmanlara %{splash_frac_pct} hasar verir.",
+     "graft_export": {
+      "splash": {
+       "family": "AreaImpact",
+       "r": "$splash_r",
+       "frac": 0.6
+      }
+     }
+    },
+    {
+     "id": "wide_eruption",
+     "grade": 3,
+     "tr": "Geni\u015f p\u00fcsk\u00fcrme",
+     "ops": [
+      "summon"
+     ],
+     "slot": "extra_blobs",
+     "carrier": "entity_attack",
+     "source": "v4",
+     "desc_tr": "Her p\u00fcsk\u00fcrmede farkl\u0131 hedeflere {blobs} lav topu g\u00f6nderir.",
+     "chain_verb": "ek toplar d\u00fc\u015fmandan d\u00fc\u015fmana z\u0131playarak",
+     "graft_export": {
+      "summon": {
+       "family": "SummonVolcano",
+       "life": "$life",
+       "period": "$period",
+       "blobs": "$blobs",
+       "reach": 2.5,
+       "flight": 0.6
+      },
+      "lava": {
+       "family": "Damage",
+       "element": "lava",
+       "amount": "$lava"
+      }
+     },
+     "graft_mini_set": {
+      "blobs": "$blobs"
+     }
+    },
+    {
+     "id": "lava_pool",
+     "grade": 4,
+     "tr": "Lav birikintisi",
+     "ops": [
+      "pool"
+     ],
+     "slot": "field",
+     "carrier": "field",
+     "source": "proposal",
+     "desc_tr": "Lav toplar\u0131 {pool_dur} sn s\u00fcren bir lav birikintisi b\u0131rak\u0131r. \u0130\u00e7indeki d\u00fc\u015fmanlar saniyede {pool_dps} lav hasar\u0131 al\u0131r.",
+     "graft_export": {
+      "pool": {
+       "family": "CreateGroundField",
+       "kind": "lava_pool",
+       "r": 0.3,
+       "dur": "$pool_dur",
+       "native": [
+        {
+         "family": "Damage",
+         "element": "lava",
+         "amount": "$pool_dps"
+        }
+       ],
+       "delivery": "event_position"
+      }
+     }
+    }
+   ]
+  },
+  "poison": {
+   "ops": {
+    "poison": {
+     "armor_bypass": 0.5
+    }
+   },
+   "abilities": [
+    {
+     "id": "poison_tick",
+     "grade": 1,
+     "tr": "Zehir tiki",
+     "ops": [
+      "poison"
+     ],
+     "slot": "tick",
+     "carrier": "dot_tick",
+     "source": "v4",
+     "desc_tr": "\u0130sabet, {dur} sn Zehir uygular; saniyede {dps} zehir hasar\u0131 verir.",
+     "trigger_key": "slot_trigger_poison_tick",
+     "graft_export": {
+      "poison": {
+       "family": "ApplyStatus",
+       "status": "poison",
+       "dps": "$dps",
+       "dur": "$dur",
+       "stack_bonus": 0.5,
+       "max_stacks": 2,
+       "armor_bypass": 0.5
+      }
+     }
+    },
+    {
+     "id": "toxic_stack",
+     "grade": 2,
+     "tr": "Y\u0131\u011f\u0131lma",
+     "ops": [
+      "poison"
+     ],
+     "slot": "threshold",
+     "carrier": "threshold",
+     "source": "v4",
+     "desc_tr": "Zehir {max_stacks} y\u0131\u011f\u0131na kadar birikir (y\u0131\u011f\u0131n ba\u015f\u0131na +%50).",
+     "trigger_key": "slot_trigger_poison_cap",
+     "graft_export": {
+      "poison": {
+       "family": "ApplyStatus",
+       "status": "poison",
+       "dps": "$dps",
+       "dur": "$dur",
+       "max_stacks": "$max_stacks",
+       "stack_bonus": 0.5,
+       "armor_bypass": 0.5
+      }
+     }
+    },
+    {
+     "id": "heal_suppression",
+     "grade": 3,
+     "tr": "\u0130yile\u015fme bask\u0131s\u0131",
+     "ops": [
+      "poison"
+     ],
+     "slot": "heal",
+     "carrier": "heal",
+     "source": "v4",
+     "desc_tr": "Zehirli d\u00fc\u015fman\u0131n iyile\u015fmesi %{heal_supp_pct} azal\u0131r.",
+     "graft_export": {
+      "poison": {
+       "family": "ApplyStatus",
+       "status": "poison",
+       "dps": "$dps",
+       "dur": "$dur",
+       "heal_supp": "$heal_supp",
+       "stack_bonus": 0.5,
+       "max_stacks": 2,
+       "armor_bypass": 0.5
+      }
+     }
+    },
+    {
+     "id": "contagion",
+     "grade": 4,
+     "tr": "Bula\u015fma",
+     "ops": [
+      "poison"
+     ],
+     "slot": "infect",
+     "carrier": "death",
+     "source": "proposal",
+     "desc_tr": "Zehirli \u00f6len d\u00fc\u015fman\u0131n y\u0131\u011f\u0131nlar\u0131n\u0131n %{contagion_pct}'si en yak\u0131n d\u00fc\u015fmana ge\u00e7er (patlama yok).",
+     "graft_export": {
+      "poison": {
+       "family": "ApplyStatus",
+       "status": "poison",
+       "dps": "$dps",
+       "dur": "$dur",
+       "contagion": "$contagion",
+       "stack_bonus": 0.5,
+       "max_stacks": 2,
+       "armor_bypass": 0.5
+      }
+     }
+    }
+   ]
+  },
+  "water": {
+   "ops": {
+    "wet": {
+     "control_resist_down": 0.2
+    }
+   },
+   "abilities": [
+    {
+     "id": "water_hit",
+     "grade": 1,
+     "tr": "Su isabeti",
+     "ops": [
+      "hit"
+     ],
+     "slot": "event",
+     "carrier": "projectile_hit",
+     "source": "v4",
+     "desc_tr": "Vurulan d\u00fc\u015fmana {hit} su hasar\u0131 verir.",
+     "graft_export": {
+      "hit": {
+       "family": "Damage",
+       "element": "water",
+       "amount": "$hit"
+      }
+     }
+    },
+    {
+     "id": "wet",
+     "grade": 2,
+     "tr": "Islatma",
+     "ops": [
+      "wet"
+     ],
+     "slot": "apply",
+     "carrier": "status_apply",
+     "source": "v4",
+     "desc_tr": "{wet_dur} sn \u0131slat\u0131r (\u0131slak: elektrikten \u00d71,5, daha \u00e7abuk donar, yanma k\u0131sal\u0131r).",
+     "graft_export": {
+      "wet": {
+       "family": "ApplyStatus",
+       "status": "wet",
+       "dur": "$wet_dur",
+       "control_resist_down": 0.2
+      }
+     }
+    },
+    {
+     "id": "push",
+     "grade": 3,
+     "tr": "Geri iti\u015f",
+     "ops": [
+      "push"
+     ],
+     "slot": "push",
+     "carrier": "forced_move",
+     "source": "v4",
+     "desc_tr": "Hedefi yol boyunca {push} karo geri iter (yanan hedef \u00d71,5).",
+     "graft_export": {
+      "push": {
+       "family": "ForceMove",
+       "dist": "$push"
+      }
+     }
+    },
+    {
+     "id": "wave",
+     "grade": 5,
+     "tr": "Dalga",
+     "ops": [
+      "wave"
+     ],
+     "slot": "area",
+     "carrier": "impact_area",
+     "source": "proposal",
+     "desc_tr": "Su isabeti dalga olur; {wave_r} karo i\u00e7indekilere %{wave_frac_pct} hasar verir, onlar\u0131 \u0131slat\u0131r ve iter.",
+     "graft_export": {
+      "wave": {
+       "family": "AreaImpact",
+       "r": "$wave_r",
+       "frac": 0.25
+      }
+     }
+    }
+   ]
+  },
+  "light": {
+   "ops": {
+    "blind": {
+     "control_resist_down": 0.2,
+     "slow_pct": 0.05
+    }
+   },
+   "abilities": [
+    {
+     "id": "light_beam",
+     "grade": 1,
+     "tr": "I\u015f\u0131n",
+     "ops": [
+      "hit"
+     ],
+     "slot": "event",
+     "carrier": "projectile_hit",
+     "source": "v4",
+     "desc_tr": "I\u015f\u0131n, vurdu\u011fu d\u00fc\u015fmana {hit} \u0131\u015f\u0131k hasar\u0131 verir.",
+     "graft_export": {
+      "hit": {
+       "family": "Damage",
+       "element": "light",
+       "amount": "$hit"
+      }
+     }
+    },
+    {
+     "id": "dazzle",
+     "grade": 2,
+     "tr": "Kama\u015fma",
+     "ops": [
+      "blind"
+     ],
+     "slot": "apply",
+     "carrier": "status_apply",
+     "source": "v4",
+     "desc_tr": "{blind_dur} sn kama\u015ft\u0131r\u0131r: d\u00fc\u015fman sald\u0131r\u0131lar\u0131n\u0131n isabeti %30 d\u00fc\u015fer.",
+     "graft_export": {
+      "blind": {
+       "family": "ApplyStatus",
+       "status": "blind",
+       "pct": 0.3,
+       "dur": "$blind_dur",
+       "control_resist_down": 0.2,
+       "slow_pct": 0.05
+      }
+     }
+    },
+    {
+     "id": "pierce",
+     "grade": 3,
+     "tr": "Delme",
+     "ops": [
+      "pierce"
+     ],
+     "slot": "pierce",
+     "carrier": "retarget",
+     "source": "v4",
+     "desc_tr": "{pierce} ek d\u00fc\u015fman\u0131 deler; hedef ba\u015f\u0131na g\u00fc\u00e7 \u00d70,6 ile \u00e7arp\u0131l\u0131r.",
+     "graft_export": {
+      "pierce": {
+       "family": "Pierce",
+       "n": "$pierce",
+       "power": 0.6
+      }
+     }
+    },
+    {
+     "id": "illuminate",
+     "grade": 5,
+     "tr": "Ayd\u0131nlatma",
+     "ops": [
+      "lit"
+     ],
+     "slot": "lit",
+     "carrier": "status_apply",
+     "source": "proposal",
+     "desc_tr": "Vurulan d\u00fc\u015fman 3 sn ayd\u0131nlan\u0131r: t\u00fcm kulelerden +%{lit_pct} hasar al\u0131r.",
+     "graft_export": {
+      "lit": {
+       "family": "ApplyStatus",
+       "status": "lit",
+       "pct": "$lit",
+       "dur": 3
+      }
+     }
+    }
+   ]
+  },
+  "stone": {
+   "grades": {
+    "2": {
+     "shred": 0.12
+    },
+    "3": {
+     "shred": 0.18
+    },
+    "4": {
+     "shred": 0.24
+    },
+    "5": {
+     "shred": 0.3
+    }
+   }
+  }
+ },
+ "coefficients": {
+  "control_params": [
+   "pct",
+   "dist",
+   "pull",
+   "field_slow",
+   "paralysis",
+   "control_resist_down",
+   "slow_pct"
+  ]
+ },
+ "interactions": [
+  {
+   "id": "wet_conducts",
+   "if_target": "wet",
+   "on": "Damage:electric",
+   "effect": {
+    "damage_mult": 1.5,
+    "chain_range_mult": 1.5,
+    "chain_prefers": "wet"
+   },
+   "source": "user-allowed",
+   "tr": "Islak hedef elektrikten \u00d71,5 hasar al\u0131r; sekme \u0131slak hedefleri \u00f6nce se\u00e7er ve menzili \u00d71,5 olur."
+  },
+  {
+   "id": "wet_freezes_faster",
+   "if_target": "wet",
+   "on": "ApplyStatus:cold",
+   "effect": {
+    "threshold_minus": 1
+   },
+   "source": "user-allowed",
+   "tr": "Islak hedef bir eksik so\u011fukla donar."
+  },
+  {
+   "id": "wet_douses_burn",
+   "if_target": "wet",
+   "on": "ApplyStatus:burn",
+   "effect": {
+    "duration_mult": 0.5,
+    "remove_status": "wet"
+   },
+   "source": "user-allowed",
+   "tr": "Islak hedefte yanma yar\u0131 s\u00fcre s\u00fcrer ve \u0131slakl\u0131k kurur."
+  },
+  {
+   "id": "burning_push",
+   "if_target": "burn",
+   "on": "ForceMove",
+   "effect": {
+    "dist_mult": 1.5
+   },
+   "source": "v4",
+   "tr": "Yanan hedef \u00d71,5 itilir (v4 Su G4 kural\u0131, art\u0131k genel etkile\u015fim)."
+  },
+  {
+   "id": "forced_bleed",
+   "if_target": "bleed",
+   "on": "ForceMove",
+   "effect": {
+    "counts_as_movement": true
+   },
+   "source": "v4",
+   "tr": "Zorla hareket (iti\u015f, \u00e7eki\u015f) kanama mesafesine say\u0131l\u0131r; \u0131\u015f\u0131nlanma say\u0131lmaz."
+  },
+  {
+   "id": "frozen_pushed_short",
+   "if_target": "frozen",
+   "on": "ForceMove",
+   "effect": {
+    "dist_mult": 0.5
+   },
+   "source": "proposal",
+   "tr": "Donmu\u015f hedef yar\u0131 mesafe itilir."
+  },
+  {
+   "id": "burn_softens_shred",
+   "if_target": "burn",
+   "on": "ApplyStatus:shred",
+   "effect": {
+    "pct_mult": 1.5
+   },
+   "source": "user-allowed"
+  },
+  {
+   "id": "frozen_refracts",
+   "if_target": "frozen",
+   "on": "Damage:light",
+   "effect": {
+    "retarget": {
+     "max_bounces": 2,
+     "range_tiles": 2.5,
+     "power": 0.7
+    }
+   },
+   "source": "user-allowed"
+  }
+ ]
+}

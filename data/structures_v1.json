@@ -55,7 +55,7 @@
     "radius": 2.5
   },
   "tribe": {
-    "stones_cost": 8
+    "stones_cost": 80
   },
   "blessing": {
     "multiplier": 1.5,
@@ -84,24 +84,36 @@
   },
   "cave": {
     "depth_costs": [
-      30,
+      40,
       55,
-      85,
+      60,
+      70,
+      80,
+      90,
+      100,
+      110,
       120,
-      160,
-      205,
-      255,
-      310,
-      370,
-      435
+      130
+    ],
+    "depth_stones_costs": [
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26
     ]
   },
   "rewards": {
     "mana": {
-      "amount": 100
+      "amount": 160
     },
     "stones": {
-      "amount": 8
+      "amount": 24
     },
     "trap": {
       "amount": 50
@@ -205,6 +217,372 @@
   "altar": {
     "options": [
       "blessing"
+    ]
+  },
+  "progression": {
+    "tribe_stones_cost": {
+      "per_map": 0.75,
+      "per_camp": 0.25
+    },
+    "cave_mana_cost": {
+      "per_map": 1.0,
+      "per_camp": 0.4
+    },
+    "cave_stones_cost": {
+      "per_map": 0.5,
+      "per_camp": 0.25
+    },
+    "rewards": {
+      "mana": {
+        "amount": {
+          "per_map": 1.0,
+          "per_camp": 1.0
+        }
+      },
+      "stones": {
+        "amount": {
+          "per_map": 1.0,
+          "per_camp": 0.6
+        }
+      },
+      "trap": {
+        "amount": {
+          "per_map": 1.0,
+          "per_camp": 1.0
+        }
+      },
+      "rune": {
+        "grade": {
+          "per_map": 1.0,
+          "per_camp": 0.4,
+          "max": 5,
+          "per_depth": 0.25
+        }
+      },
+      "passive": {
+        "tier": {
+          "per_map": 1.0,
+          "per_camp": 0.4,
+          "max": 5,
+          "per_depth": 0.2
+        }
+      },
+      "body": {
+        "rarity": {
+          "per_map": 1.0,
+          "per_camp": 0.3,
+          "max": 5,
+          "per_depth": 0.2
+        }
+      }
+    }
+  },
+  "pools_by_depth": {
+    "cave": [
+      [
+        {
+          "kind": "empty",
+          "weight": 22
+        },
+        {
+          "kind": "mana",
+          "weight": 25
+        },
+        {
+          "kind": "stones",
+          "weight": 25
+        },
+        {
+          "kind": "rune",
+          "weight": 15
+        },
+        {
+          "kind": "passive",
+          "weight": 10
+        },
+        {
+          "kind": "artifact_token",
+          "weight": 3
+        }
+      ],
+      [
+        {
+          "kind": "empty",
+          "weight": 22
+        },
+        {
+          "kind": "mana",
+          "weight": 25
+        },
+        {
+          "kind": "stones",
+          "weight": 25
+        },
+        {
+          "kind": "rune",
+          "weight": 15
+        },
+        {
+          "kind": "passive",
+          "weight": 10
+        },
+        {
+          "kind": "artifact_token",
+          "weight": 3
+        }
+      ],
+      [
+        {
+          "kind": "empty",
+          "weight": 15
+        },
+        {
+          "kind": "mana",
+          "weight": 10
+        },
+        {
+          "kind": "stones",
+          "weight": 10
+        },
+        {
+          "kind": "rune",
+          "weight": 35
+        },
+        {
+          "kind": "passive",
+          "weight": 20
+        },
+        {
+          "kind": "body",
+          "weight": 8
+        },
+        {
+          "kind": "trap",
+          "weight": 2
+        }
+      ],
+      [
+        {
+          "kind": "empty",
+          "weight": 15
+        },
+        {
+          "kind": "mana",
+          "weight": 10
+        },
+        {
+          "kind": "stones",
+          "weight": 10
+        },
+        {
+          "kind": "rune",
+          "weight": 35
+        },
+        {
+          "kind": "passive",
+          "weight": 20
+        },
+        {
+          "kind": "body",
+          "weight": 8
+        },
+        {
+          "kind": "trap",
+          "weight": 2
+        }
+      ],
+      [
+        {
+          "kind": "empty",
+          "weight": 15
+        },
+        {
+          "kind": "mana",
+          "weight": 10
+        },
+        {
+          "kind": "stones",
+          "weight": 10
+        },
+        {
+          "kind": "rune",
+          "weight": 35
+        },
+        {
+          "kind": "passive",
+          "weight": 20
+        },
+        {
+          "kind": "body",
+          "weight": 8
+        },
+        {
+          "kind": "trap",
+          "weight": 2
+        }
+      ],
+      [
+        {
+          "kind": "empty",
+          "weight": 25
+        },
+        {
+          "kind": "mana",
+          "weight": 10
+        },
+        {
+          "kind": "stones",
+          "weight": 10
+        },
+        {
+          "kind": "rune",
+          "weight": 30
+        },
+        {
+          "kind": "passive",
+          "weight": 15
+        },
+        {
+          "kind": "body",
+          "weight": 5
+        },
+        {
+          "kind": "trap",
+          "weight": 5
+        }
+      ],
+      [
+        {
+          "kind": "empty",
+          "weight": 25
+        },
+        {
+          "kind": "mana",
+          "weight": 10
+        },
+        {
+          "kind": "stones",
+          "weight": 10
+        },
+        {
+          "kind": "rune",
+          "weight": 30
+        },
+        {
+          "kind": "passive",
+          "weight": 15
+        },
+        {
+          "kind": "body",
+          "weight": 5
+        },
+        {
+          "kind": "trap",
+          "weight": 5
+        }
+      ],
+      [
+        {
+          "kind": "empty",
+          "weight": 32
+        },
+        {
+          "kind": "mana",
+          "weight": 5
+        },
+        {
+          "kind": "stones",
+          "weight": 5
+        },
+        {
+          "kind": "rune",
+          "weight": 25
+        },
+        {
+          "kind": "passive",
+          "weight": 10
+        },
+        {
+          "kind": "body",
+          "weight": 5
+        },
+        {
+          "kind": "trap",
+          "weight": 15
+        },
+        {
+          "kind": "artifact_token",
+          "weight": 3
+        }
+      ],
+      [
+        {
+          "kind": "empty",
+          "weight": 32
+        },
+        {
+          "kind": "mana",
+          "weight": 5
+        },
+        {
+          "kind": "stones",
+          "weight": 5
+        },
+        {
+          "kind": "rune",
+          "weight": 25
+        },
+        {
+          "kind": "passive",
+          "weight": 10
+        },
+        {
+          "kind": "body",
+          "weight": 5
+        },
+        {
+          "kind": "trap",
+          "weight": 15
+        },
+        {
+          "kind": "artifact_token",
+          "weight": 3
+        }
+      ],
+      [
+        {
+          "kind": "empty",
+          "weight": 32
+        },
+        {
+          "kind": "mana",
+          "weight": 5
+        },
+        {
+          "kind": "stones",
+          "weight": 5
+        },
+        {
+          "kind": "rune",
+          "weight": 25
+        },
+        {
+          "kind": "passive",
+          "weight": 10
+        },
+        {
+          "kind": "body",
+          "weight": 5
+        },
+        {
+          "kind": "trap",
+          "weight": 15
+        },
+        {
+          "kind": "artifact_token",
+          "weight": 3
+        }
+      ]
     ]
   }
 }

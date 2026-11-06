@@ -46,20 +46,20 @@
   "campaign": {
     "ramp": {
       "per_wave": {
-        "hp": 1.04,
-        "count": 1.01
+        "hp": 1,
+        "count": 1.0
       },
       "per_camp": {
-        "hp": 1.08,
-        "count": 1.02
+        "hp": 1,
+        "count": 1.0
       },
       "per_map": {
-        "hp": 1.6,
+        "hp": 1,
         "count": 1.08
       },
       "boss": {
-        "hp": 1.2,
-        "escort": 1.1
+        "hp": 1,
+        "escort": 1
       }
     },
     "note": "AQ: local waves reset on each map; these provisional multipliers compose with base combat numbers."
