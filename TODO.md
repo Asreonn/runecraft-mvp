@@ -836,7 +836,7 @@ Kullanıcı: "Açık hatayı düzelt, eski dosyaları kontrol et, birleştirmede
   - D: aday `iter/22.json` = 19 + B k=0,15 + C 1,0 + `waves.hp_base` 14 → 22,4 (×1,6) — D: B+C üzerine düşman HP artışı (override), ortalama M1'de düşsün, uzman M1'i geçsin
   - Genel test: 19-V9 tabanında yeni aday, **erken durdurma yok**, 3 harita, 5 tohum, jobs 5; sonra 19-V9 tam test (`full19_v9`, 14/15) ile kıyas
   - [x] Tam test 22 (`full22_v9`, 15/15): uzman KÖTÜLEŞTİ (M1 W7 / M1 W30 / M2 W10 ×3), ortalama hâlâ M2–M3, acemi M1 kamp 6. Neden bot hatası: uzman açılışta ağaç ya da yeni kule alınamayınca `_expert_shop` hiçbir şey yapmadan dönüyor, banka boşta (M1 W4 506 mana + 19 taş, 2 kule; M2'de 343 taş + 822 mana, 4×electric2)
-  - [~] Kullanıcı 18:2x: "Durdurup düzeltelim o zaman" → bot V10 (`phase20-v10-expert-blocked-upgrades`): açılış tıkalıyken dalga başına en çok 2 yükseltme, en düşük açılış kulesi G4'e kadar (tarif ana rünü yeniden kullanır, ağaca giden yol); yedek `work/balance_p2/profile_bot.v9.gd.bak`; politika testleri 18/18 + 5/5; yalnız uzman testi `exp22_v10` çalışıyor
+  - [~] Kullanıcı 18:2x: "Durdurup düzeltelim o zaman" → bot V10 (`phase20-v10-expert-blocked-upgrades`): açılış tıkalıyken dalga başına en çok 2 yükseltme, en düşük açılış kulesi G4'e kadar (tarif ana rünü yeniden kullanır, ağaca giden yol); yedek `work/balance_p2/profile_bot.v9.gd.bak`; politika testleri 18/18 + 5/5; yalnız uzman testi `exp22_v10` kullanıcı isteğiyle durduruldu (kullanıcı: "5 seed değil 3 er seed oynasınlar") → `full22_v10`: üç bot × tohum 3,7,11, 3 harita, erken durdurma yok, çalışıyor
 - [ ] BA7 Varsayılan: her şey bitince ve kullanıcı bir şey demediyse → v1 §4 Kutsal Eser sistemi + 18 eser
 
 ## BB — Overhaul v1 keşif yapıları (2026-11-05, Codex c1)
