@@ -52,7 +52,9 @@ func run(g, t) -> void:
 	t.check(c.costs("cave", 1) == {"mana": 55.0, "stones": 5}, "short stone price list repeats its last value")
 	cfg.pools.caravan = [{"kind": "mana", "weight": 1}, {"kind": "trap", "weight": 1}]
 	cfg.rewards.trap.amount = 50
-	t.check(c.expected_rewards("caravan").mana == 25.0 and c.expected_rewards("caravan").trap == 0.5, "weighted expectation subtracts trap mana without converting stones")
+	# The caravan pool always carries the artifact token (weight w): mana 100 and trap 50 share 2/(2+w).
+	var w: float = float(preload("res://scripts/artifacts.gd").source_config("caravan").reward_weight)
+	t.check(is_equal_approx(c.expected_rewards("caravan").mana, 50.0 / (2.0 + w)) and is_equal_approx(c.expected_rewards("caravan").trap, 1.0 / (2.0 + w)), "weighted expectation subtracts trap mana without converting stones")
 	t.check(c.expected_rewards("stones").stones == 8.0, "selected runestone reward has deterministic public expected amount")
 	# Exercise native UI quote and atomic payment together, with a controlled pool.
 	var fixture: Dictionary = {}

@@ -163,7 +163,8 @@ func run(g, t) -> void:
 		c.choose(0)
 		if c.is_open(): t.check(c.cancel(), "cave may leave at depth %d" % (depth + 1))
 		t.check(s.used and not c.is_open(), "leaving ends cave without losing earned loot")
-	# A Seraph cave pays once per depth, retains both loot results and records only a relic token.
+	# A Seraph cave pays once per depth, retains both loot results; its relic token becomes an artifact offer
+	# (artifacts are permanent since 2026-11-07, no "coming soon" token record).
 	p = _fixture(g, "cave", true)
 	id = p.id
 	c.interact(id); c.choose(0)
@@ -172,12 +173,16 @@ func run(g, t) -> void:
 	mana = g.mana
 	var relics: int = g.structure_run.artifact_tokens.size()
 	t.check(c.choose(0) and cave_state.history[0].rewards.size() == 2, "Seraph cave grants two results at a depth")
-	t.check(is_equal_approx(g.mana, mana - float(c.data().cave.depth_costs[0]) + 17) and g.structure_run.artifact_tokens.size() == relics + 1, "Seraph cave charges once and records the coming-soon relic token")
+	var owned: Array = g.artifacts.ids()
+	var queued: int = c.state(id).get("artifact_queue", []).size() + (1 if str(c.meta().decision.get("mode", "")) == "artifact" else 0)
+	t.check(is_equal_approx(g.mana, mana - float(c.data().cave.depth_costs[0]) + 17) and g.structure_run.artifact_tokens.size() == relics and queued == 1, "Seraph cave charges once and turns the relic token into one artifact offer", "queued=%d tokens=%d" % [queued, g.structure_run.artifact_tokens.size()])
 	_save_restore(g,t); c = g.structures
 	t.check(c.state(id).depth == 1 and c.state(id).history.size() == 1, "paid cave depth persists before leaving")
-	c.choose(0); c.cancel()
+	c.choose(0)   # close the receipt; the earned artifact offer opens next
+	while c.is_open() and str(c.meta().decision.get("mode", "")) == "artifact": c.cancel()   # decline it
+	c.cancel()    # back on the cave screen: leave
 	_save_restore(g,t); c = g.structures
-	t.check(c.state(id).used and g.structure_run.artifact_tokens.size() == relics + 1, "leaving and loading retains cave loot/token without inventing an artifact")
+	t.check(c.state(id).used and g.structure_run.artifact_tokens.size() == relics and g.artifacts.ids() == owned, "leaving and loading keeps cave loot; a declined offer never invents an artifact", "used=%s owned=%s" % [c.state(id).used, g.artifacts.ids()])
 	# A Seraph rune stone keeps two independent player choices.
 	p = _fixture(g, "runestone", true)
 	id = p.id
@@ -200,6 +205,7 @@ func run(g, t) -> void:
 		t.check(c.choose(0), "Seraph altar blessing %d commits" % n)
 		t.check(g.structure_run.curses.size() == n + 1, "each blessing retains its own curse cost")
 		c.choose(0)
+		while c.is_open() and str(c.meta().decision.get("mode", "")) == "artifact": c.cancel()   # blessing earns an artifact offer
 	t.check(g.inventory[0].blessed and g.inventory[1].blessed and g.mana == 1234.0 and g.stones == 123, "altar preserves items/currency and blesses separate runes once")
 	# Restrict inventory curse before any operation could become invalid.
 	g.structure_run.curses = []
@@ -231,6 +237,7 @@ func run(g, t) -> void:
 	# Existing base save reader may load older versions; new structures start with empty progress.
 	var old_save: Dictionary = g.serialize()
 	old_save.version = 8; old_save.erase("structure_run"); old_save.world.content = {}
+	old_save.erase("artifacts"); old_save.run.carry.artifacts = []   # v8 had only the empty artifact hook
 	g._clear_run()
 	t.check(g.restore(old_save), "v8 migrates")
 	c = g.structures

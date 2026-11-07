@@ -7,9 +7,6 @@ const T = preload("res://ui/i18n.gd")
 const IDs: Array = ["C01", "C02", "C03", "C04", "R01", "R02", "R03", "R04", "R05", "R06", "R07", "R08",
 	"E01", "E02", "E03", "E04", "E05", "L01", "L02", "L03", "L04", "L05"]
 
-func _artifacts(g) -> void:
-	g.campaign.run.modifiers.artifacts = true
-
 func _reset_artifacts(g) -> void:
 	for aid in g.artifacts.ids():
 		g.artifacts.remove(aid)
@@ -61,7 +58,6 @@ func run(g, t) -> void:
 	_reset_artifacts(g)
 	t.check(not c.after_camp(5) and not c.is_open(), "artifacts off: boss opens nothing")
 	# Boss on: offer 3, decline keeps slots, once per boss even after save/load.
-	_artifacts(g)
 	var boss_wave: int = 15
 	t.check(c.after_camp(boss_wave), "artifacts on: boss opens artifact offer")
 	var d: Dictionary = c.meta().decision
@@ -115,11 +111,8 @@ func run(g, t) -> void:
 	t.check(c.meta().decision.mode == "artifact", "after receipt a real artifact decision opens")
 	var offered0: String = str(c.meta().decision.ids[0])
 	t.check(c.choose(0) and g.artifacts.has(offered0), "cave artifact take adds artifact")
-	# Structure: caravan rolls token only when artifacts on (pool membership).
-	t.check(c.reward_pool("caravan", 0).any(func(e): return e.kind == "artifact_token"), "artifacts on: caravan pool reaches artifact token")
-	g.campaign.run.modifiers.erase("artifacts")
-	t.check(not c.reward_pool("caravan", 0).any(func(e): return e.kind == "artifact_token"), "artifacts off: caravan pool unchanged")
-	_artifacts(g)
+	# Structure: the caravan pool always reaches the artifact token (artifacts are permanent).
+	t.check(c.reward_pool("caravan", 0).any(func(e): return e.kind == "artifact_token"), "caravan pool reaches artifact token")
 	_reset_artifacts(g)
 	# Structure: altar blessing also queues an artifact offer.
 	for poi in g.map.pois:
@@ -176,5 +169,4 @@ func run(g, t) -> void:
 	t.check(c.cancel(), "decline from pick closes")
 	_reset_artifacts(g)
 	# Owned-list save/load and map carry are the core's (tests/test_artifacts.gd).
-	g.campaign.run.modifiers.erase("artifacts")
 	t.finish()

@@ -76,6 +76,9 @@ func run(g, t) -> void:
 	var old_seed: int = g.seed_value
 	var initial_sample: Dictionary = {"index": 1, "seed": g.seed_value, "nodes": t.get_node_count(), "orphans": Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT), "memory": OS.get_static_memory_usage()}
 	g._waves(0.05)
+	# The map-final boss offers artifacts (boss_final); declining closes the screen and starts the transition.
+	t.check(g.structures.is_open() and g.structures.meta().decision.get("mode", "") == "artifact" and g.wave_state == "build", "map-final boss opens an artifact choice before the transition")
+	t.check(g.structures.cancel(), "declining the final artifact offer closes the choice")
 	t.check(g.wave_state == "travel" and g.message == T.t("campaign_won", {"n": 1}), "last camp victory enters short transition")
 	var wallet: Array = [g.mana, g.stones]
 	for frame in 600:

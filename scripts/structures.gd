@@ -65,9 +65,8 @@ func reward_pool(kind: String, depth: int = 0) -> Array:
 	var by_depth: Array = data().get("pools_by_depth", {}).get(kind, [])
 	if not by_depth.is_empty(): return by_depth[clampi(depth, 0, by_depth.size() - 1)]
 	var pool: Array = data().pools.get(kind, [])
-	# Artifacts on: caravans can also leave a relic token (converted to a real offer in _grant).
-	# Artifacts off: the authored pool is returned unchanged.
-	if kind == "caravan" and artifacts_enabled(): return pool + [{"kind": "artifact_token", "weight": Artifacts.source_config("caravan").reward_weight}]
+	# Caravans can also leave a relic token (converted to a real offer in _grant). Artifacts are always on.
+	if kind == "caravan": return pool + [{"kind": "artifact_token", "weight": Artifacts.source_config("caravan").reward_weight}]
 	return pool
 
 ## One roll's public expectation, never its hidden seeded outcome. Item fields are counts.
@@ -102,9 +101,6 @@ static func feature_active(feature: String, modifiers: Dictionary = {}) -> bool:
 
 func feature_enabled(feature: String) -> bool:
 	return feature_active(feature, game.campaign.run.get("modifiers", {}))
-
-func artifacts_enabled() -> bool:
-	return feature_enabled("artifacts")
 
 func is_seraph(p: Dictionary) -> bool:
 	var saved: Dictionary = game.world_rt.content.get(str(p.id), {}) if game.world_rt != null else {}
@@ -233,14 +229,14 @@ func after_camp(boss_wave: int) -> bool:
 	var key := str(boss_wave)
 	if meta().bosses.has(key): return is_open()
 	var reveal_on: bool = feature_enabled("boss_reveal")
-	var artifact_on: bool = artifacts_enabled()
-	if not reveal_on and not artifact_on: return false
 	var offers: Array = _offers("", "boss_" + key) if reveal_on else []
 	var source: String = ""
 	var camp: int = game.camps.owner(boss_wave) + 1
 	for candidate in Artifacts.data().sources:
 		if Artifacts.source_config(str(candidate)).get("camps", []).any(func(n): return int(n) == camp): source = str(candidate)
-	var artifact_ids: Array = game.artifacts.roll(source) if artifact_on and source != "" else []
+	# A boss with nothing to give (no reveal, no artifact source for its camp) leaves no record.
+	if not reveal_on and source == "": return false
+	var artifact_ids: Array = game.artifacts.roll(source) if source != "" else []
 	meta().bosses[key] = {"offers": offers, "picked": "", "artifact_ids": artifact_ids, "artifact_done": false, "artifact_source": source}
 	if not offers.is_empty():
 		_open({"mode": "reveal", "boss": key, "offers": offers})
@@ -386,8 +382,7 @@ func _grant(rewards: Array, id: String) -> void:
 			"rune": game.store.put(reward.item)
 			"body", "passive": game.store.put_armory(reward.item)
 			"artifact_token":
-				if artifacts_enabled(): _queue_artifact_offer(id)
-				else: game.structure_run.artifact_tokens.append({"map_seed": game.seed_value, "poi": id, "depth": state(id).depth + 1})
+				_queue_artifact_offer(id)
 
 func _spend_right(id: String) -> void:
 	var s := state(id)
@@ -524,9 +519,8 @@ func choose(index: int) -> bool:
 			game.store.invalidate()
 			_spend_right(id)
 			var altar_lines: Array = [T.t("structure_blessed"), curse_name(curse)]
-			if artifacts_enabled():
-				_queue_artifact_offer(id)
-				altar_lines.append(T.t("structure_reward_artifact_token"))
+			_queue_artifact_offer(id)
+			altar_lines.append(T.t("structure_reward_artifact_token"))
 			_receipt(id, altar_lines)
 		"caravan", "cave", "runestone":
 			var quote: Dictionary = costs(str(p.kind), int(s.depth))

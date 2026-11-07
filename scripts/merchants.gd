@@ -68,7 +68,7 @@ func _stock(id: String, wave: int, travel: bool) -> Array:
 	return out
 
 func visit_stock(id: String, archetype_id: String = "") -> Array:
-	if archetype_id == "": archetype_id = Pools.archetype(game.seed_value, id, preload("res://scripts/structures.gd").feature_active("artifacts", game.campaign.run.modifiers))
+	if archetype_id == "": archetype_id = Pools.archetype(game.seed_value, id, true)
 	var stock := Pools.roll(game, id, archetype_id)
 	if archetype_id == "artifact_keeper": return stock
 	var budget := 0
@@ -171,7 +171,7 @@ func discover() -> void:
 			continue
 		var id := str(poi.id)
 		if not traveling.has(id):
-			var archetype_id: String = Pools.archetype(game.seed_value, id, preload("res://scripts/structures.gd").feature_active("artifacts", game.campaign.run.modifiers))
+			var archetype_id: String = Pools.archetype(game.seed_value, id, true)
 			traveling[id] = {"id": id, "cell": [poi.cell.x, poi.cell.y], "discovered_wave": completed_wave(), "expires_wave": completed_wave() + int(Packs.data().traveling.lifetime_waves), "archetype": archetype_id, "joined": false, "offers": visit_stock(id, archetype_id)}
 			game.world_rt.content[id] = traveling[id]
 		if not stalls.has(id) and active(id) and not joined(id) and remaining_waves(id) > 0:

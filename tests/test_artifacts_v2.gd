@@ -18,7 +18,7 @@ func keeper(g, id: String) -> Array:
 func run(g, t) -> void:
 	var a = g.artifacts
 	t.context = "artifacts_v2/sources"
-	t.check(not g.structures.artifacts_enabled(), "release acquisition flag remains off")
+	t.check(not g.structures.has_method("artifacts_enabled") and not g.structures.data().has("artifacts"), "artifacts are permanent: no on/off setting (user 2026-11-07)")
 	t.check(A.data().artifacts.size() == 27, "22 existing plus five simple artifacts")
 	var cases: Array = []
 	for source in A.data().sources:
@@ -137,7 +137,6 @@ func run(g, t) -> void:
 	t.check(a.ids() == owned, "HUD tab changes cannot remove artifacts")
 	# Use a fresh scene for POI and merchant transaction cases.
 	g = await t.fresh_game(); a = g.artifacts
-	g.campaign.run.modifiers.artifacts = true
 	t.context = "artifacts_v2/single"
 	var c = g.structures
 	for wave in [5, 10, 20, 25]: t.check(not c.after_camp(wave), "nonconfigured camp gives no artifact: " + str(wave))
