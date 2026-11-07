@@ -3,6 +3,7 @@ extends RefCounted
 const T = preload("res://ui/i18n.gd")
 const Towers = preload("res://scripts/towers.gd")
 const Dressing = preload("res://scripts/structure_dressing.gd")
+const Artifacts = preload("res://scripts/artifacts.gd")
 static var _data: Dictionary = {}
 var game
 var dressing
@@ -63,7 +64,11 @@ func reward_config(kind: String, depth: int = 0) -> Dictionary:
 func reward_pool(kind: String, depth: int = 0) -> Array:
 	var by_depth: Array = data().get("pools_by_depth", {}).get(kind, [])
 	if not by_depth.is_empty(): return by_depth[clampi(depth, 0, by_depth.size() - 1)]
-	return data().pools.get(kind, [])
+	var pool: Array = data().pools.get(kind, [])
+	# Artifacts on: caravans can also leave a relic token (converted to a real offer in _grant).
+	# Artifacts off: the authored pool is returned unchanged.
+	if kind == "caravan" and artifacts_enabled(): return pool + [{"kind": "artifact_token", "weight": 5}]
+	return pool
 
 ## One roll's public expectation, never its hidden seeded outcome. Item fields are counts.
 ## Trap mana loss is conservative: runtime clips losses at the wallet's zero boundary.
@@ -97,6 +102,9 @@ static func feature_active(feature: String, modifiers: Dictionary = {}) -> bool:
 
 func feature_enabled(feature: String) -> bool:
 	return feature_active(feature, game.campaign.run.get("modifiers", {}))
+
+func artifacts_enabled() -> bool:
+	return feature_enabled("artifacts")
 
 func is_seraph(p: Dictionary) -> bool:
 	var saved: Dictionary = game.world_rt.content.get(str(p.id), {}) if game.world_rt != null else {}
@@ -202,15 +210,51 @@ func _offers(id: String, stream: String) -> Array:
 		meta().shown.append(target)
 	return picked
 
+func _artifact_ids(tag: String) -> Array:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash("%s/%s/artifacts_v1" % [game.seed_value, tag])
+	var pool: Array = Artifacts.known_ids()
+	if game.artifacts != null:
+		pool = pool.filter(func(id): return not game.artifacts.has(str(id)))
+	for i in range(pool.size() - 1, 0, -1):
+		var j := rng.randi_range(0, i)
+		var hold = pool[i]; pool[i] = pool[j]; pool[j] = hold
+	return pool.slice(0, mini(3, pool.size()))
+
+func _queue_artifact_offer(id: String) -> void:
+	var s := state(id)
+	if not s.has("artifact_queue"): s["artifact_queue"] = []
+	var tag := "%s/grant/%d/%d" % [id, int(s.depth), s.history.size()]
+	var ids := _artifact_ids(tag)
+	if not ids.is_empty(): (s.artifact_queue as Array).append(ids)
+
+func _open_artifact(ids: Array, source: String, extra: Dictionary = {}) -> bool:
+	var kept: Array = []
+	for aid in ids:
+		if Artifacts.known_ids().has(str(aid)): kept.append(str(aid))
+	if kept.is_empty() or game.artifacts == null: return false
+	game.artifacts.offer(kept, source)
+	var d: Dictionary = {"mode": "artifact", "ids": kept, "source": source, "phase": "pick", "picked": ""}
+	for k in extra: d[k] = extra[k]
+	_open(d)
+	return true
+
 func after_camp(boss_wave: int) -> bool:
-	if not feature_enabled("boss_reveal") or game.world_rt == null or not game.campaign.boss_wave(boss_wave): return false
+	if game.world_rt == null or not game.campaign.boss_wave(boss_wave): return false
 	var key := str(boss_wave)
 	if meta().bosses.has(key): return is_open()
-	var offers := _offers("", "boss_" + key)
-	meta().bosses[key] = {"offers": offers, "picked": ""}
-	if offers.is_empty(): return false
-	_open({"mode": "reveal", "boss": key, "offers": offers})
-	return true
+	var reveal_on: bool = feature_enabled("boss_reveal")
+	var artifact_on: bool = artifacts_enabled()
+	if not reveal_on and not artifact_on: return false
+	var offers: Array = _offers("", "boss_" + key) if reveal_on else []
+	var artifact_ids: Array = _artifact_ids("boss_" + key) if artifact_on else []
+	meta().bosses[key] = {"offers": offers, "picked": "", "artifact_ids": artifact_ids, "artifact_done": false}
+	if not offers.is_empty():
+		_open({"mode": "reveal", "boss": key, "offers": offers})
+		return true
+	if not artifact_ids.is_empty():
+		return _open_artifact(artifact_ids, "boss", {"boss": key})
+	return false
 
 func _reveal(id: String) -> bool:
 	var p := poi(id)
@@ -345,7 +389,9 @@ func _grant(rewards: Array, id: String) -> void:
 			"trap": game.mana = maxf(0.0, game.mana - int(reward.amount))
 			"rune": game.store.put(reward.item)
 			"body", "passive": game.store.put_armory(reward.item)
-			"artifact_token": game.structure_run.artifact_tokens.append({"map_seed": game.seed_value, "poi": id, "depth": state(id).depth + 1})
+			"artifact_token":
+				if artifacts_enabled(): _queue_artifact_offer(id)
+				else: game.structure_run.artifact_tokens.append({"map_seed": game.seed_value, "poi": id, "depth": state(id).depth + 1})
 
 func _spend_right(id: String) -> void:
 	var s := state(id)
@@ -361,6 +407,33 @@ func _reward_name(r: Dictionary) -> String:
 		if r.kind == "passive": return T.t("structure_reward_passive") + " · " + T.t("passive_" + str(r.item.passive))
 		return T.t("structure_reward_body") + " · " + T.t("class_" + str(r.item.tower))
 	return T.t("structure_reward_" + str(r.kind), {"n": r.get("amount", "")})
+
+func _finish_artifact(d: Dictionary) -> void:
+	if d.has("boss"):
+		var key := str(d.boss)
+		if meta().bosses.has(key): meta().bosses[key].artifact_done = true
+		_close()
+		return
+	if d.has("poi"):
+		var id := str(d.poi)
+		var s := state(id)
+		var queue: Array = s.get("artifact_queue", [])
+		if not queue.is_empty():
+			var ids: Array = queue[0]
+			queue.remove_at(0); s["artifact_queue"] = queue
+			_open_artifact(ids, str(poi(id).kind), {"poi": id})
+			return
+		if s.used: _close()
+		else: _enter(id)
+		return
+	_close()
+
+func _open_next_boss_artifact(key: String) -> void:
+	var b: Dictionary = meta().bosses.get(key, {})
+	var ids: Array = b.get("artifact_ids", [])
+	if not ids.is_empty() and not bool(b.get("artifact_done", false)):
+		if _open_artifact(ids, "boss", {"boss": key}): return
+	_close()
 
 func choose(index: int) -> bool:
 	if not is_open(): return false
@@ -380,12 +453,31 @@ func choose(index: int) -> bool:
 		var id: String = str(d.offers[index])
 		if not _reveal(id): return false
 		meta().bosses[d.boss].picked = id
-		_close()
+		_open_next_boss_artifact(str(d.boss))
 		return true
+	if d.mode == "artifact":
+		if game.artifacts == null: return false
+		if str(d.get("phase", "pick")) == "pick":
+			var aid: String = str(d.ids[index])
+			if game.artifacts.is_full():
+				d.picked = aid; d.phase = "replace"; _changed(); return true
+			if not game.artifacts.add(aid): return false
+			_finish_artifact(d)
+			return true
+		else:
+			if not game.artifacts.replace(index, str(d.picked)): return false
+			_finish_artifact(d)
+			return true
 	var id: String = str(d.poi)
 	var p := poi(id)
 	var s := state(id)
 	if d.mode == "receipt":
+		var queue: Array = s.get("artifact_queue", [])
+		if not queue.is_empty():
+			var ids: Array = queue[0]
+			queue.remove_at(0); s["artifact_queue"] = queue
+			_open_artifact(ids, str(poi(id).kind), {"poi": id})
+			return true
 		if s.used: _close()
 		else: _enter(id)
 		return true
@@ -430,7 +522,11 @@ func choose(index: int) -> bool:
 				if target.has("tower") and tower.tid == int(target.tower): tower.set_rune(rune)
 			game.store.invalidate()
 			_spend_right(id)
-			_receipt(id, [T.t("structure_blessed"), curse_name(curse)])
+			var altar_lines: Array = [T.t("structure_blessed"), curse_name(curse)]
+			if artifacts_enabled():
+				_queue_artifact_offer(id)
+				altar_lines.append(T.t("structure_reward_artifact_token"))
+			_receipt(id, altar_lines)
 		"caravan", "cave", "runestone":
 			var quote: Dictionary = costs(str(p.kind), int(s.depth))
 			if game.mana < float(quote.mana) or game.stones < int(quote.stones): return false
@@ -462,6 +558,11 @@ func cancel() -> bool:
 	if not is_open(): return false
 	var d: Dictionary = meta().decision
 	if d.mode in ["reveal", "receipt"]: return false
+	if d.mode == "artifact":
+		if str(d.get("phase", "pick")) == "replace":
+			d.picked = ""; d.phase = "pick"; _changed(); return true
+		_finish_artifact(d)
+		return true
 	if d.mode == "structure" and poi(str(d.poi)).kind == "cave": state(str(d.poi)).used = true
 	_close()
 	return true
@@ -474,6 +575,21 @@ func decision_view() -> Dictionary:
 	if d.mode == "reveal":
 		for id in d.offers:
 			out.options.append({"label": T.t("structure_" + str(poi(str(id)).kind))})
+		return out
+	if d.mode == "artifact":
+		out.cancel = true
+		if str(d.get("phase", "pick")) == "pick":
+			out.title = T.t("artifact_offer_title")
+			out.line = T.t("artifact_slots_full") if game.artifacts != null and game.artifacts.is_full() else T.t("artifact_offer_line")
+			for aid in d.ids:
+				var rarity := str(Artifacts.catalog().get("artifacts", {}).get(str(aid), {}).get("rarity", ""))
+				out.options.append({"label": T.t("artifact_" + str(aid) + "_name"), "cost": T.t("rarity_" + rarity), "reason": T.t("artifact_" + str(aid) + "_desc")})
+		else:
+			out.title = T.t("artifact_replace_title")
+			out.line = T.t("artifact_replace_line", {"name": T.t("artifact_" + str(d.picked) + "_name")})
+			for i in int(game.artifacts.ids().size()):
+				var oid := str(game.artifacts.ids()[i])
+				out.options.append({"label": T.t("artifact_" + oid + "_name"), "cost": str(i + 1), "reason": T.t("artifact_" + oid + "_desc")})
 		return out
 	var id: String = str(d.poi)
 	var p := poi(id)
@@ -533,9 +649,14 @@ static func check_blob(run: Variant, world: Variant) -> String:
 				if not boss is Dictionary or not boss.get("offers") is Array or not boss.get("picked") is String: return "damaged boss reveal"
 			var d: Dictionary = s.decision
 			if not d.is_empty():
-				if d.get("mode") not in ["reveal", "seraph", "structure", "receipt"]: return "unknown structure decision"
+				if d.get("mode") not in ["reveal", "seraph", "structure", "receipt", "artifact"]: return "unknown structure decision"
 				if d.mode == "reveal":
 					if not d.get("offers") is Array or not d.get("boss") is String: return "damaged reveal decision"
+				elif d.mode == "artifact":
+					if not d.get("ids") is Array or d.ids.is_empty() or not d.get("source") is String: return "damaged artifact decision"
+					if d.get("phase") not in ["pick", "replace"]: return "damaged artifact decision"
+					for aid in d.ids:
+						if not aid is String or not Artifacts.known_ids().has(aid): return "damaged artifact decision"
 				else:
 					if not d.get("poi") is String: return "damaged POI decision"
 					if d.mode == "receipt" and not d.get("lines") is Array: return "damaged receipt"
@@ -549,6 +670,12 @@ static func check_blob(run: Variant, world: Variant) -> String:
 			if int(s.rights) > int(data().seraph.win_rights) or int(s.depth) > data().cave.depth_costs.size(): return "structure progress outside bounds"
 			for key in ["offers", "pending", "history"]:
 				if not s.get(key) is Array: return "damaged structure rewards"
+			if s.has("artifact_queue"):
+				if not s.get("artifact_queue") is Array: return "damaged artifact queue"
+				for offer in s.artifact_queue:
+					if not offer is Array or offer.is_empty(): return "damaged artifact queue"
+					for aid in offer:
+						if not aid is String or not Artifacts.known_ids().has(aid): return "damaged artifact queue"
 			for reward in s.pending:
 				if not reward is Dictionary or not data().rewards.has(str(reward.get("kind", ""))): return "unknown structure reward"
 				var kind: String = reward.kind
@@ -569,6 +696,9 @@ static func check_blob(run: Variant, world: Variant) -> String:
 			if decision.mode == "reveal":
 				if not metadata.bosses.has(decision.boss) or decision.offers.is_empty(): return "damaged boss reference"
 				refs.append_array(decision.offers)
+			elif decision.mode == "artifact":
+				if decision.has("poi"): refs.append(decision.poi)
+				if decision.has("boss") and not metadata.bosses.has(str(decision.boss)): return "damaged boss reference"
 			else: refs.append(decision.poi)
 	for id in content:
 		var entry: Dictionary = content[id]

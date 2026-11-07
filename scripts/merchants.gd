@@ -214,8 +214,8 @@ func price_for(id: String, offer_id: String) -> int:
 	if o.is_empty():
 		return 0
 	if o.type == "rune" and not o.sold:
-		return maxi(1, roundi(Pools.rune_quote(game, o.item) * float(identity(id).price_modifiers.get("rune", 1.0)) * (game.structures.modifier("merchant") if game.structures != null else 1.0)))
-	return roundi(int(o.price) * (game.structures.modifier("merchant") if game.structures != null and not o.sold else 1.0))
+		return maxi(1, game.artifacts.merchant_price(Pools.rune_quote(game, o.item) * float(identity(id).price_modifiers.get("rune", 1.0)) * (game.structures.modifier("merchant") if game.structures != null else 1.0)))
+	return int(o.price) if o.sold else game.artifacts.merchant_price(int(o.price) * (game.structures.modifier("merchant") if game.structures != null else 1.0))
 
 func offer_reason(id: String, offer_id: String) -> String:
 	if not pending.is_empty():
@@ -241,7 +241,8 @@ func buy_offer(id: String, offer_id: String) -> bool:
 	if offer_reason(id, offer_id) != "":
 		return false
 	var o := _offer(id, offer_id)
-	var options: Array = Packs.generate(game.seed_value, serial, o.pack, game.towers) if o.type == "pack" else []
+	var extra: int = game.artifacts.pack_extra_options(id) if o.type == "pack" else 0
+	var options: Array = Packs.generate(game.seed_value, serial, o.pack, game.towers, extra) if o.type == "pack" else []
 	if o.type == "pack" and options.is_empty():
 		return false
 	if o.type in ["body", "passive"] and not game.store.put_armory(o.item.duplicate(true)):
@@ -260,6 +261,8 @@ func buy_offer(id: String, offer_id: String) -> bool:
 	o.sold = true
 	if o.type == "pack":
 		pending = {"pack": o.pack.duplicate(true), "options": options, "kept": int(Packs.data().sizes[o.pack.size].kept), "merchant": id, "offer": offer_id}
+		if extra > 0: pending["extra_options"] = extra
+		game.artifacts.pack_bought(id)
 	serial += 1
 	game.changed.emit()
 	return true
@@ -400,7 +403,9 @@ static func check_blob(blob, inventory: Array) -> String:
 		if not Packs.valid(p.get("pack")) or not p.get("options") is Array or not _integer(p.get("kept")):
 			return "damaged paid pack"
 		var size: Dictionary = Packs.data().sizes[p.pack.size]
-		if p.options.size() != int(size.shown) or int(p.kept) != int(size.kept) or inventory.count(null) < int(p.kept):
+		var extra: Variant = p.get("extra_options", 0)
+		if not _integer(extra) or int(extra) > int(preload("res://scripts/artifacts.gd").data().artifacts.R08.params.extra_options): return "bad pack artifact bonus"
+		if p.options.size() != int(size.shown) + int(extra) or int(p.kept) != int(size.kept) or inventory.count(null) < int(p.kept):
 			return "bad paid pack capacity"
 		for item in p.options:
 			if not (Towers.passive_ok(item) if Packs.data().kinds[p.pack.kind].type == "passive" else Towers.body_ok(item)):

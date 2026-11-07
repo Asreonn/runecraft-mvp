@@ -4,10 +4,12 @@ extends RefCounted
 ## No rune-pair code: every behaviour is a family/status handler. Distances are in tiles
 ## (world units / 2). Path "along" movement uses Enemy.s.
 
+const Artifact := preload("res://scripts/artifact_effects.gd")
 const Towers := preload("res://scripts/towers.gd")
 const PAYLOAD := ["Damage", "ApplyStatus", "ForceMove", "CreateGroundField", "ModifyIncomingDamage", "ManaSiphon"]
 const PROPAGATORS := ["ChainTransfer", "Pierce", "AreaImpact", "SpawnFragments", "MultiImpact"]
 
+var effects
 var game                      # game.gd (now, enemies, add_mana, add_stones, vfx)
 var BUD: Dictionary
 var INTER: Dictionary = {}
@@ -39,6 +41,7 @@ func count(key: String, n := 1.0) -> void:
 
 func _init(g, spec_dict: Dictionary) -> void:
 	game = g
+	effects = Artifact.new(self)
 	BUD = spec_dict.budgets
 	freeze_reapply_immunity_s = float(spec_dict.get("statuses", {}).get("cold", {}).get("reapply_immunity_s", 0.0))
 	field_policy = spec_dict.field_events
@@ -56,7 +59,7 @@ func ctx_new(tower_id: int, gen := 0, budget = null, power := 1.0) -> Dictionary
 
 
 func child_ctx(ctx: Dictionary, gen: int, power: float) -> Dictionary:
-	return {"gen": gen, "budget": ctx.budget, "power": power, "carried": [], "tower": ctx.tower, "event_damage": 0.0, "mini_attack": ctx.get("mini_attack", false), "intent_origin": ctx.get("intent_origin", "direct"), "intent_uid": ctx.get("intent_uid", "unattributed")}
+	return {"gen": gen, "budget": ctx.budget, "power": power, "carried": [], "tower": ctx.tower, "event_damage": 0.0, "mini_attack": ctx.get("mini_attack", false), "intent_origin": ctx.get("intent_origin", "direct"), "intent_uid": ctx.get("intent_uid", "unattributed"), "artifact_repeat": ctx.get("artifact_repeat", false), "artifact_child": ctx.get("artifact_child", false), "artifact_status_mult": ctx.get("artifact_status_mult", 1.0)}
 
 
 func tower_owner(id: int):
@@ -166,6 +169,10 @@ func _shield_delivery(e, ctx: Dictionary) -> bool:
 
 
 func run_event(ops: Array, target, pos: Vector2, ctx: Dictionary) -> void:
+	ctx = ctx.duplicate(false)
+	ctx.artifact_grafts = {}
+	ctx.artifact_repeats = []
+	ctx.artifact_event_owned = true
 	if target != null:
 		ctx = _delivery_ctx(ctx, target)
 	if ctx.get("echo", false):
@@ -177,6 +184,7 @@ func run_event(ops: Array, target, pos: Vector2, ctx: Dictionary) -> void:
 		ctx["echo"] = false
 	# Repetitions share the same node ICD as the original. Gate AFTER expansion so Echo
 	# cannot admit two simultaneous mini summons / off-carrier effects from one node.
+	ctx["artifact_position"] = pos
 	ops = minis.gate(ops, ctx)
 	var payload := []
 	var props := []
@@ -204,7 +212,11 @@ func run_event(ops: Array, target, pos: Vector2, ctx: Dictionary) -> void:
 			break                      # the root event budget is spent: nothing downstream could apply anything
 		if int(ctx.gen) < gen_limit(p):
 			graft_trigger(p, target, ctx)
+			var artifact_budget_before := int(ctx.budget.left)
 			propagate(p, carry, target, pos, ctx)
+			if int(ctx.budget.left) < artifact_budget_before: effects.graft(p, target, ctx)
+
+	effects.flush(ctx)
 
 
 func _positional_field(o: Dictionary, ctx: Dictionary) -> bool:
@@ -226,6 +238,7 @@ func apply_payload(payload: Array, e, ctx: Dictionary, event_pos: Variant = null
 		ctx["reaction_queue"] = []
 		ctx["conv"] = {"real": 0.0}          # HP of this event already turned into mana (each HP converts once)
 	var before := damage_real
+	var artifact_hit_mult: float = effects.hit_bonus(e, ctx) if payload.any(func(o): return o.family == "Damage") else 1.0
 	for o in payload:
 		if not e.alive and o.family != "ManaSiphon" and not _positional_field(o, ctx):
 			continue
@@ -236,7 +249,7 @@ func apply_payload(payload: Array, e, ctx: Dictionary, event_pos: Variant = null
 		if intent_measure: ctx["intent_uid"] = str(o.uid)
 		match o.family:
 			"Damage":
-				deal(e, float(o.params.amount) * float(ctx.power), o.params.element, ctx)
+				deal(e, float(o.params.amount) * float(ctx.power) * artifact_hit_mult, o.params.element, ctx)
 			"ApplyStatus":
 				apply_status(e, o, ctx)
 			"CreateGroundField":
@@ -273,6 +286,8 @@ func apply_payload(payload: Array, e, ctx: Dictionary, event_pos: Variant = null
 
 	if not refract.is_empty():
 		propagate(refract, payload.filter(func(o): return o.family != "CreateGroundField"), e, e.tile_pos(), ctx)
+
+	if not ctx.get("artifact_event_owned", false): effects.flush(ctx)
 
 
 func _retarget_states(carry: Array, ctx: Dictionary) -> Array:
@@ -331,6 +346,7 @@ var graft_recent: Dictionary = {}     # tower id -> {rune id: {"t": last trigger
 func graft_trigger(o: Dictionary, e, ctx: Dictionary) -> void:
 	if int(o.get("depth", 0)) <= 0:
 		return
+	if Artifact.has(game,"E02") and not str(o.get("family", "")) in PROPAGATORS: effects.graft(o, e, ctx)
 	count("graft_trigger")
 	if intent_measure: count("intent.event.uid." + str(o.uid))
 	var tower := int(ctx.get("tower", -1))
@@ -516,6 +532,7 @@ func deal(e, amount: float, element: String, ctx: Dictionary, armor_bypass: floa
 
 
 func kill(e, ctx: Dictionary) -> void:
+	var artifact_snapshot: Array = effects.snapshot(e) if Artifact.has(game, "E01") or Artifact.has(game, "L05") else []
 	e.alive = false
 	membership.remove_enemy(e, "died", ctx.budget)
 	count("kill")
@@ -575,6 +592,8 @@ func kill(e, ctx: Dictionary) -> void:
 		if not subs2.is_empty() and tgt2 != null:
 			run_event(subs2, tgt2, tgt2.tile_pos(), child_ctx(ctx_new(int(cv.tower), 0), 1, 1.0))
 
+	effects.death(e, artifact_snapshot, ctx)
+
 
 # ------------------------------------------------------------------ statuses
 
@@ -582,7 +601,8 @@ func apply_status(e, o: Dictionary, ctx: Dictionary, stacks := 1) -> void:
 	if _shield_delivery(e, ctx):
 		count("shield.blocked_status")
 		return
-	var p: Dictionary = o.params
+	o = effects.status_op(o, ctx)
+	var p: Dictionary = effects.status_params(o)
 	for row in INTER.values():
 		if row.on == "ApplyStatus:" + str(p.status) and row.effect.has("pct_mult") and _interaction_target(e, row.if_target):
 			p = p.duplicate(true)
@@ -599,6 +619,7 @@ func apply_status(e, o: Dictionary, ctx: Dictionary, stacks := 1) -> void:
 	if s in ["burn", "poison", "bleed", "mana_mark"]:
 		key = "%s|t%d|%s" % [s, int(ctx.tower), o.uid]
 	var cur = e.st.get(key)
+	var artifact_before: int = int(cur.get("stacks", cur.get("int", 0))) if cur else 0
 	var now: float = game.now
 	# DoT statuses keep the canonical program; an Echo application leaves one deferred right instead (_echo_grant).
 	# Immediate events of this application (threshold, rupture) still run the Echo copy `o`.
@@ -646,12 +667,12 @@ func apply_status(e, o: Dictionary, ctx: Dictionary, stacks := 1) -> void:
 					run_event(ss, e, e.tile_pos(), child_ctx(ctx, ctx.gen, 1.0))
 		"cold":
 			if not cur:
-				cur = {"op": o, "stacks": 0, "left": 4.0}
+				cur = {"op": o, "stacks": 0, "left": effects.duration(4.0)}
 				e.st[key] = cur
 			cur.stacks += int(p.per_hit)
-			cur.left = 4.0
+			cur.left = effects.duration(4.0)
 			var thr := int(p.threshold) - (int(INTER.wet_freezes_faster.effect.threshold_minus) if e.has("wet") else 0)
-			if float(p.get("freeze", 0)) > 0 and cur.stacks >= maxi(1, thr):
+			if float(p.get("freeze", 0)) > 0 and effects.effective(e, int(cur.stacks)) >= maxi(1, thr):
 				cur.stacks = 0
 				freeze(e, o, float(p.freeze), ctx, false)
 				if float(p.get("nova_r", 0)) > 0:
@@ -664,17 +685,17 @@ func apply_status(e, o: Dictionary, ctx: Dictionary, stacks := 1) -> void:
 								run_event(ns, n, n.tile_pos(), child_ctx(ctx, ctx.gen, 1.0))
 		"charge":
 			if not cur:
-				cur = {"op": o, "stacks": 0, "left": 4.0}
+				cur = {"op": o, "stacks": 0, "left": effects.duration(4.0)}
 				e.st[key] = cur
 			cur.stacks += 1
-			cur.left = 4.0
-			if cur.stacks >= int(p.max):
+			cur.left = effects.duration(4.0)
+			if effects.effective(e, int(cur.stacks)) >= int(p.max):
 				count("threshold.charge")
 				cur.stacks = 0
 				game.vfx.burst(e.global_position, "electric", 1.4)
 				deal(e, float(p.burst), "electric", ctx)
 				if e.alive and float(p.get("stun", 0)) > 0:
-					e.stun_until = maxf(e.stun_until, now + float(p.stun) * e.control_factor())
+					e.stun_until = maxf(e.stun_until, now + effects.duration(float(p.stun)) * e.control_factor())
 				var ds: Array = o.slots.get("discharge", [])
 				if not ds.is_empty() and e.alive:
 					run_event(ds, e, e.tile_pos(), child_ctx(ctx, ctx.gen, 1.0))
@@ -685,7 +706,7 @@ func apply_status(e, o: Dictionary, ctx: Dictionary, stacks := 1) -> void:
 				var was: int = cur.stacks
 				cur.stacks = mini(mx, cur.stacks + stacks)
 				cur.left = float(p.dur)
-				if (th > 1 and was < th and cur.stacks >= th) or (th == 1 and p.get("threshold_modified", false)):
+				if (th > 1 and was < th and effects.effective(e, int(cur.stacks)) >= th) or (th == 1 and p.get("threshold_modified", false)):
 					count("threshold.poison")
 					var ts: Array = o.slots.get("threshold", [])
 					if not ts.is_empty():
@@ -693,7 +714,7 @@ func apply_status(e, o: Dictionary, ctx: Dictionary, stacks := 1) -> void:
 			else:
 				e.st[key] = {"op": canon, "stacks": mini(mx, stacks), "left": float(p.dur), "rate": tick_rate(int(ctx.tower), o), "next": 1.0 / tick_rate(int(ctx.tower), o),
 					"gen": int(ctx.gen), "tower": ctx.tower, "spread": false}
-				if p.get("threshold_modified", false) and mini(mx, stacks) >= th:
+				if (p.get("threshold_modified", false) or Artifact.has(game, "L04")) and effects.effective(e, mini(mx, stacks)) >= th:
 					count("threshold.poison")
 					var ts: Array = o.slots.get("threshold", [])
 					if not ts.is_empty():
@@ -704,7 +725,7 @@ func apply_status(e, o: Dictionary, ctx: Dictionary, stacks := 1) -> void:
 				var w: int = cur.int
 				cur.int = mini(mi, cur.int + 1)
 				cur.left = float(p.dur)
-				if (mi > 1 and w < mi and cur.int >= mi) or (mi == 1 and p.get("threshold_modified", false)):
+				if (mi > 1 and w < mi and effects.effective(e, int(cur.int)) >= mi) or (mi == 1 and p.get("threshold_modified", false)):
 					count("threshold.bleed")
 					var bs: Array = o.slots.get("threshold", [])
 					if not bs.is_empty():
@@ -720,7 +741,7 @@ func apply_status(e, o: Dictionary, ctx: Dictionary, stacks := 1) -> void:
 			else:
 				e.st[key] = {"op": canon, "int": 1, "left": float(p.dur), "acc": 0.0, "gen": int(ctx.gen), "tower": ctx.tower}
 
-				if mi == 1 and p.get("threshold_modified", false):
+				if (mi == 1 and p.get("threshold_modified", false)) or (Artifact.has(game, "L04") and effects.effective(e, 1) >= mi):
 					count("threshold.bleed")
 					var bs: Array = o.slots.get("threshold", [])
 					if not bs.is_empty():
@@ -736,6 +757,7 @@ func apply_status(e, o: Dictionary, ctx: Dictionary, stacks := 1) -> void:
 	if echoed and e.st.has(key):
 		_echo_grant(e.st[key], app_dur, s == "burn" and float(p.get("trail_dps", 0)) > 0)
 
+	effects.applied(e, o, ctx, artifact_before)
 
 ## Shared drop used by movement (distance step) and the standing/frozen timer: same strip, refreshed not stacked
 ## (add_field merges same-cell/tower/kind pieces), inside the normal field budget.
@@ -745,7 +767,7 @@ func _burn_drop_trail(e, v: Dictionary, bp: Dictionary, event_budget = null) -> 
 	var nat := [{"family": "Damage", "uid": "native.trail", "params": {"amount": float(bp.trail_dps), "element": "fire"}, "slots": {}}]
 	var tf := {"pos": e.tile_pos(), "r": float(bp.trail_r), "left": float(bp.trail_dur), "dur": float(bp.trail_dur),
 		"native": nat, "subs": v.op.slots.get("trail", []), "gen": v.gen, "kind": "fire_trail",
-		"tower": v.tower, "expand": float(bp.get("expanded", 0.0)), "next_tick": game.now + 0.3}.merged(field_event_data(v.op))
+		"tower": v.tower, "artifact_child": v.get("artifact_child", false), "expand": float(bp.get("expanded", 0.0)), "next_tick": game.now + 0.3}.merged(field_event_data(v.op))
 	if v.has("echo_trail_until"):                 # this drop's first field delivery runs its grafts once more
 		var until: float = float(v.echo_trail_until)
 		v.erase("echo_trail_until")
@@ -767,7 +789,7 @@ func _grant_trailing(e, o: Dictionary, ctx: Dictionary) -> void:
 		count("shield.blocked_status")
 		return
 	var key: String = "trailing|" + o.uid
-	var dur: float = float(o.params.get("dur", 1.0))
+	var dur: float = effects.duration(float(o.params.get("dur", 1.0)))
 	count("status.trailing")
 	var cur = e.st.get(key)
 	if cur:
@@ -788,13 +810,15 @@ func freeze(e, o: Dictionary, dur: float, ctx: Dictionary, nova: bool) -> void:
 	if _shield_delivery(e, ctx):
 		count("shield.blocked_freeze")
 		return
-	dur *= e.control_factor()
+	dur = effects.duration(dur) * e.control_factor()
 	if freeze_reapply_immunity_s > 0.0 and e.frozen_by != null and game.now < e.frozen_until + freeze_reapply_immunity_s:
 		count("freeze.reapply_denied")
 		return
 	count("freeze_nova" if nova else "freeze")
 	if intent_measure: intent_actor(e).freezes += 1
 	e.frozen_until = maxf(e.frozen_until, game.now + dur)
+	if not Artifact.owned(game).is_empty() or e.has_meta("artifact_frozen_child"):
+		e.set_meta("artifact_frozen_child",ctx.get("artifact_child",false) or o.params.get("artifact_child",false))
 	e.frozen_by = o
 	e.frozen_tower = int(ctx.tower)
 	game.vfx.freeze(e, dur)
@@ -845,7 +869,7 @@ func tick_statuses(e, dt: float) -> void:
 					dmg = v.dps
 					el = "fire"
 				else:
-					dmg = float(op.params.dps) * (1.0 + float(op.params.get("stack_bonus", 0.5)) * (v.stacks - 1))
+					dmg = float(op.params.dps) * (1.0 + float(op.params.get("stack_bonus", 0.5)) * (effects.effective(e, int(v.stacks), int(op.params.get("max_stacks", 1)) + int(Artifact.param(game, "L01", "poison_cap_bonus", 0))) - 1))
 					el = "poison"
 				# a status instance propagates only on its first tick
 				var gen: int = v.gen if not v.spread else no_spread_gen()
@@ -879,6 +903,7 @@ func tick_statuses(e, dt: float) -> void:
 		if v.left <= 0.0 and e.st.has(key):
 			if key.begins_with("mana_mark|"):
 				marks_live -= 1
+			effects.expiring(e, key, v)
 			e.st.erase(key)
 
 
@@ -900,7 +925,7 @@ func move(e, dist: float, forced: bool, event_budget = null) -> void:
 		var v: Dictionary = e.st[key]
 		if key.begins_with("bleed|"):
 			var p: Dictionary = v.op.params
-			var dmg: float = float(p.per_tile) * tick_rate(int(v.tower), v.op) * dist * (1.0 + float(p.get("int_step", 0.25)) * (v.int - 1))
+			var dmg: float = float(p.per_tile) * tick_rate(int(v.tower), v.op) * dist * (1.0 + float(p.get("int_step", 0.25)) * (effects.effective(e, int(v.int), int(p.get("max_int", 1))) - 1))
 			var c := ctx_new(v.tower, v.gen)
 			if intent_measure:
 				intent_actor(e).bled_tiles += dist
@@ -996,13 +1021,14 @@ func make_field(pos: Vector2, o: Dictionary, ctx: Dictionary) -> void:
 	add_field({"pos": pos, "r": float(p.r), "left": float(p.dur), "dur": float(p.dur), "native": nat,
 		"expand": float(p.get("expanded", 0.0)), "subs": subs,
 		"gen": int(ctx.gen), "kind": p.kind, "tower": ctx.tower, "next_tick": game.now,
-		"picked": picked, "source": o.uid, "power": float(ctx.power) if picked else 1.0}.merged(field_event_data(o)), ctx.budget)
+		"picked": picked, "source": o.uid, "power": float(ctx.power) if picked else 1.0, "artifact_child": ctx.get("artifact_child", false), "artifact_status_mult": ctx.get("artifact_status_mult", 1.0)}.merged(field_event_data(o)), ctx.budget)
 
 
 func add_field(f: Dictionary, event_budget = null) -> void:
+	effects.prepare_field(f)
 	f.pos = _cellv(f.pos)
 	for x in fields:
-		if x.tower == f.tower and x.kind == f.kind and x.pos == f.pos and (not x.get("picked", false) and not f.get("picked", false) or x.get("source", "") == f.get("source", "")):
+		if x.tower == f.tower and x.kind == f.kind and x.pos == f.pos and bool(x.get("artifact_child", false)) == bool(f.get("artifact_child", false)) and (not x.get("picked", false) and not f.get("picked", false) or x.get("source", "") == f.get("source", "")):
 			x.left = maxf(x.left, f.left)
 			x.dur = maxf(x.dur, f.dur)
 			if f.has("echo_once_until") and not x.has("echo_once_until"):
@@ -1022,6 +1048,7 @@ func add_field(f: Dictionary, event_budget = null) -> void:
 		count("field.created." + str(f.kind))
 	game.vfx.field_start(f)
 	membership.add(f, event_budget)
+	effects.extend_field(f, event_budget)
 
 
 func remove_field_enemy(e, reason: String = "despawned") -> void:
@@ -1039,6 +1066,7 @@ func update_fields(dt: float) -> void:
 			fields.remove_at(fields.find(f))
 			membership.remove(f, "field_expired")
 			game.vfx.field_end(f)
+			effects.field_expired(f)
 			continue
 		if game.now + 0.0001 >= f.next_tick:
 			f.next_tick = maxf(f.next_tick, game.now - dt) + 1.0  # keep the overshoot: 1 s ticks at any step
@@ -1066,7 +1094,12 @@ func update_fields(dt: float) -> void:
 					delivered = true
 					count("field.hit")
 					if intent_measure: intent_field_depth += 1
-					if picked:
+					if f.get("artifact_child", false):
+						var child: Dictionary = ctx_new(f.tower, int(f.gen), batch, float(f.get("power", 1.0)))
+						child.artifact_child = true
+						child.artifact_status_mult = f.get("artifact_status_mult", 1.0)
+						run_event(f.native + subs, e, e.tile_pos(), child)
+					elif picked:
 						count("field.picked_tick." + str(f.kind))
 						run_event(f.native + subs, e, e.tile_pos(), ctx_new(f.tower, int(f.gen) + 1, batch, float(f.power)))
 					else:

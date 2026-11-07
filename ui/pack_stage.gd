@@ -122,7 +122,7 @@ func sync() -> void:
 	_pack_art.name = "OpenedPack"
 	var opened_pack: Dictionary = pack.duplicate(true)
 	var counts: Dictionary = Packs.data().sizes[pack.size]
-	opened_pack.shown = int(counts.shown)
+	opened_pack.shown = options.size()
 	opened_pack.kept = int(counts.kept)
 	_pack_art.setup(opened_pack, 0, "stones", false)
 	_pack_art.position = Vector2(_viewport.x * 0.5 - 64.5, _viewport.y * 0.25)

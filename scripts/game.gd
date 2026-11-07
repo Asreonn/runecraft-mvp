@@ -44,6 +44,7 @@ var spec: Dictionary
 var colors: Dictionary
 var rl                                  # rune_lib instance
 var store                               # rune_store.gd: inventory / craft / socket operations
+var artifacts                           # artifacts.gd: run ownership and economy effects
 var economy                             # economy.gd: shop prices, mana income
 var saves                               # save_system.gd
 var seed_value := 0
@@ -175,6 +176,7 @@ func _ready() -> void:
 		world_size = int(lw.get("size", 0))
 	campaign = preload("res://scripts/world/campaign.gd").new(self)
 	campaign.run.seed = seed_value
+	artifacts = preload("res://scripts/artifacts.gd").new(self)
 	if loaded != null and loaded.get("run") is Dictionary:
 		campaign.restore(loaded.run)
 	_build_world()
@@ -600,9 +602,10 @@ func complete_map() -> void:
 ## A short victory beat, then release the old map before allocating the next one.
 func _next_map() -> void:
 	await get_tree().create_timer(1.0).timeout
-	campaign.run.carry = {"mana": mana, "stones": stones, "artifacts": []} # future artifact hook
+	campaign.run.carry = {"mana": mana, "stones": stones, "artifacts": artifacts.ids()}
 	campaign.run.map_index = int(campaign.run.map_index) + 1
 	seed_value = campaign.map_seed()
+	artifacts.on_new_map()
 	# One CPU worker computes pure map data while the main thread keeps the victory HUD responsive.
 	# No scene nodes, GLBs, resources or shared RNG enter the worker.
 	var started: int = Time.get_ticks_usec()
@@ -1039,6 +1042,7 @@ func place_tower(c: Vector2i, paid: int):
 	t.set_meta("paid", paid)
 	next_tid += 1
 	towers.append(t)
+	artifacts.tower_placed(t)
 	return t
 
 
@@ -1604,7 +1608,7 @@ func craft_fee() -> int:
 		for d in craft.pending[ab]:
 			n += rl.node_size(d)
 			fee += rl.graft_fee(n)
-	return roundi(fee * (structures.modifier("graft") if structures != null else 1.0))
+	return artifacts.graft_price(fee * (structures.modifier("graft") if structures != null else 1.0))
 
 
 func do_craft() -> bool:
@@ -1620,7 +1624,10 @@ func output_to_slot(i: int) -> bool:
 
 
 func passive_pack_cost() -> int:
-	return Packs.price({"kind": "passive_wild", "size": "small", "quality": "common"}, economy.tower_cost(0))
+	var pack: Dictionary = {"kind": "passive_wild", "size": "small", "quality": "common"}
+	if artifacts.has("C02"):
+		return artifacts.merchant_price(Packs.price(pack, economy.tower_cost(0, false)) * (structures.modifier("merchant") if structures != null else 1.0))
+	return Packs.price(pack, economy.tower_cost(0))
 
 
 func buy_passive_pack() -> bool:
@@ -1629,10 +1636,11 @@ func buy_passive_pack() -> bool:
 	if stones < cost or armory_free_slots("passive") < 1 or not merchants.pending.is_empty():
 		return false
 	var pack := {"kind": "passive_wild", "size": "small", "quality": "common"}
-	var options := Packs.generate(seed_value, passive_pack_serial, pack, towers)
+	var options := Packs.generate(seed_value, passive_pack_serial, pack, towers, artifacts.pack_extra_options("castle"))
 	if not store.put_armory(options[0]):
 		return false
 	passive_pack_serial += 1
+	artifacts.pack_bought("castle")
 	stones -= cost
 	return _done(true)
 

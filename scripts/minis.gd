@@ -13,6 +13,7 @@ var combat:
 var game
 var list: Array = []                    # {kind, tower, pos (world), left, cd, t, nat, P, node, bug}
 var icd: Dictionary = {}                # "tower|uid" -> sim time the op may run again
+var pending_meteors: Dictionary = {}
 var spawned: Dictionary = {}            # kind -> count (diagnostics / tests)
 
 
@@ -27,6 +28,9 @@ func gate(ops: Array, ctx: Dictionary) -> Array:
 	for i in ops.size():
 		var o: Dictionary = ops[i]
 		var p: Dictionary = o.params
+		if p.get("mini", 0) and int(ctx.budget.left) <= 0 and (combat.Artifact.has(game,"E02") or combat.Artifact.has(game,"L03")):
+			if out == null: out = ops.slice(0,i)
+			continue
 		var cd := float(p.get("off_carrier", 0.0))
 		if cd <= 0.0 and p.get("mini", 0):
 			cd = float(p.icd)
@@ -43,7 +47,23 @@ func gate(ops: Array, ctx: Dictionary) -> Array:
 	return ops if out == null else out
 
 
+func active_units(tower: int) -> int:
+	var n := int(pending_meteors.get(tower, 0))
+	for m in list:
+		if int(m.tower) == tower: n += 1 + m.get("children", []).size()
+	return n
+
+func can_spawn(tower: int) -> bool:
+	if not combat.Artifact.has(game, "L03"): return true
+	return active_units(tower) + combat.effects.summon_units() <= int(combat.Artifact.param(game, "L03", "active_units_per_tower"))
+
 func spawn(o: Dictionary, target, pos: Vector2, ctx: Dictionary) -> void:
+	if not can_spawn(int(ctx.tower)): return
+	var units: int = combat.effects.summon_units()
+	for i in units:
+		_spawn_one(o, target, pos, ctx, i)
+
+func _spawn_one(o: Dictionary, target, pos: Vector2, ctx: Dictionary, index: int) -> void:
 	var P: Dictionary = o.params
 	var kind: String = KINDS[o.family]
 	spawned[kind] = int(spawned.get(kind, 0)) + 1
@@ -51,13 +71,20 @@ func spawn(o: Dictionary, target, pos: Vector2, ctx: Dictionary) -> void:
 	var tower := int(ctx.tower)
 	var owner = combat.tower_owner(tower)
 	var source_power: float = owner.power_mult() if owner != null else 1.0
+	if combat.Artifact.has(game, "L03"):
+		source_power = (float(ctx.power) if P.get("native_legion", false) else source_power) * combat.effects.summon_damage()
+	var visual_scale: float = combat.effects.summon_scale() * (1.0 / SCALE if P.get("native_legion", false) else 1.0)
 	var at: Vector3 = target.global_position if target != null and is_instance_valid(target) else Vector3(pos.x * 2.0, 0.0, pos.y * 2.0)
+	at += Vector3(index * 0.16, 0, index * 0.12)
 	if kind == "meteor":
+		pending_meteors[tower] = int(pending_meteors.get(tower, 0)) + 1
 		var lead := at
 		if target != null and is_instance_valid(target):
 			lead = game.path_point(target.s + target.base_speed * target.speed_factor(game.now) * float(P.delay) * 0.9)
 		lead = game.cell_world(game.wb.world_to_cell(lead))
 		game.vfx.meteor(lead, float(P.delay), func():
+			pending_meteors[tower] = maxi(0, int(pending_meteors.get(tower, 0)) - 1)
+			if not game.towers.has(owner) and owner != null: return
 			var tp := Vector2(lead.x, lead.z) * 0.5
 			combat.run_event(nat, combat.nearest(tp, {}, 0.45), tp, attack_ctx(tower, source_power))
 		)
@@ -65,13 +92,16 @@ func spawn(o: Dictionary, target, pos: Vector2, ctx: Dictionary) -> void:
 	var m := {"power": source_power, "kind": kind, "tower": tower, "left": float(P.life), "cd": 0.4, "t": null, "nat": nat, "P": P, "bug": null, "op": o, "n": 0, "extra": 0, "children": [], "mark": null}
 	if kind == "golem":
 		m.pos = game.cell_world(game.summon_cell(at, false))
-		m.node = game.vfx.summon("summons/golem.glb", m.pos, 1.0 * SCALE, tower)
+		m.node = game.vfx.summon("summons/golem.glb", m.pos, 1.0 * SCALE * visual_scale, tower)
 	else:
 		m.pos = game.cell_world(game.summon_cell(at))
-		m.node = game.vfx.summon("summons/%s.glb" % kind, m.pos, 0.9 * SCALE, tower)
+		m.node = game.vfx.summon("summons/%s.glb" % kind, m.pos, 0.9 * SCALE * visual_scale, tower)
 		if kind == "hive":
 			m.bpos = m.pos + Vector3(0, 0.6, 0)
-			m.bug = game.vfx.summon("summons/bug.glb", m.bpos, 0.8 * SCALE, tower)
+			m.bug = game.vfx.summon("summons/bug.glb", m.bpos, 0.8 * SCALE * visual_scale, tower)
+	if index > 0:
+		m.pos += Vector3(index * 0.16, 0, index * 0.12)
+		m.node.position = m.pos
 	m["pending_birth"] = combat.birth_pending(o, Vector2(m.pos.x, m.pos.z) * 0.5, combat.ctx_new(tower, 0, null, source_power))
 	list.append(m)
 
@@ -211,6 +241,7 @@ func clear() -> void:
 	for m in list.duplicate():
 		_remove(m)
 	icd.clear()
+	pending_meteors.clear()
 
 
 func _speed(tower: int) -> float:
@@ -221,5 +252,6 @@ func _speed(tower: int) -> float:
 func attack_ctx(tower: int, power: float) -> Dictionary:
 	var ctx: Dictionary = combat.ctx_new(tower, 0, null, power)
 	ctx["mini_attack"] = true
+	ctx["artifact_status_mult"] = combat.effects.summon_damage()
 	combat.count("mini_payload.attack")
 	return ctx

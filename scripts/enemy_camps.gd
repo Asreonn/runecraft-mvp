@@ -53,6 +53,7 @@ func finish_wave() -> bool:
 		if not boss_dead: return false
 		if not camps[id].troops.is_empty(): return false
 		_destroy(id)
+		game.artifacts.on_boss_defeated(current_wave)
 	return true
 
 func champion_killed() -> void:

@@ -38,3 +38,5 @@ flock /home/asreonn/uwu/Scripts/games/godot/project-TD/work/locks/godot.lock tim
 
 python3 tests/python/test_graft_modes.py 2>&1 | tee tests/artifacts/python-graft-modes.log
 python3 tests/python/test_family_identity.py 2>&1 | tee tests/artifacts/python-family-identity.log
+
+python3 tests/python/test_artifacts.py 2>&1 | tee tests/artifacts/python-artifacts.log

@@ -6,9 +6,11 @@ resolver.compile_recipe -- there is no rune-pair code anywhere in this file.
 """
 from __future__ import annotations
 
+import copy
 import math
 from dataclasses import dataclass, field, replace
 
+from artifacts import Effects
 import resolver
 import enemy_support
 import enemy_auras
@@ -91,6 +93,11 @@ class Field:
     power: float = 1.0
     picked: bool = False
     source_uid: str = ""
+    duration: float = 0.0
+    artifact_prepared: bool = False
+    artifact_status_mult: float = 1.0
+    artifact_child: bool = False
+    r03_child: bool = False
 
 
 @dataclass
@@ -110,10 +117,21 @@ class Ctx:
     late_conv: object = None      # {"left": enclosing hit HP no converter took}: the first reaction siphon converts it
     hit_event: str = ""          # delivery classification; overflow does not turn shield_hit into hp_hit
     hit_target: int = -1
+    artifact_grafts: dict = field(default_factory=dict)
+    artifact_repeats: list = field(default_factory=list)
+    artifact_event_owned: bool = False
+    artifact_position: float = None
+    direct_hit: bool = False
+    artifact_repeat: bool = False
+    artifact_status_mult: float = 1.0
+    artifact_child: bool = False
 
 
 class World:
-    def __init__(self, recipes, hp=None, count=None, tower_xs=None, seconds=None):
+    def __init__(self, recipes, hp=None, count=None, tower_xs=None, seconds=None, artifacts=None):
+        self.artifacts = list(artifacts or [])
+        self.bud = BUD
+        self.effects = Effects(self)
         w = REF["wave"]
         self.t = 0.0
         self.dt = REF["dt"]
@@ -126,6 +144,7 @@ class World:
         self._field_budget = None
         self._field_seq = 0
         self.field_events = []   # diagnostic transition records; existing combat stats stay stable
+        self.pending_meteors = {}
         self.minis = []           # mini summons from grafted summon donors (decision 16)
         self.icd = {}             # (tower, op uid) -> time the rate-limited op may run again
         self.timers = []          # (time, seq, fn)
@@ -228,6 +247,7 @@ class World:
             f.left -= dt
             if f.left <= 0:
                 self.remove_field(f, "field_expired")
+                self.effects.field_expired(f)
                 continue
             if f not in self.fields:
                 continue
@@ -243,7 +263,7 @@ class World:
                     key = (e.id, f.kind, f.tower, f.source_uid) if f.picked else (e.id, f.kind, f.tower)
                     if abs(e.x - f.x) <= f.r and key not in touched:
                         touched.add(key)
-                        ctx = Ctx(gen=f.gen + int(f.picked), budget=tick_budget if f.picked else {"left": BUD["applications_per_root_event"]}, power=f.power, tag="field", tower=f.tower)
+                        ctx = Ctx(gen=f.gen + int(f.picked), budget=tick_budget if f.picked else {"left": BUD["applications_per_root_event"]}, power=f.power, tag="field", tower=f.tower, artifact_child=f.artifact_child, artifact_status_mult=f.artifact_status_mult)
                         self.run_event(f.native + f.subs, e, e.x, ctx, carrier="field")
         self.update_minis(dt)
         # towers
@@ -258,11 +278,14 @@ class World:
         return e.shield > 0 or (ctx.hit_event == "shield_hit" and ctx.hit_target == e.id)
 
     def run_event(self, ops, target, pos, ctx: Ctx, carrier="hit"):
+        ctx=replace(ctx,artifact_grafts={},artifact_repeats=[],artifact_event_owned=True)
         if target is not None:
             ctx = self.delivery_ctx(ctx, target)
+        ctx.artifact_position = pos
         ops = self.gate(ops, ctx)
         for o in ops:
             if o.family in HOST_ONLY and o.params.get("mini"):
+                self.effects.graft(o, target, ctx)
                 self.spawn_mini(o, target, pos, ctx)
         payload = [o for o in ops if o.family in PAYLOAD]
         props = [o for o in ops if o.family in PROPAGATORS]
@@ -275,6 +298,7 @@ class World:
             ctx.budget["left"] -= 1
             self.stats["applications"] += 1
             for o in positional:
+                self.effects.graft(o, target, ctx)
                 self.make_field(pos, o, ctx)
         carry = [o for o in payload if o.family != "CreateGroundField"] + ctx.carried
         v2 = resolver.model(SPEC) == "v2"
@@ -289,7 +313,10 @@ class World:
             if ctx.budget["left"] <= 0:
                 d["prop_blocked_budget"][p.depth] = d["prop_blocked_budget"].get(p.depth, 0) + 1
             d["prop_run"][p.depth] = d["prop_run"].get(p.depth, 0) + 1
+            artifact_budget_before=ctx.budget["left"]
             self.propagate(p, carry, target, pos, ctx)
+            if ctx.budget["left"]<artifact_budget_before: self.effects.graft(p, target, ctx)
+        self.effects.flush(ctx)
         used = BUD["applications_per_root_event"] - ctx.budget["left"]
         self.stats["max_budget_used"] = max(self.stats["max_budget_used"], used)
 
@@ -298,6 +325,9 @@ class World:
         out = None
         for i, o in enumerate(ops):
             p = o.params
+            if p.get('mini') and ctx.budget['left']<=0 and (self.effects.has('E02') or self.effects.has('L03')):
+                if out is None: out=list(ops[:i])
+                continue
             cd = p.get("off_carrier") or (p.get("icd") if p.get("mini") else 0)
             if cd:
                 if out is None:
@@ -310,16 +340,29 @@ class World:
                 out.append(o)
         return ops if out is None else out
 
+    def active_units(self, tower):
+        return self.pending_meteors.get(tower,0)+sum(m['tower']==tower for m in self.minis)
+
+    def can_spawn(self, tower):
+        return not self.effects.has('L03') or self.active_units(tower)+self.effects.summon_units()<=self.effects.param('L03','active_units_per_tower')
+
     def spawn_mini(self, o, target, pos, ctx: Ctx):
+        if not self.can_spawn(ctx.tower): return
+        for _ in range(self.effects.summon_units()):
+            self._spawn_one(o,target,pos,ctx)
+
+    def _spawn_one(self, o, target, pos, ctx: Ctx):
         p = o.params
         x = target.x if target is not None else pos
         nat = o.slots.get("attack", [])
         kind = {"SummonVolcano": "volcano", "SummonGolem": "golem", "SummonHive": "hive", "MeteorCall": "meteor"}[o.family]
         self.stats["summons"]["mini_" + kind] = self.stats["summons"].get("mini_" + kind, 0) + 1
         if kind == "meteor":
+            self.pending_meteors[ctx.tower]=self.pending_meteors.get(ctx.tower,0)+1
             land = x + REF["wave"]["speed_tiles_s"] * p["delay"] * 0.9
 
-            def impact(land=land, nat=nat, tower=ctx.tower, mini_attack=ctx.mini_attack):
+            def impact(land=land, nat=nat, tower=ctx.tower, mini_attack=ctx.mini_attack, artifact_child=ctx.artifact_child, artifact_repeat=ctx.artifact_repeat, artifact_status_mult=ctx.artifact_status_mult):
+                self.pending_meteors[tower]=max(0,self.pending_meteors.get(tower,0)-1)
                 n = self.nearest(land, within=0.35)
                 self.run_event(nat, n, land, self.mini_ctx(tower), carrier="impact_hit")
             self.later(p["delay"], impact)
@@ -327,11 +370,11 @@ class World:
         self.minis.append({"o": o, "kind": kind, "x": x + (0.5 if kind == "volcano" else 0.0), "left": p["life"],
                            "cd": 0.4, "t": None, "nat": nat, "tower": ctx.tower, "n": 0,
                            "brood_state": {"extra":0,"mark":None},
-                           "pending_birth": self.birth_pending(o, x, Ctx(0, {"left": BUD["applications_per_root_event"]}, tower=ctx.tower, mini_attack=ctx.mini_attack))})
+                           "pending_birth": self.birth_pending(o, x, Ctx(0, {"left": BUD["applications_per_root_event"]}, tower=ctx.tower, mini_attack=ctx.mini_attack, artifact_child=ctx.artifact_child, artifact_repeat=ctx.artifact_repeat, artifact_status_mult=ctx.artifact_status_mult))})
 
     def mini_ctx(self, tower):
         self.stats["mini_payload.attack"] += 1
-        return Ctx(gen=0, budget={"left": BUD["applications_per_root_event"]}, tag="mini", tower=tower, mini_attack=True)
+        return Ctx(gen=0, budget={"left": BUD["applications_per_root_event"]}, tag="mini", tower=tower, mini_attack=True, power=self.effects.summon_damage(), artifact_status_mult=self.effects.summon_damage())
 
     def update_minis(self, dt):
         for m in list(self.minis):
@@ -389,7 +432,7 @@ class World:
                     was = t.alive
                     self.run_event(m["nat"], t, t.x, self.mini_ctx(m["tower"]), carrier="entity_attack")
                     state = m["brood_state"]
-                    if not golem and P.get("picked") and P.get("brood") and was and not t.alive and state["extra"] < BUD["extra_beetles_from_brood"]:
+                    if not golem and P.get("picked") and P.get("brood") and was and not t.alive and state["extra"] < BUD["extra_beetles_from_brood"] and self.can_spawn(m["tower"]):
                         state["extra"] += 1
                         child = dict(m, t=None, cd=0.4, n=0)
                         child["pending_birth"] = self.birth_pending(m["o"],m["x"],self.mini_ctx(m["tower"]))
@@ -410,6 +453,7 @@ class World:
                       conv={"real": 0.0} if owns_queue else ctx.conv,
                       converter=None, converters=[o for o in payload if o.family == "ManaSiphon"])
         before = self.stats["damage_capped"]
+        hit_mult = self.effects.hit_bonus(e,ctx) if any(o.family=="Damage" for o in payload) else 1.0
         for o in payload:
             positional = o.family == "CreateGroundField" and o.params.get("delivery") == "event_position"
             if positional and ctx.gen >= BUD.get("max_generation_hard", 8):
@@ -417,8 +461,10 @@ class World:
             if not e.alive and not positional:
                 continue       # lethal payloads retain positional fields and later siphon arbitration
             f = o.family
+            if not (self.shield_delivery(e,ctx) and f in ("ApplyStatus","ForceMove")):
+                self.effects.graft(o,e,ctx)
             if f == "Damage":
-                self.deal(e, o.params["amount"] * ctx.power, o.params["element"], ctx, cause=o.uid)
+                self.deal(e, o.params["amount"] * ctx.power * hit_mult, o.params["element"], ctx, cause=o.uid)
             elif f == "ApplyStatus":
                 self.apply_status(e, o, ctx)
             elif f == "CreateGroundField":
@@ -446,6 +492,8 @@ class World:
 
         if refract is not None:
             self.propagate(refract, [o for o in payload if o.family != "CreateGroundField"], e, e.x, ctx)
+
+        if not ctx.artifact_event_owned: self.effects.flush(ctx)
 
     def retarget_states(self, carry, ctx):
         return [state for key, state in ctx.budget.get("interaction_retargets", {}).items() if any(o.family + ":" + o.params.get("element", "") == INTER[key]["on"] for o in carry)]
@@ -481,7 +529,7 @@ class World:
     def effect_event(self, ops, e, ctx):
         if not ops:
             return
-        child = Ctx(ctx.gen, ctx.budget, tower=ctx.tower, mini_attack=ctx.mini_attack)
+        child = Ctx(ctx.gen, ctx.budget, tower=ctx.tower, mini_attack=ctx.mini_attack, artifact_child=ctx.artifact_child, artifact_repeat=ctx.artifact_repeat, artifact_status_mult=ctx.artifact_status_mult)
         if ctx.reaction_queue is not None:
             ctx.reaction_queue.append((ops, e, child))
         else:
@@ -643,6 +691,7 @@ class World:
             self.kill(e, ctx)
 
     def kill(self, e: Enemy, ctx: Ctx):
+        artifact_snapshot = self.effects.snapshot(e) if self.effects.has("E01") or self.effects.has("L05") else []
         e.alive = False
         if e.kind == "mage" or e.aura:
             enemy_auras.on_mage_death(e, self.enemies)
@@ -660,7 +709,7 @@ class World:
                 self.run_event(subs, tgt, tgt.x, Ctx(gen=1, budget={"left": BUD["applications_per_root_event"]}, tower=v.get("tower", ctx.tower)), carrier="death")
         if self.stats["first_kill"] is None:
             self.stats["first_kill"] = round(self.t, 2)
-        root = Ctx(gen=0, budget={"left": BUD["applications_per_root_event"]}, tag="death", tower=ctx.tower, mini_attack=ctx.mini_attack)
+        root = Ctx(gen=0, budget={"left": BUD["applications_per_root_event"]}, tag="death", tower=ctx.tower, mini_attack=ctx.mini_attack, artifact_child=ctx.artifact_child, artifact_repeat=ctx.artifact_repeat, artifact_status_mult=ctx.artifact_status_mult)
         # frozen death shards (source authority: the freezing op must carry shards)
         if self.t < e.frozen_until and e.frozen_by is not None and e.frozen_by.params.get("shards"):
             op = e.frozen_by
@@ -688,12 +737,15 @@ class World:
                     self.apply_status(tgt, v["op"], Ctx(gen=1, budget=root.budget, tower=owner), stacks=stacks)
                     self.run_event(v["op"].slots.get("infect", []), tgt, tgt.x, Ctx(gen=1, budget=root.budget, tower=owner), carrier="death")
 
+        self.effects.death(e,artifact_snapshot,ctx)
+
     # -- statuses
     def apply_status(self, e: Enemy, o, ctx: Ctx, stacks=1):
         if self.shield_delivery(e, ctx):
             self.stats["shield_blocked_statuses"] = self.stats.get("shield_blocked_statuses", 0) + 1
             return
-        p, s = o.params, o.params["status"]
+        o=self.effects.status_op(o,ctx)
+        p, s = self.effects.status_params(o), o.params["status"]
         for row in INTER.values():
             if row["on"] == "ApplyStatus:" + s and "pct_mult" in row["effect"] and self.interaction_target(e, row["if_target"]):
                 p = dict(p, pct=p.get("pct", 0.) * row["effect"]["pct_mult"])
@@ -707,6 +759,7 @@ class World:
         if ctx.gen > 0:
             self.stats["spread_status"] += 1
         cur = e.st.get(key)
+        artifact_before = cur.get("stacks",cur.get("int",0)) if cur else 0
         if s == "burn":
             dur = p["dur"]
             if e.has("wet"):
@@ -724,26 +777,26 @@ class World:
             e.st[key] = {"op": o, "left": p["dur"], "tower": ctx.tower}
             subs = o.slots.get("mark", [])
             if subs:
-                self.run_event(subs, e, e.x, Ctx(gen=ctx.gen, budget=ctx.budget, tag="apply", tower=ctx.tower, mini_attack=ctx.mini_attack), carrier="status_apply")
+                self.run_event(subs, e, e.x, Ctx(gen=ctx.gen, budget=ctx.budget, tag="apply", tower=ctx.tower, mini_attack=ctx.mini_attack, artifact_child=ctx.artifact_child, artifact_repeat=ctx.artifact_repeat, artifact_status_mult=ctx.artifact_status_mult), carrier="status_apply")
         elif s in ("slow", "wet", "shred", "blind", "lit"):
             e.st[key] = {"op": o, "pct": p.get("pct", 0.0), "left": p["dur"],
                          "control_resist_down": p.get("control_resist_down", 0.0), "slow_pct": p.get("slow_pct", 0.0)}
             subs = o.slots.get("apply", []) + o.slots.get("lit", [])
             if subs:
-                self.run_event(subs, e, e.x, Ctx(gen=ctx.gen, budget=ctx.budget, tag="apply", tower=ctx.tower, mini_attack=ctx.mini_attack), carrier="status_apply")
+                self.run_event(subs, e, e.x, Ctx(gen=ctx.gen, budget=ctx.budget, tag="apply", tower=ctx.tower, mini_attack=ctx.mini_attack, artifact_child=ctx.artifact_child, artifact_repeat=ctx.artifact_repeat, artifact_status_mult=ctx.artifact_status_mult), carrier="status_apply")
         elif s == "stun":
             if self.t >= e.stun_icd.get(o.uid, -1):
                 e.stun_until = max(e.stun_until, self.t + p["dur"] * e.control_factor())
                 e.stun_icd[o.uid] = self.t + p.get("icd", 0)
                 subs = o.slots.get("stun", [])
                 if subs:
-                    self.run_event(subs, e, e.x, Ctx(gen=ctx.gen, budget=ctx.budget, tower=ctx.tower, mini_attack=ctx.mini_attack), carrier="status_apply")
+                    self.run_event(subs, e, e.x, Ctx(gen=ctx.gen, budget=ctx.budget, tower=ctx.tower, mini_attack=ctx.mini_attack, artifact_child=ctx.artifact_child, artifact_repeat=ctx.artifact_repeat, artifact_status_mult=ctx.artifact_status_mult), carrier="status_apply")
         elif s == "cold":
-            v = cur or e.st.setdefault(key, {"op": o, "stacks": 0, "left": 4.0})
+            v = cur or e.st.setdefault(key, {"op": o, "stacks": 0, "left": self.effects.duration(4.0)})
             v["stacks"] += p["per_hit"]
-            v["left"] = 4.0
+            v["left"] = self.effects.duration(4.0)
             thr = p["threshold"] - (INTER["wet_freezes_faster"]["effect"]["threshold_minus"] if e.has("wet") else 0)
-            if p.get("freeze") and v["stacks"] >= max(1, thr):
+            if p.get("freeze") and self.effects.effective(e,v["stacks"]) >= max(1, thr):
                 v["stacks"] = 0
                 self.freeze(e, o, p["freeze"], ctx)
                 if p.get("nova_r"):
@@ -753,61 +806,76 @@ class World:
                             self.freeze(n, o, p["freeze"] * 0.5, ctx, nova=True)
                             nsubs = o.slots.get("nova", [])
                             if nsubs:
-                                self.run_event(nsubs, n, n.x, Ctx(gen=ctx.gen, budget=ctx.budget, tower=ctx.tower, mini_attack=ctx.mini_attack), carrier="impact_area")
+                                self.run_event(nsubs, n, n.x, Ctx(gen=ctx.gen, budget=ctx.budget, tower=ctx.tower, mini_attack=ctx.mini_attack, artifact_child=ctx.artifact_child, artifact_repeat=ctx.artifact_repeat, artifact_status_mult=ctx.artifact_status_mult), carrier="impact_area")
         elif s == "charge":
-            v = cur or e.st.setdefault(key, {"op": o, "stacks": 0, "left": 4.0})
+            v = cur or e.st.setdefault(key, {"op": o, "stacks": 0, "left": self.effects.duration(4.0)})
             v["stacks"] += 1
-            v["left"] = 4.0
-            if v["stacks"] >= p["max"]:
+            v["left"] = self.effects.duration(4.0)
+            if self.effects.effective(e,v["stacks"]) >= p["max"]:
                 v["stacks"] = 0
                 self.stats["discharges"] += 1
                 self.deal(e, p["burst"], "electric", ctx, cause="discharge")
                 if e.alive and p.get("stun"):
-                    e.stun_until = max(e.stun_until, self.t + p["stun"] * e.control_factor())
+                    e.stun_until = max(e.stun_until, self.t + self.effects.duration(p["stun"]) * e.control_factor())
                 subs = o.slots.get("discharge", [])
                 if subs and e.alive:
-                    self.run_event(subs, e, e.x, Ctx(gen=ctx.gen, budget=ctx.budget, tower=ctx.tower, mini_attack=ctx.mini_attack), carrier="threshold")
+                    self.run_event(subs, e, e.x, Ctx(gen=ctx.gen, budget=ctx.budget, tower=ctx.tower, mini_attack=ctx.mini_attack, artifact_child=ctx.artifact_child, artifact_repeat=ctx.artifact_repeat, artifact_status_mult=ctx.artifact_status_mult), carrier="threshold")
         elif s == "poison":
             mx = int(p.get("max_stacks", 1))
             if cur:
                 was = cur["stacks"]
                 cur["stacks"] = min(mx, cur["stacks"] + stacks)
                 cur["left"] = p["dur"]
-                if mx > 1 and was < mx <= cur["stacks"]:
+                if mx > 1 and was < mx <= self.effects.effective(e,cur["stacks"]):
                     subs = o.slots.get("threshold", [])
                     if subs:
-                        self.run_event(subs, e, e.x, Ctx(gen=ctx.gen, budget=ctx.budget, tower=ctx.tower, mini_attack=ctx.mini_attack), carrier="threshold")
+                        self.run_event(subs, e, e.x, Ctx(gen=ctx.gen, budget=ctx.budget, tower=ctx.tower, mini_attack=ctx.mini_attack, artifact_child=ctx.artifact_child, artifact_repeat=ctx.artifact_repeat, artifact_status_mult=ctx.artifact_status_mult), carrier="threshold")
             else:
                 e.st[key] = {"op": o, "stacks": min(mx, stacks), "left": p["dur"], "next": 1.0, "gen": ctx.gen, "tower": ctx.tower}
+                if self.effects.has('L04') and self.effects.effective(e,min(mx,stacks))>=mx:
+                    subs=o.slots.get('threshold',[])
+                    if subs: self.run_event(subs,e,e.x,replace(ctx, direct_hit=False),carrier='threshold')
         elif s == "bleed":
             mx = int(p.get("max_int", 1))
             if cur:
                 was = cur["int"]
                 cur["int"] = min(mx, cur["int"] + 1)
                 cur["left"] = p["dur"]
-                if mx > 1 and was < mx <= cur["int"]:
+                if mx > 1 and was < mx <= self.effects.effective(e,cur["int"]):
                     subs = o.slots.get("threshold", [])
                     if subs:
-                        self.run_event(subs, e, e.x, Ctx(gen=ctx.gen, budget=ctx.budget, tower=ctx.tower, mini_attack=ctx.mini_attack), carrier="threshold")
+                        self.run_event(subs, e, e.x, Ctx(gen=ctx.gen, budget=ctx.budget, tower=ctx.tower, mini_attack=ctx.mini_attack, artifact_child=ctx.artifact_child, artifact_repeat=ctx.artifact_repeat, artifact_status_mult=ctx.artifact_status_mult), carrier="threshold")
                     if p.get("rupture"):
                         self.stats["ruptures"] += 1
                         cur["int"] = 1
                         self.deal(e, p["rupture"], "blood", ctx, cause="rupture")
                         rs = o.slots.get("rupture", [])
                         if rs and e.alive:
-                            self.run_event(rs, e, e.x, Ctx(gen=ctx.gen, budget=ctx.budget, tower=ctx.tower, mini_attack=ctx.mini_attack), carrier="impact_hit")
+                            self.run_event(rs, e, e.x, Ctx(gen=ctx.gen, budget=ctx.budget, tower=ctx.tower, mini_attack=ctx.mini_attack, artifact_child=ctx.artifact_child, artifact_repeat=ctx.artifact_repeat, artifact_status_mult=ctx.artifact_status_mult), carrier="impact_hit")
             else:
                 e.st[key] = {"op": o, "int": 1, "left": p["dur"], "acc": 0.0, "gen": ctx.gen, "tower": ctx.tower}
+                if self.effects.has('L04') and self.effects.effective(e,1)>=mx:
+                    subs=o.slots.get('threshold',[])
+                    if subs: self.run_event(subs,e,e.x,replace(ctx,direct_hit=False),carrier='threshold')
+                    if p.get('rupture'):
+                        self.stats['ruptures']+=1
+                        self.deal(e,p['rupture'],'blood',ctx,cause='rupture')
+                        rs=o.slots.get('rupture',[])
+                        if rs and e.alive: self.run_event(rs,e,e.x,replace(ctx,direct_hit=False),carrier='impact_hit')
+
+        self.effects.applied(e,o,ctx,artifact_before)
 
     def freeze(self, e: Enemy, o, dur, ctx: Ctx, nova=False):
         if self.shield_delivery(e, ctx):
             return
-        dur *= e.control_factor()
+        dur = self.effects.duration(dur) * e.control_factor()
         immunity = float(SPEC.get("statuses", {}).get("cold", {}).get("reapply_immunity_s", 0.0))
         if immunity > 0 and e.frozen_by is not None and self.t < e.frozen_until + immunity:
             self.stats["freeze_immune"] = self.stats.get("freeze_immune", 0) + 1
             return
         e.frozen_until = max(e.frozen_until, self.t + dur)
+        if self.artifacts or hasattr(e,"artifact_frozen_child"):
+            e.artifact_frozen_child=ctx.artifact_child or o.params.get("artifact_child",False)
         e.frozen_by = o
         e.frozen_tower = ctx.tower
         self.stats["frozen"] += 1
@@ -844,7 +912,7 @@ class World:
                     if s == "burn":
                         dmg, el = v["dps"], "fire"
                     else:
-                        dmg, el = op.params["dps"] * (1 + op.params.get("stack_bonus", 0.5) * (v["stacks"] - 1)), "poison"
+                        dmg, el = op.params["dps"] * (1 + op.params.get("stack_bonus", 0.5) * (self.effects.effective(e,v["stacks"],op.params.get("max_stacks",1)+self.effects.param("L01","poison_cap_bonus",0)) - 1)), "poison"
                     # a status instance propagates at most once (its first tick); later ticks only pay out
                     gen = v["gen"] if not v.get("spread") else no_spread_gen()
                     v["spread"] = True
@@ -869,6 +937,7 @@ class World:
                     if not e.alive:
                         return
             if v["left"] <= 0 and key in e.st:
+                self.effects.expiring(e,key,v)
                 del e.st[key]
 
     # -- movement
@@ -880,7 +949,7 @@ class World:
         for key, v in list(e.st.items()):
             if key[0] == "bleed" and e.alive:
                 p = v["op"].params
-                dmg = p["per_tile"] * dist * (1 + p.get("int_step", 0.25) * (v["int"] - 1))
+                dmg = p["per_tile"] * dist * (1 + p.get("int_step", 0.25) * (self.effects.effective(e,v["int"],p.get("max_int",1)) - 1))
                 self.stats["bleed_forced" if forced else "bleed_walk"] += dmg
                 c = Ctx(gen=v["gen"], budget={"left": BUD["applications_per_root_event"]}, tag="move", tower=v["tower"])
                 self.deal(e, dmg, "blood", c, cause="bleed_move")
@@ -910,7 +979,7 @@ class World:
         pre = self.phase_ops(subs, "before_force_move", True)
         if pre:
             self.stats["phase.before_force_move"] += len(pre)
-            self.run_event(pre, e, e.x, Ctx(ctx.gen, ctx.budget, tower=ctx.tower, mini_attack=ctx.mini_attack))
+            self.run_event(pre, e, e.x, Ctx(ctx.gen, ctx.budget, tower=ctx.tower, mini_attack=ctx.mini_attack, artifact_child=ctx.artifact_child, artifact_repeat=ctx.artifact_repeat, artifact_status_mult=ctx.artifact_status_mult))
         if not e.alive:
             return
         d = o.params["dist"] * min(1.0, ctx.power) * e.control_factor()
@@ -923,7 +992,7 @@ class World:
         self.move(e, d, forced=True, ctx=ctx)
         post = self.phase_ops(subs, "before_force_move", False)
         if post and e.alive:
-            self.run_event(post, e, e.x, Ctx(gen=ctx.gen, budget=ctx.budget, tower=ctx.tower, mini_attack=ctx.mini_attack), carrier="forced_move")
+            self.run_event(post, e, e.x, Ctx(gen=ctx.gen, budget=ctx.budget, tower=ctx.tower, mini_attack=ctx.mini_attack, artifact_child=ctx.artifact_child, artifact_repeat=ctx.artifact_repeat, artifact_status_mult=ctx.artifact_status_mult), carrier="forced_move")
 
     # -- fields
     @staticmethod
@@ -945,7 +1014,7 @@ class World:
         # gives the TARGET a trailing condition instead of one field at the hit point: Godot parity
         # in scripts/combat.gd _grant_trailing/_trailing_drop.
         key = ("trailing", o.uid)
-        dur = o.params.get("dur", 1.0)
+        dur = self.effects.duration(o.params.get("dur", 1.0))
         cur = e.st.get(key)
         if cur:
             cur["left"] = max(cur["left"], dur)
@@ -966,9 +1035,16 @@ class World:
         tick_slot = p.get("tick_slot", "field")
         subs = [] if o.slot_meta.get(tick_slot, {}).get("carrier") in ("field_enter", "field_exit") else o.slots.get(tick_slot, [])
         self.add_field(Field(x, p["r"], p["dur"], nat, subs, ctx.gen, p["kind"], ctx.tower,
-                             next_tick=self.t, power=ctx.power, picked=p.get("delivery") == "event_position", source_uid=o.uid, **self.field_event_data(o)), "hit", event_budget=ctx.budget)
+                             next_tick=self.t, power=ctx.power, picked=p.get("delivery") == "event_position", source_uid=o.uid, artifact_child=ctx.artifact_child, artifact_status_mult=ctx.artifact_status_mult, **self.field_event_data(o)), "hit", event_budget=ctx.budget)
 
     def add_field(self, f: Field, origin: str, event_budget=None):
+        self.effects.prepare_field(f)
+        if self.artifacts:
+            for existing in self.fields:
+                if (existing.x,existing.tower,existing.kind,existing.source_uid,existing.artifact_child)==(f.x,f.tower,f.kind,f.source_uid,f.artifact_child):
+                    existing.left=max(existing.left,f.left)
+                    existing.duration=max(existing.duration,f.duration)
+                    return
         mine = [x for x in self.fields if x.tower == f.tower]
         while len(mine) >= BUD["fields_per_tower"]:
             self.remove_field(mine[0], "field_replaced", event_budget=event_budget)
@@ -977,6 +1053,7 @@ class World:
         f.instance_id = self._field_seq
         self.fields.append(f)
         self.sync_field(f, event_budget=event_budget)
+        self.effects.extend_field(f,origin,event_budget)
         self.stats["fields"][f.kind] = self.stats["fields"].get(f.kind, 0) + 1
         self.stats["fields_from"][origin] = self.stats["fields_from"].get(origin, 0) + 1
 
@@ -1017,7 +1094,7 @@ class World:
                 else:
                     target = e
                 self.run_event(ops, target, e.x, Ctx(f.gen + 1, self._field_budget,
-                               power=f.power, tower=f.tower, tag=carrier), carrier=carrier)
+                               power=f.power, tower=f.tower, tag=carrier, artifact_child=f.artifact_child, artifact_status_mult=f.artifact_status_mult), carrier=carrier)
         finally:
             self._field_budget = previous_budget
 
@@ -1104,7 +1181,7 @@ class World:
 
         def nxt(power):
             self.diag["prop_targets"][p.depth] = self.diag["prop_targets"].get(p.depth, 0) + 1
-            return Ctx(gen=ctx.gen + 1, budget=ctx.budget, power=power, tower=ctx.tower, mini_attack=ctx.mini_attack)
+            return Ctx(gen=ctx.gen + 1, budget=ctx.budget, power=power, tower=ctx.tower, mini_attack=ctx.mini_attack, artifact_child=ctx.artifact_child, artifact_repeat=ctx.artifact_repeat, artifact_status_mult=ctx.artifact_status_mult)
         if fam == "ChainTransfer":
             cur = target
             for k in range(1, int(P["hops"]) + 1):
@@ -1217,6 +1294,7 @@ class Tower:
         # depth-0 summon / armour ops drive the host runtime; grafted (mini) summons stay in the event ops
         self.hit_ops = [o for o in c.ops if o.depth > 0 or (o.family not in HOST_ONLY and o.family != "ModifyIncomingDamage")]
         self.summon = next((o for o in c.ops if o.family in HOST_ONLY and o.depth == 0), None)
+        self.artifact_echo_count = 0
         self.timer = 0.3
         self.entity = None
         self.beetles = []
@@ -1238,11 +1316,21 @@ class Tower:
         return sorted(es, key=lambda e: (-e.x, e.id))
 
     def root_ctx(self, tag="hit"):
-        return Ctx(gen=0, budget={"left": BUD["applications_per_root_event"]}, tag=tag, tower=self.id)
+        return Ctx(gen=0, budget={"left": BUD["applications_per_root_event"]}, tag=tag, tower=self.id, direct_hit=self.kind in ("projectile","beam","meteor"))
 
     def update(self, dt):
         w = self.w
         self.timer -= dt
+        if w.effects.has('L03') and self.kind in ('volcano','golem','hive','meteor'):
+            if self.timer<=0:
+                target=self.pick()
+                if target is not None and w.can_spawn(self.id):
+                    op=copy.deepcopy(self.summon)
+                    op.params.update(picked=1,native_legion=True)
+                    op.slots['attack']=self.hit_ops
+                    w.spawn_mini(op,target,target.x,self.root_ctx())
+                    self.timer=op.params['period'] if self.kind=='meteor' else op.params['life']+1.5
+            return
         if self.kind in ("projectile", "beam"):
             if self.timer <= 0:
                 t = self.pick()

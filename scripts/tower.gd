@@ -21,6 +21,7 @@ var rdef: Dictionary = {}
 var kind := ""
 var hit_ops: Array = []
 var summon = null               # summon op dict
+var artifact_echo_count := 0
 var timer := 0.4
 var target = null
 var entity = null               # volcano / golem / hive state
@@ -178,7 +179,7 @@ func class_def() -> Dictionary:
 func attack_speed() -> float:
 	var m := Towers.value(passives, "momentum", "mult", 1.0)
 	var ramp := Towers.value(passives, "momentum", "ramp_s", 4.0)
-	return float(class_def().get("attack", 1.0)) * float(rolls.get("attack", 1.0)) * lerpf(1.0, m, clampf(lock_time / ramp, 0.0, 1.0))
+	return game.artifacts.attack_speed_mult(self) * float(class_def().get("attack", 1.0)) * float(rolls.get("attack", 1.0)) * lerpf(1.0, m, clampf(lock_time / ramp, 0.0, 1.0))
 
 
 func power_mult() -> float:
@@ -244,6 +245,7 @@ func pick():
 func root_ctx() -> Dictionary:
 	var power: float = game.pace("hit_damage") * power_mult()
 	var ctx: Dictionary = game.combat.ctx_new(tid, 0, null, power)
+	ctx["direct_hit"] = kind in ["projectile", "beam", "meteor"]
 	ctx["echo"] = Towers.echo_due(passives, attacks)
 	return ctx
 
@@ -277,6 +279,9 @@ func step(dt: float) -> void:
 				_begin_attack()
 				timer = period() + carry(timer, dt)
 				_deliver(t)
+		return
+	if game.combat.Artifact.has(game, "L03") and kind in ["volcano", "golem", "hive", "meteor"]:
+		_legion_step()
 		return
 	# Summons and meteors keep their native delivery, including their own target selection.
 	match kind:
@@ -585,3 +590,22 @@ func cleanup() -> void:
 	entity = null
 	beetles.clear()
 	target = null
+
+
+## L03 uses the existing summon actor runtime, with full host lifetime/program.
+## One admitted summon event fans out once; the shared mini quota still governs every child.
+func _legion_step() -> void:
+	if entity != null:
+		game.vfx.unsummon(entity.node)
+		entity = null
+		for bug in beetles: game.vfx.unsummon(bug.node)
+		beetles.clear()
+	if timer > 0.0: return
+	var t = pick()
+	if t == null or not game.combat.minis.can_spawn(tid): return
+	var op: Dictionary = summon.duplicate(true)
+	op.params.picked = 1
+	op.params.native_legion = true
+	op.slots.attack = hit_ops
+	game.combat.minis.spawn(op, t, t.tile_pos(), root_ctx())
+	timer = (float(summon.params.period) if kind == "meteor" else float(summon.params.life) + 1.5) / attack_speed()

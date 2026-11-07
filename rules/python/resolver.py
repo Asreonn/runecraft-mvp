@@ -212,6 +212,7 @@ class Compiled:
     ops: list                  # root event list (host natives + merged event-slot grafts)
     rejected: list
     notes: list                # locked-ability notes for donors
+    artifacts: tuple = ()
 
     def to_json(self) -> dict:
         return {"canonical": self.canonical, "ops": [o.to_json() for o in self.ops],
@@ -298,7 +299,7 @@ def _round(x):
     return x
 
 
-def compile_recipe(recipe, spec: dict = SPEC) -> Compiled:
+def compile_recipe(recipe, spec: dict = SPEC, artifacts=None) -> Compiled:
     root = parse(recipe, spec) if isinstance(recipe, str) else recipe
     validate(root, spec)
     rejected, notes = [], []
@@ -309,7 +310,7 @@ def compile_recipe(recipe, spec: dict = SPEC) -> Compiled:
     _area_balance(ops, spec)
     _apply_blessings(ops, root, spec)
     _plan_event(ops, spec)
-    return Compiled(root, canonical(root, spec), ops, rejected, notes)
+    return Compiled(root, canonical(root, spec), ops, rejected, notes, tuple(artifacts or ()))
 
 
 def bless(node: Node) -> bool:

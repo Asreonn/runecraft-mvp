@@ -7,7 +7,7 @@ const Enemy := preload("res://scripts/enemy.gd")
 
 static func use(g) -> Dictionary:
 	var saved := {"spec": {}, "ramp": g.campaign.cfg.ramp.duplicate(true)}
-	var old: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/pre_ba18/rune_mechanics_v1.json"))
+	var old: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/pre_ba18/mechanics_pre_ba18.json"))
 	var world: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/pre_ba18/world_v1.json"))
 	for k in KEYS:
 		if g.spec.has(k): saved.spec[k] = g.spec[k].duplicate(true)

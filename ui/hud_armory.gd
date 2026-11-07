@@ -44,8 +44,7 @@ static func build(hud, parent: Control) -> void:
 	_sync_slots(hud)
 	_artifacts(hud, parent)
 
-## Artifacts: a decorative sealed area for the coming artifact system — heading + 16 sealed cells (AV2), no
-## interaction yet; not part of the lockable bags.
+## Keep the existing 16 Penpot cells; the runtime cap is eight, owned cells show locale text.
 static func _artifacts(hud, parent: Control) -> void:
 	var box := VBoxContainer.new()
 	box.name = "ArtifactsRow"
@@ -56,11 +55,30 @@ static func _artifacts(hud, parent: Control) -> void:
 	cells.gap = 8.0
 	cells.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	cells.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var slots: Array = []
 	for i in ROW * 2:
-		var sl := Slot.new(hud.game, "artifact", -1, Vector2(40, 40))
+		var sl := Slot.new(hud.game, "artifact", i, Vector2(40, 40))
 		sl.locked = true
 		sl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var label: Label = preload("res://ui/style.gd").label("", 9)
+		label.name = "ArtifactName"
+		label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		label.offset_left = 4
+		label.offset_right = -4
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		label.clip_text = true
+		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		sl.add_child(label)
+		sl.tooltip_fn = func():
+			var id: String = str(sl.get_meta("artifact_id", ""))
+			return preload("res://scripts/artifacts.gd").text(id, "name") + "\n" + preload("res://scripts/artifacts.gd").text(id, "desc") if id != "" else ""
+		sl.on_click = func(_double):
+			if str(sl.get_meta("artifact_id", "")) == "C01": hud.game.artifacts.request_supply()
 		cells.add_child(sl)
+		slots.append(sl)
+	hud.set_meta("artifact_slots", slots)
 	box.add_child(cells)
 	parent.add_child(box)
 	hud.set_meta("artifacts_row", box)
@@ -139,6 +157,15 @@ static func refresh(hud) -> void:
 		hud.armory_slots[i].set_node(g.armory[i], g.selected_body == i)
 	var artifacts: Control = hud.get_meta("artifacts_row") if hud.has_meta("artifacts_row") else null
 	if artifacts != null:
+		var owned: Array = g.artifacts.ids()
+		var slots: Array = hud.get_meta("artifact_slots")
+		for i in slots.size():
+			var sl: Control = slots[i]
+			var id: String = str(owned[i]) if i < owned.size() else ""
+			sl.locked = id.is_empty()
+			sl.mouse_filter = Control.MOUSE_FILTER_IGNORE if id.is_empty() else Control.MOUSE_FILTER_STOP
+			sl.set_meta("artifact_id", id)
+			(sl.get_node("ArtifactName") as Label).text = preload("res://scripts/artifacts.gd").text(id, "name") if id != "" else ""
 		artifacts.visible = true                                # the fixed 80 % design always has its room
 	if hud.armory_count != null:
 		hud.armory_count.text = "%d / %d" % [g.armory.size() - g.armory.count(null), int(g.armory_unlocked.tower) + int(g.armory_unlocked.passive)]

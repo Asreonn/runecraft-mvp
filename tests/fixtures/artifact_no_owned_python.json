@@ -1,0 +1,335 @@
+[
+  {
+    "damage": 218.17772499999995,
+    "damage_capped": 214.67279999999994,
+    "by_element": {
+      "fire": 201.17699999999996,
+      "poison": 17.000725000000003
+    },
+    "by_cause": {
+      "hit": 59.167800000000014,
+      "trail": 126.23039999999997,
+      "burn_tick": 15.778800000000002,
+      "poison_tick": 17.000725000000003
+    },
+    "by_tower": {
+      "0": 218.17772499999995
+    },
+    "kills": 1,
+    "leaked": 0,
+    "hops": {},
+    "max_gen": 0,
+    "max_budget_used": 1,
+    "applications": 22,
+    "frozen": 0,
+    "nova_frozen": 0,
+    "pushed_tiles": 0.0,
+    "bleed_walk": 0.0,
+    "bleed_forced": 0.0,
+    "fields": {
+      "fire_trail": 4
+    },
+    "fields_from": {
+      "burn": 4
+    },
+    "statuses": {
+      "burn": 2,
+      "poison": 3
+    },
+    "summons": {},
+    "shards": 0,
+    "contagion": 0,
+    "discharges": 0,
+    "ruptures": 0,
+    "max_beetles": 0,
+    "spread_status": 2,
+    "rejected_events": 0,
+    "mana": 6.0,
+    "mana_siphon": 0.0,
+    "mana_mark": 0.0,
+    "stones": 1,
+    "mini_payload.attack": 0,
+    "mini_payload.status.cold": 0,
+    "birth.pending": 0,
+    "birth.delivered_at_birth": 0,
+    "birth.delivered_first_contact": 0,
+    "push.with_bleed": 0,
+    "push.without_bleed": 0,
+    "phase.pre_tick_damage": 0,
+    "phase.before_force_move": 0,
+    "first_kill": 5.55,
+    "clear_time": null,
+    "hp_hits": 24
+  },
+  {
+    "damage": 42.9543,
+    "damage_capped": 42.9543,
+    "by_element": {
+      "ice": 39.4443,
+      "fire": 3.5100000000000002
+    },
+    "by_cause": {
+      "hit": 42.9543
+    },
+    "by_tower": {
+      "0": 42.9543
+    },
+    "kills": 0,
+    "leaked": 0,
+    "hops": {},
+    "max_gen": 0,
+    "max_budget_used": 2,
+    "applications": 4,
+    "frozen": 1,
+    "nova_frozen": 0,
+    "pushed_tiles": 0.0,
+    "bleed_walk": 0.0,
+    "bleed_forced": 0.0,
+    "fields": {},
+    "fields_from": {},
+    "statuses": {
+      "cold": 3,
+      "slow": 3
+    },
+    "summons": {},
+    "shards": 0,
+    "contagion": 0,
+    "discharges": 0,
+    "ruptures": 0,
+    "max_beetles": 0,
+    "spread_status": 0,
+    "rejected_events": 0,
+    "mana": 0.0,
+    "mana_siphon": 0.0,
+    "mana_mark": 0.0,
+    "stones": 0,
+    "mini_payload.attack": 0,
+    "mini_payload.status.cold": 0,
+    "birth.pending": 0,
+    "birth.delivered_at_birth": 0,
+    "birth.delivered_first_contact": 0,
+    "push.with_bleed": 0,
+    "push.without_bleed": 0,
+    "phase.pre_tick_damage": 0,
+    "phase.before_force_move": 0,
+    "first_kill": null,
+    "clear_time": null,
+    "hp_hits": 4
+  },
+  {
+    "damage": 210.3732,
+    "damage_capped": 172.5933,
+    "by_element": {
+      "physical": 210.3732
+    },
+    "by_cause": {
+      "punch": 210.3732
+    },
+    "by_tower": {
+      "0": 210.3732
+    },
+    "kills": 1,
+    "leaked": 0,
+    "hops": {},
+    "max_gen": 0,
+    "max_budget_used": 1,
+    "applications": 4,
+    "frozen": 0,
+    "nova_frozen": 0,
+    "pushed_tiles": 0.0,
+    "bleed_walk": 0.0,
+    "bleed_forced": 0.0,
+    "fields": {},
+    "fields_from": {},
+    "statuses": {},
+    "summons": {
+      "golem": 1
+    },
+    "shards": 0,
+    "contagion": 0,
+    "discharges": 0,
+    "ruptures": 0,
+    "max_beetles": 0,
+    "spread_status": 0,
+    "rejected_events": 0,
+    "mana": 6.0,
+    "mana_siphon": 0.0,
+    "mana_mark": 0.0,
+    "stones": 1,
+    "mini_payload.attack": 0,
+    "mini_payload.status.cold": 0,
+    "birth.pending": 0,
+    "birth.delivered_at_birth": 0,
+    "birth.delivered_first_contact": 0,
+    "push.with_bleed": 0,
+    "push.without_bleed": 0,
+    "phase.pre_tick_damage": 0,
+    "phase.before_force_move": 0,
+    "first_kill": 5.75,
+    "clear_time": null,
+    "hp_hits": 4
+  },
+  {
+    "damage": 161.0658,
+    "damage_capped": 143.0094,
+    "by_element": {
+      "physical": 161.0658
+    },
+    "by_cause": {
+      "bite": 161.0658
+    },
+    "by_tower": {
+      "0": 161.0658
+    },
+    "kills": 1,
+    "leaked": 0,
+    "hops": {},
+    "max_gen": 0,
+    "max_budget_used": 1,
+    "applications": 7,
+    "frozen": 0,
+    "nova_frozen": 0,
+    "pushed_tiles": 0.0,
+    "bleed_walk": 0.0,
+    "bleed_forced": 0.0,
+    "fields": {},
+    "fields_from": {},
+    "statuses": {},
+    "summons": {
+      "hive": 1
+    },
+    "shards": 0,
+    "contagion": 0,
+    "discharges": 0,
+    "ruptures": 0,
+    "max_beetles": 4,
+    "spread_status": 0,
+    "rejected_events": 0,
+    "mana": 6.0,
+    "mana_siphon": 0.0,
+    "mana_mark": 0.0,
+    "stones": 1,
+    "mini_payload.attack": 0,
+    "mini_payload.status.cold": 0,
+    "birth.pending": 0,
+    "birth.delivered_at_birth": 0,
+    "birth.delivered_first_contact": 0,
+    "push.with_bleed": 0,
+    "push.without_bleed": 0,
+    "phase.pre_tick_damage": 0,
+    "phase.before_force_move": 0,
+    "first_kill": 5.9,
+    "clear_time": null,
+    "hp_hits": 7
+  },
+  {
+    "damage": 236.67120000000003,
+    "damage_capped": 236.67120000000003,
+    "by_element": {
+      "lava": 236.67120000000003
+    },
+    "by_cause": {
+      "lava": 236.67120000000003
+    },
+    "by_tower": {
+      "0": 236.67120000000003
+    },
+    "kills": 0,
+    "leaked": 0,
+    "hops": {},
+    "max_gen": 1,
+    "max_budget_used": 2,
+    "applications": 8,
+    "frozen": 0,
+    "nova_frozen": 0,
+    "pushed_tiles": 0.0,
+    "bleed_walk": 0.0,
+    "bleed_forced": 0.0,
+    "fields": {},
+    "fields_from": {},
+    "statuses": {},
+    "summons": {
+      "volcano": 1
+    },
+    "shards": 0,
+    "contagion": 0,
+    "discharges": 0,
+    "ruptures": 0,
+    "max_beetles": 0,
+    "spread_status": 0,
+    "rejected_events": 0,
+    "mana": 0.0,
+    "mana_siphon": 0.0,
+    "mana_mark": 0.0,
+    "stones": 0,
+    "mini_payload.attack": 0,
+    "mini_payload.status.cold": 0,
+    "birth.pending": 0,
+    "birth.delivered_at_birth": 0,
+    "birth.delivered_first_contact": 0,
+    "push.with_bleed": 0,
+    "push.without_bleed": 0,
+    "phase.pre_tick_damage": 0,
+    "phase.before_force_move": 0,
+    "first_kill": null,
+    "clear_time": null,
+    "hp_hits": 4
+  },
+  {
+    "damage": 422.43956027519977,
+    "damage_capped": 384.65966027519977,
+    "by_element": {
+      "electric": 412.06556027519997,
+      "poison": 10.373999999999997
+    },
+    "by_cause": {
+      "hit": 412.06556027519997,
+      "poison_tick": 10.373999999999997
+    },
+    "by_tower": {
+      "0": 422.43956027519977
+    },
+    "kills": 1,
+    "leaked": 0,
+    "hops": {
+      "seker": 9
+    },
+    "max_gen": 1,
+    "max_budget_used": 7,
+    "applications": 21,
+    "frozen": 0,
+    "nova_frozen": 0,
+    "pushed_tiles": 0.0,
+    "bleed_walk": 0.0,
+    "bleed_forced": 0.0,
+    "fields": {},
+    "fields_from": {},
+    "statuses": {
+      "poison": 9
+    },
+    "summons": {},
+    "shards": 0,
+    "contagion": 0,
+    "discharges": 0,
+    "ruptures": 0,
+    "max_beetles": 0,
+    "spread_status": 9,
+    "rejected_events": 0,
+    "mana": 6.0,
+    "mana_siphon": 0.0,
+    "mana_mark": 0.0,
+    "stones": 1,
+    "mini_payload.attack": 0,
+    "mini_payload.status.cold": 0,
+    "birth.pending": 0,
+    "birth.delivered_at_birth": 0,
+    "birth.delivered_first_contact": 0,
+    "push.with_bleed": 0,
+    "push.without_bleed": 0,
+    "phase.pre_tick_damage": 0,
+    "phase.before_force_move": 0,
+    "first_kill": 5.15,
+    "clear_time": null,
+    "hp_hits": 21
+  }
+]

@@ -5,6 +5,7 @@ const T := preload("res://ui/i18n.gd")
 ## seed. Saving is only allowed between waves (build phase), so a load always resumes at a clean "next wave"
 ## point — no wave can be skipped or replayed for extra resources. `serialize()` itself works at any time: during
 ## a wave it records the last completed wave (the interrupted wave would be played again).
+## Format version 10 adds artifacts, persistent reward counters and per-map use receipts.
 ## Format version 9 adds map content revision, structure decisions, curses and relic tokens.
 ## Format version 8 adds run seed, map index and the empty artifact carry hook.
 ## Format version 7 separates rune inventory and armory; migrated overflow is preserved.
@@ -15,7 +16,7 @@ const T := preload("res://ui/i18n.gd")
 ## block: they were made on the classic 22×14 map and load on it (explicit migration). Corrupt / unknown / incomplete files are
 ## rejected without touching the running game.
 
-const VERSION := 9
+const VERSION := 10
 const REQUIRED := ["seed", "wave", "mana", "stones", "castle_hp", "inventory", "towers"]
 
 var game
@@ -32,9 +33,10 @@ func serialize() -> Dictionary:
 			"paid": int(t.get_meta("paid", 0)), "serial": t.tid, "class": t.tower_class,
 			"rarity": t.rarity, "rolls": t.rolls.duplicate(true), "passives": t.passives.duplicate(true), "blood_oath": t.blood_oath,
 			"attacks": t.attacks})
+		if t.artifact_echo_count > 0: tw.back()["artifact_echo_count"] = t.artifact_echo_count
 	var mid_wave: bool = game.wave_state in ["spawning", "fighting"]
 	return {"version": VERSION, "game": "runecraft-mvp", "seed": game.seed_value,
-		"run": game.campaign.serialize(), "structure_run": game.structure_run.duplicate(true),
+		"run": game.campaign.serialize(), "artifacts": game.artifacts.serialize(), "structure_run": game.structure_run.duplicate(true),
 		"wave": game.wave - 1 if mid_wave else game.wave,
 		"mana": game.mana, "stones": game.stones, "castle_hp": game.castle_hp,
 		"countdown": game.countdown if not mid_wave else 20.0,
@@ -54,12 +56,17 @@ func check(d) -> String:
 	var v := int(d.get("version", 0))
 	if v < 1 or v > VERSION:
 		return "unsupported save version %s" % str(d.get("version", "?"))
+	if v >= 10:
+		if not preload("res://scripts/artifacts.gd").check_blob(d.get("artifacts")): return "damaged artifacts"
+		if not d.get("run") is Dictionary or not d.run.get("carry") is Dictionary or d.run.carry.get("artifacts") != d.artifacts.ids: return "artifact carry mismatch"
+		if int(d.artifacts.map.bonus_tid) >= int(d.get("next_tid", 0)): return "bad artifact tower serial"
 	if v >= 9:
 		var structure_error: String = preload("res://scripts/structures.gd").check_blob(d.get("structure_run"), d.get("world"))
 		if structure_error != "": return structure_error
 	if v >= 8:
 		if not preload("res://scripts/world/campaign.gd").check_blob(d.get("run")):
 			return "damaged campaign"
+		if v < 10 and not d.run.carry.artifacts.is_empty(): return "legacy artifact carry"
 		var expected_seed: int = posmod(int(d.run.seed) + (int(d.run.map_index) - 1) * 104729, 2147483647)
 		if int(d.get("seed", -1)) != expected_seed: return "campaign seed mismatch"
 	for k in REQUIRED:
@@ -121,6 +128,7 @@ func check(d) -> String:
 			if not entry is Dictionary or not entry.has("seraph_result"): return "damaged structure entry"
 	var serials := {}
 	for t in d.towers:
+		if t is Dictionary and t.has("artifact_echo_count") and not _integer(t.artifact_echo_count, 0): return "bad artifact echo counter"
 		if not t is Dictionary:
 			return "damaged tower entry"
 		var c = t.get("cell")
@@ -382,8 +390,12 @@ func restore(d: Dictionary) -> bool:
 			tw.blood_oath = float(t.blood_oath)
 		if t.rune != null:
 			tw.set_rune(t.rune)
+		tw.artifact_echo_count = maxi(0, int(t.get("artifact_echo_count", 0)))
 		tw.attacks = maxi(0, int(t.get("attacks", 0)))   # Echo rhythm continues; older saves start at 0 (never earlier)
 	game.next_tid = maxi(game.next_tid, int(d.get("next_tid", game.next_tid)))
+	game.artifacts.restore(d.artifacts if int(d.version) >= 10 else {})
+	if int(d.version) < 10:
+		game.artifacts.map_state.first_placed = game.next_tid > 0
 	if game.economy.tower_buys < 0:                  # saves before tower_buys existed: one purchase per tower
 		game.economy.tower_buys = game.towers.size()
 	# Old paid packs reserved rune-inventory slots; transfer their reservation losslessly.

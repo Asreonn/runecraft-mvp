@@ -23,7 +23,7 @@ class StructureValueTests(unittest.TestCase):
         # Model logic is pinned to the pre-BA18 placeholder data; the locked numbers live in data/.
         fixture = ROOT / "tests/fixtures/pre_ba18"
         self.model = StructureValues(structures=json.loads((fixture / "structures_v1.json").read_text()),
-                                     mechanics=json.loads((fixture / "rune_mechanics_v1.json").read_text()))
+                                     mechanics=json.loads((fixture / "mechanics_pre_ba18.json").read_text()))
 
     def tearDown(self):
         self.env.stop()

@@ -11,14 +11,14 @@ static func data() -> Dictionary:
 static func valid(pack) -> bool:
 	return pack is Dictionary and data().kinds.has(str(pack.get("kind", ""))) and data().sizes.has(str(pack.get("size", ""))) and data().quality_weights.has(str(pack.get("quality", "")))
 
-static func generate(run_seed: int, serial: int, pack: Dictionary, towers: Array = []) -> Array:
+static func generate(run_seed: int, serial: int, pack: Dictionary, towers: Array = [], extra_options: int = 0) -> Array:
 	if not valid(pack):
 		return []
 	var def: Dictionary = data().kinds[pack.kind]
 	var rng := Towers.rng_for(run_seed, serial, 31 + int(str(pack.kind + pack.size + pack.quality).hash()))
 	var weights: Array = data().quality_weights[pack.quality][def.type]
 	var out := []
-	for i in int(data().sizes[pack.size].shown):
+	for i in int(data().sizes[pack.size].shown) + maxi(0, extra_options):
 		var id: String = str(def.pool[rng.randi_range(0, def.pool.size() - 1)])
 		var rank := Towers.weighted(rng, weights)
 		if def.type == "passive":

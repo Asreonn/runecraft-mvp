@@ -959,3 +959,78 @@ matematikle" bulunup oyuna yazıldı. Override'lar artık veri dosyalarının ke
 - **Testler:** kilitli sayıları eski haliyle sabitleyen kontroller veriye bağlandı; eski ordu üzerine yazılmış kod-yolu
   regresyonları (`army_waves`, `waves`, `army_ranks`, `enemy_lanes`, `army_feel`, `enemy_camps` engelli şerit)
   `tests/fixtures/pre_ba18.gd` ile tarihsel orduda koşar; kamp bütçesinde tek askerden dar pencere toleransı.
+### BC — Kutsal Eser çekirdeği (2026-11-06, görev A çalışma kopyası)
+
+**Uygulama; denge onayı değil.** `data/artifacts_v1.json` 22 kimliği, sekiz
+sahiplik yuvasını, geçici parametreleri ve nadirlik ağırlıklarını taşır. Yeni koşu
+boştur; başlangıç Legendary teklif ağırlığı sıfırdır. Sahip olunan kopya tekrar
+alınmaz; dolu listede yeni eser ancak açık replace işlemiyle girer. `offer` yalnız
+sinyal yayar; oyuncunun eser seçimi ve ödül kaynakları görev C'ye aittir.
+
+Kayıt v10, sahiplik sırası, çekiliş serisi, koşu boss makbuzları, R01 birikimi,
+E04 ara sayacı/bekleyen seçimler ve harita haklarını saklar. Eski kayıtlar boş
+eser listesiyle açılır. AQ4'ün ayrılmış `run.carry.artifacts` alanı artık gerçek
+sahiplik listesidir; para ve eserler haritalar arasında korunur. Yeni haritada
+C01 ikmali, C03 ilk kule ve R08 tüccar hakları yenilenir. R01 ve E04 koşu boyunca
+sürer. Satış C03'ü sonraki kuleye taşımaz. Eseri çıkarıp takmak tüketilmiş harita
+haklarını yenilemez. Aynı harita/boss yerel dalgası bir kez sayılır.
+
+C01 üç alternatiften birini atomik verir; kapasite engelinde hak tüketmez.
+C02 son alış fiyatını tek kez değiştirir, para türünü değiştirmez. R05 gerçek
+satışta ödenmiş uygun tabanı aşmadan iadeyi artırır. R06 azami kale sağlığını
+aşmaz. R08 alınan paket alternatifini bir artırır, tutulacak eşya sayısını
+artırmaz; ücretli emanet ve tüccar makbuzu kaydedilir. R01 ücret tabanı ve üst
+sınırı dahil yeni sayılar yalnız geçici eser verisindedir; eski denge verileri
+değişmez. Diğer 13 eserin bu kopyada savaş davranışı yoktur (görev B).
+
+C01 `supply_requested` / `choose_supply`; E04 kayıtlı `reward_offers`,
+`request_extra_reward` / `claim_extra_reward` ile seçim katmanına sunulur.
+Eser oyuncu metinlerini yalnız görev C ekler; HUD anahtar yoksa ID gösterir.
+GPU/görsel kabul bu yalnız başsız görev kapsamında yürütülmez.
+
+**Güncel ölçüm ve sınır (2026-11-07, BA18 senkronu sonrası):** Görev A
+zorunlu tam başsız Godot **11232/11232**, çıkış 0; 73 dosya ve keşif kontrolü,
+eser kapsamı **160/160**. Python tam paket çıkış 0: 28 unittest grubu / 201
+vaka (**199 başarılı, 2 isteğe bağlı kanıt testi atlandı**), mekanik **203/203**,
+derleyici paritesi **2254 + 171 + 29 = 2454/2454**, üç aşı modunda ayrı
+ayrı **491/491**, temel ve üç mod monotonluğu ayrı ayrı **403/403**.
+G5 ileri kontrol deneyleri tanısaldır: modlara göre 25 / 5 / 6 düşüş; denge
+onayı değildir. İki paket boyunca 276 kaynak/veri/test dosyası SHA256 ile
+aynı kaldı. Önceki 223 başlangıç hatası BA18 veri/test senkronuyla kapanmıştır.
+Görev A başsız kabulü geçer; bu, B/C birleşimi veya GPU kabulü anlamına gelmez.
+Loglar `tests/artifacts/bg/artifacts-resume-{godot,python}.log` ve sayım
+makbuzları `tests/artifacts/artifacts-resume-*-summary.json` içindedir.
+
+
+### Task B — Kutsal Eser savaş motoru (uygulama, provisional)
+
+`data/artifacts_v1.json` bu görevde yalnız R02/R03/R04/R07/E01/E02/E03/E05/L01–L05
+parametrelerini içerir; edinim/slotlar A, bütün yerelleştirme C kapsamındadır.
+Sahiplik yalnız `artifact_effects.gd.owned(game)` üzerinden okunur. Aynı bonus tek
+katmanda uygulanır: R02 durum oluşturma/donma, R04 bütün alan üreticilerinin ortak
+`add_field` girişi. Denge sayıları eser JSON dosyasında provisional kalır; mevcut
+mekanik/economy verileri değiştirilmez.
+
+- Godot gerçek grid rotasının ardıl hücresini kullanır (yol dışı/son hücrede
+  ardıl yok); Python mevcut 1D yolunda x+1 kullanır. Alan hedefleme ve runtime
+  `scale` farkları mevcut kararlar gibi bilinçlidir. Paylaşılan sentetik senaryolar
+  ortak sayısal durum/olay sonuçlarını karşılaştırır; geometri Godot'ta sınanır.
+- Mevcut motorun kademeli grace/decay modeli yoktur. E05, pozitif birikimli
+  ailenin son kaydı doğal süre sonunda silinirken çalışır; tüketim ve utility
+  süre sonu tetiklemez. Son gerçek uygulayıcıya gider, hedef+aile başına tek hak
+  ve kule ICD'si vardır. Gelecekte kademeli decay gelirse aynı kanca son 1→0'da
+  çağrılmalıdır.
+- L04 gerçek poison/cold/charge/bleed kayıtlarını toplar; hasar için veri tavanı,
+  eşik için tam toplam kullanılır. Yeni gerçek uygulama olmadan eşik doğmaz.
+- E01/L05 kopyaları kaynak kuleyi korur ve çocuk işaretini taşır; kopyalanan
+  durumun aşı programı kopyalanmaz. Çocuk durumlu ölüm yeni miras/bahçe doğurmaz.
+  E01 kalan süreyi ve gerçek yığını yarıya indirir; seeded seçim genel RNG'yi
+  tüketmez. E03 çocuk alanı yeni kopya oluşturmaz ve gücü/ömrü bir kez azaltılır.
+- E02 bir olay/teslimattaki aynı donör düğümünün kabul edilmiş op grubunu bir aşı tetiklemesi sayar; host op ve ICD/bütçe/nesil
+  reddi sayılmaz. Tekrar aynı root bütçesini tüketir ve kendisini saymaz.
+  İsteğe bağlı kule sayacı mevcut save'e yazılır; eski kayıtta sıfırdır.
+- L03 mevcut summon aktör hattını üç bağımsız görsel birim için kullanır.
+  Mevcut mini/node ICD'leri korunur; provisional kule başına 24 aktif birim
+  kotası üçlü grubu bütünüyle kabul/reddeder. Mevcut summonlarda can yoktur;
+  bu görev can sistemi eklemez. GPU/FPS kabulü headless sözleşmesi kapsamında
+  yürütülmez; birleştirme sonrası host ölçümüdür.

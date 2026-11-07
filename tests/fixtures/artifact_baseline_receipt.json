@@ -1,0 +1,15 @@
+{
+  "provenance": "Untouched task-start implementation, run on identical synthetic centerline enemies",
+  "godot_source_sha256": "18454b7faa14ea95f532c7970bde0272f46434a357cf07e91b823052a1941318",
+  "python_source_sha256": "b9eefa313faa48a978ae9eae46081c87166a1905d1b84687101c0e99ded635c0",
+  "mechanics_sha256": "30c14efcac2a280b6e3657c9b4c28657dda7a3458f68054d31454897d441a902",
+  "godot_recipe": "fire3{burn:[poison3]}",
+  "python_recipes": [
+    "fire3{burn:[poison3]}",
+    "ice3{freeze:[fire1]}",
+    "golem3",
+    "hive3",
+    "volcano3",
+    "electric3{chain:[poison1]}"
+  ]
+}

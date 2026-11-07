@@ -214,6 +214,9 @@
   "boss_reveal": {
     "enabled": false
   },
+  "artifacts": {
+    "enabled": false
+  },
   "altar": {
     "options": [
       "blessing"

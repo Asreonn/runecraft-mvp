@@ -1,0 +1,244 @@
+{
+  "version": 1,
+  "provisional": true,
+  "slots": 8,
+  "rarity_weights": {
+    "common": 60,
+    "rare": 30,
+    "epic": 10,
+    "legendary": 0
+  },
+  "artifacts": {
+    "C01": {
+      "rarity": "common",
+      "kind": "economy",
+      "name_key": "artifact_C01_name",
+      "desc_key": "artifact_C01_desc",
+      "params": {
+        "mana": 50,
+        "stones": 3,
+        "rune_grade": 1,
+        "rune_pool": [
+          "fire",
+          "ice",
+          "electric",
+          "poison",
+          "water",
+          "stone",
+          "light",
+          "blood",
+          "meteor",
+          "volcano",
+          "golem",
+          "hive",
+          "mana"
+        ]
+      }
+    },
+    "C02": {
+      "rarity": "common",
+      "kind": "economy",
+      "name_key": "artifact_C02_name",
+      "desc_key": "artifact_C02_desc",
+      "params": {
+        "merchant_discount": 0.05,
+        "min_price": 1
+      }
+    },
+    "C03": {
+      "rarity": "common",
+      "kind": "economy",
+      "name_key": "artifact_C03_name",
+      "desc_key": "artifact_C03_desc",
+      "params": {
+        "attack_speed_mult": 1.1
+      }
+    },
+    "C04": {
+      "rarity": "common",
+      "kind": "economy",
+      "name_key": "artifact_C04_name",
+      "desc_key": "artifact_C04_desc",
+      "params": {
+        "boss_stones": 2
+      }
+    },
+    "R01": {
+      "rarity": "rare",
+      "kind": "economy",
+      "name_key": "artifact_R01_name",
+      "desc_key": "artifact_R01_desc",
+      "params": {
+        "graft_discount_per_boss": 0.02,
+        "max_discount": 0.95,
+        "min_fee": 1
+      }
+    },
+    "R02": {
+      "rarity": "rare",
+      "kind": "combat",
+      "name_key": "artifact_R02_name",
+      "desc_key": "artifact_R02_desc",
+      "params": {
+        "status_duration_mult": 1.2
+      }
+    },
+    "R03": {
+      "rarity": "rare",
+      "kind": "combat",
+      "name_key": "artifact_R03_name",
+      "desc_key": "artifact_R03_desc",
+      "params": {
+        "field_cells_add": 1
+      }
+    },
+    "R04": {
+      "rarity": "rare",
+      "kind": "combat",
+      "name_key": "artifact_R04_name",
+      "desc_key": "artifact_R04_desc",
+      "params": {
+        "field_duration_mult": 1.25
+      }
+    },
+    "R05": {
+      "rarity": "rare",
+      "kind": "economy",
+      "name_key": "artifact_R05_name",
+      "desc_key": "artifact_R05_desc",
+      "params": {
+        "tower_sell_refund": 0.7
+      }
+    },
+    "R06": {
+      "rarity": "rare",
+      "kind": "economy",
+      "name_key": "artifact_R06_name",
+      "desc_key": "artifact_R06_desc",
+      "params": {
+        "castle_heal": 2
+      }
+    },
+    "R07": {
+      "rarity": "rare",
+      "kind": "combat",
+      "name_key": "artifact_R07_name",
+      "desc_key": "artifact_R07_desc",
+      "params": {
+        "shared_target_bonus": 0.1,
+        "shared_target_window_s": 2.0,
+        "shared_target_icd_s": 1.0
+      }
+    },
+    "R08": {
+      "rarity": "rare",
+      "kind": "economy",
+      "name_key": "artifact_R08_name",
+      "desc_key": "artifact_R08_desc",
+      "params": {
+        "extra_options": 1
+      }
+    },
+    "E01": {
+      "rarity": "epic",
+      "kind": "combat",
+      "name_key": "artifact_E01_name",
+      "desc_key": "artifact_E01_desc",
+      "params": {
+        "mirage_radius": 2.0,
+        "mirage_frac": 0.5
+      }
+    },
+    "E02": {
+      "rarity": "epic",
+      "kind": "combat",
+      "name_key": "artifact_E02_name",
+      "desc_key": "artifact_E02_desc",
+      "params": {
+        "echo_every": 3
+      }
+    },
+    "E03": {
+      "rarity": "epic",
+      "kind": "combat",
+      "name_key": "artifact_E03_name",
+      "desc_key": "artifact_E03_desc",
+      "params": {
+        "echo_dur_mult": 0.5,
+        "echo_power_mult": 0.5
+      }
+    },
+    "E04": {
+      "rarity": "epic",
+      "kind": "economy",
+      "name_key": "artifact_E04_name",
+      "desc_key": "artifact_E04_desc",
+      "params": {
+        "bosses_per_reward": 2,
+        "offer_count": 3
+      }
+    },
+    "E05": {
+      "rarity": "epic",
+      "kind": "combat",
+      "name_key": "artifact_E05_name",
+      "desc_key": "artifact_E05_desc",
+      "params": {
+        "spark_icd_s": 2.0
+      }
+    },
+    "L01": {
+      "rarity": "legendary",
+      "kind": "combat",
+      "name_key": "artifact_L01_name",
+      "desc_key": "artifact_L01_desc",
+      "params": {
+        "poison_chill": 1,
+        "poison_cap_bonus": 2,
+        "freeze_threshold_bonus": 1,
+        "cold_threshold": 4,
+        "cold_freeze_s": 1.0
+      }
+    },
+    "L02": {
+      "rarity": "legendary",
+      "kind": "combat",
+      "name_key": "artifact_L02_name",
+      "desc_key": "artifact_L02_desc",
+      "params": {
+        "chill_cold_mult": 2
+      }
+    },
+    "L03": {
+      "rarity": "legendary",
+      "kind": "combat",
+      "name_key": "artifact_L03_name",
+      "desc_key": "artifact_L03_desc",
+      "params": {
+        "summon_units": 3,
+        "summon_damage_mult": 0.67,
+        "summon_scale_mult": 0.85,
+        "active_units_per_tower": 24
+      }
+    },
+    "L04": {
+      "rarity": "legendary",
+      "kind": "combat",
+      "name_key": "artifact_L04_name",
+      "desc_key": "artifact_L04_desc",
+      "params": {
+        "share_stacks": true
+      }
+    },
+    "L05": {
+      "rarity": "legendary",
+      "kind": "combat",
+      "name_key": "artifact_L05_name",
+      "desc_key": "artifact_L05_desc",
+      "params": {
+        "garden_dur": 2.0,
+        "garden_radius": 0.6
+      }
+    }
+  }
+}

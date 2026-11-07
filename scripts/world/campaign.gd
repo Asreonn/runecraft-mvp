@@ -65,7 +65,7 @@ static func check_blob(blob: Variant) -> bool:
 		# loadable as their JSON form (which turns those same keys into Strings).
 		if not (feature is String or feature is StringName) or not blob.modifiers[feature] is bool: return false
 	var carry: Variant = blob.get("carry")
-	if not carry is Dictionary or not carry.get("artifacts") is Array or not carry.artifacts.is_empty(): return false
+	if not carry is Dictionary or not carry.get("artifacts") is Array or not preload("res://scripts/artifacts.gd").valid_ids(carry.artifacts): return false
 	for k in ["mana", "stones"]:
 		if not (carry.get(k) is int or carry.get(k) is float) or not is_finite(float(carry[k])) or float(carry[k]) < 0: return false
 	return float(carry.stones) == floorf(float(carry.stones))

@@ -61,7 +61,7 @@ func run(g, t) -> void:
 	m.castle.offers = [_offer("save_pack", "small")]
 	t.check(m.buy_offer("castle", "save_pack"), "open paid pack for save fixture")
 	var d: Dictionary = g.serialize()
-	t.check(int(d.version) == 9 and g.saves.check(d) == "", "v6 save including paid unopened pack validates")
+	t.check(int(d.version) == g.SAVE_VERSION and g.saves.check(d) == "", "v6 save including paid unopened pack validates")
 	_corrupt_saves(g, t, d)
 	var pending: Dictionary = m.pending.duplicate(true)
 	var merchant_state: Dictionary = m.serialize().duplicate(true)

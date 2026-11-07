@@ -170,6 +170,8 @@ func _flush(event_budget = null) -> void:
 				if e.alive:
 					target = null # escaped/removed actors cannot receive single-target payloads
 			var ctx: Dictionary = cb.ctx_new(int(f.tower), int(f.gen) + 1, budget, float(f.get("power", 1.0)))
+			ctx.artifact_child = f.get("artifact_child", false)
+			ctx.artifact_status_mult = f.get("artifact_status_mult", 1.0)
 			ctx["field_id"] = f.fid
 			ctx["field_exit_reason"] = record.reason
 			cb.run_event(entry.ops, target, record.pos, ctx)
