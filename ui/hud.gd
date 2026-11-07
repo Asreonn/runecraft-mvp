@@ -366,6 +366,7 @@ func _fit_panel() -> void:
 
 ## Kept for bots/save tools: collapsed now means completely closed, with no handle.
 func set_panel_collapsed(value: bool, _animate := true, persist := true) -> void:
+	if value and merchant_panel != null and not game.structures.is_open(): game.merchants.leave(merchant_panel.merchant_id)
 	var changed_state: bool = panel_collapsed != value
 	panel_collapsed = value
 	if right_panel == null:
@@ -611,6 +612,7 @@ func _shop_entry_page(content: Rect2) -> Control:
 ## Top tab / hotkey: the Merchant tab always shows the castle merchant; pressing it again on the castle closes.
 func tab_pressed(key: String) -> void:
 	if key == "shop" and merchant_panel != null and merchant_panel.merchant_id != "castle":
+		game.merchants.leave(merchant_panel.merchant_id)
 		merchant_panel.merchant_id = "castle"
 		merchant_panel._stock_signature = ""
 		select_tab("shop", false)
@@ -621,11 +623,13 @@ func tab_pressed(key: String) -> void:
 func open_merchant(id := "castle") -> void:
 	if merchant_panel == null:
 		return
+	if merchant_panel.merchant_id != id: game.merchants.leave(merchant_panel.merchant_id)
 	merchant_panel.merchant_id = id
 	merchant_panel._stock_signature = ""
 	select_tab("shop", false)
 
 func close_merchant() -> void:
+	if merchant_panel != null: game.merchants.leave(merchant_panel.merchant_id)
 	if merchant_panel != null:
 		merchant_panel.is_open = false
 	if current_tab == "shop":

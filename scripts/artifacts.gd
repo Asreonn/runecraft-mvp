@@ -11,6 +11,7 @@ static var _data: Dictionary = {}
 var game
 var _ids: Array = []
 var roll_serial: int = 0
+var rarity_luck: float = 0.0
 var bosses: Array = []
 var graft_bosses: int = 0
 var reward_progress: int = 0
@@ -62,18 +63,22 @@ func _changed(refresh_effects: bool = false) -> void:
 func add(id: String) -> bool:
 	if not data().artifacts.has(id) or has(id) or _ids.size() >= int(data().slots): return false
 	_ids.append(id)
+	_sync_castle(int(data().artifacts[id].params.get("castle_hp_add", 0)))
 	_changed(true)
 	return true
 
 func replace(slot: int, id: String) -> bool:
-	if slot < 0 or slot >= _ids.size() or not data().artifacts.has(id) or has(id): return false
+	if not is_full() or slot < 0 or slot >= _ids.size() or not data().artifacts.has(id) or has(id): return false
 	_ids[slot] = id
+	_sync_castle(int(data().artifacts[id].params.get("castle_hp_add", 0)))
 	_changed(true)
 	return true
 
+## Internal test/sacrifice hook. Never connected to player UI, sales or drags.
 func remove(id: String) -> bool:
 	if not has(id): return false
 	_ids.erase(id)
+	_sync_castle()
 	_changed(true)
 	return true
 
@@ -85,28 +90,74 @@ func resolve_offer(offered: Array) -> bool:
 	# Explicit default for headless tests/bots: first ID, or decline when full.
 	return not offered.is_empty() and add(str(offered[0]))
 
-func roll(source: String, count: int) -> Array:
-	if count <= 0: return []
+static func source_config(source: String) -> Dictionary:
+	return data().get("sources", {}).get(source, {})
+
+static func offer_count(source: String) -> int:
+	return int(source_config(source).get("offers", 0))
+
+func set_rarity_luck(value: float) -> bool:
+	if not is_finite(value) or value < 0.0: return false
+	rarity_luck = value
+	_changed()
+	return true
+
+func rarity_weights(source: String, depth: int = 0) -> Dictionary:
+	var cfg: Dictionary = source_config(source)
+	var by_depth: Array = cfg.get("by_depth", [])
+	var base: Dictionary = cfg.get("weights", {}) if by_depth.is_empty() else by_depth[clampi(depth, 0, by_depth.size() - 1)]
+	var out: Dictionary = base.duplicate()
+	var luck: Dictionary = data().rarity_luck
+	var tiers: Array = luck.order.filter(func(r): return float(base.get(r, 0)) > 0.0)
+	var fraction: float = minf(rarity_luck * float(luck.transfer_per_luck), float(luck.max_transfer))
+	# Move original mass once, simultaneously; disabled tiers never receive weight.
+	for i in maxi(0, tiers.size() - 1):
+		var amount: float = float(base[tiers[i]]) * fraction
+		out[tiers[i]] = float(out[tiers[i]]) - amount
+		out[tiers[i + 1]] = float(out[tiers[i + 1]]) + amount
+	return out
+
+func roll(source: String, count: int = -1, depth: int = 0) -> Array:
+	if count < 0: count = offer_count(source)
+	if count <= 0 or source_config(source).is_empty(): return []
+	var weights_by_rarity: Dictionary = rarity_weights(source, depth)
 	var candidates: Array = data().artifacts.keys()
 	candidates.sort()
-	candidates = candidates.filter(func(id): return not has(str(id)) and float(data().rarity_weights.get(data().artifacts[id].rarity, 0)) > 0.0)
+	candidates = candidates.filter(func(id): return not has(str(id)) and source in data().artifacts[id].get("sources", []) and float(weights_by_rarity.get(data().artifacts[id].rarity, 0)) > 0.0)
 	var rng: RandomNumberGenerator = Towers.rng_for(int(game.campaign.run.seed), roll_serial, int(source.hash()))
 	roll_serial += 1
 	var out: Array = []
-	# Choose rarity first (weights are per rarity, not multiplied by catalogue size).
 	while out.size() < count and not candidates.is_empty():
 		var rarities: Array = []
 		var weights: Array = []
-		for rarity in data().rarity_weights:
+		for rarity in data().rarity_luck.order:
 			if candidates.any(func(id): return data().artifacts[id].rarity == rarity):
 				rarities.append(rarity)
-				weights.append(float(data().rarity_weights[rarity]))
+				weights.append(float(weights_by_rarity.get(rarity, 0)))
 		var rarity: String = str(rarities[Towers.weighted(rng, weights)])
 		var pool: Array = candidates.filter(func(id): return data().artifacts[id].rarity == rarity)
 		var chosen: String = str(pool[rng.randi_range(0, pool.size() - 1)])
 		out.append(chosen)
 		candidates.erase(chosen)
 	return out
+
+func armory_bonus(kind: String) -> int:
+	var n: int = 0
+	for id in _ids:
+		var params: Dictionary = data().artifacts[id].params
+		if params.get("armory_kind", "") == kind: n += int(params.get("unlock_slots", 0))
+	return n
+
+func castle_bonus() -> int:
+	return int(param("S04", "castle_hp_add", 0))
+
+func _sync_castle(heal: int = 0) -> void:
+	var curse_mult: float = game.structures.modifier("castle") if game.structures != null else 1.0
+	game.castle_max = maxi(1, roundi(float(game.spec.economy.start.castle_hp) * curse_mult) + castle_bonus())
+	game.castle_hp = mini(game.castle_max, game.castle_hp + heal)
+
+func mana_regen_mult() -> float:
+	return float(param("S05", "mana_regen_mult", 1.0))
 
 func merchant_price(base: float) -> int:
 	if not has("C02") or base <= 0: return roundi(base)
@@ -137,6 +188,7 @@ func on_boss_defeated(boss_wave: int) -> bool:
 	var key: String = "%d:%d" % [int(game.campaign.run.map_index), boss_wave]
 	if key in bosses: return false
 	bosses.append(key)
+	if has("S03") and (game.structures == null or game.structures.raw_locked_slots() == 0): game.stones += int(param("S03", "boss_stones_unlocked"))
 	if has("C04"): game.stones += int(param("C04", "boss_stones"))
 	if has("R01"): graft_bosses += 1
 	if has("R06"): game.castle_hp = mini(game.castle_max, game.castle_hp + int(param("R06", "castle_heal")))
@@ -198,7 +250,7 @@ static func text(id: String, suffix: String) -> String:
 	return T.t(key) if T.has(key) else id
 
 func serialize() -> Dictionary:
-	return {"ids": ids(), "roll_serial": roll_serial, "bosses": bosses.duplicate(), "graft_bosses": graft_bosses, "reward_progress": reward_progress, "reward_offers": reward_offers.duplicate(true), "map": map_state.duplicate(true)}
+	return {"ids": ids(), "roll_serial": roll_serial, "rarity_luck": rarity_luck, "bosses": bosses.duplicate(), "graft_bosses": graft_bosses, "reward_progress": reward_progress, "reward_offers": reward_offers.duplicate(true), "map": map_state.duplicate(true)}
 
 static func valid_ids(value: Variant) -> bool:
 	if not value is Array or value.size() > int(data().slots): return false
@@ -215,6 +267,8 @@ static func check_blob(blob: Variant) -> bool:
 	if not blob is Dictionary or not valid_ids(blob.get("ids")): return false
 	for key in ["roll_serial", "graft_bosses", "reward_progress"]:
 		if not _integer(blob.get(key)): return false
+	var luck: Variant = blob.get("rarity_luck", 0.0)
+	if not (luck is float or luck is int) or not is_finite(float(luck)) or float(luck) < 0.0: return false
 	if int(blob.reward_progress) >= int(data().artifacts.E04.params.bosses_per_reward): return false
 	if not blob.get("bosses") is Array or not blob.get("reward_offers") is Array: return false
 	var seen: Array = []
@@ -238,6 +292,7 @@ static func check_blob(blob: Variant) -> bool:
 func restore(blob: Dictionary = {}) -> void:
 	_ids = blob.get("ids", []).duplicate()
 	roll_serial = int(blob.get("roll_serial", 0))
+	rarity_luck = float(blob.get("rarity_luck", 0.0))
 	bosses = blob.get("bosses", []).duplicate()
 	graft_bosses = int(blob.get("graft_bosses", 0))
 	reward_progress = int(blob.get("reward_progress", 0))
@@ -245,3 +300,4 @@ func restore(blob: Dictionary = {}) -> void:
 	map_state = blob.get("map", {"supply_used": false, "first_placed": false, "bonus_tid": -1, "pack_merchants": []}).duplicate(true)
 	map_state.bonus_tid = int(map_state.bonus_tid)
 	game.campaign.run.carry.artifacts = ids()
+	_sync_castle()

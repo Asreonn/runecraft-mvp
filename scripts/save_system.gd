@@ -110,6 +110,12 @@ func check(d) -> String:
 		var why: String = preload("res://scripts/merchants.gd").check_blob(d.get("merchants"), d.armory if v >= 7 else d.inventory)
 		if why != "":
 			return why
+		var decision: Dictionary = d.get("world", {}).get("content", {}).get("_structures", {}).get("decision", {})
+		if decision.get("mode") == "artifact" and decision.has("merchant"):
+			var m: Dictionary = d.merchants.traveling.get(str(decision.merchant), {})
+			if m.get("archetype") != "artifact_keeper" or bool(m.get("departed", false)): return "missing keeper decision merchant"
+			for i in decision.ids.size():
+				if not m.offers.any(func(o): return o.id == decision.offer_ids[i] and o.get("artifact") == decision.ids[i] and not o.sold): return "bad keeper offer reference"
 	if v >= 9:
 		for state in d.get("world", {}).get("content", {}).values():
 			if not state is Dictionary or not state.has("seraph_result"): continue
@@ -333,7 +339,7 @@ func restore(d: Dictionary) -> bool:
 			game.inventory[i] = null
 		else:
 			game.inventory[i] = item
-	_restore_unlocked(d.get("unlocked", {}))
+	_restore_unlocked(d.get("unlocked", {}), d.get("artifacts", {}).get("ids", []))
 	var c = d.get("craft", {})
 	game.craft = {"base": c.get("base"), "pending": c.get("pending", {}) if c.get("pending") is Dictionary else {}, "output": c.get("output")}
 	game.economy.restore(d.get("economy", {}))
@@ -354,7 +360,7 @@ func restore(d: Dictionary) -> bool:
 	game.structures.dispose()
 	game.structures = preload("res://scripts/structures.gd").new(game)
 	game.structures.setup()
-	game.castle_max = maxi(1, roundi(float(game.spec.economy.start.castle_hp) * game.structures.modifier("castle")))
+	game.castle_max = maxi(1, roundi(float(game.spec.economy.start.castle_hp) * game.structures.modifier("castle")) + (int(preload("res://scripts/artifacts.gd").data().artifacts.S04.params.castle_hp_add) if "S04" in d.get("artifacts", {}).get("ids", []) else 0))
 	game.castle_hp = mini(game.castle_hp, game.castle_max)
 	for t in d.towers:
 		var want := Vector2i(int(t.cell[0]), int(t.cell[1]))
@@ -440,7 +446,7 @@ func _restore_armory_item(item: Dictionary) -> void:
 
 ## AV11 lockable cells: saved counts (or the data defaults for older saves), never fewer than the items held —
 ## a save that already owns more items than the unlocked count opens just enough cells to keep every one.
-func _restore_unlocked(u) -> void:
+func _restore_unlocked(u, artifact_ids: Array = []) -> void:
 	var Packs := preload("res://scripts/packs.gd")
 	var u_d: Dictionary = u if u is Dictionary else {}
 	var base_inv: int = int(Packs.data().get("inventory", {}).get("unlocked", game.INV_SIZE))
@@ -455,5 +461,9 @@ func _restore_unlocked(u) -> void:
 		for x in game.armory:
 			if x != null and (x.has("tower") if kind == "tower" else x.has("passive")):
 				held += 1
-		game.armory_unlocked[kind] = clampi(maxi(int(u_d.get(kind, base_arm.get(kind, game.ARMORY_PER_KIND))), held), 0, game.ARMORY_PER_KIND)
+		var bonus: int = 0
+		for id in artifact_ids:
+			var params: Dictionary = preload("res://scripts/artifacts.gd").data().artifacts[id].params
+			if params.get("armory_kind", "") == kind: bonus += int(params.get("unlock_slots", 0))
+		game.armory_unlocked[kind] = clampi(maxi(int(u_d.get(kind, base_arm.get(kind, game.ARMORY_PER_KIND))), held - bonus), 0, game.ARMORY_PER_KIND)
 

@@ -1012,6 +1012,24 @@
     "artifact_replace_title": "Replace an Artifact",
     "artifact_replace_line": "Choose a slot to replace with {name}:",
     "artifact_slots_full": "All 8 artifact slots are full. Choose an artifact, then pick a slot to replace.",
-    "artifact_decline": "Cancel"
+    "artifact_decline": "Leave",
+    "artifact_S01_name": "Spacious Satchel",
+    "artifact_S01_desc": "Opens 4 locked tower armory slots.",
+    "artifact_S02_name": "Charm Bag",
+    "artifact_S02_desc": "Opens 4 locked passive armory slots.",
+    "artifact_S03_name": "Seal Breaker",
+    "artifact_S03_desc": "Offsets 4 inventory curse locks; with no locks, grants +1 stone per camp boss.",
+    "artifact_S04_name": "Sturdy Wall",
+    "artifact_S04_desc": "Castle maximum and current health +3.",
+    "artifact_S05_name": "Mana Spring",
+    "artifact_S05_desc": "Mana regeneration ×1.10.",
+    "merchant_keeper_no_join": "The Artifact Keeper cannot join the castle.",
+    "merchant_keeper_line": "Buy only one artifact. The Keeper leaves after a purchase or when you leave.",
+    "merchant_artifacts": "Sacred Artifacts",
+    "artifact_take": "Take",
+    "artifact_single_offer": "One offer: take it or leave.",
+    "artifact_buy": "Buy",
+    "merchant_keeper_leave": "Leave",
+    "merchant_keeper_short": "One purchase"
   }
 }

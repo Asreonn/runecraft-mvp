@@ -67,7 +67,7 @@ func reward_pool(kind: String, depth: int = 0) -> Array:
 	var pool: Array = data().pools.get(kind, [])
 	# Artifacts on: caravans can also leave a relic token (converted to a real offer in _grant).
 	# Artifacts off: the authored pool is returned unchanged.
-	if kind == "caravan" and artifacts_enabled(): return pool + [{"kind": "artifact_token", "weight": 5}]
+	if kind == "caravan" and artifacts_enabled(): return pool + [{"kind": "artifact_token", "weight": Artifacts.source_config("caravan").reward_weight}]
 	return pool
 
 ## One roll's public expectation, never its hidden seeded outcome. Item fields are counts.
@@ -210,28 +210,17 @@ func _offers(id: String, stream: String) -> Array:
 		meta().shown.append(target)
 	return picked
 
-func _artifact_ids(tag: String) -> Array:
-	var rng := RandomNumberGenerator.new()
-	rng.seed = hash("%s/%s/artifacts_v1" % [game.seed_value, tag])
-	var pool: Array = Artifacts.known_ids()
-	if game.artifacts != null:
-		pool = pool.filter(func(id): return not game.artifacts.has(str(id)))
-	for i in range(pool.size() - 1, 0, -1):
-		var j := rng.randi_range(0, i)
-		var hold = pool[i]; pool[i] = pool[j]; pool[j] = hold
-	return pool.slice(0, mini(3, pool.size()))
-
 func _queue_artifact_offer(id: String) -> void:
 	var s := state(id)
 	if not s.has("artifact_queue"): s["artifact_queue"] = []
-	var tag := "%s/grant/%d/%d" % [id, int(s.depth), s.history.size()]
-	var ids := _artifact_ids(tag)
+	var source: String = str(poi(id).kind)
+	var ids: Array = game.artifacts.roll(source, Artifacts.offer_count(source), int(s.depth))
 	if not ids.is_empty(): (s.artifact_queue as Array).append(ids)
 
 func _open_artifact(ids: Array, source: String, extra: Dictionary = {}) -> bool:
 	var kept: Array = []
 	for aid in ids:
-		if Artifacts.known_ids().has(str(aid)): kept.append(str(aid))
+		if Artifacts.known_ids().has(str(aid)) and not game.artifacts.has(str(aid)): kept.append(str(aid))
 	if kept.is_empty() or game.artifacts == null: return false
 	game.artifacts.offer(kept, source)
 	var d: Dictionary = {"mode": "artifact", "ids": kept, "source": source, "phase": "pick", "picked": ""}
@@ -247,13 +236,17 @@ func after_camp(boss_wave: int) -> bool:
 	var artifact_on: bool = artifacts_enabled()
 	if not reveal_on and not artifact_on: return false
 	var offers: Array = _offers("", "boss_" + key) if reveal_on else []
-	var artifact_ids: Array = _artifact_ids("boss_" + key) if artifact_on else []
-	meta().bosses[key] = {"offers": offers, "picked": "", "artifact_ids": artifact_ids, "artifact_done": false}
+	var source: String = ""
+	var camp: int = game.camps.owner(boss_wave) + 1
+	for candidate in Artifacts.data().sources:
+		if Artifacts.source_config(str(candidate)).get("camps", []).any(func(n): return int(n) == camp): source = str(candidate)
+	var artifact_ids: Array = game.artifacts.roll(source) if artifact_on and source != "" else []
+	meta().bosses[key] = {"offers": offers, "picked": "", "artifact_ids": artifact_ids, "artifact_done": false, "artifact_source": source}
 	if not offers.is_empty():
 		_open({"mode": "reveal", "boss": key, "offers": offers})
 		return true
 	if not artifact_ids.is_empty():
-		return _open_artifact(artifact_ids, "boss", {"boss": key})
+		return _open_artifact(artifact_ids, source, {"boss": key})
 	return false
 
 func _reveal(id: String) -> bool:
@@ -310,12 +303,15 @@ func modifier(axis: String) -> float:
 		if c.axis == axis: m *= float(c.get("multiplier", 1.0))
 	return m
 
-func locked_slots() -> int:
+func raw_locked_slots() -> int:
 	var n := 0
 	for id in game.structure_run.curses:
 		var c: Dictionary = data().curses[id]
 		if c.axis == "inventory": n += int(c.locked_slots)
 	return n
+
+func locked_slots() -> int:
+	return maxi(0, raw_locked_slots() - int(game.artifacts.param("S03", "inventory_unlock", 0)))
 
 func seraph_text() -> String:
 	var win: int = roundi(float(data().seraph.win_chance) * 100.0)
@@ -328,7 +324,7 @@ func curse_name(id: String) -> String:
 
 func apply_curse(id: String) -> void:
 	game.structure_run.curses.append(id)
-	game.castle_max = maxi(1, roundi(float(game.spec.economy.start.castle_hp) * modifier("castle")))
+	game.castle_max = maxi(1, roundi(float(game.spec.economy.start.castle_hp) * modifier("castle")) + game.artifacts.castle_bonus())
 	game.castle_hp = mini(game.castle_hp, game.castle_max)
 	game.store.invalidate()
 
@@ -408,7 +404,22 @@ func _reward_name(r: Dictionary) -> String:
 		return T.t("structure_reward_body") + " · " + T.t("class_" + str(r.item.tower))
 	return T.t("structure_reward_" + str(r.kind), {"n": r.get("amount", "")})
 
+## Seraph queues can contain the same candidate in two earned offers. Once owned,
+## skip stale offers rather than reopening the completed decision.
+func _open_queued_artifact(id: String) -> bool:
+	var s: Dictionary = state(id)
+	var queue: Array = s.get("artifact_queue", [])
+	while not queue.is_empty():
+		var ids: Array = queue.pop_front()
+		s["artifact_queue"] = queue
+		if _open_artifact(ids, str(poi(id).kind), {"poi": id}): return true
+	return false
+
 func _finish_artifact(d: Dictionary) -> void:
+	if d.has("merchant"):
+		game.merchants.leave(str(d.merchant))
+		_close()
+		return
 	if d.has("boss"):
 		var key := str(d.boss)
 		if meta().bosses.has(key): meta().bosses[key].artifact_done = true
@@ -417,12 +428,7 @@ func _finish_artifact(d: Dictionary) -> void:
 	if d.has("poi"):
 		var id := str(d.poi)
 		var s := state(id)
-		var queue: Array = s.get("artifact_queue", [])
-		if not queue.is_empty():
-			var ids: Array = queue[0]
-			queue.remove_at(0); s["artifact_queue"] = queue
-			_open_artifact(ids, str(poi(id).kind), {"poi": id})
-			return
+		if _open_queued_artifact(id): return
 		if s.used: _close()
 		else: _enter(id)
 		return
@@ -432,7 +438,7 @@ func _open_next_boss_artifact(key: String) -> void:
 	var b: Dictionary = meta().bosses.get(key, {})
 	var ids: Array = b.get("artifact_ids", [])
 	if not ids.is_empty() and not bool(b.get("artifact_done", false)):
-		if _open_artifact(ids, "boss", {"boss": key}): return
+		if _open_artifact(ids, str(b.get("artifact_source", "boss")), {"boss": key}): return
 	_close()
 
 func choose(index: int) -> bool:
@@ -461,23 +467,18 @@ func choose(index: int) -> bool:
 			var aid: String = str(d.ids[index])
 			if game.artifacts.is_full():
 				d.picked = aid; d.phase = "replace"; _changed(); return true
-			if not game.artifacts.add(aid): return false
+			if not (game.merchants.buy_artifact(str(d.merchant), str(d.offer_ids[index])) if d.has("merchant") else game.artifacts.add(aid)): return false
 			_finish_artifact(d)
 			return true
 		else:
-			if not game.artifacts.replace(index, str(d.picked)): return false
+			if not (game.merchants.buy_artifact(str(d.merchant), str(d.offer_ids[d.ids.find(d.picked)]), index) if d.has("merchant") else game.artifacts.replace(index, str(d.picked))): return false
 			_finish_artifact(d)
 			return true
 	var id: String = str(d.poi)
 	var p := poi(id)
 	var s := state(id)
 	if d.mode == "receipt":
-		var queue: Array = s.get("artifact_queue", [])
-		if not queue.is_empty():
-			var ids: Array = queue[0]
-			queue.remove_at(0); s["artifact_queue"] = queue
-			_open_artifact(ids, str(poi(id).kind), {"poi": id})
-			return true
+		if _open_queued_artifact(id): return true
 		if s.used: _close()
 		else: _enter(id)
 		return true
@@ -579,11 +580,18 @@ func decision_view() -> Dictionary:
 	if d.mode == "artifact":
 		out.cancel = true
 		if str(d.get("phase", "pick")) == "pick":
-			out.title = T.t("artifact_offer_title")
-			out.line = T.t("artifact_slots_full") if game.artifacts != null and game.artifacts.is_full() else T.t("artifact_offer_line")
+			out.title = T.t("merchant_artifact_keeper" if d.has("merchant") else "artifact_offer_title")
+			out.confirm_text = T.t("artifact_buy" if d.has("merchant") else "artifact_take")
+			out.cancel_text = T.t("artifact_decline")
+			out.line = T.t("artifact_slots_full") if game.artifacts != null and game.artifacts.is_full() else T.t("artifact_single_offer" if d.ids.size() == 1 else "artifact_offer_line")
+			if d.has("merchant"): out.line = T.t("merchant_keeper_line")
 			for aid in d.ids:
 				var rarity := str(Artifacts.catalog().get("artifacts", {}).get(str(aid), {}).get("rarity", ""))
-				out.options.append({"label": T.t("artifact_" + str(aid) + "_name"), "cost": T.t("rarity_" + rarity), "reason": T.t("artifact_" + str(aid) + "_desc")})
+				out.options.append({"label": T.t("artifact_" + str(aid) + "_name"), "cost": T.t("rarity_" + rarity), "reason": T.t("artifact_" + str(aid) + "_desc"), "icon": Artifacts.data().artifacts[aid].icon})
+				if d.has("merchant"):
+					var offer_id: String = str(d.offer_ids[out.options.size() - 1])
+					out.options.back().cost = T.t("structure_stones_cost", {"n": game.merchants.price_for(str(d.merchant), offer_id)})
+					out.options.back().disabled = game.merchants.offer_reason(str(d.merchant), offer_id) != ""
 		else:
 			out.title = T.t("artifact_replace_title")
 			out.line = T.t("artifact_replace_line", {"name": T.t("artifact_" + str(d.picked) + "_name")})
@@ -655,6 +663,8 @@ static func check_blob(run: Variant, world: Variant) -> String:
 				elif d.mode == "artifact":
 					if not d.get("ids") is Array or d.ids.is_empty() or not d.get("source") is String: return "damaged artifact decision"
 					if d.get("phase") not in ["pick", "replace"]: return "damaged artifact decision"
+					if d.get("phase") == "replace" and (not d.get("picked") is String or d.picked not in d.ids): return "damaged artifact replacement"
+					if d.has("merchant") and (d.get("source") != "keeper" or not d.merchant is String or not d.get("offer_ids") is Array or d.offer_ids.size() != d.ids.size()): return "damaged keeper decision"
 					for aid in d.ids:
 						if not aid is String or not Artifacts.known_ids().has(aid): return "damaged artifact decision"
 				else:

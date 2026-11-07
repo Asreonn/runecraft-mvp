@@ -39,7 +39,7 @@ func run(g, t) -> void:
 	t.check(g.artifacts.remove("C01") and not g.artifacts.has("C01"), "stand-in remove")
 	# Data catalog: 22 ids with rarity.
 	var cat: Dictionary = g.artifacts.catalog()
-	t.check(cat.artifacts.keys().size() == 22, "catalog lists 22 artifacts")
+	t.check(cat.artifacts.keys().size() == 27, "catalog lists 27 artifacts")
 	var rarities := {}
 	for aid in IDs:
 		t.check(cat.artifacts.has(aid) and cat.artifacts[aid].rarity in ["common", "rare", "epic", "legendary"], "catalog " + aid + " has rarity")
@@ -62,7 +62,7 @@ func run(g, t) -> void:
 	t.check(not c.after_camp(5) and not c.is_open(), "artifacts off: boss opens nothing")
 	# Boss on: offer 3, decline keeps slots, once per boss even after save/load.
 	_artifacts(g)
-	var boss_wave: int = 5
+	var boss_wave: int = 15
 	t.check(c.after_camp(boss_wave), "artifacts on: boss opens artifact offer")
 	var d: Dictionary = c.meta().decision
 	t.check(d.mode == "artifact" and d.ids.size() == 3, "boss offer has 3 distinct artifacts")
@@ -75,10 +75,11 @@ func run(g, t) -> void:
 	t.check(not c.after_camp(boss_wave) and not c.is_open(), "same boss still offers nothing after save/load")
 	# Boss take: picking one adds it.
 	c = g.structures
-	t.check(c.after_camp(10), "next boss offers again")
+	t.check(c.after_camp(30), "next boss offers again")
 	d = c.meta().decision
 	var picked: String = str(d.ids[0])
 	t.check(c.choose(0) and g.artifacts.has(picked) and g.artifacts.ids().size() == 1, "boss take adds chosen artifact")
+	c.meta().bosses.erase("15")
 	var later: bool = c.after_camp(15)
 	t.check(later, "later boss wave still offers")
 	if c.is_open(): c.cancel()
@@ -106,7 +107,7 @@ func run(g, t) -> void:
 	# Receipt Continue opens the artifact offer.
 	t.check(c.meta().decision.mode == "receipt", "cave shows receipt before artifact offer")
 	var queued: Array = s.get("artifact_queue", [])
-	t.check(queued.size() == 1 and (queued[0] as Array).size() == 3, "queued cave offer has 3 artifacts")
+	t.check(queued.size() == 1 and (queued[0] as Array).size() == 1, "queued cave offer has one artifact")
 	# Deduct: offer may be fewer if pool filtered; require non-empty instead.
 	if queued.size() == 1:
 		t.check((queued[0] as Array).size() >= 1, "cave offer is a real artifact offer")
@@ -147,7 +148,8 @@ func run(g, t) -> void:
 		t.check(g.artifacts.add(aid), "fill slot with " + aid)
 	t.check(g.artifacts.is_full() and g.artifacts.ids().size() == 8, "8 slots full")
 	t.check(not g.artifacts.add("E01"), "9th add refused without silent replace")
-	t.check(c.after_camp(20), "full slots: boss still offers replace choice")
+	c.meta().bosses.erase("30")
+	t.check(c.after_camp(30), "full slots: boss still offers replace choice")
 	d = c.meta().decision
 	t.check(d.mode == "artifact" and d.phase == "pick", "full offer starts with artifact pick")
 	var full_view: Dictionary = c.decision_view()
@@ -160,11 +162,13 @@ func run(g, t) -> void:
 	var picked2: String = str(d.picked)
 	t.check(c.choose(0) and g.artifacts.has(picked2) and not g.artifacts.has(slot0_before) and g.artifacts.ids().size() == 8, "replace swaps chosen slot")
 	# Full + decline keeps slots.
-	t.check(c.after_camp(25), "another full offer")
+	c.meta().bosses.erase("15")
+	t.check(c.after_camp(15), "another full offer")
 	var keep: Array = g.artifacts.ids()
 	t.check(c.cancel(), "full offer decline")
 	t.check(g.artifacts.ids() == keep, "full decline keeps all 8 slots")
 	# Replace declined back to pick keeps slots.
+	c.meta().bosses.erase("30")
 	t.check(c.after_camp(30), "replace-back offer opens")
 	t.check(c.choose(0), "enter replace phase")
 	t.check(c.cancel(), "cancel in replace phase returns to pick")

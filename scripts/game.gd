@@ -456,7 +456,7 @@ func _process(real_dt: float) -> void:
 		return
 	now += dt
 	# Preparation income ends with the countdown. Early calls pay its unused part.
-	mana += mana_regen * (minf(dt, maxf(0.0, countdown)) if wave_state == "build" else dt)
+	mana += effective_mana_regen() * (minf(dt, maxf(0.0, countdown)) if wave_state == "build" else dt)
 	_waves(dt)
 	if lanes.has_method("begin_step"): lanes.begin_step()
 	# Support pulses precede ordinary status aging/movement in both runtimes.
@@ -683,7 +683,7 @@ func start_wave() -> void:
 	wave_state = "spawning"
 	spawn_timer = 0.0
 	if countdown > 0.0:
-		var bonus := countdown * mana_regen
+		var bonus := countdown * effective_mana_regen()
 		mana += bonus
 		notify(T.t("msg_early_call", {"n": snappedf(bonus, 0.01)}))
 	countdown = 0.0
@@ -1479,6 +1479,17 @@ func unlock_slots(bag: String, n: int) -> void:
 	elif armory_unlocked.has(bag):
 		armory_unlocked[bag] = clampi(int(armory_unlocked[bag]) + n, 0, ARMORY_PER_KIND)
 	changed.emit()
+
+
+func effective_mana_regen() -> float:
+	return mana_regen * (artifacts.mana_regen_mult() if artifacts != null else 1.0)
+
+## Base unlocks stay in the existing save field. Owned bonuses are derived once.
+func armory_limit(kind: String) -> int:
+	var held: int = 0
+	for item in armory:
+		if item != null and (item.has("tower") if kind == "tower" else item.has("passive")): held += 1
+	return maxi(held, mini(ARMORY_PER_KIND, int(armory_unlocked.get(kind, 0)) + (artifacts.armory_bonus(kind) if artifacts != null else 0)))
 
 
 func inventory_limit() -> int:

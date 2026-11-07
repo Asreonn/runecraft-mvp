@@ -88,7 +88,7 @@ func free_armory_slots(kind: String = "") -> int:
 		if x != null and (x.has("tower") if kind == "tower" else x.has("passive")):
 			used += 1
 	var reserved: int = game.merchants.reserved_slots() if game.merchants != null else 0
-	var room: int = mini(int(game.armory_unlocked.get(kind, 0)), game.ARMORY_PER_KIND) - used
+	var room: int = game.armory_limit(kind) - used
 	return maxi(0, mini(room, game.armory.count(null)) - reserved)   # never more than the physically empty cells
 
 

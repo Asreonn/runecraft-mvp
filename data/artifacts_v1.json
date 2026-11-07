@@ -33,7 +33,13 @@
           "hive",
           "mana"
         ]
-      }
+      },
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss",
+        "caravan",
+        "E04"
+      ]
     },
     "C02": {
       "rarity": "common",
@@ -43,7 +49,13 @@
       "params": {
         "merchant_discount": 0.05,
         "min_price": 1
-      }
+      },
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss",
+        "caravan",
+        "E04"
+      ]
     },
     "C03": {
       "rarity": "common",
@@ -52,7 +64,14 @@
       "desc_key": "artifact_C03_desc",
       "params": {
         "attack_speed_mult": 1.1
-      }
+      },
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss",
+        "caravan",
+        "cave",
+        "E04"
+      ]
     },
     "C04": {
       "rarity": "common",
@@ -61,7 +80,14 @@
       "desc_key": "artifact_C04_desc",
       "params": {
         "boss_stones": 2
-      }
+      },
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss",
+        "caravan",
+        "cave",
+        "E04"
+      ]
     },
     "R01": {
       "rarity": "rare",
@@ -72,7 +98,15 @@
         "graft_discount_per_boss": 0.02,
         "max_discount": 0.95,
         "min_fee": 1
-      }
+      },
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss",
+        "boss_final",
+        "altar",
+        "E04",
+        "caravan"
+      ]
     },
     "R02": {
       "rarity": "rare",
@@ -81,7 +115,15 @@
       "desc_key": "artifact_R02_desc",
       "params": {
         "status_duration_mult": 1.2
-      }
+      },
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss",
+        "boss_final",
+        "cave",
+        "altar",
+        "E04"
+      ]
     },
     "R03": {
       "rarity": "rare",
@@ -90,7 +132,15 @@
       "desc_key": "artifact_R03_desc",
       "params": {
         "field_cells_add": 1
-      }
+      },
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss",
+        "boss_final",
+        "cave",
+        "altar",
+        "E04"
+      ]
     },
     "R04": {
       "rarity": "rare",
@@ -99,7 +149,15 @@
       "desc_key": "artifact_R04_desc",
       "params": {
         "field_duration_mult": 1.25
-      }
+      },
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss",
+        "boss_final",
+        "cave",
+        "altar",
+        "E04"
+      ]
     },
     "R05": {
       "rarity": "rare",
@@ -108,7 +166,15 @@
       "desc_key": "artifact_R05_desc",
       "params": {
         "tower_sell_refund": 0.7
-      }
+      },
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss",
+        "boss_final",
+        "altar",
+        "E04",
+        "caravan"
+      ]
     },
     "R06": {
       "rarity": "rare",
@@ -117,7 +183,16 @@
       "desc_key": "artifact_R06_desc",
       "params": {
         "castle_heal": 2
-      }
+      },
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss",
+        "boss_final",
+        "cave",
+        "altar",
+        "E04",
+        "caravan"
+      ]
     },
     "R07": {
       "rarity": "rare",
@@ -128,7 +203,15 @@
         "shared_target_bonus": 0.1,
         "shared_target_window_s": 2.0,
         "shared_target_icd_s": 1.0
-      }
+      },
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss",
+        "boss_final",
+        "cave",
+        "altar",
+        "E04"
+      ]
     },
     "R08": {
       "rarity": "rare",
@@ -137,7 +220,15 @@
       "desc_key": "artifact_R08_desc",
       "params": {
         "extra_options": 1
-      }
+      },
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss",
+        "boss_final",
+        "altar",
+        "E04",
+        "caravan"
+      ]
     },
     "E01": {
       "rarity": "epic",
@@ -147,7 +238,16 @@
       "params": {
         "mirage_radius": 2.0,
         "mirage_frac": 0.5
-      }
+      },
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss",
+        "boss_final",
+        "cave",
+        "altar",
+        "keeper",
+        "E04"
+      ]
     },
     "E02": {
       "rarity": "epic",
@@ -156,7 +256,16 @@
       "desc_key": "artifact_E02_desc",
       "params": {
         "echo_every": 3
-      }
+      },
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss",
+        "boss_final",
+        "cave",
+        "altar",
+        "keeper",
+        "E04"
+      ]
     },
     "E03": {
       "rarity": "epic",
@@ -166,7 +275,16 @@
       "params": {
         "echo_dur_mult": 0.5,
         "echo_power_mult": 0.5
-      }
+      },
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss",
+        "boss_final",
+        "cave",
+        "altar",
+        "keeper",
+        "E04"
+      ]
     },
     "E04": {
       "rarity": "epic",
@@ -176,7 +294,16 @@
       "params": {
         "bosses_per_reward": 2,
         "offer_count": 3
-      }
+      },
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss",
+        "boss_final",
+        "cave",
+        "altar",
+        "keeper",
+        "E04"
+      ]
     },
     "E05": {
       "rarity": "epic",
@@ -185,7 +312,16 @@
       "desc_key": "artifact_E05_desc",
       "params": {
         "spark_icd_s": 2.0
-      }
+      },
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss",
+        "boss_final",
+        "cave",
+        "altar",
+        "keeper",
+        "E04"
+      ]
     },
     "L01": {
       "rarity": "legendary",
@@ -198,7 +334,13 @@
         "freeze_threshold_bonus": 1,
         "cold_threshold": 4,
         "cold_freeze_s": 1.0
-      }
+      },
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss_final",
+        "cave",
+        "keeper"
+      ]
     },
     "L02": {
       "rarity": "legendary",
@@ -207,7 +349,13 @@
       "desc_key": "artifact_L02_desc",
       "params": {
         "chill_cold_mult": 2
-      }
+      },
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss_final",
+        "cave",
+        "keeper"
+      ]
     },
     "L03": {
       "rarity": "legendary",
@@ -219,7 +367,13 @@
         "summon_damage_mult": 0.67,
         "summon_scale_mult": 0.85,
         "active_units_per_tower": 24
-      }
+      },
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss_final",
+        "cave",
+        "keeper"
+      ]
     },
     "L04": {
       "rarity": "legendary",
@@ -228,7 +382,13 @@
       "desc_key": "artifact_L04_desc",
       "params": {
         "share_stacks": true
-      }
+      },
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss_final",
+        "cave",
+        "keeper"
+      ]
     },
     "L05": {
       "rarity": "legendary",
@@ -238,7 +398,195 @@
       "params": {
         "garden_dur": 2.0,
         "garden_radius": 0.6
+      },
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss_final",
+        "cave",
+        "keeper"
+      ]
+    },
+    "S01": {
+      "rarity": "common",
+      "kind": "simple",
+      "name_key": "artifact_S01_name",
+      "desc_key": "artifact_S01_desc",
+      "params": {
+        "armory_kind": "tower",
+        "unlock_slots": 4
+      },
+      "sources": [
+        "boss",
+        "caravan",
+        "cave",
+        "E04"
+      ],
+      "icon": "icon_pa_harvest"
+    },
+    "S02": {
+      "rarity": "common",
+      "kind": "simple",
+      "name_key": "artifact_S02_name",
+      "desc_key": "artifact_S02_desc",
+      "params": {
+        "armory_kind": "passive",
+        "unlock_slots": 4
+      },
+      "sources": [
+        "boss",
+        "caravan",
+        "cave",
+        "E04"
+      ],
+      "icon": "icon_pa_harvest"
+    },
+    "S03": {
+      "rarity": "rare",
+      "kind": "simple",
+      "name_key": "artifact_S03_name",
+      "desc_key": "artifact_S03_desc",
+      "params": {
+        "inventory_unlock": 4,
+        "boss_stones_unlocked": 1
+      },
+      "sources": [
+        "boss",
+        "caravan",
+        "cave",
+        "E04",
+        "boss_final",
+        "altar"
+      ],
+      "icon": "icon_pa_harvest"
+    },
+    "S04": {
+      "rarity": "common",
+      "kind": "simple",
+      "name_key": "artifact_S04_name",
+      "desc_key": "artifact_S04_desc",
+      "params": {
+        "castle_hp_add": 3
+      },
+      "sources": [
+        "boss",
+        "caravan",
+        "cave",
+        "E04"
+      ],
+      "icon": "icon_pa_harvest"
+    },
+    "S05": {
+      "rarity": "rare",
+      "kind": "simple",
+      "name_key": "artifact_S05_name",
+      "desc_key": "artifact_S05_desc",
+      "params": {
+        "mana_regen_mult": 1.1
+      },
+      "sources": [
+        "boss",
+        "caravan",
+        "cave",
+        "E04",
+        "boss_final",
+        "altar"
+      ],
+      "icon": "icon_pa_harvest"
+    }
+  },
+  "sources": {
+    "boss": {
+      "offers": 3,
+      "weights": {
+        "common": 60,
+        "rare": 35,
+        "epic": 5,
+        "legendary": 0
+      },
+      "camps": [
+        3
+      ]
+    },
+    "boss_final": {
+      "offers": 3,
+      "weights": {
+        "common": 0,
+        "rare": 40,
+        "epic": 45,
+        "legendary": 15
+      },
+      "camps": [
+        6
+      ]
+    },
+    "caravan": {
+      "offers": 1,
+      "weights": {
+        "common": 70,
+        "rare": 30,
+        "epic": 0,
+        "legendary": 0
+      },
+      "reward_weight": 5
+    },
+    "cave": {
+      "offers": 1,
+      "by_depth": [
+        {
+          "common": 70,
+          "rare": 30
+        },
+        {
+          "common": 70,
+          "rare": 30
+        },
+        {
+          "rare": 60,
+          "epic": 40
+        },
+        {
+          "rare": 60,
+          "epic": 40
+        },
+        {
+          "epic": 70,
+          "legendary": 30
+        }
+      ]
+    },
+    "altar": {
+      "offers": 3,
+      "weights": {
+        "rare": 50,
+        "epic": 50
+      }
+    },
+    "keeper": {
+      "offers": 3,
+      "weights": {
+        "epic": 60,
+        "legendary": 40
+      }
+    },
+    "E04": {
+      "offers": 3,
+      "weights": {
+        "common": 60,
+        "rare": 30,
+        "epic": 10,
+        "legendary": 0
       }
     }
+  },
+  "rarity_luck": {
+    "order": [
+      "common",
+      "rare",
+      "epic",
+      "legendary"
+    ],
+    "transfer_per_luck": 0.1,
+    "max_transfer": 0.9,
+    "formula": "Each positive tier transfers min(luck * transfer_per_luck, max_transfer) of its ORIGINAL weight to the next originally positive tier; zero tiers stay locked."
   }
 }

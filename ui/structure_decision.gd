@@ -117,8 +117,8 @@ func refresh() -> void:
 	title_label.text = str(view.get("title", ""))
 	line_label.text = str(view.get("line", ""))
 	line_label.visible = not line_label.text.is_empty()
-	confirm_button.text = T.t("structure_confirm")
-	cancel_button.text = T.t("structure_cancel")
+	confirm_button.text = str(view.get("confirm_text", T.t("structure_confirm")))
+	cancel_button.text = str(view.get("cancel_text", T.t("structure_cancel")))
 	cancel_button.visible = bool(view.get("cancel", false))
 	for i: int in view.get("options", []).size():
 		var row: Dictionary = view.options[i]
@@ -126,6 +126,7 @@ func refresh() -> void:
 		option_grid.add_child(button)
 		options.append(button)
 	confirm_button.disabled = true
+	if options.size() == 1 and not options[0].disabled: _select(0)
 	visible = true
 	move_to_front()
 	_layout()

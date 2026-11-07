@@ -1034,3 +1034,39 @@ mekanik/economy verileri değiştirilmez.
   kotası üçlü grubu bütünüyle kabul/reddeder. Mevcut summonlarda can yoktur;
   bu görev can sistemi eklemez. GPU/FPS kabulü headless sözleşmesi kapsamında
   yürütülmez; birleştirme sonrası host ölçümüdür.
+
+### Kutsal Eser v2 — kaynaklar ve basit eserler (07 Kasım, artifacts_v2 çalışma kopyası)
+
+**Kullanıcı talebi uygulaması; sayılar provisional, denge onayı değildir.**
+`artifacts_v1.json.sources` her kaynağın teklif sayısını, nadirlik ağırlıklarını ve
+boss kamp numaralarını belirler. Mağara derinliği sıfır tabanlıdır; son kaynak
+satırı daha derin katlarda tekrarlanır. BA18'in mevcut mağara maliyetleri korunur.
+Yapılar artık yalnız ortak `artifacts.roll` API'sini kullanır. E04 ek ödülü ayrı
+veri havuzuyla sürer. Sahip olunan kimlikler ve aynı teklifte tekrarlar elenir;
+bir nadirliğin adayları tükenirse kalan açık nadirlikler yeniden normalize edilir.
+
+`rarity_luck` koşuya ait, varsayılan sıfır ve kayıtlıdır. Her açık kademenin
+**başlangıç** ağırlığından `min(luck * transfer_per_luck, max_transfer)` oranı bir
+üst açık kademeye bir kez aktarılır. Toplam ağırlık korunur; başlangıç ağırlığı
+sıfır olan kademe açılmaz. Şimdilik hiçbir içerik luck vermez.
+
+S01/S02 mevcut `armory_unlocked` tabanına sahiplik bonusu ekler; ayrı envanter
+oluşturmaz. Kullanılan hücreler bir eser değişiminde eşyaları silmez; yeni boş
+hücre kabulü mevcut `rune_store` üzerinden sınırlanır. S03 lanet kaydını silmeden
+envanter kilidini dengeler; envanter kilit laneti yoksa boss başına tek taş bonusu
+verir. S04 edinimde azami/mevcut sağlığı artırır; yükleme yeniden iyileştirmez.
+S05 pasif mana ve erken dalga gelirinde aynı katsayıyı kullanır. Bu beş eser
+Godot ekonomi/kapasite kapsamındadır; Python savaş referansına eklenmez.
+
+Eser Bekçisi normal tüccar akışını bozmayan ayrı seeded doğuş kontrolüyle,
+yalnız eser özelliği açıkken seçilir. Kaleye katılmaz, stok yenilemez; tek taş
+alışverişi veya ayrılma kalıcıdır. Dolu eser yuvasında ücret yalnız seçilen
+eski yuva değiştiğinde kesilir; bekleyen seçim ve teklif referansları kaydedilir.
+Bekçi fiyatı kendi veri tablosudur, mevcut C02 indirimini/lanet çarpanını kullanmaz.
+
+Oyuncu değişimi yalnız sekiz yuva doluyken mümkündür. Eser slotları taşınabilir
+item payload'u üretmez; satış/atım/değiş tokuş işlemi yoktur. `remove` yalnız
+mevcut test/feda altyapısı API'si olarak korunur; hiçbir oyuncu UI'sına bağlı
+değildir. İkonlar mevcut Penpot `icon_pa_harvest` ihracıdır; yeni sanat yoktur.
+`structures.artifacts.enabled` **false** kalır. Bu çalışma yalnız başsız kabul
+kapsamındadır; görsel/GPU kabulü veya denge ölçümü iddiası yoktur.

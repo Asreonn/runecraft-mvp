@@ -247,7 +247,7 @@ func _gui_input(ev: InputEvent) -> void:
 
 func _get_drag_data(_p: Vector2) -> Variant:
 	_table_click = false
-	if node == null or kind in ["shop", "pick"]:
+	if node == null or kind in ["shop", "pick", "artifact"]:
 		return null
 	if kind == "armory" and game.selected_body >= 0:
 		game.selected_body = -1

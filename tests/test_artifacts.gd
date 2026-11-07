@@ -22,7 +22,7 @@ func pack_offer(g, merchant: String, suffix: String = "0") -> Dictionary:
 func run(g, t) -> void:
 	t.context = "artifacts/data-api"
 	var a = g.artifacts
-	t.check(Artifacts.data().artifacts.size() == 22 and int(Artifacts.data().slots) == 8, "22 catalogue entries and eight runtime slots")
+	t.check(Artifacts.data().artifacts.size() == 27 and int(Artifacts.data().slots) == 8, "27 catalogue entries and eight runtime slots")
 	for id in Artifacts.data().artifacts:
 		var row: Dictionary = Artifacts.data().artifacts[id]
 		t.check(row.name_key == "artifact_%s_name" % id and row.desc_key == "artifact_%s_desc" % id, id + " uses locale keys only")

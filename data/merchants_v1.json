@@ -161,7 +161,7 @@
     "artifact_keeper": {
       "name_key": "merchant_artifact_keeper",
       "icon": "icon_pa_harvest",
-      "enabled": false,
+      "enabled": true,
       "product_mix": {
         "artifact": 1
       },
@@ -172,7 +172,7 @@
         1,
         1
       ],
-      "stock_size": 0,
+      "stock_size": 3,
       "restock": {
         "rule": "never",
         "waves": 0
@@ -180,7 +180,14 @@
       "price_modifiers": {
         "artifact": 1
       },
-      "pack_kinds": "all"
+      "pack_kinds": "all",
+      "requires_artifacts": true,
+      "spawn_chance": 0.06,
+      "recruitable": false,
+      "prices": {
+        "epic": 150,
+        "legendary": 300
+      }
     }
   }
 }

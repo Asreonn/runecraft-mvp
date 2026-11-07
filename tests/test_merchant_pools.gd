@@ -77,7 +77,7 @@ func run(g, t) -> void:
 		t.check(distribution_ok, str(archetype) + " rarity distribution matches data (3072 rolls)", str(bins))
 		print("POOL_SAMPLE %s %s" % [archetype, str(bins)])
 	g.seed_value = original_seed
-	t.check(not Pools.enabled_ids().has("artifact_keeper") and int(Pools.definition("artifact_keeper").stock_size) == 0, "artifact slot reserved without generating fake items")
+	t.check(not Pools.enabled_ids().has("artifact_keeper") and Pools.enabled_ids(true).has("artifact_keeper") and int(Pools.definition("artifact_keeper").stock_size) == 3, "keeper gated out of standard pools; enabled stock is three")
 	var residents: Array[String] = []
 	for archetype in Pools.enabled_ids():
 		var id: String = "resident_" + archetype

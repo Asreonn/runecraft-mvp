@@ -10,10 +10,11 @@ static func data() -> Dictionary:
 		_data = preload("res://scripts/data_override.gd").load_json("res://data/merchants_v1.json")
 	return _data
 
-static func enabled_ids() -> Array:
-	return data().archetypes.keys().filter(func(id): return data().archetypes[id].enabled)
+static func enabled_ids(include_artifacts: bool = false) -> Array:
+	return data().archetypes.keys().filter(func(id): return data().archetypes[id].enabled and (include_artifacts or not data().archetypes[id].get("requires_artifacts", false)))
 
-static func archetype(run_seed: int, id: String) -> String:
+static func archetype(run_seed: int, id: String, allow_keeper: bool = false) -> String:
+	if allow_keeper and bool(definition("artifact_keeper").enabled) and Towers.rng_for(run_seed, int(id.hash()), 89).randf() < float(definition("artifact_keeper").spawn_chance): return "artifact_keeper"
 	var ids := enabled_ids()
 	return str(ids[Towers.rng_for(run_seed, int(id.hash()), 71).randi_range(0, ids.size() - 1)])
 
@@ -59,6 +60,12 @@ static func kinds(cfg: Dictionary, rng: RandomNumberGenerator) -> Array[String]:
 
 static func roll(game, id: String, archetype_id: String, cycle: int = 0) -> Array:
 	var cfg := definition(archetype_id)
+	if archetype_id == "artifact_keeper":
+		var stock: Array = []
+		for aid in game.artifacts.roll("keeper"):
+			var rarity: String = str(preload("res://scripts/artifacts.gd").data().artifacts[aid].rarity)
+			stock.append({"id": "%s_artifact_%d" % [id, stock.size()], "type": "artifact", "artifact": aid, "sold": false, "currency": "stones", "price": int(cfg.prices[rarity])})
+		return stock
 	var rng := Towers.rng_for(game.seed_value, int(id.hash()) + cycle * 7919, 73)
 	var out := []
 	for kind in kinds(cfg, rng):
@@ -138,6 +145,7 @@ static func section_for(offer: Dictionary) -> String:
 	match str(offer.type):
 		"rune", "passive": return "rune"
 		"body": return "body"
+		"artifact": return "artifact"
 		"pack": return "tower_pack" if str(offer.pack.kind).begins_with("tower_") else "rune_pack"
 	return ""
 

@@ -94,9 +94,10 @@ func setup(h) -> void:
 	list.add_child(header)
 	# Four content categories. Packs share a row so the full castle catalogue
 	# remains readable at 100%; reading order is tower packs, then rune packs.
-	for kind in ["rune", "body"]:
-		var section := _section(kind, "runes" if kind == "rune" else "merchant_singles")
+	for kind in ["rune", "body", "artifact"]:
+		var section := _section(kind, "runes" if kind == "rune" else ("merchant_artifacts" if kind == "artifact" else "merchant_singles"))
 		list.add_child(section)
+	product_grids.artifact = _grid(product_sections.artifact, "ArtifactOffers", 3)
 	_rune_catalogue = hud.pages_ui.rune_shop()
 	# The category owns the heading; the catalogue supplies only its cards.
 	_rune_catalogue.get_child(0).hide()
@@ -136,7 +137,10 @@ func setup(h) -> void:
 		offers.add_child(section)
 		product_grids[kind] = _grid(section, kind, 3)
 	resized.connect(_layout_stock)
-	visibility_changed.connect(func(): if not visible: hud.hide_tip(hud.tip_owner))
+	visibility_changed.connect(func():
+		if not visible:
+			hud.hide_tip(hud.tip_owner)
+			if not hud.game.structures.is_open(): hud.game.merchants.leave(merchant_id))
 	refresh()
 
 func _section(kind: String, title_key: String) -> VBoxContainer:
@@ -170,7 +174,7 @@ func _live(grid: Node) -> Array:
 
 func visible_sections() -> Array[String]:
 	var result: Array[String] = []
-	for kind in ["rune", "body", "tower_pack", "rune_pack"]:
+	for kind in ["rune", "body", "tower_pack", "rune_pack", "artifact"]:
 		if product_sections[kind].visible:
 			result.append(kind)
 	return result
@@ -278,6 +282,7 @@ func cycle(step: int) -> void:
 func show_merchant(id: String, direction := 0) -> void:
 	if id == merchant_id and _shown_id == id:
 		return
+	if merchant_id != id: hud.game.merchants.leave(merchant_id)
 	merchant_id = id
 	_stock_signature = ""
 	refresh()
@@ -341,19 +346,20 @@ func refresh() -> void:
 	for section in _castle_sections:
 		section.visible = castle and str(section.get_meta("catalogue_kind", "")) in Pools.definition("castle").catalogue
 	var recruited: bool = ms.joined(merchant_id)
-	recruit_button.visible = not castle and not recruited
+	recruit_button.visible = not castle and not recruited and not ms.is_keeper(merchant_id)
 	recruit_button.text = T.t("merchant_recruit_price", {"n": ms.recruit_cost()})
 	var recruit_why: String = ms.recruit_reason(merchant_id)
 	recruit_button.disabled = recruit_why != ""
 	recruit_button.tooltip_text = T.t(recruit_why) if recruit_why != "" else ""
 	_identity_icon.texture = V8.tex(str(ms.identity(merchant_id).icon))
-	lifetime.text = T.t("v8_restock") if castle else T.t("merchant_restock_in", {"n": ms.restock_in(merchant_id)}) if recruited else ""
+	lifetime.tooltip_text = T.t("merchant_keeper_line") if ms.is_keeper(merchant_id) else ""
+	lifetime.text = T.t("merchant_keeper_short") if ms.is_keeper(merchant_id) else T.t("v8_restock") if castle else T.t("merchant_restock_in", {"n": ms.restock_in(merchant_id)}) if recruited else ""
 	var stock: Array = ms.offers_for(merchant_id)
 	for kind in product_sections:
 		product_sections[kind].get_node("Heading").text = T.t(str(product_sections[kind].get_meta("title_key")))
 		product_sections[kind].visible = (castle and kind in Pools.definition("castle").catalogue) or stock.any(func(o): return Pools.section_for(o) == kind)
 	for kind in product_grids:
-		product_grids[kind].visible = stock.any(func(o): return str(o.type) == kind if kind in ["rune", "body", "passive"] else Pools.section_for(o) == kind)
+		product_grids[kind].visible = stock.any(func(o): return str(o.type) == kind if kind in ["rune", "body", "passive", "artifact"] else Pools.section_for(o) == kind)
 	offers.visible = product_sections.tower_pack.visible or product_sections.rune_pack.visible
 	var signature := var_to_str([merchant_id, stock])
 	if signature != _stock_signature:
@@ -366,6 +372,13 @@ func refresh() -> void:
 		for offer in stock:
 			var id := str(offer.id)
 			var button: Button
+			if offer.type == "artifact":
+				button = HW.btn(preload("res://scripts/artifacts.gd").text(str(offer.artifact), "name") + "\n" + T.t("structure_stones_cost", {"n": ms.price_for(merchant_id, id)}), "btn", Vector2(140, 80), "", func(): ms.open_keeper(merchant_id))
+				button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+				button.tooltip_text = preload("res://scripts/artifacts.gd").text(str(offer.artifact), "desc")
+				product_grids.artifact.add_child(button)
+				buttons[id] = button
+				continue
 			if offer.type == "pack":
 				var tablet := PackView.new()
 				tablet.hud = hud
@@ -402,6 +415,9 @@ func refresh() -> void:
 	for offer in stock:
 		var button: Button = buttons[str(offer.id)]
 		var reason: String = ms.offer_reason(merchant_id, str(offer.id))
+		if offer.type == "artifact":
+			button.disabled = reason != ""
+			continue
 		button.card_face.set_price(ms.price_for(merchant_id, str(offer.id)))
 		button.disabled = reason != ""
 		if button.has_method("set_offer_state"):

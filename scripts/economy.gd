@@ -139,7 +139,7 @@ func _rate(lst: Array, window := 10.0) -> float:
 
 ## Mana per second shown to the player: passive regen + rune income over the last 10 s.
 func mana_rate() -> float:
-	return game.mana_regen + _rate(_income_log)
+	return game.effective_mana_regen() + _rate(_income_log)
 
 
 func tower_mana_rate(t) -> float:

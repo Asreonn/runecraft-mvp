@@ -63,10 +63,11 @@ static func _artifacts(hud, parent: Control) -> void:
 		var label: Label = preload("res://ui/style.gd").label("", 9)
 		label.name = "ArtifactName"
 		label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		label.offset_left = 4
+		label.offset_top = 25
+		label.offset_left = 2
 		label.offset_right = -4
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		label.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		label.clip_text = true
 		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -133,7 +134,7 @@ static func refresh(hud) -> void:
 	for kind in ["tower", "passive"]:
 		var grid: Container = hud.armory_grid.get_node(kind.capitalize() + "Cells")
 		var items: Array = towers if kind == "tower" else passives
-		var open: int = maxi(items.size(), int(g.armory_unlocked.get(kind, PER_KIND)))
+		var open: int = maxi(items.size(), g.armory_limit(kind))
 		var cells: Array = items.duplicate()
 		while cells.size() < mini(open, PER_KIND) and not empties.is_empty():
 			cells.append(empties.pop_front())
@@ -165,10 +166,12 @@ static func refresh(hud) -> void:
 			sl.locked = id.is_empty()
 			sl.mouse_filter = Control.MOUSE_FILTER_IGNORE if id.is_empty() else Control.MOUSE_FILTER_STOP
 			sl.set_meta("artifact_id", id)
+			sl.glyph = preload("res://ui/skin.gd").tex(str(preload("res://scripts/artifacts.gd").data().artifacts[id].icon)) if id != "" else null
+			sl.queue_redraw()
 			(sl.get_node("ArtifactName") as Label).text = preload("res://scripts/artifacts.gd").text(id, "name") if id != "" else ""
 		artifacts.visible = true                                # the fixed 80 % design always has its room
 	if hud.armory_count != null:
-		hud.armory_count.text = "%d / %d" % [g.armory.size() - g.armory.count(null), int(g.armory_unlocked.tower) + int(g.armory_unlocked.passive)]
+		hud.armory_count.text = "%d / %d" % [g.armory.size() - g.armory.count(null), g.armory_limit("tower") + g.armory_limit("passive")]
 	for cls in hud.tower_shop_slots:
 		var blocked: bool = g.buy_base_tower_reason(cls) != ""
 		hud.tower_shop_slots[cls].dim = blocked
