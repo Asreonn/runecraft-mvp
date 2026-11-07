@@ -4,6 +4,9 @@ extends Node3D
 
 const GLB := preload("res://scripts/glb.gd")
 
+## View-only enemy size (user 2026-11-07: enemies read too small next to towers/runes). Scales the model and its
+## HP/shield bars together; simulation, lanes, collision, range and targeting never read it.
+const VIEW_SCALE := 1.3
 const DEFAULT_TYPES := {
 	"normal":   {"glb": "units/enemy_normal.glb", "hp": 1.0, "speed": 1.0, "armor": 0.10, "stones": 1, "scale": 1.0,
 	             "scaling": {"hp": {"camp": 0.12, "wave": 0.0, "map": 1.6, "cap": 100000.0}, "speed": {"camp": 0.0, "cap": 3.5}, "armor": {"camp": 0.01, "cap": 0.50}, "control_resist": {"camp": 0.02, "cap": 0.60}}},
@@ -152,7 +155,7 @@ func setup(id: int, type: String, hp_base: float, curve: Curve3D, spec: Dictiona
 	support_next_at = -1.0
 	path = curve
 	model = GLB.instance(t.glb)
-	model.scale = Vector3.ONE * t.scale * preload("res://scripts/enemy_lanes.gd").MODEL_SCALE
+	model.scale = Vector3.ONE * t.scale * preload("res://scripts/enemy_lanes.gd").MODEL_SCALE * VIEW_SCALE
 	add_child(model)
 	for mi in model.find_children("*", "MeshInstance3D", true, false):
 		var m := mi as MeshInstance3D
@@ -169,12 +172,13 @@ func setup(id: int, type: String, hp_base: float, curve: Curve3D, spec: Dictiona
 
 
 func _make_bar() -> void:
-	var w := 0.12 if kind != "boss" else 0.20
-	var top := 0.30 if kind != "boss" else 0.54
+	var v := VIEW_SCALE
+	var w := (0.12 if kind != "boss" else 0.20) * v
+	var top := (0.30 if kind != "boss" else 0.54) * v
 	bar_home = top
 	hp_back = MeshInstance3D.new()
 	var qb := QuadMesh.new()
-	qb.size = Vector2(w + 0.025, 0.04)
+	qb.size = Vector2(w + 0.025 * v, 0.04 * v)
 	hp_back.mesh = qb
 	var mb := StandardMaterial3D.new()
 	mb.albedo_color = Color(0.1, 0.07, 0.06, 0.85)
@@ -188,7 +192,7 @@ func _make_bar() -> void:
 	add_child(hp_back)
 	hp_bar = MeshInstance3D.new()
 	var q := QuadMesh.new()
-	q.size = Vector2(w, 0.025)
+	q.size = Vector2(w, 0.025 * v)
 	hp_bar.mesh = q
 	bar_w = w
 	var m := StandardMaterial3D.new()
@@ -206,7 +210,7 @@ func _make_bar() -> void:
 	if max_shield > 0.0:
 		shield_bar = MeshInstance3D.new()
 		var qs := QuadMesh.new()
-		qs.size = Vector2(w, 0.015)
+		qs.size = Vector2(w, 0.015 * v)
 		shield_bar.mesh = qs
 		var ms := StandardMaterial3D.new()
 		ms.albedo_color = Color("#5dade2")
@@ -215,7 +219,7 @@ func _make_bar() -> void:
 		ms.no_depth_test = true
 		ms.render_priority = 3
 		shield_bar.material_override = ms
-		shield_bar.position = Vector3(0, top + 0.03, 0)
+		shield_bar.position = Vector3(0, top + 0.03 * v, 0)
 		add_child(shield_bar)
 		shield_bar.visible = false
 
