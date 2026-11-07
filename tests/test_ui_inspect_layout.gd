@@ -48,7 +48,7 @@ func run(g, t) -> void:
 		await _settle(t)
 		for lang: String in ["en", "tr"]:
 			T.load_lang(lang)
-			for mode: String in ["cave", "altar", "caravan", "runestone", "tribe", "seraph", "receipt", "long_receipt", "reveal", "artifact", "replace", "keeper"]:
+			for mode: String in ["cave", "altar", "caravan", "runestone", "tribe", "seraph", "receipt", "long_receipt", "reveal", "artifact", "artifact_single", "replace", "keeper"]:
 				t.context = "ui_inspect_layout/%dx%d/%s/%s" % [physical.x, physical.y, lang, mode]
 				var d: Dictionary
 				match mode:
@@ -57,6 +57,7 @@ func run(g, t) -> void:
 					"long_receipt": d = {"mode": "receipt", "poi": ids.caravan, "lines": Array((T.t("structure_line_caravan") + "\n").repeat(35).split("\n"))}
 					"reveal": d = {"mode": "reveal", "offers": [ids.cave, ids.altar, ids.tribe]}
 					"artifact": d = {"mode": "artifact", "ids": spare, "source": "cave", "phase": "pick"}
+					"artifact_single": d = {"mode": "artifact", "ids": spare.slice(0, 1), "source": "cave", "phase": "pick"}
 					"replace": d = {"mode": "artifact", "ids": spare, "source": "cave", "phase": "replace", "picked": spare[0]}
 					"keeper": d = {"mode": "artifact", "ids": stock.map(func(o): return o.artifact), "merchant": "layout-keeper", "offer_ids": stock.map(func(o): return o.id), "phase": "pick"}
 					_: d = {"mode": "structure", "poi": ids[mode]}

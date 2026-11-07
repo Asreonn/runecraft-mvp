@@ -258,7 +258,9 @@ func run(g, t) -> void:
 	for n in g.get_children():
 		if n is DirectionalLight3D: sun = n
 	t.check((-sun.basis.z).y < 0.0, "sun travels down: soil cannot shadow surface")
-	t.check(sun.shadow_enabled and sun.directional_shadow_max_distance == 90.0, "sun shadows/distance preserved")
+	# Visual v1 can concentrate cascades, but the far edge at maximum zoom must still receive shadows.
+	t.check(sun.shadow_enabled and sun.directional_shadow_max_distance >= g.cam_rig.distance + g.cam_rig.max_size * 0.5 and sun.directional_shadow_max_distance <= 90.0, "sun shadows cover maximum view without extending old distance budget")
+	t.check(sun.directional_shadow_mode == DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS, "single sun uses two shadow cascades")
 	t.check(g.world_rt.probe._marker.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF, "wisp marker never casts")
 	g.vfx.particles(Vector3.ZERO, Color.WHITE, Color.GRAY, 2)
 	g.vfx.mark(g.wb.castle_node, 0.4, 0.2)

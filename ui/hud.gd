@@ -393,6 +393,7 @@ func _intro() -> void:
 			var off: Vector2 = c.get_meta("slide", Vector2(0, 24))
 			c.modulate.a = 0.0
 			var tw := create_tween().set_parallel(true)
+			if c == tower_card: c.set_meta("intro_tween", tw)
 			tw.tween_property(c, "modulate:a", 1.0, 0.45).set_delay(0.08 * i)
 			# slide by the anchor-relative offsets, never by `position`: assigning position bakes the parent size of that
 			# moment into the offsets, and a later window resize then left anchored panels (the tower card) off screen

@@ -6,7 +6,7 @@ const GLB := preload("res://scripts/glb.gd")
 
 ## View-only enemy size (user 2026-11-07: enemies read too small next to towers/runes). Scales the model and its
 ## HP/shield bars together; simulation, lanes, collision, range and targeting never read it.
-const VIEW_SCALE := 1.3
+const VIEW_SCALE := 1.6
 const DEFAULT_TYPES := {
 	"normal":   {"glb": "units/enemy_normal.glb", "hp": 1.0, "speed": 1.0, "armor": 0.10, "stones": 1, "scale": 1.0,
 	             "scaling": {"hp": {"camp": 0.12, "wave": 0.0, "map": 1.6, "cap": 100000.0}, "speed": {"camp": 0.0, "cap": 3.5}, "armor": {"camp": 0.01, "cap": 0.50}, "control_resist": {"camp": 0.02, "cap": 0.60}}},
@@ -328,7 +328,7 @@ func refresh_visual(now: float, dt: float) -> void:
 	if now < frozen_until:
 		tint = Color(0.6, 0.85, 1.0); energy = 0.9
 	elif has("burn"):
-		tint = Color(1.0, 0.45, 0.15); energy = 0.35 + 0.25 * sin(now * 18.0)
+		tint = Color(1.0, 0.45, 0.15); energy = 0.35 + 0.12 * sin(now * 10.0)
 	elif has("poison"):
 		tint = Color(0.45, 0.95, 0.3); energy = 0.3
 	elif has("slow") or has("wet"):

@@ -38,6 +38,7 @@ var _zoom_cursor: Vector2 = Vector2.ZERO
 var _dragging: bool = false
 var _drag_world: Vector3 = Vector3.ZERO
 var _drag_cursor: Vector2 = Vector2.ZERO
+var impulse := preload("res://scripts/camera_impulse.gd").new()
 
 # A small inward numerical guard, in world units, against ray rounding at edges.
 const FIT_GUARD: float = 0.0001
@@ -68,6 +69,7 @@ func setup(cam: Camera3D, bounds: Rect2, target: Vector3, size: float) -> void:
 	_focusing = false
 	_dragging = false
 	_zoom_anchored = false
+	impulse.clear()
 	yaw_index = posmod(yaw_index, 4)
 	_wanted_size = _limit_wanted_size(size)
 	_yaw_goal = _yaw_of(yaw_index)
@@ -129,6 +131,7 @@ func _process(dt: float) -> void:
 	var real_dt: float = dt / Engine.time_scale if Engine.time_scale > 0.0 else float(Performance.get_monitor(Performance.TIME_PROCESS))
 	if real_dt <= 0.0 or not is_finite(real_dt):
 		real_dt = 1.0 / 60.0
+	impulse.step(real_dt)
 	if _rotating:
 		_rotate_elapsed += real_dt
 		var t: float = clampf(_rotate_elapsed / maxf(rotate_time, 0.000001), 0.0, 1.0)
@@ -293,9 +296,18 @@ func _fit_size() -> float:
 
 
 func _write_camera() -> void:
-	global_position = _target
 	var view_basis: Basis = Basis(Vector3.UP, _yaw) * Basis(Vector3.RIGHT, -_pitch())
-	_cam.global_transform = Transform3D(view_basis, _target + view_basis.z * distance)
+	# Translate on the ground, then clamp the entire footprint again. No tilt/zoom or target drift.
+	var offset: Vector2 = impulse.offset() * _cam.size
+	var right := Vector3(cos(_yaw), 0.0, -sin(_yaw))
+	var up := Vector3(-sin(_yaw), 0.0, -cos(_yaw))
+	var view_target := _clamp_point(_target + right * offset.x + up * offset.y, _cam.size)
+	global_position = view_target
+	_cam.global_transform = Transform3D(view_basis, view_target + view_basis.z * distance)
+
+
+func impact(amount: float) -> void:
+	impulse.request(amount)
 
 
 ## The view stays inside the world bounds (map + apron); overscroll > 0 would let it pass the edges:

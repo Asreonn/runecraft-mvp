@@ -1093,3 +1093,33 @@ tek dikey alanda kayar ve onay/iptal görünür kalır. Yeni sanat veya mekanik,
 ekonomi, ödül, kayıt biçimi değişikliği yoktur. Başsız Control geometrisi gerçek
 GPU görünümü kabulü değildir; beş çözünürlükte görsel inceleme Claude'a kalır.
 Kesin doğrulama sayıları görev klasörünün `REPORT.md` dosyasındadır.
+
+### Visual v1 — sunum adayı ve görsel kabul sınırı (07 Kasım)
+
+**Uygulama adayı, GPU/görsel onay değil.** Düşmanın yalnız modeli ve HP/kalkan
+barı ölçeği 1,3 → **1,6**; şerit yarıçapları, seçme/hedefleme, hız, can, dalga ve
+denge verileri değişmez. 1,5/1,6/1,8 karşılaştırma kareleri ve gerçek W25 ordusunda
+AABB/projeksiyon ölçümü test araçlarında hazırdır; görünüş seçiminin kesin kabulü
+host kare incelemesine aittir.
+
+Tek güneş −48°/−22°, enerji 0,58; soğuk ortam 0,24; iki gölge kademesi, mesafe
+85 (maksimum görünüm için gereken 80'in üstü, önceki 90'ın altı), normal bias 0,6.
+Yeni dinamik ışık/post-process katmanı yoktur; GL Compatibility yolu korunur.
+Bu değerler ölçülmüş iGPU performansı veya onaylı sanat olarak sunulmaz.
+
+Kale hasarı ve büyük gerçek alan darbeleri kısa zemin düzlemi ötelemesi ister:
+0,24 sn, en çok görünüm boyunun %0,25'i, 0,35 sn yeniden tetikleme sınırı. Pitch,
+yaw, zoom ve kalıcı odak değişmez; bütün kamera ayak izi dünya sınırında yeniden
+sınırlanır. EN/TR **Kamera efektleri** ayarı hareketi hemen temizler ve kaydeder.
+Sunum saati ve deterministik sinüs kullanılır; oyun RNG'si tüketilmez.
+
+Temas/ölüm/durum parlamaları mevcut Penpot VFX dokularını ve element renklerini
+kullanır. Geçici mesh/parçacık havuzları ve kozmetik üst sınırlar yoğun savaşta
+yükü sınırlar; mermi uçuş/hasar geri çağrıları atılmaz. Eski `flash()` RNG tüketimi
+aynı tohum sonuçlarını korumak için değiştirilmez. Giriş animasyonu sırasında
+kamp/düşman seçimi, eski kule yüksekliği tween'ini iptal eder; metin kaydırması
+yeniden başa dönmez. Sanat, onaylı voxel/model, kayıt şeması ve mekanikler korunur.
+
+Başsız geometri, havuz, callback ve kamera kontrolleri GPU görünümü değildir.
+Beş boyut × EN/TR × UI/dünya, önce/sonra karelerinin **açılarak incelenmesi** ve
+iGPU/dGPU gerçek frame-time kabulü host kapısıdır. Kesin sonuçlar `work/visual_v1/REPORT.md`.

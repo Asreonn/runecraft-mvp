@@ -692,6 +692,7 @@
     "sell_refund": "Sell  +{n} ◆",
     "set_cam_speed": "Camera speed",
     "set_edge_pan": "Edge scrolling",
+    "set_camera_effects": "Camera effects",
     "set_fullscreen": "Fullscreen",
     "set_language": "Language",
     "set_language_note": "applies on restart",

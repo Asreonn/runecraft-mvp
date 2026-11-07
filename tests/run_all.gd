@@ -55,7 +55,7 @@ func invoke(obj: Object, method: String, args: Array = []) -> Variant:
 		return null
 	return obj.callv(method, args)
 
-func fresh_game() -> Node:
+func fresh_game(freeze_simulation: bool = false) -> Node:
 	if is_instance_valid(scene):
 		root.remove_child(scene)
 		scene.free()
@@ -67,6 +67,10 @@ func fresh_game() -> Node:
 		return null
 	scene = packed.instantiate()
 	root.add_child(scene) # _ready runs synchronously here for this scene.
+	# Replay tools must stop the game before the first awaited engine frame.
+	if freeze_simulation:
+		scene.set_process(false)
+		scene.set_physics_process(false)
 	current_scene = scene
 	await process_frame
 	game = null

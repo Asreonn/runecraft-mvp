@@ -36,6 +36,14 @@ func refresh() -> void:
 	visible = is_instance_valid(enemy) or camp
 	game.hud.card_ui.content.visible = is_instance_valid(game.selected_tower) and not visible
 	game.hud.tower_card.visible = visible or game.hud.card_ui.content.visible
+	# Selecting during the entrance slide must not let the old tower-height tween collapse this body
+	# on every frame (that also resets the ScrollContainer to the first line).
+	if visible and game.hud.tower_card.has_meta("intro_tween"):
+		var intro: Tween = game.hud.tower_card.get_meta("intro_tween")
+		if intro != null and intro.is_valid(): intro.kill()
+		game.hud.tower_card.remove_meta("intro_tween")
+		game.hud.tower_card.modulate.a = 1.0
+		game.hud.tower_card.offset_bottom = -24.0
 	# Keep the existing frame and bottom-left anchor; taller text bodies scroll within its safe interior.
 	game.hud.tower_card.offset_top = -324.0 if visible else -206.0
 	if not visible:

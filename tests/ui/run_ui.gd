@@ -55,6 +55,12 @@ func _ui_run() -> void:
 	await _craft_qol_checks(g)
 	await _merchant_checks(g, vp)
 	await preload("res://tests/test_crafting_v3_ui.gd").new().run(g, self)
+	# Fresh state: preceding drag/craft checks intentionally leave modals and inventory changed.
+	g = await fresh_game()
+	preload("res://ui/i18n.gd").load_lang(lang)
+	await preload("res://tests/fixtures/visual_scenarios.gd").inspectors(g, self, _shot)
+	await preload("res://tests/fixtures/visual_scenarios.gd").decisions(g, self, _shot)
+	await preload("res://tests/fixtures/visual_scenarios.gd").settings(g, self, _shot)
 	_done()
 
 
@@ -76,7 +82,7 @@ func _shot(name: String) -> void:
 		return
 	await RenderingServer.frame_post_draw
 	_shot_n += 1
-	root.get_texture().get_image().save_png("%s/%02d_%s.png" % [shots, _shot_n, name])
+	check(root.get_texture().get_image().save_png("%s/%02d_%s.png" % [shots, _shot_n, name]) == OK, "capture saved: " + name)
 
 
 # ------------------------------------------------------------------ synthetic mouse

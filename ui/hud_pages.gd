@@ -73,6 +73,7 @@ func _menu_page(content: Rect2) -> Control:
 	hud.settings_box.add_child(_toggle(T.t("set_numbers"), "numbers"))
 	hud.settings_box.add_child(_toggle(T.t("set_fullscreen"), "fullscreen"))
 	hud.settings_box.add_child(_toggle(T.t("set_edge_pan"), "edge_pan"))
+	hud.settings_box.add_child(_toggle(T.t("set_camera_effects"), "camera_effects"))
 	hud.settings_box.add_child(_toggle(T.t("set_show_fps"), "show_fps"))
 	var fh := HBoxContainer.new()
 	fh.add_child(S.label(T.t("set_max_fps"), 14, S.TEXT, "medium"))

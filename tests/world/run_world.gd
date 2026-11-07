@@ -62,6 +62,8 @@ func _world_run() -> void:
 	await _save_checks(g, rt)
 	if shots != "":
 		await _wave_shots()
+		g = await fresh_game()
+		await preload("res://tests/fixtures/visual_world.gd").captures(g, self, _shot)
 	_done()
 
 
@@ -106,7 +108,7 @@ func _shot(name: String) -> void:
 		return
 	await RenderingServer.frame_post_draw
 	_shot_n += 1
-	root.get_texture().get_image().save_png("%s/%02d_%s.png" % [ProjectSettings.globalize_path(shots), _shot_n, name])
+	check(root.get_texture().get_image().save_png("%s/%02d_%s.png" % [ProjectSettings.globalize_path(shots), _shot_n, name]) == OK, "capture saved: " + name)
 
 
 func _sim(g, seconds: float, step := 0.1) -> void:

@@ -129,7 +129,7 @@ var drop_tower = null                   # tower under the cursor while a rune is
 var drop_ghost: Node3D
 var drop_ghost_key := ""
 var args := {}
-var settings := {"lang": "en", "numbers": true, "fullscreen": false, "cam_speed": 1.0, "edge_pan": false,
+var settings := {"lang": "en", "numbers": true, "fullscreen": false, "cam_speed": 1.0, "edge_pan": false, "camera_effects": true,
 	"max_fps": "vsync", "show_fps": false, "panel_collapsed": true}
 ## Frame-rate limit choices (Menu → Settings): "vsync" = the monitor's rate; a number = that cap with vsync off
 ## (lower input delay); "0" = unlimited.
@@ -273,12 +273,15 @@ func _build_world(prepared: Dictionary = {}) -> void:
 
 func _setup_env() -> void:
 	var sun := DirectionalLight3D.new()
-	sun.rotation_degrees = Vector3(-52, -38, 0)
-	sun.light_energy = float(args.get("sun", "0.42"))
+	sun.rotation_degrees = Vector3(-48, -22, 0)
+	sun.light_energy = float(args.get("sun", "0.58"))
 	sun.light_color = Color(1.0, 0.95, 0.86)
 	sun.shadow_enabled = true
 	sun.shadow_bias = 0.03
-	sun.directional_shadow_max_distance = 90.0
+	sun.shadow_normal_bias = 0.6
+	# One sun, two cascades; shorter reach concentrates the existing shadow budget on voxel bodies.
+	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+	sun.directional_shadow_max_distance = 85.0
 	add_child(sun)
 	var we := WorldEnvironment.new()
 	var env := Environment.new()
@@ -286,7 +289,7 @@ func _setup_env() -> void:
 	env.background_color = Color("#0E1410")
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = Color("#DDE6F0")
-	env.ambient_light_energy = float(args.get("amb", "0.18"))
+	env.ambient_light_energy = float(args.get("amb", "0.24"))
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	env.tonemap_exposure = float(args.get("exp", "1.0"))
 	env.tonemap_white = 6.0
@@ -502,7 +505,7 @@ func _cleanup_dead() -> void:
 			combat.remove_field_enemy(e, "leaked" if e.leaked else "died")
 			enemies.erase(e)
 			if not e.leaked:
-				vfx.particles(e.global_position + Vector3(0, 0.4, 0), Color(1, 0.9, 0.8), Color(0.6, 0.25, 0.25), 18, 2.6, 0.1, 0.5)
+				vfx.death(e)
 				var tw: Tween = e.create_tween()
 				tw.tween_property(e, "scale", Vector3(1.3, 0.2, 1.3), 0.14)
 				tw.tween_callback(e.queue_free)
@@ -518,6 +521,7 @@ func _leak(e) -> void:
 	if sandbox:                               # tools/sandbox.gd: the castle never falls
 		return
 	castle_hp -= 2 if e.kind == "boss" else 1
+	cam_rig.impact(0.85 if e.kind == "boss" else 0.35)
 	vfx.particles(wb.castle_pos + Vector3(0, 1.2, 0), Color(1, 0.6, 0.5), Color(0.8, 0.2, 0.2), 20, 3.0, 0.1, 0.6)
 	if castle_hp <= 0:
 		castle_hp = 0
@@ -1381,6 +1385,7 @@ func _apply_settings() -> void:
 	if cam_rig:
 		cam_rig.pan_speed = 1.15 * float(settings.get("cam_speed", 1.0))
 		cam_rig.edge_margin = 24.0 if settings.get("edge_pan", false) else 0.0
+		cam_rig.impulse.enabled = bool(settings.get("camera_effects", true))
 	if DisplayServer.get_name() != "headless" and not args.has("shots"):
 		var mf := str(settings.get("max_fps", "vsync"))
 		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if mf == "vsync" else DisplayServer.VSYNC_DISABLED)

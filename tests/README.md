@@ -205,5 +205,58 @@ visible actor picking, live effective stats/status expiry and death/leak/free/lo
 selection cleanup in EN/TR. `test_ui_inspect_layout.gd` measures all 12 structure
 decision views in EN/TR at the same five viewports as `rendered.sh`, including
 long altar/receipt lists, clipped scrolling and the shared inspector frame.
-Its 120 decision measurements go to `tests/artifacts/ui-inspect/geometry.json`.
+Its 130 decision measurements (including a single artifact offer) go to `tests/artifacts/ui-inspect/geometry.json`.
 These are headless Control geometry tests; GPU appearance remains a host gate.
+
+## Visual v1 coverage and comparisons
+
+`rendered.sh` now runs **20 serial runs**: UI and world, EN/TR, at all five sizes.
+It requires the shared external Godot lock. Output is under
+`tests/artifacts/visual_v1/{ui,world}-SIZE-LANG/`; the wrapper returns **77 / HOST_GATE**
+when no DRM render device exists, and never substitutes dummy-renderer screenshots.
+
+UI captures use `fixtures/visual_scenarios.gd`: tower → clicked camp → clicked enemy
+in a real lane-admitted W25 army (at least 36 actors, live burn/HP), inspector scroll
+ends, cave/altar/caravan/runestone/tribe, Seraph, receipt/long receipt, reveal,
+three-artifact/single-artifact offers, eight-slot replacement and Artifact Keeper.
+Every new view checks frame/action bounds, complete wrapped label lines and scroll
+reachability before saving. Camera-effects-off settings are also captured.
+`test_visual_coverage.gd` exercises the same scenarios without claiming rendered QA.
+`test_visual_v1.gd` checks impulse bounds/settling/settings and bounded cosmetic pools,
+including exactly-once projectile delivery under saturated cosmetic admission.
+`test_visual_qa.gd` runs the shared world capture assertions at all five actual
+viewport aspects, including the portrait castle near view. It also checks that
+`fresh_game(true)` freezes simulation before its first awaited engine frame.
+
+World captures use `fixtures/visual_world.gd`: seed/camera-matched castle and camp
+contexts at size 14/30 (`*_near_before/after`, `*_far_before/after`), scale 1.5/1.6/1.8,
+element/freeze comparisons (`*_effects_before/after`) and calm/impulse/recovered
+camera frames. Before-VFX source is retained in
+`tests/artifacts/visual_v1/baseline/vfx.gd`; preserve that task artifact for host QA.
+`scale-en.json` / `scale-tr.json` report conservative world AABB overlaps and
+projected sizes in the real W25 inspector fixture. An AABB overlap is a diagnostic,
+not proof that visible voxel geometry intersects or that the art is readable.
+
+For serial GPU timing **after** rendered acceptance, run `bash tools/visual_v1_perf.sh`
+under the same lock. It measures the real W25 replay before/after (120 warmup + 780
+measured frames each), records wall frame time separately from CPU time, adapter,
+peak crowd and exact outcome hashes in `visual_v1/render-perf.json`. Run separately
+on iGPU and dGPU, retaining both files. There are no measured GPU numbers on a
+host without DRM. Ordinary CPU replay data must never be presented as GPU FPS.
+
+The replay precompiles baseline VFX before creating either scene, seeds before
+setup, then freezes the scene before engine frames can advance simulation.
+On a host without DRM, the same 900-step loop can verify exact before/after
+simulation traces under the shared lock, timeout and `nice`:
+
+```bash
+flock /home/asreonn/uwu/Scripts/games/godot/project-TD/work/locks/godot.lock timeout 270 nice -n 10 \
+  env XDG_DATA_HOME="$PWD/tests/artifacts/xdg-data" \
+  XDG_CONFIG_HOME="$PWD/tests/artifacts/xdg-config" \
+  XDG_CACHE_HOME="$PWD/tests/artifacts/xdg-cache" \
+  godot --headless --path . --log-file "$PWD/tests/artifacts/visual_v1/replay-engine.log" \
+  --script res://tools/visual_v1_perf.gd -- --verify-only --seed 3
+```
+
+This writes `visual_v1/perf-replay-verification.json`, with no FPS/frame-time
+claims, and preserves the separate host GPU measurement file.

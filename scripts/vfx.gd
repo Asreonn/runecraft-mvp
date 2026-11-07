@@ -10,6 +10,13 @@ const BURST_SCALE := 0.06
 const beam_width := 0.26 * CONTACT_SCALE
 const trail_width := 0.24 * CONTACT_SCALE
 const TRAIL_LENGTH := 0.8 * CONTACT_SCALE
+# Cosmetic admission only. Movers and their gameplay callbacks are never dropped.
+const MAX_EMITTERS := 32
+const MAX_PARTICLES := 24
+const MAX_COSMETICS := 192
+const MAX_POOL := 64
+const MAX_LINKS := 96
+const MAX_FLOATERS := 64
 
 static func hit_point(e) -> Vector3:
 	return e.global_position + Vector3(0, (0.78 if e.kind == "boss" else 0.45) * CONTACT_SCALE, 0)
@@ -27,6 +34,42 @@ var numbers: Dictionary = {}    # enemy id -> {amount, el, t}
 var floaters: Array = []
 var field_nodes: Dictionary = {}
 var rng := RandomNumberGenerator.new()
+var _mesh_pool: Dictionary = {"sprite": [], "pop": []}
+var _particle_pool: Array[CPUParticles3D] = []
+var _emitter_count := 0
+
+
+func _take_mesh(kind: String) -> MeshInstance3D:
+	if fx.size() >= MAX_COSMETICS: return null
+	var pool: Array = _mesh_pool[kind]
+	var mi: MeshInstance3D
+	if pool.is_empty():
+		mi = MeshInstance3D.new()
+		mi.mesh = QuadMesh.new() if kind == "sprite" else BoxMesh.new()
+		mi.material_override = add_mat(Color.WHITE).duplicate()
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(mi)
+	else:
+		mi = pool.pop_back()
+	mi.transform = Transform3D.IDENTITY
+	mi.visible = true
+	return mi
+
+
+func _release_fx(record: Dictionary) -> void:
+	var n = record.node
+	if n is CPUParticles3D:
+		_emitter_count -= 1
+		n.emitting = false
+		n.visible = false
+		if _particle_pool.size() < MAX_EMITTERS: _particle_pool.append(n)
+		else: n.queue_free()
+	elif record.kind in ["sprite", "pop"] and n.get_parent() == self:
+		n.visible = false
+		if _mesh_pool.sprite.size() + _mesh_pool.pop.size() < MAX_POOL: _mesh_pool[record.kind].append(n)
+		else: n.queue_free()
+	else:
+		n.queue_free()
 
 
 func setup(g, camera: Camera3D) -> void:
@@ -83,18 +126,28 @@ func cube(size: float, m: Material) -> MeshInstance3D:
 
 
 func particles(at: Vector3, c1: Color, c2: Color, amount := 16, vel := 2.2, size := 0.08, life := 0.5, gravity := -5.0, spread := 180.0, dir := Vector3.UP) -> void:
-	var e := CPUParticles3D.new()
-	e.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	var m := StandardMaterial3D.new()
-	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	m.vertex_color_use_as_albedo = true
-	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	m.albedo_color = Color(1.4, 1.4, 1.4)
-	var bm := BoxMesh.new()
+	if _emitter_count >= MAX_EMITTERS or fx.size() >= MAX_COSMETICS: return
+	var e: CPUParticles3D
+	if _particle_pool.is_empty():
+		e = CPUParticles3D.new()
+		e.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var m := StandardMaterial3D.new()
+		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		m.vertex_color_use_as_albedo = true
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		m.albedo_color = Color(1.15, 1.15, 1.15)
+		e.mesh = BoxMesh.new()
+		e.mesh.material = m
+		var sc := Curve.new()
+		sc.add_point(Vector2(0, 1)); sc.add_point(Vector2(1, 0.1))
+		e.scale_amount_curve = sc
+		e.color_ramp = Gradient.new()
+		add_child(e)
+	else:
+		e = _particle_pool.pop_back()
+	var bm := e.mesh as BoxMesh
 	bm.size = Vector3.ONE * size
-	bm.material = m
-	e.mesh = bm
-	e.amount = amount
+	e.amount = clampi(amount, 1, MAX_PARTICLES)
 	e.lifetime = life
 	e.one_shot = true
 	e.explosiveness = 0.95
@@ -106,17 +159,17 @@ func particles(at: Vector3, c1: Color, c2: Color, amount := 16, vel := 2.2, size
 	e.gravity = Vector3(0, gravity, 0)
 	e.angular_velocity_min = -200
 	e.angular_velocity_max = 200
-	var sc := Curve.new()
-	sc.add_point(Vector2(0, 1)); sc.add_point(Vector2(1, 0.1))
-	e.scale_amount_curve = sc
-	var g := Gradient.new()
+	var g: Gradient = e.color_ramp
 	var c3 := c2; c3.a = 0.0
 	g.colors = PackedColorArray([c1, c2, c3])
 	g.offsets = PackedFloat32Array([0.0, 0.5, 1.0])
 	e.color_ramp = g
 	e.position = at
-	add_child(e)
+	e.visible = true
+	e.speed_scale = maxf(game.time_mult(), 0.0001)
+	e.restart()
 	e.emitting = true
+	_emitter_count += 1
 	fx.append({"node": e, "age": 0.0, "life": life + 0.2, "kind": "free"})
 
 
@@ -140,10 +193,12 @@ func ring(at: Vector3, c: Color, radius: float, life := 0.45) -> void:
 ## Hit flash: a voxel cube core plus a billboard glow + spark sprite (Penpot exports rcui / vfx_glow, vfx_spark).
 func flash(at: Vector3, c: Color, size := 0.5, life := 0.14) -> void:
 	size *= BURST_SCALE
-	var mi := cube(size * 0.6, add_mat(c, 0.9).duplicate())
-	mi.position = at
-	add_child(mi)
-	fx.append({"node": mi, "age": 0.0, "life": life, "kind": "pop", "mat": mi.material_override})
+	var mi := _take_mesh("pop")
+	if mi != null:
+		(mi.mesh as BoxMesh).size = Vector3.ONE * size * 0.6
+		mi.material_override.albedo_color = Color(c, 0.9)
+		mi.position = at
+		fx.append({"node": mi, "age": 0.0, "life": life, "kind": "pop", "mat": mi.material_override})
 	sprite(at, "vfx_glow", c, size * 2.4, life * 1.6)
 	sprite(at, "vfx_spark", c.lerp(Color.WHITE, 0.4), size * 1.6, life * 1.3, randf() * TAU)
 
@@ -159,11 +214,11 @@ func _vfx_tex(name: String) -> Texture2D:
 
 ## Additive billboard sprite that pops and fades (also used for impact rings on the ground when flat = true).
 func sprite(at: Vector3, tex_name: String, c: Color, size: float, life: float, rot := 0.0, flat := false) -> void:
-	var mi := MeshInstance3D.new()
-	var q := QuadMesh.new()
+	var mi := _take_mesh("sprite")
+	if mi == null: return
+	var q := mi.mesh as QuadMesh
 	q.size = Vector2(size, size)
-	mi.mesh = q
-	var m := StandardMaterial3D.new()
+	var m := mi.material_override as StandardMaterial3D
 	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
@@ -171,16 +226,12 @@ func sprite(at: Vector3, tex_name: String, c: Color, size: float, life: float, r
 	m.albedo_color = Color(c.r, c.g, c.b, 1.0)
 	m.cull_mode = BaseMaterial3D.CULL_DISABLED
 	m.no_depth_test = not flat
-	if not flat:
-		m.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
-	mi.material_override = m
-	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	m.billboard_mode = BaseMaterial3D.BILLBOARD_DISABLED if flat else BaseMaterial3D.BILLBOARD_ENABLED
 	mi.position = at
 	if flat:
 		mi.rotation = Vector3(-PI * 0.5, rot, 0)
 	else:
 		mi.rotation.z = rot
-	add_child(mi)
 	fx.append({"node": mi, "age": 0.0, "life": life, "kind": "sprite", "mat": m, "flat": flat})
 
 
@@ -203,12 +254,14 @@ func projectile(from: Vector3, target, el: String, rune_id: String, cb: Callable
 
 
 func beam(a: Vector3, b: Vector3, el: String) -> void:
-	links.append({"kind": "beam", "a": a, "b": b, "age": 0.0, "life": 0.18, "c": col(el), "hot": col(el, "hot")})
+	if links.size() < MAX_LINKS:
+		links.append({"kind": "beam", "a": a, "b": b, "age": 0.0, "life": 0.18, "c": col(el), "hot": col(el, "hot")})
 	flash(b, col(el, "hot"), 0.35, 0.12)
 	enemy_particles(b, col(el, "hot"), col(el), 8, 2.0, 0.06, 0.35)
 
 
 func link(a: Vector3, b: Vector3, el: String, verb: String) -> void:
+	if links.size() >= MAX_LINKS: return
 	var c := col(el)
 	a.y += 0.45 * CONTACT_SCALE; b.y += 0.45 * CONTACT_SCALE
 	if "lav" in verb:
@@ -238,6 +291,8 @@ func link(a: Vector3, b: Vector3, el: String, verb: String) -> void:
 
 ## Area impacts flash the grid cells they touch (cells whose square intersects the impact circle).
 func area(at: Vector3, r: float, el: String) -> void:
+	if r >= 1.5 and game.get("cam_rig") != null:
+		game.cam_rig.impact(0.25)
 	ring(at, col(el), r * 2.0, 0.45)
 	var tp := Vector2(at.x, -at.z) * 0.5
 	var c0 := Vector2i(roundi(tp.x), roundi(tp.y))
@@ -252,6 +307,7 @@ func area(at: Vector3, r: float, el: String) -> void:
 
 
 func cell_flash(c: Vector2i, colr: Color, life := 0.45, delay := 0.0) -> void:
+	if fx.size() >= MAX_COSMETICS: return
 	var mi := MeshInstance3D.new()
 	var bm := BoxMesh.new()
 	bm.size = Vector3(1.8, 0.04, 1.8)
@@ -271,6 +327,18 @@ func burst(at: Vector3, el: String, scale := 1.0) -> void:
 
 func tick(e, el: String) -> void:
 	enemy_particles(e.global_position + Vector3(0, 0.30 * CONTACT_SCALE, 0), col(el, "hot"), col(el), 4, 0.14, 0.025, 0.22, 0.3, 12.0)
+	# One low-opacity, compact pulse per target, shared across status ticks; no per-enemy lights.
+	if float(e.get_meta("status_pulse_until", -1.0)) <= game.now:
+		e.set_meta("status_pulse_until", game.now + 0.22)
+		sprite(hit_point(e), "vfx_glow", col(el), 0.045, 0.16)
+
+
+func death(e) -> void:
+	if not e.visible: return
+	var el := "ice" if game.now < e.frozen_until else ("fire" if e.has("burn") else ("poison" if e.has("poison") else "impact"))
+	var at := hit_point(e)
+	enemy_particles(at, col(el, "hot"), col(el), 10, 1.6, 0.06, 0.28)
+	sprite(at, "vfx_spark", col(el), 0.06, 0.18, rng.randf() * TAU)
 
 
 func puff(at: Vector3, c: Color) -> void:
@@ -288,6 +356,7 @@ func freeze(e, _dur: float) -> void:
 	if rec != null and is_instance_valid(rec.node):
 		rec.born_ms = Time.get_ticks_msec()          # a re-freeze snaps again; the shell itself just stays
 		return
+	if fx.size() >= MAX_COSMETICS: return
 	var shell := cube(minf(0.23, Lanes.radius(e.kind) * 2.0), add_mat(Color(0.7, 0.9, 1.0), 0.35, false))
 	shell.position = hit_point(e) - e.global_position
 	e.add_child(shell)
@@ -298,6 +367,7 @@ func freeze(e, _dur: float) -> void:
 
 
 func stun(e) -> void:
+	if fx.size() >= MAX_COSMETICS: return
 	var star := cube(0.06 * CONTACT_SCALE, add_mat(Color(1.0, 0.9, 0.5), 1.0))
 	star.position = Vector3(0, 0.38 * CONTACT_SCALE, 0)
 	e.add_child(star)
@@ -305,6 +375,7 @@ func stun(e) -> void:
 
 
 func mark(e, r: float, dur: float) -> void:
+	if fx.size() + 2 > MAX_COSMETICS: return
 	var mi := MeshInstance3D.new()
 	var tm := TorusMesh.new()
 	tm.inner_radius = r * 2.0 - 0.07 * CONTACT_SCALE
@@ -472,6 +543,7 @@ func damage_number(e, amount: float, el: String) -> void:
 
 
 func float_text(at: Vector3, text: String, c: Color, size := 34) -> void:
+	if floaters.size() >= MAX_FLOATERS: return
 	var l := Label3D.new()
 	l.text = text
 	l.modulate = c
@@ -599,7 +671,7 @@ func _update_fx(dt: float) -> void:
 				f.mat.albedo_color.a = 0.0 if t < 0.0 else 0.35 * (1.0 - t) * minf(1.0, t * 8.0 + 0.3)
 		if f.age >= f.life:
 			fx.erase(f)
-			n.queue_free()
+			_release_fx(f)
 
 
 func _draw_links(dt: float) -> void:
