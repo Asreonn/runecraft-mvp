@@ -17,6 +17,8 @@ var title_label: Label
 var line_label: Label
 var option_grid: GridContainer
 var option_scroll: ScrollContainer
+var body: VBoxContainer
+var actions: HBoxContainer
 var selected := -1
 var _signature := ""
 var _focus_before: Control
@@ -38,28 +40,32 @@ func setup(g) -> void:
 	panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(panel)
 	var stack := VBoxContainer.new()
-	stack.add_theme_constant_override("separation", 16)
+	stack.add_theme_constant_override("separation", 12)
 	panel.add_child(stack)
-	title_label = S.label("", 26, V8.GOLD, "head")
-	title_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	stack.add_child(title_label)
-	line_label = S.label("", 16, V8.INK)
-	line_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	line_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	stack.add_child(line_label)
 	option_scroll = ScrollContainer.new()
 	option_scroll.name = "OptionsScroll"
 	option_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	option_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	stack.add_child(option_scroll)
+	body = VBoxContainer.new()
+	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	body.add_theme_constant_override("separation", 10)
+	option_scroll.add_child(body)
+	title_label = S.label("", 26, V8.GOLD, "head")
+	title_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	body.add_child(title_label)
+	line_label = S.label("", 16, V8.INK)
+	line_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	line_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	body.add_child(line_label)
 	option_grid = GridContainer.new()
 	option_grid.name = "DecisionOptions"
 	option_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	option_grid.add_theme_constant_override("h_separation", 12)
 	option_grid.add_theme_constant_override("v_separation", 12)
-	option_scroll.add_child(option_grid)
-	var actions := HBoxContainer.new()
+	body.add_child(option_grid)
+	actions = HBoxContainer.new()
 	actions.alignment = BoxContainer.ALIGNMENT_CENTER
 	actions.add_theme_constant_override("separation", 16)
 	stack.add_child(actions)
@@ -81,18 +87,49 @@ func _layout() -> void:
 	if panel == null: return
 	set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 	size = game.hud.ui_rect().size
-	var extent := Vector2(minf(820.0, maxf(280.0, size.x - 40.0)), minf(650.0, maxf(260.0, size.y - 48.0)))
-	panel.size = extent
-	panel.position = ((size - panel.size) * 0.5).round()
-	option_grid.columns = mini(maxi(1, options.size()), 3 if extent.x >= 780 else (2 if extent.x >= 550 else 1))
-	# Header/line/actions remain outside the scroll; even a long rune list stays inside the panel.
-	# The VBox allocates the remaining height; a derived minimum can force the panel
-	# larger than its centered extent after the container layout pass.
-	option_scroll.custom_minimum_size.y = 100.0
+	var count := options.size()
+	var width := minf(440.0 if count <= 1 else (600.0 if count == 2 else 720.0), size.x - 40.0)
+	var inner := width - 64.0
+	# Reserve the scrollbar gutter before wrapping: opening it must not change a card's line count.
+	var gutter := option_scroll.get_v_scroll_bar().get_combined_minimum_size().x + 4.0
+	var content_width := inner - gutter
+	option_grid.columns = mini(maxi(1, count), 3 if content_width >= 630.0 else (2 if content_width >= 430.0 else 1))
+	var card_width := floorf((content_width - 12.0 * (option_grid.columns - 1)) / option_grid.columns)
+	var rows: Array[float] = []
+	for i: int in count:
+		var option := options[i]
+		var label: Label = option.get_meta("text_labels")[0]
+		var height := _text_height(label, card_width - 32.0) + 32.0
+		var reward: HBoxContainer = option.get_node_or_null("OptionContent/OptionStack/Reward")
+		if reward != null:
+			var reward_height := 24.0
+			var labels: Array = option.get_meta("text_labels")
+			if labels.size() > 1:
+				reward_height = maxf(reward_height, _text_height(labels[1], card_width - 64.0))
+			height += 4.0 + reward_height
+		option.custom_minimum_size = Vector2(card_width, ceilf(maxf(64.0, height)))
+		var row: int = i / option_grid.columns
+		if row >= rows.size(): rows.append(0.0)
+		rows[row] = maxf(rows[row], option.custom_minimum_size.y)
+	var grid_height := 0.0
+	for height: float in rows: grid_height += height
+	grid_height += maxf(0.0, rows.size() - 1) * 12.0
+	var body_height := _text_height(title_label, content_width)
+	if line_label.visible: body_height += 10.0 + _text_height(line_label, content_width)
+	if count > 0: body_height += 10.0 + grid_height
+	option_grid.visible = count > 0
 	for button: Button in [confirm_button, cancel_button]:
-		button.custom_minimum_size.x = minf(180.0, maxf(80.0, (extent.x - 80.0) * 0.5))
-	for option: Button in options:
-		option.custom_minimum_size.x = maxf(0.0, (extent.x - 64.0 - 12.0 * (option_grid.columns - 1)) / option_grid.columns - 12.0)
+		button.custom_minimum_size.x = minf(150.0, (inner - 16.0) * 0.5)
+	var action_height := maxf(confirm_button.get_combined_minimum_size().y, cancel_button.get_combined_minimum_size().y if cancel_button.visible else 0.0)
+	# Natural body height for short decisions, bounded scroll for long receipts and option lists.
+	var max_height := minf(600.0, size.y - 48.0)
+	option_scroll.custom_minimum_size.y = minf(body_height, max_height - 56.0 - 12.0 - action_height)
+	panel.size = Vector2(width, minf(max_height, body_height + 56.0 + 12.0 + action_height)).ceil()
+	panel.position = ((size - panel.size) * 0.5).round()
+
+
+func _text_height(label: Label, width: float) -> float:
+	return ceilf(label.get_theme_font("font").get_multiline_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, maxf(1.0, width), label.get_theme_font_size("font_size")).y)
 
 
 func refresh() -> void:
@@ -110,6 +147,7 @@ func refresh() -> void:
 		game.hud.tips.close_all()
 	_signature = signature
 	selected = -1
+	option_scroll.scroll_vertical = 0
 	for old: Node in option_grid.get_children():
 		option_grid.remove_child(old)
 		old.queue_free()
@@ -140,7 +178,7 @@ func refresh() -> void:
 func _option(row: Dictionary, index: int) -> Button:
 	var button := Button.new()
 	button.name = "DecisionOption%d" % index
-	button.custom_minimum_size = Vector2(180, 112)
+	button.custom_minimum_size = Vector2(0, 64)
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	button.toggle_mode = true
 	button.focus_mode = Control.FOCUS_ALL
@@ -151,11 +189,14 @@ func _option(row: Dictionary, index: int) -> Button:
 		var edge := 24.0 if key == "panel8" else 14.0
 		button.add_theme_stylebox_override(state, UISkin.box(key, Vector4(edge, edge, edge, edge), Vector4(14, 14, 14, 14)))
 	var margin := MarginContainer.new()
+	margin.name = "OptionContent"
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	for side: String in ["left", "right", "top", "bottom"]: margin.add_theme_constant_override("margin_" + side, 16)
 	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	button.add_child(margin)
 	var stack := VBoxContainer.new()
+	stack.name = "OptionStack"
+	stack.add_theme_constant_override("separation", 4)
 	stack.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	stack.alignment = BoxContainer.ALIGNMENT_CENTER
 	margin.add_child(stack)
@@ -166,6 +207,7 @@ func _option(row: Dictionary, index: int) -> Button:
 	var text_labels: Array[Label] = [label]
 	if row.has("icon") or row.has("cost"):
 		var reward := HBoxContainer.new()
+		reward.name = "Reward"
 		reward.alignment = BoxContainer.ALIGNMENT_CENTER
 		reward.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		stack.add_child(reward)
@@ -175,6 +217,9 @@ func _option(row: Dictionary, index: int) -> Button:
 			reward.add_child(HW.tex_rect(key, Vector2(24, 24)))
 		if row.has("cost"):
 			var cost_label := S.label(str(row.cost), 16, V8.DIM)
+			cost_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			cost_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			cost_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			reward.add_child(cost_label)
 			text_labels.append(cost_label)
 	button.set_meta("text_labels", text_labels)

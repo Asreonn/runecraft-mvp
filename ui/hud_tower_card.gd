@@ -19,6 +19,8 @@ const PANEL_W := 440
 const PAD := 26
 
 var hud
+var content: VBoxContainer
+var margin: MarginContainer
 var class_icon: TextureRect
 var class_label: Label
 var rarity_label: Label
@@ -45,6 +47,7 @@ func _tower_card() -> void:
 	bg.mouse_filter = Control.MOUSE_FILTER_STOP
 	hud.tower_card.add_child(bg)
 	var m := MarginContainer.new()
+	margin = m
 	m.set_anchors_preset(Control.PRESET_FULL_RECT)
 	for k in ["margin_left", "margin_right"]:
 		m.add_theme_constant_override(k, 26)
@@ -53,6 +56,7 @@ func _tower_card() -> void:
 	m.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud.tower_card.add_child(m)
 	var layout := VBoxContainer.new()
+	content = layout
 	layout.add_theme_constant_override("separation", 9) # Godot display font line is 3 px taller than Penpot's header
 	m.add_child(layout)
 	var class_row := HBoxContainer.new()

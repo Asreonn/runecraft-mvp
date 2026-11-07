@@ -199,3 +199,11 @@ Headless, serialized, read-only experiments: see [balance_v1/TOOLS.md](../docs/r
 Run `bash tools/balance_suite.sh --quick --out tests/artifacts/balance_v1/candidate`;
 use `--override FILE.json` for an in-memory candidate and `--full` for the broader sampled grid.
 Do not wrap the suite in an outer Godot lock: each engine stage owns that same lock.
+
+`test_ui_inspect.gd` exercises the shared bottom-left camp/enemy/tower card,
+visible actor picking, live effective stats/status expiry and death/leak/free/load
+selection cleanup in EN/TR. `test_ui_inspect_layout.gd` measures all 12 structure
+decision views in EN/TR at the same five viewports as `rendered.sh`, including
+long altar/receipt lists, clipped scrolling and the shared inspector frame.
+Its 120 decision measurements go to `tests/artifacts/ui-inspect/geometry.json`.
+These are headless Control geometry tests; GPU appearance remains a host gate.

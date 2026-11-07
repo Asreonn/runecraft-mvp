@@ -415,6 +415,7 @@ func restore(d: Dictionary) -> bool:
 	game.countdown = float(d.get("countdown", 20.0))      # restored too: reloading must not refill the early-call bonus
 	game.selected_tower = null
 	game.selected_camp = -1
+	game.selected_enemy = null
 	game.camps.restore(d.get("camps", {}), game.wave)
 	game.structures.restore()
 	game.store.invalidate()

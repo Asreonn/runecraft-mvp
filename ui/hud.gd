@@ -142,7 +142,7 @@ func setup(g) -> void:
 	_right_panel()
 	card_ui._tower_card()
 	camp_inspector = preload("res://ui/camp_inspector.gd").new()
-	root.add_child(camp_inspector)
+	card_ui.margin.add_child(camp_inspector)
 	camp_inspector.setup(game)
 	status._toast()
 	status._banner()
@@ -677,7 +677,7 @@ func _input(event: InputEvent) -> void:
 		if not panel_collapsed:
 			set_panel_collapsed(true)
 			get_viewport().set_input_as_handled()
-		elif game.selected_tower == null and game.selected_body < 0:
+		elif game.selected_tower == null and game.selected_body < 0 and game.selected_camp < 0 and not is_instance_valid(game.selected_enemy):
 			open_menu()
 			get_viewport().set_input_as_handled()
 

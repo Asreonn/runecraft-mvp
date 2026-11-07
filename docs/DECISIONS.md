@@ -1070,3 +1070,26 @@ mevcut test/feda altyapısı API'si olarak korunur; hiçbir oyuncu UI'sına bağ
 değildir. İkonlar mevcut Penpot `icon_pa_harvest` ihracıdır; yeni sanat yoktur.
 `structures.artifacts.enabled` **false** kalır. Bu çalışma yalnız başsız kabul
 kapsamındadır; görsel/GPU kabulü veya denge ölçümü iddiası yoktur.
+
+### Kamp/düşman inspector ve kompakt yapı kararları — 2026-11-07
+
+**Kullanıcı kararı:** Kamp ve düşman bilgisi oyuncunun kule/rün için kullandığı
+**tek sol alt inspector kartında** gösterilir. Bu, AM10'un sağ alt bağımsız kamp
+paneli konumunu geçersiz kılar. Mevcut Penpot `hud8_tower` çerçevesi ve kule
+etkileşimleri korunur; ortadaki tam rün ağacı modalı ayrı ayrıntı akışıdır.
+
+**Uygulama:** Kamp seçimi numara, dalga/rezerv, tür/adet (boss dahil), durum ve
+sonraki kampı gösterir. Düşman tıklaması mevcut dünya seçim yolunu kullanır;
+kule/gövde önceliği korunur, keşfedilmemiş veya çizilmeyen düşman seçilemez.
+Yalnız seçili düşmanın anlık/azami canı ve kalkanı, etkin zırh/direnç, mevcut
+hareket hızı, aktif durumları ve varsa aura/destek bilgisi mevcut HUD canlı
+hattında güncellenir. Ölüm/kaçış/free/load veya görünmezlik seçimi temizler.
+Uzun metin kartın içinden kaydırılır; ikinci bir taş panel oluşturulmaz.
+Düşman model ölçeği ve dünya can barı bu görevin kapsamı dışındadır.
+
+Yapı, Seraph, eser teklifi/değişimi, Eser Bekçisi ve makbuz aynı karar modalını
+kullanmayı sürdürür. Kısa kararlar içerik kadar büyür; uzun açıklama/listeler
+tek dikey alanda kayar ve onay/iptal görünür kalır. Yeni sanat veya mekanik,
+ekonomi, ödül, kayıt biçimi değişikliği yoktur. Başsız Control geometrisi gerçek
+GPU görünümü kabulü değildir; beş çözünürlükte görsel inceleme Claude'a kalır.
+Kesin doğrulama sayıları görev klasörünün `REPORT.md` dosyasındadır.

@@ -61,7 +61,7 @@ func run(g, t) -> void:
 	T.load_lang(language)
 	camps.preview(1)
 	var panel = g.hud.camp_inspector
-	t.check(panel.anchor_right == 1.0 and panel.anchor_bottom == 1.0 and panel.offset_right < 0.0, "inspector anchored bottom-right")
+	t.check(panel.get_parent() == g.hud.card_ui.margin and g.hud.tower_card.anchor_left == 0.0 and g.hud.tower_card.anchor_bottom == 1.0, "camp content shares bottom-left tower inspector")
 	var cell: Vector2i = camps.camps[0].cell
 	var explored: bool = g.world_rt.cell_visible(cell)
 	camps.update_visibility()

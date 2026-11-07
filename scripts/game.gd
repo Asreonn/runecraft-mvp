@@ -94,6 +94,7 @@ var spawn_timer := 0.0
 var lanes
 var camps
 var selected_camp := -1
+var selected_enemy = null
 var next_eid := 0
 var next_tid := 0
 var enemies: Array = []
@@ -493,6 +494,9 @@ func _process(real_dt: float) -> void:
 
 
 func _cleanup_dead() -> void:
+	if is_instance_valid(selected_enemy) and (not selected_enemy.alive or selected_enemy.leaked):
+		selected_enemy = null
+		changed.emit()
 	for e in enemies.duplicate():
 		if not e.alive or e.leaked:
 			combat.remove_field_enemy(e, "leaked" if e.leaked else "died")
@@ -1047,15 +1051,28 @@ func place_tower(c: Vector2i, paid: int):
 
 
 func select_tower(t) -> void:
+	selected_enemy = null
 	selected_camp = -1
 	selected_tower = t
 	changed.emit()
 
 
 func select_camp(id: int) -> void:
+	selected_enemy = null
 	selected_tower = null
 	selected_body = -1
 	selected_camp = id
+	if hud != null:
+		hud.set_panel_collapsed(true, true, false)
+	changed.emit()
+
+
+func select_enemy(enemy) -> void:
+	if not preload("res://scripts/enemy_selection.gd").selectable(self, enemy): return
+	selected_tower = null
+	selected_body = -1
+	selected_camp = -1
+	selected_enemy = enemy
 	if hud != null:
 		hud.set_panel_collapsed(true, true, false)
 	changed.emit()
@@ -1241,12 +1258,15 @@ func world_click(button: int, screen_pos: Vector2) -> void:
 	if not merchants.pending.is_empty():
 		return
 	var c = mouse_cell_at(screen_pos)
+	var enemy = preload("res://scripts/enemy_selection.gd").under_screen(self, screen_pos) if button == MOUSE_BUTTON_LEFT and selected_body < 0 else null
 	if button == MOUSE_BUTTON_LEFT:
 		if c == null:
 			return
 		if selected_body >= 0:
 			var target = tower_under(screen_pos)
 			use_tower_body(selected_body, target.cell if target != null else c)
+		elif enemy != null and tower_under(screen_pos) == null:
+			select_enemy(enemy)
 		elif structures != null and structures.at_cell(c) != "":
 			structures.interact(structures.at_cell(c))
 		elif camps.at_cell(c) >= 0:
@@ -1256,7 +1276,7 @@ func world_click(button: int, screen_pos: Vector2) -> void:
 		else:
 			select_tower(tower_under(screen_pos))
 	elif button == MOUSE_BUTTON_RIGHT:
-		var had := selected_tower != null or selected_body >= 0 or selected_camp >= 0
+		var had := selected_tower != null or selected_body >= 0 or selected_camp >= 0 or is_instance_valid(selected_enemy)
 		selected_body = -1
 		select_tower(null)
 		if not had and world_rt != null and c != null:
@@ -1410,6 +1430,7 @@ func load_game(path := SAVE_PATH) -> bool:
 
 ## Remove everything a run owns (towers, summons, enemies, fields, items, prices) — the map stays.
 func _clear_run() -> void:
+	selected_enemy = null
 	merchants.pending = {}
 	selected_body = -1
 	store.invalidate()

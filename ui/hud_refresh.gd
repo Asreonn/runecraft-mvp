@@ -114,7 +114,8 @@ func refresh(force := false) -> void:
 	if tower_changed or owned_changed or settings_changed:
 		counts.tower += 1
 		hud.tower_ring.refresh()
-		hud.tower_card.visible = t != null
+		hud.card_ui.content.visible = t != null
+		hud.tower_card.visible = t != null or g.selected_camp >= 0 or is_instance_valid(g.selected_enemy)
 		if t != null:
 			hud.sock_slot.set_node(t.rune)
 			if t.rune != null:
