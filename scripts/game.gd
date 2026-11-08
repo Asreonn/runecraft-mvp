@@ -558,6 +558,7 @@ func _waves(dt: float) -> void:
 				count = mini(count, room)
 				var slots: Array = lanes.admit_rank(kind, count, entry) if count > 0 else []
 				if not slots.is_empty():
+					if lanes.has_method("rank_entry"): entry = lanes.rank_entry(kind, slots, entry)
 					var delay := 0.0
 					for lane_id in slots:
 						_spawn(str(to_spawn.pop_front()), entry, int(lane_id))
@@ -836,7 +837,7 @@ func wave_plan_count(n: int) -> int:
 	return roundi(army_base_count(n) * campaign.multiplier(n, "count")) + (1 if campaign.boss_wave(n) else 0)
 
 
-## Admission API for custom streams; blocked troops stay queued by the caller.
+## Admission API for custom streams; per-kind population caps still queue callers.
 func special_spawn_room(kind: String) -> int:
 	if not (spec.waves.get("use_camp_templates", false) or spec.waves.get("enemy_system_v2", false)) or kind not in ["mage", "shielded", "support"]:
 		return lanes.COUNT
@@ -853,7 +854,10 @@ func try_spawn(kind: String, entry := -1.0) -> bool:
 	var at: float = entry if entry >= 0.0 else (world_rt.entry_s(wave) if world_rt != null else camps.camps[0].s)
 	var lane_id: int = lanes.admission(kind, at)
 	if lane_id == 99: return false
+	if lanes.has_method("rank_entry"): at = lanes.rank_entry(kind, [lane_id], at)
 	_spawn(kind, at, lane_id)
+	enemies.back().lateral_offset = lane_id * lanes.rank_offset(kind)
+	enemies.back().sync_position()
 	return true
 
 
@@ -867,7 +871,7 @@ func _spawn(kind: String, entry := -1.0, lane_id := 99) -> void:
 	e.s = entry if entry >= 0.0 else (world_rt.entry_s(wave) if world_rt != null else 0.0)
 	if lane_id == 99:
 		lane_id = lanes.admission(kind, e.s)
-	# Direct sandbox/test spawns remain possible; managed wave spawning always waits for admission.
+	# Low-level fixtures may overlap; managed waves choose a clear rank_entry first.
 	if lane_id != 99:
 		e.navigation = lanes
 		e.lane = lane_id

@@ -1,0 +1,221 @@
+{
+  "schema": 1,
+  "applied_at": "2026-11-08T09:19:31.245345+00:00",
+  "stage_source": "docker",
+  "policy_sha256": "e896a53e408445ecc9558645fe4d47a30206782893c91561faf08c2c8c6b1923",
+  "status": "applied",
+  "files": [
+    {
+      "name": "moss16_b_1",
+      "source_media_name": "rcui__moss16_b_1",
+      "media_id": "a2b27d8a-ad58-4615-a73d-4b943fa14abe",
+      "created_at": "2026-11-08T09:18:34.129199+00:00",
+      "pulled_at": "2026-11-08T09:18:51.176462+00:00",
+      "sha256": "48e36a52d9c73f14bab7c67ac419542244ad3cff5296d6ba548b3e26ff17dea9",
+      "size": [
+        20,
+        12
+      ],
+      "output": "assets/ui/moss16_b_1.png",
+      "previous_sha256": null,
+      "allowed": true,
+      "findings": [
+        {
+          "code": "edge_touch",
+          "label": "kenara değiyor",
+          "sides": [
+            "left",
+            "top",
+            "bottom"
+          ]
+        }
+      ],
+      "import_settings": {
+        "status": "missing",
+        "detail": "Skin.tex uses Image.load_from_file; mipmaps generated at runtime; no import sidecar changed"
+      }
+    },
+    {
+      "name": "moss16_b_2",
+      "source_media_name": "rcui__moss16_b_2",
+      "media_id": "db09cb3a-843b-49d8-8156-bcaecefa9051",
+      "created_at": "2026-11-08T09:18:38.555184+00:00",
+      "pulled_at": "2026-11-08T09:18:51.199124+00:00",
+      "sha256": "9e532435e00cb7ab9bf3b5cc600cd1e9a1a85aed5a46c57330d59f96d0be5452",
+      "size": [
+        22,
+        16
+      ],
+      "output": "assets/ui/moss16_b_2.png",
+      "previous_sha256": null,
+      "allowed": true,
+      "findings": [
+        {
+          "code": "edge_touch",
+          "label": "kenara değiyor",
+          "sides": [
+            "left",
+            "top",
+            "bottom"
+          ]
+        }
+      ],
+      "import_settings": {
+        "status": "missing",
+        "detail": "Skin.tex uses Image.load_from_file; mipmaps generated at runtime; no import sidecar changed"
+      }
+    },
+    {
+      "name": "moss16_b_3",
+      "source_media_name": "rcui__moss16_b_3",
+      "media_id": "1ce2a299-2dc8-44ab-ad25-e11854968ffa",
+      "created_at": "2026-11-08T09:18:42.744526+00:00",
+      "pulled_at": "2026-11-08T09:18:51.222941+00:00",
+      "sha256": "87082bc587c61ae5b3e0ff6e4b26a133a24a36de8a9109b6bbf777373f146165",
+      "size": [
+        14,
+        16
+      ],
+      "output": "assets/ui/moss16_b_3.png",
+      "previous_sha256": null,
+      "allowed": true,
+      "findings": [
+        {
+          "code": "edge_touch",
+          "label": "kenara değiyor",
+          "sides": [
+            "left",
+            "top",
+            "right",
+            "bottom"
+          ]
+        }
+      ],
+      "import_settings": {
+        "status": "missing",
+        "detail": "Skin.tex uses Image.load_from_file; mipmaps generated at runtime; no import sidecar changed"
+      }
+    },
+    {
+      "name": "moss16_v_1",
+      "source_media_name": "rcui__moss16_v_1",
+      "media_id": "e8687869-3f26-472f-9d73-cd5d537512bc",
+      "created_at": "2026-11-08T09:18:15.867282+00:00",
+      "pulled_at": "2026-11-08T09:18:51.244320+00:00",
+      "sha256": "643ee8a2fe740a569750b927f3a9c559a46d56a0287439f5a2ebb97dac2bd96e",
+      "size": [
+        14,
+        18
+      ],
+      "output": "assets/ui/moss16_v_1.png",
+      "previous_sha256": null,
+      "allowed": true,
+      "findings": [
+        {
+          "code": "edge_touch",
+          "label": "kenara değiyor",
+          "sides": [
+            "left",
+            "top",
+            "bottom"
+          ]
+        }
+      ],
+      "import_settings": {
+        "status": "missing",
+        "detail": "Skin.tex uses Image.load_from_file; mipmaps generated at runtime; no import sidecar changed"
+      }
+    },
+    {
+      "name": "moss16_v_2",
+      "source_media_name": "rcui__moss16_v_2",
+      "media_id": "6d62997f-8c61-4b13-b8a5-800444fa9f63",
+      "created_at": "2026-11-08T09:18:20.409643+00:00",
+      "pulled_at": "2026-11-08T09:18:51.268175+00:00",
+      "sha256": "6f398db019470081f121c8f6abe2dd991f2e3bd0cf4c8d0938661cabbf3d52d5",
+      "size": [
+        16,
+        22
+      ],
+      "output": "assets/ui/moss16_v_2.png",
+      "previous_sha256": null,
+      "allowed": true,
+      "findings": [
+        {
+          "code": "edge_touch",
+          "label": "kenara değiyor",
+          "sides": [
+            "left",
+            "top",
+            "bottom"
+          ]
+        }
+      ],
+      "import_settings": {
+        "status": "missing",
+        "detail": "Skin.tex uses Image.load_from_file; mipmaps generated at runtime; no import sidecar changed"
+      }
+    },
+    {
+      "name": "moss16_v_3",
+      "source_media_name": "rcui__moss16_v_3",
+      "media_id": "98c56c8b-ecc8-4346-9fee-e97895f6bd74",
+      "created_at": "2026-11-08T09:18:25.456953+00:00",
+      "pulled_at": "2026-11-08T09:18:51.289870+00:00",
+      "sha256": "c6e7c738746901f47181b5d079c1409b3b1630f6eeb309c208e09967e032ff31",
+      "size": [
+        12,
+        14
+      ],
+      "output": "assets/ui/moss16_v_3.png",
+      "previous_sha256": null,
+      "allowed": true,
+      "findings": [
+        {
+          "code": "edge_touch",
+          "label": "kenara değiyor",
+          "sides": [
+            "left",
+            "top",
+            "bottom"
+          ]
+        }
+      ],
+      "import_settings": {
+        "status": "missing",
+        "detail": "Skin.tex uses Image.load_from_file; mipmaps generated at runtime; no import sidecar changed"
+      }
+    },
+    {
+      "name": "moss16_v_4",
+      "source_media_name": "rcui__moss16_v_4",
+      "media_id": "63f96cc6-51a2-4ac2-963d-242ba99450c4",
+      "created_at": "2026-11-08T09:18:29.454329+00:00",
+      "pulled_at": "2026-11-08T09:18:51.311838+00:00",
+      "sha256": "c5e512ea98a67bd44210a6d1d66b1b0833bd510f815698e6b2ac0767e03790a2",
+      "size": [
+        18,
+        24
+      ],
+      "output": "assets/ui/moss16_v_4.png",
+      "previous_sha256": null,
+      "allowed": true,
+      "findings": [
+        {
+          "code": "edge_touch",
+          "label": "kenara değiyor",
+          "sides": [
+            "left",
+            "top",
+            "bottom"
+          ]
+        }
+      ],
+      "import_settings": {
+        "status": "missing",
+        "detail": "Skin.tex uses Image.load_from_file; mipmaps generated at runtime; no import sidecar changed"
+      }
+    }
+  ],
+  "skipped": []
+}

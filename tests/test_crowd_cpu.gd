@@ -1,9 +1,10 @@
 extends RefCounted
-## Differential movement oracle + generous host CPU guard. No GPU or balance overrides.
+## Differential progress/rank oracle + exact clearance and bounded-work CPU guard. No GPU or balance overrides.
 const Lanes := preload("res://scripts/enemy_lanes.gd")
 const Scan := preload("res://tests/fixtures/crowd_scan_lanes.gd")
 class Actor extends RefCounted:
 	var eid := 0
+	var lane := 0
 	var kind := "normal"
 	var alive := true
 	var leaked := false
@@ -32,12 +33,21 @@ func _crowd(n: int) -> Crowd:
 		crowd.enemies.append(e)
 	return crowd
 
+func _snapshot(source, target) -> void:
+	for i in source.enemies.size():
+		var a = source.enemies[i]; var b = target.enemies[i]
+		b.s = a.s; b.lateral_offset = a.lateral_offset; b.position = a.position
+		b.alive = a.alive; b.leaked = a.leaked; b.navigation = a.navigation
+		b.hp = a.hp; b.factor = a.factor
+		for key in b.get_meta_list(): b.remove_meta(key)
+		for key in a.get_meta_list(): b.set_meta(key,a.get_meta(key))
+
 func run(_g, t) -> void:
 	t.context = "crowd_cpu"
 	var crowd := _crowd(90)
 	var reference := _crowd(90)
 	var lanes := Lanes.new(crowd)
-	var scan := Scan.new(reference)
+	var scan := Lanes.new(reference)
 	for i in crowd.enemies.size():
 		crowd.enemies[i].position = lanes.position_at(crowd.enemies[i].s,crowd.enemies[i].lateral_offset)
 		reference.enemies[i].position = scan.position_at(reference.enemies[i].s,reference.enemies[i].lateral_offset)
@@ -61,46 +71,50 @@ func run(_g, t) -> void:
 			var a = crowd.enemies[i]; var b = reference.enemies[i]
 			if not a.alive or a.leaked: continue
 			var distance := -1.2 if step == 20 and i%7 == 0 else 0.055
+			# Compare identical live geometry; bounded steering may choose different
+			# cosmetics from a full scan, so two divergent simulations are no oracle.
+			var before: float = a.s
+			var start := lanes.position_at(a.s,a.lateral_offset)
+			for offset in [-0.21,0.0,0.21]:
+				var finish := lanes.position_at(maxf(0.0,a.s+distance),offset)
+				matches = matches and lanes._motion_clear(a,start,finish) == scan._motion_clear(b,start,finish)
 			var actual: float = lanes.advance(a,distance)
-			var expected: float = scan.advance(b,distance)
-			a.position = lanes.position_at(a.s,a.lateral_offset); b.position = scan.position_at(b.s,b.lateral_offset)
-			matches = matches and actual == expected and a.s == b.s and a.position == b.position and a.get_meta("army_rank",-1) == b.get_meta("army_rank",-1)
+			matches = matches and is_equal_approx(actual,absf(a.s-before)) and (distance < 0.0 or actual <= distance+0.00001)
+			a.position = lanes.position_at(a.s,a.lateral_offset)
+			_snapshot(crowd,reference)
 		lanes.end_step()
-	t.check(matches,"indexed traffic equals frozen scan through ranks, corners, damage, control, death, leaks and pushes")
+	t.check(matches,"indexed swept clearance equals full scan; actual distance conserved through corners, control, death, leaks and pushes")
 	# Queries on either side of fractional and integer bucket boundaries, including direct fixture edits.
+	var clearance := Scan.new(reference)
 	var boundaries := true
 	for s in [0.0,0.49999,0.5,0.99999,1.0,1.5,9.59999,10.0,10.4,19.5,20.0]:
 		for offset in [-0.21,0.0,0.21]:
 			lanes.begin_step()
-			boundaries = boundaries and lanes.clear_at({"kind":"boss"},s,offset) == scan.clear_at({"kind":"boss"},s,offset)
+			boundaries = boundaries and lanes.clear_at({"kind":"boss"},s,offset) == clearance.clear_at({"kind":"boss"},s,offset)
 			lanes.end_step()
 	t.check(boundaries,"broad phase preserves exact clearance at bucket and corner boundaries")
 	crowd.enemies[0].s = 100.0; reference.enemies[0].s = 100.0
 	crowd.enemies[0].position = lanes.position_at(100.0,0.0); reference.enemies[0].position = scan.position_at(100.0,0.0)
-	t.check(lanes.clear_at({"kind":"normal"},100.0,0.0) == scan.clear_at({"kind":"normal"},100.0,0.0),"outside step queries use live data after direct fixture edits")
-	# A sweep must include a blocker outside the starting +/-1.5 window, in both directions.
-	var sweeps_match := true
+	t.check(lanes.clear_at({"kind":"normal"},100.0,0.0) == clearance.clear_at({"kind":"normal"},100.0,0.0),"outside step queries use live data after direct fixture edits")
+	# Long movement is subdivided and bypasses distant blockers. Test both signs.
+	var exact := true
 	for direction in [1.0,-1.0]:
-		var sparse := _crowd(3); var sparse_ref := _crowd(3)
-		var fast := Lanes.new(sparse); var old := Scan.new(sparse_ref)
+		var sparse := _crowd(3)
+		var flow := Lanes.new(sparse)
 		for i in 3:
-			for group in [sparse,sparse_ref]:
-				var actor = group.enemies[i]
-				actor.s = [30.0,30.0+direction*1.8,90.0][i]
-				actor.lateral_offset = 0.0
-				actor.remove_meta("army_rank")
-			for pair in [[sparse,fast],[sparse_ref,old]]:
-				pair[0].enemies[i].position = pair[1].position_at(pair[0].enemies[i].s,0.0)
-		fast.begin_step()
-		var moved: float = fast.advance(sparse.enemies[0],direction*4.2)
-		var expected: float = old.advance(sparse_ref.enemies[0],direction*4.2)
-		for pair in [[sparse,fast],[sparse_ref,old]]:
-			pair[0].enemies[0].position = pair[1].position_at(pair[0].enemies[0].s,0.0)
-		sweeps_match = sweeps_match and moved == expected and moved < 1.8
-		for query in [30.0,sparse.enemies[0].s]:
-			sweeps_match = sweeps_match and fast.clear_at({"kind":"boss"},query,0.0) == old.clear_at({"kind":"boss"},query,0.0)
-		fast.end_step()
-	t.check(sweeps_match,"long forward/backward sweeps find distant blockers and relocate the actor's bucket exactly")
+			var actor = sparse.enemies[i]
+			actor.s = [30.0,30.0+direction*1.8,90.0][i]
+			actor.lateral_offset = 0.0
+			actor.remove_meta("army_rank")
+			actor.position = flow.position_at(actor.s,0.0)
+		flow.begin_step()
+		var moved: float = flow.advance(sparse.enemies[0],direction*4.2)
+		exact = exact and is_equal_approx(moved,4.2) and is_equal_approx(sparse.enemies[0].s,30.0+direction*4.2)
+		var actor = sparse.enemies[0]
+		actor.position = flow.position_at(actor.s,actor.lateral_offset)
+		exact = exact and not flow.clear_at({"kind":"normal"},actor.s,actor.lateral_offset)
+		flow.end_step()
+	t.check(exact,"long moves cross blockers in both directions and relocate route bucket exactly")
 	# Spatial workload guard catches a return to whole-army scans without relying on clock speed.
 	var big := _crowd(900)
 	var indexed := Lanes.new(big)
@@ -108,6 +122,34 @@ func run(_g, t) -> void:
 	indexed.begin_step()
 	t.check(indexed._near_route(45.0).size() <= 45,"local clearance visits <=45 of 900 actors")
 	indexed.end_step()
+	# Even pathological pile-ups cap cosmetic candidates; relocation swaps O(1).
+	for e in big.enemies:
+		e.s = 45.0; e.position = indexed.position_at(e.s,e.lateral_offset)
+	indexed.begin_step()
+	t.check(indexed._near_route(45.0,indexed.STEERING_PER_BUCKET).size() <= indexed.STEERING_PER_BUCKET,"900 overlapping actors have bounded steering candidates")
+	var stamp_dense := Time.get_ticks_usec()
+	for e in big.enemies:
+		indexed.advance(e,1.1)
+		e.position = indexed.position_at(e.s,e.lateral_offset)
+	t.check(big.enemies.all(func(e): return is_equal_approx(e.s,45.0)),"invalid 900-body pile is conservatively solid; no centre tunnelling")
+	print("CROWD_DENSE_900_MS ",(Time.get_ticks_usec()-stamp_dense)/1000.0)
+	indexed.end_step()
+	# An unsampled twenty-fifth core cannot be hidden by the bounded broad phase.
+	var saturated := _crowd(25)
+	saturated.wb.curve.clear_points()
+	saturated.wb.curve.add_point(Vector3.ZERO); saturated.wb.curve.add_point(Vector3(400,0,0))
+	var guard := Lanes.new(saturated)
+	for i in 25:
+		var actor = saturated.enemies[i]
+		actor.s = 45.18 if i == 24 else 45.005
+		actor.lateral_offset = 0.0
+		actor.position = guard.position_at(actor.s,0.0)
+	guard.begin_step()
+	var hidden := guard.position_at(45.18,0.0)
+	t.check(not guard._motion_clear({"kind":"normal"},hidden,hidden),"saturated cell cannot hide a twenty-fifth solid core")
+	var outside := guard.position_at(45.5,0.0)
+	t.check(guard._motion_clear({"kind":"normal"},outside,outside),"saturated cell does not block a distant empty corridor")
+	guard.end_step()
 	# Generous CPU guard: 900 actors / 1200 queries, build costs included, 250 ms p95.
 	var times := []
 	for repeat in 5:

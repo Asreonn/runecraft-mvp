@@ -84,12 +84,14 @@ static func measure(game, n: int, legacy: bool, merged_baseline := false) -> Dic
 			else:
 				timer = 0.0
 		game.enemies.sort_custom(func(a, b): return a.s > b.s)
+		game.lanes.begin_step()
 		for e in game.enemies:
 			if legacy:
 				e.s += e.base_speed * 0.05
 			else:
 				game.combat.move(e, e.base_speed * 0.05, false)
 			e.sync_position()
+		game.lanes.end_step()
 		for e in game.enemies.duplicate():
 			if e.s >= length - 0.2:
 				game.enemies.erase(e)

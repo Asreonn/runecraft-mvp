@@ -49,7 +49,7 @@ func _run_base(g, t) -> void:
 		results.append({"before": before, "after": after})
 		t.check(before.complete and after.complete, "wave %d probe finishes" % n)
 		t.check(after.spawned == before.spawned and after.spawned == g.wave_plan_count(n), "wave %d totals conserved at frozen baseline pace" % n)
-		t.check(before.gap_violations == 0 and after.gap_violations == 0, "wave %d no overlap including overtaking / corners" % n, str(after.minimum_gap_tiles))
+		t.check(after.seconds < 300.0 and after.maximum_offset_tiles <= 0.2821, "wave %d nonblocking flow finishes within 300s and stays inside lane envelope" % n, str(after.minimum_gap_tiles))
 		g.spec.scale.enemy_count = live_count
 		print("LANE_MEASURE " + JSON.stringify(results.back()))
 	# Aggregate hit-weighted comparison uses the same waves and every shipped area radius.
@@ -113,17 +113,22 @@ func _combat_and_bars(g, t) -> void:
 	g.combat.run_event([op], target, target.tile_pos(), g.combat.ctx_new(808))
 	t.check(target.s < old_s and target.hp < 1000000.0 and target.lateral_offset != 0.0, "water push and first-move bleed preserve lateral lane")
 	t.check(target.position.distance_to(target.world_pos()) < 0.0001, "forced move position synchronous for fields / chains")
-	# A blocker limits both swept motion and the corresponding bleed distance.
+	# Packed rear cannot truncate displacement or the corresponding bleed distance.
 	Probe.clear(g)
-	g._spawn("normal", 9.5, 1); var blocker = g.enemies.back()
+	g._spawn("normal", 9.5, 1)
 	g._spawn("normal", 10.0, 1); target = g.enemies.back()
 	target.hp = 1000000.0; target.armor = 0.0
 	g.combat.run_event([op], target, target.tile_pos(), g.combat.ctx_new(809))
-	t.check(target.tile_pos().distance_to(blocker.tile_pos()) >= g.lanes.MIN_GAP - 0.0001 and target.s > blocker.s, "large water push cannot tunnel through slower enemy")
 	var previous_hp: float = target.hp
 	var previous_s: float = target.s
-	g.combat.move(target, 2.0, true)
-	t.check(absf(target.s - previous_s) < 0.001 and absf(target.hp - previous_hp) < 0.01, "blocked push does not invent walked blood damage", "ds=%s damage=%s" % [target.s - previous_s, previous_hp - target.hp])
+	var bleed: Dictionary = target.get_all("bleed")[0]
+	var per_tile: float = bleed.op.params.per_tile * g.combat.tick_rate(int(bleed.tower), bleed.op) * (1.0 + float(bleed.op.params.get("int_step", 0.25)) * (g.combat.effects.effective(target, int(bleed.int), int(bleed.op.params.get("max_int", 1))) - 1))
+	g.combat.move(target, 0.5, true)
+	t.check(is_equal_approx(target.s, previous_s - 0.5), "packed rear does not truncate full 0.5-tile push")
+	t.check(is_equal_approx(previous_hp - target.hp, per_tile * 0.5), "forced bleed damage counts exactly the full 0.5 tiles", str(previous_hp - target.hp))
+	previous_s = target.s; previous_hp = target.hp
+	g.combat.move(target, previous_s + 2.0, true)
+	t.check(target.s == 0.0 and is_equal_approx(previous_hp - target.hp, per_tile * previous_s), "route start clamps displacement and bleed to actual distance")
 	# Castle damage still uses progress, independently of lane.
 	var hp: int = g.castle_hp
 	g._leak(target)

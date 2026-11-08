@@ -18,4 +18,26 @@ static func entry_distance(cfg: Dictionary, n: int) -> int:
 
 ## Index into map.path of the entry cell for wave n (0 = the far start of the route).
 static func entry_index(cfg: Dictionary, path_size: int, n: int) -> int:
-	return clampi(path_size - 1 - entry_distance(cfg, n), 0, path_size - 1)
+	return camp_indices(cfg, path_size)[stage_index(cfg, n)]
+
+static func stage_index(cfg: Dictionary, n: int) -> int:
+	if cfg.entry.get("placement", "") == "equal_route":
+		return mini((maxi(1, n) - 1) / 5, cfg.entry.stages.size() - 1)
+	var index := 0
+	for i in cfg.entry.stages.size():
+		if n >= int(cfg.entry.stages[i][0]): index = i
+	return index
+
+## Integer cell anchors round the equal route partition by at most half a tile.
+## First camp stays 24 tiles from the castle; last camp is exactly map.path[0].
+static func camp_indices(cfg: Dictionary, path_size: int) -> Array[int]:
+	var out: Array[int] = []
+	var length := maxi(0, path_size - 1)
+	var count: int = cfg.entry.stages.size()
+	var first := mini(length, maxi(0, int(cfg.entry.get("minimum_distance", 24))))
+	for i in count:
+		var distance: int = entry_distance(cfg, int(cfg.entry.stages[i][0]))
+		if cfg.entry.get("placement", "") == "equal_route":
+			distance = length if count == 1 else roundi(lerpf(float(first), float(length), float(i) / float(count - 1)))
+		out.append(clampi(length - distance, 0, length))
+	return out

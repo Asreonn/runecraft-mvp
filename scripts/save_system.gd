@@ -362,6 +362,7 @@ func restore(d: Dictionary) -> bool:
 	game.structures.setup()
 	game.castle_max = maxi(1, roundi(float(game.spec.economy.start.castle_hp) * game.structures.modifier("castle")) + (int(preload("res://scripts/artifacts.gd").data().artifacts.S04.params.castle_hp_add) if "S04" in d.get("artifacts", {}).get("ids", []) else 0))
 	game.castle_hp = mini(game.castle_hp, game.castle_max)
+	game.camps.preserve_tower_cells(d.towers)
 	for t in d.towers:
 		var want := Vector2i(int(t.cell[0]), int(t.cell[1]))
 		var cell = want if game.wb.buildable.has(want) else _nearest_buildable(want)

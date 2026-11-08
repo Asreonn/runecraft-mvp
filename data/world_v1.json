@@ -12,7 +12,7 @@
     "mana_per_tile": 2.0
   },
   "entry": {
-    "note": "Distance (path tiles, measured back from the castle) where enemies of a wave enter. Exploration never changes it; only the wave number (progress) does.",
+    "note": "Permanent camps: equal route partition from minimum_distance tiles before castle to map.path[0]. Stage distances retained only as historical fallback. Exploration never moves a camp.",
     "stages": [
       [
         1,
@@ -38,7 +38,9 @@
         18,
         96
       ]
-    ]
+    ],
+    "placement": "equal_route",
+    "minimum_distance": 24
   },
   "fog": {
     "towers_target_explored_only": true

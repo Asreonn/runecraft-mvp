@@ -911,7 +911,10 @@ func tick_statuses(e, dt: float) -> void:
 
 func move(e, dist: float, forced: bool, event_budget = null) -> void:
 	if e.navigation != null:
-		dist = e.navigation.advance(e, -dist if forced else dist)
+		if forced and e.navigation.has_method("force_advance"):
+			dist = e.navigation.force_advance(e, -dist)
+		else:
+			dist = e.navigation.advance(e, -dist if forced else dist)
 	else:
 		e.s += -dist if forced else dist
 		e.s = maxf(e.s, 0.0)

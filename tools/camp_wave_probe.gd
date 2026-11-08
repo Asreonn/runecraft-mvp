@@ -31,9 +31,11 @@ static func measure(g, n: int) -> Dictionary:
 				origins.append(e.s)
 			serial = g.next_eid
 		g.enemies.sort_custom(func(a, b): return a.s > b.s)
+		g.lanes.begin_step()
 		for e in g.enemies:
 			g.combat.move(e, e.base_speed / 60.0, false)
 			e.sync_position()
+		g.lanes.end_step()
 		for e in g.enemies.duplicate():
 			if e.s >= g.wb.curve.get_baked_length() * 0.5 - 0.2:
 				g.enemies.erase(e)

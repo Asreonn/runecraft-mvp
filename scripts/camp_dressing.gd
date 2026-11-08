@@ -68,6 +68,7 @@ static func _free(game, c: Vector2i, camp: Vector2i) -> bool:
 static func _gate_spot(game, s: float, cell: Vector2i) -> Array:
 	var path: Array = game.map.path
 	var i := path.find(cell)
+	if i == 0 and game.world_rt != null: return [cell, _forward(game, s)]
 	if i >= 0:
 		for k in [0, -1, 1, -2, 2]:
 			var j: int = i + k

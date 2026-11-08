@@ -98,7 +98,7 @@ func run(g, t) -> void:
 	for i in g.wave_plan_count(5): camps.sent()
 	var interrupted: Dictionary = g.serialize()
 	t.check(interrupted.wave == 4 and g.restore(interrupted) and camps.inspect(0).status == "waiting" and camps.inspect(0).waves_left == 1, "interrupted snapshot replays final wave without skipping camp")
-	# Full production admission: blocked lanes retain the current wave AND future reserve.
+	# Full production admission: a frozen gate releases the current wave, preserving future reserve.
 	# Needs a first wave larger than one lane admits: the historical army (BA18 W1 has only 1-2 soldiers).
 	var legacy: Dictionary = PreBA18.use(g)
 	Probe.clear(g)
@@ -108,8 +108,8 @@ func run(g, t) -> void:
 	for i in 300:
 		g._waves(0.05)
 		for e in g.enemies: e.frozen_until = 1000000.0
-	t.check(g.enemies.size() > 0 and g.to_spawn.size() > 0 and g.to_spawn.size() + g.enemies.size() == all, "blocked lanes retain all wave troops")
-	t.check(camps.inspect(0).total == reserve - g.enemies.size(), "blocked camp retains later waves too")
+	t.check(g.enemies.size() == all and g.to_spawn.is_empty(), "frozen entry releases all wave troops without loss")
+	t.check(camps.inspect(0).total == reserve - g.enemies.size(), "frozen gate preserves later-wave reserve")
 	Probe.clear(g)
 	PreBA18.restore(g, legacy)
 	g.to_spawn.clear(); g.spawn_gaps.clear(); g.wave_state = "build"; camps.preview(g.wave + 1)

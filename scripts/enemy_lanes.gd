@@ -7,7 +7,13 @@ const MIN_GAP := 0.16
 const MODEL_SCALE := 0.28
 const CORNER_RADIUS := 0.4
 const RADII := {"normal": 0.062, "fast": 0.053, "brute": 0.088, "boss": 0.126}
-const MAX_RADIUS := 0.126 # max(RADII) and the 0.10 fallback
+const STEERING_PER_BUCKET := 12
+const CORE_RATIO := 0.65 # 35% of each radius may interpenetrate, never the centres
+const MAX_OFFSET := 0.282 # existing largest rank envelope, inside the one-tile path
+const CORE_CELL := 0.4 # world units; swept local grid bounds dense work
+const CORE_BUCKET_LIMIT := 24 # >19 valid cores/cell: packing area bound at minimum radius
+const WALK_STEP := 0.025
+const LATERAL_PER_TILE := 1.0
 
 var game
 var curve: Curve3D
@@ -15,26 +21,32 @@ var corners: Array = []
 var corner_at: Dictionary = {}
 var serial := 0
 var rank_serial := 0
+# Optional invariant observer, dormant during gameplay and CPU measurements.
+var motion_observer := Callable()
 
-# A step-local route broad phase. clear_at's exact world-space predicate is unchanged.
+# Step-local route broad phase. Clearance is cosmetic/admission advice, never a motion veto.
 # Outside game._process (fixtures, direct spawns and VFX callbacks), use the live scan.
 var _indexed := false
 var _route_buckets: Dictionary = {}
 var _rank_members: Dictionary = {}
-var _sweep_actor
-var _sweep_s := PackedFloat64Array()
-var _sweep_positions: Array[Vector2] = []
-var _sweep_clearance2 := PackedFloat64Array()
+var _bucket_slots: Dictionary = {}
+var _cores: Dictionary = {}
+var _core_slots: Dictionary = {}
+var _core_keys: Dictionary = {}
 
 func begin_step() -> void:
 	_route_buckets.clear()
 	_rank_members.clear()
+	_bucket_slots.clear()
+	_cores.clear(); _core_slots.clear(); _core_keys.clear()
 	for e in game.enemies:
 		if not e.alive or e.leaked:
 			continue
 		var bucket := floori(e.s)
 		if not _route_buckets.has(bucket): _route_buckets[bucket] = []
+		_bucket_slots[e] = _route_buckets[bucket].size()
 		_route_buckets[bucket].append(e)
+		_core_insert(e)
 		if e.has_meta("army_rank"):
 			var rank: int = int(e.get_meta("army_rank"))
 			if not _rank_members.has(rank): _rank_members[rank] = []
@@ -45,23 +57,32 @@ func end_step() -> void:
 	_indexed = false
 	_route_buckets.clear()
 	_rank_members.clear()
+	_bucket_slots.clear()
+	_cores.clear(); _core_slots.clear(); _core_keys.clear()
 
 func _relocate(e, previous_s: float) -> void:
+	if _indexed: _core_relocate(e)
 	if not _indexed or floori(previous_s) == floori(e.s):
 		return
 	var old: Array = _route_buckets.get(floori(previous_s), [])
-	old.erase(e)
+	var slot: int = _bucket_slots[e]
+	var last = old.back()
+	old[slot] = last
+	_bucket_slots[last] = slot
+	old.pop_back()
 	var bucket := floori(e.s)
 	if not _route_buckets.has(bucket): _route_buckets[bucket] = []
+	_bucket_slots[e] = _route_buckets[bucket].size()
 	_route_buckets[bucket].append(e)
 
-func _near_route(s: float) -> Array:
+func _near_route(s: float, per_bucket: int = 0) -> Array:
 	if not _indexed:
 		return game.enemies
 	var candidates: Array = []
 	# Includes both ends of the original abs(other.s - s) <= 1.5 test.
 	for bucket in range(floori(s - 1.5), floori(s + 1.5) + 1):
-		candidates.append_array(_route_buckets.get(bucket, []))
+		var actors: Array = _route_buckets.get(bucket, [])
+		candidates.append_array(actors if per_bucket == 0 else actors.slice(0, per_bucket))
 	return candidates
 
 ## A whole rank leaves together. The small lateral clearance lets sequential movement
@@ -69,12 +90,61 @@ func _near_route(s: float) -> Array:
 static func rank_offset(kind: String) -> float:
 	return maxf(OFFSET + 0.01, radius(kind) * 2.0 + 0.03)
 
+var _last_blocker = null
+var _last_blocker_s := -1.0
+
 func admit_rank(kind: String, count: int, s: float) -> Array:
-	var lanes: Array = [0] if count == 1 else ([-1, 1] if count == 2 else [-1, 0, 1])
-	for lane in lanes:
-		if not clear_at({"kind": kind}, s, float(lane) * rank_offset(kind)):
-			return []
-	return lanes
+	var slots: Array = [0] if count == 1 else ([-1, 1] if count == 2 else [-1, 0, 1])
+	var free := true
+	var candidate := {"kind": kind}
+	for slot in slots:
+		var p := position_at(s, float(slot) * rank_offset(kind))
+		if not _motion_clear(candidate, p, p):
+			free = false
+			break
+	if free:
+		_last_blocker = null
+		_last_blocker_s = -1.0
+		return slots
+
+	var closest_other = null
+	var closest_dist := 999.0
+	for other in _near_route(s):
+		if not other.alive or other.leaked:
+			continue
+		if absf(other.s - s) <= 1.5:
+			var d := absf(other.s - s)
+			if d < closest_dist:
+				closest_dist = d
+				closest_other = other
+
+	if closest_other != null:
+		if closest_other.frozen_until > game.now or closest_other.st.has("stun") or closest_other.speed_factor(game.now) <= 0.05:
+			_last_blocker = null
+			_last_blocker_s = -1.0
+			return slots
+		if _last_blocker == closest_other and closest_other.s <= _last_blocker_s + 0.0001:
+			_last_blocker = null
+			_last_blocker_s = -1.0
+			return slots
+		_last_blocker = closest_other
+		_last_blocker_s = closest_other.s
+		return []
+
+	return slots
+
+## Release a frozen gate beside its occupied rows, never at an existing centre.
+## Runtime ranks use this before spawning; low-level fixtures may still build overlaps.
+func rank_entry(kind: String, slots: Array, entry: float) -> float:
+	var candidate := {"kind": kind}
+	for row in range(game.enemies.size()+1):
+		var at := entry + row * 0.2
+		var free := true
+		for slot in slots:
+			var p := position_at(at,float(slot)*rank_offset(kind))
+			if not _motion_clear(candidate,p,p): free = false; break
+		if free: return at
+	return entry # unreachable: each occupied row contains at least one existing actor
 
 func _init(g) -> void:
 	game = g
@@ -133,13 +203,6 @@ static func gap(a, b) -> float:
 
 func clear_at(e, s: float, offset: float) -> bool:
 	var p := position_at(s, offset)
-	if _indexed and _sweep_actor == e:
-		for i in _sweep_s.size():
-			if absf(_sweep_s[i] - s) > 1.5: continue
-			var at: Vector2 = _sweep_positions[i]
-			if Vector2(p.x - at.x, p.z - at.y).length_squared() < _sweep_clearance2[i]:
-				return false
-		return true
 	var own_radius := radius(e.kind)
 	for other in _near_route(s):
 		if (e is Object and other == e) or not other.alive or other.leaked or other.navigation == null:
@@ -151,7 +214,7 @@ func clear_at(e, s: float, offset: float) -> bool:
 			return false
 	return true
 
-## Only admit into an empty lane. A blocked camp keeps its next troop inside (never loses it).
+## Prefer a free entry lane; when all are occupied, release with temporary overlap.
 func admission(kind: String, s: float) -> int:
 	var offsets := [0] if kind == "boss" else [-1, 0, 1, 0]
 	for i in offsets.size():
@@ -166,83 +229,271 @@ func admission(kind: String, s: float) -> int:
 		if free:
 			serial += 1
 			return lane
-	return 99
+	var lane: int = offsets[serial % offsets.size()]
+	serial += 1
+	return lane
 
-## Swept, small substeps prevent fast / pushed actors tunnelling through another actor at a corner.
-## Queuing is intentional: overtaking happens only in another already clear lane.
-func advance(e, distance: float) -> float:
+static func core_gap(a, b) -> float:
+	return (radius(a.kind) + radius(b.kind)) * CORE_RATIO
+
+func _core_insert(e) -> void:
+	var p := position_at(e.s, e.lateral_offset)
+	var key := Vector2i(floori(p.x / CORE_CELL), floori(p.z / CORE_CELL))
+	if not _cores.has(key): _cores[key] = []
+	_core_keys[e] = key
+	_core_slots[e] = _cores[key].size()
+	_cores[key].append(e)
+
+func _core_relocate(e) -> void:
+	var key: Vector2i = _core_keys[e]
+	var p := position_at(e.s,e.lateral_offset)
+	if key == Vector2i(floori(p.x/CORE_CELL),floori(p.z/CORE_CELL)): return
+	var actors: Array = _cores[key]
+	var slot: int = _core_slots[e]
+	var last = actors.back()
+	actors[slot] = last; _core_slots[last] = slot
+	actors.pop_back()
+	_core_insert(e)
+
+func _body_blocks(e, other, a: Vector2, b: Vector2) -> bool:
+	if (e is Object and other == e) or not other.alive or other.leaked or other.navigation == null: return false
+	var c := Vector2(other.position.x, other.position.z)
+	var r := core_gap(e, other) * 2.0 - 0.00001
+	var d := b - a
+	var projection := (c - a).dot(d) / maxf(d.length_squared(), 1e-12)
+	# Invalid overlapping fixtures and instantaneous control may separate outward only.
+	# Never permit an inward segment, even when its endpoint is on the far side.
+	if a.distance_squared_to(c) < r*r and d.length_squared() > 1e-12:
+		return projection > 0.00001
+	var nearest := a + d * clampf(projection, 0.0, 1.0)
+	return nearest.distance_squared_to(c) < r*r
+
+func _motion_clear(e, start: Vector3, finish: Vector3) -> bool:
+	var a := Vector2(start.x, start.z); var b := Vector2(finish.x, finish.z)
+	if not _indexed:
+		for other in game.enemies:
+			if _body_blocks(e, other, a, b): return false
+		return true
+	var margin := (radius(e.kind) + 0.126) * CORE_RATIO * 2.0
+	var low := Vector2i(floori((minf(a.x,b.x)-margin)/CORE_CELL), floori((minf(a.y,b.y)-margin)/CORE_CELL))
+	var high := Vector2i(floori((maxf(a.x,b.x)+margin)/CORE_CELL), floori((maxf(a.y,b.y)+margin)/CORE_CELL))
+	for x in range(low.x, high.x+1):
+		for y in range(low.y, high.y+1):
+			var key := Vector2i(x,y)
+			var actors: Array = _cores.get(key, [])
+			# A saturated cell is conservatively occupied. No sampled body can hide
+			# an unexamined centre; invalid 900-body piles still have bounded work.
+			if actors.size() > CORE_BUCKET_LIMIT:
+				var rect := Rect2(Vector2(key)*CORE_CELL, Vector2.ONE*CORE_CELL).grow(margin)
+				if maxf(a.x,b.x) >= rect.position.x and minf(a.x,b.x) <= rect.end.x and maxf(a.y,b.y) >= rect.position.y and minf(a.y,b.y) <= rect.end.y:
+					return false
+			else:
+				for other in actors:
+					if _body_blocks(e, other, a, b): return false
+	return true
+
+## Exact forced route displacement, with the same lateral bypass instead of body tunnelling.
+func force_advance(e, distance: float) -> float:
 	var start: float = e.s
-	if distance > 0.0 and e.has_meta("army_rank"):
-		var tail: float = e.s
-		var cohesive := true
-		var speed: float = e.speed_factor(game.now)
-		var members := []
-		var peers: Array = _rank_members.get(int(e.get_meta("army_rank")), []) if _indexed else game.enemies
-		for other in peers:
-			if other.alive and not other.leaked and other.get_meta("army_rank", -1) == e.get_meta("army_rank"):
-				members.append(other)
-				tail = minf(tail, other.s)
-				cohesive = cohesive and is_equal_approx(other.hp, other.max_hp) and is_equal_approx(speed, other.speed_factor(game.now))
-		cohesive = cohesive and members.size() == int(e.get_meta("army_rank_size", members.size()))
-		# Marching ranks dissolve on damage, control, forced displacement or casualties.
-		# Otherwise surviving halves can form a cyclic traffic barrier around another rank.
-		if not cohesive:
-			for member in members: member.remove_meta("army_rank")
-		elif e.s - tail <= maxf(0.04, distance + 0.0001):
-			distance = minf(distance, maxf(0.0, tail + distance - e.s))
-	elif distance < 0.0:
-		e.remove_meta("army_rank")
-	if _indexed:
-		# Other actors do not move during this synchronous sweep. Reuse one
-		# conservative candidate set for all substeps and binary-search probes.
-		_sweep_actor = e
-		_sweep_s.clear()
-		_sweep_positions.clear()
-		_sweep_clearance2.clear()
-		var own_radius := radius(e.kind)
-		# Every probe of this sweep lies within `reach` (world units, x/z) of the start
-		# point: the route moves <= 2 world units per tile (corner arcs included) and the
-		# lateral normal turns at most 180°. Actors farther than clearance + reach can never
-		# fail clear_at's test, so dropping them leaves every result unchanged.
-		var p0 := position_at(start, e.lateral_offset)
-		var reach := absf(distance) * 2.0 + absf(e.lateral_offset) * 4.0 + 0.05
-		# The widest separation any kind can need: a cheap first cut before reading the actor.
-		var widest := (maxf(MIN_GAP, own_radius + MAX_RADIUS + 0.02) - 0.00001) * 2.0 + reach
-		widest *= widest
-		for bucket in range(floori(minf(start, start + distance) - 1.5), floori(maxf(start, start + distance) + 1.5) + 1):
-			for other in _route_buckets.get(bucket, []):
-				var op: Vector3 = other.position
-				var d2 := Vector2(p0.x - op.x, p0.z - op.z).length_squared()
-				if d2 >= widest or other == e or not other.alive or other.leaked or other.navigation == null: continue
-				var at := Vector2(op.x, op.z)
-				var separation := (maxf(MIN_GAP, own_radius + radius(other.kind) + 0.02) - 0.00001) * 2.0
-				var limit := separation + reach
-				if d2 >= limit * limit: continue
-				_sweep_s.append(other.s) # Float64: keep the live route predicate's exact precision.
-				_sweep_positions.append(at)
-				_sweep_clearance2.append(separation * separation)
-	var steps := maxi(1, ceili(absf(distance) / 0.06))
-	var step := distance / steps
-	for i in steps:
-		var next := maxf(0.0, e.s + step)
-		if not clear_at(e, next, e.lateral_offset):
-			var low := 0.0
-			var high := 1.0
-			for j in 9:
-				var mid := (low + high) * 0.5
-				if clear_at(e, lerpf(e.s, next, mid), e.lateral_offset):
-					low = mid
-				else:
-					high = mid
-			e.s = lerpf(e.s, next, low)
-			break
-		e.s = next
-	_sweep_actor = null
-	_sweep_s.clear()
-	_sweep_positions.clear()
-	_sweep_clearance2.clear()
+	if e.has_meta("army_rank"): e.remove_meta("army_rank")
+	var goal := maxf(0.0, start + distance)
+	var owns_index := not _indexed
+	if owns_index: begin_step()
+	_walk(e, goal - start, true)
 	_relocate(e, start)
+	if owns_index: end_step()
 	return absf(e.s - start)
+
+func _dissolve_rank(e) -> void:
+	if not e.has_meta("army_rank"): return
+	var rank: int = int(e.get_meta("army_rank"))
+	var members := []
+	var cohesive := true
+	var speed: float = e.speed_factor(game.now)
+	var peers: Array = _rank_members.get(rank, []) if _indexed else game.enemies
+	for other in peers:
+		if other.alive and not other.leaked and other.get_meta("army_rank", -1) == rank:
+			members.append(other)
+			cohesive = cohesive and is_equal_approx(other.hp, other.max_hp) and is_equal_approx(speed, other.speed_factor(game.now))
+	cohesive = cohesive and members.size() == int(e.get_meta("army_rank_size", members.size()))
+	if not cohesive:
+		for member in members: member.remove_meta("army_rank")
+
+func _detach_rank(e) -> void:
+	if not e.has_meta("army_rank"): return
+	var rank: int = int(e.get_meta("army_rank"))
+	var peers: Array = _rank_members.get(rank,[]) if _indexed else game.enemies
+	for other in peers:
+		if other.get_meta("army_rank",-1) == rank: other.remove_meta("army_rank")
+	if e.has_meta("army_rank"): e.remove_meta("army_rank")
+
+func _steering_clear(e, s: float, offset: float, candidates: Array) -> bool:
+	var p := position_at(s, offset)
+	for other in candidates:
+		if (e is Object and other == e) or not other.alive or other.leaked or other.navigation == null or absf(other.s - s) > 1.5: continue
+		var separation := (gap(e, other) - 0.00001) * 2.0
+		if Vector2(p.x - other.position.x, p.z - other.position.z).length_squared() < separation * separation:
+			return false
+	return true
+
+func _steer(e, distance: float) -> float:
+	var target: float = float(e.get_meta("flow_target", e.lateral_offset))
+	var direction := signf(distance)
+	var ahead: float = maxf(0.0, e.s + direction * 0.35)
+	# Prefer a full empty neighbouring lane, then the spaces BETWEEN lanes.
+	var candidates := _near_route(ahead, STEERING_PER_BUCKET)
+	if not _steering_clear(e, ahead, target, candidates) or not _steering_clear(e, e.s, target, candidates):
+		var side := -1.0 if e.eid % 2 == 0 else 1.0
+		var lane := clampi(roundi(e.lateral_offset / rank_offset(e.kind)), -1, 1)
+		var options: Array = [0.0] if lane != 0 else [side * rank_offset(e.kind), -side * rank_offset(e.kind)]
+		var found := false
+		for offset: float in options:
+			if _steering_clear(e, ahead, offset, candidates) and _steering_clear(e, e.s, offset, candidates):
+				target = offset; found = true; break
+		if not found:
+			# Tangent corridors fit between three frozen lanes without a
+			# coarse lateral grid missing the narrow 0.07475..0.08525 gap.
+			var best := INF
+			var corridors := [-0.24, -0.08, 0.08, 0.24]
+			for other in candidates:
+				if (e is Object and other == e) or not other.alive or other.leaked or other.navigation == null or absf(other.s-ahead)>1.5: continue
+				var separation := core_gap(e,other) + 0.0001
+				corridors.append(clampf(other.lateral_offset - separation,-MAX_OFFSET,MAX_OFFSET))
+				corridors.append(clampf(other.lateral_offset + separation,-MAX_OFFSET,MAX_OFFSET))
+			for offset: float in corridors:
+				var a := position_at(e.s, offset)
+				var b := position_at(ahead, offset)
+				var cost: float = absf(offset-e.lateral_offset) + (0.0001 if offset*side < 0.0 else 0.0)
+				if cost < best and _motion_clear(e,a,b):
+					target = offset; best = cost
+		e.set_meta("flow_target", target)
+	e.lane = clampi(roundi(target / rank_offset(e.kind)), -1, 1)
+	return move_toward(e.lateral_offset, target, absf(distance) * LATERAL_PER_TILE)
+
+func _squeeze(e, step: float) -> void:
+	# A wide body can gently open an intermediate corridor by moving the edge
+	# of a stopped neighbour. Its control timer and longitudinal s stay intact.
+	var a := position_at(e.s,e.lateral_offset)
+	var b := position_at(maxf(0.0,e.s+step),e.lateral_offset)
+	for other in _near_route(e.s,STEERING_PER_BUCKET):
+		if not _body_blocks(e,other,Vector2(a.x,a.z),Vector2(b.x,b.z)): continue
+		var side := signf(other.lateral_offset-e.lateral_offset)
+		if side == 0.0: side = -1.0 if e.eid % 2 == 0 else 1.0
+		for direction in [side,-side]:
+			var offset := clampf(other.lateral_offset+direction*absf(step),-MAX_OFFSET,MAX_OFFSET)
+			var start := position_at(other.s,other.lateral_offset)
+			var finish := position_at(other.s,offset)
+			if offset != other.lateral_offset and _motion_clear(other,start,finish):
+				_observe(other,start,finish)
+				other.lateral_offset = offset
+				other.position = finish
+				_detach_rank(other)
+				if _indexed: _core_relocate(other)
+				break
+
+func _observe(e, before: Vector3, after: Vector3) -> void:
+	if motion_observer.is_valid(): motion_observer.call(e,before,after)
+
+func _walk(e, distance: float, forced: bool) -> void:
+	var steps := maxi(1, ceili(absf(distance) / WALK_STEP))
+	var step := distance / steps
+	for _i in steps:
+		var start := position_at(e.s, e.lateral_offset)
+		var offset := _steer(e, step)
+		var next := maxf(0.0, e.s + step)
+		if _motion_clear(e, start, position_at(next,offset)):
+			_observe(e,start,position_at(next,offset))
+			e.s = next; e.lateral_offset = offset
+			e.position = position_at(e.s,e.lateral_offset)
+			if _indexed: _core_relocate(e)
+			continue
+		if not forced: _detach_rank(e)
+		# Lateral-only escape preserves the solid core instead of crossing a body.
+		var escaped := false
+		var preferred := signf(float(e.get_meta("flow_target",0.0))-e.lateral_offset)
+		if preferred == 0.0: preferred = -1.0 if e.eid % 2 == 0 else 1.0
+		for side in [preferred, -preferred]:
+			var shift := clampf(e.lateral_offset + side * absf(step), -MAX_OFFSET, MAX_OFFSET)
+			if shift != e.lateral_offset and _motion_clear(e, start, position_at(e.s,shift)):
+				_observe(e,start,position_at(e.s,shift))
+				e.lateral_offset = shift; escaped = true
+				e.position = position_at(e.s,shift)
+				if _indexed: _core_relocate(e)
+				e.set_meta("flow_target",shift)
+				break
+		if forced:
+			# An impulse has no walking speed limit. Find a free corridor around
+			# the packed rear, first slide sideways, then deliver the full step.
+			for i in range(-16,17):
+				var shift := i * MAX_OFFSET / 16.0
+				var side_pos := position_at(e.s,shift)
+				if _motion_clear(e,start,side_pos) and _motion_clear(e,side_pos,position_at(next,shift)):
+					_observe(e,start,side_pos)
+					_observe(e,side_pos,position_at(next,shift))
+					e.lateral_offset = shift; e.s = next; escaped = true
+					e.position = position_at(next,shift)
+					if _indexed: _core_relocate(e)
+					break
+			if e.s != next:
+				# Extremely dense impulse: move the contacted cores with the shove.
+				# Recipients are translated along the route, not tunnelled through.
+				_shove(e, step)
+				e.s = next
+				e.position = position_at(e.s,e.lateral_offset)
+				if _indexed: _core_relocate(e)
+		else:
+			_squeeze(e,step)
+			if not escaped: break
+
+func _shove(e, step: float) -> void:
+	# Contact cascade uses local core cells. An invalid saturated cell is
+	# visited once as a block, so even a pathological shove cannot rescan n² pairs.
+	# Each contacted actor translates the same route distance and keeps its lane.
+	var queue := [e]; var seen := {e: true}
+	var saturated_seen := {}
+	var i := 0
+	while i < queue.size():
+		var actor = queue[i]; i += 1
+		var a := position_at(actor.s,actor.lateral_offset)
+		var b := position_at(maxf(0.0,actor.s+step),actor.lateral_offset)
+		var margin := (radius(actor.kind)+0.126)*CORE_RATIO*2.0
+		var low := Vector2i(floori((minf(a.x,b.x)-margin)/CORE_CELL),floori((minf(a.z,b.z)-margin)/CORE_CELL))
+		var high := Vector2i(floori((maxf(a.x,b.x)+margin)/CORE_CELL),floori((maxf(a.z,b.z)+margin)/CORE_CELL))
+		for x in range(low.x,high.x+1):
+			for y in range(low.y,high.y+1):
+				var key := Vector2i(x,y)
+				var actors: Array = _cores.get(key,[])
+				var saturated := actors.size()>CORE_BUCKET_LIMIT
+				if saturated and saturated_seen.has(key): continue
+				if saturated: saturated_seen[key] = true
+				for other in actors:
+					if seen.has(other) or not other.alive or other.leaked or other.navigation == null: continue
+					if not saturated and not _body_blocks(actor,other,Vector2(a.x,a.z),Vector2(b.x,b.z)): continue
+					seen[other] = true; queue.append(other)
+	for j in range(queue.size()-1,0,-1):
+		var other = queue[j]
+		var before: float = other.s
+		if other.has_meta("army_rank"): other.remove_meta("army_rank")
+		if game.has_method("on_enemy_killed"):
+			# Secondary shove distance must reach bleed and field membership too.
+			var navigation = other.navigation
+			other.navigation = null
+			game.combat.move(other,-step,true)
+			other.navigation = navigation
+		else:
+			other.s = maxf(0.0,other.s+step)
+			other.position = position_at(other.s,other.lateral_offset)
+		_relocate(other,before)
+
+## Smooth soft-core bypass; a momentary lateral adjustment may shorten one walking step.
+func advance(e, distance: float) -> float:
+	if distance < 0.0: return force_advance(e, distance)
+	if distance == 0.0: return 0.0
+	_dissolve_rank(e)
+	var start: float = e.s
+	_walk(e, distance, false)
+	_relocate(e, start)
+	return e.s - start
 
 ## Billboards use a compact fixed width. If projection aligns neighbours, lift the later bar just enough.
 ## World separation alone cannot guarantee screen separation at every allowed yaw and zoom.

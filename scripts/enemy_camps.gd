@@ -18,10 +18,12 @@ func _init(g) -> void:
 	var entries := [{"s": game.wb.curve.get_closest_offset(game.cell_world(game.map.spawn)) * 0.5, "unlock": 1}]
 	if game.world_rt != null:
 		entries.clear()
-		for stage in game.world_rt.cfg.entry.stages:
-			var s := float(Rules.entry_index(game.world_rt.cfg, game.map.path.size(), int(stage[0])))
+		var indices := Rules.camp_indices(game.world_rt.cfg, game.map.path.size())
+		for i in indices.size():
+			var stage: Array = game.world_rt.cfg.entry.stages[i]
+			var s := float(indices[i])
 			if entries.is_empty() or not is_equal_approx(s, float(entries.back().s)):
-				entries.append({"s": s, "unlock": int(stage[0])})
+				entries.append({"s": s, "unlock": i * WAVES_PER_CAMP + 1 if game.world_rt.cfg.entry.get("placement", "") == "equal_route" else int(stage[0])})
 	# s increases toward the castle: sort by route distance, not spatial distance or exploration.
 	entries.sort_custom(func(a, b): return float(a.s) > float(b.s))
 	for e in entries:
@@ -41,6 +43,18 @@ func _init(g) -> void:
 ## it took from `buildable`; reserve and victory logic have no model dependency.
 func _setup_props(n: Node3D, s: float, c: Vector2i) -> Array:
 	return Dressing.build(game, n, s, c)
+
+## Saved towers take precedence over camp dressing when an old map is regenerated.
+## Release only these decorative reservations; keep tower cell/rune/body/serial intact.
+func preserve_tower_cells(towers: Array) -> void:
+	for tower in towers:
+		var cell := Vector2i(int(tower.cell[0]), int(tower.cell[1]))
+		for row in camps:
+			if cell not in row.cells: continue
+			Dressing.release(game, [cell])
+			row.cells.erase(cell)
+			for prop in nodes[int(row.id)].get_children():
+				if prop.has_meta("cell") and prop.get_meta("cell") == cell: prop.visible = false
 
 func last_wave() -> int:
 	return camps.size() * WAVES_PER_CAMP

@@ -4,6 +4,7 @@ extends "res://tools/sandbox.gd"
 ## RUNE_CPU_BASELINE=1 chooses the historical lanes snapshot. RUNE_AP_OUT is required.
 const Audit := preload("res://tools/army_cpu_combat.gd")
 const WAVES := [25]
+const DT := 1.0 / 60.0
 func _initialize() -> void:
 	_run.call_deferred()
 
@@ -57,20 +58,21 @@ func _run() -> void:
 			while game.wave_state != "build" and frames < 12000:
 				for e in game.enemies:
 					if e.alive and not e.leaked:
-						person_time += 0.05
-						if game.now < e.frozen_until: frozen_time += 0.05
+						person_time += DT
+						if game.now < e.frozen_until: frozen_time += DT
 				var tick := Time.get_ticks_usec()
-				game._process(0.05); game.vfx._process(0.05)
+				game._process(DT); game.vfx._process(DT)
 				frame_us.append(Time.get_ticks_usec() - tick)
 				alive_samples.append(game.enemies.size())
 				frames += 1
+				if game.to_spawn.is_empty() and game.enemies.is_empty(): break
 				if frames % 100 == 0: await process_frame
 			alive_samples.sort(); frame_us.sort()
 			var stats: Dictionary = game.combat.stats.duplicate()
 			var elapsed: float = game.now - begin
 			var row := {"wave": n, "archetype": archetype, "grade": grade, "recipes": recipes,
 				"total": game.wave_plan_count(n), "killed": stats.get("kill",0), "leaked": stats.get("leak",0),
-				"complete": game.wave_state == "build", "simulation_seconds": elapsed,
+				"complete": game.to_spawn.is_empty() and game.enemies.is_empty() and int(stats.get("kill", 0) + stats.get("leak", 0)) == game.wave_plan_count(n), "simulation_seconds": elapsed,
 				"alive_median": alive_samples[alive_samples.size()/2], "alive_peak": alive_samples.back(),
 				"process_ms_median": frame_us[frame_us.size()/2] / 1000.0,
 				"process_ms_p95": frame_us[int(frame_us.size() * 0.95)] / 1000.0, "process_ms_peak": frame_us.back()/1000.0,
@@ -84,8 +86,8 @@ func _run() -> void:
 		root.remove_child(game); game.combat.minis.combat = null; game.free()
 		await process_frame
 	var payload := {"world": str(game.world_kind) if is_instance_valid(game) else OS.get_environment("RUNE_AP_WORLD"), "seed": 3,
-		"dt": 0.05, "spec": spec_path, "rows": rows, "source_hashes": source_hashes, "source_unchanged": true,
-		"timing_note": "CPU headless wall process time; 50 ms simulation per step, no GPU evidence; first spawn/asset loads included"}
+		"dt": DT, "spec": spec_path, "rows": rows, "source_hashes": source_hashes, "source_unchanged": true,
+		"timing_note": "CPU headless wall process time; 60 Hz simulation steps, no GPU evidence; first spawn/asset loads included"}
 	for path in source_hashes:
 		if source_hashes[path] != FileAccess.get_sha256(path): payload.source_unchanged = false
 	var out_path := OS.get_environment("RUNE_AP_OUT")

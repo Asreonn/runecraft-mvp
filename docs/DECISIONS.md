@@ -34,7 +34,7 @@ Status labels used here and in `TODO.md`:
 | 11 | **Rune readability (UI v6):** the rune is shown as a **radial stone tree** — the main rune in the middle, its abilities on an engraved glyph ring, donor runes branching outward through carved grooves, nested donors further out. The Craft tab shows abilities + direct donors; the floating Inspector shows the whole recipe. No metadata subtitles ("14 runes · depth 3"). **Grade reads like loot rarity**: the slot behind the rune glows grey / green / blue / purple / gold (G1–G5). Rune icons are renders of the in-game 3D voxel runes. | decided by the user's feedback; implemented |
 | 12 | **Rune Mechanics v2** (user brief 2026-11-01): unlimited grafts and nested donors stay; numeric power falls with **depth ×0.72** per graft level and with **width**: on one event (or one sub-event slot) grafted contributions of the same effect family are ranked strongest first and scaled **×0.75^rank**, with **no floor**. Host ops are never scaled; utility statuses keep strongest-wins; **activation is separate from power** (hop / pierce / fragment counts, durations, radii never scale). Propagators get one extra generation per authored recipe level (hard cap 8), propagation stops when the event budget is spent, and every target of a propagator receives its payload before nested sub-events run. Details: `RUNE_MECHANICS.md` §5, measurements `reports/mechanics_v2_measure.md`. | decided (brief); implemented in Godot and the Python reference, tested; numbers provisional |
 | 13 | **Large world** (user brief 2026-11-01): 64×64 deterministic world (configurable, `data/world_v1.json`), castle near one edge, one long precomputed route (2.6–4.2 × width), 1–2 rivers with bridges, 4–9 plateaus, mountains, forests, explorable side regions and future content points (merchant / chest / event ids). The **classic 22×14 map stays available** (`--world classic`; old v1/v2 saves load on it). | decided (brief); implemented, 300/300 seeds valid |
-| 14 | **Enemy entries:** the whole route is precomputed; wave n enters at a fixed distance from the castle that depends only on the wave number (24 → 34 → 46 → 60 → 76 → 96 tiles at waves 1 / 4 / 7 / 10 / 14 / 18). **Exploration never moves an entry.** Enemies under fog are simulated but not drawn. **AN9 supersedes the moving rift and AM10 wave partition:** stage entries are permanent camps. One camp owns five complete consecutive waves, nearest castle first; the final camp repeats five-wave reserves (see AN9–AN10 below). | implemented; stage distances provisional |
+| 14 | **Enemy entries:** the whole route is precomputed. **BD/D1** places six permanent camps at equal route intervals, first 24 tiles from the castle and last at path[0] (far start). **Exploration never moves an entry.** Enemies under fog are simulated but not drawn. One camp owns five consecutive waves, nearest castle first; **AQ4** ends the map after the final champion (no refill). The earlier fixed 24/34/46/60/76/96 schedule is historical. | implemented; BD/D1 headless acceptance below |
 | 15 | **Fog of war v1:** exploration is a data layer (unexplored / explored; "currently visible" reserved) separate from its drawing. Look per the user's feedback: a **flat, opaque, minimal slab** with soft tile-by-tile mist tones; only the **border moves** (edge tiles heave as 2×2 blocks, small cubes bubble up). Unexplored terrain, path, props and content are not drawn at all. Only the **scout wisp** (right-click the ground with nothing selected) and the start area explore; the camera never does. **Towers target only explored cells** (AO7: explicitly confirmed by the user, 2026-11-04). | implemented; decided |
 | 16 | **Every graft works** (user, 2026-11-01: "summons can't be grafted … make everything possible, but not too strong"). Nothing is rejected for compatibility any more. **Grafted summons** (Volcano, Golem, Hive, Meteor) arrive as **mini summons** at the event's target: half lifetime, half damage (the donor's own Damage of that ability after depth / carrier falloff), volcano 1 blob, hive 1 beetle, golem without slam; one per graft node at a time (cooldown = life + 2 s, meteor 2 × period). A family the carrier does not natively allow (push on a burn tick, pierce on a tick, chain on stone skin, …) runs **off-carrier**: damage / control numbers ×0.5 and at most once every 2 s per tower and graft node. Measured (Python, no-kill wave): a G5 mini summon on Fire G3 adds +1.5 … +4.6 DPS, 7–21 % of the same rune as a native host. Principle 3 ("the vehicle never travels") now has this one exception. Spec: `graft_everywhere`. | decided by the user; implemented in Godot and the Python reference, compiler parity 714/714, tested |
 | 17 | **Faster, more crowded pace** (user, 2026-11-02: "more enemies, faster towers, higher stack requirements, the same balance, more to look at"). In data `scale`: tower attack ×2, power of each attack ×0.40, enemies per wave ×1.5, enemy HP ×0.67. Thresholds ×1.5, except Ice: Ice cold threshold 3 → **4** (the research's 5 broke freeze combos); Electric charge 3 → 5; Poison stacks and Blood intensity ×1.5. Burn, poison and bleed damage per second are compensated. The W01 kind order remains; **AM9 makes every release lane-admitted; AN9 removes the long pack gaps for a continuous army** (see below). Research: `docs/research/scale_v1/REPORT.md`, 1,984 waves. Balance stays close on average (kill rate within 3.8 points), not per setup. Frame rate in the late-game stress test: iGPU 65 → 45 fps (accepted "for now"), NVIDIA 260 → 287 fps. The Python reference does not model `scale`; it is a Godot runtime layer. | decided by the user; implemented; tested |
@@ -470,6 +470,9 @@ nadirlik kendi renginde iner.
 
 
 ### AM9–AM10 — Düşman şeritleri ve kamplar (2026-11-04, c1 çalışma kopyası)
+
+**Tarihsel hareket sözleşmesi:** BD/D1 aşağıda sert kuyruk, sabit şerit ve
+engellenen itişi geçersiz kılar; model/köşe geometrisi korunur.
 
 **Kullanıcı kararı:** modeller ayrık ve daha küçük olsun; yol üzerinde birkaç şerit,
 alan rünlerinin anlamını koruyan yoğunluk; doğuş noktaları sıralı çalışan kamplar,
@@ -1144,3 +1147,48 @@ kaldırsak daha mı iyi olur?" → Claude önerisi onaylandı: **Aşama 1 (görs
 - **Kule ve rün görünüşü ×0,72** (`tower.VIEW_SCALE`; kullanıcı: "kuleler ve rünler düşmanlara göre çok büyük"). Mermi
   uçuş süresi simülasyonda eski namlu yüksekliğinden (`SIM_RUNE_Y` 2,05) ölçülür, görüntü ölçeği vuruş zamanını değiştirmez.
 - Golem/çağrı/meteor görünüşü ×1,6 (`vfx.SUMMON_VIEW_SCALE`), punch ölçek kayması düzeltildi (D2).
+### BD / D1 — Kilitlenmeyen düşman akışı ve eşit kamp aralığı (08 Kasım)
+
+**Kullanıcı kararı:** durmuş/yavaş düşmanlar arkadakileri bekletemez; hızlı tür
+nominal hızında ilerler. Zorla hareket başka gövdeler tarafından kesilmez.
+Bu bölüm AM9'un sabit şerit, sert kuyruk ve engellenen itiş sözleşmesini
+geçersiz kılar. Üç şerit ve mevcut model/hız/HP/ödül sayıları korunur.
+
+**Son kullanıcı netleştirmesi (EK):** tam hayalet geçiş yok. Her gövdenin
+kenarı %35 sıkışabilir; merkezler arası yumuşak çekirdek mesafesi
+0,65 × (r1+r2). Boş komşu şerit tercih edilir; üçü doluysa teğet ara
+koridorlarla yanından sıyrılır. Normal yürüme süpürmeli küçük alt adımlarla
+gerçek dünya merkezlerini korur; kısa bir yanal düzeltme bir karede s
+ilerlemesini azaltabilir, kalıcı kuyruk oluşturamaz. Zorla hareket tam s
+mesafesini uygular; dar geçitte gerekirse temas ettiği gövdeleri de iter.
+Kanın per_tile hasarı gerçek s değişimini sayar. Sağlam eşit hızlı ordu
+sıraları birlikte yürür; hasar, kontrol, zorla hareket, gövde nedeniyle
+bozulan adım/yanal sıkıştırma ve kayıplar üyeliği dağıtır. Donmuş kapıda yeni sıra, çıkış boyunca ilk boş sıra konumuna
+salınır; dalga ritmi, tür sınırları ve rezerv sahipliği korunur.
+
+Yanal karar deterministiktir, RNG tüketmez. Rota kovalarına ek yerel
+merkez hücreleri süpürmeli yakın sorgu yapar. Bir hücrede 24'ten fazla
+gövde varsa tüm hücre konservatif dolu sayılır; örnek dışında kalan
+merkezlerden geçişe izin verilmez. Kova değişimi sabit maliyetli takastır.
+
+**Kamp kararı:** büyük haritada ilk kamp kaleden 24 karo uzakta kalır; altı
+kampın geri kalanı o nokta ile rotanın uzak başı (path[0]) arasında eşit
+bölünür. 24 ilk dalga yürüyüşünü korur; sonraki kamplar haritanın boş kalan
+rota bölümünü kullanır. Hücreye yuvarlama hatası en çok 0,5 karo, ardışık
+aralıkların farkı en çok 1 karodur. Kısa rotada ilk uzaklık rota boyuna
+sınırlanır. Keşif girişleri değiştirmez; her kamp yine beş dalganın sahibidir,
+boss/yıkım kapısı ve AQ4'ün son kampı yeniden doldurmama kararı korunur.
+Klasik haritanın tek kampı aynı spawn hücresinde kalır.
+
+Kayıt v10 değişmez: kamp koordinatları zaten tohumdan yeniden hesaplanır.
+Eski kayıt yüklendiğinde kamp yerleri değişir, keşif hücreleri korunur.
+Yeni kampın dekor rezervine rastlayan eski kule kendi hücresinde kalır;
+dekor o hücreyi bırakır ve kule üstündeki parçalar gizlenir. Para, eşya,
+kule kimliği, rune ağacı ve ilerleme bu yer değiştirmeyle değiştirilmez.
+
+**Kasıtlı çalışma zamanı / Python farkı:** Python referansı şeritsizdir;
+yanal kaçınma, doğuş geometrisi, kamp dekoru ve hücre hedeflemesi Godot'a
+aittir. Godot runtime scale farkı da sürer. Rün mekanikleri, derleyici ve
+ortak spec değişmez. Denge sayıları kalibre edilmedi; BA18, eski kuyrukla
+ölçüldüğü için yeni akışın denge kabulü agy/Claude yeniden ölçümüne aittir.
+GPU/görsel kabul bu başsız görevin dışında host kapısıdır.

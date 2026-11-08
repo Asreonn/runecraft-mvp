@@ -51,11 +51,24 @@ func _run_base(g, t) -> void:
 	for n in [1, 2, 5, 11, 20]:
 		var row := Probe.measure(g, n)
 		t.check(row.complete and row.spawned == row.total, "wave %d: all ranks reach castle" % n)
-		t.check(row.lane_changes == 0, "wave %d: zero lane changes including passing" % n)
+		t.check(row.mean_fast_speed_ratio >= 0.95, "wave %d: fast troops average >=95%% nominal speed while passing" % n, str(row.mean_fast_speed_ratio))
 		t.check(row.maximum_rank_spread_tiles <= 0.03, "wave %d: rank spread <= 0.03 tile at 60 Hz" % n, str(row.maximum_rank_spread_tiles))
-		t.check(row.gap_violations == 0, "wave %d: ranks/corners/passing preserve minimum body gap" % n)
+		t.check(row.spawned == g.wave_plan_count(n), "wave %d: every troop survives soft body clearance" % n)
 		t.check(row.maximum_spawn_gap_s <= 1.0 and row.groups <= 4, "wave %d: AP larger army: <=4 admission subgroups, no gap above 1s" % n)
 		print("ARMY_RANK_TEST " + JSON.stringify(row))
+	# An intact free rank must retain its membership: spread checks cannot pass
+	# vacuously by dissolving every formation during ordinary marching.
+	LaneProbe.clear(g)
+	for lane in [-1,0,1]:
+		g._spawn("normal",8.0,lane)
+		var e = g.enemies.back()
+		e.lateral_offset = lane*g.lanes.rank_offset("normal"); e.sync_position()
+		e.set_meta("army_rank",200000); e.set_meta("army_rank_size",3)
+	for frame in 30:
+		g.lanes.begin_step()
+		for e in g.enemies: g.combat.move(e,e.base_speed/60.0,false)
+		g.lanes.end_step()
+	t.check(g.enemies.all(func(e): return e.get_meta("army_rank",-1)==200000 and is_equal_approx(e.s,8.5)),"free healthy rank retains all members and advances together")
 	# A free outer lane still lets fast troops pass; neither actor switches lane.
 	LaneProbe.clear(g)
 	g._spawn("normal", 10.0, 0); var slow = g.enemies.back()
@@ -89,13 +102,13 @@ func _run_base(g, t) -> void:
 		if effect == "push": t.check(not row[1].has_meta("army_rank"), "forced move detaches only pushed soldier from rank")
 		if effect in ["damage", "casualty"]: t.check(not row[0].has_meta("army_rank") and not row[2].has_meta("army_rank"), "combat losses dissolve rank without phantom barrier: " + effect)
 		LaneProbe.clear(g)
-	# Frozen camp: retain a whole waiting rank, future reserve and unchanged inspector.
+	# Frozen camp: release every current-wave rank and keep future reserve intact.
 	g.wave = 0; g.wave_state = "build"; g.start_wave()
 	var total: int = g.to_spawn.size()
 	var reserve: int = g.camps.inspect(0).total
 	for i in 120: g._waves(0.05)
-	t.check(g.enemies.size() == 3 and g.to_spawn.size() == total - 3, "blocked rank remains wholly inside camp")
-	t.check(g.camps.inspect(0).total == reserve - 3, "reserve decrements per admitted soldier")
+	t.check(g.enemies.size() == total and g.to_spawn.is_empty(), "frozen gate releases all ranks without losing troops")
+	t.check(g.camps.inspect(0).total == reserve - total, "reserve decrements per admitted soldier")
 	LaneProbe.clear(g); g.to_spawn.clear(); g.spawn_gaps.clear(); g.wave_state = "build"
 	g.camps.preview(g.wave + 1)
 	# Exact stalled classic seed-3 coordinates from real W10 combat, including a

@@ -7,10 +7,19 @@ extends Node2D
 ## A Node2D so containers (the wave plaque is a PanelContainer) never lay it out; it draws in its host's coordinates.
 const UISkin := preload("res://ui/skin.gd")
 const CRACKS := ["crack13_a", "crack13_b", "crack13_c", "crack13_d"]
-## v15 (user, 2026-11-05: "moss smaller and nicer, more top and bottom variants"): 8 small top pieces, 6 bottom ones
-const MOSS_H := ["moss15_h_1", "moss15_h_2", "moss15_h_3", "moss15_h_4", "moss15_h_5", "moss15_h_6", "moss15_h_7", "moss15_h_8"]
-const MOSS_B := ["moss15_b_1", "moss15_b_2", "moss15_b_3", "moss15_b_4", "moss15_b_5", "moss15_b_6"]
-const MOSS_V := ["moss14_v_1", "moss14_v_2", "moss14_v_3"]
+## Moss v16 (user, 2026-11-08): "use the big moss rarely, don't crowd the corners, decor is not an important piece,
+## never repeat the same moss in one panel; left/right/bottom need moss too". Small pieces carry the look; one big
+## Penpot piece (moss13 cushions, hanging moss14) appears on some panels only. Each sprite is used once per panel.
+const MOSS_H := ["moss15_h_1", "moss15_h_2", "moss15_h_3", "moss15_h_4", "moss15_h_5", "moss15_h_6", "moss15_h_7", "moss15_h_8",
+	"moss14_h_1", "moss14_h_2", "moss14_h_5"]
+const MOSS_B := ["moss15_b_1", "moss15_b_2", "moss15_b_3", "moss15_b_4", "moss15_b_5", "moss15_b_6",
+	"moss16_b_1", "moss16_b_2", "moss16_b_3"]
+const MOSS_V := ["moss14_v_1", "moss14_v_2", "moss14_v_3", "moss16_v_1", "moss16_v_2", "moss16_v_3", "moss16_v_4"]
+const MOSS_BIG_TOP := ["moss13_top_1", "moss13_top_2", "moss13_top_3", "moss13_top_4", "moss13_top_5", "moss13_top_6",
+	"moss13_tuft_s", "moss13_tuft_l", "moss14_h_3", "moss14_h_4"]
+const MOSS_BIG_SIDE := ["moss13_side_1", "moss13_clump"]
+const BIG_CHANCE := 0.35       # share of panels that get one big piece
+const CORNER_CLEAR := 30.0     # px kept free at every corner
 const BAND := 8.0          # frame air: the stone bands start 8 px inside the 160 board (and the panel)
 
 var mode := "cracks"        # "cracks" (buttons) | "moss" (frames)
@@ -84,8 +93,8 @@ static func map_joint(s: float, length: float, copy: int) -> float:
 	return m + float(clampi(copy, 0, count - 1)) * step + (s - m) * step / natural
 
 
-## Build the exact draw plan without consuming gameplay RNG. Bags are shared across
-## both sides, so a panel never repeats a sprite, including left/right pieces.
+## Build the exact draw plan without consuming gameplay RNG. Small pieces only: top, bottom and both sides, spaced
+## along the real brick joints, at most one big piece, corners kept clear, no sprite twice in a panel.
 static func moss_layout(panel_seed: int, size: Vector2) -> Array:
 	var out: Array = []
 	if size.x < 48.0 or size.y < 48.0: return out
@@ -93,10 +102,11 @@ static func moss_layout(panel_seed: int, size: Vector2) -> Array:
 	rng.seed = panel_seed
 	var d := seams()
 	var bags := {"top": _shuffled(MOSS_H, rng), "bottom": _shuffled(MOSS_B, rng), "side": _shuffled(MOSS_V, rng)}
-	var edges := _shuffled(["top", "bottom", "left", "right"], rng)
-	# Reserve one sprite for each side; a third can decorate a tall panel.
-	var extra_side: String = "left" if rng.randf() < 0.5 else "right"
-	for edge: String in edges:
+	var used_sprites := {}
+	var big_edge := ""
+	if size.x >= 160.0 and rng.randf() < BIG_CHANCE:
+		big_edge = "top" if rng.randf() < 0.7 or size.y < 200.0 else ("left" if rng.randf() < 0.5 else "right")
+	for edge: String in ["top", "bottom", "left", "right"]:
 		var horizontal := edge in ["top", "bottom"]
 		var length := size.x if horizontal else size.y
 		var natural: float = float(d.board) - 2.0 * float(d.margin)
@@ -105,25 +115,44 @@ static func moss_layout(panel_seed: int, size: Vector2) -> Array:
 		for copy in copies:
 			for joint in d.get(edge, []):
 				var at := map_joint(float(joint), length, copy)
-				if at >= 18.0 and at <= length - 18.0 and not positions.has(at): positions.append(at)
+				if at >= CORNER_CLEAR and at <= length - CORNER_CLEAR and not positions.has(at): positions.append(at)
 		positions = _shuffled(positions, rng)
-		var count := clampi(roundi(length / 180.0), 1, 6) if horizontal else (2 if size.y >= 360.0 and edge == extra_side else 1)
+		# sparse: decor never competes with content
+		var count := 0
+		match edge:
+			"top": count = clampi(roundi(length / 200.0), 1, 5)
+			"bottom": count = clampi(roundi(length / 280.0), 0, 3)
+			_: count = clampi(roundi(length / 260.0), 0, 3)
 		var bag_key: String = edge if horizontal else "side"
 		var used: Array = []
+		var want_big := edge == big_edge
 		for at: float in positions:
-			if used.size() >= count or bags[bag_key].is_empty(): break
-			if used.any(func(previous): return absf(float(previous) - at) < 44.0): continue
-			var sprite: String = bags[bag_key].pop_back()
+			if used.size() >= count + (1 if want_big else 0): break
+			if used.any(func(previous): return absf(float(previous) - at) < 56.0): continue
+			var sprite := ""
+			if want_big:
+				var pool: Array = MOSS_BIG_TOP if horizontal else MOSS_BIG_SIDE
+				sprite = pool[rng.randi() % pool.size()]
+				want_big = false
+			elif not bags[bag_key].is_empty():
+				sprite = bags[bag_key].pop_back()
+			if sprite == "" or used_sprites.has(sprite): continue
 			var tex: Texture2D = UISkin.tex(sprite)
 			if tex == null: continue
+			used_sprites[sprite] = true
 			var ts := tex.get_size() * 0.5
 			var pos := Vector2.ZERO
+			var flip := false
 			match edge:
 				"top": pos = Vector2(at - ts.x * 0.5, BAND - 6.0)
-				"bottom": pos = Vector2(at - ts.x * 0.5, size.y - BAND - ts.y + 3.0)
+				"bottom":
+					# v16 drips hang from the bottom band; the small v15 tufts rest across its lower edge
+					pos = Vector2(at - ts.x * 0.5, size.y - 7.0 if sprite.begins_with("moss16") else size.y - BAND - ts.y + 3.0)
 				"left": pos = Vector2(BAND - ts.x * 0.5, at - ts.y * 0.5)
-				"right": pos = Vector2(size.x - BAND - ts.x * 0.5, at - ts.y * 0.5)
-			out.append({"sprite": sprite, "edge": edge, "rect": Rect2(pos.round(), ts)})
+				"right":
+					pos = Vector2(size.x - BAND - ts.x * 0.5, at - ts.y * 0.5)
+					flip = true          # side moss grows towards the panel on both sides
+			out.append({"sprite": sprite, "edge": edge, "rect": Rect2(pos.round(), ts), "flip": flip})
 			used.append(at)
 	return out
 
@@ -138,4 +167,7 @@ static func _shuffled(values: Array, rng: RandomNumberGenerator) -> Array:
 
 func _moss(_rng: RandomNumberGenerator, size: Vector2) -> void:
 	for piece in moss_layout(seed_value, size):
-		draw_texture_rect(UISkin.tex(piece.sprite), piece.rect, false)
+		var r: Rect2 = piece.rect
+		if piece.get("flip", false):
+			r = Rect2(r.position + Vector2(r.size.x, 0.0), Vector2(-r.size.x, r.size.y))
+		draw_texture_rect(UISkin.tex(piece.sprite), r, false)
