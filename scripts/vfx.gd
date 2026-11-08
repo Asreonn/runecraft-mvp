@@ -10,7 +10,12 @@ const CONTACT_SCALE := Lanes.MODEL_SCALE
 # kayası aynı oranda büyütülür. Ana golem tabanı = 1,0*0,28*1,6 = 0,448 → model 0,39×0,50
 # dünya birimi (GLB yerli 0,88×1,12); karo 2,0 birim, taşma yok.
 const SUMMON_VIEW_SCALE := 1.6
+# Golem and meteor read as heavy pieces (user, 2026-11-08: "golem and meteor are still small"): the golem stands about
+# twice an enemy (~0.9 world units tall), the meteor rock is ~0.7 units across. View only; reach/radius unchanged.
+const GOLEM_VIEW_SCALE := 1.8
+const METEOR_VIEW_SCALE := 4.5
 const FIELD_SHADER := preload("res://shaders/field_blob.gdshader")
+const DISC_SHADER := preload("res://shaders/impact_disc.gdshader")
 # Full particle travel and expanding glows must fit even the smallest runner, not just their initial mesh.
 const BURST_SCALE := 0.06
 const beam_width := 0.26 * CONTACT_SCALE
@@ -297,20 +302,25 @@ func link(a: Vector3, b: Vector3, el: String, verb: String) -> void:
 		flash(b, col("electric", "hot"), 0.3, 0.1)
 
 
-## Area impacts flash the grid cells they touch (cells whose square intersects the impact circle).
+## Area impacts: one round shock disc at the true radius (no lit square per grid cell; user, 2026-11-08).
 func area(at: Vector3, r: float, el: String) -> void:
 	if r >= 1.5 and game.get("cam_rig") != null:
 		game.cam_rig.impact(0.25)
 	ring(at, col(el), r * 2.0, 0.45)
-	var tp := Vector2(at.x, -at.z) * 0.5
-	var c0 := Vector2i(roundi(tp.x), roundi(tp.y))
-	var k := int(ceil(r + 0.5))
-	for dy in range(-k, k + 1):
-		for dx in range(-k, k + 1):
-			var c := c0 + Vector2i(dx, dy)
-			var q := Vector2(clampf(tp.x, c.x - 0.5, c.x + 0.5), clampf(tp.y, c.y - 0.5, c.y + 0.5))
-			if (q - tp).length() <= r or c == c0:
-				cell_flash(c, col(el), 0.45, 0.04 * (absi(dx) + absi(dy)))   # mid tone: "hot" ice is near-white
+	if fx.size() < MAX_COSMETICS:
+		var mi := MeshInstance3D.new()
+		var pm := PlaneMesh.new()
+		pm.size = Vector2.ONE * maxf(0.6, r) * 4.0          # r tiles → r * 2 world units radius
+		mi.mesh = pm
+		var m := ShaderMaterial.new()
+		m.shader = DISC_SHADER
+		m.set_shader_parameter("tint", col(el))
+		mi.material_override = m
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var c := Vector2i(roundi(at.x * 0.5), roundi(-at.z * 0.5))
+		mi.position = Vector3(at.x, game.cell_height(c) + 0.07, at.z)
+		add_child(mi)
+		fx.append({"node": mi, "age": 0.0, "life": 0.5, "kind": "disc", "mat": m})
 	enemy_particles(at + Vector3(0, 0.2, 0), col(el, "hot"), col(el), 18, 3.0, 0.09, 0.5, -6.0, 70.0)
 
 
@@ -419,11 +429,11 @@ func shard(from: Vector3, target, i: int, el := "ice", to := Vector3.ZERO) -> vo
 
 func meteor(at: Vector3, delay: float, cb: Callable) -> void:
 	var rock := GLB.instance("summons/meteor_rock.glb")
-	rock.scale = Vector3.ONE * 0.8 * CONTACT_SCALE * 0.5 * SUMMON_VIEW_SCALE
+	rock.scale = Vector3.ONE * 0.8 * CONTACT_SCALE * 0.5 * SUMMON_VIEW_SCALE * METEOR_VIEW_SCALE
 	add_child(rock)
 	var shadow := MeshInstance3D.new()
 	var cm := CylinderMesh.new()
-	cm.top_radius = 0.3 * CONTACT_SCALE * SUMMON_VIEW_SCALE; cm.bottom_radius = 0.3 * CONTACT_SCALE * SUMMON_VIEW_SCALE; cm.height = 0.02
+	cm.top_radius = 0.3 * CONTACT_SCALE * SUMMON_VIEW_SCALE * METEOR_VIEW_SCALE; cm.bottom_radius = cm.top_radius; cm.height = 0.02
 	shadow.mesh = cm
 	shadow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	shadow.material_override = add_mat(Color(0.15, 0.05, 0.0), 0.35, false)
@@ -444,7 +454,7 @@ func summon(rel: String, pos: Vector3, sc: float, owner := -1) -> Node3D:
 	var n := GLB.instance(rel)
 	n.add_to_group("summons")
 	n.set_meta("summon_owner", owner)
-	var base := Vector3.ONE * sc * CONTACT_SCALE * SUMMON_VIEW_SCALE
+	var base := Vector3.ONE * sc * CONTACT_SCALE * SUMMON_VIEW_SCALE * (GOLEM_VIEW_SCALE if rel.contains("golem") else 1.0)
 	n.set_meta("base_scale", base)          # punch() bu tabana döner; ara ölçek asla taban olmaz
 	n.position = pos
 	n.scale = Vector3.ONE * 0.01
@@ -741,6 +751,8 @@ func _update_fx(dt: float) -> void:
 				else:
 					var k := clampf(float(Time.get_ticks_msec() - int(f.born_ms)) / SHELL_SNAP_MS, 0.0, 1.0)
 					n.scale = Vector3.ONE * (1.0 + 0.25 * (1.0 - k) * (1.0 - k))   # real-time snap, also at 3x
+			"disc":
+				f.mat.set_shader_parameter("t", clampf(t, 0.0, 1.0))
 			"cell":
 				# additive cell tint stays under enemies (user, 2026-11-02: area cells must not hide them; was 0.75)
 				f.mat.albedo_color.a = 0.0 if t < 0.0 else 0.35 * (1.0 - t) * minf(1.0, t * 8.0 + 0.3)

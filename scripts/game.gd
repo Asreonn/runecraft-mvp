@@ -1152,20 +1152,20 @@ func _update_indicators() -> void:
 		for t in towers:
 			if can_use_tower_body(body_idx, t.cell):
 				cells.append(t.cell)
-		drop_ov.show_cells(cells, hf, Color(0.5, 0.9, 0.95, 0.10), Color(0.5, 0.9, 0.95, 0.9))
+		drop_ov.show_circles(cells.map(func(cc): return [cc, 0.62]), hf, Color(0.5, 0.9, 0.95, 0.10), Color(0.5, 0.9, 0.95, 0.9))
 		_drop_ghost(null)
 	elif dd is Dictionary and dd.get("src") == "armory" and Towers.passive_ok(dd.get("node")):
 		var cells := []
 		for t in towers:
 			if t.passives.has(null):
 				cells.append(t.cell)
-		drop_ov.show_cells(cells, hf, Color(0.5, 0.9, 0.95, 0.10), Color(0.5, 0.9, 0.95, 0.9))
+		drop_ov.show_circles(cells.map(func(cc): return [cc, 0.62]), hf, Color(0.5, 0.9, 0.95, 0.10), Color(0.5, 0.9, 0.95, 0.9))
 		_drop_ghost(null)
 	elif dd is Dictionary and dd.get("src", "") in ["inv", "output"] and not Towers.is_passive(dd.get("node")) and not Towers.is_body(dd.get("node")) and not towers.is_empty():
 		var cells := []
 		for t in towers:
 			cells.append(t.cell)
-		drop_ov.show_cells(cells, hf, Color(0.5, 0.9, 0.95, 0.10), Color(0.5, 0.9, 0.95, 0.9))
+		drop_ov.show_circles(cells.map(func(cc): return [cc, 0.62]), hf, Color(0.5, 0.9, 0.95, 0.10), Color(0.5, 0.9, 0.95, 0.9))
 		_drop_ghost(dd.node if drop_tower != null else null)
 	else:
 		drop_ov.clear()

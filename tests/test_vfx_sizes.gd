@@ -14,12 +14,13 @@ func run(g, t) -> void:
 		elif r.effect == "meteor":
 			# D2 (kullanıcı: meteor çok küçük): kaya+gölge ×1,6 büyüdü; prob AABB-köşe ölçümü kayanın
 			# yüksekliğini de sayar (0,19). İniş çizgisi gerçek düşman modelinden (0,29+) küçük kalır.
-			t.check(r.visual_radius > 0.0 and r.visual_radius <= 0.20, "%s/%s: landing marker under the D2 meteor bound 0.20" % [r.effect, r.enemy], str(r))
+			# BD (08 Kas, kullanıcı: "golem ve meteor hâlâ küçük"): kaya ×4,5 daha → ~0,7 birim; sınır bir karonun yarısı.
+			t.check(r.visual_radius > 0.0 and r.visual_radius <= 1.0, "%s/%s: meteor rock under half a tile" % [r.effect, r.enemy], str(r))
 		else:
 			t.check(r.visual_radius > 0.0 and r.within_limit, "%s/%s: radius <= body + 0.03 world units" % [r.effect, r.enemy], str(r))
 		if str(r.effect).ends_with("_trail"):
 			t.check(r.trail_length > 0.0 and r.trail_length <= VFX.TRAIL_LENGTH + 0.00001, "trail length scales with enemy body")
-		if r.scope == "cosmetic":
+		if r.scope == "cosmetic" and r.effect != "meteor":      # the meteor was enlarged on purpose (BD, 08 Kas)
 			t.check(float(r.visual_radius) <= float(before[i].visual_radius) + 0.000001, "%s/%s shrinks from measured baseline" % [r.effect, r.enemy])
 	var f := FileAccess.open("res://tests/artifacts/vfx-sizes-after.json", FileAccess.WRITE)
 	f.store_string(JSON.stringify(rows, "  ")); f.close()
