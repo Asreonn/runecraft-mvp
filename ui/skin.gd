@@ -17,6 +17,7 @@ static var _tex: Dictionary = {}
 
 static func tex(name: String) -> Texture2D:
 	if not _tex.has(name):
+		if OS.has_environment("RC_TEX_LOG"): print("TEXLOAD ", name)     # Penpot kit audit: which exports the game really uses
 		var path := ProjectSettings.globalize_path("res://assets/ui/%s.png" % name)
 		var img := Image.load_from_file(path) if FileAccess.file_exists(path) else null
 		if img == null:

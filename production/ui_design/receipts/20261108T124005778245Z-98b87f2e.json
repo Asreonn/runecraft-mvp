@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "applied_at": "2026-11-08T12:40:05.778552+00:00",
+  "stage_source": "docker",
+  "policy_sha256": "e896a53e408445ecc9558645fe4d47a30206782893c91561faf08c2c8c6b1923",
+  "status": "applied",
+  "files": [
+    {
+      "name": "panel13_thin",
+      "source_media_name": "rcui__panel13_thin",
+      "media_id": "70e8e398-2c13-48e7-a956-68e46a5196ba",
+      "created_at": "2026-11-08T12:38:55.878985+00:00",
+      "pulled_at": "2026-11-08T12:39:14.545346+00:00",
+      "sha256": "104eb28c1f1414a392c395c97ea3f8b2642ffdc6a105b3f05f253f242ae69c7c",
+      "size": [
+        320,
+        320
+      ],
+      "output": "assets/ui/panel13_thin.png",
+      "previous_sha256": "d3f0b89856f0fc6157f31f5af3cdfd3e459fc942da81f93736b44781ed24756d",
+      "allowed": false,
+      "findings": [],
+      "import_settings": {
+        "status": "missing",
+        "detail": "Skin.tex uses Image.load_from_file; mipmaps generated at runtime; no import sidecar changed"
+      },
+      "backup": "production/ui_design/receipts/20261108T124005778245Z-98b87f2e-backup/panel13_thin.png"
+    }
+  ],
+  "skipped": []
+}
