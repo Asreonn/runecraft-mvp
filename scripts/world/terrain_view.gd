@@ -233,8 +233,8 @@ func _rebuild(k: Vector2i) -> void:
 					PROP_MAT = ShaderMaterial.new()
 					PROP_MAT.shader = load("res://shaders/ground_tiles.gdshader")
 					PROP_MAT.set_shader_parameter("all_faces", true)
-					PROP_MAT.set_shader_parameter("saturation", 0.8)
-					PROP_MAT.set_shader_parameter("value", 0.93)
+					PROP_MAT.set_shader_parameter("saturation", 0.95)
+					PROP_MAT.set_shader_parameter("value", 0.98)
 				mmi.material_override = PROP_MAT
 			if g[2] or g[3]:
 				mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

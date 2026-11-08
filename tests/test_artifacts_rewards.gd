@@ -99,16 +99,11 @@ func run(g, t) -> void:
 	g.mana = 99999.0
 	t.check(c.interact(id) and c.choose(0), "cave transaction with token commits")
 	t.check(g.structure_run.artifact_tokens.is_empty(), "artifacts on: token never lands in placeholder token list")
-	t.check(not s.has("artifact_queue") or (s.artifact_queue as Array).size() == 1 or (s.artifact_queue as Array).is_empty(), "cave token queues artifact offer")
-	# Receipt Continue opens the artifact offer.
-	t.check(c.meta().decision.mode == "receipt", "cave shows receipt before artifact offer")
-	var queued: Array = s.get("artifact_queue", [])
-	t.check(queued.size() == 1 and (queued[0] as Array).size() == 1, "queued cave offer has one artifact")
-	# Deduct: offer may be fewer if pool filtered; require non-empty instead.
-	if queued.size() == 1:
-		t.check((queued[0] as Array).size() >= 1, "cave offer is a real artifact offer")
-	t.check(c.choose(0), "receipt continue resolves")
-	t.check(c.meta().decision.mode == "artifact", "after receipt a real artifact decision opens")
+	# Crash rule: the token waits in the bag; leaving carries it out and opens the artifact offer.
+	t.check(c.meta().decision.mode == "receipt" and (s.bag as Array).size() == 1 and s.get("artifact_queue", []).is_empty(), "cave token waits in the bag, nothing queued yet")
+	t.check(c.choose(0) and c.meta().decision.mode == "structure", "receipt continue returns to the cave")
+	t.check(c.cancel(), "leaving the cave carries the bag out")
+	t.check(c.meta().decision.get("mode", "") == "artifact" and (c.meta().decision.ids as Array).size() >= 1, "after leaving a real artifact decision opens")
 	var offered0: String = str(c.meta().decision.ids[0])
 	t.check(c.choose(0) and g.artifacts.has(offered0), "cave artifact take adds artifact")
 	# Structure: the caravan pool always reaches the artifact token (artifacts are permanent).

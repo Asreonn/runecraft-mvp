@@ -309,7 +309,7 @@ func _setup_env() -> void:
 	env.set_glow_level(2, 1.0)
 	env.set_glow_level(3, 0.5)
 	env.adjustment_enabled = true
-	env.adjustment_saturation = 1.0
+	env.adjustment_saturation = 1.1
 	env.adjustment_contrast = 1.04
 	we.environment = env
 	add_child(we)

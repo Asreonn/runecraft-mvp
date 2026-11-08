@@ -7,8 +7,8 @@ render_mode diffuse_burley, specular_disabled;
 
 uniform float drift_strength = 0.13;     // large-scale tone variation (+/-)
 uniform float hue_strength = 0.07;       // warm/cool hue drift
-uniform float saturation = 0.74;         // top faces: mature, less candy-green ground
-uniform float value = 0.9;
+uniform float saturation = 0.9;          // top faces: lively but not candy (user 2026-11-08: "daha canlı renkler")
+uniform float value = 0.96;
 uniform float grain_strength = 0.035;    // fine grain
 uniform float roughness_value = 0.92;
 uniform bool all_faces = false;          // props: mute every face, no ground drift
@@ -41,7 +41,7 @@ void fragment() {
 		// Water: deeper, calmer teal with slow moving light ripples instead of a flat candy blue.
 		vec2 p = world_pos.xz;
 		float luma = dot(base, vec3(0.299, 0.587, 0.114));
-		vec3 deep = mix(vec3(luma), base, 0.72) * vec3(0.62, 0.78, 0.86);
+		vec3 deep = mix(vec3(luma), base, 0.88) * vec3(0.66, 0.84, 0.94);
 		float r1 = noise(p * 1.3 + vec2(TIME * 0.35, TIME * 0.21));
 		float r2 = noise(p * 2.7 - vec2(TIME * 0.27, -TIME * 0.4));
 		float ripple = pow(1.0 - abs(r1 - r2), 6.0);

@@ -3291,7 +3291,7 @@
    "armor": 0.15,
    "stones": 1,
    "scale": 1.0,
-   "glb": "units/enemy_normal.glb",
+   "glb": "units/enemy_support.glb",
    "support": {
     "period": 4.0,
     "radius": 2.5,
@@ -3302,7 +3302,6 @@
     "armor_up": 0.1,
     "control_resist_up": 0.12
    },
-   "tint": "#82b8ae",
    "scaling": {
     "hp": {
      "camp": 0.06,

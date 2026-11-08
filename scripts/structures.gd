@@ -84,7 +84,8 @@ func expected_rewards(kind: String, depth: int = 0) -> Dictionary:
 		var cfg: Dictionary = reward_config(reward_kind, depth)
 		if reward_kind in ["mana", "stones"]: out[reward_kind] += probability * float(cfg.amount)
 		elif reward_kind == "trap":
-			out.mana -= probability * float(cfg.amount)
+			# a caravan trap costs mana; a cave trap burns the carried bag instead (callers weigh out.trap)
+			if kind != "cave": out.mana -= probability * float(cfg.amount)
 			out.trap += probability
 		else: out[reward_kind] += probability
 	return out
@@ -384,6 +385,13 @@ func _grant(rewards: Array, id: String) -> void:
 			"artifact_token":
 				_queue_artifact_offer(id)
 
+## Leaving the cave (or reaching its floor) grants everything in the bag at once.
+func _carry_out(id: String) -> void:
+	var s := state(id)
+	_grant(s.get("bag", []), id)
+	s.bag = []
+	s.used = true
+
 func _spend_right(id: String) -> void:
 	var s := state(id)
 	s.rights = maxi(0, int(s.rights) - 1)
@@ -530,19 +538,30 @@ func choose(index: int) -> bool:
 				for n in count:
 					var kind: String = str(reward_pool("runestone", int(s.depth))[index]) if p.kind == "runestone" else ""
 					s.pending.append(_roll_reward(id, "%s/%s/%s" % [int(s.depth), int(s.rights), n], kind))
-			if not _room(s.pending):
+			# the cave's bag must still fit when it is carried out, so it counts toward the room check
+			if not _room(s.pending + (s.get("bag", []) if p.kind == "cave" else [])):
 				game.notify(T.t("structure_full")); _changed(); return false
 			game.mana -= float(quote.mana)
 			game.stones -= int(quote.stones)
-			_grant(s.pending, id)
 			var lines: Array = s.pending.map(func(r): return _reward_name(r))
 			s.history.append({"depth": s.depth, "cost": float(quote.mana), "stone_cost": int(quote.stones), "rewards": s.pending.duplicate(true)})
-			s.pending = []
 			if p.kind == "cave":
-				s.depth = int(s.depth) + 1
-				if int(s.depth) >= data().cave.depth_costs.size(): s.used = true
-			elif p.kind == "caravan": s.used = true
-			else: _spend_right(id)
+				# crash rule: loot waits in the bag until you leave; a trap burns the whole bag and seals the cave
+				if not s.has("bag"): s.bag = []
+				if s.pending.any(func(r): return str(r.kind) == "trap"):
+					lines = [T.t("structure_cave_collapse")]
+					s.bag = []
+					s.used = true
+				else:
+					(s.bag as Array).append_array(s.pending.filter(func(r): return str(r.kind) != "empty"))
+					s.depth = int(s.depth) + 1
+					if int(s.depth) >= data().cave.depth_costs.size(): _carry_out(id)
+				s.pending = []
+			else:
+				_grant(s.pending, id)
+				s.pending = []
+			if p.kind == "caravan": s.used = true
+			elif p.kind != "cave": _spend_right(id)
 			_receipt(id, lines)
 		_:
 			return false
@@ -558,7 +577,9 @@ func cancel() -> bool:
 			d.picked = ""; d.phase = "pick"; _changed(); return true
 		_finish_artifact(d)
 		return true
-	if d.mode == "structure" and poi(str(d.poi)).kind == "cave": state(str(d.poi)).used = true
+	if d.mode == "structure" and poi(str(d.poi)).kind == "cave":
+		_carry_out(str(d.poi))
+		if _open_queued_artifact(str(d.poi)): return true
 	_close()
 	return true
 
@@ -623,17 +644,14 @@ func decision_view() -> Dictionary:
 				var rune = _target(target)
 				out.options.append({"label": T.t("structure_target_inventory" if target.has("inventory") else "structure_target_tower", {"n": int(target.inventory) + 1 if target.has("inventory") else int(target.tower), "rune": game.rl.rune_name(str(rune.rune)), "grade": int(rune.grade)}), "cost": T.t("structure_curse_cost"), "icon": "rune_%s_g%d" % [rune.rune, int(rune.grade)], "disabled": _curse_candidates().is_empty()})
 		"cave":
-			# the bag: what this cave has already given (rewards are granted at once on each descent)
+			# the bag: loot carried so far, granted only on leaving (a trap burns it)
 			out.depth = int(s.depth) + 1
 			out.bag = {"mana": 0, "stones": 0, "items": []}
-			for h in s.history:
-				for r in h.rewards:
-					match str(r.get("kind", "")):
-						"mana": out.bag.mana += int(r.get("amount", 0))
-						"stones": out.bag.stones += int(r.get("amount", 0))
-						"trap": out.bag.mana -= int(r.get("amount", 0))
-						"empty", "artifact_token": pass
-						_: out.bag.items.append(r)
+			for r in s.get("bag", []):
+				match str(r.get("kind", "")):
+					"mana": out.bag.mana += int(r.get("amount", 0))
+					"stones": out.bag.stones += int(r.get("amount", 0))
+					_: out.bag.items.append(r)
 			if int(s.depth) < data().cave.depth_costs.size():
 				out.options.append({"label": T.t("structure_descend", {"n": int(s.depth) + 1}), "cost": _cost_text(quote), "icon": "icon_mana", "disabled": game.mana < float(quote.mana) or game.stones < int(quote.stones)})
 		"caravan": out.options.append({"label": T.t("structure_search")})
@@ -695,7 +713,8 @@ static func check_blob(run: Variant, world: Variant) -> String:
 					if not offer is Array or offer.is_empty(): return "damaged artifact queue"
 					for aid in offer:
 						if not aid is String or not Artifacts.known_ids().has(aid): return "damaged artifact queue"
-			for reward in s.pending:
+			if s.has("bag") and not s.get("bag") is Array: return "damaged structure rewards"
+			for reward in s.pending + s.get("bag", []):
 				if not reward is Dictionary or not data().rewards.has(str(reward.get("kind", ""))): return "unknown structure reward"
 				var kind: String = reward.kind
 				if kind in ["mana", "stones", "trap"] and not _integer(reward.get("amount")): return "damaged structure amount"

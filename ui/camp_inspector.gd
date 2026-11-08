@@ -162,6 +162,11 @@ func _enemy(e) -> void:
 			line.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			detail.add_child(line)
 			_labels["extra%d" % i] = line
+	var face: TextureRect = portrait.get_child(1)
+	var face_tex := UISkin.tex(_kind_icon(str(e.kind)))
+	if face.texture != face_tex:
+		face.texture = face_tex
+		face.position = Vector2(4, 4); face.size = Vector2(56, 56)
 	var heading := T.t("inspect_enemy_" + str(e.kind))
 	if title.text != heading: title.text = heading
 	hp_bar.value = clampf(e.hp / maxf(1.0, e.max_hp), 0.0, 1.0); hp_bar.queue_redraw()
@@ -227,6 +232,11 @@ func _stat_grid(keys: Array) -> GridContainer:
 	return grid
 
 
+## Orthographic renders of the real enemy models (tools/render_enemy_icons.gd).
+func _kind_icon(kind: String) -> String:
+	return "enemy_" + kind if FileAccess.file_exists("res://assets/ui/enemy_%s.png" % kind) else "icon_enemy"
+
+
 func _status_icon(family: String) -> String:
 	var key: String = STATUS_ICON.get(family, "icon_st_" + family)
 	return key if FileAccess.file_exists("res://assets/ui/%s.png" % key) else "icon_enemy"
@@ -261,7 +271,7 @@ func _camp(row: Dictionary) -> void:
 			var cell := HBoxContainer.new()
 			cell.add_theme_constant_override("separation", 8)
 			cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			cell.add_child(_slot("icon_enemy", 48, "slot15_frame_selected" if kind == "boss" else "slot15_frame_normal"))
+			cell.add_child(_slot(_kind_icon(kind), 48, "slot15_frame_selected" if kind == "boss" else "slot15_frame_normal"))
 			var col := VBoxContainer.new()
 			col.add_theme_constant_override("separation", 0)
 			col.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -291,7 +301,9 @@ func _slot(icon: String, px: int, frame: String) -> Control:
 	var slot := Control.new()
 	slot.custom_minimum_size = Vector2(px, px)
 	slot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	for part: Array in [["slot15_bg", 0.0, px], [icon, px * 0.18, px * 0.64], [frame, 0.0, px]]:
+	# model renders fill the slot; flat glyphs sit inset like the inventory's
+	var inset: float = 0.06 if icon.begins_with("enemy_") else 0.18
+	for part: Array in [["slot15_bg", 0.0, px], [icon, px * inset, px * (1.0 - 2.0 * inset)], [frame, 0.0, px]]:
 		var t := HW.tex_rect(part[0], Vector2(part[2], part[2]))
 		t.position = Vector2(part[1], part[1])
 		slot.add_child(t)

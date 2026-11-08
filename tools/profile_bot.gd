@@ -959,10 +959,16 @@ func _structure_action(command: Dictionary, id: String, kind: String, why: Strin
 				"mana": earned.mana+=float(reward.amount); running_mana+=float(reward.amount)
 				"stones": earned.stones+=float(reward.amount)
 				"trap":
+					if kind=="cave": continue   # a cave trap burns the bag, not the wallet
 					var loss: float=minf(running_mana,float(reward.amount))
 					gross.mana+=loss; running_mana-=loss
 					reward["actual_mana_loss"]=loss
 		outcomes.append(transaction)
+	if kind=="cave" and not outcomes.is_empty():
+		# Cave loot waits in the bag and reaches the wallet only when carried out (leave / floor);
+		# a trap burns it. Income is therefore exactly what this action moved into the wallet.
+		for currency in ["mana","stones"]:
+			earned[currency]=maxf(0.0,float(after[currency])-float(before[currency])+float(gross[currency]))
 	if outcomes.is_empty():
 		# Tribe payments and Seraph admission have no reward-history entry.
 		for currency in ["mana","stones"]:

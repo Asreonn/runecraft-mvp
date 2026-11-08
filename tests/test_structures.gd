@@ -148,23 +148,42 @@ func run(g, t) -> void:
 	c.interact(id)
 	t.check(c.choose(0) and g.inventory[0] == reserved[0].item, "free a slot and receive exactly reserved item")
 	c.choose(0)
-	# All abstract depths permit leaving; earned resources and the paid depth stay committed.
+	# Crash rule: each paid depth puts its loot in the bag; leaving (or the floor) carries the bag out.
 	for depth in c.data().cave.depth_costs.size():
 		p = _fixture(g, "cave")
 		id = p.id
 		var s: Dictionary = c.state(id)
 		s.depth = depth
+		s.bag = [{"kind":"mana", "amount":5}]
 		s.pending = [{"kind":"mana", "amount":17}]
 		g.mana = 99999.0
 		mana = g.mana
+		var cost := float(c.data().cave.depth_costs[depth])
+		var floor: bool = depth + 1 >= c.data().cave.depth_costs.size()
 		c.interact(id)
-		t.check(c.choose(0), "cave depth %d pays and grants" % depth)
-		t.check(is_equal_approx(g.mana, mana - float(c.data().cave.depth_costs[depth]) + 17) and s.depth == depth + 1, "cave depth cost charged once and loot retained")
+		t.check(c.choose(0), "cave depth %d pays" % depth)
+		t.check(is_equal_approx(g.mana, mana - cost + (22.0 if floor else 0.0)) and s.depth == depth + 1, "cave depth cost charged once; loot waits in the bag until leaving")
 		c.choose(0)
 		if c.is_open(): t.check(c.cancel(), "cave may leave at depth %d" % (depth + 1))
-		t.check(s.used and not c.is_open(), "leaving ends cave without losing earned loot")
-	# A Seraph cave pays once per depth, retains both loot results; its relic token becomes an artifact offer
-	# (artifacts are permanent since 2026-11-07, no "coming soon" token record).
+		t.check(s.used and not c.is_open() and is_equal_approx(g.mana, mana - cost + 22.0) and s.bag.is_empty(), "leaving carries the whole bag out")
+	# A trap burns the whole bag (mana, stones and items) and seals the cave; only the step price is paid.
+	p = _fixture(g, "cave")
+	id = p.id
+	var trapped: Dictionary = c.state(id)
+	trapped.depth = 3
+	trapped.bag = [{"kind":"mana", "amount":40}, {"kind":"stones", "amount":9}, {"kind":"rune", "item":{"rune":"fire", "grade":2, "grafts":{}}}]
+	trapped.pending = [{"kind":"trap", "amount":10}]
+	g.mana = 5000.0; g.stones = 500
+	g.inventory[0] = null   # the bag's rune must fit before the step is allowed
+	mana = g.mana; stones = g.stones
+	var runes_before: int = g.inv_free_slots()
+	c.interact(id)
+	t.check(c.choose(0) and trapped.used and trapped.bag.is_empty(), "trap seals the cave and empties the bag")
+	t.check(is_equal_approx(g.mana, mana - float(c.data().cave.depth_costs[3])) and g.stones == stones - int(c.data().cave.depth_stones_costs[3]) and g.inv_free_slots() == runes_before, "trap: nothing from the bag reaches the player, only the step is paid")
+	c.choose(0)
+	t.check(not c.is_open(), "collapse receipt closes the cave")
+	# A Seraph cave pays once per depth and bags both results; leaving grants them and its relic token becomes an
+	# artifact offer (artifacts are permanent since 2026-11-07, no "coming soon" token record).
 	p = _fixture(g, "cave", true)
 	id = p.id
 	c.interact(id); c.choose(0)
@@ -172,15 +191,16 @@ func run(g, t) -> void:
 	cave_state.pending = [{"kind":"artifact_token"}, {"kind":"mana","amount":17}]
 	mana = g.mana
 	var relics: int = g.structure_run.artifact_tokens.size()
-	t.check(c.choose(0) and cave_state.history[0].rewards.size() == 2, "Seraph cave grants two results at a depth")
-	var owned: Array = g.artifacts.ids()
-	var queued: int = c.state(id).get("artifact_queue", []).size() + (1 if str(c.meta().decision.get("mode", "")) == "artifact" else 0)
-	t.check(is_equal_approx(g.mana, mana - float(c.data().cave.depth_costs[0]) + 17) and g.structure_run.artifact_tokens.size() == relics and queued == 1, "Seraph cave charges once and turns the relic token into one artifact offer", "queued=%d tokens=%d" % [queued, g.structure_run.artifact_tokens.size()])
+	t.check(c.choose(0) and cave_state.history[0].rewards.size() == 2 and cave_state.bag.size() == 2, "Seraph cave bags two results at a depth")
+	t.check(is_equal_approx(g.mana, mana - float(c.data().cave.depth_costs[0])), "Seraph cave charges once; loot waits")
 	_save_restore(g,t); c = g.structures
-	t.check(c.state(id).depth == 1 and c.state(id).history.size() == 1, "paid cave depth persists before leaving")
-	c.choose(0)   # close the receipt; the earned artifact offer opens next
+	t.check(c.state(id).depth == 1 and c.state(id).history.size() == 1 and c.state(id).bag.size() == 2, "paid cave depth and its bag persist before leaving")
+	var owned: Array = g.artifacts.ids()
+	c.choose(0)   # close the receipt: back on the cave screen
+	c.cancel()    # leave: the bag is granted, the relic token opens an artifact offer
+	var queued: int = c.state(id).get("artifact_queue", []).size() + (1 if str(c.meta().decision.get("mode", "")) == "artifact" else 0)
+	t.check(is_equal_approx(g.mana, mana - float(c.data().cave.depth_costs[0]) + 17) and g.structure_run.artifact_tokens.size() == relics and queued == 1, "leaving grants the bag and turns the relic token into one artifact offer", "queued=%d tokens=%d" % [queued, g.structure_run.artifact_tokens.size()])
 	while c.is_open() and str(c.meta().decision.get("mode", "")) == "artifact": c.cancel()   # decline it
-	c.cancel()    # back on the cave screen: leave
 	_save_restore(g,t); c = g.structures
 	t.check(c.state(id).used and g.structure_run.artifact_tokens.size() == relics and g.artifacts.ids() == owned, "leaving and loading keeps cave loot; a declined offer never invents an artifact", "used=%s owned=%s" % [c.state(id).used, g.artifacts.ids()])
 	# A Seraph rune stone keeps two independent player choices.

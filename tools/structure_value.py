@@ -132,7 +132,8 @@ class StructureValues:
             resolved[reward_kind] = cfg
             if reward_kind in ("mana", "stones"):
                 currency[reward_kind] += rights * chance * cfg["amount"]
-            elif reward_kind == "trap":
+            elif reward_kind == "trap" and kind != "cave":
+                # caravan traps cost mana; a cave trap instead burns the carried bag (see report())
                 currency["mana"] -= rights * chance * cfg["amount"]
             item_value = self.item_proxy(reward_kind, cfg)
             for wallet in proxy:
@@ -159,12 +160,22 @@ class StructureValues:
                 for depth in range(len(self.structures["cave"]["depth_costs"]))]
         prefixes = []
         for rate in conversion_rates:
-            total = -exploration_mana
-            prefix = [total]
+            # Crash rule: loot waits in the bag and is carried out only when leaving at a fixed depth;
+            # a trap at any paid depth burns the bag. Stopping after k depths is worth
+            # P(no trap in k) * bag_k - E[step prices actually paid] - exploration.
+            prefix = [-exploration_mana]
+            alive, paid, bag = 1.0, 0.0, 0.0
             for row in rows:
-                net = row["net_with_item_price_proxy"]
-                total += net["mana"] + rate * net["stones"]
-                prefix.append(total)
+                cost = row["cost"]["mana"] + rate * row["cost"]["stones"]
+                paid += alive * cost
+                gain = (row["expected_currency"]["mana"] + row["expected_item_price_proxy"]["mana"]
+                        + rate * (row["expected_currency"]["stones"] + row["expected_item_price_proxy"]["stones"]))
+                trap = row["probability_per_roll"].get("trap", 0.0)
+                # rights rolls per depth: any trap among them collapses the cave
+                survive = (1.0 - trap) ** row["rights"]
+                bag = bag + gain / max(survive, 1e-9) if survive > 0 else bag
+                alive *= survive
+                prefix.append(alive * bag - paid - exploration_mana)
             best = max(range(len(prefix)), key=prefix.__getitem__)
             prefixes.append({"assumed_mana_per_stone": rate,
                              "prefix_net_with_item_proxy_mana_equivalent": prefix,

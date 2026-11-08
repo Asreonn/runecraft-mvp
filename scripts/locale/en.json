@@ -997,6 +997,7 @@
     "structure_curse_cost": "Cost: one random curse",
     "structure_blessed": "The rune is blessed.",
     "structure_full": "Make room, then return for the reserved loot.",
+    "structure_cave_collapse": "The cave collapsed. The bag is lost.",
     "structure_descend": "Descend to depth {n}",
     "structure_search": "Search",
     "structure_claim": "Collect reserved loot",
