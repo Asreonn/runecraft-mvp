@@ -83,7 +83,9 @@ func run(g, t) -> void:
 					await _settle(t)
 					t.check(modal.option_scroll.get_global_rect().grow(1.0).encloses(modal.options.back().get_global_rect()), "last option reachable by scrolling")
 				elif mode in ["cave", "caravan", "receipt"]:
-					t.check(panel.size.y < 390.0 and panel.size.x <= 440.0, "short decision is compact")
+					# the cave shows its depth + bag well (560), the caravan its three chests side by side
+					var wide: float = {"cave": 560.0, "caravan": 640.0}.get(mode, 440.0)
+					t.check(panel.size.y < 420.0 and panel.size.x <= wide, "short decision is compact", str(panel.size))
 					t.check(modal.option_scroll.size.y - modal.body.size.y < 20.0, "short decision has no large blank body")
 				receipts.append({"viewport": [physical.x, physical.y], "lang": lang, "mode": mode, "panel": [panel.size.x, panel.size.y], "options": modal.options.size(), "scroll_max": bar.max_value, "scroll_page": bar.page})
 				c._close()

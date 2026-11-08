@@ -566,13 +566,14 @@ func cancel() -> bool:
 func decision_view() -> Dictionary:
 	if not is_open(): return {}
 	var d: Dictionary = meta().decision
-	var out := {"title": T.t("structure_reveal"), "line": T.t("structure_reveal_line"), "options": [], "cancel": false}
+	var out := {"title": T.t("structure_reveal"), "line": T.t("structure_reveal_line"), "options": [], "cancel": false, "archetype": "story"}
 	if d.mode == "reveal":
 		for id in d.offers:
 			out.options.append({"label": T.t("structure_" + str(poi(str(id)).kind))})
 		return out
 	if d.mode == "artifact":
 		out.cancel = true
+		out.archetype = "shop" if d.has("merchant") else ("relic" if str(d.get("phase", "pick")) == "pick" else "replace")
 		if str(d.get("phase", "pick")) == "pick":
 			out.title = T.t("merchant_artifact_keeper" if d.has("merchant") else "artifact_offer_title")
 			out.confirm_text = T.t("artifact_buy" if d.has("merchant") else "artifact_take")
@@ -581,7 +582,7 @@ func decision_view() -> Dictionary:
 			if d.has("merchant"): out.line = T.t("merchant_keeper_line")
 			for aid in d.ids:
 				var rarity := str(Artifacts.catalog().get("artifacts", {}).get(str(aid), {}).get("rarity", ""))
-				out.options.append({"label": T.t("artifact_" + str(aid) + "_name"), "cost": T.t("rarity_" + rarity), "reason": game.artifacts.tooltip(str(aid)), "icon": Artifacts.data().artifacts[aid].icon})
+				out.options.append({"label": T.t("artifact_" + str(aid) + "_name"), "cost": T.t("rarity_" + rarity), "reason": game.artifacts.tooltip(str(aid)), "icon": Artifacts.data().artifacts[aid].icon, "rarity": rarity})
 				if d.has("merchant"):
 					var offer_id: String = str(d.offer_ids[out.options.size() - 1])
 					out.options.back().cost = T.t("structure_stones_cost", {"n": game.merchants.price_for(str(d.merchant), offer_id)})
@@ -591,7 +592,7 @@ func decision_view() -> Dictionary:
 			out.line = T.t("artifact_replace_line", {"name": T.t("artifact_" + str(d.picked) + "_name")})
 			for i in int(game.artifacts.ids().size()):
 				var oid := str(game.artifacts.ids()[i])
-				out.options.append({"label": T.t("artifact_" + oid + "_name"), "cost": str(i + 1), "reason": game.artifacts.tooltip(oid)})
+				out.options.append({"label": T.t("artifact_" + oid + "_name"), "cost": str(i + 1), "reason": game.artifacts.tooltip(oid), "icon": Artifacts.data().artifacts[oid].icon, "rarity": str(Artifacts.catalog().get("artifacts", {}).get(oid, {}).get("rarity", ""))})
 		return out
 	var id: String = str(d.poi)
 	var p := poi(id)
@@ -600,11 +601,14 @@ func decision_view() -> Dictionary:
 	out.title = T.t("structure_" + str(p.kind))
 	out.line = T.t("structure_line_" + str(p.kind), {"mult": data().blessing.multiplier})
 	out.cancel = d.mode != "receipt"
+	out.archetype = {"tribe": "story", "altar": "sacrifice", "cave": "depth", "caravan": "chance", "runestone": "pick"}.get(str(p.kind), "story")
 	if d.mode == "seraph":
+		out.archetype = "chance"
 		out.line = seraph_text()
 		out.options.append({"label": T.t("structure_try"), "icon": "seal8", "disabled": p.kind == "tribe" and (hidden_candidates(id).is_empty() or game.stones < int(quote.stones)), "cost": _cost_text(quote) if p.kind == "tribe" else ""})
 		return out
 	if d.mode == "receipt":
+		out.archetype = "receipt"
 		out.line = "\n".join(d.lines)
 		out.options.append({"label": T.t("structure_continue")})
 		return out
@@ -619,6 +623,17 @@ func decision_view() -> Dictionary:
 				var rune = _target(target)
 				out.options.append({"label": T.t("structure_target_inventory" if target.has("inventory") else "structure_target_tower", {"n": int(target.inventory) + 1 if target.has("inventory") else int(target.tower), "rune": game.rl.rune_name(str(rune.rune)), "grade": int(rune.grade)}), "cost": T.t("structure_curse_cost"), "icon": "rune_%s_g%d" % [rune.rune, int(rune.grade)], "disabled": _curse_candidates().is_empty()})
 		"cave":
+			# the bag: what this cave has already given (rewards are granted at once on each descent)
+			out.depth = int(s.depth) + 1
+			out.bag = {"mana": 0, "stones": 0, "items": []}
+			for h in s.history:
+				for r in h.rewards:
+					match str(r.get("kind", "")):
+						"mana": out.bag.mana += int(r.get("amount", 0))
+						"stones": out.bag.stones += int(r.get("amount", 0))
+						"trap": out.bag.mana -= int(r.get("amount", 0))
+						"empty", "artifact_token": pass
+						_: out.bag.items.append(r)
 			if int(s.depth) < data().cave.depth_costs.size():
 				out.options.append({"label": T.t("structure_descend", {"n": int(s.depth) + 1}), "cost": _cost_text(quote), "icon": "icon_mana", "disabled": game.mana < float(quote.mana) or game.stones < int(quote.stones)})
 		"caravan": out.options.append({"label": T.t("structure_search")})
@@ -627,7 +642,7 @@ func decision_view() -> Dictionary:
 			else:
 				for kind in reward_pool("runestone", int(s.depth)):
 					var cfg: Dictionary = reward_config(str(kind), int(s.depth))
-					out.options.append({"label": T.t("structure_pick_" + str(kind)), "cost": ("+%d" % int(cfg.amount)) if kind in ["mana", "stones"] else ("G%d" % int(cfg.grade)), "icon": "icon_mana" if kind == "mana" else ("icon_stone" if kind == "stones" else "rune_fire_g1")})
+					out.options.append({"label": T.t("structure_pick_" + str(kind)), "cost": ("+%d" % int(cfg.amount)) if kind in ["mana", "stones"] else ("G%d" % int(cfg.grade)), "icon": "icon_mana" if kind == "mana" else ("icon_stone" if kind == "stones" else "rune_fire_g%d" % clampi(int(cfg.get("grade", 1)), 1, 5)), "grade": clampi(int(cfg.get("grade", 1 + int(s.depth))), 1, 5)})
 	return out
 
 static func check_blob(run: Variant, world: Variant) -> String:

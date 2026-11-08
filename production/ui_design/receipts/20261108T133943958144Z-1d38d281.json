@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "applied_at": "2026-11-08T13:39:43.958607+00:00",
+  "stage_source": "docker",
+  "policy_sha256": "e896a53e408445ecc9558645fe4d47a30206782893c91561faf08c2c8c6b1923",
+  "status": "applied",
+  "files": [
+    {
+      "name": "altar16",
+      "source_media_name": "rcui__altar16",
+      "media_id": "ca9224e9-4aa8-4892-be1d-0d506bbd0686",
+      "created_at": "2026-11-08T13:38:06.89125+00:00",
+      "pulled_at": "2026-11-08T13:39:04.704386+00:00",
+      "sha256": "95597ba6056ca830ae541f1059174105128669a4491abf854f89a25e25a9d3b5",
+      "size": [
+        560,
+        560
+      ],
+      "output": "assets/ui/altar16.png",
+      "previous_sha256": null,
+      "allowed": false,
+      "findings": [],
+      "import_settings": {
+        "status": "missing",
+        "detail": "Skin.tex uses Image.load_from_file; mipmaps generated at runtime; no import sidecar changed"
+      }
+    },
+    {
+      "name": "chest16_merchant",
+      "source_media_name": "rcui__chest16_merchant",
+      "media_id": "ef4a9e4d-cdb4-4951-88b5-454b2c18f5cd",
+      "created_at": "2026-11-08T13:37:48.070946+00:00",
+      "pulled_at": "2026-11-08T13:39:04.722005+00:00",
+      "sha256": "af9a2635f9c2d0c28901b280bb6363ab39a3a19397c21dd73fd3c7aa141c08b2",
+      "size": [
+        340,
+        260
+      ],
+      "output": "assets/ui/chest16_merchant.png",
+      "previous_sha256": null,
+      "allowed": false,
+      "findings": [],
+      "import_settings": {
+        "status": "missing",
+        "detail": "Skin.tex uses Image.load_from_file; mipmaps generated at runtime; no import sidecar changed"
+      }
+    },
+    {
+      "name": "chest16_sealed",
+      "source_media_name": "rcui__chest16_sealed",
+      "media_id": "ea50ba33-0606-45c3-9b37-31d96abe4a1b",
+      "created_at": "2026-11-08T13:37:57.863853+00:00",
+      "pulled_at": "2026-11-08T13:39:04.742053+00:00",
+      "sha256": "c563c295a9fcfd8112af9b97e719833e505f48d81b41aa5cb1857f4cb7011082",
+      "size": [
+        340,
+        260
+      ],
+      "output": "assets/ui/chest16_sealed.png",
+      "previous_sha256": null,
+      "allowed": false,
+      "findings": [],
+      "import_settings": {
+        "status": "missing",
+        "detail": "Skin.tex uses Image.load_from_file; mipmaps generated at runtime; no import sidecar changed"
+      }
+    },
+    {
+      "name": "chest16_supply",
+      "source_media_name": "rcui__chest16_supply",
+      "media_id": "74e9342f-9fa7-4f9c-b406-a0346eb64434",
+      "created_at": "2026-11-08T13:37:44.279309+00:00",
+      "pulled_at": "2026-11-08T13:39:04.758551+00:00",
+      "sha256": "06917f0935e020ad600704dd8ee963ff48e75ec24b6e2911c941729538d46101",
+      "size": [
+        340,
+        260
+      ],
+      "output": "assets/ui/chest16_supply.png",
+      "previous_sha256": null,
+      "allowed": false,
+      "findings": [],
+      "import_settings": {
+        "status": "missing",
+        "detail": "Skin.tex uses Image.load_from_file; mipmaps generated at runtime; no import sidecar changed"
+      }
+    }
+  ],
+  "skipped": []
+}

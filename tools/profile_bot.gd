@@ -780,7 +780,26 @@ func _tick() -> void:
 	total_income.stones+=game.stones-stones
 	frame+=1
 
+## Decisions the game opens by itself (boss artifact offer, boss reveal) pause the run until answered.
+## Take the first enabled option, else leave; bounded like the structure loop.
+func _close_native_decisions() -> void:
+	var steps: int=0
+	while game.structures.is_open() and steps<8:
+		steps+=1
+		var view: Dictionary=game.structures.decision_view()
+		var options: Array=view.get("options",[])
+		var mode: String=str(game.structures.meta().decision.get("mode",""))
+		var choice: int=-1
+		for idx in options.size():
+			if not bool(options[idx].get("disabled",false)): choice=idx; break
+		var result: Dictionary=session.apply({"type":"choose","index":choice} if choice>=0 else {"type":"cancel"})
+		decision_log.append({"map":int(game.campaign.run.map_index),"wave":_logical_wave(),"frame":frame,"time":game.now,"command":{"kind":"native_decision","mode":mode,"choice":choice},"reason":"answer a game-opened decision so the run can continue","ok":bool(result.get("ok",false))})
+		if not bool(result.get("ok",false)):
+			if bool(view.get("cancel",false)): session.apply({"type":"cancel"})
+			else: break
+
 func _world_actions() -> void:
+	_close_native_decisions()
 	if game.now<next_world_action: return
 	next_world_action=game.now+WORLD_ACTION_INTERVAL
 	_finish_scout()
@@ -1023,6 +1042,8 @@ func _handle_structures() -> void:
 					var targets: Array=game.structures.meta().decision.get("targets",[])
 					var best_value: float=-INF
 					for idx in enabled:
+						# the altar's last row can be a plain leave/continue row with no rune target
+						if int(idx)>=targets.size(): continue
 						var target: Dictionary=targets[int(idx)]
 						var rune: Variant=game.inventory[int(target.inventory)] if target.has("inventory") else _tower(int(target.tower)).rune
 						var value: float=_recipe_quote(rune) if profile=="expert" else -float(idx)
@@ -1096,6 +1117,7 @@ func _run() -> void:
 			if failed: return
 		_world_actions()
 		if failed: return
+		_close_native_decisions()
 		var mb: float=game.mana
 		game.start_wave()
 		total_income.mana+=game.mana-mb
@@ -1107,6 +1129,7 @@ func _run() -> void:
 			_shop()
 			if failed: return
 			var previous_now: float=game.now
+			if game.structures.is_open(): _close_native_decisions()
 			_tick()
 			if game.wave_state in ["spawning","fighting"] and not game.world_rt.probe.moving():
 				_world_actions()
