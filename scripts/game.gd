@@ -278,7 +278,7 @@ func _setup_env() -> void:
 	sun.light_color = Color(1.0, 0.95, 0.86)
 	sun.shadow_enabled = true
 	sun.shadow_bias = 0.03
-	sun.shadow_normal_bias = 0.6
+	sun.shadow_normal_bias = 1.6       # 0.6 (visual v1) striped flat voxel faces with shadow acne; 1.0 still did (2026-11-08)
 	# One sun, two cascades; shorter reach concentrates the existing shadow budget on voxel bodies.
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 	sun.directional_shadow_max_distance = 85.0

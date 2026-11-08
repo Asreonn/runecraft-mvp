@@ -1103,7 +1103,7 @@ AABB/projeksiyon ölçümü test araçlarında hazırdır; görünüş seçimini
 host kare incelemesine aittir.
 
 Tek güneş −48°/−22°, enerji 0,58; soğuk ortam 0,24; iki gölge kademesi, mesafe
-85 (maksimum görünüm için gereken 80'in üstü, önceki 90'ın altı), normal bias 0,6.
+85 (maksimum görünüm için gereken 80'in üstü, önceki 90'ın altı), normal bias 1,6 (08 Kasım: 0,6 düz voksel yüzlerde çizgili gölge lekesi — "tırtık" — yapıyordu, 1,0 da yetmedi; 2,2 avlu gölgelerini silikleştirdi).
 Yeni dinamik ışık/post-process katmanı yoktur; GL Compatibility yolu korunur.
 Bu değerler ölçülmüş iGPU performansı veya onaylı sanat olarak sunulmaz.
 

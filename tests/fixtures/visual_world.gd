@@ -18,7 +18,7 @@ static func set_look(g, before: bool) -> void:
 			child.rotation_degrees = Vector3(-52, -38, 0) if before else Vector3(-48, -22, 0)
 			child.light_energy = 0.42 if before else 0.58
 			child.directional_shadow_max_distance = 90.0 if before else 85.0
-			child.shadow_normal_bias = 1.0 if before else 0.6
+			child.shadow_normal_bias = 1.0 if before else 1.6
 			child.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS if before else DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 		if child is WorldEnvironment:
 			child.environment.ambient_light_energy = 0.18 if before else 0.24
