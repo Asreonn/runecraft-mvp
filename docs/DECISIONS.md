@@ -27,7 +27,7 @@ Status labels used here and in `TODO.md`:
 | 4 | **Shop prices grow multiplicatively** with purchases, for runes and towers. Economy v2 growth and caps are approved; income tuning is provisional (decision 18). | decided; implemented |
 | 5 | The **grafting paradigm stays**: unlimited nested grafts, the automatic compiler, and no mandatory pre-craft preview. The output rune's description is shown after crafting. | decided, implemented |
 | 6 | **Rune readability** must improve: rune identity, grade, which donor feeds which ability, nested grafts, active / locked / incompatible states — without cluttering the world. | decided; first pass implemented |
-| 7 | **Light / Fog of War**, **Golem defence** and **Poison heal suppression** stay in the design. Fog of War and exploration are now built (decisions 13–15); light runes extending sight (`probe.sight_radius`, the reserved "currently visible" state) are prepared, not built. Golem defence and heal suppression gain meaning later (enemies attacking summons, healer enemies). Nothing here is removed. | fog: implemented (v1); light sight, golem defence, heal suppression: future |
+| 7 | **Light / Fog of War**, **Golem defence** and **Poison heal suppression** stay in the design. Fog of War and exploration are now built (decisions 13–15); light runes extending sight (`probe.sight_radius`, the reserved "currently visible" state) are prepared, not built. Golem defence now receives enemy contact damage (BD/D6 below); heal suppression gains meaning through healer enemies. Nothing here is removed. | fog: implemented (v1); light sight: future; golem defence: BD/D6 implemented, headless acceptance below; heal suppression: support enemies |
 | 8 | **Roguelike scope** is the long-term goal, not built now: tower chassis / variety, global artifacts, local tower modifiers, post-wave rewards, map exploration + fog, chests / merchants / finds, multiple biomes, three castles / stages, god powers, run-based progression, the Demon God story and rebirth cycle. Nothing here is cancelled. | future |
 | 9 | **Open questions settled by the user's "everything in F per Claude's recommendation" (2026-10-31):** the shop and Mana numbers below are the approved baseline (tune later with playtest data); the **high-ground +1 range bonus stays**; **saving stays between waves only**; **status stacking** follows rule 10. | decided |
 | 10 | **Status stacking and credit:** damage-over-time statuses (**burn, poison, bleed**) are **one instance per tower** — two towers with the same recipe each burn the enemy with their own clock and credit. Utility statuses (**slow, wet, armor shred, blind, lit**) stay one instance per recipe node and the strongest wins, so they never multiply. Economy v2 keeps **mana mark** ownership per tower + recipe node to arbitrate competing converters, while each HP removal still converts once (decision 18). Death effects (**poison contagion, frozen-death shards, crystal grafts**) are credited to the tower that owns the effect, never to the killer. | decided; implemented in Godot and the Python reference, tested |
@@ -1192,3 +1192,67 @@ aittir. Godot runtime scale farkı da sürer. Rün mekanikleri, derleyici ve
 ortak spec değişmez. Denge sayıları kalibre edilmedi; BA18, eski kuyrukla
 ölçüldüğü için yeni akışın denge kabulü agy/Claude yeniden ölçümüne aittir.
 GPU/görsel kabul bu başsız görevin dışında host kapısıdır.
+
+
+### BD / D6 — Golem canı ve temas savunması (08 Kasım, görev kopyası)
+
+**Kullanıcı kararı:** ana ve mini golemler temas eden düşmanlardan hasar alır;
+canı bitince erken söner. D1 düşman hareketi, geçiş ve itiş kuralları değişmez;
+golem yol engellemez. Temas merkez uzaklığı yumruk menziliyle aynı **0,5 karo**.
+Donmuş/sersemlemiş, ölü veya kaçmış düşman temas saldırısı yapmaz.
+
+**Uygulama:** grade taban canı spec'teki **60/75/90/110/135**. Doğuş canı =
+`grade.hp × S`; `S = normal düşmanın o dalga/haritadaki max_hp / normal W1/M1 max_hp`.
+Pay, gerçek `wave_hp` (hp_curve/table, runtime pace, sandbox override), normal türün
+`Enemy.scaled_stats` HP eğrisi ve kampanya çarpanını içerir. Payda spec'in başlangıç
+HP'si, başlangıç çarpanı, runtime enemy_hp ve W1/M1 normal tür eğrisidir. Böylece
+W1'de sayı grade.hp'dir; sonraki dalga/haritalarda golem anında erimez. Can doğuşta
+sabitlenir. Her düşmanın doğuş temas DPS'i = `enemies[kind].contact_dps × S`;
+birbirini dengeleyen aynı büyüme ölçeği kalabalık başına dayanıklılığı korur.
+Hasar `DPS × dt × (1 − azaltma)`; tür taban DPS'leri tek spec'tedir, denge probuyla ölçülür.
+
+`ModifyIncomingDamage` op'larının en güçlü azaltması geçerlidir (toplanmaz,
+[0,1] aralığı). Gerçek HP kaybının her birinde **DAMAGED** kök olayı açılır;
+`defense` yuvası saldıran düşmana, son öldürücü temasta da bir kez uygulanır.
+Aşılar mevcut derleyicinin taşıyıcı dışı **×0,5** ve kule/düğüm başına **2 sn ICD**
+kuralını, olay bütçesini ve kuşak sınırlarını kullanır. Savunma taşıyıcısındaki
+`off_carrier_min_icd_s=2`, genel alan ailesinin 0,25 sn istisnasına da en az
+2 sn uygular; diğer taşıyıcıların alan ritmi değişmez. Savunmanın eski `coef=0`
+değeri, henüz çalışmayan taşıyıcıdan kalmıştı; doğrudan hasarı sıfırlamaması için
+**1** oldu (taşıyıcı dışı ×0,5 zaten ayrıca uygulanır). Ana golem erken ölümde
+normal **1,5 sn** yeniden çağırma beklemesini kullanır; mini düğümün yaşam+2 sn
+ICD'si erken ölümle sıfırlanmaz. Mini savunması yalnız seçilen/derlenen yeteneklerden
+gelir; seçili yumruk Taş Deri'yi kendiliğinden kazanmaz. Legion ana golemleri de
+aynı savunma yolundadır.
+
+Can barı düşmanın mevcut küçük billboard stili, kısa hasar flaşı malzeme
+kopyalarıdır; yeni UI artı veya kaynak model değişikliği yoktur. GPU/görsel
+kabul Claude'da açık host kapısıdır.
+
+**Kayıt v10 değişmez:** geçici çağrı state'i kaydedilmez. Tarif, envanter, para
+ve dalga mevcut sözleşmeyle geri yüklenir; yeni çağrı tam canla doğar. Devam eden
+dalgadan kurtarma dalgayı tekrar oynatır; eski kayıtlar savunma tariflerini korur.
+
+**Python eşleniği:** referans ana ve mini golem canı, temas hasarı, zırh,
+saldırana DAMAGED, ICD ve erken ölümü modeller. `World(..., wave=, map_index=)`
+ortak HP eğrisini kullanır. Kasıtlı farklar: Python tek boyutlu x mesafesi kullanır;
+hücre/şerit geometrisi, kampanya v1 rampı ve Godot runtime pace/sandbox HP override'ı
+referansa ait değildir. Varsayılan referans W1/M1, ölçek 1'dir; gerçek oyun
+HP/temas oranları ayrı çapraz ölçek probuyla karşılaştırılır.
+
+
+**D6 ölçümü ve başsız kabul (görev kopyası):** `tools/golem_defense_probe.gd`,
+seed 3, klasik harita, 75 sn, dt=0,05; her koşuda 300 doğuş. G1/W1 yalın,
+G3/W11 ve G5/W21 Taş Deri→Zehir G4→Buz G2; normal/iri kalabalık, temas DPS'i
+kapalı eski davranışla 6 A/B çiftinin tamamı geçti. En düşük ömür oranı
+**%76,75 ≥ %70**, en düşük fiziksel golem hasarı korunumu **%94,27 ≥ %75**.
+G1 iri koşusunda 8, G3 iri koşusunda 5 erken ölüm görüldü; G3/G5 Taş Deri
+**33/35/36/35** kez tetiklendi (eski davranışta 0). Yeni DPS sayıları bu
+kapsamda ölçülmüş uygulama sayılarıdır; tüm kampanya/insan oyun testi kabulü değildir.
+Ham veri: `tests/artifacts/golem-defense-balance.json`.
+
+Son kaynak: Godot **14.120/14.120**, D6 dosyası **54/54**; Python **281 birim
++ 203 mekanik**, derleyici **2.454/2.454**, aşı modu paritesi **1.473/1.473**,
+HP ölçek paritesi **15/15**, standart/kabul monotonluğu **1.612 eklemede 0 ihlal**.
+Gerçek sandbox smoke ve layout geçti. GPU/rendered yapılmadı; import yalnız
+editör TCP soketi nedeniyle rc=1: görevde tanımlanan açık host kapılarıdır.

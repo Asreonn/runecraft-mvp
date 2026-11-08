@@ -240,7 +240,7 @@ func run(g, t) -> void:
 	cb = _reset(g, ["L03"])
 	e = _enemy(g)
 	var summon := {"family": "SummonGolem", "uid": "fixture.golem", "depth": 1, "slots": {"attack": [_damage()]},
-		"params": {"mini": 1, "life": 4.0, "icd": 6.0, "attack_s": 1.0, "speed": 1.0}}
+		"params": {"mini": 1, "hp": float(g.spec.runes.golem.grades["1"].hp), "life": 4.0, "icd": 6.0, "attack_s": 1.0, "speed": 1.0}}
 	cb.minis.spawn(summon,e,e.tile_pos(),cb.ctx_new(tower.tid))
 	rows.L03 = {"units": cb.minis.list.size(), "power": cb.minis.list[0].power / tower.power_mult()}
 	t.check(cb.minis.list.size()==3 and is_equal_approx(cb.minis.list[0].power,0.67*tower.power_mult()), "L03 three weaker separate summon actors")

@@ -467,10 +467,12 @@ func _golem(dt: float) -> void:
 			var pos: Vector3 = game.cell_world(game.summon_cell(global_position + Vector3(0, 0, 2.0)))
 			entity = {"pos": pos, "left": float(P.life), "cd": 0.0, "n": 0, "target": null,
 				"node": game.vfx.summon("summons/golem.glb", pos, 1.0, tid)}
+			game.combat.golem_defense.start(entity, P, compiled.ops)
 		return
 	entity.left -= dt
 	entity.cd -= dt
 	if entity.left <= 0.0:
+		game.combat.golem_defense.ended(entity)
 		game.vfx.unsummon(entity.node)
 		timer = 1.5 + carry(entity.left, dt)
 		entity = null
@@ -490,6 +492,15 @@ func _golem(dt: float) -> void:
 	n.position = entity.pos
 	if d.length() > 0.05:
 		n.rotation.y = atan2(-d.z, d.x)
+	if not game.combat.golem_defense.step(entity, dt, tid, game.pace("hit_damage") * power_mult()):
+		game.combat.golem_defense.ended(entity)
+		game.vfx.unsummon(n)
+		entity = null
+		timer = 1.5
+		_lock(null, 0.0)
+		return
+	if not t.alive or t.leaked:
+		return
 	_lock(t, dt)
 	if d.length() <= 1.0 and entity.cd <= 0.0:
 		_begin_attack()
@@ -616,5 +627,7 @@ func _legion_step() -> void:
 	op.params.picked = 1
 	op.params.native_legion = true
 	op.slots.attack = hit_ops
+	if kind == "golem":
+		op.slots.incoming = compiled.ops.filter(func(o): return o.family == "ModifyIncomingDamage")
 	game.combat.minis.spawn(op, t, t.tile_pos(), root_ctx())
 	timer = (float(summon.params.period) if kind == "meteor" else float(summon.params.life) + 1.5) / attack_speed()

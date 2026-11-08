@@ -436,7 +436,8 @@
   },
   "defense": {
    "tr": "golem hasar aldığında",
-   "coef": 0.0,
+   "coef": 1.0,
+   "off_carrier_min_icd_s": 2.0,
    "allows": [
     "ModifyIncomingDamage"
    ],
@@ -2254,7 +2255,7 @@
      "slot": "event",
      "carrier": "entity_attack",
      "source": "v4",
-     "desc_tr": "{life} sn süren bir golem çağırır. Golem en yakın düşmana yürür ve saniyede bir {punch} fiziksel hasar verir.",
+     "desc_tr": "{life} sn süren, {hp} taban canlı golem çağırır. Can dalga ve haritayla ölçeklenir; temas eden düşmanlar hasar verir. Golem saniyede bir {punch} fiziksel hasar verir; canı biterse erken söner.",
      "chain_verb": "yumruk şok dalgası yandakine geçerek",
      "graft_export": {
       "summon": {
@@ -2282,7 +2283,7 @@
      "slot": "defense",
      "carrier": "defense",
      "source": "v4",
-     "desc_tr": "Golem %{armor_pct} az hasar alır.",
+     "desc_tr": "Golem %{armor_pct} az temas hasarı alır. Her hasar aldığında aşılar saldıran düşmana uygulanır; taşıyıcı dışı aşılar en çok 2 sn’de bir çalışır.",
      "graft_export": {
       "armor": {
        "family": "ModifyIncomingDamage",
@@ -3171,8 +3172,13 @@
   "allow_dead": false
  },
  "graft_pick_mode": "picked_plus_hit",
+ "summon_defense": {
+  "contact_radius_tiles": 0.5,
+  "note": "D6: normal-enemy HP ratio W/M over W1/M1 scales both summon HP and contact DPS. Strongest incoming reduction wins; frozen/stunned enemies cannot attack; navigation unchanged."
+ },
  "enemies": {
   "normal": {
+   "contact_dps": 1.0,
    "hp": 1.15,
    "speed": 1.0,
    "armor": 0.12,
@@ -3198,6 +3204,7 @@
    }
   },
   "fast": {
+   "contact_dps": 0.7,
    "hp": 0.85,
    "speed": 2.1,
    "armor": 0.05,
@@ -3224,6 +3231,7 @@
    }
   },
   "brute": {
+   "contact_dps": 1.8,
    "hp": 2.6,
    "speed": 0.8,
    "armor": 0.4,
@@ -3250,6 +3258,7 @@
    }
   },
   "boss": {
+   "contact_dps": 4.0,
    "hp": 12.0,
    "speed": 0.6,
    "armor": 0.25,
@@ -3276,6 +3285,7 @@
    }
   },
   "support": {
+   "contact_dps": 0.5,
    "hp": 1.5,
    "speed": 1.05,
    "armor": 0.15,
@@ -3325,6 +3335,7 @@
    }
   },
   "mage": {
+   "contact_dps": 0.8,
    "scaling": {
     "hp": {
      "camp": 0.08,
@@ -3362,6 +3373,7 @@
    }
   },
   "shielded": {
+   "contact_dps": 1.2,
    "scaling": {
     "hp": {
      "camp": 0.07,

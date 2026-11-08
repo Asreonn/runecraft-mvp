@@ -28,6 +28,7 @@ var conv_audit: Dictionary = {}
 
 var v2 := true                 # Rune Mechanics v2 (spec coefficients.model); v1 stays selectable for measurements
 var minis                      # decision 16: mini summons + rate-limited (off-carrier) grafts (minis.gd)
+var golem_defense
 var intent_field_depth := 0
 var intent_measure := false
 var intent_actors: Dictionary = {}
@@ -51,6 +52,7 @@ func _init(g, spec_dict: Dictionary) -> void:
 	for i in spec_dict.interactions:
 		INTER[i.id] = i
 	minis = preload("res://scripts/minis.gd").new(self)
+	golem_defense = preload("res://scripts/golem_defense.gd").new(self)
 
 
 func ctx_new(tower_id: int, gen := 0, budget = null, power := 1.0) -> Dictionary:
@@ -186,6 +188,8 @@ func run_event(ops: Array, target, pos: Vector2, ctx: Dictionary) -> void:
 	# cannot admit two simultaneous mini summons / off-carrier effects from one node.
 	ctx["artifact_position"] = pos
 	ops = minis.gate(ops, ctx)
+	if ctx.get("golem_damaged", false) and not ops.is_empty() and int(ctx.budget.left) > 0:
+		count("golem.defense_trigger")
 	var payload := []
 	var props := []
 	for o in ops:                           # one pass (was two filtered copies)

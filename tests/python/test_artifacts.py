@@ -13,7 +13,7 @@ import unittest
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'rules/python'))
 from sim import World, Ctx, Field, BUD
-from resolver import Op, compile_recipe
+from resolver import Op, compile_recipe, SPEC
 from artifacts import DATA
 
 def op(s,**extra):
@@ -141,7 +141,7 @@ class ArtifactTests(unittest.TestCase):
         ROWS['L02']=dict(freezes=w.stats['frozen'],cold=status(e,'cold')['stacks'])
     def test_L03(self):
         w=world(['L03']);e=w.enemies[0]
-        summon=Op('fixture.golem','SummonGolem',dict(mini=1,life=4.,icd=6.,attack_s=1.,speed=1.),'',1,1,[],slots=dict(attack=[damage()]))
+        summon=Op('fixture.golem','SummonGolem',dict(mini=1,hp=SPEC["runes"]["golem"]["grades"]["1"]["hp"],life=4.,icd=6.,attack_s=1.,speed=1.),'',1,1,[],slots=dict(attack=[damage()]))
         w.spawn_mini(summon,e,e.x,ctx());self.assertEqual(len(w.minis),3);self.assertEqual(w.mini_ctx(0).power,.67)
         ROWS['L03']=dict(units=len(w.minis),power=w.mini_ctx(0).power)
         w.run_event(w.minis[0]['nat'],e,e.x,w.mini_ctx(0))
@@ -182,7 +182,10 @@ class ArtifactTests(unittest.TestCase):
         baseline=ROOT/'tests/fixtures/artifact_no_owned_python.json'
         recipes=['fire3{burn:[poison3]}','ice3{freeze:[fire1]}','golem3','hive3','volcano3','electric3{chain:[poison1]}']
         actual=[World([r],count=6,seconds=6,artifacts=[]).run() for r in recipes]
-        self.assertEqual(json.loads(json.dumps(actual)),json.loads(baseline.read_text()))
+        # Keep the frozen pre-artifact combat baseline: D6 adds summon telemetry only.
+        # Every historical damage/status/economy value must still match exactly.
+        legacy=[{k:v for k,v in row.items() if not k.startswith("golem.")} for row in actual]
+        self.assertEqual(json.loads(json.dumps(legacy)),json.loads(baseline.read_text()))
         self.assertEqual(actual,[World([r],count=6,seconds=6).run() for r in recipes])
     def test_L04_limits_combo(self):
         w=world(['L01','L02','L04']);e=w.enemies[0];e.hp=30

@@ -447,7 +447,7 @@ def _compile_node(n: Node, depth: int, coef: float, carrier, verb: str, path: st
             elif op.family not in spec["carriers"][carrier]["allows"]:
                 oc = spec["graft_everywhere"]["off_carrier"]
                 op.params = _mul(op.params, oc["power"], spec)
-                op.params["off_carrier"] = oc.get("family_icd_s", {}).get(op.family, oc["icd_s"])
+                op.params["off_carrier"] = max(oc.get("family_icd_s", {}).get(op.family, oc["icd_s"]), spec["carriers"][carrier].get("off_carrier_min_icd_s", 0.0))
         out.append(op)
     kept = {id(o) for o in out}
     # attach this node's own grafts
@@ -487,6 +487,9 @@ def _compile_node(n: Node, depth: int, coef: float, carrier, verb: str, path: st
     for op in order:
         if op.params.get("mini"):
             op.slots["attack"] = _mini_attack(out, spec)
+            if op.family == "SummonGolem":
+                from copy import deepcopy
+                op.slots["incoming"] = deepcopy([o for o in out if o.family == "ModifyIncomingDamage"])
             op.slot_meta["attack"] = {"carrier": "entity_attack"}
     return out
 

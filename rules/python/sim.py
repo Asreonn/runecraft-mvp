@@ -14,6 +14,7 @@ from artifacts import Effects
 import resolver
 import enemy_support
 import enemy_auras
+import golem_defense
 from resolver import SPEC, HOST_ONLY, PAYLOAD, PROPAGATORS, compile_recipe
 
 REF = SPEC["reference"]
@@ -51,6 +52,7 @@ class Enemy:
     speed_cap: float = 3.5
     armor_cap: float = 1.0
     control_resist_cap: float = 1.0
+    contact_dps: float = None
 
     def strongest_status_value(self, parameter):
         return max([0.0] + [float(v.get(parameter, 0.0)) for v in self.st.values() if v.get("left", 1.0) > 0])
@@ -128,7 +130,8 @@ class Ctx:
 
 
 class World:
-    def __init__(self, recipes, hp=None, count=None, tower_xs=None, seconds=None, artifacts=None):
+    def __init__(self, recipes, hp=None, count=None, tower_xs=None, seconds=None, artifacts=None, wave=1, map_index=1):
+        self.summon_hp_scale = golem_defense.hp_scale(SPEC, wave, map_index)
         self.artifacts = list(artifacts or [])
         self.bud = BUD
         self.effects = Effects(self)
@@ -283,6 +286,8 @@ class World:
             ctx = self.delivery_ctx(ctx, target)
         ctx.artifact_position = pos
         ops = self.gate(ops, ctx)
+        if ctx.tag == 'golem_damaged' and ops and ctx.budget['left'] > 0:
+            self.stats['golem.defense_trigger'] = self.stats.get('golem.defense_trigger', 0) + 1
         for o in ops:
             if o.family in HOST_ONLY and o.params.get("mini"):
                 self.effects.graft(o, target, ctx)
@@ -371,6 +376,8 @@ class World:
                            "cd": 0.4, "t": None, "nat": nat, "tower": ctx.tower, "n": 0,
                            "brood_state": {"extra":0,"mark":None},
                            "pending_birth": self.birth_pending(o, x, Ctx(0, {"left": BUD["applications_per_root_event"]}, tower=ctx.tower, mini_attack=ctx.mini_attack, artifact_child=ctx.artifact_child, artifact_repeat=ctx.artifact_repeat, artifact_status_mult=ctx.artifact_status_mult))})
+        if kind == 'golem':
+            golem_defense.start(self, self.minis[-1], p, o.slots.get('incoming', []))
 
     def mini_ctx(self, tower):
         self.stats["mini_payload.attack"] += 1
@@ -381,6 +388,8 @@ class World:
             m["left"] -= dt
             m["cd"] -= dt
             if m["left"] <= 0:
+                if m['kind'] == 'golem':
+                    golem_defense.ended(self, m)
                 m["alive"] = False
                 m["pending_birth"] = []
                 self.minis.remove(m)
@@ -401,6 +410,11 @@ class World:
                             self.later(P["flight"], land)
                 continue
             golem = m["kind"] == "golem"
+            if golem and not golem_defense.step(self, m, dt, m['tower'], self.effects.summon_damage()):
+                golem_defense.ended(self, m)
+                m['pending_birth'] = []
+                self.minis.remove(m)
+                continue
             if not golem and P.get("picked") and P.get("focus"):
                 state = m["brood_state"]
                 mark = state["mark"]
@@ -1328,6 +1342,8 @@ class Tower:
                     op=copy.deepcopy(self.summon)
                     op.params.update(picked=1,native_legion=True)
                     op.slots['attack']=self.hit_ops
+                    if self.kind == 'golem':
+                        op.slots['incoming'] = [o for o in self.c.ops if o.family == 'ModifyIncomingDamage']
                     w.spawn_mini(op,target,target.x,self.root_ctx())
                     self.timer=op.params['period'] if self.kind=='meteor' else op.params['life']+1.5
             return
@@ -1396,11 +1412,13 @@ class Tower:
         if g is None:
             if self.timer <= 0 and self.in_range():
                 self.entity = {"x": self.x, "left": P["life"], "cd": 0.0, "n": 0, "target": None}
+                golem_defense.start(w, self.entity, P, self.c.ops)
                 w.stats["summons"]["golem"] = w.stats["summons"].get("golem", 0) + 1
             return
         g["left"] -= dt
         g["cd"] -= dt
         if g["left"] <= 0:
+            golem_defense.ended(w, g)
             self.entity = None
             self.timer = 1.5
             return
@@ -1412,6 +1430,11 @@ class Tower:
         dx = t.x - g["x"]
         if abs(dx) > 0.3:
             g["x"] += math.copysign(min(abs(dx) - 0.25, P["speed"] * dt), dx)
+        if not golem_defense.step(w, g, dt, self.id):
+            golem_defense.ended(w, g)
+            self.entity = None
+            self.timer = 1.5
+            return
         if abs(t.x - g["x"]) <= 0.5 and g["cd"] <= 0:
             g["cd"] = P["attack_s"]
             g["n"] += 1

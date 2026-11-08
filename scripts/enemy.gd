@@ -46,6 +46,7 @@ var eid := 0
 var kind := "normal"
 var hp := 100.0
 var max_hp := 100.0
+var contact_dps := 0.0
 var shield: float = 0.0
 var max_shield: float = 0.0
 var shield_broken: bool = false
@@ -138,6 +139,14 @@ func setup(id: int, type: String, hp_base: float, curve: Curve3D, spec: Dictiona
 	var stats := scaled_stats(t, hp_base, spec, wave, map_index)
 	max_hp = stats.hp
 	hp = max_hp
+	contact_dps = float(t.get("contact_dps", 0.0))
+	if not spec.is_empty():
+		# The shared normal-HP ratio also drives summon durability (not this type's HP multiplier).
+		var normal: Dictionary = get_types(spec).normal
+		var first_base: float = float(spec.waves.hp_base) * float(spec.waves.get("initial_hp_mult", 1.0)) * float(spec.get("scale", {}).get("enemy_hp", 1.0))
+		var current := scaled_stats(normal, hp_base, spec, wave, map_index)
+		var first := scaled_stats(normal, first_base, spec, 1, 1)
+		contact_dps *= float(current.hp) / maxf(0.001, float(first.hp))
 	base_speed = stats.speed
 	speed_cap = stats.speed_cap
 	armor = stats.armor

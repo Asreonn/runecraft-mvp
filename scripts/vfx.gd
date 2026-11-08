@@ -456,11 +456,60 @@ func summon(rel: String, pos: Vector3, sc: float, owner := -1) -> Node3D:
 	return n
 
 
+## Same small billboard bars as enemy.gd; presentation only, no new UI artwork.
+func summon_health(n: Node3D, fraction: float, hit: bool) -> void:
+	if not is_instance_valid(n): return
+	var bar: Node3D = n.get_node_or_null("SummonHealth")
+	if bar == null:
+		bar = Node3D.new()
+		bar.name = "SummonHealth"
+		bar.position.y = 1.28
+		n.add_child(bar)
+		for back in [true, false]:
+			var mi := MeshInstance3D.new()
+			mi.name = "Back" if back else "Fill"
+			var q := QuadMesh.new()
+			q.size = Vector2(0.42, 0.065) if back else Vector2(0.36, 0.04)
+			mi.mesh = q
+			var mat := StandardMaterial3D.new()
+			mat.albedo_color = Color(0.1, 0.07, 0.06, 0.85) if back else Color(0.92, 0.36, 0.33)
+			mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+			mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+			mat.no_depth_test = true
+			mat.render_priority = 1 if back else 2
+			if back: mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+			mi.material_override = mat
+			bar.add_child(mi)
+	bar.visible = fraction < 0.999 and fraction > 0.0
+	var mesh: QuadMesh = bar.get_node("Fill").mesh
+	mesh.size.x = maxf(0.001, 0.36 * clampf(fraction, 0.0, 1.0))
+	mesh.center_offset.x = -(0.36 - mesh.size.x) * 0.5
+	if hit and game.now >= float(n.get_meta("damage_flash_until", -1.0)):
+		n.set_meta("damage_flash_until", game.now + 0.12)
+		# Per-instance material copies preserve approved GLB materials and do not stack tweens.
+		for mi in n.find_children("*", "MeshInstance3D", true, false):
+			if mi.get_parent() == bar: continue
+			for i in mi.mesh.get_surface_count():
+				var mat = mi.get_surface_override_material(i)
+				if mat == null:
+					mat = mi.mesh.surface_get_material(i)
+					if mat is BaseMaterial3D:
+						mat = mat.duplicate()
+						mi.set_surface_override_material(i, mat)
+				if mat is BaseMaterial3D:
+					mat.emission_enabled = true
+					mat.emission = Color.WHITE
+					mat.emission_energy_multiplier = 0.8
+					var tw := create_tween()
+					tw.tween_property(mat, "emission_energy_multiplier", 0.0, 0.12)
+
 func unsummon(n: Node3D) -> void:
 	if not is_instance_valid(n):
 		return
 	n.remove_from_group("summons")       # gone for gameplay at once; the shrink tween is only visual
 	n.set_meta("unsummoning", true)      # punch() bu küçülmeyi geri almamalı
+	var bar := n.get_node_or_null("SummonHealth")
+	if bar != null: bar.visible = false
 	_kill_tween(n, "grow_tween")
 	_kill_tween(n, "punch_tween")
 	var tw := create_tween()

@@ -258,13 +258,13 @@
       "abilities": {
         "golem_punch": {
           "name": "Golem yumruğu",
-          "desc": "{life} sn süren bir golem çağırır. Golem en yakın düşmana yürür ve saniyede bir {punch} fiziksel hasar verir.",
-          "short": "{life} sn süren bir golem çağırır; düşmana yürür ve saniyede {punch} yumruk hasarı verir."
+          "desc": "{life} sn süren, {hp} taban canlı golem çağırır. Can dalga ve haritayla ölçeklenir; temas eden düşmanlar hasar verir. Golem saniyede bir {punch} fiziksel hasar verir; canı biterse erken söner.",
+          "short": "{hp} taban can (dalga/harita ile artar), {life} sn ömür. Temas eden düşmanlar canını azaltır; canı biterse erken söner. Saniyede {punch} yumruk hasarı."
         },
         "stone_skin": {
           "name": "Taş deri",
-          "desc": "Golem %{armor_pct} az hasar alır.",
-          "short": "Golem %{armor_pct} az hasar alır. Hasar alabilen çağrı gerekir."
+          "desc": "Golem %{armor_pct} az temas hasarı alır. Hasar aldığında aşıları saldıran düşmana uygulanır; saldırı aşıları en çok 2 sn’de bir çalışır.",
+          "short": "Temas hasarını %{armor_pct} azaltır; hasar alındığında aşılar saldırana uygulanır (saldırı aşıları: 2 sn bekleme)."
         },
         "ground_slam": {
           "name": "Zemin darbesi",
@@ -434,7 +434,7 @@
     "slot_trigger_impact_hit": "Buradaki aşılar: Donör etkileri, bu darbenin vurduğu her düşmanda tetiklenir.",
     "slot_trigger_entity_attack": "Aşılar her çağrı saldırısında tetiklenir.",
     "slot_trigger_field": "Aşılar alandaki düşmanlarda saniyede bir tetiklenir.",
-    "slot_trigger_defense": "Aşılar çağrı hasar alınca tetiklenir.",
+    "slot_trigger_defense": "Golem hasar aldığında aşılar saldırana uygulanır; saldırı aşıları en çok 2 sn’de bir.",
     "slot_trigger_spawn": "Aşılar doğumu sağlayan düşmanda tetiklenir.",
     "slot_trigger_mark": "Aşılar işaretli düşmanda tetiklenir.",
     "slot_trigger_death": "Aşılar etkilenen düşman ölünce tetiklenir.",
@@ -524,7 +524,8 @@
     "story_locked": "{ability} yok: {rune} bunu G{grade} seviyesinde açar.",
     "story_effect": "{source}: {effect}",
     "op_summon_volcano": "{life} sn yaşayan volkan çağırır; her {period} sn’de {count} lav topu fırlatır.",
-    "op_summon_golem": "{life} sn yaşayan, {hp} canlı golem çağırır; her {period} sn’de yumruk atar.",
+    "op_summon_health": " Taban can: {hp} (dalga/harita ile artar). Temas eden düşmanlar canını azaltır; canı biterse erken söner.",
+    "op_summon_golem": "{life} sn yaşayan, {hp} taban canlı golem çağırır (can dalga/harita ile artar); her {period} sn’de yumruk atar. Temas eden düşmanlar canını azaltır; canı biterse erken söner.",
     "op_summon_hive": "{life} sn yaşayan, en çok {count} böcekli kovan çağırır; her {period} sn’de bir böcek çıkarır.",
     "op_meteor_call": "Her {period} sn’de meteor çağırır; meteor {delay} sn sonra düşer.",
     "story_unpicked": "Yalnız {ability} seçildi: {excluded} eklenmez.",

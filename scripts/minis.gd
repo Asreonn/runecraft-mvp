@@ -93,6 +93,7 @@ func _spawn_one(o: Dictionary, target, pos: Vector2, ctx: Dictionary, index: int
 	if kind == "golem":
 		m.pos = game.cell_world(game.summon_cell(at, false))
 		m.node = game.vfx.summon("summons/golem.glb", m.pos, 1.0 * SCALE * visual_scale, tower)
+		combat.golem_defense.start(m, P, o.slots.get("incoming", []))
 	else:
 		m.pos = game.cell_world(game.summon_cell(at))
 		m.node = game.vfx.summon("summons/%s.glb" % kind, m.pos, 0.9 * SCALE * visual_scale, tower)
@@ -147,6 +148,9 @@ func step(dt: float) -> void:
 							)
 
 			"golem":
+				if not combat.golem_defense.step(m, dt, int(m.tower), float(m.power)):
+					_remove(m)
+					continue
 				_melee(m, m.pos, 4.0, 0.5, float(P.attack_s), dt)
 				m.node.position = m.pos
 			"hive":
@@ -217,6 +221,8 @@ func _melee(m: Dictionary, p: Vector3, within: float, reach: float, every: float
 
 
 func _remove(m: Dictionary) -> void:
+	if m.kind == "golem":
+		combat.golem_defense.ended(m)
 	m["alive"] = false
 	m["pending_birth"] = []
 	game.vfx.unsummon(m.node)

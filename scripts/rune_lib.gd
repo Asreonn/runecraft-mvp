@@ -493,7 +493,7 @@ func _compile_node(n: Dictionary, depth: int, coef: float, carrier: String,
 			elif op.family not in spec.carriers[carrier].allows:
 				var oc: Dictionary = spec.graft_everywhere.off_carrier
 				op.params = _mul(op.params, float(oc.power))
-				op.params["off_carrier"] = oc.get("family_icd_s", {}).get(op.family, oc.icd_s)
+				op.params["off_carrier"] = maxf(float(oc.get("family_icd_s", {}).get(op.family, oc.icd_s)), float(spec.carriers[carrier].get("off_carrier_min_icd_s", 0.0)))
 		out.append(op)
 		# UID membership is equivalent to Python's id(o) membership: one dict
 		# per op key is built, and both arrays retain that very same dictionary.
@@ -543,6 +543,8 @@ func _compile_node(n: Dictionary, depth: int, coef: float, carrier: String,
 	for op in order:
 		if op.params.get("mini", 0):
 			op.slots["attack"] = _mini_attack(out)
+			if op.family == "SummonGolem":
+				op.slots["incoming"] = out.filter(func(o): return o.family == "ModifyIncomingDamage").duplicate(true)
 			op.slot_meta["attack"] = {"carrier": "entity_attack"}
 			var delivery: Dictionary = spec.event_delivery.get("spawn", {})
 			if op.slots.has("birth"):
@@ -786,6 +788,8 @@ func op_text(o: Dictionary) -> String:
 func _summon_features(o: Dictionary) -> String:
 	var p: Dictionary = o.params
 	var text := ""
+	if o.family == "SummonGolem" and p.get("mini", 0):
+		text += _t("op_summon_health", {"hp": _f(p.hp)})
 	if o.family == "SummonGolem" and p.get("slam_r", 0) > 0:
 		text += _t("op_golem_slam", {"n": _f(p.slam_every), "r": _f(p.slam_r)})
 	if o.family == "SummonHive":
@@ -1118,7 +1122,7 @@ func _presentation_ops(ops: Array) -> Array:
 	for op in ops:
 		out.append(op)
 		for slot in op.slots:
-			if slot == "attack" and op.params.get("mini", 0):
+			if slot in ["attack", "incoming"] and op.params.get("mini", 0):
 				continue # derived half-power attack copies are explained by the summon
 			out.append_array(_presentation_ops(op.slots[slot]))
 	return out

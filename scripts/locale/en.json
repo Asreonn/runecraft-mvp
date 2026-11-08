@@ -258,13 +258,13 @@
       "abilities": {
         "golem_punch": {
           "name": "Golem Punch",
-          "desc": "Summons a golem for {life} s; it walks to the nearest enemy and deals {punch} physical damage every second.",
-          "short": "Summons a golem for {life} s that walks to enemies and punches for {punch} damage per second."
+          "desc": "Summons a golem with {hp} base health for {life} s. Health scales with wave and map; touching enemies damage it. It punches for {punch} physical damage each second and fades early at zero health.",
+          "short": "{hp} base health (scales with wave/map), {life} s lifetime. Touching enemies drain its health; it fades at zero. Punches for {punch} damage each second."
         },
         "stone_skin": {
           "name": "Stone Skin",
-          "desc": "Golems take {armor_pct}% less damage.",
-          "short": "Golem takes {armor_pct}% less damage. Requires a damageable summon."
+          "desc": "Golem takes {armor_pct}% less contact damage. Whenever it takes damage, grafts affect the attacker; offensive grafts trigger at most once every 2 s.",
+          "short": "Reduces contact damage by {armor_pct}%; damage taken triggers grafts on the attacker (offensive grafts: 2 s cooldown)."
         },
         "ground_slam": {
           "name": "Ground Slam",
@@ -434,7 +434,7 @@
     "slot_trigger_impact_hit": "Grafts here: donor effects trigger on each enemy hit by this impact.",
     "slot_trigger_entity_attack": "Grafts trigger on each summon attack.",
     "slot_trigger_field": "Grafts trigger on enemies in the field each second.",
-    "slot_trigger_defense": "Grafts trigger when the summon takes damage.",
+    "slot_trigger_defense": "Damage taken by the golem triggers grafts on its attacker; offensive grafts at most once every 2 s.",
     "slot_trigger_spawn": "Grafts trigger on the enemy that caused the birth.",
     "slot_trigger_mark": "Grafts trigger on the marked enemy.",
     "slot_trigger_death": "Grafts trigger when the affected enemy dies.",
@@ -524,7 +524,8 @@
     "story_locked": "No {ability}: {rune} unlocks it at G{grade}.",
     "story_effect": "{source}: {effect}",
     "op_summon_volcano": "Summons a volcano for {life} s; fires {count} lava blobs every {period} s.",
-    "op_summon_golem": "Summons a golem with {hp} health for {life} s; punches every {period} s.",
+    "op_summon_health": " Base health: {hp} (scales with wave/map). Touching enemies damage it; it fades at zero health.",
+    "op_summon_golem": "Summons a golem with {hp} base health (scales with wave/map) for {life} s; punches every {period} s. Touching enemies damage it; it fades at zero health.",
     "op_summon_hive": "Summons a hive for {life} s with up to {count} beetles; releases one every {period} s.",
     "op_meteor_call": "Calls a meteor every {period} s; lands after {delay} s.",
     "story_unpicked": "Only {ability} was picked: {excluded} is not included.",

@@ -30,6 +30,7 @@ python3 tests/python/test_army_balance.py 2>&1 | tee tests/artifacts/python-army
 python3 tests/python/test_altar_blessing.py 2>&1 | tee tests/artifacts/python-altar-blessing.log
 python3 tests/python/test_crafting_v3.py 2>&1 | tee tests/artifacts/python-crafting-v3.log
 python3 tests/python/test_mechanics.py | tee tests/artifacts/python-mechanics.log
+python3 tests/python/test_golem_defense.py 2>&1 | tee tests/artifacts/python-golem-defense.log
 python3 tests/python/test_mechanics_v3.py 2>&1 | tee tests/artifacts/python-mechanics-v3.log
 python3 tests/python/test_field_events.py 2>&1 | tee tests/artifacts/python-field-events.log
 python3 tests/python/test_monotone_v2.py | tee tests/artifacts/python-monotone.log
