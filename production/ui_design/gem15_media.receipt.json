@@ -1,0 +1,37 @@
+[
+  {
+    "output": "assets/ui/gem15_common.png",
+    "source_media_name": "rcui__gem15_common",
+    "media_id": "f94ac35f-1dd0-4322-917b-ff7b77431a85",
+    "sha256": "abac69f988174f74fd2258efdcd4ceb7ca9e71aa9185710a33c571039dbdb1d7",
+    "note": "2026-11-08 Claude: sheet bracket + plate removed, gem centred 14 px"
+  },
+  {
+    "output": "assets/ui/gem15_uncommon.png",
+    "source_media_name": "rcui__gem15_uncommon",
+    "media_id": "4a693785-48de-4512-8b66-756d91d68480",
+    "sha256": "a06e255f07b07f47c2772998942c3d7a1a7cbd89582e4889971d538d99b4319f",
+    "note": "2026-11-08 Claude: sheet bracket + plate removed, gem centred 14 px"
+  },
+  {
+    "output": "assets/ui/gem15_rare.png",
+    "source_media_name": "rcui__gem15_rare",
+    "media_id": "e2f86414-48d3-4724-ab43-997638dfb96a",
+    "sha256": "2d405758d1b7deac55f714e17e10030466530aa579912efd167f28a8c7c32d52",
+    "note": "2026-11-08 Claude: sheet bracket + plate removed, gem centred 14 px"
+  },
+  {
+    "output": "assets/ui/gem15_epic.png",
+    "source_media_name": "rcui__gem15_epic",
+    "media_id": "a5ef9109-e6fe-4476-bfa3-326d4ac021cb",
+    "sha256": "aecf007a6e4dfacd6dacb46520ec3f5c6266ea63600ac593febf0f33e7aaf005",
+    "note": "2026-11-08 Claude: sheet bracket + plate removed, gem centred 14 px"
+  },
+  {
+    "output": "assets/ui/gem15_legendary.png",
+    "source_media_name": "rcui__gem15_legendary",
+    "media_id": "857c2d3b-59e5-408e-966b-679ec842aaf6",
+    "sha256": "a31aca81e7b5c83e14f93d2d32b9b2efab820d9c8a15afc6f70b70ba5a193fe7",
+    "note": "2026-11-08 Claude: sheet bracket + plate removed, gem centred 14 px"
+  }
+]
