@@ -3,6 +3,7 @@ set -euo pipefail
 cd "$(dirname -- "${BASH_SOURCE[0]}")/../.."
 mkdir -p tests/artifacts
 export PYTHONDONTWRITEBYTECODE=1
+python3 tests/python/test_penpot_pipeline.py 2>&1 | tee tests/artifacts/python-penpot-pipeline.log
 python3 tests/python/test_phase2_runner.py 2>&1 | tee tests/artifacts/python-phase2-runner.log
 python3 tests/python/test_phase2_interactions.py 2>&1 | tee tests/artifacts/python-phase2-interactions.log
 python3 tests/python/test_phase2_counter_deliveries.py 2>&1 | tee tests/artifacts/python-phase2-counter-deliveries.log

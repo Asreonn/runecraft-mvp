@@ -581,7 +581,7 @@ func decision_view() -> Dictionary:
 			if d.has("merchant"): out.line = T.t("merchant_keeper_line")
 			for aid in d.ids:
 				var rarity := str(Artifacts.catalog().get("artifacts", {}).get(str(aid), {}).get("rarity", ""))
-				out.options.append({"label": T.t("artifact_" + str(aid) + "_name"), "cost": T.t("rarity_" + rarity), "reason": T.t("artifact_" + str(aid) + "_desc"), "icon": Artifacts.data().artifacts[aid].icon})
+				out.options.append({"label": T.t("artifact_" + str(aid) + "_name"), "cost": T.t("rarity_" + rarity), "reason": game.artifacts.tooltip(str(aid)), "icon": Artifacts.data().artifacts[aid].icon})
 				if d.has("merchant"):
 					var offer_id: String = str(d.offer_ids[out.options.size() - 1])
 					out.options.back().cost = T.t("structure_stones_cost", {"n": game.merchants.price_for(str(d.merchant), offer_id)})
@@ -591,7 +591,7 @@ func decision_view() -> Dictionary:
 			out.line = T.t("artifact_replace_line", {"name": T.t("artifact_" + str(d.picked) + "_name")})
 			for i in int(game.artifacts.ids().size()):
 				var oid := str(game.artifacts.ids()[i])
-				out.options.append({"label": T.t("artifact_" + oid + "_name"), "cost": str(i + 1), "reason": T.t("artifact_" + oid + "_desc")})
+				out.options.append({"label": T.t("artifact_" + oid + "_name"), "cost": str(i + 1), "reason": game.artifacts.tooltip(oid)})
 		return out
 	var id: String = str(d.poi)
 	var p := poi(id)

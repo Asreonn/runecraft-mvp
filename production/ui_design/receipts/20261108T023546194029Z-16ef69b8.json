@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "applied_at": "2026-11-08T02:35:46.194509+00:00",
+  "stage_source": "docker",
+  "policy_sha256": "e896a53e408445ecc9558645fe4d47a30206782893c91561faf08c2c8c6b1923",
+  "status": "applied",
+  "files": [
+    {
+      "name": "gem15_common",
+      "source_media_name": "rcui__gem15_common",
+      "media_id": "845e89ac-8939-42f9-bef1-636877f7e8e1",
+      "created_at": "2026-11-08T02:35:02.614444+00:00",
+      "pulled_at": "2026-11-08T02:35:24.264277+00:00",
+      "sha256": "285a231925214ad59860f1cdc0e62fd114b1d9342d5b9f934f9a342af1e9378c",
+      "size": [
+        32,
+        32
+      ],
+      "output": "assets/ui/gem15_common.png",
+      "previous_sha256": "abac69f988174f74fd2258efdcd4ceb7ca9e71aa9185710a33c571039dbdb1d7",
+      "allowed": false,
+      "findings": [],
+      "import_settings": {
+        "status": "missing",
+        "detail": "Skin.tex uses Image.load_from_file; mipmaps generated at runtime; no import sidecar changed"
+      },
+      "backup": "production/ui_design/receipts/20261108T023546194029Z-16ef69b8-backup/gem15_common.png"
+    },
+    {
+      "name": "gem15_epic",
+      "source_media_name": "rcui__gem15_epic",
+      "media_id": "4c1fa4fe-3a69-4c4d-a0bb-ca1dcd48dfdf",
+      "created_at": "2026-11-08T02:35:06.591823+00:00",
+      "pulled_at": "2026-11-08T02:35:24.282029+00:00",
+      "sha256": "d572708694f45f1c222948be65afd8fd0f857230503d0cbf2a31d0a87753381b",
+      "size": [
+        32,
+        32
+      ],
+      "output": "assets/ui/gem15_epic.png",
+      "previous_sha256": "aecf007a6e4dfacd6dacb46520ec3f5c6266ea63600ac593febf0f33e7aaf005",
+      "allowed": false,
+      "findings": [],
+      "import_settings": {
+        "status": "missing",
+        "detail": "Skin.tex uses Image.load_from_file; mipmaps generated at runtime; no import sidecar changed"
+      },
+      "backup": "production/ui_design/receipts/20261108T023546194029Z-16ef69b8-backup/gem15_epic.png"
+    },
+    {
+      "name": "gem15_legendary",
+      "source_media_name": "rcui__gem15_legendary",
+      "media_id": "49c8352b-c137-4715-bce4-f1a2a1dddf7e",
+      "created_at": "2026-11-08T02:35:10.87432+00:00",
+      "pulled_at": "2026-11-08T02:35:24.301018+00:00",
+      "sha256": "d70d384992309719a2e8a92b422e7d13fb3e7550ec4f4883cac0364b7b9a8518",
+      "size": [
+        32,
+        32
+      ],
+      "output": "assets/ui/gem15_legendary.png",
+      "previous_sha256": "a31aca81e7b5c83e14f93d2d32b9b2efab820d9c8a15afc6f70b70ba5a193fe7",
+      "allowed": false,
+      "findings": [],
+      "import_settings": {
+        "status": "missing",
+        "detail": "Skin.tex uses Image.load_from_file; mipmaps generated at runtime; no import sidecar changed"
+      },
+      "backup": "production/ui_design/receipts/20261108T023546194029Z-16ef69b8-backup/gem15_legendary.png"
+    },
+    {
+      "name": "gem15_rare",
+      "source_media_name": "rcui__gem15_rare",
+      "media_id": "b10be830-e2c2-40ae-9d11-06ca9e3b1b7c",
+      "created_at": "2026-11-08T02:35:14.663261+00:00",
+      "pulled_at": "2026-11-08T02:35:24.319387+00:00",
+      "sha256": "61cfe745708b8dc10e024e47f91105da96d976562495acbacc81ffd23fd50de5",
+      "size": [
+        32,
+        32
+      ],
+      "output": "assets/ui/gem15_rare.png",
+      "previous_sha256": "2d405758d1b7deac55f714e17e10030466530aa579912efd167f28a8c7c32d52",
+      "allowed": false,
+      "findings": [],
+      "import_settings": {
+        "status": "missing",
+        "detail": "Skin.tex uses Image.load_from_file; mipmaps generated at runtime; no import sidecar changed"
+      },
+      "backup": "production/ui_design/receipts/20261108T023546194029Z-16ef69b8-backup/gem15_rare.png"
+    },
+    {
+      "name": "gem15_uncommon",
+      "source_media_name": "rcui__gem15_uncommon",
+      "media_id": "d55b6e64-4e2e-4013-8e52-e7606bca6b3d",
+      "created_at": "2026-11-08T02:35:18.524834+00:00",
+      "pulled_at": "2026-11-08T02:35:24.338575+00:00",
+      "sha256": "6da2a1539e078a21e130202f39eb500f1316040df4b7973a0962e83fcd943b62",
+      "size": [
+        32,
+        32
+      ],
+      "output": "assets/ui/gem15_uncommon.png",
+      "previous_sha256": "a06e255f07b07f47c2772998942c3d7a1a7cbd89582e4889971d538d99b4319f",
+      "allowed": false,
+      "findings": [],
+      "import_settings": {
+        "status": "missing",
+        "detail": "Skin.tex uses Image.load_from_file; mipmaps generated at runtime; no import sidecar changed"
+      },
+      "backup": "production/ui_design/receipts/20261108T023546194029Z-16ef69b8-backup/gem15_uncommon.png"
+    }
+  ],
+  "skipped": []
+}

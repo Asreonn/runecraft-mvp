@@ -8,6 +8,7 @@ const T := preload("res://ui/i18n.gd")
 ## Command line (after "--"):  --seed N  --demo  --shots <dir>  --quit-after S
 
 const MapGen := preload("res://scripts/map_gen.gd")
+const Graphics := preload("res://scripts/graphics.gd")
 const WorldBuilder := preload("res://scripts/world_builder.gd")
 const Combat := preload("res://scripts/combat.gd")
 const EnemyScript := preload("res://scripts/enemy.gd")
@@ -130,7 +131,7 @@ var drop_ghost: Node3D
 var drop_ghost_key := ""
 var args := {}
 var settings := {"lang": "en", "numbers": true, "fullscreen": false, "cam_speed": 1.0, "edge_pan": false, "camera_effects": true,
-	"max_fps": "vsync", "show_fps": false, "panel_collapsed": true}
+	"max_fps": "vsync", "show_fps": false, "panel_collapsed": true, "graphics": "high"}
 ## Frame-rate limit choices (Menu → Settings): "vsync" = the monitor's rate; a number = that cap with vsync off
 ## (lower input delay); "0" = unlimited.
 const FPS_LIMITS := ["vsync", "30", "60", "120", "144", "240", "0"]
@@ -256,6 +257,7 @@ func _build_world(prepared: Dictionary = {}) -> void:
 	if world_rt != null:
 		world_rt.attach()
 	ghost = GLB.instance("units/tower.glb")
+	ghost.scale = Vector3.ONE * preload("res://scripts/tower.gd").VIEW_SCALE
 	for mi in ghost.find_children("*", "MeshInstance3D", true, false):
 		var m := StandardMaterial3D.new()
 		m.albedo_color = Color(0.6, 1.0, 0.7, 0.45)
@@ -271,8 +273,12 @@ func _build_world(prepared: Dictionary = {}) -> void:
 	_world_nodes = get_children().filter(func(n): return not before.has(n))
 
 
+var sun: DirectionalLight3D
+var world_env: Environment
+
+
 func _setup_env() -> void:
-	var sun := DirectionalLight3D.new()
+	sun = DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-48, -22, 0)
 	sun.light_energy = float(args.get("sun", "0.58"))
 	sun.light_color = Color(1.0, 0.95, 0.86)
@@ -285,6 +291,7 @@ func _setup_env() -> void:
 	add_child(sun)
 	var we := WorldEnvironment.new()
 	var env := Environment.new()
+	world_env = env
 	env.background_mode = Environment.BG_COLOR
 	env.background_color = Color("#0E1410")
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
@@ -306,6 +313,7 @@ func _setup_env() -> void:
 	env.adjustment_contrast = 1.04
 	we.environment = env
 	add_child(we)
+	Graphics.apply(args.get("gfx", settings.get("graphics", Graphics.DEFAULT)), env, sun, get_viewport())
 	cam = Camera3D.new()
 	cam.projection = Camera3D.PROJECTION_ORTHOGONAL
 	add_child(cam)
@@ -657,6 +665,7 @@ func rebuild_map(prepared: Dictionary = {}) -> void:
 	drop_tower = null
 	_cover_sig = -1
 	_cover_cells.clear()
+	_cover_circles.clear()
 	for node in camps.nodes + merchants.stalls.values() + _world_nodes:
 		if is_instance_valid(node):
 			remove_child(node)
@@ -1086,6 +1095,7 @@ func select_enemy(enemy) -> void:
 ## faint coverage of all towers while building, and the rune drop target while dragging.
 var _cover_sig := -1
 var _cover_cells: Array = []
+var _cover_circles: Array = []
 
 
 func _update_indicators() -> void:
@@ -1104,7 +1114,7 @@ func _update_indicators() -> void:
 		var c = hovered_tower.cell if hovered_tower != null else mouse_cell()
 		if c != null and in_map(c):
 			var ok := can_use_tower_body(body_idx, c)
-			range_ov.show_cells(range_cells(c, body_range(armory[body_idx], c)), hf,
+			range_ov.show_circles([[c, body_range(armory[body_idx], c)]], hf,
 				Color(0.55, 1.0, 0.65, 0.16) if ok else Color(1.0, 0.45, 0.4, 0.12),
 				Color(0.75, 1.0, 0.8, 0.85) if ok else Color(1.0, 0.55, 0.5, 0.7))
 		else:
@@ -1119,12 +1129,13 @@ func _update_indicators() -> void:
 				for cc in range_cells(t.cell, t.range_tiles()):
 					cover[cc] = true
 			_cover_cells = cover.keys()
-		cover_ov.show_cells(_cover_cells, hf, Color(1.0, 0.95, 0.8, 0.07), Color(1.0, 0.95, 0.8, 0.28), sig)
+			_cover_circles = towers.map(func(t): return [t.cell, t.range_tiles()])
+		cover_ov.show_circles(_cover_circles, hf, Color(1.0, 0.95, 0.8, 0.05), Color(1.0, 0.95, 0.8, 0.28), sig)
 	else:
 		cover_ov.clear()
 		var show = drop_tower if drop_tower != null else hovered_tower
 		if show != null and is_instance_valid(show):
-			range_ov.show_cells(range_cells(show.cell, show.range_tiles()), hf, Color(1.0, 0.93, 0.7, 0.13), Color(1.0, 0.93, 0.7, 0.75))
+			range_ov.show_circles([[show.cell, show.range_tiles()]], hf, Color(1.0, 0.93, 0.7, 0.13), Color(1.0, 0.93, 0.7, 0.75))
 		else:
 			range_ov.clear()
 	# rune drag: every tower is a target (outlined); the one under the cursor shows the incoming rune
@@ -1176,7 +1187,7 @@ func _drop_ghost(node) -> void:
 			t.preview_hide()
 		drop_ghost_key = key
 		drop_ghost = GLB.instance("runes/%s_g%d.glb" % [color_id(node.rune), int(node.grade)])
-		drop_ghost.scale = Vector3.ONE * 0.5
+		drop_ghost.scale = Vector3.ONE * 0.5 * drop_tower.VIEW_SCALE
 		add_child(drop_ghost)
 		drop_tower.preview_hide(true)
 		vfx.ring(drop_tower.position, element_color(spec.runes[node.rune].element, "glow"), 1.4, 0.35)
@@ -1382,6 +1393,8 @@ func apply_setting(key: String, value) -> void:
 func _apply_settings() -> void:
 	if hud != null and hud.right_panel != null and hud.panel_collapsed != bool(settings.get("panel_collapsed", true)):
 		hud.set_panel_collapsed(bool(settings.get("panel_collapsed", true)), true, false)
+	if world_env != null:
+		Graphics.apply(args.get("gfx", settings.get("graphics", Graphics.DEFAULT)), world_env, sun, get_viewport())
 	if cam_rig:
 		cam_rig.pan_speed = 1.15 * float(settings.get("cam_speed", 1.0))
 		cam_rig.edge_margin = 24.0 if settings.get("edge_pan", false) else 0.0

@@ -9,6 +9,11 @@ const GLB := preload("res://scripts/glb.gd")
 const WB := preload("res://scripts/world_builder.gd")
 const CHUNK := 16
 const Faces := preload("res://scripts/world/terrain_faces.gd")
+## Tiles draw with one ground shader (natural tone drift instead of the light/dark checker); see the shader header.
+static var GROUND_MAT: ShaderMaterial
+## Decor (trees, rocks, flowers) shares the vertex-colour look but muted, so the gameplay pieces (enemies, towers,
+## runes, effects) stay the most saturated things on screen.
+static var PROP_MAT: ShaderMaterial
 static var _faces := Faces.new()       # same lifetime as GLB prototypes, across map views
 var _tile_geometry := {}              # cell -> [mesh, world transform, shared oriented profile]
 var _face_masks := {}                 # static mesh/adjacency certificates
@@ -138,7 +143,11 @@ func _meshes(rel: String) -> Array:
 	if _mesh_cache.has(rel):
 		return _mesh_cache[rel]
 	var out := []
-	var proto := GLB.instance(rel)
+	# The "_b" tiles only exist to make the checker; the map keeps their ids, the picture uses the base tile.
+	var src := rel
+	if rel.begins_with("tiles/") and rel.ends_with("_b.glb"):
+		src = rel.trim_suffix("_b.glb") + ".glb"
+	var proto := GLB.instance(src)
 	for mi in proto.find_children("*", "MeshInstance3D", true, false):
 		var xf := Transform3D.IDENTITY
 		var cur: Node = mi
@@ -213,7 +222,20 @@ func _rebuild(k: Vector2i) -> void:
 			mmi.multimesh.transform_format = MultiMesh.TRANSFORM_3D
 			mmi.multimesh.mesh = g[0]
 			mmi.set_meta("tile", g[2])
-			if g[2]: mmi.set_meta("source_mesh", g[0])
+			if g[2]:
+				mmi.set_meta("source_mesh", g[0])
+				if GROUND_MAT == null:
+					GROUND_MAT = ShaderMaterial.new()
+					GROUND_MAT.shader = load("res://shaders/ground_tiles.gdshader")
+				mmi.material_override = GROUND_MAT
+			else:
+				if PROP_MAT == null:
+					PROP_MAT = ShaderMaterial.new()
+					PROP_MAT.shader = load("res://shaders/ground_tiles.gdshader")
+					PROP_MAT.set_shader_parameter("all_faces", true)
+					PROP_MAT.set_shader_parameter("saturation", 0.8)
+					PROP_MAT.set_shader_parameter("value", 0.93)
+				mmi.material_override = PROP_MAT
 			if g[2] or g[3]:
 				mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			if g[3]:

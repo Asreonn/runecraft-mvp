@@ -60,6 +60,63 @@ func show_cells(cells: Array, height_of: Callable, fill: Color, edge: Color, sig
 	im.surface_end()
 
 
+## Round ranges (user, 2026-11-08: the grid stays in the logic, not in the picture). Each entry is [cell centre
+## (Vector2i), radius in tiles]; the disc follows the terrain height under every vertex, with a soft rim and a
+## crisp edge line. Overlapping discs (coverage) simply layer their faint fills.
+const SEGMENTS := 72
+const RINGS := 5
+const RIM := 0.35          # tiles of soft fade inside the edge line
+const LINE := 0.05         # tiles
+
+func show_circles(circles: Array, height_of: Callable, fill: Color, edge: Color, sig := 0) -> void:
+	var key := "c|%s|%s|%s" % [str(sig) if sig != 0 else var_to_str(circles), fill.to_html(), edge.to_html()]
+	visible = not circles.is_empty()
+	if key == _key:
+		return
+	_key = key
+	im.clear_surfaces()
+	if circles.is_empty():
+		return
+	im.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
+	for entry in circles:
+		var centre: Vector2i = entry[0]
+		var r: float = maxf(0.3, float(entry[1]))
+		var at := func(rr: float, a: float) -> Vector3:
+			var tx := float(centre.x) + cos(a) * rr
+			var ty := float(centre.y) + sin(a) * rr
+			var y: float = height_of.call(Vector2i(roundi(tx), roundi(ty))) + 0.045
+			return Vector3(tx * TILE, y, -ty * TILE)
+		var inner := maxf(0.0, r - RIM)
+		var radii := []
+		for k in RINGS + 1:
+			radii.append(inner * float(k) / float(RINGS))
+		radii.append(r - LINE)
+		var alpha := func(rr: float) -> float:
+			if rr <= inner: return fill.a * 0.5
+			return fill.a * lerpf(0.5, 1.6, clampf((rr - inner) / maxf(0.001, r - LINE - inner), 0.0, 1.0))
+		for i in SEGMENTS:
+			var a0 := TAU * float(i) / SEGMENTS
+			var a1 := TAU * float(i + 1) / SEGMENTS
+			for k in radii.size() - 1:
+				var r0: float = radii[k]
+				var r1: float = radii[k + 1]
+				var c0 := Color(fill.r, fill.g, fill.b, alpha.call(r0))
+				var c1 := Color(fill.r, fill.g, fill.b, alpha.call(r1))
+				_quad4(at.call(r0, a0), at.call(r0, a1), at.call(r1, a1), at.call(r1, a0), c0, c1)
+			var up := Vector3(0, 0.002, 0)
+			_quad4(at.call(r - LINE, a0) + up, at.call(r - LINE, a1) + up, at.call(r, a1) + up, at.call(r, a0) + up, edge, edge)
+	im.surface_end()
+
+
+## a, b on the inner ring (colour ci), c, d on the outer ring (colour co).
+func _quad4(a: Vector3, b: Vector3, c: Vector3, d: Vector3, ci: Color, co: Color) -> void:
+	var p := [a, b, c, a, c, d]
+	var cs := [ci, ci, co, ci, co, co]
+	for i in 6:
+		im.surface_set_color(cs[i])
+		im.surface_add_vertex(p[i])
+
+
 func clear() -> void:
 	show_cells([], func(_c): return 0.0, Color.TRANSPARENT, Color.TRANSPARENT)
 

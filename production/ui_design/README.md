@@ -1,0 +1,29 @@
+# Penpot → RuneCraft PNG hattı
+
+Tasarımın kaynağı Penpot'tur. Panoları `rcui / <ad>` diye adlandırın; çocuklar pano ve kırpma sınırları içinde kalsın. PNG tuvali **2x**; nadirlik ailesinin tuvali ve ana gövde merkezi aynı olmalı. Gem'i kart sayfasındaki büyük gruptan kırpmayın: kendi panosunda yalnız gem bulunsun.
+
+1. Claude Penpot MCP `execute_code` içinde `penpot_export_all.js` çalıştırır. Varsayılan mevcut sayfanın bütün `rcui / *` panolarıdır. Başına `storage.penpotExportOptions = {page: 'HUD v3 · Stone', names: ['gem15_common', 'gem15_rare']};` koyarak daraltabilirsiniz. Betik taşan çocuk/clip uyarıları, başarısız export'lar ve başarılı medya listesini döndürür; tasarımı değiştirmez. `errors` boş olmalı; `warnings` incelenmeli. MCP'nin `content:read`/`content:write` yetkisi gerekir. Dönen `image_id` plugin ImageData kimliğidir; pull makbuzundaki depolama `media_id` PostgreSQL'den ayrıca çözülür. Gerçek dosya koşusu host kabulüdür.
+2. Proje kökünden aşağıdaki adımları yürütün (başka cwd'den çağrıda da yollar proje köküne göre çözülür). Her pull için **boş** bir hazırlık klasörü seçin; başarısız pull'da `stage.json` yoktur ve apply kapalı kalır.
+
+```bash
+python3 tools/penpot_pipeline.py pull --stage tests/artifacts/penpot_stage
+# Daraltma: --names gem15_common gem15_rare
+# Alternatif: --manifest production/ui_design/v15_media.json
+python3 tools/penpot_pipeline.py audit tests/artifacts/penpot_stage
+python3 tools/penpot_pipeline.py diff --stage tests/artifacts/penpot_stage
+python3 tools/penpot_pipeline.py apply --stage tests/artifacts/penpot_stage
+```
+
+Audit çıktısı `tests/artifacts/penpot_audit/`: makine okunur `audit.json`, Türkçe `summary.txt` ve gerçek piksel boyutunun **4 katı** kontak sayfaları (`contact.png`, devamı `contact-NNN.png`). Kırmızı çerçeve şüpheli, yeşil temizdir. Tüm sprite'lar sayfalara bölünerek gösterilir; bulgulu olanlar öndedir. Mevcut oyun görselleri için `python3 tools/penpot_pipeline.py audit assets/ui` çalışır. Audit bulgu bulduğunda **çıkış 1**, temizse **0**, kullanım/kaynak hatasında **2** verir; 1 başarısız araç anlamına gelmez.
+
+Audit alfa sınırı, kenara değme, boş PNG, 8-komşulu adacıklar, opak dikdörtgen/köşe kalıntısı, 2x ölçü, nadirlik aile boyutu/merkezi ve 9-dilim tekrar birleşimini inceler. Merkez gövde alfa ≥96, bileşenler alfa ≥16; tolerans merkezde 2 export pikseli, seam kanal ortalamasında 12/255'tir. `pipeline_policy.json` beklenen **1x** tuvalleri ve gerçek koddan alınan payları içerir (`skin.gd`, `tex_box.gd`, `slot.gd`, `rune_tree.gd`, `rune_inspector.gd`). `panel8`/`hud8_*` skin'de `panel13_thin` kaynağına yönlenir: denetlenen tekrar payı o kaynakta 24'tür. Rune voxel render'larına eski runes4 sheet boyutu dayatılmaz. Bilinmeyen ailede çift piksel ölçüsü ve kardeş karşılaştırması yapılır; tek bir PNG'nin 2x olduğunu kaynak tuvali olmadan kanıtlamak mümkün değildir. Yeni tuval değişikliği tasarımla birlikte policy'de güncellenir. Şeffaf boşluk, parıltı, süs veya tam opak kart bilerek tasarlanmış olabilir; bulgu **inceleme şüphesidir**, kesin bozukluk veya otomatik düzeltme değildir.
+
+Diff, `tests/artifacts/penpot_diff/diff.json` ve değişenlerde önce/sonra küçük resimleri üretir: yeni/değişen/aynı/hazırlıkta olmayan. Piksel sayısı dört RGBA kanalıyla hesaplanır; aynı pikselli farklı PNG sıkıştırması değişiklik sayılmaz. `missing_in_penpot` yalnız hash'leri tutan, Docker'dan bütün rcui medya kataloğunu çekmiş hazırlıkta doludur; alt küme/fixture'da `null` olur. Bu alan da çekim tarihindeki medya kataloğunu anlatır, canlı pano silinmesini kanıtlamaz. **Hazırlıkta olmayan, Penpot'tan silinmiş demek değildir** (özellikle `--names`/manifest alt kümesinde); hiçbir dosya silinmez.
+
+Apply güncel baytları, makbuz hash'lerini ve mevcut aile kardeşlerini yeniden denetler. Yalnız temiz PNG'ler uygulanır; engellenenler varsa çıkış 1 olur. Bilerek kabul edilen bir şüphe için `apply --allow <ad> [<ad> …]` kullanın; istisna ve bulgular makbuza yazılır. Bozuk PNG ve kaynak hash uyuşmazlığı geçilemez. Makbuz `production/ui_design/receipts/<UTC-id>.json`: kaynak media_id/ad/tarih, çekim/uygulama tarihi, önceki/yeni SHA-256, istisna, import raporu ve önceki PNG yedeği. Kopyalama hatasında uygulanmış dosyalar geri alınır. Fixture kaynaklı makbuzlar `stage_source: fixture` olarak açıkça ayrılır.
+
+Mevcut 562 UI PNG'sinde `.import` yoktur: `Skin.tex` dosyayı `Image.load_from_file` ile yükler, mipmap'i çalışma anında üretir; `rune_*` için linear+mipmap `CanvasTexture` vardır. Godot 4 filtre ayarı `.import` içinde tutulmaz. Yan dosya varsa lossless `compress/mode=0`, `mipmaps/generate=false` normal içe aktarma kuralı olarak raporlanır (Skin'in çalışma anı mipmap üretiminden ayrıdır). Eksik/tutarsız ayarlar makbuzda görünür; **hiçbir import ayarı değiştirilmez**.
+
+Docker'sız kullanım: `pull --fixture tests/fixtures/.../media.json`. Fixture JSON bir listedir: `[{"name":"rcui__gem15_common","media_id":"00000000-0000-0000-0000-000000000001","created_at":"2026-01-01T00:00:00Z","path":"clean_gem.png"}]`; PNG yolu JSON'a göredir ve proje içinde kalır. Birden çok sürümde tarih, eşitlikte media_id sırasıyla en yenisi seçilir. PostgreSQL ve Docker yalnız `MediaAdapter` içindedir; komut başına 60 sn timeout vardır. `python3 tests/python/test_penpot_pipeline.py` Docker kullanmaz. Tüm yeni üretilen analiz/hazırlık çıktıları `tests/artifacts/` altında kalır. Eski `pull_penpot_*.sh` betikleri tarihsel uyumluluk için korunur; denetimli akış için bu tek giriş noktasını kullanın.
+
+API kaynakları: [Board.export](https://doc.plugins.penpot.app/interfaces/Board), [Penpot.uploadMediaData](https://doc.plugins.penpot.app/interfaces/Penpot), [ShapeBase.bounds](https://doc.plugins.penpot.app/interfaces/ShapeBase), [Page.findShapes](https://doc.plugins.penpot.app/interfaces/Page). Sınır kontrolü geometriyi inceler; blur/gölge raster taşması için audit ve görsel inceleme gereklidir.

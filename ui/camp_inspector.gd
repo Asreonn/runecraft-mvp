@@ -12,7 +12,7 @@ var _signature := ""
 func setup(g) -> void:
 	game = g
 	name = "WorldInspectorContent"
-	add_theme_constant_override("separation", 6)
+	add_theme_constant_override("separation", 8)
 	title = S.label("", 22, S.TRIM_LIGHT, "head")
 	title.clip_text = true
 	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -21,7 +21,10 @@ func setup(g) -> void:
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	add_child(scroll)
-	detail = S.label("", 14, S.TEXT_MUTED)
+	# Readable at a glance (user, 2026-11-08: "not readable, the spacing is tiring"): one line per value, bright
+	# text, a gap only between groups (stats / army or statuses), so a camp or enemy fits without scrolling.
+	detail = S.label("", 17, S.TEXT)
+	detail.add_theme_constant_override("line_spacing", 3)
 	detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(detail)
@@ -62,7 +65,7 @@ func refresh() -> void:
 		var row: Dictionary = game.camps.inspect(game.selected_camp)
 		heading = str(row.name)
 		var lines := [T.t("camp_wave_next" if game.wave_state == "build" else "camp_wave", {"n": row.wave}),
-			T.t("camp_" + str(row.status)), T.t("camp_waves_left", {"n": row.waves_left})]
+			T.t("camp_" + str(row.status)), T.t("camp_waves_left", {"n": row.waves_left}), ""]
 		for kind in row.counts:
 			lines.append(T.t("camp_kind_" + kind) + "  " + str(row.counts[kind]))
 		lines.append(T.t("camp_total", {"n": row.total}))
@@ -91,6 +94,7 @@ func _enemy_text(e) -> String:
 		active[family].stacks += int(status.get("stacks", status.get("int", 1)))
 	if e.frozen_until > game.now: active["frozen"] = {"left": e.frozen_until - game.now, "stacks": 1}
 	if e.stun_until > game.now: active["stun"] = {"left": e.stun_until - game.now, "stacks": 1}
+	lines.append("")
 	lines.append(T.t("inspect_statuses"))
 	var families: Array = active.keys()
 	families.sort()

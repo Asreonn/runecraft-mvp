@@ -74,7 +74,7 @@ static func _artifacts(hud, parent: Control) -> void:
 		sl.add_child(label)
 		sl.tooltip_fn = func():
 			var id: String = str(sl.get_meta("artifact_id", ""))
-			return preload("res://scripts/artifacts.gd").text(id, "name") + "\n" + preload("res://scripts/artifacts.gd").text(id, "desc") if id != "" else ""
+			return hud.game.artifacts.tooltip(id) if id != "" else ""
 		sl.on_click = func(_double):
 			if str(sl.get_meta("artifact_id", "")) == "C01": hud.game.artifacts.request_supply()
 		cells.add_child(sl)
@@ -168,6 +168,7 @@ static func refresh(hud) -> void:
 			sl.set_meta("artifact_id", id)
 			sl.glyph = preload("res://ui/skin.gd").tex(str(preload("res://scripts/artifacts.gd").data().artifacts[id].icon)) if id != "" else null
 			sl.queue_redraw()
+			if hud.tip_owner == sl: hud.show_tip(sl.tooltip_fn.call(), sl)
 			(sl.get_node("ArtifactName") as Label).text = preload("res://scripts/artifacts.gd").text(id, "name") if id != "" else ""
 		artifacts.visible = true                                # the fixed 80 % design always has its room
 	if hud.armory_count != null:

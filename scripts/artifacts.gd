@@ -247,7 +247,34 @@ func choose_supply(index: int) -> bool:
 
 static func text(id: String, suffix: String) -> String:
 	var key: String = "artifact_%s_%s" % [id, suffix]
-	return T.t(key) if T.has(key) else id
+	if not T.has(key): return id
+	var values := {}
+	if suffix == "desc":
+		for param_key in data().artifacts.get(id, {}).get("params", {}):
+			var value = data().artifacts[id].params[param_key]
+			if value is int or value is float:
+				values[param_key] = _number(float(value))
+				values[str(param_key) + "_pct"] = _number(float(value) * 100.0)
+	return T.t(key, values)
+
+static func _number(value: float) -> String:
+	var out := ("%.3f" % value).rstrip("0").rstrip(".")
+	return out.replace(".", ",") if T.lang == "tr" else out
+
+func tooltip(id: String) -> String:
+	var out := text(id, "name") + "\n" + text(id, "desc")
+	if not has(id): return out
+	var state := ""
+	match id:
+		"C01": state = T.t("artifact_state_supply_used" if map_state.supply_used else "artifact_state_supply_ready")
+		"C03":
+			var tid := int(map_state.bonus_tid)
+			var live: bool = game.towers.any(func(t): return is_instance_valid(t) and t.tid == tid)
+			state = T.t("artifact_state_first_tower", {"n": tid}) if live else T.t("artifact_state_first_spent" if map_state.first_placed else "artifact_state_first_waiting")
+		"R01": state = T.t("artifact_state_discount", {"n": _number(minf(float(param(id, "max_discount")), graft_bosses * float(param(id, "graft_discount_per_boss"))) * 100.0)})
+		"R08": state = T.t("artifact_state_packs", {"n": map_state.pack_merchants.size()})
+		"E04": state = T.t("artifact_state_reward", {"n": reward_progress, "total": int(param(id, "bosses_per_reward")), "pending": reward_offers.size()})
+	return out + ("\n" + state if state != "" else "")
 
 func serialize() -> Dictionary:
 	return {"ids": ids(), "roll_serial": roll_serial, "rarity_luck": rarity_luck, "bosses": bosses.duplicate(), "graft_bosses": graft_bosses, "reward_progress": reward_progress, "reward_offers": reward_offers.duplicate(true), "map": map_state.duplicate(true)}

@@ -11,6 +11,10 @@ func run(g, t) -> void:
 		var r: Dictionary = rows[i]
 		if r.scope == "gameplay_area":
 			t.check(r.visual_radius > 0.0, "%s/%s: true gameplay area reported separately" % [r.effect, r.enemy])
+		elif r.effect == "meteor":
+			# D2 (kullanıcı: meteor çok küçük): kaya+gölge ×1,6 büyüdü; prob AABB-köşe ölçümü kayanın
+			# yüksekliğini de sayar (0,19). İniş çizgisi gerçek düşman modelinden (0,29+) küçük kalır.
+			t.check(r.visual_radius > 0.0 and r.visual_radius <= 0.20, "%s/%s: landing marker under the D2 meteor bound 0.20" % [r.effect, r.enemy], str(r))
 		else:
 			t.check(r.visual_radius > 0.0 and r.within_limit, "%s/%s: radius <= body + 0.03 world units" % [r.effect, r.enemy], str(r))
 		if str(r.effect).ends_with("_trail"):

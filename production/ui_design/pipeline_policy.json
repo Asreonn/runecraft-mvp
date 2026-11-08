@@ -1,0 +1,1826 @@
+{
+  "schema": 1,
+  "scale": 2,
+  "alignment_tolerance_px": 2,
+  "seam_tolerance": 12,
+  "notes": [
+    "design_size is the existing 2x export canvas contract, not proof of artwork approval.",
+    "Nine-patch margins are design pixels, doubled for ui/tex_box.gd. Sources: ui/skin.gd NINE, box/button; ui/slot.gd; ui/rune_tree.gd; ui/rune_inspector.gd.",
+    "Opaque/edge/component/seam findings are conservative review gates, including intentional full-bleed rectangles. --allow names records human exceptions.",
+    "rune_* voxel render sizes intentionally do not inherit historical runes4 sheet sizes."
+  ],
+  "rules": [
+    {
+      "pattern": "card_tower.*",
+      "nine_patch": [
+        30,
+        30,
+        30,
+        30
+      ]
+    },
+    {
+      "pattern": "tab_(idle|hover|active).*",
+      "nine_patch": [
+        16,
+        12,
+        16,
+        8
+      ]
+    },
+    {
+      "pattern": "btn.*",
+      "nine_patch": [
+        14,
+        10,
+        14,
+        12
+      ]
+    },
+    {
+      "pattern": "btn13_.*",
+      "nine_patch": [
+        14,
+        14,
+        14,
+        14
+      ]
+    },
+    {
+      "pattern": "coin.*",
+      "nine_patch": [
+        12,
+        10,
+        12,
+        12
+      ]
+    },
+    {
+      "pattern": "slot.*",
+      "nine_patch": [
+        14,
+        14,
+        14,
+        14
+      ]
+    },
+    {
+      "pattern": "slot5_.*",
+      "nine_patch": [
+        12,
+        12,
+        12,
+        12
+      ]
+    },
+    {
+      "pattern": "well.*",
+      "nine_patch": [
+        10,
+        8,
+        10,
+        8
+      ]
+    },
+    {
+      "pattern": "chip.*",
+      "nine_patch": [
+        10,
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "pattern": "bar.*",
+      "nine_patch": [
+        6,
+        4,
+        6,
+        4
+      ]
+    }
+  ],
+  "sprites": {
+    "bead15_common": {
+      "design_size": [
+        12,
+        12
+      ]
+    },
+    "bead15_epic": {
+      "design_size": [
+        12,
+        12
+      ]
+    },
+    "bead15_legendary": {
+      "design_size": [
+        12,
+        12
+      ]
+    },
+    "bead15_rare": {
+      "design_size": [
+        12,
+        12
+      ]
+    },
+    "bead15_uncommon": {
+      "design_size": [
+        12,
+        12
+      ]
+    },
+    "gem15_common": {
+      "design_size": [
+        16,
+        16
+      ]
+    },
+    "gem15_epic": {
+      "design_size": [
+        16,
+        16
+      ]
+    },
+    "gem15_legendary": {
+      "design_size": [
+        16,
+        16
+      ]
+    },
+    "gem15_rare": {
+      "design_size": [
+        16,
+        16
+      ]
+    },
+    "gem15_uncommon": {
+      "design_size": [
+        16,
+        16
+      ]
+    },
+    "medallion15_1": {
+      "design_size": [
+        64,
+        64
+      ]
+    },
+    "medallion15_2": {
+      "design_size": [
+        64,
+        64
+      ]
+    },
+    "medallion15_3": {
+      "design_size": [
+        64,
+        64
+      ]
+    },
+    "medallion15_4": {
+      "design_size": [
+        64,
+        64
+      ]
+    },
+    "medallion15_5": {
+      "design_size": [
+        64,
+        64
+      ]
+    },
+    "pack15_body_common": {
+      "design_size": [
+        129,
+        196
+      ]
+    },
+    "pack15_body_epic": {
+      "design_size": [
+        129,
+        196
+      ]
+    },
+    "pack15_body_legendary": {
+      "design_size": [
+        129,
+        196
+      ]
+    },
+    "pack15_body_rare": {
+      "design_size": [
+        129,
+        196
+      ]
+    },
+    "pack15_body_uncommon": {
+      "design_size": [
+        129,
+        196
+      ]
+    },
+    "pack15_frame_common": {
+      "design_size": [
+        129,
+        196
+      ]
+    },
+    "pack15_frame_epic": {
+      "design_size": [
+        129,
+        196
+      ]
+    },
+    "pack15_frame_legendary": {
+      "design_size": [
+        129,
+        196
+      ]
+    },
+    "pack15_frame_rare": {
+      "design_size": [
+        129,
+        196
+      ]
+    },
+    "pack15_frame_uncommon": {
+      "design_size": [
+        129,
+        196
+      ]
+    },
+    "pack15_plaque_common": {
+      "design_size": [
+        88,
+        18
+      ]
+    },
+    "pack15_plaque_epic": {
+      "design_size": [
+        88,
+        18
+      ]
+    },
+    "pack15_plaque_legendary": {
+      "design_size": [
+        88,
+        18
+      ]
+    },
+    "pack15_plaque_rare": {
+      "design_size": [
+        88,
+        18
+      ]
+    },
+    "pack15_plaque_uncommon": {
+      "design_size": [
+        88,
+        18
+      ]
+    },
+    "pack15_ring_common": {
+      "design_size": [
+        112,
+        112
+      ]
+    },
+    "pack15_ring_epic": {
+      "design_size": [
+        112,
+        112
+      ]
+    },
+    "pack15_ring_legendary": {
+      "design_size": [
+        112,
+        112
+      ]
+    },
+    "pack15_ring_rare": {
+      "design_size": [
+        112,
+        112
+      ]
+    },
+    "pack15_ring_uncommon": {
+      "design_size": [
+        112,
+        112
+      ]
+    },
+    "tower15_frame": {
+      "design_size": [
+        132,
+        180
+      ]
+    },
+    "tower15_glow_common": {
+      "design_size": [
+        132,
+        180
+      ]
+    },
+    "tower15_glow_epic": {
+      "design_size": [
+        132,
+        180
+      ]
+    },
+    "tower15_glow_legendary": {
+      "design_size": [
+        132,
+        180
+      ]
+    },
+    "tower15_glow_rare": {
+      "design_size": [
+        132,
+        180
+      ]
+    },
+    "tower15_glow_uncommon": {
+      "design_size": [
+        132,
+        180
+      ]
+    },
+    "tower15_rim_common": {
+      "design_size": [
+        132,
+        180
+      ]
+    },
+    "tower15_rim_epic": {
+      "design_size": [
+        132,
+        180
+      ]
+    },
+    "tower15_rim_legendary": {
+      "design_size": [
+        132,
+        180
+      ]
+    },
+    "tower15_rim_rare": {
+      "design_size": [
+        132,
+        180
+      ]
+    },
+    "tower15_rim_uncommon": {
+      "design_size": [
+        132,
+        180
+      ]
+    },
+    "tower15_window": {
+      "design_size": [
+        132,
+        180
+      ]
+    },
+    "panel13_thin": {
+      "nine_patch": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "tile_y": true
+    },
+    "badge_dark": {
+      "nine_patch": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "design_size": [
+        24,
+        16
+      ]
+    },
+    "plaque": {
+      "nine_patch": [
+        22,
+        22,
+        22,
+        22
+      ],
+      "design_size": [
+        220,
+        96
+      ]
+    },
+    "icon_ab_armor_shred": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_ab_beetle_bite": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_ab_bleed": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_ab_brood": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_ab_burn": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_ab_chain": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_ab_chill": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_ab_concussion": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_ab_contagion": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_ab_crystallize": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_ab_dazzle": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_ab_electric_hit": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_ab_fire_hit": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_ab_fire_trail": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_ab_fragments": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_ab_freeze": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_ab_frost_nova": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_ab_golem_punch": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_ab_ground_slam": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_ab_heal_suppression": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_ab_ice_hit": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_ab_ice_shards": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_ab_illuminate": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_ab_intensity": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_ab_lava_blob": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_ab_lava_pool": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_ab_light_beam": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_ab_mana_mark": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_ab_mana_siphon": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_ab_meteor_area": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_ab_meteor_fragments": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_ab_meteor_shower": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_ab_meteor_strike": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_ab_overload": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_ab_pierce": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_ab_poison_tick": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_ab_push": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_ab_rupture": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_ab_splash": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_ab_stone_hit": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_ab_stone_skin": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_ab_swarm_focus": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_ab_toxic_stack": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_ab_water_hit": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_ab_wave": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_ab_wet": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_ab_wide_eruption": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_st_bleed": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_st_blind": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_st_burn": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_st_charge": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_st_cold": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_st_lit": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_st_mana_mark": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_st_poison": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_st_shred": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_st_slow": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_st_stun": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_st_wet": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_pa_blood_oath": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_pa_breaking_point": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_pa_chain_master": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_pa_echo": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_pa_expanse": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_pa_harvest": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_pa_lingering": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_pa_momentum": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_pa_soul_tether": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_pa_swift_decay": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_cl_focus": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_cl_nova": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_cl_sharpshooter": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_cl_siege": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_cl_trapper": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_cl_volley": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_pk_passive_affliction": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_pk_passive_duration": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_pk_passive_harvest": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_pk_passive_spread": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_pk_passive_tempo": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_pk_passive_wild": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_pk_tower_any": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_pk_tower_focus": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_pk_tower_nova": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_pk_tower_sharpshooter": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_pk_tower_siege": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_pk_tower_trapper": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "icon_pk_tower_volley": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "slot5_normal": {
+      "design_size": [
+        64,
+        64
+      ]
+    },
+    "slot5_hover": {
+      "design_size": [
+        64,
+        64
+      ]
+    },
+    "slot5_selected": {
+      "design_size": [
+        64,
+        64
+      ]
+    },
+    "slot5_drop": {
+      "design_size": [
+        64,
+        64
+      ]
+    },
+    "slot5_invalid": {
+      "design_size": [
+        64,
+        64
+      ]
+    },
+    "slot5_output": {
+      "design_size": [
+        64,
+        64
+      ]
+    },
+    "slot5_pending": {
+      "design_size": [
+        64,
+        64
+      ]
+    },
+    "slot5_locked": {
+      "design_size": [
+        64,
+        64
+      ]
+    },
+    "slot5_glow": {
+      "design_size": [
+        96,
+        96
+      ]
+    },
+    "slot5_glow_bad": {
+      "design_size": [
+        96,
+        96
+      ]
+    },
+    "badge_rune": {
+      "nine_patch": [
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    "icon_close": {
+      "design_size": [
+        48,
+        48
+      ],
+      "design_source": "production/ui_design/sheets/ui8.json (supersedes kit5)"
+    },
+    "icon_chev_right": {
+      "design_size": [
+        48,
+        48
+      ],
+      "design_source": "production/ui_design/sheets/ui8.json (supersedes kit5)"
+    },
+    "icon_chev_down": {
+      "design_size": [
+        48,
+        48
+      ],
+      "design_source": "production/ui_design/sheets/ui8.json (supersedes kit5)"
+    },
+    "icon_lock": {
+      "design_size": [
+        48,
+        48
+      ],
+      "design_source": "production/ui_design/sheets/ui8.json (supersedes kit5)"
+    },
+    "icon_link": {
+      "design_size": [
+        48,
+        48
+      ],
+      "design_source": "production/ui_design/sheets/ui8.json (supersedes kit5)"
+    },
+    "icon_expand": {
+      "design_size": [
+        48,
+        48
+      ],
+      "design_source": "production/ui_design/sheets/ui8.json (supersedes kit5)"
+    },
+    "icon_warn": {
+      "design_size": [
+        48,
+        48
+      ],
+      "design_source": "production/ui_design/sheets/ui8.json (supersedes kit5)"
+    },
+    "panel_float": {
+      "design_size": [
+        640,
+        480
+      ]
+    },
+    "node_empty": {
+      "design_size": [
+        56,
+        56
+      ]
+    },
+    "node_active": {
+      "design_size": [
+        56,
+        56
+      ]
+    },
+    "node_selected": {
+      "design_size": [
+        56,
+        56
+      ]
+    },
+    "node_pending": {
+      "design_size": [
+        56,
+        56
+      ]
+    },
+    "node_locked": {
+      "design_size": [
+        56,
+        56
+      ]
+    },
+    "node_bad": {
+      "design_size": [
+        56,
+        56
+      ]
+    },
+    "groove": {
+      "design_size": [
+        16,
+        16
+      ]
+    },
+    "groove_lit": {
+      "design_size": [
+        16,
+        16
+      ]
+    },
+    "grade_g1": {
+      "design_size": [
+        64,
+        64
+      ]
+    },
+    "grade_g2": {
+      "design_size": [
+        64,
+        64
+      ]
+    },
+    "grade_g3": {
+      "design_size": [
+        64,
+        64
+      ]
+    },
+    "grade_g4": {
+      "design_size": [
+        64,
+        64
+      ]
+    },
+    "grade_g5": {
+      "design_size": [
+        64,
+        64
+      ]
+    },
+    "tree_ring": {
+      "design_size": [
+        240,
+        240
+      ]
+    },
+    "card8_tower_common": {
+      "design_size": [
+        176,
+        202
+      ]
+    },
+    "card8_tower_uncommon": {
+      "design_size": [
+        176,
+        202
+      ]
+    },
+    "card8_tower_rare": {
+      "design_size": [
+        176,
+        202
+      ]
+    },
+    "card8_tower_epic": {
+      "design_size": [
+        176,
+        202
+      ]
+    },
+    "card8_tower_legendary": {
+      "design_size": [
+        176,
+        202
+      ]
+    },
+    "card8_passive_1": {
+      "design_size": [
+        150,
+        228
+      ]
+    },
+    "card8_passive_2": {
+      "design_size": [
+        150,
+        228
+      ]
+    },
+    "card8_passive_3": {
+      "design_size": [
+        150,
+        228
+      ]
+    },
+    "card8_passive_4": {
+      "design_size": [
+        150,
+        228
+      ]
+    },
+    "card8_passive_5": {
+      "design_size": [
+        150,
+        228
+      ]
+    },
+    "pack8_common": {
+      "design_size": [
+        129,
+        196
+      ]
+    },
+    "pack8_uncommon": {
+      "design_size": [
+        129,
+        196
+      ]
+    },
+    "pack8_rare": {
+      "design_size": [
+        129,
+        196
+      ]
+    },
+    "pack8_epic": {
+      "design_size": [
+        129,
+        196
+      ]
+    },
+    "pack8_legendary": {
+      "design_size": [
+        129,
+        196
+      ]
+    },
+    "rune8_tile": {
+      "design_size": [
+        64,
+        88
+      ]
+    },
+    "stamp8_sold": {
+      "design_size": [
+        156,
+        64
+      ]
+    },
+    "card8_highlight_tower": {
+      "design_size": [
+        176,
+        202
+      ]
+    },
+    "card8_highlight_passive": {
+      "design_size": [
+        150,
+        172
+      ]
+    },
+    "card8_highlight_pack": {
+      "design_size": [
+        129,
+        196
+      ]
+    },
+    "card8_highlight_rune": {
+      "design_size": [
+        64,
+        88
+      ]
+    },
+    "badge8": {
+      "design_size": [
+        64,
+        26
+      ]
+    },
+    "seat8": {
+      "design_size": [
+        68,
+        22
+      ],
+      "nine_patch": [
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    "panel8": {
+      "design_size": [
+        160,
+        160
+      ]
+    },
+    "tab8_off": {
+      "design_size": [
+        156,
+        46
+      ]
+    },
+    "tab8_on": {
+      "design_size": [
+        156,
+        46
+      ]
+    },
+    "btn8_gold_normal": {
+      "design_size": [
+        120,
+        48
+      ]
+    },
+    "btn8_gold_hover": {
+      "design_size": [
+        120,
+        48
+      ]
+    },
+    "btn8_gold_pressed": {
+      "design_size": [
+        120,
+        48
+      ]
+    },
+    "btn8_stone_normal": {
+      "design_size": [
+        120,
+        48
+      ]
+    },
+    "btn8_stone_hover": {
+      "design_size": [
+        120,
+        48
+      ]
+    },
+    "btn8_stone_pressed": {
+      "design_size": [
+        120,
+        48
+      ]
+    },
+    "btn8_danger_normal": {
+      "design_size": [
+        120,
+        48
+      ]
+    },
+    "btn8_disabled": {
+      "design_size": [
+        120,
+        48
+      ]
+    },
+    "socket8_normal": {
+      "design_size": [
+        64,
+        64
+      ]
+    },
+    "socket8_valid": {
+      "design_size": [
+        64,
+        64
+      ]
+    },
+    "socket8_locked": {
+      "design_size": [
+        64,
+        64
+      ]
+    },
+    "seal8": {
+      "design_size": [
+        64,
+        64
+      ]
+    },
+    "runekey_0": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "runekey_1": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "runekey_2": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "runekey_3": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "runekey_4": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "runekey_5": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "runekey_6": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "runekey_7": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "runekey_8": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "runekey_9": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "runekey_10": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "runekey_11": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "runekey_12": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "runekey_13": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "runekey_14": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "runekey_15": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "runekey_16": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "runekey_17": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "runekey_18": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "runekey_19": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "runekey_20": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "runekey_21": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "runekey_22": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "runekey_23": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "runekey_24": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "runekey_25": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "runekey_26": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "runekey_27": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "runekey_28": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "runekey_29": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "runekey_30": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "runekey_31": {
+      "design_size": [
+        24,
+        24
+      ]
+    },
+    "vfx8_spark": {
+      "design_size": [
+        16,
+        16
+      ]
+    },
+    "vfx8_trail": {
+      "design_size": [
+        64,
+        12
+      ]
+    },
+    "arena8_well": {
+      "design_size": [
+        552,
+        400
+      ]
+    },
+    "arena8_band": {
+      "design_size": [
+        336,
+        336
+      ]
+    },
+    "arena8_star": {
+      "design_size": [
+        268,
+        268
+      ]
+    },
+    "arena8_inner": {
+      "design_size": [
+        195,
+        195
+      ]
+    },
+    "arena8_plinth": {
+      "design_size": [
+        120,
+        120
+      ]
+    },
+    "vfx8_rays": {
+      "design_size": [
+        512,
+        512
+      ]
+    },
+    "merchant_panel": {
+      "design_size": [
+        440,
+        520
+      ]
+    },
+    "merchant_header": {
+      "design_size": [
+        380,
+        56
+      ]
+    },
+    "merchant_divider": {
+      "design_size": [
+        360,
+        18
+      ]
+    },
+    "merchant_sign": {
+      "design_size": [
+        56,
+        64
+      ]
+    },
+    "vfx_loot_beam": {
+      "design_size": [
+        64,
+        256
+      ]
+    },
+    "pack_back_common": {
+      "design_size": [
+        148,
+        208
+      ]
+    },
+    "pack_back_uncommon": {
+      "design_size": [
+        148,
+        208
+      ]
+    },
+    "pack_back_rare": {
+      "design_size": [
+        148,
+        208
+      ]
+    },
+    "pack_back_epic": {
+      "design_size": [
+        148,
+        208
+      ]
+    },
+    "pack_back_legendary": {
+      "design_size": [
+        148,
+        208
+      ]
+    },
+    "icon_castle": {
+      "design_size": [
+        48,
+        48
+      ]
+    },
+    "icon_tower": {
+      "design_size": [
+        48,
+        48
+      ]
+    },
+    "icon_craft": {
+      "design_size": [
+        48,
+        48
+      ]
+    },
+    "icon_enemy": {
+      "design_size": [
+        48,
+        48
+      ]
+    },
+    "icon_exit": {
+      "design_size": [
+        48,
+        48
+      ]
+    },
+    "icon_save": {
+      "design_size": [
+        48,
+        48
+      ]
+    },
+    "icon_load": {
+      "design_size": [
+        48,
+        48
+      ]
+    },
+    "icon_shop": {
+      "design_size": [
+        48,
+        48
+      ]
+    },
+    "icon_gear": {
+      "design_size": [
+        48,
+        48
+      ]
+    },
+    "icon_hourglass": {
+      "design_size": [
+        48,
+        48
+      ]
+    },
+    "icon_mana": {
+      "design_size": [
+        48,
+        48
+      ]
+    },
+    "icon_stone": {
+      "design_size": [
+        48,
+        48
+      ]
+    },
+    "icon_menu": {
+      "design_size": [
+        48,
+        48
+      ]
+    },
+    "icon_collapse": {
+      "design_size": [
+        48,
+        48
+      ]
+    },
+    "icon_pause": {
+      "design_size": [
+        48,
+        48
+      ]
+    },
+    "icon_play": {
+      "design_size": [
+        48,
+        48
+      ]
+    },
+    "icon_speed": {
+      "design_size": [
+        48,
+        48
+      ]
+    },
+    "icon_act_inspect": {
+      "design_size": [
+        48,
+        48
+      ]
+    },
+    "icon_act_remove": {
+      "design_size": [
+        48,
+        48
+      ]
+    },
+    "icon_act_sell": {
+      "design_size": [
+        48,
+        48
+      ]
+    },
+    "tab12_on": {
+      "nine_patch": [
+        14,
+        14,
+        14,
+        14
+      ]
+    },
+    "tab12_off": {
+      "nine_patch": [
+        14,
+        14,
+        14,
+        14
+      ]
+    }
+  }
+}

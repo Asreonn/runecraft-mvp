@@ -5,6 +5,12 @@ extends Node3D
 
 const Lanes := preload("res://scripts/enemy_lanes.gd")
 const CONTACT_SCALE := Lanes.MODEL_SCALE
+# Görünüş ölçeği (yalnız görüntü; simülasyon sayılarına dokunmaz): düşmanlar enemy.gd'deki
+# VIEW_SCALE ile ×1,6 büyütüldü; çağrılar (golem/volkan/kovan/böcek, ana + mini) ve meteor
+# kayası aynı oranda büyütülür. Ana golem tabanı = 1,0*0,28*1,6 = 0,448 → model 0,39×0,50
+# dünya birimi (GLB yerli 0,88×1,12); karo 2,0 birim, taşma yok.
+const SUMMON_VIEW_SCALE := 1.6
+const FIELD_SHADER := preload("res://shaders/field_blob.gdshader")
 # Full particle travel and expanding glows must fit even the smallest runner, not just their initial mesh.
 const BURST_SCALE := 0.06
 const beam_width := 0.26 * CONTACT_SCALE
@@ -237,7 +243,9 @@ func sprite(at: Vector3, tex_name: String, c: Color, size: float, life: float, r
 
 # ------------------------------------------------------------------ public API used by combat/tower
 
-func projectile(from: Vector3, target, el: String, rune_id: String, cb: Callable) -> void:
+## `timing_from`: where the flight time is measured from (the simulation's muzzle). The bolt is drawn from `from`
+## (the view-scaled rune), so shrinking the tower model never changes when a hit lands.
+func projectile(from: Vector3, target, el: String, rune_id: String, cb: Callable, timing_from := Vector3.INF) -> void:
 	var c := col(el)
 	var core := cube(0.24 * CONTACT_SCALE, add_mat(col(el, "hot"), 1.0))
 	var halo := cube(0.46 * CONTACT_SCALE, add_mat(c, 0.32))
@@ -248,7 +256,7 @@ func projectile(from: Vector3, target, el: String, rune_id: String, cb: Callable
 	if rune_id in ["stone", "poison", "blood"]:
 		lob = 1.2
 	movers.append({"node": core, "from": from, "target": target, "to": hit_point(target),
-		"t": 0.0, "dur": maxf(0.18, from.distance_to(target.global_position) / 15.0), "lob": lob, "cb": cb,
+		"t": 0.0, "dur": maxf(0.18, (from if timing_from == Vector3.INF else timing_from).distance_to(target.global_position) / 15.0), "lob": lob, "cb": cb,
 		"trail": [], "c": c, "hot": col(el, "hot"), "el": el, "spin": rune_id == "stone"})
 	enemy_particles(from, col(el, "hot"), c, 6, 1.2, 0.06, 0.25, 0.0)
 
@@ -411,11 +419,11 @@ func shard(from: Vector3, target, i: int, el := "ice", to := Vector3.ZERO) -> vo
 
 func meteor(at: Vector3, delay: float, cb: Callable) -> void:
 	var rock := GLB.instance("summons/meteor_rock.glb")
-	rock.scale = Vector3.ONE * 0.8 * CONTACT_SCALE * 0.5
+	rock.scale = Vector3.ONE * 0.8 * CONTACT_SCALE * 0.5 * SUMMON_VIEW_SCALE
 	add_child(rock)
 	var shadow := MeshInstance3D.new()
 	var cm := CylinderMesh.new()
-	cm.top_radius = 0.3 * CONTACT_SCALE; cm.bottom_radius = 0.3 * CONTACT_SCALE; cm.height = 0.02
+	cm.top_radius = 0.3 * CONTACT_SCALE * SUMMON_VIEW_SCALE; cm.bottom_radius = 0.3 * CONTACT_SCALE * SUMMON_VIEW_SCALE; cm.height = 0.02
 	shadow.mesh = cm
 	shadow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	shadow.material_override = add_mat(Color(0.15, 0.05, 0.0), 0.35, false)
@@ -436,11 +444,14 @@ func summon(rel: String, pos: Vector3, sc: float, owner := -1) -> Node3D:
 	var n := GLB.instance(rel)
 	n.add_to_group("summons")
 	n.set_meta("summon_owner", owner)
+	var base := Vector3.ONE * sc * CONTACT_SCALE * SUMMON_VIEW_SCALE
+	n.set_meta("base_scale", base)          # punch() bu tabana döner; ara ölçek asla taban olmaz
 	n.position = pos
 	n.scale = Vector3.ONE * 0.01
 	add_child(n)
 	var tw := create_tween()
-	tw.tween_property(n, "scale", Vector3.ONE * sc * CONTACT_SCALE, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	n.set_meta("grow_tween", tw)
+	tw.tween_property(n, "scale", base, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	enemy_particles(pos + Vector3(0, 0.3 * CONTACT_SCALE, 0), Color(1, 0.95, 0.8), Color(0.7, 0.6, 0.45), 16, 2.0, 0.1, 0.5, -4.0, 70.0)
 	return n
 
@@ -449,6 +460,9 @@ func unsummon(n: Node3D) -> void:
 	if not is_instance_valid(n):
 		return
 	n.remove_from_group("summons")       # gone for gameplay at once; the shrink tween is only visual
+	n.set_meta("unsummoning", true)      # punch() bu küçülmeyi geri almamalı
+	_kill_tween(n, "grow_tween")
+	_kill_tween(n, "punch_tween")
 	var tw := create_tween()
 	tw.tween_property(n, "scale", Vector3.ONE * 0.01, 0.25)
 	tw.tween_callback(n.queue_free)
@@ -467,10 +481,28 @@ func lava_blob(from: Vector3, target, flight: float, cb: Callable) -> void:
 		"el": "lava", "spin": true})
 
 
+func _kill_tween(n: Node3D, key: String) -> void:
+	if not n.has_meta(key):
+		return
+	var tw: Variant = n.get_meta(key, null)
+	if is_instance_valid(tw) and (tw as Tween).is_valid():
+		(tw as Tween).kill()
+
+
 func punch(n: Node3D) -> void:
+	if not is_instance_valid(n):
+		return
+	if n.has_meta("unsummoning") and bool(n.get_meta("unsummoning", false)):
+		return
+	# Taban hep summon()'un yazdığı base_scale'dir; ara ölçek (büyüme/punch ortası) taban olmaz.
+	var base: Vector3 = n.get_meta("base_scale", n.scale) if n.has_meta("base_scale") else n.scale
+	_kill_tween(n, "punch_tween")
+	_kill_tween(n, "grow_tween")         # büyüme bitmeden punch gelirse: tabana otur, sonra punch
+	n.scale = base
 	var tw := create_tween()
-	tw.tween_property(n, "scale", n.scale * Vector3(1.15, 0.85, 1.15), 0.08)
-	tw.tween_property(n, "scale", n.scale, 0.12)
+	n.set_meta("punch_tween", tw)
+	tw.tween_property(n, "scale", base * Vector3(1.15, 0.85, 1.15), 0.08)
+	tw.tween_property(n, "scale", base, 0.12)
 
 
 func focus(e) -> void:
@@ -490,27 +522,20 @@ func field_start(f: Dictionary) -> void:
 	var y: float = game.cell_height(cell) + 0.05
 	var root := Node3D.new()
 	root.position = Vector3(cell.x * 2.0, y, -cell.y * 2.0)
-	var m := add_mat(c, 0.5, false).duplicate() as StandardMaterial3D
-	m.emission_enabled = true
-	m.emission = c
-	m.emission_energy_multiplier = 0.45
-	var slab := MeshInstance3D.new()
-	var bm := BoxMesh.new()
-	bm.size = Vector3(1.72, 0.03, 1.72)
-	slab.mesh = bm
-	slab.material_override = m
-	slab.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	root.add_child(slab)
-	var rim_m := add_mat(col(_el_of(f.kind), "hot"), 0.45, true)
-	for k in 4:
-		var rim := MeshInstance3D.new()
-		var rb := BoxMesh.new()
-		rb.size = Vector3(1.84, 0.04, 0.05) if k < 2 else Vector3(0.05, 0.04, 1.84)
-		rim.mesh = rb
-		rim.material_override = rim_m
-		rim.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		rim.position = [Vector3(0, 0.01, -0.88), Vector3(0, 0.01, 0.88), Vector3(-0.88, 0.01, 0), Vector3(0.88, 0.01, 0)][k]
-		root.add_child(rim)
+	# Organic blob (shaders/field_blob.gdshader) inside the one cell the field owns; no square slab or rim boxes.
+	var m := ShaderMaterial.new()
+	m.shader = FIELD_SHADER
+	m.set_shader_parameter("body_color", c)
+	m.set_shader_parameter("hot_color", col(_el_of(f.kind), "hot"))
+	m.set_shader_parameter("seed", float(int(f.fid) % 97) * 0.731)
+	var blob := MeshInstance3D.new()
+	var pm := PlaneMesh.new()
+	pm.size = Vector2(1.9, 1.9)
+	blob.mesh = pm
+	blob.material_override = m
+	blob.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	blob.rotation.y = float(int(f.fid) % 4) * PI * 0.5
+	root.add_child(blob)
 	root.scale = Vector3(0.3, 1, 0.3)
 	add_child(root)
 	create_tween().tween_property(root, "scale", Vector3.ONE, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
@@ -590,7 +615,7 @@ func _process(dt: float) -> void:
 		var fn: Dictionary = field_nodes[id]
 		var f: Dictionary = fn.f
 		var a := clampf(float(f.left) / maxf(float(f.dur), 0.01), 0.0, 1.0)
-		(fn.mat as StandardMaterial3D).albedo_color.a = 0.4 * minf(1.0, a * 3.0)
+		(fn.mat as ShaderMaterial).set_shader_parameter("strength", minf(1.0, a * 3.0))
 
 
 func _update_movers(dt: float) -> void:
@@ -629,6 +654,7 @@ func _update_movers(dt: float) -> void:
 				m.shadow.queue_free()
 			var big: bool = m.get("big", false)
 			enemy_particles(m.to, m.hot, m.c, 22 if big else 9, 3.6 if big else 2.0, 0.1 if big else 0.07, 0.55 if big else 0.35)
+			# Çarpma flaşı en sıkı kozmetik sınırda (hızlı gövde +0,03) zaten dolu; makul ölçüde korunur.
 			flash(m.to, m.hot, 0.9 if big else 0.32, 0.16)
 			if m.cb.is_valid():
 				m.cb.call()

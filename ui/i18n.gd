@@ -19,8 +19,24 @@ static func t(key: String, vals: Dictionary = {}) -> String:
 	if _ui.is_empty():
 		load_lang("en")
 	var s: String = str(_ui.get(key, key))
-	for k in vals:
-		s = s.replace("{%s}" % k, str(vals[k]))
+	var resolved := vals.duplicate()
+	if key.begins_with("artifact_") and key.ends_with("_desc"):
+		var aid := key.trim_prefix("artifact_").trim_suffix("_desc")
+		var artifacts_script = load("res://scripts/artifacts.gd")
+		if artifacts_script != null:
+			var data = artifacts_script.data().artifacts.get(aid, {})
+			if data is Dictionary and data.has("params"):
+				for param_key in data.params:
+					if not resolved.has(param_key):
+						var val = data.params[param_key]
+						if val is int or val is float:
+							resolved[param_key] = artifacts_script._number(float(val))
+					if not resolved.has(str(param_key) + "_pct"):
+						var val = data.params[param_key]
+						if val is int or val is float:
+							resolved[str(param_key) + "_pct"] = artifacts_script._number(float(val) * 100.0)
+	for k in resolved:
+		s = s.replace("{%s}" % k, str(resolved[k]))
 	return s
 
 

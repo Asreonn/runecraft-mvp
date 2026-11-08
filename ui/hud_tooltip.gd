@@ -99,18 +99,25 @@ func _place_tip(owner: Control) -> void:
 	hud.tip.custom_minimum_size = Vector2(width, 0)
 	hud.tip_text.custom_minimum_size.x = width - 48.0
 	hud.tip.reset_size()
-	var max_h := minf(vp.y - 16.0, vp.y * 0.6)
+	var max_h := vp.y - 16.0
 	if hud.tip.size.y > max_h:
 		hud.tip_text.fit_content = false
 		hud.tip_text.custom_minimum_size.y = maxf(48.0, max_h - 48.0)
 		hud.tip.size.y = max_h
-	var r := owner.get_global_rect()
+	var r := _owner_rect(owner)
 	var p := Vector2(r.position.x - hud.tip.size.x - 12.0, r.position.y)
 	if p.x < 8.0:
 		p.x = r.end.x + 12.0
 	p.x = clampf(p.x, 8.0, maxf(8.0, vp.x - hud.tip.size.x - 8.0))
 	p.y = clampf(p.y, 8.0, maxf(8.0, vp.y - hud.tip.size.y - 8.0))
 	hud.tip.position = p.round()
+
+
+## Drag previews live in the viewport canvas, while HUD tips use the scaled UI
+## canvas. Convert once so their hover anchor stays correct at every UI scale.
+func _owner_rect(owner: Control) -> Rect2:
+	var transform: Transform2D = hud.tip.get_canvas_transform().affine_inverse() * owner.get_global_transform_with_canvas()
+	return transform * Rect2(Vector2.ZERO, owner.size)
 
 
 func hide_tip(owner: Control) -> void:
@@ -250,7 +257,7 @@ func update(dt: float, pointer: Vector2) -> void:
 			inside = inside or panel.get_global_rect().grow(8).has_point(pointer)
 		# Owner remains a bridge while the pointer starts moving into the locked tip.
 		if is_instance_valid(hud.tip_owner):
-			inside = inside or hud.tip_owner.get_global_rect().has_point(pointer)
+			inside = inside or _owner_rect(hud.tip_owner).has_point(pointer)
 		_outside_time = 0.0 if inside else _outside_time + dt
 		if _outside_time > 0.25 or not is_instance_valid(hud.tip_owner):
 			close_all()

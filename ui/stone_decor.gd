@@ -84,52 +84,58 @@ static func map_joint(s: float, length: float, copy: int) -> float:
 	return m + float(clampi(copy, 0, count - 1)) * step + (s - m) * step / natural
 
 
-## Small moss in a few joints: top band pieces (some hanging over the band), side pieces on the left / right joints.
-func _moss(rng: RandomNumberGenerator, size: Vector2) -> void:
-	var d: Dictionary = seams()
-	var natural: float = float(d.board) - 2.0 * float(d.margin)
-	var top_joints: Array = d.top
-	var side_joints: Array = d.left + d.right
-	if top_joints.is_empty():
-		return
-	# top: about one piece per 140 px, each on a distinct joint copy
-	var copies_x := maxi(1, roundi((size.x - 2.0 * float(d.margin)) / natural))
-	var n_top := clampi(roundi(size.x / 140.0), 1, 8)
-	var used := {}
-	for i in n_top:
-		var s: float = float(top_joints[rng.randi() % top_joints.size()])
-		var copy := rng.randi() % copies_x
-		var x := map_joint(s, size.x, copy)
-		var key := roundi(x / 12.0)
-		if used.has(key):
-			continue
-		used[key] = true
-		var tex: Texture2D = UISkin.tex(MOSS_H[rng.randi() % MOSS_H.size()])
-		if tex != null:
-			var ts: Vector2 = tex.get_size() * 0.5
-			draw_texture_rect(tex, Rect2(Vector2(x - ts.x * 0.5, BAND - 6.0).round(), ts), false)   # base row on the band top
-	# bottom: fewer pieces than the top, on the bottom band's joints, resting across its lower edge
-	var bottom_joints: Array = d.get("bottom", [])
-	if size.y >= 60.0 and not bottom_joints.is_empty():
-		for i in clampi(roundi(size.x / 220.0), 1, 5):
-			var x := map_joint(float(bottom_joints[rng.randi() % bottom_joints.size()]), size.x, rng.randi() % copies_x)
-			var key := 10000 + roundi(x / 12.0)
-			if used.has(key):
-				continue
-			used[key] = true
-			var tex: Texture2D = UISkin.tex(MOSS_B[rng.randi() % MOSS_B.size()])
-			if tex != null:
-				var ts: Vector2 = tex.get_size() * 0.5
-				draw_texture_rect(tex, Rect2(Vector2(x - ts.x * 0.5, size.y - BAND - ts.y + 3.0).round(), ts), false)
-	# sides: 0–2 vertical pieces on side joints (tall panels only)
-	if size.y >= 120.0 and not side_joints.is_empty():
-		var copies_y := maxi(1, roundi((size.y - 2.0 * float(d.margin)) / natural))
-		for i in rng.randi() % 3:
-			var right: bool = rng.randf() < 0.5
-			var joints: Array = d.right if right else d.left
-			var y := map_joint(float(joints[rng.randi() % joints.size()]), size.y, rng.randi() % copies_y)
-			var tex: Texture2D = UISkin.tex(MOSS_V[rng.randi() % MOSS_V.size()])
-			if tex != null:
-				var ts: Vector2 = tex.get_size() * 0.5
-				var x: float = size.x - BAND - ts.x * 0.5 if right else BAND - ts.x * 0.5   # across the band's outer edge
-				draw_texture_rect(tex, Rect2(Vector2(x, y - ts.y * 0.5).round(), ts), false)
+## Build the exact draw plan without consuming gameplay RNG. Bags are shared across
+## both sides, so a panel never repeats a sprite, including left/right pieces.
+static func moss_layout(panel_seed: int, size: Vector2) -> Array:
+	var out: Array = []
+	if size.x < 48.0 or size.y < 48.0: return out
+	var rng := RandomNumberGenerator.new()
+	rng.seed = panel_seed
+	var d := seams()
+	var bags := {"top": _shuffled(MOSS_H, rng), "bottom": _shuffled(MOSS_B, rng), "side": _shuffled(MOSS_V, rng)}
+	var edges := _shuffled(["top", "bottom", "left", "right"], rng)
+	# Reserve one sprite for each side; a third can decorate a tall panel.
+	var extra_side: String = "left" if rng.randf() < 0.5 else "right"
+	for edge: String in edges:
+		var horizontal := edge in ["top", "bottom"]
+		var length := size.x if horizontal else size.y
+		var natural: float = float(d.board) - 2.0 * float(d.margin)
+		var copies := maxi(1, roundi((length - 2.0 * float(d.margin)) / natural))
+		var positions: Array = []
+		for copy in copies:
+			for joint in d.get(edge, []):
+				var at := map_joint(float(joint), length, copy)
+				if at >= 18.0 and at <= length - 18.0 and not positions.has(at): positions.append(at)
+		positions = _shuffled(positions, rng)
+		var count := clampi(roundi(length / 180.0), 1, 6) if horizontal else (2 if size.y >= 360.0 and edge == extra_side else 1)
+		var bag_key: String = edge if horizontal else "side"
+		var used: Array = []
+		for at: float in positions:
+			if used.size() >= count or bags[bag_key].is_empty(): break
+			if used.any(func(previous): return absf(float(previous) - at) < 44.0): continue
+			var sprite: String = bags[bag_key].pop_back()
+			var tex: Texture2D = UISkin.tex(sprite)
+			if tex == null: continue
+			var ts := tex.get_size() * 0.5
+			var pos := Vector2.ZERO
+			match edge:
+				"top": pos = Vector2(at - ts.x * 0.5, BAND - 6.0)
+				"bottom": pos = Vector2(at - ts.x * 0.5, size.y - BAND - ts.y + 3.0)
+				"left": pos = Vector2(BAND - ts.x * 0.5, at - ts.y * 0.5)
+				"right": pos = Vector2(size.x - BAND - ts.x * 0.5, at - ts.y * 0.5)
+			out.append({"sprite": sprite, "edge": edge, "rect": Rect2(pos.round(), ts)})
+			used.append(at)
+	return out
+
+static func _shuffled(values: Array, rng: RandomNumberGenerator) -> Array:
+	var out := values.duplicate()
+	for i in range(out.size() - 1, 0, -1):
+		var j := rng.randi_range(0, i)
+		var value = out[i]
+		out[i] = out[j]
+		out[j] = value
+	return out
+
+func _moss(_rng: RandomNumberGenerator, size: Vector2) -> void:
+	for piece in moss_layout(seed_value, size):
+		draw_texture_rect(UISkin.tex(piece.sprite), piece.rect, false)

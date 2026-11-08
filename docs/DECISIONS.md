@@ -1123,3 +1123,24 @@ yeniden başa dönmez. Sanat, onaylı voxel/model, kayıt şeması ve mekanikler
 Başsız geometri, havuz, callback ve kamera kontrolleri GPU görünümü değildir.
 Beş boyut × EN/TR × UI/dünya, önce/sonra karelerinin **açılarak incelenmesi** ve
 iGPU/dGPU gerçek frame-time kabulü host kapısıdır. Kesin sonuçlar `work/visual_v1/REPORT.md`.
+
+### BD / D8 — Grid mantıkta kalır, görüntüden kalkar; Forward+ ve grafik ön ayarları (08 Kasım, Claude)
+Kullanıcı: "Dekorlar mobil oyun gibi; FPS'i koruyarak görsel kaliteyi son seviyeye çıkaralım" + "grid tabanlı sistemleri
+kaldırsak daha mı iyi olur?" → Claude önerisi onaylandı: **Aşama 1 (görsel)** + **Aşama 2 (menzil yarıçapı)**.
+- **Renderer Forward+** (`project.godot`; `.mobile` GL Compatibility kalır). Grafik ön ayarları `scripts/graphics.gd`
+  (Düşük/Orta/Yüksek/Ultra, ayar `graphics`, varsayılan Yüksek, Ayarlar menüsünde): SSAO, SSIL (Ultra), MSAA, gölge
+  bölmesi/bulanıklığı. Yönlü gölge atlası 8192, yumuşak gölge filtresi yüksek. Ölçüm (RTX 4060 Laptop, 1080p,
+  `tools/lookdev.gd`): GPU kare süresi Düşük ≈2,4 ms, Orta ≈3,5, Yüksek ≈5,0, Ultra ≈5,5 ms. PCSS (light_angular_distance)
+  ve derinlik sisi denendi, reddedildi (gürültülü gölge; ortografik kamerada bütün ekranı sisliyor).
+- **Zemin**: dama deseni yalnız görüntüden kalktı (harita verisi `_b` kimliklerini tutar; `terrain_view` aynı tabanı çizer),
+  `shaders/ground_tiles.gdshader`: üst yüzlerde olgun doygunluk (0,74) + dünya uzayında yavaş ton/renk kayması + ince
+  doku; su yüzleri derin ton + hareketli ışık kırılması; dekor aynı shader ile soluk (0,8). Kural: **çevre sakin, oynanış
+  öğeleri (düşman, kule, rün, efekt) en doygun öğeler**.
+- **Menzil** artık gerçek yarıçap: `tower.in_range` kule hücre merkezinden düşmanın gerçek konumuna uzaklık (önce
+  düşmanın yuvarlanmış hücresi). Bu Godot'yu Python'un sürekli yarıçap hedeflemesine yaklaştırır; sis görünürlüğü hücre
+  bazlı kalır. Menzil/kapsama gösterimi hücre karesi değil yumuşak kenarlı daire (`grid_overlay.show_circles`).
+- **Yer alanları** mekanik olarak tek hücre kalır; görüntüsü kare levha değil hücrenin içinde organik parlayan leke
+  (`shaders/field_blob.gdshader`).
+- **Kule ve rün görünüşü ×0,72** (`tower.VIEW_SCALE`; kullanıcı: "kuleler ve rünler düşmanlara göre çok büyük"). Mermi
+  uçuş süresi simülasyonda eski namlu yüksekliğinden (`SIM_RUNE_Y` 2,05) ölçülür, görüntü ölçeği vuruş zamanını değiştirmez.
+- Golem/çağrı/meteor görünüşü ×1,6 (`vfx.SUMMON_VIEW_SCALE`), punch ölçek kayması düzeltildi (D2).

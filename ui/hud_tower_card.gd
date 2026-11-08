@@ -62,11 +62,13 @@ func _tower_card() -> void:
 	var class_row := HBoxContainer.new()
 	class_row.add_theme_constant_override("separation", 10)
 	class_icon = HW.icon("tower", 28)
+	_bind_tip(class_icon, func(t): return _tower_tip(t))
 	class_row.add_child(class_icon)
 	class_label = S.label("", 22, S.TRIM_LIGHT, "head")
 	class_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	class_label.clip_text = true
 	class_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	_bind_tip(class_label, func(t): return _tower_tip(t))
 	class_row.add_child(class_label)
 	layout.add_child(class_row)
 	rarity_label = S.label("", 12)
@@ -128,7 +130,7 @@ func _tower_card() -> void:
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v.add_theme_constant_override("separation", 4)
 	h.add_child(v)
-	hud.tower_info = S.label("", 12, S.TEXT_MUTED)
+	hud.tower_info = S.label("", 12, S.TEXT_DIM)
 	hud.tower_info.clip_text = true
 	hud.tower_info.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	hud.tower_info.custom_minimum_size = Vector2(124, 0)
@@ -150,6 +152,8 @@ func _tower_card() -> void:
 	hud.tower_mana = S.label("", 14, S.MANA.lightened(0.25), "bold")
 	hud.tower_mana.clip_text = true
 	hud.tower_mana.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_bind_tip(hud.tower_dps, func(_t): return T.t("inspect_dps_help"))
+	_bind_tip(hud.tower_mana, func(_t): return T.t("inspect_mana_help"))
 	sh.add_child(hud.tower_dps); sh.add_child(hud.tower_mana)
 	v.add_child(sh)
 
@@ -160,7 +164,7 @@ func _tower_card() -> void:
 		slot.hint = "+"
 		slot.can_drop = func(d): return hud.game.selected_tower != null and i < hud.game.selected_tower.passives.size() and d.src == "armory" and preload("res://scripts/towers.gd").passive_ok(d.node)
 		slot.on_drop = func(d): hud.game.equip_passive(hud.game.selected_tower, i, int(d.idx))
-		slot.tooltip_fn = func(): return hud.tips.tip_for(hud.game.selected_tower.passives[i]) if hud.game.selected_tower != null and i < hud.game.selected_tower.passives.size() else T.t("passive_empty")
+		slot.tooltip_fn = func(): return hud.tips.tip_for(hud.game.selected_tower.passives[i], hud.game.selected_tower) if hud.game.selected_tower != null and i < hud.game.selected_tower.passives.size() and hud.game.selected_tower.passives[i] != null else T.t("passive_empty")
 		passives.add_child(slot)
 		passive_slots.append(slot)
 	h.add_child(passives)
@@ -207,7 +211,11 @@ func refresh(t) -> void:
 		hud.show_tip(_tower_tip(t), hud.tower_info)
 
 func _tower_tip(t) -> String:
-	var text: String = preload("res://ui/merchant_skin.gd").body_stats({"rolls": t.rolls}) + "\n" + T.t("class_desc_" + t.tower_class)
-	if t.kind in ["volcano", "golem", "hive", "meteor"]:
-		text += "\n" + T.t("summon_class_note")
-	return text
+	return preload("res://ui/merchant_skin.gd").body_tip({"tower": t.tower_class, "rarity": t.rarity, "rolls": t.rolls}, t.tower_class == "sharpshooter" and t.rolls.is_empty())
+
+func _bind_tip(control: Control, describe: Callable) -> void:
+	control.mouse_filter = Control.MOUSE_FILTER_STOP
+	control.mouse_entered.connect(func():
+		var tower = hud.game.selected_tower
+		if is_instance_valid(tower): hud.show_tip(describe.call(tower), control))
+	control.mouse_exited.connect(func(): hud.hide_tip(control))

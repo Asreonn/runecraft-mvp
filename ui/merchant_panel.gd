@@ -375,7 +375,7 @@ func refresh() -> void:
 			if offer.type == "artifact":
 				button = HW.btn(preload("res://scripts/artifacts.gd").text(str(offer.artifact), "name") + "\n" + T.t("structure_stones_cost", {"n": ms.price_for(merchant_id, id)}), "btn", Vector2(140, 80), "", func(): ms.open_keeper(merchant_id))
 				button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-				button.tooltip_text = preload("res://scripts/artifacts.gd").text(str(offer.artifact), "desc")
+				button.tooltip_text = hud.game.artifacts.tooltip(str(offer.artifact))
 				product_grids.artifact.add_child(button)
 				buttons[id] = button
 				continue

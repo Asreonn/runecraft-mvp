@@ -1,0 +1,7 @@
+{
+  "bad_gem": {
+    "source": "assets/ui/gem15_common.png",
+    "sha256": "9a4b54f6fb149da9ad1800fd6536b7f6569047796e430e33ea9d5d485f7258af"
+  },
+  "other_pngs": "synthetic test fixtures, never runtime artwork"
+}

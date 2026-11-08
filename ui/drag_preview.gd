@@ -17,6 +17,8 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	pivot_offset = size * 0.5
 	last = get_global_mouse_position()
+	if game != null and game.hud != null and node is Dictionary and (node.has("tower") or node.has("passive")):
+		game.hud.show_tip(game.hud.tip_for(node), self)
 
 
 func _process(dt: float) -> void:
@@ -45,3 +47,7 @@ func _draw() -> void:
 	var ok: bool = game.hud.drag_hint_ok
 	draw_style_box(UISkin.box("chip_rune" if ok else "chip_bad"), chip)
 	draw_string(f, chip.position + Vector2(9, 16), hint, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, S.RUNE.lightened(0.4) if ok else S.BAD)
+
+func _exit_tree() -> void:
+	if is_instance_valid(game) and is_instance_valid(game.hud):
+		game.hud.hide_tip(self)

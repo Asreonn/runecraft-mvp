@@ -87,6 +87,18 @@ func _menu_page(content: Rect2) -> Control:
 	fo.item_selected.connect(func(i): hud.game.apply_setting("max_fps", fo.get_item_metadata(i)))
 	fh.add_child(fo)
 	hud.settings_box.add_child(fh)
+	var gh := HBoxContainer.new()
+	gh.add_child(S.label(T.t("set_graphics"), 14, S.TEXT, "medium"))
+	var go := OptionButton.new()
+	for k in preload("res://scripts/graphics.gd").PRESETS:
+		go.add_item(T.t("gfx_" + k))
+		go.set_item_metadata(go.item_count - 1, k)
+		if str(hud.game.settings.get("graphics", "high")) == k:
+			go.select(go.item_count - 1)
+	go.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	go.item_selected.connect(func(i): hud.game.apply_setting("graphics", go.get_item_metadata(i)))
+	gh.add_child(go)
+	hud.settings_box.add_child(gh)
 	var sh := HBoxContainer.new()
 	sh.add_child(S.label(T.t("set_cam_speed"), 14, S.TEXT, "medium"))
 	var sl := HSlider.new()

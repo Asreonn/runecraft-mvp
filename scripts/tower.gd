@@ -4,7 +4,11 @@ extends Node3D
 
 const Towers := preload("res://scripts/towers.gd")
 const GLB := preload("res://scripts/glb.gd")
-const RUNE_Y := 2.05
+## View only (user, 2026-11-08: "towers and runes are far too big next to the enemies"): the tower model and its rune
+## orbit are drawn at ×0.72. Simulation never reads it: projectile flight time still uses SIM_RUNE_Y.
+const VIEW_SCALE := 0.72
+const SIM_RUNE_Y := 2.05
+const RUNE_Y := SIM_RUNE_Y * VIEW_SCALE
 const RUNE_SCALE := 0.5
 ## Lighter stone (user, 2026-11-01): every tower colour moves this far toward LIGHT_STONE. The approved tower
 ## model is unchanged; one lighter copy of its mesh (vertex colours) is made once and shared by all towers.
@@ -47,10 +51,12 @@ func setup(g, id: int, c: Vector2i) -> void:
 	tid = id
 	cell = c
 	model = GLB.instance("units/tower.glb")
+	model.scale = Vector3.ONE * VIEW_SCALE
 	add_child(model)
 	_lighten(model)
 	orbit = Node3D.new()
 	orbit.position.y = RUNE_Y
+	orbit.scale = Vector3.ONE * VIEW_SCALE      # rune, donor runes and the +N tag together
 	add_child(orbit)
 	bob = float(id) * 1.3
 
@@ -79,10 +85,10 @@ static func _lighten(root: Node) -> void:
 
 ## Build animation in real time (independent of game speed / pause): rises from the cell with a squash.
 func pop_in() -> void:
-	model.scale = Vector3(1.25, 0.05, 1.25)
+	model.scale = Vector3(1.25, 0.05, 1.25) * VIEW_SCALE
 	var tw := create_tween()
-	tw.tween_property(model, "scale", Vector3(0.9, 1.15, 0.9), 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	tw.tween_property(model, "scale", Vector3.ONE, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(model, "scale", Vector3(0.9, 1.15, 0.9) * VIEW_SCALE, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.tween_property(model, "scale", Vector3.ONE * VIEW_SCALE, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
 ## While a rune is dragged over this tower, its own rune hides so the incoming one reads clearly.
@@ -228,7 +234,10 @@ func _process(dt: float) -> void:
 ## (cell-centre distance <= range), exactly the squares shown by the range overlay.
 func in_range() -> Array:
 	var r := range_tiles() + 0.01
-	var es: Array = game.combat.alive().filter(func(e): return Vector2(e.cell() - cell).length() <= r and game.cell_visible(e.cell()))
+	# True radius from the tower's cell centre to the enemy's actual position (user, 2026-11-08, stage 2: ranges are
+	# circles, not cell discs). Fog visibility still uses the enemy's cell.
+	var c := Vector2(cell)
+	var es: Array = game.combat.alive().filter(func(e): return Vector2(e.global_position.x * 0.5, -e.global_position.z * 0.5).distance_to(c) <= r and game.cell_visible(e.cell()))
 	es.sort_custom(func(a, b): return a.s > b.s if a.s != b.s else a.eid < b.eid)
 	return es
 
@@ -382,7 +391,7 @@ func _fire(t) -> void:
 		var tt = instance_from_id(tid)
 		if is_instance_valid(self) and g == rune_gen and tt != null and tt.alive and not tt.leaked:
 			game.combat.run_event(ops, tt, tt.tile_pos(), ctx)
-	)
+	, global_position + Vector3(0, SIM_RUNE_Y, 0))
 
 
 func _meteor(t) -> void:
