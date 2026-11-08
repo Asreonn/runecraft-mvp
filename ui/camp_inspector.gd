@@ -1,34 +1,74 @@
 extends VBoxContainer
-## Camp/enemy content inside the existing bottom-left tower card; one frame, mutually exclusive bodies.
+## Camp / enemy inspector inside the shared bottom-left card (Penpot "07 Structures v16" S8 / S9).
+## Enemy: portrait slot, name, health + shield bars, two-column stats, status slots (icon, live count).
+## Camp: name, wave stones (spent grey / left gold), army as inventory slots with ×count; champion has the gold frame.
+## The node tree is rebuilt only when its shape changes (selection, status set, army kinds); values update in place.
 const S := preload("res://ui/style.gd")
+const V8 := preload("res://ui/style_v8.gd")
 const T := preload("res://ui/i18n.gd")
+const HW := preload("res://ui/hud_widgets.gd")
+const UISkin := preload("res://ui/skin.gd")
+const Bar := preload("res://ui/bar.gd")
 const Selection := preload("res://scripts/enemy_selection.gd")
+const Camps := preload("res://scripts/enemy_camps.gd")
+const WIDTH := 460.0
+const NARROW := 356.0
+## families without their own status glyph borrow the nearest ability glyph
+const STATUS_ICON := {"frozen": "icon_ab_freeze", "trailing": "icon_ab_fire_trail", "support_buff": "icon_ab_stone_skin", "static": "icon_st_charge", "ramp": "icon_ab_intensity"}
+
 var game
 var title: Label
-var detail: Label
 var scroll: ScrollContainer
+var detail: VBoxContainer
+var portrait: Control
+var bars: VBoxContainer
+var hp_bar
+var shield_bar
+var pips: HBoxContainer
+var _labels: Dictionary = {}
 var _signature := ""
+var _shape := ""
+
 
 func setup(g) -> void:
 	game = g
 	name = "WorldInspectorContent"
-	add_theme_constant_override("separation", 8)
+	add_theme_constant_override("separation", 12)
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", 14)
+	add_child(head)
+	portrait = _slot("icon_enemy", 64, "slot15_frame_normal")
+	head.add_child(portrait)
+	var col := VBoxContainer.new()
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	col.alignment = BoxContainer.ALIGNMENT_CENTER
+	col.add_theme_constant_override("separation", 6)
+	head.add_child(col)
 	title = S.label("", 22, S.TRIM_LIGHT, "head")
 	title.clip_text = true
 	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	add_child(title)
+	col.add_child(title)
+	bars = VBoxContainer.new()
+	bars.add_theme_constant_override("separation", 4)
+	col.add_child(bars)
+	hp_bar = Bar.new("hp", Vector2(0, 20))
+	bars.add_child(hp_bar)
+	shield_bar = Bar.new("mana", Vector2(0, 12))
+	bars.add_child(shield_bar)
+	pips = HBoxContainer.new()
+	pips.add_theme_constant_override("separation", 6)
+	col.add_child(pips)
 	scroll = ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	add_child(scroll)
-	# Readable at a glance (user, 2026-11-08: "not readable, the spacing is tiring"): one line per value, bright
-	# text, a gap only between groups (stats / army or statuses), so a camp or enemy fits without scrolling.
-	detail = S.label("", 17, S.TEXT)
-	detail.add_theme_constant_override("line_spacing", 3)
-	detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	detail = VBoxContainer.new()
+	detail.name = "InspectorBody"
 	detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	detail.add_theme_constant_override("separation", 12)
 	scroll.add_child(detail)
 	visible = false
+
 
 func refresh() -> void:
 	var enemy = game.selected_enemy
@@ -47,43 +87,103 @@ func refresh() -> void:
 		game.hud.tower_card.remove_meta("intro_tween")
 		game.hud.tower_card.modulate.a = 1.0
 		game.hud.tower_card.offset_bottom = -24.0
-	# Keep the existing frame and bottom-left anchor; taller text bodies scroll within its safe interior.
+	# Same bottom-left anchor; camp/enemy use the wider S8/S9 frame, the tower card keeps its own width.
 	game.hud.tower_card.offset_top = -324.0 if visible else -206.0
+	game.hud.tower_card.offset_right = 24.0 + (WIDTH if visible else NARROW - 24.0)
 	if not visible:
 		_signature = ""
+		_shape = ""
 		title.text = ""
-		detail.text = ""
+		_clear()
 		return
-	var heading: String
-	var text: String
-	var identity: String
-	if is_instance_valid(enemy):
-		heading = T.t("inspect_enemy_" + str(enemy.kind))
-		text = _enemy_text(enemy)
-		identity = "enemy:%d" % enemy.eid
-	else:
-		var row: Dictionary = game.camps.inspect(game.selected_camp)
-		heading = str(row.name)
-		var lines := [T.t("camp_wave_next" if game.wave_state == "build" else "camp_wave", {"n": row.wave}),
-			T.t("camp_" + str(row.status)), T.t("camp_waves_left", {"n": row.waves_left}), ""]
-		for kind in row.counts:
-			lines.append(T.t("camp_kind_" + kind) + "  " + str(row.counts[kind]))
-		lines.append(T.t("camp_total", {"n": row.total}))
-		lines.append(T.t("camp_next", {"name": row.next}))
-		text = "\n".join(lines)
-		identity = "camp:%d" % game.selected_camp
-	if _signature != identity:
-		scroll.scroll_vertical = 0
+	var identity: String = ("enemy:%d" % enemy.eid) if is_instance_valid(enemy) else ("camp:%d" % game.selected_camp)
+	if _signature != identity: scroll.scroll_vertical = 0
 	_signature = identity
-	if title.text != heading: title.text = heading
-	if detail.text != text: detail.text = text
+	if is_instance_valid(enemy): _enemy(enemy)
+	else:
+		_camp(game.camps.inspect(game.selected_camp))
+		# the army never scrolls: the card hugs its rows instead of leaving an empty well
+		var h := get_combined_minimum_size().y - scroll.get_combined_minimum_size().y + detail.get_combined_minimum_size().y + 48.0
+		game.hud.tower_card.offset_top = -24.0 - clampf(ceilf(h), 160.0, 300.0)
 
-func _enemy_text(e) -> String:
-	var lines := [T.t("inspect_hp", {"hp": "%.1f" % maxf(0.0, e.hp), "max": "%.1f" % e.max_hp}),
-		T.t("inspect_armor", {"n": "%.0f" % (e.effective_armor() * 100.0)}),
-		T.t("inspect_shield", {"hp": "%.1f" % maxf(0.0, e.shield), "max": "%.1f" % e.max_shield}),
-		T.t("inspect_speed", {"n": "%.2f" % (e.base_speed * e.speed_factor(game.now))}),
-		T.t("inspect_resist", {"n": "%.0f" % (e.effective_control_resist() * 100.0)})]
+
+## Every visible word of the inspector, including the status slots' names (their tooltips) — for content checks.
+func text() -> String:
+	var parts: Array[String] = [title.text]
+	for node in _all(self):
+		if node == title or not node.is_visible_in_tree(): continue
+		if node is Label: parts.append(node.text)
+		elif node is Control and not (node as Control).tooltip_text.is_empty(): parts.append((node as Control).tooltip_text)
+	return "\n".join(parts)
+
+
+func labels() -> Array[Label]:
+	var out: Array[Label] = []
+	for node in _all(detail):
+		if node is Label: out.append(node)
+	return out
+
+
+# ------------------------------------------------------------------ enemy (S8)
+
+func _enemy(e) -> void:
+	var active := _statuses(e)
+	var families: Array = active.keys()
+	families.sort()
+	var extra := _extra_lines(e)
+	var shape := "enemy|%s|%s|%d|%d" % [e.kind, ",".join(families), int(e.max_shield > 0.0), extra.size()]
+	if shape != _shape:
+		_shape = shape
+		_clear()
+		portrait.visible = true
+		bars.visible = true
+		pips.visible = false
+		var grid := _stat_grid(["hp", "armor", "speed", "resist"] + (["shield"] if e.max_shield > 0.0 else []))
+		detail.add_child(grid)
+		if not families.is_empty():
+			var flow := HFlowContainer.new()
+			flow.add_theme_constant_override("h_separation", 8)
+			flow.add_theme_constant_override("v_separation", 8)
+			detail.add_child(flow)
+			for family: String in families:
+				var slot := _slot(_status_icon(family), 48, "slot15_frame_normal")
+				var n := S.label("", 12, S.TEXT, "bold")
+				n.add_theme_constant_override("outline_size", 4)
+				n.add_theme_color_override("font_outline_color", Color(0.05, 0.05, 0.06, 0.95))
+				n.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+				n.position = Vector2(2, 28); n.size = Vector2(42, 18)
+				slot.add_child(n)
+				slot.mouse_filter = Control.MOUSE_FILTER_STOP
+				flow.add_child(slot)
+				_labels["st:" + family] = [slot, n]
+		for i in extra.size():
+			var line := S.label("", 14, V8.DIM)
+			line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			line.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			detail.add_child(line)
+			_labels["extra%d" % i] = line
+	var heading := T.t("inspect_enemy_" + str(e.kind))
+	if title.text != heading: title.text = heading
+	hp_bar.value = clampf(e.hp / maxf(1.0, e.max_hp), 0.0, 1.0); hp_bar.queue_redraw()
+	shield_bar.visible = e.max_shield > 0.0
+	shield_bar.value = clampf(e.shield / maxf(1.0, e.max_shield), 0.0, 1.0); shield_bar.queue_redraw()
+	_put("hp", "%.0f / %.0f" % [maxf(0.0, e.hp), e.max_hp])
+	_put("armor", "%" + "%.0f" % (e.effective_armor() * 100.0))
+	_put("speed", "%.2f" % (e.base_speed * e.speed_factor(game.now)))
+	_put("resist", "%" + "%.0f" % (e.effective_control_resist() * 100.0))
+	if e.max_shield > 0.0: _put("shield", "%.0f / %.0f" % [maxf(0.0, e.shield), e.max_shield])
+	for family: String in families:
+		var pair: Array = _labels["st:" + family]
+		var a: Dictionary = active[family]
+		var line := T.t("inspect_status_line", {"name": T.t("inspect_status_" + family) if T.has("inspect_status_" + family) else family, "n": a.stacks, "seconds": "%.1f" % a.left})
+		if pair[0].tooltip_text != line: pair[0].tooltip_text = line
+		var count: String = ("×%d" % a.stacks) if int(a.stacks) > 1 else ("%.0f" % ceilf(a.left))
+		if pair[1].text != count: pair[1].text = count
+	for i in extra.size():
+		if _labels["extra%d" % i].text != extra[i]: _labels["extra%d" % i].text = extra[i]
+
+
+func _statuses(e) -> Dictionary:
 	var active := {}
 	for key in e.st:
 		var status: Dictionary = e.st[key]
@@ -94,21 +194,126 @@ func _enemy_text(e) -> String:
 		active[family].stacks += int(status.get("stacks", status.get("int", 1)))
 	if e.frozen_until > game.now: active["frozen"] = {"left": e.frozen_until - game.now, "stacks": 1}
 	if e.stun_until > game.now: active["stun"] = {"left": e.stun_until - game.now, "stacks": 1}
-	lines.append("")
-	lines.append(T.t("inspect_statuses"))
-	var families: Array = active.keys()
-	families.sort()
-	for family: String in families:
-		lines.append(T.t("inspect_status_line", {"name": T.t("inspect_status_" + family) if T.has("inspect_status_" + family) else family,
-			"n": active[family].stacks, "seconds": "%.1f" % active[family].left}))
-	if active.is_empty(): lines.append(T.t("inspect_none"))
-	if e.haste > 0.0: lines.append(T.t("inspect_haste", {"n": "%.0f" % (e.haste * 100.0)}))
+	return active
+
+
+## What this enemy does to others (haste taken, aura, support) — real numbers, no hints.
+func _extra_lines(e) -> Array[String]:
+	var out: Array[String] = []
+	if e.haste > 0.0: out.append(T.t("inspect_haste", {"n": "%.0f" % (e.haste * 100.0)}))
 	if not e.aura.is_empty():
-		lines.append(T.t("inspect_aura", {"radius": "%.1f" % float(e.aura.get("radius", 0.0)), "n": "%.0f" % (float(e.aura.get("haste", 0.0)) * 100.0)}))
+		out.append(T.t("inspect_aura", {"radius": "%.1f" % float(e.aura.get("radius", 0.0)), "n": "%.0f" % (float(e.aura.get("haste", 0.0)) * 100.0)}))
 	if not e.support.is_empty():
-		lines.append(T.t("inspect_support", {"radius": "%.1f" % float(e.support.get("radius", 0.0)), "period": "%.1f" % float(e.support.get("period", 0.0)),
+		out.append(T.t("inspect_support", {"radius": "%.1f" % float(e.support.get("radius", 0.0)), "period": "%.1f" % float(e.support.get("period", 0.0)),
 			"heal": "%.0f" % (float(e.support.get("heal_fraction", 0.0)) * 100.0), "flat": "%.1f" % float(e.support.get("heal_flat", 0.0)),
 			"cleanse": "%.0f" % (float(e.support.get("status_shorten", 0.0)) * 100.0)}))
-		lines.append(T.t("inspect_support_buff", {"armor": "%.0f" % (float(e.support.get("armor_up", 0.0)) * 100.0),
+		out.append(T.t("inspect_support_buff", {"armor": "%.0f" % (float(e.support.get("armor_up", 0.0)) * 100.0),
 			"resist": "%.0f" % (float(e.support.get("control_resist_up", 0.0)) * 100.0), "seconds": "%.1f" % float(e.support.get("buff_duration", 0.0))}))
-	return "\n".join(lines)
+	return out
+
+
+func _stat_grid(keys: Array) -> GridContainer:
+	var grid := GridContainer.new()
+	grid.columns = 4
+	grid.add_theme_constant_override("h_separation", 14)
+	grid.add_theme_constant_override("v_separation", 6)
+	for key: String in keys:
+		var name_label := S.label(T.t("inspect_l_" + key), 14, V8.DIM)
+		grid.add_child(name_label)
+		var value := S.label("", 17, S.TEXT)
+		value.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		grid.add_child(value)
+		_labels[key] = value
+	return grid
+
+
+func _status_icon(family: String) -> String:
+	var key: String = STATUS_ICON.get(family, "icon_st_" + family)
+	return key if FileAccess.file_exists("res://assets/ui/%s.png" % key) else "icon_enemy"
+
+
+# ------------------------------------------------------------------ camp (S9)
+
+func _camp(row: Dictionary) -> void:
+	var kinds: Array = []
+	for kind in row.counts:
+		if int(row.counts[kind]) > 0: kinds.append(str(kind))
+	var shape := "camp|%s|%s" % [row.name, ",".join(kinds)]
+	if shape != _shape:
+		_shape = shape
+		_clear()
+		portrait.visible = false
+		bars.visible = false
+		pips.visible = true
+		for i in Camps.WAVES_PER_CAMP:
+			var gem := HW.tex_rect("gem15_common", Vector2(14, 14))
+			gem.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			pips.add_child(gem)
+		var state := S.label("", 14, V8.DIM)
+		pips.add_child(state)
+		_labels["state"] = state
+		var grid := GridContainer.new()
+		grid.columns = 3
+		grid.add_theme_constant_override("h_separation", 12)
+		grid.add_theme_constant_override("v_separation", 10)
+		detail.add_child(grid)
+		for kind: String in kinds:
+			var cell := HBoxContainer.new()
+			cell.add_theme_constant_override("separation", 8)
+			cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			cell.add_child(_slot("icon_enemy", 48, "slot15_frame_selected" if kind == "boss" else "slot15_frame_normal"))
+			var col := VBoxContainer.new()
+			col.add_theme_constant_override("separation", 0)
+			col.alignment = BoxContainer.ALIGNMENT_CENTER
+			col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			cell.add_child(col)
+			var kind_name := S.label(T.t("camp_kind_" + kind), 13, V8.DIM)
+			kind_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			col.add_child(kind_name)
+			var count := S.label("", 18, S.TEXT, "bold")
+			col.add_child(count)
+			_labels["kind:" + kind] = count
+			grid.add_child(cell)
+	if title.text != str(row.name): title.text = str(row.name)
+	var spent := Camps.WAVES_PER_CAMP - int(row.waves_left)
+	for i in Camps.WAVES_PER_CAMP:
+		var gem: TextureRect = pips.get_child(i)
+		gem.texture = UISkin.tex("gem15_common" if i < spent else "gem15_legendary")
+		gem.modulate = Color(1, 1, 1, 0.55) if i < spent else Color.WHITE
+	_put("state", T.t("camp_waves_n", {"n": int(row.waves_left)}) + " · " + T.t("camp_" + str(row.status)))
+	for kind: String in kinds:
+		_put("kind:" + kind, "×%d" % int(row.counts[kind]))
+
+
+# ------------------------------------------------------------------ helpers
+
+func _slot(icon: String, px: int, frame: String) -> Control:
+	var slot := Control.new()
+	slot.custom_minimum_size = Vector2(px, px)
+	slot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	for part: Array in [["slot15_bg", 0.0, px], [icon, px * 0.18, px * 0.64], [frame, 0.0, px]]:
+		var t := HW.tex_rect(part[0], Vector2(part[2], part[2]))
+		t.position = Vector2(part[1], part[1])
+		slot.add_child(t)
+	return slot
+
+
+func _put(key: String, value: String) -> void:
+	var l: Label = _labels.get(key)
+	if l != null and l.text != value: l.text = value
+
+
+func _clear() -> void:
+	_labels.clear()
+	for child in detail.get_children():
+		detail.remove_child(child)
+		child.queue_free()
+	for child in pips.get_children():
+		pips.remove_child(child)
+		child.queue_free()
+
+
+func _all(root: Node) -> Array:
+	var out := [root]
+	for child in root.get_children(): out.append_array(_all(child))
+	return out

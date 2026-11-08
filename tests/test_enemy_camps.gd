@@ -55,9 +55,10 @@ func run(g, t) -> void:
 			var row: Dictionary = camps.inspect(0)
 			var panel = g.hud.camp_inspector
 			var content: bool = panel.visible and panel.title.text == row.name
-			for kind in row.counts: content = content and panel.detail.text.contains(T.t("camp_kind_" + kind))
-			content = content and panel.detail.text.contains(T.t("camp_" + mode)) and panel.detail.text.contains(T.t("camp_total", {"n": row.total}))
-			t.check(content and panel.detail.text.contains(T.t("camp_waves_left", {"n": row.waves_left})) and panel.detail.text.contains(row.next), lang + " inspector: " + mode)
+			for kind in row.counts:
+				if int(row.counts[kind]) > 0: content = content and panel.text().contains(T.t("camp_kind_" + kind)) and panel.text().contains("×%d" % int(row.counts[kind]))
+			content = content and panel.text().contains(T.t("camp_" + mode))
+			t.check(content and panel.text().contains(T.t("camp_waves_n", {"n": row.waves_left})), lang + " inspector: " + mode)
 	T.load_lang(language)
 	camps.preview(1)
 	var panel = g.hud.camp_inspector

@@ -13,8 +13,8 @@ func run(g, t) -> void:
 	g.select_camp(0)
 	g.hud.refresh()
 	t.check(panel.visible and card.visible and not g.hud.card_ui.content.visible and panel.get_parent() == g.hud.card_ui.margin, "camp replaces tower content within the same frame")
-	t.check(panel.title.text == T.t("camp_name", {"n": 1}) and panel.detail.text.contains(T.t("camp_kind_boss")), "camp number, boss and army shown")
-	t.check(panel.detail.text.contains(T.t("camp_waves_left", {"n": g.camps.inspect(0).waves_left})), "remaining camp waves shown")
+	t.check(panel.title.text == T.t("camp_name", {"n": 1}) and panel.text().contains(T.t("camp_kind_boss")), "camp number, boss and army shown")
+	t.check(panel.text().contains(T.t("camp_waves_n", {"n": g.camps.inspect(0).waves_left})), "remaining camp waves shown")
 	g._spawn("shielded", g.camps.camps[0].s)
 	var enemy = g.enemies.back()
 	var cell: Vector2i = enemy.cell()
@@ -47,18 +47,18 @@ func run(g, t) -> void:
 		enemy.stun_until = g.now + 1.0
 		g.hud._update_live(0.0)
 		t.check(panel.visible and card.visible and not g.hud.card_ui.content.visible and panel.title.text == T.t("inspect_enemy_shielded"), lang + " enemy replaces content")
-		t.check(panel.detail.text.contains(T.t("inspect_hp", {"hp": "37.2", "max": "100.0"})) and panel.detail.text.contains(T.t("inspect_shield", {"hp": "12.5", "max": "50.0"})), lang + " live health/shield pools")
-		t.check(panel.detail.text.contains(T.t("inspect_armor", {"n": "25"})) and panel.detail.text.contains(T.t("inspect_resist", {"n": "30"})) and panel.detail.text.contains(T.t("inspect_speed", {"n": "0.00"})), lang + " effective armor/resistance and frozen speed")
+		t.check(panel.text().contains("37 / 100") and panel.text().contains("12 / 50") and is_equal_approx(panel.hp_bar.value, 0.3725) and is_equal_approx(panel.shield_bar.value, 0.25), lang + " live health/shield pools")
+		t.check(panel._labels.armor.text == "%25" and panel._labels.resist.text == "%30" and panel._labels.speed.text == "0.00", lang + " effective armor/resistance and frozen speed")
 		for status in ["burn", "poison", "cold", "wet", "slow", "shred", "support_buff", "frozen", "stun", "trailing"]:
-			t.check(panel.detail.text.contains(T.t("inspect_status_" + status)), lang + " active " + status)
-		t.check(not panel.detail.text.contains(T.t("inspect_status_blind")), lang + " expired status excluded")
+			t.check(panel.text().contains(T.t("inspect_status_" + status)), lang + " active " + status)
+		t.check(not panel.text().contains(T.t("inspect_status_blind")), lang + " expired status excluded")
 		enemy.hp = 22.0; enemy.shield = 0.0; enemy.st.clear(); enemy.frozen_until = -1.0; enemy.stun_until = -1.0
 		g.hud._update_live(0.0)
-		t.check(panel.detail.text.contains(T.t("inspect_hp", {"hp": "22.0", "max": "100.0"})) and panel.detail.text.contains(T.t("inspect_speed", {"n": "1.10"})) and panel.detail.text.contains(T.t("inspect_none")), lang + " live damage, thaw and status expiry without changed signal")
+		t.check(panel.text().contains("22 / 100") and panel._labels.speed.text == "1.10" and not panel.text().contains(T.t("inspect_status_burn")), lang + " live damage, thaw and status expiry without changed signal")
 		enemy.aura = {"haste": 0.2, "radius": 3.0}
 		enemy.support = {"period": 4.0, "radius": 3.0, "heal_fraction": 0.1, "armor_up": 0.1, "control_resist_up": 0.12}
 		g.hud._update_live(0.0)
-		t.check(panel.detail.text.contains(T.t("inspect_aura", {"n": "20", "radius": "3.0"})) and panel.detail.text.contains(T.t("inspect_support_buff", {"armor": "10", "resist": "12", "seconds": "0.0"})), lang + " aura and support shown")
+		t.check(panel.text().contains(T.t("inspect_aura", {"n": "20", "radius": "3.0"})) and panel.text().contains(T.t("inspect_support_buff", {"armor": "10", "resist": "12", "seconds": "0.0"})), lang + " aura and support shown")
 		enemy.aura = {}; enemy.support = {}
 	T.load_lang(language)
 	g.select_tower(tower); g.hud.refresh()
@@ -75,7 +75,7 @@ func run(g, t) -> void:
 	t.check(g.selected_enemy == null and not card.visible and not g.hud.menu_open, "Escape clears enemy before opening menu")
 	g.select_enemy(enemy); enemy.leaked = true
 	g.hud._update_live(0.0)
-	t.check(g.selected_enemy == null and not card.visible and panel.detail.text.is_empty(), "leak clears live inspector")
+	t.check(g.selected_enemy == null and not card.visible and panel.title.text.is_empty() and panel.detail.get_child_count() == 0, "leak clears live inspector")
 	enemy.leaked = false; g.select_enemy(enemy); enemy.alive = false
 	g._cleanup_dead(); g.hud.refresh()
 	t.check(g.selected_enemy == null and not card.visible, "death cleanup clears selection immediately")

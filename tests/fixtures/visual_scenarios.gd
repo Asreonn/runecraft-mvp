@@ -124,12 +124,12 @@ static func inspectors(g, t, shot: Callable = Callable()) -> void:
 	g.hud.refresh()
 	await settle(t)
 	t.check(g.selected_enemy == enemy and g.selected_camp == -1 and g.enemies.size() >= 36, "world click switches camp to enemy in a crowd")
-	t.check(cp.detail.text.contains(T.t("inspect_status_burn")), "selected enemy has live burn status")
+	t.check(cp.text().contains(T.t("inspect_status_burn")), "selected enemy has live burn status")
 	await inspector_frame(g, t, "enemy_crowd", shot)
-	var old_text: String = cp.detail.text
+	var old_text: String = cp.text()
 	enemy.hp *= 0.5
 	g.hud._update_live(0.0)
-	t.check(old_text != cp.detail.text, "inspector health updates live")
+	t.check(old_text != cp.text(), "inspector health updates live")
 	await inspector_frame(g, t, "enemy_damaged", shot)
 	g.select_tower(null)
 	g.hud.refresh()
@@ -139,7 +139,7 @@ static func inspector_frame(g, t, name: String, shot: Callable) -> void:
 	var frame: Rect2 = g.hud.tower_card.get_global_rect()
 	t.check(g.hud.ui_rect().encloses(frame) and frame.encloses(cp.scroll.get_global_rect()), name + " inspector frame and scroll fit screen")
 	t.check(frame.encloses(cp.title.get_global_rect()) and cp.title.get_visible_line_count() == cp.title.get_line_count(), name + " heading fits")
-	t.check(cp.detail.get_visible_line_count() == cp.detail.get_line_count() and cp.detail.size.x <= cp.scroll.size.x, name + " body wraps without label truncation")
+	t.check(cp.labels().all(func(l: Label) -> bool: return l.get_visible_line_count() == l.get_line_count()) and cp.detail.size.x <= cp.scroll.size.x, name + " body wraps without label truncation")
 	if shot.is_valid(): await shot.call("inspect_" + name)
 	cp.scroll.scroll_vertical = 100000
 	await settle(t)
