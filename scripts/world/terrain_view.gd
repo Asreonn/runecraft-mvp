@@ -67,6 +67,7 @@ func setup(m: Dictionary, vis: RefCounted) -> void:
 		_add(t.cell, "tiles/%s.glb" % t.id, Transform3D(Basis(Vector3.UP, t.rot * PI * 0.5), WB.cell_to_world(t.cell)), false)
 	for p in m.props + m.get("apron_props", []):
 		_add(p.cell, "props/%s.glb" % p.id, WB.prop_xform(p), not p.large)
+	_detail(m)
 	_vis.take_dirty_chunks("terrain")      # register
 	for k in _vis.chunks():
 		_rebuild(k)
@@ -91,6 +92,7 @@ func _populate_staged(m: Dictionary) -> void:
 			_record_setup_slice(started, "props")
 			await get_tree().process_frame
 			started = Time.get_ticks_usec()
+	_detail(m)
 	_record_setup_slice(started, "populate_tail")
 	await get_tree().process_frame
 	# Prepare BEFORE the first chunk, sharing the transition's frame budget.
@@ -103,6 +105,75 @@ func _populate_staged(m: Dictionary) -> void:
 		await get_tree().process_frame
 		started = Time.get_ticks_usec()
 	ready_for_play = true
+
+
+## View-only ground detail (user 2026-11-08: "map çok boş, yollar çok düz"): grass tufts, tiny flowers and
+## clover on open grass, tufts and pebbles along path edges, reeds on river banks. Deterministic per cell,
+## never in map data/saves; registered as small decor so building a tower clears its cell like any clump.
+const DETAIL_GRASS := [["deco_grass_tiny", 0.8, 1.25, 10], ["deco_flower_tiny_yellow", 1.0, 1.4, 3], ["deco_flower_tiny_white", 1.0, 1.4, 3],
+	["deco_flower_clover_white", 0.38, 0.5, 1], ["deco_flower_clover_red", 0.38, 0.5, 1], ["deco_flower_clover_blue", 0.38, 0.5, 1]]
+const N4 := [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
+
+func _detail(m: Dictionary) -> void:
+	if OS.get_environment("RC_NO_DETAIL") != "": return     # perf probes: measure the bare terrain
+	var kind := {}
+	var level := {}
+	for t in m.tiles + m.get("apron_tiles", []):
+		var id := str(t.id)
+		kind[t.cell] = "grass" if id.begins_with("grass") or id.begins_with("plateau_grass") else ("path" if id.begins_with("path") else ("river" if id.begins_with("river") else "other"))
+		level[t.cell] = int(t.get("level", 0))
+	var keep_out := {}
+	var castle = m.get("castle", null)
+	var anchors: Array = [castle] if castle is Vector2i else []
+	for poi in m.get("pois", []): anchors.append(poi.cell)
+	for a: Vector2i in anchors:
+		for dy in range(-2, 3):
+			for dx in range(-2, 3): keep_out[a + Vector2i(dx, dy)] = true
+	var weights: Array = DETAIL_GRASS.map(func(d): return float(d[3]))
+	var total: float = weights.reduce(func(a, b): return a + b, 0.0)
+	for c: Vector2i in kind:
+		if keep_out.has(c) or kind[c] in ["other", "river"]: continue
+		var crowded := false
+		for e in _cells.get(c, []):
+			if (e[0] as String).begins_with("props/") and not e[2]: crowded = true   # a tree / rock already fills it
+		if crowded: continue
+		var rng := RandomNumberGenerator.new()
+		rng.seed = hash([c.x, c.y, 5113])
+		var items: Array = []
+		if kind[c] == "grass":
+			for i in rng.randi_range(1, 4):
+				var r := rng.randf() * total
+				var pick: Array = DETAIL_GRASS[0]
+				for d: Array in DETAIL_GRASS:
+					r -= float(d[3])
+					if r <= 0.0: pick = d; break
+				items.append([pick[0], Vector2(rng.randf_range(6, 44), rng.randf_range(6, 44)), rng.randf_range(pick[1], pick[2])])
+			# now and then a bigger accent so open lawns are not empty
+			var accent := rng.randf()
+			if accent < 0.05: items.append(["deco_bush_single", Vector2(rng.randf_range(14, 36), rng.randf_range(14, 36)), rng.randf_range(0.6, 0.8)])
+			elif accent < 0.08: items.append(["deco_stone_pair", Vector2(rng.randf_range(14, 36), rng.randf_range(14, 36)), rng.randf_range(0.5, 0.7)])
+			elif accent < 0.095: items.append(["deco_log_short", Vector2(rng.randf_range(16, 34), rng.randf_range(16, 34)), rng.randf_range(0.6, 0.8)])
+			for n: Vector2i in N4:
+				if kind.get(c + n, "") == "river" and rng.randf() < 0.55:
+					items.append(["deco_reeds", _edge_point(n, rng, 6.0), rng.randf_range(0.7, 1.0)])
+		else:
+			# path: soft grass creeping in from the verges, a few pebbles on the dirt
+			for n: Vector2i in N4:
+				if kind.get(c + n, "") == "grass" and rng.randf() < 0.7:
+					items.append(["deco_grass_tiny", _edge_point(n, rng, 3.0), rng.randf_range(0.7, 1.05)])
+			for i in rng.randi_range(0, 2):
+				items.append(["deco_stone_pair", Vector2(rng.randf_range(10, 40), rng.randf_range(10, 40)), rng.randf_range(0.22, 0.32)])
+		for it: Array in items:
+			var p := {"cell": c, "anchor": Vector2i.ZERO, "foot": Vector2i.ONE, "center": it[1], "yaw": rng.randf() * TAU, "scale": it[2], "level": level[c]}
+			_add(c, "props/%s.glb" % it[0], WB.prop_xform(p), true)
+
+
+## A tile-local point (voxels, 0..50) a few voxels inside the edge that faces neighbour `n`.
+func _edge_point(n: Vector2i, rng: RandomNumberGenerator, inset: float) -> Vector2:
+	var along := rng.randf_range(8, 42)
+	# tile-local +x faces cell.x + 1 and tile-local +y faces cell.y + 1 (see WB.prop_position)
+	if n.x != 0: return Vector2(50.0 - inset if n.x > 0 else inset, along)
+	return Vector2(along, 50.0 - inset if n.y > 0 else inset)
 
 
 func _add(c: Vector2i, rel: String, xf: Transform3D, small: bool) -> void:
