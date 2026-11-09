@@ -1,0 +1,13 @@
+{
+  "output": "assets/vfx/vfx_noise.png",
+  "size": 256,
+  "seed": 20261108,
+  "generator": "production/vfx/make_vfx_noise.py",
+  "channels": {
+    "r": "fbm 4x4 5 oct",
+    "g": "worley 8x8 inverted",
+    "b": "fbm 2x8 4 oct",
+    "a": "fbm 16x16 3 oct"
+  },
+  "sha256": "8895e4a6c7578a2ab393a4028da16133f70a0948a5807ef833e9fb1c5543f11d"
+}

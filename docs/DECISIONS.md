@@ -1256,3 +1256,15 @@ Son kaynak: Godot **14.120/14.120**, D6 dosyası **54/54**; Python **281 birim
 HP ölçek paritesi **15/15**, standart/kabul monotonluğu **1.612 eklemede 0 ihlal**.
 Gerçek sandbox smoke ve layout geçti. GPU/rendered yapılmadı; import yalnız
 editör TCP soketi nedeniyle rc=1: görevde tanımlanan açık host kapılarıdır.
+
+### VFX overhaul — görsel sistem ve boyut kuralı (08 Kasım, görev kopyası `work/vfx_overhaul`)
+
+**Uygulama adayı; GPU görsel onayı kullanıcıda.** Bütün savaş VFX'i veri odaklı bir kite taşındı
+(`docs/VFX_ARCHITECTURE.md`): `scripts/vfx.gd` aynı API'yi korur; mover'lar ve oyun geri çağrıları aynı zamanda bir
+kez çalışır; `combat.gd` değişmedi; durum/kalkan/aura/destek/doğuş/kale görselleri salt-okur `vfx_monitor` ile
+çizilir. Kozmetik kapalı / low / ultra ile savaş izi aynıdır (`tests/test_vfx_system.gd`).
+
+**Öneri (karar değil):** AN10 boyut kuralı ×1,6 çizili gövdeye göre yeniden ölçülür. Durum görselleri çizili gövde
++ 0,03 içinde kalır; tek hedef **vuruş** geri bildirimi çizili gövde × 1,75 + 0,03'e kadar büyüyebilir
+(`budget.target_extent_scale`; 1,0 eski sıkı sınırdır). Eski "AN10 öncesi tabandan küçük" kontrolü ×1,0 gövdeyi
+ölçtüğü için kaldırıldı. Python referansı etkilenmez (VFX yalnız Godot'tadır).

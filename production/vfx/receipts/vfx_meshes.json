@@ -1,0 +1,42 @@
+{
+  "blender": "5.2.3 LTS",
+  "generator": "production/vfx/blender/make_vfx_meshes.py",
+  "seed": 1108,
+  "outputs": {
+    "assets/vfx/meshes/crystal.glb": {
+      "sha256": "c4725f2ee2c45dc2f07b12181a7aada93def94b3482f673c09442918ae1b3aed",
+      "verts": 8,
+      "faces": 12
+    },
+    "assets/vfx/meshes/spike.glb": {
+      "sha256": "cfab7606f39a260ceaef45bcd896430a418d666e2b2d1cb22e14a5666cd45acf",
+      "verts": 7,
+      "faces": 10
+    },
+    "assets/vfx/meshes/rock.glb": {
+      "sha256": "d1bca314d0df0d1117a5196d009b733eaa6e0e1fe8a2e541c03c6dca11c293f1",
+      "verts": 12,
+      "faces": 20
+    },
+    "assets/vfx/meshes/dome.glb": {
+      "sha256": "c8e524ecfba0a5aa5afaf43e6c16a43c5b018e6793159487309b7384e78e5e45",
+      "verts": 225,
+      "faces": 192
+    },
+    "assets/vfx/meshes/band.glb": {
+      "sha256": "323b482aac997e3ed16af4c3b313c3ab7a415b877e4d2bda856090af2f49da5a",
+      "verts": 99,
+      "faces": 64
+    },
+    "assets/vfx/meshes/swirl.glb": {
+      "sha256": "85ad1a7a7b3666b862d7691272f5214fa98a69b111e33074b8152df931e009cd",
+      "verts": 195,
+      "faces": 128
+    },
+    "assets/vfx/meshes/crescent.glb": {
+      "sha256": "d6bd6f34268abda4ba989779dec8a072a72de4f98d3a30f3fd6f90f3af03c5a9",
+      "verts": 75,
+      "faces": 48
+    }
+  }
+}

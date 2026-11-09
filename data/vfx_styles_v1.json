@@ -1,0 +1,2534 @@
+{
+ "schema": "runecraft.vfx_styles",
+ "version": 1,
+ "doc": "View-only VFX style table (docs/VFX_ARCHITECTURE.md). Godot reads it in scripts/vfx/vfx_styles.gd; no mechanic, timing or balance number lives here. Per-target sizes are in units of the struck body's drawn radius (b); area sizes in units of the true area radius (r). Particle shapes: add = glow spark ember star snow bubble drop glyph shard crackle ring; soft = smoke dust goo mist. Ground shapes: add = shock flash cracks frost splash ripples runes telegraph wave dashes hexagram; soft = scorch dustring wet shadow.",
+ "quality": {
+  "low": {
+   "particles": 0.45,
+   "status_period": 0.3,
+   "status_kinds": 1,
+   "wake": 0.35,
+   "extras": false,
+   "charge": false,
+   "capacity": 1536,
+   "soft_capacity": 384,
+   "ground_capacity": 192,
+   "trail_points": 6
+  },
+  "medium": {
+   "particles": 0.7,
+   "status_period": 0.18,
+   "status_kinds": 2,
+   "wake": 0.65,
+   "extras": false,
+   "charge": true,
+   "capacity": 2560,
+   "soft_capacity": 640,
+   "ground_capacity": 320,
+   "trail_points": 8
+  },
+  "high": {
+   "particles": 1.0,
+   "status_period": 0.12,
+   "status_kinds": 2,
+   "wake": 1.0,
+   "extras": true,
+   "charge": true,
+   "capacity": 4096,
+   "soft_capacity": 1024,
+   "ground_capacity": 448,
+   "trail_points": 10
+  },
+  "ultra": {
+   "particles": 1.35,
+   "status_period": 0.09,
+   "status_kinds": 3,
+   "wake": 1.3,
+   "extras": true,
+   "charge": true,
+   "capacity": 6144,
+   "soft_capacity": 1536,
+   "ground_capacity": 640,
+   "trail_points": 12
+  }
+ },
+ "budget": {
+  "particles_per_frame": 600,
+  "far_zoom": 30.0,
+  "far_lod": 0.6,
+  "generation_intensity": [
+   1.0,
+   0.75,
+   0.55,
+   0.4
+  ],
+  "merge_window_s": 0.09,
+  "status_onset_window_s": 0.35,
+  "target_extent_scale": 1.75,
+  "doc_target_extent_scale": "Single-target HIT feedback may reach drawn body radius x this + 0.03 (AN10 rule re-based on the drawn body; 1.0 = the old strict bound). Status auras always stay inside body + 0.03."
+ },
+ "elements": {
+  "fire": {
+   "palette": {
+    "hot": "#FFF6D2",
+    "core": "#FFB43C",
+    "mid": "#F06A24",
+    "dark": "#6B2A18",
+    "smoke": "#4A3A34",
+    "body": "#FF6E14"
+   },
+   "trail_mode": 1,
+   "head": {
+    "mesh": "sphere",
+    "mode": 7,
+    "size": 0.09,
+    "stretch": 1.9,
+    "hdr": 2.4
+   },
+   "wake": {
+    "shape": "ember",
+    "per_s": 28,
+    "life": 0.38,
+    "size": 0.07,
+    "up": 0.7,
+    "spread": 0.16,
+    "drag": 2.5,
+    "wobble": 0.02,
+    "color": "core"
+   },
+   "muzzle": [
+    {
+     "layer": "flash",
+     "shape": "star",
+     "size": 0.3,
+     "life": 0.12,
+     "color": "hot",
+     "hdr": 2.0
+    },
+    {
+     "layer": "burst",
+     "shape": "ember",
+     "n": 3,
+     "speed": 0.5,
+     "life": 0.3,
+     "size": 0.06,
+     "color": "body",
+     "up": 0.6,
+     "blend": "mix",
+     "alpha": 0.85
+    }
+   ],
+   "impact": [
+    {
+     "layer": "flash",
+     "shape": "star",
+     "size": 1.8,
+     "life": 0.208,
+     "color": "body",
+     "blend": "mix",
+     "alpha": 0.9
+    },
+    {
+     "layer": "flash",
+     "shape": "star",
+     "size": 1.15,
+     "life": 0.156,
+     "color": "hot",
+     "hdr": 2.2
+    },
+    {
+     "layer": "flash",
+     "shape": "glow",
+     "size": 1.5,
+     "life": 0.26,
+     "color": "mid",
+     "hdr": 1.0
+    },
+    {
+     "layer": "burst",
+     "shape": "ember",
+     "n": 5,
+     "speed": 1.0,
+     "life": 0.42,
+     "size": 0.42,
+     "color": "body",
+     "up": 0.9,
+     "drag": 2.0,
+     "blend": "mix",
+     "alpha": 0.95
+    },
+    {
+     "layer": "burst",
+     "shape": "ember",
+     "n": 4,
+     "speed": 0.8,
+     "life": 0.36,
+     "size": 0.3,
+     "color": "core",
+     "up": 0.9,
+     "drag": 2.0,
+     "hdr": 1.6
+    },
+    {
+     "layer": "soft",
+     "shape": "smoke",
+     "n": 2,
+     "speed": 0.2,
+     "life": 0.6,
+     "size": 0.9,
+     "color": "smoke",
+     "alpha": 0.45,
+     "up": 0.6
+    }
+   ],
+   "area": [
+    {
+     "layer": "mesh",
+     "mesh": "dome",
+     "size": 0.8,
+     "life": 0.34,
+     "mode": 2,
+     "height": 0.5,
+     "hdr": 1.3
+    },
+    {
+     "layer": "decal",
+     "shape": "shock",
+     "size": 1.0,
+     "life": 0.42,
+     "color": "body",
+     "blend": "mix",
+     "alpha": 0.75
+    },
+    {
+     "layer": "decal",
+     "shape": "shock",
+     "size": 0.92,
+     "life": 0.3,
+     "color": "hot",
+     "hdr": 0.9
+    },
+    {
+     "layer": "soft_decal",
+     "shape": "scorch",
+     "size": 0.75,
+     "life": 2.2,
+     "color": "dark",
+     "alpha": 0.55
+    },
+    {
+     "layer": "burst",
+     "shape": "ember",
+     "n": 12,
+     "speed": 1.6,
+     "life": 0.6,
+     "size": 0.1,
+     "color": "body",
+     "up": 1.2,
+     "drag": 1.6,
+     "blend": "mix",
+     "alpha": 0.85
+    },
+    {
+     "layer": "burst",
+     "shape": "ember",
+     "n": 8,
+     "speed": 1.4,
+     "life": 0.5,
+     "size": 0.08,
+     "color": "core",
+     "up": 1.2,
+     "drag": 1.6,
+     "hdr": 1.6
+    },
+    {
+     "layer": "soft",
+     "shape": "smoke",
+     "n": 5,
+     "speed": 0.5,
+     "life": 1.0,
+     "size": 0.45,
+     "color": "smoke",
+     "alpha": 0.5,
+     "up": 0.8
+    }
+   ],
+   "field": {
+    "shape": "ember",
+    "per_s": 6,
+    "life": 0.55,
+    "size": 0.08,
+    "up": 0.65,
+    "color": "core",
+    "soft": "smoke",
+    "soft_per_s": 0.8
+   },
+   "status": {
+    "shape": "ember",
+    "per_s": 9,
+    "life": 0.5,
+    "size": 0.38,
+    "up": 0.5,
+    "wobble": 0.015,
+    "color": "core"
+   },
+   "onset": [
+    {
+     "layer": "flash",
+     "shape": "glow",
+     "size": 1.3,
+     "life": 0.234,
+     "color": "body",
+     "blend": "mix",
+     "alpha": 0.6
+    }
+   ],
+   "death": "ash"
+  },
+  "ice": {
+   "palette": {
+    "hot": "#FFFFFF",
+    "core": "#D4F6FF",
+    "mid": "#7FCBEB",
+    "dark": "#4E6A82",
+    "smoke": "#DDF2FF",
+    "body": "#4FB8E8"
+   },
+   "trail_mode": 2,
+   "head": {
+    "mesh": "crystal",
+    "mode": 1,
+    "size": 0.15,
+    "stretch": 1.0,
+    "hdr": 1.8,
+    "spin": 9.0
+   },
+   "wake": {
+    "shape": "snow",
+    "per_s": 26,
+    "life": 0.45,
+    "size": 0.06,
+    "up": -0.15,
+    "spread": 0.2,
+    "drag": 3.0,
+    "wobble": 0.03,
+    "color": "core"
+   },
+   "muzzle": [
+    {
+     "layer": "flash",
+     "shape": "snow",
+     "size": 0.3,
+     "life": 0.14,
+     "color": "hot",
+     "hdr": 1.6
+    }
+   ],
+   "impact": [
+    {
+     "layer": "flash",
+     "shape": "star",
+     "size": 1.6,
+     "life": 0.182,
+     "color": "body",
+     "blend": "mix",
+     "alpha": 0.85
+    },
+    {
+     "layer": "flash",
+     "shape": "star",
+     "size": 1.0,
+     "life": 0.156,
+     "color": "hot",
+     "hdr": 1.8
+    },
+    {
+     "layer": "burst",
+     "shape": "shard",
+     "n": 6,
+     "speed": 1.1,
+     "life": 0.38,
+     "size": 0.4,
+     "color": "body",
+     "up": 0.3,
+     "gravity": -2.0,
+     "blend": "mix",
+     "alpha": 0.95
+    },
+    {
+     "layer": "burst",
+     "shape": "snow",
+     "n": 3,
+     "speed": 0.4,
+     "life": 0.55,
+     "size": 0.32,
+     "color": "hot",
+     "wobble": 0.02,
+     "hdr": 1.1
+    },
+    {
+     "layer": "decal",
+     "shape": "frost",
+     "size": 2.0,
+     "life": 0.6,
+     "color": "body",
+     "blend": "mix",
+     "alpha": 0.55
+    }
+   ],
+   "area": [
+    {
+     "layer": "decal",
+     "shape": "frost",
+     "size": 1.0,
+     "life": 0.9,
+     "color": "body",
+     "blend": "mix",
+     "alpha": 0.55
+    },
+    {
+     "layer": "decal",
+     "shape": "frost",
+     "size": 0.9,
+     "life": 0.5,
+     "color": "hot",
+     "hdr": 0.5
+    },
+    {
+     "layer": "decal",
+     "shape": "shock",
+     "size": 1.0,
+     "life": 0.4,
+     "color": "body",
+     "blend": "mix",
+     "alpha": 0.6
+    },
+    {
+     "layer": "mesh",
+     "mesh": "spikes",
+     "n": 9,
+     "size": 0.16,
+     "life": 0.85,
+     "mode": 1,
+     "blend": "mix",
+     "hdr": 1.0
+    },
+    {
+     "layer": "burst",
+     "shape": "snow",
+     "n": 12,
+     "speed": 1.4,
+     "life": 0.7,
+     "size": 0.08,
+     "color": "hot",
+     "up": 0.6,
+     "drag": 2.5,
+     "wobble": 0.03,
+     "hdr": 1.0
+    },
+    {
+     "layer": "soft",
+     "shape": "mist",
+     "n": 5,
+     "speed": 0.5,
+     "life": 1.1,
+     "size": 0.5,
+     "color": "smoke",
+     "alpha": 0.35,
+     "up": 0.15
+    }
+   ],
+   "status": {
+    "shape": "snow",
+    "per_s": 5,
+    "life": 0.7,
+    "size": 0.32,
+    "up": -0.12,
+    "wobble": 0.02,
+    "color": "core"
+   },
+   "onset": [
+    {
+     "layer": "flash",
+     "shape": "snow",
+     "size": 1.4,
+     "life": 0.26,
+     "color": "body",
+     "blend": "mix",
+     "alpha": 0.7
+    },
+    {
+     "layer": "flash",
+     "shape": "snow",
+     "size": 0.9,
+     "life": 0.195,
+     "color": "hot",
+     "hdr": 1.2
+    }
+   ],
+   "death": "shatter"
+  },
+  "electric": {
+   "palette": {
+    "hot": "#FFFFFF",
+    "core": "#E8F0FF",
+    "mid": "#A684FF",
+    "dark": "#3A2A66",
+    "smoke": "#6A5A9A",
+    "body": "#7A4CFF"
+   },
+   "trail_mode": 3,
+   "head": {
+    "mesh": "sphere",
+    "mode": 0,
+    "size": 0.07,
+    "stretch": 1.4,
+    "hdr": 3.0,
+    "flicker": true
+   },
+   "wake": {
+    "shape": "crackle",
+    "per_s": 30,
+    "life": 0.16,
+    "size": 0.05,
+    "up": 0.0,
+    "spread": 1.0,
+    "speed": 0.6,
+    "color": "mid"
+   },
+   "muzzle": [
+    {
+     "layer": "flash",
+     "shape": "star",
+     "size": 0.34,
+     "life": 0.08,
+     "color": "hot",
+     "hdr": 2.6
+    }
+   ],
+   "impact": [
+    {
+     "layer": "flash",
+     "shape": "star",
+     "size": 1.9,
+     "life": 0.156,
+     "color": "body",
+     "blend": "mix",
+     "alpha": 0.9
+    },
+    {
+     "layer": "flash",
+     "shape": "star",
+     "size": 1.2,
+     "life": 0.156,
+     "color": "hot",
+     "hdr": 2.6
+    },
+    {
+     "layer": "burst",
+     "shape": "crackle",
+     "n": 5,
+     "speed": 1.4,
+     "life": 0.16,
+     "size": 0.35,
+     "color": "body",
+     "up": 0.2,
+     "blend": "mix",
+     "alpha": 0.95
+    },
+    {
+     "layer": "burst",
+     "shape": "spark",
+     "n": 4,
+     "speed": 1.3,
+     "life": 0.22,
+     "size": 0.18,
+     "color": "core",
+     "up": 0.3,
+     "gravity": -3.0,
+     "hdr": 1.8
+    }
+   ],
+   "area": [
+    {
+     "layer": "decal",
+     "shape": "shock",
+     "size": 1.0,
+     "life": 0.3,
+     "color": "body",
+     "blend": "mix",
+     "alpha": 0.7
+    },
+    {
+     "layer": "decal",
+     "shape": "shock",
+     "size": 0.9,
+     "life": 0.22,
+     "color": "hot",
+     "hdr": 0.9
+    },
+    {
+     "layer": "arcs",
+     "n": 7,
+     "life": 0.22
+    },
+    {
+     "layer": "burst",
+     "shape": "spark",
+     "n": 12,
+     "speed": 2.6,
+     "life": 0.3,
+     "size": 0.06,
+     "color": "core",
+     "up": 0.4,
+     "gravity": -4.0,
+     "hdr": 1.6
+    },
+    {
+     "layer": "flash",
+     "shape": "glow",
+     "size": 0.8,
+     "life": 0.15,
+     "color": "body",
+     "blend": "mix",
+     "alpha": 0.5
+    }
+   ],
+   "chain": {
+    "strands": 2,
+    "forks": 2,
+    "life": 0.3,
+    "width": 0.045,
+    "contact": [
+     {
+      "layer": "flash",
+      "shape": "star",
+      "size": 1.5,
+      "life": 0.09,
+      "color": "body",
+      "blend": "mix",
+      "alpha": 0.9
+     },
+     {
+      "layer": "flash",
+      "shape": "star",
+      "size": 0.9,
+      "life": 0.07,
+      "color": "hot",
+      "hdr": 2.4
+     },
+     {
+      "layer": "burst",
+      "shape": "spark",
+      "n": 3,
+      "speed": 1.0,
+      "life": 0.18,
+      "size": 0.16,
+      "color": "core",
+      "hdr": 1.6
+     }
+    ]
+   },
+   "status": {
+    "shape": "crackle",
+    "per_s": 7,
+    "life": 0.14,
+    "size": 0.35,
+    "up": 0.0,
+    "speed": 0.4,
+    "color": "body"
+   },
+   "onset": [
+    {
+     "layer": "flash",
+     "shape": "star",
+     "size": 1.2,
+     "life": 0.156,
+     "color": "body",
+     "blend": "mix",
+     "alpha": 0.8
+    }
+   ],
+   "death": "spark"
+  },
+  "poison": {
+   "palette": {
+    "hot": "#F4FFB8",
+    "core": "#B8F25A",
+    "mid": "#6CC23A",
+    "dark": "#2E4620",
+    "smoke": "#5E8A3A",
+    "body": "#6CC832"
+   },
+   "trail_mode": 4,
+   "head": {
+    "mesh": "sphere",
+    "mode": 0,
+    "size": 0.085,
+    "stretch": 1.2,
+    "hdr": 1.7,
+    "wobble": true
+   },
+   "lob": 1.2,
+   "wake": {
+    "shape": "bubble",
+    "per_s": 22,
+    "life": 0.5,
+    "size": 0.06,
+    "up": -0.35,
+    "spread": 0.2,
+    "drag": 3.0,
+    "wobble": 0.02,
+    "color": "core"
+   },
+   "muzzle": [
+    {
+     "layer": "soft",
+     "shape": "goo",
+     "n": 2,
+     "speed": 0.3,
+     "life": 0.3,
+     "size": 0.12,
+     "up": 0.2,
+     "color": "mid",
+     "alpha": 0.8
+    }
+   ],
+   "impact": [
+    {
+     "layer": "soft",
+     "shape": "goo",
+     "n": 3,
+     "speed": 0.7,
+     "life": 0.4,
+     "size": 0.7,
+     "color": "body",
+     "alpha": 0.9,
+     "up": 0.3,
+     "gravity": -2.5
+    },
+    {
+     "layer": "flash",
+     "shape": "glow",
+     "size": 1.4,
+     "life": 0.208,
+     "color": "core",
+     "hdr": 0.9
+    },
+    {
+     "layer": "burst",
+     "shape": "bubble",
+     "n": 4,
+     "speed": 0.5,
+     "life": 0.55,
+     "size": 0.35,
+     "color": "body",
+     "up": 0.6,
+     "wobble": 0.02,
+     "blend": "mix",
+     "alpha": 0.9
+    },
+    {
+     "layer": "decal",
+     "shape": "splash",
+     "size": 2.0,
+     "life": 0.7,
+     "color": "body",
+     "blend": "mix",
+     "alpha": 0.65
+    }
+   ],
+   "area": [
+    {
+     "layer": "decal",
+     "shape": "splash",
+     "size": 1.0,
+     "life": 1.2,
+     "color": "body",
+     "blend": "mix",
+     "alpha": 0.7
+    },
+    {
+     "layer": "decal",
+     "shape": "splash",
+     "size": 0.9,
+     "life": 0.6,
+     "color": "core",
+     "hdr": 0.45
+    },
+    {
+     "layer": "soft",
+     "shape": "smoke",
+     "n": 9,
+     "speed": 0.45,
+     "life": 1.5,
+     "size": 0.6,
+     "color": "smoke",
+     "alpha": 0.5,
+     "up": 0.25
+    },
+    {
+     "layer": "soft",
+     "shape": "smoke",
+     "n": 4,
+     "speed": 0.3,
+     "life": 1.2,
+     "size": 0.45,
+     "color": "body",
+     "alpha": 0.35,
+     "up": 0.35
+    },
+    {
+     "layer": "burst",
+     "shape": "bubble",
+     "n": 10,
+     "speed": 0.9,
+     "life": 0.9,
+     "size": 0.09,
+     "color": "body",
+     "up": 0.7,
+     "wobble": 0.03,
+     "blend": "mix",
+     "alpha": 0.9
+    },
+    {
+     "layer": "burst",
+     "shape": "bubble",
+     "n": 6,
+     "speed": 0.7,
+     "life": 0.8,
+     "size": 0.08,
+     "color": "hot",
+     "up": 0.7,
+     "wobble": 0.03,
+     "hdr": 1.0
+    }
+   ],
+   "contagion": {
+    "life": 0.45,
+    "width": 0.05
+   },
+   "status": {
+    "shape": "bubble",
+    "per_s": 6,
+    "life": 0.6,
+    "size": 0.32,
+    "up": 0.35,
+    "wobble": 0.015,
+    "color": "body",
+    "stack_rate": 0.18
+   },
+   "onset": [
+    {
+     "layer": "soft",
+     "shape": "goo",
+     "n": 2,
+     "speed": 0.4,
+     "life": 0.35,
+     "size": 0.5,
+     "color": "body",
+     "alpha": 0.8,
+     "up": 0.2
+    }
+   ],
+   "death": "melt"
+  },
+  "water": {
+   "palette": {
+    "hot": "#FFFFFF",
+    "core": "#A8F4FF",
+    "mid": "#3A88E8",
+    "dark": "#213B66",
+    "smoke": "#CDEBFF",
+    "body": "#2A82E6"
+   },
+   "trail_mode": 5,
+   "head": {
+    "mesh": "sphere",
+    "mode": 0,
+    "size": 0.085,
+    "stretch": 1.7,
+    "hdr": 1.6
+   },
+   "wake": {
+    "shape": "drop",
+    "per_s": 24,
+    "life": 0.4,
+    "size": 0.05,
+    "up": 0.2,
+    "spread": 0.3,
+    "gravity": -3.5,
+    "color": "core"
+   },
+   "muzzle": [
+    {
+     "layer": "burst",
+     "shape": "drop",
+     "n": 3,
+     "speed": 0.6,
+     "life": 0.3,
+     "size": 0.05,
+     "up": 0.6,
+     "gravity": -4.0,
+     "color": "core"
+    }
+   ],
+   "impact": [
+    {
+     "layer": "flash",
+     "shape": "glow",
+     "size": 1.6,
+     "life": 0.239,
+     "color": "body",
+     "blend": "mix",
+     "alpha": 0.85
+    },
+    {
+     "layer": "flash",
+     "shape": "glow",
+     "size": 1.04,
+     "life": 0.208,
+     "color": "core",
+     "hdr": 1.4
+    },
+    {
+     "layer": "burst",
+     "shape": "drop",
+     "n": 7,
+     "speed": 1.0,
+     "life": 0.42,
+     "size": 0.32,
+     "up": 1.0,
+     "gravity": -5.0,
+     "color": "core"
+    },
+    {
+     "layer": "decal",
+     "shape": "ripples",
+     "size": 2.2,
+     "life": 0.7,
+     "color": "body",
+     "blend": "mix",
+     "alpha": 0.6
+    },
+    {
+     "layer": "decal",
+     "shape": "ripples",
+     "size": 2.024,
+     "life": 0.7,
+     "color": "core",
+     "hdr": 0.61
+    }
+   ],
+   "area": [
+    {
+     "layer": "decal",
+     "shape": "ripples",
+     "size": 1.0,
+     "life": 0.9,
+     "color": "body",
+     "blend": "mix",
+     "alpha": 0.6
+    },
+    {
+     "layer": "decal",
+     "shape": "ripples",
+     "size": 0.92,
+     "life": 0.9,
+     "color": "core",
+     "hdr": 0.66
+    },
+    {
+     "layer": "mesh",
+     "mesh": "band",
+     "size": 0.25,
+     "life": 0.6,
+     "mode": 3,
+     "height": 0.35
+    },
+    {
+     "layer": "burst",
+     "shape": "drop",
+     "n": 18,
+     "speed": 2.0,
+     "life": 0.6,
+     "size": 0.07,
+     "up": 1.4,
+     "gravity": -6.0,
+     "color": "core"
+    },
+    {
+     "layer": "soft_decal",
+     "shape": "wet",
+     "size": 0.85,
+     "life": 1.6,
+     "color": "dark",
+     "alpha": 0.35
+    }
+   ],
+   "push": [
+    {
+     "layer": "burst",
+     "shape": "drop",
+     "n": 6,
+     "speed": 1.0,
+     "life": 0.35,
+     "size": 0.3,
+     "up": 0.6,
+     "gravity": -5.0,
+     "color": "core"
+    },
+    {
+     "layer": "decal",
+     "shape": "wave",
+     "size": 2.4,
+     "life": 0.4,
+     "color": "core",
+     "hdr": 1.1
+    }
+   ],
+   "status": {
+    "shape": "drop",
+    "per_s": 4,
+    "life": 0.45,
+    "size": 0.26,
+    "up": -0.3,
+    "gravity": -2.0,
+    "color": "core"
+   },
+   "onset": [
+    {
+     "layer": "burst",
+     "shape": "drop",
+     "n": 3,
+     "speed": 0.6,
+     "life": 0.3,
+     "size": 0.28,
+     "up": 0.6,
+     "gravity": -4.0,
+     "color": "core"
+    }
+   ],
+   "death": "poof"
+  },
+  "physical": {
+   "palette": {
+    "hot": "#FFF2D8",
+    "core": "#FFC870",
+    "mid": "#A08C70",
+    "dark": "#54493D",
+    "smoke": "#B8A68A",
+    "body": "#A8814F"
+   },
+   "trail_mode": 8,
+   "head": {
+    "mesh": "rock",
+    "mode": -1,
+    "size": 0.13,
+    "stretch": 1.0,
+    "spin": 8.0
+   },
+   "lob": 1.2,
+   "wake": {
+    "shape": "dust",
+    "per_s": 10,
+    "life": 0.45,
+    "size": 0.09,
+    "up": 0.1,
+    "spread": 0.2,
+    "drag": 3.0,
+    "color": "smoke",
+    "soft": true,
+    "alpha": 0.5
+   },
+   "muzzle": [
+    {
+     "layer": "soft",
+     "shape": "dust",
+     "n": 2,
+     "speed": 0.3,
+     "life": 0.3,
+     "size": 0.12,
+     "up": 0.2,
+     "color": "smoke",
+     "alpha": 0.5
+    }
+   ],
+   "impact": [
+    {
+     "layer": "flash",
+     "shape": "star",
+     "size": 1.4,
+     "life": 0.156,
+     "color": "body",
+     "blend": "mix",
+     "alpha": 0.85
+    },
+    {
+     "layer": "flash",
+     "shape": "star",
+     "size": 0.91,
+     "life": 0.156,
+     "color": "core",
+     "hdr": 1.6
+    },
+    {
+     "layer": "burst",
+     "shape": "shard",
+     "n": 5,
+     "speed": 1.0,
+     "life": 0.38,
+     "size": 0.3,
+     "up": 0.9,
+     "gravity": -5.0,
+     "color": "mid",
+     "hdr": 0.8
+    },
+    {
+     "layer": "soft",
+     "shape": "dust",
+     "n": 3,
+     "speed": 0.4,
+     "life": 0.5,
+     "size": 0.85,
+     "up": 0.3,
+     "color": "smoke",
+     "alpha": 0.55
+    }
+   ],
+   "area": [
+    {
+     "layer": "decal",
+     "shape": "cracks",
+     "size": 1.0,
+     "life": 0.9,
+     "color": "body",
+     "blend": "mix",
+     "alpha": 0.6
+    },
+    {
+     "layer": "decal",
+     "shape": "cracks",
+     "size": 0.92,
+     "life": 0.9,
+     "color": "core",
+     "hdr": 0.66
+    },
+    {
+     "layer": "soft_decal",
+     "shape": "dustring",
+     "size": 1.05,
+     "life": 0.8,
+     "color": "smoke",
+     "alpha": 0.7
+    },
+    {
+     "layer": "mesh",
+     "mesh": "rocks",
+     "n": 7,
+     "size": 0.12,
+     "life": 0.9
+    },
+    {
+     "layer": "soft",
+     "shape": "dust",
+     "n": 8,
+     "speed": 1.0,
+     "life": 0.8,
+     "size": 0.4,
+     "up": 0.4,
+     "color": "smoke",
+     "alpha": 0.55
+    }
+   ],
+   "status": {
+    "shape": "shard",
+    "per_s": 3,
+    "life": 0.4,
+    "size": 0.22,
+    "up": -0.2,
+    "gravity": -2.0,
+    "color": "mid",
+    "hdr": 0.8
+   },
+   "onset": [
+    {
+     "layer": "burst",
+     "shape": "shard",
+     "n": 3,
+     "speed": 0.6,
+     "life": 0.3,
+     "size": 0.25,
+     "up": 0.5,
+     "gravity": -4.0,
+     "color": "mid",
+     "hdr": 0.8
+    }
+   ],
+   "death": "poof"
+  },
+  "light": {
+   "palette": {
+    "hot": "#FFFFFF",
+    "core": "#FFF6C8",
+    "mid": "#F6E08A",
+    "dark": "#7A5E20",
+    "smoke": "#FFF2C0",
+    "body": "#FFC63A"
+   },
+   "trail_mode": 9,
+   "beam": {
+    "width": 0.06,
+    "life": 0.2,
+    "rays": 4
+   },
+   "impact": [
+    {
+     "layer": "flash",
+     "shape": "star",
+     "size": 2.0,
+     "life": 0.209,
+     "color": "body",
+     "blend": "mix",
+     "alpha": 0.85
+    },
+    {
+     "layer": "flash",
+     "shape": "star",
+     "size": 1.3,
+     "life": 0.182,
+     "color": "hot",
+     "hdr": 2.0
+    },
+    {
+     "layer": "burst",
+     "shape": "spark",
+     "n": 5,
+     "speed": 1.2,
+     "life": 0.25,
+     "size": 0.2,
+     "up": 0.3,
+     "color": "core"
+    }
+   ],
+   "area": [
+    {
+     "layer": "decal",
+     "shape": "hexagram",
+     "size": 1.0,
+     "life": 0.6,
+     "color": "body",
+     "blend": "mix",
+     "alpha": 0.6
+    },
+    {
+     "layer": "decal",
+     "shape": "hexagram",
+     "size": 0.92,
+     "life": 0.6,
+     "color": "mid",
+     "hdr": 0.66
+    },
+    {
+     "layer": "burst",
+     "shape": "spark",
+     "n": 14,
+     "speed": 2.4,
+     "life": 0.35,
+     "size": 0.07,
+     "up": 0.5,
+     "color": "core"
+    }
+   ],
+   "status": {
+    "shape": "star",
+    "per_s": 3,
+    "life": 0.4,
+    "size": 0.32,
+    "up": 0.25,
+    "color": "core"
+   },
+   "onset": [
+    {
+     "layer": "flash",
+     "shape": "star",
+     "size": 1.6,
+     "life": 0.182,
+     "color": "hot",
+     "hdr": 2.2
+    }
+   ],
+   "death": "poof"
+  },
+  "blood": {
+   "palette": {
+    "hot": "#FFD6D6",
+    "core": "#FF6E7E",
+    "mid": "#C02238",
+    "dark": "#44141B",
+    "smoke": "#7A1E2A",
+    "body": "#C8203A"
+   },
+   "trail_mode": 7,
+   "head": {
+    "mesh": "sphere",
+    "mode": 0,
+    "size": 0.08,
+    "stretch": 1.5,
+    "hdr": 1.5
+   },
+   "lob": 1.2,
+   "wake": {
+    "shape": "drop",
+    "per_s": 16,
+    "life": 0.4,
+    "size": 0.05,
+    "up": -0.2,
+    "spread": 0.15,
+    "gravity": -3.0,
+    "color": "mid",
+    "hdr": 1.2
+   },
+   "impact": [
+    {
+     "layer": "flash",
+     "shape": "glow",
+     "size": 1.5,
+     "life": 0.239,
+     "color": "body",
+     "blend": "mix",
+     "alpha": 0.85
+    },
+    {
+     "layer": "flash",
+     "shape": "glow",
+     "size": 0.975,
+     "life": 0.208,
+     "color": "core",
+     "hdr": 1.3
+    },
+    {
+     "layer": "burst",
+     "shape": "drop",
+     "n": 6,
+     "speed": 0.9,
+     "life": 0.4,
+     "size": 0.3,
+     "up": 0.7,
+     "gravity": -5.0,
+     "color": "mid",
+     "hdr": 1.3
+    },
+    {
+     "layer": "soft",
+     "shape": "mist",
+     "n": 2,
+     "speed": 0.2,
+     "life": 0.5,
+     "size": 0.7,
+     "up": 0.2,
+     "color": "smoke",
+     "alpha": 0.4
+    }
+   ],
+   "area": [
+    {
+     "layer": "decal",
+     "shape": "splash",
+     "size": 1.0,
+     "life": 0.9,
+     "color": "body",
+     "blend": "mix",
+     "alpha": 0.6
+    },
+    {
+     "layer": "decal",
+     "shape": "splash",
+     "size": 0.92,
+     "life": 0.9,
+     "color": "mid",
+     "hdr": 0.55
+    },
+    {
+     "layer": "burst",
+     "shape": "drop",
+     "n": 16,
+     "speed": 1.8,
+     "life": 0.6,
+     "size": 0.07,
+     "up": 1.2,
+     "gravity": -6.0,
+     "color": "mid",
+     "hdr": 1.3
+    }
+   ],
+   "status": {
+    "shape": "drop",
+    "per_s": 5,
+    "life": 0.45,
+    "size": 0.26,
+    "up": -0.25,
+    "gravity": -2.5,
+    "color": "mid",
+    "hdr": 1.2,
+    "stack_rate": 0.25
+   },
+   "onset": [
+    {
+     "layer": "soft",
+     "shape": "mist",
+     "n": 1,
+     "speed": 0.2,
+     "life": 0.35,
+     "size": 0.6,
+     "up": 0.2,
+     "color": "smoke",
+     "alpha": 0.45
+    }
+   ],
+   "death": "blood"
+  },
+  "arcane": {
+   "palette": {
+    "hot": "#FFFFFF",
+    "core": "#D6FFF4",
+    "mid": "#2CC6BE",
+    "dark": "#17505A",
+    "smoke": "#7ADCD4",
+    "body": "#1EBFB4"
+   },
+   "trail_mode": 6,
+   "head": {
+    "mesh": "sphere",
+    "mode": 0,
+    "size": 0.08,
+    "stretch": 1.0,
+    "hdr": 2.2,
+    "orbit": 2
+   },
+   "spiral": 0.07,
+   "wake": {
+    "shape": "glyph",
+    "per_s": 9,
+    "life": 0.5,
+    "size": 0.07,
+    "up": 0.15,
+    "spread": 0.15,
+    "drag": 3.0,
+    "color": "core"
+   },
+   "muzzle": [
+    {
+     "layer": "flash",
+     "shape": "glyph",
+     "size": 0.34,
+     "life": 0.18,
+     "color": "body",
+     "blend": "mix",
+     "alpha": 0.85
+    },
+    {
+     "layer": "flash",
+     "shape": "glyph",
+     "size": 0.22,
+     "life": 0.14,
+     "color": "hot",
+     "hdr": 1.4
+    }
+   ],
+   "impact": [
+    {
+     "layer": "flash",
+     "shape": "glyph",
+     "size": 1.8,
+     "life": 0.312,
+     "color": "body",
+     "blend": "mix",
+     "alpha": 0.9
+    },
+    {
+     "layer": "flash",
+     "shape": "glyph",
+     "size": 1.2,
+     "life": 0.26,
+     "color": "hot",
+     "hdr": 1.6
+    },
+    {
+     "layer": "flash",
+     "shape": "glow",
+     "size": 1.4,
+     "life": 0.26,
+     "color": "mid",
+     "hdr": 1.0
+    },
+    {
+     "layer": "burst",
+     "shape": "glow",
+     "n": 5,
+     "speed": 0.8,
+     "life": 0.4,
+     "size": 0.25,
+     "color": "core",
+     "up": 0.5,
+     "drag": 2.5,
+     "hdr": 1.4
+    }
+   ],
+   "area": [
+    {
+     "layer": "decal",
+     "shape": "runes",
+     "size": 1.0,
+     "life": 0.8,
+     "color": "body",
+     "blend": "mix",
+     "alpha": 0.8
+    },
+    {
+     "layer": "decal",
+     "shape": "runes",
+     "size": 0.95,
+     "life": 0.6,
+     "color": "hot",
+     "hdr": 0.7
+    },
+    {
+     "layer": "burst",
+     "shape": "glyph",
+     "n": 8,
+     "speed": 0.9,
+     "life": 0.7,
+     "size": 0.09,
+     "color": "core",
+     "up": 0.8,
+     "drag": 2.0,
+     "hdr": 1.4
+    }
+   ],
+   "status": {
+    "shape": "glyph",
+    "per_s": 2,
+    "life": 0.6,
+    "size": 0.32,
+    "up": 0.3,
+    "color": "core"
+   },
+   "onset": [
+    {
+     "layer": "flash",
+     "shape": "glyph",
+     "size": 1.4,
+     "life": 0.325,
+     "color": "body",
+     "blend": "mix",
+     "alpha": 0.8
+    }
+   ],
+   "death": "poof"
+  },
+  "impact": {
+   "palette": {
+    "hot": "#FFF0FA",
+    "core": "#FF9AE6",
+    "mid": "#B06ACF",
+    "dark": "#383344",
+    "smoke": "#6A6080",
+    "body": "#B852CC"
+   },
+   "trail_mode": 1,
+   "impact": [
+    {
+     "layer": "flash",
+     "shape": "star",
+     "size": 1.8,
+     "life": 0.179,
+     "color": "body",
+     "blend": "mix",
+     "alpha": 0.85
+    },
+    {
+     "layer": "flash",
+     "shape": "star",
+     "size": 1.17,
+     "life": 0.156,
+     "color": "hot",
+     "hdr": 2.0
+    },
+    {
+     "layer": "soft",
+     "shape": "dust",
+     "n": 3,
+     "speed": 0.4,
+     "life": 0.5,
+     "size": 0.85,
+     "up": 0.3,
+     "color": "smoke",
+     "alpha": 0.6
+    }
+   ],
+   "area": [
+    {
+     "layer": "mesh",
+     "mesh": "dome",
+     "size": 0.8,
+     "life": 0.4,
+     "mode": 2,
+     "height": 0.45,
+     "hdr": 1.6
+    },
+    {
+     "layer": "decal",
+     "shape": "shock",
+     "size": 1.0,
+     "life": 0.5,
+     "color": "body",
+     "blend": "mix",
+     "alpha": 0.6
+    },
+    {
+     "layer": "decal",
+     "shape": "shock",
+     "size": 0.92,
+     "life": 0.5,
+     "color": "core",
+     "hdr": 0.66
+    },
+    {
+     "layer": "decal",
+     "shape": "cracks",
+     "size": 0.8,
+     "life": 1.0,
+     "color": "body",
+     "blend": "mix",
+     "alpha": 0.6
+    },
+    {
+     "layer": "decal",
+     "shape": "cracks",
+     "size": 0.736,
+     "life": 1.0,
+     "color": "core",
+     "hdr": 0.66
+    },
+    {
+     "layer": "soft_decal",
+     "shape": "scorch",
+     "size": 0.7,
+     "life": 2.5,
+     "color": "dark",
+     "alpha": 0.6
+    },
+    {
+     "layer": "mesh",
+     "mesh": "rocks",
+     "n": 6,
+     "size": 0.14,
+     "life": 0.9
+    },
+    {
+     "layer": "soft",
+     "shape": "dust",
+     "n": 7,
+     "speed": 0.6,
+     "life": 0.9,
+     "size": 0.45,
+     "up": 0.25,
+     "drag": 1.5,
+     "color": "smoke",
+     "alpha": 0.55
+    }
+   ],
+   "telegraph": {
+    "shape": "telegraph",
+    "color": "core",
+    "hdr": 1.3
+   },
+   "status": {
+    "shape": "glow",
+    "per_s": 2,
+    "life": 0.4,
+    "size": 0.3,
+    "up": 0.2,
+    "color": "core"
+   },
+   "death": "poof"
+  },
+  "lava": {
+   "palette": {
+    "hot": "#FFF2B8",
+    "core": "#FFB030",
+    "mid": "#FF6A1A",
+    "dark": "#433A3C",
+    "smoke": "#3A3234",
+    "body": "#FF5A12"
+   },
+   "trail_mode": 1,
+   "wake": {
+    "shape": "ember",
+    "per_s": 30,
+    "life": 0.45,
+    "size": 0.07,
+    "up": 0.4,
+    "spread": 0.2,
+    "drag": 2.0,
+    "color": "core"
+   },
+   "impact": [
+    {
+     "layer": "flash",
+     "shape": "glow",
+     "size": 1.8,
+     "life": 0.299,
+     "color": "body",
+     "blend": "mix",
+     "alpha": 0.85
+    },
+    {
+     "layer": "flash",
+     "shape": "glow",
+     "size": 1.17,
+     "life": 0.26,
+     "color": "core",
+     "hdr": 1.8
+    },
+    {
+     "layer": "burst",
+     "shape": "ember",
+     "n": 6,
+     "speed": 0.9,
+     "life": 0.45,
+     "size": 0.4,
+     "up": 1.0,
+     "gravity": -3.0,
+     "color": "core"
+    },
+    {
+     "layer": "soft",
+     "shape": "smoke",
+     "n": 2,
+     "speed": 0.2,
+     "life": 0.7,
+     "size": 0.9,
+     "up": 0.5,
+     "color": "smoke",
+     "alpha": 0.55
+    }
+   ],
+   "area": [
+    {
+     "layer": "decal",
+     "shape": "splash",
+     "size": 1.0,
+     "life": 0.8,
+     "color": "body",
+     "blend": "mix",
+     "alpha": 0.6
+    },
+    {
+     "layer": "decal",
+     "shape": "splash",
+     "size": 0.92,
+     "life": 0.8,
+     "color": "mid",
+     "hdr": 0.66
+    },
+    {
+     "layer": "soft_decal",
+     "shape": "scorch",
+     "size": 0.8,
+     "life": 2.0,
+     "color": "dark",
+     "alpha": 0.6
+    },
+    {
+     "layer": "burst",
+     "shape": "ember",
+     "n": 16,
+     "speed": 1.8,
+     "life": 0.7,
+     "size": 0.09,
+     "up": 1.4,
+     "gravity": -4.0,
+     "color": "core"
+    },
+    {
+     "layer": "soft",
+     "shape": "smoke",
+     "n": 5,
+     "speed": 0.5,
+     "life": 1.2,
+     "size": 0.45,
+     "up": 0.7,
+     "color": "smoke",
+     "alpha": 0.5
+    }
+   ],
+   "field": {
+    "shape": "bubble",
+    "per_s": 4,
+    "life": 0.6,
+    "size": 0.09,
+    "up": 0.25,
+    "color": "core",
+    "soft": "smoke",
+    "soft_per_s": 1.0
+   },
+   "eruption": [
+    {
+     "layer": "burst",
+     "shape": "ember",
+     "n": 14,
+     "speed": 0.8,
+     "life": 0.6,
+     "size": 0.09,
+     "up": 1.6,
+     "gravity": -6.0,
+     "spread": 0.3,
+     "color": "core"
+    },
+    {
+     "layer": "soft",
+     "shape": "smoke",
+     "n": 5,
+     "speed": 0.3,
+     "life": 1.0,
+     "size": 0.35,
+     "up": 0.6,
+     "drag": 1.0,
+     "spread": 0.25,
+     "color": "smoke",
+     "alpha": 0.6
+    },
+    {
+     "layer": "flash",
+     "shape": "glow",
+     "size": 0.7,
+     "life": 0.25,
+     "color": "mid",
+     "hdr": 1.8
+    }
+   ],
+   "status": {
+    "shape": "ember",
+    "per_s": 6,
+    "life": 0.5,
+    "size": 0.36,
+    "up": 0.5,
+    "color": "core"
+   },
+   "death": "ash"
+  },
+  "shield": {
+   "palette": {
+    "hot": "#FFFFFF",
+    "core": "#BEE6FF",
+    "mid": "#5DADE2",
+    "dark": "#1E4A6A",
+    "smoke": "#A8D8F2",
+    "body": "#3E9BE0"
+   },
+   "impact": [
+    {
+     "layer": "flash",
+     "shape": "glow",
+     "size": 1.6,
+     "life": 0.156,
+     "color": "mid",
+     "hdr": 1.5
+    },
+    {
+     "layer": "burst",
+     "shape": "spark",
+     "n": 3,
+     "speed": 0.8,
+     "life": 0.2,
+     "size": 0.2,
+     "color": "core"
+    }
+   ],
+   "break": [
+    {
+     "layer": "flash",
+     "shape": "star",
+     "size": 2.0,
+     "life": 0.184,
+     "color": "body",
+     "blend": "mix",
+     "alpha": 0.85
+    },
+    {
+     "layer": "flash",
+     "shape": "star",
+     "size": 1.3,
+     "life": 0.16,
+     "color": "hot",
+     "hdr": 2.0
+    },
+    {
+     "layer": "burst",
+     "shape": "shard",
+     "n": 9,
+     "speed": 1.2,
+     "life": 0.45,
+     "size": 0.35,
+     "up": 0.6,
+     "gravity": -4.0,
+     "color": "core"
+    },
+    {
+     "layer": "decal",
+     "shape": "shock",
+     "size": 2.6,
+     "life": 0.4,
+     "color": "body",
+     "blend": "mix",
+     "alpha": 0.6
+    },
+    {
+     "layer": "decal",
+     "shape": "shock",
+     "size": 2.392,
+     "life": 0.4,
+     "color": "mid",
+     "hdr": 0.66
+    }
+   ]
+  }
+ },
+ "statuses": {
+  "frozen": {
+   "priority": 100,
+   "visual": "shell"
+  },
+  "stun": {
+   "priority": 90,
+   "visual": "stars"
+  },
+  "burn": {
+   "priority": 80,
+   "element": "fire"
+  },
+  "poison": {
+   "priority": 70,
+   "element": "poison"
+  },
+  "bleed": {
+   "priority": 65,
+   "element": "blood"
+  },
+  "charge": {
+   "priority": 60,
+   "element": "electric"
+  },
+  "cold": {
+   "priority": 55,
+   "element": "ice"
+  },
+  "slow": {
+   "priority": 50,
+   "element": "ice",
+   "rate": 0.6
+  },
+  "wet": {
+   "priority": 45,
+   "element": "water"
+  },
+  "lit": {
+   "priority": 40,
+   "element": "light"
+  },
+  "blind": {
+   "priority": 38,
+   "element": "light",
+   "rate": 0.7
+  },
+  "shred": {
+   "priority": 35,
+   "element": "physical"
+  },
+  "mana_mark": {
+   "priority": 30,
+   "element": "arcane"
+  },
+  "trailing": {
+   "priority": 25,
+   "element": "fire",
+   "rate": 0.5
+  },
+  "support_buff": {
+   "priority": 20,
+   "element": "shield",
+   "shape": "glow",
+   "rate": 0.5
+  },
+  "haste": {
+   "priority": 15,
+   "element": "arcane",
+   "shape": "spark",
+   "rate": 0.6
+  }
+ },
+ "deaths": {
+  "poof": [
+   {
+    "layer": "soft",
+    "shape": "dust",
+    "n": 3,
+    "speed": 0.5,
+    "life": 0.45,
+    "size": 0.9,
+    "up": 0.5,
+    "color": "#E8E0D6",
+    "alpha": 0.7
+   },
+   {
+    "layer": "burst",
+    "shape": "glow",
+    "n": 4,
+    "speed": 0.8,
+    "life": 0.5,
+    "size": 0.25,
+    "up": 1.2,
+    "drag": 2.0,
+    "color": "#FFF2D0",
+    "hdr": 1.4
+   }
+  ],
+  "ash": [
+   {
+    "layer": "burst",
+    "shape": "ember",
+    "n": 8,
+    "speed": 0.9,
+    "life": 0.6,
+    "size": 0.35,
+    "up": 1.2,
+    "drag": 1.5,
+    "color": "core"
+   },
+   {
+    "layer": "soft",
+    "shape": "smoke",
+    "n": 3,
+    "speed": 0.3,
+    "life": 0.8,
+    "size": 0.9,
+    "up": 0.7,
+    "color": "smoke",
+    "alpha": 0.6
+   }
+  ],
+  "shatter": [
+   {
+    "layer": "flash",
+    "shape": "star",
+    "size": 1.8,
+    "life": 0.12,
+    "color": "hot",
+    "hdr": 2.2
+   },
+   {
+    "layer": "burst",
+    "shape": "shard",
+    "n": 10,
+    "speed": 1.3,
+    "life": 0.5,
+    "size": 0.4,
+    "up": 0.7,
+    "gravity": -5.0,
+    "color": "core"
+   },
+   {
+    "layer": "decal",
+    "shape": "frost",
+    "size": 2.4,
+    "life": 0.6,
+    "color": "mid",
+    "hdr": 1.1
+   }
+  ],
+  "melt": [
+   {
+    "layer": "soft",
+    "shape": "goo",
+    "n": 4,
+    "speed": 0.6,
+    "life": 0.5,
+    "size": 0.7,
+    "up": 0.3,
+    "gravity": -2.0,
+    "color": "mid",
+    "alpha": 0.85
+   },
+   {
+    "layer": "burst",
+    "shape": "bubble",
+    "n": 6,
+    "speed": 0.5,
+    "life": 0.7,
+    "size": 0.3,
+    "up": 0.8,
+    "wobble": 0.02,
+    "color": "core"
+   },
+   {
+    "layer": "soft_decal",
+    "shape": "wet",
+    "size": 2.6,
+    "life": 1.2,
+    "color": "dark",
+    "alpha": 0.5
+   }
+  ],
+  "spark": [
+   {
+    "layer": "flash",
+    "shape": "star",
+    "size": 1.9,
+    "life": 0.1,
+    "color": "hot",
+    "hdr": 2.8
+   },
+   {
+    "layer": "burst",
+    "shape": "crackle",
+    "n": 6,
+    "speed": 1.4,
+    "life": 0.18,
+    "size": 0.35,
+    "color": "mid"
+   },
+   {
+    "layer": "soft",
+    "shape": "smoke",
+    "n": 2,
+    "speed": 0.3,
+    "life": 0.6,
+    "size": 0.7,
+    "up": 0.6,
+    "color": "#4A4458",
+    "alpha": 0.5
+   }
+  ],
+  "blood": [
+   {
+    "layer": "soft",
+    "shape": "mist",
+    "n": 3,
+    "speed": 0.4,
+    "life": 0.5,
+    "size": 0.8,
+    "up": 0.3,
+    "color": "smoke",
+    "alpha": 0.55
+   },
+   {
+    "layer": "burst",
+    "shape": "drop",
+    "n": 7,
+    "speed": 1.0,
+    "life": 0.45,
+    "size": 0.3,
+    "up": 0.8,
+    "gravity": -5.0,
+    "color": "mid",
+    "hdr": 1.2
+   }
+  ],
+  "crystal": [
+   {
+    "layer": "flash",
+    "shape": "glyph",
+    "size": 1.8,
+    "life": 0.3,
+    "color": "#D6FFF4",
+    "hdr": 2.0
+   },
+   {
+    "layer": "burst",
+    "shape": "shard",
+    "n": 8,
+    "speed": 1.1,
+    "life": 0.55,
+    "size": 0.35,
+    "up": 0.9,
+    "gravity": -3.0,
+    "color": "#7ADCD4",
+    "hdr": 1.6
+   },
+   {
+    "layer": "burst",
+    "shape": "glyph",
+    "n": 3,
+    "speed": 0.4,
+    "life": 0.7,
+    "size": 0.3,
+    "up": 0.8,
+    "drag": 2.0,
+    "color": "#D6FFF4",
+    "hdr": 1.5
+   }
+  ],
+  "boss": [
+   {
+    "layer": "flash",
+    "shape": "star",
+    "size": 3.0,
+    "life": 0.2,
+    "color": "#FFF2D0",
+    "hdr": 2.6
+   },
+   {
+    "layer": "decal",
+    "shape": "shock",
+    "size": 9.0,
+    "life": 0.6,
+    "color": "#FFC870",
+    "hdr": 1.6
+   },
+   {
+    "layer": "soft",
+    "shape": "dust",
+    "n": 8,
+    "speed": 1.0,
+    "life": 0.9,
+    "size": 1.2,
+    "up": 0.6,
+    "color": "#D8CCB8",
+    "alpha": 0.7
+   },
+   {
+    "layer": "burst",
+    "shape": "glow",
+    "n": 10,
+    "speed": 1.4,
+    "life": 0.9,
+    "size": 0.35,
+    "up": 1.6,
+    "drag": 1.5,
+    "color": "#FFE6A0",
+    "hdr": 1.6
+   }
+  ]
+ },
+ "events": {
+  "spawn": [
+   {
+    "layer": "soft",
+    "shape": "dust",
+    "n": 2,
+    "speed": 0.3,
+    "life": 0.45,
+    "size": 0.9,
+    "up": 0.3,
+    "color": "#6A5A7A",
+    "alpha": 0.55
+   },
+   {
+    "layer": "decal",
+    "shape": "flash",
+    "size": 3.0,
+    "life": 0.3,
+    "color": "#9A6ACF",
+    "hdr": 1.0
+   }
+  ],
+  "boss_spawn": [
+   {
+    "layer": "decal",
+    "shape": "runes",
+    "size": 2.6,
+    "life": 1.4,
+    "color": "#E0405A",
+    "hdr": 1.6,
+    "world": true
+   },
+   {
+    "layer": "mesh",
+    "mesh": "band",
+    "size": 0.45,
+    "life": 1.0,
+    "mode": 3,
+    "height": 1.6,
+    "color": "#E0405A"
+   },
+   {
+    "layer": "soft",
+    "shape": "smoke",
+    "n": 6,
+    "speed": 0.6,
+    "life": 1.2,
+    "size": 0.5,
+    "up": 0.6,
+    "color": "#3A2A3A",
+    "alpha": 0.6,
+    "world": true
+   }
+  ],
+  "castle_hit": [
+   {
+    "layer": "flash",
+    "shape": "star",
+    "size": 0.9,
+    "life": 0.18,
+    "color": "#FF8A70",
+    "hdr": 2.0,
+    "world": true
+   },
+   {
+    "layer": "decal",
+    "shape": "shock",
+    "size": 3.2,
+    "life": 0.5,
+    "color": "#FF5A4A",
+    "hdr": 1.6,
+    "world": true
+   },
+   {
+    "layer": "burst",
+    "shape": "shard",
+    "n": 10,
+    "speed": 2.4,
+    "life": 0.6,
+    "size": 0.09,
+    "up": 1.4,
+    "gravity": -6.0,
+    "color": "#C8B8A8",
+    "hdr": 0.9,
+    "world": true
+   },
+   {
+    "layer": "soft",
+    "shape": "dust",
+    "n": 5,
+    "speed": 0.8,
+    "life": 0.8,
+    "size": 0.45,
+    "up": 0.6,
+    "color": "#B8A68A",
+    "alpha": 0.6,
+    "world": true
+   }
+  ],
+  "summon": [
+   {
+    "layer": "decal",
+    "shape": "runes",
+    "size": 1.6,
+    "life": 0.9,
+    "color": "glow",
+    "hdr": 1.5,
+    "world": true
+   },
+   {
+    "layer": "soft",
+    "shape": "dust",
+    "n": 5,
+    "speed": 0.8,
+    "life": 0.6,
+    "size": 0.35,
+    "up": 0.4,
+    "color": "#B8A68A",
+    "alpha": 0.6,
+    "world": true
+   },
+   {
+    "layer": "burst",
+    "shape": "glow",
+    "n": 6,
+    "speed": 0.6,
+    "life": 0.6,
+    "size": 0.08,
+    "up": 1.4,
+    "drag": 2.0,
+    "color": "glow",
+    "hdr": 1.5,
+    "world": true
+   }
+  ],
+  "unsummon": [
+   {
+    "layer": "burst",
+    "shape": "glow",
+    "n": 8,
+    "speed": 0.8,
+    "life": 0.6,
+    "size": 0.08,
+    "up": 1.2,
+    "drag": 2.0,
+    "color": "glow",
+    "hdr": 1.5,
+    "world": true
+   },
+   {
+    "layer": "soft",
+    "shape": "dust",
+    "n": 3,
+    "speed": 0.5,
+    "life": 0.5,
+    "size": 0.35,
+    "up": 0.3,
+    "color": "#B8A68A",
+    "alpha": 0.5,
+    "world": true
+   }
+  ],
+  "punch": [
+   {
+    "layer": "soft",
+    "shape": "dust",
+    "n": 2,
+    "speed": 0.5,
+    "life": 0.4,
+    "size": 0.25,
+    "up": 0.3,
+    "color": "#B8A68A",
+    "alpha": 0.55,
+    "world": true
+   },
+   {
+    "layer": "flash",
+    "shape": "star",
+    "size": 0.25,
+    "life": 0.08,
+    "color": "#FFE2B0",
+    "hdr": 1.6,
+    "world": true
+   }
+  ],
+  "golem_hurt": [
+   {
+    "layer": "burst",
+    "shape": "shard",
+    "n": 2,
+    "speed": 0.8,
+    "life": 0.3,
+    "size": 0.06,
+    "up": 0.6,
+    "gravity": -5.0,
+    "color": "#8C9E86",
+    "hdr": 0.8,
+    "world": true
+   }
+  ],
+  "support_cast": [
+   {
+    "layer": "decal",
+    "shape": "wave",
+    "size": 1.0,
+    "life": 0.7,
+    "color": "#7FE0B8",
+    "hdr": 1.2,
+    "world": true,
+    "radius": true
+   },
+   {
+    "layer": "burst",
+    "shape": "glow",
+    "n": 5,
+    "speed": 0.4,
+    "life": 0.6,
+    "size": 0.07,
+    "up": 0.9,
+    "drag": 2.0,
+    "color": "#B6FFD8",
+    "hdr": 1.4,
+    "world": true
+   }
+  ],
+  "support_suppressed": [
+   {
+    "layer": "soft",
+    "shape": "smoke",
+    "n": 2,
+    "speed": 0.2,
+    "life": 0.5,
+    "size": 0.6,
+    "up": 0.4,
+    "color": "#5E8A3A",
+    "alpha": 0.55
+   },
+   {
+    "layer": "burst",
+    "shape": "bubble",
+    "n": 2,
+    "speed": 0.2,
+    "life": 0.45,
+    "size": 0.25,
+    "up": 0.5,
+    "color": "#B8F25A",
+    "hdr": 1.1
+   }
+  ],
+  "support_heal": [
+   {
+    "layer": "burst",
+    "shape": "glow",
+    "n": 3,
+    "speed": 0.25,
+    "life": 0.55,
+    "size": 0.25,
+    "up": 0.6,
+    "drag": 2.0,
+    "color": "#9CFFC8",
+    "hdr": 1.4
+   }
+  ],
+  "trap_set": [
+   {
+    "layer": "decal",
+    "shape": "runes",
+    "size": 1.1,
+    "life": 0.6,
+    "color": "glow",
+    "hdr": 1.2,
+    "world": true
+   }
+  ],
+  "trap_fire": [
+   {
+    "layer": "decal",
+    "shape": "shock",
+    "size": 1.6,
+    "life": 0.35,
+    "color": "glow",
+    "hdr": 1.6,
+    "world": true
+   },
+   {
+    "layer": "burst",
+    "shape": "spark",
+    "n": 8,
+    "speed": 1.6,
+    "life": 0.3,
+    "size": 0.06,
+    "up": 1.0,
+    "color": "glow",
+    "hdr": 1.6,
+    "world": true
+   }
+  ],
+  "cast_ring": [
+   {
+    "layer": "decal",
+    "shape": "wave",
+    "size": 1.0,
+    "life": 0.35,
+    "color": "glow",
+    "hdr": 1.2,
+    "world": true,
+    "radius": true
+   }
+  ],
+  "charge": {
+   "shape": "glow",
+   "n": 2,
+   "radius": 0.35,
+   "life": 0.22,
+   "size": 0.05,
+   "color": "glow",
+   "hdr": 1.6
+  }
+ }
+}

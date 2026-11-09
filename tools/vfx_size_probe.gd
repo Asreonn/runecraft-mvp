@@ -1,10 +1,25 @@
 extends RefCounted
-## Inspect actual effect meshes/emitter envelopes, including maximum animation expansion.
+## Inspect actual effect meshes / emitter envelopes / batch particle envelopes, including maximum animation expansion.
 ## Radii are world units; particle bounds assume full-speed outward travel for their whole life.
+## Scopes (VFX overhaul, 2026-11-08):
+##   cosmetic       single-target cosmetics on or at an enemy: limit = DRAWN body radius + 0.03
+##                  (lane radius × 2 world units × enemy VIEW_SCALE 1.6; AN10's rule, re-based on the drawn body)
+##   actor          summon / meteor / field-cell cosmetics: bounded by half a tile (1.0 world unit), never by an enemy
+##   gameplay_area  effects drawn at a true gameplay radius (area, mark, field): reported, not limited
+## Links (beams, bolts, status arcs) are measured from the real ribbon geometry: the largest sideways distance of any
+## ribbon vertex from the segment between its endpoints.
 const VFX := preload("res://scripts/vfx.gd")
+const Kit := preload("res://scripts/vfx/vfx_kit.gd")
 const Enemy := preload("res://scripts/enemy.gd")
 const Lanes := preload("res://scripts/enemy_lanes.gd")
 const CASES := ["flash", "projectile", "projectile_trail", "projectile_impact", "beam", "link_lava", "link_bullet", "link_beam", "link_fragment", "link_status", "link_chain", "burst", "tick", "puff", "freeze", "stun", "mark", "push", "shard", "meteor", "meteor_trail", "meteor_impact", "mini_meteor", "summon", "eruption", "lava_blob", "focus", "area", "area_cosmetic", "field", "field_cosmetic", "freeze_thaw"]
+const ACTOR := ["meteor", "meteor_trail", "meteor_impact", "mini_meteor", "summon", "eruption", "field_cosmetic"]
+const AREA := ["mark", "area", "field", "area_cosmetic"]
+const ACTOR_LIMIT := 1.0
+
+static func limit_for(effect: String, kind: String) -> float:
+	if effect in ACTOR: return ACTOR_LIMIT
+	return Kit.limit(kind)
 
 static func measure(g, source = VFX) -> Array:
 	var rows := []
@@ -13,6 +28,9 @@ static func measure(g, source = VFX) -> Array:
 		for effect in CASES:
 			var v = source.new()
 			g.add_child(v); v.setup(g, g.cam); v.set_process(false)
+			if v.has_method("set_cosmetics"): v.set_cosmetics(true)
+			var kit = v.get("kit")
+			if kit != null: kit.reset_extent(); kit.extent_all = 0.0
 			var e := Enemy.new()
 			e.kind = kind; e.frozen_until = g.now + 1.0
 			g.add_child(e)
@@ -28,36 +46,54 @@ static func measure(g, source = VFX) -> Array:
 					entry.node.scale = Vector3.ONE
 					radius = maxf(radius, _mesh_radius(entry.node, Transform3D.IDENTITY) * 1.1)
 			for mover in v.movers:
-				if effect.ends_with("_trail"): continue
+				if effect.ends_with("_trail") or effect.ends_with("_cosmetic"): continue
 				radius = maxf(radius, _mesh_radius(mover.node, Transform3D.IDENTITY))
 				if mover.has("shadow"):
 					mover.shadow.scale = Vector3.ONE
 					radius = maxf(radius, _mesh_radius(mover.shadow, Transform3D.IDENTITY))
-			for link in v.links:
-				if link.kind == "beam":
-					radius = maxf(radius, float(v.get("beam_width")) if v.get("beam_width") != null else 0.26)
-				else:
-					# Maximum sum of midpoint displacement over all four levels, plus strip half-width.
-					var amp: float = float(link.jag) * link.a.distance_to(link.b)
-					if v.has_method("arc_amplitude"): amp = v.arc_amplitude(link.a, link.b, link.jag)
-					radius = maxf(radius, float(link.w) + sqrt(2.0) * amp * (1.0 + 0.52 + pow(0.52, 2) + pow(0.52, 3)))
+			if not v.links.is_empty():
+				radius = maxf(radius, _link_radius(v))
+			if kit != null and not effect.ends_with("_trail"):
+				radius = maxf(radius, kit.extent_all if (effect in ACTOR or effect in AREA) else kit.extent)
 			if effect.ends_with("_trail"):
 				for frame in 9: v._update_movers(1.0 / 60.0)
 				for mover in v.movers:
 					for i in range(1, mover.trail.size()): trail_length += mover.trail[i].distance_to(mover.trail[i - 1])
 				for mover in v.movers: mover.trail = [Vector3.ZERO, Vector3(2, 0, 0), Vector3(4, 0, 0)]
 				v._draw_links(0.0)
-				for si in v.link_mesh.get_surface_count():
-					for vertex in v.link_mesh.surface_get_arrays(si)[Mesh.ARRAY_VERTEX]:
-						radius = maxf(radius, Vector2(vertex.y, vertex.z).length())
-			var area: bool = effect in ["mark", "area", "field"]
-			var body: float = Lanes.radius(kind) * 2.0
-			rows.append({"effect": effect, "enemy": kind, "body_radius": body,
-				"visual_radius": radius, "trail_length": trail_length, "limit": body + 0.03,
-				"scope": "gameplay_area" if area else "cosmetic", "within_limit": area or radius <= body + 0.030001})
+				for mesh in _ribbon_meshes(v):
+					for si in mesh.get_surface_count():
+						for vertex in mesh.surface_get_arrays(si)[Mesh.ARRAY_VERTEX]:
+							radius = maxf(radius, Vector2(vertex.y, vertex.z).length())
+			var scope := "gameplay_area" if effect in AREA else ("actor" if effect in ACTOR else "cosmetic")
+			var lim := limit_for(effect, kind)
+			rows.append({"effect": effect, "enemy": kind, "body_radius": Kit.body(kind),
+				"visual_radius": radius, "trail_length": trail_length, "limit": lim,
+				"scope": scope, "within_limit": scope == "gameplay_area" or radius <= lim + 0.000001})
 			g.remove_child(e); e.free()
 			g.remove_child(v); v.free()
 	return rows
+
+## Largest sideways distance of any drawn ribbon vertex from its link's endpoint segment.
+static func _link_radius(v) -> float:
+	v._draw_links(0.0)
+	var r := 0.0
+	var segs := []
+	for l in v.links: segs.append([l.a, l.b])
+	for mesh in _ribbon_meshes(v):
+		for si in mesh.get_surface_count():
+			for p in mesh.surface_get_arrays(si)[Mesh.ARRAY_VERTEX]:
+				var best := INF
+				for s in segs:
+					var q: Vector3 = Geometry3D.get_closest_point_to_segment(p, s[0], s[1])
+					best = minf(best, p.distance_to(q))
+				if best < INF: r = maxf(r, best)
+	return r
+
+static func _ribbon_meshes(v) -> Array:
+	var out := [v.link_mesh]
+	if v.get("ribbon_mesh") != null: out.append(v.ribbon_mesh)
+	return out
 
 static func _emit(v, e, effect: String) -> void:
 	var a := Vector3.ZERO
