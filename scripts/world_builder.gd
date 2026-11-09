@@ -6,6 +6,7 @@ extends RefCounted
 ## The apron (outside the playable map) is drawn with MultiMeshes so it costs a few draw calls.
 
 const GLB := preload("res://scripts/glb.gd")
+const VoxelSnap := preload("res://scripts/voxel_snap.gd")
 const TILE := 2.0
 const VOX := 0.04
 const LEVEL_H := 0.96
@@ -41,7 +42,7 @@ func summon_ok(c: Vector2i) -> bool:
 	return buildable.has(c)
 
 
-## Grid props turn in quarter steps; small decor (map_gen._decorate) carries a free yaw and a scale.
+## Grid props turn in quarter steps; small decor (map_gen._decorate) carries a quarter-step yaw and a scale.
 static func prop_xform(p: Dictionary) -> Transform3D:
 	var basis := Basis(Vector3.UP, float(p.yaw) if p.has("yaw") else p.rot * PI * 0.5)
 	if p.has("scale"):
@@ -88,6 +89,7 @@ func build(m: Dictionary, parent: Node3D, v = null) -> void:
 		var n := GLB.instance("props/%s.glb" % p.id)
 		n.transform = prop_xform(p)
 		props.add_child(n)
+		VoxelSnap.node(n)
 		if not p.large:
 			if not small_props.has(p.cell):
 				small_props[p.cell] = []
@@ -216,6 +218,7 @@ func _build_castle(path: Array) -> void:
 	castle_node.position = castle_pos
 	castle_node.scale = Vector3.ONE * 1.05
 	root.add_child(castle_node)
+	VoxelSnap.node(castle_node)
 
 
 func _add_skirt() -> void:

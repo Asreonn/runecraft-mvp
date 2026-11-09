@@ -3,7 +3,8 @@ shader_type spatial;
 // its base mesh). User 2026-11-08: "zemin shader blur oluyor, su shader oyun stiline uygun değil, daha canlı" →
 // top faces get CRISP voxel-scale texture (2-voxel cells: brightness jitter, sparse light blades / dark grains) over a
 // very gentle world-space tone, instead of the soft fbm blotches that read as blur. Water is cartoon water: two flat
-// azure tones in voxel steps, drifting light streaks and twinkling glints, no realistic ripples.
+// azure that deepens toward mid-channel (from the river model's own colour bands), slow crossing swells and a
+// faint crest (simple but moving), no realistic ripples or glints.
 render_mode diffuse_burley, specular_disabled;
 
 uniform float drift_strength = 0.05;     // large-scale tone variation (+/-), kept faint
@@ -13,8 +14,9 @@ uniform float value = 0.96;
 uniform float grain_strength = 0.035;     // crisp voxel jitter (+/-)
 uniform float roughness_value = 0.92;
 uniform bool all_faces = false;          // props: saturation/value on every face, no ground texture
-uniform vec3 water_deep = vec3(0.16, 0.58, 0.88);    // sRGB, converted once with the rest of base
-uniform vec3 water_light = vec3(0.36, 0.86, 0.96);
+uniform float sway = 0.0;                // props only: wind bend per unit of local height (trees small, plants larger)
+uniform vec3 water_deep = vec3(0.09, 0.40, 0.76);    // sRGB, converted once with the rest of base
+uniform vec3 water_light = vec3(0.40, 0.85, 0.94);
 uniform vec3 water_glint = vec3(0.86, 0.98, 1.0);
 
 const float CELL = 0.08;                 // two voxels (0.04 unit/voxel)
@@ -34,6 +36,14 @@ float fbm(vec2 p) { return noise(p) * 0.55 + noise(p * 2.03 + 7.1) * 0.3 + noise
 vec3 to_linear(vec3 c) { return mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(0.04045, c)); }
 
 void vertex() {
+	if (sway > 0.0) {
+		// gentle wind: the bend grows with height above the prop's base, each instance on its own phase
+		vec2 at = MODEL_MATRIX[3].xz;
+		float h = max(VERTEX.y, 0.0);
+		float t = TIME * 1.3 + at.x * 0.37 + at.y * 0.23;
+		VERTEX.x += (sin(t) * 0.7 + sin(t * 2.3 + 1.7) * 0.3) * sway * h;
+		VERTEX.z += sin(t * 0.8 + 0.9) * 0.4 * sway * h;
+	}
 	world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	up = (MODEL_MATRIX * vec4(NORMAL, 0.0)).y;
 }
@@ -45,22 +55,18 @@ void fragment() {
 		float luma = dot(base, vec3(0.299, 0.587, 0.114));
 		base = mix(vec3(luma), base, saturation) * value;
 	} else if (up > 0.5 && base.b > base.r && base.b > base.g) {
-		// cartoon water, everything snapped to the voxel cell so it stays as crisp as the world around it
+		// simple moving water with depth (user 2026-11-09: "ortaya gittikçe derinleşiyor gibi, modelde vardı"):
+		// the river voxels already step from a light bank band (luma ~0.70) through a mid band (~0.52) to a dark
+		// centre (~0.43); that luma becomes depth, shallow turquoise at the banks to deep blue mid-channel. Two slow
+		// crossing swells lighten it softly, a faint crest rides on top; no glints, no pixel noise.
 		vec2 p = world_pos.xz;
-		vec2 cell = floor(p / CELL);
-		vec2 q = cell * CELL;
-		float body = noise(q * 0.55 + vec2(TIME * 0.12, TIME * 0.07));
-		float band = floor(body * 3.0) / 2.0;                         // three flat tones, no gradient mush
-		vec3 water = mix(water_deep, water_light, clamp(band, 0.0, 1.0) * 0.55);
-		// drifting light streaks along the flow, two voxels thick
-		float streak = noise(vec2(q.x * 0.9 + q.y * 0.9 + TIME * 0.45, (q.x - q.y) * 3.2));
-		water = mix(water, water_light, step(0.80, streak) * 0.8);
-		// twinkling glints: a few cells light up for a moment
-		float g = hash(cell + floor(TIME * 1.6 + hash(cell) * 7.0));
-		water = mix(water, water_glint, step(0.987, g));
-		// keep the tile's own darker voxels (banks, depth steps) as a soft shade
 		float luma = dot(base, vec3(0.299, 0.587, 0.114));
-		base = water * mix(0.82, 1.0, smoothstep(0.15, 0.45, luma));
+		float depth = 1.0 - smoothstep(0.45, 0.68, luma);
+		vec3 water = mix(water_light, water_deep, depth);
+		float swell = (sin(p.x * 1.1 + p.y * 0.7 + TIME * 1.1) + sin(-p.x * 0.6 + p.y * 1.3 + TIME * 0.8)) * 0.25 + 0.5;
+		water = mix(water, water_light, smoothstep(0.5, 0.95, swell) * mix(0.35, 0.18, depth));
+		water = mix(water, water_glint, smoothstep(0.93, 0.99, swell) * 0.2);
+		base = water;
 		roughness = 0.35;
 	} else if (up > 0.5) {
 		vec2 p = world_pos.xz;

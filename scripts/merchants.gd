@@ -350,6 +350,7 @@ func _stall(id: String, cell: Vector2i) -> void:
 	n.set_meta("cell", cell)
 	n.position = game.cell_world(cell)
 	game.add_child(n)
+	preload("res://scripts/voxel_snap.gd").node(n)
 	var chip := Sprite3D.new()
 	chip.texture = S.tex(str(identity(id).icon)) if is_keeper(id) else S.tex("merchant_sign")  # Penpot "Merchant / sign" (sheet merchant8)
 	chip.billboard = BaseMaterial3D.BILLBOARD_ENABLED

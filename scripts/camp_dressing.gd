@@ -6,6 +6,7 @@ extends RefCounted
 ## it is destroyed (release()). Props are children of the camp node, so its fog visibility and collapse apply.
 ## Models: production/tileset/pipeline/generator/decorations.py (camp_*), optimised into assets/props/.
 const GLB := preload("res://scripts/glb.gd")
+const VoxelSnap := preload("res://scripts/voxel_snap.gd")
 const TILE := 2.0
 
 ## [cell offset (forward, side), prop, yaw: 0 = door faces the road, nudge along the road in tiles]
@@ -28,6 +29,7 @@ static func build(game, n: Node3D, s: float, cell: Vector2i) -> Array:
 	n.add_child(gate)                       # child 0: the tests read the first prop's visibility
 	_orient(gate, fwd, 0.0)
 	gate.position = game.cell_world(at) - n.position
+	VoxelSnap.node(gate)
 	cell = at
 	for row in LAYOUT:
 		var off: Vector2i = row[0]
@@ -39,6 +41,7 @@ static func build(game, n: Node3D, s: float, cell: Vector2i) -> Array:
 		prop.set_meta("cell", c)            # hidden if an older save already has a tower here (enemy_camps._sync_props)
 		_orient(prop, side * off.y, float(row[2]))    # model +X points away, so its front (door, VOX X = 0) faces the road
 		prop.position = game.cell_world(c) - n.position + _w(fwd) * float(row[3]) * TILE
+		VoxelSnap.node(prop)
 		taken.append(c)
 		game.wb.take_cell(c)
 		game.wb.buildable_all.erase(c)
@@ -48,6 +51,7 @@ static func build(game, n: Node3D, s: float, cell: Vector2i) -> Array:
 			crate.set_meta("cell", c)
 			crate.scale = Vector3.ONE * 0.8
 			crate.position = game.cell_world(cell) - n.position + _w(side) * off.y * 1.6 + _w(fwd) * 0.85
+			VoxelSnap.node(crate)
 	return taken
 
 

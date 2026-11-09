@@ -6,6 +6,7 @@ extends Node3D
 ## visibility layer reports them dirty (consumer "terrain"). Small props of a cell can be removed (building).
 
 const GLB := preload("res://scripts/glb.gd")
+const VoxelSnap := preload("res://scripts/voxel_snap.gd")
 const WB := preload("res://scripts/world_builder.gd")
 const CHUNK := 16
 const Faces := preload("res://scripts/world/terrain_faces.gd")
@@ -14,6 +15,12 @@ static var GROUND_MAT: ShaderMaterial
 ## Decor (trees, rocks, flowers) shares the vertex-colour look but muted, so the gameplay pieces (enemies, towers,
 ## runes, effects) stay the most saturated things on screen.
 static var PROP_MAT: ShaderMaterial
+static var TREE_MAT: ShaderMaterial      # props that bend in the wind (user 2026-11-08: "ağaçlara sallanma")
+static var PLANT_MAT: ShaderMaterial
+static var SHADOW_MAT: ShaderMaterial
+static var SHADOW_MESH: PlaneMesh
+static var _footprints: Dictionary = {} # rel -> AABB of the prop meshes (model space): footprint and base height
+var _chunk_decals: Dictionary = {}      # chunk -> MultiMeshInstance3D of contact shadows (not counted as geometry)
 static var _faces := Faces.new()       # same lifetime as GLB prototypes, across map views
 var _tile_geometry := {}              # cell -> [mesh, world transform, shared oriented profile]
 var _face_masks := {}                 # static mesh/adjacency certificates
@@ -53,6 +60,7 @@ func setup(m: Dictionary, vis: RefCounted) -> void:
 		node.free()
 	_chunk_nodes.clear()
 	_chunk_batches.clear()
+	_chunk_decals.clear()
 	draw_calls = 0
 	instances = 0
 	ready_for_play = false
@@ -164,7 +172,7 @@ func _detail(m: Dictionary) -> void:
 			for i in rng.randi_range(0, 2):
 				items.append(["deco_stone_pair", Vector2(rng.randf_range(10, 40), rng.randf_range(10, 40)), rng.randf_range(0.22, 0.32)])
 		for it: Array in items:
-			var p := {"cell": c, "anchor": Vector2i.ZERO, "foot": Vector2i.ONE, "center": it[1], "yaw": rng.randf() * TAU, "scale": it[2], "level": level[c]}
+			var p := {"cell": c, "anchor": Vector2i.ZERO, "foot": Vector2i.ONE, "center": it[1], "yaw": rng.randi_range(0, 3) * PI * 0.5, "scale": it[2], "level": level[c]}
 			_add(c, "props/%s.glb" % it[0], WB.prop_xform(p), true)
 
 
@@ -177,6 +185,7 @@ func _edge_point(n: Vector2i, rng: RandomNumberGenerator, inset: float) -> Vecto
 
 
 func _add(c: Vector2i, rel: String, xf: Transform3D, small: bool) -> void:
+	if not rel.begins_with("tiles/"): xf = VoxelSnap.xform(_footprint(rel), xf)   # quarter turns, voxel lattice
 	if not _cells.has(c):
 		_cells[c] = []
 	_cells[c].append([rel, xf, small])
@@ -247,6 +256,7 @@ func _rebuild(k: Vector2i) -> void:
 			instances -= batch.multimesh.instance_count
 		batch.visible = false
 	var area: Rect2i = _vis.chunk_rect(k)
+	var shadows: Array[Transform3D] = []
 	var groups := {}                     # "mesh id|tile|small" -> [mesh, Array[Transform3D], is_tile, is_small]
 	for y in range(area.position.y, area.end.y):
 		for x in range(area.position.x, area.end.x):
@@ -262,6 +272,7 @@ func _rebuild(k: Vector2i) -> void:
 				var is_tile: bool = (e[0] as String).begins_with("tiles/")
 				if not explored and not is_tile:
 					continue                     # fog border: ground tile only, never props
+				if e[2]: shadows.append(_shadow_xform(e[0], e[1]))
 				for mx in _meshes(e[0]):
 					# Diagnostic fixtures may inject the original [mesh, transform] pair.
 					if mx.size() == 2:
@@ -270,13 +281,14 @@ func _rebuild(k: Vector2i) -> void:
 						mx.append(prefix + "1")
 					var key: String = mx[3] if e[2] else mx[2]
 					if not groups.has(key):
-						groups[key] = [mx[0], [], is_tile, e[2], 31 if is_tile else 0]
+						groups[key] = [mx[0], [], is_tile, e[2], 31 if is_tile else 0, e[0]]
 					# One shared mask for the existing batch: no extra variants/batches per tile.
 					if is_tile: groups[key][4] &= _tile_mask(c)
 					groups[key][1].append((e[1] as Transform3D) * (mx[1] as Transform3D))
 	if groups.is_empty():
 		for batch: MultiMeshInstance3D in batches.values():
 			batch.multimesh.instance_count = 0
+		_draw_shadows(k, node, shadows)
 		return
 	if node == null:
 		node = Node3D.new()
@@ -300,13 +312,7 @@ func _rebuild(k: Vector2i) -> void:
 					GROUND_MAT.shader = load("res://shaders/ground_tiles.gdshader")
 				mmi.material_override = GROUND_MAT
 			else:
-				if PROP_MAT == null:
-					PROP_MAT = ShaderMaterial.new()
-					PROP_MAT.shader = load("res://shaders/ground_tiles.gdshader")
-					PROP_MAT.set_shader_parameter("all_faces", true)
-					PROP_MAT.set_shader_parameter("saturation", 0.95)
-					PROP_MAT.set_shader_parameter("value", 0.98)
-				mmi.material_override = PROP_MAT
+				mmi.material_override = _prop_material(str(g[5]))
 			if g[2] or g[3]:
 				mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			if g[3]:
@@ -334,6 +340,79 @@ func _rebuild(k: Vector2i) -> void:
 	for key in batches:
 		if not groups.has(key):
 			(batches[key] as MultiMeshInstance3D).multimesh.instance_count = 0
+	_draw_shadows(k, node, shadows)
+
+
+## Static props, trees (slow, small bend) and soft plants (grass, flowers, reeds, bushes: more bend) share one shader.
+static func _prop_material(rel: String) -> ShaderMaterial:
+	var kind := "static"
+	if rel.contains("deco_tree"): kind = "tree"
+	elif rel.contains("grass") or rel.contains("flower") or rel.contains("reeds") or rel.contains("bush"): kind = "plant"
+	if PROP_MAT == null:
+		for k: String in ["static", "tree", "plant"]:
+			var m := ShaderMaterial.new()
+			m.shader = load("res://shaders/ground_tiles.gdshader")
+			m.set_shader_parameter("all_faces", true)
+			m.set_shader_parameter("saturation", 0.95)
+			m.set_shader_parameter("value", 0.98)
+			m.set_shader_parameter("sway", {"static": 0.0, "tree": 0.022, "plant": 0.09}[k])
+			match k:
+				"static": PROP_MAT = m
+				"tree": TREE_MAT = m
+				"plant": PLANT_MAT = m
+	return {"static": PROP_MAT, "tree": TREE_MAT, "plant": PLANT_MAT}[kind]
+
+
+## Ground footprint of a prop: its meshes' bounds in model space (x/z extent, base height), cached per GLB.
+func _footprint(rel: String) -> AABB:
+	if _footprints.has(rel): return _footprints[rel]
+	var box := AABB()
+	var first := true
+	for mx in _meshes(rel):
+		var b: AABB = (mx[1] as Transform3D) * (mx[0] as Mesh).get_aabb()
+		box = b if first else box.merge(b)
+		first = false
+	_footprints[rel] = box
+	return box
+
+
+func _shadow_xform(rel: String, xf: Transform3D) -> Transform3D:
+	var box := _footprint(rel)
+	var c := box.get_center()
+	# the decal sits a hair above the prop's own base (props stand on the tile surface, not at y = 0)
+	var at := xf * Vector3(c.x, box.position.y, c.z)
+	var size := Vector2(maxf(box.size.x, 0.08), maxf(box.size.z, 0.08)) * 2.1
+	var b := xf.basis * Basis.from_scale(Vector3(size.x, 1.0, size.y))
+	return Transform3D(b, at + Vector3(0.0, 0.01, 0.0))
+
+
+## Contact shadows live in their own batch per chunk and are not counted in draw_calls/instances (geometry stats).
+func _draw_shadows(k: Vector2i, node: Node3D, shadows: Array[Transform3D]) -> void:
+	var mmi: MultiMeshInstance3D = _chunk_decals.get(k)
+	if shadows.is_empty():
+		if mmi != null: mmi.multimesh.instance_count = 0
+		return
+	if node == null: return
+	if mmi == null:
+		if SHADOW_MAT == null:
+			SHADOW_MAT = ShaderMaterial.new()
+			SHADOW_MAT.shader = load("res://shaders/contact_shadow.gdshader")
+			SHADOW_MESH = PlaneMesh.new()
+			SHADOW_MESH.size = Vector2.ONE
+		mmi = MultiMeshInstance3D.new()
+		mmi.name = "ContactShadows"
+		mmi.set_meta("decal", true)
+		mmi.set_meta("tile", false)
+		mmi.multimesh = MultiMesh.new()
+		mmi.multimesh.transform_format = MultiMesh.TRANSFORM_3D
+		mmi.multimesh.mesh = SHADOW_MESH
+		mmi.material_override = SHADOW_MAT
+		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		node.add_child(mmi)
+		_chunk_decals[k] = mmi
+	mmi.multimesh.instance_count = shadows.size()
+	for i in shadows.size():
+		mmi.multimesh.set_instance_transform(i, shadows[i])
 
 
 ## Certify touching full-width boundary quads once, from mesh data. AABB overlap alone

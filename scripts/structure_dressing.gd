@@ -2,14 +2,15 @@ extends RefCounted
 ## Shared, fog-aware layouts of the approved POI GLBs. No generated artwork or reward logic.
 ## Local piece offsets match tools/poi_shot.gd; complete layouts turn toward a free walking side.
 const GLB := preload("res://scripts/glb.gd")
-const FRONT_YAW := 135.0
+const VoxelSnap := preload("res://scripts/voxel_snap.gd")
+const FRONT_YAW := 90.0          # quarter turns only (voxel grid); was a 135° diagonal
 const TILE := 2.0
 const LAYOUTS := {
-	"tribe": [["poi_tribe_yurt", 0.55, 0.6, 20.0], ["poi_tribe_yurt", 1.45, 1.35, -35.0],
-		["poi_tribe_totem", 1.35, 0.5, 45.0], ["camp_fire", 0.6, 1.45, 0.0]],
+	"tribe": [["poi_tribe_yurt", 0.55, 0.6, 0.0], ["poi_tribe_yurt", 1.45, 1.35, -90.0],
+		["poi_tribe_totem", 1.35, 0.5, 90.0], ["camp_fire", 0.6, 1.45, 0.0]],
 	"altar": [["poi_altar", 1.0, 1.0, 0.0], ["poi_altar_pillar_a", 0.25, 0.25, 0.0],
 		["poi_altar_pillar_b", 1.75, 0.3, 90.0], ["poi_altar_pillar_a", 1.75, 1.75, 0.0], ["poi_altar_pillar_b", 0.3, 1.7, 180.0]],
-	"caravan": [["poi_caravan_wagon", 0.85, 0.5, 8.0], ["poi_caravan_cargo", 1.7, 0.55, -25.0]],
+	"caravan": [["poi_caravan_wagon", 0.85, 0.5, 0.0], ["poi_caravan_cargo", 1.7, 0.55, 0.0]],
 	"cave": [["poi_cave", 1.0, 1.0, 0.0]],
 	"runestone": [["poi_runestone", 0.5, 0.5, 0.0]],
 }
@@ -49,6 +50,7 @@ func _piece(holder: Node3D, row: Array, size: Vector2) -> void:
 	holder.add_child(piece)
 	piece.position = Vector3((float(row[1]) - size.x * 0.5) * TILE, 0.0, (float(row[2]) - size.y * 0.5) * TILE)
 	piece.rotation_degrees.y = float(row[3]) + FRONT_YAW
+	VoxelSnap.node(piece)
 
 func refresh() -> void:
 	if game == null or game.world_rt == null: return

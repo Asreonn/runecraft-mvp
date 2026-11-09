@@ -135,7 +135,7 @@ func prove(terrain: Node, t, label: String) -> void:
 	var attribute_bad := 0
 	for holder in terrain.get_children():
 		for batch: MultiMeshInstance3D in holder.get_children():
-			if batch.multimesh.instance_count == 0: continue
+			if batch.multimesh.instance_count == 0 or batch.has_meta("decal"): continue   # contact shadows are flat decals
 			var tile: bool = batch.get_meta("tile")
 			var small: bool = batch.is_in_group("terrain_small")
 			var should_cast := not tile and not small

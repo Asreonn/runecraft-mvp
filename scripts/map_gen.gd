@@ -564,7 +564,7 @@ static func _decorate(output: Array[Dictionary], head: Dictionary, seed: int, la
 			p.foot = foot
 			p.anchor = Vector2i((at - Vector2(foot) * 0.5).round())  # legacy data shape
 			p.center = at                                          # continuous tile-local position
-			p.yaw = rng.randf() * TAU
+			p.yaw = float(int(rng.randf() * 4.0) % 4) * PI * 0.5   # quarter turns only: voxel faces stay on the world grid
 			p.scale = sc
 			placed.append([at, radius])
 			if i > 0:
