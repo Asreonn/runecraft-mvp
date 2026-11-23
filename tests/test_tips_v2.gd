@@ -50,20 +50,19 @@ func run(g, t) -> void:
 		var picked_tip := plain(picker._tip("fire_trail", false, 3))
 		var field: Dictionary = g.rl.compile_recipe("ice3{freeze:[fire3:fire_trail]}")
 		var field_op: Dictionary = g.rl.walk(field.ops).filter(func(o): return o.family == "CreateGroundField")[0]
-		t.check(picked_tip.find(own) >= 0 and picked_tip.find(own) < picked_tip.find(T.t("graft_conversion")) and picked_tip.contains(g.rl.op_text(field_op)), "%s ring preview shows own effect then actual converted damage" % lang)
-		var c: Dictionary = g.rl.compile_recipe("hive3{beetle_bite:[volcano3]}")
+		t.check(picked_tip.find(own) >= 0 and picked_tip.find(own) < picked_tip.find(T.t("graft_conversion")) and picked_tip.contains(g.rl.op_text(field_op)), "%s ring preview shows own effect then actual converted damage" % lang, picked_tip + " ### " + g.rl.op_text(field_op))
+		# V4 (K-V4-02): Mode B G1 lava_blob exports Volcano G3's full native kit (life and native G3 blob count, no cooldown).
+		var c: Dictionary = g.rl.compile_recipe("hive3{beetle_bite:[volcano3:lava_blob]}")
 		var mini: Dictionary = g.rl.walk(c.ops).filter(func(o): return o.family == "SummonVolcano")[0]
-		t.check(mini.params.life == 4 and mini.params.icd == 6 and mini.params.blobs == 1, "%s hive-bite volcano: life 4s, ICD 6s, one blob" % lang)
+		var vstats: Dictionary = g.rl.grade_stats("volcano", 3)
+		t.check(is_equal_approx(float(mini.params.life), float(vstats.life)) and not mini.params.has("icd") and int(mini.params.blobs) == int(vstats.blobs), "%s hive-bite volcano: full G3 life, no cooldown, native G3 blob count" % lang)
 		var line: String = g.rl.op_text(mini)
-		t.check(line.contains("4") and line.contains("6") and line.contains("1") and (line.contains("per tower") if lang == "en" else line.contains("kule başına")), "%s mini shared concurrency/lifetime/ICD wording" % lang)
+		t.check(line.contains(g.rl._f(float(vstats.life))) and line.contains("no limit" if lang == "en" else "sınır yok"), "%s unit wording: lifetime, every event, no limit" % lang, line)
 		line = g.rl.op_text(field_op)
 		var trail_stats: Dictionary = g.rl.grade_stats("fire", 3)
-		# CreateGroundField has its own family-specific ICD override (graft_everywhere.off_carrier.family_icd_s);
-		# the shared off_carrier.icd_s is only the fallback for families without one.
-		var off_carrier_icd: float = float(g.rl.spec.graft_everywhere.off_carrier.get("family_icd_s", {}).get("CreateGroundField", g.rl.spec.graft_everywhere.off_carrier.icd_s))
-		t.check(line.contains(str(int(g.spec.budgets.fields_per_tower))) and line.contains(g.rl._f(off_carrier_icd)) and line.contains(g.rl._f(float(trail_stats.trail_dur))) and field_op.params.dur == trail_stats.trail_dur and field_op.params.off_carrier == off_carrier_icd, "%s threshold trail lifetime, field cap and ICD follow shared spec" % lang)
-		var expected_dps: float = float(trail_stats.trail_dps) * float(g.rl.spec.coefficients.depth_damage) * float(g.rl.spec.graft_everywhere.off_carrier.power) * float(g.rl.spec.coefficients.get("area_secondary_damage", 1.0))
-		t.check(is_equal_approx(float(field_op.params.native[0].amount), expected_dps) and line.contains(g.rl._f(expected_dps)), "%s threshold trail converted DPS" % lang)
+		t.check(line.contains(g.rl._f(float(trail_stats.trail_dur))) and field_op.params.dur == trail_stats.trail_dur and not field_op.params.has("off_carrier") and line.contains("no limit" if lang == "en" else "sınırı yok"), "%s threshold trail lifetime, no field cap or cooldown" % lang)
+		var expected_dps: float = float(trail_stats.trail_dps) * float(field_op.params.pressure.m)
+		t.check(is_equal_approx(float(field_op.params.native[0].amount), expected_dps) and line.contains(g.rl._f(expected_dps)), "%s threshold trail damage x the node's pressure multiplier" % lang)
 	g.rl.set_locale("res://scripts/locale/%s.json" % old_lang)
 	T.load_lang(old_lang)
 	g.craft.base = null
@@ -123,7 +122,7 @@ func _state_checks(g, t) -> void:
 	t.check(not hud.tip.visible, "Alt after leaving the keyword opens nothing")
 	tips.set_alt(false)
 	hud.inspector.hide_inspector()
-	t.check(not hud.tabs.has("menu") and hud.menu_button.icon == UISkin.tex("icon_menu"), "menu button replaces tab")
+	t.check(not hud.tabs.has("menu") and hud.menu_button != null and hud.menu_button.visible, "menu button replaces tab")
 	g.paused = false
 	hud.menu_button.pressed.emit()
 	t.check(hud.menu_open and hud.menu_modal.visible and g.time_mult() == 0, "button opens paused modal")
@@ -150,15 +149,15 @@ func _state_checks(g, t) -> void:
 	await t.process_frame
 	var screen: Rect2 = hud.ui_rect()
 	t.check(screen.encloses(hud.menu_button.get_global_rect()) and not hud.menu_button.get_global_rect().intersects(hud.right_panel.get_global_rect()), "menu fits free top right area")
-	t.check(screen.encloses(hud.menu_modal.get_global_rect()) and hud.menu_modal.get_global_rect().get_center().distance_to(screen.get_center()) < 2, "modal centered inside viewport")
+	var mrect: Rect2 = hud.menu_modal.get_global_rect()
+	t.check(screen.encloses(mrect) and mrect.get_center().distance_to(screen.get_center()) < 2, "modal centered inside viewport", str([screen, mrect]))
 	var tower = t.build(g)
 	tower.set_rune(g.rl.parse("hive3{beetle_bite:[volcano3]}"))
 	g.select_tower(tower)
 	hud.refresh()
 	await t.process_frame
-	var ring = hud.tower_ring
-	t.check(ring.buttons.is_empty() and hud.card_ui.remove_btn.icon == UISkin.tex("icon_act_remove") and hud.card_ui.sell_btn.icon == UISkin.tex("icon_act_sell"), "Remove rune and Sell on the tower card, no world buttons (AM12)")
-	t.check(ring.get_children().all(func(child): return not child is PanelContainer), "no name plate")
+	# VN3-2b: the world strip (tower_ring) is gone; the tower's actions live on the card only (Rune Language buttons).
+	t.check(not "tower_ring" in hud and hud.card_ui.remove_btn.is_visible_in_tree() and hud.card_ui.sell_btn.is_visible_in_tree() and not hud.card_ui.sell_btn.text.is_empty(), "Remove rune and Sell on the tower card, no world buttons (AM12)")
 	t.check(hud.tower_card.visible and not hud.tower_name.text.is_empty(), "automatic bottom-left tower identity")
 	g.start_wave()
 	g._spawn("normal")
@@ -168,12 +167,12 @@ func _state_checks(g, t) -> void:
 	var now: float = g.now
 	g.combat.run_event([op], g.enemies[-1], g.enemies[-1].tile_pos(), tower.root_ctx())
 	g.combat.run_event([op], g.enemies[-2], g.enemies[-2].tile_pos(), tower.root_ctx())
-	t.check(g.combat.minis.list.size() == 1, "two bite targets share mini-volcano ICD")
-	g.combat.minis.step(4.01)
-	g.now = now + 4.01
+	# vNext: every bite spawns its own volcano for the donor grade's full life; no shared cooldown.
+	t.check(g.combat.minis.list.size() == 2, "two bite targets spawn two volcanoes")
+	var life: float = float(g.rl.grade_stats("volcano", 3).life)
+	g.combat.minis.step(life + 0.01)
+	g.now = now + life + 0.01
+	t.check(g.combat.minis.list.is_empty(), "both end after their full life")
 	g.combat.run_event([op], g.enemies[-1], g.enemies[-1].tile_pos(), tower.root_ctx())
-	t.check(g.combat.minis.list.is_empty(), "ends at 4s, waits remaining ICD")
-	g.now = now + 6
-	g.combat.run_event([op], g.enemies[-1], g.enemies[-1].tile_pos(), tower.root_ctx())
-	t.check(g.combat.minis.list.size() == 1, "next event at 6s can spawn")
+	t.check(g.combat.minis.list.size() == 1, "the next event spawns again")
 	g.combat.minis.clear()

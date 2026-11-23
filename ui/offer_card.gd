@@ -21,6 +21,7 @@ var locked: bool = false:
 		disabled = dim or locked
 
 func setup(value: Dictionary, cost: int, base: bool = false, currency: String = "stones") -> void:
+	preload("res://ui/rune_ui.gd").attach_button_fx(self)
 	focus_mode = Control.FOCUS_NONE   # mouse cards: never keep keyboard focus (Space must pause, AO8)
 	item = value.duplicate(true)
 	card_face = CardV8.new()
@@ -36,7 +37,7 @@ func setup(value: Dictionary, cost: int, base: bool = false, currency: String = 
 	card_face.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	price_label = card_face.price_label
 	# Kept as a hidden API alias for older tooling. v8 communicates category by silhouette.
-	type_label = S.label(T.t("offer_type_passive" if item.has("passive") else ("offer_type_tower" if base else "offer_type_body")), 12)
+	type_label = S.label(T.t("offer_type_tower" if base else "offer_type_body"), 12)
 	type_label.name = "LegacyTypeLabel"
 	type_label.hide()
 	add_child(type_label)

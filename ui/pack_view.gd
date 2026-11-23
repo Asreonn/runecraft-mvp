@@ -22,12 +22,13 @@ var type_label: Label
 var card_face: Control
 
 func setup(value: Dictionary, cost: int, counts: Dictionary) -> void:
+	preload("res://ui/rune_ui.gd").attach_button_fx(self)
 	focus_mode = Control.FOCUS_NONE   # mouse cards: never keep keyboard focus (Space must pause, AO8)
 	pack = value.duplicate(true)
 	price = cost
 	shown = int(counts.get("shown", 2))
 	kept = int(counts.get("kept", 1))
-	custom_minimum_size = Vector2(129, 196)
+	custom_minimum_size = Vector2(100, 146)
 	size = custom_minimum_size
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	for state: String in ["normal", "hover", "pressed", "hover_pressed", "disabled", "focus"]:

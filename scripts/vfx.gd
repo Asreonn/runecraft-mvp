@@ -7,7 +7,12 @@ extends Node3D
 ## Gameplay contract (unchanged): movers carry the projectile/blob/meteor callbacks and deliver them exactly once at
 ## their authored flight time; cosmetic admission limits never drop, delay or duplicate a callback.
 ## Colours come from the element palette. Chain/hop visuals follow the HOST carrier verb.
+## R9 (REVIEW_8-5): _make_head flies the element's native Binbun head scene + looping toon card; _beam_body /
+## _chain_body stretch bb_base_beam (beam_length) and bb_zap_lightning_01 over the link while the ribbon keeps its
+## core line; _lava_blob_node wraps the small molten GLB in an unscaled root with a >= 0.25 native head; mark() is a
+## turning rune sigil at the true radius; stun() is one pack star accent (no procedural cube, no palette literal).
 
+const RuneModes := preload("res://scripts/rune_modes.gd")
 const Lanes := preload("res://scripts/enemy_lanes.gd")
 const Kit := preload("res://scripts/vfx/vfx_kit.gd")
 const Monitor := preload("res://scripts/vfx/vfx_monitor.gd")
@@ -26,12 +31,12 @@ const GOLEM_VIEW_SCALE := 1.8
 const METEOR_VIEW_SCALE := 4.5
 const FIELD_SHADER := preload("res://shaders/field_blob.gdshader")
 const DISC_SHADER := preload("res://shaders/impact_disc.gdshader")
-# Full particle travel and expanding glows must fit even the smallest runner, not just their initial mesh.
+# Legacy fallback only; kit recipes use the zoom-24 visual envelope.
 const BURST_SCALE := 0.06
-const beam_width := 0.32 * CONTACT_SCALE
+const beam_width := 0.5 * CONTACT_SCALE     # VFX critic r11: >= ~40% of an enemy body
 const trail_width := 0.34 * CONTACT_SCALE
-## Ribbon tail length: ~1.4 drawn normal bodies (0.55 world units, a quarter tile) so the flight path reads.
-const TRAIL_LENGTH := 0.55
+## Zoom-24 projectile ribbon tail: 1.0 world unit, with the measured minimum of 0.8.
+const TRAIL_LENGTH := 1.0
 # Cosmetic admission only. Movers and their gameplay callbacks are never dropped.
 const MAX_EMITTERS := 32
 const MAX_PARTICLES := 24
@@ -40,7 +45,7 @@ const MAX_POOL := 64
 const MAX_LINKS := 96
 const MAX_FLOATERS := 64
 ## Lightning/arc lateral jag bound (world units) for the first subdivision; later levels halve (×0.52).
-const ARC_JAG_MAX := 0.05
+const ARC_JAG_MAX := 0.18     # 22 Nov VFX critic: angular zigzags within the AN10 body bound (vfx_sizes link_chain); was 0.05
 
 static func hit_point(e) -> Vector3:
 	return e.global_position + Vector3(0, (0.78 if e.kind == "boss" else 0.45) * CONTACT_SCALE * BODY_VIEW, 0)
@@ -71,6 +76,10 @@ var _accents: Dictionary = {}   # "eid|element" -> sim time of the last hit acce
 var _quality_seen := ""
 ## Last area impact drawn (tests, showcase): true radius in world units and the decal diameter used.
 var last_area: Dictionary = {}
+var last_family: Dictionary = {}
+var last_link: Dictionary = {}
+var last_arrival: Dictionary = {}
+var last_death: Dictionary = {}
 
 
 func _take_mesh(kind: String) -> MeshInstance3D:
@@ -135,15 +144,25 @@ func set_quality(name: String) -> void:
 	_quality_seen = name
 	if kit != null:
 		if name == "off":
+			_cosmetics_off()
 			kit.cosmetics = false
 		else:
 			kit.set_quality(name)
 
 
 ## Cosmetic master switch (tests switch it on under the headless renderer; "off" keeps every mover/callback).
+## R12 (REVIEW_11-6): closing the front also strips the status skin/glyph/halo from every carrier
+## and releases the status loops, so nothing painted can outlive a status that ends while closed.
 func set_cosmetics(on: bool) -> void:
 	if kit != null:
+		if not on:
+			_cosmetics_off()
 		kit.cosmetics = on
+
+
+func _cosmetics_off() -> void:
+	if monitor != null:
+		monitor.cosmetics_off()
 
 
 func _sync_quality() -> void:
@@ -279,23 +298,44 @@ func enemy_particles(at: Vector3, c1: Color, c2: Color, amount := 16, vel := 2.2
 static func arc_amplitude(a: Vector3, b: Vector3, jag: float) -> float:
 	return minf(jag * a.distance_to(b), ARC_JAG_MAX)
 
+## Data-driven one-shot event (data/vfx_styles_v1.json events.<name>, world units): tower build, rune socket /
+## combine / unsocket… Returns false when the kit is off so the caller can draw its legacy fallback.
+func event(name: String, at: Vector3, el := "arcane", o := {}) -> bool:
+	if kit == null or not kit.cosmetics:
+		return false
+	if name in ["route_gather", "route_stream"] and monitor != null:
+		monitor.route_event(name, at, el)
+		return true
+	var oo := {"mode": "world"}
+	oo.merge(o, true)
+	if name in ["rune_socket", "rune_unsocket"] and not oo.has("socket_y"):
+		# Presentation context only. Existing gameplay calls identify the tower by
+		# its local origin; tools may supply the tower or an explicit socket height.
+		var tower = oo.get("tower")
+		if tower == null and game != null:
+			for candidate in game.towers:
+				if is_instance_valid(candidate) and candidate.position.is_equal_approx(at):
+					tower = candidate
+					break
+		oo["socket_y"] = tower.orbit.position.y if is_instance_valid(tower) and is_instance_valid(tower.orbit) else Monitor.TowerScript.RUNE_Y
+	kit.play(Styles.event(name), at, el, oo)
+	return true
+
+
 ## Expanding ground ring: Penpot sprite (rcui / vfx_ring) lying flat on the ground (build / socket / scout UI cues).
 func ring(at: Vector3, c: Color, radius: float, life := 0.45) -> void:
 	sprite(Vector3(at.x, at.y + 0.08, at.z), "vfx_ring", c, radius * 2.0, life, 0.0, true)
 
 
-## Legacy hit flash (voxel cube core + Penpot glow/spark sprites). The global randf() call is kept on purpose:
-## replay tools compare seeded runs that include it.
+## Compatibility flash: a neutral physical pack impact. Elemental runtime contacts use their own impact recipe.
+## Preserve the global RNG draw because seeded replay tools include this API.
 func flash(at: Vector3, c: Color, size := 0.5, life := 0.14) -> void:
-	size *= BURST_SCALE
-	var mi := _take_mesh("pop")
-	if mi != null:
-		(mi.mesh as BoxMesh).size = Vector3.ONE * size * 0.6
-		mi.material_override.albedo_color = Color(c, 0.9)
-		mi.position = at
-		fx.append({"node": mi, "age": 0.0, "life": life, "kind": "pop", "mat": mi.material_override})
-	sprite(at, "vfx_glow", c, size * 2.4, life * 1.6)
-	sprite(at, "vfx_spark", c.lerp(Color.WHITE, 0.4), size * 1.6, life * 1.3, randf() * TAU)
+	# Preserve the facade's seeded RNG consumption; the rendered flash is a pack
+	# impact now, with the carried palette rather than a white cube/glow stack.
+	var unused_roll := randf()
+	if kit != null and kit.cosmetics:
+		kit.play(Styles.layers("physical", "impact"), at, "physical", _point_opts())
+
 
 
 static var _sprite_tex: Dictionary = {}
@@ -339,7 +379,7 @@ func _target_opts(e, extra := {}) -> Dictionary:
 	return o
 
 
-## Option set for an effect at a point with no known body: bounded by the smallest drawn body.
+## Option set for a point contact: the shared zoom-24 contact envelope.
 func _point_opts(extra := {}) -> Dictionary:
 	var o := {"mode": "target", "b": Kit.min_body(), "limit": Kit.limit("fast")}
 	o.merge(extra, true)
@@ -358,13 +398,15 @@ func _tower_at(from: Vector3):
 
 
 ## Projectile head: a pooled root with an element core (energy shader, crystal or lit rock) and a soft halo.
-## Grade adds orbiting motes (G3+) and brightness, never size beyond the smallest body bound.
+## Grade adds orbiting motes (G3+) and brightness. The native Binbun head family (families.element_flip[el].head,
+## R9: one distinct mprojectile/javelin/wave scene per element) flies as the readable silhouette (>= 0.25 world),
+## with a looping toon head card around it; hide_core hands the silhouette to the pack scene.
 func _make_head(el: String, grade: int) -> Node3D:
 	var st: Dictionary = Styles.element(el)
 	var hd: Dictionary = st.get("head", {"mesh": "sphere", "mode": 0, "size": 0.08})
 	var root: MeshInstance3D = kit.take("head_root", null)
 	root.mesh = null
-	var size: float = float(hd.get("size", 0.08)) * 1.6 * (1.0 + 0.04 * float(clampi(grade, 1, 5) - 1))
+	var size: float = 0.30 * (1.0 + 0.04 * float(clampi(grade, 1, 5) - 1))
 	var stretch: float = float(hd.get("stretch", 1.0))
 	var core: MeshInstance3D
 	var mode := int(hd.get("mode", 0))
@@ -386,6 +428,37 @@ func _make_head(el: String, grade: int) -> Node3D:
 		kit.remove_child(halo)
 		root.add_child(halo)
 		halo.scale = Vector3.ONE * size * 1.9
+	# pooled roots may still carry a previous pack head: return it to the PackFX pool before attaching a new one
+	for ch in root.get_children():
+		if ch.has_meta("packfx_head"):
+			if kit.packfx != null and ch.has_meta("attach_key"):
+				kit.packfx.release_attached(ch)
+			else:
+				ch.queue_free()
+	var hide_core := false
+	for H in Styles.element_flip("head", el):
+		if not (H is Dictionary):
+			continue
+		# the user's BinbunVFX projectile scene (PackFX) flying with the head, coloured by the element
+		if str(H.get("layer", "")) == "pack" and kit.packfx != null and kit.packfx.has_fx(str(H.get("fx", ""))):
+			var pn: Node3D = kit.packfx.attach(str(H.fx), root, el, size * float(H.get("size", 2.0)),
+				{"hide": H.get("hide", []), "params": H.get("params", {}), "colors": H.get("colors", {})})
+			if pn != null:
+				pn.set_meta("packfx_head", true)
+				if H.get("hide_core", false):
+					hide_core = true
+		# toon flipbook head card: a looping card around the core, e.g. a fireball swirl
+		elif str(H.get("layer", "")) == "flip" and not Styles.flipbook(str(H.get("tex", ""))).is_empty():
+			var card: MeshInstance3D = kit.take("quad", kit.flip_mat(str(H.tex), el, H.get("blend", "") == "mix", float(H.get("hdr", 1.4)), false, str(H.get("tone", "")), float(H.get("alpha", 1.0)), float(H.get("fps", 24.0)), float(H.get("align", 999.0))))
+			kit.remove_child(card)
+			root.add_child(card)
+			card.scale = Vector3.ONE * size * float(H.get("size", 2.4))
+			card.set_instance_shader_parameter("fade", 1.0)
+			card.set_instance_shader_parameter("roll", 0.0 if H.has("align") else kit.rng.randf_range(-0.3, 0.3))
+			card.set_instance_shader_parameter("mirror", 1.0)
+			if H.get("hide_core", false):
+				hide_core = true
+	core.visible = not hide_core
 	var motes := 0
 	if grade >= 3: motes = 2
 	if grade >= 5: motes = 3
@@ -403,6 +476,11 @@ func _make_head(el: String, grade: int) -> Node3D:
 func _release_head(n) -> void:
 	if not is_instance_valid(n):
 		return
+	# the native head scene returns to its PackFX pool together with the flight's end
+	if kit != null and kit.packfx != null:
+		for ch in n.get_children():
+			if ch.has_meta("packfx_head") and ch.has_meta("attach_key"):
+				kit.packfx.release_attached(ch)
 	if n.has_meta("kit_pool") and kit != null:
 		kit.release(n)
 	else:
@@ -418,7 +496,7 @@ func projectile(from: Vector3, target, el: String, rune_id: String, cb: Callable
 	var e2 := _el(el)
 	var st: Dictionary = Styles.element(e2)
 	var tower = _tower_at(from)
-	var grade: int = int(tower.rune.grade) if tower != null and tower.get("rune") != null else 1
+	var grade: int = int(RuneModes.effective_root(tower.rune).grade) if tower != null and tower.get("rune") != null else 1
 	var core: Node3D = _make_head(e2, grade) if kit != null else cube(0.24 * CONTACT_SCALE, add_mat(col(el, "hot"), 1.0))
 	core.position = from
 	if core.get_parent() == null:
@@ -443,45 +521,112 @@ func beam(a: Vector3, b: Vector3, el: String) -> void:
 		ramp = lerpf(0.55, 1.35, clampf(float(tower.lock_time) / float(d.get("ramp_s", 3.0)), 0.0, 1.0))
 	if links.size() < MAX_LINKS:
 		links.append({"kind": "beam", "a": a, "b": b, "age": 0.0, "life": 0.18, "c": col(el), "hot": col(el, "hot"), "el": e2, "w": beam_width * ramp})
+	# R9: the beam BODY is the user's Binbun beam scene (bb_base_beam) stretched source→target at its
+	# natural thickness; the ribbon keeps only its pale core line and hit direction (REVIEW_8-5).
 	if kit != null and kit.cosmetics:
+		_beam_body(a, b, e2, 0.9 * ramp)
 		kit.play(Styles.layers(e2, "impact"), b, e2, _point_opts({"intensity": 0.9 * ramp, "dir": (b - a).normalized()}))
 		kit.mote(a, Vector3.ZERO, Vector3.ZERO, 0.12, 0.22 * ramp, "star", _pal(e2, "core"), 2.0)
+
+
+## Spawns the native beam scene along a→b: local -Z follows the segment and the controller's
+## beam_length property stretches its cylinders exactly to the target.
+## REVIEW_9-1: spawn() scales the WHOLE root by the thickness factor, and beam_length is a
+## LOCAL span, so the native tip used to land at a + scale*dist (short of the target; at the
+## focus ramp's 0.55 almost half). The local span is divided by the exact root scale spawn
+## will apply, so BeamEndPivot.global_position == b at every ramp and length; only the
+## lateral axes carry the thickness.
+func _beam_body(a: Vector3, b: Vector3, el: String, intensity := 1.0) -> void:
+	var rec: Dictionary = Styles.element(el).get("beam", {})
+	if rec.is_empty() or kit.packfx == null or not kit.packfx.has_fx(str(rec.get("fx", ""))):
+		return
+	var dir := b - a
+	var dist := dir.length()
+	if dist < 0.05:
+		return
+	var dirn := dir / dist
+	if absf(dirn.dot(Vector3.UP)) > 0.999:
+		return        # the scene's up reference degenerates on vertical shots; the ribbon still draws
+	var fxid := str(rec.fx)
+	var radius: float = float(rec.get("radius", kit.packfx.radius_of(fxid)))
+	var width: float = float(rec.get("width", 1.0))
+	var thickness: float = clampf(intensity, 0.55, 1.0)
+	# The same scale formula spawn() applies to the root (radius / registry radius).
+	var root_scale: float = maxf(radius * width * thickness, 0.01) / maxf(kit.packfx.radius_of(fxid), 0.01)
+	var o := {"basis": Basis.looking_at(dirn, Vector3.UP), "life": float(rec.get("life", 0.22)),
+		"props": {"beam_length": dist / root_scale}, "params": rec.get("params", {}), "hide": rec.get("hide", []),
+		"squash": 1.0, "up": Vector3.ZERO}
+	if rec.has("colors"):
+		o["colors"] = rec.colors
+	kit.packfx.spawn(fxid, a, el, radius * width * thickness, o)
+
+
+## Spawns the native chain-bolt scene along a→b (local +Y spans 0..span, so the node scale maps the
+## segment onto the zap cylinder) plus the atlas bolt card flowing a→b: pack spine over the ribbon bolt.
+func _chain_body(a: Vector3, b: Vector3, el: String, ch: Dictionary) -> void:
+	var rec: Dictionary = ch.get("body", {})
+	var dist := (b - a).length()
+	if kit.packfx != null and not rec.is_empty() and kit.packfx.has_fx(str(rec.get("fx", ""))) and dist > 0.05:
+		var span: float = maxf(0.5, float(rec.get("span", 6.0)))
+		var dirn := (b - a) / dist
+		var x := Vector3.UP.cross(dirn)
+		if x.length_squared() > 1e-6:
+			x = x.normalized()
+			var basis := Basis(x, dirn, x.cross(dirn))
+			var native: float = kit.packfx.radius_of(str(rec.fx)) * dist / span
+			kit.packfx.spawn(str(rec.fx), a, el, native, {"basis": basis, "life": float(rec.get("life", 0.3)),
+				"hide": rec.get("hide", []), "params": rec.get("params", {})})
+	if not ch.get("flow", {}).is_empty() and str(ch.flow.get("tex", "")) != "":
+		# the authored flow layer (bolt atlas card) travels a->b, facing its direction
+		var fl: Dictionary = ch.flow.duplicate()
+		fl["layer"] = "flow"
+		kit.play([fl], a, el, {"mode": "world", "points": [a, b]})
 
 
 func link(a: Vector3, b: Vector3, el: String, verb: String) -> void:
 	if links.size() >= MAX_LINKS: return
 	var c := col(el)
 	var e2 := _el(el)
+	last_link = {"el": e2, "verb": verb}
 	a.y += 0.45 * CONTACT_SCALE * BODY_VIEW; b.y += 0.45 * CONTACT_SCALE * BODY_VIEW
 	if "lav" in verb:
-		var blob := GLB.instance("summons/lava_blob.glb")
-		blob.scale = Vector3.ONE * 0.5 * CONTACT_SCALE
+		var blob := _lava_blob_node(e2)
 		add_child(blob)
 		movers.append({"node": blob, "from": a, "to": b, "target": null, "t": 0.0, "dur": 0.32, "lob": 1.0,
-			"cb": Callable(), "trail": [], "c": col("lava"), "hot": col("lava", "hot"), "el": "lava", "spin": true, "style": "lava", "wake_acc": 0.0, "kind": "blob"})
+			"cb": Callable(), "trail": [], "c": c, "hot": col(el, "hot"), "el": e2, "spin": true, "style": e2, "wake_acc": 0.0, "kind": "blob"})
 	elif "mermi" in verb or "vuruş" in verb or "ısırık" in verb:
 		var core: Node3D = _make_head(e2, 1) if kit != null else cube(0.13 * CONTACT_SCALE, add_mat(col(el, "hot"), 1.0))
 		if core.get_parent() == null: add_child(core)
-		core.scale = Vector3.ONE * 0.7
+		core.scale = Vector3.ONE * 0.9
 		movers.append({"node": core, "from": a, "to": b, "target": null, "t": 0.0, "dur": 0.16, "lob": 0.25,
 			"cb": Callable(), "trail": [], "c": c, "hot": col(el, "hot"), "el": el, "spin": false, "style": e2, "wake_acc": 0.0, "kind": "bullet", "soft_hit": true})
 	elif "ışın" in verb:
 		links.append({"kind": "beam", "a": a, "b": b, "age": 0.0, "life": 0.16, "c": c, "hot": col(el, "hot"), "el": e2, "w": beam_width * 0.8})
-		if kit != null: kit.play(Styles.layers(e2, "impact"), b, e2, _point_opts({"intensity": 0.6}))
+		if kit != null:
+			if kit.cosmetics:
+				_beam_body(a, b, e2)
+			kit.play(Styles.layers(e2, "impact"), b, e2, _point_opts({"intensity": 0.6}))
+			_family("link_impact", b, e2, _point_opts({"intensity": 0.6}))
 	elif "parça" in verb:
 		shard(a, null, 0, el, b)
-	elif "durum" in verb or "alev" in verb or "atla" in verb or "bulaşma" in verb:
+	elif "durum" in verb or "alev" in verb or "atla" in verb or "bulaşma" in verb or "aktarım" in verb or "yankı" in verb:
 		# Status hop / contagion: an organic wavy arc (not lightning) in the carried element's colour.
 		links.append({"kind": "arc", "a": a, "b": b, "age": 0.0, "life": 0.42, "c": c, "hot": col(el, "hot"), "el": e2,
-			"jag": 0.22 * CONTACT_SCALE, "w": 0.2 * CONTACT_SCALE, "seed": rng.randi(), "pts": []})
-		if kit != null: kit.play(Styles.layers(e2, "onset"), b, e2, _point_opts({"intensity": 0.8}))
-	else:
-		# Chain lightning in the element's own colour family (electric violet by default): strands + forks.
-		var ch: Dictionary = Styles.element("electric").get("chain", {})
-		links.append({"kind": "bolt", "a": a, "b": b, "age": 0.0, "life": float(ch.get("life", 0.3)), "c": col("electric"), "hot": Color(0.95, 0.92, 1.0), "el": "electric",
-			"jag": 0.11 * CONTACT_SCALE, "w": 0.19 * CONTACT_SCALE, "seed": rng.randi(), "pts": [], "strands": int(ch.get("strands", 2)), "forks": int(ch.get("forks", 2))})
+			"jag": 0.22 * CONTACT_SCALE, "w": 0.34 * CONTACT_SCALE, "seed": rng.randi(), "pts": []})     # critic r12/r13 wide packets; r20 tapered teardrops
 		if kit != null:
-			kit.play(ch.get("contact", []), b, "electric", _point_opts())
+			kit.play(Styles.layers(e2, "onset"), b, e2, _point_opts({"intensity": 0.8}))
+			_family("link_impact", b, e2, _point_opts({"intensity": 0.6}))
+	else:
+		# Chain / fork / crack / echo links: the SHAPE is the chain bolt (strands + forks), the COLOUR is the carried
+		# element, so a chain grafted onto fire draws a fire chain (user 2026-11-22: VFX follow the mechanic by itself).
+		var ch: Dictionary = Styles.element(e2).get("chain", Styles.element("electric").get("chain", {}))
+		links.append({"kind": "bolt", "a": a, "b": b, "age": 0.0, "life": float(ch.get("life", 0.3)), "c": _pal(e2, "mid"), "hot": _pal(e2, "hot"), "el": e2,
+			"jag": 0.62 * CONTACT_SCALE, "w": 0.28 * CONTACT_SCALE, "seed": rng.randi(), "pts": [], "strands": int(ch.get("strands", 1)), "forks": int(ch.get("forks", 2))})
+		if kit != null:
+			if kit.cosmetics:
+				_chain_body(a, b, e2, ch)
+			kit.play(ch.get("contact", []), b, e2, _point_opts())
+			_family("link_impact", b, e2, _point_opts({"intensity": 0.6}))
 			if e2 != "electric":
 				kit.play(Styles.layers(e2, "onset"), b, e2, _point_opts({"intensity": 0.6}))
 
@@ -489,12 +634,22 @@ func link(a: Vector3, b: Vector3, el: String, verb: String) -> void:
 ## Kit arcs (electric areas): a short-lived bolt between two points.
 func add_bolt(a: Vector3, b: Vector3, el: String, life: float, jag: float, w: float) -> void:
 	if links.size() >= MAX_LINKS: return
-	links.append({"kind": "bolt", "a": a, "b": b, "age": 0.0, "life": life, "c": _pal(el, "mid"), "hot": _pal(el, "hot"), "el": _el(el),
+	links.append({"kind": "bolt", "a": a, "b": b, "age": 0.0, "life": life, "c": _pal(el, "body"), "hot": _pal(el, "core"), "el": _el(el),
 		"jag": jag, "w": w, "seed": rng.randi(), "pts": [], "strands": 1, "forks": 1})
 
 
 ## Area impacts: the element's area recipe at the TRUE radius (r tiles → r × 2 world units): no square cells,
 ## no ring overshoot past the true radius (the shock decal's ring ends exactly at it).
+## Family overlay (user 2026-11-22: a broader "impact" anime look that follows every mechanic automatically): the
+## SHAPE comes from the event family (hit / area / burst), the COLOUR from the carried element's palette, so grafts and
+## craft modes that change a mechanic's shape or element are drawn right with no per-combination effect.
+func _family(kind: String, at: Vector3, el: String, o: Dictionary) -> void:
+	if kit != null and kit.cosmetics:
+		last_family = {"kind": kind, "el": el, "at": at, "opts": o.duplicate()}
+		kit.play(Styles.family(kind), at, el, o)
+		kit.play(Styles.element_flip(kind, el), at, el, o)     # the element's own toon flipbook (fire flames, electric bloom…)
+
+
 func area(at: Vector3, r: float, el: String) -> void:
 	if r >= 1.5 and game.get("cam_rig") != null:
 		game.cam_rig.impact(0.25)
@@ -508,47 +663,53 @@ func area(at: Vector3, r: float, el: String) -> void:
 		ring(at, col(el), R, 0.45)
 
 
-func cell_flash(c: Vector2i, colr: Color, life := 0.45, delay := 0.0) -> void:
-	if fx.size() >= MAX_COSMETICS: return
-	var mi := MeshInstance3D.new()
-	var bm := BoxMesh.new()
-	bm.size = Vector3(1.8, 0.04, 1.8)
-	mi.mesh = bm
-	var m := add_mat(colr, 0.0, true).duplicate() as StandardMaterial3D
-	mi.material_override = m
-	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	mi.position = Vector3(c.x * 2.0, game.cell_height(c) + 0.06, -c.y * 2.0)
-	add_child(mi)
-	fx.append({"node": mi, "age": -delay, "life": life, "kind": "cell", "mat": m})
-
-
 ## Threshold releases (overload discharge, rupture, shield break): the element's impact, louder.
 func burst(at: Vector3, el: String, scale := 1.0) -> void:
 	var p := at + Vector3(0, 0.45 * CONTACT_SCALE * BODY_VIEW, 0)
 	if kit != null and kit.cosmetics:
 		var e2 := _el(el)
-		kit.play(Styles.layers(e2, "impact"), p, e2, _point_opts({"intensity": clampf(scale, 0.4, 1.6)}))
-		kit.play([{"layer": "decal", "shape": "shock", "size": 2.0, "life": 0.3, "color": "core", "hdr": 1.4}], p, e2, _point_opts({"intensity": scale}))
+		_family("burst", p, e2, {"mode": "world", "intensity": clampf(scale, 0.4, 1.6)})
 	elif kit == null:
 		enemy_particles(p, col(el, "hot"), col(el), int(14 * scale), 2.6 * scale, 0.08, 0.45)
 
 
-## Damage-over-time tick (burn / poison / bleed): a small accent on the struck body, shared with the status aura.
+## Damage-over-time tick (burn / poison / bleed): the STATUS acts on the body — the shared
+## skin flares hot for a beat (shaders/vfx/status_skin.gdshader st_pulse) and the overhead
+## glyph pops, so the tick reads as THAT status ticking at the opening zoom (TASK Ek-17:10,
+## REVIEW_10-4). The two-beat pack accent (signature cut + small spark) completes it.
 func tick(e, el: String) -> void:
-	if kit != null and kit.cosmetics and e.visible:
+	if not e.visible or kit == null or not kit.cosmetics: return
+	var pulse_key := "status_pulse_" + _el(el)
+	if float(e.get_meta(pulse_key, -1.0)) > game.now: return
+	e.set_meta(pulse_key, game.now + 0.22)
+	if monitor != null and kit != null:
+		# R12 (REVIEW_11-4): the tick's own element rides into the shared skin — a poison tick
+		# on a burning enemy flares green while the burn overlay stays; identity without repainting.
+		monitor.skin.pulse(e, kit.time, _el(el))
+	if kit != null and kit.cosmetics:
 		var e2 := _el(el)
-		var st: Dictionary = Styles.element(e2).get("status", {})
-		var b := Kit.body(e.kind)
-		kit.play([{"layer": "burst", "shape": st.get("shape", "glow"), "n": 2, "speed": 0.3, "life": float(st.get("life", 0.4)) * 0.8,
-			"size": float(st.get("size", 0.3)), "up": float(st.get("up", 0.3)), "gravity": float(st.get("gravity", 0.0)), "color": st.get("color", "core"), "hdr": 1.5}],
-			hit_point(e), e2, _target_opts(e, {"intensity": 0.7}))
-	# One low-opacity, compact pulse per target, shared across status ticks; no per-enemy lights.
-	if float(e.get_meta("status_pulse_until", -1.0)) <= game.now:
-		e.set_meta("status_pulse_until", game.now + 0.22)
-		if kit != null and kit.cosmetics:
-			kit.play([{"layer": "flash", "shape": "glow", "size": 1.4, "life": 0.16, "color": "mid", "hdr": 0.9}], hit_point(e), _el(el), _target_opts(e))
-		elif kit == null:
-			sprite(hit_point(e), "vfx_glow", col(el), 0.045, 0.16)
+		var acc: Array
+		match e2:
+			"fire":
+				acc = [{"layer": "flip", "tex": "flames", "size": .8, "life": .34},
+					{"layer": "flip", "tex": "hit_star", "size": .36, "life": .13, "delay": .02}]
+			"poison":
+				acc = [{"layer": "flip", "tex": "splash_up", "size": .8, "life": .34},
+					{"layer": "flip", "tex": "drops", "size": .34, "life": .2, "n": 2, "scatter": .4, "delay": .02}]
+			"blood":
+				acc = [{"layer": "flip", "tex": "bb_claw", "size": .72, "life": .3},
+					{"layer": "flip", "tex": "drops", "size": .3, "life": .2, "n": 2, "scatter": .4, "delay": .02}]
+			_:
+				acc = [{"layer": "flip", "tex": "flames", "size": .8, "life": .32}]
+		for L in acc:
+			L["tone"] = "duo"
+			L["blend"] = "mix"
+			L["hdr"] = 1.0
+			L["ink"] = 0.0
+			L["erosion"] = .65
+			L["roll"] = false
+		kit.play(acc, hit_point(e), e2, _target_opts(e))
+
 
 
 ## Enemy death: the cause decides the look (frozen shatters, burning turns to ash, poisoned melts, bleeding
@@ -556,18 +717,21 @@ func tick(e, el: String) -> void:
 func death(e) -> void:
 	if not e.visible: return
 	var cause := "poof"
-	var el := "physical"
-	if game.now < e.frozen_until: cause = "shatter"; el = "ice"
-	elif e.has("burn"): cause = "ash"; el = "fire"
-	elif e.has("poison"): cause = "melt"; el = "poison"
-	elif e.has("bleed"): cause = "blood"; el = "blood"
-	elif e.has("charge"): cause = "spark"; el = "electric"
+	var el := str(e.get_meta("vfx_last_element", "physical"))
+	if game.now < e.frozen_until:
+		cause = "shatter"
+		el = str(e.frozen_by.params.get("element", "ice")) if e.frozen_by is Dictionary else "ice"
+	elif e.has("burn"): cause = "ash"; el = Monitor.status_element(e, "burn")
+	elif e.has("poison"): cause = "melt"; el = Monitor.status_element(e, "poison")
+	elif e.has("bleed"): cause = "blood"; el = Monitor.status_element(e, "bleed")
+	elif e.has("charge"): cause = "spark"; el = Monitor.status_element(e, "charge")
+	last_death = {"kind": cause, "el": el}
 	var at := hit_point(e)
 	if kit != null and kit.cosmetics:
 		kit.play(Styles.death(cause), at, el, _target_opts(e))
 		for v in e.get_all("mana_mark"):
 			if v is Dictionary and float(v.get("op", {}).get("params", {}).get("crystal", 0)) > 0:
-				kit.play(Styles.death("crystal"), at, "arcane", _target_opts(e))     # crystallize: the mark pays a stone
+				kit.play(Styles.death("crystal"), at, str(v.get("element", "arcane")), _target_opts(e))     # crystallize: the mark pays a stone
 				break
 		if e.kind == "boss":
 			kit.play(Styles.death("boss"), at, el, {"mode": "world"})
@@ -579,9 +743,8 @@ func death(e) -> void:
 ## Steam when water douses a burn.
 func puff(at: Vector3, c: Color) -> void:
 	if kit != null and kit.cosmetics:
-		kit.play([{"layer": "soft", "shape": "mist", "n": 3, "speed": 0.3, "life": 0.6, "size": 0.9, "up": 0.6, "color": "smoke", "alpha": 0.6},
-			{"layer": "burst", "shape": "drop", "n": 2, "speed": 0.4, "life": 0.3, "size": 0.25, "up": 0.4, "gravity": -3.0, "color": "core"}],
-			at + Vector3(0, 0.45 * CONTACT_SCALE * BODY_VIEW, 0), "water", _point_opts())
+		# wet douses burn: a hiss of steam (packs' smoke flipbook) where the flames went out
+		kit.play(Styles.event("steam"), at + Vector3(0, 0.45 * CONTACT_SCALE * BODY_VIEW, 0), "water", _point_opts())
 	elif kit == null:
 		enemy_particles(at + Vector3(0, 0.6 * CONTACT_SCALE, 0), c, Color(c, 0.5), 10, 1.0, 0.12, 0.7, 1.2, 60.0)
 
@@ -607,48 +770,55 @@ func freeze(e, _dur: float) -> void:
 	fx.append(rec)
 	if kit != null and kit.cosmetics:
 		kit.play([{"layer": "flash", "shape": "snow", "size": 1.6, "life": 0.2, "color": "hot", "hdr": 1.8},
-			{"layer": "decal", "shape": "frost", "size": 2.0, "life": 0.5, "color": "mid", "hdr": 1.1}], hit_point(e), "ice", _target_opts(e))
+			{"layer": "decal", "shape": "frost", "size": 2.0, "life": 0.5, "color": "mid", "hdr": 1.1}], hit_point(e), "ice", _target_opts(e, {"limit": Kit.aura_limit(e.kind)}))
 	elif kit == null:
 		enemy_particles(e.global_position + Vector3(0, 0.20 * CONTACT_SCALE, 0), Color(0.9, 0.97, 1.0), col("ice"), 6, 0.14, 0.025, 0.2, 0.3, 12.0)
 
 
 func stun(e) -> void:
 	if fx.size() >= MAX_COSMETICS: return
-	var star := cube(0.06 * CONTACT_SCALE, add_mat(Color(1.0, 0.9, 0.5), 1.0))
-	star.position = Vector3(0, 0.38 * CONTACT_SCALE * BODY_VIEW, 0)
-	e.add_child(star)
-	fx.append({"node": star, "age": 0.0, "life": 0.5, "kind": "spin"})
+	# The stun loop (bb_hit_a gold stars around the head, vfx_monitor) is the readable state;
+	# the onset is one small pack star pop at the crown — no procedural cube, no palette literal (GLM r8-8).
 	if kit != null and kit.cosmetics:
-		kit.play([{"layer": "flash", "shape": "star", "size": 1.5, "life": 0.12, "color": "#FFE08A", "hdr": 2.0}], hit_point(e), "physical", _target_opts(e))
+		kit.play([{"layer": "flip", "tex": "bb_hit_a", "size": .5, "life": .14, "lift": .9,
+				"tone": "duo", "blend": "mix", "ink": 0.0, "erosion": .65, "hdr": 1.0, "roll": false}],
+			hit_point(e), "light", _target_opts(e, {"limit": Kit.aura_limit(e.kind)}))
+	elif kit == null:
+		var star := cube(0.06 * CONTACT_SCALE, add_mat(Color(1.0, 0.9, 0.5), 1.0))
+		star.position = Vector3(0, 0.38 * CONTACT_SCALE * BODY_VIEW, 0)
+		e.add_child(star)
+		fx.append({"node": star, "age": 0.0, "life": 0.5, "kind": "spin"})
 
 
-func mark(e, r: float, dur: float) -> void:
+func mark(e, r: float, dur: float, el := "arcane") -> void:
 	if fx.size() + 2 > MAX_COSMETICS: return
-	var mi := MeshInstance3D.new()
-	var tm := TorusMesh.new()
-	tm.inner_radius = r * 2.0 - 0.07 * CONTACT_SCALE
-	tm.outer_radius = r * 2.0
-	tm.rings = 48
-	tm.ring_segments = 3
-	mi.mesh = tm
-	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	mi.material_override = kit.energy_mat("arcane", 0, 1.4) if kit != null else add_mat(col("arcane"), 0.75)
-	mi.position = Vector3(0, 0.08, 0)
-	mi.scale = Vector3(1, 0.05, 1)
-	e.add_child(mi)
-	var gem := cube(0.07 * CONTACT_SCALE, kit.energy_mat("arcane", 1, 2.0) if kit != null else add_mat(col("arcane", "hot"), 1.0))
+	# The mana-mark sigil: the pack rune card turns on the ground under the enemy at the TRUE mark
+	# radius while the mark lives (GLM r8-2: the procedural ~0.02-thick torus ring is gone); the
+	# rising gem stays as the accent. Sizes use the gameplay radius, never the body bound.
+	if kit != null:
+		var sigil: MeshInstance3D = kit.take("quad", kit.flip_mat("rune_ring", el, true, 1.0, true, "duo", 1.0, 10.0))
+		kit.remove_child(sigil)
+		e.add_child(sigil)
+		# flat on the ground, half-width = the true mark radius (r tiles -> 2r world units)
+		sigil.basis = Basis(Vector3.RIGHT, -PI * 0.5).scaled_local(Vector3.ONE * r * 4.0)
+		sigil.position = Vector3(0, 0.04, 0)
+		sigil.set_instance_shader_parameter("fade", 1.0)
+		var roll0: float = kit.rng.randf() * TAU
+		sigil.set_instance_shader_parameter("roll", roll0)
+		sigil.set_instance_shader_parameter("mirror", 1.0)
+		fx.append({"node": sigil, "age": 0.0, "life": dur, "kind": "loop_flip", "roll0": roll0, "spin": -1.4})
+	var gem := cube(0.07 * CONTACT_SCALE, kit.energy_mat(el, 1, 2.0) if kit != null else add_mat(col(el, "hot"), 1.0))
 	gem.position = Vector3(0, 0.44 * CONTACT_SCALE * BODY_VIEW, 0)
 	gem.rotation_degrees = Vector3(45, 0, 45)
 	e.add_child(gem)
-	fx.append({"node": mi, "age": 0.0, "life": dur, "kind": "free_after"})
 	fx.append({"node": gem, "age": 0.0, "life": dur, "kind": "spin"})
 	if kit != null and kit.cosmetics:
-		kit.play(Styles.layers("arcane", "onset"), hit_point(e), "arcane", _target_opts(e))
+		kit.play(Styles.layers(el, "onset"), hit_point(e), el, _target_opts(e))
 
 
 func push(e) -> void:
 	if kit != null and kit.cosmetics:
-		kit.play(Styles.layers("water", "push"), hit_point(e), "water", _target_opts(e))
+		monitor.watch_push(e)
 	elif kit == null:
 		enemy_particles(e.global_position + Vector3(0, 0.3 * CONTACT_SCALE, 0), Color(0.85, 0.97, 1.0), col("water"), 12, 2.2, 0.08, 0.45, -5.0, 60.0)
 
@@ -660,8 +830,8 @@ func shard(from: Vector3, target, i: int, el := "ice", to := Vector3.ZERO) -> vo
 	var n: Node3D
 	if kit != null:
 		var mesh_name := "rock" if e2 in ["physical", "impact"] else "crystal"
-		var core: MeshInstance3D = kit.take(mesh_name, kit.lit_mat(_pal(e2, "mid")) if mesh_name == "rock" else kit.energy_mat(e2, 1, 1.8))
-		core.scale = Vector3.ONE * (0.09 if mesh_name == "rock" else 0.11)
+		var core: MeshInstance3D = kit.take(mesh_name, kit.lit_mat(_pal(e2, "core")) if mesh_name == "rock" else kit.energy_mat(e2, 1, 1.8))     # core: stays stone-beige under scene light (critic r14)
+		core.scale = Vector3.ONE * (0.3 if mesh_name == "rock" else 0.28)     # VFX critic r12: bold readable pieces
 		n = core
 	else:
 		n = cube(0.12 * CONTACT_SCALE, add_mat(col(el, "hot"), 1.0))
@@ -671,8 +841,9 @@ func shard(from: Vector3, target, i: int, el := "ice", to := Vector3.ZERO) -> vo
 		"lob": 0.6, "cb": Callable(), "trail": [], "c": c, "hot": col(el, "hot"), "el": el, "spin": true, "style": e2, "wake_acc": 0.0, "kind": "shard", "soft_hit": true})
 
 
-func meteor(at: Vector3, delay: float, cb: Callable) -> void:
-	var rock := GLB.instance("summons/meteor_rock.glb")
+func meteor(at: Vector3, delay: float, cb: Callable, el := "impact") -> void:
+	var trail: Dictionary = Styles.data().get("movers", {}).get("meteor", {})
+	var rock := GLB.instance("summons/meteor_rock_v2.glb")
 	rock.scale = Vector3.ONE * 0.8 * CONTACT_SCALE * 0.5 * SUMMON_VIEW_SCALE * METEOR_VIEW_SCALE
 	add_child(rock)
 	var shadow := MeshInstance3D.new()
@@ -685,24 +856,32 @@ func meteor(at: Vector3, delay: float, cb: Callable) -> void:
 	shadow.scale = Vector3(0.2, 1, 0.2)
 	add_child(shadow)
 	movers.append({"node": rock, "from": at + Vector3(-3.0, 9.0, 2.0), "to": at + Vector3(0, 0.2, 0), "target": null,
-		"t": 0.0, "dur": delay, "lob": 0.0, "cb": cb, "trail": [], "c": col("impact"), "hot": col("lava", "hot"),
-		"el": "impact", "spin": true, "shadow": shadow, "big": true, "style": "impact", "wake_acc": 0.0, "kind": "meteor"})
+		"t": 0.0, "dur": delay, "lob": 0.0, "cb": cb, "trail": [], "c": col(el), "hot": col(el, "hot"),
+		"el": _el(el), "spin": true, "shadow": shadow, "big": true, "style": _el(el), "wake_acc": 0.0, "kind": "meteor",
+		"trail_style": str(trail.get("trail_style", "fire")) if el == "impact" else _el(el), "trail_length": float(trail.get("trail_length", TRAIL_LENGTH)),
+		"trail_width": float(trail.get("trail_width", 0.25 * CONTACT_SCALE))})
 	if kit != null and kit.cosmetics:
 		# Landing telegraph: the meteor strikes the enemy nearest its cell centre within 0.45 tiles (0.9 world units).
-		var tg: Dictionary = Styles.element("impact").get("telegraph", {})
-		var c := Styles.color("impact", str(tg.get("color", "core")))
-		kit.ground.decal(kit.time, Vector3(at.x, kit.ground_y(at), at.z), 0.0, 1.8, maxf(delay, 0.05), Kit.GROUND_ADD.telegraph, kit.rng.randf(), Color(c.r, c.g, c.b, float(tg.get("hdr", 1.2))))
+		var tg: Dictionary = Styles.element(_el(el)).get("telegraph", {})
+		var c := Styles.color(_el(el), str(tg.get("color", "core")))
+		var gp := Vector3(at.x, kit.ground_y(at), at.z)
+		if tg.has("body"):
+			# VFX critic r12: opaque deep-magenta disc under the additive leading ring (white only as the thin ring)
+			var cdisc := Styles.color(_el(el), str(tg.body))
+			kit.ground_soft.decal(kit.time, gp, 0.0, 1.8, maxf(delay, 0.05), 10 + Kit.GROUND_ADD.telegraph, kit.rng.randf(), Color(cdisc.r, cdisc.g, cdisc.b, float(tg.get("alpha", 0.85))))
+		kit.ground.decal(kit.time, gp, 0.0, 1.8, maxf(delay, 0.05), Kit.GROUND_ADD.telegraph, kit.rng.randf(), Color(c.r, c.g, c.b, float(tg.get("hdr", 1.2))))
 
 
-func mini_meteor(at: Vector3) -> void:
+func mini_meteor(at: Vector3, el := "impact") -> void:
 	if kit != null and kit.cosmetics:
-		kit.play(Styles.layers("impact", "area"), Vector3(at.x, kit.ground_y(at), at.z), "impact", {"mode": "area", "R": 0.45, "intensity": 0.7})
+		kit.play(Styles.layers(_el(el), "area"), Vector3(at.x, kit.ground_y(at), at.z), _el(el), {"mode": "area", "R": 0.45, "intensity": 0.7})
 	elif kit == null:
-		enemy_particles(at + Vector3(0, 0.3 * CONTACT_SCALE, 0), col("lava", "hot"), col("impact"), 10, 2.4, 0.09, 0.45)
-		flash(at, col("impact"), 0.45, 0.35)
+		enemy_particles(at + Vector3(0, 0.3 * CONTACT_SCALE, 0), col(el, "hot"), col(el), 10, 2.4, 0.09, 0.45)
+		flash(at, col(el), 0.45, 0.35)
 
 
-func _summon_el(rel: String) -> String:
+func _summon_el(rel: String, element := "") -> String:
+	if element != "": return _el(element)
 	if rel.contains("volcano"): return "lava"
 	if rel.contains("golem"): return "physical"
 	if rel.contains("hive") or rel.contains("bug"): return "physical"
@@ -716,13 +895,14 @@ func _summon_glow(rel: String) -> Color:
 	return Color.WHITE
 
 
-func summon(rel: String, pos: Vector3, sc: float, owner := -1) -> Node3D:
+func summon(rel: String, pos: Vector3, sc: float, owner := -1, element := "") -> Node3D:
 	var n := GLB.instance(rel)
 	n.add_to_group("summons")
 	n.set_meta("summon_owner", owner)
 	var base := Vector3.ONE * sc * CONTACT_SCALE * SUMMON_VIEW_SCALE * (GOLEM_VIEW_SCALE if rel.contains("golem") else 1.0)
 	n.set_meta("base_scale", base)          # punch() bu tabana döner; ara ölçek asla taban olmaz
 	n.set_meta("vfx_rel", rel)
+	n.set_meta("vfx_element", _summon_el(rel, element))
 	n.position = pos
 	n.scale = Vector3.ONE * 0.01
 	add_child(n)
@@ -730,10 +910,8 @@ func summon(rel: String, pos: Vector3, sc: float, owner := -1) -> Node3D:
 	n.set_meta("grow_tween", tw)
 	tw.tween_property(n, "scale", base, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	if kit != null and kit.cosmetics:
-		if rel.contains("bug"):
-			kit.play([{"layer": "burst", "shape": "glow", "n": 3, "speed": 0.4, "life": 0.35, "size": 0.05, "up": 0.3, "color": "glow", "hdr": 1.3, "world": true}], pos, "physical", {"mode": "world", "glow": _summon_glow(rel)})
-		else:
-			kit.play(Styles.event("summon"), pos, _summon_el(rel), {"mode": "world", "glow": _summon_glow(rel)})
+		# Every summon (bug included) opens through the authored portal birth event.
+		kit.play(Styles.event("summon"), pos, _summon_el(rel, element), {"mode": "world", "glow": _summon_glow(rel) if element == "" else col(element, "hot")})
 	elif kit == null:
 		enemy_particles(pos + Vector3(0, 0.3 * CONTACT_SCALE, 0), Color(1, 0.95, 0.8), Color(0.7, 0.6, 0.45), 16, 2.0, 0.1, 0.5, -4.0, 70.0)
 	return n
@@ -800,26 +978,43 @@ func unsummon(n: Node3D) -> void:
 	if kit != null and kit.cosmetics and n.is_inside_tree():
 		var rel := str(n.get_meta("vfx_rel", ""))
 		if not rel.contains("bug"):
-			kit.play(Styles.event("unsummon"), n.global_position + Vector3(0, 0.2, 0), _summon_el(rel), {"mode": "world", "glow": _summon_glow(rel)})
+			kit.play(Styles.event("unsummon"), n.global_position + Vector3(0, 0.2, 0), str(n.get_meta("vfx_element", _summon_el(rel))), {"mode": "world", "glow": col(str(n.get_meta("vfx_element", _summon_el(rel))), "hot")})
 	var tw := create_tween()
 	tw.tween_property(n, "scale", Vector3.ONE * 0.01, 0.25)
 	tw.tween_callback(n.queue_free)
 
 
-func eruption(at: Vector3) -> void:
+func eruption(at: Vector3, el := "lava") -> void:
 	if kit != null and kit.cosmetics:
-		kit.play(Styles.layers("lava", "eruption"), at + Vector3(0, 0.75, 0), "lava", {"mode": "world"})
+		kit.play(Styles.layers(_el(el), "eruption"), at + Vector3(0, 0.75, 0), _el(el), {"mode": "world"})
 	elif kit == null:
 		enemy_particles(at + Vector3(0, 1.0, 0), col("lava", "hot"), Color(0.3, 0.25, 0.25), 12, 2.4, 0.12, 0.7, -3.0, 25.0)
 
 
-func lava_blob(from: Vector3, target, flight: float, cb: Callable) -> void:
+## The lava blob mover: an unscaled root holding the small molten GLB core plus the element's
+## native lava head scene at the readable projectile floor (>= 0.25 world; REVIEW_8-5 / GLM r8-7).
+## A scaled parent would shrink the pack head, so the core rides INSIDE the root.
+func _lava_blob_node(el := "lava") -> Node3D:
+	var root := Node3D.new()
 	var blob := GLB.instance("summons/lava_blob.glb")
 	blob.scale = Vector3.ONE * 0.6 * CONTACT_SCALE
-	add_child(blob)
-	movers.append({"node": blob, "from": from, "target": target, "to": hit_point(target),
-		"t": 0.0, "dur": flight, "lob": 1.6, "cb": cb, "trail": [], "c": col("lava"), "hot": col("lava", "hot"),
-		"el": "lava", "spin": true, "style": "lava", "wake_acc": 0.0, "kind": "blob"})
+	root.add_child(blob)
+	if kit != null and kit.cosmetics:
+		for H in Styles.element_flip("head", _el(el)):
+			if H is Dictionary and str(H.get("layer", "")) == "pack" and kit.packfx.has_fx(str(H.get("fx", ""))):
+				var pn: Node3D = kit.packfx.attach(str(H.fx), root, _el(el), 0.30,
+					{"hide": H.get("hide", []), "params": H.get("params", {}), "colors": H.get("colors", {})})
+				if pn != null:
+					pn.set_meta("packfx_head", true)
+	return root
+
+
+func lava_blob(from: Vector3, target, flight: float, cb: Callable, el := "lava") -> void:
+	var root := _lava_blob_node(el)
+	add_child(root)
+	movers.append({"node": root, "from": from, "target": target, "to": hit_point(target),
+		"t": 0.0, "dur": flight, "lob": 1.6, "cb": cb, "trail": [], "c": col(el), "hot": col(el, "hot"),
+		"el": _el(el), "spin": true, "style": _el(el), "wake_acc": 0.0, "kind": "blob"})
 
 
 func _kill_tween(n: Node3D, key: String) -> void:
@@ -870,16 +1065,35 @@ func focus(e) -> void:
 ## Ground fields fill exactly one grid cell (mechanics); the picture is an organic glowing blob inside it
 ## (shaders/field_blob.gdshader), plus element ambience from the VFX monitor (embers, lava bubbles, smoke).
 ## Kept dim enough that enemies standing on it stay readable (user, 2026-11-02).
+func _field_volume_material(el: String, mode: int) -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	m.shader = preload("res://shaders/vfx/vfx_field_volume.gdshader")
+	m.set_shader_parameter("body_color", Styles.duo(el))
+	m.set_shader_parameter("hot_color", Styles.duo(el, true))
+	m.set_shader_parameter("volume_mode", mode)
+	if mode == 2 and kit != null:
+		var book: Dictionary = Styles.flipbook("flames")
+		m.set_shader_parameter("flip", kit._fliptex.get("flames", kit._load_texture("res://assets/vfx/flipbooks/flames.png")))
+		m.set_shader_parameter("grid", Vector2(book.grid[0], book.grid[1]))
+		m.set_shader_parameter("frames", float(book.frames))
+	return m
+
+
 func field_start(f: Dictionary) -> void:
-	var c: Color = {"fire_trail": col("fire"), "fire_field": col("fire"), "lava_pool": col("lava"), "crater": Color(0.45, 0.32, 0.22)}.get(f.kind, col("arcane"))
+	if f.has("route_flow"):
+		_route_field_start(f)
+		return
+	var element := str(f.get("element", _el_of(f.kind)))
+	var c := col(element)
 	var cell := Vector2i(roundi(f.pos.x), roundi(-f.pos.y))
 	var y: float = game.cell_height(cell) + 0.05
 	var root := Node3D.new()
 	root.position = Vector3(cell.x * 2.0, y, -cell.y * 2.0)
 	var m := ShaderMaterial.new()
 	m.shader = FIELD_SHADER
-	m.set_shader_parameter("body_color", c)
-	m.set_shader_parameter("hot_color", col(_el_of(f.kind), "hot"))
+	m.set_shader_parameter("body_color", Styles.duo(element))
+	m.set_shader_parameter("hot_color", Styles.duo(element, true))
+	m.set_shader_parameter("field_mode", 1 if f.kind == "lava_pool" else 0)
 	m.set_shader_parameter("seed", float(int(f.fid) % 97) * 0.731)
 	var blob := MeshInstance3D.new()
 	var pm := PlaneMesh.new()
@@ -892,14 +1106,149 @@ func field_start(f: Dictionary) -> void:
 	root.scale = Vector3(0.3, 1, 0.3)
 	add_child(root)
 	create_tween().tween_property(root, "scale", Vector3.ONE, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	field_nodes[int(f.fid)] = {"node": root, "mat": m, "f": f}
+	# R13: a single pooled mesh of separated tapered flames persists for the whole
+	# fire/ash-crown lifetime. No late atlas frame can turn it back into flat paint.
+	var extra_mats: Array = []
+	if kit != null and kit.cosmetics and f.kind in ["fire_trail", "fire_field", "ash_crown"]:
+		var fire_mat := _field_volume_material(element, 2)
+		extra_mats.append(fire_mat)
+		var tongues: MeshInstance3D = kit.take("area_flames", fire_mat)
+		kit.remove_child(tongues); root.add_child(tongues)
+		tongues.name = "FieldFlames"
+		tongues.scale = Vector3(0.92, 1.05 if f.kind == "ash_crown" else 0.92, 0.92)
+		tongues.set_meta("field_card", true)
+	if kit != null and kit.cosmetics and f.kind == "lava_pool":
+		var molten := _field_volume_material(element, 1)
+		extra_mats.append(molten)
+		# Three staggered domes rise and collapse, with different phases and sizes.
+		# Pooled sphere geometry replaces the four almost invisible fixed caps.
+		for i in 3:
+			var bubble: MeshInstance3D = kit.take("sphere", molten)
+			kit.remove_child(bubble); root.add_child(bubble)
+			bubble.name = "LavaBubble%d" % i
+			var angle: float = float(i) * TAU / 3.0 + 0.3
+			bubble.position = Vector3(cos(angle) * 0.40, 0.06, sin(angle) * 0.40)
+			var size: float = 0.58 if i == 0 else (0.46 if i == 1 else 0.50)
+			bubble.scale = Vector3(size, size * 0.95, size)
+			bubble.set_meta("bubble_base", bubble.scale)
+			bubble.set_meta("bubble_phase", float(i) / 3.0)
+			bubble.set_meta("field_card", true)
+	field_nodes[int(f.fid)] = {"node": root, "mat": m, "f": f, "extra_mats": extra_mats}
+	if kit != null and kit.cosmetics:
+		kit.play(Styles.event("field_" + str(f.kind)), root.position, element, {"mode": "world"})     # toon flipbook opener per field kind
 	if f.kind in ["fire_trail", "fire_field", "lava_pool"]:
 		if kit != null and kit.cosmetics:
-			var e2 := _el_of(f.kind)
+			var e2 := element
 			kit.play([{"layer": "burst", "shape": "ember", "n": 5, "speed": 0.4, "life": 0.5, "size": 0.08, "up": 0.6, "color": "core", "world": true},
-				{"layer": "decal", "shape": "flash", "size": 1.6, "life": 0.3, "color": "mid", "hdr": 0.9, "world": true}], root.position + Vector3(0, 0.05, 0), "fire" if e2 == "fire" else "lava", {"mode": "world"})
+				{"layer": "decal", "shape": "flash", "size": 1.6, "life": 0.3, "color": "mid", "hdr": 0.9, "world": true}], root.position + Vector3(0, 0.05, 0), e2, {"mode": "world"})
 		elif kit == null:
-			enemy_particles(root.position + Vector3(0, 0.1, 0), col(_el_of(f.kind), "hot"), c, 6, 0.8, 0.07, 0.6, 1.5, 25.0)
+			enemy_particles(root.position + Vector3(0, 0.1, 0), col(element, "hot"), c, 6, 0.8, 0.07, 0.6, 1.5, 25.0)
+
+
+## A route field follows the same path interval as its membership, including bends.
+## Reuses the existing organic field shader; this is a gameplay footprint, not UI artwork.
+func _route_field_start(f: Dictionary) -> void:
+	var el := str(f.get("element", "wind"))
+	var root := Node3D.new()
+	root.position = game.path_point(float(f.anchor_s)) + Vector3(0, 0.05, 0)
+	var mat := ShaderMaterial.new()
+	mat.shader = FIELD_SHADER
+	mat.set_shader_parameter("body_color", col(el))
+	mat.set_shader_parameter("hot_color", Styles.duo(el, true))
+	mat.set_shader_parameter("field_mode", 3 if str(f.route_flow.mode) == "converge" else 2)
+	mat.set_shader_parameter("flow_direction", -1.0)
+	mat.set_shader_parameter("seed", float(int(f.fid) % 97) * 0.731)
+	var end: float = game.wb.curve.get_baked_length() * 0.5
+	var lo := maxf(0.0, float(f.anchor_s) - float(f.route_radius))
+	var hi := minf(end, float(f.anchor_s) + float(f.route_radius))
+	mat.set_shader_parameter("flow_anchor", (float(f.anchor_s) - lo) / maxf(hi - lo, 0.001))
+	var count := maxi(1, ceili((hi - lo) / 0.15))
+	var vertices := PackedVector3Array()
+	var uvs := PackedVector2Array()
+	var indices := PackedInt32Array()
+	for i in range(count + 1):
+		var s := lerpf(lo, hi, float(i) / float(count))
+		var at: Vector3 = game.path_point(s) + Vector3(0, 0.05, 0)
+		var tangent: Vector3 = game.path_point(minf(end, s + 0.04)) - game.path_point(maxf(0.0, s - 0.04))
+		var side := Vector3(-tangent.z, 0, tangent.x).normalized() * 0.7
+		vertices.append(at - side - root.position)
+		vertices.append(at + side - root.position)
+		uvs.append(Vector2(float(i) / float(count), 0))
+		uvs.append(Vector2(float(i) / float(count), 1))
+		if i > 0:
+			var k := i * 2
+			indices.append_array(PackedInt32Array([k - 2, k, k - 1, k - 1, k, k + 1]))
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = vertices
+	arrays[Mesh.ARRAY_TEX_UV] = uvs
+	arrays[Mesh.ARRAY_INDEX] = indices
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	var strip := MeshInstance3D.new()
+	strip.mesh = mesh
+	strip.material_override = mat
+	strip.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	root.add_child(strip)
+	add_child(root)
+	# R10 (REVIEW_9-9): the band's interior keeps acting while the field lives — pooled cards
+	# pulse along the true route tangent (current) or converge onto the anchor from BOTH ends
+	# (vortex), so the footprint is a working volume, not two similar open strips.
+	var extra_mats: Array = []
+	if str(f.route_flow.mode) == "converge" and kit != null and kit.cosmetics:
+		var eye_mat := ShaderMaterial.new()
+		eye_mat.shader = FIELD_SHADER
+		eye_mat.set_shader_parameter("body_color", col(el))
+		eye_mat.set_shader_parameter("hot_color", Styles.duo(el, true))
+		eye_mat.set_shader_parameter("field_mode", 4)
+		extra_mats.append(eye_mat)
+		var eye: MeshInstance3D = kit.take("plane", eye_mat)
+		kit.remove_child(eye); root.add_child(eye)
+		eye.name = "VortexEye"
+		eye.position.y = 0.025; eye.scale = Vector3(1.35, 1.0, 1.35)
+		eye.set_meta("field_card", true)
+		var funnel_mat := _field_volume_material(el, 0)
+		extra_mats.append(funnel_mat)
+		var funnel: MeshInstance3D = kit.take("field_vortex", funnel_mat)
+		kit.remove_child(funnel); root.add_child(funnel)
+		funnel.name = "VortexFunnel"
+		funnel.scale = Vector3(1.0, 1.3, 1.0)
+		funnel.set_meta("field_card", true)
+	field_nodes[int(f.fid)] = {"node": root, "mat": mat, "f": f, "flow": {"acc": 0.45}, "extra_mats": extra_mats}
+	if str(f.route_flow.mode) == "converge":
+		event("tornado", root.position, el)
+	else:
+		event("field_route_current", root.position, el)
+
+
+## One interior pulse of a route field: flow cards on the kit clock, inside the true band.
+## R11 (REVIEW_10-3): both legs SAMPLE the curve — a bend no longer strands the travelling
+## card between three corner points; every point is a real path sample inside the band.
+func _route_flow_pulse(f: Dictionary) -> void:
+	if kit == null or not kit.cosmetics:
+		return
+	var el := str(f.get("element", "wind"))
+	var end: float = game.wb.curve.get_baked_length() * 0.5
+	var anchor: float = clampf(float(f.anchor_s), 0.0, end)
+	var seg: float = clampf(float(f.route_radius), 0.3, 1.4)
+	var steps := 6
+	if str(f.route_flow.mode) == "converge":
+		# the vortex gathers from both ends onto its centre (a distinct volume, REVIEW_9-9)
+		for from_s in [anchor - seg, anchor + seg]:
+			var leg: Array = []
+			for j in range(steps + 1):
+				var s: float = clampf(lerpf(from_s, anchor, float(j) / float(steps)), 0.0, end)
+				leg.append(game.path_point(s) + Vector3(0, 0.09, 0))
+			kit.play([{"layer": "flow", "tex": "bb_swing", "size": .2, "life": .42, "n": 2, "ground": true}],
+				leg[0], el, {"mode": "world", "points": leg})
+	else:
+		# the current travels along the real tangent, matching the shader's backward lane
+		var leg: Array = []
+		for j in range(2 * steps + 1):
+			var s: float = clampf(anchor + seg - (2.0 * seg) * float(j) / float(2 * steps), 0.0, end)
+			leg.append(game.path_point(s) + Vector3(0, 0.09, 0))
+		kit.play([{"layer": "flow", "tex": "hit_arrow", "size": .18, "life": .42, "n": 2, "ground": true}],
+			leg[0], el, {"mode": "world", "points": leg})
 
 
 func _el_of(kind: String) -> String:
@@ -913,8 +1262,10 @@ func field_end(f: Dictionary) -> void:
 		var fk := str(field_nodes[id].f.get("kind", ""))
 		field_nodes.erase(id)
 		if is_instance_valid(n):
-			if kit != null and kit.cosmetics and fk in ["fire_trail", "fire_field", "lava_pool"]:
-				kit.mote(n.position + Vector3(0, 0.12, 0), Vector3(0, 0.3, 0), Vector3.ZERO, 0.9, 0.5, "smoke", _pal(_el_of(fk), "smoke"), 0.35, true, 0.0, 0.02, 1.6)
+			if kit != null and kit.cosmetics and fk in ["fire_trail", "fire_field", "ash_crown", "lava_pool"]:
+				kit.mote(n.position + Vector3(0, 0.12, 0), Vector3(0, 0.3, 0), Vector3.ZERO, 0.9, 0.5, "smoke", _pal(str(f.get("element", _el_of(fk))), "smoke"), 0.35, true, 0.0, 0.02, 1.6)
+			for child in n.get_children():
+				if child.has_meta("field_card") and kit != null: kit.release(child)
 			n.queue_free()
 
 
@@ -958,23 +1309,25 @@ func float_text(at: Vector3, text: String, c: Color, size := 34) -> void:
 	var l := Label3D.new()
 	l.text = text
 	l.modulate = c
-	l.outline_modulate = Color(0.12, 0.08, 0.05, 0.9)
+	l.outline_modulate = Color(0.10, 0.07, 0.06, 0.92)
 	l.outline_size = 8
 	l.font_size = size
 	l.pixel_size = 0.012
 	l.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	l.no_depth_test = true
 	l.render_priority = 3
-	l.position = at + Vector3(rng.randf_range(-0.25, 0.25), 1.1, 0)
+	l.position = at + Vector3(rng.randf_range(-0.24, 0.24), 1.12, 0)
+	l.scale = Vector3.ONE * 1.24
 	l.font = game.font_bold
 	add_child(l)
-	floaters.append({"node": l, "age": 0.0, "life": 0.9})
+	floaters.append({"node": l, "age": 0.0, "life": 0.92})
 
 
 # ------------------------------------------------------------------ update
 
 func _process(dt: float) -> void:
-	var kit_busy: bool = kit != null and (kit.busy() or (monitor != null and monitor.active() and not game.enemies.is_empty()) or not field_nodes.is_empty())
+	var wave_busy: bool = monitor != null and monitor.waves.busy()
+	var kit_busy: bool = kit != null and (wave_busy or kit.busy() or (monitor != null and monitor.active() and not game.enemies.is_empty()) or not field_nodes.is_empty())
 	# No timers or callbacks exist without records; retain the last ribbon clear.
 	if not kit_busy and movers.is_empty() and links.is_empty() and fx.is_empty() and numbers.is_empty() and floaters.is_empty() and field_nodes.is_empty() and link_mesh.get_surface_count() == 0 and ribbon_mesh.get_surface_count() == 0:
 		if kit != null: _sync_quality()
@@ -985,6 +1338,8 @@ func _process(dt: float) -> void:
 		kit.step(sdt)
 		if monitor != null and sdt > 0.0:
 			monitor.step(sdt)
+		elif monitor != null:
+			monitor.waves.step()  # paused fronts retain position; removed/disabled fronts still release
 	_update_movers(sdt)
 	_update_fx(sdt)
 	_draw_links(sdt)
@@ -994,13 +1349,17 @@ func _process(dt: float) -> void:
 		n.t += sdt
 		if n.t >= 0.25:
 			if n.amount >= 0.5 and is_instance_valid(n.e):
-				float_text(n.e.global_position, str(roundi(n.amount)), col(n.el, "hot").lerp(Color.WHITE, 0.25), 30)
+				var fsz := 38 if n.amount >= 250.0 else (34 if n.amount >= 80.0 else 30)
+				float_text(n.e.global_position, str(roundi(n.amount)), col(n.el, "hot").lerp(Color.WHITE, 0.25), fsz)
 			numbers.erase(k)
 	for f in floaters.duplicate():
 		f.age += sdt
 		var l: Label3D = f.node
-		l.position.y += sdt * 0.9
-		l.modulate.a = 1.0 - smoothstep(0.55, 1.0, f.age / f.life)
+		var u: float = clampf(f.age / f.life, 0.0, 1.0)
+		l.position.y += sdt * (1.35 * (1.0 - 0.62 * u))
+		var sc := lerpf(1.24, 1.0, clampf(f.age / 0.14, 0.0, 1.0))
+		l.scale = Vector3.ONE * sc
+		l.modulate.a = 1.0 - smoothstep(0.55, 1.0, u)
 		if f.age >= f.life:
 			l.queue_free()
 			floaters.erase(f)
@@ -1009,6 +1368,26 @@ func _process(dt: float) -> void:
 		var f: Dictionary = fn.f
 		var a := clampf(float(f.left) / maxf(float(f.dur), 0.01), 0.0, 1.0)
 		(fn.mat as ShaderMaterial).set_shader_parameter("strength", minf(1.0, a * 3.0))
+		(fn.mat as ShaderMaterial).set_shader_parameter("sim_time", float(f.dur) - float(f.left))
+		for extra in fn.get("extra_mats", []):
+			(extra as ShaderMaterial).set_shader_parameter("strength", minf(1.0, a * 3.0))
+			(extra as ShaderMaterial).set_shader_parameter("sim_time", float(f.dur) - float(f.left))
+		for card in (fn.node as Node3D).get_children():
+			if card.has_meta("bubble_base"):
+				var age: float = float(f.dur) - float(f.left)
+				var phase: float = fposmod(age * 0.85 + float(card.get_meta("bubble_phase")), 1.0)
+				var swell: float = sin(phase * PI)
+				var base: Vector3 = card.get_meta("bubble_base")
+				card.scale = base * Vector3(0.50 + swell * 0.55, 0.18 + swell * 1.15, 0.50 + swell * 0.55)
+				card.position.y = 0.04 + swell * 0.14
+			if card.has_meta("field_card") and card.name not in ["VortexEye", "VortexFunnel"]:
+				(card as MeshInstance3D).set_instance_shader_parameter("fade", minf(1.0, a * 3.0))
+		if fn.has("flow"):
+			# route bands keep pulsing their interior while they live (REVIEW_9-9)
+			fn.flow.acc += sdt
+			while float(fn.flow.acc) >= 0.45:
+				fn.flow.acc -= 0.45
+				_route_flow_pulse(f)
 
 
 func _orient(n: Node3D, dir: Vector3) -> void:
@@ -1021,6 +1400,17 @@ func _orient(n: Node3D, dir: Vector3) -> void:
 	x = x.normalized()
 	var y := z.cross(x).normalized()
 	n.basis = Basis(x, y, z).scaled(n.basis.get_scale())
+
+
+## Drop every in-flight mover WITHOUT delivering its callback (tools that rewind the simulation between isolated
+## sims, VN3-8: a bolt/meteor from the previous sim must not land in the next one). Live play never calls this.
+func drop_movers() -> void:
+	for m in movers:
+		if is_instance_valid(m.node):
+			_release_head(m.node)
+		if m.has("shadow") and is_instance_valid(m.shadow):
+			m.shadow.queue_free()
+	movers.clear()
 
 
 func _update_movers(dt: float) -> void:
@@ -1057,11 +1447,12 @@ func _update_movers(dt: float) -> void:
 		m.trail.append(p)
 		if m.trail.size() > 14:
 			m.trail.pop_front()
+		var max_tail: float = float(m.get("trail_length", TRAIL_LENGTH))
 		var tail_length := 0.0
 		for i in range(m.trail.size() - 1, 0, -1):
 			var segment: float = m.trail[i].distance_to(m.trail[i - 1])
-			if tail_length + segment > TRAIL_LENGTH:
-				var edge: Vector3 = m.trail[i].lerp(m.trail[i - 1], (TRAIL_LENGTH - tail_length) / segment)
+			if tail_length + segment > max_tail:
+				var edge: Vector3 = m.trail[i].lerp(m.trail[i - 1], (max_tail - tail_length) / segment)
 				m.trail = m.trail.slice(i)
 				m.trail.push_front(edge)
 				break
@@ -1118,7 +1509,7 @@ func _wake(m: Dictionary, p: Vector3, prev: Vector3, dt: float) -> void:
 	if kit == null or not kit.cosmetics or dt <= 0.0 or not m.has("style"):
 		return
 	var big: bool = m.get("big", false)
-	var ws := _wake_style(str(m.style), big)
+	var ws := _wake_style(str(m.get("trail_style", m.style)), big)
 	if not ws.ok:
 		return
 	var rate: float = float(ws.rate) * float(kit.q.get("wake", 1.0)) * kit.lod * (1.0 + 0.15 * float(int(m.get("grade", 1)) - 1))
@@ -1147,17 +1538,22 @@ func _arrive(m: Dictionary) -> void:
 	if not kit.cosmetics:
 		return
 	var e2 := str(m.get("style", _el(str(m.el))))
+	last_arrival = {"kind": str(m.get("kind", "projectile")), "el": e2}
 	var dir: Vector3 = (m.to - m.from).normalized()
 	match str(m.get("kind", "projectile")):
 		"meteor":
 			var pos := Vector3(m.to.x, kit.ground_y(m.to), m.to.z)
-			kit.play(Styles.layers("impact", "area"), pos, "impact", {"mode": "area", "R": 0.9})
+			kit.play(Styles.layers(e2, "area"), pos, e2, {"mode": "area", "R": 0.9})
 		"blob":
-			kit.play(Styles.layers("lava", "impact"), m.to, "lava", _target_opts(m.target if m.target != null and is_instance_valid(m.target) else null, {"dir": dir}))
+			var blob_o: Dictionary = _target_opts(m.target if m.target != null and is_instance_valid(m.target) else null, {"dir": dir})
+			kit.play(Styles.layers(e2, "impact"), m.to, e2, blob_o)
 		_:
 			var tgt = m.target if m.target != null and is_instance_valid(m.target) else null
 			var inten := 0.65 if m.get("soft_hit", false) else (0.9 + 0.08 * float(int(m.get("grade", 1)) - 1))
-			kit.play(Styles.layers(e2, "impact"), m.to, e2, _target_opts(tgt, {"dir": dir * 0.6, "intensity": inten}) if tgt != null else _point_opts({"dir": dir * 0.6, "intensity": inten}))
+			var hit_o: Dictionary = _target_opts(tgt, {"dir": dir * 0.6, "intensity": inten}) if tgt != null else _point_opts({"dir": dir * 0.6, "intensity": inten})
+			kit.play(Styles.layers(e2, "impact"), m.to, e2, hit_o)
+			if m.get("soft_hit", false):
+				_family("link_impact", m.to, e2, hit_o)
 			if tgt != null:
 				_accents["%d|%s" % [tgt.eid, str(m.el)]] = kit.time     # the impact already shows this hit
 
@@ -1182,6 +1578,10 @@ func _update_fx(dt: float) -> void:
 				f.mat.albedo_color.a = 0.9 * (1.0 - t)
 			"spin":
 				n.rotation.y += dt * 5.0
+			"orbit":
+				# R11 (REVIEW_10-1): a held status-loop root turning around the enemy's axis —
+				# stun stars genuinely CIRCLE the head instead of spinning in place.
+				n.rotation.y += dt * float(f.get("speed", 1.0))
 			"shell":
 				var e = f.e
 				if not is_instance_valid(e) or not e.alive or game.now >= float(e.frozen_until):
@@ -1189,7 +1589,10 @@ func _update_fx(dt: float) -> void:
 						e.remove_meta("ice_shell")
 						if e.alive:                     # thaw: a few shards fall away, the enemy is no longer frozen
 							if kit != null and kit.cosmetics:
-								kit.play([{"layer": "burst", "shape": "shard", "n": 4, "speed": 0.6, "life": 0.35, "size": 0.3, "up": 0.3, "gravity": -4.0, "color": "core"},
+								kit.play([{"layer": "pack", "fx": "bb_status_shatter", "size": .45, "life": .3, "world": true,
+										"colors": {"primary_color": "mid", "secondary_color": "core", "tertiary_color": "body"},
+										"params": {"edge_hardness": 1.0, "emission": 1.0}, "hide": ["Glow"],
+										"hdr": 1.0, "tone": "duo", "blend": "mix", "ink": 0.0, "erosion": .65},
 									{"layer": "burst", "shape": "snow", "n": 2, "speed": 0.3, "life": 0.4, "size": 0.25, "color": "hot"}], hit_point(e), "ice", _target_opts(e))
 							elif kit == null:
 								enemy_particles(e.global_position + Vector3(0, 0.20 * CONTACT_SCALE, 0), Color(0.9, 0.97, 1.0), col("ice"), 6, 0.14, 0.025, 0.2, 0.3, 12.0)
@@ -1206,6 +1609,11 @@ func _update_fx(dt: float) -> void:
 			"free_after":
 				if n is GeometryInstance3D and n.has_meta("kit_pool"):
 					(n as GeometryInstance3D).set_instance_shader_parameter("fade", 1.0 - smoothstep(0.75, 1.0, t))
+			"loop_flip":
+				# held pack/flip card (mana-mark sigil, haste ground rune): turns on its own roll and thins out at the end.
+				if n is GeometryInstance3D:
+					(n as GeometryInstance3D).set_instance_shader_parameter("roll", float(f.get("roll0", 0.0)) + float(f.get("spin", 0.0)) * f.age)
+					(n as GeometryInstance3D).set_instance_shader_parameter("fade", 1.0 - smoothstep(0.85, 1.0, t))
 		if f.age >= f.life:
 			fx.erase(f)
 			_release_fx(f)
@@ -1217,16 +1625,16 @@ func _draw_links(dt: float) -> void:
 	var crowded_trails := movers.size() > 40
 	for m in movers:
 		if m.trail.size() > 1:
-			var st: Dictionary = Styles.element(str(m.get("style", _el(str(m.el)))))
+			var st: Dictionary = Styles.element(str(m.get("trail_style", m.get("style", _el(str(m.el))))))
 			var mode: int = int(st.get("trail_mode", 0))
 			var big: bool = m.get("big", false)
-			var wd: float = trail_width if not big else 0.25 * CONTACT_SCALE
+			var wd: float = float(m.get("trail_width", trail_width if not big else 0.25 * CONTACT_SCALE))
 			if kit != null:
-				var e2 := str(m.get("style", _el(str(m.el))))
+				var e2 := str(m.get("trail_style", m.get("style", _el(str(m.el)))))
 				_strip(m.trail, wd, Styles.color(e2, "body"), 0.85, mode, true, 1.0, true)
 				if crowded_trails:          # controlled degrade: > 40 trails keep only their body strip
 					continue
-				_strip(m.trail, wd * 0.45, Styles.color(e2, "core"), 0.9, mode, true, 1.6)
+				_strip(m.trail, wd * 0.18, Styles.duo(e2, true), 0.9, mode, true, 1.0, true)
 			else:
 				_strip(m.trail, wd, m.c, 0.6, -1, true)
 				_strip(m.trail, (0.08 if not big else 0.16) * CONTACT_SCALE, m.hot, 0.95, -2, true)
@@ -1241,8 +1649,10 @@ func _draw_links(dt: float) -> void:
 			var pts := [l.a, l.b]
 			var w: float = float(l.get("w", beam_width))
 			if kit != null:
-				_strip(pts, w, Styles.color(str(l.el), "body"), 0.8 * env, 9, false, 1.0, true)
-				_strip(pts, w * 0.4, l.hot, env, 9, false, 2.0)
+				# bold toon beam (Binbun-style twisted outer + hard edge): outer body 2.2x, element core band, thin hot line
+				_strip(pts, w * 1.4, Styles.color(str(l.el), "body"), 0.9 * env, 9, false, 1.0, true)
+				_strip(pts, w * 0.22, Styles.duo(str(l.el), true), 0.95 * env, 9, false, 1.1)       # r23/r25: narrower pale core
+				_strip(pts, w * 0.035, Styles.duo(str(l.el), true), 0.35 * env, 0, false, 1.0)       # hairline
 			else:
 				_strip(pts, w, l.c, 0.55 * env, -1, false, 1.5)
 				_strip(pts, w * 0.32, l.hot, env, -2, false, 2.2)
@@ -1254,10 +1664,10 @@ func _draw_links(dt: float) -> void:
 				if l.kind == "arc":
 					l.pts = _wave(l.a, l.b, l.age)
 				else:
-					l.pts = _displace(l.a, l.b, 4, l.jag, r)
+					l.pts = _zigzag(l.a, l.b, l.jag, r)     # sawtooth: sharp ~35° kinks inside the same sideways bound (VFX critic r9)
 					l.extra = []
 					for s in maxi(0, int(l.get("strands", 1)) - 1):
-						l.extra.append(_displace(l.a, l.b, 4, l.jag * 0.8, r))
+						l.extra.append(_zigzag(l.a, l.b, l.jag * 0.8, r))
 					for k in int(l.get("forks", 0)):
 						if l.pts.size() > 6:
 							var i0 := r.randi_range(2, l.pts.size() - 4)
@@ -1268,17 +1678,20 @@ func _draw_links(dt: float) -> void:
 				_strip(l.pts, l.w, l.c, 0.5 * env, -1, false, 1.6)
 				_strip(l.pts, l.w * 0.25, l.hot, env, -2, false, 2.4)
 			elif l.kind == "arc":
-				var am := 4 if str(l.el) == "poison" else mode
-				_strip(l.pts, l.w, Styles.color(str(l.el), "body"), 0.85 * env, am, false, 1.0, true)
-				_strip(l.pts, l.w * 0.35, Styles.color(str(l.el), "core"), 0.9 * env, am, false, 1.5)
+				var am := 10     # contagion travels as separated packets (ribbon mode 10), coloured by the carried element (VFX critic r2)
+				_strip(l.pts, l.w * 1.25, Styles.color(str(l.el), "dark"), env, am, false, 1.0, true)     # dark edge, clearly visible (critic r13/r14)
+				_strip(l.pts, l.w, Styles.color(str(l.el), "mid"), env, am, false, 1.0, true)
+				_strip(l.pts, l.w * 0.35, Styles.duo(str(l.el), true), 0.9 * env, am, false, 1.5)
 			else:
 				env *= 0.75 + 0.25 * sin(l.age * 90.0)
 				var bc := Styles.color(str(l.el), "body")
 				_strip(l.pts, l.w, bc, 0.9 * env, 3, false, 1.0, true)
-				_strip(l.pts, l.w * 0.3, l.hot, env, 3, false, 2.4)
+				# two-tone bolt (VFX critic r11): dark body edge + element-core band; white only as the thin centre line
+				_strip(l.pts, l.w * 0.20, Styles.duo(str(l.el), true), 0.95 * env, 3, false, 1.3)
+				_strip(l.pts, l.w * 0.035, Styles.duo(str(l.el), true), 0.35 * env, 3, false, 1.2)      # r24/r25: pale core subordinate to violet
 				for ex in l.get("extra", []):
 					_strip(ex, l.w * 0.5, bc, 0.7 * env, 3, false, 1.0, true)
-					_strip(ex, l.w * 0.15, l.hot, 0.8 * env, 3, false, 1.8)
+					_strip(ex, l.w * 0.10, Styles.duo(str(l.el), true), 0.8 * env, 3, false, 1.8)
 		if t >= 1.0:
 			links.erase(l)
 	_flush_ribbons()
@@ -1319,6 +1732,24 @@ func _wave(a: Vector3, b: Vector3, age: float) -> Array:
 		p += side * sin(f * TAU * 1.5 + age * 9.0) * amp * sin(f * PI)
 		p.y += sin(f * PI) * minf(0.09, dir.length() * 0.05)
 		pts.append(p)
+	return pts
+
+
+## Anime lightning: an alternating sawtooth (segments ~0.45 units, 4-10 of them) whose kinks swing to ±amp
+## (± random 40 %) across the view, so the bolt reads angular while its sideways reach stays inside arc_amplitude.
+func _zigzag(a: Vector3, b: Vector3, jag: float, r: RandomNumberGenerator) -> Array:
+	var L := a.distance_to(b)
+	var n := clampi(int(L / 0.45), 4, 10)
+	var dir := (b - a).normalized()
+	var side := dir.cross(Vector3.UP if absf(dir.y) < 0.95 else Vector3.RIGHT).normalized()
+	var amp := arc_amplitude(a, b, jag)
+	var pts := [a]
+	var sgn := 1.0 if r.randf() < 0.5 else -1.0
+	for i in range(1, n):
+		var k := float(i) / float(n)
+		pts.append(a.lerp(b, k) + side * sgn * amp * r.randf_range(0.6, 1.0) + Vector3.UP * r.randf_range(-0.3, 0.3) * amp)
+		sgn = -sgn
+	pts.append(b)
 	return pts
 
 

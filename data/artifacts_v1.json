@@ -34,7 +34,7 @@
           "mana"
         ]
       },
-      "icon": "icon_pa_harvest",
+      "icon": "icon_ar_C01",
       "sources": [
         "boss",
         "caravan",
@@ -50,7 +50,7 @@
         "merchant_discount": 0.05,
         "min_price": 1
       },
-      "icon": "icon_pa_harvest",
+      "icon": "icon_ar_C02",
       "sources": [
         "boss",
         "caravan",
@@ -65,7 +65,7 @@
       "params": {
         "attack_speed_mult": 1.1
       },
-      "icon": "icon_pa_harvest",
+      "icon": "icon_ar_C03",
       "sources": [
         "boss",
         "caravan",
@@ -81,7 +81,7 @@
       "params": {
         "boss_stones": 2
       },
-      "icon": "icon_pa_harvest",
+      "icon": "icon_ar_C04",
       "sources": [
         "boss",
         "caravan",
@@ -99,7 +99,7 @@
         "max_discount": 0.95,
         "min_fee": 1
       },
-      "icon": "icon_pa_harvest",
+      "icon": "icon_ar_R01",
       "sources": [
         "boss",
         "boss_final",
@@ -116,7 +116,7 @@
       "params": {
         "status_duration_mult": 1.2
       },
-      "icon": "icon_pa_harvest",
+      "icon": "icon_ar_R02",
       "sources": [
         "boss",
         "boss_final",
@@ -133,14 +133,15 @@
       "params": {
         "field_cells_add": 1
       },
-      "icon": "icon_pa_harvest",
+      "icon": "icon_ar_R03",
       "sources": [
         "boss",
         "boss_final",
         "cave",
         "altar",
         "E04"
-      ]
+      ],
+      "counter": "artifact.field_extend"
     },
     "R04": {
       "rarity": "rare",
@@ -150,7 +151,7 @@
       "params": {
         "field_duration_mult": 1.25
       },
-      "icon": "icon_pa_harvest",
+      "icon": "icon_ar_R04",
       "sources": [
         "boss",
         "boss_final",
@@ -167,7 +168,7 @@
       "params": {
         "tower_sell_refund": 0.7
       },
-      "icon": "icon_pa_harvest",
+      "icon": "icon_ar_R05",
       "sources": [
         "boss",
         "boss_final",
@@ -184,7 +185,7 @@
       "params": {
         "castle_heal": 2
       },
-      "icon": "icon_pa_harvest",
+      "icon": "icon_ar_R06",
       "sources": [
         "boss",
         "boss_final",
@@ -204,14 +205,15 @@
         "shared_target_window_s": 2.0,
         "shared_target_icd_s": 1.0
       },
-      "icon": "icon_pa_harvest",
+      "icon": "icon_ar_R07",
       "sources": [
         "boss",
         "boss_final",
         "cave",
         "altar",
         "E04"
-      ]
+      ],
+      "counter": "artifact.shared_target"
     },
     "R08": {
       "rarity": "rare",
@@ -221,7 +223,7 @@
       "params": {
         "extra_options": 1
       },
-      "icon": "icon_pa_harvest",
+      "icon": "icon_ar_R08",
       "sources": [
         "boss",
         "boss_final",
@@ -239,7 +241,7 @@
         "mirage_radius": 2.0,
         "mirage_frac": 0.5
       },
-      "icon": "icon_pa_harvest",
+      "icon": "icon_ar_E01",
       "sources": [
         "boss",
         "boss_final",
@@ -247,7 +249,8 @@
         "altar",
         "keeper",
         "E04"
-      ]
+      ],
+      "counter": "artifact.mirage"
     },
     "E02": {
       "rarity": "epic",
@@ -257,7 +260,7 @@
       "params": {
         "echo_every": 3
       },
-      "icon": "icon_pa_harvest",
+      "icon": "icon_ar_E02",
       "sources": [
         "boss",
         "boss_final",
@@ -265,7 +268,8 @@
         "altar",
         "keeper",
         "E04"
-      ]
+      ],
+      "counter": "artifact.echo_seed_repeat"
     },
     "E03": {
       "rarity": "epic",
@@ -276,7 +280,7 @@
         "echo_dur_mult": 0.5,
         "echo_power_mult": 0.5
       },
-      "icon": "icon_pa_harvest",
+      "icon": "icon_ar_E03",
       "sources": [
         "boss",
         "boss_final",
@@ -284,7 +288,8 @@
         "altar",
         "keeper",
         "E04"
-      ]
+      ],
+      "counter": "artifact.field_echo"
     },
     "E04": {
       "rarity": "epic",
@@ -295,7 +300,7 @@
         "bosses_per_reward": 2,
         "offer_count": 3
       },
-      "icon": "icon_pa_harvest",
+      "icon": "icon_ar_E04",
       "sources": [
         "boss",
         "boss_final",
@@ -313,7 +318,7 @@
       "params": {
         "spark_icd_s": 2.0
       },
-      "icon": "icon_pa_harvest",
+      "icon": "icon_ar_E05",
       "sources": [
         "boss",
         "boss_final",
@@ -321,7 +326,8 @@
         "altar",
         "keeper",
         "E04"
-      ]
+      ],
+      "counter": "artifact.spark"
     },
     "L01": {
       "rarity": "legendary",
@@ -335,12 +341,13 @@
         "cold_threshold": 4,
         "cold_freeze_s": 1.0
       },
-      "icon": "icon_pa_harvest",
+      "icon": "icon_ar_L01",
       "sources": [
         "boss_final",
         "cave",
         "keeper"
-      ]
+      ],
+      "counter": "artifact.chill"
     },
     "L02": {
       "rarity": "legendary",
@@ -350,7 +357,7 @@
       "params": {
         "chill_cold_mult": 2
       },
-      "icon": "icon_pa_harvest",
+      "icon": "icon_ar_L02",
       "sources": [
         "boss_final",
         "cave",
@@ -368,7 +375,7 @@
         "summon_scale_mult": 0.85,
         "active_units_per_tower": 24
       },
-      "icon": "icon_pa_harvest",
+      "icon": "icon_ar_L03",
       "sources": [
         "boss_final",
         "cave",
@@ -383,7 +390,7 @@
       "params": {
         "share_stacks": true
       },
-      "icon": "icon_pa_harvest",
+      "icon": "icon_ar_L04",
       "sources": [
         "boss_final",
         "cave",
@@ -399,12 +406,13 @@
         "garden_dur": 2.0,
         "garden_radius": 0.6
       },
-      "icon": "icon_pa_harvest",
+      "icon": "icon_ar_L05",
       "sources": [
         "boss_final",
         "cave",
         "keeper"
-      ]
+      ],
+      "counter": "artifact.garden"
     },
     "S01": {
       "rarity": "common",
@@ -421,7 +429,7 @@
         "cave",
         "E04"
       ],
-      "icon": "icon_pa_harvest"
+      "icon": "icon_ar_S01"
     },
     "S02": {
       "rarity": "common",
@@ -429,8 +437,9 @@
       "name_key": "artifact_S02_name",
       "desc_key": "artifact_S02_desc",
       "params": {
-        "armory_kind": "passive",
-        "unlock_slots": 4
+        "armory_kind": "tower",
+        "unlock_slots": 4,
+        "vn3_2b_note": "Was armory_kind 'passive'; remapped with the passive system so the artifact keeps granting usable cells. Balance review pending (S01+S02 now both add tower cells)."
       },
       "sources": [
         "boss",
@@ -438,7 +447,7 @@
         "cave",
         "E04"
       ],
-      "icon": "icon_pa_harvest"
+      "icon": "icon_ar_S02"
     },
     "S03": {
       "rarity": "rare",
@@ -457,7 +466,7 @@
         "boss_final",
         "altar"
       ],
-      "icon": "icon_pa_harvest"
+      "icon": "icon_ar_S03"
     },
     "S04": {
       "rarity": "common",
@@ -473,7 +482,7 @@
         "cave",
         "E04"
       ],
-      "icon": "icon_pa_harvest"
+      "icon": "icon_ar_S04"
     },
     "S05": {
       "rarity": "rare",
@@ -491,7 +500,543 @@
         "boss_final",
         "altar"
       ],
-      "icon": "icon_pa_harvest"
+      "icon": "icon_ar_S05"
+    },
+    "XUF07": {
+      "rarity": "common",
+      "kind": "spec",
+      "name_key": "artifact_XUF07_name",
+      "desc_key": "artifact_XUF07_desc",
+      "params": {},
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss",
+        "caravan",
+        "cave",
+        "altar"
+      ],
+      "grants_effect": "burn.ash_crown"
+    },
+    "XUF10": {
+      "rarity": "epic",
+      "kind": "spec",
+      "name_key": "artifact_XUF10_name",
+      "desc_key": "artifact_XUF10_desc",
+      "params": {},
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss",
+        "boss_final",
+        "keeper"
+      ],
+      "grants_effect": "burn.ash_legacy"
+    },
+    "XUF04": {
+      "rarity": "rare",
+      "kind": "spec",
+      "name_key": "artifact_XUF04_name",
+      "desc_key": "artifact_XUF04_desc",
+      "params": {},
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss",
+        "caravan",
+        "cave",
+        "altar"
+      ],
+      "grants_effect": "burn.ash_trail"
+    },
+    "XUF02": {
+      "rarity": "common",
+      "kind": "spec",
+      "name_key": "artifact_XUF02_name",
+      "desc_key": "artifact_XUF02_desc",
+      "params": {},
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss",
+        "caravan",
+        "cave",
+        "altar"
+      ],
+      "grants_effect": "burn.ember_strike"
+    },
+    "XUF05": {
+      "rarity": "common",
+      "kind": "spec",
+      "name_key": "artifact_XUF05_name",
+      "desc_key": "artifact_XUF05_desc",
+      "params": {},
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss",
+        "caravan",
+        "cave",
+        "altar"
+      ],
+      "grants_effect": "burn.first_ignition"
+    },
+    "XUF09": {
+      "rarity": "rare",
+      "kind": "spec",
+      "name_key": "artifact_XUF09_name",
+      "desc_key": "artifact_XUF09_desc",
+      "params": {},
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss",
+        "caravan",
+        "cave",
+        "altar"
+      ],
+      "grants_effect": "burn.flame_wave"
+    },
+    "XUF01": {
+      "rarity": "common",
+      "kind": "spec",
+      "name_key": "artifact_XUF01_name",
+      "desc_key": "artifact_XUF01_desc",
+      "params": {},
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss",
+        "caravan",
+        "cave",
+        "altar"
+      ],
+      "grants_effect": "burn.heat_mark"
+    },
+    "XUF03": {
+      "rarity": "common",
+      "kind": "spec",
+      "name_key": "artifact_XUF03_name",
+      "desc_key": "artifact_XUF03_desc",
+      "params": {},
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss",
+        "caravan",
+        "cave",
+        "altar"
+      ],
+      "grants_effect": "burn.keep_strongest"
+    },
+    "XUE04": {
+      "rarity": "rare",
+      "kind": "spec",
+      "name_key": "artifact_XUE04_name",
+      "desc_key": "artifact_XUE04_desc",
+      "params": {},
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss",
+        "caravan",
+        "cave",
+        "altar"
+      ],
+      "grants_effect": "chain.bridge"
+    },
+    "XUE02": {
+      "rarity": "common",
+      "kind": "spec",
+      "name_key": "artifact_XUE02_name",
+      "desc_key": "artifact_XUE02_desc",
+      "params": {},
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss",
+        "caravan",
+        "cave",
+        "altar"
+      ],
+      "grants_effect": "chain.first_hop"
+    },
+    "XUE07": {
+      "rarity": "rare",
+      "kind": "spec",
+      "name_key": "artifact_XUE07_name",
+      "desc_key": "artifact_XUE07_desc",
+      "params": {},
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss",
+        "caravan",
+        "cave",
+        "altar"
+      ],
+      "grants_effect": "chain.focus"
+    },
+    "XUE08": {
+      "rarity": "common",
+      "kind": "spec",
+      "name_key": "artifact_XUE08_name",
+      "desc_key": "artifact_XUE08_desc",
+      "params": {},
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss",
+        "caravan",
+        "cave",
+        "altar"
+      ],
+      "grants_effect": "chain.graft_seal"
+    },
+    "XUE03": {
+      "rarity": "common",
+      "kind": "spec",
+      "name_key": "artifact_XUE03_name",
+      "desc_key": "artifact_XUE03_desc",
+      "params": {},
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss",
+        "caravan",
+        "cave",
+        "altar"
+      ],
+      "grants_effect": "chain.no_recent"
+    },
+    "XUE01": {
+      "rarity": "common",
+      "kind": "spec",
+      "name_key": "artifact_XUE01_name",
+      "desc_key": "artifact_XUE01_desc",
+      "params": {},
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss",
+        "caravan",
+        "cave",
+        "altar"
+      ],
+      "grants_effect": "chain.prefer_unhit"
+    },
+    "XUE06": {
+      "rarity": "rare",
+      "kind": "spec",
+      "name_key": "artifact_XUE06_name",
+      "desc_key": "artifact_XUE06_desc",
+      "params": {},
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss",
+        "caravan",
+        "cave",
+        "altar"
+      ],
+      "grants_effect": "chain.spread"
+    },
+    "XUE10": {
+      "rarity": "epic",
+      "kind": "spec",
+      "name_key": "artifact_XUE10_name",
+      "desc_key": "artifact_XUE10_desc",
+      "params": {},
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss",
+        "boss_final",
+        "keeper"
+      ],
+      "grants_effect": "chain.storm_net"
+    },
+    "XUE05": {
+      "rarity": "common",
+      "kind": "spec",
+      "name_key": "artifact_XUE05_name",
+      "desc_key": "artifact_XUE05_desc",
+      "params": {},
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss",
+        "caravan",
+        "cave",
+        "altar"
+      ],
+      "grants_effect": "chain.track_load"
+    },
+    "XUP09": {
+      "rarity": "rare",
+      "kind": "spec",
+      "name_key": "artifact_XUP09_name",
+      "desc_key": "artifact_XUP09_desc",
+      "params": {},
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss",
+        "caravan",
+        "cave",
+        "altar"
+      ],
+      "grants_effect": "poison.clock"
+    },
+    "XUP06": {
+      "rarity": "rare",
+      "kind": "spec",
+      "name_key": "artifact_XUP06_name",
+      "desc_key": "artifact_XUP06_desc",
+      "params": {},
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss",
+        "caravan",
+        "cave",
+        "altar"
+      ],
+      "grants_effect": "poison.contagious_end"
+    },
+    "XUP07": {
+      "rarity": "rare",
+      "kind": "spec",
+      "name_key": "artifact_XUP07_name",
+      "desc_key": "artifact_XUP07_desc",
+      "params": {},
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss",
+        "caravan",
+        "cave",
+        "altar"
+      ],
+      "grants_effect": "poison.intensify"
+    },
+    "XUP10": {
+      "rarity": "epic",
+      "kind": "spec",
+      "name_key": "artifact_XUP10_name",
+      "desc_key": "artifact_XUP10_desc",
+      "params": {},
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss",
+        "boss_final",
+        "keeper"
+      ],
+      "grants_effect": "poison.plague"
+    },
+    "XUP05": {
+      "rarity": "common",
+      "kind": "spec",
+      "name_key": "artifact_XUP05_name",
+      "desc_key": "artifact_XUP05_desc",
+      "params": {},
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss",
+        "caravan",
+        "cave",
+        "altar"
+      ],
+      "grants_effect": "poison.threshold_mark"
+    },
+    "XUC03": {
+      "rarity": "common",
+      "kind": "spec",
+      "name_key": "artifact_XUC03_name",
+      "desc_key": "artifact_XUC03_desc",
+      "params": {},
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss",
+        "caravan",
+        "cave",
+        "altar"
+      ],
+      "grants_effect": "graft.first_bond"
+    },
+    "XUC09": {
+      "rarity": "common",
+      "kind": "spec",
+      "name_key": "artifact_XUC09_name",
+      "desc_key": "artifact_XUC09_desc",
+      "params": {},
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss",
+        "caravan",
+        "cave",
+        "altar"
+      ],
+      "grants_effect": "graft.repeat_filter"
+    },
+    "XUC07": {
+      "rarity": "common",
+      "kind": "spec",
+      "name_key": "artifact_XUC07_name",
+      "desc_key": "artifact_XUC07_desc",
+      "params": {},
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss",
+        "caravan",
+        "cave",
+        "altar"
+      ],
+      "grants_effect": "graft.second_place"
+    },
+    "XUC05": {
+      "rarity": "common",
+      "kind": "spec",
+      "name_key": "artifact_XUC05_name",
+      "desc_key": "artifact_XUC05_desc",
+      "params": {},
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss",
+        "caravan",
+        "cave",
+        "altar"
+      ],
+      "grants_effect": "graft.delayed_warning"
+    },
+    "XUT15": {
+      "rarity": "rare",
+      "kind": "spec",
+      "name_key": "artifact_XUT15_name",
+      "desc_key": "artifact_XUT15_desc",
+      "params": {},
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss",
+        "caravan",
+        "cave",
+        "altar"
+      ],
+      "grants_effect": "tower.combined_defense"
+    },
+    "XUT08": {
+      "rarity": "rare",
+      "kind": "spec",
+      "name_key": "artifact_XUT08_name",
+      "desc_key": "artifact_XUT08_desc",
+      "params": {},
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss",
+        "caravan",
+        "cave",
+        "altar"
+      ],
+      "grants_effect": "tower.crossfire"
+    },
+    "XUT23": {
+      "rarity": "epic",
+      "kind": "spec",
+      "name_key": "artifact_XUT23_name",
+      "desc_key": "artifact_XUT23_desc",
+      "params": {},
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss",
+        "boss_final",
+        "keeper"
+      ],
+      "grants_effect": "tower.distributed_realm"
+    },
+    "XUT20": {
+      "rarity": "rare",
+      "kind": "spec",
+      "name_key": "artifact_XUT20_name",
+      "desc_key": "artifact_XUT20_desc",
+      "params": {},
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss",
+        "caravan",
+        "cave",
+        "altar"
+      ],
+      "grants_effect": "tower.field_base"
+    },
+    "XUT02": {
+      "rarity": "common",
+      "kind": "spec",
+      "name_key": "artifact_XUT02_name",
+      "desc_key": "artifact_XUT02_desc",
+      "params": {},
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss",
+        "caravan",
+        "cave",
+        "altar"
+      ],
+      "grants_effect": "tower.outer_line"
+    },
+    "XUT04": {
+      "rarity": "rare",
+      "kind": "spec",
+      "name_key": "artifact_XUT04_name",
+      "desc_key": "artifact_XUT04_desc",
+      "params": {},
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss",
+        "caravan",
+        "cave",
+        "altar"
+      ],
+      "grants_effect": "tower.road_cutter"
+    },
+    "XUT11": {
+      "rarity": "rare",
+      "kind": "spec",
+      "name_key": "artifact_XUT11_name",
+      "desc_key": "artifact_XUT11_desc",
+      "params": {},
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss",
+        "caravan",
+        "cave",
+        "altar"
+      ],
+      "grants_effect": "tower.sibling_mark"
+    },
+    "XUT16": {
+      "rarity": "rare",
+      "kind": "spec",
+      "name_key": "artifact_XUT16_name",
+      "desc_key": "artifact_XUT16_desc",
+      "params": {},
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss",
+        "caravan",
+        "cave",
+        "altar"
+      ],
+      "grants_effect": "tower.spread_watch"
+    },
+    "XUT17": {
+      "rarity": "common",
+      "kind": "spec",
+      "name_key": "artifact_XUT17_name",
+      "desc_key": "artifact_XUT17_desc",
+      "params": {},
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss",
+        "caravan",
+        "cave",
+        "altar"
+      ],
+      "grants_effect": "tower.support_band"
+    },
+    "XUT19": {
+      "rarity": "rare",
+      "kind": "spec",
+      "name_key": "artifact_XUT19_name",
+      "desc_key": "artifact_XUT19_desc",
+      "params": {},
+      "icon": "icon_pa_harvest",
+      "sources": [
+        "boss",
+        "caravan",
+        "cave",
+        "altar"
+      ],
+      "grants_effect": "tower.wide_defense"
     }
   },
   "sources": {

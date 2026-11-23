@@ -34,8 +34,13 @@ def start(world, state, params, ops):
 
 def step(world, state, dt, tower, power=1.0):
     from sim import Ctx, BUD, SPEC
-    reduction = min(1, max([0.0] + [o.params['pct'] for o in state['incoming']]))
+    reduction = max([0.0] + [o.params['pct'] for o in state['incoming']])
     reactions = [child for o in state['incoming'] for child in o.slots.get('defense', [])]
+    ward = state.get('guard', {})
+    if ward.get('until', -1.0) > world.t:
+        reduction = max(reduction, ward['pct'])
+        reactions.extend(ward.get('reactions', []))
+    reduction = min(1.0, reduction)
     radius = SPEC['summon_defense']['contact_radius_tiles']
     contacts = [e for e in world.alive() if abs(e.x - state['x']) <= radius]
     for e in contacts:
@@ -52,7 +57,7 @@ def step(world, state, dt, tower, power=1.0):
         for key, value in [('golem.incoming', amount), ('golem.prevented', raw * reduction), ('golem.damaged', 1)]:
             world.stats[key] = world.stats.get(key, 0) + value
         if reactions:
-            world.run_event(reactions, e, e.x, Ctx(0, {'left': BUD['applications_per_root_event']},
+            world.run_event(reactions, e, e.x, Ctx(0, {'left': BUD.get('applications_per_root_event', 1000000000)},
                                                   tower=tower, power=power, tag='golem_damaged'), carrier='defense')
         if state['hp'] <= 0:
             state['alive'] = False

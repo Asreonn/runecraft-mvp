@@ -4,7 +4,7 @@ const T = preload("res://ui/i18n.gd")
 const Towers = preload("res://scripts/towers.gd")
 const Packs = preload("res://scripts/packs.gd")
 const MerchantSkin = preload("res://ui/merchant_skin.gd")
-const TowerUI = preload("res://ui/hud_towers.gd")
+const Bodies := preload("res://scripts/bodies.gd")
 const Keywords = preload("res://ui/keyword_text.gd")
 const Game = preload("res://tools/player_game.gd")
 const STEP: float = 1.0 / 60.0
@@ -81,12 +81,11 @@ func apply(a: Variant) -> Dictionary:
 		return _refused("merchant_invalid")
 	var type: String = a.type
 	var schemas := {
-		"buy_rune": ["type", "rune"], "buy_tower": ["type", "class"],
+		"buy_rune": ["type", "rune"], "buy_tower": ["type", "body"],
 		"buy_offer": ["type", "merchant", "offer"], "open_pack": ["type"], "pick_pack": ["type", "indices"],
 		"join_merchant": ["type", "merchant"], "build": ["type", "armory", "cell"], "sell": ["type", "tower"],
 		"socket": ["type", "tower", "inventory"], "unsocket": ["type", "tower"],
-		"socket_passive": ["type", "tower", "slot", "armory"], "unsocket_passive": ["type", "tower", "slot"],
-		"combine": ["type", "a", "b"], "combine_passive": ["type", "a", "b"],
+		"combine": ["type", "a", "b"], "combine_body": ["type", "a", "b"], "combine_passive": ["type", "a", "b"],
 		"craft_base": ["type", "inventory"], "graft": ["type", "ability", "inventory", "pick"],
 		"craft": ["type"], "cancel_craft": ["type"], "remove_pending": ["type", "ability", "index"],
 		"ungraft": ["type", "ability", "index"], "scout": ["type", "cell"],
@@ -124,7 +123,13 @@ func apply(a: Variant) -> Dictionary:
 		"buy_rune":
 			if not game.spec.runes.has(a.rune): return _refused("merchant_invalid")
 			ok = game.buy_rune(a.rune)
-		"buy_tower": ok = game.buy_base_tower(a["class"])
+		"buy_tower":
+			# VN3-2b: the tower purchase delivers a v2 body at the native body quote.
+			var grade: int = clampi(int(_slot(a, "grade", 1)), 1, 5)
+			if not preload("res://scripts/bodies.gd").has(str(a.get("body", ""))): return _refused("merchant_invalid")
+			var why: String = game.buy_body_reason(str(a.body), grade)
+			if why != "": return _refused(why)
+			ok = game.buy_body(str(a.body), grade)
 		"buy_offer":
 			var why: String = game.merchants.offer_reason(str(a.merchant), str(a.offer))
 			if why != "": return _refused(why)
@@ -149,18 +154,9 @@ func apply(a: Variant) -> Dictionary:
 			if t != null and idx >= 0: ok = game.socket(t, idx)
 		"unsocket":
 			if t != null: ok = game.unsocket(t)
-		"socket_passive":
-			if t != null and arm >= 0:
-				var slot: int = _slot(a, "slot", t.passives.size())
-				if t.passives.is_empty(): fallback = "passive_no_socket"
-				elif slot < 0: fallback = "passive_slot_missing"
-				elif not Towers.passive_ok(game.armory[arm]): fallback = "passive_only"
-				if slot >= 0: ok = game.equip_passive(t, slot, arm)
-		"unsocket_passive":
-			if t != null:
-				var slot: int = _slot(a, "slot", t.passives.size())
-				if slot >= 0: ok = game.remove_passive(t, slot)
-		"combine", "combine_passive":
+		"combine", "combine_body", "combine_passive":
+			# VN3-2b: armory combine is bodies-only; "combine_passive" stays as the legacy alias of
+			# "combine_body" so old bot scripts keep working.
 			var bag: Array = game.inventory if type == "combine" else game.armory
 			var ai: int = _slot(a, "a", bag.size())
 			var bi: int = _slot(a, "b", bag.size())
@@ -344,18 +340,20 @@ func observation() -> Dictionary:
 		var item := {"rune": rid, "grade": 1, "grafts": {}}
 		var reason: String = T.t("msg_inv_full") if game.inv_free_slots() == 0 else (T.t("msg_need_mana", {"n": game.rune_cost(rid)}) if game.mana < game.rune_cost(rid) else "")
 		shop.append({"kind": "rune", "rune": rid, "price": game.rune_cost(rid), "currency": "mana", "quality": 1, "description": item_view(item), "refused_reason": reason})
-	for cls in Towers.data().classes:
-		var reason: String = game.buy_base_tower_reason(cls)
-		shop.append({"kind": "tower", "class": cls, "quality": "common", "price": game.tower_cost(), "currency": "stones", "description": plain(MerchantSkin.body_tip({"tower": cls, "rarity": "common", "rolls": {"attack": 1.0, "power": 1.0, "range_add": 0.0}})) + "\n" + T.t("class_desc_" + cls), "refused_reason": T.t(reason) if reason != "" else ""})
+	for body_id in Bodies.data().bodies:
+		# VN3-2b: the castle shelf sells the OPEN bodies at G1; locked bodies are not offered.
+		if game.unlocks != null and not game.unlocks.body_open(body_id, Bodies.rarity(body_id)):
+			continue
+		var reason: String = game.buy_body_reason(body_id, 1)
+		shop.append({"kind": "tower", "body": body_id, "quality": Bodies.rarity(body_id), "price": game.body_price(body_id, 1), "currency": "stones", "description": plain(MerchantSkin.body_tip({"tower": body_id, "grade": 1})), "refused_reason": T.t(reason) if reason != "" else ""})
 	var inventory: Array = []
 	var armory: Array = []
 	for i in game.inventory.size(): inventory.append({"slot": i, "item": item_view(game.inventory[i])})
 	for i in game.armory.size(): armory.append({"slot": i, "item": item_view(game.armory[i])})
 	var placed: Array = []
 	for tower in game.towers:
-		var passives: Array = []
-		for i in tower.passives.size(): passives.append({"slot": i, "item": item_view(tower.passives[i]), "context": plain(TowerUI.passive_tip(tower.passives[i], tower)) if tower.passives[i] != null else ""})
-		placed.append({"id": tower.tid, "cell": [tower.cell.x, tower.cell.y], "class": tower.tower_class, "rarity": tower.rarity, "rune": item_view(tower.rune), "passives": passives, "stats": MerchantSkin.body_stats({"rolls": tower.rolls}), "class_description": T.t("class_desc_" + tower.tower_class), "range": tower.range_tiles(), "dps": game.tower_dps(tower), "sell_refund": game.economy.tower_refund(tower)})
+		# VN3-2b: a placed tower is a body; the passive socket list went with the passive system.
+		placed.append({"id": tower.tid, "cell": [tower.cell.x, tower.cell.y], "body": tower.body_id, "grade": tower.body_grade, "class": tower.tower_class, "rarity": tower.rarity, "rune": item_view(tower.rune), "stats": MerchantSkin.body_stats({"tower": tower.body_id, "grade": tower.body_grade}) if tower.body_id != "" else MerchantSkin.body_stats({"rolls": tower.rolls}), "range": tower.range_tiles(), "dps": game.tower_dps(tower), "sell_refund": game.economy.tower_refund(tower)})
 	var pending := {}
 	if not game.merchants.pending.is_empty():
 		pending = {"description": MerchantSkin.pack_name(game.merchants.pending.pack), "kept": game.merchants.pending.kept, "options": []}
@@ -374,12 +372,10 @@ func observation() -> Dictionary:
 
 func action_list(build_cells: Array) -> Array:
 	var bodies: Array = []
-	var passives: Array = []
 	var runes: Array = []
 	var tower_ids: Array = []
 	for i in game.armory.size():
 		if Towers.is_body(game.armory[i]): bodies.append(i)
-		elif Towers.is_passive(game.armory[i]): passives.append(i)
 	for i in game.inventory.size():
 		if game.inventory[i] != null: runes.append(i)
 	for tower in game.towers: tower_ids.append(tower.tid)
@@ -406,13 +402,12 @@ func action_list(build_cells: Array) -> Array:
 	var rows: Array = []
 	var domains := {
 		"interact_poi": {"poi": visible_pois}, "choose": {"index": "structure_choice.options zero-based index"}, "cancel": {},
-		"buy_rune": {"rune": game.spec.runes.keys()}, "buy_tower": {"class": Towers.data().classes.keys()},
+		"buy_rune": {"rune": game.spec.runes.keys()}, "buy_tower": {"body": Bodies.data().bodies.keys(), "grade": [1, 5]},
 		"buy_offer": {"merchant+offer": "merchants[].id + offers[].id"}, "join_merchant": {"merchant": game.merchants.traveling.keys()},
 		"open_pack": {}, "pick_pack": {"indices": "unique pack_choice.options[].index; length <= pack_choice.kept; [] discards"},
 		"build": {"armory": bodies, "cell": build_cells, "replace_at": game.towers.map(func(t): return [t.cell.x, t.cell.y])},
 		"sell": {"tower": tower_ids}, "socket": {"tower": tower_ids, "inventory": runes}, "unsocket": {"tower": tower_ids},
-		"socket_passive": {"tower": tower_ids, "slot": "towers[].passives[].slot", "armory": passives}, "unsocket_passive": {"tower": tower_ids, "slot": "occupied towers[].passives[].slot"},
-		"combine": {"a": runes, "b": runes}, "combine_passive": {"a": passives, "b": passives},
+		"combine": {"a": runes, "b": runes}, "combine_body": {"a": bodies, "b": bodies}, "combine_passive": {"a": bodies, "b": bodies},
 		"craft_base": {"inventory": runes}, "graft": {"ability": "craft.base.abilities[].id", "inventory": runes, "pick": "inventory[slot].item.abilities[].id"},
 		"craft": {}, "cancel_craft": {}, "remove_pending": {"ability+index": "craft.pending[].ability + index"}, "ungraft": {"ability": "craft.base.abilities[].id", "index": "zero-based donor in craft.base.recipe"},
 		"scout": {"cell": {"x": [0, game.map.size.x - 1], "y": [0, game.map.size.y - 1]}}, "start_wave": {}, "early_call": {}, "speed": {"value": [1, 2, 3]}, "wait": {"seconds": {"min_exclusive": 0, "max": MAX_SECONDS}}}

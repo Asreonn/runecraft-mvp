@@ -1,0 +1,954 @@
+[
+	{
+		"end_wave": 5,
+		"first_graft_wave": -1,
+		"graft": {},
+		"lost": true,
+		"player": "builder",
+		"seed": 1000,
+		"start_mana": 80.0,
+		"start_stones": 20,
+		"unlocks_depth": 1,
+		"waves": [
+			{
+				"castle_hp": 20,
+				"graft_affordable": false,
+				"graft_cost": 60,
+				"mana": 0,
+				"stones": 0,
+				"towers": 2,
+				"wave": 1
+			},
+			{
+				"castle_hp": 20,
+				"graft_affordable": true,
+				"graft_cost": 60,
+				"mana": 150,
+				"stones": 2,
+				"towers": 2,
+				"wave": 2
+			},
+			{
+				"castle_hp": 20,
+				"graft_affordable": true,
+				"graft_cost": 60,
+				"mana": 305,
+				"stones": 5,
+				"towers": 2,
+				"wave": 3
+			},
+			{
+				"castle_hp": 17,
+				"graft_affordable": true,
+				"graft_cost": 60,
+				"mana": 461,
+				"stones": 7,
+				"towers": 2,
+				"wave": 4
+			},
+			{
+				"castle_hp": 13,
+				"graft_affordable": true,
+				"graft_cost": 60,
+				"mana": 634,
+				"stones": 9,
+				"towers": 2,
+				"wave": 5
+			}
+		]
+	},
+	{
+		"end_wave": 5,
+		"first_graft_wave": 2,
+		"graft": {
+			"mana_spent": 60,
+			"recipe": "electric1{electric_hit:[fire1:fire_hit]}"
+		},
+		"lost": true,
+		"player": "grafter",
+		"seed": 1000,
+		"start_mana": 80.0,
+		"start_stones": 20,
+		"unlocks_depth": 1,
+		"waves": [
+			{
+				"castle_hp": 20,
+				"graft_affordable": false,
+				"graft_cost": 60,
+				"mana": 0,
+				"stones": 0,
+				"towers": 2,
+				"wave": 1
+			},
+			{
+				"castle_hp": 20,
+				"graft_affordable": true,
+				"graft_cost": 60,
+				"mana": 150,
+				"stones": 2,
+				"towers": 2,
+				"wave": 2
+			},
+			{
+				"castle_hp": 20,
+				"graft_affordable": true,
+				"graft_cost": 66,
+				"mana": 242,
+				"stones": 5,
+				"towers": 2,
+				"wave": 3
+			},
+			{
+				"castle_hp": 19,
+				"graft_affordable": true,
+				"graft_cost": 66,
+				"mana": 410,
+				"stones": 9,
+				"towers": 2,
+				"wave": 4
+			},
+			{
+				"castle_hp": 18,
+				"graft_affordable": true,
+				"graft_cost": 66,
+				"mana": 600,
+				"stones": 16,
+				"towers": 2,
+				"wave": 5
+			}
+		]
+	},
+	{
+		"end_wave": 5,
+		"first_graft_wave": -1,
+		"graft": {},
+		"lost": true,
+		"player": "builder",
+		"seed": 1001,
+		"start_mana": 80.0,
+		"start_stones": 20,
+		"unlocks_depth": 1,
+		"waves": [
+			{
+				"castle_hp": 20,
+				"graft_affordable": false,
+				"graft_cost": 60,
+				"mana": 0,
+				"stones": 0,
+				"towers": 2,
+				"wave": 1
+			},
+			{
+				"castle_hp": 20,
+				"graft_affordable": true,
+				"graft_cost": 60,
+				"mana": 147,
+				"stones": 2,
+				"towers": 2,
+				"wave": 2
+			},
+			{
+				"castle_hp": 20,
+				"graft_affordable": true,
+				"graft_cost": 60,
+				"mana": 299,
+				"stones": 5,
+				"towers": 2,
+				"wave": 3
+			},
+			{
+				"castle_hp": 19,
+				"graft_affordable": true,
+				"graft_cost": 60,
+				"mana": 467,
+				"stones": 9,
+				"towers": 2,
+				"wave": 4
+			},
+			{
+				"castle_hp": 18,
+				"graft_affordable": true,
+				"graft_cost": 60,
+				"mana": 651,
+				"stones": 15,
+				"towers": 2,
+				"wave": 5
+			}
+		]
+	},
+	{
+		"end_wave": 5,
+		"first_graft_wave": 2,
+		"graft": {
+			"mana_spent": 60,
+			"recipe": "electric1{electric_hit:[fire1:fire_hit]}"
+		},
+		"lost": true,
+		"player": "grafter",
+		"seed": 1001,
+		"start_mana": 80.0,
+		"start_stones": 20,
+		"unlocks_depth": 1,
+		"waves": [
+			{
+				"castle_hp": 20,
+				"graft_affordable": false,
+				"graft_cost": 60,
+				"mana": 0,
+				"stones": 0,
+				"towers": 2,
+				"wave": 1
+			},
+			{
+				"castle_hp": 20,
+				"graft_affordable": true,
+				"graft_cost": 60,
+				"mana": 147,
+				"stones": 2,
+				"towers": 2,
+				"wave": 2
+			},
+			{
+				"castle_hp": 20,
+				"graft_affordable": true,
+				"graft_cost": 66,
+				"mana": 236,
+				"stones": 5,
+				"towers": 2,
+				"wave": 3
+			},
+			{
+				"castle_hp": 20,
+				"graft_affordable": true,
+				"graft_cost": 66,
+				"mana": 409,
+				"stones": 10,
+				"towers": 2,
+				"wave": 4
+			},
+			{
+				"castle_hp": 19,
+				"graft_affordable": true,
+				"graft_cost": 66,
+				"mana": 594,
+				"stones": 16,
+				"towers": 2,
+				"wave": 5
+			}
+		]
+	},
+	{
+		"end_wave": 5,
+		"first_graft_wave": -1,
+		"graft": {},
+		"lost": true,
+		"player": "builder",
+		"seed": 1002,
+		"start_mana": 80.0,
+		"start_stones": 20,
+		"unlocks_depth": 1,
+		"waves": [
+			{
+				"castle_hp": 20,
+				"graft_affordable": false,
+				"graft_cost": 60,
+				"mana": 0,
+				"stones": 0,
+				"towers": 2,
+				"wave": 1
+			},
+			{
+				"castle_hp": 20,
+				"graft_affordable": true,
+				"graft_cost": 60,
+				"mana": 151,
+				"stones": 2,
+				"towers": 2,
+				"wave": 2
+			},
+			{
+				"castle_hp": 19,
+				"graft_affordable": true,
+				"graft_cost": 60,
+				"mana": 301,
+				"stones": 4,
+				"towers": 2,
+				"wave": 3
+			},
+			{
+				"castle_hp": 16,
+				"graft_affordable": true,
+				"graft_cost": 60,
+				"mana": 457,
+				"stones": 6,
+				"towers": 2,
+				"wave": 4
+			},
+			{
+				"castle_hp": 13,
+				"graft_affordable": true,
+				"graft_cost": 60,
+				"mana": 630,
+				"stones": 8,
+				"towers": 2,
+				"wave": 5
+			}
+		]
+	},
+	{
+		"end_wave": 5,
+		"first_graft_wave": 2,
+		"graft": {
+			"mana_spent": 60,
+			"recipe": "electric1{electric_hit:[fire1:fire_hit]}"
+		},
+		"lost": true,
+		"player": "grafter",
+		"seed": 1002,
+		"start_mana": 80.0,
+		"start_stones": 20,
+		"unlocks_depth": 1,
+		"waves": [
+			{
+				"castle_hp": 20,
+				"graft_affordable": false,
+				"graft_cost": 60,
+				"mana": 0,
+				"stones": 0,
+				"towers": 2,
+				"wave": 1
+			},
+			{
+				"castle_hp": 20,
+				"graft_affordable": true,
+				"graft_cost": 60,
+				"mana": 151,
+				"stones": 2,
+				"towers": 2,
+				"wave": 2
+			},
+			{
+				"castle_hp": 20,
+				"graft_affordable": true,
+				"graft_cost": 66,
+				"mana": 244,
+				"stones": 5,
+				"towers": 2,
+				"wave": 3
+			},
+			{
+				"castle_hp": 19,
+				"graft_affordable": true,
+				"graft_cost": 66,
+				"mana": 412,
+				"stones": 9,
+				"towers": 2,
+				"wave": 4
+			},
+			{
+				"castle_hp": 18,
+				"graft_affordable": true,
+				"graft_cost": 66,
+				"mana": 597,
+				"stones": 15,
+				"towers": 2,
+				"wave": 5
+			}
+		]
+	},
+	{
+		"end_wave": 5,
+		"first_graft_wave": -1,
+		"graft": {},
+		"lost": true,
+		"player": "builder",
+		"seed": 1003,
+		"start_mana": 80.0,
+		"start_stones": 20,
+		"unlocks_depth": 1,
+		"waves": [
+			{
+				"castle_hp": 20,
+				"graft_affordable": false,
+				"graft_cost": 60,
+				"mana": 0,
+				"stones": 0,
+				"towers": 2,
+				"wave": 1
+			},
+			{
+				"castle_hp": 20,
+				"graft_affordable": true,
+				"graft_cost": 60,
+				"mana": 152,
+				"stones": 2,
+				"towers": 2,
+				"wave": 2
+			},
+			{
+				"castle_hp": 19,
+				"graft_affordable": true,
+				"graft_cost": 60,
+				"mana": 302,
+				"stones": 4,
+				"towers": 2,
+				"wave": 3
+			},
+			{
+				"castle_hp": 17,
+				"graft_affordable": true,
+				"graft_cost": 60,
+				"mana": 464,
+				"stones": 7,
+				"towers": 2,
+				"wave": 4
+			},
+			{
+				"castle_hp": 14,
+				"graft_affordable": true,
+				"graft_cost": 60,
+				"mana": 637,
+				"stones": 9,
+				"towers": 2,
+				"wave": 5
+			}
+		]
+	},
+	{
+		"end_wave": 5,
+		"first_graft_wave": 2,
+		"graft": {
+			"mana_spent": 60,
+			"recipe": "electric1{electric_hit:[fire1:fire_hit]}"
+		},
+		"lost": true,
+		"player": "grafter",
+		"seed": 1003,
+		"start_mana": 80.0,
+		"start_stones": 20,
+		"unlocks_depth": 1,
+		"waves": [
+			{
+				"castle_hp": 20,
+				"graft_affordable": false,
+				"graft_cost": 60,
+				"mana": 0,
+				"stones": 0,
+				"towers": 2,
+				"wave": 1
+			},
+			{
+				"castle_hp": 20,
+				"graft_affordable": true,
+				"graft_cost": 60,
+				"mana": 152,
+				"stones": 2,
+				"towers": 2,
+				"wave": 2
+			},
+			{
+				"castle_hp": 20,
+				"graft_affordable": true,
+				"graft_cost": 66,
+				"mana": 245,
+				"stones": 5,
+				"towers": 2,
+				"wave": 3
+			},
+			{
+				"castle_hp": 19,
+				"graft_affordable": true,
+				"graft_cost": 66,
+				"mana": 412,
+				"stones": 9,
+				"towers": 2,
+				"wave": 4
+			},
+			{
+				"castle_hp": 18,
+				"graft_affordable": true,
+				"graft_cost": 66,
+				"mana": 597,
+				"stones": 15,
+				"towers": 2,
+				"wave": 5
+			}
+		]
+	},
+	{
+		"end_wave": 5,
+		"first_graft_wave": -1,
+		"graft": {},
+		"lost": true,
+		"player": "builder",
+		"seed": 1004,
+		"start_mana": 80.0,
+		"start_stones": 20,
+		"unlocks_depth": 1,
+		"waves": [
+			{
+				"castle_hp": 20,
+				"graft_affordable": false,
+				"graft_cost": 60,
+				"mana": 0,
+				"stones": 0,
+				"towers": 2,
+				"wave": 1
+			},
+			{
+				"castle_hp": 20,
+				"graft_affordable": true,
+				"graft_cost": 60,
+				"mana": 151,
+				"stones": 2,
+				"towers": 2,
+				"wave": 2
+			},
+			{
+				"castle_hp": 19,
+				"graft_affordable": true,
+				"graft_cost": 60,
+				"mana": 301,
+				"stones": 4,
+				"towers": 2,
+				"wave": 3
+			},
+			{
+				"castle_hp": 19,
+				"graft_affordable": true,
+				"graft_cost": 60,
+				"mana": 475,
+				"stones": 9,
+				"towers": 2,
+				"wave": 4
+			},
+			{
+				"castle_hp": 13,
+				"graft_affordable": true,
+				"graft_cost": 60,
+				"mana": 637,
+				"stones": 11,
+				"towers": 2,
+				"wave": 5
+			}
+		]
+	},
+	{
+		"end_wave": 5,
+		"first_graft_wave": 2,
+		"graft": {
+			"mana_spent": 60,
+			"recipe": "electric1{electric_hit:[fire1:fire_hit]}"
+		},
+		"lost": true,
+		"player": "grafter",
+		"seed": 1004,
+		"start_mana": 80.0,
+		"start_stones": 20,
+		"unlocks_depth": 1,
+		"waves": [
+			{
+				"castle_hp": 20,
+				"graft_affordable": false,
+				"graft_cost": 60,
+				"mana": 0,
+				"stones": 0,
+				"towers": 2,
+				"wave": 1
+			},
+			{
+				"castle_hp": 20,
+				"graft_affordable": true,
+				"graft_cost": 60,
+				"mana": 151,
+				"stones": 2,
+				"towers": 2,
+				"wave": 2
+			},
+			{
+				"castle_hp": 20,
+				"graft_affordable": true,
+				"graft_cost": 66,
+				"mana": 245,
+				"stones": 5,
+				"towers": 2,
+				"wave": 3
+			},
+			{
+				"castle_hp": 20,
+				"graft_affordable": true,
+				"graft_cost": 66,
+				"mana": 416,
+				"stones": 10,
+				"towers": 2,
+				"wave": 4
+			},
+			{
+				"castle_hp": 15,
+				"graft_affordable": true,
+				"graft_cost": 66,
+				"mana": 584,
+				"stones": 13,
+				"towers": 2,
+				"wave": 5
+			}
+		]
+	},
+	{
+		"end_wave": 5,
+		"first_graft_wave": -1,
+		"graft": {},
+		"lost": true,
+		"player": "builder",
+		"seed": 1005,
+		"start_mana": 80.0,
+		"start_stones": 20,
+		"unlocks_depth": 1,
+		"waves": [
+			{
+				"castle_hp": 20,
+				"graft_affordable": false,
+				"graft_cost": 60,
+				"mana": 0,
+				"stones": 0,
+				"towers": 2,
+				"wave": 1
+			},
+			{
+				"castle_hp": 20,
+				"graft_affordable": true,
+				"graft_cost": 60,
+				"mana": 148,
+				"stones": 2,
+				"towers": 2,
+				"wave": 2
+			},
+			{
+				"castle_hp": 20,
+				"graft_affordable": true,
+				"graft_cost": 60,
+				"mana": 300,
+				"stones": 5,
+				"towers": 2,
+				"wave": 3
+			},
+			{
+				"castle_hp": 20,
+				"graft_affordable": true,
+				"graft_cost": 60,
+				"mana": 473,
+				"stones": 10,
+				"towers": 2,
+				"wave": 4
+			},
+			{
+				"castle_hp": 19,
+				"graft_affordable": true,
+				"graft_cost": 60,
+				"mana": 658,
+				"stones": 16,
+				"towers": 2,
+				"wave": 5
+			}
+		]
+	},
+	{
+		"end_wave": 5,
+		"first_graft_wave": 2,
+		"graft": {
+			"mana_spent": 60,
+			"recipe": "electric1{electric_hit:[fire1:fire_hit]}"
+		},
+		"lost": true,
+		"player": "grafter",
+		"seed": 1005,
+		"start_mana": 80.0,
+		"start_stones": 20,
+		"unlocks_depth": 1,
+		"waves": [
+			{
+				"castle_hp": 20,
+				"graft_affordable": false,
+				"graft_cost": 60,
+				"mana": 0,
+				"stones": 0,
+				"towers": 2,
+				"wave": 1
+			},
+			{
+				"castle_hp": 20,
+				"graft_affordable": true,
+				"graft_cost": 60,
+				"mana": 148,
+				"stones": 2,
+				"towers": 2,
+				"wave": 2
+			},
+			{
+				"castle_hp": 20,
+				"graft_affordable": true,
+				"graft_cost": 66,
+				"mana": 238,
+				"stones": 5,
+				"towers": 2,
+				"wave": 3
+			},
+			{
+				"castle_hp": 20,
+				"graft_affordable": true,
+				"graft_cost": 66,
+				"mana": 409,
+				"stones": 10,
+				"towers": 2,
+				"wave": 4
+			},
+			{
+				"castle_hp": 19,
+				"graft_affordable": true,
+				"graft_cost": 66,
+				"mana": 593,
+				"stones": 16,
+				"towers": 2,
+				"wave": 5
+			}
+		]
+	},
+	{
+		"end_wave": 5,
+		"first_graft_wave": -1,
+		"graft": {},
+		"lost": true,
+		"player": "builder",
+		"seed": 1006,
+		"start_mana": 80.0,
+		"start_stones": 20,
+		"unlocks_depth": 1,
+		"waves": [
+			{
+				"castle_hp": 20,
+				"graft_affordable": false,
+				"graft_cost": 60,
+				"mana": 0,
+				"stones": 0,
+				"towers": 2,
+				"wave": 1
+			},
+			{
+				"castle_hp": 20,
+				"graft_affordable": true,
+				"graft_cost": 60,
+				"mana": 152,
+				"stones": 2,
+				"towers": 2,
+				"wave": 2
+			},
+			{
+				"castle_hp": 19,
+				"graft_affordable": true,
+				"graft_cost": 60,
+				"mana": 302,
+				"stones": 4,
+				"towers": 2,
+				"wave": 3
+			},
+			{
+				"castle_hp": 17,
+				"graft_affordable": true,
+				"graft_cost": 60,
+				"mana": 464,
+				"stones": 7,
+				"towers": 2,
+				"wave": 4
+			},
+			{
+				"castle_hp": 13,
+				"graft_affordable": true,
+				"graft_cost": 60,
+				"mana": 637,
+				"stones": 9,
+				"towers": 2,
+				"wave": 5
+			}
+		]
+	},
+	{
+		"end_wave": 5,
+		"first_graft_wave": 2,
+		"graft": {
+			"mana_spent": 60,
+			"recipe": "electric1{electric_hit:[fire1:fire_hit]}"
+		},
+		"lost": true,
+		"player": "grafter",
+		"seed": 1006,
+		"start_mana": 80.0,
+		"start_stones": 20,
+		"unlocks_depth": 1,
+		"waves": [
+			{
+				"castle_hp": 20,
+				"graft_affordable": false,
+				"graft_cost": 60,
+				"mana": 0,
+				"stones": 0,
+				"towers": 2,
+				"wave": 1
+			},
+			{
+				"castle_hp": 20,
+				"graft_affordable": true,
+				"graft_cost": 60,
+				"mana": 152,
+				"stones": 2,
+				"towers": 2,
+				"wave": 2
+			},
+			{
+				"castle_hp": 20,
+				"graft_affordable": true,
+				"graft_cost": 66,
+				"mana": 245,
+				"stones": 5,
+				"towers": 2,
+				"wave": 3
+			},
+			{
+				"castle_hp": 20,
+				"graft_affordable": true,
+				"graft_cost": 66,
+				"mana": 418,
+				"stones": 10,
+				"towers": 2,
+				"wave": 4
+			},
+			{
+				"castle_hp": 18,
+				"graft_affordable": true,
+				"graft_cost": 66,
+				"mana": 601,
+				"stones": 16,
+				"towers": 2,
+				"wave": 5
+			}
+		]
+	},
+	{
+		"end_wave": 5,
+		"first_graft_wave": -1,
+		"graft": {},
+		"lost": true,
+		"player": "builder",
+		"seed": 1007,
+		"start_mana": 80.0,
+		"start_stones": 20,
+		"unlocks_depth": 1,
+		"waves": [
+			{
+				"castle_hp": 20,
+				"graft_affordable": false,
+				"graft_cost": 60,
+				"mana": 0,
+				"stones": 0,
+				"towers": 2,
+				"wave": 1
+			},
+			{
+				"castle_hp": 20,
+				"graft_affordable": true,
+				"graft_cost": 60,
+				"mana": 152,
+				"stones": 2,
+				"towers": 2,
+				"wave": 2
+			},
+			{
+				"castle_hp": 19,
+				"graft_affordable": true,
+				"graft_cost": 60,
+				"mana": 302,
+				"stones": 4,
+				"towers": 2,
+				"wave": 3
+			},
+			{
+				"castle_hp": 17,
+				"graft_affordable": true,
+				"graft_cost": 60,
+				"mana": 464,
+				"stones": 7,
+				"towers": 2,
+				"wave": 4
+			},
+			{
+				"castle_hp": 14,
+				"graft_affordable": true,
+				"graft_cost": 60,
+				"mana": 635,
+				"stones": 9,
+				"towers": 2,
+				"wave": 5
+			}
+		]
+	},
+	{
+		"end_wave": 5,
+		"first_graft_wave": 2,
+		"graft": {
+			"mana_spent": 60,
+			"recipe": "electric1{electric_hit:[fire1:fire_hit]}"
+		},
+		"lost": true,
+		"player": "grafter",
+		"seed": 1007,
+		"start_mana": 80.0,
+		"start_stones": 20,
+		"unlocks_depth": 1,
+		"waves": [
+			{
+				"castle_hp": 20,
+				"graft_affordable": false,
+				"graft_cost": 60,
+				"mana": 0,
+				"stones": 0,
+				"towers": 2,
+				"wave": 1
+			},
+			{
+				"castle_hp": 20,
+				"graft_affordable": true,
+				"graft_cost": 60,
+				"mana": 152,
+				"stones": 2,
+				"towers": 2,
+				"wave": 2
+			},
+			{
+				"castle_hp": 20,
+				"graft_affordable": true,
+				"graft_cost": 66,
+				"mana": 245,
+				"stones": 5,
+				"towers": 2,
+				"wave": 3
+			},
+			{
+				"castle_hp": 19,
+				"graft_affordable": true,
+				"graft_cost": 66,
+				"mana": 412,
+				"stones": 9,
+				"towers": 2,
+				"wave": 4
+			},
+			{
+				"castle_hp": 18,
+				"graft_affordable": true,
+				"graft_cost": 66,
+				"mana": 596,
+				"stones": 15,
+				"towers": 2,
+				"wave": 5
+			}
+		]
+	}
+]

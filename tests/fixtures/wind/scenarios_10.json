@@ -1,0 +1,52 @@
+[
+  {
+    "id": "F131",
+    "recipe": "fire1{fire_hit:[wind3:wind_hit]}",
+    "oracle": "mode_b_g3"
+  },
+  {
+    "id": "F132",
+    "recipe": "poison1{poison_tick:[wind5:wind_hit]}",
+    "oracle": "mode_b_g5"
+  },
+  {
+    "id": "F133",
+    "recipe": "fire3{fire_hit:[wind2:confluence]}",
+    "oracle": "gather_only"
+  },
+  {
+    "id": "F134",
+    "recipe": "ice3{freeze:[wind2:confluence]}",
+    "oracle": "threshold_gather"
+  },
+  {
+    "id": "F135",
+    "recipe": "fire3{burn:[wind3:countercurrent]}",
+    "oracle": "delayed_current"
+  },
+  {
+    "id": "F136",
+    "recipe": "blood3{bleed:[wind3:countercurrent]}",
+    "oracle": "forced_bleed_lineage"
+  },
+  {
+    "id": "F137",
+    "recipe": "electric3{chain:[wind4:wind_tunnel]}",
+    "oracle": "electric_route_stream"
+  },
+  {
+    "id": "F138",
+    "recipe": "light3{pierce:[wind4:wind_tunnel]}",
+    "oracle": "light_route_stream"
+  },
+  {
+    "id": "F139",
+    "recipe": "fire3{fire_hit:[wind5:vortex]}",
+    "oracle": "fire_vortex"
+  },
+  {
+    "id": "F140",
+    "recipe": "poison3{poison_tick:[wind5:vortex]}",
+    "oracle": "poison_vortex"
+  }
+]

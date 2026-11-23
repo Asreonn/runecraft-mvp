@@ -33,8 +33,8 @@ func _init(h) -> void:
 
 func _tooltip() -> void:
 	hud.tip = PanelContainer.new()
-	hud.tip.add_theme_stylebox_override("panel", UISkin.box("panel9_v2", Vector4(36, 36, 36, 36), Vector4(24, 24, 24, 24)))
-	hud.tip.custom_minimum_size = Vector2(348, 0)
+	hud.tip.add_theme_stylebox_override("panel", preload("res://ui/rune_ui.gd").flat_box(Color("#25283C", 0.97), Color("#9EA6BE"), 10, Vector4(18, 16, 18, 16), 2))
+	hud.tip.custom_minimum_size = Vector2(340, 0)
 	hud.tip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud.tip.visible = false
 	hud.tip_text = RichTextLabel.new()
@@ -46,6 +46,7 @@ func _tooltip() -> void:
 	hud.tip_text.add_theme_font_size_override("normal_font_size", 14)
 	hud.tip_text.add_theme_font_size_override("bold_font_size", 15)
 	hud.tip_text.add_theme_color_override("default_color", S.TEXT_DIM)
+	hud.tip_text.add_theme_constant_override("line_separation", 4)
 	hud.tip_text.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bind_keywords(hud.tip_text, 0)
 	_tip_contents = VBoxContainer.new()
@@ -65,14 +66,31 @@ func tip_for(node, tower = null) -> String:
 		return ""
 	if node.has("tower"):
 		return Keywords.format(preload("res://ui/merchant_skin.gd").body_tip(node))
-	if node.has("passive"):
-		return Keywords.format(preload("res://ui/hud_towers.gd").passive_tip(node, tower if tower != null else hud.game.selected_tower))
 	var rl = hud.game.rl
 	var g := int(node.grade)
 	var out := "[b][color=#%s]%s[/color][/b]\n" % [RV.grade_color(g).lerp(S.TRIM_LIGHT, 0.4).to_html(false), rl.node_label(node)]
 	out += "\n\n" + rl.rune_summary(node, 6)
+	out += _event_reader(node, tower)
 	out += "\n" + T.t("tip_alt")
 	return Keywords.format(out)
+
+
+## F7 Specialization UC01: last wave's event count per host ability of the tower carrying this rune.
+func _event_reader(node, tower) -> String:
+	var g = hud.game
+	if g.spec_fx == null or not g.spec_fx.has("craft.event_reader"):
+		return ""
+	if tower == null and g.selected_tower != null and is_instance_valid(g.selected_tower) and g.selected_tower.rune == node:
+		tower = g.selected_tower
+	if tower == null:
+		return ""
+	var per: Dictionary = g.combat.ability_events_last.get(int(tower.tid), {})
+	if per.is_empty():
+		return ""
+	var ids: Array = per.keys()
+	ids.sort_custom(func(a, b): return int(per[a]) > int(per[b]) if int(per[a]) != int(per[b]) else str(a) < str(b))
+	var parts: Array = ids.map(func(ab): return "%s %d" % [g.rl.ability_name(str(node.rune), str(ab)), int(per[ab])])
+	return "\n" + T.t("tip_ability_events", {"list": " · ".join(parts)})
 
 
 func show_tip(text: String, owner: Control) -> void:
@@ -82,9 +100,19 @@ func show_tip(text: String, owner: Control) -> void:
 	hud.tip_text.fit_content = true
 	hud.tip_text.custom_minimum_size = Vector2(300, 0)
 	hud.tip_text.text = Keywords.format(text)
+	var was_visible: bool = hud.tip.visible
+	if hud.tip.has_meta("tip_tw"):
+		var prev_tw = hud.tip.get_meta("tip_tw")
+		if prev_tw is Tween and (prev_tw as Tween).is_valid():
+			(prev_tw as Tween).kill()
 	hud.tip.visible = true
-	hud.tip.modulate.a = 1.0
+	var rm: bool = preload("res://ui/rune_ui.gd").reduced_motion
+	hud.tip.modulate.a = 1.0 if (was_visible or rm) else 0.0
 	_place_tip(owner)
+	if not was_visible and not rm:
+		var tw: Tween = hud.create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		hud.tip.set_meta("tip_tw", tw)
+		tw.tween_property(hud.tip, "modulate:a", 1.0, 0.09)
 	if alt_held:
 		set_alt(true)
 	# Containers finish text wrapping on the next frame; re-clamp the final rect as well.
@@ -199,17 +227,19 @@ func open_keyword(id: String, parent_depth: int) -> void:
 	var panel := PanelContainer.new()
 	panel.theme = hud.root.theme
 	panel.set_meta("keyword", id)
-	panel.add_theme_stylebox_override("panel", UISkin.box("panel9_v2", Vector4(36, 36, 36, 36), Vector4(24, 24, 24, 24)))
+	panel.add_theme_stylebox_override("panel", preload("res://ui/rune_ui.gd").flat_box(Color("#25283C", 0.97), Color("#9EA6BE"), 10, Vector4(18, 16, 18, 16), 2))
 	panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	panel.custom_minimum_size = Vector2(300, 0)
 	var label := RichTextLabel.new()
 	label.bbcode_enabled = true
 	label.fit_content = true
-	label.custom_minimum_size = Vector2(252, 0)
+	label.custom_minimum_size = Vector2(260, 0)
 	label.mouse_filter = Control.MOUSE_FILTER_STOP
 	label.add_theme_font_override("normal_font", S.font("body"))
 	label.add_theme_font_override("bold_font", S.font("bold"))
 	label.add_theme_font_size_override("normal_font_size", 14)
+	label.add_theme_color_override("default_color", S.TEXT_DIM)
+	label.add_theme_constant_override("line_separation", 4)
 	label.text = text
 	bind_keywords(label, parent_depth + 1)
 	panel.add_child(label)

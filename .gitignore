@@ -19,6 +19,8 @@ production/runes/generated/
 production/units/generated/
 production/validation/
 production/goxel/
+# Raw third-party VFX pack sources (192 MB, licence-bound originals); the game uses vfx_packs/ + assets/vfx/
+production/vfx/packs/raw/
 production/previews/
 production/tileset/previews/
 production/runes/previews/

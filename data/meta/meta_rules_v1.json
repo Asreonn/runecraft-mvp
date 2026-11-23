@@ -1,0 +1,293 @@
+{
+  "version": 1,
+  "doc": "Meta progression rules (F2/F3, 2026-11-20): one central prerequisite policy, the account stats the grade gates read, the Specialization capacity purchase and the Holy Rune Piece (hrp) reward tables. Read by scripts/meta/*.gd and validated by tests/python/test_meta_trees.py. Numbers are provisional until the F8 measurement; drop rates are not changed without measuring.",
+  "currency": {
+    "id": "hrp",
+    "name_tr": "Kutsal Rün Parçası (KRP)",
+    "name_en": "Holy Rune Piece (HRP)"
+  },
+  "policy": {
+    "channel": "development",
+    "doc": "Central prerequisite rule. A parent node whose implementation_status is not playable (planned, or scheduled and not yet released) is waived while channel = development, so ready content behind unfinished nodes stays reachable and testable. The waiver is evaluated live, logged with its reason, never stored as owning the parent and never makes a purchase free. channel = release checks every parent strictly. Parents that are available/start_open are always checked. Experience requirements are always checked in normal play; only the developer test overlay (Developer Mode / tests) may waive them, and that overlay never writes to the player account.",
+    "playable_statuses": [
+      "available",
+      "start_open"
+    ],
+    "purchasable_statuses": [
+      "available"
+    ],
+    "waive_unready_parents": {
+      "development": true,
+      "release": false
+    },
+    "dev_overlay_waives": [
+      "unready_parent",
+      "requirement",
+      "cost",
+      "parent"
+    ]
+  },
+  "stats": {
+    "doc": "Account-wide experience counters (accumulate over runs). measurable = the running game records it today; a gate on an unmeasurable stat stays in the data and is only reachable through the dev overlay until it is recorded.",
+    "families_used_in_combat": {
+      "kind": "set",
+      "measurable": true,
+      "source": "wave cleared: rune family of every tower that dealt damage in that wave"
+    },
+    "new_families_used_in_combat": {
+      "kind": "set",
+      "measurable": true,
+      "source": "families_used_in_combat minus the starting families (data/unlocks_v1.json start.rune_families)"
+    },
+    "bodies_used_in_combat": {
+      "kind": "set",
+      "measurable": true,
+      "source": "wave cleared: body of every tower that dealt damage in that wave"
+    },
+    "cross_family_crafts": {
+      "kind": "count",
+      "measurable": true,
+      "source": "craft table: a craft whose base rune family differs from at least one grafted donor family"
+    },
+    "camp_bosses_defeated": {
+      "kind": "count",
+      "measurable": true,
+      "source": "camp boss dead and camp destroyed (once per run/map/camp)"
+    },
+    "maps_completed": {
+      "kind": "count",
+      "measurable": true,
+      "source": "last camp of a map destroyed (once per run/map)"
+    }
+  },
+  "grade_gates": {
+    "doc": "User decision 2026-11-20: G4/G5 open through the Grace Tree, gated by varied play instead of buying a specific family/body or finishing a mechanic that does not exist yet. The tree links stay (links_visual); the content-specific parent no longer gates.",
+    "DR13": {
+      "parents_all": [
+        "DR12"
+      ],
+      "links_visual": [
+        "DR06"
+      ],
+      "requirements": [
+        {
+          "stat": "new_families_used_in_combat",
+          "min": 1
+        }
+      ]
+    },
+    "DR14": {
+      "parents_all": [
+        "DR13"
+      ],
+      "links_visual": [
+        "DF18"
+      ],
+      "requirements": [
+        {
+          "stat": "families_used_in_combat",
+          "min": 3
+        },
+        {
+          "stat": "cross_family_crafts",
+          "min": 1
+        }
+      ]
+    },
+    "DT10": {
+      "parents_all": [
+        "DT09"
+      ],
+      "links_visual": [
+        "DT04"
+      ],
+      "requirements": [
+        {
+          "stat": "bodies_used_in_combat",
+          "min": 3
+        },
+        {
+          "stat": "camp_bosses_defeated",
+          "min": 3
+        }
+      ]
+    },
+    "DT11": {
+      "parents_all": [
+        "DT10"
+      ],
+      "links_visual": [
+        "DT07"
+      ],
+      "requirements": [
+        {
+          "stat": "bodies_used_in_combat",
+          "min": 5
+        },
+        {
+          "stat": "camp_bosses_defeated",
+          "min": 8
+        }
+      ]
+    }
+  },
+  "spec_capacity": {
+    "start": 0,
+    "max": 48,
+    "cost_hrp": 1
+  },
+  "profiles": {
+    "max": 6,
+    "default_name_tr": "Profil",
+    "default_name_en": "Profile"
+  },
+  "rewards": {
+    "table_version": "hrp_v2",
+    "reward_multiplier": {
+      "doc": "Charge (Hücum Et) doubles the resolved hrp quantity of a camp reward; not rolled again. The mechanic comes later; its multiplier is passed by the camp reward pipeline (1 until then).",
+      "charge": 2
+    },
+    "boss": {
+      "by_map": {
+        "1": {
+          "chance": 0.14,
+          "quantity": [
+            [
+              1,
+              1.0
+            ]
+          ]
+        },
+        "2": {
+          "chance": 0.16,
+          "quantity": [
+            [
+              1,
+              1.0
+            ]
+          ]
+        },
+        "3": {
+          "chance": 0.24,
+          "quantity": [
+            [
+              1,
+              0.9
+            ],
+            [
+              2,
+              0.1
+            ]
+          ]
+        }
+      },
+      "first_account_boss_guarantee": 1,
+      "pity_failures": 8,
+      "multiplier_eligible": true,
+      "claim": "run_id:map:camp:boss"
+    },
+    "poi": {
+      "doc": "Per POI instance one seeded roll decides whether an hrp card is offered (it replaces / sits beside the existing choices; no hidden extra currency). After pity_misses completed POIs without an offered card the next eligible POI offers one. Declining an offered card is not a miss.",
+      "pity_misses": 10,
+      "quantity": 1,
+      "kinds": {
+        "tribe": {
+          "chance": 0.05,
+          "mode": "append",
+          "pays": "tribe_quote"
+        },
+        "altar": {
+          "chance": 0.06,
+          "mode": "append",
+          "pays": "right"
+        },
+        "caravan": {
+          "chance": 0.07,
+          "mode": "append",
+          "pays": "caravan"
+        },
+        "cave": {
+          "chance": 0.06,
+          "mode": "append",
+          "pays": "leave",
+          "min_depth": 2
+        },
+        "runestone": {
+          "chance": 0.06,
+          "mode": "append",
+          "pays": "right"
+        }
+      },
+      "claim": "run_id:map:poi"
+    },
+    "doc_f8": "F8 (2026-11-20, tools/meta/hrp_sim.py, docs/research/meta_economy/HRP_SIM.md): rates lowered so an average player reaches 15 KRP ≈ run 6 and the full 226 KRP ≈ run 57 (GDD 45–70); pity 3/4 → 8/10 because a guaranteed hrp every 4th boss alone paid ≥4.5 KRP/run. Hücum ×2 not modelled."
+  },
+  "spec": {
+    "doc": "F6 Specialization web engine (scripts/meta/spec_web.gd). A node can be ACTIVE in a profile only when its effect is implemented (effect_id in ready_effects, or its prefix in ready_prefixes); scheduled nodes whose effect is not built yet can only be PLANNED (ghost route), planned nodes neither. Paths never bypass a missing node (the web is physical); discovery gates (Grace nodes) follow the central prerequisite policy. F7 adds each effect id here when its own test passes.",
+    "ready_prefixes": [
+      "spec:"
+    ],
+    "ready_effects": [
+      "target.run_default",
+      "target.two_lines",
+      "target.bulk_change",
+      "tower.site_plan",
+      "tower.first_threat",
+      "tower.long_aim",
+      "tower.no_empty_shot",
+      "chain.prefer_unhit",
+      "chain.first_hop",
+      "chain.no_recent",
+      "chain.bridge",
+      "chain.track_load",
+      "chain.spread",
+      "chain.focus",
+      "chain.graft_seal",
+      "chain.storm_net",
+      "merchant.price_memory",
+      "burn.heat_mark",
+      "burn.ember_strike",
+      "burn.keep_strongest",
+      "burn.ash_trail",
+      "burn.first_ignition",
+      "burn.ash_crown",
+      "burn.flame_wave",
+      "burn.ash_legacy",
+      "target.poison_modes",
+      "poison.source_view",
+      "poison.threshold_mark",
+      "poison.contagious_end",
+      "poison.intensify",
+      "poison.split_rows",
+      "poison.clock",
+      "poison.plague",
+      "craft.event_reader",
+      "graft.first_bond",
+      "graft.delayed_warning",
+      "graft.second_place",
+      "graft.repeat_filter",
+      "tower.outer_line",
+      "tower.road_cutter",
+      "tower.crossfire",
+      "tower.sibling_mark",
+      "tower.command_post",
+      "tower.combined_defense",
+      "tower.spread_watch",
+      "tower.support_band",
+      "tower.wide_defense",
+      "tower.field_base",
+      "tower.single_crown",
+      "tower.distributed_realm",
+      "merchant.inspect",
+      "merchant.offer_tag",
+      "merchant.see_missing",
+      "merchant.narrow_specialty",
+      "artifact.lexicon",
+      "artifact.first_order",
+      "artifact.focus",
+      "artifact.slot_flex"
+    ],
+    "default_oath": "oath_rune",
+    "exclusive_swap": true
+  }
+}

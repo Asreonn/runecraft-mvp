@@ -4,6 +4,8 @@ extends RefCounted
 ## them), this file holds the code that builds / updates them through `hud`.
 
 const S := preload("res://ui/style.gd")
+const V8 := preload("res://ui/style_v8.gd")
+const RU := preload("res://ui/rune_ui.gd")
 const UISkin := preload("res://ui/skin.gd")
 const Slot := preload("res://ui/slot.gd")
 const Bar := preload("res://ui/bar.gd")
@@ -12,6 +14,7 @@ const RuneTree := preload("res://ui/rune_tree.gd")
 const RV := preload("res://ui/rune_view.gd")
 const T := preload("res://ui/i18n.gd")
 const HW := preload("res://ui/hud_widgets.gd")
+const SaveSystem := preload("res://scripts/save_system.gd")
 const PANEL_X := 1464
 const PANEL_W := 440
 const PAD := 26
@@ -21,12 +24,6 @@ var hud
 
 func _init(h) -> void:
 	hud = h
-
-
-func _shop_page(content: Rect2) -> Control:
-	var v = hud._page(content)
-	v.add_child(rune_shop())
-	return v
 
 
 func rune_shop() -> VBoxContainer:
@@ -39,6 +36,8 @@ func rune_shop() -> VBoxContainer:
 	grid.add_theme_constant_override("h_separation", 8)
 	grid.add_theme_constant_override("v_separation", 8)
 	for rid in hud.game.spec.runes:
+		if hud.game.unlocks != null and not hud.game.unlocks.rune_open(rid):
+			continue                       # VN3-1b: locked rune families are not sold
 		var button := preload("res://ui/rune_offer_v8.gd").new()
 		button.hud = hud
 		button.setup({"rune": rid, "grade": 1, "grafts": {}}, hud.game.rune_cost(rid))
@@ -59,21 +58,28 @@ func rune_shop() -> VBoxContainer:
 
 func _menu_page(content: Rect2) -> Control:
 	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 8)
-	v.add_child(HW.title(T.t("paused"), 22))
-	v.add_child(HW.btn(T.t("resume"), "btn_rune", Vector2(0, 52), "play", func(): hud.close_menu()))
-	v.add_child(HW.btn(T.t("settings"), "btn", Vector2(0, 52), "gear", func(): hud.settings_box.visible = not hud.settings_box.visible))
+	v.add_theme_constant_override("separation", 12)
+	v.add_child(RU.section_head(T.t("paused"), "", "prism", 20))
+	var b_res := HW.btn(T.t("resume"), "btn_rune", Vector2(0, 46), "", func(): hud.close_menu())
+	v.add_child(b_res)
+	var b_set := HW.btn(T.t("settings"), "btn", Vector2(0, 44), "", func(): hud.settings_box.visible = not hud.settings_box.visible)
+	v.add_child(b_set)
+	var b_mm := HW.btn(T.t("mm_main_menu"), "btn", Vector2(0, 44), "", func(): hud.game.leave_to_menu())
+	v.add_child(b_mm)
 	hud.settings_box = VBoxContainer.new()
-	hud.settings_box.add_theme_constant_override("separation", 6)
+	hud.settings_box.add_theme_constant_override("separation", 10)
 	hud.settings_box.visible = false
+	# Opening/closing the settings block changes the menu's height: the modal re-hugs its content (round 2).
+	hud.settings_box.visibility_changed.connect(func(): hud._layout_menu.call_deferred())
 	var sp := PanelContainer.new()
-	sp.add_theme_stylebox_override("panel", UISkin.box("chip", Vector4(-1, -1, -1, -1), Vector4(14, 10, 14, 10)))
+	sp.add_theme_stylebox_override("panel", RU.flat_box(RU.FIELD, Color("#2E3245"), 8, Vector4(16, 12, 16, 12), 1))
 	sp.add_child(hud.settings_box)
 	v.add_child(sp)
 	hud.settings_box.add_child(_toggle(T.t("set_numbers"), "numbers"))
 	hud.settings_box.add_child(_toggle(T.t("set_fullscreen"), "fullscreen"))
 	hud.settings_box.add_child(_toggle(T.t("set_edge_pan"), "edge_pan"))
 	hud.settings_box.add_child(_toggle(T.t("set_camera_effects"), "camera_effects"))
+	hud.settings_box.add_child(_toggle(T.t("set_reduced_motion"), "reduced_motion"))
 	hud.settings_box.add_child(_toggle(T.t("set_show_fps"), "show_fps"))
 	var fh := HBoxContainer.new()
 	fh.add_child(S.label(T.t("set_max_fps"), 14, S.TEXT, "medium"))
@@ -109,6 +115,21 @@ func _menu_page(content: Rect2) -> Control:
 	sl.value_changed.connect(func(x): hud.game.apply_setting("cam_speed", x))
 	sh.add_child(sl)
 	hud.settings_box.add_child(sh)
+	# Autosave (user 2026-11-19): how many rolling after-wave backups to keep, 0 = off. The manual save and the
+	# list in the menu below never change with this.
+	var ah := HBoxContainer.new()
+	ah.add_child(S.label(T.t("set_autosave"), 14, S.TEXT, "medium"))
+	var ao := OptionButton.new()
+	ao.name = "AutosaveKeep"
+	for n in [0, 3, 5, 10]:
+		ao.add_item(T.t("autosave_off") if n == 0 else str(n))
+		ao.set_item_metadata(ao.item_count - 1, n)
+		if int(hud.game.settings.get("autosave_keep", 5)) == n:
+			ao.select(ao.item_count - 1)
+	ao.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	ao.item_selected.connect(func(i): hud.game.apply_setting("autosave_keep", int(ao.get_item_metadata(i))))
+	ah.add_child(ao)
+	hud.settings_box.add_child(ah)
 	var lh := HBoxContainer.new()
 	lh.add_child(S.label(T.t("set_language"), 14, S.TEXT, "medium"))
 	var lo := OptionButton.new()
@@ -122,14 +143,61 @@ func _menu_page(content: Rect2) -> Control:
 	lo.item_selected.connect(func(i): hud.game.apply_setting("lang", lo.get_item_metadata(i)))
 	lh.add_child(lo)
 	hud.settings_box.add_child(lh)
-	hud.save_btn = HW.btn(T.t("save_game"), "btn", Vector2(0, 52), "save", func(): hud.game.save_game())
+	# Settings → Developer Mode (local preference): exposes the isolated Developer Test Map (scripts/dev/dev_session.gd).
+	var dev_toggle := _toggle(T.t("set_dev_mode"), "dev_mode")
+	dev_toggle.tooltip_text = T.t("set_dev_mode_note")
+	hud.settings_box.add_child(dev_toggle)
+	var dev_btn: Control = HW.btn(T.t("dev_exit") if hud.game.dev_map else T.t("dev_enter"), "btn", Vector2(0, 44), "gear",
+		func(): hud.game.exit_dev_map() if hud.game.dev_map else hud.game.enter_dev_map())
+	dev_btn.visible = bool(hud.game.settings.get("dev_mode", false)) or hud.game.dev_map
+	dev_toggle.toggled.connect(func(on): dev_btn.visible = on or hud.game.dev_map)
+	hud.settings_box.add_child(dev_btn)
+	hud.save_btn = HW.btn(T.t("save_game"), "btn", Vector2(0, 44), "", func(): hud.game.save_game())
 	v.add_child(hud.save_btn)
-	v.add_child(HW.btn(T.t("load_game"), "btn", Vector2(0, 52), "load", func(): hud.game.load_game()))
-	v.add_child(HW.btn(T.t("quit"), "btn_bad", Vector2(0, 52), "exit", func(): hud.get_tree().quit()))
+	var b_load := HW.btn(T.t("load_game"), "btn", Vector2(0, 44), "", func(): hud.game.load_game())
+	v.add_child(b_load)
+	# Rolling autosaves (user 2026-11-19): newest first, one stone row per file — map, wave and time, no
+	# explanation lines. Clicking loads that state; the block is hidden when there is nothing to load.
+	hud.autosave_box = VBoxContainer.new()
+	hud.autosave_box.name = "AutosaveList"
+	hud.autosave_box.add_theme_constant_override("separation", 6)
+	v.add_child(hud.autosave_box)
+	refresh_autosaves()
+	var b_quit := HW.btn(T.t("quit"), "btn_bad", Vector2(0, 44), "", func(): hud.get_tree().quit())
+	v.add_child(b_quit)
 	var keys := S.label(T.t("controls_help"), 13, S.TEXT_MUTED)
 	keys.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(keys)
 	return v
+
+
+## Rebuild the menu's autosave list from `user://autosave` (newest first; hud.open_menu calls this so the
+## menu always shows what really exists). One row = one file: map + wave + local time, click = load. No scroll bar: the modal
+## sizes itself to the rows up to the free screen height, then scrolls within that limit (hud._layout_menu).
+func refresh_autosaves() -> void:
+	if hud.autosave_box == null:
+		return
+	for old in hud.autosave_box.get_children():
+		hud.autosave_box.remove_child(old)
+		old.queue_free()
+	var entries: Array[Dictionary] = SaveSystem.autosave_entries()
+	if entries.is_empty():
+		hud.autosave_box.visible = false
+		return
+	hud.autosave_box.visible = true
+	hud.autosave_box.add_child(RU.section_head(T.t("menu_autosave"), "", "current", 14))
+	for entry in entries:
+		# File mtimes are UTC; show the player's current local timezone, without an extra caption line.
+		var local_unix: int = int(entry.modified) + int(Time.get_time_zone_from_system().bias) * 60
+		var stamp: String = Time.get_datetime_string_from_unix_time(local_unix, true).left(16)
+		var path: String = entry.path
+		var row := HW.btn(T.t("menu_autosave_row", {"m": entry.map, "w": entry.wave, "time": stamp}), "btn", Vector2(0, 40), "",
+			func():
+				if hud.game.load_game(path): hud.close_menu())
+		row.set_meta("save_path", path)
+		row.add_theme_font_size_override("font_size", 14)
+		hud.autosave_box.add_child(row)
+	hud._layout_menu.call_deferred()          # the modal re-hugs the fresh row count
 
 
 func _toggle(text: String, key: String) -> CheckButton:

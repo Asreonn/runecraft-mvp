@@ -18,15 +18,19 @@ var locked := false:
 		_sync()
 
 func setup(item: Dictionary, cost: int) -> void:
-	focus_mode = Control.FOCUS_NONE   # mouse cards: never keep keyboard focus (Space must pause, AO8)
+	preload("res://ui/rune_ui.gd").attach_button_fx(self)
+	focus_mode = Control.FOCUS_NONE
 	node = item
-	custom_minimum_size = Vector2(64, 88)
-	for state in ["normal", "hover", "pressed", "disabled", "focus"]:
-		add_theme_stylebox_override(state, StyleBoxEmpty.new())
 	visual = Card.new()
 	visual.setup(item, cost, "mana", true)
+	custom_minimum_size = visual.base_size
+	size = custom_minimum_size
+	for state in ["normal", "hover", "pressed", "disabled", "focus"]:
+		add_theme_stylebox_override(state, StyleBoxEmpty.new())
 	add_child(visual)
+	visual.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	price_label = visual.price_label
+	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	mouse_entered.connect(func(): if tooltip_fn.is_valid(): hud.show_tip(tooltip_fn.call(), self))
 	mouse_exited.connect(func(): hud.hide_tip(self))
 

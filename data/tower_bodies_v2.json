@@ -1,0 +1,578 @@
+{
+  "version": 2,
+  "provisional": true,
+  "source": "docs/design/vn3/RuneCraft_Kule_Govdeleri_Kodeksi_V2.md (2026-11-18). Numbers are the spec's design start, not measured balance.",
+  "rarities": [
+    "common",
+    "uncommon",
+    "rare",
+    "epic",
+    "legendary"
+  ],
+  "max_grade": 5,
+  "combine": {
+    "same_body_same_grade": 2
+  },
+  "neutral_body": "",
+  "castle_shelf": {
+    "slots": 4,
+    "rarity": "common",
+    "min_attackers": 2,
+    "note": "User 2026-11-24: the castle sells a few random COMMON bodies only, at least 2 of them Attackers; the other slots may be either role. Per run (seed), from the run's open bodies (supporters only on supporters_v1 runs). If fewer than min_attackers common Attackers are open, the Attacker slots fall back to the lowest open Attacker rarity so the guarantee holds."
+  },
+  "role_note": "Supporter system (2026-11-24): every body in this file is role=attacker; the 14 supporter bodies live in data/supporter_bodies_v1.json and are merged into the registry by scripts/bodies.gd.",
+  "icon_note": "Per-body slot/card icon: own Rün Dili tower glyphs (Penpot 02 Icons icon / tower / <id>, built from page 12 Kule Koleksiyonu) exported as assets/ui/icon_tw_<id>.png; receipt production/ui_design/receipts/icons_tower_runes_2026-11-22.json.",
+  "rune_power": {
+    "base": 1.0,
+    "per_damage": 0.5,
+    "damage_ref": 9.0,
+    "grade_step": 0.25,
+    "note": "User 2026-11-19: towers have no basic attack of their own; only the rune hits, and the body multiplies the rune's hit power. Multiplier = base + per_damage * (body damage / damage_ref) * (1 + grade_step * (G - 1)). Provisional: chosen so a body and rune of the same grade keep about the old total (the old body hit was about half of the rune hit), to be measured in play."
+  },
+  "bodies": {
+    "hunter": {
+      "tr": "Avcı",
+      "en": "Hunter",
+      "role": "attacker",
+      "rarity": "uncommon",
+      "damage": 9,
+      "aps": 1.15,
+      "icon": "icon_tw_hunter",
+      "dmg_mult": [
+        1.0,
+        1.48,
+        2.35,
+        3.75,
+        5.9
+      ],
+      "aps_mult": [
+        1.0,
+        1.07,
+        1.15,
+        1.23,
+        1.31
+      ],
+      "mechanic": "focus",
+      "values": {
+        "focus_stacks": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "per_stack": 0.1
+      },
+      "crit_chance": 0.08,
+      "crit_mult": 1.6
+    },
+    "ricochet": {
+      "tr": "Sekme",
+      "en": "Ricochet",
+      "role": "attacker",
+      "rarity": "rare",
+      "damage": 6,
+      "aps": 1.1,
+      "icon": "icon_tw_ricochet",
+      "dmg_mult": [
+        1.0,
+        1.38,
+        2.18,
+        3.42,
+        5.15
+      ],
+      "aps_mult": [
+        1.0,
+        1.04,
+        1.08,
+        1.13,
+        1.18
+      ],
+      "mechanic": "bounce",
+      "values": {
+        "bounces": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "falloff": 0.7,
+        "range": 1.8
+      },
+      "crit_chance": 0.05,
+      "crit_mult": 1.5
+    },
+    "prism": {
+      "tr": "Prizma",
+      "en": "Prism",
+      "role": "attacker",
+      "rarity": "rare",
+      "damage": 8,
+      "aps": 0.95,
+      "icon": "icon_tw_prism",
+      "dmg_mult": [
+        1.0,
+        1.43,
+        2.25,
+        3.55,
+        5.55
+      ],
+      "aps_mult": [
+        1.0,
+        1.05,
+        1.11,
+        1.17,
+        1.23
+      ],
+      "mechanic": "split",
+      "values": {
+        "targets": [
+          2,
+          2,
+          3,
+          3,
+          4
+        ],
+        "split_power": [
+          0.6,
+          0.62,
+          0.48,
+          0.5,
+          0.4
+        ]
+      },
+      "crit_chance": 0.04,
+      "crit_mult": 1.5
+    },
+    "bell": {
+      "tr": "Çan",
+      "en": "Bell",
+      "role": "attacker",
+      "rarity": "epic",
+      "damage": 13,
+      "aps": 0.9,
+      "icon": "icon_tw_bell",
+      "dmg_mult": [
+        1.0,
+        1.6,
+        2.5,
+        4.0,
+        6.35
+      ],
+      "aps_mult": [
+        1.0,
+        1.03,
+        1.07,
+        1.11,
+        1.16
+      ],
+      "mechanic": "echo",
+      "values": {
+        "every": [
+          6,
+          5,
+          4,
+          3,
+          2
+        ],
+        "echo_power": [
+          0.35,
+          0.4,
+          0.45,
+          0.5,
+          0.55
+        ],
+        "delay": 0.5
+      },
+      "crit_chance": 0.05,
+      "crit_mult": 1.7
+    },
+    "piercer": {
+      "tr": "Delici",
+      "en": "Piercer",
+      "role": "attacker",
+      "rarity": "uncommon",
+      "damage": 9,
+      "aps": 0.9,
+      "icon": "icon_tw_piercer",
+      "dmg_mult": [
+        1.0,
+        1.52,
+        2.42,
+        3.85,
+        6.1
+      ],
+      "aps_mult": [
+        1.0,
+        1.06,
+        1.13,
+        1.2,
+        1.28
+      ],
+      "mechanic": "pierce",
+      "values": {
+        "targets": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "falloff": 0.8,
+        "width": 0.45
+      },
+      "crit_chance": 0.07,
+      "crit_mult": 1.6
+    },
+    "marker": {
+      "tr": "İşaretçi",
+      "en": "Marker",
+      "role": "attacker",
+      "rarity": "common",
+      "damage": 7,
+      "aps": 1.2,
+      "icon": "icon_tw_marker",
+      "dmg_mult": [
+        1.0,
+        1.55,
+        2.5,
+        4.1,
+        6.7
+      ],
+      "aps_mult": [
+        1.0,
+        1.06,
+        1.12,
+        1.18,
+        1.26
+      ],
+      "mechanic": "mark",
+      "values": {
+        "taken": [
+          0.04,
+          0.06,
+          0.08,
+          0.1,
+          0.12
+        ],
+        "dur": 3.0
+      },
+      "crit_chance": 0.03,
+      "crit_mult": 1.5
+    },
+    "resonance": {
+      "tr": "Rezonans",
+      "en": "Resonance",
+      "role": "attacker",
+      "rarity": "epic",
+      "damage": 5,
+      "aps": 1.3,
+      "icon": "icon_tw_resonance",
+      "dmg_mult": [
+        1.0,
+        1.48,
+        2.32,
+        3.7,
+        5.85
+      ],
+      "aps_mult": [
+        1.0,
+        1.08,
+        1.16,
+        1.24,
+        1.33
+      ],
+      "mechanic": "aura",
+      "values": {
+        "aps_aura": [
+          0.04,
+          0.05,
+          0.06,
+          0.07,
+          0.08
+        ],
+        "radius": 2.5
+      },
+      "crit_chance": 0.03,
+      "crit_mult": 1.4
+    },
+    "harvest": {
+      "tr": "Hasat",
+      "en": "Harvest",
+      "role": "attacker",
+      "rarity": "uncommon",
+      "damage": 8,
+      "aps": 1.05,
+      "icon": "icon_tw_harvest",
+      "dmg_mult": [
+        1.0,
+        1.5,
+        2.35,
+        3.72,
+        5.9
+      ],
+      "aps_mult": [
+        1.0,
+        1.05,
+        1.1,
+        1.16,
+        1.22
+      ],
+      "mechanic": "death_wave",
+      "values": {
+        "wave_frac": [
+          0.15,
+          0.2,
+          0.25,
+          0.3,
+          0.35
+        ],
+        "radius": 1.2
+      },
+      "crit_chance": 0.05,
+      "crit_mult": 1.5
+    },
+    "trapper": {
+      "tr": "Tuzakçı",
+      "en": "Trapper",
+      "role": "attacker",
+      "rarity": "uncommon",
+      "damage": 6,
+      "aps": 0.8,
+      "icon": "icon_tw_trapper",
+      "dmg_mult": [
+        1.0,
+        1.65,
+        2.75,
+        4.45,
+        7.1
+      ],
+      "aps_mult": [
+        1.0,
+        1.02,
+        1.05,
+        1.08,
+        1.12
+      ],
+      "mechanic": "traps",
+      "values": {
+        "traps": [
+          1,
+          1,
+          2,
+          2,
+          3
+        ],
+        "trap_power": 1.5,
+        "life": 8.0
+      },
+      "crit_chance": 0.04,
+      "crit_mult": 1.75
+    },
+    "sentinel": {
+      "tr": "Nöbetçi",
+      "en": "Sentinel",
+      "role": "attacker",
+      "rarity": "common",
+      "damage": 11,
+      "aps": 1.0,
+      "icon": "icon_tw_sentinel",
+      "dmg_mult": [
+        1.0,
+        1.6,
+        2.55,
+        4.0,
+        6.2
+      ],
+      "aps_mult": [
+        1.0,
+        1.04,
+        1.08,
+        1.13,
+        1.19
+      ],
+      "mechanic": "proximity",
+      "values": {
+        "near_bonus": [
+          0.1,
+          0.15,
+          0.2,
+          0.25,
+          0.3
+        ]
+      },
+      "crit_chance": 0.05,
+      "crit_mult": 1.5
+    },
+    "rhythm": {
+      "tr": "Ritim",
+      "en": "Rhythm",
+      "role": "attacker",
+      "rarity": "common",
+      "damage": 9,
+      "aps": 1.1,
+      "icon": "icon_tw_rhythm",
+      "dmg_mult": [
+        1.0,
+        1.51,
+        2.41,
+        3.83,
+        6.05
+      ],
+      "aps_mult": [
+        1.0,
+        1.07,
+        1.14,
+        1.21,
+        1.29
+      ],
+      "mechanic": "rhythm",
+      "values": {
+        "every": 4,
+        "mult": [
+          1.6,
+          1.8,
+          2.0,
+          2.2,
+          2.4
+        ]
+      },
+      "crit_chance": 0.06,
+      "crit_mult": 1.6
+    },
+    "current": {
+      "tr": "Akıntı",
+      "en": "Current",
+      "role": "attacker",
+      "rarity": "common",
+      "damage": 7,
+      "aps": 1.2,
+      "icon": "icon_tw_current",
+      "dmg_mult": [
+        1.0,
+        1.45,
+        2.25,
+        3.5,
+        5.4
+      ],
+      "aps_mult": [
+        1.0,
+        1.08,
+        1.17,
+        1.26,
+        1.36
+      ],
+      "mechanic": "slow_tile",
+      "values": {
+        "slow": [
+          0.05,
+          0.07,
+          0.09,
+          0.11,
+          0.13
+        ],
+        "dur": 2.0,
+        "slow_cap": 0.35
+      },
+      "crit_chance": 0.03,
+      "crit_mult": 1.5
+    },
+    "disruptor": {
+      "tr": "Bozucu",
+      "en": "Disruptor",
+      "role": "attacker",
+      "rarity": "rare",
+      "damage": 6,
+      "aps": 1.35,
+      "icon": "icon_tw_disruptor",
+      "dmg_mult": [
+        1.0,
+        1.49,
+        2.37,
+        3.77,
+        5.95
+      ],
+      "aps_mult": [
+        1.0,
+        1.09,
+        1.18,
+        1.27,
+        1.36
+      ],
+      "mechanic": "disrupt",
+      "values": {
+        "heal_cut": [
+          0.15,
+          0.2,
+          0.25,
+          0.3,
+          0.35
+        ],
+        "armor_break": [
+          0.03,
+          0.04,
+          0.05,
+          0.06,
+          0.07
+        ],
+        "dur": 3.0
+      },
+      "crit_chance": 0.04,
+      "crit_mult": 1.5
+    },
+    "executioner": {
+      "tr": "Cellat",
+      "en": "Executioner",
+      "role": "attacker",
+      "rarity": "legendary",
+      "damage": 14,
+      "aps": 1.0,
+      "icon": "icon_tw_executioner",
+      "dmg_mult": [
+        1.0,
+        1.58,
+        2.51,
+        4.02,
+        6.44
+      ],
+      "aps_mult": [
+        1.0,
+        1.05,
+        1.1,
+        1.15,
+        1.21
+      ],
+      "mechanic": "execute",
+      "values": {
+        "threshold": 0.4,
+        "mult": [
+          1.15,
+          1.25,
+          1.35,
+          1.45,
+          1.55
+        ],
+        "boss_mult_cap": 1.25
+      },
+      "crit_chance": 0.12,
+      "crit_mult": 1.8
+    }
+  },
+  "legacy_class_map": {
+    "sharpshooter": "hunter",
+    "focus": "hunter",
+    "volley": "prism",
+    "nova": "prism",
+    "siege": "sentinel",
+    "trapper": "trapper"
+  },
+  "notes": {
+    "hunter.focus_stacks": "Spec lists six numbers (1/2/3/4/5/6) for five grades; read as stack cap 2..6 (one stack is the first hit). Per-stack bonus 0.10 is not in the spec: design start, to be measured.",
+    "prism.split_power": "Spec: the shot is SHARED between 2-4 targets, never full power each. Per-target share chosen so total = 1.2/1.24/1.44/1.5/1.6 of one shot; to be measured.",
+    "bell.echo_power": "Spec: G1 35%, G5 55%, intermediate values interpolated.",
+    "disruptor.armor_break": "Spec: G1 3% -> G5 7%, interpolated.",
+    "unspecified": "falloff, ranges, radius, durations, trap_power, boss_mult_cap are not in the spec: design start values, to be measured in VN3-8."
+  },
+  "crit_note": "ST3 (2026-11-23): per-body base crit (chance 0..1, multiplier on a critical native hit), by role: precision bodies (Hunter, Piercer, Executioner) crit more often, trap / echo bodies harder, support bodies rarely. Read by scripts/crit.gd; provisional (balance later)."
+}

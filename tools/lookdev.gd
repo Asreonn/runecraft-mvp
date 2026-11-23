@@ -20,6 +20,24 @@ const VARIANTS := {
 	"agx2": {"env": {"tonemap_mode": Environment.TONE_MAPPER_AGX, "tonemap_exposure": 1.45, "adjustment_contrast": 1.14, "adjustment_saturation": 1.08}},
 	"grade2": {"env": {"adjustment_saturation": 0.9, "adjustment_contrast": 1.1}},
 	"blur": {"sun": {"shadow_blur": 1.6}},
+	# 2026-11-18 reference diorama look (user image): brighter key light with distinct soft shadows, deep contact AO,
+	# sky-tinted fill. Combine with "+", e.g. ref_sun+ref_ao+ref_amb.
+	"ref_sun": {"sun": {"light_energy": 1.05, "light_angular_distance": 2.0, "shadow_blur": 1.4, "shadow_opacity": 0.85}},
+	"ref_sun2": {"sun": {"light_energy": 1.15, "light_angular_distance": 3.0, "shadow_blur": 1.8, "shadow_opacity": 0.8, "rotation_degrees": Vector3(-42, -38, 0)}},
+	"ref_ao": {"env": {"ssao_enabled": true, "ssao_radius": 1.6, "ssao_intensity": 4.5, "ssao_power": 2.2, "ssao_detail": 1.0, "ssao_horizon": 0.05, "ssao_light_affect": 0.25}},
+	"ref_amb": {"env": {"ambient_light_color": Color("#C4DCF5"), "ambient_light_energy": 0.42}},
+	"ref_grade": {"env": {"tonemap_mode": Environment.TONE_MAPPER_AGX, "tonemap_exposure": 1.15, "adjustment_saturation": 1.18, "adjustment_contrast": 1.06}},
+	# VN2 candidates: brighter key with only slight penumbra (large angular distance = grainy PCSS), ultra soft-shadow
+	# filter ("shadow_q", RenderingServer directional soft shadow quality), deeper contact AO, sky-tinted fill.
+	"vn2a": {"shadow_q": 5, "sun": {"light_energy": 0.85, "light_angular_distance": 0.6, "shadow_blur": 1.2},
+		"env": {"ambient_light_color": Color("#BFD6F2"), "ambient_light_energy": 0.30, "ssao_intensity": 4.0, "ssao_radius": 1.0, "ssao_power": 2.0}},
+	"vn2b": {"shadow_q": 5, "sun": {"light_energy": 1.0, "light_angular_distance": 0.8, "shadow_blur": 1.3},
+		"env": {"ambient_light_color": Color("#B6D0F0"), "ambient_light_energy": 0.32, "tonemap_exposure": 0.9, "ssao_intensity": 4.5, "ssao_radius": 1.2, "ssao_power": 2.2, "adjustment_saturation": 1.15}},
+	"rot_a": {"sun": {"rotation_degrees": Vector3(-40, -65, 0)}},
+	"rot_b": {"sun": {"rotation_degrees": Vector3(-40, 15, 0)}},
+	"rot_c": {"sun": {"rotation_degrees": Vector3(-38, 70, 0)}},
+	"vn2c": {"shadow_q": 5, "sun": {"light_energy": 0.85, "light_angular_distance": 0.0, "shadow_blur": 2.0},
+		"env": {"ambient_light_color": Color("#BFD6F2"), "ambient_light_energy": 0.30, "ssao_intensity": 4.0, "ssao_radius": 1.0, "ssao_power": 2.0}},
 }
 
 const Graphics := preload("res://scripts/graphics.gd")
@@ -40,6 +58,7 @@ func _initialize() -> void:
 
 
 func _apply(g, v: Dictionary, base_env: Environment, base_sun: Dictionary) -> void:
+	RenderingServer.directional_soft_shadow_filter_set_quality(int(v.get("shadow_q", ProjectSettings.get_setting("rendering/lights_and_shadows/directional_shadow/soft_shadow_filter_quality"))))
 	if v.has("preset"):
 		g.world_env = base_env.duplicate()
 		for child in g.get_children():
@@ -62,6 +81,7 @@ func _variant(name: String) -> Dictionary:
 	var merged := {"env": {}, "sun": {}}
 	for part in name.split("+"):
 		var p: Dictionary = VARIANTS.get(part, {})
+		if p.has("shadow_q"): merged["shadow_q"] = p.shadow_q
 		merged.env.merge(p.get("env", {}), true)
 		merged.sun.merge(p.get("sun", {}), true)
 	return merged
@@ -81,7 +101,7 @@ func _run() -> void:
 	for child in g.get_children():
 		if child is WorldEnvironment: base_env = child.environment.duplicate()
 		if child is DirectionalLight3D:
-			for k in ["light_angular_distance", "shadow_blur", "light_energy", "rotation_degrees"]: base_sun[k] = child.get(k)
+			for k in ["light_angular_distance", "shadow_blur", "light_energy", "rotation_degrees", "shadow_opacity"]: base_sun[k] = child.get(k)
 	report["renderer"] = RenderingServer.get_current_rendering_method()
 	report["device"] = RenderingServer.get_video_adapter_name()
 	for place: String in ["castle", "camp"]:

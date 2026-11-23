@@ -32,7 +32,8 @@ func run(g, t) -> void:
 		var parameter: String = "armor_bypass" if status == "poison" else "control_resist_down"
 		t.check(is_equal_approx(float(op.params.get(parameter, 0.0)), 0.5 if status == "poison" else 0.2), "native compiled counter " + status)
 	var exported := _status(rl, "fire3{fire_hit:[light2:dazzle]}", "blind")
-	t.check(is_equal_approx(float(exported.params.get("control_resist_down", 0.0)), 0.2 * float(rl.spec.coefficients.depth_control)), "exported counter attenuates with graft depth")
+	# vNext: control numbers are never normalized by depth or pressure (control saturation happens on the target).
+	t.check(is_equal_approx(float(exported.params.get("control_resist_down", 0.0)), 0.2), "exported counter keeps its strength")
 	g._spawn("normal")
 	var victim = g.enemies.back()
 	victim.hp = 100000.0

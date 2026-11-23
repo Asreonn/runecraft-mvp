@@ -49,7 +49,6 @@ func _ui_run() -> void:
 	await _layout_checks(g, vp)
 	await _tips_v2_checks(g, vp)
 	await _drag_checks(g)
-	await _passive_checks(g)
 	await _inspector_checks(g, vp)
 	await _tree_checks(g)
 	await _craft_qol_checks(g)
@@ -61,7 +60,55 @@ func _ui_run() -> void:
 	await preload("res://tests/fixtures/visual_scenarios.gd").inspectors(g, self, _shot)
 	await preload("res://tests/fixtures/visual_scenarios.gd").decisions(g, self, _shot)
 	await preload("res://tests/fixtures/visual_scenarios.gd").settings(g, self, _shot)
+	await _meta_checks(g)
 	_done()
+
+
+## F5 (2026-11-20): run-end panel and the main menu (account + Grace pages) fit every viewport, no overflow, EN/TR.
+func _meta_checks(g) -> void:
+	var vp: Vector2 = g.hud.ui_rect().size
+	g.wave_state = "fighting"
+	g.hud._last_wave_state = "fighting"
+	g.wave_state = "lost"
+	g.hud._update_live(0.016)
+	await _wait(0.2)
+	var re = g.hud.run_end
+	check(re.visible and _inside(re.panel.get_global_rect(), Rect2(Vector2.ZERO, vp)), "run-end panel inside viewport", str(re.panel.get_global_rect()))
+	var bad: Array = _overflow(re.panel)
+	check(bad.is_empty(), "run-end panel content stays inside its panel", str(bad))
+	await _shot("run_end")
+	# The main menu is its own scene: the run-end overlay of this test game must not sit over its captures.
+	re.visible = false
+	g.hud.visible = false          # the whole test-game HUD (damage panel too) stays out of the menu captures
+	var Menu = load("res://ui/meta_menu.gd")
+	Menu.autostart = false
+	Menu.lang_override = lang
+	var menu = load("res://ui/meta_menu.tscn").instantiate()
+	root.add_child(menu)
+	await _wait(0.2)
+	var screen: Rect2 = menu.get_viewport_rect()
+	for page in ["account", "grace", "spec"]:
+		menu._show(page)
+		await _wait(0.2)
+		if page == "account":
+			check(_inside(menu.account_panel.get_global_rect(), screen), "main menu %s page inside viewport" % page, str(menu.account_panel.get_global_rect()))
+			var over: Array = _overflow(menu.account_panel)
+			check(over.is_empty(), "main menu %s page content inside its panel" % page, str(over))
+		else:
+			# ST3: one composition (Specialization up, Grace down); both nav pages open the same view on their half
+			var tv = menu._spec_view
+			check(tv != null and tv.visible and _inside(tv.web_canvas.get_global_rect(), screen), "%s: tree view canvas inside viewport" % page, str(tv.web_canvas.get_global_rect() if tv != null else ""))
+			tv._select("g:G00" if page == "grace" else "s:S00")
+			await process_frame
+			check(_inside(tv._card.get_global_rect(), screen), "%s: selected node card inside viewport" % page, str(tv._card.get_global_rect()))
+			tv.set_zoom(1.4, tv.web_canvas.size * 0.5)
+			await process_frame
+			check(is_equal_approx(tv.zoom, 1.4), "%s: tree zoom responds interactively" % page)
+		await _shot("meta_menu_" + page)
+	menu.queue_free()
+	Menu.autostart = true
+	Menu.lang_override = ""
+	await process_frame
 
 
 func _done() -> void:
@@ -222,9 +269,13 @@ func _layout_checks(g, vp: Vector2) -> void:
 	await _wait(0.2)
 	check(_inside(hud.tower_card.get_global_rect(), screen), "tower card on screen")
 	var tower_rect: Rect2 = hud.tower_card.get_global_rect()
-	check(tower_rect.size.is_equal_approx(Vector2(332, 182)) and is_equal_approx(tower_rect.position.x, 24.0) and is_equal_approx(tower_rect.end.y, screen.end.y - 24.0), "v8 tower card has332 by182 Penpot geometry at bottom-left24", str(tower_rect))
-	check(hud.tower_info.get_global_rect().size.y >= 30.0 and hud.tower_info.text.count("\n") == 2, "tower card shows its three stat rows", str(hud.tower_info.get_global_rect()))
-	check(not hud.card_ui.rarity_label.is_visible_in_tree(), "tower card shows rarity by colour, not as a word")
+	var RU := preload("res://ui/rune_ui.gd")
+	check(tower_rect.size.is_equal_approx(Vector2(RU.BL_W, RU.BL_H) * RU.BL_SCALE) and is_equal_approx(tower_rect.position.x, 24.0) and is_equal_approx(tower_rect.end.y, screen.end.y - 24.0), "Rune Language tower card has spacious footer geometry at bottom-left 24", str(tower_rect))
+	var d_end: float = hud.card_ui.details_btn.get_global_rect().end.y + 5.0
+	var s_end: float = hud.card_ui.sell_btn.get_global_rect().end.y + 5.0
+	check(maxf(d_end, s_end) <= tower_rect.end.y - 24.0 * RU.BL_SCALE, "tower card footer buttons sit clear above 24px bottom stone rim", "btn_end=%.1f well_end=%.1f" % [maxf(d_end, s_end), tower_rect.end.y - 24.0 * RU.BL_SCALE])
+	check(hud.tower_info.get_global_rect().size.y >= 42.0 and hud.tower_info.text.count("\n") >= 1, "tower card shows its stat rows", str(hud.tower_info.get_global_rect()))
+	check(hud.card_ui.rarity_label.is_visible_in_tree(), "tower card displays colored rarity label (summary_r8_1)")
 	var ovc := _overflow(hud.tower_card)
 	check(ovc.is_empty(), "tower card: nothing overflows", str(ovc.slice(0, 3)))
 	await _shot("v8_craft")
@@ -384,14 +435,13 @@ func _drag_checks(g) -> void:
 	await _click(rune_pt)
 	await _wait(0.1)
 	check(g.selected_tower == t, "clicking the tower's rune selects the tower")
-	var ring = hud.tower_ring
-	check(ring.buttons.is_empty() and hud.card_ui.sell_btn.is_visible_in_tree() and hud.card_ui.remove_btn.is_visible_in_tree(), "Remove rune and Sell live on the tower card, nothing in the world (AM12)")
+	# VN3-2b: the world strip (tower_ring) was passive slots only and is gone; the actions live on the card.
+	check(hud.card_ui.sell_btn.is_visible_in_tree() and hud.card_ui.remove_btn.is_visible_in_tree(), "Remove rune and Sell live on the tower card, nothing in the world (AM12)")
 	var base_pt: Vector2 = _w(g.cam.unproject_position(t.global_position))
 	var screen: Rect2 = hud.ui_rect()
 	for button in [hud.card_ui.remove_btn, hud.card_ui.sell_btn]:
 		check(hud.tower_card.get_global_rect().encloses(button.get_global_rect()) and screen.encloses(button.get_global_rect()), "tower actions inside the tower card and the viewport")
-	check(ring.get_children().all(func(child): return not child is PanelContainer), "world actions have no tower name plaque")
-	await _shot("tower_ring")
+	await _shot("tower_card_world")
 	await _click(Vector2(_w(g.cam.unproject_position(t.global_position + Vector3(6, 0, 6)))))
 	await _wait(0.1)
 	check(g.selected_tower == null and not hud.tower_card.visible, "clicking empty ground closes the tower card")
@@ -402,7 +452,7 @@ func _drag_checks(g) -> void:
 	var n_towers: int = g.towers.size()
 	await _click(_c(hud.card_ui.sell_btn))   # scale-aware like every other click (ui scale run)
 	await _wait(0.1)
-	check(g.towers.size() == n_towers - 1 and not ring.visible, "Sell in the world options sells the tower")
+	check(g.towers.size() == n_towers - 1 and not hud.tower_card.visible, "Sell on the tower card sells the tower")
 	if t in g.towers:
 		g.sell_tower(t)
 	g.craft_clear()
@@ -556,57 +606,6 @@ func _tree_checks(g) -> void:
 	await _key(KEY_ESCAPE)
 
 
-func _passive_checks(g) -> void:
-	var hud = g.hud
-	var tower = build(g)
-	tower.configure("volley", "rare", preload("res://scripts/towers.gd").roll_stats(g.seed_value, tower.tid, "rare"))
-	tower.set_rune(node("light", 1))
-	g.armory[0] = {"passive": "expanse", "tier": 3}
-	g.armory[1] = null
-	g.select_tower(tower)
-	g.cam_rig.focus(tower.global_position)
-	g.cam_rig.snap_now()
-	await _wait(0.2)
-	hud.select_tab("craft", false)
-	g.store.invalidate_armory()
-	hud.refresh()
-	await _wait(0.1)
-	var ring = hud.tower_ring
-	check(ring.passive_slots.size() == 1, "rare tower has one passive drop slot")
-	var screen: Rect2 = hud.ui_rect()
-	var base_y: float = _w(g.cam.unproject_position(tower.global_position)).y
-	for passive_slot in ring.passive_slots:
-		check(screen.encloses(passive_slot.get_global_rect()) and passive_slot.get_global_rect().position.y > base_y, "passive drag targets below tower inside viewport")
-	await _move(_c(hud.armory_slots[0]))
-	await _wait(0.1)
-	check(hud.tip.visible and hud.tip_text.text.contains(preload("res://ui/i18n.gd").t("passive_expanse")), "passive inventory tooltip names its family and tier")
-	await _drag(_c(hud.armory_slots[0]), _c(ring.passive_slots[0]))
-	await _wait(0.1)
-	check(tower.passives[0] != null and tower.passives[0].passive == "expanse" and g.armory[0] == null, "drag passive inventory → ring slot")
-	check(ring.passive_slots[0].no_effect, "unmatched passive has invalid rim")
-	await _move(_c(ring.passive_slots[0]))
-	await _wait(0.1)
-	check(hud.tip.visible and hud.tip_text.get_parsed_text().contains(preload("res://ui/i18n.gd").t("passive_context_none_area")), "no-effect tooltip explains the mismatch")   # visible text: glossary words carry link markup
-	await _shot("passive_ring")
-	await _drag(_c(ring.passive_slots[0]), _c(hud.armory_slots[1]))
-	await _wait(0.1)
-	check(tower.passives[0] == null and g.armory[1] != null and g.armory[1].passive == "expanse", "drag passive ring slot → inventory")
-	await _drag(_c(hud.armory_slots[1]), _c(hud.sock_slot))
-	await _wait(0.1)
-	check(tower.passives[0] != null and g.armory[1] == null, "passive armory drag equips through tower card")
-	check(g.remove_passive(tower, 0, 1), "prepare passive world drag")
-	g.select_tower(null)
-	await _wait(0.1)
-	await _drag(_c(hud.armory_slots[1]), _w(g.cam.unproject_position(tower.global_position + Vector3(0, 0.7, 0))))
-	await _wait(0.1)
-	check(tower.passives[0] != null and tower.passives[0].passive == "expanse" and g.armory[1] == null, "passive armory drag equips on the world tower")
-	check(not hud.inv_slots[0].can_drop.call({"src": "armory", "node": {"passive": "expanse", "tier": 3}}), "rune grid rejects armory passives")
-	check(not hud.armory_slots[0].can_drop.call({"src": "inv", "node": node("fire", 1)}), "armory rejects runes")
-	g.sell_tower(tower)
-	g.store.invalidate() # fixture writes bypass rune_store operations
-	g.changed.emit()
-	await _wait(0.1)
-
 
 # Merchant interaction suite is intentionally GPU-only. Core transactions are exercised by test_merchants.gd.
 func _merchant_checks(g, vp: Vector2) -> void:
@@ -722,7 +721,9 @@ func _merchant_checks(g, vp: Vector2) -> void:
 	var castle_cell: Vector2i = g.map.castle
 	var pack_id := "ui_pack_merchant"
 	g.merchants.traveling[pack_id] = {"id": pack_id, "cell": [castle_cell.x, castle_cell.y], "discovered_wave": 0, "expires_wave": 999,
-		"offers": [{"id": "ui_pack", "type": "pack", "pack": {"kind": "passive_wild", "size": "large", "quality": "uncommon"}, "price": 8, "currency": "stones", "sold": false}]}
+		# VN3-2b: the passive pack kinds are retired (they only validate in save blobs); the ritual-flow
+		# fixture uses a live body kind so the purchase really generates options and opens the stage.
+		"offers": [{"id": "ui_pack", "type": "pack", "pack": {"kind": "tower_any", "size": "large", "quality": "uncommon"}, "price": 8, "currency": "stones", "sold": false}]}
 	g.stones = maxi(g.stones, 100)
 	hud.open_merchant(pack_id)
 	await _wait(0.35)
@@ -752,8 +753,11 @@ func _merchant_checks(g, vp: Vector2) -> void:
 	check(stage.get_global_rect().size.is_equal_approx(vr.size), "pack stage dim covers the viewport", str(stage.get_global_rect()))
 	check(vr.encloses(stage.counter.get_global_rect()), "pack stage counter inside viewport", str(stage.counter.get_global_rect()))
 	check(stage.confirm.text == preload("res://ui/i18n.gd").t("pack_discard"), "pack confirmation only asks to discard choices")
-	var pack_bottom: float = stage._pack_art.get_global_rect().end.y
-	check(stage.cards.all(func(c): return c.get_global_rect().position.y >= pack_bottom), "ritual cards sit below the opened pack, never over it", "%s vs %.0f" % [str(stage.cards[0].get_global_rect()), pack_bottom])
+	# QoL round 1 (user 2026-11-19): the opened-pack picture no longer draws in the ritual — it only repeated
+	# the title (standing preference; the pack face node stays as the item/seal data holder, invisible). The
+	# visible top chrome is the title + counter line, so that is what the cards must start below.
+	var chrome_bottom: float = stage.counter.get_global_rect().end.y
+	check(stage.cards.all(func(c): return c.get_global_rect().position.y >= chrome_bottom), "ritual cards sit below the stage's title chrome, never over it", "%s vs %.0f" % [str(stage.cards[0].get_global_rect()), chrome_bottom])
 	check(stage.cards.all(func(c): return c.get_global_rect().end.y + 40.0 <= stage.keep_button.get_global_rect().position.y), "ritual cards and fits lines clear the Keep buttons")
 	hud.show_tip("Pack tooltip", stage.cards[0])
 	await process_frame
@@ -774,7 +778,7 @@ func _merchant_checks(g, vp: Vector2) -> void:
 	# A second purchase verifies Esc cannot silently consume an unresolved paid pack.
 	hud.open_merchant()
 	await _wait(0.35)
-	g.merchants.traveling[pack_id].offers.append({"id": "ui_pack_2", "type": "pack", "pack": {"kind": "passive_wild", "size": "small", "quality": "common"}, "price": 8, "currency": "stones", "sold": false})
+	g.merchants.traveling[pack_id].offers.append({"id": "ui_pack_2", "type": "pack", "pack": {"kind": "tower_any", "size": "small", "quality": "common"}, "price": 8, "currency": "stones", "sold": false})
 	g.stones = maxi(g.stones, 100)
 	g.merchants.buy_offer(pack_id, "ui_pack_2")
 	g.changed.emit()
@@ -912,6 +916,14 @@ func _tips_v2_checks(g, vp: Vector2) -> void:
 	check(screen.encloses(button_rect) and not button_rect.intersects(hud.right_panel.get_global_rect()), "menu button is inside free top-right space")
 	for ctrl in [hud.wave_lbl, hud.left_lbl] + hud.ctrl_btns:
 		check(not button_rect.intersects(ctrl.get_global_rect()), "menu button avoids top HUD")
+	# VN3-7a (2026-11-20): next wave preview under the start button in the build phase — 1–3 kinds, on screen,
+	# clear of the right panel, the menu button and the start button
+	if g.wave_state == "build":
+		await _wait(0.1)
+		var mix: Rect2 = hud.next_mix.get_global_rect()
+		check(hud.next_mix.visible and hud.next_mix.get_child_count() in [1, 2, 3] and screen.encloses(mix)
+			and not mix.intersects(hud.right_panel.get_global_rect()) and not mix.intersects(button_rect)
+			and not mix.intersects(hud.start_btn.get_global_rect()), "next wave preview under the start button", str([hud.next_mix.get_child_count(), mix]))
 	g.paused = false
 	await _click(_c(hud.menu_button))
 	await _wait(0.1)

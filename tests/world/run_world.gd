@@ -190,6 +190,10 @@ func _camera_checks(g, rt) -> void:
 		print("INFO %s: diagonal pans that hide castle and path: %d / 4 (24-tile apron, ultrawide)" % [context, gone_axes])
 	else:
 		check(gone_axes == 4, "diagonal pans (two keys) also take castle and path off screen", str(gone_axes))
+	# back at the default zoom first: at the max zoom (52 since the camera zoom-out) the view nearly fills map + apron,
+	# so strict bounds rightly keep the castle off-centre there
+	g.cam_rig.focus(g.wb.castle_pos, 24.0)
+	g.cam_rig.snap_now()
 	g.center_on_castle()
 	g.cam_rig.snap_now()
 	await process_frame

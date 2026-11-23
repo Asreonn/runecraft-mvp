@@ -3,6 +3,8 @@
 //   COLOR            rgb colour, a = intensity (additive) / opacity (soft)
 // Shapes (additive): 0 shockwave ring  1 flash disc  2 glowing cracks  3 frost star  4 splash  5 ripples
 //                    6 rune circle  7 telegraph (progress = life)  8 soft wave  9 dashed ring  10 hexagram
+//                    11 footprint (exact area radius: shock sweep → held rim → eroding gaps)
+//                    12 area_edge (instant full-radius boundary, no invented propagation)
 // Shapes (soft):     0 scorch  1 dust ring  2 wet splat  3 shadow
 #ifdef VFX_SOFT
 render_mode unshaded, blend_mix, depth_draw_never, cull_disabled, shadows_disabled, fog_disabled;
@@ -67,8 +69,9 @@ float vfx_ground_mask(float shape, vec2 p, float d, float k, float seed, float a
 	} else if (shape == 7.0) {
 		float pulse = 0.75 + 0.25 * sin(vfx_time * 14.0);
 		float rim = 1.0 - smoothstep(0.0, 0.05, abs(d - 0.95));
-		float fill = (1.0 - smoothstep(k * 0.98, k, d)) * 0.35;
-		m = (rim * pulse + fill + 0.1) * smoothstep(0.0, 0.1, k);
+		// hollow (critic r20/r21: the growing fill read as a filled target marker): sharp rim + a thin ring closing in
+		float inner = 1.0 - smoothstep(0.0, 0.035, abs(d - mix(0.95, 0.1, k)));
+		m = (rim * pulse + inner * 0.8) * smoothstep(0.0, 0.1, k);
 		hot = rim * k;
 	} else if (shape == 8.0) {
 		float r = 0.1 + 0.9 * vfx_ease_out(k);
@@ -77,6 +80,28 @@ float vfx_ground_mask(float shape, vec2 p, float d, float k, float seed, float a
 	} else if (shape == 9.0) {
 		float dash = step(0.45, fract(au * 24.0 - vfx_time * 0.8));
 		m = dash * (1.0 - smoothstep(0.0, 0.045, abs(d - 0.92))) * vfx_envelope(k, 0.2, 0.3);
+	} else if (shape == 11.0) {
+		// footprint (user 22 Nov: VFX must show what the mechanic does): the exact damage radius. A thin hard shock sweeps
+		// from the centre to the edge in the first ~30 % of life, the rim holds at the true radius, then erodes into gaps.
+		float edge = 0.97;
+		float sweep = vfx_ease_out(min(1.0, k * 3.5));
+		float shock = (1.0 - step(0.016, abs(d - edge * sweep))) * (1.0 - step(0.999, sweep));
+		float rim = (1.0 - step(0.014, abs(d - edge))) * step(0.999, sweep) * 0.8;          // r31: thin rim, hero leads
+		float erode = step(smoothstep(0.45, 1.0, k), vfx_n(vec2(au * 9.0 + seed * 7.0, d * 2.0)) * 0.98);
+		float fill = step(d, edge * sweep) * 0.1 * (1.0 - k);
+		m = (shock + rim + fill) * erode;
+		hot = (shock + rim * 0.5) * (1.0 - k);
+	} else if (shape == 12.0) {
+		// Instantaneous area: its full reach is visible immediately. The OUTER
+		// edge is exactly radius 1; nothing expands beyond or fills this disk.
+		// R11 (TASK 17:00): the boundary is a THICK hard band, two tones — the outer
+		// third runs hot, the inner body tone holds the disk — then it erodes to gaps.
+		float aa = max(fwidth(d), 0.001);
+		float band = smoothstep(0.88 - aa, 0.895 + aa, d);
+		float gaps = vfx_n(vec2(au * 7.0 + seed * 5.0, 0.25));
+		float cut = smoothstep(0.55, 1.0, k);
+		m = band * smoothstep(cut - 0.04, cut + 0.04, gaps) * (1.0 - step(0.999, k));
+		hot = smoothstep(0.955, 0.985, d) * band * (1.0 - step(0.92, k));
 	} else {
 		float rot = vfx_time * 0.4 + seed * 6.0;
 		vec2 q = vfx_rot(p, rot);
@@ -131,11 +156,21 @@ void fragment() {
 		m = (1.0 - smoothstep(0.2, 1.0, d)) * 0.8 * vfx_envelope(k, 0.15, 0.2);
 	}
 	ALBEDO = v_col.rgb;
+#ifdef VFX_TOON
+	ALPHA = clamp(vfx_toon(m, 0.2 + 0.25 * k) * v_col.a * 0.9, 0.0, 1.0);
+#else
 	ALPHA = clamp(m * v_col.a, 0.0, 1.0);
+#endif
 #else
 	m = vfx_ground_mask(shape, p, d, k, seed, ang, au, hot);
+#ifdef VFX_TOON
+	float gb = vfx_toon(m, 0.22 + 0.3 * k);
+	vec3 col = mix(v_col.rgb, mix(v_col.rgb, vec3(1.0), 0.5), vfx_toon(hot, 0.5) * gb);
+	ALBEDO = vfx_keep_hue(col * v_col.a * 0.7) * gb;
+#else
 	vec3 col = mix(v_col.rgb, vec3(1.0), clamp(hot, 0.0, 1.0) * 0.6);
 	ALBEDO = col * v_col.a * clamp(m, 0.0, 1.5);
+#endif
 	ALPHA = 1.0;
 #endif
 }

@@ -10,6 +10,7 @@ import resolver
 
 def ops(recipe, k):
     spec = copy.deepcopy(resolver.SPEC)
+    spec['vnext']['pressure']['quality_host_grade'] = k
     spec['coefficients']['host_grade_scale'] = k
     spec['coefficients'].pop('v1', None)
     return resolver.compile_recipe(recipe, spec).ops
@@ -30,14 +31,15 @@ def damage(js):
 
 class HostGradeScale(unittest.TestCase):
     def test_zero_is_identity(self):
-        # 0 (or a missing key) must reproduce the pre-BA18 compiler exactly.
+        # 0 (or a missing key) must reproduce the base compiler without quality scaling.
         spec = copy.deepcopy(resolver.SPEC)
+        spec['vnext']['pressure']['quality_host_grade'] = 0.0
         spec['coefficients'].pop('host_grade_scale', None)
         js = lambda o: [x.to_json() for x in o]
         self.assertEqual(js(ops('fire5{fire_hit:[ice2]}', 0.0)), js(resolver.compile_recipe('fire5{fire_hit:[ice2]}', spec).ops))
 
     def test_locked_value(self):
-        self.assertEqual(resolver.SPEC['coefficients'].get('host_grade_scale'), 0.15)
+        self.assertEqual(resolver.SPEC['vnext']['pressure'].get('quality_host_grade', resolver.SPEC['coefficients'].get('host_grade_scale')), 0.15)
 
     def test_scales_grafts_only(self):
         base = damage(ops('fire5{fire_hit:[ice2]}', 0.0))

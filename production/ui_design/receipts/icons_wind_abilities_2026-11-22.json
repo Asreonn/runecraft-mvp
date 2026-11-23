@@ -1,0 +1,71 @@
+{
+  "date": "2026-11-22",
+  "author": "Codex c2, round 1",
+  "source": "Penpot page '02 Icons', boards 'icon / ability / <id>' (24x24), y=792; redesigned glyphs",
+  "export": "Board.export({type:\"png\",scale:2}) via export_wind_icons.py; no local rasterization",
+  "approval": "candidate (no user approval yet)",
+  "files": {
+    "assets/ui/icon_ab_wind_hit.png": "d60a7da79b927150563e5d69dfdfd2eae7e44e633431d4c84160c46bf356400e",
+    "assets/ui/icon_ab_confluence.png": "5ea7f33e06e8f00f6f517a7e156edb17587a4695cb1496748d04a320b287cfd2",
+    "assets/ui/icon_ab_countercurrent.png": "4d865f3f564fa5c9c27135b9f7a7e022b39fe92b2fb71baa1131e8e533f2b719",
+    "assets/ui/icon_ab_wind_tunnel.png": "9e88582174587aee9d2ff4bf6b46a2102911cff7b2cc0b352f592ecc355c10a0",
+    "assets/ui/icon_ab_vortex.png": "c85b8591d3fa0d1fc2dec490937c532a9888b0899aad063a18fb55969ccf88f7"
+  },
+  "boards": [
+    {
+      "id": "1e889b3a-60b3-8081-8008-fc5fb27bf94c",
+      "name": "icon / ability / wind_hit",
+      "width": 24,
+      "height": 24,
+      "sha256": "d60a7da79b927150563e5d69dfdfd2eae7e44e633431d4c84160c46bf356400e"
+    },
+    {
+      "id": "1e889b3a-60b3-8081-8008-fc5fe13e0fa3",
+      "name": "icon / ability / confluence",
+      "width": 24,
+      "height": 24,
+      "sha256": "5ea7f33e06e8f00f6f517a7e156edb17587a4695cb1496748d04a320b287cfd2"
+    },
+    {
+      "id": "1e889b3a-60b3-8081-8008-fc5fb31a488f",
+      "name": "icon / ability / countercurrent",
+      "width": 24,
+      "height": 24,
+      "sha256": "4d865f3f564fa5c9c27135b9f7a7e022b39fe92b2fb71baa1131e8e533f2b719"
+    },
+    {
+      "id": "1e889b3a-60b3-8081-8008-fc5fe18eca26",
+      "name": "icon / ability / wind_tunnel",
+      "width": 24,
+      "height": 24,
+      "sha256": "9e88582174587aee9d2ff4bf6b46a2102911cff7b2cc0b352f592ecc355c10a0"
+    },
+    {
+      "id": "1e889b3a-60b3-8081-8008-fc5fb396ff2e",
+      "name": "icon / ability / vortex",
+      "width": 24,
+      "height": 24,
+      "sha256": "c85b8591d3fa0d1fc2dec490937c532a9888b0899aad063a18fb55969ccf88f7"
+    }
+  ],
+  "preview": "tests/artifacts/wind_icons/preview.png",
+  "studies": "tests/artifacts/wind_icons/variants.png",
+  "file_id": "fe88f984-d025-81c5-8008-debf2d9453f5",
+  "page_id": "de6ef4f2-56fa-8052-8008-e299430a231f",
+  "source_paint": "#ECE6D6",
+  "stroke_width": 2,
+  "stroke_caps": "round",
+  "selected_variants": {
+    "wind_hit": "A",
+    "confluence": "A",
+    "countercurrent": "A",
+    "wind_tunnel": "A",
+    "vortex": "A"
+  },
+  "source_tools": [
+    "production/ui_design/tools/wind_icon_candidates.js",
+    "production/ui_design/tools/promote_wind_icons.js",
+    "production/ui_design/tools/export_wind_icons.py"
+  ],
+  "raster_note": "Unmodified Penpot PNG bytes; composited opaque edge channels may round by 1. Source paints are exactly #ECE6D6."
+}

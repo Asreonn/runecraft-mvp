@@ -61,6 +61,9 @@ func run(g, t) -> void:
 	g.start_wave()
 	var tower = t.build(g)
 	if tower == null: t.finish(); return
+	# The Python artifact reference has no tower bodies; B2 (20 Kas) scales DoT ticks by the body's rune_mult in Godot
+	# only. Parity scenarios therefore run on a neutral (body-less) tower, as the Python rows assume.
+	tower.body_id = ""
 	var cb = _reset(g, ["R02"])
 	var e = _enemy(g)
 	for s in ["burn", "poison", "bleed", "cold", "charge", "slow", "wet", "shred", "blind", "lit", "mana_mark"]:
@@ -242,15 +245,17 @@ func run(g, t) -> void:
 	var summon := {"family": "SummonGolem", "uid": "fixture.golem", "depth": 1, "slots": {"attack": [_damage()]},
 		"params": {"mini": 1, "hp": float(g.spec.runes.golem.grades["1"].hp), "life": 4.0, "icd": 6.0, "attack_s": 1.0, "speed": 1.0}}
 	cb.minis.spawn(summon,e,e.tile_pos(),cb.ctx_new(tower.tid))
-	rows.L03 = {"units": cb.minis.list.size(), "power": cb.minis.list[0].power / tower.power_mult()}
-	t.check(cb.minis.list.size()==3 and is_equal_approx(cb.minis.list[0].power,0.67*tower.power_mult()), "L03 three weaker separate summon actors")
+	rows.L03 = {"units": cb.minis.list.size(), "power": cb.minis.list[0].power}
+	# the fixture spawns with event power 1.0 (ctx_new default), so the actors carry 0.67 of that — not the tower's own
+	# power multiplier (a body tower multiplies its rune since 2026-11-19; this fixture bypasses the rune)
+	t.check(cb.minis.list.size()==3 and is_equal_approx(cb.minis.list[0].power,0.67), "L03 three weaker separate summon actors")
 	var actor: Dictionary = cb.minis.list[0]
 	actor.pos = e.global_position
 	actor.t = e
 	actor.cd = 0.0
 	cb.minis._melee(actor,actor.pos,4.0,0.5,1.0,0.01)
-	t.check(is_equal_approx(cb.damage_total,6.7*tower.power_mult()), "L03 actual actor attack damage reduced once")
-	rows.L03.attack_damage = cb.damage_total / tower.power_mult()
+	t.check(is_equal_approx(cb.damage_total,6.7), "L03 actual actor attack damage reduced once")
+	rows.L03.attack_damage = cb.damage_total
 	t.check(cb.minis.list[0].node != cb.minis.list[1].node and cb.minis.list[1].node != cb.minis.list[2].node, "L03 three distinct visual nodes")
 	for i in 10: cb.minis.spawn(summon,e,e.tile_pos(),cb.ctx_new(tower.tid))
 	t.check(cb.minis.list.size()==24, "L03 active unit quota bounds full groups")
@@ -276,7 +281,8 @@ func run(g, t) -> void:
 	cb.tick_statuses(e,1.0)
 	rows.L04 = {"total": cb.effects.shared_total(e), "poison": real_poison, "cold": _status(e,"cold").stacks, "damage": cb.damage_total}
 	t.check(real_poison==5 and _status(e,"cold").stacks==3 and cb.effects.shared_total(e)==8, "L04 real 5+3 remain separate, effective total 8")
-	t.check(cb.damage_total==45.0, "L04 effective poison damage uses bounded total")
+	# vNext: every poison stack deals its full dps (no 0.5 stack bonus): 10 dps x the bounded effective total 8.
+	t.check(cb.damage_total==80.0, "L04 effective poison damage uses bounded total", str(cb.damage_total))
 	cb.apply_status(e,_op("cold"),cb.ctx_new(tower.tid))
 	t.check(cb.stats.get("freeze",0)==1, "L04 new actual cold application checks total then consumes own cold")
 	cb.apply_status(e,_op("charge"),cb.ctx_new(tower.tid))
@@ -329,7 +335,7 @@ func run(g, t) -> void:
 		cb.tick_statuses(e,0.25)
 	var actual := {"hp":e.hp,"stats":cb.stats,"damage":cb.damage_total,"statuses":e.st}
 	var expected = JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/artifact_no_owned_godot.json"))
-	t.check(JSON.parse_string(JSON.stringify(actual))==expected, "no artifact equals original combat HP stats statuses and damage")
+	t.check(JSON.parse_string(JSON.stringify(actual))==expected, "no artifact equals original combat HP stats statuses and damage", JSON.stringify(actual))
 	var out := FileAccess.open("res://tests/artifacts/artifact-parity-godot.json",FileAccess.WRITE)
 	out.store_string(JSON.stringify(rows,"\t"))
 	out.close()

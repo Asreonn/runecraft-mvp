@@ -2,11 +2,18 @@ extends StyleBox
 ## 9-slice StyleBox for the Penpot-exported @2x textures. Margins are given in design pixels (1x);
 ## the source texture is sampled with doubled margins, so borders keep their designed thickness while
 ## the art stays HD (the canvas stretch then scales it up crisply on bigger screens).
+## Decorative top-rim rune inscriptions and active corner keystones are rendered in independent
+## unstretched vector layers matching production/ui_design/rune_lang/kit_v1.py (rune_frieze & keystones).
 
 var tile_center_x := false
 var tile_center_y := false
-var tile_details := false # panel stone blocks repeat at their exported size
-var draw_center := true    # false: frame only (drawn as a top layer over a light / icon in the well, AN4)
+var tile_details := false   # panel stone blocks repeat at their exported size
+var tile_edges_x := false   # top/bottom stone rims repeat horizontally without stretching carved glyphs
+var clean_top_u := Vector2.ZERO # optional @2x u-range [u0, u1] for spotless top stone rim
+var top_frieze := false     # stamp crisp 1:1 vector rune staves along the top 12px stone rim
+var frieze_lit := 0         # number of centre staves glowing cyan (#7FE3F0) on active panels
+var lit_keystones := false  # illuminate the 4 corner chamfer keystones in cyan (active panels)
+var draw_center := true     # false: frame only (drawn as a top layer over a light / icon in the well, AN4)
 var texture: Texture2D
 var margin := Vector4(16, 16, 16, 16)       # left, top, right, bottom (1x)
 var tex_scale := 2.0
@@ -47,20 +54,71 @@ func _draw(rid: RID, rect: Rect2) -> void:
 			if i == 1 and j == 1 and not draw_center:
 				continue
 			if dst.size.x > 0.01 and dst.size.y > 0.01 and src.size.x > 0.01 and src.size.y > 0.01:
-				# panels: stone edges in whole runs, flat face repeated; faces (tile_center_x/y): the middle column/row
-				# repeats at its exported size, top and bottom lips included, so no strip of the face is stretched
-				var across: bool = i == 1 and (tile_details or tile_center_x)
+				if i == 1 and j == 0 and clean_top_u.y > clean_top_u.x + 1.0:
+					# Sample ONLY the spotless glyph-free stone strip so wide panels never repeat
+					# the baked specular stripe or stretch ornaments (kit_v1.py panel_frame fidelity).
+					var clean_src := Rect2(Vector2(clean_top_u.x, src.position.y), Vector2(clean_top_u.y - clean_top_u.x, src.size.y))
+					_draw_tiles(rid, dst, clean_src, true, false, false)
+					# Single left-side top specular bevel (kit_v1.py block highlight), fading out instead of ending in a hard
+					# cut halfway along the rim (read as a missing piece of the border).
+					var hi_w := minf(dst.size.x * 0.42, 220.0)
+					if hi_w > 12.0:
+						var hp := dst.position + Vector2(0.0, expand.y + 2.0)
+						RenderingServer.canvas_item_add_polygon(rid, PackedVector2Array([hp, hp + Vector2(hi_w, 0), hp + Vector2(hi_w, 1.5), hp + Vector2(0, 1.5)]),
+							PackedColorArray([Color(1, 1, 1, 0.34), Color(1, 1, 1, 0.0), Color(1, 1, 1, 0.0), Color(1, 1, 1, 0.34)]))
+					continue
+				var is_edge_x: bool = i == 1 and (j == 0 or j == 2) and tile_edges_x
+				var across: bool = i == 1 and (tile_details or tile_center_x or is_edge_x)
 				var down: bool = j == 1 and (tile_details or tile_center_y)
 				if across or down:
-					_draw_tiles(rid, dst, src, across, down, tile_details and not (i == 1 and j == 1))
+					# Rim edges repeat at their natural size (the last copy is cropped): their speckles and carved marks
+					# keep their shape at any panel width instead of being stretched by a rounded tile count.
+					_draw_tiles(rid, dst, src, across, down, tile_details and not is_edge_x and not (i == 1 and j == 1))
 				else:
 					RenderingServer.canvas_item_add_texture_rect_region(rid, dst, rid_t, src, modulate)
 
+	# Crisp 1:1 vector rune frieze along the top 12px stone rim (kit_v1.py:rune_frieze)
+	if top_frieze and rect.size.x >= 260.0:
+		var ru := preload("res://ui/ui_primitives.gd")
+		var x0 := rect.position.x + 30.0
+		var x1 := rect.end.x - 30.0
+		var span := x1 - x0
+		var step := 34.0
+		var n := int(floor(span / step))
+		if n >= 2:
+			var gsz := 9.0
+			var gap := (span - float(n) * gsz) / float(n - 1)
+			var gy := rect.position.y + 1.5
+			var mid := float(n - 1) * 0.5
+			for idx in n:
+				var gx := x0 + float(idx) * (gsz + gap)
+				var k_name: String = ru.FRIEZE_NAMES[(idx * 5 + 1) % ru.FRIEZE_NAMES.size()]
+				var lit: bool = frieze_lit > 0 and absf(float(idx) - mid) < float(frieze_lit) * 0.5
+				var stroke_col := Color("#141520") if lit else Color("#80899D")
+				var glow_col := Color("#7FE3F0") if lit else Color(0, 0, 0, 0)
+				ru.rs_draw_sigil(rid, k_name, Vector2(gx, gy), gsz, stroke_col, Color(1.0, 1.0, 1.0, 0.50), 3.0, glow_col)
 
-## Whole stone runs only: the edge pattern repeats a whole number of times, each copy fitted slightly to the
-## length, so a short side never ends in half a stone (user, 2026-11-03: broken stones on the small top plaques).
-## The face (centre) repeats at its exact exported size instead: its grain must never stretch into streaks
-## (user, 2026-11-03), and a cut copy at the far end is invisible on a speckled surface.
+	# Active panel corner keystones illuminated in cyan (kit_v1.py:keystones gems_lit=True)
+	if lit_keystones and rect.size.x >= 200.0 and rect.size.y >= 120.0:
+		var k := 7.2
+		var bottom_y := rect.end.y - 8.0
+		var corners := [
+			Vector2(rect.position.x + k, rect.position.y + k),
+			Vector2(rect.end.x - k, rect.position.y + k),
+			Vector2(rect.end.x - k, bottom_y - k),
+			Vector2(rect.position.x + k, bottom_y - k),
+		]
+		for pt in corners:
+			var c: Vector2 = pt
+			RenderingServer.canvas_item_add_circle(rid, c, 9.0, Color("#7FE3F0", 0.22))
+			RenderingServer.canvas_item_add_polygon(rid, PackedVector2Array([
+				c + Vector2(0, -6.5), c + Vector2(6.5, 0), c + Vector2(0, 6.5), c + Vector2(-6.5, 0)
+			]), PackedColorArray([Color("#141520")]))
+			RenderingServer.canvas_item_add_polygon(rid, PackedVector2Array([
+				c + Vector2(0, -4.2), c + Vector2(4.2, 0), c + Vector2(0, 4.2), c + Vector2(-4.2, 0)
+			]), PackedColorArray([Color("#7FE3F0")]))
+
+
 func _draw_tiles(rid: RID, dst: Rect2, src: Rect2, horizontal: bool, vertical: bool, whole_runs := true) -> void:
 	var natural := src.size / tex_scale
 	if not whole_runs:
@@ -75,7 +133,6 @@ func _draw_tiles(rid: RID, dst: Rect2, src: Rect2, horizontal: bool, vertical: b
 				x += wide
 			y += tall
 		return
-	# far shorter than one stone run (a slim bar's side): show the run's middle unsquashed instead of crushing it
 	var along := 0 if horizontal else 1
 	if dst.size[along] < natural[along] * 0.75:
 		var keep := src.size

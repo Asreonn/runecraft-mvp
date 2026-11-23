@@ -29,20 +29,20 @@ func run(g, t) -> void:
 	cfg.rewards.mana.amount = 100
 	cfg.rewards.stones.amount = 8
 	cfg.rewards.rune.grade = 1
-	cfg.rewards.passive.tier = 1
+	cfg.rewards.stones_quote.tier = 1
 	cfg.rewards.body.rarity = "common"
 	cfg.progression = {"rewards": {
 		"mana": {"amount": {"per_map": 1.0, "per_depth": 0.5}},
 		"rune": {"grade": {"per_map": 1.0}},
-		"passive": {"tier": {"per_map": 1.0}},
+		"stones_quote": {"tier": {"per_map": 1.0}},
 		"body": {"rarity": {"per_map": 1.0}}},
 		"tribe_stones_cost": {"per_map": 1.0}, "cave_stones_cost": {"per_map": 1.0}}
 	t.check(c.reward_config("mana", 2).amount == 300, "currency reward scales from map and cave depth")
-	t.check(c.reward_config("rune").grade == 2 and c.reward_config("passive").tier == 2, "rune grade and passive tier scale from progress")
+	t.check(c.reward_config("rune").grade == 2 and c.reward_config("stones_quote").tier == 2, "rune grade and quoted-value tier scale from progress")
 	t.check(c.reward_config("body").rarity == "uncommon", "body rarity scales through supported rarity order")
 	t.check(c.costs("tribe").stones == 2 * int(cfg.tribe.stones_cost), "tribe quote scales from map")
 	g.campaign.run.map_index = 99
-	t.check(c.reward_config("rune").grade == 5 and c.reward_config("passive").tier == 5 and c.reward_config("body").rarity == Towers.data().rarities.keys().back(), "all item progression respects supported rank cap")
+	t.check(c.reward_config("rune").grade == 5 and c.reward_config("stones_quote").tier == 5 and c.reward_config("body").rarity == Towers.data().rarities.keys().back(), "all item progression respects supported rank cap")
 	g.campaign.run.map_index = 1
 	g.wave = 0
 	cfg.cave.depth_costs = [30, 55]
@@ -56,6 +56,8 @@ func run(g, t) -> void:
 	var w: float = float(preload("res://scripts/artifacts.gd").source_config("caravan").reward_weight)
 	t.check(is_equal_approx(c.expected_rewards("caravan").mana, 50.0 / (2.0 + w)) and is_equal_approx(c.expected_rewards("caravan").trap, 1.0 / (2.0 + w)), "weighted expectation subtracts trap mana without converting stones")
 	t.check(c.expected_rewards("stones").stones == 8.0, "selected runestone reward has deterministic public expected amount")
+	# VN3-2b: the removed passive reward pays its shop value; the expectation is stones, never an item count.
+	t.check(c.expected_rewards("stones_quote").stones == float(c._quote_stones(c.reward_config("stones_quote"))), "stones-quote expectation equals its shop value at the scaled tier")
 	# Exercise native UI quote and atomic payment together, with a controlled pool.
 	var fixture: Dictionary = {}
 	for p in g.map.get("pois", []):

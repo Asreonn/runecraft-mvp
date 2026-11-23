@@ -1,0 +1,25 @@
+{
+  "mcpServers": {
+    "goxel": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/voxel-tools/Goxel-MCP/dist/index.js"
+      ],
+      "env": {
+        "GOXEL_MCP_WORKSPACE": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/goxel"
+      }
+    },
+    "magicavoxel": {
+      "type": "stdio",
+      "command": "/home/asreonn/Projects/voxel-tools/magicavoxel-mcp/.venv/bin/python",
+      "args": [
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/tools/voxel/magicavoxel_preserve.py"
+      ],
+      "env": {
+        "VOX_DIR": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/vox/user",
+        "EXPORT_DIR": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/exports"
+      }
+    }
+  }
+}

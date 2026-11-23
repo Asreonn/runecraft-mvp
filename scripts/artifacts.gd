@@ -37,7 +37,11 @@ static func slot_count() -> int:
 	return int(data().get("slots", 8))
 
 func is_full() -> bool:
-	return _ids.size() >= slot_count()
+	return _ids.size() >= slot_limit()
+
+## F4: usable slots this run (Grace DA02–DA08); relics already carried above it are kept.
+func slot_limit() -> int:
+	return slot_count() if game == null or game.unlocks == null else mini(slot_count(), int(game.unlocks.artifact_slot_limit()))
 
 func _init(g) -> void:
 	game = g
@@ -49,7 +53,9 @@ func has(id: String) -> bool:
 	return id in _ids
 
 func param(id: String, key: String, default = null):
-	return data().artifacts[id].params.get(key, default) if has(id) else default
+	if not has(id):
+		return default
+	return preload("res://scripts/meta/spec_artifacts.gd").scale(game, _ids, id, key, data().artifacts[id].params.get(key, default))   # F7 UA05
 
 func _changed(refresh_effects: bool = false) -> void:
 	if refresh_effects:
@@ -57,19 +63,53 @@ func _changed(refresh_effects: bool = false) -> void:
 		game.store.invalidate()
 		for tower in game.towers: tower.ui_version += 1
 	game.campaign.run.carry.artifacts = ids()
+	sync_effects()
 	changed.emit()
 	game.changed.emit()
 
+## Effects granted by owned artifacts join the run's Specialization effect set (tree v2: combat tweaks are artifacts).
+func sync_effects() -> void:
+	if game != null and game.get("spec_fx") != null:
+		game.spec_fx.sync_artifacts(_ids, data().artifacts)
+
+## ST3: relic family package of an artifact (Grace GA_*): basic (simple + economy), combat, and the five mastery
+## families of the moved Specialization effects (by their effect prefix).
+static func group_of(id: String) -> String:
+	var a: Dictionary = data().artifacts.get(id, {})
+	match str(a.get("kind", "")):
+		"combat": return "combat"
+		"spec":
+			var pre := str(a.get("grants_effect", "")).get_slice(".", 0)
+			return {"burn": "fire", "chain": "chain", "poison": "poison", "graft": "graft", "tower": "tower"}.get(pre, "combat")
+	return "basic"
+
+
+## ST3: legendary relics carried now / allowed (older runs: no limit).
+func legendary_count(except_slot := -1) -> int:
+	var n := 0
+	for i in _ids.size():
+		if i != except_slot and str(data().artifacts.get(_ids[i], {}).get("rarity", "")) == "legendary": n += 1
+	return n
+
+
+func legendary_room(id: String, replace_slot := -1) -> bool:
+	if str(data().artifacts.get(id, {}).get("rarity", "")) != "legendary" or game == null or game.unlocks == null:
+		return true
+	return legendary_count(replace_slot) < int(game.unlocks.legendary_limit())
+
+
 func add(id: String) -> bool:
-	if not data().artifacts.has(id) or has(id) or _ids.size() >= int(data().slots): return false
+	if not data().artifacts.has(id) or has(id) or _ids.size() >= slot_limit() or not legendary_room(id): return false
 	_ids.append(id)
+	preload("res://scripts/meta/spec_artifacts.gd").note_acquired(game, id)      # F7 UA03
 	_sync_castle(int(data().artifacts[id].params.get("castle_hp_add", 0)))
 	_changed(true)
 	return true
 
 func replace(slot: int, id: String) -> bool:
-	if not is_full() or slot < 0 or slot >= _ids.size() or not data().artifacts.has(id) or has(id): return false
+	if not is_full() or slot < 0 or slot >= _ids.size() or not data().artifacts.has(id) or has(id) or not legendary_room(id, slot): return false
 	_ids[slot] = id
+	preload("res://scripts/meta/spec_artifacts.gd").note_acquired(game, id)      # F7 UA03
 	_sync_castle(int(data().artifacts[id].params.get("castle_hp_add", 0)))
 	_changed(true)
 	return true
@@ -109,21 +149,26 @@ func rarity_weights(source: String, depth: int = 0) -> Dictionary:
 	var out: Dictionary = base.duplicate()
 	var luck: Dictionary = data().rarity_luck
 	var tiers: Array = luck.order.filter(func(r): return float(base.get(r, 0)) > 0.0)
-	var fraction: float = minf(rarity_luck * float(luck.transfer_per_luck), float(luck.max_transfer))
+	var bm = game.get("mods") if game != null else null
+	var luck_v: float = rarity_luck + (bm.flat("artifact_luck") if bm != null else 0.0)      # ST3 Lucky Dig / Select Archive
+	var fraction: float = minf(luck_v * float(luck.transfer_per_luck), float(luck.max_transfer))
 	# Move original mass once, simultaneously; disabled tiers never receive weight.
 	for i in maxi(0, tiers.size() - 1):
 		var amount: float = float(base[tiers[i]]) * fraction
 		out[tiers[i]] = float(out[tiers[i]]) - amount
 		out[tiers[i + 1]] = float(out[tiers[i + 1]]) + amount
+	if bm != null and bm.any("artifact_common_weight") and out.has("common") and tiers.size() > 1:
+		out.common = float(out.common) * bm.value("artifact_common_weight", 1.0)      # ST3 Select Archive
 	return out
 
 func roll(source: String, count: int = -1, depth: int = 0) -> Array:
 	if count < 0: count = offer_count(source)
 	if count <= 0 or source_config(source).is_empty(): return []
+	if game.unlocks != null and not game.unlocks.artifacts_open(): return []     # VN3-1b: relics locked until unlocked
 	var weights_by_rarity: Dictionary = rarity_weights(source, depth)
 	var candidates: Array = data().artifacts.keys()
 	candidates.sort()
-	candidates = candidates.filter(func(id): return not has(str(id)) and source in data().artifacts[id].get("sources", []) and float(weights_by_rarity.get(data().artifacts[id].rarity, 0)) > 0.0)
+	candidates = candidates.filter(func(id): return not has(str(id)) and source in data().artifacts[id].get("sources", []) and float(weights_by_rarity.get(data().artifacts[id].rarity, 0)) > 0.0 and (game.unlocks == null or game.unlocks.artifact_rarity_open(str(data().artifacts[id].rarity))) and (game.unlocks == null or game.unlocks.artifact_group_open(group_of(str(id)))) and (str(data().artifacts[id].rarity) != "legendary" or legendary_room(str(id))))     # F4 rarities; ST3 relic families + legendary limit
 	var rng: RandomNumberGenerator = Towers.rng_for(int(game.campaign.run.seed), roll_serial, int(source.hash()))
 	roll_serial += 1
 	var out: Array = []
@@ -226,7 +271,7 @@ func supply_options() -> Array:
 	var pool: Array = param("C01", "rune_pool")
 	var rng: RandomNumberGenerator = Towers.rng_for(int(game.campaign.run.seed), int(game.campaign.run.map_index), 101)
 	var rune: String = str(pool[rng.randi_range(0, pool.size() - 1)])
-	return [{"kind": "mana", "amount": param("C01", "mana")}, {"kind": "stones", "amount": param("C01", "stones")}, {"kind": "rune", "item": {"rune": rune, "grade": int(param("C01", "rune_grade")), "grafts": {}}}]
+	return [{"kind": "mana", "amount": param("C01", "mana")}, {"kind": "stones", "amount": param("C01", "stones")}, {"kind": "rune", "item": {"rune": rune, "grade": int(param("C01", "rune_grade")) if game.unlocks == null else game.unlocks.cap_rune(int(param("C01", "rune_grade"))), "grafts": {}}}]
 
 func request_supply() -> bool:
 	var options: Array = supply_options()
@@ -274,7 +319,8 @@ func tooltip(id: String) -> String:
 		"R01": state = T.t("artifact_state_discount", {"n": _number(minf(float(param(id, "max_discount")), graft_bosses * float(param(id, "graft_discount_per_boss"))) * 100.0)})
 		"R08": state = T.t("artifact_state_packs", {"n": map_state.pack_merchants.size()})
 		"E04": state = T.t("artifact_state_reward", {"n": reward_progress, "total": int(param(id, "bosses_per_reward")), "pending": reward_offers.size()})
-	return out + ("\n" + state if state != "" else "")
+	var lex: String = preload("res://scripts/meta/spec_artifacts.gd").lexicon_line(game, id, data())      # F7 UA01
+	return out + ("\n" + state if state != "" else "") + ("\n" + lex if lex != "" else "")
 
 func serialize() -> Dictionary:
 	return {"ids": ids(), "roll_serial": roll_serial, "rarity_luck": rarity_luck, "bosses": bosses.duplicate(), "graft_bosses": graft_bosses, "reward_progress": reward_progress, "reward_offers": reward_offers.duplicate(true), "map": map_state.duplicate(true)}
@@ -327,4 +373,5 @@ func restore(blob: Dictionary = {}) -> void:
 	map_state = blob.get("map", {"supply_used": false, "first_placed": false, "bonus_tid": -1, "pack_merchants": []}).duplicate(true)
 	map_state.bonus_tid = int(map_state.bonus_tid)
 	game.campaign.run.carry.artifacts = ids()
+	sync_effects()
 	_sync_castle()

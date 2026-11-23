@@ -36,10 +36,11 @@ float vfx_shape_mask(float shape, vec2 p, float d, float k, float seed, out floa
 		m = body * smoothstep(k * 0.75, k * 0.75 + 0.35, er + 0.25);
 		hot = body * (1.0 - smoothstep(0.0, 0.6, length(q + vec2(0.0, 0.35)))) * (1.0 - k);
 	} else if (shape == 3.0) {
-		float a = abs(p.x * p.y);
-		m = (exp(-abs(p.x) * 9.0) + exp(-abs(p.y) * 9.0)) * (1.0 - smoothstep(0.3, 1.0, d)) * 0.8 + exp(-d * d * 10.0);
-		m *= 1.0 - smoothstep(0.0, 0.08, a) * 0.0;
-		hot = exp(-d * d * 30.0);
+		// sharp 4-point glint: astroid |x|^s + |y|^s (after BinbunVFX StylizedHitFX four_point_star, user-supplied pack)
+		vec2 a = abs(p);
+		float v = pow(a.x, 0.55) + pow(a.y, 0.55);
+		m = 1.0 - smoothstep(0.8, 0.98, v);
+		hot = 1.0 - smoothstep(0.3, 0.55, v);
 	} else if (shape == 4.0) {
 		float ang = atan(p.y, p.x);
 		float arm = abs(fract(ang * 3.0 / 6.2831 + 0.5) - 0.5);
@@ -154,8 +155,14 @@ void fragment() {
 	if (shape >= 10.0) {
 		float hb;
 		float mb = vfx_shape_mask(shape - 10.0, p, d, k, seed, hb) * vfx_shape_fade(shape - 10.0, k, seed);
+#ifdef VFX_TOON
+		float bb = vfx_toon(mb, 0.3 + 0.3 * k);
+		ALBEDO = mix(v_col.rgb, mix(v_col.rgb, vec3(1.0), 0.35), vfx_toon(hb, 0.55) * bb);
+		ALPHA = clamp(bb * v_col.a, 0.0, 1.0);
+#else
 		ALBEDO = mix(v_col.rgb, vec3(1.0), clamp(hb, 0.0, 1.0) * 0.25);
 		ALPHA = clamp(mb * v_col.a, 0.0, 1.0);
+#endif
 	} else {
 	float n = vfx_n(p * 0.35 + vec2(seed * 3.1, seed * 1.7 - k * 0.35));
 	float edge = 1.0 - smoothstep(0.35 + 0.35 * n, 1.0, d);
@@ -170,14 +177,35 @@ void fragment() {
 	} else {
 		m = edge * 0.6 * (1.0 - smoothstep(0.25, 1.0, k)) * smoothstep(0.0, 0.25, k);
 	}
+#ifdef VFX_TOON
+	// stylized puffs: a hard-edged 2-tone silhouette (lit top band) instead of a blurry gradient
+	float sm = vfx_toon(m, 0.16 + 0.22 * k);
+	float lit = vfx_toon(m * (0.7 + 0.6 * (0.5 - p.y * 0.5)), 0.42);
+	ALBEDO = mix(v_col.rgb * 0.82, mix(v_col.rgb, vec3(1.0), 0.18), lit) + vec3(hot * 0.2);
+	ALPHA = clamp(sm * v_col.a * 0.85, 0.0, 1.0);
+#else
 	ALBEDO = mix(v_col.rgb, vec3(1.0), hot * 0.35);
 	ALPHA = clamp(m * v_col.a, 0.0, 1.0);
+#endif
 	}
 #else
 	float fade = vfx_shape_fade(shape, k, seed);
 	m = vfx_shape_mask(shape, p, d, k, seed, hot);
+#ifdef VFX_TOON
+	if (shape != 0.0) {
+		// flat element-coloured body that erodes (threshold rises as fade falls) + a small flat core band
+		float body = vfx_toon(m, mix(0.24, 0.7, 1.0 - fade));
+		float core = vfx_toon(hot, 0.45 + 0.35 * k) * body;
+		vec3 col = mix(v_col.rgb, mix(v_col.rgb, vec3(1.0), 0.35), core);
+		ALBEDO = vfx_keep_hue(col * v_col.a * 0.62) * body * (0.6 + 0.4 * fade);
+	} else {
+		vec3 col = mix(v_col.rgb, vec3(1.0), clamp(hot * (1.0 - k * 0.7), 0.0, 1.0) * 0.5);
+		ALBEDO = col * v_col.a * 0.8 * clamp(m, 0.0, 1.0) * fade;
+	}
+#else
 	vec3 col = mix(v_col.rgb, vec3(1.0), clamp(hot * (1.0 - k * 0.7), 0.0, 1.0));
 	ALBEDO = col * v_col.a * clamp(m, 0.0, 1.5) * fade;
+#endif
 	ALPHA = 1.0;
 #endif
 }

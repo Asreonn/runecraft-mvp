@@ -1,0 +1,472 @@
+{
+  "base_beam_vfx": {
+    "frames": 48,
+    "grid": [
+      8,
+      6
+    ],
+    "scene": "assets/BinbunVFX/beam_vfx/effects/base/base_beam_vfx.tscn",
+    "seconds": 1.6,
+    "side": 5.29156255722046
+  },
+  "ground_loot_vfx_common": {
+    "frames": 48,
+    "grid": [
+      8,
+      6
+    ],
+    "scene": "assets/BinbunVFX/loot_effects/effects/ground/ground_loot_vfx_common.tscn",
+    "seconds": 1.6,
+    "side": 1.01775002479553
+  },
+  "ground_loot_vfx_epic": {
+    "frames": 48,
+    "grid": [
+      8,
+      6
+    ],
+    "scene": "assets/BinbunVFX/loot_effects/effects/ground/ground_loot_vfx_epic.tscn",
+    "seconds": 1.6,
+    "side": 1.5266250371933
+  },
+  "ground_loot_vfx_legendary": {
+    "frames": 48,
+    "grid": [
+      8,
+      6
+    ],
+    "scene": "assets/BinbunVFX/loot_effects/effects/ground/ground_loot_vfx_legendary.tscn",
+    "seconds": 1.6,
+    "side": 1.78106248378754
+  },
+  "ground_loot_vfx_mythic": {
+    "frames": 48,
+    "grid": [
+      8,
+      6
+    ],
+    "scene": "assets/BinbunVFX/loot_effects/effects/ground/ground_loot_vfx_mythic.tscn",
+    "seconds": 1.6,
+    "side": 1.95068752765656
+  },
+  "ground_loot_vfx_rare": {
+    "frames": 48,
+    "grid": [
+      8,
+      6
+    ],
+    "scene": "assets/BinbunVFX/loot_effects/effects/ground/ground_loot_vfx_rare.tscn",
+    "seconds": 1.6,
+    "side": 1.35699999332428
+  },
+  "ground_loot_vfx_uncommon": {
+    "frames": 48,
+    "grid": [
+      8,
+      6
+    ],
+    "scene": "assets/BinbunVFX/loot_effects/effects/ground/ground_loot_vfx_uncommon.tscn",
+    "seconds": 1.6,
+    "side": 1.01775002479553
+  },
+  "loot_vfx_common": {
+    "frames": 48,
+    "grid": [
+      8,
+      6
+    ],
+    "scene": "assets/BinbunVFX/loot_effects/effects/floating/loot_vfx_common.tscn",
+    "seconds": 1.6,
+    "side": 0.932937502861023
+  },
+  "loot_vfx_epic": {
+    "frames": 48,
+    "grid": [
+      8,
+      6
+    ],
+    "scene": "assets/BinbunVFX/loot_effects/effects/floating/loot_vfx_epic.tscn",
+    "seconds": 1.6,
+    "side": 1.35699999332428
+  },
+  "loot_vfx_legendary": {
+    "frames": 48,
+    "grid": [
+      8,
+      6
+    ],
+    "scene": "assets/BinbunVFX/loot_effects/effects/floating/loot_vfx_legendary.tscn",
+    "seconds": 1.6,
+    "side": 1.5266250371933
+  },
+  "loot_vfx_mythic": {
+    "frames": 48,
+    "grid": [
+      8,
+      6
+    ],
+    "scene": "assets/BinbunVFX/loot_effects/effects/floating/loot_vfx_mythic.tscn",
+    "seconds": 1.6,
+    "side": 1.86587500572205
+  },
+  "loot_vfx_rare": {
+    "frames": 48,
+    "grid": [
+      8,
+      6
+    ],
+    "scene": "assets/BinbunVFX/loot_effects/effects/floating/loot_vfx_rare.tscn",
+    "seconds": 1.6,
+    "side": 1.10256254673004
+  },
+  "loot_vfx_uncommon": {
+    "frames": 48,
+    "grid": [
+      8,
+      6
+    ],
+    "scene": "assets/BinbunVFX/loot_effects/effects/floating/loot_vfx_uncommon.tscn",
+    "seconds": 1.6,
+    "side": 0.848124980926514
+  },
+  "mprojectile_basic_vfx_01": {
+    "frames": 48,
+    "grid": [
+      8,
+      6
+    ],
+    "scene": "assets/BinbunVFX/magic_projectiles/effects/mprojectile_basic/mprojectile_basic_vfx_01.tscn",
+    "seconds": 1.6,
+    "side": 2.00369548797607
+  },
+  "mprojectile_basic_vfx_02": {
+    "frames": 48,
+    "grid": [
+      8,
+      6
+    ],
+    "scene": "assets/BinbunVFX/magic_projectiles/effects/mprojectile_basic/mprojectile_basic_vfx_02.tscn",
+    "seconds": 1.6,
+    "side": 1.68246793746948
+  },
+  "mprojectile_basic_vfx_03": {
+    "frames": 48,
+    "grid": [
+      8,
+      6
+    ],
+    "scene": "assets/BinbunVFX/magic_projectiles/effects/mprojectile_basic/mprojectile_basic_vfx_03.tscn",
+    "seconds": 1.6,
+    "side": 1.43598175048828
+  },
+  "mprojectile_basic_vfx_04": {
+    "frames": 48,
+    "grid": [
+      8,
+      6
+    ],
+    "scene": "assets/BinbunVFX/magic_projectiles/effects/mprojectile_basic/mprojectile_basic_vfx_04.tscn",
+    "seconds": 1.6,
+    "side": 1.71920251846313
+  },
+  "mprojectile_javelin_vfx_01": {
+    "frames": 48,
+    "grid": [
+      8,
+      6
+    ],
+    "scene": "assets/BinbunVFX/magic_projectiles/effects/mprojectile_javelin/mprojectile_javelin_vfx_01.tscn",
+    "seconds": 1.6,
+    "side": 2.11819219589233
+  },
+  "mprojectile_javelin_vfx_02": {
+    "frames": 48,
+    "grid": [
+      8,
+      6
+    ],
+    "scene": "assets/BinbunVFX/magic_projectiles/effects/mprojectile_javelin/mprojectile_javelin_vfx_02.tscn",
+    "seconds": 1.6,
+    "side": 2.11501169204712
+  },
+  "mprojectile_javelin_vfx_03": {
+    "frames": 48,
+    "grid": [
+      8,
+      6
+    ],
+    "scene": "assets/BinbunVFX/magic_projectiles/effects/mprojectile_javelin/mprojectile_javelin_vfx_03.tscn",
+    "seconds": 1.6,
+    "side": 1.80756640434265
+  },
+  "mprojectile_javelin_vfx_04": {
+    "frames": 48,
+    "grid": [
+      8,
+      6
+    ],
+    "scene": "assets/BinbunVFX/magic_projectiles/effects/mprojectile_javelin/mprojectile_javelin_vfx_04.tscn",
+    "seconds": 1.6,
+    "side": 1.68607246875763
+  },
+  "mprojectile_wave_vfx_01": {
+    "frames": 48,
+    "grid": [
+      8,
+      6
+    ],
+    "scene": "assets/BinbunVFX/magic_projectiles/effects/mprojectile_wave/mprojectile_wave_vfx_01.tscn",
+    "seconds": 1.6,
+    "side": 1.51314079761505
+  },
+  "mprojectile_wave_vfx_02": {
+    "frames": 48,
+    "grid": [
+      8,
+      6
+    ],
+    "scene": "assets/BinbunVFX/magic_projectiles/effects/mprojectile_wave/mprojectile_wave_vfx_02.tscn",
+    "seconds": 1.6,
+    "side": 1.47213315963745
+  },
+  "mprojectile_wave_vfx_03": {
+    "frames": 48,
+    "grid": [
+      8,
+      6
+    ],
+    "scene": "assets/BinbunVFX/magic_projectiles/effects/mprojectile_wave/mprojectile_wave_vfx_03.tscn",
+    "seconds": 1.6,
+    "side": 1.27218759059906
+  },
+  "mprojectile_wave_vfx_04": {
+    "frames": 48,
+    "grid": [
+      8,
+      6
+    ],
+    "scene": "assets/BinbunVFX/magic_projectiles/effects/mprojectile_wave/mprojectile_wave_vfx_04.tscn",
+    "seconds": 1.6,
+    "side": 1.44435703754425
+  },
+  "simple_portal_vfx": {
+    "frames": 48,
+    "grid": [
+      8,
+      6
+    ],
+    "scene": "assets/BinbunVFX/portal_vfx/effects/simple/simple_portal_vfx.tscn",
+    "seconds": 1.6,
+    "side": 2.37474989891052
+  },
+  "vfx_ball_evil_01": {
+    "frames": 48,
+    "grid": [
+      8,
+      6
+    ],
+    "scene": "assets/BinbunVFX_Vol2/DarkMagicFX/effects/ball/vfx_ball_evil_01.tscn",
+    "seconds": 1.6,
+    "side": 2.62918758392334
+  },
+  "vfx_ball_lightning_01": {
+    "frames": 48,
+    "grid": [
+      8,
+      6
+    ],
+    "scene": "assets/BinbunVFX_Vol2/ElectricFX/effects/ball/vfx_ball_lightning_01.tscn",
+    "seconds": 1.6,
+    "side": 3.13806247711182
+  },
+  "vfx_basic_fire_01": {
+    "frames": 48,
+    "grid": [
+      8,
+      6
+    ],
+    "scene": "assets/BinbunVFX_Vol2/FlameFX/effects/fire/vfx_basic_fire_01.tscn",
+    "seconds": 1.6,
+    "side": 1.45730173587799
+  },
+  "vfx_big_impact_01": {
+    "frames": 48,
+    "grid": [
+      8,
+      6
+    ],
+    "scene": "assets/BinbunVFX_Vol2/StylizedHitFX/effects/big_impact/vfx_big_impact_01.tscn",
+    "seconds": 1.6,
+    "side": 5.59762477874756
+  },
+  "vfx_big_impact_02": {
+    "frames": 48,
+    "grid": [
+      8,
+      6
+    ],
+    "scene": "assets/BinbunVFX_Vol2/StylizedHitFX/effects/big_impact/vfx_big_impact_02.tscn",
+    "seconds": 1.6,
+    "side": 4.57987499237061
+  },
+  "vfx_blank_charge": {
+    "frames": 48,
+    "grid": [
+      8,
+      6
+    ],
+    "scene": "assets/BinbunVFX_Vol2/BattleFX/effects/charge/vfx_blank_charge.tscn",
+    "seconds": 1.6,
+    "side": 4.15581226348877
+  },
+  "vfx_blank_claw": {
+    "frames": 48,
+    "grid": [
+      8,
+      6
+    ],
+    "scene": "assets/BinbunVFX_Vol2/BattleFX/effects/claw/vfx_blank_claw.tscn",
+    "seconds": 1.6,
+    "side": 2.91088247299194
+  },
+  "vfx_blank_shield_01": {
+    "frames": 48,
+    "grid": [
+      8,
+      6
+    ],
+    "scene": "assets/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn",
+    "seconds": 1.6,
+    "side": 6.47331428527832
+  },
+  "vfx_blank_slash": {
+    "frames": 48,
+    "grid": [
+      8,
+      6
+    ],
+    "scene": "assets/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn",
+    "seconds": 1.6,
+    "side": 6.86981248855591
+  },
+  "vfx_blank_swing": {
+    "frames": 48,
+    "grid": [
+      8,
+      6
+    ],
+    "scene": "assets/BinbunVFX_Vol2/BattleFX/effects/swing/vfx_blank_swing.tscn",
+    "seconds": 1.6,
+    "side": 2.73520302772522
+  },
+  "vfx_evil_area_01": {
+    "frames": 48,
+    "grid": [
+      8,
+      6
+    ],
+    "scene": "assets/BinbunVFX_Vol2/DarkMagicFX/effects/area/vfx_evil_area_01.tscn",
+    "seconds": 1.6,
+    "side": 4.34460067749023
+  },
+  "vfx_evil_projectile_01": {
+    "frames": 48,
+    "grid": [
+      8,
+      6
+    ],
+    "scene": "assets/BinbunVFX_Vol2/DarkMagicFX/effects/projectile/vfx_evil_projectile_01.tscn",
+    "seconds": 1.6,
+    "side": 2.03974056243896
+  },
+  "vfx_fire_area_01": {
+    "frames": 48,
+    "grid": [
+      8,
+      6
+    ],
+    "scene": "assets/BinbunVFX_Vol2/ElementalMagicFX/effects/area/vfx_fire_area_01.tscn",
+    "seconds": 1.6,
+    "side": 4.15581226348877
+  },
+  "vfx_fire_cast_01": {
+    "frames": 48,
+    "grid": [
+      8,
+      6
+    ],
+    "scene": "assets/BinbunVFX_Vol2/ElementalMagicFX/effects/cast/vfx_fire_cast_01.tscn",
+    "seconds": 1.6,
+    "side": 1.5266250371933
+  },
+  "vfx_fire_projectile_01": {
+    "frames": 48,
+    "grid": [
+      8,
+      6
+    ],
+    "scene": "assets/BinbunVFX_Vol2/ElementalMagicFX/effects/projectile/vfx_fire_projectile_01.tscn",
+    "seconds": 1.6,
+    "side": 2.20512509346008
+  },
+  "vfx_hit_01": {
+    "frames": 48,
+    "grid": [
+      8,
+      6
+    ],
+    "scene": "assets/BinbunVFX_Vol2/StylizedHitFX/effects/hit/vfx_hit_01.tscn",
+    "seconds": 1.6,
+    "side": 1.86587500572205
+  },
+  "vfx_hit_02": {
+    "frames": 48,
+    "grid": [
+      8,
+      6
+    ],
+    "scene": "assets/BinbunVFX_Vol2/StylizedHitFX/effects/hit/vfx_hit_02.tscn",
+    "seconds": 1.6,
+    "side": 2.2899374961853
+  },
+  "vfx_impact_01": {
+    "frames": 48,
+    "grid": [
+      8,
+      6
+    ],
+    "scene": "assets/BinbunVFX_Vol2/StylizedHitFX/effects/impact/vfx_impact_01.tscn",
+    "seconds": 1.6,
+    "side": 5.42799997329712
+  },
+  "vfx_impact_02": {
+    "frames": 48,
+    "grid": [
+      8,
+      6
+    ],
+    "scene": "assets/BinbunVFX_Vol2/StylizedHitFX/effects/impact/vfx_impact_02.tscn",
+    "seconds": 1.6,
+    "side": 3.13806247711182
+  },
+  "vfx_status_shatter": {
+    "frames": 48,
+    "grid": [
+      8,
+      6
+    ],
+    "scene": "assets/BinbunVFX_Vol2/StatusFX/effects/status/vfx_status_shatter.tscn",
+    "seconds": 1.6,
+    "side": 2.54437494277954
+  },
+  "vfx_zap_lightning_01": {
+    "frames": 48,
+    "grid": [
+      8,
+      6
+    ],
+    "scene": "assets/BinbunVFX_Vol2/ElectricFX/effects/zap/vfx_zap_lightning_01.tscn",
+    "seconds": 1.6,
+    "side": 6.41394519805908
+  }
+}

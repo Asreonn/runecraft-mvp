@@ -3,7 +3,7 @@ const Packs := preload("res://scripts/packs.gd")
 const Towers := preload("res://scripts/towers.gd")
 
 func _offer(id := "fixture", size := "mega") -> Dictionary:
-	return {"id": id, "type": "pack", "pack": {"kind": "passive_wild", "size": size, "quality": "rare"}, "price": 80, "currency": "stones", "sold": false}
+	return {"id": id, "type": "pack", "pack": {"kind": "tower_any", "size": size, "quality": "rare"}, "price": 80, "currency": "stones", "sold": false}
 
 func run(g, t) -> void:
 	t.context = "merchants"
@@ -161,8 +161,8 @@ func _corrupt_saves(g, t, valid: Dictionary) -> void:
 		"unknown stock pack kind": func(d): d.merchants.castle.offers[0].pack.kind = "rune",
 		"paid pack kept count": func(d): d.merchants.pending.kept = 2,
 		"paid pack shown count": func(d): d.merchants.pending.options.pop_back(),
-		"paid pack invalid passive": func(d): d.merchants.pending.options[0].tier = 6,
-		"paid pack missing capacity": func(d): d.armory.fill({"passive": "echo", "tier": 1}),
+		"paid pack invalid body": func(d): d.merchants.pending.options[0].grade = 6,
+		"paid pack missing capacity": func(d): d.armory.fill({"tower": "hunter", "grade": 1}),
 	}
 	for label in mutations:
 		var bad: Dictionary = valid.duplicate(true)

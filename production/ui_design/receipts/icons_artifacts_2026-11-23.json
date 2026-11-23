@@ -1,0 +1,227 @@
+{
+ "date": "2026-11-23",
+ "author": "Claude (C12)",
+ "source": "Penpot page '02 Icons', boards 'icon / artifact / <id>' (24x24 components), y=1160; geometry production/ui_design/artifact_glyphs.py",
+ "export": "Board.export({type:'png',scale:2}) via tools/artifact_glyphs_penpot.py export; no local rasterization",
+ "approval": "candidate (no user approval yet)",
+ "files": {
+  "assets/ui/icon_ar_C01.png": "2a13f3c9250a9e19afeab19aa37953d8412c79a581c44812acf51116fda6d355",
+  "assets/ui/icon_ar_C02.png": "75973ddf5aaf881feb225c9c1039dfedeaa6a689e2aebfdc83784a03dd920e88",
+  "assets/ui/icon_ar_C03.png": "da81abc2c59b9cd338ce281b58e9faed1dddbca8ad1d390c1b24824be9564864",
+  "assets/ui/icon_ar_C04.png": "3ca66bc5b6d4c380c6d7afddcbb53ea033725fcda4f842f1b3e10b7ae3a267b3",
+  "assets/ui/icon_ar_R01.png": "411327670f22e898103317e8b13dbd82b78d8dff7c42a502034b8f5ac6dfb1dc",
+  "assets/ui/icon_ar_R02.png": "abf0310a547cca8cddb5c988c51c7e01956a0134e80ac0d5564fd7a43ac593a4",
+  "assets/ui/icon_ar_R03.png": "395498e723c4d956b2c2779bfc398276c0cecba112b5672520343071fa6af354",
+  "assets/ui/icon_ar_R04.png": "4bc51fa88c03181d6da878d41e3b28453705b4807144311ea57cc7b6cf506cdf",
+  "assets/ui/icon_ar_R05.png": "d59510d1ff9b95a714491f6476d60747340528f8abaab5edc348b32ec47f784d",
+  "assets/ui/icon_ar_R06.png": "d8608f1499f00a0361f0ff89295e40afa5c63d4233a7eadc21b623c00f527d27",
+  "assets/ui/icon_ar_R07.png": "2b61249340d4141776e737b6db2eaf761071a0f074cfc35721bc507ada4a344b",
+  "assets/ui/icon_ar_R08.png": "3b482c5548731226b023307f7f9cd2ff7abf0e818b09904feccac36618bcf56d",
+  "assets/ui/icon_ar_E01.png": "3ce2e151158b426d42408996a8a7c18d6bcef7c2c3d11d3ae77ea14baed03a5b",
+  "assets/ui/icon_ar_E02.png": "6166a3b364b605d02af388845b3377abbc434b6a4d8429a6ff387b9f1a340d44",
+  "assets/ui/icon_ar_E03.png": "cae2dfed46e8ffd3dadb44d8518bc083811dae3770ec5cde7a61ed4035158c3f",
+  "assets/ui/icon_ar_E04.png": "ae550ed14a8e25bc97d99809b55820ceb2bc5d83c6f2064e8709c058b8e822ab",
+  "assets/ui/icon_ar_E05.png": "5b90aaa38699851e7cbb3a77daf5f32d823556610aa89fe1b39b7947046eb369",
+  "assets/ui/icon_ar_L01.png": "baac193bcd681689fde613eade9eb3a3fcf133b8ad2abbb278cbf664da20fc06",
+  "assets/ui/icon_ar_L02.png": "ec2a2a451a7c82948993cbedfac6c30485e142597891b924173c01aadb19b97c",
+  "assets/ui/icon_ar_L03.png": "e2bbb43518d4d8933d61f71cddf84423e371c4437e4aeb22cb42a8b2d680adfb",
+  "assets/ui/icon_ar_L04.png": "364bc737b97a417d5cca452ef47f576247ba52158122388423e90578e164eb47",
+  "assets/ui/icon_ar_L05.png": "cab3ee335f1f01ac122cc9b2948096c91f86885de26bda1f9a7f914c26c49e9c",
+  "assets/ui/icon_ar_S01.png": "bacd1fbc4fb8b283828cb7d651026831038baf60f0787775756fb91328a99dd8",
+  "assets/ui/icon_ar_S02.png": "ea3f5f20862563faf875bec2e879bff587a8ad8eb34c60c702cc610e60a76483",
+  "assets/ui/icon_ar_S03.png": "bfb70ab51376df093b039def14061f17bb2d3593c8fa3cda94133ee070a39a0f",
+  "assets/ui/icon_ar_S04.png": "916ec4aa438ab5318d1a675b1168b8ea8d0e2c39c216bf78cc07b4afacf5bf02",
+  "assets/ui/icon_ar_S05.png": "78ebcb274b27d542996be787f968cb58923ccbdc83a32ba9c4b187cd54c1c87d"
+ },
+ "boards": [
+  {
+   "id": "1e889b3a-60b3-8081-8008-fc8898208738",
+   "name": "icon / artifact / C01",
+   "width": 24,
+   "height": 24,
+   "sha256": "2a13f3c9250a9e19afeab19aa37953d8412c79a581c44812acf51116fda6d355"
+  },
+  {
+   "id": "1e889b3a-60b3-8081-8008-fc88990ab732",
+   "name": "icon / artifact / C02",
+   "width": 24,
+   "height": 24,
+   "sha256": "75973ddf5aaf881feb225c9c1039dfedeaa6a689e2aebfdc83784a03dd920e88"
+  },
+  {
+   "id": "1e889b3a-60b3-8081-8008-fc8899c691a5",
+   "name": "icon / artifact / C03",
+   "width": 24,
+   "height": 24,
+   "sha256": "da81abc2c59b9cd338ce281b58e9faed1dddbca8ad1d390c1b24824be9564864"
+  },
+  {
+   "id": "1e889b3a-60b3-8081-8008-fc889c13979d",
+   "name": "icon / artifact / C04",
+   "width": 24,
+   "height": 24,
+   "sha256": "3ca66bc5b6d4c380c6d7afddcbb53ea033725fcda4f842f1b3e10b7ae3a267b3"
+  },
+  {
+   "id": "1e889b3a-60b3-8081-8008-fc889cd0d934",
+   "name": "icon / artifact / R01",
+   "width": 24,
+   "height": 24,
+   "sha256": "411327670f22e898103317e8b13dbd82b78d8dff7c42a502034b8f5ac6dfb1dc"
+  },
+  {
+   "id": "1e889b3a-60b3-8081-8008-fc889e0b0ddc",
+   "name": "icon / artifact / R02",
+   "width": 24,
+   "height": 24,
+   "sha256": "abf0310a547cca8cddb5c988c51c7e01956a0134e80ac0d5564fd7a43ac593a4"
+  },
+  {
+   "id": "1e889b3a-60b3-8081-8008-fc889ec96a08",
+   "name": "icon / artifact / R03",
+   "width": 24,
+   "height": 24,
+   "sha256": "395498e723c4d956b2c2779bfc398276c0cecba112b5672520343071fa6af354"
+  },
+  {
+   "id": "1e889b3a-60b3-8081-8008-fc889fe13d6f",
+   "name": "icon / artifact / R04",
+   "width": 24,
+   "height": 24,
+   "sha256": "4bc51fa88c03181d6da878d41e3b28453705b4807144311ea57cc7b6cf506cdf"
+  },
+  {
+   "id": "1e889b3a-60b3-8081-8008-fc88a09fe6bf",
+   "name": "icon / artifact / R05",
+   "width": 24,
+   "height": 24,
+   "sha256": "d59510d1ff9b95a714491f6476d60747340528f8abaab5edc348b32ec47f784d"
+  },
+  {
+   "id": "1e889b3a-60b3-8081-8008-fc88a1a08b5a",
+   "name": "icon / artifact / R06",
+   "width": 24,
+   "height": 24,
+   "sha256": "d8608f1499f00a0361f0ff89295e40afa5c63d4233a7eadc21b623c00f527d27"
+  },
+  {
+   "id": "1e889b3a-60b3-8081-8008-fc88a24e4d77",
+   "name": "icon / artifact / R07",
+   "width": 24,
+   "height": 24,
+   "sha256": "2b61249340d4141776e737b6db2eaf761071a0f074cfc35721bc507ada4a344b"
+  },
+  {
+   "id": "1e889b3a-60b3-8081-8008-fc88a3d72545",
+   "name": "icon / artifact / R08",
+   "width": 24,
+   "height": 24,
+   "sha256": "3b482c5548731226b023307f7f9cd2ff7abf0e818b09904feccac36618bcf56d"
+  },
+  {
+   "id": "1e889b3a-60b3-8081-8008-fc88a4abec62",
+   "name": "icon / artifact / E01",
+   "width": 24,
+   "height": 24,
+   "sha256": "3ce2e151158b426d42408996a8a7c18d6bcef7c2c3d11d3ae77ea14baed03a5b"
+  },
+  {
+   "id": "1e889b3a-60b3-8081-8008-fc88a5cb535f",
+   "name": "icon / artifact / E02",
+   "width": 24,
+   "height": 24,
+   "sha256": "6166a3b364b605d02af388845b3377abbc434b6a4d8429a6ff387b9f1a340d44"
+  },
+  {
+   "id": "1e889b3a-60b3-8081-8008-fc88a6991e66",
+   "name": "icon / artifact / E03",
+   "width": 24,
+   "height": 24,
+   "sha256": "cae2dfed46e8ffd3dadb44d8518bc083811dae3770ec5cde7a61ed4035158c3f"
+  },
+  {
+   "id": "1e889b3a-60b3-8081-8008-fc88a7b7a64a",
+   "name": "icon / artifact / E04",
+   "width": 24,
+   "height": 24,
+   "sha256": "ae550ed14a8e25bc97d99809b55820ceb2bc5d83c6f2064e8709c058b8e822ab"
+  },
+  {
+   "id": "1e889b3a-60b3-8081-8008-fc88a8820a5b",
+   "name": "icon / artifact / E05",
+   "width": 24,
+   "height": 24,
+   "sha256": "5b90aaa38699851e7cbb3a77daf5f32d823556610aa89fe1b39b7947046eb369"
+  },
+  {
+   "id": "1e889b3a-60b3-8081-8008-fc88a9c8d128",
+   "name": "icon / artifact / L01",
+   "width": 24,
+   "height": 24,
+   "sha256": "baac193bcd681689fde613eade9eb3a3fcf133b8ad2abbb278cbf664da20fc06"
+  },
+  {
+   "id": "1e889b3a-60b3-8081-8008-fc88aa757c9b",
+   "name": "icon / artifact / L02",
+   "width": 24,
+   "height": 24,
+   "sha256": "ec2a2a451a7c82948993cbedfac6c30485e142597891b924173c01aadb19b97c"
+  },
+  {
+   "id": "1e889b3a-60b3-8081-8008-fc88aba6b1dd",
+   "name": "icon / artifact / L03",
+   "width": 24,
+   "height": 24,
+   "sha256": "e2bbb43518d4d8933d61f71cddf84423e371c4437e4aeb22cb42a8b2d680adfb"
+  },
+  {
+   "id": "1e889b3a-60b3-8081-8008-fc88acf66ded",
+   "name": "icon / artifact / L04",
+   "width": 24,
+   "height": 24,
+   "sha256": "364bc737b97a417d5cca452ef47f576247ba52158122388423e90578e164eb47"
+  },
+  {
+   "id": "1e889b3a-60b3-8081-8008-fc88ade4cb6a",
+   "name": "icon / artifact / L05",
+   "width": 24,
+   "height": 24,
+   "sha256": "cab3ee335f1f01ac122cc9b2948096c91f86885de26bda1f9a7f914c26c49e9c"
+  },
+  {
+   "id": "1e889b3a-60b3-8081-8008-fc88af1159d1",
+   "name": "icon / artifact / S01",
+   "width": 24,
+   "height": 24,
+   "sha256": "bacd1fbc4fb8b283828cb7d651026831038baf60f0787775756fb91328a99dd8"
+  },
+  {
+   "id": "1e889b3a-60b3-8081-8008-fc88afd3debf",
+   "name": "icon / artifact / S02",
+   "width": 24,
+   "height": 24,
+   "sha256": "ea3f5f20862563faf875bec2e879bff587a8ad8eb34c60c702cc610e60a76483"
+  },
+  {
+   "id": "1e889b3a-60b3-8081-8008-fc88b1025a0c",
+   "name": "icon / artifact / S03",
+   "width": 24,
+   "height": 24,
+   "sha256": "bfb70ab51376df093b039def14061f17bb2d3593c8fa3cda94133ee070a39a0f"
+  },
+  {
+   "id": "1e889b3a-60b3-8081-8008-fc88b1b3e476",
+   "name": "icon / artifact / S04",
+   "width": 24,
+   "height": 24,
+   "sha256": "916ec4aa438ab5318d1a675b1168b8ea8d0e2c39c216bf78cc07b4afacf5bf02"
+  },
+  {
+   "id": "1e889b3a-60b3-8081-8008-fc88b2aed61c",
+   "name": "icon / artifact / S05",
+   "width": 24,
+   "height": 24,
+   "sha256": "78ebcb274b27d542996be787f968cb58923ccbdc83a32ba9c4b187cd54c1c87d"
+  }
+ ]
+}

@@ -17,7 +17,7 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	pivot_offset = size * 0.5
 	last = get_global_mouse_position()
-	if game != null and game.hud != null and node is Dictionary and (node.has("tower") or node.has("passive")):
+	if game != null and game.hud != null and node is Dictionary and node.has("tower"):
 		game.hud.show_tip(game.hud.tip_for(node), self)
 
 

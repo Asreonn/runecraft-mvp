@@ -19,7 +19,7 @@ func _init(cb = null) -> void:
 	_combat = weakref(cb) if cb != null else null
 
 static func owned(game) -> Array:
-	if game != null and game.get("artifacts") != null: return game.artifacts.ids()
+	if game != null and game.get("artifacts") != null: return preload("res://scripts/meta/spec_artifacts.gd").ordered(game, game.artifacts.ids())   # F7 UA03/UA07
 	if game != null and game.has_meta("test_artifacts"): return game.get_meta("test_artifacts")
 	return []
 
@@ -32,7 +32,10 @@ static func has(game, id: String) -> bool:
 	return id in owned(game)
 
 static func param(game, id: String, key: String, fallback = null):
-	return data().artifacts.get(id, {}).get("params", {}).get(key, fallback) if has(game, id) else fallback
+	if not has(game, id):
+		return fallback
+	var v = data().artifacts.get(id, {}).get("params", {}).get(key, fallback)
+	return preload("res://scripts/meta/spec_artifacts.gd").scale(game, owned(game), id, key, v)       # F7 UA05
 
 func duration(value: float) -> float:
 	return value * float(param(game, "R02", "status_duration_mult", 1.0))
@@ -137,7 +140,7 @@ func graft(o: Dictionary, target, ctx: Dictionary) -> void:
 	var tid := int(ctx.tower)
 	var group := {"ops": [o], "target": target,
 		"pos": ctx.get("artifact_position", target.tile_pos() if target != null else Vector2.ZERO),
-		"ctx": {"tower": tid, "gen": ctx.gen, "power": ctx.power, "status_mult": ctx.get("artifact_status_mult",1.0), "child":ctx.get("artifact_child",false)}}
+		"ctx": {"tower": tid, "gen": ctx.gen, "power": ctx.power, "element": ctx.get("element", ""), "status_mult": ctx.get("artifact_status_mult",1.0), "child":ctx.get("artifact_child",false)}}
 	ctx.artifact_grafts[node] = group
 	var owner = combat.tower_owner(tid)
 	var n := int(owner.artifact_echo_count) if owner != null else int(echo_counts.get(tid, 0))
@@ -153,7 +156,7 @@ func flush(ctx: Dictionary) -> void:
 		if int(ctx.budget.left) <= 0: continue
 		var e = repeat.target
 		if e != null and (not is_instance_valid(e) or not e.alive): continue
-		var c: Dictionary = combat.ctx_new(repeat.ctx.tower, repeat.ctx.gen, ctx.budget, repeat.ctx.power)
+		var c: Dictionary = combat.ctx_new(repeat.ctx.tower, repeat.ctx.gen, ctx.budget, repeat.ctx.power, str(repeat.ctx.get("element", "")))
 		c.artifact_repeat = true
 		c.artifact_status_mult = repeat.ctx.status_mult
 		c.artifact_child = repeat.ctx.child

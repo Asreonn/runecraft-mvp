@@ -1,0 +1,7352 @@
+{
+ "version": 1,
+ "currency": "hrp",
+ "statuses": [
+  "available",
+  "start_open",
+  "scheduled",
+  "planned"
+ ],
+ "bypass_rule": "parents that are not available/start_open/scheduled are bypassed; spec paths never bypass",
+ "totals": {
+  "grace_nodes": 143,
+  "grace_by_status": {
+   "available": 43,
+   "start_open": 6,
+   "scheduled": 6,
+   "planned": 88
+  },
+  "grace_cost_full": 178,
+  "grace_cost_gdd_v1": 183,
+  "grace_cost_available": 55,
+  "grace_cost_scheduled": 4,
+  "grace_cost_planned": 119,
+  "spec_nodes": 202,
+  "spec_scheduled": 64,
+  "spec_planned": 138,
+  "spec_points_full": 357,
+  "spec_points_scheduled": 88,
+  "spec_capacity": 48,
+  "hrp_full": 226,
+  "hrp_spendable_now": 103,
+  "hrp_spendable_after_plan": 107
+ },
+ "nodes": [
+  {
+   "node_id": "D00",
+   "tree": "grace",
+   "content_id": "meta:grace_core",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "parents_all": [],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "feature:meta_menu",
+   "cost_hrp": 0,
+   "note": "F4 · root, always owned"
+  },
+  {
+   "node_id": "D01",
+   "tree": "grace",
+   "content_id": "meta:discovery_archive",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "D00"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "feature:discovery_archive",
+   "cost_hrp": 0,
+   "note": "archive screen not in game"
+  },
+  {
+   "node_id": "D02",
+   "tree": "grace",
+   "content_id": "meta:build_profiles",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "parents_all": [
+     "D00"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "feature:build_profiles",
+   "cost_hrp": 0,
+   "note": "F6"
+  },
+  {
+   "node_id": "D03",
+   "tree": "grace",
+   "content_id": "meta:camp_chronicles",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "D01"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "feature:camp_chronicles",
+   "cost_hrp": 1,
+   "note": "boss archive not in game"
+  },
+  {
+   "node_id": "D04",
+   "tree": "grace",
+   "content_id": "meta:oath_second",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "parents_all": [
+     "D02"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "feature:oath_slots=2",
+   "cost_hrp": 1,
+   "note": "F6"
+  },
+  {
+   "node_id": "D05",
+   "tree": "grace",
+   "content_id": "meta:oath_council",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "parents_all": [
+     "D04"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "feature:oath_slots=all",
+   "cost_hrp": 1,
+   "note": "F6"
+  },
+  {
+   "node_id": "D06",
+   "tree": "grace",
+   "content_id": "meta:artifact_library",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "D01"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "feature:artifact_library",
+   "cost_hrp": 0,
+   "note": ""
+  },
+  {
+   "node_id": "D07",
+   "tree": "grace",
+   "content_id": "meta:run_compare",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "D03"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "feature:run_compare",
+   "cost_hrp": 0,
+   "note": "run record exists (user://runecraft_last_run.json); comparison screen does not"
+  },
+  {
+   "node_id": "D08",
+   "tree": "grace",
+   "content_id": "meta:prep_desk",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "parents_all": [
+     "D05",
+     "D07"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "feature:prep_desk",
+   "cost_hrp": 2,
+   "note": "F5"
+  },
+  {
+   "node_id": "D09",
+   "tree": "grace",
+   "content_id": "meta:strategy_drafts",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "D07"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "feature:strategy_drafts",
+   "cost_hrp": 0,
+   "note": ""
+  },
+  {
+   "node_id": "D10",
+   "tree": "grace",
+   "content_id": "meta:profile_templates",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "parents_all": [
+     "D08"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "feature:profile_templates",
+   "cost_hrp": 0,
+   "note": "F6"
+  },
+  {
+   "node_id": "D11",
+   "tree": "grace",
+   "content_id": "meta:war_atlas",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "D03",
+     "D09"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "feature:war_atlas",
+   "cost_hrp": 2,
+   "note": ""
+  },
+  {
+   "node_id": "D12",
+   "tree": "grace",
+   "content_id": "endgame:curse_atlas_gate",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "D11",
+     "DE05"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "feature:curse_atlas",
+   "cost_hrp": 3,
+   "note": "needs 3-biome victory + Lanet Atlası"
+  },
+  {
+   "node_id": "DR01",
+   "tree": "grace",
+   "content_id": "gate:rune_research",
+   "implementation_status": "available",
+   "dependencies": {
+    "parents_all": [
+     "D00"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.flag:rune_research",
+   "cost_hrp": 1,
+   "note": "branch gate"
+  },
+  {
+   "node_id": "DR02",
+   "tree": "grace",
+   "content_id": "rune_family:poison",
+   "implementation_status": "available",
+   "dependencies": {
+    "parents_all": [
+     "DR01"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.rune_family:poison",
+   "cost_hrp": 1,
+   "note": ""
+  },
+  {
+   "node_id": "DR03",
+   "tree": "grace",
+   "content_id": "rune_family:stone",
+   "implementation_status": "available",
+   "dependencies": {
+    "parents_all": [
+     "DR01"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.rune_family:stone",
+   "cost_hrp": 1,
+   "note": ""
+  },
+  {
+   "node_id": "DR04",
+   "tree": "grace",
+   "content_id": "rune_family:wind",
+   "implementation_status": "available",
+   "dependencies": {
+    "parents_all": [
+     "DR01"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.rune_family:wind",
+   "cost_hrp": 1,
+   "note": "Wind G1-G5 mechanics; existing unlock feeds central merchant / pack / reward pools. Presentation assets remain a host acceptance gate."
+  },
+  {
+   "node_id": "DR05",
+   "tree": "grace",
+   "content_id": "rune_family:blood",
+   "implementation_status": "available",
+   "dependencies": {
+    "parents_all": [
+     "DR02"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.rune_family:blood",
+   "cost_hrp": 1,
+   "note": ""
+  },
+  {
+   "node_id": "DR06",
+   "tree": "grace",
+   "content_id": "rune_family:meteor",
+   "implementation_status": "available",
+   "dependencies": {
+    "parents_all": [
+     "DR03"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.rune_family:meteor",
+   "cost_hrp": 1,
+   "note": ""
+  },
+  {
+   "node_id": "DR07",
+   "tree": "grace",
+   "content_id": "rune_family:field_seal",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DR04"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.rune_family:field_seal",
+   "cost_hrp": 1,
+   "note": "new persistent-field family; volcano is a summon family (DR24)"
+  },
+  {
+   "node_id": "DR08",
+   "tree": "grace",
+   "content_id": "rune_family:shadow",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DR05"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.rune_family:shadow",
+   "cost_hrp": 1,
+   "note": "mark/delay family; mana is its own family (DR23)"
+  },
+  {
+   "node_id": "DR09",
+   "tree": "grace",
+   "content_id": "rune_family:light",
+   "implementation_status": "available",
+   "dependencies": {
+    "parents_all": [
+     "DR06"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.rune_family:light",
+   "cost_hrp": 1,
+   "note": ""
+  },
+  {
+   "node_id": "DR10",
+   "tree": "grace",
+   "content_id": "rune_family:golem+hive",
+   "implementation_status": "available",
+   "dependencies": {
+    "parents_all": [
+     "DR07"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.rune_family:golem,hive",
+   "cost_hrp": 1,
+   "note": ""
+  },
+  {
+   "node_id": "DR11",
+   "tree": "grace",
+   "content_id": "grade:rune_g2",
+   "implementation_status": "start_open",
+   "dependencies": {
+    "parents_all": [
+     "DR01"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.max_rune_grade:2",
+   "cost_hrp": 0,
+   "note": "v1.1: open from start"
+  },
+  {
+   "node_id": "DR12",
+   "tree": "grace",
+   "content_id": "grade:rune_g3",
+   "implementation_status": "start_open",
+   "dependencies": {
+    "parents_all": [
+     "DR11",
+     "D03"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.max_rune_grade:3",
+   "cost_hrp": 0,
+   "note": "v1.1: open from start"
+  },
+  {
+   "node_id": "DR13",
+   "tree": "grace",
+   "content_id": "grade:rune_g4",
+   "implementation_status": "available",
+   "dependencies": {
+    "parents_all": [
+     "DR12"
+    ],
+    "parents_any": [],
+    "links_visual": [
+     "DR06"
+    ],
+    "requirements": [
+     {
+      "stat": "new_families_used_in_combat",
+      "min": 1
+     }
+    ]
+   },
+   "effect_id": "unlock.max_rune_grade:4",
+   "cost_hrp": 2,
+   "note": "new unlock category"
+  },
+  {
+   "node_id": "DR14",
+   "tree": "grace",
+   "content_id": "grade:rune_g5",
+   "implementation_status": "available",
+   "dependencies": {
+    "parents_all": [
+     "DR13"
+    ],
+    "parents_any": [],
+    "links_visual": [
+     "DF18"
+    ],
+    "requirements": [
+     {
+      "stat": "families_used_in_combat",
+      "min": 3
+     },
+     {
+      "stat": "cross_family_crafts",
+      "min": 1
+     }
+    ]
+   },
+   "effect_id": "unlock.max_rune_grade:5",
+   "cost_hrp": 3,
+   "note": "DF18 parent planned → bypassed"
+  },
+  {
+   "node_id": "DR15",
+   "tree": "grace",
+   "content_id": "meta:rune_reward_reroll",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DR11"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "feature:first_rune_reroll",
+   "cost_hrp": 1,
+   "note": ""
+  },
+  {
+   "node_id": "DR16",
+   "tree": "grace",
+   "content_id": "meta:element_focus",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DR15"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "feature:reward_focus_element",
+   "cost_hrp": 1,
+   "note": ""
+  },
+  {
+   "node_id": "DR17",
+   "tree": "grace",
+   "content_id": "meta:mechanic_focus",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DR15"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "feature:reward_focus_mechanic",
+   "cost_hrp": 1,
+   "note": ""
+  },
+  {
+   "node_id": "DR18",
+   "tree": "grace",
+   "content_id": "meta:focus_balance",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DR16",
+     "DR17"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "feature:reward_focus_dual",
+   "cost_hrp": 2,
+   "note": ""
+  },
+  {
+   "node_id": "DR19",
+   "tree": "grace",
+   "content_id": "meta:rune_identity_quests",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DR12"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "feature:rune_quests",
+   "cost_hrp": 1,
+   "note": ""
+  },
+  {
+   "node_id": "DR20",
+   "tree": "grace",
+   "content_id": "meta:rare_rune_encounters",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DR19"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "feature:rare_rune_encounters",
+   "cost_hrp": 2,
+   "note": ""
+  },
+  {
+   "node_id": "DR21",
+   "tree": "grace",
+   "content_id": "meta:twin_origins",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DR08",
+     "DR09"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "feature:twin_origin_quests",
+   "cost_hrp": 2,
+   "note": ""
+  },
+  {
+   "node_id": "DR22",
+   "tree": "grace",
+   "content_id": "meta:ancient_rune_inventory",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DR10",
+     "DR21"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "feature:ancient_rune_category",
+   "cost_hrp": 2,
+   "note": ""
+  },
+  {
+   "node_id": "DR23",
+   "tree": "grace",
+   "content_id": "rune_family:mana",
+   "implementation_status": "available",
+   "dependencies": {
+    "parents_all": [
+     "DR01"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.rune_family:mana",
+   "cost_hrp": 1,
+   "note": "v1.1 added node"
+  },
+  {
+   "node_id": "DR24",
+   "tree": "grace",
+   "content_id": "rune_family:volcano",
+   "implementation_status": "available",
+   "dependencies": {
+    "parents_all": [
+     "DR06"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.rune_family:volcano",
+   "cost_hrp": 1,
+   "note": "v1.1 added node"
+  },
+  {
+   "node_id": "DF01",
+   "tree": "grace",
+   "content_id": "feature:graft_tooltip",
+   "implementation_status": "available",
+   "dependencies": {
+    "parents_all": [
+     "D00"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "none:already_in_game",
+   "cost_hrp": 0,
+   "note": "craft explanation tooltips"
+  },
+  {
+   "node_id": "DF02",
+   "tree": "grace",
+   "content_id": "feature:graft_ledger_rows",
+   "implementation_status": "available",
+   "dependencies": {
+    "parents_all": [
+     "DF01"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "none:already_in_game",
+   "cost_hrp": 0,
+   "note": "damage ledger graft rows"
+  },
+  {
+   "node_id": "DF03",
+   "tree": "grace",
+   "content_id": "craft:graft_depth_2",
+   "implementation_status": "available",
+   "dependencies": {
+    "parents_all": [
+     "DF01"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.max_graft_depth:2",
+   "cost_hrp": 1,
+   "note": ""
+  },
+  {
+   "node_id": "DF04",
+   "tree": "grace",
+   "content_id": "craft:graft_depth_3",
+   "implementation_status": "available",
+   "dependencies": {
+    "parents_all": [
+     "DF03"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.max_graft_depth:3",
+   "cost_hrp": 2,
+   "note": ""
+  },
+  {
+   "node_id": "DF05",
+   "tree": "grace",
+   "content_id": "meta:recipe_book",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DF02"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "feature:recipe_book",
+   "cost_hrp": 0,
+   "note": ""
+  },
+  {
+   "node_id": "DF06",
+   "tree": "grace",
+   "content_id": "craft:compat_map",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DF05"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "feature:compat_map",
+   "cost_hrp": 0,
+   "note": "every graft is valid today (decision 16)"
+  },
+  {
+   "node_id": "DF07",
+   "tree": "grace",
+   "content_id": "craft:catalyst_category",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DF05"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.flag:catalysts",
+   "cost_hrp": 1,
+   "note": "catalysts not in game"
+  },
+  {
+   "node_id": "DF08",
+   "tree": "grace",
+   "content_id": "catalyst:conductive_core",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DF07"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "recipe_group:chain_catalyst",
+   "cost_hrp": 1,
+   "note": ""
+  },
+  {
+   "node_id": "DF09",
+   "tree": "grace",
+   "content_id": "catalyst:continuity_essence",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DF07"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "recipe_group:dot_catalyst",
+   "cost_hrp": 1,
+   "note": ""
+  },
+  {
+   "node_id": "DF10",
+   "tree": "grace",
+   "content_id": "catalyst:resonance_crystal",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DF07"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "recipe_group:status_catalyst",
+   "cost_hrp": 1,
+   "note": ""
+  },
+  {
+   "node_id": "DF11",
+   "tree": "grace",
+   "content_id": "recipe_class:chain_engineering",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DF08",
+     "DR11"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "recipe_group:chain_engineering",
+   "cost_hrp": 2,
+   "note": ""
+  },
+  {
+   "node_id": "DF12",
+   "tree": "grace",
+   "content_id": "recipe_class:periodic_alchemy",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DF09",
+     "DR11"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "recipe_group:periodic_alchemy",
+   "cost_hrp": 2,
+   "note": ""
+  },
+  {
+   "node_id": "DF13",
+   "tree": "grace",
+   "content_id": "recipe_class:element_conversion",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DF10",
+     "DR12"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "recipe_group:element_conversion",
+   "cost_hrp": 2,
+   "note": ""
+  },
+  {
+   "node_id": "DF14",
+   "tree": "grace",
+   "content_id": "craft:safe_bind_preview",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DF06"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "feature:craft_preview",
+   "cost_hrp": 0,
+   "note": "conflicts with the user's 'no craft preview' rule — keep planned until decided"
+  },
+  {
+   "node_id": "DF15",
+   "tree": "grace",
+   "content_id": "feature:nested_graft_view",
+   "implementation_status": "available",
+   "dependencies": {
+    "parents_all": [
+     "DF14"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "none:already_in_game",
+   "cost_hrp": 0,
+   "note": "rune inspector radial tree"
+  },
+  {
+   "node_id": "DF16",
+   "tree": "grace",
+   "content_id": "recipe_class:field_events",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DF06"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "recipe_group:field_enter_exit",
+   "cost_hrp": 1,
+   "note": "M09 infra exists (field_membership.gd), no recipes"
+  },
+  {
+   "node_id": "DF17",
+   "tree": "grace",
+   "content_id": "recipe_class:field_reaction",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DF16",
+     "DF12"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "recipe_group:field_reaction",
+   "cost_hrp": 2,
+   "note": ""
+  },
+  {
+   "node_id": "DF18",
+   "tree": "grace",
+   "content_id": "recipe_class:ancient_bond",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DF04",
+     "DF13"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "recipe_group:ancient_bond",
+   "cost_hrp": 2,
+   "note": ""
+  },
+  {
+   "node_id": "DF19",
+   "tree": "grace",
+   "content_id": "dev:craft_telemetry",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DF15"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "feature:craft_telemetry",
+   "cost_hrp": 0,
+   "note": ""
+  },
+  {
+   "node_id": "DF20",
+   "tree": "grace",
+   "content_id": "meta:alchemy_lab",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DF19",
+     "DF18"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "feature:alchemy_lab",
+   "cost_hrp": 2,
+   "note": ""
+  },
+  {
+   "node_id": "DF21",
+   "tree": "grace",
+   "content_id": "meta:reaction_atlas",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DF11",
+     "DF12"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "feature:reaction_atlas",
+   "cost_hrp": 2,
+   "note": ""
+  },
+  {
+   "node_id": "DF22",
+   "tree": "grace",
+   "content_id": "recipe_class:grand_alchemy",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DF17",
+     "DF21"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "recipe_group:grand_alchemy",
+   "cost_hrp": 3,
+   "note": ""
+  },
+  {
+   "node_id": "DT01",
+   "tree": "grace",
+   "content_id": "meta:tower_schematics",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "D00"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "feature:tower_schematics",
+   "cost_hrp": 0,
+   "note": ""
+  },
+  {
+   "node_id": "DT02",
+   "tree": "grace",
+   "content_id": "body:piercer",
+   "implementation_status": "available",
+   "dependencies": {
+    "parents_all": [
+     "DT01"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.body:piercer",
+   "cost_hrp": 1,
+   "note": "Nişancı → Delici"
+  },
+  {
+   "node_id": "DT03",
+   "tree": "grace",
+   "content_id": "body:trapper+current",
+   "implementation_status": "available",
+   "dependencies": {
+    "parents_all": [
+     "DT01"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.body:trapper,current",
+   "cost_hrp": 1,
+   "note": "Bastion → Tuzakçı, Akıntı"
+  },
+  {
+   "node_id": "DT04",
+   "tree": "grace",
+   "content_id": "body:rhythm",
+   "implementation_status": "available",
+   "dependencies": {
+    "parents_all": [
+     "DT01"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.body:rhythm",
+   "cost_hrp": 1,
+   "note": "Reaktör → Ritim"
+  },
+  {
+   "node_id": "DT05",
+   "tree": "grace",
+   "content_id": "body:marker",
+   "implementation_status": "available",
+   "dependencies": {
+    "parents_all": [
+     "DT02"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.body:marker",
+   "cost_hrp": 1,
+   "note": ""
+  },
+  {
+   "node_id": "DT06",
+   "tree": "grace",
+   "content_id": "body:resonance",
+   "implementation_status": "available",
+   "dependencies": {
+    "parents_all": [
+     "DT03"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.body:resonance",
+   "cost_hrp": 1,
+   "note": "Gözetmen → Rezonans"
+  },
+  {
+   "node_id": "DT07",
+   "tree": "grace",
+   "content_id": "body:bell",
+   "implementation_status": "available",
+   "dependencies": {
+    "parents_all": [
+     "DT04"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.body:bell",
+   "cost_hrp": 1,
+   "note": "İletken → Çan"
+  },
+  {
+   "node_id": "DT08",
+   "tree": "grace",
+   "content_id": "grade:body_g2",
+   "implementation_status": "start_open",
+   "dependencies": {
+    "parents_all": [
+     "DT01"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.max_body_grade:2",
+   "cost_hrp": 0,
+   "note": "v1.1: open from start"
+  },
+  {
+   "node_id": "DT09",
+   "tree": "grace",
+   "content_id": "grade:body_g3",
+   "implementation_status": "start_open",
+   "dependencies": {
+    "parents_all": [
+     "DT08",
+     "DT02"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.max_body_grade:3",
+   "cost_hrp": 0,
+   "note": "v1.1: open from start"
+  },
+  {
+   "node_id": "DT10",
+   "tree": "grace",
+   "content_id": "grade:body_g4",
+   "implementation_status": "available",
+   "dependencies": {
+    "parents_all": [
+     "DT09"
+    ],
+    "parents_any": [],
+    "links_visual": [
+     "DT04"
+    ],
+    "requirements": [
+     {
+      "stat": "bodies_used_in_combat",
+      "min": 3
+     },
+     {
+      "stat": "camp_bosses_defeated",
+      "min": 3
+     }
+    ]
+   },
+   "effect_id": "unlock.max_body_grade:4",
+   "cost_hrp": 2,
+   "note": "new unlock category"
+  },
+  {
+   "node_id": "DT11",
+   "tree": "grace",
+   "content_id": "grade:body_g5",
+   "implementation_status": "available",
+   "dependencies": {
+    "parents_all": [
+     "DT10"
+    ],
+    "parents_any": [],
+    "links_visual": [
+     "DT07"
+    ],
+    "requirements": [
+     {
+      "stat": "bodies_used_in_combat",
+      "min": 5
+     },
+     {
+      "stat": "camp_bosses_defeated",
+      "min": 8
+     }
+    ]
+   },
+   "effect_id": "unlock.max_body_grade:5",
+   "cost_hrp": 3,
+   "note": ""
+  },
+  {
+   "node_id": "DT12",
+   "tree": "grace",
+   "content_id": "rarity:body_rare",
+   "implementation_status": "start_open",
+   "dependencies": {
+    "parents_all": [
+     "DT01"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.rarity:rare",
+   "cost_hrp": 0,
+   "note": "v1.1: start bodies Sekme/Prizma are rare"
+  },
+  {
+   "node_id": "DT13",
+   "tree": "grace",
+   "content_id": "rarity:body_epic",
+   "implementation_status": "start_open",
+   "dependencies": {
+    "parents_all": [
+     "DT12",
+     "DT09"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.rarity:epic",
+   "cost_hrp": 0,
+   "note": "v1.1: current play keeps epic"
+  },
+  {
+   "node_id": "DT14",
+   "tree": "grace",
+   "content_id": "rarity:body_legendary",
+   "implementation_status": "available",
+   "dependencies": {
+    "parents_all": [
+     "DT13",
+     "DT11"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.rarity:legendary",
+   "cost_hrp": 3,
+   "note": "Cellat (executioner) is the legendary body"
+  },
+  {
+   "node_id": "DT15",
+   "tree": "grace",
+   "content_id": "feature:targeting_policies",
+   "implementation_status": "available",
+   "dependencies": {
+    "parents_all": [
+     "DT02"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.flag:targeting_policies",
+   "cost_hrp": 1,
+   "note": "F7 · per-tower selector first/last/strongest/weakest (scripts/targeting.gd)"
+  },
+  {
+   "node_id": "DT16",
+   "tree": "grace",
+   "content_id": "feature:range_preview",
+   "implementation_status": "available",
+   "dependencies": {
+    "parents_all": [
+     "DT03"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "none:already_in_game",
+   "cost_hrp": 0,
+   "note": "placement range cells"
+  },
+  {
+   "node_id": "DT17",
+   "tree": "grace",
+   "content_id": "feature:damage_panel",
+   "implementation_status": "available",
+   "dependencies": {
+    "parents_all": [
+     "DT04"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "none:already_in_game",
+   "cost_hrp": 0,
+   "note": "damage ledger panels"
+  },
+  {
+   "node_id": "DT18",
+   "tree": "grace",
+   "content_id": "meta:twin_tower_projects",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DT05",
+     "DT06"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "feature:twin_tower_cards",
+   "cost_hrp": 2,
+   "note": ""
+  },
+  {
+   "node_id": "DT19",
+   "tree": "grace",
+   "content_id": "meta:legendary_architecture_log",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DT07",
+     "DT14"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "feature:legendary_log",
+   "cost_hrp": 2,
+   "note": ""
+  },
+  {
+   "node_id": "DT20",
+   "tree": "grace",
+   "content_id": "body:harvest",
+   "implementation_status": "available",
+   "dependencies": {
+    "parents_all": [
+     "DT04"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.body:harvest",
+   "cost_hrp": 1,
+   "note": "v1.1 added node"
+  },
+  {
+   "node_id": "DT21",
+   "tree": "grace",
+   "content_id": "body:disruptor",
+   "implementation_status": "available",
+   "dependencies": {
+    "parents_all": [
+     "DT05"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.body:disruptor",
+   "cost_hrp": 1,
+   "note": "v1.1 added node"
+  },
+  {
+   "node_id": "DM01",
+   "tree": "grace",
+   "content_id": "meta:trade_registry",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "D00"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "feature:trade_registry",
+   "cost_hrp": 0,
+   "note": ""
+  },
+  {
+   "node_id": "DM02",
+   "tree": "grace",
+   "content_id": "merchant_products:castle_stall",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DM01"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.products:castle_new",
+   "cost_hrp": 1,
+   "note": "castle stall exists; new products do not"
+  },
+  {
+   "node_id": "DM03",
+   "tree": "grace",
+   "content_id": "merchant_products:rune_trader",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DM01"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.products:traveling_events",
+   "cost_hrp": 1,
+   "note": ""
+  },
+  {
+   "node_id": "DM04",
+   "tree": "grace",
+   "content_id": "merchant_products:tower_architect",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DM01"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.products:charm_pool",
+   "cost_hrp": 1,
+   "note": "GDD 'charm_seller' = tower_architect; passive pool removed in VN3-2b"
+  },
+  {
+   "node_id": "DM05",
+   "tree": "grace",
+   "content_id": "merchant_products:gambler",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DM01"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.products:fourth_guild",
+   "cost_hrp": 1,
+   "note": ""
+  },
+  {
+   "node_id": "DM06",
+   "tree": "grace",
+   "content_id": "merchant_products:rune_market",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DM02"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.products:rune_tagged",
+   "cost_hrp": 1,
+   "note": ""
+  },
+  {
+   "node_id": "DM07",
+   "tree": "grace",
+   "content_id": "merchant_products:tower_fair",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DM03"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.products:body_combos",
+   "cost_hrp": 1,
+   "note": ""
+  },
+  {
+   "node_id": "DM08",
+   "tree": "grace",
+   "content_id": "merchant:relic_dealer",
+   "implementation_status": "available",
+   "dependencies": {
+    "parents_all": [
+     "DM04"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.flag:merchant_relic_dealer",
+   "cost_hrp": 1,
+   "note": "relic dealer exists; needs DA01 too"
+  },
+  {
+   "node_id": "DM09",
+   "tree": "grace",
+   "content_id": "merchant_products:materials",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DM05"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.products:catalysts",
+   "cost_hrp": 1,
+   "note": ""
+  },
+  {
+   "node_id": "DM10",
+   "tree": "grace",
+   "content_id": "merchant_weights:rare",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DM06"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.odds_bonus:merchant_rare",
+   "cost_hrp": 1,
+   "note": "rare already in pools; extra weight needs measurement"
+  },
+  {
+   "node_id": "DM11",
+   "tree": "grace",
+   "content_id": "merchant_products:epic_auction",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DM10",
+     "DT13"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.products:epic_auction",
+   "cost_hrp": 2,
+   "note": ""
+  },
+  {
+   "node_id": "DM12",
+   "tree": "grace",
+   "content_id": "merchant:legendary_broker",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DM11",
+     "DT14"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.products:legendary_broker",
+   "cost_hrp": 2,
+   "note": ""
+  },
+  {
+   "node_id": "DM13",
+   "tree": "grace",
+   "content_id": "merchant_products:order_board",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DM07"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.products:contracts",
+   "cost_hrp": 1,
+   "note": ""
+  },
+  {
+   "node_id": "DM14",
+   "tree": "grace",
+   "content_id": "merchant_products:collection",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DM08",
+     "DA09"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.products:artifact_sets",
+   "cost_hrp": 2,
+   "note": ""
+  },
+  {
+   "node_id": "DM15",
+   "tree": "grace",
+   "content_id": "merchant_products:master_supplier",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DM09",
+     "DF07"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.products:catalyst_packs",
+   "cost_hrp": 2,
+   "note": ""
+  },
+  {
+   "node_id": "DM16",
+   "tree": "grace",
+   "content_id": "merchant_events:black_market",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DM12",
+     "DM15"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.products:black_market",
+   "cost_hrp": 3,
+   "note": ""
+  },
+  {
+   "node_id": "DS01",
+   "tree": "grace",
+   "content_id": "meta:exploration_log",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "D00"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "feature:exploration_log",
+   "cost_hrp": 0,
+   "note": ""
+  },
+  {
+   "node_id": "DS02",
+   "tree": "grace",
+   "content_id": "poi_cards:tribe",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DS01"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.poi_cards:tribe_alt",
+   "cost_hrp": 1,
+   "note": "Göçebe Kabile = tribe"
+  },
+  {
+   "node_id": "DS03",
+   "tree": "grace",
+   "content_id": "poi_cards:altar",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DS01"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.poi_cards:altar_alt",
+   "cost_hrp": 1,
+   "note": "Kadim Sunak = altar"
+  },
+  {
+   "node_id": "DS04",
+   "tree": "grace",
+   "content_id": "poi_cards:caravan",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DS01"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.poi_cards:caravan_alt",
+   "cost_hrp": 1,
+   "note": "Terk Edilmiş Kervan = caravan"
+  },
+  {
+   "node_id": "DS05",
+   "tree": "grace",
+   "content_id": "poi_cards:cave",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DS01"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.poi_cards:cave_alt",
+   "cost_hrp": 1,
+   "note": "Gizemli Mağara = cave (10-floor rule kept)"
+  },
+  {
+   "node_id": "DS06",
+   "tree": "grace",
+   "content_id": "poi_cards:runestone",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DS01"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.poi_cards:runestone_alt",
+   "cost_hrp": 1,
+   "note": "Kutsal Rün Taşı = runestone"
+  },
+  {
+   "node_id": "DS07",
+   "tree": "grace",
+   "content_id": "poi:lookout",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DS02"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.poi:lookout",
+   "cost_hrp": 1,
+   "note": ""
+  },
+  {
+   "node_id": "DS08",
+   "tree": "grace",
+   "content_id": "poi:forgotten_forge",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DS03"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.poi:forge",
+   "cost_hrp": 1,
+   "note": ""
+  },
+  {
+   "node_id": "DS09",
+   "tree": "grace",
+   "content_id": "poi:ruin_tomb",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DS04"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.poi:ruin_tomb",
+   "cost_hrp": 1,
+   "note": ""
+  },
+  {
+   "node_id": "DS10",
+   "tree": "grace",
+   "content_id": "poi_cards:cave_rooms",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DS05"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.poi_cards:cave_rooms",
+   "cost_hrp": 1,
+   "note": ""
+  },
+  {
+   "node_id": "DS11",
+   "tree": "grace",
+   "content_id": "poi:cursed_inscription",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DS06"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.poi:cursed_inscription",
+   "cost_hrp": 1,
+   "note": ""
+  },
+  {
+   "node_id": "DS12",
+   "tree": "grace",
+   "content_id": "events:tracker_chain",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DS07",
+     "DS09"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.events:tracker",
+   "cost_hrp": 2,
+   "note": ""
+  },
+  {
+   "node_id": "DS13",
+   "tree": "grace",
+   "content_id": "poi:travel_forge",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DS08",
+     "DF07"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.poi:travel_forge",
+   "cost_hrp": 2,
+   "note": ""
+  },
+  {
+   "node_id": "DS14",
+   "tree": "grace",
+   "content_id": "events:ancient_passage",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DS10",
+     "DS11"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.events:passage",
+   "cost_hrp": 2,
+   "note": ""
+  },
+  {
+   "node_id": "DS15",
+   "tree": "grace",
+   "content_id": "poi:treasure_guard",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DS09"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.poi:treasure_guard",
+   "cost_hrp": 1,
+   "note": ""
+  },
+  {
+   "node_id": "DS16",
+   "tree": "grace",
+   "content_id": "poi:caravan_station",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DS02",
+     "DM03"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.poi:caravan_station",
+   "cost_hrp": 1,
+   "note": ""
+  },
+  {
+   "node_id": "DS17",
+   "tree": "grace",
+   "content_id": "events:sealed_research",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DS12",
+     "DS13"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.events:sealed_research",
+   "cost_hrp": 2,
+   "note": ""
+  },
+  {
+   "node_id": "DS18",
+   "tree": "grace",
+   "content_id": "events:lost_kingdom",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DS14",
+     "DS15"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.events:lost_kingdom",
+   "cost_hrp": 2,
+   "note": ""
+  },
+  {
+   "node_id": "DS19",
+   "tree": "grace",
+   "content_id": "poi:holy_gates",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DS17",
+     "DS18"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.poi:holy_gates",
+   "cost_hrp": 3,
+   "note": ""
+  },
+  {
+   "node_id": "DA01",
+   "tree": "grace",
+   "content_id": "artifacts:common",
+   "implementation_status": "available",
+   "dependencies": {
+    "parents_all": [
+     "D00",
+     "D03"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.artifacts:common",
+   "cost_hrp": 2,
+   "note": "offers appear once a slot exists (DA02)"
+  },
+  {
+   "node_id": "DA02",
+   "tree": "grace",
+   "content_id": "artifact_slots:2",
+   "implementation_status": "available",
+   "dependencies": {
+    "parents_all": [
+     "DA01"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.artifact_slots:2",
+   "cost_hrp": 1,
+   "note": "new unlock category"
+  },
+  {
+   "node_id": "DA03",
+   "tree": "grace",
+   "content_id": "artifact_slots:3",
+   "implementation_status": "available",
+   "dependencies": {
+    "parents_all": [
+     "DA02"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.artifact_slots:3",
+   "cost_hrp": 1,
+   "note": ""
+  },
+  {
+   "node_id": "DA04",
+   "tree": "grace",
+   "content_id": "artifact_slots:4",
+   "implementation_status": "available",
+   "dependencies": {
+    "parents_all": [
+     "DA03"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.artifact_slots:4",
+   "cost_hrp": 1,
+   "note": ""
+  },
+  {
+   "node_id": "DA05",
+   "tree": "grace",
+   "content_id": "artifact_slots:5",
+   "implementation_status": "available",
+   "dependencies": {
+    "parents_all": [
+     "DA04"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.artifact_slots:5",
+   "cost_hrp": 2,
+   "note": ""
+  },
+  {
+   "node_id": "DA06",
+   "tree": "grace",
+   "content_id": "artifact_slots:6",
+   "implementation_status": "available",
+   "dependencies": {
+    "parents_all": [
+     "DA05"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.artifact_slots:6",
+   "cost_hrp": 2,
+   "note": ""
+  },
+  {
+   "node_id": "DA07",
+   "tree": "grace",
+   "content_id": "artifact_slots:7",
+   "implementation_status": "available",
+   "dependencies": {
+    "parents_all": [
+     "DA06"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.artifact_slots:7",
+   "cost_hrp": 2,
+   "note": ""
+  },
+  {
+   "node_id": "DA08",
+   "tree": "grace",
+   "content_id": "artifact_slots:8",
+   "implementation_status": "available",
+   "dependencies": {
+    "parents_all": [
+     "DA07"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.artifact_slots:8",
+   "cost_hrp": 2,
+   "note": ""
+  },
+  {
+   "node_id": "DA09",
+   "tree": "grace",
+   "content_id": "artifact_families:tags",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DA01"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.flag:artifact_families",
+   "cost_hrp": 1,
+   "note": "27 artifacts carry kind combat/economy/simple, not the GDD themes"
+  },
+  {
+   "node_id": "DA10",
+   "tree": "grace",
+   "content_id": "artifact_family:defense",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DA09"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.artifact_family:defense",
+   "cost_hrp": 1,
+   "note": ""
+  },
+  {
+   "node_id": "DA11",
+   "tree": "grace",
+   "content_id": "artifact_family:alchemy",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DA09"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.artifact_family:alchemy",
+   "cost_hrp": 1,
+   "note": ""
+  },
+  {
+   "node_id": "DA12",
+   "tree": "grace",
+   "content_id": "artifact_family:trade",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DA09"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.artifact_family:trade",
+   "cost_hrp": 1,
+   "note": ""
+  },
+  {
+   "node_id": "DA13",
+   "tree": "grace",
+   "content_id": "artifact_family:exploration",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DA09"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.artifact_family:exploration",
+   "cost_hrp": 1,
+   "note": ""
+  },
+  {
+   "node_id": "DA14",
+   "tree": "grace",
+   "content_id": "artifacts:rare",
+   "implementation_status": "available",
+   "dependencies": {
+    "parents_all": [
+     "DA10"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.artifact_rarity:rare",
+   "cost_hrp": 1,
+   "note": "10 rare artifacts"
+  },
+  {
+   "node_id": "DA15",
+   "tree": "grace",
+   "content_id": "artifacts:epic",
+   "implementation_status": "available",
+   "dependencies": {
+    "parents_all": [
+     "DA14",
+     "DA11"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.artifact_rarity:epic",
+   "cost_hrp": 2,
+   "note": "5 epic"
+  },
+  {
+   "node_id": "DA16",
+   "tree": "grace",
+   "content_id": "artifacts:legendary",
+   "implementation_status": "available",
+   "dependencies": {
+    "parents_all": [
+     "DA15",
+     "DA08"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.artifact_rarity:legendary",
+   "cost_hrp": 3,
+   "note": "5 legendary"
+  },
+  {
+   "node_id": "DA17",
+   "tree": "grace",
+   "content_id": "artifact_sets:stories",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DA12",
+     "DA13"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.flag:artifact_sets",
+   "cost_hrp": 2,
+   "note": ""
+  },
+  {
+   "node_id": "DA18",
+   "tree": "grace",
+   "content_id": "artifacts:gods_legacy",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DA17",
+     "DA16"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.flag:gods_legacy",
+   "cost_hrp": 2,
+   "note": ""
+  },
+  {
+   "node_id": "DE01",
+   "tree": "grace",
+   "content_id": "endgame:de01",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "D03"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.endgame:de01",
+   "cost_hrp": 1,
+   "note": ""
+  },
+  {
+   "node_id": "DE02",
+   "tree": "grace",
+   "content_id": "endgame:de02",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DE01",
+     "DS12"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.endgame:de02",
+   "cost_hrp": 2,
+   "note": ""
+  },
+  {
+   "node_id": "DE03",
+   "tree": "grace",
+   "content_id": "endgame:de03",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DE01",
+     "DR12"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.endgame:de03",
+   "cost_hrp": 2,
+   "note": ""
+  },
+  {
+   "node_id": "DE04",
+   "tree": "grace",
+   "content_id": "endgame:de04",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DE03",
+     "DT09"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.endgame:de04",
+   "cost_hrp": 2,
+   "note": ""
+  },
+  {
+   "node_id": "DE05",
+   "tree": "grace",
+   "content_id": "endgame:de05",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DE04",
+     "DA01"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.endgame:de05",
+   "cost_hrp": 2,
+   "note": ""
+  },
+  {
+   "node_id": "DE06",
+   "tree": "grace",
+   "content_id": "endgame:de06",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "D12"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.endgame:de06",
+   "cost_hrp": 1,
+   "note": ""
+  },
+  {
+   "node_id": "DE07",
+   "tree": "grace",
+   "content_id": "endgame:de07",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DE06"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.endgame:de07",
+   "cost_hrp": 2,
+   "note": ""
+  },
+  {
+   "node_id": "DE08",
+   "tree": "grace",
+   "content_id": "endgame:de08",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DE06"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.endgame:de08",
+   "cost_hrp": 2,
+   "note": ""
+  },
+  {
+   "node_id": "DE09",
+   "tree": "grace",
+   "content_id": "endgame:de09",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DE07",
+     "DE08"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.endgame:de09",
+   "cost_hrp": 2,
+   "note": ""
+  },
+  {
+   "node_id": "DE10",
+   "tree": "grace",
+   "content_id": "endgame:de10",
+   "implementation_status": "planned",
+   "dependencies": {
+    "parents_all": [
+     "DE09",
+     "DS19"
+    ],
+    "parents_any": [],
+    "links_visual": [],
+    "requirements": []
+   },
+   "effect_id": "unlock.endgame:de10",
+   "cost_hrp": 3,
+   "note": ""
+  },
+  {
+   "node_id": "U00",
+   "tree": "specialization",
+   "content_id": "spec:u00",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "spec:hub",
+   "params": {},
+   "trigger": "always",
+   "limit": "1 point; lets a profile cross into other sectors",
+   "test": "graph: cross-sector path needs U00",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Seçili başlangıç bölgesinden başka bir uzmanlık sektörüne geçiş hakkı verir; ilk çapraz uzmanlık olayının hedef önceliğini değiştirme seçeneği sunar."
+  },
+  {
+   "node_id": "U01",
+   "tree": "specialization",
+   "content_id": "spec:u01",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "U00"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": [
+     "D00"
+    ]
+   },
+   "effect_id": "spec:origin_rune",
+   "params": {},
+   "trigger": "oath",
+   "limit": "free only for oath_rune",
+   "test": "profile: origin cost 0",
+   "cost_points": 0,
+   "type": "origin",
+   "exclusive_group": "",
+   "intent_tr": "Rün yemini seçilince burası ücretsiz başlangıç kökü olur; bir başlangıç rünü seçimi koşu kuralındadır."
+  },
+  {
+   "node_id": "U02",
+   "tree": "specialization",
+   "content_id": "spec:u02",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "U00"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": [
+     "D04"
+    ]
+   },
+   "effect_id": "spec:origin_tower",
+   "params": {},
+   "trigger": "oath",
+   "limit": "free only for oath_tower; gate D04",
+   "test": "profile",
+   "cost_points": 0,
+   "type": "origin",
+   "exclusive_group": "",
+   "intent_tr": "Kule yemini için ücretsiz başlangıç kökü; erken kule kurulum avantajı yemin kuralındadır."
+  },
+  {
+   "node_id": "U03",
+   "tree": "specialization",
+   "content_id": "spec:u03",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "U00"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": [
+     "D04"
+    ]
+   },
+   "effect_id": "spec:origin_merchant",
+   "params": {},
+   "trigger": "oath",
+   "limit": "free only for oath_merchant; gate D04",
+   "test": "profile",
+   "cost_points": 0,
+   "type": "origin",
+   "exclusive_group": "",
+   "intent_tr": "Tüccar yemini için ücretsiz başlangıç kökü; erken teklif avantajı yemin kuralındadır."
+  },
+  {
+   "node_id": "U04",
+   "tree": "specialization",
+   "content_id": "spec:u04",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "U00"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": [
+     "D05"
+    ]
+   },
+   "effect_id": "spec:origin_explorer",
+   "params": {},
+   "trigger": "oath",
+   "limit": "free only for oath_explorer; gate D05",
+   "test": "profile",
+   "cost_points": 0,
+   "type": "origin",
+   "exclusive_group": "",
+   "intent_tr": "Keşif yemini için ücretsiz başlangıç kökü; kısmi keşif bilgisi yemin kuralındadır."
+  },
+  {
+   "node_id": "U05",
+   "tree": "specialization",
+   "content_id": "spec:u05",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "U00"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": [
+     "D05",
+     "DA01"
+    ]
+   },
+   "effect_id": "spec:origin_artifact",
+   "params": {},
+   "trigger": "oath",
+   "limit": "free only for oath_artifact; gate D05+DA01",
+   "test": "profile",
+   "cost_points": 0,
+   "type": "origin",
+   "exclusive_group": "",
+   "intent_tr": "Eser yemini için ücretsiz başlangıç kökü; artifact kilidi açılmadan kullanılamaz."
+  },
+  {
+   "node_id": "U06",
+   "tree": "specialization",
+   "content_id": "spec:u06",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "U00"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "target.run_default",
+   "params": {},
+   "trigger": "run start",
+   "limit": "one default policy per run, applied to new towers",
+   "test": "new tower uses the run default",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "İlk karşılaşmadan sonra bir kere hedef önceliği stratejisi seçebilme; sonraki dalgalarda bu strateji varsayılan olur."
+  },
+  {
+   "node_id": "U07",
+   "tree": "specialization",
+   "content_id": "spec:u07",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "U06"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:u07",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Yaklaşan kampın daha önce öğrenilmiş baskın düşman rolüne göre ilk kule hedefleme ayarını otomatik önerip seçme."
+  },
+  {
+   "node_id": "U08",
+   "tree": "specialization",
+   "content_id": "spec:u08",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "U07"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:u08",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Önceki kayıp türünü (kaleye kaçan, elit, sürü) seçip ilk savunma dalgasında buna karşı tekil hazırlık modu alma."
+  },
+  {
+   "node_id": "U09",
+   "tree": "specialization",
+   "content_id": "spec:u09",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "U00"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "target.two_lines",
+   "params": {
+    "inner_tiles": 4
+   },
+   "trigger": "tower placed",
+   "limit": "towers ≤4 tiles from the castle default to 'first', others to 'last'",
+   "test": "policy by distance",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "İlk kule kurulduğunda kalenin ön veya arka savunma hattını öncelik olarak seçer; o koşu ilk dalga hedef politikası buna göre başlar."
+  },
+  {
+   "node_id": "U10",
+   "tree": "specialization",
+   "content_id": "spec:u10",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "U09"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:u10",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Birden çok tür düşmanın aynı anda saldırdığı anlarda hedefleme politikasını geçici yeniden düzenleme hakkı sağlar."
+  },
+  {
+   "node_id": "U11",
+   "tree": "specialization",
+   "content_id": "spec:u11",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "U07",
+     "U09"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "target.bulk_change",
+   "params": {},
+   "trigger": "build phase",
+   "limit": "once per build phase, all selected towers",
+   "test": "bulk set only between waves",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Bir dalga öncesi seçili kulelerin hedef öncelik setini bir defa topluca değiştirme; savaş devam ederken spam yok."
+  },
+  {
+   "node_id": "UF01",
+   "tree": "specialization",
+   "content_id": "spec:uf01",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "U01"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "burn.heat_mark",
+   "params": {
+    "mark_s": 2.0,
+    "fire_hit": 1.1,
+    "per_target_cd_s": 4.0
+   },
+   "trigger": "burning enemy enters a field",
+   "limit": "once per target per 4 s",
+   "test": "heat mark then +10% fire hit",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Yanma süresi bitmeden hedef başka bir alan etkisine girerse kayıtta bir ısı izi işaretler; tek hedef başına sınırlıdır."
+  },
+  {
+   "node_id": "UF02",
+   "tree": "specialization",
+   "content_id": "spec:uf02",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "UF01"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "burn.ember_strike",
+   "params": {
+    "hit": 1.15
+   },
+   "trigger": "fire hit on a burning target",
+   "limit": "no refresh of duration from that hit",
+   "test": "hit ratio on burning target",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Yanmakta olan hedefe yapılan ateş vuruşları süre uzatmak yerine ilk darbeye kısa bir etki penceresi bırakır."
+  },
+  {
+   "node_id": "UF03",
+   "tree": "specialization",
+   "content_id": "spec:uf03",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "UF01"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "burn.keep_strongest",
+   "params": {},
+   "trigger": "second burn source on a target",
+   "limit": "the stronger dps record stays",
+   "test": "two towers, strongest kept",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Yanma uygulayan kule, aynı anda birden çok yanma kaynağı varsa en yeni yerine en güçlü kaynak kaydını korur."
+  },
+  {
+   "node_id": "UF04",
+   "tree": "specialization",
+   "content_id": "spec:uf04",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "UF02"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "burn.ash_trail",
+   "params": {
+    "dur_s": 1.5,
+    "dps_frac": 0.3
+   },
+   "trigger": "Fire Trail piece expires",
+   "limit": "only fire_trail; ash cannot leave ash",
+   "test": "ash strip damage",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Mevcut Ateş İzi yeteneği varsa, iz süresi bitiminde kısa bir kül izi bırakır; diğer ateş alanlarını değiştirmez."
+  },
+  {
+   "node_id": "UF05",
+   "tree": "specialization",
+   "content_id": "spec:uf05",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "UF03"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "burn.first_ignition",
+   "params": {
+    "dur": 1.4,
+    "fresh_s": 5.0
+   },
+   "trigger": "burn on a target not burning for 5 s",
+   "limit": "",
+   "test": "duration ratio",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Uzun süre yanmamış hedefe uygulanan ilk yanma ile mevcut yanmayı yenilemek farklı işlenir; ilkine öncelik verilir."
+  },
+  {
+   "node_id": "UF06",
+   "tree": "specialization",
+   "content_id": "spec:uf06",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UF03",
+     "UF04"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:uf06",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Bir hedefin yanma alanını terk etmesi, o alandaki en yakın düşmana bir defalık kıvılcım etkisi taşır."
+  },
+  {
+   "node_id": "UF07",
+   "tree": "specialization",
+   "content_id": "spec:uf07",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "UF04"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "burn.ash_crown",
+   "params": {
+    "radius_tiles": 1.0,
+    "dur_s": 2.0,
+    "fire_taken": 1.1
+   },
+   "trigger": "enemy dies while burning",
+   "limit": "no death chain",
+   "test": "fire taken inside crown",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Yanma altında ölen düşmanın pozisyonu kısa süreli çizimle işaretlenir; tekil ölüm tetikleyicisi yeniden ölüm olayı doğurmaz."
+  },
+  {
+   "node_id": "UF08",
+   "tree": "specialization",
+   "content_id": "spec:uf08",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UF06"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:uf08",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Aynı hedefte buz/soğuk mekanizması görüldüğünde, iki mekanikten yalnız birine öncelik veren geçiş seçeneği açar."
+  },
+  {
+   "node_id": "UF09",
+   "tree": "specialization",
+   "content_id": "spec:uf09",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "UF07",
+     "UF08"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "burn.flame_wave",
+   "params": {
+    "ignites": 4,
+    "window_s": 3.0,
+    "trail_radius": 1.5,
+    "cd_s": 6.0
+   },
+   "trigger": "tower ignites 4 enemies in 3 s",
+   "limit": "6 s cooldown",
+   "test": "next trail wider",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Aynı kule yakın sürede çok sayıda farklı hedefi tutuşturduğunda sonraki ateş izi bir defa genişler."
+  },
+  {
+   "node_id": "UF10",
+   "tree": "specialization",
+   "content_id": "spec:uf10",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "UF09"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "burn.ash_legacy",
+   "params": {
+    "radius_tiles": 1.0,
+    "dur_s": 2.0,
+    "dps_frac": 0.4,
+    "first_fire_hit": 0.8
+   },
+   "trigger": "burn kill",
+   "limit": "keystone; first direct fire hit per target ×0.8",
+   "test": "ash area + weaker opener",
+   "cost_points": 3,
+   "type": "keystone",
+   "exclusive_group": "",
+   "intent_tr": "Yanmayla öldürülen düşmanlar kısa bir kül alanı bırakabilir; buna karşılık kulelerin ilk doğrudan ateş vuruşu zayıflar."
+  },
+  {
+   "node_id": "UF11",
+   "tree": "specialization",
+   "content_id": "spec:uf11",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [],
+    "requires_active_all": [
+     "UF08",
+     "UC14"
+    ],
+    "required_discovery_all": [
+     "DF13"
+    ]
+   },
+   "effect_id": "planned:uf11",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 3,
+   "type": "keystone",
+   "exclusive_group": "",
+   "intent_tr": "Ateş hasarının bir bölümü soğuk hasara dönüşür; yanma odaklı güç azalır. Hasar dönüşümü tek başına Üşütme/Donma uygulamaz."
+  },
+  {
+   "node_id": "UF12",
+   "tree": "specialization",
+   "content_id": "spec:uf12",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UF09",
+     "UF11"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:uf12",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Ateş kullanan kuleler son tutuşturdukları konuma kısa süre öncelik tanır; hedef yoksa normal davranışa döner."
+  },
+  {
+   "node_id": "UI01",
+   "tree": "specialization",
+   "content_id": "spec:ui01",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "U01"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:ui01",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Üşütme biriktirmeyi hedefin hızını düşürme veya freeze eşiğine ulaşma şeklinde önceliklendirme; iki hedef aynı anda ücretsiz güçlenmez."
+  },
+  {
+   "node_id": "UI02",
+   "tree": "specialization",
+   "content_id": "spec:ui02",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UI01"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:ui02",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Kule menzilinin dışına çıkan dondurulmuş hedef için son bir kontrol penceresi tanımlar; yeni dondurma üretmez."
+  },
+  {
+   "node_id": "UI03",
+   "tree": "specialization",
+   "content_id": "spec:ui03",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UI01"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:ui03",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Bir hedefin Üşütme durumu kalkınca kısa süre yeniden Üşütme alabilen hedef işareti kalır; eski yığın geri verilmez."
+  },
+  {
+   "node_id": "UI04",
+   "tree": "specialization",
+   "content_id": "spec:ui04",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UI02"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:ui04",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Bir freeze olayı gerçekleştiğinde yakındaki en fazla iki düşmana zayıf Üşütme yayılır; ikinci yayılım kök olayı oluşturmaz."
+  },
+  {
+   "node_id": "UI05",
+   "tree": "specialization",
+   "content_id": "spec:ui05",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UI03"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:ui05",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Donma çözülürken hedef yeni bir hız kontrolüne girerse o durum daha kolay tanınır; otomatik freeze üretmez."
+  },
+  {
+   "node_id": "UI06",
+   "tree": "specialization",
+   "content_id": "spec:ui06",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UI04"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:ui06",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Büyük düşmanlar freeze'den çıktıklarında tamamen normal yerine kısa bir kontrollü yavaş geçiş yaşar."
+  },
+  {
+   "node_id": "UI07",
+   "tree": "specialization",
+   "content_id": "spec:ui07",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UI05"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:ui07",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Aynı hedefe aralıksız freeze denemesi yapan kuleler yeni hedefe öncelik verebilir."
+  },
+  {
+   "node_id": "UI08",
+   "tree": "specialization",
+   "content_id": "spec:ui08",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UI06",
+     "UI07"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:ui08",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Kale yakınındaki kısa süreli freeze, hedefin ilerleyişini durduran son savunma etkisi kazanır; aynı hedefte bekleme süresi."
+  },
+  {
+   "node_id": "UI09",
+   "tree": "specialization",
+   "content_id": "spec:ui09",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UI08"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:ui09",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Bir hedef çözüldükten hemen sonra yeniden donarsa tekrar donma yerine güçlendirilmiş Üşütme uygulama tercihi."
+  },
+  {
+   "node_id": "UI10",
+   "tree": "specialization",
+   "content_id": "spec:ui10",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UI09"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:ui10",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 3,
+   "type": "keystone",
+   "exclusive_group": "cold_doctrine",
+   "intent_tr": "Donma süresi/kontrol kapasitesi artar; donmuş hedefe doğrudan zarar veren rünlerin etkinliği azalır."
+  },
+  {
+   "node_id": "UI11",
+   "tree": "specialization",
+   "content_id": "spec:ui11",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [],
+    "requires_active_all": [
+     "UI08",
+     "UC21"
+    ],
+    "required_discovery_all": [
+     "DF13"
+    ]
+   },
+   "effect_id": "planned:ui11",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 3,
+   "type": "keystone",
+   "exclusive_group": "cold_doctrine",
+   "intent_tr": "Dondurulmuş hedefte uygun yanma miktarı oluşursa donmayı tüketip bir alan reaksiyonu tetikler; reaksiyon aynı olayı yeniden başlatamaz."
+  },
+  {
+   "node_id": "UI12",
+   "tree": "specialization",
+   "content_id": "spec:ui12",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UI09",
+     "UI11"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:ui12",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Donma çözülmesi ile diğer kulelerin hedef önceliğine kısa ve tekil bir işaret gönderilir."
+  },
+  {
+   "node_id": "UE01",
+   "tree": "specialization",
+   "content_id": "spec:ue01",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "U01"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "chain.prefer_unhit",
+   "params": {
+    "window_s": 1.5
+   },
+   "trigger": "chain jump",
+   "limit": "prefers enemies this tower has not hit in 1.5 s; hops unchanged",
+   "test": "jump order on a 6-enemy line",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Elektrik zinciri hedef seçimini en yakın düşman veya henüz vurulmamış düşman arasında seçebilir; sekme sayısı değişmez."
+  },
+  {
+   "node_id": "UE02",
+   "tree": "specialization",
+   "content_id": "spec:ue02",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "UE01"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "chain.first_hop",
+   "params": {
+    "power": 1.1
+   },
+   "trigger": "first chain hop",
+   "limit": "first hop ×1.10; ledger row '↳ ilk sekme'",
+   "test": "first-hop damage ratio",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "İlk sekme doğrudan vuruştan farklı bir hasar kaynağı işareti taşır; aşı etkileri hangi olaya bağlı olduğunu bilir."
+  },
+  {
+   "node_id": "UE03",
+   "tree": "specialization",
+   "content_id": "spec:ue03",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "UE01"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "chain.no_recent",
+   "params": {
+    "window_s": 0.5
+   },
+   "trigger": "chain jump",
+   "limit": "no jump onto a target this tower chained in the last 0.5 s",
+   "test": "consecutive chains spread",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Zincirin aynı hedefe ikinci kez yönelmesini kısıtlar; mevcut doğrudan hedefleme davranışını bozmaz."
+  },
+  {
+   "node_id": "UE04",
+   "tree": "specialization",
+   "content_id": "spec:ue04",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "UE02"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "chain.bridge",
+   "params": {
+    "range_mult": 1.5
+   },
+   "trigger": "no jump target",
+   "limit": "one wider search per chain",
+   "test": "isolated target gets a bridge jump",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "İlk zincir hedefi yoksa kule tek defalık alternatif yakın hedef araması yapar; zincir sonsuza uzamaz."
+  },
+  {
+   "node_id": "UE05",
+   "tree": "specialization",
+   "content_id": "spec:ue05",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "UE03"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "chain.track_load",
+   "params": {
+    "window_s": 3.0
+   },
+   "trigger": "chain jump",
+   "limit": "UE01 window 3 s and applies to the first jump",
+   "test": "jump order",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Zincir üstündeki ilk vurulmamış hedef, tekrar vurulmuş hedeften öncelikli seçilebilir."
+  },
+  {
+   "node_id": "UE06",
+   "tree": "specialization",
+   "content_id": "spec:ue06",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "UE04"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "chain.spread",
+   "params": {
+    "hops_add": 1,
+    "hop_power_mult": 0.9
+   },
+   "trigger": "chain",
+   "limit": "notable",
+   "test": "hops +1, per-hop ×0.9",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Kalabalık gruba yönelen zincir daha çok farklı hedefe yayılır; tekil hedef üzerindeki güç payı azalır."
+  },
+  {
+   "node_id": "UE07",
+   "tree": "specialization",
+   "content_id": "spec:ue07",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "UE05"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "chain.focus",
+   "params": {
+    "hops_add": -1,
+    "hop_power_add": 0.1,
+    "min_hops": 1
+   },
+   "trigger": "chain",
+   "limit": "per-hop falloff +0.10 (cap 1.0)",
+   "test": "hops −1, last hop stronger",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Zincir daha az hedef arar; son hedefe aktarılan etki daha iyi korunur."
+  },
+  {
+   "node_id": "UE08",
+   "tree": "specialization",
+   "content_id": "spec:ue08",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "UE06",
+     "UE07"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "chain.graft_seal",
+   "params": {
+    "power": 1.25
+   },
+   "trigger": "graft on a chain slot",
+   "limit": "fires once per chain (first hop) ×1.25",
+   "test": "graft trigger count per chain = 1",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Yalnız zincir üzerinde izin verilen aşı olaylarının işaretlerini aktarır; özgün aşı olay limitini geçmez."
+  },
+  {
+   "node_id": "UE09",
+   "tree": "specialization",
+   "content_id": "spec:ue09",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UE08"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:ue09",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Zincir sonunda uygun aşı patlaması hemen değil gecikmeli sıraya alınabilir; görsel ve hedef sırası netleşir."
+  },
+  {
+   "node_id": "UE10",
+   "tree": "specialization",
+   "content_id": "spec:ue10",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [],
+    "requires_active_all": [
+     "UE06",
+     "UE08"
+    ],
+    "required_discovery_all": []
+   },
+   "effect_id": "chain.storm_net",
+   "params": {
+    "hops_add": 2,
+    "decay_after_2": 0.15
+   },
+   "trigger": "chain",
+   "limit": "keystone, excl. electric_doctrine; never twice on a target per chain",
+   "test": "hops +2, decay",
+   "cost_points": 3,
+   "type": "keystone",
+   "exclusive_group": "electric_doctrine",
+   "intent_tr": "Ek zincir hedef fırsatı, ancak her sekmeden sonra kalan etki bütçesi azalır; önceden vurmaya devam edilen hedeflere döngü yok."
+  },
+  {
+   "node_id": "UE11",
+   "tree": "specialization",
+   "content_id": "spec:ue11",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [],
+    "requires_active_all": [
+     "UE07",
+     "UC19"
+    ],
+    "required_discovery_all": [
+     "DF11"
+    ]
+   },
+   "effect_id": "planned:ue11",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 3,
+   "type": "keystone",
+   "exclusive_group": "electric_doctrine",
+   "intent_tr": "Daha az zincir hedefi ve daha uzun tetik aralığı karşılığında büyük tekil son-vuruş reaksiyonu."
+  },
+  {
+   "node_id": "UE12",
+   "tree": "specialization",
+   "content_id": "spec:ue12",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UE09",
+     "UE10"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:ue12",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Birden fazla kule aynı zincir hedefini işaretlediğinde gereksiz tekrar yerine farklı hedefe yönelme seçeneği."
+  },
+  {
+   "node_id": "UW01",
+   "tree": "specialization",
+   "content_id": "spec:uw01",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "U01"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:uw01",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Su rünleri uygun olduğunda hedefi yoldan uzaklaştıran kontrol ile aynı yerde tutan kontrol hedefleme modundan birini seçer."
+  },
+  {
+   "node_id": "UW02",
+   "tree": "specialization",
+   "content_id": "spec:uw02",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UW01"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:uw02",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Su alanı kenarından geçen hedefler için alan giriş olayını görselleştirir; M09 tarif kilidi gerektiğinde ayrıca aranır."
+  },
+  {
+   "node_id": "UW03",
+   "tree": "specialization",
+   "content_id": "spec:uw03",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UW01"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:uw03",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Su yeteneklerini doğrudan etki ve kalıcı alan olarak ayrı hedefleme profilinde seçebilir."
+  },
+  {
+   "node_id": "UW04",
+   "tree": "specialization",
+   "content_id": "spec:uw04",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UW02"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": [
+     "DF16"
+    ]
+   },
+   "effect_id": "planned:uw04",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "M09 destekleyen **yeni su alanı** girişinde tekil itme/yavaşlatma reaksiyonu; eski alanların davranışı değişmez."
+  },
+  {
+   "node_id": "UW05",
+   "tree": "specialization",
+   "content_id": "spec:uw05",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UW03"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:uw05",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Su etkisinde hedeflenen düşman grubu, en öndeki düşman yerine kümeye göre seçilebilir."
+  },
+  {
+   "node_id": "UW06",
+   "tree": "specialization",
+   "content_id": "spec:uw06",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UW04"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:uw06",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Su alanından çıkan düşman kısa süre aynı alanın tekrar giriş tetiklerini bastırır; spam kontrolü sağlar."
+  },
+  {
+   "node_id": "UW07",
+   "tree": "specialization",
+   "content_id": "spec:uw07",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UW05"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:uw07",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Su etkisi, kaleye en yakın olan hedefin yoluna göre farklı hedefleme önceliği alır; yol genişliği değişmez."
+  },
+  {
+   "node_id": "UW08",
+   "tree": "specialization",
+   "content_id": "spec:uw08",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UW06",
+     "UW07"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:uw08",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Elektrik ile aşılanmış uygun su mekaniklerinde sadece ilk akış olayını zincire bağlama fırsatı."
+  },
+  {
+   "node_id": "UW09",
+   "tree": "specialization",
+   "content_id": "spec:uw09",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UW08"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:uw09",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Su ile donma birlikte kullanılınca hızlı freeze yerine yoğun kontrollü yavaşlatma yönünde optimize eder."
+  },
+  {
+   "node_id": "UW10",
+   "tree": "specialization",
+   "content_id": "spec:uw10",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UW09"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:uw10",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 3,
+   "type": "keystone",
+   "exclusive_group": "",
+   "intent_tr": "Geniş su alanlarının kontrolü artar ama alan dışı doğrudan su vuruşları zayıflar; yeni alan gerektirir."
+  },
+  {
+   "node_id": "UW11",
+   "tree": "specialization",
+   "content_id": "spec:uw11",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [],
+    "requires_active_all": [
+     "UW08",
+     "UC22"
+    ],
+    "required_discovery_all": [
+     "DF13"
+    ]
+   },
+   "effect_id": "planned:uw11",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 3,
+   "type": "keystone",
+   "exclusive_group": "",
+   "intent_tr": "Ateş ve su uyumlu aşı edildiğinde kısa görüş/işaret/alan reaksiyonu oluşturur; yanma/ıslaklık otomatik üretilmez."
+  },
+  {
+   "node_id": "UW12",
+   "tree": "specialization",
+   "content_id": "spec:uw12",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UW09",
+     "UW11"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:uw12",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Aynı düşman farklı su etkilerine arka arkaya yakalanırsa ikinci etki yeni bir rota göstergesiyle öncelik kazanır."
+  },
+  {
+   "node_id": "UP01",
+   "tree": "specialization",
+   "content_id": "spec:up01",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "U01"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": [
+     "DR02"
+    ]
+   },
+   "effect_id": "target.poison_modes",
+   "params": {},
+   "trigger": "poison tower picks",
+   "limit": "adds policies near_threshold / fresh",
+   "test": "policy choice",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Zehir kullanan kuleler eşiğe yakın hedef veya yeni hedef arasında öncelik seçer; tavan/eşik değeri değişmez."
+  },
+  {
+   "node_id": "UP02",
+   "tree": "specialization",
+   "content_id": "spec:up02",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UP01"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": [
+     "DR02"
+    ]
+   },
+   "effect_id": "planned:up02",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Henüz zehirlenmemiş hedefe ilk zehir uygulaması için ayrı olay etiketi oluşturur."
+  },
+  {
+   "node_id": "UP03",
+   "tree": "specialization",
+   "content_id": "spec:up03",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "UP01"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": [
+     "DR02"
+    ]
+   },
+   "effect_id": "poison.source_view",
+   "params": {},
+   "trigger": "inspector",
+   "limit": "per-source stack view (stacks are already per tower)",
+   "test": "inspector rows",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Aynı hedefteki farklı kaynakların zehir durumunu kaynak bilgisiyle takip eder."
+  },
+  {
+   "node_id": "UP04",
+   "tree": "specialization",
+   "content_id": "spec:up04",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UP02"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": [
+     "DR02"
+    ]
+   },
+   "effect_id": "planned:up04",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Zehirli hedef yeni bir alan etkisine girdiğinde yalnız uyumlu tarif varsa ek bir reaksiyon penceresi açılır."
+  },
+  {
+   "node_id": "UP05",
+   "tree": "specialization",
+   "content_id": "spec:up05",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "UP03"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": [
+     "DR02"
+    ]
+   },
+   "effect_id": "poison.threshold_mark",
+   "params": {
+    "before": 1
+   },
+   "trigger": "stacks = threshold−1",
+   "limit": "visual mark; near_threshold prefers them",
+   "test": "marked target picked",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Yığın eşiğine yaklaşan hedefleri belirler; **yığın tavanına** dokunmaz."
+  },
+  {
+   "node_id": "UP06",
+   "tree": "specialization",
+   "content_id": "spec:up06",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "UP04"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": [
+     "DR02"
+    ]
+   },
+   "effect_id": "poison.contagious_end",
+   "params": {
+    "frac": 0.5,
+    "range_tiles": 1.5
+   },
+   "trigger": "poisoned enemy dies",
+   "limit": "half its stacks (min 1) to nearest enemy; the copy cannot spread again",
+   "test": "stacks moved once",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Zehirli ölümde en yakın tek düşmana zayıflatılmış bir kopya taşıma; kopya kendi ölümüne yeni kopya hakkı doğurmaz."
+  },
+  {
+   "node_id": "UP07",
+   "tree": "specialization",
+   "content_id": "spec:up07",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "UP05"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": [
+     "DR02"
+    ]
+   },
+   "effect_id": "poison.intensify",
+   "params": {
+    "max_add": 2
+   },
+   "trigger": "application on capped stacks",
+   "limit": "+1 intensity instead of a lost stack (max +2)",
+   "test": "intensity rises at cap",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Yeni hedefe dağıtmak yerine var olan zehirli hedefin uygulama tutarlılığına odaklanır; alan yayılımı zayıflar."
+  },
+  {
+   "node_id": "UP08",
+   "tree": "specialization",
+   "content_id": "spec:up08",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "UP06",
+     "UP07"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": [
+     "DR02"
+    ]
+   },
+   "effect_id": "poison.split_rows",
+   "params": {},
+   "trigger": "ledger",
+   "limit": "tick vs application rows",
+   "test": "ledger rows",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Tik vuruşu ve tetiklenmiş durum uygulaması combat log'da ayrı görünür; optimize edilmiş hedef seçimine veri sağlar."
+  },
+  {
+   "node_id": "UP09",
+   "tree": "specialization",
+   "content_id": "spec:up09",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "UP08"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": [
+     "DR02"
+    ]
+   },
+   "effect_id": "poison.clock",
+   "params": {
+    "cd_s": 0.5,
+    "power": 1.2
+   },
+   "trigger": "graft on a poison tick",
+   "limit": "per target 0.5 s, ×1.2",
+   "test": "graft rate cap",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Belirli aralıkla gerçekleşen uygun tick reaksiyonlarının sırası daha öngörülebilir hale gelir; kök olay artmaz."
+  },
+  {
+   "node_id": "UP10",
+   "tree": "specialization",
+   "content_id": "spec:up10",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "UP09"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": [
+     "DR02"
+    ]
+   },
+   "effect_id": "poison.plague",
+   "params": {
+    "targets": 2,
+    "tick_mult": 0.8
+   },
+   "trigger": "poisoned enemy dies",
+   "limit": "keystone, excl. poison_doctrine; full stacks to 2 enemies, ticks ×0.8; copies cannot spread again",
+   "test": "plague spread + weaker ticks",
+   "cost_points": 3,
+   "type": "keystone",
+   "exclusive_group": "poison_doctrine",
+   "intent_tr": "Zehirli ölümde yayılım kapasitesi kazanılır, fakat doğrudan zehir hasarı azalır; her ölüm olayı tek jenerasyon."
+  },
+  {
+   "node_id": "UP11",
+   "tree": "specialization",
+   "content_id": "spec:up11",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [],
+    "requires_active_all": [
+     "UP07",
+     "UC15"
+    ],
+    "required_discovery_all": [
+     "DR02",
+     "DF12"
+    ]
+   },
+   "effect_id": "planned:up11",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 3,
+   "type": "keystone",
+   "exclusive_group": "poison_doctrine",
+   "intent_tr": "Daha seyrek süreli hasar tick fakat her uygun tick üzerinde daha güçlü tek aşı; toplam olay bütçesi sabit."
+  },
+  {
+   "node_id": "UP12",
+   "tree": "specialization",
+   "content_id": "spec:up12",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UP09",
+     "UP11"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": [
+     "DR02"
+    ]
+   },
+   "effect_id": "planned:up12",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Zehir yığın tavanına dayanmış hedefler, fazladan yığın denemesi yerine başka hedefe aktarım önceliği kazanır."
+  },
+  {
+   "node_id": "UC01",
+   "tree": "specialization",
+   "content_id": "spec:uc01",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "U01",
+     "U00"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "craft.event_reader",
+   "params": {},
+   "trigger": "craft page",
+   "limit": "each host ability shows its trigger count from the last wave",
+   "test": "count shown",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Zanaat öncesinde geçerli ana olay konumu arasından tek etkin tetik noktası seçilebilir; seçilen donör yeteneği değişmez."
+  },
+  {
+   "node_id": "UC02",
+   "tree": "specialization",
+   "content_id": "spec:uc02",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UC01"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:uc02",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Aşılanmış olayın ilk kaynak kimliğini koruyarak birden çok donörün aynı zararı çift saymasını engeller."
+  },
+  {
+   "node_id": "UC03",
+   "tree": "specialization",
+   "content_id": "spec:uc03",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "UC01"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "graft.first_bond",
+   "params": {
+    "power": 1.15
+   },
+   "trigger": "a graft node reachable from two host events in one delivery",
+   "limit": "triggers once (earliest) ×1.15",
+   "test": "single trigger",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Aynı grafikte iki geçerli ana olay varsa en erken veya en seyrek olaya aşı önceliği verme seçeneği."
+  },
+  {
+   "node_id": "UC04",
+   "tree": "specialization",
+   "content_id": "spec:uc04",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UC02"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:uc04",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Tek aşı, kaynak hedef öldüğünde boşa düşerse uygun başka hedefe bir defalık bağlanabilir."
+  },
+  {
+   "node_id": "UC05",
+   "tree": "specialization",
+   "content_id": "spec:uc05",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "UC03"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "graft.delayed_warning",
+   "params": {
+    "delay_s": 0.25,
+    "power": 1.15
+   },
+   "trigger": "delayed grafts (summons, meteors)",
+   "limit": "",
+   "test": "delay + power",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Gecikmeli aşı tetikleri anında işlem yerine kısa bir reaksiyon penceresine alınabilir; olay sıklığı buna göre sınırlandırılır."
+  },
+  {
+   "node_id": "UC06",
+   "tree": "specialization",
+   "content_id": "spec:uc06",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UC04"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:uc06",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Zincirlenmiş grafikte ana kök olayının etki taşıma verimi artar; alt olay tekrarı sınırlanır."
+  },
+  {
+   "node_id": "UC07",
+   "tree": "specialization",
+   "content_id": "spec:uc07",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "UC05"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "graft.second_place",
+   "params": {
+    "window_s": 1.0
+   },
+   "trigger": "same graft on the same target within 1 s",
+   "limit": "retargets once to the nearest other enemy",
+   "test": "retarget",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Aynı hedefe iki vurma olayı varsa aşı tetik önceliğini hedef değiştirme şartına bağlama seçeneği."
+  },
+  {
+   "node_id": "UC08",
+   "tree": "specialization",
+   "content_id": "spec:uc08",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UC06"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:uc08",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Aşı yeteneği, belirli durum yığını eşiğini geçince işleme girebilir; alt olay sınırsız üretilemez."
+  },
+  {
+   "node_id": "UC09",
+   "tree": "specialization",
+   "content_id": "spec:uc09",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "UC07"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "graft.repeat_filter",
+   "params": {
+    "window_s": 0.2,
+    "cap": 2.0
+   },
+   "trigger": "same graft node, same target, 0.2 s",
+   "limit": "merged into one trigger, power summed (cap ×2)",
+   "test": "merge count",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Aynı hedefte peş peşe gelen aynı kaynak olayları kısa pencerede birleştirerek gereksiz aşı tüketimini önler."
+  },
+  {
+   "node_id": "UC10",
+   "tree": "specialization",
+   "content_id": "spec:uc10",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UC08"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:uc10",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "İlk uygun olay bir işaret kurar, ikinci uygun olay tek bir daha kuvvetli aşı reaksiyonu yürütür."
+  },
+  {
+   "node_id": "UC11",
+   "tree": "specialization",
+   "content_id": "spec:uc11",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UC09"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:uc11",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Aynı tick'te gelen farklı aşı olayları için sabit deterministik öncelik uygular; etki sayısını artırmaz."
+  },
+  {
+   "node_id": "UC12",
+   "tree": "specialization",
+   "content_id": "spec:uc12",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UC10"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": [
+     "DF03"
+    ]
+   },
+   "effect_id": "planned:uc12",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "İç içe aşı zincirinde seçili tek dalın olay izini derinlemesine optimize eder; bağlanmamış dalı aktaramaz."
+  },
+  {
+   "node_id": "UC13",
+   "tree": "specialization",
+   "content_id": "spec:uc13",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UC11"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:uc13",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Seçilmiş bir aşı olayı kısa gecikmeyle kuyruğa alınabilir; karşılığında tetik frekansı azalır."
+  },
+  {
+   "node_id": "UC14",
+   "tree": "specialization",
+   "content_id": "spec:uc14",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UC12",
+     "UC13"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": [
+     "DF13"
+    ]
+   },
+   "effect_id": "planned:uc14",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Hazır dönüşüm tariflerinde hasar tipi dönüşümünü doğru olay basamağına taşır; durum değişimi otomatik değildir."
+  },
+  {
+   "node_id": "UC15",
+   "tree": "specialization",
+   "content_id": "spec:uc15",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UC12"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": [
+     "DF12"
+    ]
+   },
+   "effect_id": "planned:uc15",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Tik kaynaklı graftların etki verimi artar, doğrudan hit aşı verimi azalır."
+  },
+  {
+   "node_id": "UC16",
+   "tree": "specialization",
+   "content_id": "spec:uc16",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UC15"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": [
+     "DF12"
+    ]
+   },
+   "effect_id": "planned:uc16",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Tik tetikleri biriken duruma göre değil olay önceliğine göre sıraya alınabilir; hasar tiki çifte sayılmaz."
+  },
+  {
+   "node_id": "UC17",
+   "tree": "specialization",
+   "content_id": "spec:uc17",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UC16"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": [
+     "DF12"
+    ]
+   },
+   "effect_id": "planned:uc17",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Tik üzerinde uygulanan ikincil durum, kaynak yetenek kimliği ve bağlı alt-ağaç sınırını korur."
+  },
+  {
+   "node_id": "UC18",
+   "tree": "specialization",
+   "content_id": "spec:uc18",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UC17"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": [
+     "DF21"
+    ]
+   },
+   "effect_id": "planned:uc18",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "İki farklı mekanik family birlikteyse aynı düşmana her reaksiyonda ayrı bütçe yerine paylaşılan tek bütçe kullanılır, verim iyi dağılır."
+  },
+  {
+   "node_id": "UC19",
+   "tree": "specialization",
+   "content_id": "spec:uc19",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UC14"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": [
+     "DF11"
+    ]
+   },
+   "effect_id": "planned:uc19",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Sekme üzerinde graftın ilk, orta veya son geçerli olayda tetiklenmesini seçebilme (tarifin izin verdiği konumlarda)."
+  },
+  {
+   "node_id": "UC20",
+   "tree": "specialization",
+   "content_id": "spec:uc20",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UC19"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": [
+     "DF11"
+    ]
+   },
+   "effect_id": "planned:uc20",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Zincir graftı gerçek vuruş hedeflerini tekrar vurmadan önce ziyaret edilmiş hedef listesini kullanır."
+  },
+  {
+   "node_id": "UC21",
+   "tree": "specialization",
+   "content_id": "spec:uc21",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UC18"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": [
+     "DF13"
+    ]
+   },
+   "effect_id": "planned:uc21",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Ateş/buz veya diğer gerçek fusion çiftlerinde iki durumu tüketme sırası açık seçilebilir; tarif buna izin vermeli."
+  },
+  {
+   "node_id": "UC22",
+   "tree": "specialization",
+   "content_id": "spec:uc22",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UC19"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": [
+     "DF13"
+    ]
+   },
+   "effect_id": "planned:uc22",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Dönüşüm tariflerinde hangi etki yüzdesinin hangi hasar türüne geçeceğini yalnız sabit seçenekler arasından belirler."
+  },
+  {
+   "node_id": "UC23",
+   "tree": "specialization",
+   "content_id": "spec:uc23",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UC20",
+     "UC21"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": [
+     "DF18"
+    ]
+   },
+   "effect_id": "planned:uc23",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Aşı derinliği fazla olan ründe ilk iki reaksiyona daha çok verim, sonrakilere daha az verim paylaştırır; toplam bütçe değişmez."
+  },
+  {
+   "node_id": "UC24",
+   "tree": "specialization",
+   "content_id": "spec:uc24",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UC23"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": [
+     "DF15"
+    ]
+   },
+   "effect_id": "planned:uc24",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Nested aşı'ta ilk uygun donör alt dalını önceliklendirme; seçili dal dışındaki graftlar etkinleşmez ve bütçe değişmez."
+  },
+  {
+   "node_id": "UC25",
+   "tree": "specialization",
+   "content_id": "spec:uc25",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UC23"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": [
+     "DF17"
+    ]
+   },
+   "effect_id": "planned:uc25",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "M09 destekli **yeni** alan graftında giriş/çıkış olaylarının hangisini ana tetik yapacağını seçer."
+  },
+  {
+   "node_id": "UC26",
+   "tree": "specialization",
+   "content_id": "spec:uc26",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [],
+    "requires_active_all": [
+     "UC18",
+     "UC23"
+    ],
+    "required_discovery_all": [
+     "DF18"
+    ]
+   },
+   "effect_id": "planned:uc26",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 3,
+   "type": "keystone",
+   "exclusive_group": "fusion_doctrine",
+   "intent_tr": "En az iki farklı geçerli olay family kullanan graftın kombinasyon etkinliği yükselir; her ek bağın bireysel katsayısı düşer."
+  },
+  {
+   "node_id": "UC27",
+   "tree": "specialization",
+   "content_id": "spec:uc27",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [],
+    "requires_active_all": [
+     "UC19",
+     "UC25"
+    ],
+    "required_discovery_all": [
+     "DF22"
+    ]
+   },
+   "effect_id": "planned:uc27",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 3,
+   "type": "keystone",
+   "exclusive_group": "",
+   "intent_tr": "Tarif ve katalizör uygunsa tetik konumu + element dönüşüm koşulunu birlikte seçebilir; tek aşı, aynı olay bütçesi."
+  },
+  {
+   "node_id": "UC28",
+   "tree": "specialization",
+   "content_id": "spec:uc28",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [],
+    "requires_active_all": [
+     "UC15",
+     "UC08"
+    ],
+    "required_discovery_all": [
+     "DF12"
+    ]
+   },
+   "effect_id": "planned:uc28",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 3,
+   "type": "keystone",
+   "exclusive_group": "fusion_doctrine",
+   "intent_tr": "Periyodik zincirdeki mekanik paylaşımı verimli olur, ancak doğrudan vuruş olaylarının aşı etkinliği azalır; sonsuz recursion yok."
+  },
+  {
+   "node_id": "UT01",
+   "tree": "specialization",
+   "content_id": "spec:ut01",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "U02",
+     "U00"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "tower.site_plan",
+   "params": {},
+   "trigger": "first tower of the run",
+   "limit": "always prefers boss/champion in range",
+   "test": "first-tower priority",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "İlk yerleştirilen kuleye bütün dalga boyunca sabit öncelikli savunma rolü atanabilir; ilk kule değersizse rol sonraki dalgada değiştirilebilir."
+  },
+  {
+   "node_id": "UT02",
+   "tree": "specialization",
+   "content_id": "spec:ut02",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "UT01"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "tower.outer_line",
+   "params": {
+    "min_tiles": 6,
+    "range_add": 1
+   },
+   "trigger": "tower ≥6 tiles from castle",
+   "limit": "+1 range vs enemies on the first half of the path",
+   "test": "range on first half",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Kaleden uzak kurulan kuleler ilk karşılaşma hedefini belirlemek için daha geniş rota ipucu kullanır."
+  },
+  {
+   "node_id": "UT03",
+   "tree": "specialization",
+   "content_id": "spec:ut03",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UT01"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:ut03",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Kaleye yakın kuleler kritik yaklaşan düşmanı ayrı işaretler; her zaman en yakına saldırmak zorunlu değildir."
+  },
+  {
+   "node_id": "UT04",
+   "tree": "specialization",
+   "content_id": "spec:ut04",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "UT02"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "tower.road_cutter",
+   "params": {
+    "hit": 1.15
+   },
+   "trigger": "tower covering two path segments",
+   "limit": "mark in segment A, +15% in segment B",
+   "test": "second-segment bonus",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Uzun zikzak yol üzerindeki uygun kuleler, aynı düşmana iki ayrı noktadan vurma fırsatını hedeflemede kullanır."
+  },
+  {
+   "node_id": "UT05",
+   "tree": "specialization",
+   "content_id": "spec:ut05",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UT03"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:ut05",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Kaleye yaklaşan elit için en yakın iki kule kısa süre tek bir savunma hedefinde birleşebilir."
+  },
+  {
+   "node_id": "UT06",
+   "tree": "specialization",
+   "content_id": "spec:ut06",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "UT02"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "tower.long_aim",
+   "params": {},
+   "trigger": "target leaves range mid-attack",
+   "limit": "projectile retargets instead of fizzling",
+   "test": "no wasted shot",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Menzil sınırındaki hedefler kaybolunca kule vuruşunu boşa tüketmek yerine sıradaki geçerli hedefi bulabilir."
+  },
+  {
+   "node_id": "UT07",
+   "tree": "specialization",
+   "content_id": "spec:ut07",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UT03"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:ut07",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Saldırıların çoğu belirli hücreye yöneliyorsa kuleler hedef önceliğini o konuma kilitleyebilir."
+  },
+  {
+   "node_id": "UT08",
+   "tree": "specialization",
+   "content_id": "spec:ut08",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "UT04"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "tower.crossfire",
+   "params": {
+    "window_s": 1.0,
+    "hit": 1.1,
+    "cd_s": 2.0
+   },
+   "trigger": "two towers hit the same enemy in 1 s",
+   "limit": "next hit +10%, per target 2 s",
+   "test": "crossfire bonus",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Aynı düşmanı farklı açılardan vuran iki kule, tekil kısa işaret üzerinden etkileşir; doğrudan düz hasar bonusu yok."
+  },
+  {
+   "node_id": "UT09",
+   "tree": "specialization",
+   "content_id": "spec:ut09",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UT05"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:ut09",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Son savunma hattında kontrol rünlerinin tekrar hedef seçme süresi iyileşir; uzak kulelerin erken hedefleme esnekliği azalır."
+  },
+  {
+   "node_id": "UT10",
+   "tree": "specialization",
+   "content_id": "spec:ut10",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "UT06"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "tower.no_empty_shot",
+   "params": {},
+   "trigger": "attack start",
+   "limit": "skips targets that leave range before impact",
+   "test": "fewer fizzles",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Kule vuruşu menzilden çıkan hedef yüzünden boşa gidecekse mümkünse başka geçerli hedefe yönlenir."
+  },
+  {
+   "node_id": "UT11",
+   "tree": "specialization",
+   "content_id": "spec:ut11",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "UT08"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "tower.sibling_mark",
+   "params": {
+    "tiles": 2
+   },
+   "trigger": "two different bodies within 2 tiles",
+   "limit": "share target choice",
+   "test": "target sync",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "İki uygun farklı kule sınıfı aynı hedef işaretini paylaşabilir; bağımsız hasar kaynakları çifte sayılmaz."
+  },
+  {
+   "node_id": "UT12",
+   "tree": "specialization",
+   "content_id": "spec:ut12",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UT09"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:ut12",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Hedef tipi kritik değiştiğinde seçili kuleler dalga arasında alternatif öncelik düzenini otomatik önerir."
+  },
+  {
+   "node_id": "UT13",
+   "tree": "specialization",
+   "content_id": "spec:ut13",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "UT10"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "tower.first_threat",
+   "params": {
+    "focus_s": 2.0
+   },
+   "trigger": "first elite/boss seen in a wave",
+   "limit": "towers in range switch for 2 s, once per wave",
+   "test": "focus switch",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "İlk elit görülünce tek kule hedefini geçici yüksek önceliğe almak için tek seferlik işaret verir."
+  },
+  {
+   "node_id": "UT14",
+   "tree": "specialization",
+   "content_id": "spec:ut14",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "UT11"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": [
+     "DT06"
+    ]
+   },
+   "effect_id": "tower.command_post",
+   "params": {
+    "aura_add_tiles": 1
+   },
+   "trigger": "Resonance body aura",
+   "limit": "gate DT06",
+   "test": "aura reach",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Destek kule sınıfı varsa komşu kulelere yalnız mevcut destek işaretlerini iletir; aşı olayları yeniden tetiklemez."
+  },
+  {
+   "node_id": "UT15",
+   "tree": "specialization",
+   "content_id": "spec:ut15",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "UT11",
+     "UT12"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "tower.combined_defense",
+   "params": {
+    "tiles": 2,
+    "power": 1.08
+   },
+   "trigger": "≥2 body types within 2 tiles",
+   "limit": "no stacking",
+   "test": "power bonus",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Yakın konumlu farklı kule tipleri aynı hedefte mekanik iş birliği kurar; tek tür kule yığınına bonus vermez."
+  },
+  {
+   "node_id": "UT16",
+   "tree": "specialization",
+   "content_id": "spec:ut16",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "UT04",
+     "UT13"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "tower.spread_watch",
+   "params": {
+    "min_tiles": 4
+   },
+   "trigger": "towers ≥4 tiles apart",
+   "limit": "avoid the same target if another is in range",
+   "test": "target spread",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Birbirinden uzak kuleler aynı düşman kümesine gereksiz saldırmayı azaltır; komşuluk sinerjileri zayıflar."
+  },
+  {
+   "node_id": "UT17",
+   "tree": "specialization",
+   "content_id": "spec:ut17",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "UT14"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "tower.support_band",
+   "params": {
+    "extra_s": 1.0
+   },
+   "trigger": "Marker lit / Resonance aura",
+   "limit": "support effects +1 s",
+   "test": "duration",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Support rün kaynağı ve ana saldırı rünü kaynakları ayrı kanalda işlenir, destek sonsuz çoğalmaz."
+  },
+  {
+   "node_id": "UT18",
+   "tree": "specialization",
+   "content_id": "spec:ut18",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UT15"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:ut18",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Yakın kuleler tek güçlü hedefi durmaksızın vurmak yerine daha az vurulmuş hedeflere dönüşümlü geçebilir."
+  },
+  {
+   "node_id": "UT19",
+   "tree": "specialization",
+   "content_id": "spec:ut19",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "UT16"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "tower.wide_defense",
+   "params": {
+    "power": 1.06
+   },
+   "trigger": "tower vs enemies in its own path third",
+   "limit": "",
+   "test": "power by third",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Farklı yol bölümlerine yerleşmiş kuleler, grupları sırayla kontrol edecek hedefleme koordinasyonu kurar."
+  },
+  {
+   "node_id": "UT20",
+   "tree": "specialization",
+   "content_id": "spec:ut20",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "UT17"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": [
+     "DT04"
+    ]
+   },
+   "effect_id": "tower.field_base",
+   "params": {
+    "radius": 1.15,
+    "tiles": 2
+   },
+   "trigger": "field-making rune with a tower within 2 tiles",
+   "limit": "gate DT04",
+   "test": "field radius",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Alan taşıyan kule sınıfının etkin alanını komşu kule yerleşimine göre optimize etme seçeneği."
+  },
+  {
+   "node_id": "UT21",
+   "tree": "specialization",
+   "content_id": "spec:ut21",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UT18"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": [
+     "DT05"
+    ]
+   },
+   "effect_id": "planned:ut21",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "İşaretçi kuleye öncelikli hedef veren diğer kuleler, hedef değişimini kontrollü izler."
+  },
+  {
+   "node_id": "UT22",
+   "tree": "specialization",
+   "content_id": "spec:ut22",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [],
+    "requires_active_all": [
+     "UT15",
+     "UT20"
+    ],
+    "required_discovery_all": []
+   },
+   "effect_id": "tower.single_crown",
+   "params": {
+    "tower_cap_mult": 0.6,
+    "min_cap": 3,
+    "rune_mult": 1.35
+   },
+   "trigger": "run",
+   "limit": "keystone, excl. tower_doctrine; introduces a tower cap",
+   "test": "cap + power",
+   "cost_points": 3,
+   "type": "keystone",
+   "exclusive_group": "tower_doctrine",
+   "intent_tr": "Aktif kule sınırı düşer; ana rün taşıyan az sayıda kulenin tekil etkileri güçlenir. Güç kaynağı sayısı artmaz."
+  },
+  {
+   "node_id": "UT23",
+   "tree": "specialization",
+   "content_id": "spec:ut23",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [],
+    "requires_active_all": [
+     "UT16",
+     "UT19"
+    ],
+    "required_discovery_all": []
+   },
+   "effect_id": "tower.distributed_realm",
+   "params": {
+    "far_tiles": 5,
+    "far": 1.15,
+    "near_tiles": 2,
+    "near": 0.9
+   },
+   "trigger": "run",
+   "limit": "keystone, excl. tower_doctrine",
+   "test": "power by spacing",
+   "cost_points": 3,
+   "type": "keystone",
+   "exclusive_group": "tower_doctrine",
+   "intent_tr": "Uzak savunma hatları kendi hedefleme koordinasyonunu iyileştirir; yakın kule destek sinerjilerinin etkinliği azalır."
+  },
+  {
+   "node_id": "UT24",
+   "tree": "specialization",
+   "content_id": "spec:ut24",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [],
+    "requires_active_all": [
+     "UT17",
+     "UT21"
+    ],
+    "required_discovery_all": [
+     "DT06"
+    ]
+   },
+   "effect_id": "planned:ut24",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 3,
+   "type": "keystone",
+   "exclusive_group": "",
+   "intent_tr": "Seçili destek etkisi bir komşuya zayıflatılmış biçimde iletilir; iletilmiş etki tekrar iletilemez/yeniden aşı başlatamaz."
+  },
+  {
+   "node_id": "UM01",
+   "tree": "specialization",
+   "content_id": "spec:um01",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "U03",
+     "U00"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "merchant.price_memory",
+   "params": {
+    "stones_off": 1,
+    "min_price": 1
+   },
+   "trigger": "first purchase per merchant visit",
+   "limit": "GDD v1.1: the game has no repeat-purchase price rise, so the first buy is −1 Mana Stone",
+   "test": "price",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "**v1.1:** oyunda tekrar alımda fiyat artışı yoktur; bunun yerine her tüccar ziyaretindeki ilk alım 1 Mana Taşı ucuzdur (en az 1)."
+  },
+  {
+   "node_id": "UM02",
+   "tree": "specialization",
+   "content_id": "spec:um02",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "UM01"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "merchant.inspect",
+   "params": {
+    "rerolls": 1
+   },
+   "trigger": "first visit of each merchant",
+   "limit": "one offer re-rolled from the eligible pool",
+   "test": "reroll",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "İlk tüccar ziyaretinde bir teklif satırını mevcut erişilebilir ürün havuzundan yeniden çekme; yeni rarity açılmaz."
+  },
+  {
+   "node_id": "UM03",
+   "tree": "specialization",
+   "content_id": "spec:um03",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UM01"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:um03",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "İlk görülen tüccarda tek bir uygun teklifi sonraki ziyarete rezerve etme hakkı; bedel/koşul önceden görünür."
+  },
+  {
+   "node_id": "UM04",
+   "tree": "specialization",
+   "content_id": "spec:um04",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UM02"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:um04",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Teklif sayısı azalırken farklı sınıf/ürünlerden en az birer temsilci tutmaya çalışan seçim havuzu."
+  },
+  {
+   "node_id": "UM05",
+   "tree": "specialization",
+   "content_id": "spec:um05",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UM03"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:um05",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Bir tüccarı seçince sonraki ilgili tüccar karşılaşmasında koşullu takip teklifi açılır."
+  },
+  {
+   "node_id": "UM06",
+   "tree": "specialization",
+   "content_id": "spec:um06",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "UM02"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "merchant.offer_tag",
+   "params": {},
+   "trigger": "the UM02 reroll",
+   "limit": "pick one of two tags to be represented",
+   "test": "tag present",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Bir yeniden çekimde iki ürün etiketinden birinin garanti temsil edilmesini seçebilme; ürün sayısı artmaz."
+  },
+  {
+   "node_id": "UM07",
+   "tree": "specialization",
+   "content_id": "spec:um07",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UM03"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:um07",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Tek seçilen teklifi sabitleyince tekrar satın alma çarpanı yalnız bu işlem için önceden bildirilir; sınırsız sabitleme yok."
+  },
+  {
+   "node_id": "UM08",
+   "tree": "specialization",
+   "content_id": "spec:um08",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UM04"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": [
+     "DM10"
+    ]
+   },
+   "effect_id": "planned:um08",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Nadir erişimi açıksa tüccar seçiminde daha az yaygın, ama uygun ürünü yüksek önceliğe alır; bilinmeyen rarity garantilenmez."
+  },
+  {
+   "node_id": "UM09",
+   "tree": "specialization",
+   "content_id": "spec:um09",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UM05"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:um09",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "İki ürün kategorisini birbiriyle takas edebilen mevcut hazır sözleşme tekliflerini öne çıkarır; meta para kullanılmaz."
+  },
+  {
+   "node_id": "UM10",
+   "tree": "specialization",
+   "content_id": "spec:um10",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "UM06"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "merchant.see_missing",
+   "params": {
+    "weight": 1.5
+   },
+   "trigger": "next legal offer set",
+   "limit": "families the player owns no rune of ×1.5 weight; locked families never",
+   "test": "weight",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Eksik rün mekanik etiketini bir sonraki yasal tüccar teklif dağılımında öne alma; kapalı rün havuza girmez."
+  },
+  {
+   "node_id": "UM11",
+   "tree": "specialization",
+   "content_id": "spec:um11",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UM07"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:um11",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Bir pahalı teklifi kabul etmeyip başka açık ürünü alırsan sonraki ziyarette küçük tekil pazarlık olayı tetiklenebilir."
+  },
+  {
+   "node_id": "UM12",
+   "tree": "specialization",
+   "content_id": "spec:um12",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UM08"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": [
+     "DM11"
+    ]
+   },
+   "effect_id": "planned:um12",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Destansı erişimi varsa yüksek rarity teklifleri için daha az teklifli fakat daha niş bir havuz kullanır."
+  },
+  {
+   "node_id": "UM13",
+   "tree": "specialization",
+   "content_id": "spec:um13",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UM09"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:um13",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Teklif edilmeyen ürün yerine vazgeçilen bir ürünün fiyatını bir sonraki tek ziyarete kadar sabitleme; ürünün gelmesi garanti değil."
+  },
+  {
+   "node_id": "UM14",
+   "tree": "specialization",
+   "content_id": "spec:um14",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "UM10"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "merchant.narrow_specialty",
+   "params": {
+    "weight": 1.6,
+    "tags": 2
+   },
+   "trigger": "offer generation",
+   "limit": "two chosen tags ×1.6; others never 0",
+   "test": "weight",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Seçilen iki ürün etiketine ağırlık verilerek dizilim uyumu artar; diğer etiketler tamamen dışlanmaz."
+  },
+  {
+   "node_id": "UM15",
+   "tree": "specialization",
+   "content_id": "spec:um15",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UM11",
+     "UM12"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": [
+     "DM13"
+    ]
+   },
+   "effect_id": "planned:um15",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Koşullu satın alma görevlerini koşu içerisinde daha görünür kılar; başarı olmadan ödül verilmez."
+  },
+  {
+   "node_id": "UM16",
+   "tree": "specialization",
+   "content_id": "spec:um16",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [],
+    "requires_active_all": [
+     "UM14",
+     "UM15"
+    ],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:um16",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 3,
+   "type": "keystone",
+   "exclusive_group": "merchant_doctrine",
+   "intent_tr": "Tüccar tekliflerine dayanan dizilimde ürün seçimi güçlenir, karşılığında normal savaş ödüllerinin bazıları düşer; KRP etkilenmez."
+  },
+  {
+   "node_id": "UM17",
+   "tree": "specialization",
+   "content_id": "spec:um17",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [],
+    "requires_active_all": [
+     "UM12",
+     "UM15"
+    ],
+    "required_discovery_all": [
+     "DM16"
+    ]
+   },
+   "effect_id": "planned:um17",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 3,
+   "type": "keystone",
+   "exclusive_group": "merchant_doctrine",
+   "intent_tr": "Riskli sözleşmelerin en özel seçki biçimini açar; alınan bedel görünür ve seçmelidir."
+  },
+  {
+   "node_id": "UM18",
+   "tree": "specialization",
+   "content_id": "spec:um18",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UM14",
+     "UM17"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:um18",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Merchant gelişini kesinleştirmeden, görülen farklı tüccar tiplerinden bir sonraki ziyarette eşleşen ticaret sözleşmesi önceliği elde etme."
+  },
+  {
+   "node_id": "US01",
+   "tree": "specialization",
+   "content_id": "spec:us01",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "U04",
+     "U00"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:us01",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "İlk keşfedilen POI etrafındaki birkaç erişilebilir hücreyi sis üzerinden açma; düşman kampını otomatik temizlemez."
+  },
+  {
+   "node_id": "US02",
+   "tree": "specialization",
+   "content_id": "spec:us02",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "US01"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:us02",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Keşfedilmiş patika üzerinde seçilen tek yöne POI keşfi ipucu sağlama; bütün yapıları otomatik açmaz."
+  },
+  {
+   "node_id": "US03",
+   "tree": "specialization",
+   "content_id": "spec:us03",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "US01"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:us03",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Daha önce öğrenilmiş düşman rolünün mevcut kamp içinde bulunup bulunmadığını sınırlı erken keşif bilgisiyle belirleme."
+  },
+  {
+   "node_id": "US04",
+   "tree": "specialization",
+   "content_id": "spec:us04",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "US02"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:us04",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Harabeye girerken karşılaşma mı ödül mü olduğu konusunda tek ek ipucu gösterir."
+  },
+  {
+   "node_id": "US05",
+   "tree": "specialization",
+   "content_id": "spec:us05",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "US03"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:us05",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Önceden karşılaşılan düşman arketiplerinden yaklaşan dalga bileşimindeki baskın rolü belirtir."
+  },
+  {
+   "node_id": "US06",
+   "tree": "specialization",
+   "content_id": "spec:us06",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "US02"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:us06",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Göçebe Kabile'den harita gösterme hizmeti alınırsa kapsadığı alanın içindeki tek en yakın POI girişini ayrıca gösterir."
+  },
+  {
+   "node_id": "US07",
+   "tree": "specialization",
+   "content_id": "spec:us07",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "US03"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:us07",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Gizemli Mağara'da kat sınırı, risk ve olası ödül sınıfını görünür kılar; maksimum 10 kat."
+  },
+  {
+   "node_id": "US08",
+   "tree": "specialization",
+   "content_id": "spec:us08",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "US04"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:us08",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Gizli tehlike içeren POI'de ilk seçenek için daha açıklayıcı uyarı verir; ödül katlamaz."
+  },
+  {
+   "node_id": "US09",
+   "tree": "specialization",
+   "content_id": "spec:us09",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "US05"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:us09",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Kamp arketipinden birine karşı dalga başlamadan savunma hedefleme preset'i önerebilir."
+  },
+  {
+   "node_id": "US10",
+   "tree": "specialization",
+   "content_id": "spec:us10",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "US06"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:us10",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Kabilenin açtığı yeni alanda görülen rün/tüccar/POI işaretlerini arşive ekler."
+  },
+  {
+   "node_id": "US11",
+   "tree": "specialization",
+   "content_id": "spec:us11",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "US07"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:us11",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Mağarada bir kat daha ilerlemeden tahmini risk bandı gösterir; yeni kat limiti yaratmaz."
+  },
+  {
+   "node_id": "US12",
+   "tree": "specialization",
+   "content_id": "spec:us12",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "US08"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:us12",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Kadim Sunak'ta alternatif fayda/bedeli net gösteren özel karar kıyas ekranı kullanılır."
+  },
+  {
+   "node_id": "US13",
+   "tree": "specialization",
+   "content_id": "spec:us13",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "US09"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:us13",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Bir kampın elit rolü belli olduğunda seçili kule sınıflarının uygun konumlarını önizler."
+  },
+  {
+   "node_id": "US14",
+   "tree": "specialization",
+   "content_id": "spec:us14",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "US10",
+     "US11"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:us14",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Keşif zinciri sonunda içerik açılmış yeni POI türü görülürse birbirine bağlı olası sonuçları gösterir."
+  },
+  {
+   "node_id": "US15",
+   "tree": "specialization",
+   "content_id": "spec:us15",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "US12"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:us15",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Lanetli yazıt veya riskli yapıdan önce bir sonraki kampın hangi kuralının değişeceğini açıklar."
+  },
+  {
+   "node_id": "US16",
+   "tree": "specialization",
+   "content_id": "spec:us16",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [],
+    "requires_active_all": [
+     "US13",
+     "US14"
+    ],
+    "required_discovery_all": [
+     "DS12"
+    ]
+   },
+   "effect_id": "planned:us16",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 3,
+   "type": "keystone",
+   "exclusive_group": "",
+   "intent_tr": "Gönüllü elit/özel yapı karşılaşmalarını daha sık seçilebilir hale getirir; karşılığında sıradan POI ödüllerinin seçenek sayısı azalır, KRP oranı artmaz."
+  },
+  {
+   "node_id": "US17",
+   "tree": "specialization",
+   "content_id": "spec:us17",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [],
+    "requires_active_all": [
+     "US14",
+     "US15"
+    ],
+    "required_discovery_all": [
+     "DS14"
+    ]
+   },
+   "effect_id": "planned:us17",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 3,
+   "type": "keystone",
+   "exclusive_group": "",
+   "intent_tr": "Harita başlangıç bilgisi genişler; ilk savaşların koşu içi kaynak kazanımı azalır, meta KRP oranı sabit."
+  },
+  {
+   "node_id": "US18",
+   "tree": "specialization",
+   "content_id": "spec:us18",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "US16",
+     "US17"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:us18",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Haritada yeni açılmış yol ayrımı seçeneklerini ilerleme ve savunma maliyetine göre karşılaştırır."
+  },
+  {
+   "node_id": "UA01",
+   "tree": "specialization",
+   "content_id": "spec:ua01",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "U05",
+     "U00"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": [
+     "DA01"
+    ]
+   },
+   "effect_id": "artifact.lexicon",
+   "params": {},
+   "trigger": "tooltip",
+   "limit": "artifact tooltips show this run's real trigger counts",
+   "test": "count shown",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Aktif tek esere uygun rün/kule etiketi taşıyan savunma birimi varsa eserin ilk ilgili olayını o birime yönlendirme tercihi."
+  },
+  {
+   "node_id": "UA02",
+   "tree": "specialization",
+   "content_id": "spec:ua02",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UA01"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": [
+     "DA01"
+    ]
+   },
+   "effect_id": "planned:ua02",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Aynı mekanik etiketi olan eser ve rün, bir defalık kaynak-etiket uyuşması olayı kazanır; efekt kendini tetiklemez."
+  },
+  {
+   "node_id": "UA03",
+   "tree": "specialization",
+   "content_id": "spec:ua03",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "UA01"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": [
+     "DA01"
+    ]
+   },
+   "effect_id": "artifact.first_order",
+   "params": {},
+   "trigger": "artifact effect order",
+   "limit": "the first equipped artifact runs first",
+   "test": "order",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Takılan ilk eseri öncelikli veya gecikmeli tetikleme pozisyonuna alma; toplam uyum bütçesi değişmez."
+  },
+  {
+   "node_id": "UA04",
+   "tree": "specialization",
+   "content_id": "spec:ua04",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UA02"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": [
+     "DA01"
+    ]
+   },
+   "effect_id": "planned:ua04",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "İki farklı eserin benzer etiket taşımaması durumunda tamamlayıcı etki için tekil bonus doğar."
+  },
+  {
+   "node_id": "UA05",
+   "tree": "specialization",
+   "content_id": "spec:ua05",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "UA03"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": [
+     "DA01"
+    ]
+   },
+   "effect_id": "artifact.focus",
+   "params": {
+    "head": 1.2,
+    "others": 0.95
+   },
+   "trigger": "run",
+   "limit": "one chosen head artifact's params ×1.2, the rest ×0.95",
+   "test": "param scaling",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Bir eseri baş eser seçerek bazı etkileşimleri ona önceliklendirir; diğer eserler tamamen kapanmaz."
+  },
+  {
+   "node_id": "UA06",
+   "tree": "specialization",
+   "content_id": "spec:ua06",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UA02"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": [
+     "DA01"
+    ]
+   },
+   "effect_id": "planned:ua06",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Eser kaynaklı mekanikler, zaten işlenmiş aynı rün kaynağı olayını yeniden üretmek yerine farklı hedefe yönlenebilir."
+  },
+  {
+   "node_id": "UA07",
+   "tree": "specialization",
+   "content_id": "spec:ua07",
+   "implementation_status": "scheduled",
+   "dependencies": {
+    "neighbors_any": [
+     "UA03"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": [
+     "DA01"
+    ]
+   },
+   "effect_id": "artifact.slot_flex",
+   "params": {},
+   "trigger": "artifact effect order",
+   "limit": "order by a chosen priority list instead of slot",
+   "test": "order",
+   "cost_points": 1,
+   "type": "road",
+   "exclusive_group": "",
+   "intent_tr": "Eser tetik sırası yuva yerine önceden seçilen bir öncelik düzenine göre yürütülebilir; daha çok yuva vermez."
+  },
+  {
+   "node_id": "UA08",
+   "tree": "specialization",
+   "content_id": "spec:ua08",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UA04"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": [
+     "DA09"
+    ]
+   },
+   "effect_id": "planned:ua08",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Farklı tema ailesinden iki eser birlikteyse aralarındaki uyum etkileşiminde bir defalık olay doğar."
+  },
+  {
+   "node_id": "UA09",
+   "tree": "specialization",
+   "content_id": "spec:ua09",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UA05"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": [
+     "DA09"
+    ]
+   },
+   "effect_id": "planned:ua09",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Tek bir esere odaklanınca sıradan diğer eserlerden gelen yardımcı etkilerin bir kısmını ona bağlar."
+  },
+  {
+   "node_id": "UA10",
+   "tree": "specialization",
+   "content_id": "spec:ua10",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UA06"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": [
+     "DA11"
+    ]
+   },
+   "effect_id": "planned:ua10",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Mekanik etiketi eşleşen eser, aşı sonucuna küçük tekil utility olay ekleyebilir; aşı zincirine yeniden girmez."
+  },
+  {
+   "node_id": "UA11",
+   "tree": "specialization",
+   "content_id": "spec:ua11",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UA07"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": [
+     "DA10"
+    ]
+   },
+   "effect_id": "planned:ua11",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Kale koruma etiketli eserler savunma hattının son bölümündeki kule hedeflemeye koşullu destek sağlar."
+  },
+  {
+   "node_id": "UA12",
+   "tree": "specialization",
+   "content_id": "spec:ua12",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UA08"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": [
+     "DA17"
+    ]
+   },
+   "effect_id": "planned:ua12",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Uyumlu set temaları bir aradaysa özel görev etkisi seçilebilir; kapalı eseri doğurmaz."
+  },
+  {
+   "node_id": "UA13",
+   "tree": "specialization",
+   "content_id": "spec:ua13",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UA09"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": [
+     "DA01"
+    ]
+   },
+   "effect_id": "planned:ua13",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Sadece bir eser takılıyken onun bekleme süreli temel mekanik etkisi farklı bir çalışma modu kazanır."
+  },
+  {
+   "node_id": "UA14",
+   "tree": "specialization",
+   "content_id": "spec:ua14",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UA10"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": [
+     "DA11"
+    ]
+   },
+   "effect_id": "planned:ua14",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Eserle ilişkilendirilmiş rün etiketi özel bir aşı önceliğine yol açar; kalıcı crafting tarifini açmaz."
+  },
+  {
+   "node_id": "UA15",
+   "tree": "specialization",
+   "content_id": "spec:ua15",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UA11",
+     "UA12"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": [
+     "DA09"
+    ]
+   },
+   "effect_id": "planned:ua15",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Eserlerin tetik sırası oyuncunun seçtiği iki öncelik grubuna göre düzenlenir; aynı olay iki kere işlemez."
+  },
+  {
+   "node_id": "UA16",
+   "tree": "specialization",
+   "content_id": "spec:ua16",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [],
+    "requires_active_all": [
+     "UA13",
+     "UA14"
+    ],
+    "required_discovery_all": [
+     "DA01"
+    ]
+   },
+   "effect_id": "planned:ua16",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 3,
+   "type": "keystone",
+   "exclusive_group": "artifact_doctrine",
+   "intent_tr": "Kullanılabilir eser sayısı önemli ölçüde azalır; seçilen bir eserin sınıfına özgü mekanik modu güçlenir."
+  },
+  {
+   "node_id": "UA17",
+   "tree": "specialization",
+   "content_id": "spec:ua17",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [],
+    "requires_active_all": [
+     "UA12",
+     "UA15"
+    ],
+    "required_discovery_all": [
+     "DA17"
+    ]
+   },
+   "effect_id": "planned:ua17",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 3,
+   "type": "keystone",
+   "exclusive_group": "artifact_doctrine",
+   "intent_tr": "Birbiriyle farklı aileden eserler birlikteyken çapraz reaksiyonlar kazanılır; aynı aile bonusları kısılır."
+  },
+  {
+   "node_id": "UA18",
+   "tree": "specialization",
+   "content_id": "spec:ua18",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [
+     "UA15",
+     "UA17"
+    ],
+    "requires_active_all": [],
+    "required_discovery_all": [
+     "DA01"
+    ]
+   },
+   "effect_id": "planned:ua18",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Aynı anda iki eser olayı tetiklenirse yalnız birini ana olay, diğerini sınırlı ikincil olay olarak uygular."
+  },
+  {
+   "node_id": "UX01",
+   "tree": "specialization",
+   "content_id": "spec:ux01",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [],
+    "requires_active_all": [
+     "UC14",
+     "UT15"
+    ],
+    "required_discovery_all": [
+     "DF13"
+    ]
+   },
+   "effect_id": "planned:ux01",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Fusion ile oluşan mekanik etiketleri, uyumlu kule sınıfının hedefleme kararını bir kez değiştirebilir."
+  },
+  {
+   "node_id": "UX02",
+   "tree": "specialization",
+   "content_id": "spec:ux02",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [],
+    "requires_active_all": [
+     "UC19",
+     "UE09"
+    ],
+    "required_discovery_all": [
+     "DF11"
+    ]
+   },
+   "effect_id": "planned:ux02",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Zincir sonunda üretilen uygun aşı, farklı hedefe yönlendirilirse tetik zamanını değiştirir; olay bütçesi aynı."
+  },
+  {
+   "node_id": "UX03",
+   "tree": "specialization",
+   "content_id": "spec:ux03",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [],
+    "requires_active_all": [
+     "UP09",
+     "US15"
+    ],
+    "required_discovery_all": [
+     "DR02",
+     "DF12"
+    ]
+   },
+   "effect_id": "planned:ux03",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Lanetli ya da keşfedilmiş kamp düşmanında zehir tikleri periyodik olayları biriktirir; nadir tek büyük reaksiyon zamanlanabilir."
+  },
+  {
+   "node_id": "UX04",
+   "tree": "specialization",
+   "content_id": "spec:ux04",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [],
+    "requires_active_all": [
+     "UI08",
+     "UF12"
+    ],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:ux04",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Donmuş düşmanı ateş eritmeden önce kale yakınındaki kuleler sırayla hedef önceliği alır; donma ve yanma aynı anda harcanmaz."
+  },
+  {
+   "node_id": "UX05",
+   "tree": "specialization",
+   "content_id": "spec:ux05",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [],
+    "requires_active_all": [
+     "UF08",
+     "UI08"
+    ],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:ux05",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Ateş ve buz kulelerinin aynı hedefe yönelik reaksiyon tercihi dizilime göre seçilebilir."
+  },
+  {
+   "node_id": "UX06",
+   "tree": "specialization",
+   "content_id": "spec:ux06",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [],
+    "requires_active_all": [
+     "UW08",
+     "UE08"
+    ],
+    "required_discovery_all": [
+     "DF16"
+    ]
+   },
+   "effect_id": "planned:ux06",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Yeni su alanı olayları elektrik graftına yalnız geçerli katalizör varsa zincir kaynağı olabilir."
+  },
+  {
+   "node_id": "UX07",
+   "tree": "specialization",
+   "content_id": "spec:ux07",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [],
+    "requires_active_all": [
+     "UM14",
+     "UA08"
+    ],
+    "required_discovery_all": [
+     "DA09"
+    ]
+   },
+   "effect_id": "planned:ux07",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Tüccarda eser ararken eksik etiketleri vurgular; yeni eşya ödül havuzu açmaz."
+  },
+  {
+   "node_id": "UX08",
+   "tree": "specialization",
+   "content_id": "spec:ux08",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [],
+    "requires_active_all": [
+     "UM05",
+     "US14"
+    ],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:ux08",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Keşfedilmiş POI rotalarıyla tüccar ziyaret kararlarını entegre eder; çıkma garantisi vermez."
+  },
+  {
+   "node_id": "UX09",
+   "tree": "specialization",
+   "content_id": "spec:ux09",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [],
+    "requires_active_all": [
+     "US09",
+     "UM15"
+    ],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:ux09",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Kamp dalga rolü biliniyorsa sonraki tüccar teklifinde o role karşı bir savunma etiketi bir kez öne çıkar."
+  },
+  {
+   "node_id": "UX10",
+   "tree": "specialization",
+   "content_id": "spec:ux10",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [],
+    "requires_active_all": [
+     "UA11",
+     "UT21"
+    ],
+    "required_discovery_all": [
+     "DA01"
+    ]
+   },
+   "effect_id": "planned:ux10",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Kale savunma eseri, kale yakınındaki özel savunma olayında yalnız bir sonraki işaretli hedefe tetik avantajı verir."
+  },
+  {
+   "node_id": "UX11",
+   "tree": "specialization",
+   "content_id": "spec:ux11",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [],
+    "requires_active_all": [
+     "UM09",
+     "UA14"
+    ],
+    "required_discovery_all": [
+     "DF18"
+    ]
+   },
+   "effect_id": "planned:ux11",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Tüccardan alınan hazır katalizör ya da eser, aynı koşudaki tarif planına bağlanır ve eksik malzemeyi işaretler."
+  },
+  {
+   "node_id": "UX12",
+   "tree": "specialization",
+   "content_id": "spec:ux12",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [],
+    "requires_active_all": [
+     "UC22",
+     "UE12"
+    ],
+    "required_discovery_all": [
+     "DR14",
+     "DF13"
+    ]
+   },
+   "effect_id": "planned:ux12",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "G5 rün ile conversion tarifinin uyumlu reaksiyon etkisini daha iyi dağıtır; elde olmayan G5'i doğurmaz."
+  },
+  {
+   "node_id": "UX13",
+   "tree": "specialization",
+   "content_id": "spec:ux13",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [],
+    "requires_active_all": [
+     "UF10",
+     "UW09"
+    ],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:ux13",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Ateş izi ıslak zeminde buhar alanına döner; alanlar birikince tek kontrollü alan seçilir, tüm yanmalar aynı anda patlamaz."
+  },
+  {
+   "node_id": "UX14",
+   "tree": "specialization",
+   "content_id": "spec:ux14",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [],
+    "requires_active_all": [
+     "UI06",
+     "UP07"
+    ],
+    "required_discovery_all": [
+     "DA11"
+    ]
+   },
+   "effect_id": "planned:ux14",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Donma çözülünce hedefteki zehir bir kez yoğunlaşır; sınırlı kontrol işareti, tekrar tetiklenmez."
+  },
+  {
+   "node_id": "UX15",
+   "tree": "specialization",
+   "content_id": "spec:ux15",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [],
+    "requires_active_all": [
+     "UE10",
+     "UW12"
+    ],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:ux15",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Islak hedefler üzerinden giden zincirler, uzak kulelerin hedef listelerini tekrar etmemek için ortak öncelik etiketi kullanır."
+  },
+  {
+   "node_id": "UX16",
+   "tree": "specialization",
+   "content_id": "spec:ux16",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [],
+    "requires_active_all": [
+     "UP06",
+     "US13"
+    ],
+    "required_discovery_all": [
+     "DR02"
+    ]
+   },
+   "effect_id": "planned:ux16",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Zehir bulaşmış elit, keşfedilmiş kamp tehlike rolüne karşı kulelerin hedef önceliğini etkiler."
+  },
+  {
+   "node_id": "UX17",
+   "tree": "specialization",
+   "content_id": "spec:ux17",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [],
+    "requires_active_all": [
+     "UC26",
+     "UT22"
+    ],
+    "required_discovery_all": [
+     "DF18"
+    ]
+   },
+   "effect_id": "planned:ux17",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 3,
+   "type": "keystone",
+   "exclusive_group": "",
+   "intent_tr": "Az kule, derin mekanik fusion. Kule üst sınırı ve aşı toplam olay bütçesi azalır; kalan birleşimler özel tetik verimi kazanır."
+  },
+  {
+   "node_id": "UX18",
+   "tree": "specialization",
+   "content_id": "spec:ux18",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [],
+    "requires_active_all": [
+     "UM16",
+     "UA17"
+    ],
+    "required_discovery_all": [
+     "DA17"
+    ]
+   },
+   "effect_id": "planned:ux18",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 3,
+   "type": "keystone",
+   "exclusive_group": "",
+   "intent_tr": "Eser-temalı ticaret odaklı dizilim daha niş ürün seçer; savaşın sıradan mana/taş ödülleri azalır, KRP değişmez."
+  },
+  {
+   "node_id": "UX19",
+   "tree": "specialization",
+   "content_id": "spec:ux19",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [],
+    "requires_active_all": [
+     "US16",
+     "UP10"
+    ],
+    "required_discovery_all": [
+     "DS12"
+    ]
+   },
+   "effect_id": "planned:ux19",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 3,
+   "type": "keystone",
+   "exclusive_group": "",
+   "intent_tr": "İsteğe bağlı elit karşılaşmalarında zehir salgını elitten bir kez daha yayılır; karşılığında sıradan POI'lerde zehir eşiği geç dolar."
+  },
+  {
+   "node_id": "UX20",
+   "tree": "specialization",
+   "content_id": "spec:ux20",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [],
+    "requires_active_all": [
+     "UF11",
+     "UW11"
+    ],
+    "required_discovery_all": [
+     "DF13"
+    ]
+   },
+   "effect_id": "planned:ux20",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 3,
+   "type": "keystone",
+   "exclusive_group": "",
+   "intent_tr": "Su+ateş dönüşüm tariflerinden gelen uygun alan reaksiyonları güçlü kontrol sağlar; doğrudan hasar potansiyeli düşer."
+  },
+  {
+   "node_id": "UX21",
+   "tree": "specialization",
+   "content_id": "spec:ux21",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [],
+    "requires_active_all": [
+     "UI11",
+     "UP11"
+    ],
+    "required_discovery_all": [
+     "DR02",
+     "DF13"
+    ]
+   },
+   "effect_id": "planned:ux21",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 3,
+   "type": "keystone",
+   "exclusive_group": "",
+   "intent_tr": "Donma tabanlı tetik ile yavaş süreli hasar graftı özel bir kontrollü reaksiyona dönüşür; saldırı sıklığı düşer."
+  },
+  {
+   "node_id": "UX22",
+   "tree": "specialization",
+   "content_id": "spec:ux22",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [],
+    "requires_active_all": [
+     "UE11",
+     "UC27"
+    ],
+    "required_discovery_all": [
+     "DF22"
+    ]
+   },
+   "effect_id": "planned:ux22",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 3,
+   "type": "keystone",
+   "exclusive_group": "",
+   "intent_tr": "Gecikmeli az sayıda dev elektrik/meteor aşı reaksiyonu; tek hedef odaklanma ve yüksek kaynak maliyeti."
+  },
+  {
+   "node_id": "UX23",
+   "tree": "specialization",
+   "content_id": "spec:ux23",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [],
+    "requires_active_all": [
+     "UA15",
+     "UT24"
+    ],
+    "required_discovery_all": [
+     "DA09"
+    ]
+   },
+   "effect_id": "planned:ux23",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Bir eserin destek etiketini komşu kuleye iletir; tekrar iletme ve zincir aşı olayına sokma yasak."
+  },
+  {
+   "node_id": "UX24",
+   "tree": "specialization",
+   "content_id": "spec:ux24",
+   "implementation_status": "planned",
+   "dependencies": {
+    "neighbors_any": [],
+    "requires_active_all": [
+     "US18",
+     "UM18"
+    ],
+    "required_discovery_all": []
+   },
+   "effect_id": "planned:ux24",
+   "params": {},
+   "trigger": "",
+   "limit": "",
+   "test": "",
+   "cost_points": 2,
+   "type": "notable",
+   "exclusive_group": "",
+   "intent_tr": "Görülen bir POI rotasını tüccar sözleşmesine bağlayarak o koşuda tek seferlik takas seçeneği tetikleyebilir; yeni tüccar çıkma garantisi yok."
+  }
+ ]
+}

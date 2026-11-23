@@ -1,8 +1,11 @@
 extends "res://tests/run_all.gd"
-## VFX frame-cost bench (rendered). One process, every quality preset, real Godot renderer.
+## VFX frame-cost bench: rendered GPU/frame timing or --cpu-only headless simulation/VFX/camera timing.
 ##   gamescope --backend headless -w 1920 -h 1080 -- godot --path . --resolution 1920x1080 \
 ##     --script res://tools/vfx_bench.gd -- --out tests/artifacts/vfx_bench/after.json [--presets low,high] \
 ##     [--scenarios wave,attacks1,attacks10,attacks30,attacks50,attacks100,statuses,aoe] [--frames 600] [--shots DIR]
+## --cpu-only --max-zoom --repeats 5: headless fixed-step CPU comparison, cosmetics enabled, no GPU/FPS claim.
+## --zoom-size 40: compare the historical zoom limit on the same source and deterministic fixture.
+## --zoom-sizes 40,52: alternate both sizes in one process; reverse their order on every repeat.
 ## Scenarios:
 ##   wave       real W25 sandbox fight: 14 towers (every rune family, deep grafts, every tower class) and the
 ##              lane-admitted army. The simulation runs with a fixed dt, so its trace hash must be identical for
@@ -34,10 +37,17 @@ var scenarios: Array = ["wave", "attacks1", "attacks10", "attacks30", "attacks50
 var frames := 600
 var warmup := 90
 var wave_warmup := 420
+var cpu_only := false
+var max_zoom := false
+var repeats := 1
+var zoom_size := 22.0
+var zoom_sizes: Array[float] = []
 
 
 func _initialize() -> void:
 	var a := OS.get_cmdline_user_args()
+	cpu_only = a.has("--cpu-only")
+	max_zoom = a.has("--max-zoom")
 	for i in a.size():
 		if i + 1 >= a.size(): break
 		match a[i]:
@@ -46,6 +56,10 @@ func _initialize() -> void:
 			"--presets": presets = Array(a[i + 1].split(","))
 			"--scenarios": scenarios = Array(a[i + 1].split(","))
 			"--frames": frames = int(a[i + 1])
+			"--repeats": repeats = int(a[i + 1])
+			"--zoom-size": zoom_size = float(a[i + 1])
+			"--zoom-sizes":
+				for value in a[i + 1].split(","): zoom_sizes.append(float(value))
 	_run.call_deferred()
 
 
@@ -55,24 +69,38 @@ func _stats(samples: Array) -> Dictionary:
 	s.sort()
 	var total := 0.0
 	for x in s: total += float(x)
-	return {"mean": snappedf(total / s.size(), 0.001), "p50": snappedf(s[s.size() / 2], 0.001), "p95": snappedf(s[int(s.size() * 0.95)], 0.001), "max": snappedf(s.back(), 0.001)}
+	return {"mean": snappedf(total / s.size(), 0.001), "p50": snappedf(s[s.size() / 2], 0.001), "p95": snappedf(s[int(s.size() * 0.95)], 0.001), "p99": snappedf(s[int(s.size() * 0.99)], 0.001), "max": snappedf(s.back(), 0.001)}
 
 
 func _run() -> void:
-	if DisplayServer.get_name() == "headless":
+	if frames < 1 or repeats < 1 or not is_finite(zoom_size) or zoom_size <= 0.0 or zoom_sizes.any(func(value): return not is_finite(value) or value <= 0.0) or (max_zoom and not zoom_sizes.is_empty()) or (cpu_only and shots != ""):
+		push_error("Use positive frames/repeats/zoom sizes; --max-zoom and --zoom-sizes are exclusive; CPU-only mode cannot capture screenshots")
+		quit(2)
+		return
+	if DisplayServer.get_name() == "headless" and not cpu_only:
 		print("HOST_GATE: a real renderer is required for frame-time measurements")
 		quit(77)
 		return
-	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+	if cpu_only:
+		root.size = Vector2i(1920, 1080)
+	else:
+		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	Engine.max_fps = 0
 	var report := {"renderer": RenderingServer.get_current_rendering_method(), "device": RenderingServer.get_video_adapter_name(),
+		"mode": "headless_cpu" if cpu_only else "rendered", "repeats": repeats,
 		"viewport": str(root.size), "frames": frames, "warmup": warmup, "vfx_has_kit": false, "rows": []}
-	for scenario: String in scenarios:
-		for preset: String in presets:
-			var row: Dictionary = await _measure(scenario, preset)
-			report.vfx_has_kit = row.get("vfx_has_kit", false)
-			report.rows.append(row)
-			print("VFX_BENCH ", JSON.stringify(row))
+	if zoom_sizes.is_empty(): zoom_sizes.append(zoom_size)
+	for repeat in repeats:
+		var sizes := zoom_sizes.duplicate()
+		if repeat % 2 == 1: sizes.reverse()
+		for scenario: String in scenarios:
+			for preset: String in presets:
+				for size: float in sizes:
+					var row: Dictionary = await _measure(scenario, preset, size)
+					row["repeat"] = repeat + 1
+					report.vfx_has_kit = row.get("vfx_has_kit", false)
+					report.rows.append(row)
+					print("VFX_BENCH ", JSON.stringify(row))
 	# The fixed-step fight is deterministic: every preset must produce the identical simulation trace.
 	var traces := {}
 	for row in report.rows:
@@ -88,7 +116,7 @@ func _run() -> void:
 	quit(0 if checks == passed else 1)
 
 
-func _measure(scenario: String, preset: String) -> Dictionary:
+func _measure(scenario: String, preset: String, requested_size: float) -> Dictionary:
 	seed(3)
 	var g = await fresh_game(true)
 	World.freeze_tree(g)
@@ -97,8 +125,9 @@ func _measure(scenario: String, preset: String) -> Dictionary:
 	g.settings["numbers"] = true
 	Graphics.apply(preset, g.world_env, g.sun, g.get_viewport())
 	if g.vfx.has_method("set_quality"): g.vfx.set_quality(preset)
+	if cpu_only: g.vfx.set_cosmetics(preset != "off")
 	var vp: RID = g.get_viewport().get_viewport_rid()
-	RenderingServer.viewport_set_measure_render_time(vp, true)
+	if not cpu_only: RenderingServer.viewport_set_measure_render_time(vp, true)
 	var center: Vector3
 	var crowd: Array = []
 	if scenario == "wave":
@@ -131,8 +160,9 @@ func _measure(scenario: String, preset: String) -> Dictionary:
 					e.st[k + "|bench"] = {"left": 1e9, "stacks": 4, "int": 3, "pct": 0.2}
 				if i % 5 == 0: e.frozen_until = 1e9
 				if i % 7 == 0: e.stun_until = 1e9
-	g.cam_rig.focus(center, 22.0)
+	g.cam_rig.focus(center, g.cam_rig.max_size if max_zoom else requested_size)
 	g.cam_rig.snap_now()
+	check(is_equal_approx(g.cam.size, g.cam_rig.max_size if max_zoom else requested_size), "bench reaches requested camera size", str(g.cam.size))
 	World.freeze_tree(g)
 	g.paused = false
 	var gpu := []
@@ -177,12 +207,16 @@ func _measure(scenario: String, preset: String) -> Dictionary:
 			var state := []
 			for e in g.enemies: state.append([e.eid, snappedf(e.s, 0.0001), snappedf(e.hp, 0.0001), e.alive])
 			trace.update(JSON.stringify([state, g.combat.damage_real, g.combat.stats.get("kill", 0)]).to_utf8_buffer())
-		await RenderingServer.frame_post_draw
+		if cpu_only:
+			await process_frame
+		else:
+			await RenderingServer.frame_post_draw
 		var now_us := Time.get_ticks_usec()
 		if frame >= warm:
-			gpu.append(RenderingServer.viewport_get_measured_render_time_gpu(vp))
 			cpu.append(cpu_ms)
-			wall.append((now_us - last) / 1000.0)
+			if not cpu_only:
+				gpu.append(RenderingServer.viewport_get_measured_render_time_gpu(vp))
+				wall.append((now_us - last) / 1000.0)
 			peak_nodes = maxi(peak_nodes, g.vfx.get_child_count())
 		last = now_us
 		if shots != "" and frame == warm + frames / 2:
@@ -192,6 +226,8 @@ func _measure(scenario: String, preset: String) -> Dictionary:
 	for e in g.enemies:
 		if e.visible and root.get_visible_rect().has_point(g.cam.unproject_position(e.global_position)): on_screen += 1
 	var row := {"on_screen_enemies": on_screen, "scenario": scenario, "preset": preset, "gpu_ms": _stats(gpu), "sim_vfx_cpu_ms": _stats(cpu), "frame_ms": _stats(wall),
+		"camera_max_size": g.cam_rig.max_size, "camera_size": g.cam.size, "vfx_lod": g.vfx.kit.lod,
+		"samples": cpu.size(), "warmup_frames": warm, "cosmetics": g.vfx.kit.cosmetics,
 		"enemies": g.enemies.size(), "towers": g.towers.size(), "vfx_nodes_peak": peak_nodes, "vfx_has_kit": g.vfx.has_method("set_quality"),
 		"orphan_nodes": Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT)}
 	if scenario == "wave":

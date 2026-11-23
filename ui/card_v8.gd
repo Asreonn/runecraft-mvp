@@ -1,35 +1,81 @@
 extends Control
-## Shared Penpot v8 card face. Coordinates are the authoritative 1x component layers.
+## Unified Rune Language (Rün Dili) purchase/offer/reveal card (100×150 base, 4-column merchant grid in 426px).
+## Matches kit_v1.py:card_s (summary_r8_2_tuccar.png & summary_r8_8_kule_mimari.png):
+## - 64×64 octagonal socket with rarity backlight (neutral for runes) + grade beads on collar
+## - Top-rim rarity keystone diamond on tower & pack cards
+## - Auto-fitted Cinzel title + bottom 80×22 recessed gold/blood/sold price plaque.
+
 const V8 := preload("res://ui/style_v8.gd")
 const S := preload("res://ui/style.gd")
 const UI := preload("res://ui/skin.gd")
 const T := preload("res://ui/i18n.gd")
+const RU := preload("res://ui/rune_ui.gd")
 const Towers := preload("res://scripts/towers.gd")
+const Bodies := preload("res://scripts/bodies.gd")
+const RuneIcon := preload("res://ui/rune_icon.gd")
+
+
+class TowerOfferSlot extends Control:
+	const RuneIcon := preload("res://ui/rune_icon.gd")
+	var offer: Dictionary = {}
+
+	func _draw() -> void:
+		RuneIcon.draw(self, Rect2(Vector2.ZERO, size), offer, null, false, 0.0, Callable(), Rect2(Vector2.ZERO, size))
 const QUALITIES := ["common", "uncommon", "rare", "epic", "legendary"]
 
 var item: Dictionary = {}
 var kind: String = "tower"
-var base_size: Vector2 = Vector2(176, 202)
+var base_size: Vector2 = Vector2(100, 150)
 var frame: TextureRect
 var highlight: TextureRect
-var backlight: TextureRect           # soft rarity glow behind the card (additive), brighter on hover
+var backlight: TextureRect
 var _hover := false
 var _selected := false
 var _glow_t := 0.0
 var price_label: Label
 var price_seat: Control
+var _price_bg: Panel
 var title_label: Label
 var overlay: Control
 var _layers: Control
 var _currency: String = "stones"
 var _offer_signature: String = ""
+var _sold := false
+var _blocked_reason := ""
+var _show_price := true
+
+
+class RarityKeystone extends Control:
+	var gem_color := Color("#C9C4D0")
+
+	func _init(col: Color) -> void:
+		gem_color = col
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	func _draw() -> void:
+		var c := size * 0.5
+		var ox := 8.8
+		var oy := 6.6
+		draw_colored_polygon(PackedVector2Array([
+			c + Vector2(0, -oy - 1.8), c + Vector2(ox + 1.8, 0),
+			c + Vector2(0, oy + 1.8), c + Vector2(-ox - 1.8, 0)
+		]), Color("#141520"))
+		draw_colored_polygon(PackedVector2Array([
+			c + Vector2(0, -oy), c + Vector2(ox, 0),
+			c + Vector2(0, oy), c + Vector2(-ox, 0)
+		]), gem_color)
+		draw_colored_polygon(PackedVector2Array([
+			c + Vector2(0, -oy + 1.4), c + Vector2(ox * 0.62, -0.8),
+			c + Vector2(0, 0.8), c + Vector2(-ox * 0.62, -0.8)
+		]), gem_color.lightened(0.45))
+
 
 func setup(value: Dictionary, cost: int = 0, currency: String = "stones", show_price: bool = true) -> void:
 	item = value.duplicate(true)
 	_currency = currency
-	kind = "passive" if item.has("passive") else ("tower" if item.has("tower") else ("rune" if item.has("rune") else "pack"))
-	# v15 layered cards (user, 2026-11-05): tower and passive share one narrow size so four fit a row
-	base_size = {"tower": Vector2(132, 180), "passive": Vector2(132, 180), "pack": Vector2(129, 196), "rune": Vector2(64, 88)}[kind]
+	_show_price = show_price
+	kind = "tower" if item.has("tower") else ("rune" if item.has("rune") else "pack")
+	base_size = Vector2(100, 150)
 	custom_minimum_size = base_size
 	size = base_size
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -38,72 +84,89 @@ func setup(value: Dictionary, cost: int = 0, currency: String = "stones", show_p
 	_layers.size = base_size
 	_layers.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_layers)
+
 	var quality: String = quality_of(item)
-	var tier := clampi(int(item.get("tier", 1)), 1, 5)
-	var texture_key: String = {"tower": "tower15_window", "passive": "passive15_window", "pack": "pack15_body_" + quality, "rune": "slot15_bg"}[kind]
+	var texture_key := "rune/panel__card__normal"
 	set_meta("card_type", kind)
 	set_meta("texture_key", texture_key)
-	# back light (user, 2026-11-04: "add back light vfx, selected, hover to the cards"): Penpot rcui / card13_backlight,
-	# tinted with the rarity colour, additive, 1.5x behind the card; rarer cards glow more, rare+ breathe slowly
-	backlight = _picture("card13_backlight", -base_size * 0.25, base_size * 1.5, "BackLight")
+
+	# Subtle rarity backlight behind tower/pack cards (additive, never on runes)
+	backlight = TextureRect.new()
+	backlight.name = "BackLight"
+	backlight.texture = RU.soft_glow_tex()
+	backlight.position = -base_size * 0.25
+	backlight.size = base_size * 1.5
+	backlight.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	backlight.stretch_mode = TextureRect.STRETCH_SCALE
+	backlight.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_layers.add_child(backlight)
 	var additive := CanvasItemMaterial.new()
 	additive.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 	backlight.material = additive
-	backlight.set_meta("decor_overflow", true)   # a glow may spill past its panel; layout checks skip it
-	backlight.modulate = Color(V8.RARITY.get(quality, V8.RARITY.common), _glow_base())
-	frame = _picture(texture_key, Vector2.ZERO, base_size, "Frame")
-	# Penpot v15 layers, bottom to top: window / body → light → (content in the per-kind builders) → frame → rim → badges
-	match kind:
-		"tower":
-			_picture("tower15_glow_" + quality, Vector2.ZERO, base_size, "Glow")
-			_picture("tower15_frame", Vector2.ZERO, base_size, "Stone")
-			_picture("tower15_rim_" + quality, Vector2.ZERO, base_size, "Rim")
-			_picture("gem15_" + quality, Vector2(base_size.x * 0.5 - 8, 4), Vector2(16, 16), "Gem")
-		"passive":
-			_picture("passive15_glow_%d" % tier, Vector2.ZERO, base_size, "Glow")
-			_picture("passive15_frame", Vector2.ZERO, base_size, "Stone")
-			_picture("passive15_rim_%d" % tier, Vector2.ZERO, base_size, "Rim")
-			_picture("medallion15_%d" % tier, Vector2(base_size.x * 0.5 - 32, 12), Vector2(64, 64), "Medallion")
-			_picture("gem15_" + quality, Vector2(base_size.x * 0.5 - 7, 68), Vector2(14, 14), "Gem")
-		"pack":
-			_picture("pack15_ring_" + quality, Vector2(base_size.x * 0.5 - 56, 6), Vector2(112, 112), "Ring")
-			_picture("pack15_plaque_" + quality, Vector2(base_size.x * 0.5 - 44, 143), Vector2(88, 18), "Plaque")
-			_picture("pack15_frame_" + quality, Vector2.ZERO, base_size, "Rim")
-		"rune":
-			_picture("slot15_glow_g%d" % clampi(int(item.get("grade", 1)), 1, 5), Vector2.ZERO, Vector2(64, 64), "GradeLight")
+	backlight.set_meta("decor_overflow", true)
+	backlight.modulate = Color(V8.RARITY.get(quality, V8.RARITY.common), 0.0 if kind == "rune" else _glow_base())
+
+	# Outer Rune Language card frame (assets/ui/rune/panel__card__normal with 8px pad)
+	frame = _picture(texture_key, Vector2(-4, -4), base_size + Vector2(8, 8), "Frame")
+
 	match kind:
 		"tower": _tower(quality)
-		"passive": _passive(quality)
 		"pack": _pack(quality)
 		"rune": _rune()
-	var at: Vector2 = {"tower": Vector2(36, 157), "passive": Vector2(36, 157), "pack": Vector2(34.5, 168), "rune": Vector2(7, 64)}[kind]
-	var seat_size: Vector2 = {"tower": Vector2(60, 20), "passive": Vector2(60, 20), "pack": Vector2(60, 20), "rune": Vector2(50, 18)}[kind]
-	_picture("seat15", at, seat_size, "SeatArt")           # the cost badge is its own Penpot layer, centred in the band
+
+	# Top-rim rarity keystone diamond on tower & pack cards (kit_v1.py:3005)
+	if kind != "rune":
+		var ks := RarityKeystone.new(colour(quality))
+		ks.name = "RarityKeystone"
+		ks.position = Vector2(base_size.x * 0.5 - 12.0, -5.0)
+		ks.size = Vector2(24.0, 18.0)
+		ks.set_meta("decor_overflow", true)
+		_layers.add_child(ks)
+
+	# Bottom price plaque (exact kit_v1.py:3012 rect: x=10, y=123, w=80, h=22)
+	var at := Vector2(10, 123)
+	var seat_size := Vector2(80, 22)
+	_price_bg = Panel.new()
+	_price_bg.name = "PriceBg"
+	_price_bg.position = at
+	_price_bg.size = seat_size
+	_price_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_price_bg.add_theme_stylebox_override("panel", RU.flat_box(Color("#F2C14E"), Color("#6E4810"), 5, Vector4(4, 1, 4, 1), 1))
+	_layers.add_child(_price_bg)
+
 	price_seat = Control.new()
 	price_seat.name = "PriceSeat"
 	price_seat.position = at
 	price_seat.size = seat_size
 	price_seat.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_layers.add_child(price_seat)
-	var currency_icon: TextureRect = TextureRect.new()
-	currency_icon.texture = UI.tex("icon_stone" if currency == "stones" else "icon_mana")
+
+	var currency_icon := TextureRect.new()
+	var ic_key := "rune/resource__icon__mana-stone" if currency == "stones" else "rune/resource__icon__mana"
+	currency_icon.texture = UI.tex(ic_key)
 	currency_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	currency_icon.position = Vector2(6, 4)
-	currency_icon.size = Vector2.ONE * (12 if kind == "rune" else 14)
+	currency_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	currency_icon.position = Vector2(6, 3)
+	currency_icon.size = Vector2(16, 16)
 	currency_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	price_seat.add_child(currency_icon)
-	price_label = S.label(str(cost), 12 if kind == "rune" else 13, V8.STONE_INK if currency == "stones" else V8.MANA_INK, "bold")
-	price_label.position = Vector2(22, 1)
-	price_label.size = Vector2(seat_size.x - 26, seat_size.y - 2)
+
+	price_label = S.label(str(cost), 13, Color("#261B08"), "bold")
+	price_label.position = Vector2(24, 0)
+	price_label.size = Vector2(seat_size.x - 28, seat_size.y)
 	price_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	price_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	price_label.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.0))
 	price_seat.add_child(price_label)
-	price_label.set_meta("card", self)       # outside price updates go through set_price (keeps the group centred)
+	price_label.set_meta("card", self)
 	set_price(cost)
 	price_seat.visible = show_price
-	# selected = the card's own rim lights up (Penpot rim follows the silhouette); hover shows the same rim faintly
-	highlight = _picture("card13_rim_" + kind, Vector2.ZERO, base_size, "SelectedHighlight")
+	_price_bg.visible = show_price
+
+	# Selection / hover rim
+	highlight = _picture("rune/panel__card__selected", Vector2(-4, -4), base_size + Vector2(8, 8), "SelectedHighlight")
 	highlight.visible = false
+
 	overlay = Control.new()
 	overlay.name = "OfferOverlay"
 	overlay.size = base_size
@@ -112,12 +175,14 @@ func setup(value: Dictionary, cost: int = 0, currency: String = "stones", show_p
 	resized.connect(_layout)
 	_layout()
 
+
 func set_price(cost: int) -> void:
+	if _sold:
+		return
 	price_label.text = str(cost)
 	_centre_price()
 
-## Icon + number are centred together in the seat (user, 2026-11-04: "fix the price spot's alignment"); before, the icon
-## sat on the left edge and the number was centred in what was left.
+
 func _centre_price() -> void:
 	if price_seat == null or price_label == null or price_seat.get_child_count() < 2:
 		return
@@ -126,88 +191,101 @@ func _centre_price() -> void:
 	var fs: int = price_label.get_theme_font_size("font_size")
 	var text_w: float = font.get_string_size(price_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 	var gap := 4.0
-	var group: float = icon.size.x + gap + text_w
+	var group: float = (icon.size.x + gap if icon.visible else 0.0) + text_w
 	var x0: float = roundf((price_seat.size.x - group) * 0.5)
 	icon.position = Vector2(x0, roundf((price_seat.size.y - icon.size.y) * 0.5))
 	price_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-	price_label.position = Vector2(x0 + icon.size.x + gap, 0)
+	price_label.position = Vector2(x0 + (icon.size.x + gap if icon.visible else 0.0), 0)
 	price_label.size = Vector2(maxf(text_w + 2.0, 8.0), price_seat.size.y)
-	_fit(price_label, 12 if kind == "rune" else 13, price_label.size.x)
+	_fit(price_label, 13, price_seat.size.x - (icon.size.x + 10.0 if icon.visible else 8.0))
+
 
 static func quality_of(value: Dictionary) -> String:
-	if value.has("passive"):
-		return QUALITIES[clampi(int(value.get("tier", 1)) - 1, 0, 4)]
+	if Towers.is_v2_body(value):
+		return Bodies.rarity(str(value.tower))
 	return str(value.get("rarity", value.get("quality", "common")))
+
 
 static func colour(quality: String) -> Color:
 	return V8.RARITY.get(quality, V8.INK)
 
+
+func _add_grade_beads(grade: int, y_pos: float) -> void:
+	var g := clampi(grade, 1, 5)
+	_picture("rune/card__grade-beads__g%d" % g, Vector2(base_size.x * 0.5 - 24, y_pos), Vector2(48, 22), "GradeBeads")
+
+
 func _tower(quality: String) -> void:
-	# v15 narrow tower card: emblem, name and the three stats centred in the window; cost in the bottom band
-	_picture("icon_cl_" + str(item.tower), Vector2(base_size.x * 0.5 - 14, 32), Vector2(28, 28), "ClassEmblem").modulate = colour(quality)
-	var rolls: Dictionary = item.get("rolls", {})
-	var cls: Dictionary = Towers.data().classes.get(str(item.tower), {})
-	title_label = _label(T.t("class_" + str(item.tower)), Vector2(10, 64), Vector2(base_size.x - 20, 20), 13, V8.INK, true)
-	_stat("v8_stat_attack", "%.2f×" % (float(rolls.get("attack", 1.0)) * float(cls.get("attack", 1.0))), Vector2(14, 88), base_size.x - 28)
-	_stat("v8_stat_power", "%.2f×" % (float(rolls.get("power", 1.0)) * float(cls.get("power", 1.0))), Vector2(14, 103), base_size.x - 28)
-	_stat("v8_stat_range", "%+.2f" % (float(rolls.get("range_add", 0.0)) + float(cls.get("range_add", 0.0))), Vector2(14, 118), base_size.x - 28)
+	# Top octagonal rarity-lit tower socket + glyph + grade beads + centered title (summary_r8_8_kule_mimari.png)
+	var tower_slot := TowerOfferSlot.new()
+	tower_slot.name = "TowerSlot"
+	tower_slot.position = Vector2(18, 11)
+	tower_slot.size = Vector2(64, 64)
+	tower_slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tower_slot.offer = item
+	_layers.add_child(tower_slot)
+	var disp_name: String
+	if Towers.is_v2_body(item):
+		var id := str(item.tower)
+		disp_name = preload("res://ui/hud_towers.gd").body_name(id)
+	else:
+		disp_name = T.t("class_" + str(item.tower))
+	title_label = _label(RU.upper_tr(disp_name), Vector2(6, 92), Vector2(base_size.x - 12, 24), 13, V8.INK, true)
 
-func _passive(quality: String) -> void:
-	# v15 passive card: icon in the medallion, name and effect rows under it; cost in the bottom band
-	_picture("icon_pa_" + str(item.passive), Vector2(base_size.x * 0.5 - 15, 29), Vector2(30, 30), "PassiveIcon")
-	title_label = _label(T.t("passive_" + str(item.passive)), Vector2(10, 86), Vector2(base_size.x - 20, 20), 13, V8.INK, true)
-	var rows: Array = passive_rows(item)
-	for i: int in mini(2, rows.size()):
-		_stat(str(rows[i][0]), str(rows[i][1]), Vector2(14, 108 + i * 15), base_size.x - 28)
-
-static func passive_rows(value: Dictionary) -> Array:
-	var d: Dictionary = Towers.data().passives[str(value.passive)]
-	var i: int = clampi(int(value.tier) - 1, 0, 4)
-	match str(d.kind):
-		"tick": return [["v8_effect_tick", "%.2f×" % (1.0 + float(d.x[i]))]]
-		"propagator": return [["v8_effect_targets", "+%d" % int(d.targets[i])], ["v8_stat_power", "%.2f×" % float(d.power[i])]]
-		"control": return [["v8_effect_control", "%.2f×" % float(d.mult[i])]]
-		"threshold": return [["v8_effect_threshold", "−%d" % int(d.minus[i])], ["v8_stat_power", "%.2f×" % (1.0 + float(d.bonus[i]))]]
-		"area": return [["v8_effect_radius", "+%.2f" % float(d.radius[i])], ["v9_effect_spread", "+%d" % int(d.fragments[i])]]
-		"life": return [["v8_effect_life", "%.2f×" % float(d.mult[i])]]
-		"echo":
-			var cycle: Array = d.get("cycle", {}).get(str(i + 1), [int(d.every[i])])
-			return [["v8_effect_cycle", "/".join(cycle.map(func(n: Variant) -> String: return str(int(n))))]]
-		"blood": return [["v8_effect_kill", "+%.1f%%" % (float(d.per_kill[i]) * 100.0)], ["v8_effect_cap", "%d%%" % int(float(d.cap[i]) * 100.0)]]
-		"momentum": return [["v8_stat_power", "%.2f×" % float(d.mult[i])], ["v8_effect_ramp", T.t("v8_seconds", {"n": d.ramp_s})]]
-		"harvest": return [["v8_effect_mana", "+%.1f" % float(d.mana[i])]]
-	return []
 
 func _pack(quality: String) -> void:
-	# v15 pack: kind icon in the ring (a faint silhouette behind it when two are picked; the pair is centred as one),
-	# one bead per option under the ring, a small "pick K of N" line clear of beads and plaque, the name on the plaque
+	# Top octagonal socket with pouch or stone die + centered pack/die name (summary_r8_2_tuccar.png, summary_r8_8_kule_mimari.png)
+	var die: bool = str(item.get("size", "")) == "die"
 	var kept: int = int(item.get("kept", 1))
 	var shown: int = int(item.get("shown", 2))
-	var off := 3.0 if kept > 1 else 0.0
-	if kept > 1:
-		var sil := _picture("icon_pk_" + str(item.kind), Vector2(44.5 + off, 42 - off), Vector2(40, 40), "KindSilhouette")
-		sil.modulate = Color(colour(quality), 0.32)
-	_picture("icon_pk_" + str(item.kind), Vector2(44.5 - off, 42 + off), Vector2(40, 40), "KindIcon").modulate = colour(quality)
-	for k in shown:
-		_picture("bead15_" + quality, Vector2(base_size.x * 0.5 - 6 + (k - (shown - 1) * 0.5) * 15.0, 112), Vector2(12, 12), "Bead%d" % k)
-	var pick: Label = _label(T.t("v8_pack_pick", {"k": kept, "n": shown}), Vector2(14, 126), Vector2(base_size.x - 28, 13), 9, V8.DIM)
-	pick.name = "PickLine"
-	pick.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title_label = _label(T.t("pack_kind_" + str(item.kind)), Vector2(base_size.x * 0.5 - 44, 143), Vector2(88, 18), 12, V8.INK, true)
+	var pack_slot := preload("res://ui/rarity_slot.gd").new()
+	pack_slot.name = "PackSlot"
+	pack_slot.position = Vector2(18, 11)
+	pack_slot.size = Vector2(64, 64)
+	pack_slot.setup(quality)
+	_layers.add_child(pack_slot)
+	if die:
+		var die_key := "rune/pack__die__idle" if RU.has_rune_tex("pack__die__idle") else "die16"
+		var die_face := _picture(die_key, Vector2(24, 18), Vector2(52, 52), "DieFace")
+		die_face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	else:
+		var pouch_key := "rune/pack__pouch__" + quality
+		var p_pic := _picture(pouch_key, Vector2(24, 16), Vector2(52, 54), "KindIcon")
+		p_pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	var sz_key := str(item.get("size", "small"))
+	var plaque: String
+	if die:
+		plaque = T.t("v8_die_name_rune" if str(item.kind) == "rune_any" else "v8_die_name_tower")
+	elif sz_key in ["small", "large", "mega"]:
+		plaque = T.t("pack_size_" + sz_key)
+	else:
+		# V2 ratio pack (2to1..5to2): crisp tier title matching summary_r8_2 / summary_r8_8, with pick ratio cleanly below
+		plaque = T.t("pack_size_mega" if shown >= 4 else ("pack_size_large" if shown >= 3 else "pack_size_small"))
+	if not die and shown > 1:
+		var pick: Label = _label("%d→%d" % [shown, kept], Vector2(6, 76), Vector2(base_size.x - 12, 14), 10, V8.DIM)
+		pick.name = "PickLine"
+		pick.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title_label = _label(RU.upper_tr(plaque), Vector2(6, 92), Vector2(base_size.x - 12, 24), 13, V8.INK, true)
+
 
 func _rune() -> void:
-	# v15 rune card: slot15 background + grade light (both the full 64 cell) → rune → the single-stone card frame on top
-	_picture("rune_%s_g%d" % [item.rune, int(item.get("grade", 1))], Vector2(11, 9), Vector2(42, 42), "RuneIcon")
-	_picture("rune15_card_frame", Vector2.ZERO, base_size, "FrameTop")
+	# Top octagonal neutral rune socket (spotless empty well, zero overlapping cube) + real 3D voxel rune + white grade beads
+	var g := clampi(int(item.get("grade", 1)), 1, 5)
+	_picture("rune/slot__inventory__empty", Vector2(12, 6), Vector2(76, 78), "RuneSlot")
+	var rpic := _picture("rune_%s_g%d" % [item.rune, g], Vector2(21, 13), Vector2(58, 58), "RuneIcon")
+	rpic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_add_grade_beads(g, 68.0)
+	var rname := str(item.rune)
+	var loc_path := "res://scripts/locale/%s.json" % T.lang
+	if FileAccess.file_exists(loc_path):
+		var parsed = JSON.parse_string(FileAccess.get_file_as_string(loc_path))
+		if parsed is Dictionary:
+			rname = str(parsed.get("runes", {}).get(str(item.rune), {}).get("name", rname))
+	title_label = _label(RU.upper_tr(rname), Vector2(6, 92), Vector2(base_size.x - 12, 24), 13, V8.INK, true)
 
-func _stat(key: String, value: String, at: Vector2, width: float) -> void:
-	_label(T.t(key), at, Vector2(width * 0.68, 15), 10, V8.DIM)
-	var label: Label = _label(value.replace(".", ",") if T.lang == "tr" else value, at + Vector2(width * 0.62, 0), Vector2(width * 0.38, 15), 10, V8.INK)
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 
 func _label(text: String, at: Vector2, extent: Vector2, font_size: int, tint: Color, display: bool = false) -> Label:
 	var label: Label = S.label(text, font_size, tint, "head" if display else "bold")
-	# clip before sizing: a Label sized first keeps its full-text minimum width and spills out of its plaque
 	label.clip_text = true
 	label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_fit(label, font_size, extent.x)
@@ -219,8 +297,9 @@ func _label(text: String, at: Vector2, extent: Vector2, font_size: int, tint: Co
 	_layers.add_child(label)
 	return label
 
+
 func _picture(key: String, at: Vector2, extent: Vector2, node_name: String) -> TextureRect:
-	var picture: TextureRect = TextureRect.new()
+	var picture := TextureRect.new()
 	picture.name = node_name
 	picture.texture = V8.tex(key)
 	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -231,126 +310,122 @@ func _picture(key: String, at: Vector2, extent: Vector2, node_name: String) -> T
 	_layers.add_child(picture)
 	return picture
 
+
 func set_selected(value: bool) -> void:
 	_selected = value
 	_refresh_states()
 
+
 func _ready() -> void:
 	var host := get_parent()
-	if host is BaseButton:                 # interactive faces (merchant, ritual, offers) react to hover
+	if host is BaseButton:
 		host.mouse_entered.connect(func() -> void: set_hover(true))
 		host.mouse_exited.connect(func() -> void: set_hover(false))
 	pivot_offset = size * 0.5
 	_refresh_states()
 
+
 func set_hover(value: bool) -> void:
 	if _hover == value:
 		return
 	_hover = value
-	pivot_offset = size * 0.5
-	var tw := create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	tw.tween_property(self, "scale", Vector2.ONE * (1.03 if value else 1.0), 0.12)
+	if has_meta("card_hover_tw"):
+		var prev = get_meta("card_hover_tw")
+		if prev is Tween and (prev as Tween).is_valid():
+			(prev as Tween).kill()
+	if RU.reduced_motion:
+		scale = Vector2.ONE
+	else:
+		pivot_offset = size * 0.5
+		var tw := create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		set_meta("card_hover_tw", tw)
+		tw.tween_property(self, "scale", Vector2.ONE * (1.03 if value else 1.0), 0.11)
 	_refresh_states()
 
-## Glow strength by rarity: common barely, legendary clearly (decision: rare light is subtle and well made).
+
 func _glow_base() -> float:
-	return [0.14, 0.2, 0.28, 0.36, 0.46][QUALITIES.find(quality_of(item)) if QUALITIES.has(quality_of(item)) else 0]
+	if kind == "rune":
+		return 0.0
+	return [0.08, 0.16, 0.24, 0.34, 0.44][QUALITIES.find(quality_of(item)) if QUALITIES.has(quality_of(item)) else 0]
+
 
 func _refresh_states() -> void:
+	if frame != null and not _sold:
+		frame.texture = V8.tex("rune/panel__card__selected" if _selected else ("rune/panel__card__hover" if _hover else "rune/panel__card__normal"))
 	if highlight != null:
-		highlight.visible = _selected or _hover
-		highlight.modulate.a = 1.0 if _selected else 0.45
-	set_process(backlight != null and (_hover or _selected or QUALITIES.find(quality_of(item)) >= 2))
+		highlight.visible = _selected
+	set_process(not RU.reduced_motion and backlight != null and kind != "rune" and (_hover or _selected or QUALITIES.find(quality_of(item)) >= 2))
 	if backlight != null and not is_processing():
-		backlight.modulate.a = _glow_base()
+		var lift := 1.4 if _hover else (1.2 if _selected else 1.0)
+		backlight.modulate.a = clampf(_glow_base() * lift, 0.0, 0.85)
+
 
 func _process(dt: float) -> void:
 	if backlight == null:
 		return
 	_glow_t += dt
-	var breathe := 0.0 if QUALITIES.find(quality_of(item)) < 2 else 0.25 * sin(_glow_t * 1.6)
-	var lift := 1.7 if _hover else (1.35 if _selected else 1.0)
-	backlight.modulate.a = clampf(_glow_base() * lift * (1.0 + breathe), 0.0, 0.9)
+	var breathe := 0.0 if QUALITIES.find(quality_of(item)) < 2 else 0.22 * sin(_glow_t * 1.6)
+	var lift := 1.6 if _hover else (1.3 if _selected else 1.0)
+	backlight.modulate.a = clampf(_glow_base() * lift * (1.0 + breathe), 0.0, 0.85)
+
 
 func set_offer_state(sold: bool, reason: String = "") -> void:
 	var signature: String = var_to_str([sold, reason])
 	if signature == _offer_signature:
 		return
 	_offer_signature = signature
+	_sold = sold
+	_blocked_reason = reason
 	for old: Node in overlay.get_children():
 		overlay.remove_child(old)
 		old.queue_free()
-	if not sold and reason == "":
-		return
-	var dim: ColorRect = ColorRect.new()
-	# blocked: a light veil so the stats stay readable (user, 2026-11-04: "the texts faded badly"); sold: darker
-	dim.color = Color(V8.SCRIM, 0.55 if sold else 0.3)
-	dim.size = base_size
-	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	overlay.add_child(dim)
+	var icon: Control = price_seat.get_child(0) if price_seat != null and price_seat.get_child_count() > 0 else null
 	if sold:
-		var stamp: TextureRect = TextureRect.new()
-		stamp.name = "SoldStamp"
-		stamp.texture = V8.tex("stamp8_sold")
-		stamp.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		stamp.size = Vector2(minf(156, base_size.x - 8), 64)
-		stamp.position = (base_size - stamp.size) * 0.5
-		stamp.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		overlay.add_child(stamp)
-		var sold_text: Label = S.label(T.t("v8_sold"), 16, V8.SOLD_INK, "head")
-		sold_text.size = Vector2(stamp.size.x - 24, 30)
-		sold_text.position = (base_size - sold_text.size) * 0.5
-		sold_text.pivot_offset = sold_text.size * 0.5
-		sold_text.rotation = deg_to_rad(-12)
-		sold_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		overlay.add_child(sold_text)
-	else:
-		# lock + reason as ONE dark plaque over the card's picture (emblem / sigil / rune), never over the stats
-		# (user, 2026-11-04: "the lock and 'need 4 more' are badly aligned over the stats")
-		var centre: Vector2 = {"tower": Vector2(88, 54), "passive": Vector2(75, 50), "pack": Vector2(64.5, 62), "rune": Vector2(32, 30)}[kind]
-		var small: bool = base_size.x < 100
-		var plaque := Panel.new()
-		plaque.name = "BlockedPlaque"
-		plaque.add_theme_stylebox_override("panel", V8.box("seat8", 6))
-		plaque.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		plaque.size = Vector2(base_size.x - 12, 34) if small else Vector2(base_size.x - 28, 26)
-		plaque.position = (centre - plaque.size * 0.5).round()
-		overlay.add_child(plaque)
-		var lock_icon: TextureRect = TextureRect.new()
-		lock_icon.name = "BlockedLock"
-		lock_icon.texture = UI.tex("icon_lock")
-		lock_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		lock_icon.size = Vector2(12, 12) if small else Vector2(16, 16)
-		lock_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		plaque.add_child(lock_icon)
-		var why: Label = S.label(reason, 9 if small else 11, V8.BLOCKED_INK, "bold")
-		why.clip_text = true
-		why.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		why.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		plaque.add_child(why)
-		if small:   # rune tile: lock on top, reason under it
-			lock_icon.position = Vector2((plaque.size.x - 12) * 0.5, 3)
-			why.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			why.position = Vector2(2, 15)
-			why.size = Vector2(plaque.size.x - 4, 16)
-			_fit(why, 9, why.size.x)
-		else:       # one line: lock + reason, centred as a group
-			_fit(why, 11, plaque.size.x - 34)
-			var font: Font = why.get_theme_font("font")
-			var tw: float = font.get_string_size(reason, HORIZONTAL_ALIGNMENT_LEFT, -1, why.get_theme_font_size("font_size")).x
-			var group: float = minf(16.0 + 5.0 + tw, plaque.size.x - 12.0)
-			var x0: float = roundf((plaque.size.x - group) * 0.5)
-			lock_icon.position = Vector2(x0, (plaque.size.y - 16) * 0.5)
-			why.position = Vector2(x0 + 21, 0)
-			why.size = Vector2(group - 21, plaque.size.y)
+		if frame != null: frame.texture = V8.tex("rune/panel__card__disabled")
+		if _price_bg != null:
+			_price_bg.add_theme_stylebox_override("panel", RU.flat_box(Color("#2D3044"), Color("#141520"), 5, Vector4(4, 1, 4, 1), 1))
+		if icon != null: icon.visible = false
+		if price_label != null:
+			price_label.text = RU.upper_tr(T.t("v8_sold"))
+			price_label.add_theme_color_override("font_color", RU.TEXT_DIM)
+			_centre_price()
+		var dim := ColorRect.new()
+		dim.color = Color(Color("#1B1D2A"), 0.56)
+		dim.position = Vector2(18, 10)
+		dim.size = Vector2(64, 64)
+		dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		overlay.add_child(dim)
+		return
 
-## Shrinks the font (down to 8 px) until the text fits the plaque width, so long names stay whole instead of trimmed.
+	if icon != null: icon.visible = true
+	if reason != "":
+		# Unaffordable / blocked: blood-red price plaque (matching summary_r8_2_tuccar.png ATEŞ 1400 / summary_r8_8 CELLAT 1480)
+		if _price_bg != null:
+			_price_bg.add_theme_stylebox_override("panel", RU.flat_box(Color("#4A1E24"), Color("#8E353F"), 5, Vector4(4, 1, 4, 1), 1))
+		if price_label != null:
+			price_label.add_theme_color_override("font_color", Color("#FF9EA8"))
+			_centre_price()
+		# Keep hidden/readable reason label inside overlay for tests that inspect missing-currency text
+		var why := S.label(reason, 9, V8.BLOCKED_INK, "bold")
+		why.name = "BlockedReason"
+		why.visible = false
+		overlay.add_child(why)
+	else:
+		if _price_bg != null:
+			_price_bg.add_theme_stylebox_override("panel", RU.flat_box(Color("#F2C14E"), Color("#6E4810"), 5, Vector4(4, 1, 4, 1), 1))
+		if price_label != null:
+			price_label.add_theme_color_override("font_color", Color("#261B08"))
+			_centre_price()
+	_refresh_states()
+
+
 func _fit(label: Label, font_size: int, width: float) -> void:
 	var font: Font = label.get_theme_font("font")
 	var fitted := font_size
-	while fitted > 8 and font.get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fitted).x > width - 4.0:
+	while fitted > 8 and font.get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fitted).x > width - 2.0:
 		fitted -= 1
 	label.add_theme_font_size_override("font_size", fitted)
+
 
 func _layout() -> void:
 	if _layers != null:

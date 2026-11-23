@@ -51,7 +51,7 @@ static func btn(text: String, kind := "btn", sz := Vector2(0, 44), icon := "", c
 	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	if cb.is_valid():
 		b.pressed.connect(cb)
-	b.mouse_entered.connect(func(): pop(b, 1.04))
+	preload("res://ui/rune_ui.gd").attach_button_fx(b)
 	return b
 
 
@@ -62,18 +62,17 @@ static func chip(edge := "") -> PanelContainer:
 	return p
 
 
-static func title(t: String, size := 16, col := Color("#B9B5BD")) -> Label:
-	var l := S.label(t, size, col, "head")
+## Section heading (inventory, merchant, menu…). User 2026-11-19: "the headings are not nice, not readable" → at least
+## 16 px, the light trim colour and a thin dark outline so they read on every panel texture.
+static func title(t: String, size := 16, col := Color("#ECE6D6")) -> Label:
+	var l := S.label(t, maxi(size, 16), col, "head")
+	l.add_theme_constant_override("outline_size", 4)
+	l.add_theme_color_override("font_outline_color", Color(0.04, 0.04, 0.06, 0.85))
 	return l
 
 
 static func pop(c: Control, sc := 1.15) -> void:
-	if not is_instance_valid(c):
-		return
-	c.pivot_offset = c.size * 0.5
-	var tw := c.create_tween()
-	c.scale = Vector2(sc, sc)
-	tw.tween_property(c, "scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	preload("res://ui/ui_motion.gd").pop(c, sc - 1.0)
 
 
 ## Live labels should not invalidate text layout while their displayed value is unchanged.

@@ -2,8 +2,10 @@ extends RefCounted
 ## One data registry, one persistent transaction/decision protocol for optional map content.
 const T = preload("res://ui/i18n.gd")
 const Towers = preload("res://scripts/towers.gd")
+const Packs = preload("res://scripts/packs.gd")
 const Dressing = preload("res://scripts/structure_dressing.gd")
 const Artifacts = preload("res://scripts/artifacts.gd")
+const HRP_ICON := "rune_light_g5"     # temporary: an existing Penpot export until the hrp icon is designed
 static var _data: Dictionary = {}
 var game
 var dressing
@@ -54,6 +56,8 @@ func reward_config(kind: String, depth: int = 0) -> Dictionary:
 			if key in ["grade", "tier"]: scaled = clampi(scaled, 1, 5)
 			# Preserve the JSON-loaded scalar type when a zero rule is identity.
 			if float(scaled) != float(cfg[key]): cfg[key] = scaled
+	if kind == "rune" and cfg.has("grade") and game.unlocks != null and int(cfg.grade) > game.unlocks.rune_grade_cap():
+		cfg.grade = game.unlocks.rune_grade_cap()        # F4: rune grade cap (Grace DR13/DR14)
 	if cfg.has("rarity") and not rules.get("rarity", {}).is_empty():
 		var rarities: Array = Towers.data().rarities.keys()
 		var rank: int = clampi(_scaled(float(rarities.find(str(cfg.rarity)) + 1), rules.get("rarity", {}), depth), 1, rarities.size())
@@ -66,13 +70,14 @@ func reward_pool(kind: String, depth: int = 0) -> Array:
 	if not by_depth.is_empty(): return by_depth[clampi(depth, 0, by_depth.size() - 1)]
 	var pool: Array = data().pools.get(kind, [])
 	# Caravans can also leave a relic token (converted to a real offer in _grant). Artifacts are always on.
+	if kind == "caravan" and game.unlocks != null and not game.unlocks.artifacts_open(): return pool   # VN3-1b: relics locked
 	if kind == "caravan": return pool + [{"kind": "artifact_token", "weight": Artifacts.source_config("caravan").reward_weight}]
 	return pool
 
 ## One roll's public expectation, never its hidden seeded outcome. Item fields are counts.
 ## Trap mana loss is conservative: runtime clips losses at the wallet's zero boundary.
 func expected_rewards(kind: String, depth: int = 0) -> Dictionary:
-	var out: Dictionary = {"mana": 0.0, "stones": 0.0, "rune": 0.0, "passive": 0.0, "body": 0.0, "trap": 0.0, "empty": 0.0, "artifact_token": 0.0}
+	var out: Dictionary = {"mana": 0.0, "stones": 0.0, "rune": 0.0, "body": 0.0, "trap": 0.0, "empty": 0.0, "artifact_token": 0.0}
 	var pool: Array = [{"kind": kind, "weight": 1.0}] if data().rewards.has(kind) else reward_pool(kind, depth)
 	var total: float = 0.0
 	for entry in pool:
@@ -83,6 +88,9 @@ func expected_rewards(kind: String, depth: int = 0) -> Dictionary:
 		var probability: float = maxf(0.0, float(entry.weight)) / total
 		var cfg: Dictionary = reward_config(reward_kind, depth)
 		if reward_kind in ["mana", "stones"]: out[reward_kind] += probability * float(cfg.amount)
+		elif reward_kind == "stones_quote":
+			# VN3-2b: the removed passive reward's replacement — its expected value IS Mana Stones.
+			out.stones += probability * float(_quote_stones(cfg))
 		elif reward_kind == "trap":
 			# a caravan trap costs mana; a cave trap burns the carried bag instead (callers weigh out.trap)
 			if kind != "cave": out.mana -= probability * float(cfg.amount)
@@ -120,7 +128,7 @@ func setup() -> void:
 	refresh()
 
 func dispose() -> void:
-	if is_open(): game.set_menu_pause(false)
+	if is_open(): game.set_menu_pause(false, "structure")
 	if dressing != null: dressing.dispose()
 
 func meta() -> Dictionary:
@@ -153,25 +161,26 @@ func refresh() -> void:
 		game.hud.structure_decision.refresh()
 
 func _changed() -> void:
+	if game.meta != null: game.meta.settle_pois()     # F3: POI pity, once per completed POI
 	refresh()
 	game.changed.emit()
 
 func _open(d: Dictionary) -> void:
 	if game.hud != null and game.hud.menu_open: game.hud.close_menu()
 	meta().decision = d
-	game.set_menu_pause(true)
+	game.set_menu_pause(true, "structure")
 	_changed()
 
 func _close() -> void:
 	meta().decision = {}
-	game.set_menu_pause(false)
+	game.set_menu_pause(false, "structure")
 	_changed()
 	# The final camp's reveal is resolved before the normal map transition.
 	if game.wave_state == "build" and game.wave >= game.camps.last_wave():
 		game.complete_map()
 
 func restore() -> void:
-	if is_open(): game.set_menu_pause(true)
+	if is_open(): game.set_menu_pause(true, "structure")
 	refresh()
 
 func hidden_candidates(exclude: String = "") -> Array:
@@ -186,6 +195,20 @@ func _rng(id: String, stream: String) -> RandomNumberGenerator:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash("%s/%s/%s/structures_v1" % [game.seed_value, id, stream])
 	return rng
+
+## Narrative has its own immutable stream; UI refreshes never consume reward/combat RNG.
+func story(voice: String, moment: String, identity: String = "", args: Dictionary = {}) -> String:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash("%s/%s/%s/%s/%s/story_v1" % [game.campaign.run.seed, game.seed_value, identity, voice, moment])
+	return T.t("story_%s_%s_%d" % [voice, moment, rng.randi_range(0, 1)], args)
+
+## M03: after a sacred offer the voice reacts to the choice (take / replace / decline) as a short line; it never holds
+## the flow with an extra panel (boss rewards, caravans and the map transition continue at once).
+func _artifact_outcome(d: Dictionary, outcome: String) -> void:
+	if not d.has("merchant"):
+		var identity := "%s/%s/%s/%s" % [d.get("source", ""), d.get("poi", d.get("boss", "")), d.ids, d.get("picked", "")]
+		game.notify(story("relic", outcome, identity, {"name": Artifacts.text(str(d.get("picked", "")), "name")}))
+	_finish_artifact(d)
 
 func _offers(id: String, stream: String) -> Array:
 	var candidates := hidden_candidates(id)
@@ -277,6 +300,7 @@ func _enter(id: String) -> void:
 	var p := poi(id)
 	var s := state(id)
 	if p.kind == "tribe": _tribe_offers(id)
+	if game.meta != null: game.meta.poi_roll(id)      # F3: one seeded hrp-card roll per POI instance
 	_open({"mode": "structure", "poi": id})
 
 func _curse_candidates() -> Array:
@@ -353,26 +377,36 @@ func _roll_reward(id: String, ordinal: String, kind: String = "") -> Dictionary:
 	if cfg.has("amount"): out.amount = int(cfg.amount)
 	match kind:
 		"rune":
-			var ids: Array = game.spec.runes.keys()
+			var ids: Array = game.unlocks.filter("rune", game.spec.runes.keys()) if game.unlocks != null else game.spec.runes.keys()
 			out.item = {"rune": ids[rng.randi_range(0, ids.size() - 1)], "grade": int(cfg.grade), "grafts": {}}
-		"passive":
-			var ids: Array = Towers.data().passives.keys()
-			out.item = {"passive": ids[rng.randi_range(0, ids.size() - 1)], "tier": int(cfg.tier)}
 		"body":
-			var ids: Array = Towers.data().classes.keys()
-			out.item = {"tower": ids[rng.randi_range(0, ids.size() - 1)], "rarity": cfg.rarity, "rolls": Towers.roll_stats(game.seed_value, int(rng.randi()), str(cfg.rarity))}
+			# VN3-2b: structure body rewards deliver v2 bodies (grade = rolled rarity rank + 1, nearest
+			# lower open rarity) — the removed passive reward pays its shop value instead (kind "stones_quote").
+			var rank: int = maxi(0, Towers.data().rarities.keys().find(str(cfg.rarity)))
+			var rng2 := Towers.rng_for(game.seed_value, int(rng.randi()), 5)
+			out.item = Packs.roll_body(game, rng2, rank)
+		"stones_quote":
+			out.amount = _quote_stones(cfg)
 	return out
+
+
+## The Mana Stone amount that replaces one removed passive reward at this depth: the item's old shop value
+## (base tower cost x quality multiplier of the depth-scaled tier; the removed kinds' own price multiplier
+## was 1.0). Same quote as the save migration refund, see Packs.removed_value.
+func _quote_stones(cfg: Dictionary) -> int:
+	var Packs := preload("res://scripts/packs.gd")
+	var tier := clampi(int(cfg.get("tier", 1)), 1, 5)
+	return maxi(1, Packs.removed_value({"tier": tier}, game.economy.tower_cost(0, false)))
 
 func _room(rewards: Array) -> bool:
 	var runes := 0
 	var bodies := 0
-	var passives := 0
 	for reward in rewards:
 		match str(reward.kind):
 			"rune": runes += 1
 			"body": bodies += 1
-			"passive": passives += 1
-	return game.inv_free_slots() >= runes and game.armory_free_slots("tower") >= bodies and game.armory_free_slots("passive") >= passives and game.armory.count(null) >= bodies + passives + game.merchants.reserved_slots()
+	# VN3-2b: the passive reward is gone; its replacement ("stones_quote") needs no armory cell.
+	return game.inv_free_slots() >= runes and game.armory_free_slots("tower") >= bodies and game.armory.count(null) >= bodies + game.merchants.reserved_slots()
 
 func _grant(rewards: Array, id: String) -> void:
 	for reward in rewards:
@@ -381,7 +415,17 @@ func _grant(rewards: Array, id: String) -> void:
 			"stones": game.stones += int(reward.amount)
 			"trap": game.mana = maxf(0.0, game.mana - int(reward.amount))
 			"rune": game.store.put(reward.item)
-			"body", "passive": game.store.put_armory(reward.item)
+			"body":
+				var item: Dictionary = reward.item
+				if not Towers.is_v2_body(item):
+					# VN3-2b: a legacy class item still bagged in an old save delivers its v2 body equivalent
+					# (grade = its rarity rank + 1, nearest lower open rarity), never a dead class item.
+					var rank: int = maxi(0, Towers.data().rarities.keys().find(str(item.get("rarity", "common"))))
+					item = Packs.roll_body(game, Towers.rng_for(game.seed_value, int(str(reward.item).hash()), 5), rank)
+				game.store.put_armory(item)
+			"passive":
+				# VN3-2b: a passive still bagged in an old save pays its shop value instead (never delivered).
+				game.stones += Packs.removed_value(reward.item, game.economy.tower_cost(0, false))
 			"artifact_token":
 				_queue_artifact_offer(id)
 
@@ -397,13 +441,20 @@ func _spend_right(id: String) -> void:
 	s.rights = maxi(0, int(s.rights) - 1)
 	if int(s.rights) == 0: s.used = true
 
-func _receipt(id: String, lines: Array) -> void:
-	_open({"mode": "receipt", "poi": id, "lines": lines})
+## `story` (M03/QoL 2026-11-19) travels as its own line so the panel can set it apart from the outcome
+## (rewards like "+480 mana"); it is never mixed into `lines`.
+func _receipt(id: String, lines: Array, story := "", rewards: Array = []) -> void:
+	_open({"mode": "receipt", "poi": id, "lines": lines, "story": story, "rewards": rewards.duplicate(true)})
 
 func _reward_name(r: Dictionary) -> String:
 	if r.has("item"):
 		if r.kind == "rune": return "%s G%d" % [game.rl.rune_name(str(r.item.rune)), int(r.item.grade)]
-		if r.kind == "passive": return T.t("structure_reward_passive") + " · " + T.t("passive_" + str(r.item.passive))
+		if r.kind == "passive":
+			# VN3-2b: only an old save's bag can still hold one; it pays its shop value when granted.
+			return T.t("structure_reward_stones_quote", {"n": Packs.removed_value(r.item, game.economy.tower_cost(0, false))})
+		if Towers.is_v2_body(r.item):
+			var bd: Dictionary = preload("res://scripts/bodies.gd").def(str(r.item.tower))
+			return T.t("structure_reward_body") + " · %s G%d" % [str(bd.get("tr" if T.lang == "tr" else "en", r.item.tower)), int(r.item.grade)]
 		return T.t("structure_reward_body") + " · " + T.t("class_" + str(r.item.tower))
 	return T.t("structure_reward_" + str(r.kind), {"n": r.get("amount", "")})
 
@@ -456,8 +507,18 @@ func choose(index: int) -> bool:
 		if target_state.used or target_state.vanished:
 			game.notify(T.t("structure_seraph_loss" if target_state.vanished else "structure_used"))
 			return false
+	if d.mode == "receipt":
+		# QoL (2026-11-19): a receipt's single action is its own gold Continue — it carries no option rows, so the
+		# generic option guard below would always refuse it. Acknowledging = queued artifact, else enter / close.
+		var rid: String = str(d.poi)
+		if _open_queued_artifact(rid): return true
+		if state(rid).used: _close()
+		else: _enter(rid)
+		return true
 	var view := decision_view()
 	if index < 0 or index >= view.options.size() or bool(view.options[index].get("disabled", false)): return false
+	if d.mode == "structure" and bool(view.options[index].get("hrp", false)):
+		return _choose_hrp(str(d.poi))
 	if d.mode == "reveal":
 		var id: String = str(d.offers[index])
 		if not _reveal(id): return false
@@ -471,20 +532,16 @@ func choose(index: int) -> bool:
 			if game.artifacts.is_full():
 				d.picked = aid; d.phase = "replace"; _changed(); return true
 			if not (game.merchants.buy_artifact(str(d.merchant), str(d.offer_ids[index])) if d.has("merchant") else game.artifacts.add(aid)): return false
-			_finish_artifact(d)
+			d.picked = aid
+			_artifact_outcome(d, "take")
 			return true
 		else:
 			if not (game.merchants.buy_artifact(str(d.merchant), str(d.offer_ids[d.ids.find(d.picked)]), index) if d.has("merchant") else game.artifacts.replace(index, str(d.picked))): return false
-			_finish_artifact(d)
+			_artifact_outcome(d, "replace")
 			return true
 	var id: String = str(d.poi)
 	var p := poi(id)
 	var s := state(id)
-	if d.mode == "receipt":
-		if _open_queued_artifact(id): return true
-		if s.used: _close()
-		else: _enter(id)
-		return true
 	if d.mode == "seraph":
 		if p.kind == "tribe":
 			var quote: Dictionary = costs("tribe")
@@ -497,7 +554,7 @@ func choose(index: int) -> bool:
 			s.rights = int(data().seraph.win_rights) if s.seraph_result == "win" else 0
 		if s.seraph_result == "loss":
 			s.used = true; s.vanished = true
-			_receipt(id, [T.t("structure_seraph_loss")])
+			_receipt(id, [T.t("structure_seraph_loss")], story("seraph", "loss", id))
 		else: _enter(id)
 		return true
 	match str(data().kinds[p.kind].handler):
@@ -529,7 +586,7 @@ func choose(index: int) -> bool:
 			var altar_lines: Array = [T.t("structure_blessed"), curse_name(curse)]
 			_queue_artifact_offer(id)
 			altar_lines.append(T.t("structure_reward_artifact_token"))
-			_receipt(id, altar_lines)
+			_receipt(id, altar_lines, story("altar", "blessed", id + "/" + game.recipe(rune)))
 		"caravan", "cave", "runestone":
 			var quote: Dictionary = costs(str(p.kind), int(s.depth))
 			if game.mana < float(quote.mana) or game.stones < int(quote.stones): return false
@@ -562,7 +619,8 @@ func choose(index: int) -> bool:
 				s.pending = []
 			if p.kind == "caravan": s.used = true
 			elif p.kind != "cave": _spend_right(id)
-			_receipt(id, lines)
+			var runestone_story := story("runestone", str(s.history.back().rewards[0].kind), id) if p.kind == "runestone" else ""
+			_receipt(id, lines, runestone_story, s.pending)
 		_:
 			return false
 	_changed()
@@ -575,7 +633,7 @@ func cancel() -> bool:
 	if d.mode == "artifact":
 		if str(d.get("phase", "pick")) == "replace":
 			d.picked = ""; d.phase = "pick"; _changed(); return true
-		_finish_artifact(d)
+		_artifact_outcome(d, "decline")
 		return true
 	if d.mode == "structure" and poi(str(d.poi)).kind == "cave":
 		_carry_out(str(d.poi))
@@ -594,6 +652,8 @@ func decision_view() -> Dictionary:
 		return out
 	if d.mode == "artifact":
 		out.cancel = true
+		var identity := "%s/%s/%s/%s" % [d.get("source", ""), d.get("poi", d.get("boss", "")), d.ids, d.get("picked", "")]
+		if not d.has("merchant"): out.story = story("altar" if d.get("source", "") == "altar" else "relic", "before", identity)
 		out.archetype = "shop" if d.has("merchant") else ("relic" if str(d.get("phase", "pick")) == "pick" else "replace")
 		if str(d.get("phase", "pick")) == "pick":
 			out.title = T.t("merchant_artifact_keeper" if d.has("merchant") else "artifact_offer_title")
@@ -622,16 +682,27 @@ func decision_view() -> Dictionary:
 	out.title = T.t("structure_" + str(p.kind))
 	out.line = T.t("structure_line_" + str(p.kind), {"mult": data().blessing.multiplier})
 	out.cancel = d.mode != "receipt"
+	if d.mode != "receipt" and p.kind in ["altar", "runestone"]:
+		out.story = story(str(p.kind), "before", id)
+	if d.mode == "structure" and s.seraph_result == "win":
+		out.story = story("seraph", "win", id) + "\n" + str(out.get("story", ""))
 	out.archetype = {"tribe": "story", "altar": "sacrifice", "cave": "depth", "caravan": "chance", "runestone": "pick"}.get(str(p.kind), "story")
 	if d.mode == "seraph":
 		out.archetype = "chance"
 		out.line = seraph_text()
+		out.story = story("seraph", "before", id)
 		out.options.append({"label": T.t("structure_try"), "icon": "seal8", "disabled": p.kind == "tribe" and (hidden_candidates(id).is_empty() or game.stones < int(quote.stones)), "cost": _cost_text(quote) if p.kind == "tribe" else ""})
 		return out
 	if d.mode == "receipt":
 		out.archetype = "receipt"
 		out.line = "\n".join(d.lines)
-		out.options.append({"label": T.t("structure_continue")})
+		out.story = str(d.get("story", ""))
+		# user 2026-11-19: rewards read as icon + coloured amount, not a plain "+480 mana" text line
+		out.rewards = (d.get("rewards", []) as Array).map(func(r): return {"kind": str(r.get("kind", "")), "amount": r.get("amount", 0),
+			"item": r.get("item", {}), "name": _reward_name(r)})
+		out.confirm_text = T.t("structure_continue")
+		# QoL (user 2026-11-19): the receipt's only action is the gold Continue button — the duplicate
+		# option row reading the same "Devam et" is gone, so the panel carries exactly one button.
 		return out
 	match str(p.kind):
 		"tribe":
@@ -661,7 +732,36 @@ func decision_view() -> Dictionary:
 				for kind in reward_pool("runestone", int(s.depth)):
 					var cfg: Dictionary = reward_config(str(kind), int(s.depth))
 					out.options.append({"label": T.t("structure_pick_" + str(kind)), "cost": ("+%d" % int(cfg.amount)) if kind in ["mana", "stones"] else ("G%d" % int(cfg.grade)), "icon": "icon_mana" if kind == "mana" else ("icon_stone" if kind == "stones" else "rune_fire_g%d" % clampi(int(cfg.get("grade", 1)), 1, 5)), "grade": clampi(int(cfg.get("grade", 1 + int(s.depth))), 1, 5)})
+	# F3: the hrp card is one more alternative beside the structure's own options (they all stay).
+	if d.mode == "structure" and game.meta != null and game.meta.poi_card_visible(id):
+		var tribe_due: bool = p.kind == "tribe" and not s.paid
+		var tq: Dictionary = costs("tribe") if tribe_due else {"mana": 0.0, "stones": 0}
+		out.options.append({"label": T.t("hrp_card", {"n": int(game.meta.cfg().poi.quantity)}), "cost": _cost_text(tq) if tribe_due else "",
+			"icon": HRP_ICON, "hrp": true, "disabled": tribe_due and game.stones < int(tq.stones)})
 	return out
+
+
+## Taking the hrp card consumes what this structure's own choice consumes (tribe: its stone price and a right;
+## altar / runestone: a right; caravan: the caravan; cave: you leave with the bag), then the claim is written at once.
+func _choose_hrp(id: String) -> bool:
+	if game.meta == null or not game.meta.poi_card_visible(id): return false
+	var s := state(id)
+	match str(game.meta._kind_cfg(id).get("pays", "right")):
+		"tribe_quote":
+			var quote: Dictionary = costs("tribe")
+			if not s.paid:
+				if game.stones < int(quote.stones): return false
+				game.stones -= int(quote.stones)
+				s.paid = true
+			_spend_right(id)
+			if not s.used: _tribe_offers(id)
+			if s.offers.is_empty(): s.used = true
+		"caravan": s.used = true
+		"leave": _carry_out(id)
+		_: _spend_right(id)
+	var n: int = game.meta.claim_poi(id)
+	_receipt(id, [T.t("structure_reward_hrp", {"n": n})], "", [{"kind": "hrp", "amount": n}])
+	return true
 
 static func check_blob(run: Variant, world: Variant) -> String:
 	if not run is Dictionary or not run.get("curses") is Array or not run.get("artifact_tokens") is Array: return "damaged structure run"
@@ -715,9 +815,11 @@ static func check_blob(run: Variant, world: Variant) -> String:
 						if not aid is String or not Artifacts.known_ids().has(aid): return "damaged artifact queue"
 			if s.has("bag") and not s.get("bag") is Array: return "damaged structure rewards"
 			for reward in s.pending + s.get("bag", []):
-				if not reward is Dictionary or not data().rewards.has(str(reward.get("kind", ""))): return "unknown structure reward"
+				# VN3-2b: kind "passive" survives only inside old blobs' bags; it validates so the save loads and
+				# pays its shop value when granted. No new roll produces it.
+				if not reward is Dictionary or not (data().rewards.has(str(reward.get("kind", ""))) or str(reward.get("kind", "")) == "passive"): return "unknown structure reward"
 				var kind: String = reward.kind
-				if kind in ["mana", "stones", "trap"] and not _integer(reward.get("amount")): return "damaged structure amount"
+				if kind in ["mana", "stones", "trap", "stones_quote"] and not _integer(reward.get("amount")): return "damaged structure amount"
 				if kind in ["rune", "passive", "body"] and not reward.get("item") is Dictionary: return "missing structure item"
 				if kind == "passive" and not Towers.passive_ok(reward.item): return "damaged structure passive"
 				if kind == "body" and not Towers.body_ok(reward.item): return "damaged structure body"

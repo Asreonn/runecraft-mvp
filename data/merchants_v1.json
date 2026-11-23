@@ -95,12 +95,11 @@
     },
     "charm_seller": {
       "name_key": "merchant_charm_seller",
-      "icon": "icon_pa_echo",
+      "icon": "icon_shop",
       "enabled": true,
       "product_mix": {
-        "pack": 3,
-        "passive": 2,
-        "rune": 1
+        "pack": 4,
+        "rune": 2
       },
       "rarity_weights": [
         0,
@@ -116,14 +115,14 @@
       },
       "price_modifiers": {
         "pack": 1,
-        "passive": 1,
         "rune": 1
       },
-      "pack_kinds": "passive",
+      "pack_kinds": "all",
       "single_guarantee": {
         "rune": 1
       },
-      "legacy_single": "rune"
+      "legacy_single": "rune",
+      "note": "VN3-2b: the passive singles (weight 2) and the passive-only pack filter went with the passive system; the freed slots sell packs and rune singles."
     },
     "pack_trader": {
       "name_key": "merchant_pack_trader",

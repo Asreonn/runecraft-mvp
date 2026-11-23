@@ -1,0 +1,24 @@
+{
+  "world": "classic",
+  "seed": 3,
+  "duration": 12,
+  "warmup": 2,
+  "speed": 3,
+  "enemies": {
+    "interval": 0.3,
+    "kinds": [
+      "normal"
+    ],
+    "hp": 100000
+  },
+  "towers": [
+    {
+      "recipe": "wind5",
+      "at": 8.0
+    },
+    {
+      "recipe": "fire3{fire_hit:[wind5:vortex]}",
+      "at": 9.0
+    }
+  ]
+}

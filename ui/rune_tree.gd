@@ -14,6 +14,7 @@ const UISkin := preload("res://ui/skin.gd")
 const S := preload("res://ui/style.gd")
 const RV := preload("res://ui/rune_view.gd")
 const T := preload("res://ui/i18n.gd")
+const RU := preload("res://ui/rune_ui.gd")
 
 var game
 var compact := true
@@ -267,25 +268,30 @@ func _rect(n: Dictionary, grow := 0.0) -> Rect2:
 
 func _rune_node(n: Dictionary) -> void:
 	var it: Dictionary = n.item
-	var st := "active"
-	match it.state:
-		"root": st = "active"
-		"off": st = "empty"
-		"pending": st = "pending"
-	if it.rejected.size() > 0 and it.ops.is_empty():
-		st = "bad"
-	if is_same(it, selected):
-		st = "selected"
 	var grow := 3.0 if is_same(it, hover_item) else 0.0
 	var r := _rect(n, grow)
+	var draw_r := r.grow(r.size.x * 0.14)
 	if is_same(it, selected):
-		draw_texture_rect(UISkin.tex("slot5_glow"), r.grow(r.size.x * 0.35), false, Color(S.GOLD, 0.8 + 0.2 * sin(_t * 4.0)))
-	draw_texture_rect(UISkin.tex("node_" + st), r, false)
-	var inner := r.grow(-r.size.x * 8.0 / 56.0)
-	draw_texture_rect(UISkin.tex("grade_g%d" % clampi(it.grade, 1, 5)), inner, false, Color(1, 1, 1, 0.75 if it.state == "off" else 1.0))
-	var ic := inner.grow(-inner.size.x * 0.06)
+		RU.draw_soft_glow(self, r.get_center(), Vector2.ONE * (r.size.x * 0.85), RU.GOLD, 0.36)
+	draw_texture_rect(UISkin.tex("rune/slot__inventory__empty"), draw_r, false)
+	var ic := r.grow(-r.size.x * 0.12)
 	var dim: bool = it.state == "off"
-	draw_texture_rect(UISkin.tex("rune_%s_g%d" % [it.rune, clampi(it.grade, 1, 5)]), ic, false, Color(0.6, 0.6, 0.65) if dim else Color.WHITE)
+	var g := clampi(int(it.grade), 1, 5)
+	draw_texture_rect(UISkin.tex("rune_%s_g%d" % [it.rune, g]), ic, false, Color(0.58, 0.58, 0.64) if dim else Color.WHITE)
+	var rim_col := Color(0, 0, 0, 0)
+	if is_same(it, selected):
+		rim_col = RU.GOLD
+	elif it.rejected.size() > 0 and it.ops.is_empty():
+		rim_col = Color("#F06A5A")
+	elif it.state == "pending":
+		rim_col = RU.RUNE
+	elif is_same(it, hover_item):
+		rim_col = Color("#7FE3F0", 0.7)
+	if rim_col.a > 0.01:
+		RU.draw_oct_poly(self, r.grow(-1.5), r.size.x * 0.24, Color(0, 0, 0, 0), rim_col, 2.0)
+	var bw := r.size.x * 0.82
+	var bh := bw * (42.0 / 88.0)
+	draw_texture_rect(UISkin.tex("rune/card__grade-beads__g%d" % g), Rect2(r.position.x + (r.size.x - bw) * 0.5, r.end.y - bh * 0.66, bw, bh), false)
 	if compact and it.depth >= 1:
 		var nested := RV.count_runes(it)
 		if nested > 0:
@@ -299,7 +305,7 @@ func _ability_node(n: Dictionary) -> void:
 		st = "selected"
 	var r := _rect(n, 2.0 if is_same(it, hover_item) else 0.0)
 	if is_same(it, selected):
-		draw_texture_rect(UISkin.tex("slot5_glow"), r.grow(r.size.x * 0.45), false, Color(S.GOLD, 0.8 + 0.2 * sin(_t * 4.0)))
+		RU.draw_soft_glow(self, r.get_center(), Vector2.ONE * (r.size.x * 1.9), RU.GOLD, 0.11 + 0.035 * sin(_t * 4.0))
 	draw_texture_rect(UISkin.tex("node_" + st), r, false)
 	if it.state != "locked":
 		# carved rune gem in the socket: lit while the ability carries donors

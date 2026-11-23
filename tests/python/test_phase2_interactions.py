@@ -70,13 +70,13 @@ class Interactions(unittest.TestCase):
         self.assertEqual(len(hits),len(set(hits)))
         self.assertEqual(w.stats['hops']['kırılır'],2)
     def test_range_and_generation(self):
-        for limited in ('range','generation'):
-            w,c=self.setup_world(range(8))
-            if limited=='range':
-                for e in w.enemies[1:]:e.x+=10
-            else:c.gen=sim.BUD['max_generation_hard']
-            w.run_event([op('Damage',{'amount':10,'element':'light'})],w.enemies[0],0,c)
-            self.assertNotIn('kırılır',w.stats['hops'])
+        w, c = self.setup_world(range(8))
+        for e in w.enemies[1:]:
+            e.x += 10
+        w.run_event([op('Damage', {'amount': 10, 'element': 'light'})], w.enemies[0], 0, c)
+        self.assertNotIn('kırılır', w.stats['hops'])
+        # vNext: no generation cap on refraction (lineage instead)
+        self.assertGreaterEqual(sim.gen_limit({'depth': 40}), sim.UNLIMITED)
     def test_lethal_frozen_source_can_refract(self):
         w,c=self.setup_world([0]);w.enemies[0].hp=.01
         w.run_event([op('Damage',{'amount':10,'element':'light'})],w.enemies[0],0,c)
@@ -92,11 +92,15 @@ class Interactions(unittest.TestCase):
         w.apply_status=original
 
     def test_budget_and_decay(self):
-        w,c=self.setup_world(range(8));c.budget['left']=2
-        d=op('Damage',{'amount':10,'element':'light'})
-        w.run_event([d],w.enemies[0],0,c)
-        self.assertEqual(c.budget['left'],0);self.assertEqual(w.stats['hops']['kırılır'],1)
-        self.assertAlmostEqual((10000-w.enemies[1].hp)/(10000-w.enemies[0].hp),.7)
+        w, c = self.setup_world(range(8))
+        d = op('Damage', {'amount': 10, 'element': 'light'})
+        before = w.stats['hops'].get('kırılır', 0)
+        w.run_event([d], w.enemies[0], 0, c)
+        # vNext: no application budget; the refraction is bounded by its own data (max_bounces) only.
+        maxb = int(sim.INTER['frozen_refracts']['effect']['retarget']['max_bounces'])
+        refracts = w.stats['hops'].get('kırılır', 0) - before
+        self.assertTrue(1 <= refracts <= maxb)
+        self.assertAlmostEqual((10000 - w.enemies[1].hp) / (10000 - w.enemies[0].hp), .7)
     def test_unfrozen_or_wrong_element_does_not_refract(self):
         for frozen,element in [((), 'light'),(range(8),'fire')]:
             w,c=self.setup_world(frozen)

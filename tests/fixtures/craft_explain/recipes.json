@@ -14,5 +14,7 @@
   "fire1",
   "ice4{ice_hit:[ice4:chill]}",
   "water3{wet:[stone2:armor_shred],push:[blood1:bleed{bleed:[ice2:chill]}]}",
-  "fire2{burn:[electric4:overload{overload:[water3:push]}]}"
+  "fire2{burn:[electric4:overload{overload:[water3:push]}]}",
+  "stone4{fracture_line:[fire1:fire_hit]}",
+  "wind5"
 ]

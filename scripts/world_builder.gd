@@ -7,9 +7,10 @@ extends RefCounted
 
 const GLB := preload("res://scripts/glb.gd")
 const VoxelSnap := preload("res://scripts/voxel_snap.gd")
-const TILE := 2.0
-const VOX := 0.04
-const LEVEL_H := 0.96
+const GridCoords := preload("res://scripts/world/grid_coords.gd")
+const TILE := GridCoords.TILE
+const VOX := GridCoords.VOX
+const LEVEL_H := GridCoords.LEVEL_H
 
 var root: Node3D
 var curve := Curve3D.new()
@@ -27,11 +28,11 @@ var buildable_all: Dictionary = {}    # every buildable cell; `buildable` = the 
 
 
 static func cell_to_world(c: Vector2i) -> Vector3:
-	return Vector3(c.x * TILE, 0.0, -c.y * TILE)
+	return GridCoords.cell_to_world(c)
 
 
 static func world_to_cell(p: Vector3) -> Vector2i:
-	return Vector2i(roundi(p.x / TILE), roundi(-p.z / TILE))
+	return GridCoords.world_to_cell(p)
 
 
 func level_of(c: Vector2i) -> int:
@@ -44,20 +45,11 @@ func summon_ok(c: Vector2i) -> bool:
 
 ## Grid props turn in quarter steps; small decor (map_gen._decorate) carries a quarter-step yaw and a scale.
 static func prop_xform(p: Dictionary) -> Transform3D:
-	var basis := Basis(Vector3.UP, float(p.yaw) if p.has("yaw") else p.rot * PI * 0.5)
-	if p.has("scale"):
-		basis = basis.scaled(Vector3.ONE * float(p.scale))
-	return Transform3D(basis, prop_position(p))
+	return GridCoords.prop_xform(p)
 
 
 static func prop_position(p: Dictionary) -> Vector3:
-	var c: Vector2i = p.cell
-	var a: Vector2i = p.anchor
-	var f: Vector2i = p.foot
-	var centre: Vector2 = p.get("center", Vector2(a) + Vector2(f) * 0.5)
-	var x := c.x * TILE - TILE * 0.5 + centre.x * VOX
-	var z := -c.y * TILE + TILE * 0.5 - centre.y * VOX
-	return Vector3(x, float(p.get("level", 0)) * LEVEL_H, z)
+	return GridCoords.prop_position(p)
 
 
 ## `v` (visibility.gd) switches to the large-world mode: chunked MultiMesh terrain that only draws explored
@@ -211,7 +203,9 @@ func _build_castle(path: Array) -> void:
 	var prev: Vector2i = path[path.size() - 2]
 	var d := cell_to_world(prev) - cell_to_world(last)
 	d = d.normalized()
-	castle_node = GLB.instance("units/castle.glb")
+	# VN3 (user 2026-11-19): the castle in the new structure language (structures_v2.py castle2), floating rune crystal
+	castle_node = GLB.instance("props/v2/castle2.glb")
+	preload("res://scripts/structure_dressing.gd").attach_idle(castle_node, "v2/castle2")
 	# gate is on the model's -X side: turn it towards the incoming path, push the keep back a little
 	castle_node.rotation.y = atan2(d.z, -d.x)
 	castle_pos = cell_to_world(last) - d * 0.9
@@ -235,6 +229,16 @@ func _add_skirt() -> void:
 	mi.material_override = m
 	mi.position = Vector3(bounds.get_center().x, -0.86, bounds.get_center().y)
 	root.add_child(mi)
+
+
+## VN3: clear all decor (small and large) on `c` without taking it from building (a structure's surroundings).
+func clear_decor(c: Vector2i) -> void:
+	if terrain != null and terrain.has_method("clear_decor"):
+		terrain.clear_decor(c)
+	if small_props.has(c):
+		for n in small_props[c]:
+			(n as Node3D).queue_free()
+		small_props.erase(c)
 
 
 func take_cell(c: Vector2i) -> void:

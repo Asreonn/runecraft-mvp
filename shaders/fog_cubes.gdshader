@@ -13,6 +13,14 @@ uniform float fog_time = 0.0;
 uniform float reveal_seconds = 0.7;
 uniform vec4 tone : source_color = vec4(0.86, 0.86, 0.89, 1.0);    // light mist grey
 uniform float side_shade = 0.94;
+// soft transition inside the block (user 2026-11-09: "bloğu koru ama blok kendi içinde geçiş yaşayabilir"): near the
+// explored border the slab takes a thin green-grey mist tone of the ground it covers and lightens to the plain mist
+// over FIELD_CELLS (fog_view.gd); a faint, slow drift of brighter wisps lives only in that border band (G15)
+uniform sampler2D field : filter_linear, repeat_disable, hint_default_white;
+uniform vec4 field_rect = vec4(0.0, 0.0, 1.0, 1.0);    // cell origin xy, size zw
+uniform vec4 border_tone : source_color = vec4(0.66, 0.80, 0.68, 1.0);
+uniform float border_mix = 0.5;
+uniform float drift = 0.07;
 
 varying float v_top;
 varying float v_shade;
@@ -62,8 +70,21 @@ float hash2(vec2 p) {
 	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
 }
 
+float vnoise(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	vec2 u = f * f * (3.0 - 2.0 * f);
+	return mix(mix(hash2(i), hash2(i + vec2(1.0, 0.0)), u.x), mix(hash2(i + vec2(0.0, 1.0)), hash2(i + vec2(1.0, 1.0)), u.x), u.y);
+}
+
 void fragment() {
 	vec2 cell = floor(v_world.xz * 0.5 + 0.5);
-	vec3 c = tone.rgb * (0.985 + 0.03 * hash2(cell)) * mix(side_shade, 1.0, v_top) * v_shade;
+	vec2 at = vec2(v_world.x, -v_world.z) * 0.5;                 // continuous cell coordinates
+	float dist = texture(field, (at - field_rect.xy + 0.5) / field_rect.zw).r;   // 0 at explored ground, 1 deep inside
+	float inner = smoothstep(0.2, 0.95, dist);
+	vec3 mist = mix(border_tone.rgb, tone.rgb, mix(1.0 - border_mix, 1.0, inner));
+	float wisp = vnoise(at * 0.55 + vec2(fog_time * 0.05, fog_time * 0.032)) * 0.6 + vnoise(at * 1.3 - vec2(fog_time * 0.04, 0.0)) * 0.4;
+	mist *= 1.0 + (wisp - 0.5) * 2.0 * drift * (1.0 - inner);
+	vec3 c = mist * (0.985 + 0.03 * hash2(cell)) * mix(side_shade, 1.0, v_top) * v_shade;
 	ALBEDO = c * (1.0 + 0.04 * v_edge);         // moving border blocks catch a little more light at the crest
 }

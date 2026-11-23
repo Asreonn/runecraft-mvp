@@ -21,35 +21,36 @@ func run(game: Node, t: Variant) -> void:
 			check(not parsed.has("error") and rl.canonical(parsed) == recipe, "round trip " + recipe)
 			var compiled: Dictionary = rl.compile_recipe(recipe)
 			check(not compiled.has("error"), "picked compile " + recipe)
-			for op in rl.walk(compiled.get("ops", [])):
+			for op in compiled.get("ops", []):
 				if op.depth == 1:
-					check(op.abilities == [ability.id], "picked ability isolation " + recipe)
-	# Independent design-table expectations, rather than comparing the compiler to its own schema.
-	# Poison carries armor_bypass since the Phase 2 counters (user: "poison ignore armour"), locked in BA18.
-	var status_rows: Array = [
-		["fire", "burn", "status dps dur"],
-		["ice", "freeze", "status per_hit threshold freeze"],
-		["ice", "ice_shards", "status per_hit threshold freeze shards shard_dmg"],
-		["ice", "frost_nova", "status per_hit threshold freeze nova_r"],
-		["poison", "poison_tick", "status dps dur max_stacks stack_bonus armor_bypass"],
-		["poison", "toxic_stack", "status dps dur max_stacks stack_bonus armor_bypass"],
-		["poison", "heal_suppression", "status dps dur heal_supp max_stacks stack_bonus armor_bypass"],
-		["poison", "contagion", "status dps dur contagion max_stacks stack_bonus armor_bypass"],
-		["blood", "bleed", "status per_tile dur"],
-		["blood", "intensity", "status per_tile dur max_int int_step"],
-		["blood", "rupture", "status per_tile dur max_int int_step rupture"],
-		["mana", "mana_mark", "status mark_pct r dur"],
-		["mana", "crystallize", "status mark_pct r dur crystal"]]
-	for row in status_rows:
-		var picked: Dictionary = rl.compile_recipe("%s5:%s" % [row[0], row[1]])
-		var keys: Array = picked.ops[0].params.keys()
-		keys.erase("event_phase")
-		keys.erase("event_order")
-		keys.sort()
-		var expected: Array = Array(str(row[2]).split(" "))
-		expected.sort()
-		check(keys == expected, "design table exact parameters " + row[1])
-	check(rl.compile_recipe("poison5:poison_tick").ops[0].params.max_stacks == rl.spec.runes.poison.grades["1"].max_stacks, "basic poison uses base stacking cap")
+					if int(ability.grade) == 1:
+						check(ability.id in op.abilities, "V4 Mode B wrapper owns G1 ability " + recipe)
+					else:
+						check(op.abilities == [ability.id], "picked ability isolation " + recipe)
+	# V4 design table: a Mode A (G2-G5 add) grafted ability compiles exactly its spec graft definition - its own params plus
+	# the compiler's bookkeeping - and nothing of the donor's other abilities.
+	var bookkeeping := ["event_phase", "event_order", "pressure", "scale", "mini", "picked", "tick_slot", "birth_delivery", "anchor_fallback", "adapter"]
+	for rid in rl.spec.runes:
+		for ability in rl.spec.runes[rid].abilities:
+			var g: Dictionary = ability.graft
+			if str(g.mode) != "add" or g.has("summon_patch"):
+				continue
+			var c: Dictionary = rl.compile_recipe("ice5{ice_hit:[%s5:%s]}" % [rid, ability.id])
+			var top: Array = c.ops.filter(func(o): return int(o.depth) == 1)
+			var want: Array = []
+			for key in g.ops:
+				var d: Dictionary = g.ops[key]
+				var names: Array = d.keys().filter(func(k): return k not in bookkeeping and k not in ["family", "under", "attack", "impact", "then"])
+				names.sort()
+				want.append(names)
+			var got: Array = []
+			for op in top:
+				var names: Array = op.params.keys().filter(func(k): return k not in bookkeeping)
+				names.sort()
+				got.append(names)
+			check(got == want, "vNext design table exact parameters " + str(ability.id))
+	var poison_mode_b: Array = rl.compile_recipe("ice5{ice_hit:[poison5:poison_tick]}").ops.filter(func(o): return o.depth == 1)
+	check(poison_mode_b.size() == 1 and poison_mode_b[0].family == "InvokeNativeAttack" and poison_mode_b[0].slots.attack[0].params.max_stacks == rl.spec.runes.poison.grades["5"].max_stacks, "V4 Mode B: Poison Tick invokes native poison at donor grade cap")
 	check(rl.compile_recipe("poison5:toxic_stack").ops[0].params.max_stacks == rl.spec.runes.poison.grades["5"].max_stacks, "toxic stack uses donor grade cap")
 	check(rl.parse("fire1:burn").has("error"), "locked pick rejected")
 	check(rl.parse("fire5:unknown").has("error"), "unknown pick rejected")
@@ -61,9 +62,9 @@ func run(game: Node, t: Variant) -> void:
 	check(not field.is_empty(), "example delivers field")
 	if not field.is_empty():
 		check(field.params.kind == "fire_field" and field.params.delivery == "event_position" and field.params.tick_slot == "trail", "event field metadata")
-		# Default mode (picked_plus_hit): the picked "chill" status rides with donor ice2's own G1 hit.
+		# vNext (picked only): the picked "chill" is the whole contribution; no donor G1 hit rides along.
 		var trail_status = field.slots.trail.filter(func(o): return o.family == "ApplyStatus")
-		check(field.slots.has("trail") and field.slots.trail.size() == 2 and trail_status.size() == 1 and trail_status[0].params.status == "slow", "selected slot payload")
+		check(field.slots.has("trail") and field.slots.trail.size() == 1 and trail_status.size() == 1 and trail_status[0].params.status == "slow", "selected slot payload (picked mechanic only)")
 		check(field.slot_meta.trail.carrier == "field", "field slot metadata")
 	var burn: Dictionary = rl.compile_recipe("fire1{fire_hit:[fire5:burn]}")
 	check(not burn.ops[-1].params.has("trail_dps"), "picked burn excludes trail")

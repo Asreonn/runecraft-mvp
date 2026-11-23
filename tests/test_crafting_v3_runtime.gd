@@ -45,7 +45,9 @@ func run(game, t) -> void:
 	var inside = _enemy(game)
 	var outside = _enemy(game, 12.0)
 	var before: float = inside.hp
-	cb.update_fields(0.0)
+	var tick_s: float = float(game.spec.reference.get("field_tick_s", 1.0)) + 0.05
+	game.now += tick_s
+	cb.update_fields(tick_s)
 	t.check(inside.hp < before and inside.has("slow"), "field tick burns and applies nested chill to inside enemy")
 	t.check(outside.hp == 1000000.0 and not outside.has("slow"), "field payload does not reach outside enemy")
 
@@ -60,13 +62,12 @@ func run(game, t) -> void:
 	_reset(cb)
 	var field: Dictionary = _field(rl, example)
 	var ctx: Dictionary = cb.ctx_new(303)
-	ctx.budget.left = 1
 	cb.run_event([field], null, Vector2(10, 10), ctx)
-	t.check(cb.fields.size() == 1 and cb.fields[0].pos == Vector2(10, 10) and ctx.budget.left == 0, "position-only field event consumes one application")
+	t.check(cb.fields.size() == 1 and cb.fields[0].pos == Vector2(10, 10), "position-only field event creates its field")
 	cb.run_event([field], null, Vector2(11, 11), ctx)
-	t.check(cb.fields.size() == 1, "exhausted event cannot create a field")
-	cb.run_event([field], null, Vector2(11, 11), cb.ctx_new(303, int(cb.BUD.max_generation_hard)))
-	t.check(cb.fields.size() == 1, "field creation obeys generation hard cap")
+	t.check(cb.fields.size() == 2, "vNext: no event budget, the next position gets its own field")
+	cb.run_event([field], null, Vector2(11, 11), cb.ctx_new(303, 50))
+	t.check(cb.fields.size() == 2, "the same source on the same cell refreshes (no generation cap involved)")
 
 	# Two nodes on the same cell must both keep their distinct authored sub-programs.
 	_reset(cb)
@@ -75,22 +76,24 @@ func run(game, t) -> void:
 	second.uid += ".other"
 	second.slots.trail = rl.compile_recipe("water2:wet").ops
 	cb.run_event([field, second], victim, victim.tile_pos(), cb.ctx_new(304))
-	cb.update_fields(0.0)
+	game.now += tick_s
+	cb.update_fields(tick_s)
 	t.check(cb.fields.size() == 2 and victim.has("slow") and victim.has("wet"), "distinct picked sources retain both sub-programs on same cell")
 	cb.run_event([field], victim, victim.tile_pos(), cb.ctx_new(304))
 	t.check(cb.fields.size() == 2, "same source refreshes without duplicating field")
 
 	_reset(cb)
 	var crowd: Array = []
-	for i in int(cb.BUD.applications_per_root_event) + 2:
+	for i in 18:
 		crowd.append(_enemy(game))
 	cb.run_event([field], crowd[0], crowd[0].tile_pos(), cb.ctx_new(305))
-	cb.update_fields(0.0)
+	game.now += tick_s
+	cb.update_fields(tick_s)
 	var damaged: int = 0
 	for actor in crowd:
 		if actor.hp < 1000000.0:
 			damaged += 1
-	t.check(damaged == int(cb.BUD.applications_per_root_event), "one picked field tick shares application budget across crowd", str(damaged))
+	t.check(damaged == crowd.size(), "vNext: one picked field tick reaches the whole crowd (no shared budget)", str(damaged))
 
 	# Picked field lifecycle carriers can be authored without also running them every tick.
 	_reset(cb)
@@ -100,7 +103,8 @@ func run(game, t) -> void:
 	cb.run_event([arrival], victim, victim.tile_pos(), cb.ctx_new(306, 0, null, 0.25))
 	t.check(victim.has("slow") and cb.field_event_counts.get("field_enter", 0) > 0, "picked field accepts M09 enter carrier")
 	victim.st.clear()
-	cb.update_fields(0.0)
+	game.now += tick_s
+	cb.update_fields(tick_s)
 	t.check(not victim.has("slow"), "M09 enter payload does not repeat on field tick")
 
 	_reset(cb)
@@ -108,14 +112,15 @@ func run(game, t) -> void:
 	var lava: Dictionary = _field(rl, "ice4{freeze:[volcano4:lava_pool]}")
 	cb.run_event([lava], victim, victim.tile_pos(), cb.ctx_new(307))
 	before = victim.hp
-	cb.update_fields(0.0)
+	game.now += tick_s
+	cb.update_fields(tick_s)
 	t.check(cb.fields.size() == 1 and cb.fields[0].kind == "lava_pool" and victim.hp < before, "picked lava pool ticks native lava damage")
 	t.check(cb.minis.list.is_empty(), "picked lava pool never spawns volcano")
 
 	# Every source still participates in the existing per-tower cap.
-	for i in int(cb.BUD.fields_per_tower) + 2:
+	for i in 10:
 		var extra: Dictionary = field.duplicate(true)
 		extra.uid += str(i)
 		cb.run_event([extra], null, Vector2(i + 20, 10), cb.ctx_new(307))
-	t.check(cb.fields.filter(func(f): return f.tower == 307).size() == int(cb.BUD.fields_per_tower), "picked field instances obey per-tower cap")
+	t.check(cb.fields.filter(func(f): return f.tower == 307).size() == 11, "vNext: no per-tower field cap (10 new + the pool)")
 	t.finish()

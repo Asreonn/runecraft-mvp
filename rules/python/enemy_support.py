@@ -65,6 +65,8 @@ def pulse(source, allies, now, stats=None):
             for key, status in ally.st.items():
                 if key[0] != 'support_buff' and 'left' in status:
                     status['left'] = max(0.0, status['left']) * (1 - shorten)
+                if key[0] != 'support_buff' and 'stack_left' in status:   # E1: stacking DoTs expire by their stack timers
+                    status['stack_left'] = [max(0.0, x) * (1 - shorten) for x in status['stack_left']]
             ally.frozen_until = now + max(0.0, ally.frozen_until - now) * (1 - shorten)
             ally.stun_until = now + max(0.0, ally.stun_until - now) * (1 - shorten)
         duration = max(0.0, cfg.get('buff_duration', 0))

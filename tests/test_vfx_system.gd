@@ -57,12 +57,12 @@ func run(g, t) -> void:
 	g._spawn("normal", g.camps.camps[0].s)
 	var e = g.enemies.back()
 	e.visible = true
-	var before: int = x.kit.add.emitted
+	var before: int = x.kit.total_emits()
 	var calls := [0]
 	x.projectile(e.global_position + Vector3(4, 1.5, 0), e, "fire", "fire", func(): calls[0] += 1)
 	var head: Node3D = x.movers[0].node
 	t.check(head.has_meta("kit_pool") and head.get_child_count() >= 2, "projectile head is a pooled element head (core + halo)")
-	t.check(x.kit.add.emitted > before, "muzzle flash emits at launch")
+	t.check(x.kit.total_emits() > before, "muzzle flash emits at launch")
 	var dur: float = x.movers[0].dur
 	var mid_emitted: int = x.kit.add.emitted
 	x._update_movers(dur * 0.5)
@@ -82,13 +82,13 @@ func run(g, t) -> void:
 	x.kit.step(2.0)
 	t.check(x.kit.anims.is_empty(), "area mesh effects are removed after their life")
 	# damage accents merge per enemy + element inside the window
-	var acc0: int = x.kit.add.emitted + x.kit.soft.emitted
+	var acc0: int = x.kit.total_emits()
 	for i in 30: x.damage_number(e, 3.0, "poison")
-	var acc1: int = x.kit.add.emitted + x.kit.soft.emitted
+	var acc1: int = x.kit.total_emits()
 	t.check(acc1 > acc0 and acc1 - acc0 <= 8, "30 simultaneous poison hits on one enemy merge into one accent", str(acc1 - acc0))
 	x.kit.step(0.2)
 	x.damage_number(e, 3.0, "poison")
-	t.check(x.kit.add.emitted + x.kit.soft.emitted > acc1, "a later hit outside the merge window shows again")
+	t.check(x.kit.total_emits() > acc1, "a later hit outside the merge window shows again")
 
 	t.context = "vfx_system/status"
 	var mon: Monitor = x.monitor
@@ -183,9 +183,20 @@ static func _scan_layers(node, bad: Array) -> void:
 				"soft_decal":
 					if not Kit.GROUND_SOFT.has(str(L.get("shape", "scorch"))): bad.append("soft ground shape " + str(L.get("shape")))
 				"mesh":
-					if not str(L.get("mesh", "")) in ["dome", "band", "swirl", "spikes", "rocks"]: bad.append("mesh " + str(L.get("mesh")))
+					if not str(L.get("mesh", "")) in ["dome", "band", "swirl", "spikes", "rocks", "slash", "impact", "crown", "funnel", "stones"]: bad.append("mesh " + str(L.get("mesh")))
 				"arcs":
 					pass
+				"pack":
+					# the user's BinbunVFX scenes (PackFX registry + scene file)
+					var fx := str(L.get("fx", ""))
+					var preg = JSON.parse_string(FileAccess.get_file_as_string("res://data/vfx_packfx_v1.json"))
+					if not (preg is Dictionary and preg.get("fx", {}).has(fx) and ResourceLoader.exists(str(preg.fx[fx].scene))):
+						bad.append("packfx " + fx)
+				"flip", "area_surface", "flow":
+					# toon flipbook cards: the book must exist in the registry and its sheet on disk
+					var book := str(L.get("tex", ""))
+					if preload("res://scripts/vfx/vfx_styles.gd").flipbook(book).is_empty() or not FileAccess.file_exists("res://assets/vfx/flipbooks/%s.png" % book):
+						bad.append("flipbook " + book)
 				_:
 					bad.append("layer " + str(L.layer))
 		for k in node:

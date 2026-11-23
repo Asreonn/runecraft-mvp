@@ -54,11 +54,11 @@ func run(g, t) -> void:
 		t.check(g.try_build(conflict), "old-save tower fixture occupies newly reserved camp cell")
 		g.towers.back().configure("sharpshooter", "rare", preload("res://scripts/towers.gd").roll_stats(3, g.towers.back().tid, "rare"))
 		g.towers.back().set_rune(g.rl.parse("electric4{chain:[water3:push{push:[blood3:bleed]}]}"))
-		g.towers.back().passives[0] = {"passive": "echo", "tier": 2}
+		# VN3-2b: the fixture's armory holds a v2 body (towers carry no passive sockets any more).
 		for recipe in ["fire3", "ice3", "golem3"]:
 			var tower = t.build(g)
 			if tower != null: tower.set_rune(g.rl.parse(recipe))
-		g.armory[0] = {"passive": "harvest", "tier": 2}
+		g.armory[0] = {"tower": "hunter", "grade": 2, "paid": 6}
 		g.inventory[0] = g.rl.parse("golem4{stone_skin:[poison4:poison_tick]}")
 		g.mana = 2529.0; g.stones = 640; g.castle_hp = 4
 		g.wave = 23; g.wave_state = "build"; g.camps.preview(24)

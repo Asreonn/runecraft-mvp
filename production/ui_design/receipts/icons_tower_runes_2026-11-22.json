@@ -1,0 +1,22 @@
+{
+ "date": "2026-11-22",
+ "source": "Penpot 02 Icons `icon / tower / <id>` (24x24 component boards), rebuilt from page 12 'konsept v1 · nadirlik ≠ derece' rune / token / <id> glyphs (Rün Dili · Kule Koleksiyonu); exported @2x",
+ "why": "user 2026-11-22: tower icons = the Penpot Rune Language tower collection design, not the C11 pictorial glyphs (archived in production/ui_design/_superseded_assets/icon_tw_pictorial_c11_2026-11-22/)",
+ "tool": "work/orch/penpot_look/build_tower_runes.py + export_icons.py",
+ "files": {
+  "assets/ui/icon_tw_bell.png": "a65d3e1c9e871f6f27dcecf27a1ff6dfa3ad26f68035d4c9fbcdb728872f934f",
+  "assets/ui/icon_tw_current.png": "8954ffbd500155a266d43d8b3610a2d2f68afd156274ce574b90f9fe7301c55c",
+  "assets/ui/icon_tw_disruptor.png": "569f4d1f746a24f47a22def708b9d8e36a972a037d4607b5ee78b0521ab010dc",
+  "assets/ui/icon_tw_executioner.png": "3802497ca788ece63c1f314632a1307176c17959256d120c14af5b52525ec78b",
+  "assets/ui/icon_tw_harvest.png": "54200603f58cf5176d73a706abd70dd3fdfe940cc2b2c7ad5d9fdf632429fb18",
+  "assets/ui/icon_tw_hunter.png": "8e896b66f02ce26d83163a62557427b520a517b473053ba143b4bbae26f0e106",
+  "assets/ui/icon_tw_marker.png": "5b508520510a4b5f0dff5174f8c2b6c3da57282e1a7eec1ab598eef7753c170a",
+  "assets/ui/icon_tw_piercer.png": "60ad4fd6115592451971bcbae90e56359f5ed4c2217e62a44050c0c2f8f043a6",
+  "assets/ui/icon_tw_prism.png": "527c43d8e75af4b3b5c6366b58f2162f242850a87dba6208c045ee1fdf50d114",
+  "assets/ui/icon_tw_resonance.png": "89911ad0808674fce1b63e9e9993683084625303c0787972b38af8b698a03de3",
+  "assets/ui/icon_tw_rhythm.png": "9b45e4a6a0d8714711adba1b1999075fada0a7b9c0f1caaf3f252816b1806832",
+  "assets/ui/icon_tw_ricochet.png": "bbb87c3e48b961ee3e2e24e747bbb1c83f1ba209b51604156c77c82907e42631",
+  "assets/ui/icon_tw_sentinel.png": "ed9addf27181cf640a17c60bbf8fb929d63f775ea5e0933925dc2745de55cfa4",
+  "assets/ui/icon_tw_trapper.png": "8d8f3efada47e7779d88bdd241868959a6d69ca843aad0a08f2c2459f0a9e983"
+ }
+}

@@ -13,11 +13,15 @@ const RuneTree := preload("res://ui/rune_tree.gd")
 const RV := preload("res://ui/rune_view.gd")
 const T := preload("res://ui/i18n.gd")
 const HW := preload("res://ui/hud_widgets.gd")
-const PANEL_X := 1464
-const PANEL_W := 440
-const PAD := 26
+const RU := preload("res://ui/rune_ui.gd")
+const PANEL_X := 1424
+const PANEL_W := 472
+const PAD := 23
 
 var hud
+var rune_head
+var inv_scroll: ScrollContainer
+var inv_content: Control
 
 
 func _init(h) -> void:
@@ -27,8 +31,10 @@ func _init(h) -> void:
 func _craft_page(content: Rect2) -> Control:
 	var page: VBoxContainer = hud._page(content)
 	page.name = "CraftPage"
-	page.add_theme_constant_override("separation", 8)
+	page.add_theme_constant_override("separation", 12)
+	# Region 1 (Fixed): Crafting Wheel + CRAFT / CANCEL action row (never scrolled or pushed outside RightPanel)
 	hud.table = CraftTable.new(hud.game, hud)
+	hud.table.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	page.add_child(hud.table)
 	# Structure API remains available to tools; the full inspector owns the expanded tree.
 	var hidden := Control.new()
@@ -50,22 +56,63 @@ func _craft_page(content: Rect2) -> Control:
 	hidden.add_child(hud.struct_cap)
 	hud.struct_act = HW.btn("", "btn", Vector2.ZERO, "", _struct_action)
 	hidden.add_child(hud.struct_act)
-	var heading := HBoxContainer.new()
+
+	# Region 2 (Constrained Inventory): Runes (8x3) -> Towers (8x2) -> Artifacts (8x2).
+	# Fits 100% unclipped at 1920x1080 & 2560x1440 with generous bottom air; scrolls cleanly with a subtle
+	# scrollbar affordance on shorter screens so every slot stays reachable and interactive.
+	inv_scroll = ScrollContainer.new()
+	inv_scroll.name = "CraftInventoryScroll"
+	inv_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	inv_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	inv_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	inv_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+	var sb_theme := Theme.new()
+	sb_theme.set_stylebox("scroll", "VScrollBar", RU.flat_box(Color("#181A26", 0.55), Color(0, 0, 0, 0), 3, Vector4(2, 2, 2, 2), 0))
+	sb_theme.set_stylebox("grabber", "VScrollBar", RU.flat_box(Color("#5E6680", 0.85), Color("#141520", 0.6), 3, Vector4(2, 2, 2, 2), 1))
+	sb_theme.set_stylebox("grabber_highlight", "VScrollBar", RU.flat_box(RU.GOLD, Color("#141520", 0.6), 3, Vector4(2, 2, 2, 2), 1))
+	sb_theme.set_stylebox("grabber_pressed", "VScrollBar", RU.flat_box(RU.GOLD_HI, Color("#141520", 0.6), 3, Vector4(2, 2, 2, 2), 1))
+	inv_scroll.theme = sb_theme
+	page.add_child(inv_scroll)
+
+	var inv_pad := MarginContainer.new()
+	inv_content = inv_pad
+	inv_pad.name = "CraftInventoryPad"
+	inv_pad.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	inv_pad.add_theme_constant_override("margin_left", 3)
+	inv_pad.add_theme_constant_override("margin_right", 3)
+	inv_pad.add_theme_constant_override("margin_top", 2)
+	inv_pad.add_theme_constant_override("margin_bottom", 2)
+	inv_pad.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	inv_scroll.add_child(inv_pad)
+
+	var inv_stack := VBoxContainer.new()
+	inv_stack.name = "CraftInventoryStack"
+	inv_stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	inv_stack.add_theme_constant_override("separation", 12)
+	inv_stack.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	inv_pad.add_child(inv_stack)
+
+	var runes_sec := VBoxContainer.new()
+	runes_sec.name = "RunesSection"
+	runes_sec.add_theme_constant_override("separation", 6)
+	rune_head = RU.section_head(T.t("runes"), "0 / 24", "prism", 17)
+	runes_sec.add_child(rune_head)
 	hud.inv_title = HW.title(T.t("runes"), 15)
-	heading.add_child(hud.inv_title)
+	hud.inv_title.visible = false
+	hidden.add_child(hud.inv_title)
 	hud.inv_count = S.label("", 12, S.TEXT_DIM)
-	heading.add_child(hud.inv_count)
+	hud.inv_count.visible = false
+	hidden.add_child(hud.inv_count)
 	hud.inv_bar = Bar.new("wave", Vector2(1, 1))
 	hud.inv_bar.visible = false
 	hidden.add_child(hud.inv_bar)
-	page.add_child(heading)
 	hud.inv_grid = preload("res://ui/even_grid.gd").new()
 	hud.inv_grid.name = "Runes8x3"
 	hud.inv_grid.columns = 8
-	hud.inv_grid.gap = 8.0
+	hud.inv_grid.gap = 6.0
 	hud.inv_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	for i in hud.game.INV_SIZE:
-		var slot := Slot.new(hud.game, "inv", i, Vector2(40, 40))
+		var slot := Slot.new(hud.game, "inv", i, Vector2(48, 48))
 		slot.can_drop = func(d): return hud.game.inv_open(i) and _can_drop_on_inv(d)
 		slot.on_drop = func(d): _drop_on_inv(i, d)
 		slot.on_click = func(dbl): _click_inv(i, dbl)
@@ -73,8 +120,9 @@ func _craft_page(content: Rect2) -> Control:
 		slot.tooltip_fn = func(): return hud.tips.tip_for(hud.game.inventory[i]) + ("\n[color=#8C8590]%s[/color]" % T.t("tip_inv_actions") if hud.game.inventory[i] != null else "")
 		hud.inv_slots.append(slot)
 		hud.inv_grid.add_child(slot)
-	page.add_child(hud.inv_grid)
-	preload("res://ui/hud_armory.gd").build(hud, page)
+	runes_sec.add_child(hud.inv_grid)
+	inv_stack.add_child(runes_sec)
+	preload("res://ui/hud_armory.gd").build(hud, inv_stack)
 	return page
 
 

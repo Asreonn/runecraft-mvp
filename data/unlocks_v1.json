@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "provisional": true,
+  "doc": "VN3-1b (2026-11-18): central unlock flags for the future Grace Tree (Lütuf Ağacı). Every content source (merchant, pack, gamble, structure/camp reward, drop) asks scripts/unlocks.gd for its pool; nothing produces locked content. The Grace Tree progression economy is NOT designed here.",
+  "start": {
+    "rune_families": [
+      "fire",
+      "water",
+      "electric",
+      "ice"
+    ],
+    "bodies": [
+      "hunter",
+      "ricochet",
+      "prism",
+      "sentinel"
+    ],
+    "artifacts": false,
+    "max_graft_depth": 1,
+    "rarity_access": [
+      "common",
+      "uncommon",
+      "rare",
+      "epic"
+    ],
+    "odds_bonus": {},
+    "flags": {},
+    "max_rune_grade": 3,
+    "max_body_grade": 3,
+    "artifact_slots": 0,
+    "artifact_rarity": []
+  },
+  "start_note": "Starting bodies follow the spec's unconfirmed proposal (Avcı/Sekme/Prizma/Nöbetçi); to be decided by measurement in VN3-8. Legendary bodies stay locked (rarity_access has no 'legendary').",
+  "categories": [
+    "rune_families",
+    "bodies",
+    "artifacts",
+    "max_graft_depth",
+    "rarity_access",
+    "odds_bonus",
+    "flags",
+    "max_rune_grade",
+    "max_body_grade",
+    "artifact_slots",
+    "artifact_rarity"
+  ],
+  "pool_focus": {
+    "doc": "Keeps reward pools from diluting when content unlocks: a source draws from at most `max_families` rune families per offer set, preferring families the player already owns.",
+    "max_families": 6,
+    "owned_weight": 2.0
+  },
+  "start_note_f4": "F4 (2026-11-20): G1-G3 open at start (Grace DR11/DR12, DT08/DT09 start_open); G4/G5, artifacts (DA01 common + DA02.. slots), artifact rarities (DA14-16), legendary bodies (DT14) and the relic dealer (DM08) come from the Grace Tree. A run's snapshot = start + owned Grace effects (scripts/unlocks.gd from_account)."
+}

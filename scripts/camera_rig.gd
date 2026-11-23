@@ -5,7 +5,7 @@ extends Node3D
 
 @export var pitch_deg: float = 45.0
 @export var min_size: float = 7.0
-@export var max_size: float = 40.0
+@export var max_size: float = 52.0
 @export var pan_speed: float = 1.15
 @export var pan_accel: float = 9.0
 @export var pan_damp: float = 7.0

@@ -44,9 +44,10 @@ class Counters(unittest.TestCase):
         self.assertAlmostEqual(e.get('blind')[0]['left'],op.params['dur']-w.dt)
 
     def test_exported_control_attenuation(self):
+        # vNext: control numbers are never normalized by depth or pressure (control saturation happens on the target).
         op = self.op('fire3{fire_hit:[light2:dazzle]}', 'blind')
-        self.assertAlmostEqual(op.params['control_resist_down'], .2 * resolver.SPEC['coefficients']['depth_control'])
-        self.assertAlmostEqual(op.params['slow_pct'], .05 * resolver.SPEC['coefficients']['depth_control'])
+        self.assertAlmostEqual(op.params['control_resist_down'], .2)
+        self.assertAlmostEqual(op.params['slow_pct'], .05)
 
     def test_poison_tick_only_bypasses_armor(self):
         for bypass in [0,.5,1]:

@@ -28,8 +28,8 @@ static func decisions(g, t, shot: Callable = Callable()) -> void:
 		var d: Dictionary
 		match mode:
 			"seraph": d = {"mode": "seraph", "poi": ids.caravan}
-			"receipt": d = {"mode": "receipt", "poi": ids.caravan, "lines": [T.t("structure_continue")]}
-			"long_receipt": d = {"mode": "receipt", "poi": ids.caravan, "lines": Array((T.t("structure_line_caravan") + "\n").repeat(35).split("\n"))}
+			"receipt": d = {"mode": "receipt", "poi": ids.caravan, "lines": [T.t("structure_seraph_loss")], "story": T.t("story_seraph_loss_0")}
+			"long_receipt": d = {"mode": "receipt", "poi": ids.caravan, "lines": Array((T.t("structure_line_caravan") + "\n").repeat(35).split("\n")), "story": T.t("story_seraph_loss_1")}
 			"reveal": d = {"mode": "reveal", "offers": [ids.cave, ids.altar, ids.tribe]}
 			"artifact_three": d = {"mode": "artifact", "ids": spare, "source": "cave", "phase": "pick"}
 			"artifact_single": d = {"mode": "artifact", "ids": spare.slice(0, 1), "source": "cave", "phase": "pick"}

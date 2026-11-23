@@ -67,6 +67,7 @@ func finish_wave() -> bool:
 		if not boss_dead: return false
 		if not camps[id].troops.is_empty(): return false
 		_destroy(id)
+		if game.meta != null: game.meta.on_camp_boss(id)     # F3: hrp, once per run/map/camp (account claim)
 		game.artifacts.on_boss_defeated(current_wave)
 	return true
 
@@ -139,7 +140,9 @@ func _destroy(id: int) -> void:
 	var n: Node3D = nodes[id]
 	if n.visible:
 		# Existing dust particles; hidden camps never disclose their destruction through fog.
-		game.vfx.particles(n.position + Vector3(0, 0.12, 0), Color(0.65, 0.58, 0.47), Color(0.3, 0.28, 0.25), 12, 0.65, 0.07, 0.55, -0.3, 70.0)
+		game.vfx.event("camp_cleared", n.position, "poison")                # reward beat: white flash + green pillar (poison palette = green)
+		if not game.vfx.event("camp_collapse", n.position, "physical"):       # the camp caves in: dust + timber / stone chips
+			game.vfx.particles(n.position + Vector3(0, 0.12, 0), Color(0.65, 0.58, 0.47), Color(0.3, 0.28, 0.25), 12, 0.65, 0.07, 0.55, -0.3, 70.0)
 	var tw := n.create_tween()
 	n.set_meta("collapse", tw)
 	tw.tween_property(n, "scale", Vector3(1, 0.03, 1), 0.6)

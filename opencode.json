@@ -1,0 +1,17 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "goxel": {
+      "type": "local",
+      "command": [
+        "node",
+        "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/voxel-tools/Goxel-MCP/dist/index.js"
+      ],
+      "environment": {
+        "GOXEL_MCP_WORKSPACE": "/home/asreonn/uwu/Scripts/games/godot/project-TD/production/goxel"
+      },
+      "enabled": true,
+      "timeout": 120000
+    }
+  }
+}

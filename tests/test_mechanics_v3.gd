@@ -61,21 +61,26 @@ func run(game, t) -> void:
 	t.check(cb.stats.get("push.with_bleed", 0) == 1 and cb.stats.get("push.without_bleed", 0) == 0, "C19 first push already has bleed", str(cb.stats))
 	t.check(e.hp < hp0 and cb.stats.get("phase.before_force_move", 0) > 0, "C19 first forced movement deals bleed damage")
 
-	var wet_prog: Dictionary = rl.compile_recipe("electric5{electric_hit:[water2]}")
-	var wet := _status(rl, wet_prog.ops, "wet")
-	t.check(wet.params.get("event_phase") == "pre_damage", "wet has compiled pre_damage phase")
+	# V4 (K-V4-03): Mode A water2:wet compiles to generic PrimeStatus (status phase), while native water2 wet stays pre_damage.
+	var prime_prog: Dictionary = rl.compile_recipe("electric5{electric_hit:[water2:wet]}")
+	var prime := _status(rl, prime_prog.ops, "prime")
+	var wet := _status(rl, rl.compile_recipe("water2").ops, "wet")
+	t.check(prime.params.get("event_phase") == "status" and not wet.is_empty(), "grafted prime is status phase while native water2 retains wet")
 	var electric: Dictionary = {}
-	for op in wet_prog.ops:
+	for op in prime_prog.ops:
 		if op.family == "Damage" and op.params.element == "electric":
 			electric = op
 	e = _enemy(game)
-	cb.run_event([electric], e, e.tile_pos(), cb.ctx_new(41))
+	cb.run_event([electric, prime], e, e.tile_pos(), cb.ctx_new(41))
 	var dry: float = 1000000.0 - e.hp
+	t.check(e.has("prime") and not e.has("wet"), "C41 Mode A soak applies prime, never wet")
+	cb.run_event([electric, prime], e, e.tile_pos(), cb.ctx_new(41))
+	var primed_hit: float = (1000000.0 - e.hp) - dry
+	t.check(primed_hit > dry, "C41 primed next electric hit receives prime bonus", "dry=%f primed=%f" % [dry, primed_hit])
 	e = _enemy(game)
-	var first_hit: Array = wet_prog.ops.filter(func(op): return op == wet or op == electric)
-	cb.run_event(first_hit, e, e.tile_pos(), cb.ctx_new(41))
+	cb.run_event([wet, electric], e, e.tile_pos(), cb.ctx_new(41))
 	var amplified: float = 1000000.0 - e.hp
-	t.check(amplified > dry, "C41 first electric hit uses same-event wet", "dry=%f wet=%f" % [dry, amplified])
+	t.check(amplified > dry, "C41 first electric hit uses same-event native wet", "dry=%f wet=%f" % [dry, amplified])
 	var shred := _status(rl, rl.compile_recipe("stone3").ops, "shred")
 	t.check(shred.params.get("event_phase") != "pre_damage", "shred stays outside pre_damage; statuses are not globally promoted")
 
@@ -103,7 +108,8 @@ func run(game, t) -> void:
 	cb.propagate(chain, carry, origin, origin.tile_pos(), chain_ctx)
 	t.check(not e.alive and cb.stats.get("freeze", 0) == 1 and cb.stats.get("kill_frozen", 0) == 1, "C23 lethal chain hit includes nested cold before transferred damage", str(cb.stats))
 	t.check(cb.stats.get("status.cold", 0) == 1, "C23 nested cold executes once")
-	t.check(int(chain_ctx.budget.left) == int(game.spec.budgets.applications_per_root_event) - 1, "C23 pre-phase shares one target application with carried payload")
+	# vNext keeps counting applications (never capping them): the pre-phase still rides the same single application.
+	t.check(int(chain_ctx.budget.left) == int(cb.UNLIMITED) - 1, "C23 pre-phase shares one target application with carried payload")
 
 	# Birth records are delivered once, retained on invalid contact, and owned by the unit.
 	var birth_prog: Dictionary = rl.compile_recipe("hive3{brood:[ice3]}")
@@ -158,18 +164,16 @@ func run(game, t) -> void:
 			cb.stats.clear()
 			cb.minis.spawn(gated[0], e, e.tile_pos(), ctx)
 			t.check(cb.stats.get("mini_payload.status.cold", 0) == 0 and not e.has("cold"), "C45 spawn alone supplies no attack cold")
-			t.check(cb.minis.gate([mini], ctx).is_empty(), "mini node ICD still blocks second spawn")
+			t.check(cb.minis.gate([mini], ctx).size() == 1, "vNext: no node cooldown - the next event may spawn again")
 			for i in 120:
 				cb.minis.step(1.0 / 30.0)
 				game.now += 1.0 / 30.0
 			t.check(cb.stats.get("mini_payload.attack", 0) > 0 and cb.stats.get("mini_payload.status.cold", 0) > 0, "C45 isolated actual mini step delivers attack cold", str(cb.stats))
 			t.check(game.dmg_log.has(int(ctx.tower)) and game.dmg_log.size() == 1, "mini attack damage belongs only to owning tower", str(game.dmg_log.keys()))
-			var exhausted: Dictionary = cb.ctx_new(int(ctx.tower))
-			exhausted.budget.left = 0
 			var cold_before: float = cb.stats.get("status.cold", 0)
-			cb.run_event(attack, e, e.tile_pos(), exhausted)
-			t.check(cb.stats.get("status.cold", 0) == cold_before, "mini attack payload honors exhausted event budget")
-			t.check(cb.gen_limit({"depth": 40}) == int(game.spec.budgets.max_generation_hard), "mini graft generation cap remains bounded")
+			cb.run_event(attack, e, e.tile_pos(), cb.ctx_new(int(ctx.tower)))
+			t.check(cb.stats.get("status.cold", 0) > cold_before, "vNext: unit attack payload is never budget-blocked")
+			t.check(cb.gen_limit({"depth": 40}) >= int(cb.UNLIMITED), "vNext: no generation cap (lineage instead)")
 			cb.minis.clear_owner(int(ctx.tower))
 			t.check(cb.minis.list.is_empty(), "clearing owner drops mini units and pending records")
 	# Graft cue (user, 2026-11-02): triggers are grouped per tower and donor family for the badges above the

@@ -345,6 +345,143 @@ FAMILY = {"fire_hit": "fire", "burn": "fire", "fire_trail": "fire", "ice_hit": "
           "status/charge": "electric", "status/mana_mark": "mana", "ui/mana": "ui_mana", "ui/stone": "ui_stone"}
 
 
+# ---- Rune Kit vNext abilities that only had borrowed icons (user 2026-11-22: "the mechanic icons are gone — polish them,
+# fit them to the new system and add them back"). Same 24 grid, one colour, 2 px strokes; the shape says the mechanic.
+VNEXT_ICONS = {
+    # fire G4: embers jump from the burning target to its neighbours (short fork)
+    "ability/ember_splash": flame(8.5, 3, 0.62)
+        + '<path d="M12.5 12.5 L17.5 7.5 M12.8 14.5 L19.5 14.5 M12.5 16.5 L16.5 20.5" ' + st(1.8) + '/>'
+        + '<circle cx="19.2" cy="5.8" r="2.1" {fc}/><circle cx="21.4" cy="14.5" r="2.1" {fc}/><circle cx="18.2" cy="22" r="1.7" {fc}/>',
+    # fire G5: a ring of heat rolling outward from a small flame
+    "ability/heat_wave": flame(12, 6.6, 0.5)
+        + '<path d="M4.2 8 A9 9 0 0 0 4.2 16 M19.8 8 A9 9 0 0 1 19.8 16" ' + st(2) + '/>'
+        + '<path d="M2 6.5 A11 11 0 0 0 2 17.5 M22 6.5 A11 11 0 0 1 22 17.5" ' + st(1.6) + ' stroke-opacity="0.7"/>',
+    # electric G3: charged targets linked into a web, a bolt in the middle
+    "ability/conductive": '<circle cx="4" cy="5" r="2.6" {fc}/><circle cx="20" cy="5" r="2.6" {fc}/><circle cx="12" cy="20.5" r="2.6" {fc}/>'
+        + '<path d="M6.6 5 H17.4 M5.4 7.3 L10.6 18.2 M18.6 7.3 L13.4 18.2" ' + st(1.6) + ' stroke-dasharray="2.2 2"/>'
+        + '<path d="M13 7.5 L9.5 12.8 H12 L11 16.5 L14.8 11.2 H12.3 Z" {fc}/>',
+    # electric G5: one bolt that splits into two forks
+    "ability/fork_arc": '<path d="M12 1.5 L9.5 7 H13 L11 11.5" ' + st(2.4) + '/>'
+        + '<path d="M11 11.5 L6.5 15 L8 16.8 L3 22.5 M11 11.5 L16 14.5 L14.6 16.6 L20.5 22.5" ' + st(2.2) + '/>',
+    # poison G5: a toxin that keeps refreshing — drop inside a circling arrow
+    "ability/resistant_toxin": '<path d="M12 6 C13.8 8.6 15.4 10.3 15.4 12.4 A3.4 3.4 0 0 1 8.6 12.4 C8.6 10.3 10.2 8.6 12 6 Z" {fc}/>'
+        + '<path d="M20.5 12 A8.5 8.5 0 1 1 17.6 5.6" ' + st(2) + '/><path d="M18.6 1.8 L18 6.2 L22.3 6.6" ' + st(2) + '/>',
+    # water G4: the hit flows back and lands again (wave + return arrow)
+    "ability/backflow": WAVE_SMALL
+        + '<path d="M21 9.5 V16 A3.5 3.5 0 0 1 17.5 19.5 H8.5" ' + st(2) + '/><path d="M11.3 16.7 L8.3 19.5 L11.3 22.3" ' + st(2) + '/>',     # QA: arrow tip clear of the 24 edge
+    # stone G4: a straight crack running through the ground, chips flying off its end
+    "ability/fracture_line": '<path d="M1.5 20 L6 15.5 L5 13 L10 10 L9.2 7.6 L14.5 4.5" ' + st(2.2) + '/>'
+        + '<path d="M1 22.5 H23" ' + st(1.6) + ' stroke-opacity="0.55"/>'
+        + '<path d="M17 2 L21.5 1 L20.4 5.4 Z M17.8 8 L22.5 7.2 L20.6 11 Z" {fc}/>',
+    # light G4: one beam enters a prism, three leave it at angles
+    "ability/prism": '<path d="M12 4 L19 17 H5 Z" ' + st(2) + '/>'
+        + '<path d="M0.8 13.2 L8.6 10.8" ' + st(2.2) + '/>'
+        + '<path d="M15.8 9.4 L23 5 M18 12.6 L23.2 12.6 M20 16.4 L23 18.4" ' + st(1.8) + '/>',     # QA: rays start outside the prism
+    # blood G3: a wound that bleeds more while the enemy walks (drop + motion strides)
+    "ability/open_wound": '<path d="M14 2 C16.8 6 19.3 8.8 19.3 11.8 A5.3 5.3 0 0 1 8.7 11.8 C8.7 8.8 11.2 6 14 2 Z" {fc}/>'
+        + '<path d="M1.5 9 H6 M0.8 13 H5.6 M1.5 17 H6.4" ' + st(2) + '/>'
+        + '<path d="M9.5 21.5 L12 19.5 L14.5 21.5 L17 19.5 L19.5 21.5" ' + st(1.6) + '/>',
+    # blood G5: two marked enemies share their damage — two drops on one artery line
+    "ability/arterial_link": '<path d="M5.5 3 C7.6 6 9.4 8 9.4 10.2 A3.9 3.9 0 0 1 1.6 10.2 C1.6 8 3.4 6 5.5 3 Z" {fc}/>'
+        + '<path d="M18.5 10 C20.6 13 22.4 15 22.4 17.2 A3.9 3.9 0 0 1 14.6 17.2 C14.6 15 16.4 13 18.5 10 Z" {fc}/>'
+        + '<path d="M7.5 14.5 C10 20 12 7 16.5 11" ' + st(2) + '/><circle cx="11.6" cy="12.6" r="1.4" {fc}/>',
+    # meteor G4: after the impact a second ring rises from the crater
+    "ability/aftershock": METEOR(8, 6, 3.4)
+        + '<path d="M3 21 H21" ' + st(2) + '/>'
+        + '<path d="M5.5 21 A6.5 4.2 0 0 1 18.5 21" ' + st(1.8) + '/><path d="M1.5 21 A10.5 7 0 0 1 22.5 21" ' + st(1.5) + ' stroke-opacity="0.6"/>',
+    # volcano G5: the crater heats up — each attack hotter (rising bars over a crater)
+    "ability/heating_crater": '<path d="M1.5 22.5 L6 16 H18 L22.5 22.5 Z" {fc}/>'
+        + '<path d="M7.5 13 V11 M12 13 V7.5 M16.5 13 V3.5" ' + st(2.6) + '/>'
+        + '<path d="M14.5 5.5 L16.5 3 L18.5 5.5" ' + st(1.8) + '/>',
+    # golem G4: the golem steps in front of an ally and takes the hit (shield + blocked arrow)
+    "ability/intercept": '<path d="M14 2.5 L21 5 V11 C21 16 18 19.5 14 21.5 C10 19.5 7 16 7 11 V5 Z" {fc}/>'
+        + '<path d="M0.8 12 H5" ' + st(2.2) + '/><path d="M2.8 9.6 L5.2 12 L2.8 14.4" ' + st(2) + '/>'
+        + '<path d="M5.6 6.8 L7.2 8.6 M5.6 17.2 L7.2 15.4" ' + st(1.6) + '/>',
+    # golem G5: every step sends a wave rolling forward along the ground
+    "ability/quake_step": '<path d="M2 20.5 H22" ' + st(2) + '/>'
+        + '<path d="M2 15.5 L5 12.5 L8 15.5 L11 12.5 L14 15.5 L17 12.5 L20 15.5" ' + st(2) + '/>'
+        + '<path d="M3.5 4 H9 V8.5 H3.5 Z" {fc}/><path d="M17 6.5 H22.5 M19.8 3.8 L22.5 6.5 L19.8 9.2" ' + st(1.8) + '/>',
+    # hive G4: bugs pass the target on from one to the next (relay chain of three)
+    "ability/swarm_relay": '<ellipse cx="4.5" cy="18" rx="2.6" ry="3.2" {fc}/><ellipse cx="12" cy="11" rx="2.6" ry="3.2" {fc}/><ellipse cx="19.5" cy="4.5" rx="2.6" ry="3.2" {fc}/>'
+        + '<path d="M6.8 15.6 L9.6 13.2 M14.4 8.6 L17.2 6.2" ' + st(1.8) + ' stroke-dasharray="1.8 1.6"/>'
+        + '<path d="M17 20 H22 M19.6 17.6 L22 20 L19.6 22.4" ' + st(1.8) + '/>',
+    # hive G5: the mother hive — a comb cell with a support aura around it
+    "ability/mother_hive": '<path d="M12 6 L17 8.9 V14.7 L12 17.6 L7 14.7 V8.9 Z" {fc}/>'
+        + '<circle cx="12" cy="11.8" r="10.2" ' + st(1.6) + ' stroke-dasharray="3 2.4"/>',
+    # mana G2: the next real hit pays out mana — sickle reaping a crystal
+    "ability/harvest": CRYSTAL(15.5, 7, 15)
+        + '<path d="M3 21.5 L9.5 9 M9.5 9 C6.5 4.5 2.2 4 1.2 6.2 C4 6 6.6 7 8.2 11" ' + st(2) + '/>',
+    # mana G4: when a marked enemy dies its mark echoes on — crystal with two echo arcs
+    "ability/mana_echo": CRYSTAL(7.5, 4, 16)     # QA: echo arcs no longer touch the crystal
+        + '<path d="M16.5 7.5 A6 6 0 0 1 16.5 16.5" ' + st(2) + '/>'
+        + '<path d="M19.5 5.5 A8.5 8.5 0 0 1 19.5 18.5" ' + st(1.6) + ' stroke-opacity="0.7"/>',
+}
+ICONS.update(VNEXT_ICONS)
+FAMILY.update({"ember_splash": "fire", "heat_wave": "fire", "conductive": "electric", "fork_arc": "electric",
+               "resistant_toxin": "poison", "backflow": "water", "fracture_line": "stone", "prism": "light",
+               "open_wound": "blood", "arterial_link": "blood", "aftershock": "meteor", "heating_crater": "volcano",
+               "intercept": "golem", "quake_step": "golem", "swarm_relay": "hive", "mother_hive": "hive",
+               "harvest": "mana", "mana_echo": "mana"})
+
+
+# ---- Tower bodies (user 2026-11-19/22: "redesign the tower icons, runic and collectable"; the 14 v2 bodies borrowed
+# ability / passive / class glyphs). Same 24 grid, one colour, 2 px strokes, one filled mass per glyph; the shape says
+# the body's mechanic. Rarity and grade come from the slot frame, never from the glyph.
+# SUPERSEDED 2026-11-22 (user): tower icons are the Penpot Rune Language tower collection (page 12 rune / token / <id>),
+# rebuilt on 02 Icons `icon / tower / <id>` by production/ui_design/tools/build_tower_runes.py. Kept for history only;
+# not merged into ICONS so a redraw from this file can never overwrite them.
+TOWER_ICONS = {
+    # focus: a reticle on one target, stacks build up beside it
+    "tower/hunter": '<circle cx="10" cy="12" r="7.2" ' + st(2) + '/><path d="M10 2 V6 M10 18 V22 M0.8 12 H4.8 M15.2 12 H17" ' + st(2) + '/>'
+        + '<circle cx="10" cy="12" r="2.4" {fc}/><path d="M19.5 4.5 H23 M19.5 9 H23 M19.5 13.5 H23" ' + st(2.4) + '/>',
+    # bounce: a shot that bounces between targets
+    "tower/ricochet": '<circle cx="3.6" cy="19.5" r="2.6" {fc}/><circle cx="11.5" cy="5" r="2.6" {fc}/><circle cx="19.5" cy="17" r="2.6" {fc}/>'
+        + '<path d="M5.2 17 L10.2 7.6 M13.2 7.2 L17.6 14.2" ' + st(2) + '/><path d="M20.5 9.5 L23 13.5 L18.6 13.8" ' + st(1.8) + '/>',
+    # split: one beam enters a cut gem and leaves as two
+    "tower/prism": '<path d="M11.5 2.5 L18 10.5 L11.5 21 L5 10.5 Z" {fc}/><path d="M5 10.5 H18 M11.5 2.5 L9.6 10.5 L11.5 21" stroke="#000" stroke-opacity="0.35" stroke-width="1.3" fill="none"/>'
+        + '<path d="M0.6 10.5 H4" ' + st(2.4) + '/><path d="M19 8.8 L23.2 4.2 M19 12.4 L23.2 17" ' + st(2.2) + '/>',
+    # echo: a bell with its ring repeating on both sides
+    "tower/bell": '<path d="M12 3.5 C8.2 3.5 7 6.6 7 10 V14.5 L5 17.5 H19 L17 14.5 V10 C17 6.6 15.8 3.5 12 3.5 Z" {fc}/>'
+        + '<circle cx="12" cy="20" r="2" {fc}/><path d="M12 1 V3.5" ' + st(2) + '/>'
+        + '<path d="M3.2 7 A8 8 0 0 0 3.2 15 M20.8 7 A8 8 0 0 1 20.8 15" ' + st(1.8) + '/>',
+    # pierce: one arrow running through two targets in a line
+    "tower/piercer": '<circle cx="8" cy="12" r="3.2" ' + st(2) + '/><circle cx="15.5" cy="12" r="3.2" ' + st(2) + '/>'
+        + '<path d="M0.8 12 H20.5" ' + st(2.4) + '/><path d="M18.5 7.8 L23 12 L18.5 16.2 Z" {fc}/>',
+    # mark: a pin hangs over the target; it takes more damage
+    "tower/marker": '<path d="M12 1.5 A5.2 5.2 0 0 1 17.2 6.7 C17.2 10 12 15 12 15 C12 15 6.8 10 6.8 6.7 A5.2 5.2 0 0 1 12 1.5 Z" {fc}/>'
+        + '<circle cx="12" cy="6.7" r="1.9" fill="#000" fill-opacity="0.45"/>'
+        + '<ellipse cx="12" cy="19.5" rx="8.5" ry="3" ' + st(2) + '/>',
+    # aura: a tuning fork; its hum speeds up the towers around it
+    "tower/resonance": '<path d="M8 2 V10.5 A4 4 0 0 0 16 10.5 V2" ' + st(2.6) + '/><path d="M12 14.5 V22.5" ' + st(3) + '/>'
+        + '<path d="M3.8 4.5 A9 9 0 0 0 3.8 14 M20.2 4.5 A9 9 0 0 1 20.2 14" ' + st(1.6) + ' stroke-opacity="0.75"/>',
+    # death wave: a fallen enemy releases a ring
+    "tower/harvest": '<path d="M8.4 8.4 L15.6 15.6 M15.6 8.4 L8.4 15.6" ' + st(3) + '/>'
+        + '<circle cx="12" cy="12" r="8.6" ' + st(2) + ' stroke-dasharray="3.4 2.4"/>'
+        + '<path d="M12 0.6 V2.4 M12 21.6 V23.4 M0.6 12 H2.4 M21.6 12 H23.4" ' + st(2) + '/>',
+    # traps: the open trap emblem (unchanged meaning)
+    "tower/trapper": CLASS["trapper"],
+    # proximity: a shield that hits harder up close (short reach arc)
+    "tower/sentinel": '<path d="M9.5 2 L17 4.6 V10.5 C17 15.6 13.8 19.4 9.5 21.6 C5.2 19.4 2 15.6 2 10.5 V4.6 Z" {fc}/>'
+        + '<path d="M9.5 6.5 V15.5" stroke="#000" stroke-opacity="0.35" stroke-width="1.4"/>'
+        + '<path d="M19.5 7 A7.5 7.5 0 0 1 19.5 16" ' + st(2) + '/><circle cx="22.2" cy="11.5" r="1.5" {fc}/>',
+    # rhythm: three beats and the strong fourth
+    "tower/rhythm": '<path d="M2 15 H5.4 V21.5 H2 Z M7.4 15 H10.8 V21.5 H7.4 Z M12.8 15 H16.2 V21.5 H12.8 Z" {fc}/>'
+        + '<path d="M18.2 3.5 H22.4 V21.5 H18.2 Z" {fc}/><path d="M1.5 23.2 H22.8" ' + st(1.4) + ' stroke-opacity="0.6"/>',
+    # slow tile: water runs over a ground tile and holds enemies back
+    "tower/current": '<path d="M12 13 L22.5 18 L12 23 L1.5 18 Z" ' + st(2) + '/>'
+        + '<path d="M3 5 C5.5 2.5 8 7.5 10.5 5 C13 2.5 15.5 7.5 18 5 C19.4 3.6 20.6 4.2 21.5 5" ' + st(2.2) + '/>'
+        + '<path d="M3 10 C5.5 7.5 8 12.5 10.5 10 C13 7.5 15.5 12.5 18 10 C19.4 8.6 20.6 9.2 21.5 10" ' + st(2.2) + '/>',
+    # disrupt: a cracked guard plate (heal cut + armour break)
+    "tower/disruptor": '<path d="M3 3.5 L11 2 L9.4 8.2 L12.2 11.4 L9.6 15.8 L11 22 L5.2 19.4 C3.6 16.8 3 14 3 11 Z" {fc}/>'
+        + '<path d="M13.6 2.4 L21 3.5 V11 C21 14.4 20.2 17.4 18.6 19.6 L13.8 21.8 L12.6 16.2 L15.2 11.4 L12.4 8 Z" {fc}/>',
+    # execute: the axe finishes weakened enemies
+    "tower/executioner": '<path d="M4 22.5 L15.5 7.5" ' + st(3) + '/>'
+        + '<path d="M11 6.5 L16 1.2 C20.6 2.4 23.4 6.8 22.8 12.6 L18.6 13.6 C18.4 10.6 16.2 8.2 13.4 8.4 Z" {fc}/>'
+        + '<path d="M2 20 L5.2 23" ' + st(2.6) + '/>',
+}
+# ICONS.update(TOWER_ICONS)   # superseded, see the note above TOWER_ICONS
+
+
 def tint(name: str) -> str:
     key = name if name.startswith(("status/", "ui/")) else name.split("/")[-1]
     return TINT.get(FAMILY.get(key, ""), FG)

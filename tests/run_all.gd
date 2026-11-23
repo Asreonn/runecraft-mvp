@@ -55,12 +55,28 @@ func invoke(obj: Object, method: String, args: Array = []) -> Variant:
 		return null
 	return obj.callv(method, args)
 
+var fresh_structure_spread := false
+var fresh_layout_v2 := false
+var fresh_merchants_v2 := false     # VN3-4: V2 merchants only where a test asks for them
+var fresh_all_unlocked := true      # VN3-1b: frozen fixtures buy any rune family; VN3 tests set false
+var fresh_supporters := false      # Supporter v1: supporter bodies in random pools change frozen offer fixtures
+var fresh_crit := false            # ST3: crits change exact damage of frozen fixtures; crit tests set true
+var fresh_meta_rewards := false     # F3: hrp cards change structure option counts of frozen fixtures; meta tests set true
+
 func fresh_game(freeze_simulation: bool = false) -> Node:
 	if is_instance_valid(scene):
 		root.remove_child(scene)
 		scene.free()
 	await process_frame
 	seed(3) # The game may choose its map seed in _ready; no user CLI flags needed.
+	# Frozen fixtures/baselines are v1 maps; layout v2 has its own checks (test_layout_v2.gd, validate_worlds --layout 2).
+	load("res://scripts/game.gd").new_runs_structure_spread = fresh_structure_spread
+	load("res://scripts/game.gd").new_runs_layout_v2 = fresh_layout_v2
+	load("res://scripts/game.gd").new_runs_crit = fresh_crit
+	load("res://scripts/game.gd").new_runs_supporters = fresh_supporters
+	load("res://scripts/game.gd").new_runs_merchants_v2 = fresh_merchants_v2
+	load("res://scripts/game.gd").new_runs_all_unlocked = fresh_all_unlocked
+	load("res://scripts/game.gd").new_runs_meta_rewards = fresh_meta_rewards
 	var packed = load("res://main.tscn")
 	if not packed is PackedScene:
 		check(false, "load main scene", "res://main.tscn is not a PackedScene")
@@ -104,14 +120,11 @@ func fill_armory(g: Object, full: bool) -> void:
 	g.armory.clear()
 	g.armory.resize(g.ARMORY_SIZE)
 	if full:
-		# AV2 / AV11: "full" = every unlocked cell of both kinds (passives first, then tower bodies); the shared
-		# array's remaining cells stay empty, as in real play
+		# AV2 / AV11: "full" = every unlocked tower cell holds a v2 body (VN3-2b: bodies only — the passive
+		# filler went with the passive system); the shared array's remaining cells stay empty, as in real play
 		var i := 0
-		for _p in int(g.armory_unlocked.passive):
-			g.armory[i] = {"passive": "echo", "tier": 1}
-			i += 1
 		for _b in int(g.armory_unlocked.tower):
-			g.armory[i] = {"tower": "volley", "rarity": "common", "rolls": preload("res://scripts/towers.gd").roll_stats(0, i, "common")}
+			g.armory[i] = {"tower": "hunter", "grade": 1}
 			i += 1
 	g.store.invalidate_armory()
 
@@ -119,7 +132,7 @@ func fill_armory(g: Object, full: bool) -> void:
 func craft_fixture(g: Object) -> void:
 	g.set("craft", {"base": node("fire", 3, {"fire_hit": [node("water")]}),
 		"pending": {"fire_hit": [nested(), node("stone")], "burn": [node("poison")]},
-		"output": null})
+		"output": null, "root_replacement": null})
 
 func build(g: Object) -> Variant:
 	var wb = g.get("wb")
@@ -163,6 +176,8 @@ func census(g: Object) -> Array:
 	if craft is Dictionary:
 		if craft.get("base") is Dictionary:
 			out.append(craft.base)
+		if craft.get("root_replacement") is Dictionary:
+			out.append(craft.root_replacement)
 		for donors in craft.get("pending", {}).values():
 			out.append_array(donors)
 		if craft.get("output") is Dictionary:
@@ -170,9 +185,7 @@ func census(g: Object) -> Array:
 	var towers = g.get("towers")
 	if towers is Array:
 		for tower in towers:
-			for p in tower.passives:
-				if p != null:
-					out.append(p)
+			# VN3-2b: towers carry no socketed passives; only the rune counts as an owned item.
 			if is_instance_valid(tower) and tower.get("rune") is Dictionary:
 				out.append(tower.get("rune"))
 	return out

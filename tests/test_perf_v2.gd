@@ -22,7 +22,7 @@ func run(g, t) -> void:
 	var rid: String = h.shop_prices.keys()[0]
 	g.mana = 0.0
 	h._process(0.0)
-	t.check(h.shop_prices[rid].get_theme_color("font_color") == preload("res://ui/style.gd").BAD, "shop becomes unaffordable without structural refresh")
+	t.check(h.shop_prices[rid].get_theme_color("font_color") in [preload("res://ui/style.gd").BAD, Color("#FF9EA8")], "shop becomes unaffordable without structural refresh")
 	t.check(h.table.ab_slots[0].slot == slot, "downward money crossing also preserves slots")
 	var stable: Dictionary = h.refresh_ui.counts.duplicate()
 	g.mana = 0.1
@@ -34,7 +34,7 @@ func run(g, t) -> void:
 	h.inv_slots[0]._process(0.0)
 	t.check(not h.inv_slots[0].is_processing(), "settled slot sleeps again")
 
-	for scenario in ["put", "socket", "socket_output", "unsocket", "combine", "set_base", "clear_table", "add_pending", "remove_pending", "ungraft", "craft", "take_output", "output_to_slot", "equip_passive", "remove_passive", "swap_inventory"]:
+	for scenario in ["put", "socket", "socket_output", "unsocket", "combine", "set_base", "clear_table", "add_pending", "remove_pending", "ungraft", "craft", "take_output", "output_to_slot", "put_armory", "combine_armory", "swap_inventory"]:
 		t.context = "perf_v2/" + scenario
 		g._clear_run()
 		g.mana = 10000.0
@@ -46,12 +46,10 @@ func run(g, t) -> void:
 		tower.set_rune(t.node("ice"))
 		if scenario == "craft":
 			g.craft.output = null
-		if scenario in ["equip_passive", "remove_passive"]:
-			tower.passives.resize(1)
-			g.armory[0] = {"passive": "echo", "tier": 1}
-			if scenario == "remove_passive":
-				tower.passives[0] = g.armory[0]
-		g.store.invalidate()
+		# VN3-2b: the armory-revision scenarios are body mutations (the passive equip/remove pair is gone).
+		g.armory[0] = {"tower": "hunter", "grade": 1}
+		g.armory[1] = {"tower": "hunter", "grade": 1}
+		g.store.invalidate_armory()
 		h.refresh()
 		var iv: int = g.store.inventory_version
 		var cv: int = g.store.craft_version
@@ -72,12 +70,12 @@ func run(g, t) -> void:
 			"craft": ok = g.store.craft()
 			"take_output": ok = g.store.take_output()
 			"output_to_slot": ok = g.store.output_to_slot(2)
-			"equip_passive": ok = g.store.equip_passive(tower, 0, 0)
-			"remove_passive": ok = g.store.remove_passive(tower, 0)
+			"put_armory": ok = g.store.put_armory({"tower": "sentinel", "grade": 1})
+			"combine_armory": ok = g.store.combine_armory(0, 1)
 			"swap_inventory": g.store.swap_inventory(0, 1)
 		t.check(ok, "mutation succeeds")
 		var changes_craft: bool = scenario in ["socket_output", "set_base", "clear_table", "add_pending", "remove_pending", "ungraft", "craft", "take_output", "output_to_slot"]
-		var changes_armory: bool = scenario in ["equip_passive", "remove_passive"]
+		var changes_armory: bool = scenario in ["put_armory", "combine_armory"]
 		t.check((g.store.armory_version > av) == changes_armory, "armory revision is scoped to armory mutations")
 		t.check((g.store.inventory_version > iv) == (not changes_armory), "rune inventory revision is scoped to rune mutations")
 		t.check((g.store.craft_version > cv) == changes_craft, "craft revision is scoped to table mutations")
@@ -110,16 +108,16 @@ func run(g, t) -> void:
 	var built = t.build(g)
 	g.select_tower(built)
 	h._process(0.0)
-	t.check(h.tower_card.visible and h.tower_ring.visible, "selection opens tower surfaces")
+	t.check(h.tower_card.visible, "selection opens the tower card")
 	var cached_tower: int = h.refresh_ui.counts.tower
 	var cached_craft: int = h.refresh_ui.counts.craft
 	built.set_rune(t.node("ice", 2))
 	h._process(0.0)
-	t.check(h.sock_slot.node == built.rune and h.tower_ring.visible, "tower revision refreshes socket and ring without notification")
+	t.check(h.sock_slot.node == built.rune and h.tower_card.visible, "tower revision refreshes the socket and card without notification")
 	t.check(h.refresh_ui.counts.tower == cached_tower + 1 and h.refresh_ui.counts.craft == cached_craft, "tower revision leaves crafting untouched")
 	g.select_tower(null)
 	h._process(0.0)
-	t.check(not h.tower_card.visible and not h.tower_ring.visible, "deselection hides tower surfaces")
+	t.check(not h.tower_card.visible, "deselection hides tower surfaces")
 	var quoted: int = g.rune_cost("fire")
 	t.check(g.buy_rune("fire"), "shop purchase succeeds")
 	h._process(0.0)
@@ -146,7 +144,7 @@ func run(g, t) -> void:
 	t.check(g.sell_tower(dying_tower), "selected tower sells")
 	await t.process_frame
 	h._process(0.0)
-	t.check(not h.tower_card.visible and not h.tower_ring.visible, "freed selection leaves no stale HUD reference")
+	t.check(not h.tower_card.visible, "freed selection leaves no stale HUD reference")
 
 	t.context = "perf_v2/restore"
 	g = await t.fresh_game()

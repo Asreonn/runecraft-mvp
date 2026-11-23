@@ -42,7 +42,7 @@ func run(g, t) -> void:
 	t.check(census(g.store.all_items()) == owned_before, "nested multiple branches preserve exact rune grade census")
 	var picked = g.craft.pending.freeze[0]
 	t.check(picked.pick == "fire_trail" and picked.grafts.has("fire_trail") and picked.grafts.size() == 1, "only chosen branch travels")
-	t.check(g.inventory[0].rune == "water", "other-slot donor returned")
+	t.check(g.inventory.any(func(x): return x != null and str(x.get("rune", "")) == "water"), "other-slot donor returned")
 	var blob: Dictionary = g.serialize()
 	t.check(int(blob.version) == preload("res://scripts/save_system.gd").VERSION and g.saves.check(blob) == "", "current save validates selected ability")
 	var picked_blob: Dictionary = JSON.parse_string(JSON.stringify(blob))
@@ -68,7 +68,7 @@ func census(items: Array) -> Dictionary:
 	var out := {}
 	for n in items:
 		if not n is Dictionary or not n.has("rune"):
-			continue                                   # armory items (tower bodies, passives) carry no rune
+			continue                                   # armory items (tower bodies) carry no rune
 		var key := "%s:%d" % [n.rune, int(n.grade)]
 		out[key] = int(out.get(key, 0)) + 1
 		for children in n.get("grafts", {}).values():

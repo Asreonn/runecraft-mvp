@@ -58,9 +58,13 @@ func run(game, t) -> void:
 	a = ab[0]
 	var b = ab[1]
 	var cont = _op(game, t.node("poison", 4), "poison")
-	if t.check(cont != null and float(cont.params.get("contagion", 0)) > 0, "Poison G4 carries contagion"):
+	if t.check(cont != null and int(cont.params.get("contagion_n", 0)) > 0, "Poison G4 carries contagion"):
 		c.apply_status(a, cont, c.ctx_new(7, 0))
-		c.kill(a, c.ctx_new(9, 0))
+		# vNext: contagion spreads only on a death the poison caused (its tick is the killing source)
+		var kc: Dictionary = c.ctx_new(9, 0)
+		for k in a.st:
+			if str(k).begins_with("poison|"): kc["source_effect"] = k
+		c.kill(a, kc)
 		var owners: Array = b.get_all("poison").map(func(v): return int(v.tower))
 		t.check(owners == [7], "contagion keeps the poisoning tower's credit", str(owners))
 	# frozen-death shards: freezer 7, killer 9 → shard damage credited to 7

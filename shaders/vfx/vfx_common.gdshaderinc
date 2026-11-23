@@ -8,6 +8,21 @@ float vfx_cells(vec2 uv) { return texture(vfx_noise, uv).g; }
 float vfx_streak(vec2 uv) { return texture(vfx_noise, uv).b; }
 float vfx_grain(vec2 uv) { return texture(vfx_noise, uv).a; }
 
+// Genshin-style toon masks (docs/research/vfx_genshin_style.md): a narrow anti-aliased band instead of soft Gaussian
+// glow; the threshold rises with life so shapes erode crisply instead of fading. Comment the define out for A/B.
+#define VFX_TOON 1
+float vfx_toon(float m, float th) {
+	float w = max(fwidth(m) * 0.75, 0.012);
+	return smoothstep(th - w, th + w, m);
+}
+
+// Hue-preserving HDR clip for additive VFX: a saturated colour pushed past 1.0 per channel would clip toward white
+// (teal -> pale cyan, violet -> lavender); scale it back instead and keep only 20 % of the overflow for bloom.
+vec3 vfx_keep_hue(vec3 c) {
+	float m = max(max(c.r, c.g), c.b);
+	return m > 1.0 ? mix(c / m, c, 0.2) : c;
+}
+
 float vfx_ease_out(float k) { return 1.0 - (1.0 - k) * (1.0 - k) * (1.0 - k); }
 
 // Fade in over `a`, hold, fade out over the last `b` of normalized life.

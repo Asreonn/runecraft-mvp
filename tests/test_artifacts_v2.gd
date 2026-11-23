@@ -19,7 +19,7 @@ func run(g, t) -> void:
 	var a = g.artifacts
 	t.context = "artifacts_v2/sources"
 	t.check(not g.structures.has_method("artifacts_enabled") and not g.structures.data().has("artifacts"), "artifacts are permanent: no on/off setting (user 2026-11-07)")
-	t.check(A.data().artifacts.size() == 27, "22 existing plus five simple artifacts")
+	t.check(A.data().artifacts.size() == 27 + 36, "22 existing plus five simple artifacts plus 36 moved Specialization effects (tree v2)")
 	var cases: Array = []
 	for source in A.data().sources:
 		var cfg: Dictionary = A.source_config(source)
@@ -87,9 +87,9 @@ func run(g, t) -> void:
 	a.restore()
 	t.context = "artifacts_v2/simple"
 	var tower_limit: int = g.armory_limit("tower")
-	var passive_limit: int = g.armory_limit("passive")
-	t.check(a.add("S01") and g.armory_limit("tower") == mini(g.ARMORY_PER_KIND, tower_limit + 4) and g.armory_limit("passive") == passive_limit, "S01 tower slots only")
-	t.check(a.add("S02") and g.armory_limit("passive") == mini(g.ARMORY_PER_KIND, passive_limit + 4), "S02 passive slots")
+	# VN3-2b: S02's passive cells became tower cells with the passive system (see artifacts_v1.json note).
+	t.check(a.add("S01") and g.armory_limit("tower") == mini(g.ARMORY_PER_KIND, tower_limit + 4), "S01 tower slots only")
+	t.check(a.add("S02") and g.armory_limit("tower") == mini(g.ARMORY_PER_KIND, tower_limit + 8), "S02 adds four more tower slots")
 	var old_max: int = g.castle_max
 	g.castle_hp -= 5
 	var old_hp: int = g.castle_hp
@@ -112,13 +112,13 @@ func run(g, t) -> void:
 	t.check(g.stones == stones + 1 and not a.on_boss_defeated(10), "S03 fallback stone exactly once per unsealed boss")
 	var hp: int = g.castle_hp
 	roundtrip(g, t); a = g.artifacts
-	t.check(g.castle_max == old_max + 3 and g.castle_hp == hp and g.armory_limit("tower") == tower_limit + 4 and is_equal_approx(g.effective_mana_regen(), g.mana_regen * 1.1), "simple save never doubles heal/unlocks/regen")
+	t.check(g.castle_max == old_max + 3 and g.castle_hp == hp and g.armory_limit("tower") == tower_limit + 8 and is_equal_approx(g.effective_mana_regen(), g.mana_regen * 1.1), "simple save never doubles heal/unlocks/regen")
 	t.check(not a.replace(0, "C01"), "replacement forbidden when ownership is not full")
 	for id in ["C01", "C02", "C03"]: a.add(id)
 	t.check(a.replace(a.ids().find("S04"), "C04") and g.castle_max == old_max and g.castle_hp <= old_max, "full replacement removes S04 bonus safely")
 	t.check(a.replace(a.ids().find("S05"), "R01") and g.effective_mana_regen() == g.mana_regen, "replacing S05 removes regen bonus")
-	t.check(a.replace(a.ids().find("S01"), "R02") and g.armory_limit("tower") == tower_limit, "replacing S01 removes unused capacity bonus")
-	t.check(a.replace(a.ids().find("S02"), "R03") and g.armory_limit("passive") == passive_limit, "replacing S02 removes unused capacity bonus")
+	t.check(a.replace(a.ids().find("S01"), "R02") and g.armory_limit("tower") == tower_limit + 4, "replacing S01 removes its unused capacity bonus (S02 still grants four)")
+	t.check(a.replace(a.ids().find("S02"), "R03") and g.armory_limit("tower") == tower_limit, "replacing S02 removes the last capacity bonus")
 	t.context = "artifacts_v2/icons-text-ownership"
 	for language in ["tr", "en"]:
 		T.load_lang(language)

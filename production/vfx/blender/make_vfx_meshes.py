@@ -12,6 +12,12 @@ UV convention (read by shaders/vfx/*.gdshader):
   band                   : u around, v from bottom (0) to top (1)
   swirl                  : u along the ribbon (0 start .. 1 end), v across (0 inner .. 1 outer)
   crescent               : u along the arc, v across (0 inner .. 1 outer)
+  slash                  : u along the cut (0 start .. 1 end), v across (0 inner .. 1 outer); flat in Godot XZ (Blender XY), tapered tips
+  impact                 : u around, v from centre (0) to ray tips (1); flat 8-ray star in Godot XZ
+  funnel                 : u around, v from ground (0) to top (1); tornado cone, 2 units tall, twisted (wind rune)
+  crown                  : u around, v from ground (0) to flare tips (1); 9 uneven flares leaning out (anime ground
+                           splash crown for area / burst hits; designed live in Blender through the MCP, 2026-11-22)
+  (slash / impact are camera-facing anime "impact frame" cards: vfx_kit.gd orients them to the camera)
 """
 import bpy, bmesh, hashlib, json, math, os, random
 
@@ -89,6 +95,46 @@ def rock():
     return finish("rock", bm)
 
 
+def slash_pos(u, v):
+    """Anime cut: a 150° arc whose middle passes through the origin, fat in the middle, sharp at both tips."""
+    a = (u - 0.5) * math.pi * 0.84
+    w = math.sin(math.pi * u) ** 0.9 * (0.85 + 0.15 * math.sin(math.pi * u * 0.5 + 0.3))
+    r = 0.78 + (v - 0.5) * 0.30 * w
+    return (math.cos(a) * r - 0.78, math.sin(a) * r, 0.0)    # Blender XY = Godot XZ (normal +Y)
+
+
+STAR_RAYS = [1.0, 0.62, 0.88, 0.55, 1.0, 0.66, 0.84, 0.58]
+
+
+def impact_pos(u, v):
+    """Impact star: 8 uneven rays (tips at even samples, valleys at odd ones) - u around, v centre -> tip."""
+    i = int(round(u * 16)) % 16
+    r = STAR_RAYS[i // 2] if i % 2 == 0 else 0.2
+    a = u * math.tau
+    return (math.cos(a) * r * v, math.sin(a) * r * v, 0.0)
+
+
+CROWN_SPIKES = 9
+CROWN_JAG = [1.0, 0.72, 0.9, 0.62, 1.0, 0.8, 0.68, 0.95, 0.75]
+
+
+def crown_pos(u, v):
+    """Ground splash crown: radius-1 ring, uneven pointed flares (v = height share), leaning outward as they rise."""
+    k = (u * CROWN_SPIKES) % 1.0
+    spike = (1.0 - abs(2.0 * k - 1.0)) ** 1.6
+    h = v * (0.25 + 0.75 * spike * CROWN_JAG[int(u * CROWN_SPIKES) % CROWN_SPIKES])
+    r = 1.0 + 0.45 * h
+    a = u * math.tau
+    return (math.cos(a) * r, math.sin(a) * r, h)
+
+
+def funnel_pos(u, v):
+    """Tornado funnel: narrow at the ground, wide at the top, the wall twisted 1.25 turns (u around, v up)."""
+    r = 0.18 + 0.82 * v ** 1.35
+    a = u * math.tau + v * math.tau * 1.25
+    return (math.cos(a) * r, math.sin(a) * r, v * 2.0)
+
+
 def main():
     reset()
     os.makedirs(OUT, exist_ok=True)
@@ -108,9 +154,20 @@ def main():
                                                                        u * 1.0 + 0.08 * v)),
         "crescent": lambda: ring_surface("crescent", 2, 24, lambda u, v: (math.cos((u - 0.5) * math.pi * 0.9) * (0.62 + 0.38 * v),
                                                                              math.sin((u - 0.5) * math.pi * 0.9) * (0.62 + 0.38 * v), 0.0)),
+        "slash": lambda: ring_surface("slash", 3, 32, slash_pos),
+        "impact": lambda: ring_surface("impact", 2, 16, impact_pos),
+        "crown": lambda: ring_surface("crown", 3, CROWN_SPIKES * 4, crown_pos),
+        "funnel": lambda: ring_surface("funnel", 10, 28, funnel_pos),
     }
+    # VFX_MESHES_ONLY=slash,impact rebuilds just those (the others keep their bytes); the receipt is merged.
+    only = [n for n in os.environ.get("VFX_MESHES_ONLY", "").split(",") if n]
+    rec = os.path.join(ROOT, "production", "vfx", "receipts", "vfx_meshes.json")
     receipt = {"blender": bpy.app.version_string, "generator": "production/vfx/blender/make_vfx_meshes.py", "seed": 1108, "outputs": {}}
+    if only and os.path.exists(rec):
+        receipt["outputs"] = json.load(open(rec)).get("outputs", {})
     for name, build in meshes.items():
+        if only and name not in only:
+            continue
         reset()
         ob = build()
         bpy.context.view_layer.objects.active = ob
@@ -120,7 +177,6 @@ def main():
                                   export_materials="NONE", export_yup=True)
         receipt["outputs"]["assets/vfx/meshes/%s.glb" % name] = {
             "sha256": hashlib.sha256(open(path, "rb").read()).hexdigest(), "verts": len(ob.data.vertices), "faces": len(ob.data.polygons)}
-    rec = os.path.join(ROOT, "production", "vfx", "receipts", "vfx_meshes.json")
     os.makedirs(os.path.dirname(rec), exist_ok=True)
     with open(rec, "w") as f:
         json.dump(receipt, f, indent=2)

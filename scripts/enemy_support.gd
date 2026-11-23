@@ -38,7 +38,7 @@ static func pulse(source, allies: Array, now: float, stats: Dictionary = {}) -> 
 		# Heal before shortening, so this pulse cannot evade active poison suppression.
 		var heal: float = maxf(0.0, float(cfg.get("heal_flat", 0.0))) + ally.max_hp * maxf(0.0, float(cfg.get("heal_fraction", 0.0)))
 		var missing := maxf(0.0, ally.max_hp - ally.hp)
-		var actual := minf(missing, heal * (1.0 - heal_suppression(ally)))
+		var actual := minf(missing, heal * (1.0 - heal_suppression(ally, now)))
 		ally.hp += actual
 		stats["support.healed"] = float(stats.get("support.healed", 0.0)) + actual
 		stats["support.heal_suppressed"] = float(stats.get("support.heal_suppressed", 0.0)) + minf(missing, heal) - actual
@@ -51,6 +51,10 @@ static func pulse(source, allies: Array, now: float, stats: Dictionary = {}) -> 
 				if status.has("left"):
 					# Keep a zero-duration entry until the canonical status cleanup handles bookkeeping.
 					status.left = maxf(0.0, float(status.left)) * (1.0 - shorten)
+				# VN3 research E1: a stacking DoT expires by its per-stack timers, so shorten those too
+				if status.has("stack_left"):
+					for j in status.stack_left.size():
+						status.stack_left[j] = maxf(0.0, float(status.stack_left[j])) * (1.0 - shorten)
 			ally.frozen_until = now + maxf(0.0, ally.frozen_until - now) * (1.0 - shorten)
 			ally.stun_until = now + maxf(0.0, ally.stun_until - now) * (1.0 - shorten)
 		var duration := maxf(0.0, float(cfg.get("buff_duration", 0.0)))
@@ -61,7 +65,7 @@ static func pulse(source, allies: Array, now: float, stats: Dictionary = {}) -> 
 	stats["support.affected"] = float(stats.get("support.affected", 0.0)) + affected
 	return affected
 
-static func heal_suppression(ally) -> float:
+static func heal_suppression(ally, now := -1.0) -> float:
 	var suppression := 0.0
 	for key in ally.st:
 		if not str(key).begins_with("poison|"):
@@ -71,4 +75,8 @@ static func heal_suppression(ally) -> float:
 			continue
 		var params: Dictionary = status.get("op", {}).get("params", {})
 		suppression = maxf(suppression, float(params.get("heal_supp", 0.0)))
+	if now >= 0.0 and ally.has_meta("body_heal_cut"):          # VN3 Disruptor body (strongest wins, no stacking)
+		suppression = maxf(suppression, preload("res://scripts/bodies.gd").heal_cut(ally, now))
+	if "sup_heal" in ally:
+		suppression = maxf(suppression, float(ally.sup_heal))      # enemy-mode supporter heal cut (strongest wins)
 	return clampf(suppression, 0.0, 1.0)

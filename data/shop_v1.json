@@ -1,57 +1,9 @@
 {
   "version": 1,
   "placeholder": true,
+  "removed_kinds": ["passive_tempo", "passive_affliction", "passive_spread", "passive_duration", "passive_harvest", "passive_wild"],
+  "removed_note": "VN3-2b: the passive pack kinds were removed with the passive system. The list lets saved blobs that still carry one validate; their paid escrow settles to the items' Mana Stone value at load. Never generated, never priced.",
   "kinds": {
-    "passive_tempo": {
-      "type": "passive",
-      "pool": [
-        "momentum",
-        "echo"
-      ]
-    },
-    "passive_affliction": {
-      "type": "passive",
-      "pool": [
-        "swift_decay",
-        "breaking_point"
-      ]
-    },
-    "passive_spread": {
-      "type": "passive",
-      "pool": [
-        "chain_master",
-        "expanse"
-      ]
-    },
-    "passive_duration": {
-      "type": "passive",
-      "pool": [
-        "lingering",
-        "soul_tether"
-      ]
-    },
-    "passive_harvest": {
-      "type": "passive",
-      "pool": [
-        "blood_oath",
-        "harvest"
-      ]
-    },
-    "passive_wild": {
-      "type": "passive",
-      "pool": [
-        "swift_decay",
-        "chain_master",
-        "lingering",
-        "breaking_point",
-        "expanse",
-        "soul_tether",
-        "echo",
-        "blood_oath",
-        "momentum",
-        "harvest"
-      ]
-    },
     "tower_sharpshooter": {
       "type": "tower",
       "pool": [
@@ -119,13 +71,6 @@
   },
   "quality_weights": {
     "common": {
-      "passive": [
-        70,
-        22,
-        6,
-        1.5,
-        0.5
-      ],
       "tower": [
         60,
         25,
@@ -135,13 +80,6 @@
       ]
     },
     "uncommon": {
-      "passive": [
-        35,
-        45,
-        16,
-        3,
-        1
-      ],
       "tower": [
         30,
         45,
@@ -151,13 +89,6 @@
       ]
     },
     "rare": {
-      "passive": [
-        0,
-        20,
-        60,
-        17,
-        3
-      ],
       "tower": [
         0,
         20,
@@ -167,13 +98,6 @@
       ]
     },
     "epic": {
-      "passive": [
-        0,
-        0,
-        25,
-        60,
-        15
-      ],
       "tower": [
         0,
         0,
@@ -183,13 +107,6 @@
       ]
     },
     "legendary": {
-      "passive": [
-        0,
-        0,
-        0,
-        30,
-        70
-      ],
       "tower": [
         0,
         0,
@@ -217,7 +134,8 @@
     "currency": "stones",
     "base_tower_buys": 0,
     "passive_mult": 1.0,
-    "note": "Placeholder: former 40 mana small passive pack maps to one base tower cost in mana stone; no balance tuning."
+    "passive_mult_note": "VN3-2b: kept (value 1.0) only so the pre-v12 save migration's refund quote and the old-escrow settle stay byte-identical to the shipped quote; no live product uses it.",
+    "note": "Placeholder: former 40 mana small pack maps to one base tower cost in mana stone; no balance tuning."
   },
   "castle": {
     "slots": 0,
@@ -262,7 +180,7 @@
       "passive": 8
     },
     "placeholder": true,
-    "note": "AV2/AV11 (user 2026-11-05): 16 tower + 16 passive cells, the last 8 of each locked until a later unlock method (game.unlock_slots)."
+    "note": "AV2/AV11 (user 2026-11-05): 16 tower + 16 passive cells, the last 8 of each locked until a later unlock method (game.unlock_slots). VN3-2b: the passive cells are gone with the passive system; the tower kind keeps its 16-cell cap and the legacy 'passive' count only round-trips in saves."
   },
   "inventory": {
     "size": 24,

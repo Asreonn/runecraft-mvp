@@ -185,6 +185,7 @@ func restore(w: Dictionary) -> void:
 					if old_vis.is_explored(Vector2i(x, y)):
 						vis.explore(Vector2i(x, y))
 	game.wb.refresh_buildable(func(c: Vector2i) -> bool: return game.tower_at_cell(c) != null)
+	if fog != null: fog.refresh_field()
 	probe.restore(w.get("probe"))
 	content = w.get("content", {}).duplicate(true) if w.get("content") is Dictionary else {}
 	update_rift()

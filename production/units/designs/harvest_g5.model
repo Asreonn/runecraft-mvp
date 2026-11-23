@@ -1,0 +1,17 @@
+:materials
+[name:stone;color:RGBA(0.600,0.580,0.640,1.000);scale:(1.00,1.00);shader:Default;mapping:0;valueA:0.35;valueB:0.25;]
+[name:stone_dark;color:RGBA(0.420,0.400,0.460,1.000);scale:(1.00,1.00);shader:Default;mapping:0;valueA:0.35;valueB:0.25;]
+[name:metal_light;color:RGBA(0.700,0.690,0.730,1.000);scale:(1.00,1.00);shader:Default;mapping:0;valueA:0.35;valueB:0.25;]
+[name:harvest;color:RGBA(0.550,0.800,0.480,1.000);scale:(1.00,1.00);shader:Default;mapping:0;valueA:0.35;valueB:0.25;]
+[name:glow;color:RGBA(1.000,0.000,1.000,1.000);scale:(1.00,1.00);shader:Default;mapping:0;valueA:0.35;valueB:0.25;]
+
+:models
+[name:;collection:Structures;type:structure-wood;position:(0.000,0.090,0.000);rotation:(0.000,0.000,0.000);scale:(0.950,0.180,0.950);group:;locked:False;hidden:False;materials:stone_dark+stone;]
+[name:;collection:Structures;type:structure-wood;position:(0.000,0.755,0.000);rotation:(0.000,0.000,0.000);scale:(0.350,1.150,0.350);group:;locked:False;hidden:False;materials:stone+stone_dark;]
+[name:;collection:Structures;type:structure-wood-corner;position:(0.000,1.470,0.000);rotation:(0.000,0.000,0.000);scale:(0.750,0.220,0.750);group:;locked:False;hidden:False;materials:stone+harvest;]
+[name:;collection:Structures;type:plate-metal;position:(0.000,1.680,0.000);rotation:(0.000,0.000,0.000);scale:(0.650,0.060,0.650);group:;locked:False;hidden:False;materials:metal_light+harvest;]
+[name:;collection:Structures;type:plate-metal;position:(0.000,1.770,0.000);rotation:(0.000,0.000,0.000);scale:(0.730,0.060,0.730);group:;locked:False;hidden:False;materials:metal_light+harvest;]
+[name:;collection:Structures;type:plate-metal;position:(0.000,1.860,0.000);rotation:(0.000,0.000,0.000);scale:(0.810,0.060,0.810);group:;locked:False;hidden:False;materials:metal_light+harvest;]
+[name:;collection:Structures;type:plate-metal;position:(0.000,1.950,0.000);rotation:(0.000,0.000,0.000);scale:(0.890,0.060,0.890);group:;locked:False;hidden:False;materials:metal_light+harvest;]
+[name:;collection:Structures;type:plate-metal;position:(0.000,2.040,0.000);rotation:(0.000,0.000,0.000);scale:(0.970,0.060,0.970);group:;locked:False;hidden:False;materials:metal_light+harvest;]
+[name:;collection:Vehicles;type:detail_lightRow%;position:(0.000,2.330,0.000);rotation:(0.000,0.000,0.000);scale:(0.350,0.350,0.350);group:;locked:False;hidden:False;materials:harvest+glow;]

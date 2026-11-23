@@ -84,16 +84,18 @@ static func roll_offer(game, id: String, cfg: Dictionary, kind: String, rng: Ran
 			offer["pack"] = {"kind": str(pool[rng.randi_range(0, pool.size() - 1)]), "size": str(sizes[rng.randi_range(0, sizes.size() - 1)]), "quality": quality}
 			offer.price = Packs.price(offer.pack, base)
 		"body":
-			var classes: Array = Towers.data().classes.keys()
-			offer["item"] = {"tower": str(classes[rng.randi_range(0, classes.size() - 1)]), "rarity": quality, "rolls": Towers.roll_stats(game.seed_value, int(id.hash()) + slot + cycle * 7919, quality)}
-			offer.price = roundi(base * float(Packs.data().prices.quality_mult[quality]))
-		"passive":
-			var passives: Array = Towers.data().passives.keys()
-			offer["item"] = {"passive": str(passives[rng.randi_range(0, passives.size() - 1)]), "tier": rank + 1}
-			offer.price = roundi(base * float(Packs.data().prices.passive_mult) * float(Packs.data().prices.quality_mult[quality]))
+			# VN3-2b: merchant singles deliver v2 bodies (grade = rank + 1, nearest lower open rarity) at the
+			# native body quote.
+			var body: Dictionary = Packs.roll_body(game, rng, rank)
+			if body.is_empty():
+				offer["item"] = {}
+				offer.price = 0
+			else:
+				offer["item"] = body
+				offer.price = game.body_price(str(body.tower), int(body.grade))
 		"rune":
-			var runes: Array = game.spec.runes.keys()
-			offer["item"] = {"rune": str(runes[rng.randi_range(0, runes.size() - 1)]), "grade": rank + 1, "grafts": {}}
+			var runes: Array = game.unlocks.filter("rune", game.spec.runes.keys()) if game.unlocks != null else game.spec.runes.keys()
+			offer["item"] = {"rune": str(runes[rng.randi_range(0, runes.size() - 1)]), "grade": rank + 1 if game.unlocks == null else game.unlocks.cap_rune(rank + 1), "grafts": {}}
 			offer.currency = "mana"
 			offer.price = rune_quote(game, offer.item)
 	offer.price = maxi(1, roundi(float(offer.price) * float(cfg.price_modifiers.get(kind, 1.0))))
@@ -139,11 +141,11 @@ static func budget_packs(stock: Array, target: int) -> void:
 	for i in remaining - used:
 		packs[i % packs.size()].price += 1
 
-## tower_any is any tower class, never a passive. passive_wild is any passive,
-## never a tower or an active rune. Both pools keep their authored contents.
+## tower_* packs hold v2 body options; every other product is a rune single. Pools keep their authored
+## contents. VN3-2b: the passive product kinds are gone; their saved blobs never reach this classifier.
 static func section_for(offer: Dictionary) -> String:
 	match str(offer.type):
-		"rune", "passive": return "rune"
+		"rune": return "rune"
 		"body": return "body"
 		"artifact": return "artifact"
 		"pack": return "tower_pack" if str(offer.pack.kind).begins_with("tower_") else "rune_pack"

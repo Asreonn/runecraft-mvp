@@ -164,8 +164,7 @@ func _snapshot(lost: bool) -> void:
 		setup["depth"] = depth
 		setup["passives"] = t.passives.duplicate(true)
 		setup["passive_eligible"] = {}
-		for p in t.passives:
-			if p != null: setup.passive_eligible[p.passive] = Towers.has_effect(game.rl.compile_recipe(t.rune), p)
+		# VN3-2b: passives were removed from the game; the field stays empty for report compatibility
 		setup["real_damage"] = damage
 		setup["real_dps_wave"] = damage / maxf(0.05, float(row.duration))
 		setup["attack_speed_at_end"] = t.attack_speed()
@@ -464,8 +463,7 @@ func _equip_passives() -> void:
 		var best_slot := -1
 		var best_score := -1e9
 		for t in game.towers:
-			var eligible := Towers.has_effect(game.rl.compile_recipe(t.rune),p)
-			if not eligible: continue
+			continue                         # VN3-2b: passives no longer exist in live play
 			for slot in t.passives.size():
 				var old = t.passives[slot]
 				var score := float(t.rune.grade) + float(damage_by_tower.get(str(t.tid),0.0)) * 0.0001

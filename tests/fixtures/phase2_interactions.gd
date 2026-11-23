@@ -48,7 +48,9 @@ func run(game, t) -> void:
 	ctx = g.combat.ctx_new(0, 0, {"left": 2})
 	before = _bounces(g)
 	g.combat.run_event([d], victims[0], victims[0].tile_pos(), ctx)
-	t.check(int(ctx.budget.left) == 0 and _bounces(g) - before == 1.0, "refraction spends normal budget")
+	# vNext: no application budget; the refraction is bounded by its own data (max_bounces) only.
+	var maxb: int = int(g.combat.INTER.frozen_refracts.effect.retarget.max_bounces)
+	t.check(_bounces(g) - before >= 1.0 and _bounces(g) - before <= maxb, "refraction is bounded by its own max_bounces", str(_bounces(g) - before))
 	t.check(is_equal_approx((100000.0 - victims[1].hp) / (100000.0 - victims[0].hp), 0.7), "data decay applies on bounce")
 	_reset(g, victims, true)
 	g.combat.INTER.frozen_refracts.effect.retarget.range_tiles = 0.0

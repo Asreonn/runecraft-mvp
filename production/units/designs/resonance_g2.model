@@ -1,0 +1,13 @@
+:materials
+[name:stone;color:RGBA(0.600,0.580,0.640,1.000);scale:(1.00,1.00);shader:Default;mapping:0;valueA:0.35;valueB:0.25;]
+[name:stone_dark;color:RGBA(0.420,0.400,0.460,1.000);scale:(1.00,1.00);shader:Default;mapping:0;valueA:0.35;valueB:0.25;]
+[name:resonance;color:RGBA(0.700,0.690,0.710,1.000);scale:(1.00,1.00);shader:Default;mapping:0;valueA:0.35;valueB:0.25;]
+
+:models
+[name:;collection:Structures;type:structure-wood;position:(0.000,0.100,0.000);rotation:(0.000,0.000,0.000);scale:(1.100,0.200,1.100);group:;locked:False;hidden:False;materials:stone+stone_dark;]
+[name:;collection:Structures;type:structure-wood-fortified;position:(0.000,0.340,0.000);rotation:(0.000,0.000,0.000);scale:(1.100,0.280,1.100);group:;locked:False;hidden:False;materials:stone+stone_dark;]
+[name:;collection:Greebles;type:detail_ventRound;position:(0.000,0.340,0.000);rotation:(0.000,0.000,0.000);scale:(0.480,0.050,0.480);group:;locked:False;hidden:False;materials:resonance+stone_dark;]
+[name:;collection:Structures;type:structure-wood-fortified;position:(0.000,0.620,0.000);rotation:(0.000,0.000,0.000);scale:(0.990,0.280,0.990);group:;locked:False;hidden:False;materials:stone+stone_dark;]
+[name:;collection:Greebles;type:detail_ventRound;position:(0.000,0.620,0.000);rotation:(0.000,0.000,0.000);scale:(0.580,0.050,0.580);group:;locked:False;hidden:False;materials:resonance+stone_dark;]
+[name:;collection:Structures;type:structure-wood-fortified;position:(0.000,0.900,0.000);rotation:(0.000,0.000,0.000);scale:(0.880,0.280,0.880);group:;locked:False;hidden:False;materials:stone+stone_dark;]
+[name:;collection:Greebles;type:detail_ventRound;position:(0.000,0.900,0.000);rotation:(0.000,0.000,0.000);scale:(0.680,0.050,0.680);group:;locked:False;hidden:False;materials:resonance+stone_dark;]

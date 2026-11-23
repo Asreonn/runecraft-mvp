@@ -14,6 +14,8 @@ const Slot := preload("res://ui/arena_slot_v8.gd")
 const V8 := preload("res://ui/style_v8.gd")
 const UISkin := preload("res://ui/skin.gd")
 const T := preload("res://ui/i18n.gd")
+const Describe := preload("res://scripts/rune_describe.gd")
+const RuneModes := preload("res://scripts/rune_modes.gd")
 
 const R := 84.0                  # ring radius (same circle as the ability sockets)
 const CH := 46.0                 # choice socket
@@ -30,6 +32,7 @@ var selected_pick := ""
 var rows: Array = []             # [{ability, slot, label, locked, ang}]
 var centre_slot
 var close_btn: Button
+var root_transfer_btn: Button
 var from := Vector2.ZERO         # centre of the socket the donor was dropped on (the ring grows from there)
 var open_t := 1.0
 var spin := 0.0
@@ -50,13 +53,9 @@ func open_for(slot: String, idx: int, from_pos = null) -> bool:
 	if game.craft.base == null or idx < 0 or idx >= game.inventory.size():
 		return false
 	var d = game.inventory[idx]
-	if d == null or d.has("passive"):
+	if d == null or d.has("tower"):
 		return false
-	var host_open := false
-	for a in game.spec.runes[game.craft.base.rune].abilities:
-		if a.id == slot and int(a.grade) <= int(game.craft.base.grade):
-			host_open = true
-	if not host_open:
+	if not game.store.graft_slots_open(game.store.merged(), {slot: []}):
 		return false
 	_clear()
 	ability = slot
@@ -109,6 +108,8 @@ func open_for(slot: String, idx: int, from_pos = null) -> bool:
 	close_btn.pressed.connect(cancel)
 	add_child(close_btn)
 	close_btn.visible = table == null # the table has the sole Cancel action while this ring is open
+	if offers_root_transfer(game.rl.spec, host, donor, ability):
+		_add_root_transfer_button()
 	open_t = 0.0
 	visible = true
 	set_process(true)
@@ -119,12 +120,64 @@ func open_for(slot: String, idx: int, from_pos = null) -> bool:
 	return true
 
 
-func select_pick(pick: String) -> void:
-	if not game.store.pick_valid(donor, pick):
+static func offers_root_transfer(spec: Dictionary, base: Dictionary, source: Dictionary, slot: String) -> bool:
+	return source.get("rune") == base.rune and RuneModes.is_g1_pick(spec, base.rune, slot)
+
+
+func _add_root_transfer_button() -> void:
+	root_transfer_btn = Button.new()
+	root_transfer_btn.name = "RootTransfer"
+	V8.skin_button(root_transfer_btn, "stone")
+	root_transfer_btn.focus_mode = Control.FOCUS_ALL
+	root_transfer_btn.add_theme_font_size_override("font_size", 13)
+	root_transfer_btn.custom_minimum_size = Vector2(184, 30)
+	root_transfer_btn.text = game.rl._t("v4_root_transfer_opt")
+	root_transfer_btn.pressed.connect(_confirm_root_transfer)
+	add_child(root_transfer_btn)
+	_update_root_transfer_button()
+
+
+func _update_root_transfer_button() -> void:
+	var check: Dictionary = game.can_root_replace(donor)
+	var tip: String
+	if check.ok:
+		if not game.store.root_replacement_returns_fit(inventory_index):
+			tip = T.t("msg_inv_full")
+			check.ok = false
+		else:
+			var fee: int = game.craft_fee_for(host, donor, {})
+			tip = "[%s]\n%s" % [game.rl._t("v4_mode_root"),
+				game.rl._t("v4_root_transfer_desc", {"src": game.rl.node_label(donor), "dst": game.rl.node_label(host)})]
+			tip += "\n" + T.t("pick_fee", {"n": fee})
+	else:
+		match check.get("code", ""):
+			"root_grade_too_low":
+				tip = game.rl._t("v4_root_need_grade", {"need": check.need, "have": check.have})
+			"root_family_mismatch":
+				tip = game.rl._t("v4_root_family_mismatch")
+			"root_cycle":
+				tip = game.rl._t("v4_root_cycle")
+			_:
+				tip = str(check.get("reason", T.t("incompatible")))
+	root_transfer_btn.disabled = not check.ok
+	root_transfer_btn.tooltip_text = tip
+
+
+func _confirm_root_transfer() -> void:
+	if not _is_current() or not is_instance_valid(root_transfer_btn) or root_transfer_btn.disabled:
 		return
-	var back: Array = game.store.pick_returns(donor, pick)
-	if back.size() > game.store.free_slots() + 1:
-		game.notify(T.t("msg_inv_full"))
+	var index := inventory_index
+	close()
+	game.craft_set_root_replacement(index)
+
+
+func _is_current() -> bool:
+	return inventory_index >= 0 and inventory_index < game.inventory.size() \
+		and is_same(game.craft.base, host) and is_same(game.inventory[inventory_index], donor)
+
+
+func select_pick(pick: String) -> void:
+	if not _is_current() or not game.store.pick_valid(donor, pick):
 		return
 	selected_pick = pick
 	for r in rows:
@@ -136,9 +189,17 @@ func select_pick(pick: String) -> void:
 
 func _confirm_pick() -> void:
 	# reject a stale ring (the inventory or the table rune changed through another input path)
-	if selected_pick == "" or inventory_index < 0 or inventory_index >= game.inventory.size() or not is_same(game.craft.base, host) or not is_same(game.inventory[inventory_index], donor):
+	if selected_pick == "" or not _is_current():
 		return
 	var pick := selected_pick
+	var split: Array = game.store.pick_split(donor, pick)
+	if split[1].size() > game.store.free_slots(inventory_index):
+		game.notify(T.t("msg_inv_full"))
+		return
+	var preview := Describe.craft_mode_summary(game.rl, game.store.merged(), ability, split[0], pick)
+	if not preview.ok:
+		game.notify(T.t("msg_graft_rejected", {"why": preview.reason}))
+		return
 	var at: Vector2 = from
 	close()
 	if game.craft_add(ability, inventory_index, pick) and table != null:
@@ -175,8 +236,13 @@ func _clear() -> void:
 		centre_slot.queue_free()
 	centre_slot = null
 	if is_instance_valid(close_btn):
+		close_btn.hide()
 		close_btn.queue_free()
 	close_btn = null
+	if is_instance_valid(root_transfer_btn):
+		root_transfer_btn.hide()
+		root_transfer_btn.queue_free()
+	root_transfer_btn = null
 
 
 ## Status line of the craft table while the ring is open.
@@ -190,27 +256,40 @@ func status_text() -> String:
 func _tip(pick: String, locked: bool, grade: int) -> String:
 	var t := "[b][color=#ECE6D6]%s[/color][/b]  [color=#8C877D]%s[/color]\n" % [game.rl.ability_name(donor.rune, pick), T.t("grade_short", {"g": grade})]
 	if locked:
-		return t + "[color=#8C877D]%s[/color]" % T.t("pick_locked", {"g": grade})
+		var native := RuneModes.is_g1_pick(game.rl.spec, donor.rune, pick)
+		return t + "[lb]%s[rb]\n[color=#8C877D]%s[/color]" % [game.rl._t("v4_mode_native" if native else "v4_mode_mechanic"),
+			T.t("pick_locked", {"g": grade})]
 	return t + _preview_text(pick)
 
 
 func _preview_text(pick: String) -> String:
-	var carrier := ""
-	for a in game.spec.runes[host.rune].abilities:
-		if a.id == ability:
-			carrier = str(a.carrier)
-	var lines := [game.rl.ability_short(donor.rune, pick, int(donor.grade)), "[color=#C4BEB0]%s[/color]" % game.rl.slot_trigger(donor.rune, pick), T.t("graft_conversion"), game.rl.slot_trigger(host.rune, ability), game.rl.picked_export_preview(donor, pick, carrier)]
+	if donor == null or host == null or ability.is_empty():
+		return ""
+	if inventory_index >= 0 and not _is_current():
+		return ""
 	var split: Array = game.store.pick_split(donor, pick)
+	var receiver: Dictionary = game.store.merged() if inventory_index >= 0 and game.craft.base != null else host
+	var preview := Describe.craft_mode_summary(game.rl, receiver, ability, split[0], pick)
+	var lines := [
+		game.rl.ability_short(donor.rune, pick, int(donor.grade)),
+		"[b][lb]%s[rb][/b] %s" % [preview.badge, preview.summary if preview.ok else preview.reason],
+		"[color=#9FD3FF]%s[/color] %s" % [T.t("graft_conversion"), game.rl.slot_trigger(host.rune, ability)],
+	]
+	if preview.ok:
+		var carrier: String = game.rl.spec.runes[host.rune].ability_by_id[ability].carrier
+		lines.append(game.rl.picked_export_preview(split[0], pick, carrier, receiver, ability))
 	var back: Array = split[1]
 	if not back.is_empty():
 		var names := []
 		for n in back:
 			names.append(game.rl.node_label(n))
 		lines.append("[color=#F2C14E]%s[/color]" % T.t("pick_returns", {"list": ", ".join(names)}))
-		if back.size() > game.store.free_slots() + 1:
+		if inventory_index >= 0 and back.size() > game.store.free_slots(inventory_index):
 			lines.append("[color=#FF8C83]%s[/color]" % T.t("msg_inv_full"))
-	var n: int = game.rl.node_size(game.store.merged()) if not game.craft.pending.is_empty() else game.rl.node_size(host)
-	lines.append("[color=#8C877D]%s[/color]" % T.t("pick_fee", {"n": roundi(game.rl.graft_fee(n + game.rl.node_size(split[0])))}))
+	var projected: Dictionary = game.craft.pending.duplicate()
+	projected[ability] = projected.get(ability, []) + [split[0]]
+	var fee: int = game.craft_fee_for(host, game.craft.get("root_replacement"), projected)
+	lines.append("[color=#8C877D]%s[/color]" % T.t("pick_fee", {"n": fee}))
 	return "\n".join(lines)
 
 
@@ -235,6 +314,12 @@ func _layout() -> void:
 	if is_instance_valid(close_btn):
 		close_btn.position = Vector2(centre.x - 48, centre.y + R + 26)
 		close_btn.modulate.a = k
+	if is_instance_valid(root_transfer_btn):
+		var y := centre.y + R + 46.0
+		if close_btn.visible:
+			y = maxf(y, close_btn.position.y + close_btn.size.y + 12.0)
+		root_transfer_btn.position = Vector2(centre.x - root_transfer_btn.size.x * 0.5, y).round()
+		root_transfer_btn.modulate.a = k
 
 
 static func _ease(x: float) -> float:
@@ -248,7 +333,7 @@ func _process(dt: float) -> void:
 		open_t = minf(1.0, open_t + dt / OPEN_S)
 		_layout()
 	# a ring whose donor or table rune changed elsewhere closes itself
-	if inventory_index >= game.inventory.size() or not is_same(game.inventory[inventory_index], donor) or not is_same(game.craft.base, host):
+	if not _is_current():
 		close()
 		return
 	queue_redraw()
@@ -268,6 +353,10 @@ func _input(ev: InputEvent) -> void:
 		KEY_ESCAPE:
 			cancel()
 		KEY_ENTER, KEY_KP_ENTER:
+			if is_instance_valid(root_transfer_btn) and root_transfer_btn.has_focus():
+				_confirm_root_transfer()
+				get_viewport().set_input_as_handled()
+				return
 			if selected_pick != "":
 				_confirm_pick()
 		KEY_LEFT, KEY_RIGHT:
@@ -280,6 +369,7 @@ func _input(ev: InputEvent) -> void:
 					i = j
 			i = posmod(i + (1 if ev.keycode == KEY_RIGHT else -1), open.size()) if i >= 0 else 0
 			select_pick(open[i].ability)
+			grab_focus()
 		_:
 			return
 	get_viewport().set_input_as_handled()

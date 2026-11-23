@@ -7,6 +7,7 @@ extends RefCounted
 ##       — ability: "active" (has donors) | "empty" | "locked"
 
 const Keywords := preload("res://ui/keyword_text.gd")
+const RuneModes := preload("res://scripts/rune_modes.gd")
 const T := preload("res://ui/i18n.gd")
 
 
@@ -41,22 +42,41 @@ static func _rune_item(game, n: Dictionary, path: String, depth: int, by_path: D
 		"state": "active" if not ops.is_empty() else "off", "ops": ops, "rejected": bad, "kids": [], "pending": false}
 
 
+static func _display_node(rl, n: Dictionary, depth: int) -> Dictionary:
+	if n.get("root_replacement") == null:
+		return n
+	if depth == 0:
+		var root := RuneModes.effective_root(n)
+		var shown := root.duplicate()
+		shown.grafts = RuneModes.collect_replacement_grafts(n)
+		return shown
+	var pick := str(n.get("pick", ""))
+	if not RuneModes.is_g1_pick(rl.spec, n.rune, pick):
+		return n
+	var root := RuneModes.effective_root(n)
+	var shown := root.duplicate()
+	shown.erase("pick")
+	shown.grafts = RuneModes.collect_replacement_grafts(n, pick)
+	return shown
+
+
 static func _abilities(game, it: Dictionary, by_path: Dictionary, rej: Dictionary, pending := {}) -> void:
 	var rl = game.rl
 	var n: Dictionary = it.node
-	for a in game.spec.runes[n.rune].abilities:
-		if n.has("pick") and n.pick != a.id:
+	var disp := _display_node(rl, n, it.depth)
+	for a in game.spec.runes[disp.rune].abilities:
+		if disp.has("pick") and disp.pick != a.id:
 			continue
-		var kids: Array = rl.sorted_kids(n.grafts.get(a.id, []))
+		var kids: Array = rl.sorted_kids(disp.grafts.get(a.id, []))
 		var pend: Array = pending.get(a.id, []) if it.depth == 0 else []
-		var locked: bool = int(a.grade) > int(n.grade)
+		var locked: bool = int(a.grade) > int(disp.grade)
 		if it.depth > 0 and kids.is_empty():
 			continue                                # nested runes only show the abilities that carry grafts
-		var ab := {"kind": "ability", "rune": n.rune, "ability": a.id, "carrier": a.carrier, "depth": it.depth,
+		var ab := {"kind": "ability", "rune": disp.rune, "ability": a.id, "carrier": a.carrier, "depth": it.depth,
 			"trail": it.get("trail", []) + [rl.node_label(n)],
-			"path": it.path, "kids": [], "locked_at": int(a.grade), "node": n, "grade": int(n.grade),
-			"story": rl._branch_story(n, a, it.path, by_path),
-			"effect": rl.ability_short(n.rune, a.id, int(n.grade)) if it.depth == 0 and not n.has("pick") else rl.ability_result(a.id, it.path, by_path),
+			"path": it.path, "kids": [], "locked_at": int(a.grade), "node": n, "grade": int(disp.grade),
+			"story": rl._branch_story(disp, a, it.path, by_path),
+			"effect": rl.ability_short(disp.rune, a.id, int(disp.grade)) if it.depth == 0 and not disp.has("pick") else rl.ability_result(a.id, it.path, by_path),
 			"state": "locked" if locked else ("active" if not (kids.is_empty() and pend.is_empty()) else "empty")}
 		for i in kids.size():
 			var kp := "%s.%s%d" % [it.path, a.id, i]
@@ -117,7 +137,7 @@ static func _describe(game, it, with_trail := false) -> String:
 	# rune
 	var head := "[b][color=#%s]%s[/color][/b]" % [_hex(grade_color(it.grade).lerp(Color("#ECE6D6"), 0.4)), rl.node_label(it.node)]
 	if it.depth == 0:
-		t += head + "\n[color=#8C877D]%s[/color]\n\n" % rl.rune_identity(it.rune)
+		t += head + "\n\n"      # no identity sub-line (no helper subtitles, COMMON.md)
 		t += "[color=#C4BEB0]%s[/color]\n\n" % rl.rune_summary(it.node)
 		for ab in it.kids:
 			var an: String = rl.ability_name(it.rune, ab.ability)

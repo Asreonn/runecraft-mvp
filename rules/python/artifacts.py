@@ -12,6 +12,18 @@ from data_override import load_data
 
 DATA = load_data(Path(__file__).resolve().parents[2] / 'data/artifacts_v1.json')
 
+def focus_scale(key, v, k):
+    """F7 UA05 (Godot scripts/meta/spec_artifacts.gd scale_value): only bonus-like params scale — the bonus part of
+    *_mult keys, and *_frac / *_bonus / *_pct / *discount* keys; counts, lists and flags never."""
+    if isinstance(v, bool) or not isinstance(v, (int, float)) or k == 1.0:
+        return v
+    if key.endswith('_mult'):
+        return 1.0 + (float(v) - 1.0) * k
+    if key.endswith(('_frac', '_bonus', '_pct')) or 'discount' in key:
+        return float(v) * k
+    return v
+
+
 class Effects:
     def __init__(self, world):
         self.w = world
@@ -23,7 +35,14 @@ class Effects:
         return aid in self.w.artifacts
 
     def param(self, aid, key, default=None):
-        return DATA['artifacts'].get(aid, {}).get('params', {}).get(key, default) if self.has(aid) else default
+        if not self.has(aid):
+            return default
+        v = DATA['artifacts'].get(aid, {}).get('params', {}).get(key, default)
+        fx = getattr(self.w, 'spec_fx', {}).get('artifact.focus')
+        if fx is None:
+            return v
+        head = getattr(self.w, 'ua05_head', None) or (self.w.artifacts[0] if self.w.artifacts else None)
+        return focus_scale(key, v, float(fx.get('head', 1.2)) if aid == head else float(fx.get('others', 0.95)))
 
     def duration(self, value):
         return value * self.param('R02', 'status_duration_mult', 1.0)
@@ -65,6 +84,9 @@ class Effects:
         if s=='stun' and e.stun_until>self.w.t: e.artifact_stun_source=dict(op=o,tower=ctx.tower,artifact_child=ctx.artifact_child or o.params.get('artifact_child',False))
         key = (s, ctx.tower, o.uid) if s in ('burn','poison','bleed','mana_mark') else (s,o.uid)
         v = e.st.get(key)
+        if v is None:
+            s_key = f"{s}|t{ctx.tower}|{o.uid}" if s in ('burn','poison','bleed','mana_mark') else f"{s}|{o.uid}"
+            v = e.st.get(s_key)
         if v is None: return
         v['tower'] = ctx.tower
         if self.has('E05') and ('stacks' in v or 'int' in v): self.last_appliers[(e.id,s)]=ctx.tower
@@ -88,8 +110,9 @@ class Effects:
 
     def expiring(self,e,key,v):
         if not self.has('E05') or not e.alive or v.get('stacks',v.get('int',0)) <= 0: return
-        if any(k != key and k[0] == key[0] and self.real(x)>0 for k,x in e.st.items()): return
-        guard=(e.id,key[0]); owner=next((t for t in self.w.towers if t.id==self.last_appliers.get(guard,v.get('tower',-1))),None)
+        s_name = key[0] if isinstance(key, tuple) else key.split('|')[0]
+        if any(k != key and (k[0] if isinstance(k, tuple) else k.split('|')[0]) == s_name and self.real(x)>0 for k,x in e.st.items()): return
+        guard=(e.id, s_name); owner=next((t for t in self.w.towers if t.id==self.last_appliers.get(guard,v.get('tower',-1))),None)
         if guard in self.sparks or owner is None or self.w.t < self.spark_icd.get(owner.id,-math.inf): return
         self.sparks[guard]=True
         self.spark_icd[owner.id]=self.w.t+self.param('E05','spark_icd_s')
@@ -109,7 +132,7 @@ class Effects:
     def graft(self,o,target,ctx):
         if o.family=='ApplyStatus' and target is not None and o.params['status']=='stun' and self.w.t<target.stun_icd.get(o.uid,-1): return
         if o.params.get('mini') and not self.w.can_spawn(ctx.tower): return
-        if not self.has('E02') or o.depth<=0 or ctx.artifact_repeat or ctx.budget.get('artifact_repeating') or ctx.gen>=self.w.bud['max_generation_hard']: return
+        if not self.has('E02') or o.depth<=0 or ctx.artifact_repeat or ctx.budget.get('artifact_repeating') or ctx.gen>=self.w.bud.get('max_generation_hard', 1 << 40): return
         node=o.uid.rsplit('.',1)[0] if '.' in o.uid else o.uid
         if node in ctx.artifact_grafts:
             ctx.artifact_grafts[node][0].append(o)
@@ -151,7 +174,7 @@ class Effects:
             self.count('artifact.field_extend')
 
     def field_expired(self,f):
-        if not self.has('E03') or f.artifact_child or f.gen>=self.w.bud['max_generation_hard']: return
+        if not self.has('E03') or f.artifact_child or f.gen>=self.w.bud.get('max_generation_hard', 1 << 40): return
         dur=f.duration*self.param('E03','echo_dur_mult')
         echo=self.clone_field(f,x=f.x+1,left=dur,duration=dur,power=f.power*self.param('E03','echo_power_mult'),
                               gen=f.gen+1,artifact_child=True,next_tick=self.w.t,artifact_status_mult=f.artifact_status_mult*self.param('E03','echo_power_mult'))
@@ -161,7 +184,7 @@ class Effects:
     def snapshot(self,e):
         seen=set(); out=[]
         for key,v in e.st.items():
-            family=key[0]
+            family=key[0] if isinstance(key, tuple) else key.split('|')[0]
             if 'op' not in v or family=='trailing' or family in seen or v.get('left',0)<=0: continue
             if ('stacks' in v or 'int' in v) and self.real(v)<=0: continue
             seen.add(family); out.append((family,copy.deepcopy(v)))
@@ -174,7 +197,7 @@ class Effects:
 
     def death(self,e,snap,ctx):
         if not snap or ctx.artifact_child or any(v.get('artifact_child') for _,v in snap): return
-        if ctx.gen>=self.w.bud['max_generation_hard'] or ctx.budget['left']<=0: return
+        if ctx.gen>=self.w.bud.get('max_generation_hard', 1 << 40) or ctx.budget['left']<=0: return
         from sim import Field
         self.death_seq+=1
         family,rec=snap[((e.id*1103515245+self.death_seq*12345)%2147483647)%len(snap)]

@@ -14,8 +14,9 @@ class ArmyFeel(unittest.TestCase):
   for wave in (1,5,10,15,20,25):
    grade=min(5,1+(wave-1)//5)
    hp=s['waves']['hp_base']*s['waves']['hp_growth']**(wave-1)*s['scale']['enemy_hp']*(s['waves']['initial_hp_mult'] if wave==1 else 1.)
-   hit=r.grade_stats(s['runes']['light'],grade)['hit']*s['scale']['hit_damage']*.9
-   self.assertGreaterEqual(hit/hp,.145)
+   # vNext: the heavy single hit is Stone; feel band is 4-55 % of a normal enemy HP
+   hit=r.grade_stats(s['runes']['stone'],grade)['hit']*s['scale']['hit_damage']*.9
+   self.assertGreaterEqual(hit/hp,.04)
    self.assertLessEqual(hit/hp,.55)
   self.assertAlmostEqual(s['scale']['enemy_count']*s['scale']['enemy_hp']*(s['waves']['initial_hp_mult'] if wave==1 else 1.),1.5*.67)
  def test_unlocks_and_monotone_chain(self):

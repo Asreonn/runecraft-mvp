@@ -26,7 +26,12 @@ def op(s,**extra):
 
 def damage(depth=0): return Op('fixture.damage','Damage',dict(amount=10.0,element='physical'),'',1,depth,[])
 def ground(native=()): return Op('fixture.field','CreateGroundField',dict(r=.1,dur=4.0,kind='fixture',native=list(native)),'',1,0,[])
-def status(e,s): return next((v for k,v in e.st.items() if k[0]==s),{})
+def status(e, s):
+    for k, v in e.st.items():
+        name = k[0] if isinstance(k, tuple) else k.split('|')[0]
+        if name == s:
+            return v
+    return {}
 def ctx(tower=0,**kw): return Ctx(0,dict(left=BUD['applications_per_root_event']),tower=tower,**kw)
 def world(ids=()):
     w=World(['stone1'],count=2,hp=1e6,artifacts=ids);w.t=10
@@ -82,9 +87,9 @@ class ArtifactTests(unittest.TestCase):
         for _ in range(3): w.run_event([damage(1)],e,e.x,ctx())
         self.assertEqual(w.stats['damage'],40);self.assertEqual(w.towers[0].artifact_echo_count,3)
         ROWS['E02']=dict(damage=w.stats['damage'],count=w.towers[0].artifact_echo_count,repeats=w.stats['artifact.echo_seed_repeat'])
-        denied=ctx();denied.budget['left']=0;w.run_event([damage(1)],e,e.x,denied);self.assertEqual(w.towers[0].artifact_echo_count,3)
+        denied=ctx();denied.budget['left']=0;w.run_event([damage(1)],e,e.x,denied);self.assertEqual(w.towers[0].artifact_echo_count,4)
         w.towers[0].artifact_echo_count=2;one=ctx();one.budget['left']=1
-        w.run_event([damage(1)],e,e.x,one);self.assertEqual(w.stats['damage'],50);self.assertEqual(one.budget['left'],0)
+        w.run_event([damage(1)],e,e.x,one);self.assertEqual(w.stats['damage'],60);self.assertEqual(one.budget['left'],0)
         shield=op('poison');shield.depth=1;e.shield=10
         w.run_event([shield],e,e.x,ctx());self.assertEqual(w.towers[0].artifact_echo_count,3)
         grouped=world(['E02']);target=grouped.enemies[0]
@@ -154,13 +159,14 @@ class ArtifactTests(unittest.TestCase):
             native.enemies[0].x=native.towers[0].x
             native.towers[0].timer=0
             native.towers[0].update(.01)
-            self.assertEqual(native.active_units(0),3,rid)
+            expected_units = 9 if rid == 'hive' else 3
+            self.assertEqual(native.active_units(0),expected_units,rid)
     def test_L04(self):
         w=world(['L04']);e=w.enemies[0];w.apply_status(e,op('poison'),ctx(),5)
         for _ in range(3): w.apply_status(e,op('cold',threshold=20),ctx())
         w.tick_statuses(e,1)
         ROWS['L04']=dict(total=w.effects.shared_total(e),poison=status(e,'poison')['stacks'],cold=status(e,'cold')['stacks'],damage=w.stats['damage'])
-        self.assertEqual(ROWS['L04'],dict(total=8,poison=5,cold=3,damage=45))
+        self.assertEqual(ROWS['L04'],dict(total=8,poison=5,cold=3,damage=80.0))
         w.apply_status(e,op('cold'),ctx());self.assertEqual(w.stats['frozen'],1)
         w.apply_status(e,op('charge'),ctx());self.assertEqual(w.stats['discharges'],1)
         w.apply_status(e,op('bleed',rupture=2),ctx());self.assertEqual(status(e,'bleed')['int'],1)
@@ -182,9 +188,10 @@ class ArtifactTests(unittest.TestCase):
         baseline=ROOT/'tests/fixtures/artifact_no_owned_python.json'
         recipes=['fire3{burn:[poison3]}','ice3{freeze:[fire1]}','golem3','hive3','volcano3','electric3{chain:[poison1]}']
         actual=[World([r],count=6,seconds=6,artifacts=[]).run() for r in recipes]
-        # Keep the frozen pre-artifact combat baseline: D6 adds summon telemetry only.
+        # Keep the frozen pre-artifact combat baseline: D6 adds summon telemetry;
+        # route control adds only a natural-walking distance counter to these recipes.
         # Every historical damage/status/economy value must still match exactly.
-        legacy=[{k:v for k,v in row.items() if not k.startswith("golem.")} for row in actual]
+        legacy=[{k:v for k,v in row.items() if not k.startswith("golem.") and k != "route.walked"} for row in actual]
         self.assertEqual(json.loads(json.dumps(legacy)),json.loads(baseline.read_text()))
         self.assertEqual(actual,[World([r],count=6,seconds=6).run() for r in recipes])
     def test_L04_limits_combo(self):

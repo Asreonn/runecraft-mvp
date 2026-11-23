@@ -1,0 +1,677 @@
+{
+ "doc": "Toon flipbooks (tools/vfx_packs/build_flipbooks.py). Channels: A coverage, R core, G light, B edge/body; coloured per element by shaders/vfx/vfx_flipbook.gdshader.",
+ "frame_px": 192,
+ "books": {
+  "hit_star": {
+   "grid": [
+    4,
+    2
+   ],
+   "frames": 6,
+   "kind": "combat",
+   "source": "Hit_04",
+   "note": "anime star hit (single target)",
+   "sha256": "6108acfd3a857eefca3edda8fec98f12e734beb3f7701fc50aa6b21f4146828d"
+  },
+  "hit_slash": {
+   "grid": [
+    3,
+    3
+   ],
+   "frames": 9,
+   "kind": "combat",
+   "source": "Hit_03",
+   "note": "crescent slashes (bursts, crits)",
+   "sha256": "ea0a80a5b9fa1ee025fe0ef56ee3603ead32061690b0dad0d7e8019d9479be3b"
+  },
+  "hit_spike": {
+   "grid": [
+    3,
+    3
+   ],
+   "frames": 6,
+   "kind": "combat",
+   "source": "Hit_09",
+   "note": "spiky impact crown (bursts)",
+   "sha256": "0a0c4531c993d4a8d818356cdbe2df8858d416b75e4824ac4340f9a53afb62a0"
+  },
+  "hit_arrow": {
+   "grid": [
+    3,
+    3
+   ],
+   "frames": 9,
+   "kind": "combat",
+   "source": "Hit_05_H",
+   "note": "directional hit (projectiles)",
+   "sha256": "276239a0a17fe8f397790dd4e64aa575ccf604a7781994978524309f578d7bce"
+  },
+  "explosion": {
+   "grid": [
+    4,
+    4
+   ],
+   "frames": 16,
+   "kind": "combat",
+   "source": "Explosion_02",
+   "note": "cartoon explosion (areas)",
+   "sha256": "21a3894dbfc83c119bb353aeb4122e448bb601a2e008888fe30fea90d2576d7b"
+  },
+  "radial": {
+   "grid": [
+    4,
+    2
+   ],
+   "frames": 8,
+   "kind": "combat",
+   "source": "Radial_Burst_02",
+   "note": "radial ring flare (charge, area onset)",
+   "sha256": "7ad84039a8149e861b6c0931407740769c77dd70c99a9255fe844f1b7c7d02aa"
+  },
+  "elec_impact": {
+   "grid": [
+    3,
+    3
+   ],
+   "frames": 9,
+   "kind": "combat",
+   "source": "Electric_Impact_01",
+   "note": "electric bloom",
+   "sha256": "b035fa28abd2b129526ebd463bed8f56d59e3dbbfc929d29774d9c823bde73af"
+  },
+  "elec_bolt": {
+   "grid": [
+    4,
+    4
+   ],
+   "frames": 16,
+   "kind": "combat",
+   "source": "Lightning_Projectile_02_H",
+   "note": "lightning head / chain contact",
+   "sha256": "2e7016ca9efd3acbbe5e32616754fc4c09b214678a8fcf08a26ba3937914c5b0"
+  },
+  "dust_dir": {
+   "grid": [
+    4,
+    2
+   ],
+   "frames": 8,
+   "kind": "combat",
+   "source": "Directional_Dust_03_Fast",
+   "note": "directional dust puff (physical)",
+   "sha256": "c7034c2282a6b4bdbd71307555a02be5d7daa87596f820bbe811ada32864a015"
+  },
+  "fire_burst": {
+   "grid": [
+    4,
+    5
+   ],
+   "frames": 18,
+   "kind": "rgbc",
+   "source": "4x5_RGBC_fireBurst_03",
+   "note": "fire burst",
+   "sha256": "87a0e58e94a6d896c5369d4ba37de688b8a9ba3bd9101e5e63775989a2ce0bf4"
+  },
+  "fire_swirl": {
+   "grid": [
+    4,
+    5
+   ],
+   "frames": 19,
+   "kind": "rgbc",
+   "source": "4x5_RGBC_fireSwirl_02",
+   "note": "fire swirl",
+   "sha256": "60b89ae3f2ce45a0c640ea8d26a59ad296cad42f32290407abf743b12d51d7b1"
+  },
+  "flames": {
+   "grid": [
+    4,
+    4
+   ],
+   "frames": 15,
+   "kind": "rgbc",
+   "source": "4x4_RGBC_fireFlames_01",
+   "note": "flame tongues (burning ground)",
+   "sha256": "5ed0b33c680bbac63abdc690ffd483de6953f3b77cdc6e5c5c6917605065cb6a"
+  },
+  "splash": {
+   "grid": [
+    3,
+    4
+   ],
+   "frames": 10,
+   "kind": "rgbc",
+   "source": "3x4_RGBC_splash07",
+   "note": "liquid splash (water, poison, blood)",
+   "sha256": "996ed098160fbfb82a29b6daf870a2e033504421d814daa1b66381793602929e"
+  },
+  "splash_up": {
+   "grid": [
+    3,
+    4
+   ],
+   "frames": 10,
+   "kind": "rgbc",
+   "source": "3x4_RGBC_splash03",
+   "note": "rising splash",
+   "sha256": "40e0cd192a73f0e57bb0ac5fa27916cadca65df5746aaf9b89575e8d6f6351f3"
+  },
+  "splash_ring": {
+   "grid": [
+    3,
+    3
+   ],
+   "frames": 7,
+   "kind": "rc",
+   "source": "3x3_RC_splash09",
+   "note": "ground splash ring",
+   "sha256": "b041d5a4d7faf636ac75f0e78d0c1ee0c705ec4bb9922685247610d842584e50"
+  },
+  "smoke": {
+   "grid": [
+    3,
+    4
+   ],
+   "frames": 12,
+   "kind": "rbc",
+   "source": "3x4_RBC_loopingSmoke_01",
+   "note": "toon smoke puff",
+   "sha256": "50742d11e814b5d83b91b962938160f7bfeca82d86f904237ae43686a6e5e5a3"
+  },
+  "dust": {
+   "grid": [
+    4,
+    3
+   ],
+   "frames": 12,
+   "kind": "rbc",
+   "source": "4x3_RBC_dust_03",
+   "note": "dust cloud",
+   "sha256": "1ad1f966e5a4a7a4214f00b8ffd1390fffb87cb4ccfa50ccb7bf228ec68554a9"
+  },
+  "bolt": {
+   "grid": [
+    3,
+    4
+   ],
+   "frames": 10,
+   "kind": "rbc",
+   "source": "3x4_RBC_lighting_03",
+   "note": "lightning strike",
+   "sha256": "dbe0add67bb1fae503d69383bd39ea4b756b9aeb4eb4286b1aaa8ea2324d8842"
+  },
+  "spark_impact": {
+   "grid": [
+    3,
+    3
+   ],
+   "frames": 9,
+   "kind": "rbc",
+   "source": "3x3_RBC_lightingImpact_01",
+   "note": "spark impact",
+   "sha256": "262be0b8acfa6e83c0e29daf6a1bea5dd6f544cd43018161e56a086b7591da88"
+  },
+  "shrapnel": {
+   "grid": [
+    2,
+    3
+   ],
+   "frames": 6,
+   "kind": "rc",
+   "source": "2x3_RC_shrapnel_08",
+   "note": "shrapnel / stone chips",
+   "sha256": "d48f5b85a912ea6aa64f6aa366b1a6945c177084f66bfaf06e68b83c5f277c6e"
+  },
+  "drops": {
+   "grid": [
+    2,
+    2
+   ],
+   "frames": 4,
+   "kind": "rgbc",
+   "source": "@Lite_2x2_RGBC_drops",
+   "note": "liquid droplets (poison, water, blood)",
+   "sha256": "306d1cc850660cf72d73190158fdced77b17b9ec6ae190aed359eeacd4456dd4"
+  },
+  "bb_hit_a": {
+   "grid": [
+    4,
+    4
+   ],
+   "frames": 16,
+   "kind": "render",
+   "source": "vfx_hit_01",
+   "note": "BinbunVFX vfx_hit_01",
+   "sha256": "16199a1dd4837ee15a48f5a91eab96c78098408201d98114e1fc30f494cd2d6f"
+  },
+  "bb_hit_b": {
+   "grid": [
+    4,
+    4
+   ],
+   "frames": 16,
+   "kind": "render",
+   "source": "vfx_hit_02",
+   "note": "BinbunVFX vfx_hit_02",
+   "sha256": "d2b42e20534e21cc17e5a5163efeb429cc061ffc8c506908400644a99977801c"
+  },
+  "bb_impact_a": {
+   "grid": [
+    4,
+    4
+   ],
+   "frames": 16,
+   "kind": "render",
+   "source": "vfx_impact_01",
+   "note": "BinbunVFX vfx_impact_01",
+   "sha256": "54b375fa69626c04dc89fc14254d66597ba919c3a2091285ce8bd10d5a5c3e1b"
+  },
+  "bb_impact_b": {
+   "grid": [
+    4,
+    4
+   ],
+   "frames": 16,
+   "kind": "render",
+   "source": "vfx_impact_02",
+   "note": "BinbunVFX vfx_impact_02",
+   "sha256": "fac2d38e6ebeb7fbf9b2333758d61c5a15871f1436216856909dd2534689bbed"
+  },
+  "bb_big_impact_a": {
+   "grid": [
+    4,
+    4
+   ],
+   "frames": 16,
+   "kind": "render",
+   "source": "vfx_big_impact_01",
+   "note": "BinbunVFX vfx_big_impact_01",
+   "sha256": "b58be64874a2d81f2647b66a62787bf54c96159ddcac0f7a31c0fd555711101d"
+  },
+  "bb_big_impact_b": {
+   "grid": [
+    4,
+    4
+   ],
+   "frames": 16,
+   "kind": "render",
+   "source": "vfx_big_impact_02",
+   "note": "BinbunVFX vfx_big_impact_02",
+   "sha256": "706961c138769d88e939e54fea1c14df7806ed289cca2ef6f0272e401c5a7384"
+  },
+  "bb_fire_area": {
+   "grid": [
+    4,
+    4
+   ],
+   "frames": 16,
+   "kind": "render",
+   "source": "vfx_fire_area_01",
+   "note": "BinbunVFX vfx_fire_area_01",
+   "sha256": "5ec344939a1564f4715261a3d2c160252cf8f07215304c42ffe4478d1052caec"
+  },
+  "bb_dark_area": {
+   "grid": [
+    4,
+    4
+   ],
+   "frames": 16,
+   "kind": "render",
+   "source": "vfx_evil_area_01",
+   "note": "BinbunVFX vfx_evil_area_01",
+   "sha256": "7987d4841afd5a31386716869e11bc4e2ae5c209fbd88e165eb3d44296b74ac3"
+  },
+  "bb_cast": {
+   "grid": [
+    4,
+    4
+   ],
+   "frames": 16,
+   "kind": "render",
+   "source": "vfx_fire_cast_01",
+   "note": "BinbunVFX vfx_fire_cast_01",
+   "sha256": "961bc81b1275b5b07e762079f594a1168c22cc59bec07c1c325c3f351c541f23"
+  },
+  "bb_fire": {
+   "grid": [
+    4,
+    4
+   ],
+   "frames": 16,
+   "kind": "render",
+   "source": "vfx_basic_fire_01",
+   "note": "BinbunVFX vfx_basic_fire_01",
+   "sha256": "41920b847eb1b2cdc1c41a9eeeb8f69d1a05d2aa1b0ba9d9c010656891e0656e"
+  },
+  "bb_ball_lightning": {
+   "grid": [
+    4,
+    4
+   ],
+   "frames": 16,
+   "kind": "render",
+   "source": "vfx_ball_lightning_01",
+   "note": "BinbunVFX vfx_ball_lightning_01",
+   "sha256": "7fb6f1419ebdcee63c0cff295d2e9c387600c2028580b053fbe07567def0462f"
+  },
+  "bb_zap": {
+   "grid": [
+    4,
+    4
+   ],
+   "frames": 16,
+   "kind": "render",
+   "source": "vfx_zap_lightning_01",
+   "note": "BinbunVFX vfx_zap_lightning_01",
+   "sha256": "a58c26fe4f5d7b1bba057bff25a84d5676ba4c81e6d8dcdf6c6613bb3c1e041a"
+  },
+  "bb_ball_dark": {
+   "grid": [
+    4,
+    4
+   ],
+   "frames": 16,
+   "kind": "render",
+   "source": "vfx_ball_evil_01",
+   "note": "BinbunVFX vfx_ball_evil_01",
+   "sha256": "4e5af5b0459f798120490d878310d81b96b31c6cfeeee9fc00c385ab2bdde642"
+  },
+  "bb_dark_projectile": {
+   "grid": [
+    4,
+    4
+   ],
+   "frames": 16,
+   "kind": "render",
+   "source": "vfx_evil_projectile_01",
+   "note": "BinbunVFX vfx_evil_projectile_01",
+   "sha256": "da7f5ec398e8f73a81f5d2593f13fae56c96570310893132f55d6230be9b3b6c"
+  },
+  "bb_fireball": {
+   "grid": [
+    4,
+    4
+   ],
+   "frames": 16,
+   "kind": "render",
+   "source": "vfx_fire_projectile_01",
+   "note": "BinbunVFX vfx_fire_projectile_01",
+   "sha256": "3cb501d9e7bdee281a3a00b540f9fdb68d21906901ac68494e53fbc7e867111d"
+  },
+  "bb_shatter": {
+   "grid": [
+    4,
+    4
+   ],
+   "frames": 16,
+   "kind": "render",
+   "source": "vfx_status_shatter",
+   "note": "BinbunVFX vfx_status_shatter",
+   "sha256": "508f33d84f29269d9f692438ae7e032d9a607612e89dc67407c6314fd12ac1ab"
+  },
+  "bb_claw": {
+   "grid": [
+    4,
+    4
+   ],
+   "frames": 16,
+   "kind": "render",
+   "source": "vfx_blank_claw",
+   "note": "BinbunVFX vfx_blank_claw",
+   "sha256": "0962bfc8b54178d0e09520529c4b72514befa23197f033b37ffee4455c51e92f"
+  },
+  "bb_slash": {
+   "grid": [
+    4,
+    4
+   ],
+   "frames": 16,
+   "kind": "render",
+   "source": "vfx_blank_slash",
+   "note": "BinbunVFX vfx_blank_slash",
+   "sha256": "6100c6e2dad7cdf56eea9cdfa995392f085c9b3e9fc9f344f9021d80106f807f"
+  },
+  "bb_swing": {
+   "grid": [
+    4,
+    4
+   ],
+   "frames": 16,
+   "kind": "render",
+   "source": "vfx_blank_swing",
+   "note": "BinbunVFX vfx_blank_swing",
+   "sha256": "3ed6dfd915f64502a1f2188b58e2f2a1686b9fe667b01b0f5d911961400e2894"
+  },
+  "bb_charge": {
+   "grid": [
+    4,
+    4
+   ],
+   "frames": 16,
+   "kind": "render",
+   "source": "vfx_blank_charge",
+   "note": "BinbunVFX vfx_blank_charge",
+   "sha256": "019f935c3befe3ba5fd35996e470f3c8e7a4d981adedf4e2a1ac8148df10bcf8"
+  },
+  "bb_shield": {
+   "grid": [
+    4,
+    4
+   ],
+   "frames": 16,
+   "kind": "render",
+   "source": "vfx_blank_shield_01",
+   "note": "BinbunVFX vfx_blank_shield_01",
+   "sha256": "0f10a244e7bb305803ed035675be7f44b2861fb755ba75bbca465d24d5aa46bc"
+  },
+  "bb_portal": {
+   "grid": [
+    4,
+    4
+   ],
+   "frames": 16,
+   "kind": "render",
+   "source": "simple_portal_vfx",
+   "note": "BinbunVFX simple_portal_vfx",
+   "sha256": "c541e01fae7ac7753486877f3878ce187c839e1b214a6e18bb525ea9ab93361d"
+  },
+  "bb_beam": {
+   "grid": [
+    4,
+    4
+   ],
+   "frames": 16,
+   "kind": "render",
+   "source": "base_beam_vfx",
+   "note": "BinbunVFX base_beam_vfx",
+   "sha256": "e68573519d242b3ef8b138e2f0b1170d8833f13a40325203239f3713302b3bbd"
+  },
+  "bb_loot": {
+   "grid": [
+    4,
+    4
+   ],
+   "frames": 16,
+   "kind": "render",
+   "source": "loot_vfx_legendary",
+   "note": "BinbunVFX loot_vfx_legendary",
+   "sha256": "5f385fd0552f9033aeb424f4ed76bd43fc1ddc3148958a04a52be1f418c6eeaf"
+  },
+  "bb_loot_ground": {
+   "grid": [
+    4,
+    4
+   ],
+   "frames": 16,
+   "kind": "render",
+   "source": "ground_loot_vfx_legendary",
+   "note": "BinbunVFX ground_loot_vfx_legendary",
+   "sha256": "b729bcd44c05366829d22f361fe038554aa087c980a673204fff019840868ce5"
+  },
+  "bb_proj_basic_1": {
+   "grid": [
+    4,
+    4
+   ],
+   "frames": 16,
+   "kind": "render",
+   "source": "mprojectile_basic_vfx_01",
+   "note": "BinbunVFX mprojectile_basic_vfx_01",
+   "sha256": "4c29b3f59c806eb74f85d6cf21d60ab17310a9e5209f68e69295082fbce353bf"
+  },
+  "bb_proj_javelin_1": {
+   "grid": [
+    4,
+    4
+   ],
+   "frames": 16,
+   "kind": "render",
+   "source": "mprojectile_javelin_vfx_01",
+   "note": "BinbunVFX mprojectile_javelin_vfx_01",
+   "sha256": "e906be34e5e2749bd6dc18c88cf86868c52dbbb0170601a8dc2f1d724a2ef523"
+  },
+  "bb_proj_wave_1": {
+   "grid": [
+    4,
+    4
+   ],
+   "frames": 16,
+   "kind": "render",
+   "source": "mprojectile_wave_vfx_01",
+   "note": "BinbunVFX mprojectile_wave_vfx_01",
+   "sha256": "4f61c2d86f5ec00f676f627b0139c8f98d12e8157ba3a8a4f6451ee6af3c36d8"
+  },
+  "bb_proj_basic_2": {
+   "grid": [
+    4,
+    4
+   ],
+   "frames": 16,
+   "kind": "render",
+   "source": "mprojectile_basic_vfx_02",
+   "note": "BinbunVFX mprojectile_basic_vfx_02",
+   "sha256": "d80479c8d0aeef1d959490592263312890da3deb3b103852391fd6bd9ee42fc8"
+  },
+  "bb_proj_javelin_2": {
+   "grid": [
+    4,
+    4
+   ],
+   "frames": 16,
+   "kind": "render",
+   "source": "mprojectile_javelin_vfx_02",
+   "note": "BinbunVFX mprojectile_javelin_vfx_02",
+   "sha256": "ba64899e7d1082a37e7116015cf0008100e09619a53d1d92dfa9db1e0b4080e2"
+  },
+  "bb_proj_wave_2": {
+   "grid": [
+    4,
+    4
+   ],
+   "frames": 16,
+   "kind": "render",
+   "source": "mprojectile_wave_vfx_02",
+   "note": "BinbunVFX mprojectile_wave_vfx_02",
+   "sha256": "4e9388fabbc7120512f3c52275d7c93c5df30dec3c463b0f518d1d8fd05f388a"
+  },
+  "bb_proj_basic_3": {
+   "grid": [
+    4,
+    4
+   ],
+   "frames": 16,
+   "kind": "render",
+   "source": "mprojectile_basic_vfx_03",
+   "note": "BinbunVFX mprojectile_basic_vfx_03",
+   "sha256": "a101c8cb0c95f93dac6a312f9c41c3fb734dadb972bb4b2cbd95d88fc30d0a43"
+  },
+  "bb_proj_javelin_3": {
+   "grid": [
+    4,
+    4
+   ],
+   "frames": 16,
+   "kind": "render",
+   "source": "mprojectile_javelin_vfx_03",
+   "note": "BinbunVFX mprojectile_javelin_vfx_03",
+   "sha256": "bc53f7632072ac9237f42dd9a31b7d8c996561e5aeafd8b8777167ab24fa89b3"
+  },
+  "bb_proj_wave_3": {
+   "grid": [
+    4,
+    4
+   ],
+   "frames": 16,
+   "kind": "render",
+   "source": "mprojectile_wave_vfx_03",
+   "note": "BinbunVFX mprojectile_wave_vfx_03",
+   "sha256": "17594016153e604c15348916c44b3ed69be31798ac34acfec741860aa09d6c6a"
+  },
+  "bb_proj_basic_4": {
+   "grid": [
+    4,
+    4
+   ],
+   "frames": 16,
+   "kind": "render",
+   "source": "mprojectile_basic_vfx_04",
+   "note": "BinbunVFX mprojectile_basic_vfx_04",
+   "sha256": "20521388ecff342145dc054b75dcc352796055aa529d53a31f195fb707610bf4"
+  },
+  "bb_proj_javelin_4": {
+   "grid": [
+    4,
+    4
+   ],
+   "frames": 16,
+   "kind": "render",
+   "source": "mprojectile_javelin_vfx_04",
+   "note": "BinbunVFX mprojectile_javelin_vfx_04",
+   "sha256": "9cedacf96c72acb23435342a64a7aa216a51dff4be98d379f998a338513d1518"
+  },
+  "bb_proj_wave_4": {
+   "grid": [
+    4,
+    4
+   ],
+   "frames": 16,
+   "kind": "render",
+   "source": "mprojectile_wave_vfx_04",
+   "note": "BinbunVFX mprojectile_wave_vfx_04",
+   "sha256": "39abaa9e85a4fa9a13dde28d03130f912e2408a15dc45b189bfea72b08eab976"
+  },
+  "rune_ring": {
+   "grid": [
+    1,
+    1
+   ],
+   "frames": 1,
+   "kind": "lum",
+   "source": "rune_ring",
+   "note": "rune ring sigil (ground, spins)",
+   "sha256": "09e75708ab8da1ab6b2ef2050ab276ef5da6a93a96635f80ea2a6cb37d12c72c"
+  },
+  "magic_circle": {
+   "grid": [
+    1,
+    1
+   ],
+   "frames": 1,
+   "kind": "lum",
+   "source": "magic_circle",
+   "note": "magic circle sigil (ground)",
+   "sha256": "8e4fb193bc34fb285bdffbd48c8db3618da6a4f5b984084254ad6897bd7d3542"
+  },
+  "cracks": {
+   "grid": [
+    1,
+    1
+   ],
+   "frames": 1,
+   "kind": "lum",
+   "source": "cracks",
+   "note": "ground cracks",
+   "sha256": "8319e1ce1f40811b81b636ff49cf6a2689ded3a6174c7dd1107ccee9e0a88d57"
+  }
+ }
+}

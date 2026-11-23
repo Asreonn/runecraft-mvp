@@ -13,7 +13,7 @@ import resolver
 import compiler_parity
 import test_monotone_v2 as monotone
 
-MODES = ('picked', 'picked_plus_hit', 'all_open')
+MODES = ('picked',)
 ART = ROOT / 'tests/artifacts/army_balance/graft_modes'
 
 
@@ -43,17 +43,22 @@ def main():
     ])
     recipes = sorted(recipes)
     inp, out = ART/'recipes.json', ART/'godot.json'
-    inp.write_text(json.dumps(recipes))
-    env = dict(os.environ)
-    for key in ('XDG_DATA_HOME', 'XDG_CACHE_HOME', 'XDG_CONFIG_HOME'):
-        env[key] = str(ART/key.lower())
-    lock = next((p for p in (ROOT/'work/locks/godot.lock', ROOT.parent.parent/'locks/godot.lock') if p.exists()), ROOT/'work/locks/godot.lock')
-    command = ['flock', str(lock), 'timeout', '180', 'nice', '-n', '10',
-               os.environ.get('GODOT_BIN', 'godot'), '--headless', '--path', str(ROOT),
-               '--script', 'res://tests/manual/graft_modes_dump.gd', '--', str(inp), str(out)]
-    proc = subprocess.run(command, capture_output=True, text=True, env=env, timeout=240)
-    (ART/'engine.log').write_text(proc.stdout + proc.stderr)
-    assert proc.returncode == 0 and 'SCRIPT ERROR' not in proc.stdout + proc.stderr, proc.stdout + proc.stderr
+    recipes_json = json.dumps(recipes)
+    # the cached engine dump is only valid for the same recipes AND the current spec/compiler
+    sources = [ROOT/'data/rune_mechanics_v1.json', ROOT/'scripts/rune_lib.gd', ROOT/'scripts/rune_modes.gd']
+    fresh = out.exists() and all(out.stat().st_mtime >= p.stat().st_mtime for p in sources)
+    if not (fresh and inp.exists() and inp.read_text() == recipes_json):
+        inp.write_text(recipes_json)
+        env = dict(os.environ)
+        for key in ('XDG_DATA_HOME', 'XDG_CACHE_HOME', 'XDG_CONFIG_HOME'):
+            env[key] = str(ART/key.lower())
+        lock = next((p for p in (ROOT/'work/locks/godot.lock', ROOT.parent.parent/'locks/godot.lock') if p.exists()), ROOT/'work/locks/godot.lock')
+        command = ['flock', '-w', '1200', str(lock), 'timeout', '180', 'nice', '-n', '10',
+                   os.environ.get('GODOT_BIN', 'godot'), '--headless', '--path', str(ROOT),
+                   '--script', 'res://tests/manual/graft_modes_dump.gd', '--', str(inp), str(out)]
+        proc = subprocess.run(command, capture_output=True, text=True, env=env, timeout=1260)
+        (ART/'engine.log').write_text(proc.stdout + proc.stderr)
+        assert proc.returncode == 0 and 'SCRIPT ERROR' not in proc.stdout + proc.stderr, proc.stdout + proc.stderr
     actual = json.loads(out.read_text())
     failures, totals = [], {}
     try:
@@ -110,29 +115,21 @@ def main():
             (ART/f'monotone-advanced-{mode}.json').write_text(json.dumps(result, indent=2))
             (ART/f'monotone-advanced-{mode}.log').write_text(log.getvalue())
             print(f'advanced diagnostic {mode}: {result["checked"]} additions, {len(result["violations"])} drops >2%, worst {result["worst_drop"]:.2%}', flush=True)
-        # Missing switch is exactly the historical picked behavior.
+
+        # Under vNext, only the picked ability and its open slot are grafted.
         resolver.SPEC.pop('graft_pick_mode', None)
         default = resolver.compile_recipe('fire5{fire_hit:[ice5:chill]}').to_json()
         resolver.SPEC['graft_pick_mode'] = 'picked'
         assert default == resolver.compile_recipe('fire5{fire_hit:[ice5:chill]}').to_json()
-        resolver.SPEC['graft_pick_mode'] = 'picked_plus_hit'
-        ops = list(flattened(resolver.compile_recipe('fire5{burn:[ice5:chill]}').ops))
-        hits = [o for o in ops if o.depth == 1 and o.family == 'Damage']
-        assert len(hits) == 1 and hits[0].params['amount'] > 0
-        hit = hits[0]
-        expected = next(o for o in flattened(resolver.compile_recipe('fire5{burn:[ice5:ice_hit]}').ops) if o.depth == 1 and o.family == 'Damage')
-        assert hit.params['amount'] == expected.params['amount']  # same grade, carrier and depth
-        doubled = [o for o in flattened(resolver.compile_recipe('fire5{burn:[ice5:chill,ice5:chill]}').ops) if o.depth == 1 and o.family == 'Damage']
-        assert len(doubled) == 2
-        assert compiler_parity.equal(sum(o.params['amount'] for o in doubled), hit.params['amount'] * 1.75)
-        for rid in ('poison', 'blood'):
-            recipe = f'fire5{{fire_hit:[{rid}5:{resolver.SPEC["runes"][rid]["abilities"][-1]["id"]}]}}'
-            assert not any(o.depth == 1 and o.family == 'Damage' for o in flattened(resolver.compile_recipe(recipe).ops))
 
-        resolver.SPEC['graft_pick_mode'] = 'all_open'
-        ops = list(flattened(resolver.compile_recipe('fire5{fire_hit:[ice5:chill{freeze:[electric3:chain]}]}').ops))
+        # The picked ability's own slot accepts grafts at depth 2
+        ops = list(flattened(resolver.compile_recipe('fire5{fire_hit:[ice5:freeze{freeze:[electric3:chain]}]}').ops))
         assert any(o.depth == 2 and o.family == 'ChainTransfer' for o in ops)
-        assert sum(o.depth == 1 and o.family == 'ApplyStatus' and o.params['status'] == 'cold' for o in ops) == 1
+        assert sum(o.depth == 1 and o.family == 'ApplyStatus' and o.params.get('status') == 'cold' for o in ops) == 1
+
+        # An unpicked slot is ignored under picked mode
+        ops_unpicked = list(flattened(resolver.compile_recipe('fire5{fire_hit:[ice5:chill{freeze:[electric3:chain]}]}').ops))
+        assert not any(o.depth == 2 and o.family == 'ChainTransfer' for o in ops_unpicked)
     finally:
         if original is None:
             resolver.SPEC.pop('graft_pick_mode', None)

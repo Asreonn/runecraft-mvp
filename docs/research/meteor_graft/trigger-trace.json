@@ -1,0 +1,333 @@
+{
+  "before": {
+    "chain_hits": 5.0,
+    "first_attack": [
+      {
+        "budget_before": 10,
+        "family": "MeteorCall",
+        "fired": 1,
+        "gen": 1,
+        "icd_until": -1.0,
+        "power": 0.78,
+        "reason": "spawned",
+        "target": 1,
+        "target_alive": true,
+        "time": 0.0,
+        "uid": "r.chain0.meteor3.call"
+      },
+      {
+        "budget_before": 9,
+        "family": "MeteorCall",
+        "fired": 0,
+        "gen": 1,
+        "icd_until": 6.0,
+        "power": 0.6084,
+        "reason": "icd",
+        "target": 2,
+        "target_alive": true,
+        "time": 0.0,
+        "uid": "r.chain0.meteor3.call"
+      },
+      {
+        "budget_before": 8,
+        "family": "MeteorCall",
+        "fired": 0,
+        "gen": 1,
+        "icd_until": 6.0,
+        "power": 0.474552,
+        "reason": "icd",
+        "target": 3,
+        "target_alive": true,
+        "time": 0.0,
+        "uid": "r.chain0.meteor3.call"
+      },
+      {
+        "budget_before": 7,
+        "family": "MeteorCall",
+        "fired": 0,
+        "gen": 1,
+        "icd_until": 6.0,
+        "power": 0.37015056,
+        "reason": "icd",
+        "target": 4,
+        "target_alive": true,
+        "time": 0.0,
+        "uid": "r.chain0.meteor3.call"
+      },
+      {
+        "budget_before": 6,
+        "family": "MeteorCall",
+        "fired": 0,
+        "gen": 1,
+        "icd_until": 6.0,
+        "power": 0.2887174368,
+        "reason": "icd",
+        "target": 5,
+        "target_alive": true,
+        "time": 0.0,
+        "uid": "r.chain0.meteor3.call"
+      }
+    ],
+    "recipe": "electric5{chain:[meteor3:meteor_strike]}",
+    "remaining_budget": 5,
+    "spawned": {
+      "meteor": 1
+    },
+    "spec_sha256": "2539da33e46d0954c2915383949cb56787c4ffd496f458f88bfb6e0d846fe944",
+    "stats": {
+      "dmg.electric": 1503.32760565404,
+      "dmg.impact": 172.170853519277,
+      "graft_burst": 2.0,
+      "graft_trigger": 7.0,
+      "hp_hit": 12.0,
+      "icd.blocked_mini": 4.0,
+      "mini_payload.attack": 1.0,
+      "prop.ChainTransfer.hit": 5.0,
+      "prop.ChainTransfer.run": 1.0,
+      "real.electric": 1503.32760565404,
+      "real.impact": 172.170853519277,
+      "status.charge": 6.0,
+      "tower.0": 1675.49845917332
+    },
+    "trace": [
+      {
+        "budget_before": 10,
+        "family": "MeteorCall",
+        "fired": 1,
+        "gen": 1,
+        "icd_until": -1.0,
+        "power": 0.78,
+        "reason": "spawned",
+        "target": 1,
+        "target_alive": true,
+        "time": 0.0,
+        "uid": "r.chain0.meteor3.call"
+      },
+      {
+        "budget_before": 9,
+        "family": "MeteorCall",
+        "fired": 0,
+        "gen": 1,
+        "icd_until": 6.0,
+        "power": 0.6084,
+        "reason": "icd",
+        "target": 2,
+        "target_alive": true,
+        "time": 0.0,
+        "uid": "r.chain0.meteor3.call"
+      },
+      {
+        "budget_before": 8,
+        "family": "MeteorCall",
+        "fired": 0,
+        "gen": 1,
+        "icd_until": 6.0,
+        "power": 0.474552,
+        "reason": "icd",
+        "target": 3,
+        "target_alive": true,
+        "time": 0.0,
+        "uid": "r.chain0.meteor3.call"
+      },
+      {
+        "budget_before": 7,
+        "family": "MeteorCall",
+        "fired": 0,
+        "gen": 1,
+        "icd_until": 6.0,
+        "power": 0.37015056,
+        "reason": "icd",
+        "target": 4,
+        "target_alive": true,
+        "time": 0.0,
+        "uid": "r.chain0.meteor3.call"
+      },
+      {
+        "budget_before": 6,
+        "family": "MeteorCall",
+        "fired": 0,
+        "gen": 1,
+        "icd_until": 6.0,
+        "power": 0.2887174368,
+        "reason": "icd",
+        "target": 5,
+        "target_alive": true,
+        "time": 0.0,
+        "uid": "r.chain0.meteor3.call"
+      },
+      {
+        "damage_real": 28.48794,
+        "power": 1.0,
+        "stage": "mini_impact",
+        "target": 3,
+        "time": 0.8
+      }
+    ]
+  },
+  "after": {
+    "chain_hits": 5.0,
+    "first_attack": [
+      {
+        "budget_before": 10,
+        "family": "MeteorCall",
+        "fired": 1,
+        "gen": 1,
+        "icd_until": -1.0,
+        "power": 0.78,
+        "reason": "spawned",
+        "target": 1,
+        "target_alive": true,
+        "time": 0.0,
+        "uid": "r.chain0.meteor3.call"
+      },
+      {
+        "budget_before": 9,
+        "family": "MeteorCall",
+        "fired": 0,
+        "gen": 1,
+        "icd_until": 6.0,
+        "power": 0.6084,
+        "reason": "icd",
+        "target": 2,
+        "target_alive": true,
+        "time": 0.0,
+        "uid": "r.chain0.meteor3.call"
+      },
+      {
+        "budget_before": 8,
+        "family": "MeteorCall",
+        "fired": 0,
+        "gen": 1,
+        "icd_until": 6.0,
+        "power": 0.474552,
+        "reason": "icd",
+        "target": 3,
+        "target_alive": true,
+        "time": 0.0,
+        "uid": "r.chain0.meteor3.call"
+      },
+      {
+        "budget_before": 7,
+        "family": "MeteorCall",
+        "fired": 0,
+        "gen": 1,
+        "icd_until": 6.0,
+        "power": 0.37015056,
+        "reason": "icd",
+        "target": 4,
+        "target_alive": true,
+        "time": 0.0,
+        "uid": "r.chain0.meteor3.call"
+      },
+      {
+        "budget_before": 6,
+        "family": "MeteorCall",
+        "fired": 0,
+        "gen": 1,
+        "icd_until": 6.0,
+        "power": 0.2887174368,
+        "reason": "icd",
+        "target": 5,
+        "target_alive": true,
+        "time": 0.0,
+        "uid": "r.chain0.meteor3.call"
+      }
+    ],
+    "recipe": "electric5{chain:[meteor3:meteor_strike]}",
+    "remaining_budget": 5,
+    "spawned": {
+      "meteor": 1
+    },
+    "spec_sha256": "41e7c4f133e336830c120438e1d66e964977533c43fd2db35781bea8654f4452",
+    "stats": {
+      "dmg.electric": 1503.32760565404,
+      "dmg.impact": 165.903506719277,
+      "graft_burst": 2.0,
+      "graft_trigger": 7.0,
+      "hp_hit": 12.0,
+      "icd.blocked_mini": 4.0,
+      "mini.meteor.impact": 1.0,
+      "mini_payload.attack": 1.0,
+      "prop.ChainTransfer.hit": 5.0,
+      "prop.ChainTransfer.run": 1.0,
+      "real.electric": 1503.32760565404,
+      "real.impact": 165.903506719277,
+      "status.charge": 6.0,
+      "tower.0": 1669.23111237332
+    },
+    "trace": [
+      {
+        "budget_before": 10,
+        "family": "MeteorCall",
+        "fired": 1,
+        "gen": 1,
+        "icd_until": -1.0,
+        "power": 0.78,
+        "reason": "spawned",
+        "target": 1,
+        "target_alive": true,
+        "time": 0.0,
+        "uid": "r.chain0.meteor3.call"
+      },
+      {
+        "budget_before": 9,
+        "family": "MeteorCall",
+        "fired": 0,
+        "gen": 1,
+        "icd_until": 6.0,
+        "power": 0.6084,
+        "reason": "icd",
+        "target": 2,
+        "target_alive": true,
+        "time": 0.0,
+        "uid": "r.chain0.meteor3.call"
+      },
+      {
+        "budget_before": 8,
+        "family": "MeteorCall",
+        "fired": 0,
+        "gen": 1,
+        "icd_until": 6.0,
+        "power": 0.474552,
+        "reason": "icd",
+        "target": 3,
+        "target_alive": true,
+        "time": 0.0,
+        "uid": "r.chain0.meteor3.call"
+      },
+      {
+        "budget_before": 7,
+        "family": "MeteorCall",
+        "fired": 0,
+        "gen": 1,
+        "icd_until": 6.0,
+        "power": 0.37015056,
+        "reason": "icd",
+        "target": 4,
+        "target_alive": true,
+        "time": 0.0,
+        "uid": "r.chain0.meteor3.call"
+      },
+      {
+        "budget_before": 6,
+        "family": "MeteorCall",
+        "fired": 0,
+        "gen": 1,
+        "icd_until": 6.0,
+        "power": 0.2887174368,
+        "reason": "icd",
+        "target": 5,
+        "target_alive": true,
+        "time": 0.0,
+        "uid": "r.chain0.meteor3.call"
+      },
+      {
+        "damage_real": 22.2205931999999,
+        "power": 0.78,
+        "stage": "mini_impact",
+        "target": 3,
+        "time": 0.8
+      }
+    ]
+  }
+}

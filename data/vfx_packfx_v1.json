@@ -1,0 +1,522 @@
+{
+ "doc": "BinbunVFX scenes (vfx_packs/) for PackFX. radius in world units at scale 1; colors map controller colour properties to element palette keys.",
+ "fx": {
+  "bb_base_beam": {
+   "scene": "res://vfx_packs/BinbunVFX/beam_vfx/effects/base/base_beam_vfx.tscn",
+   "radius": 2.242,
+   "life": 0.6,
+   "pool": 4,
+   "colors": {
+    "primary_color": "core",
+    "secondary_color": "mid",
+    "tertiary_color": "body"
+   }
+  },
+  "bb_loot_common": {
+   "scene": "res://vfx_packs/BinbunVFX/loot_effects/effects/floating/loot_vfx_common.tscn",
+   "radius": 0.395,
+   "life": 1.6,
+   "pool": 4,
+   "colors": {
+    "primary_color": "core",
+    "secondary_color": "mid",
+    "tertiary_color": "body"
+   }
+  },
+  "bb_loot_epic": {
+   "scene": "res://vfx_packs/BinbunVFX/loot_effects/effects/floating/loot_vfx_epic.tscn",
+   "radius": 0.575,
+   "life": 1.6,
+   "pool": 4,
+   "colors": {
+    "primary_color": "core",
+    "secondary_color": "mid",
+    "tertiary_color": "body"
+   }
+  },
+  "bb_loot_legendary": {
+   "scene": "res://vfx_packs/BinbunVFX/loot_effects/effects/floating/loot_vfx_legendary.tscn",
+   "radius": 0.647,
+   "life": 1.6,
+   "pool": 4,
+   "colors": {
+    "primary_color": "core",
+    "secondary_color": "mid",
+    "tertiary_color": "body"
+   }
+  },
+  "bb_loot_mythic": {
+   "scene": "res://vfx_packs/BinbunVFX/loot_effects/effects/floating/loot_vfx_mythic.tscn",
+   "radius": 0.791,
+   "life": 1.6,
+   "pool": 4,
+   "colors": {
+    "primary_color": "core",
+    "secondary_color": "mid",
+    "tertiary_color": "body"
+   }
+  },
+  "bb_loot_rare": {
+   "scene": "res://vfx_packs/BinbunVFX/loot_effects/effects/floating/loot_vfx_rare.tscn",
+   "radius": 0.467,
+   "life": 1.6,
+   "pool": 4,
+   "colors": {
+    "primary_color": "core",
+    "secondary_color": "mid",
+    "tertiary_color": "body"
+   }
+  },
+  "bb_loot_uncommon": {
+   "scene": "res://vfx_packs/BinbunVFX/loot_effects/effects/floating/loot_vfx_uncommon.tscn",
+   "radius": 0.359,
+   "life": 1.6,
+   "pool": 4,
+   "colors": {
+    "primary_color": "core",
+    "secondary_color": "mid",
+    "tertiary_color": "body"
+   }
+  },
+  "bb_ground_loot_common": {
+   "scene": "res://vfx_packs/BinbunVFX/loot_effects/effects/ground/ground_loot_vfx_common.tscn",
+   "radius": 0.431,
+   "life": 1.6,
+   "pool": 4,
+   "colors": {
+    "primary_color": "core",
+    "secondary_color": "mid",
+    "tertiary_color": "body"
+   }
+  },
+  "bb_ground_loot_epic": {
+   "scene": "res://vfx_packs/BinbunVFX/loot_effects/effects/ground/ground_loot_vfx_epic.tscn",
+   "radius": 0.647,
+   "life": 1.6,
+   "pool": 4,
+   "colors": {
+    "primary_color": "core",
+    "secondary_color": "mid",
+    "tertiary_color": "body"
+   }
+  },
+  "bb_ground_loot_legendary": {
+   "scene": "res://vfx_packs/BinbunVFX/loot_effects/effects/ground/ground_loot_vfx_legendary.tscn",
+   "radius": 0.755,
+   "life": 1.6,
+   "pool": 4,
+   "colors": {
+    "primary_color": "core",
+    "secondary_color": "mid",
+    "tertiary_color": "body"
+   }
+  },
+  "bb_ground_loot_mythic": {
+   "scene": "res://vfx_packs/BinbunVFX/loot_effects/effects/ground/ground_loot_vfx_mythic.tscn",
+   "radius": 0.827,
+   "life": 1.6,
+   "pool": 4,
+   "colors": {
+    "primary_color": "core",
+    "secondary_color": "mid",
+    "tertiary_color": "body"
+   }
+  },
+  "bb_ground_loot_rare": {
+   "scene": "res://vfx_packs/BinbunVFX/loot_effects/effects/ground/ground_loot_vfx_rare.tscn",
+   "radius": 0.575,
+   "life": 1.6,
+   "pool": 4,
+   "colors": {
+    "primary_color": "core",
+    "secondary_color": "mid",
+    "tertiary_color": "body"
+   }
+  },
+  "bb_ground_loot_uncommon": {
+   "scene": "res://vfx_packs/BinbunVFX/loot_effects/effects/ground/ground_loot_vfx_uncommon.tscn",
+   "radius": 0.431,
+   "life": 1.6,
+   "pool": 4,
+   "colors": {
+    "primary_color": "core",
+    "secondary_color": "mid",
+    "tertiary_color": "body"
+   }
+  },
+  "bb_mprojectile_basic_01": {
+   "scene": "res://vfx_packs/BinbunVFX/magic_projectiles/effects/mprojectile_basic/mprojectile_basic_vfx_01.tscn",
+   "radius": 0.849,
+   "life": 1.0,
+   "pool": 24,
+   "colors": {
+    "primary_color": "core",
+    "secondary_color": "mid",
+    "tertiary_color": "body"
+   }
+  },
+  "bb_mprojectile_basic_02": {
+   "scene": "res://vfx_packs/BinbunVFX/magic_projectiles/effects/mprojectile_basic/mprojectile_basic_vfx_02.tscn",
+   "radius": 0.713,
+   "life": 1.0,
+   "pool": 24,
+   "colors": {
+    "primary_color": "core",
+    "secondary_color": "mid",
+    "tertiary_color": "body"
+   }
+  },
+  "bb_mprojectile_basic_03": {
+   "scene": "res://vfx_packs/BinbunVFX/magic_projectiles/effects/mprojectile_basic/mprojectile_basic_vfx_03.tscn",
+   "radius": 0.608,
+   "life": 1.0,
+   "pool": 24,
+   "colors": {
+    "primary_color": "core",
+    "secondary_color": "mid",
+    "tertiary_color": "body"
+   }
+  },
+  "bb_mprojectile_basic_04": {
+   "scene": "res://vfx_packs/BinbunVFX/magic_projectiles/effects/mprojectile_basic/mprojectile_basic_vfx_04.tscn",
+   "radius": 0.728,
+   "life": 1.0,
+   "pool": 24,
+   "colors": {
+    "primary_color": "core",
+    "secondary_color": "mid",
+    "tertiary_color": "body"
+   }
+  },
+  "bb_mprojectile_javelin_01": {
+   "scene": "res://vfx_packs/BinbunVFX/magic_projectiles/effects/mprojectile_javelin/mprojectile_javelin_vfx_01.tscn",
+   "radius": 0.898,
+   "life": 1.0,
+   "pool": 24,
+   "colors": {
+    "primary_color": "core",
+    "secondary_color": "mid",
+    "tertiary_color": "body"
+   }
+  },
+  "bb_mprojectile_javelin_02": {
+   "scene": "res://vfx_packs/BinbunVFX/magic_projectiles/effects/mprojectile_javelin/mprojectile_javelin_vfx_02.tscn",
+   "radius": 0.896,
+   "life": 1.0,
+   "pool": 24,
+   "colors": {
+    "primary_color": "core",
+    "secondary_color": "mid",
+    "tertiary_color": "body"
+   }
+  },
+  "bb_mprojectile_javelin_03": {
+   "scene": "res://vfx_packs/BinbunVFX/magic_projectiles/effects/mprojectile_javelin/mprojectile_javelin_vfx_03.tscn",
+   "radius": 0.766,
+   "life": 1.0,
+   "pool": 24,
+   "colors": {
+    "primary_color": "core",
+    "secondary_color": "mid",
+    "tertiary_color": "body"
+   }
+  },
+  "bb_mprojectile_javelin_04": {
+   "scene": "res://vfx_packs/BinbunVFX/magic_projectiles/effects/mprojectile_javelin/mprojectile_javelin_vfx_04.tscn",
+   "radius": 0.714,
+   "life": 1.0,
+   "pool": 24,
+   "colors": {
+    "primary_color": "core",
+    "secondary_color": "mid",
+    "tertiary_color": "body"
+   }
+  },
+  "bb_mprojectile_wave_01": {
+   "scene": "res://vfx_packs/BinbunVFX/magic_projectiles/effects/mprojectile_wave/mprojectile_wave_vfx_01.tscn",
+   "radius": 0.641,
+   "life": 1.0,
+   "pool": 24,
+   "colors": {
+    "primary_color": "core",
+    "secondary_color": "mid",
+    "tertiary_color": "body"
+   }
+  },
+  "bb_mprojectile_wave_02": {
+   "scene": "res://vfx_packs/BinbunVFX/magic_projectiles/effects/mprojectile_wave/mprojectile_wave_vfx_02.tscn",
+   "radius": 0.624,
+   "life": 1.0,
+   "pool": 24,
+   "colors": {
+    "primary_color": "core",
+    "secondary_color": "mid",
+    "tertiary_color": "body"
+   }
+  },
+  "bb_mprojectile_wave_03": {
+   "scene": "res://vfx_packs/BinbunVFX/magic_projectiles/effects/mprojectile_wave/mprojectile_wave_vfx_03.tscn",
+   "radius": 0.539,
+   "life": 1.0,
+   "pool": 24,
+   "colors": {
+    "primary_color": "core",
+    "secondary_color": "mid",
+    "tertiary_color": "body"
+   }
+  },
+  "bb_mprojectile_wave_04": {
+   "scene": "res://vfx_packs/BinbunVFX/magic_projectiles/effects/mprojectile_wave/mprojectile_wave_vfx_04.tscn",
+   "radius": 0.612,
+   "life": 1.0,
+   "pool": 24,
+   "colors": {
+    "primary_color": "core",
+    "secondary_color": "mid",
+    "tertiary_color": "body"
+   }
+  },
+  "bb_simple_portal": {
+   "scene": "res://vfx_packs/BinbunVFX/portal_vfx/effects/simple/simple_portal_vfx.tscn",
+   "radius": 1.006,
+   "life": 1.2,
+   "pool": 4,
+   "colors": {
+    "primary_color": "core",
+    "secondary_color": "mid",
+    "tertiary_color": "body"
+   }
+  },
+  "bb_blank_charge": {
+   "scene": "res://vfx_packs/BinbunVFX_Vol2/BattleFX/effects/charge/vfx_blank_charge.tscn",
+   "radius": 1.761,
+   "life": 1.1,
+   "pool": 4,
+   "colors": {
+    "primary_color": "core",
+    "secondary_color": "mid",
+    "tertiary_color": "body"
+   }
+  },
+  "bb_blank_claw": {
+   "scene": "res://vfx_packs/BinbunVFX_Vol2/BattleFX/effects/claw/vfx_blank_claw.tscn",
+   "radius": 1.233,
+   "life": 0.55,
+   "pool": 6,
+   "colors": {
+    "primary_color": "core",
+    "secondary_color": "mid",
+    "tertiary_color": "body"
+   }
+  },
+  "bb_blank_shield_01": {
+   "scene": "res://vfx_packs/BinbunVFX_Vol2/BattleFX/effects/shield/vfx_blank_shield_01.tscn",
+   "radius": 2.743,
+   "life": 1.3,
+   "pool": 4,
+   "colors": {
+    "primary_color": "core",
+    "secondary_color": "mid",
+    "tertiary_color": "body"
+   }
+  },
+  "bb_blank_slash": {
+   "scene": "res://vfx_packs/BinbunVFX_Vol2/BattleFX/effects/slash/vfx_blank_slash.tscn",
+   "radius": 2.911,
+   "life": 0.55,
+   "pool": 6,
+   "colors": {
+    "primary_color": "core",
+    "secondary_color": "mid",
+    "tertiary_color": "body"
+   }
+  },
+  "bb_blank_swing": {
+   "scene": "res://vfx_packs/BinbunVFX_Vol2/BattleFX/effects/swing/vfx_blank_swing.tscn",
+   "radius": 1.159,
+   "life": 0.55,
+   "pool": 4,
+   "colors": {
+    "primary_color": "core",
+    "secondary_color": "mid",
+    "tertiary_color": "body"
+   }
+  },
+  "bb_evil_area_01": {
+   "scene": "res://vfx_packs/BinbunVFX_Vol2/DarkMagicFX/effects/area/vfx_evil_area_01.tscn",
+   "radius": 1.841,
+   "life": 1.4,
+   "pool": 4,
+   "colors": {
+    "primary_color": "core",
+    "secondary_color": "mid",
+    "tertiary_color": "body"
+   }
+  },
+  "bb_ball_evil_01": {
+   "scene": "res://vfx_packs/BinbunVFX_Vol2/DarkMagicFX/effects/ball/vfx_ball_evil_01.tscn",
+   "radius": 1.114,
+   "life": 1.0,
+   "pool": 4,
+   "colors": {
+    "primary_color": "core",
+    "secondary_color": "mid",
+    "tertiary_color": "body"
+   }
+  },
+  "bb_evil_projectile_01": {
+   "scene": "res://vfx_packs/BinbunVFX_Vol2/DarkMagicFX/effects/projectile/vfx_evil_projectile_01.tscn",
+   "radius": 0.864,
+   "life": 1.0,
+   "pool": 16,
+   "colors": {
+    "primary_color": "core",
+    "secondary_color": "mid",
+    "tertiary_color": "body"
+   }
+  },
+  "bb_ball_lightning_01": {
+   "scene": "res://vfx_packs/BinbunVFX_Vol2/ElectricFX/effects/ball/vfx_ball_lightning_01.tscn",
+   "radius": 1.33,
+   "life": 1.0,
+   "pool": 4,
+   "colors": {
+    "primary_color": "core",
+    "secondary_color": "mid",
+    "tertiary_color": "body"
+   }
+  },
+  "bb_zap_lightning_01": {
+   "scene": "res://vfx_packs/BinbunVFX_Vol2/ElectricFX/effects/zap/vfx_zap_lightning_01.tscn",
+   "radius": 2.718,
+   "life": 0.5,
+   "pool": 8,
+   "colors": {
+    "primary_color": "core",
+    "secondary_color": "mid",
+    "tertiary_color": "body"
+   }
+  },
+  "bb_fire_area_01": {
+   "scene": "res://vfx_packs/BinbunVFX_Vol2/ElementalMagicFX/effects/area/vfx_fire_area_01.tscn",
+   "radius": 1.761,
+   "life": 1.4,
+   "pool": 4,
+   "colors": {
+    "primary_color": "core",
+    "secondary_color": "mid",
+    "tertiary_color": "body"
+   }
+  },
+  "bb_fire_cast_01": {
+   "scene": "res://vfx_packs/BinbunVFX_Vol2/ElementalMagicFX/effects/cast/vfx_fire_cast_01.tscn",
+   "radius": 0.647,
+   "life": 0.9,
+   "pool": 4,
+   "colors": {
+    "primary_color": "core",
+    "secondary_color": "mid",
+    "tertiary_color": "body"
+   }
+  },
+  "bb_fire_projectile_01": {
+   "scene": "res://vfx_packs/BinbunVFX_Vol2/ElementalMagicFX/effects/projectile/vfx_fire_projectile_01.tscn",
+   "radius": 0.934,
+   "life": 1.0,
+   "pool": 16,
+   "colors": {
+    "primary_color": "core",
+    "secondary_color": "mid",
+    "tertiary_color": "body"
+   }
+  },
+  "bb_basic_fire_01": {
+   "scene": "res://vfx_packs/BinbunVFX_Vol2/FlameFX/effects/fire/vfx_basic_fire_01.tscn",
+   "radius": 0.618,
+   "life": 1.3,
+   "pool": 4,
+   "colors": {
+    "primary_color": "body",
+    "secondary_color": "core",
+    "tertiary_color": "dark"
+   }
+  },
+  "bb_status_shatter": {
+   "scene": "res://vfx_packs/BinbunVFX_Vol2/StatusFX/effects/status/vfx_status_shatter.tscn",
+   "radius": 1.078,
+   "life": 0.75,
+   "pool": 6,
+   "colors": {
+    "primary_color": "core",
+    "secondary_color": "mid",
+    "tertiary_color": "body"
+   }
+  },
+  "bb_big_impact_01": {
+   "scene": "res://vfx_packs/BinbunVFX_Vol2/StylizedHitFX/effects/big_impact/vfx_big_impact_01.tscn",
+   "radius": 2.372,
+   "life": 1.0,
+   "pool": 4,
+   "colors": {
+    "primary_color": "core",
+    "secondary_color": "mid",
+    "tertiary_color": "body"
+   }
+  },
+  "bb_big_impact_02": {
+   "scene": "res://vfx_packs/BinbunVFX_Vol2/StylizedHitFX/effects/big_impact/vfx_big_impact_02.tscn",
+   "radius": 1.941,
+   "life": 1.0,
+   "pool": 4,
+   "colors": {
+    "primary_color": "core",
+    "secondary_color": "mid",
+    "tertiary_color": "body"
+   }
+  },
+  "bb_hit_01": {
+   "scene": "res://vfx_packs/BinbunVFX_Vol2/StylizedHitFX/effects/hit/vfx_hit_01.tscn",
+   "radius": 0.791,
+   "life": 0.5,
+   "pool": 12,
+   "colors": {
+    "primary_color": "core",
+    "secondary_color": "mid",
+    "tertiary_color": "body"
+   }
+  },
+  "bb_hit_02": {
+   "scene": "res://vfx_packs/BinbunVFX_Vol2/StylizedHitFX/effects/hit/vfx_hit_02.tscn",
+   "radius": 0.97,
+   "life": 0.5,
+   "pool": 12,
+   "colors": {
+    "primary_color": "core",
+    "secondary_color": "mid",
+    "tertiary_color": "body"
+   }
+  },
+  "bb_impact_01": {
+   "scene": "res://vfx_packs/BinbunVFX_Vol2/StylizedHitFX/effects/impact/vfx_impact_01.tscn",
+   "radius": 2.3,
+   "life": 0.75,
+   "pool": 8,
+   "colors": {
+    "primary_color": "core",
+    "secondary_color": "mid",
+    "tertiary_color": "body"
+   }
+  },
+  "bb_impact_02": {
+   "scene": "res://vfx_packs/BinbunVFX_Vol2/StylizedHitFX/effects/impact/vfx_impact_02.tscn",
+   "radius": 1.33,
+   "life": 0.75,
+   "pool": 8,
+   "colors": {
+    "primary_color": "core",
+    "secondary_color": "mid",
+    "tertiary_color": "body"
+   }
+  }
+ }
+}

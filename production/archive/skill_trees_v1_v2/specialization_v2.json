@@ -1,0 +1,314 @@
+{
+ "version": 2,
+ "source": "tools/meta/spec_v2.py (design docs/design/skill_tree_v2.md)",
+ "currency": "hrp",
+ "hub": "U00",
+ "capacity_max": 48,
+ "origins": {
+  "oath_rune": "U00",
+  "oath_tower": "U00",
+  "oath_merchant": "U00",
+  "oath_explorer": "U00",
+  "oath_artifact": "U00"
+ },
+ "exclusive_groups": {},
+ "nodes": [
+  {
+   "id": "U00",
+   "type": "origin",
+   "cost": 0,
+   "neighbors_any": [],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Kader Geçidi",
+   "text_tr": "Seçili başlangıç bölgesinden başka bir uzmanlık sektörüne geçiş hakkı verir; ilk çapraz uzmanlık olayının hedef önceliğini değiştirme seçeneği sunar.",
+   "section": "B0"
+  },
+  {
+   "id": "U06",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "U00"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Açık Hesap",
+   "text_tr": "İlk karşılaşmadan sonra bir kere hedef önceliği stratejisi seçebilme; sonraki dalgalarda bu strateji varsayılan olur.",
+   "section": "B1"
+  },
+  {
+   "id": "U11",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "U06"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Taktik Değişimi",
+   "text_tr": "Bir dalga öncesi seçili kulelerin hedef öncelik setini bir defa topluca değiştirme; savaş devam ederken spam yok.",
+   "section": "B1"
+  },
+  {
+   "id": "UT06",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "U11"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Uzun Nişan",
+   "text_tr": "Menzil sınırındaki hedefler kaybolunca kule vuruşunu boşa tüketmek yerine sıradaki geçerli hedefi bulabilir.",
+   "section": "B1"
+  },
+  {
+   "id": "UT10",
+   "type": "road",
+   "cost": 2,
+   "neighbors_any": [
+    "UT06"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Boş Atış Yasağı",
+   "text_tr": "Kule vuruşu menzilden çıkan hedef yüzünden boşa gidecekse mümkünse başka geçerli hedefe yönlenir.",
+   "section": "B1"
+  },
+  {
+   "id": "UT13",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UT10"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "İlk Tehdit Uyarısı",
+   "text_tr": "İlk elit görülünce tek kule hedefini geçici yüksek önceliğe almak için tek seferlik işaret verir.",
+   "section": "B1"
+  },
+  {
+   "id": "U09",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UT13"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Tek Hat Savunması",
+   "text_tr": "İlk kule kurulduğunda kalenin ön veya arka savunma hattını öncelik olarak seçer; o koşu ilk dalga hedef politikası buna göre başlar.",
+   "section": "B1"
+  },
+  {
+   "id": "UT22",
+   "type": "keystone",
+   "cost": 3,
+   "neighbors_any": [
+    "U09"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Tek Taç",
+   "text_tr": "Aktif kule sınırı düşer; ana rün taşıyan az sayıda kulenin tekil etkileri güçlenir. Güç kaynağı sayısı artmaz.",
+   "section": "B1"
+  },
+  {
+   "id": "UM01",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "U00"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Fiyat Hafızası",
+   "text_tr": "**v1.1:** oyunda tekrar alımda fiyat artışı yoktur; bunun yerine her tüccar ziyaretindeki ilk alım 1 Mana Taşı ucuzdur (en az 1).",
+   "section": "B2"
+  },
+  {
+   "id": "UM02",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "UM01"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Pazar İncelemesi",
+   "text_tr": "İlk tüccar ziyaretinde bir teklif satırını mevcut erişilebilir ürün havuzundan yeniden çekme; yeni rarity açılmaz.",
+   "section": "B2"
+  },
+  {
+   "id": "UM10",
+   "type": "notable",
+   "cost": 1,
+   "neighbors_any": [
+    "UM02"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Eksiği Gör",
+   "text_tr": "Eksik rün mekanik etiketini bir sonraki yasal tüccar teklif dağılımında öne alma; kapalı rün havuza girmez.",
+   "section": "B2"
+  },
+  {
+   "id": "UM06",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UM10"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Teklif Etiketi",
+   "text_tr": "Bir yeniden çekimde iki ürün etiketinden birinin garanti temsil edilmesini seçebilme; ürün sayısı artmaz.",
+   "section": "B2"
+  },
+  {
+   "id": "UM14",
+   "type": "keystone",
+   "cost": 3,
+   "neighbors_any": [
+    "UM06"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Dar Uzmanlık",
+   "text_tr": "Seçilen iki ürün etiketine ağırlık verilerek dizilim uyumu artar; diğer etiketler tamamen dışlanmaz.",
+   "section": "B2"
+  },
+  {
+   "id": "UA01",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "U00"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Eser Sözlüğü",
+   "text_tr": "Aktif tek esere uygun rün/kule etiketi taşıyan savunma birimi varsa eserin ilk ilgili olayını o birime yönlendirme tercihi.",
+   "section": "B3"
+  },
+  {
+   "id": "UA03",
+   "type": "notable",
+   "cost": 1,
+   "neighbors_any": [
+    "UA01"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Bütçe Göstergesi",
+   "text_tr": "Takılan ilk eseri öncelikli veya gecikmeli tetikleme pozisyonuna alma; toplam uyum bütçesi değişmez.",
+   "section": "B3"
+  },
+  {
+   "id": "UA07",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UA03"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Yuva Esnekliği",
+   "text_tr": "Eser tetik sırası yuva yerine önceden seçilen bir öncelik düzenine göre yürütülebilir; daha çok yuva vermez.",
+   "section": "B3"
+  },
+  {
+   "id": "UA05",
+   "type": "keystone",
+   "cost": 3,
+   "neighbors_any": [
+    "UA07"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Odak Eseri",
+   "text_tr": "Bir eseri baş eser seçerek bazı etkileşimleri ona önceliklendirir; diğer eserler tamamen kapanmaz.",
+   "section": "B3"
+  },
+  {
+   "id": "UC01",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "U00"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Olay Okuyucu",
+   "text_tr": "Zanaat öncesinde geçerli ana olay konumu arasından tek etkin tetik noktası seçilebilir; seçilen donör yeteneği değişmez.",
+   "section": "B4"
+  },
+  {
+   "id": "UP03",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "UC01"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Birikim Koruyucu",
+   "text_tr": "Aynı hedefteki farklı kaynakların zehir durumunu kaynak bilgisiyle takip eder.",
+   "section": "B4"
+  },
+  {
+   "id": "UP08",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "UP03"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Zehir Hasarı Ayrımı",
+   "text_tr": "Tik vuruşu ve tetiklenmiş durum uygulaması combat log'da ayrı görünür; optimize edilmiş hedef seçimine veri sağlar.",
+   "section": "B4"
+  },
+  {
+   "id": "UP01",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UP08"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Toksin İzleri",
+   "text_tr": "Zehir kullanan kuleler eşiğe yakın hedef veya yeni hedef arasında öncelik seçer; tavan/eşik değeri değişmez.",
+   "section": "B4"
+  },
+  {
+   "id": "UT01",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UP01"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Kule Saha Planı",
+   "text_tr": "İlk yerleştirilen kuleye bütün dalga boyunca sabit öncelikli savunma rolü atanabilir; ilk kule değersizse rol sonraki dalgada değiştirilebilir.",
+   "section": "B4"
+  },
+  {
+   "id": "UT14",
+   "type": "keystone",
+   "cost": 3,
+   "neighbors_any": [
+    "UT01"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Komuta Merkezi",
+   "text_tr": "Destek kule sınıfı varsa komşu kulelere yalnız mevcut destek işaretlerini iletir; aşı olayları yeniden tetiklemez.",
+   "section": "B4"
+  }
+ ]
+}

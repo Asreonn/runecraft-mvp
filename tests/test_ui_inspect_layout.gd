@@ -3,9 +3,13 @@ extends RefCounted
 const T := preload("res://ui/i18n.gd")
 const A := preload("res://scripts/artifacts.gd")
 const Pools := preload("res://scripts/merchant_pools.gd")
+const Motion := preload("res://ui/ui_motion.gd")
 const SIZES := [Vector2i(1920, 1080), Vector2i(1280, 720), Vector2i(1440, 1080), Vector2i(2560, 1080), Vector2i(1080, 1920)]
 
 func run(g, t) -> void:
+	# Measure settled authored dimensions, independent of the entrance tween's temporary overshoot.
+	var old_reduced_motion: bool = Motion.reduced_motion
+	Motion.reduced_motion = true
 	var modal = g.hud.structure_decision
 	var c = g.structures
 	var ids := {}
@@ -53,8 +57,8 @@ func run(g, t) -> void:
 				var d: Dictionary
 				match mode:
 					"seraph": d = {"mode": "seraph", "poi": ids.caravan}
-					"receipt": d = {"mode": "receipt", "poi": ids.caravan, "lines": [T.t("structure_continue")]}
-					"long_receipt": d = {"mode": "receipt", "poi": ids.caravan, "lines": Array((T.t("structure_line_caravan") + "\n").repeat(35).split("\n"))}
+					"receipt": d = {"mode": "receipt", "poi": ids.caravan, "lines": [T.t("structure_seraph_loss")], "story": T.t("story_seraph_loss_0")}
+					"long_receipt": d = {"mode": "receipt", "poi": ids.caravan, "lines": Array((T.t("structure_line_caravan") + "\n").repeat(35).split("\n")), "story": T.t("story_seraph_loss_1")}
 					"reveal": d = {"mode": "reveal", "offers": [ids.cave, ids.altar, ids.tribe]}
 					"artifact": d = {"mode": "artifact", "ids": spare, "source": "cave", "phase": "pick"}
 					"artifact_single": d = {"mode": "artifact", "ids": spare.slice(0, 1), "source": "cave", "phase": "pick"}
@@ -65,7 +69,11 @@ func run(g, t) -> void:
 				await _settle(t)
 				var screen: Rect2 = g.hud.ui_rect()
 				var panel: Rect2 = modal.panel.get_global_rect()
-				t.check(screen.encloses(panel) and panel.size.y <= 600.0, "bounded panel inside logical viewport", str(panel))
+				# Upper bound kept in screen terms (round 2, review #12): the absolute 600 px cap was removed
+				# because the panel now hugs real content (the 35-line stress receipt measures ~1169 logical px
+				# at the 1350 px logical canvas) — but a panel taller than the free screen would mean the
+				# hidden-bar fallback engaged, so that regression gate stays.
+				t.check(screen.encloses(panel) and panel.size.y <= screen.size.y - 48.0, "bounded panel inside logical viewport", str(panel))
 				t.check(panel.get_center().distance_to(screen.get_center()) <= 1.5, "centered after container layout", str(panel))
 				t.check(panel.encloses(modal.confirm_button.get_global_rect()) and (not modal.cancel_button.visible or panel.encloses(modal.cancel_button.get_global_rect())), "actions remain visible")
 				t.check(panel.encloses(modal.option_scroll.get_global_rect()), "body clips inside frame")
@@ -77,16 +85,15 @@ func run(g, t) -> void:
 						fit = fit and r.grow(1.0).encloses(label.get_global_rect())
 				t.check(fit, "wrapped card labels/costs fit each card horizontally and vertically")
 				var bar: VScrollBar = modal.option_scroll.get_v_scroll_bar()
-				if mode in ["altar", "long_receipt"]:
-					t.check(bar.max_value > bar.page, "long body scrolls")
-					modal.option_scroll.ensure_control_visible(modal.options.back())
-					await _settle(t)
-					t.check(modal.option_scroll.get_global_rect().grow(1.0).encloses(modal.options.back().get_global_rect()), "last option reachable by scrolling")
-				elif mode in ["cave", "caravan", "receipt"]:
+				t.check(not bar.visible, "the decision panel never shows a scroll bar", mode)
+				t.check(bar.max_value <= bar.page + 0.5, "the body fits its panel (nothing to scroll)", str([bar.max_value, bar.page]))
+				if mode in ["cave", "caravan", "receipt"]:
 					# the cave shows its depth + bag well (560), the caravan its three chests side by side
 					var wide: float = {"cave": 560.0, "caravan": 640.0}.get(mode, 440.0)
-					t.check(panel.size.y < 420.0 and panel.size.x <= wide, "short decision is compact", str(panel.size))
+					t.check(panel.size.y < 420.0 and panel.size.x <= wide + 1.0, "short decision is compact", str(panel.size))     # +1 px: fractional container rounding
 					t.check(modal.option_scroll.size.y - modal.body.size.y < 20.0, "short decision has no large blank body")
+				if mode == "receipt":
+					t.check(modal.options.is_empty() and not modal.confirm_button.disabled, "a receipt carries exactly one action (the gold Continue)")
 				receipts.append({"viewport": [physical.x, physical.y], "lang": lang, "mode": mode, "panel": [panel.size.x, panel.size.y], "options": modal.options.size(), "scroll_max": bar.max_value, "scroll_page": bar.page})
 				c._close()
 			# The same frame is anchored inside the logical canvas for camp and enemy bodies.
@@ -111,6 +118,7 @@ func run(g, t) -> void:
 	var out := FileAccess.open("res://tests/artifacts/ui-inspect/geometry.json", FileAccess.WRITE)
 	out.store_string(JSON.stringify(receipts, "\t"))
 	out.close()
+	Motion.reduced_motion = old_reduced_motion
 	t.finish()
 
 func _settle(t) -> void:

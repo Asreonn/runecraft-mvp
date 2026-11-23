@@ -62,7 +62,7 @@ func run(g, t) -> void:
 		enemy.aura = {}; enemy.support = {}
 	T.load_lang(language)
 	g.select_tower(tower); g.hud.refresh()
-	t.check(g.selected_enemy == null and g.hud.card_ui.content.visible and not panel.visible and card.size.y < 210, "tower selection restores original compact card")
+	t.check(g.selected_enemy == null and g.hud.card_ui.content.visible and not panel.visible and card.size.y < preload("res://ui/hud_tower_card.gd").CARD_H + 8.0, "tower selection restores original compact card")   # VN3: taller labelled-action card
 	g.select_enemy(enemy)
 	g.world_click(MOUSE_BUTTON_RIGHT, mouse); g.hud.refresh()
 	t.check(g.selected_enemy == null and not card.visible, "right click cancels enemy inspection")

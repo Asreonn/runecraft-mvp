@@ -46,7 +46,12 @@ func run(_g, t) -> void:
 	var resumed = Session.new(t)
 	resumed.start(3)
 	for turn in tape: await resumed.turn(turn.actions, turn.cap)
-	t.check(CLI.normalized(resumed.game.serialize()) == CLI.normalized(native), "replay reconstructs native snapshot exactly")
+	# F3: run_id is the run's identity (a new random id per run, keys its hrp claims), not game state
+	var replayed: Dictionary = resumed.game.serialize()
+	t.check(str(replayed.run.get("run_id", "")) != "" and str(native.run.get("run_id", "")) != "", "every run carries a run id")
+	replayed.run.erase("run_id")
+	native.run.erase("run_id")
+	t.check(CLI.normalized(replayed) == CLI.normalized(native), "replay reconstructs native snapshot exactly")
 	t.check(CLI.normalized(resumed.observation()) == CLI.normalized(observed), "roundtrip player observation equality")
 	var wallet: float = resumed.game.mana
 	var bad: Dictionary = await resumed.turn([{"type": "buy_rune", "rune": "unknown"}, {"type": "buy_rune", "rune": "stone"}])
@@ -67,7 +72,7 @@ func run(_g, t) -> void:
 	var sp = Session.new(t)
 	sp.start(3)
 	var pg = sp.game
-	var bought: Dictionary = sp.apply({"type": "buy_tower", "class": "sharpshooter"})
+	var bought: Dictionary = sp.apply({"type": "buy_tower", "body": "hunter"})
 	var tower_slot: int = -1
 	for i in pg.armory.size():
 		if pg.armory[i] is Dictionary and pg.armory[i].has("tower"): tower_slot = i
@@ -77,14 +82,10 @@ func run(_g, t) -> void:
 			placed = sp.apply({"type": "build", "armory": tower_slot, "cell": [cell.x, cell.y]})
 			if placed.ok: break
 	var built = pg.towers[pg.towers.size() - 1] if not pg.towers.is_empty() else null
-	var pid: String = str(preload("res://scripts/towers.gd").data().passives.keys()[0])
-	var free_slot: int = pg.armory.find(null)
-	pg.armory[free_slot] = {"kind": "passive", "passive": pid, "tier": 1}
-	if bought.ok and placed.ok and built != null and built.passives.is_empty():
-		var refused: Dictionary = sp.apply({"type": "socket_passive", "tower": built.tid, "slot": 0, "armory": free_slot})
-		t.check(not refused.ok and refused.reason == T.t("passive_no_socket"), "socket on a tower without passive slots names that reason", str(refused))
-	else:
-		t.check(false, "socket refusal fixture builds a socketless common tower", "%s %s" % [bought, placed])
+	# VN3-2b: socket_passive is gone with the passive system; the malformed-request guard covers it.
+	t.check(not sp.apply({"type": "socket_passive", "tower": 0, "slot": 0, "armory": 0}).ok, "removed socket_passive action is refused as unknown")
+	if not (bought.ok and placed.ok and built != null):
+		t.check(false, "body purchase and build fixture must succeed", "%s %s" % [bought, placed])
 	sp.close()
 	# A persistent tool must not run the normal deferred map timer outside a turn/lock.
 	var travel = Session.new(t)

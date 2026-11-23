@@ -6,10 +6,22 @@ const Terrain := preload("res://scripts/world/terrain_view.gd")
 var reader: Node
 var bounds_cache := {}
 
+class HistoricalCatalog extends "res://scripts/unlocks.gd":
+	var families: Array = []
+	func rune_open(family: String) -> bool:
+		return family in families
+
 func run(g, t) -> void:
+	# This historical scenery fixture includes merchant stock from the 13-family catalog.
+	# Freeze that input for its unchanged hashes; live Wind pools have their own acceptance test.
+	var live_unlocks = g.unlocks
 	reader = Terrain.new()
 	var fixture: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/decor_baseline.json"))
 	for row in fixture.rows:
+		var historical := HistoricalCatalog.new()
+		historical.all_open = true
+		historical.families = g.spec.runes.keys().filter(func(rid): return rid != "wind")
+		g.unlocks = historical
 		t.context = "decor/%s/%s" % [row.world, row.seed]
 		var value := int(row.seed)
 		var m: Dictionary = MapGen.generate(value) if row.world == "classic" else WorldGen.generate(value, 64, 64, 24)
@@ -35,13 +47,15 @@ func run(g, t) -> void:
 			g.wb.on_explored(m.buildable, func(_c): return false)
 			g.merchants.discover()
 			g.wb.terrain.process_terrain()
-		t.check(JSON.stringify(g.merchants.serialize()).sha256_text() == row.merchants_hash, "repo_base merchant locations, offers and state identical")
+		var mh: String = JSON.stringify(g.merchants.serialize()).sha256_text()
+		t.check(mh == row.merchants_hash, "repo_base merchant locations, offers and state identical", "measured " + mh)
 		var camps := []
 		var taken := []
 		for camp in g.camps.camps:
 			camps.append([camp.cell, camp.cells])
 			taken.append_array(camp.cells)
-		t.check(JSON.stringify(camps).sha256_text() == row.camp_cells_hash, "repo_base runtime camp dressing cells identical")
+		var ch: String = JSON.stringify(camps).sha256_text()
+		t.check(ch == row.camp_cells_hash, "repo_base runtime camp dressing cells identical", "measured " + ch)
 		for stall in g.merchants.stalls.values(): taken.append(stall.get_meta("cell"))
 		var cleared := true
 		for c in taken: cleared = cleared and active_small(g.wb, c) == 0 and drawn_small(g.wb, c) == 0
@@ -50,6 +64,7 @@ func run(g, t) -> void:
 		await build_and_sell(g, t)
 		await save_roundtrip(g, t)
 	reader.free()
+	g.unlocks = live_unlocks
 	t.finish()
 
 func bounds(id: String) -> AABB:

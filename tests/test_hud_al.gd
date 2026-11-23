@@ -28,7 +28,8 @@ func run(g, t) -> void:
 	var contents: VBoxContainer = mp._contents
 	t.check(contents.get_child(1).find_child("MerchantRunes7", true, false) != null, "runes come first under the header")
 	mp.cycle(1)
-	t.check(mp.merchant_id == "al_test" and mp.title.text.begins_with(preload("res://ui/i18n.gd").t("merchant_traveling")), "next arrow switches to the traveling merchant")
+	var RU := preload("res://ui/rune_ui.gd")
+	t.check(mp.merchant_id == "al_test" and mp.title.text.begins_with(RU.upper_tr(preload("res://ui/i18n.gd").t("merchant_traveling"))), "next arrow switches to the traveling merchant")
 	t.check(not mp.singles.get_parent().visible, "castle-only sections hide for a traveling merchant")
 	mp.cycle(1)
 	t.check(mp.merchant_id == "castle", "selector wraps around to the castle")
@@ -39,21 +40,21 @@ func run(g, t) -> void:
 	t.check(hud.panel_collapsed, "pressing Merchant again on the castle closes the panel")
 	ms.traveling.erase("al_test")
 	hud.open_merchant("castle")
-	t.check(not mp._prev.visible and mp.merchant_ids() == ["castle"], "a single merchant shows no selector")
+	t.check((not mp._prev.visible or (mp._prev.disabled and mp._next.disabled)) and mp.merchant_ids() == ["castle"], "a single merchant disables/hides selector arrows")
 
 	t.context = "al/packs"
 	t.check(mp.pack_cards().is_empty(), "castle merchant shows no packs (AV5)")
 	# packs live at traveling merchants: a fixture merchant with two pack offers
 	var pack_offers := [
-		{"id": "al_pack_s", "type": "pack", "pack": {"kind": "passive_wild", "size": "small", "quality": "common"}, "price": 8, "currency": "stones", "sold": false},
-		{"id": "al_pack_m", "type": "pack", "pack": {"kind": "passive_wild", "size": "mega", "quality": "rare"}, "price": 16, "currency": "stones", "sold": false}]
+		{"id": "al_pack_s", "type": "pack", "pack": {"kind": "tower_any", "size": "small", "quality": "common"}, "price": 8, "currency": "stones", "sold": false},
+		{"id": "al_pack_m", "type": "pack", "pack": {"kind": "tower_any", "size": "mega", "quality": "rare"}, "price": 16, "currency": "stones", "sold": false}]
 	ms.traveling["al_packs"] = {"id": "al_packs", "cell": [castle_cell.x, castle_cell.y], "discovered_wave": 0, "expires_wave": 999, "offers": pack_offers}
 	hud.open_merchant("al_packs")
 	var packs: Array = mp.pack_cards()
 	t.check(packs.size() == 2, "traveling merchant shows its packs", str(packs.size()))
 	for pack in packs:
 		var face = pack.card_face
-		t.check(face.frame.texture == preload("res://ui/style_v8.gd").tex("pack15_body_" + str(pack.pack.quality)), "pack uses the v15 layered pack body")
+		t.check(face.frame.texture == preload("res://ui/style_v8.gd").tex("rune/panel__card__normal") and face.get_node("Layers/KindIcon").texture == preload("res://ui/style_v8.gd").tex("rune/pack__pouch__" + str(pack.pack.quality)), "pack uses the Rune Language layered pack card")
 		var pick: Label = face.find_child("PickLine", true, false)
 		t.check(pick != null and pick.get_minimum_size().x <= pick.size.x + 0.5, "pick line fits its carved slot", pick.text if pick != null else "")
 		t.check(face.title_label.get_minimum_size().x <= face.title_label.size.x + 0.5, "pack name fits its plaque", face.title_label.text)
@@ -62,6 +63,7 @@ func run(g, t) -> void:
 	hud.open_merchant("castle")
 	t.context = "al/grade"
 	var rune_card = hud.shop_slots.values()[0]
-	var light: TextureRect = rune_card.visual.find_child("GradeLight", true, false)
-	t.check(light != null and light.texture == preload("res://ui/style_v8.gd").tex("slot15_glow_g1"), "shop rune shows its v15 grade light")
+	# Rün Dili kiti (Argon, 20 Kas)
+	var beads: TextureRect = rune_card.visual.find_child("GradeBeads", true, false)
+	t.check(beads != null and beads.texture == preload("res://ui/style_v8.gd").tex("rune/card__grade-beads__g1"), "shop rune shows its Rün Dili grade beads")
 	t.finish()

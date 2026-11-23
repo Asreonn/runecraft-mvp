@@ -1,0 +1,352 @@
+{
+  "version": 1,
+  "provisional": true,
+  "source": "docs/design/vn3/RuneCraft_Tuccar_Ekonomi_Tasarimi_V2.md sections 2-6 (2026-11-18); roll contract shared with docs/design/vn3/RuneCraft_Kule_Govdeleri_Kodeksi_V2.md section 9. First-pass balance numbers, not measured; calibrate against real stone income and VN2 results.",
+  "ranks": [
+    "common",
+    "uncommon",
+    "rare",
+    "epic",
+    "legendary"
+  ],
+  "grade_labels": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5"
+  ],
+  "levels": 5,
+  "kinds": {
+    "grade": {
+      "base_weights": [
+        89.0,
+        9.5,
+        1.3,
+        0.19,
+        0.01
+      ],
+      "note": "Percent-form base weights. Rune grade AND tower grade share this baseline; rank r means grade G(r+1). No hidden separate roll for either."
+    },
+    "tower_base_rarity": {
+      "base_weights": [
+        55.0,
+        28.0,
+        12.0,
+        4.5,
+        0.5
+      ],
+      "note": "Body's fixed class; a body type matching the rolled rank is chosen afterwards. Locked classes are removed via the eligible mask, never force-promoted."
+    },
+    "pack_rarity": {
+      "base_weights": [
+        60.0,
+        26.0,
+        10.0,
+        3.5,
+        0.5
+      ],
+      "note": "Pack quality/rarity label = the pack's own probability budget; q is NOT reapplied to this roll (no recursion)."
+    }
+  },
+  "background_bias": {
+    "common": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "uncommon": [
+      1.0,
+      1.1,
+      1.3,
+      1.6,
+      2.0
+    ],
+    "rare": [
+      1.0,
+      1.2,
+      1.7,
+      2.4,
+      4.0
+    ],
+    "epic": [
+      1.0,
+      1.4,
+      2.2,
+      4.0,
+      9.0
+    ],
+    "legendary": [
+      1.0,
+      1.6,
+      3.0,
+      7.0,
+      20.0
+    ]
+  },
+  "level_slope": 0.08,
+  "pack_quality": {
+    "common": {
+      "price_mult": 1.0,
+      "q": 1.0
+    },
+    "uncommon": {
+      "price_mult": 1.3,
+      "q": 1.12
+    },
+    "rare": {
+      "price_mult": 1.75,
+      "q": 1.27
+    },
+    "epic": {
+      "price_mult": 2.4,
+      "q": 1.45
+    },
+    "legendary": {
+      "price_mult": 3.3,
+      "q": 1.65
+    }
+  },
+  "pack_rarity_roll_q": 1.0,
+  "formats": [
+    {
+      "id": "2to1",
+      "n": 2,
+      "k": 1,
+      "price_mult": 1.1,
+      "min_level": 1
+    },
+    {
+      "id": "2to2",
+      "n": 2,
+      "k": 2,
+      "price_mult": 1.85,
+      "min_level": 2
+    },
+    {
+      "id": "3to1",
+      "n": 3,
+      "k": 1,
+      "price_mult": 1.35,
+      "min_level": 2
+    },
+    {
+      "id": "3to2",
+      "n": 3,
+      "k": 2,
+      "price_mult": 2.25,
+      "min_level": 3
+    },
+    {
+      "id": "4to1",
+      "n": 4,
+      "k": 1,
+      "price_mult": 1.6,
+      "min_level": 3
+    },
+    {
+      "id": "4to2",
+      "n": 4,
+      "k": 2,
+      "price_mult": 2.75,
+      "min_level": 4
+    },
+    {
+      "id": "5to1",
+      "n": 5,
+      "k": 1,
+      "price_mult": 1.9,
+      "min_level": 4
+    },
+    {
+      "id": "5to2",
+      "n": 5,
+      "k": 2,
+      "price_mult": 3.4,
+      "min_level": 5
+    }
+  ],
+  "format_frequencies_order": [
+    "2to1",
+    "2to2",
+    "3to1",
+    "3to2",
+    "4to1",
+    "4to2",
+    "5to1",
+    "5to2"
+  ],
+  "format_frequencies": {
+    "1": [
+      100,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "2": [
+      60,
+      15,
+      25,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "3": [
+      30,
+      15,
+      25,
+      15,
+      15,
+      0,
+      0,
+      0
+    ],
+    "4": [
+      20,
+      10,
+      20,
+      18,
+      12,
+      12,
+      8,
+      0
+    ],
+    "5": [
+      12,
+      8,
+      16,
+      20,
+      12,
+      15,
+      15,
+      2
+    ]
+  },
+  "unit_price": {
+    "rune": 60,
+    "tower": 100,
+    "artifact": 240
+  },
+  "tower_rarity_price_mult": [
+    1.0,
+    1.25,
+    1.65,
+    2.4,
+    3.75
+  ],
+  "grade_price_mult": [
+    1.0,
+    1.85,
+    3.4,
+    6.4,
+    12.0
+  ],
+  "assortment_modifier": {
+    "rune": 1.0,
+    "tower": 1.2,
+    "artifact": 1.0
+  },
+  "small_merchant_markup_range": [
+    1.0,
+    1.15
+  ],
+  "gambler": {
+    "risk_discount": 0.85,
+    "blank_chance": {
+      "2": 0.4,
+      "3": 0.44,
+      "4": 0.48,
+      "5": 0.52
+    },
+    "single_die": {
+      "rune": {
+        "price": 45,
+        "blank": 0.45
+      },
+      "tower": {
+        "price": 75,
+        "blank": 0.52
+      }
+    },
+    "formats": [
+      "2to1",
+      "3to1",
+      "3to2",
+      "4to1",
+      "4to2",
+      "5to1",
+      "5to2"
+    ],
+    "calibration": "VN3-4b (2026-11-19, Claude): spec start values (30/34/38/42%, die 45%) gave body gamble EV/stone up to 1.18 (player-favourable) in tools/vn3/odds_mc.py; blank chances raised so every gambler offer has EV/stone < 1 (spec: negative / controlled expected return). Provisional until real income is measured."
+  },
+  "g5": {
+    "kind": "grade",
+    "cap_per_offer": 0.005,
+    "level": 5,
+    "biome": 3,
+    "rule": "Non-gambler grade rolls: rank 4 (G5) weight is 0 unless level >= 5 and biome >= 3. When allowed, its per-offer probability is capped at cap_per_offer and the excess is redistributed to ranks 0..3 in proportion to their normalized weights. Gambler: G5 never; G4 gated separately."
+  },
+  "gambler_grade_gates": {
+    "g5": "never",
+    "g4_min_level": 4,
+    "g4_min_biome": 2
+  },
+  "stock": {
+    "1": {
+      "singles": 1,
+      "pack_slots": 1,
+      "max_format": "2to1"
+    },
+    "2": {
+      "singles": 2,
+      "pack_slots": 1,
+      "max_format": "3to1"
+    },
+    "3": {
+      "singles": 2,
+      "pack_slots": 2,
+      "max_format": "4to1"
+    },
+    "4": {
+      "singles": 3,
+      "pack_slots": 2,
+      "max_format": "5to1"
+    },
+    "5": {
+      "singles": 3,
+      "pack_slots": 3,
+      "max_format": "5to2"
+    }
+  },
+  "merchant_meta": {
+    "join_cost_stones": 150,
+    "max_active_merchants": 2,
+    "note": "Per-visit stock; no free unlimited refresh. Join cost is a provisional placeholder."
+  },
+  "formulas": {
+    "roll_weight": "w[r] = base_weights[kind][r] * background_bias[bg][r] * (1 + level_slope*(level-1)*r) * q**r * eligible[r]; q = pack_quality q, except kind=pack_rarity where q = 1",
+    "probability": "P[r] = w[r] / sum(w) over eligible ranks; empty eligible set => no offer (None), never force-promote a rank",
+    "g5_cap": "if kind==grade and not gambler and P[4] > cap_per_offer: excess = P[4]-cap; P[4] = cap; P[r in 0..3] += excess * P[r] / sum(P[0..3])",
+    "gambler_gates": "if kind==grade and gambler: w[4]=0; w[3]=0 unless level>=4 and biome>=2",
+    "price_single": "ceil(unit_price[kind] * (tower_rarity_price_mult[rarity] if tower else 1) * (grade_price_mult[rank] if kind in rune,tower else 1) * markup); rank = 0..4 = G-1",
+    "price_pack": "ceil(unit_price[kind] * format_price_mult * pack_quality price_mult * assortment_modifier[kind] * markup)",
+    "price_pack_gambler": "ceil(unit_price[kind] * format_price_mult * pack_quality price_mult * assortment_modifier[kind] * markup * risk_discount)",
+    "pack_blank": "gambler packs draw the whole-pack blank event FIRST with blank_chance[N]; blank => zero items, no refund"
+  },
+  "notes": {
+    "merchant_markup": "smallMerchantMarkup is a design parameter in [1.00, 1.15]; reference implementations default to 1.00.",
+    "artifact_grade": "Spec: artifact grade is not assumed; the grade multiplier is not applied to artifact singles.",
+    "single_die_prices": "45/75 stones are the spec's first reference prices (fixed data, not derived from the 0.85 risk-discount formula).",
+    "gambler_formats": "The gambler sells no 2->2 pack; its pack formats are listed in gambler.formats.",
+    "pack_uniqueness": "No duplicate item_id + grade inside one pack; different grades of the same item are allowed. If the unique pool cannot fill N the format is not offered.",
+    "biome": "1-based world biome index; the spec only fixes the gate 'at least the 3rd biome' for G5 and 'at least the 2nd' for gambler G4."
+  }
+}

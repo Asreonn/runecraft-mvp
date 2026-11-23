@@ -22,6 +22,9 @@ func run(g, t) -> void:
 	t.check(is_equal_approx(e.speed_factor(g.now), 0.7), "resistance halves slow magnitude")
 	e.st.clear()
 	var stun: Dictionary = {"uid":"test.stun","params":{"status":"stun","dur":2.0},"slots":{}}
+	var saturated: float = float(e.get_meta("cc_res", 0.0))
+	t.check(saturated > 0.0, "vNext: the freeze built target control saturation", str(saturated))
+	e.remove_meta("cc_res")                      # isolate the data trait from vNext control saturation
 	g.combat.apply_status(e, stun, g.combat.ctx_new(0))
 	t.check(is_equal_approx(e.stun_until - g.now, 1.0), "resistance halves stun duration")
 	Clear.clear(g)

@@ -1,0 +1,153 @@
+{
+ "date": "2026-11-22",
+ "reason": "user: mechanic icons were gone; 18 vNext abilities had only borrowed icons",
+ "files": [
+  {
+   "output": "assets/ui/icon_ab_aftershock.png",
+   "penpot_page": "02 Icons",
+   "penpot_board": "icon / ability / aftershock",
+   "export": "png scale 2 (Penpot plugin Board.export)",
+   "source_svg": "production/ui_design/icons_v8.py VNEXT_ICONS",
+   "sha256": "a9ea092551d6804d78916de569bbfc04fbe500158a2b07da55e6ee144bee8893"
+  },
+  {
+   "output": "assets/ui/icon_ab_arterial_link.png",
+   "penpot_page": "02 Icons",
+   "penpot_board": "icon / ability / arterial_link",
+   "export": "png scale 2 (Penpot plugin Board.export)",
+   "source_svg": "production/ui_design/icons_v8.py VNEXT_ICONS",
+   "sha256": "1c474ddd4a8cba6ef0e826494a51a65d1e747934fc0995d47ab5ae3940874016"
+  },
+  {
+   "output": "assets/ui/icon_ab_backflow.png",
+   "penpot_page": "02 Icons",
+   "penpot_board": "icon / ability / backflow",
+   "export": "png scale 2 (Penpot plugin Board.export)",
+   "source_svg": "production/ui_design/icons_v8.py VNEXT_ICONS",
+   "sha256": "65b32fe34d9c1a23c01a442aa4146bb34dd16f9526474026c4f6a37260153461",
+   "revised": "2026-11-22 14:55 Claude: QA claude_ui_pass1 geometry fix (edge/overlap), re-exported from Penpot 02 Icons"
+  },
+  {
+   "output": "assets/ui/icon_ab_conductive.png",
+   "penpot_page": "02 Icons",
+   "penpot_board": "icon / ability / conductive",
+   "export": "png scale 2 (Penpot plugin Board.export)",
+   "source_svg": "production/ui_design/icons_v8.py VNEXT_ICONS",
+   "sha256": "7e510ff80926b4bc879919dc6e5f13b3ca04621c214245a531e25effa5cd8b12"
+  },
+  {
+   "output": "assets/ui/icon_ab_ember_splash.png",
+   "penpot_page": "02 Icons",
+   "penpot_board": "icon / ability / ember_splash",
+   "export": "png scale 2 (Penpot plugin Board.export)",
+   "source_svg": "production/ui_design/icons_v8.py VNEXT_ICONS",
+   "sha256": "d3f11c02a26d962a4da2f24de28ec588a07e3d15188d586e525e394ec8c8ce77"
+  },
+  {
+   "output": "assets/ui/icon_ab_fork_arc.png",
+   "penpot_page": "02 Icons",
+   "penpot_board": "icon / ability / fork_arc",
+   "export": "png scale 2 (Penpot plugin Board.export)",
+   "source_svg": "production/ui_design/icons_v8.py VNEXT_ICONS",
+   "sha256": "1e6841c4f5831ae6dcb518d9b51ed52c66e2704bf50d8382ae9e58ffe37c0630"
+  },
+  {
+   "output": "assets/ui/icon_ab_fracture_line.png",
+   "penpot_page": "02 Icons",
+   "penpot_board": "icon / ability / fracture_line",
+   "export": "png scale 2 (Penpot plugin Board.export)",
+   "source_svg": "production/ui_design/icons_v8.py VNEXT_ICONS",
+   "sha256": "7e522062b339953576b6075373f23294d08ea99dd5db480f36cea0817d603032"
+  },
+  {
+   "output": "assets/ui/icon_ab_harvest.png",
+   "penpot_page": "02 Icons",
+   "penpot_board": "icon / ability / harvest",
+   "export": "png scale 2 (Penpot plugin Board.export)",
+   "source_svg": "production/ui_design/icons_v8.py VNEXT_ICONS",
+   "sha256": "f70e174a85e1d623f783e8d3dccef9564ed3d698119c298cf712915a49d683a9"
+  },
+  {
+   "output": "assets/ui/icon_ab_heat_wave.png",
+   "penpot_page": "02 Icons",
+   "penpot_board": "icon / ability / heat_wave",
+   "export": "png scale 2 (Penpot plugin Board.export)",
+   "source_svg": "production/ui_design/icons_v8.py VNEXT_ICONS",
+   "sha256": "01a3e8ca11192b94f563f85e3d085689e84fc3fa86fb29a02000449916c28766"
+  },
+  {
+   "output": "assets/ui/icon_ab_heating_crater.png",
+   "penpot_page": "02 Icons",
+   "penpot_board": "icon / ability / heating_crater",
+   "export": "png scale 2 (Penpot plugin Board.export)",
+   "source_svg": "production/ui_design/icons_v8.py VNEXT_ICONS",
+   "sha256": "392ebc8590de9b406a5686d969ee8c6bdcab83479d7f52ce411dfc8a449b3795"
+  },
+  {
+   "output": "assets/ui/icon_ab_intercept.png",
+   "penpot_page": "02 Icons",
+   "penpot_board": "icon / ability / intercept",
+   "export": "png scale 2 (Penpot plugin Board.export)",
+   "source_svg": "production/ui_design/icons_v8.py VNEXT_ICONS",
+   "sha256": "ed54b7ef98d4d8f93874d809e580f1c9e83e07968b2aaf534e570a6a412a0f5b"
+  },
+  {
+   "output": "assets/ui/icon_ab_mana_echo.png",
+   "penpot_page": "02 Icons",
+   "penpot_board": "icon / ability / mana_echo",
+   "export": "png scale 2 (Penpot plugin Board.export)",
+   "source_svg": "production/ui_design/icons_v8.py VNEXT_ICONS",
+   "sha256": "b9cdc607140fd69a9817c028d791c45ccf1f70488dd89011fe1b1224a383029a",
+   "revised": "2026-11-22 14:55 Claude: QA claude_ui_pass1 geometry fix (edge/overlap), re-exported from Penpot 02 Icons"
+  },
+  {
+   "output": "assets/ui/icon_ab_mother_hive.png",
+   "penpot_page": "02 Icons",
+   "penpot_board": "icon / ability / mother_hive",
+   "export": "png scale 2 (Penpot plugin Board.export)",
+   "source_svg": "production/ui_design/icons_v8.py VNEXT_ICONS",
+   "sha256": "d8028c3013e4a753328b03f6c32f03de14fc01ac7e347403576548f9ec0e7ab3"
+  },
+  {
+   "output": "assets/ui/icon_ab_open_wound.png",
+   "penpot_page": "02 Icons",
+   "penpot_board": "icon / ability / open_wound",
+   "export": "png scale 2 (Penpot plugin Board.export)",
+   "source_svg": "production/ui_design/icons_v8.py VNEXT_ICONS",
+   "sha256": "0727b25643e5a1f3e815c72abbde1643ca687f06e40046c22708e1d57e402cef"
+  },
+  {
+   "output": "assets/ui/icon_ab_prism.png",
+   "penpot_page": "02 Icons",
+   "penpot_board": "icon / ability / prism",
+   "export": "png scale 2 (Penpot plugin Board.export)",
+   "source_svg": "production/ui_design/icons_v8.py VNEXT_ICONS",
+   "sha256": "630239ef27ee234b3c56d62ca090934e76c8dd61f34e9a99b77e0ff2f4f79be0",
+   "revised": "2026-11-22 14:55 Claude: QA claude_ui_pass1 geometry fix (edge/overlap), re-exported from Penpot 02 Icons"
+  },
+  {
+   "output": "assets/ui/icon_ab_quake_step.png",
+   "penpot_page": "02 Icons",
+   "penpot_board": "icon / ability / quake_step",
+   "export": "png scale 2 (Penpot plugin Board.export)",
+   "source_svg": "production/ui_design/icons_v8.py VNEXT_ICONS",
+   "sha256": "462c13934f2b4ea10f8a226bad12155b09715319d3934dba0fb619a15ca3c349"
+  },
+  {
+   "output": "assets/ui/icon_ab_resistant_toxin.png",
+   "penpot_page": "02 Icons",
+   "penpot_board": "icon / ability / resistant_toxin",
+   "export": "png scale 2 (Penpot plugin Board.export)",
+   "source_svg": "production/ui_design/icons_v8.py VNEXT_ICONS",
+   "sha256": "0596df8ae6728ef2c6f2c5a17d41ac14276de8d6b32df8647bc2cf54ae4ce1f7"
+  },
+  {
+   "output": "assets/ui/icon_ab_swarm_relay.png",
+   "penpot_page": "02 Icons",
+   "penpot_board": "icon / ability / swarm_relay",
+   "export": "png scale 2 (Penpot plugin Board.export)",
+   "source_svg": "production/ui_design/icons_v8.py VNEXT_ICONS",
+   "sha256": "52ad1a5e40a5b658ca4626c754dd06d4b4ab4791e815a42e867ee2abcabf3db9"
+  }
+ ]
+}

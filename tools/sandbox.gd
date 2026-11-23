@@ -98,6 +98,14 @@ func _run() -> void:
 				if vis.explore(Vector2i(x, y)):
 					cells.append(Vector2i(x, y))
 		game.world_rt._on_revealed(cells)
+	# ST3: a Specialization build (v3 node ids) + crits, exactly as a new run builds them (game.sync_build path)
+	if exp_cfg.has("build") or exp_cfg.has("crit"):
+		var ids: Array = ["S00"] + Array(exp_cfg.get("build", []))
+		game.unlocks.spec_build = {"tree_version": 3, "profile_id": "sandbox", "oath_id": "", "active_node_ids": ids, "grace_flags": {}}
+		game.campaign.run.modifiers["crit_v1"] = bool(exp_cfg.get("crit", true))
+		game.spec_fx = load("res://scripts/meta/spec_effects.gd").from_build(game.unlocks.spec_build)
+		game.sync_build()
+		game.artifacts.sync_effects()
 	var placed := _place_towers(exp_cfg.get("towers", []))
 	var en: Dictionary = exp_cfg.get("enemies", {})
 	# "waves" mode: the game's real waves (packs, kinds, HP curve, bosses) back to back from wave `from`;
@@ -289,6 +297,8 @@ func _place_towers(list: Array) -> Array:
 			continue
 		var stones_paid: int = game.tower_cost()        # what this tower would cost a player now (grows per tower)
 		var t = game.place_tower(best, stones_paid)
+		if spec_t.has("body"):                       # ST3 telemetry: a v2 body (its own crit chance / multiplier)
+			t.configure_body(str(spec_t.body), int(spec_t.get("grade", 1)))
 		if spec_t.has("class") or spec_t.has("rarity"):
 			var cls := str(spec_t.get("class", "sharpshooter"))
 			var quality := str(spec_t.get("rarity", "common"))
@@ -315,6 +325,8 @@ func _place_towers(list: Array) -> Array:
 			quit(2)
 			return []
 		t.set_rune(node)
+		if spec_t.has("mode"):                       # Supporter (2026-11-24): "ally" | "enemy"
+			game.set_support_mode(t, str(spec_t.mode))
 		t.set_meta("stones_paid", stones_paid)
 		placed.append(t)
 	return placed

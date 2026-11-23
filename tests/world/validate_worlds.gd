@@ -1,5 +1,5 @@
 extends SceneTree
-## Independent invariant checks. Run with -- --seeds N --w W --h H.
+## Independent invariant checks. Run with -- --seeds N --w W --h H [--layout 1|2] [--spread 0|1] (2 = the v2 layout new runs use).
 const WorldGen = preload("res://scripts/world/world_gen.gd")
 const MapGen = preload("res://scripts/map_gen.gd")
 const DIRS: Array[Vector2i] = [Vector2i(0, 1), Vector2i.RIGHT, Vector2i(0, -1), Vector2i.LEFT]
@@ -11,6 +11,7 @@ var failures: Dictionary = {}
 var samples: Array[Dictionary] = []
 var assets: Dictionary = {}
 var current_seed := 0
+var max_run := 8                       # v2 layout: straights up to 11 cells (world_gen._path_v2)
 
 
 func _init() -> void:
@@ -29,18 +30,25 @@ func _run() -> void:
 	var n := 300
 	var w := 64
 	var h := 64
+	var modifiers := {}
+	var spread: bool = false
 	var args := OS.get_cmdline_user_args()
 	var i := 0
 	while i < args.size():
-		if args[i] not in ["--seeds", "--w", "--h"] or i + 1 >= args.size() or not args[i + 1].is_valid_int():
-			printerr("Expected --seeds N --w W --h H")
+		if args[i] not in ["--seeds", "--w", "--h", "--layout", "--spread"] or i + 1 >= args.size() or not args[i + 1].is_valid_int():
+			printerr("Expected --seeds N --w W --h H [--layout 1|2] [--spread 0|1]")
 			quit(2)
 			return
 		match args[i]:
 			"--seeds": n = int(args[i + 1])
 			"--w": w = int(args[i + 1])
 			"--h": h = int(args[i + 1])
+			"--spread": spread = int(args[i + 1]) == 1
+			"--layout":
+				modifiers = {"layout_v2": true} if int(args[i + 1]) == 2 else {}
+				max_run = 11 if int(args[i + 1]) == 2 else 8
 		i += 2
+	if spread: modifiers["structure_spread_v1"] = true
 	if n < 1 or w < 32 or h < 32:
 		printerr("Positive seed count and map dimensions >=32 required")
 		quit(2)
@@ -54,14 +62,14 @@ func _run() -> void:
 		current_seed = seed
 		var before := _failure_total()
 		var begin := Time.get_ticks_usec()
-		var world := WorldGen.generate(seed, w, h)
+		var world := WorldGen.generate(seed, w, h, 6, true, modifiers)
 		var ms := (Time.get_ticks_usec() - begin) / 1000.0
 		times.append(ms)
 		_check("generation", not world.is_empty())
 		_check("timing_under_400_ms", ms < 400.0)
 		if not world.is_empty():
 			_validate(world, seed, w, h)
-			_check("determinism", var_to_str(world) == var_to_str(WorldGen.generate(seed, w, h)))
+			_check("determinism", var_to_str(world) == var_to_str(WorldGen.generate(seed, w, h, 6, true, modifiers)))
 			lengths.append(world.path.size())
 			edge_counts[world.castle_edge] = int(edge_counts.get(world.castle_edge, 0)) + 1
 			var count := _components(_cells(world.river)).size()
@@ -77,7 +85,7 @@ func _run() -> void:
 		_check("old_generator_20_seeds", old.size == Vector2i(22, 14) and old.tiles.size() == 308 and old.path[0] == old.spawn and old.path[-1] == old.castle)
 		_check("old_generator_20_seeds", old.path[0].x == 0 and old.castle.x == 19 and old.buildable.size() >= 40)
 		_check("old_generator_20_seeds", _valid_route(old.path) and var_to_str(old) == var_to_str(MapGen.generate(seed, 22, 14)))
-	var report := {"requested_seeds": n, "passed_seeds": passed, "size": {"w": w, "h": h}, "apron": 6,
+	var report := {"modifiers": modifiers, "requested_seeds": n, "passed_seeds": passed, "size": {"w": w, "h": h}, "apron": 6,
 		"failure_counts": failures, "failure_samples": samples, "avg_ms": _average(times), "max_ms": times.max(),
 		"path_length": {"min": lengths.min() if not lengths.is_empty() else 0, "max": lengths.max() if not lengths.is_empty() else 0, "avg": _average(lengths)},
 		"castle_edges": edge_counts, "river_counts": river_counts, "old_generator_seeds": 20,
@@ -114,10 +122,10 @@ func _validate(m: Dictionary, seed: int, w: int, h: int) -> void:
 		if step == last_step:
 			run_length += 1
 		else:
-			_check("path_straight_runs", run_length >= 3 and run_length <= 8)
+			_check("path_straight_runs", run_length >= 3 and run_length <= max_run)
 			last_step = step
 			run_length = 1
-	_check("path_straight_runs", run_length >= 3 and run_length <= 8)
+	_check("path_straight_runs", run_length >= 3 and run_length <= max_run)
 	_check("path_length", path.size() >= ceili(2.6 * w) and path.size() <= floori(4.2 * w) and m.path_len == path.size())
 	_check("spawn_distance", Vector2(m.spawn - m.castle).length() >= 0.6 * w)
 	_check("path_world", m.path_world.size() == path.size())

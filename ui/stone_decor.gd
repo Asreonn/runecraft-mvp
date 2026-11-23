@@ -1,12 +1,6 @@
-extends Node2D
-## Seeded stone decals laid over a surface, never tiled (user, 2026-11-04):
-## - cracks on the brick buttons ("add varied cracks to the buttons, like the moss");
-## - moss in the joints between the frame bricks ("smaller, between the bricks, maybe hanging; design the vertical
-##   and the horizontal separately"): Penpot sprites rcui / moss15_h_* (top band), moss15_b_* (bottom band) and moss14_v_* (side
-##   bands), placed on the real joints of rcui / panel13_thin (ui/panel13_seams.json) mapped through the nine-slice.
-## A Node2D so containers (the wave plaque is a PanelContainer) never lay it out; it draws in its host's coordinates.
+extends RefCounted
 const UISkin := preload("res://ui/skin.gd")
-const CRACKS := ["crack13_a", "crack13_b", "crack13_c", "crack13_d"]
+## Deterministic Penpot moss layout helpers retained for their invariant tests. Runtime decoration was removed.
 ## Moss v16 (user, 2026-11-08): "use the big moss rarely, don't crowd the corners, decor is not an important piece,
 ## never repeat the same moss in one panel; left/right/bottom need moss too". Small pieces carry the look; one big
 ## Penpot piece (moss13 cushions, hanging moss14) appears on some panels only. Each sprite is used once per panel.
@@ -22,51 +16,7 @@ const BIG_CHANCE := 0.35       # share of panels that get one big piece
 const CORNER_CLEAR := 30.0     # px kept free at every corner
 const BAND := 8.0          # frame air: the stone bands start 8 px inside the 160 board (and the panel)
 
-var mode := "cracks"        # "cracks" (buttons) | "moss" (frames)
-var seed_value := 0
-var host: Control
 static var _seams: Dictionary = {}
-
-
-static func attach(target: Control, kind: String, key: String) -> Node2D:
-	var decor: Node2D = target.get_node_or_null("StoneDecor")
-	if decor == null:
-		decor = load("res://ui/stone_decor.gd").new()
-		decor.name = "StoneDecor"
-		target.add_child(decor)
-		target.resized.connect(decor.queue_redraw)
-		target.visibility_changed.connect(decor.queue_redraw)
-	decor.host = target
-	decor.mode = kind
-	decor.seed_value = abs(hash(key))
-	decor.queue_redraw()
-	return decor
-
-
-func _draw() -> void:
-	if host == null or not is_instance_valid(host):
-		return
-	var rng := RandomNumberGenerator.new()
-	rng.seed = seed_value
-	if mode == "cracks":
-		_cracks(rng, host.size)
-	else:
-		_moss(rng, host.size)
-
-
-## 1–2 hairline cracks near the button's ends (the middle carries the label).
-func _cracks(rng: RandomNumberGenerator, size: Vector2) -> void:
-	if size.x < 30.0 or size.y < 20.0:
-		return
-	for i in 1 + rng.randi() % 2:
-		var tex: Texture2D = UISkin.tex(CRACKS[rng.randi() % CRACKS.size()])
-		if tex == null:
-			continue
-		var s: Vector2 = tex.get_size() * 0.5            # 2x exports
-		var left: bool = (i == 0) == (rng.randf() < 0.5)
-		var x: float = 6.0 + rng.randf() * maxf(1.0, size.x * 0.22) if left else size.x - 6.0 - s.x - rng.randf() * maxf(1.0, size.x * 0.22)
-		var y: float = 6.0 if rng.randf() < 0.6 else size.y - 8.0 - s.y
-		draw_texture_rect(tex, Rect2(Vector2(x, y).round(), s), false, Color(1, 1, 1, 0.85))
 
 
 static func seams() -> Dictionary:
@@ -165,9 +115,3 @@ static func _shuffled(values: Array, rng: RandomNumberGenerator) -> Array:
 		out[j] = value
 	return out
 
-func _moss(_rng: RandomNumberGenerator, size: Vector2) -> void:
-	for piece in moss_layout(seed_value, size):
-		var r: Rect2 = piece.rect
-		if piece.get("flip", false):
-			r = Rect2(r.position + Vector2(r.size.x, 0.0), Vector2(-r.size.x, r.size.y))
-		draw_texture_rect(UISkin.tex(piece.sprite), r, false)

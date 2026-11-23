@@ -121,8 +121,9 @@
     "rune": {
       "grade": 1
     },
-    "passive": {
-      "tier": 1
+    "stones_quote": {
+      "tier": 1,
+      "note": "VN3-2b: replaces the removed passive reward; grants its old shop value in Mana Stones at the depth-scaled quality tier."
     },
     "body": {
       "rarity": "common"
@@ -145,7 +146,7 @@
         "weight": 20
       },
       {
-        "kind": "passive",
+        "kind": "stones_quote",
         "weight": 15
       },
       {
@@ -175,7 +176,7 @@
         "weight": 15
       },
       {
-        "kind": "passive",
+        "kind": "stones_quote",
         "weight": 10
       },
       {
@@ -259,7 +260,7 @@
           "per_depth": 0.25
         }
       },
-      "passive": {
+      "stones_quote": {
         "tier": {
           "per_map": 1.0,
           "per_camp": 0.4,
@@ -297,7 +298,7 @@
           "weight": 15
         },
         {
-          "kind": "passive",
+          "kind": "stones_quote",
           "weight": 10
         },
         {
@@ -323,7 +324,7 @@
           "weight": 15
         },
         {
-          "kind": "passive",
+          "kind": "stones_quote",
           "weight": 10
         },
         {
@@ -349,7 +350,7 @@
           "weight": 35
         },
         {
-          "kind": "passive",
+          "kind": "stones_quote",
           "weight": 20
         },
         {
@@ -379,7 +380,7 @@
           "weight": 35
         },
         {
-          "kind": "passive",
+          "kind": "stones_quote",
           "weight": 20
         },
         {
@@ -409,7 +410,7 @@
           "weight": 35
         },
         {
-          "kind": "passive",
+          "kind": "stones_quote",
           "weight": 20
         },
         {
@@ -439,7 +440,7 @@
           "weight": 30
         },
         {
-          "kind": "passive",
+          "kind": "stones_quote",
           "weight": 15
         },
         {
@@ -469,7 +470,7 @@
           "weight": 30
         },
         {
-          "kind": "passive",
+          "kind": "stones_quote",
           "weight": 15
         },
         {
@@ -499,7 +500,7 @@
           "weight": 25
         },
         {
-          "kind": "passive",
+          "kind": "stones_quote",
           "weight": 10
         },
         {
@@ -533,7 +534,7 @@
           "weight": 25
         },
         {
-          "kind": "passive",
+          "kind": "stones_quote",
           "weight": 10
         },
         {
@@ -567,7 +568,7 @@
           "weight": 25
         },
         {
-          "kind": "passive",
+          "kind": "stones_quote",
           "weight": 10
         },
         {

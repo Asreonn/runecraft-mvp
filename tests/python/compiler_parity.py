@@ -150,7 +150,26 @@ def main():
             field_failures.append(dict(recipe=recipe, python=expected, godot=actual.get(recipe)))
     (artifacts/'parity-field-failures.json').write_text(json.dumps(field_failures, indent=2))
     print(f'field compiler parity (test-only spec): {len(cases)-len(field_failures)}/{len(cases)} recipes passed')
-    return bool(failures or field_failures or picked_failures)
+    # Wind extends the approved 130 runtime matrix with 650 directed graft compiler cases.
+    wind_cases = json.loads((ROOT/'tests/fixtures/wind/parity_recipes_650.json').read_text())
+    assert len(wind_cases) == 650 and len(set(wind_cases)) == 650
+    inp.write_text(json.dumps(wind_cases))
+    out.unlink(missing_ok=True)
+    p = subprocess.run([os.environ.get('GODOT_BIN','godot'), '--headless', '--path', str(ROOT),
+                        '--script', 'res://tests/manual/compile_dump.gd', '--', str(inp), str(out)],
+                       capture_output=True, text=True, env=env, timeout=120)
+    (artifacts/'parity-wind-engine.log').write_text(p.stdout+p.stderr)
+    if p.returncode or 'SCRIPT ERROR' in p.stdout+p.stderr or not out.exists():
+        raise RuntimeError('Wind compiler dump failed; see parity-wind-engine.log')
+    actual = json.loads(out.read_text())
+    wind_failures = []
+    for recipe in wind_cases:
+        expected = resolver.compile_recipe(recipe).to_json()
+        if not equal(expected, actual.get(recipe)):
+            wind_failures.append(dict(recipe=recipe, python=expected, godot=actual.get(recipe)))
+    (artifacts/'parity-wind-failures.json').write_text(json.dumps(wind_failures, indent=2))
+    print(f'Wind directed compiler parity: {len(wind_cases)-len(wind_failures)}/{len(wind_cases)} recipes passed')
+    return bool(failures or field_failures or picked_failures or wind_failures)
 
 
 if __name__ == '__main__':

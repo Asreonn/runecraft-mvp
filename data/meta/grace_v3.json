@@ -1,0 +1,2809 @@
+{
+ "version": 3,
+ "tree": "grace",
+ "currency": "grace_points",
+ "root": "G00",
+ "source": "tools/meta/trees_v3.py",
+ "branches": [
+  "runes",
+  "towers",
+  "features",
+  "merchants",
+  "artifacts"
+ ],
+ "nodes": [
+  {
+   "id": "G00",
+   "tree": "grace",
+   "category": "core",
+   "branch": "core",
+   "sub": "",
+   "tier": 0,
+   "cost": 0,
+   "prerequisites": [],
+   "excludes": "",
+   "tags": [
+    "core"
+   ],
+   "effects": [],
+   "eligibility": {},
+   "start_open": true,
+   "ui": {
+    "name_key": "st3_G00",
+    "icon": "",
+    "pos": [
+     0.0,
+     0.0
+    ]
+   },
+   "migration_key": [
+    "D00"
+   ]
+  },
+  {
+   "id": "GR_fire",
+   "tree": "grace",
+   "category": "runes",
+   "branch": "runes",
+   "sub": "elements",
+   "tier": 1,
+   "cost": 0,
+   "prerequisites": [
+    "G00"
+   ],
+   "excludes": "",
+   "tags": [
+    "runes"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "rune_family",
+     "value": "fire"
+    }
+   ],
+   "eligibility": {},
+   "start_open": true,
+   "ui": {
+    "name_key": "st3_GR_fire",
+    "icon": "rune:fire",
+    "pos": [
+     354.1,
+     64.7
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "GR_water",
+   "tree": "grace",
+   "category": "runes",
+   "branch": "runes",
+   "sub": "elements",
+   "tier": 1,
+   "cost": 0,
+   "prerequisites": [
+    "G00"
+   ],
+   "excludes": "",
+   "tags": [
+    "runes"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "rune_family",
+     "value": "water"
+    }
+   ],
+   "eligibility": {},
+   "start_open": true,
+   "ui": {
+    "name_key": "st3_GR_water",
+    "icon": "rune:water",
+    "pos": [
+     334.8,
+     132.3
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "GR_electric",
+   "tree": "grace",
+   "category": "runes",
+   "branch": "runes",
+   "sub": "elements",
+   "tier": 1,
+   "cost": 0,
+   "prerequisites": [
+    "G00"
+   ],
+   "excludes": "",
+   "tags": [
+    "runes"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "rune_family",
+     "value": "electric"
+    }
+   ],
+   "eligibility": {},
+   "start_open": true,
+   "ui": {
+    "name_key": "st3_GR_electric",
+    "icon": "rune:electric",
+    "pos": [
+     307.7,
+     186.8
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "GR_ice",
+   "tree": "grace",
+   "category": "runes",
+   "branch": "runes",
+   "sub": "elements",
+   "tier": 1,
+   "cost": 0,
+   "prerequisites": [
+    "G00"
+   ],
+   "excludes": "",
+   "tags": [
+    "runes"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "rune_family",
+     "value": "ice"
+    }
+   ],
+   "eligibility": {},
+   "start_open": true,
+   "ui": {
+    "name_key": "st3_GR_ice",
+    "icon": "rune:ice",
+    "pos": [
+     271.8,
+     236.0
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "GR_poison",
+   "tree": "grace",
+   "category": "runes",
+   "branch": "runes",
+   "sub": "nature",
+   "tier": 2,
+   "cost": 1,
+   "prerequisites": [
+    "GR_water"
+   ],
+   "excludes": "",
+   "tags": [
+    "runes"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "rune_family",
+     "value": "poison"
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GR_poison",
+    "icon": "rune:poison",
+    "pos": [
+     511.5,
+     202.1
+    ]
+   },
+   "migration_key": [
+    "DR02"
+   ]
+  },
+  {
+   "id": "GR_stone",
+   "tree": "grace",
+   "category": "runes",
+   "branch": "runes",
+   "sub": "nature",
+   "tier": 2,
+   "cost": 1,
+   "prerequisites": [
+    "GR_poison"
+   ],
+   "excludes": "",
+   "tags": [
+    "runes"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "rune_family",
+     "value": "stone"
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GR_stone",
+    "icon": "rune:stone",
+    "pos": [
+     699.1,
+     242.5
+    ]
+   },
+   "migration_key": [
+    "DR03"
+   ]
+  },
+  {
+   "id": "GR_wind",
+   "tree": "grace",
+   "category": "runes",
+   "branch": "runes",
+   "sub": "nature",
+   "tier": 2,
+   "cost": 1,
+   "prerequisites": [
+    "GR_stone"
+   ],
+   "excludes": "",
+   "tags": [
+    "runes"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "rune_family",
+     "value": "wind"
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GR_wind",
+    "icon": "rune:wind",
+    "pos": [
+     878.6,
+     304.8
+    ]
+   },
+   "migration_key": [
+    "DR04"
+   ]
+  },
+  {
+   "id": "GR_light",
+   "tree": "grace",
+   "category": "runes",
+   "branch": "runes",
+   "sub": "spirit",
+   "tier": 2,
+   "cost": 1,
+   "prerequisites": [
+    "GR_electric"
+   ],
+   "excludes": "",
+   "tags": [
+    "runes"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "rune_family",
+     "value": "light"
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GR_light",
+    "icon": "rune:light",
+    "pos": [
+     470.2,
+     285.4
+    ]
+   },
+   "migration_key": [
+    "DR09"
+   ]
+  },
+  {
+   "id": "GR_blood",
+   "tree": "grace",
+   "category": "runes",
+   "branch": "runes",
+   "sub": "spirit",
+   "tier": 2,
+   "cost": 1,
+   "prerequisites": [
+    "GR_light"
+   ],
+   "excludes": "",
+   "tags": [
+    "runes"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "rune_family",
+     "value": "blood"
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GR_blood",
+    "icon": "rune:blood",
+    "pos": [
+     632.6,
+     384.0
+    ]
+   },
+   "migration_key": [
+    "DR05"
+   ]
+  },
+  {
+   "id": "GR_mana",
+   "tree": "grace",
+   "category": "runes",
+   "branch": "runes",
+   "sub": "spirit",
+   "tier": 2,
+   "cost": 2,
+   "prerequisites": [
+    "GR_blood"
+   ],
+   "excludes": "",
+   "tags": [
+    "runes"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "rune_family",
+     "value": "mana"
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GR_mana",
+    "icon": "rune:mana",
+    "pos": [
+     795.0,
+     482.6
+    ]
+   },
+   "migration_key": [
+    "DR23"
+   ]
+  },
+  {
+   "id": "GR_meteor",
+   "tree": "grace",
+   "category": "runes",
+   "branch": "runes",
+   "sub": "ruin",
+   "tier": 2,
+   "cost": 1,
+   "prerequisites": [
+    "GR_fire"
+   ],
+   "excludes": "",
+   "tags": [
+    "runes"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "rune_family",
+     "value": "meteor"
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GR_meteor",
+    "icon": "rune:meteor",
+    "pos": [
+     545.7,
+     68.7
+    ]
+   },
+   "migration_key": [
+    "DR06"
+   ]
+  },
+  {
+   "id": "GR_volcano",
+   "tree": "grace",
+   "category": "runes",
+   "branch": "runes",
+   "sub": "ruin",
+   "tier": 2,
+   "cost": 2,
+   "prerequisites": [
+    "GR_meteor"
+   ],
+   "excludes": "",
+   "tags": [
+    "runes"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "rune_family",
+     "value": "volcano"
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GR_volcano",
+    "icon": "rune:volcano",
+    "pos": [
+     734.2,
+     92.4
+    ]
+   },
+   "migration_key": [
+    "DR24"
+   ]
+  },
+  {
+   "id": "GR_golem",
+   "tree": "grace",
+   "category": "runes",
+   "branch": "runes",
+   "sub": "summon",
+   "tier": 2,
+   "cost": 1,
+   "prerequisites": [
+    "GR_ice"
+   ],
+   "excludes": "",
+   "tags": [
+    "runes"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "rune_family",
+     "value": "golem"
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GR_golem",
+    "icon": "rune:golem",
+    "pos": [
+     415.3,
+     360.6
+    ]
+   },
+   "migration_key": [
+    "DR10"
+   ]
+  },
+  {
+   "id": "GR_hive",
+   "tree": "grace",
+   "category": "runes",
+   "branch": "runes",
+   "sub": "summon",
+   "tier": 2,
+   "cost": 2,
+   "prerequisites": [
+    "GR_golem"
+   ],
+   "excludes": "",
+   "tags": [
+    "runes"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "rune_family",
+     "value": "hive"
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GR_hive",
+    "icon": "rune:hive",
+    "pos": [
+     558.8,
+     485.1
+    ]
+   },
+   "migration_key": [
+    "DR10"
+   ]
+  },
+  {
+   "id": "GR_G4",
+   "tree": "grace",
+   "category": "runes",
+   "branch": "runes",
+   "sub": "grades",
+   "tier": 3,
+   "cost": 2,
+   "prerequisites": [
+    "GR_poison",
+    "GR_light",
+    "GR_meteor",
+    "GR_golem"
+   ],
+   "excludes": "",
+   "tags": [
+    "runes"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "max_rune_grade",
+     "value": 4
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GR_G4",
+    "icon": "",
+    "pos": [
+     676.1,
+     300.8
+    ]
+   },
+   "migration_key": [
+    "DR13"
+   ],
+   "requirements": [
+    {
+     "stat": "new_families_used_in_combat",
+     "min": 1
+    }
+   ]
+  },
+  {
+   "id": "GR_G5",
+   "tree": "grace",
+   "category": "runes",
+   "branch": "runes",
+   "sub": "grades",
+   "tier": 4,
+   "cost": 3,
+   "prerequisites": [
+    "GR_G4"
+   ],
+   "excludes": "",
+   "tags": [
+    "runes"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "max_rune_grade",
+     "value": 5
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GR_G5",
+    "icon": "",
+    "pos": [
+     849.7,
+     378.0
+    ]
+   },
+   "migration_key": [
+    "DR14"
+   ],
+   "requirements": [
+    {
+     "stat": "families_used_in_combat",
+     "min": 3
+    },
+    {
+     "stat": "cross_family_crafts",
+     "min": 1
+    }
+   ]
+  },
+  {
+   "id": "GR_D2",
+   "tree": "grace",
+   "category": "runes",
+   "branch": "runes",
+   "sub": "grades",
+   "tier": 3,
+   "cost": 1,
+   "prerequisites": [
+    "GR_fire",
+    "GR_water",
+    "GR_electric",
+    "GR_ice"
+   ],
+   "excludes": "",
+   "tags": [
+    "runes"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "max_graft_depth",
+     "value": 2
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GR_D2",
+    "icon": "",
+    "pos": [
+     534.7,
+     128.7
+    ]
+   },
+   "migration_key": [
+    "DF03"
+   ]
+  },
+  {
+   "id": "GR_D3",
+   "tree": "grace",
+   "category": "runes",
+   "branch": "runes",
+   "sub": "grades",
+   "tier": 4,
+   "cost": 2,
+   "prerequisites": [
+    "GR_D2"
+   ],
+   "excludes": "",
+   "tags": [
+    "runes"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "max_graft_depth",
+     "value": 3
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GR_D3",
+    "icon": "",
+    "pos": [
+     719.5,
+     173.1
+    ]
+   },
+   "migration_key": [
+    "DF04"
+   ]
+  },
+  {
+   "id": "GT_hunter",
+   "tree": "grace",
+   "category": "towers",
+   "branch": "towers",
+   "sub": "start",
+   "tier": 1,
+   "cost": 0,
+   "prerequisites": [
+    "G00"
+   ],
+   "excludes": "",
+   "tags": [
+    "towers"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "body",
+     "value": "hunter"
+    }
+   ],
+   "eligibility": {},
+   "start_open": true,
+   "ui": {
+    "name_key": "st3_GT_hunter",
+    "icon": "body:hunter",
+    "pos": [
+     228.2,
+     278.4
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "GT_ricochet",
+   "tree": "grace",
+   "category": "towers",
+   "branch": "towers",
+   "sub": "start",
+   "tier": 1,
+   "cost": 0,
+   "prerequisites": [
+    "G00"
+   ],
+   "excludes": "",
+   "tags": [
+    "towers"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "body",
+     "value": "ricochet"
+    }
+   ],
+   "eligibility": {},
+   "start_open": true,
+   "ui": {
+    "name_key": "st3_GT_ricochet",
+    "icon": "body:ricochet",
+    "pos": [
+     178.0,
+     312.9
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "GT_prism",
+   "tree": "grace",
+   "category": "towers",
+   "branch": "towers",
+   "sub": "start",
+   "tier": 1,
+   "cost": 0,
+   "prerequisites": [
+    "G00"
+   ],
+   "excludes": "",
+   "tags": [
+    "towers"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "body",
+     "value": "prism"
+    }
+   ],
+   "eligibility": {},
+   "start_open": true,
+   "ui": {
+    "name_key": "st3_GT_prism",
+    "icon": "body:prism",
+    "pos": [
+     122.7,
+     338.4
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "GT_sentinel",
+   "tree": "grace",
+   "category": "towers",
+   "branch": "towers",
+   "sub": "start",
+   "tier": 1,
+   "cost": 0,
+   "prerequisites": [
+    "G00"
+   ],
+   "excludes": "",
+   "tags": [
+    "towers"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "body",
+     "value": "sentinel"
+    }
+   ],
+   "eligibility": {},
+   "start_open": true,
+   "ui": {
+    "name_key": "st3_GT_sentinel",
+    "icon": "body:sentinel",
+    "pos": [
+     63.9,
+     354.3
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "GT_piercer",
+   "tree": "grace",
+   "category": "towers",
+   "branch": "towers",
+   "sub": "precision",
+   "tier": 2,
+   "cost": 1,
+   "prerequisites": [
+    "GT_hunter"
+   ],
+   "excludes": "",
+   "tags": [
+    "towers"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "body",
+     "value": "piercer"
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GT_piercer",
+    "icon": "body:piercer",
+    "pos": [
+     348.6,
+     425.4
+    ]
+   },
+   "migration_key": [
+    "DT02"
+   ]
+  },
+  {
+   "id": "GT_rhythm",
+   "tree": "grace",
+   "category": "towers",
+   "branch": "towers",
+   "sub": "precision",
+   "tier": 2,
+   "cost": 1,
+   "prerequisites": [
+    "GT_piercer"
+   ],
+   "excludes": "",
+   "tags": [
+    "towers"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "body",
+     "value": "rhythm"
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GT_rhythm",
+    "icon": "body:rhythm",
+    "pos": [
+     492.8,
+     552.0
+    ]
+   },
+   "migration_key": [
+    "DT04"
+   ]
+  },
+  {
+   "id": "GT_trapper",
+   "tree": "grace",
+   "category": "towers",
+   "branch": "towers",
+   "sub": "control",
+   "tier": 2,
+   "cost": 1,
+   "prerequisites": [
+    "GT_sentinel"
+   ],
+   "excludes": "",
+   "tags": [
+    "towers"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "body",
+     "value": "trapper"
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GT_trapper",
+    "icon": "body:trapper",
+    "pos": [
+     97.6,
+     541.3
+    ]
+   },
+   "migration_key": [
+    "DT03"
+   ]
+  },
+  {
+   "id": "GT_current",
+   "tree": "grace",
+   "category": "towers",
+   "branch": "towers",
+   "sub": "control",
+   "tier": 2,
+   "cost": 1,
+   "prerequisites": [
+    "GT_trapper"
+   ],
+   "excludes": "",
+   "tags": [
+    "towers"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "body",
+     "value": "current"
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GT_current",
+    "icon": "body:current",
+    "pos": [
+     131.3,
+     728.3
+    ]
+   },
+   "migration_key": [
+    "DT03"
+   ]
+  },
+  {
+   "id": "GT_disruptor",
+   "tree": "grace",
+   "category": "towers",
+   "branch": "towers",
+   "sub": "control",
+   "tier": 2,
+   "cost": 2,
+   "prerequisites": [
+    "GT_current"
+   ],
+   "excludes": "",
+   "tags": [
+    "towers"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "body",
+     "value": "disruptor"
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GT_disruptor",
+    "icon": "body:disruptor",
+    "pos": [
+     165.0,
+     915.2
+    ]
+   },
+   "migration_key": [
+    "DT21"
+   ]
+  },
+  {
+   "id": "GT_marker",
+   "tree": "grace",
+   "category": "towers",
+   "branch": "towers",
+   "sub": "support",
+   "tier": 2,
+   "cost": 1,
+   "prerequisites": [
+    "GT_prism"
+   ],
+   "excludes": "",
+   "tags": [
+    "towers"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "body",
+     "value": "marker"
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GT_marker",
+    "icon": "body:marker",
+    "pos": [
+     187.4,
+     517.1
+    ]
+   },
+   "migration_key": [
+    "DT05"
+   ]
+  },
+  {
+   "id": "GT_resonance",
+   "tree": "grace",
+   "category": "towers",
+   "branch": "towers",
+   "sub": "support",
+   "tier": 2,
+   "cost": 2,
+   "prerequisites": [
+    "GT_marker"
+   ],
+   "excludes": "",
+   "tags": [
+    "towers"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "body",
+     "value": "resonance"
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GT_resonance",
+    "icon": "body:resonance",
+    "pos": [
+     252.2,
+     695.7
+    ]
+   },
+   "migration_key": [
+    "DT06"
+   ]
+  },
+  {
+   "id": "GT_bell",
+   "tree": "grace",
+   "category": "towers",
+   "branch": "towers",
+   "sub": "support",
+   "tier": 2,
+   "cost": 2,
+   "prerequisites": [
+    "GT_resonance"
+   ],
+   "excludes": "",
+   "tags": [
+    "towers"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "body",
+     "value": "bell"
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GT_bell",
+    "icon": "body:bell",
+    "pos": [
+     317.0,
+     874.3
+    ]
+   },
+   "migration_key": [
+    "DT07"
+   ]
+  },
+  {
+   "id": "GT_harvest",
+   "tree": "grace",
+   "category": "towers",
+   "branch": "towers",
+   "sub": "precision",
+   "tier": 2,
+   "cost": 1,
+   "prerequisites": [
+    "GT_ricochet"
+   ],
+   "excludes": "",
+   "tags": [
+    "towers"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "body",
+     "value": "harvest"
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GT_harvest",
+    "icon": "body:harvest",
+    "pos": [
+     271.9,
+     478.1
+    ]
+   },
+   "migration_key": [
+    "DT20"
+   ]
+  },
+  {
+   "id": "GT_LEG",
+   "tree": "grace",
+   "category": "towers",
+   "branch": "towers",
+   "sub": "rarity",
+   "tier": 3,
+   "cost": 2,
+   "prerequisites": [
+    "GT_rhythm",
+    "GT_disruptor",
+    "GT_bell",
+    "GT_harvest"
+   ],
+   "excludes": "",
+   "tags": [
+    "towers"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "rarity",
+     "value": "legendary"
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GT_LEG",
+    "icon": "",
+    "pos": [
+     365.9,
+     643.2
+    ]
+   },
+   "migration_key": [
+    "DT14"
+   ]
+  },
+  {
+   "id": "GT_executioner",
+   "tree": "grace",
+   "category": "towers",
+   "branch": "towers",
+   "sub": "rarity",
+   "tier": 4,
+   "cost": 2,
+   "prerequisites": [
+    "GT_LEG"
+   ],
+   "excludes": "",
+   "tags": [
+    "towers"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "body",
+     "value": "executioner"
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GT_executioner",
+    "icon": "body:executioner",
+    "pos": [
+     459.8,
+     808.4
+    ]
+   },
+   "migration_key": [
+    "DT14"
+   ]
+  },
+  {
+   "id": "GT_B4",
+   "tree": "grace",
+   "category": "towers",
+   "branch": "towers",
+   "sub": "grades",
+   "tier": 3,
+   "cost": 2,
+   "prerequisites": [
+    "GT_piercer",
+    "GT_trapper",
+    "GT_marker",
+    "GT_harvest"
+   ],
+   "excludes": "",
+   "tags": [
+    "towers"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "max_body_grade",
+     "value": 4
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GT_B4",
+    "icon": "",
+    "pos": [
+     444.4,
+     591.7
+    ]
+   },
+   "migration_key": [
+    "DT10"
+   ],
+   "requirements": [
+    {
+     "stat": "bodies_used_in_combat",
+     "min": 3
+    },
+    {
+     "stat": "camp_bosses_defeated",
+     "min": 3
+    }
+   ]
+  },
+  {
+   "id": "GT_B5",
+   "tree": "grace",
+   "category": "towers",
+   "branch": "towers",
+   "sub": "grades",
+   "tier": 4,
+   "cost": 3,
+   "prerequisites": [
+    "GT_B4"
+   ],
+   "excludes": "",
+   "tags": [
+    "towers"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "max_body_grade",
+     "value": 5
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GT_B5",
+    "icon": "",
+    "pos": [
+     558.5,
+     743.6
+    ]
+   },
+   "migration_key": [
+    "DT11"
+   ],
+   "requirements": [
+    {
+     "stat": "bodies_used_in_combat",
+     "min": 5
+    },
+    {
+     "stat": "camp_bosses_defeated",
+     "min": 8
+    }
+   ]
+  },
+  {
+   "id": "GT_support_core",
+   "tree": "grace",
+   "category": "towers",
+   "branch": "towers",
+   "sub": "supporter",
+   "tier": 1,
+   "cost": 1,
+   "prerequisites": [
+    "G00"
+   ],
+   "excludes": "",
+   "tags": [
+    "towers"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "body",
+     "value": "support_core"
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GT_support_core",
+    "icon": "body:support_core",
+    "pos": [
+     -39.4,
+     357.8
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "GT_support_horizon",
+   "tree": "grace",
+   "category": "towers",
+   "branch": "towers",
+   "sub": "supporter",
+   "tier": 2,
+   "cost": 1,
+   "prerequisites": [
+    "GT_support_core"
+   ],
+   "excludes": "",
+   "tags": [
+    "towers"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "body",
+     "value": "support_horizon"
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GT_support_horizon",
+    "icon": "body:support_horizon",
+    "pos": [
+     21.1,
+     549.6
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "GT_support_director",
+   "tree": "grace",
+   "category": "towers",
+   "branch": "towers",
+   "sub": "supporter",
+   "tier": 2,
+   "cost": 1,
+   "prerequisites": [
+    "GT_support_core"
+   ],
+   "excludes": "",
+   "tags": [
+    "towers"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "body",
+     "value": "support_director"
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GT_support_director",
+    "icon": "body:support_director",
+    "pos": [
+     -45.4,
+     548.1
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "GT_support_pulse",
+   "tree": "grace",
+   "category": "towers",
+   "branch": "towers",
+   "sub": "supporter",
+   "tier": 2,
+   "cost": 1,
+   "prerequisites": [
+    "GT_support_core"
+   ],
+   "excludes": "",
+   "tags": [
+    "towers"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "body",
+     "value": "support_pulse"
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GT_support_pulse",
+    "icon": "body:support_pulse",
+    "pos": [
+     -125.7,
+     535.4
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "GT_support_annulus",
+   "tree": "grace",
+   "category": "towers",
+   "branch": "towers",
+   "sub": "supporter",
+   "tier": 2,
+   "cost": 1,
+   "prerequisites": [
+    "GT_support_horizon"
+   ],
+   "excludes": "",
+   "tags": [
+    "towers"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "body",
+     "value": "support_annulus"
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GT_support_annulus",
+    "icon": "body:support_annulus",
+    "pos": [
+     28.3,
+     739.5
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "GT_support_twins",
+   "tree": "grace",
+   "category": "towers",
+   "branch": "towers",
+   "sub": "supporter",
+   "tier": 2,
+   "cost": 1,
+   "prerequisites": [
+    "GT_support_director"
+   ],
+   "excludes": "",
+   "tags": [
+    "towers"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "body",
+     "value": "support_twins"
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GT_support_twins",
+    "icon": "body:support_twins",
+    "pos": [
+     -61.1,
+     737.5
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "GT_support_accumulator",
+   "tree": "grace",
+   "category": "towers",
+   "branch": "towers",
+   "sub": "supporter",
+   "tier": 2,
+   "cost": 1,
+   "prerequisites": [
+    "GT_support_pulse"
+   ],
+   "excludes": "",
+   "tags": [
+    "towers"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "body",
+     "value": "support_accumulator"
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GT_support_accumulator",
+    "icon": "body:support_accumulator",
+    "pos": [
+     -139.3,
+     726.8
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "GT_support_resonator",
+   "tree": "grace",
+   "category": "towers",
+   "branch": "towers",
+   "sub": "supporter",
+   "tier": 2,
+   "cost": 1,
+   "prerequisites": [
+    "GT_support_pulse",
+    "GT_resonance"
+   ],
+   "excludes": "",
+   "tags": [
+    "towers"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "body",
+     "value": "support_resonator"
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GT_support_resonator",
+    "icon": "body:support_resonator",
+    "pos": [
+     -198.7,
+     712.8
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "GT_support_crossing",
+   "tree": "grace",
+   "category": "towers",
+   "branch": "towers",
+   "sub": "supporter",
+   "tier": 2,
+   "cost": 1,
+   "prerequisites": [
+    "GT_support_annulus"
+   ],
+   "excludes": "",
+   "tags": [
+    "towers"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "body",
+     "value": "support_crossing"
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GT_support_crossing",
+    "icon": "body:support_crossing",
+    "pos": [
+     35.6,
+     929.3
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "GT_support_tracker",
+   "tree": "grace",
+   "category": "towers",
+   "branch": "towers",
+   "sub": "supporter",
+   "tier": 2,
+   "cost": 1,
+   "prerequisites": [
+    "GT_support_twins"
+   ],
+   "excludes": "",
+   "tags": [
+    "towers"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "body",
+     "value": "support_tracker"
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GT_support_tracker",
+    "icon": "body:support_tracker",
+    "pos": [
+     -46.4,
+     928.8
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "GT_support_weaver",
+   "tree": "grace",
+   "category": "towers",
+   "branch": "towers",
+   "sub": "supporter",
+   "tier": 2,
+   "cost": 1,
+   "prerequisites": [
+    "GT_support_twins"
+   ],
+   "excludes": "",
+   "tags": [
+    "towers"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "body",
+     "value": "support_weaver"
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GT_support_weaver",
+    "icon": "body:support_weaver",
+    "pos": [
+     -107.1,
+     923.8
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "GT_support_sacrifice",
+   "tree": "grace",
+   "category": "towers",
+   "branch": "towers",
+   "sub": "supporter",
+   "tier": 2,
+   "cost": 2,
+   "prerequisites": [
+    "GT_support_tracker"
+   ],
+   "excludes": "",
+   "tags": [
+    "towers"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "body",
+     "value": "support_sacrifice"
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GT_support_sacrifice",
+    "icon": "body:support_sacrifice",
+    "pos": [
+     -55.9,
+     1118.6
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "GT_support_threshold",
+   "tree": "grace",
+   "category": "towers",
+   "branch": "towers",
+   "sub": "supporter",
+   "tier": 2,
+   "cost": 2,
+   "prerequisites": [
+    "GT_support_accumulator"
+   ],
+   "excludes": "",
+   "tags": [
+    "towers"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "body",
+     "value": "support_threshold"
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GT_support_threshold",
+    "icon": "body:support_threshold",
+    "pos": [
+     -175.1,
+     913.4
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "GT_support_constellation",
+   "tree": "grace",
+   "category": "towers",
+   "branch": "towers",
+   "sub": "supporter",
+   "tier": 2,
+   "cost": 2,
+   "prerequisites": [
+    "GT_support_crossing",
+    "GT_support_weaver"
+   ],
+   "excludes": "",
+   "tags": [
+    "towers"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "body",
+     "value": "support_constellation"
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GT_support_constellation",
+    "icon": "body:support_constellation",
+    "pos": [
+     42.9,
+     1119.2
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "GA_first",
+   "tree": "grace",
+   "category": "artifacts",
+   "branch": "artifacts",
+   "sub": "slots",
+   "tier": 1,
+   "cost": 1,
+   "prerequisites": [
+    "G00"
+   ],
+   "excludes": "",
+   "tags": [
+    "artifacts"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "artifacts",
+     "value": "common"
+    },
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "artifact_slots",
+     "value": 2
+    },
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "artifact_group",
+     "value": "basic"
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GA_first",
+    "icon": "",
+    "pos": [
+     -333.4,
+     135.8
+    ]
+   },
+   "migration_key": [
+    "DA01",
+    "DA02"
+   ]
+  },
+  {
+   "id": "GA_slot3",
+   "tree": "grace",
+   "category": "artifacts",
+   "branch": "artifacts",
+   "sub": "slots",
+   "tier": 2,
+   "cost": 1,
+   "prerequisites": [
+    "GA_first"
+   ],
+   "excludes": "",
+   "tags": [
+    "artifacts"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "artifact_slots",
+     "value": 3
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GA_slot3",
+    "icon": "",
+    "pos": [
+     -438.5,
+     332.0
+    ]
+   },
+   "migration_key": [
+    "DA03"
+   ]
+  },
+  {
+   "id": "GA_slot4",
+   "tree": "grace",
+   "category": "artifacts",
+   "branch": "artifacts",
+   "sub": "slots",
+   "tier": 2,
+   "cost": 1,
+   "prerequisites": [
+    "GA_slot3"
+   ],
+   "excludes": "",
+   "tags": [
+    "artifacts"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "artifact_slots",
+     "value": 4
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GA_slot4",
+    "icon": "",
+    "pos": [
+     -590.0,
+     446.7
+    ]
+   },
+   "migration_key": [
+    "DA04"
+   ]
+  },
+  {
+   "id": "GA_slot5",
+   "tree": "grace",
+   "category": "artifacts",
+   "branch": "artifacts",
+   "sub": "slots",
+   "tier": 3,
+   "cost": 1,
+   "prerequisites": [
+    "GA_slot4"
+   ],
+   "excludes": "",
+   "tags": [
+    "artifacts"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "artifact_slots",
+     "value": 5
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GA_slot5",
+    "icon": "",
+    "pos": [
+     -741.4,
+     561.4
+    ]
+   },
+   "migration_key": [
+    "DA05"
+   ]
+  },
+  {
+   "id": "GA_slot6",
+   "tree": "grace",
+   "category": "artifacts",
+   "branch": "artifacts",
+   "sub": "slots",
+   "tier": 3,
+   "cost": 2,
+   "prerequisites": [
+    "GA_slot5"
+   ],
+   "excludes": "",
+   "tags": [
+    "artifacts"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "artifact_slots",
+     "value": 6
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GA_slot6",
+    "icon": "",
+    "pos": [
+     -892.9,
+     676.1
+    ]
+   },
+   "migration_key": [
+    "DA06"
+   ]
+  },
+  {
+   "id": "GA_slot7",
+   "tree": "grace",
+   "category": "artifacts",
+   "branch": "artifacts",
+   "sub": "slots",
+   "tier": 4,
+   "cost": 2,
+   "prerequisites": [
+    "GA_slot6"
+   ],
+   "excludes": "",
+   "tags": [
+    "artifacts"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "artifact_slots",
+     "value": 7
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GA_slot7",
+    "icon": "",
+    "pos": [
+     -1044.4,
+     790.8
+    ]
+   },
+   "migration_key": [
+    "DA07"
+   ]
+  },
+  {
+   "id": "GA_slot8",
+   "tree": "grace",
+   "category": "artifacts",
+   "branch": "artifacts",
+   "sub": "slots",
+   "tier": 4,
+   "cost": 2,
+   "prerequisites": [
+    "GA_slot7"
+   ],
+   "excludes": "",
+   "tags": [
+    "artifacts"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "artifact_slots",
+     "value": 8
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GA_slot8",
+    "icon": "",
+    "pos": [
+     -1195.9,
+     905.5
+    ]
+   },
+   "migration_key": [
+    "DA08"
+   ]
+  },
+  {
+   "id": "GA_rare",
+   "tree": "grace",
+   "category": "artifacts",
+   "branch": "artifacts",
+   "sub": "rarity",
+   "tier": 2,
+   "cost": 1,
+   "prerequisites": [
+    "GA_first"
+   ],
+   "excludes": "",
+   "tags": [
+    "artifacts"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "artifact_rarity",
+     "value": "rare"
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GA_rare",
+    "icon": "",
+    "pos": [
+     -472.5,
+     281.5
+    ]
+   },
+   "migration_key": [
+    "DA14"
+   ]
+  },
+  {
+   "id": "GA_epic",
+   "tree": "grace",
+   "category": "artifacts",
+   "branch": "artifacts",
+   "sub": "rarity",
+   "tier": 3,
+   "cost": 2,
+   "prerequisites": [
+    "GA_rare"
+   ],
+   "excludes": "",
+   "tags": [
+    "artifacts"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "artifact_rarity",
+     "value": "epic"
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GA_epic",
+    "icon": "",
+    "pos": [
+     -635.8,
+     378.7
+    ]
+   },
+   "migration_key": [
+    "DA15"
+   ]
+  },
+  {
+   "id": "GA_legendary",
+   "tree": "grace",
+   "category": "artifacts",
+   "branch": "artifacts",
+   "sub": "rarity",
+   "tier": 4,
+   "cost": 3,
+   "prerequisites": [
+    "GA_epic"
+   ],
+   "excludes": "",
+   "tags": [
+    "artifacts"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "artifact_rarity",
+     "value": "legendary"
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GA_legendary",
+    "icon": "",
+    "pos": [
+     -799.0,
+     475.9
+    ]
+   },
+   "migration_key": [
+    "DA16"
+   ]
+  },
+  {
+   "id": "GA_combat",
+   "tree": "grace",
+   "category": "artifacts",
+   "branch": "artifacts",
+   "sub": "families",
+   "tier": 2,
+   "cost": 1,
+   "prerequisites": [
+    "GA_first"
+   ],
+   "excludes": "",
+   "tags": [
+    "artifacts"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "artifact_group",
+     "value": "combat"
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GA_combat",
+    "icon": "",
+    "pos": [
+     -529.2,
+     149.8
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "GA_fire",
+   "tree": "grace",
+   "category": "artifacts",
+   "branch": "artifacts",
+   "sub": "families",
+   "tier": 3,
+   "cost": 1,
+   "prerequisites": [
+    "GA_combat"
+   ],
+   "excludes": "",
+   "tags": [
+    "artifacts"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "artifact_group",
+     "value": "fire"
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GA_fire",
+    "icon": "",
+    "pos": [
+     -669.3,
+     315.6
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "GA_chain",
+   "tree": "grace",
+   "category": "artifacts",
+   "branch": "artifacts",
+   "sub": "families",
+   "tier": 3,
+   "cost": 1,
+   "prerequisites": [
+    "GA_combat"
+   ],
+   "excludes": "",
+   "tags": [
+    "artifacts"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "artifact_group",
+     "value": "chain"
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GA_chain",
+    "icon": "",
+    "pos": [
+     -693.0,
+     259.4
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "GA_poison",
+   "tree": "grace",
+   "category": "artifacts",
+   "branch": "artifacts",
+   "sub": "families",
+   "tier": 3,
+   "cost": 1,
+   "prerequisites": [
+    "GA_combat"
+   ],
+   "excludes": "",
+   "tags": [
+    "artifacts"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "artifact_group",
+     "value": "poison"
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GA_poison",
+    "icon": "",
+    "pos": [
+     -712.0,
+     201.5
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "GA_graft",
+   "tree": "grace",
+   "category": "artifacts",
+   "branch": "artifacts",
+   "sub": "families",
+   "tier": 3,
+   "cost": 1,
+   "prerequisites": [
+    "GA_combat"
+   ],
+   "excludes": "",
+   "tags": [
+    "artifacts"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "artifact_group",
+     "value": "graft"
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GA_graft",
+    "icon": "",
+    "pos": [
+     -726.2,
+     142.2
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "GA_tower",
+   "tree": "grace",
+   "category": "artifacts",
+   "branch": "artifacts",
+   "sub": "families",
+   "tier": 3,
+   "cost": 1,
+   "prerequisites": [
+    "GA_combat"
+   ],
+   "excludes": "",
+   "tags": [
+    "artifacts"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "artifact_group",
+     "value": "tower"
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GA_tower",
+    "icon": "",
+    "pos": [
+     -735.4,
+     82.0
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "GM_rune_trader",
+   "tree": "grace",
+   "category": "merchants",
+   "branch": "merchants",
+   "sub": "types",
+   "tier": 1,
+   "cost": 0,
+   "prerequisites": [
+    "G00"
+   ],
+   "excludes": "",
+   "tags": [
+    "merchants"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "merchant",
+     "value": "rune_trader"
+    }
+   ],
+   "eligibility": {},
+   "start_open": true,
+   "ui": {
+    "name_key": "st3_GM_rune_trader",
+    "icon": "",
+    "pos": [
+     -232.2,
+     275.1
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "GM_tower_architect",
+   "tree": "grace",
+   "category": "merchants",
+   "branch": "merchants",
+   "sub": "types",
+   "tier": 2,
+   "cost": 1,
+   "prerequisites": [
+    "GM_rune_trader"
+   ],
+   "excludes": "",
+   "tags": [
+    "merchants"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "merchant",
+     "value": "tower_architect"
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GM_tower_architect",
+    "icon": "",
+    "pos": [
+     -306.1,
+     457.0
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "GM_gambler",
+   "tree": "grace",
+   "category": "merchants",
+   "branch": "merchants",
+   "sub": "types",
+   "tier": 2,
+   "cost": 1,
+   "prerequisites": [
+    "GM_rune_trader"
+   ],
+   "excludes": "",
+   "tags": [
+    "merchants"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "merchant",
+     "value": "gambler"
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GM_gambler",
+    "icon": "",
+    "pos": [
+     -354.8,
+     420.3
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "GM_relic_dealer",
+   "tree": "grace",
+   "category": "merchants",
+   "branch": "merchants",
+   "sub": "types",
+   "tier": 3,
+   "cost": 1,
+   "prerequisites": [
+    "GM_tower_architect",
+    "GM_gambler"
+   ],
+   "excludes": "",
+   "tags": [
+    "merchants"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "merchant",
+     "value": "relic_dealer"
+    },
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "flag",
+     "value": "merchant_relic_dealer"
+    }
+   ],
+   "eligibility": {
+    "requires_grace": "GA_first"
+   },
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GM_relic_dealer",
+    "icon": "",
+    "pos": [
+     -411.8,
+     614.8
+    ]
+   },
+   "migration_key": [
+    "DM08"
+   ]
+  },
+  {
+   "id": "GM_host1",
+   "tree": "grace",
+   "category": "merchants",
+   "branch": "merchants",
+   "sub": "base",
+   "tier": 2,
+   "cost": 1,
+   "prerequisites": [
+    "GM_rune_trader"
+   ],
+   "excludes": "",
+   "tags": [
+    "merchants"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "merchant_hosts",
+     "value": 1
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GM_host1",
+    "icon": "",
+    "pos": [
+     -399.1,
+     378.5
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "GM_host2",
+   "tree": "grace",
+   "category": "merchants",
+   "branch": "merchants",
+   "sub": "base",
+   "tier": 3,
+   "cost": 2,
+   "prerequisites": [
+    "GM_host1"
+   ],
+   "excludes": "",
+   "tags": [
+    "merchants"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "merchant_hosts",
+     "value": 2
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GM_host2",
+    "icon": "",
+    "pos": [
+     -536.9,
+     509.2
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "GF_targeting",
+   "tree": "grace",
+   "category": "features",
+   "branch": "features",
+   "sub": "play",
+   "tier": 1,
+   "cost": 1,
+   "prerequisites": [
+    "G00"
+   ],
+   "excludes": "",
+   "tags": [
+    "features"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "feature",
+     "value": "targeting"
+    },
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "flag",
+     "value": "targeting_policies"
+    },
+    {
+     "stat": "effect_flag",
+     "kind": "flag",
+     "value": "target.run_default",
+     "params": {}
+    },
+    {
+     "stat": "effect_flag",
+     "kind": "flag",
+     "value": "target.bulk_change",
+     "params": {}
+    },
+    {
+     "stat": "effect_flag",
+     "kind": "flag",
+     "value": "target.poison_modes",
+     "params": {}
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GF_targeting",
+    "icon": "",
+    "pos": [
+     -148.1,
+     328.1
+    ]
+   },
+   "migration_key": [
+    "DT15"
+   ]
+  },
+  {
+   "id": "GF_reroll",
+   "tree": "grace",
+   "category": "features",
+   "branch": "features",
+   "sub": "play",
+   "tier": 2,
+   "cost": 1,
+   "prerequisites": [
+    "GF_targeting",
+    "GM_tower_architect"
+   ],
+   "excludes": "",
+   "tags": [
+    "features"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "feature",
+     "value": "shop_reroll"
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GF_reroll",
+    "icon": "",
+    "pos": [
+     -198.1,
+     513.1
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "GF_speed5",
+   "tree": "grace",
+   "category": "features",
+   "branch": "features",
+   "sub": "play",
+   "tier": 2,
+   "cost": 1,
+   "prerequisites": [
+    "GF_targeting"
+   ],
+   "excludes": "",
+   "tags": [
+    "features"
+   ],
+   "effects": [
+    {
+     "stat": "unlock",
+     "kind": "unlock",
+     "category": "feature",
+     "value": "speed5"
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_GF_speed5",
+    "icon": "",
+    "pos": [
+     -253.6,
+     488.0
+    ]
+   },
+   "migration_key": []
+  }
+ ]
+}

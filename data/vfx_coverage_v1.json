@@ -3,71 +3,1000 @@
   "version": 1,
   "doc": "Mechanic -> VFX route map. tests/test_vfx_system.gd checks that every rune ability, status, enemy kind and tower class in the shipped data has a row; tools/vfx_coverage_matrix.py renders docs/VFX_COVERAGE_MATRIX.md from it. 'hooks' are the scripts/vfx.gd entry points (or vfx_monitor observations) that draw the mechanic; 'layers' are the data/vfx_styles_v1.json recipes they play; 'source' is where the mechanic fires.",
   "abilities": {
-    "fire_hit":         {"source": "scripts/tower.gd _fire -> scripts/combat.gd deal", "trigger": "projectile_hit", "hooks": ["projectile", "_arrive", "damage_number accent"], "layers": ["fire.head", "fire.wake", "fire.muzzle", "fire.impact"], "status": "implemented"},
-    "burn":             {"source": "scripts/combat.gd apply_status burn / tick_statuses", "trigger": "dot_tick", "hooks": ["monitor status burn", "tick", "death ash"], "layers": ["fire.status", "fire.onset", "deaths.ash"], "status": "implemented"},
-    "fire_trail":       {"source": "scripts/combat.gd _burn_drop_trail / make_field", "trigger": "field", "hooks": ["field_start", "monitor field ambience", "field_end"], "layers": ["shaders/field_blob", "fire.field"], "status": "implemented"},
-    "ice_hit":          {"source": "scripts/tower.gd _fire", "trigger": "projectile_hit", "hooks": ["projectile", "_arrive"], "layers": ["ice.head crystal", "ice.wake", "ice.impact"], "status": "implemented"},
-    "chill":            {"source": "scripts/combat.gd apply_status slow", "trigger": "status_apply", "hooks": ["monitor status slow"], "layers": ["ice.status", "ice.onset"], "status": "implemented"},
-    "freeze":           {"source": "scripts/combat.gd apply_status cold -> freeze", "trigger": "threshold", "hooks": ["monitor status cold", "freeze shell", "thaw shards", "death shatter"], "layers": ["ice.status", "energy mode 5", "deaths.shatter"], "status": "implemented"},
-    "ice_shards":       {"source": "scripts/combat.gd kill (frozen-death shards)", "trigger": "retarget", "hooks": ["shard", "_arrive"], "layers": ["crystal mover", "ice.impact"], "status": "implemented"},
-    "frost_nova":       {"source": "scripts/combat.gd apply_status cold nova_r", "trigger": "impact_area", "hooks": ["area"], "layers": ["ice.area (frost decal, shock, crystal spikes, snow, mist)"], "status": "implemented"},
-    "electric_hit":     {"source": "scripts/tower.gd _fire", "trigger": "projectile_hit", "hooks": ["projectile", "_arrive"], "layers": ["electric.head", "electric.wake crackle", "electric.impact"], "status": "implemented"},
-    "chain":            {"source": "scripts/combat.gd propagate ChainTransfer", "trigger": "retarget", "hooks": ["link (bolt: strands + forks)", "chain contact"], "layers": ["ribbon mode 3", "electric.chain.contact"], "status": "implemented"},
-    "overload":         {"source": "scripts/combat.gd apply_status charge threshold", "trigger": "threshold", "hooks": ["monitor status charge", "burst electric"], "layers": ["electric.status", "electric.impact + shock decal"], "status": "implemented"},
-    "poison_tick":      {"source": "scripts/combat.gd tick_statuses poison", "trigger": "dot_tick", "hooks": ["projectile (lobbed glob)", "monitor status poison", "tick", "death melt"], "layers": ["poison.head", "poison.status (stack rate)", "deaths.melt"], "status": "implemented"},
-    "toxic_stack":      {"source": "scripts/combat.gd apply_status poison threshold", "trigger": "threshold", "hooks": ["monitor status poison stack_rate", "sub-slot events draw their own families"], "layers": ["poison.status"], "status": "implemented"},
-    "heal_suppression": {"source": "scripts/enemy_support.gd heal_suppression", "trigger": "heal", "hooks": ["monitor support cast -> suppressed fizzle on poisoned allies"], "layers": ["events.support_suppressed"], "status": "implemented"},
-    "contagion":        {"source": "scripts/combat.gd kill poison contagion", "trigger": "death", "hooks": ["link 'bulaşma' (organic arc)"], "layers": ["ribbon mode 4", "poison.onset"], "status": "implemented"},
-    "water_hit":        {"source": "scripts/tower.gd _fire", "trigger": "projectile_hit", "hooks": ["projectile", "_arrive"], "layers": ["water.head", "water.wake drops", "water.impact ripples"], "status": "implemented"},
-    "wet":              {"source": "scripts/combat.gd apply_status wet; wet douses burn -> puff", "trigger": "status_apply", "hooks": ["monitor status wet", "puff (steam)"], "layers": ["water.status", "water.onset"], "status": "implemented"},
-    "push":             {"source": "scripts/combat.gd push", "trigger": "forced_move", "hooks": ["push"], "layers": ["water.push (spray + wave decal)"], "status": "implemented"},
-    "wave":             {"source": "scripts/combat.gd propagate AreaImpact (water)", "trigger": "impact_area", "hooks": ["area"], "layers": ["water.area (ripples, rising band, spray, wet splat)"], "status": "implemented"},
-    "stone_hit":        {"source": "scripts/tower.gd _fire", "trigger": "projectile_hit", "hooks": ["projectile (lobbed lit rock)", "_arrive"], "layers": ["physical.head rock", "physical.wake dust", "physical.impact"], "status": "implemented"},
-    "armor_shred":      {"source": "scripts/combat.gd apply_status shred", "trigger": "status_apply", "hooks": ["monitor status shred"], "layers": ["physical.status chips", "physical.onset"], "status": "implemented"},
-    "fragments":        {"source": "scripts/combat.gd propagate SpawnFragments", "trigger": "retarget", "hooks": ["shard (rock)"], "layers": ["rock mover", "physical.impact"], "status": "implemented"},
-    "concussion":       {"source": "scripts/combat.gd apply_status stun", "trigger": "status_apply", "hooks": ["stun", "monitor stars"], "layers": ["star flash", "orbiting star motes"], "status": "implemented"},
-    "light_beam":       {"source": "scripts/tower.gd _fire (kind beam)", "trigger": "projectile_hit", "hooks": ["beam"], "layers": ["ribbon mode 9", "light.impact"], "status": "implemented"},
-    "dazzle":           {"source": "scripts/combat.gd apply_status blind", "trigger": "status_apply", "hooks": ["monitor status blind"], "layers": ["light.status", "light.onset"], "status": "implemented"},
-    "pierce":           {"source": "scripts/combat.gd propagate Pierce", "trigger": "retarget", "hooks": ["link 'ışın deler' (beam)"], "layers": ["ribbon mode 9", "light.impact"], "status": "implemented"},
-    "illuminate":       {"source": "scripts/combat.gd apply_status lit", "trigger": "status_apply", "hooks": ["monitor status lit"], "layers": ["light.status"], "status": "implemented"},
-    "bleed":            {"source": "scripts/combat.gd move (bleed per tile)", "trigger": "movement", "hooks": ["projectile (lobbed)", "monitor status bleed", "tick blood", "death blood"], "layers": ["blood.head", "blood.status", "deaths.blood"], "status": "implemented"},
-    "intensity":        {"source": "scripts/combat.gd apply_status bleed threshold", "trigger": "threshold", "hooks": ["monitor status bleed stack_rate"], "layers": ["blood.status"], "status": "implemented"},
-    "rupture":          {"source": "scripts/combat.gd apply_status bleed rupture", "trigger": "impact_hit", "hooks": ["burst blood"], "layers": ["blood.impact + shock decal"], "status": "implemented"},
-    "meteor_strike":    {"source": "scripts/tower.gd _meteor / scripts/minis.gd", "trigger": "impact_hit", "hooks": ["meteor (telegraph + rock + trail)", "_arrive meteor landing"], "layers": ["ground telegraph", "impact.area at 0.9"], "status": "implemented"},
-    "meteor_area":      {"source": "scripts/combat.gd propagate AreaImpact", "trigger": "impact_area", "hooks": ["area"], "layers": ["impact.area (dome, shock, cracks, scorch, debris, dust)"], "status": "implemented"},
-    "meteor_fragments": {"source": "scripts/combat.gd propagate SpawnFragments", "trigger": "retarget", "hooks": ["shard (rock)"], "layers": ["rock mover", "impact.impact"], "status": "implemented"},
-    "meteor_shower":    {"source": "scripts/combat.gd propagate MultiImpact", "trigger": "impact_hit", "hooks": ["mini_meteor"], "layers": ["impact.area at 0.45"], "status": "implemented"},
-    "lava_blob":        {"source": "scripts/tower.gd _volcano / scripts/minis.gd", "trigger": "entity_attack", "hooks": ["summon volcano", "eruption", "lava_blob mover", "_arrive blob"], "layers": ["events.summon", "lava.eruption", "lava.wake", "lava.impact"], "status": "implemented"},
-    "splash":           {"source": "scripts/combat.gd propagate AreaImpact (lava)", "trigger": "impact_area", "hooks": ["area"], "layers": ["lava.area"], "status": "implemented"},
-    "wide_eruption":    {"source": "scripts/tower.gd _volcano extra blobs", "trigger": "entity_attack", "hooks": ["lava_blob mover per extra blob"], "layers": ["lava.wake", "lava.impact"], "status": "implemented"},
-    "lava_pool":        {"source": "scripts/combat.gd make_field lava_pool", "trigger": "field", "hooks": ["field_start", "monitor field ambience"], "layers": ["shaders/field_blob", "lava.field bubbles + smoke"], "status": "implemented"},
-    "golem_punch":      {"source": "scripts/tower.gd _golem / scripts/minis.gd", "trigger": "entity_attack", "hooks": ["summon golem", "punch", "damage_number accent"], "layers": ["events.summon", "events.punch"], "status": "implemented"},
-    "stone_skin":       {"source": "scripts/golem_defense.gd step", "trigger": "defense", "hooks": ["summon_health (hit) -> golem_hurt"], "layers": ["events.golem_hurt", "emission flash"], "status": "implemented"},
-    "ground_slam":      {"source": "scripts/tower.gd _golem slam / scripts/minis.gd", "trigger": "impact_area", "hooks": ["area physical"], "layers": ["physical.area (glowing cracks, dust ring, debris, dust)"], "status": "implemented"},
-    "beetle_bite":      {"source": "scripts/tower.gd _hive", "trigger": "entity_attack", "hooks": ["summon hive / bug", "damage_number accent"], "layers": ["events.summon", "physical.impact accent"], "status": "implemented"},
-    "brood":            {"source": "scripts/tower.gd _spawn_beetle (brood)", "trigger": "spawn", "hooks": ["summon bug sparkle"], "layers": ["small glow burst"], "status": "implemented"},
-    "swarm_focus":      {"source": "scripts/tower.gd _hive focus", "trigger": "mark", "hooks": ["focus (gem + reticle)"], "layers": ["aura shader reticle"], "status": "implemented"},
-    "mana_siphon":      {"source": "scripts/tower.gd _fire; scripts/combat.gd _resolve_converters", "trigger": "projectile_hit", "hooks": ["projectile (corkscrew)", "_arrive", "economy float text (unchanged)"], "layers": ["arcane.head + orbit motes", "arcane.wake glyphs", "arcane.impact"], "status": "implemented"},
-    "mana_mark":        {"source": "scripts/combat.gd apply_status mana_mark", "trigger": "status_apply", "hooks": ["mark (true-radius ring + gem)", "monitor status mana_mark"], "layers": ["energy arcane", "arcane.status glyphs"], "status": "implemented"},
-    "crystallize":      {"source": "scripts/combat.gd kill mana crystal", "trigger": "death", "hooks": ["death (crystal layer when a crystal mark is on the corpse)"], "layers": ["deaths.crystal"], "status": "implemented"}
+    "fire_hit": {
+      "source": "scripts/tower.gd _fire -> scripts/combat.gd deal",
+      "trigger": "projectile_hit",
+      "hooks": [
+        "projectile",
+        "_arrive",
+        "damage_number accent"
+      ],
+      "layers": [
+        "fire.head",
+        "fire.wake",
+        "fire.muzzle",
+        "fire.impact"
+      ],
+      "status": "implemented"
+    },
+    "burn": {
+      "source": "scripts/combat.gd apply_status burn / tick_statuses",
+      "trigger": "dot_tick",
+      "hooks": [
+        "monitor status burn",
+        "tick",
+        "death ash"
+      ],
+      "layers": [
+        "fire.status",
+        "fire.onset",
+        "deaths.ash"
+      ],
+      "status": "implemented"
+    },
+    "fire_trail": {
+      "source": "scripts/combat.gd _burn_drop_trail / make_field",
+      "trigger": "field",
+      "hooks": [
+        "field_start",
+        "monitor field ambience",
+        "field_end"
+      ],
+      "layers": [
+        "shaders/field_blob",
+        "fire.field"
+      ],
+      "status": "implemented"
+    },
+    "ice_hit": {
+      "source": "scripts/tower.gd _fire",
+      "trigger": "projectile_hit",
+      "hooks": [
+        "projectile",
+        "_arrive"
+      ],
+      "layers": [
+        "ice.head crystal",
+        "ice.wake",
+        "ice.impact"
+      ],
+      "status": "implemented"
+    },
+    "chill": {
+      "source": "scripts/combat.gd apply_status slow",
+      "trigger": "status_apply",
+      "hooks": [
+        "monitor status slow"
+      ],
+      "layers": [
+        "ice.status",
+        "ice.onset"
+      ],
+      "status": "implemented"
+    },
+    "freeze": {
+      "source": "scripts/combat.gd apply_status cold -> freeze",
+      "trigger": "threshold",
+      "hooks": [
+        "monitor status cold",
+        "freeze shell",
+        "thaw shards",
+        "death shatter"
+      ],
+      "layers": [
+        "ice.status",
+        "energy mode 5",
+        "deaths.shatter"
+      ],
+      "status": "implemented"
+    },
+    "ice_shards": {
+      "source": "scripts/combat.gd kill (frozen-death shards)",
+      "trigger": "retarget",
+      "hooks": [
+        "shard",
+        "_arrive"
+      ],
+      "layers": [
+        "crystal mover",
+        "ice.impact"
+      ],
+      "status": "implemented"
+    },
+    "frost_nova": {
+      "source": "scripts/combat.gd apply_status cold nova_r",
+      "trigger": "impact_area",
+      "hooks": [
+        "area"
+      ],
+      "layers": [
+        "ice.area (frost decal, shock, crystal spikes, snow, mist)"
+      ],
+      "status": "implemented"
+    },
+    "electric_hit": {
+      "source": "scripts/tower.gd _fire",
+      "trigger": "projectile_hit",
+      "hooks": [
+        "projectile",
+        "_arrive"
+      ],
+      "layers": [
+        "electric.head",
+        "electric.wake crackle",
+        "electric.impact"
+      ],
+      "status": "implemented"
+    },
+    "chain": {
+      "source": "scripts/combat.gd propagate ChainTransfer",
+      "trigger": "retarget",
+      "hooks": [
+        "link (bolt: strands + forks)",
+        "chain contact"
+      ],
+      "layers": [
+        "ribbon mode 3",
+        "electric.chain.contact"
+      ],
+      "status": "implemented"
+    },
+    "overload": {
+      "source": "scripts/combat.gd apply_status charge threshold",
+      "trigger": "threshold",
+      "hooks": [
+        "monitor status charge",
+        "burst electric"
+      ],
+      "layers": [
+        "electric.status",
+        "electric.impact + shock decal"
+      ],
+      "status": "implemented"
+    },
+    "poison_tick": {
+      "source": "scripts/combat.gd tick_statuses poison",
+      "trigger": "dot_tick",
+      "hooks": [
+        "projectile (lobbed glob)",
+        "monitor status poison",
+        "tick",
+        "death melt"
+      ],
+      "layers": [
+        "poison.head",
+        "poison.status (stack rate)",
+        "deaths.melt"
+      ],
+      "status": "implemented"
+    },
+    "toxic_stack": {
+      "source": "scripts/combat.gd apply_status poison threshold",
+      "trigger": "threshold",
+      "hooks": [
+        "monitor status poison stack_rate",
+        "sub-slot events draw their own families"
+      ],
+      "layers": [
+        "poison.status"
+      ],
+      "status": "implemented"
+    },
+    "heal_suppression": {
+      "source": "scripts/enemy_support.gd heal_suppression",
+      "trigger": "heal",
+      "hooks": [
+        "monitor support cast -> suppressed fizzle on poisoned allies"
+      ],
+      "layers": [
+        "events.support_suppressed"
+      ],
+      "status": "implemented"
+    },
+    "contagion": {
+      "source": "scripts/combat.gd kill poison contagion",
+      "trigger": "death",
+      "hooks": [
+        "link 'bulaşma' (organic arc)"
+      ],
+      "layers": [
+        "ribbon mode 4",
+        "poison.onset"
+      ],
+      "status": "implemented"
+    },
+    "water_hit": {
+      "source": "scripts/tower.gd _fire",
+      "trigger": "projectile_hit",
+      "hooks": [
+        "projectile",
+        "_arrive"
+      ],
+      "layers": [
+        "water.head",
+        "water.wake drops",
+        "water.impact ripples"
+      ],
+      "status": "implemented"
+    },
+    "wet": {
+      "source": "scripts/combat.gd apply_status wet; wet douses burn -> puff",
+      "trigger": "status_apply",
+      "hooks": [
+        "monitor status wet",
+        "puff (steam)"
+      ],
+      "layers": [
+        "water.status",
+        "water.onset"
+      ],
+      "status": "implemented"
+    },
+    "push": {
+      "source": "scripts/combat.gd push",
+      "trigger": "forced_move",
+      "hooks": [
+        "push"
+      ],
+      "layers": [
+        "water.push (spray + wave decal)"
+      ],
+      "status": "implemented"
+    },
+    "wave": {
+      "source": "scripts/combat.gd propagate AreaImpact (water)",
+      "trigger": "impact_area",
+      "hooks": [
+        "area"
+      ],
+      "layers": [
+        "water.area (ripples, rising band, spray, wet splat)"
+      ],
+      "status": "implemented"
+    },
+    "stone_hit": {
+      "source": "scripts/tower.gd _fire",
+      "trigger": "projectile_hit",
+      "hooks": [
+        "projectile (lobbed lit rock)",
+        "_arrive"
+      ],
+      "layers": [
+        "physical.head rock",
+        "physical.wake dust",
+        "physical.impact"
+      ],
+      "status": "implemented"
+    },
+    "armor_shred": {
+      "source": "scripts/combat.gd apply_status shred",
+      "trigger": "status_apply",
+      "hooks": [
+        "monitor status shred"
+      ],
+      "layers": [
+        "physical.status chips",
+        "physical.onset"
+      ],
+      "status": "implemented"
+    },
+    "fragments": {
+      "source": "scripts/combat.gd propagate SpawnFragments",
+      "trigger": "retarget",
+      "hooks": [
+        "shard (rock)"
+      ],
+      "layers": [
+        "rock mover",
+        "physical.impact"
+      ],
+      "status": "implemented"
+    },
+    "concussion": {
+      "source": "scripts/combat.gd apply_status stun",
+      "trigger": "status_apply",
+      "hooks": [
+        "stun",
+        "monitor stars"
+      ],
+      "layers": [
+        "star flash",
+        "orbiting star motes"
+      ],
+      "status": "implemented"
+    },
+    "light_beam": {
+      "source": "scripts/tower.gd _fire (kind beam)",
+      "trigger": "projectile_hit",
+      "hooks": [
+        "beam"
+      ],
+      "layers": [
+        "ribbon mode 9",
+        "light.impact"
+      ],
+      "status": "implemented"
+    },
+    "dazzle": {
+      "source": "scripts/combat.gd apply_status blind",
+      "trigger": "status_apply",
+      "hooks": [
+        "monitor status blind"
+      ],
+      "layers": [
+        "light.status",
+        "light.onset"
+      ],
+      "status": "implemented"
+    },
+    "pierce": {
+      "source": "scripts/combat.gd propagate Pierce",
+      "trigger": "retarget",
+      "hooks": [
+        "link 'ışın deler' (beam)"
+      ],
+      "layers": [
+        "ribbon mode 9",
+        "light.impact"
+      ],
+      "status": "implemented"
+    },
+    "illuminate": {
+      "source": "scripts/combat.gd apply_status lit",
+      "trigger": "status_apply",
+      "hooks": [
+        "monitor status lit"
+      ],
+      "layers": [
+        "light.status"
+      ],
+      "status": "implemented"
+    },
+    "bleed": {
+      "source": "scripts/combat.gd move (bleed per tile)",
+      "trigger": "movement",
+      "hooks": [
+        "projectile (lobbed)",
+        "monitor status bleed",
+        "tick blood",
+        "death blood"
+      ],
+      "layers": [
+        "blood.head",
+        "blood.status",
+        "deaths.blood"
+      ],
+      "status": "implemented"
+    },
+    "intensity": {
+      "source": "scripts/combat.gd apply_status bleed threshold",
+      "trigger": "threshold",
+      "hooks": [
+        "monitor status bleed stack_rate"
+      ],
+      "layers": [
+        "blood.status"
+      ],
+      "status": "implemented"
+    },
+    "rupture": {
+      "source": "scripts/combat.gd apply_status bleed rupture",
+      "trigger": "impact_hit",
+      "hooks": [
+        "burst blood"
+      ],
+      "layers": [
+        "blood.impact + shock decal"
+      ],
+      "status": "implemented"
+    },
+    "meteor_strike": {
+      "source": "scripts/tower.gd _meteor / scripts/minis.gd",
+      "trigger": "impact_hit",
+      "hooks": [
+        "meteor (telegraph + rock + trail)",
+        "_arrive meteor landing"
+      ],
+      "layers": [
+        "ground telegraph",
+        "impact.area at 0.9"
+      ],
+      "status": "implemented"
+    },
+    "meteor_area": {
+      "source": "scripts/combat.gd propagate AreaImpact",
+      "trigger": "impact_area",
+      "hooks": [
+        "area"
+      ],
+      "layers": [
+        "impact.area (dome, shock, cracks, scorch, debris, dust)"
+      ],
+      "status": "implemented"
+    },
+    "meteor_fragments": {
+      "source": "scripts/combat.gd propagate SpawnFragments",
+      "trigger": "retarget",
+      "hooks": [
+        "shard (rock)"
+      ],
+      "layers": [
+        "rock mover",
+        "impact.impact"
+      ],
+      "status": "implemented"
+    },
+    "meteor_shower": {
+      "source": "scripts/combat.gd propagate MultiImpact",
+      "trigger": "impact_hit",
+      "hooks": [
+        "mini_meteor"
+      ],
+      "layers": [
+        "impact.area at 0.45"
+      ],
+      "status": "implemented"
+    },
+    "lava_blob": {
+      "source": "scripts/tower.gd _volcano / scripts/minis.gd",
+      "trigger": "entity_attack",
+      "hooks": [
+        "summon volcano",
+        "eruption",
+        "lava_blob mover",
+        "_arrive blob"
+      ],
+      "layers": [
+        "events.summon",
+        "lava.eruption",
+        "lava.wake",
+        "lava.impact"
+      ],
+      "status": "implemented"
+    },
+    "splash": {
+      "source": "scripts/combat.gd propagate AreaImpact (lava)",
+      "trigger": "impact_area",
+      "hooks": [
+        "area"
+      ],
+      "layers": [
+        "lava.area"
+      ],
+      "status": "implemented"
+    },
+    "wide_eruption": {
+      "source": "scripts/tower.gd _volcano extra blobs",
+      "trigger": "entity_attack",
+      "hooks": [
+        "lava_blob mover per extra blob"
+      ],
+      "layers": [
+        "lava.wake",
+        "lava.impact"
+      ],
+      "status": "implemented"
+    },
+    "lava_pool": {
+      "source": "scripts/combat.gd make_field lava_pool",
+      "trigger": "field",
+      "hooks": [
+        "field_start",
+        "monitor field ambience"
+      ],
+      "layers": [
+        "shaders/field_blob",
+        "lava.field bubbles + smoke"
+      ],
+      "status": "implemented"
+    },
+    "golem_punch": {
+      "source": "scripts/tower.gd _golem / scripts/minis.gd",
+      "trigger": "entity_attack",
+      "hooks": [
+        "summon golem",
+        "punch",
+        "damage_number accent"
+      ],
+      "layers": [
+        "events.summon",
+        "events.punch"
+      ],
+      "status": "implemented"
+    },
+    "stone_skin": {
+      "source": "scripts/golem_defense.gd step",
+      "trigger": "defense",
+      "hooks": [
+        "summon_health (hit) -> golem_hurt"
+      ],
+      "layers": [
+        "events.golem_hurt",
+        "emission flash"
+      ],
+      "status": "implemented"
+    },
+    "ground_slam": {
+      "source": "scripts/tower.gd _golem slam / scripts/minis.gd",
+      "trigger": "impact_area",
+      "hooks": [
+        "area physical"
+      ],
+      "layers": [
+        "physical.area (glowing cracks, dust ring, debris, dust)"
+      ],
+      "status": "implemented"
+    },
+    "beetle_bite": {
+      "source": "scripts/tower.gd _hive",
+      "trigger": "entity_attack",
+      "hooks": [
+        "summon hive / bug",
+        "damage_number accent"
+      ],
+      "layers": [
+        "events.summon",
+        "physical.impact accent"
+      ],
+      "status": "implemented"
+    },
+    "brood": {
+      "source": "scripts/tower.gd _spawn_beetle (brood)",
+      "trigger": "spawn",
+      "hooks": [
+        "summon bug sparkle"
+      ],
+      "layers": [
+        "small glow burst"
+      ],
+      "status": "implemented"
+    },
+    "swarm_focus": {
+      "source": "scripts/tower.gd _hive focus",
+      "trigger": "mark",
+      "hooks": [
+        "focus (gem + reticle)"
+      ],
+      "layers": [
+        "aura shader reticle"
+      ],
+      "status": "implemented"
+    },
+    "mana_siphon": {
+      "source": "scripts/tower.gd _fire; scripts/combat.gd _resolve_converters",
+      "trigger": "projectile_hit",
+      "hooks": [
+        "projectile (corkscrew)",
+        "_arrive",
+        "economy float text (unchanged)"
+      ],
+      "layers": [
+        "arcane.head + orbit motes",
+        "arcane.wake glyphs",
+        "arcane.impact"
+      ],
+      "status": "implemented"
+    },
+    "mana_mark": {
+      "source": "scripts/combat.gd apply_status mana_mark",
+      "trigger": "status_apply",
+      "hooks": [
+        "mark (true-radius ring + gem)",
+        "monitor status mana_mark"
+      ],
+      "layers": [
+        "energy arcane",
+        "arcane.status glyphs"
+      ],
+      "status": "implemented"
+    },
+    "crystallize": {
+      "source": "scripts/combat.gd kill mana crystal",
+      "trigger": "death",
+      "hooks": [
+        "death (crystal layer when a crystal mark is on the corpse)"
+      ],
+      "layers": [
+        "deaths.crystal"
+      ],
+      "status": "implemented"
+    },
+    "ember_splash": {
+      "source": "scripts/combat.gd propagate Fork (under burn.tick, every 3rd)",
+      "trigger": "dot_tick",
+      "hooks": [
+        "link (element arc)",
+        "deal -> damage accent"
+      ],
+      "layers": [
+        "fire.link",
+        "fire.impact"
+      ],
+      "status": "implemented",
+      "note": "vNext 2026-11-09"
+    },
+    "heat_wave": {
+      "source": "scripts/combat.gd propagate AreaImpact every 5 per target",
+      "trigger": "dot_tick",
+      "hooks": [
+        "area (true radius disc)"
+      ],
+      "layers": [
+        "fire.area"
+      ],
+      "status": "implemented",
+      "note": "vNext 2026-11-09"
+    },
+    "conductive": {
+      "source": "scripts/combat.gd apply_status conductive",
+      "trigger": "status_apply",
+      "hooks": [
+        "chain/fork target priority (no aura)"
+      ],
+      "layers": [
+        "electric.impact"
+      ],
+      "status": "implemented",
+      "note": "vNext 2026-11-09"
+    },
+    "fork_arc": {
+      "source": "scripts/combat.gd propagate Fork under chain.jump",
+      "trigger": "retarget",
+      "hooks": [
+        "link (electric arc)"
+      ],
+      "layers": [
+        "electric.link"
+      ],
+      "status": "implemented",
+      "note": "vNext 2026-11-09"
+    },
+    "resistant_toxin": {
+      "source": "scripts/combat.gd _apply_dot persist",
+      "trigger": "status_apply",
+      "hooks": [
+        "poison status aura (refreshed stack)"
+      ],
+      "layers": [
+        "poison.status"
+      ],
+      "status": "implemented",
+      "note": "vNext 2026-11-09"
+    },
+    "backflow": {
+      "source": "scripts/combat.gd propagate Replay (scheduled 0.8 s)",
+      "trigger": "impact_hit",
+      "hooks": [
+        "area 0.4 at replay",
+        "deal accents"
+      ],
+      "layers": [
+        "water.area"
+      ],
+      "status": "implemented",
+      "note": "vNext 2026-11-09"
+    },
+    "fracture_line": {
+      "source": "scripts/combat.gd propagate Line",
+      "trigger": "retarget",
+      "hooks": [
+        "link along the crack (ground)"
+      ],
+      "layers": [
+        "physical.link"
+      ],
+      "status": "implemented",
+      "note": "vNext 2026-11-09"
+    },
+    "prism": {
+      "source": "scripts/combat.gd propagate Fork k=2",
+      "trigger": "retarget",
+      "hooks": [
+        "link (light beams)"
+      ],
+      "layers": [
+        "light.link"
+      ],
+      "status": "implemented",
+      "note": "vNext 2026-11-09"
+    },
+    "open_wound": {
+      "source": "scripts/combat.gd move wound_ext",
+      "trigger": "movement",
+      "hooks": [
+        "bleed status aura stays"
+      ],
+      "layers": [
+        "blood.status"
+      ],
+      "status": "implemented",
+      "note": "vNext 2026-11-09"
+    },
+    "arterial_link": {
+      "source": "scripts/combat.gd _link",
+      "trigger": "retarget",
+      "hooks": [
+        "link (blood)",
+        "deal accent"
+      ],
+      "layers": [
+        "blood.link"
+      ],
+      "status": "implemented",
+      "note": "vNext 2026-11-09"
+    },
+    "aftershock": {
+      "source": "scripts/combat.gd propagate Ring (scheduled 0.7 s)",
+      "trigger": "impact_area",
+      "hooks": [
+        "area at ring time"
+      ],
+      "layers": [
+        "impact.area"
+      ],
+      "status": "implemented",
+      "note": "vNext 2026-11-09"
+    },
+    "heating_crater": {
+      "source": "scripts/minis.gd ramp_mult / scripts/tower.gd _volcano",
+      "trigger": "entity_attack",
+      "hooks": [
+        "eruption cadence rises"
+      ],
+      "layers": [
+        "lava.eruption"
+      ],
+      "status": "implemented",
+      "note": "vNext 2026-11-09"
+    },
+    "intercept": {
+      "source": "scripts/minis.gd hold / barrier field",
+      "trigger": "entity_attack",
+      "hooks": [
+        "stun stars (held)",
+        "field_start barrier"
+      ],
+      "layers": [
+        "physical.stun"
+      ],
+      "status": "implemented",
+      "note": "vNext 2026-11-09"
+    },
+    "quake_step": {
+      "source": "scripts/minis.gd quake / combat Wave",
+      "trigger": "impact_area",
+      "hooks": [
+        "area at wave end",
+        "stun stars"
+      ],
+      "layers": [
+        "physical.area"
+      ],
+      "status": "implemented",
+      "note": "vNext 2026-11-09"
+    },
+    "swarm_relay": {
+      "source": "scripts/minis.gd _strike relay / combat Relay",
+      "trigger": "entity_attack",
+      "hooks": [
+        "punch / link helper strike"
+      ],
+      "layers": [
+        "physical.impact"
+      ],
+      "status": "implemented",
+      "note": "vNext 2026-11-09"
+    },
+    "mother_hive": {
+      "source": "scripts/combat.gd Aura / minis mother",
+      "trigger": "status_apply",
+      "hooks": [
+        "area ring at aura start"
+      ],
+      "layers": [
+        "physical.area"
+      ],
+      "status": "implemented",
+      "note": "vNext 2026-11-09"
+    },
+    "harvest": {
+      "source": "scripts/combat.gd apply_status harvest / _harvest",
+      "trigger": "status_apply",
+      "hooks": [
+        "float_text +mana on payout"
+      ],
+      "layers": [
+        "arcane.impact"
+      ],
+      "status": "implemented",
+      "note": "vNext 2026-11-09"
+    },
+    "mana_echo": {
+      "source": "scripts/combat.gd _spread_on_death (mana_mark)",
+      "trigger": "death",
+      "hooks": [
+        "link (mark jump)",
+        "mark aura"
+      ],
+      "layers": [
+        "arcane.link"
+      ],
+      "status": "implemented",
+      "note": "vNext 2026-11-09"
+    },
+    "wind_hit": {
+      "source": "scripts/tower.gd _fire -> scripts/combat.gd deal",
+      "trigger": "projectile_hit",
+      "hooks": [
+        "projectile",
+        "_arrive",
+        "damage_number accent"
+      ],
+      "layers": [
+        "wind.head",
+        "wind.wake",
+        "wind.muzzle",
+        "wind.impact",
+        "families.element_flip.wind.hit"
+      ],
+      "status": "implemented",
+      "notes": "Base runtime hooks and existing assets wired; GPU readability, full Wind art and visual approval remain pending."
+    },
+    "confluence": {
+      "source": "scripts/combat_routes.gd gather -> move_route",
+      "trigger": "forced_move",
+      "hooks": [
+        "route_gather on actual movement"
+      ],
+      "layers": [
+        "events.route_gather"
+      ],
+      "status": "implemented",
+      "notes": "Base runtime hooks and existing assets wired; GPU readability, full Wind art and visual approval remain pending."
+    },
+    "countercurrent": {
+      "source": "scripts/combat_routes.gd make_field / step_field (rewind) -> scripts/vfx.gd field_start / field_end",
+      "trigger": "field",
+      "hooks": [
+        "field_start route band",
+        "field_end"
+      ],
+      "layers": [
+        "route-band mesh",
+        "events.field_route_current",
+        "wind.field"
+      ],
+      "status": "implemented",
+      "notes": "Base runtime hooks and existing assets wired; GPU readability, full Wind art and visual approval remain pending."
+    },
+    "wind_tunnel": {
+      "source": "scripts/combat_routes.gd stream / step_streams",
+      "trigger": "retarget",
+      "hooks": [
+        "route_stream on real stream contact"
+      ],
+      "layers": [
+        "events.route_stream",
+        "host element palette"
+      ],
+      "status": "implemented",
+      "notes": "Base runtime hooks and existing assets wired; GPU readability, full Wind art and visual approval remain pending."
+    },
+    "vortex": {
+      "source": "scripts/combat_routes.gd make_field / step_field (converge) -> scripts/vfx.gd field_start / field_end",
+      "trigger": "field",
+      "hooks": [
+        "field_start route band",
+        "tornado",
+        "field_end"
+      ],
+      "layers": [
+        "route-band mesh",
+        "events.tornado",
+        "wind.field"
+      ],
+      "status": "implemented",
+      "notes": "Base runtime hooks and existing assets wired; GPU readability, full Wind art and visual approval remain pending."
+    }
   },
   "statuses": {
-    "burn": "fire.status ember tongues", "slow": "ice.status snow (rate 0.6)", "cold": "ice.status snow", "frozen": "ice shell node (energy mode 5) + frost breath",
-    "charge": "electric.status crackle", "stun": "orbiting star motes + star flash", "poison": "poison.status bubbles, rate grows with stacks",
-    "wet": "water.status drops", "shred": "physical.status chips", "blind": "light.status sparkle", "lit": "light.status sparkle",
-    "bleed": "blood.status drops, rate grows with intensity", "mana_mark": "true-radius ring + gem + arcane glyph motes",
+    "burn": "fire.status ember tongues",
+    "slow": "ice.status snow (rate 0.6)",
+    "cold": "ice.status snow",
+    "frozen": "ice shell node (energy mode 5) + frost breath",
+    "charge": "electric.status crackle",
+    "stun": "orbiting star motes + star flash",
+    "poison": "poison.status bubbles, rate grows with stacks",
+    "wet": "water.status drops",
+    "prime": "water.status drops (Mode A prime sensitivity mark)",
+    "shred": "physical.status chips",
+    "blind": "light.status sparkle",
+    "lit": "light.status sparkle",
+    "bleed": "blood.status drops, rate grows with intensity",
+    "mana_mark": "true-radius ring + gem + arcane glyph motes",
     "static": "NOT ACTIVE: declared in the spec, no Godot runtime writes it -> no visual (not invented)",
     "ramp": "NOT ACTIVE: declared in the spec, no Godot runtime writes it -> no visual (not invented)",
-    "trailing": "fire ember motes (picked trail-slot abilities)", "support_buff": "shield-blue glow motes", "haste": "arcane spark motes on hasted allies"
+    "trailing": "fire ember motes (picked trail-slot abilities)",
+    "support_buff": "shield-blue glow motes",
+    "haste": "arcane spark motes on hasted allies",
+    "conductive": "NOT ACTIVE as an aura: target priority only; struck by electric accents",
+    "focus": "NOT ACTIVE as an aura row: vfx.focus reticle at application",
+    "harvest": "NOT ACTIVE as an aura: +mana float text on payout",
+    "imprint": "monitor runtime element + imprint rings (harmless host carrier)",
+    "guard": "NOT ACTIVE: summon health bar shows reduced damage",
+    "held": "NOT ACTIVE: stun stars (held uses stun_until)",
+    "death_watch": "NOT ACTIVE: its death fragments use shard VFX"
   },
   "enemies": {
-    "normal":   {"abilities": [], "hooks": ["spawn", "death by cause", "contact on golems -> golem_hurt", "leak -> castle_hit"]},
-    "fast":     {"abilities": [], "hooks": ["spawn", "death by cause", "golem_hurt", "castle_hit"]},
-    "brute":    {"abilities": [], "hooks": ["spawn", "death by cause", "golem_hurt", "castle_hit"]},
-    "boss":     {"abilities": ["champion (camp wave 5)"], "hooks": ["boss_spawn (red rune circle + column)", "death + boss shockwave + camera impulse", "castle_hit"], "note": "No boss attacks, telegraphed abilities or phases exist in the code; none were invented."},
-    "support":  {"abilities": ["heal pulse", "status shorten", "armor/control buff"], "hooks": ["support_cast true-radius wave", "support_heal / support_suppressed per ally", "support_buff status motes"]},
-    "mage":     {"abilities": ["haste aura"], "hooks": ["true-radius dashed aura ring", "haste motes on hasted allies"]},
-    "shielded": {"abilities": ["shield"], "hooks": ["shield bubble (energy mode 6)", "shield hit accent", "shield break shatter + combat burst"]}
+    "normal": {
+      "abilities": [],
+      "hooks": [
+        "spawn",
+        "death by cause",
+        "contact on golems -> golem_hurt",
+        "leak -> castle_hit"
+      ]
+    },
+    "fast": {
+      "abilities": [],
+      "hooks": [
+        "spawn",
+        "death by cause",
+        "golem_hurt",
+        "castle_hit"
+      ]
+    },
+    "brute": {
+      "abilities": [],
+      "hooks": [
+        "spawn",
+        "death by cause",
+        "golem_hurt",
+        "castle_hit"
+      ]
+    },
+    "boss": {
+      "abilities": [
+        "champion (camp wave 5)"
+      ],
+      "hooks": [
+        "boss_spawn (red rune circle + column)",
+        "death + boss shockwave + camera impulse",
+        "castle_hit"
+      ],
+      "note": "No boss attacks, telegraphed abilities or phases exist in the code; none were invented."
+    },
+    "support": {
+      "abilities": [
+        "heal pulse",
+        "status shorten",
+        "armor/control buff"
+      ],
+      "hooks": [
+        "support_cast true-radius wave",
+        "support_heal / support_suppressed per ally",
+        "support_buff status motes"
+      ]
+    },
+    "mage": {
+      "abilities": [
+        "haste aura"
+      ],
+      "hooks": [
+        "true-radius dashed aura ring",
+        "haste motes on hasted allies"
+      ]
+    },
+    "shielded": {
+      "abilities": [
+        "shield"
+      ],
+      "hooks": [
+        "shield bubble (energy mode 6)",
+        "shield hit accent",
+        "shield break shatter + combat burst"
+      ]
+    }
   },
   "tower_classes": {
     "sharpshooter": "single projectile / beam per shot; charge anticipation; muzzle flash",
@@ -85,5 +1014,19 @@
     "off_carrier": "no separate visual: the off-carrier op's own damage/status draws through the same accents",
     "field_enter_exit": "M09 infrastructure has no shipped subscriber -> no visual (not invented)",
     "budget": "per-frame particle budget, zoom LOD, quality multiplier; batches overwrite their oldest particle when full"
+  },
+  "element_flow": {
+    "context": "ctx.element is presentation only; damage/status/compiler ops unchanged",
+    "modes": {
+      "A": "host element",
+      "B": "native donor element, including MeteorFall and mini birth/contact",
+      "C": "effective_root grade for rune model and projectile"
+    },
+    "hooks": [
+      "link -> families.link_impact",
+      "monitor status runtime element",
+      "field_start/monitor/field_end stored element",
+      "meteor/blob arrival stored element"
+    ]
   }
 }

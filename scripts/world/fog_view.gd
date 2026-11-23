@@ -34,6 +34,14 @@ var _reveals: Array = []               # [{end, data}]
 var _covering: Dictionary = {}         # cell -> end time of its break-up
 var _pool: MultiMeshInstance3D
 var _static_count := 0
+# Soft transition inside the block (G13/G15, user 2026-11-09: "bloğu koru ama blok kendi içinde geçiş yaşayabilir"):
+# one byte per cell, the distance to the nearest explored cell (0 explored .. 255 = FIELD_CELLS or more), read by the
+# shader with linear filtering, so the slab's colour changes smoothly from the border inward while the slab itself
+# keeps its flat top and straight cell edges.
+const FIELD_CELLS := 4.0
+var _field := PackedByteArray()
+var _field_img: Image
+var _field_tex: ImageTexture
 
 
 func setup(vis: RefCounted, level_of: Callable) -> void:
@@ -59,6 +67,7 @@ func setup(vis: RefCounted, level_of: Callable) -> void:
 		_queue(k)
 	_pool = _new_batch("RevealingFog")
 	_vis.take_dirty_chunks("fog")          # registers this consumer
+	refresh_field()
 
 
 ## Cells that just became explored (nearest first): the slab over each breaks into four shrinking blocks.
@@ -80,7 +89,69 @@ func reveal(cells: Array[Vector2i]) -> void:
 	if not data.is_empty():
 		_reveals.append({"end": _time + ORDER_SECONDS + REVEAL_SECONDS + 0.2, "data": data})
 		_upload_pool()
+	if not cells.is_empty():
+		for c in cells:
+			_mark(c)
+		_upload_field()
 	_update_count()
+
+
+## Rebuilds the whole distance field from the exploration state (setup, and after a save restored it).
+## Two-pass chamfer distance (1 / 1.414), capped at FIELD_CELLS.
+func refresh_field() -> void:
+	var r: Rect2i = _vis.rect
+	var w := r.size.x
+	var h := r.size.y
+	var d := PackedFloat32Array()
+	d.resize(w * h)
+	for y in h:
+		for x in w:
+			d[y * w + x] = 0.0 if _vis.is_explored(r.position + Vector2i(x, y)) else FIELD_CELLS
+	for y in h:
+		for x in w:
+			var i := y * w + x
+			var v := d[i]
+			if x > 0: v = minf(v, d[i - 1] + 1.0)
+			if y > 0:
+				v = minf(v, d[i - w] + 1.0)
+				if x > 0: v = minf(v, d[i - w - 1] + 1.414)
+				if x < w - 1: v = minf(v, d[i - w + 1] + 1.414)
+			d[i] = v
+	for y in range(h - 1, -1, -1):
+		for x in range(w - 1, -1, -1):
+			var i := y * w + x
+			var v := d[i]
+			if x < w - 1: v = minf(v, d[i + 1] + 1.0)
+			if y < h - 1:
+				v = minf(v, d[i + w] + 1.0)
+				if x < w - 1: v = minf(v, d[i + w + 1] + 1.414)
+				if x > 0: v = minf(v, d[i + w - 1] + 1.414)
+			d[i] = v
+	_field.resize(w * h)
+	for i in d.size():
+		_field[i] = int(clampf(d[i] / FIELD_CELLS, 0.0, 1.0) * 255.0)
+	_field_img = Image.create_from_data(w, h, false, Image.FORMAT_R8, _field)
+	_field_tex = ImageTexture.create_from_image(_field_img)
+	_material.set_shader_parameter("field", _field_tex)
+	_material.set_shader_parameter("field_rect", Vector4(r.position.x, r.position.y, w, h))
+
+
+## A newly explored cell lowers the distance of its neighbourhood.
+func _mark(c: Vector2i) -> void:
+	var r: Rect2i = _vis.rect
+	var reach := int(FIELD_CELLS)
+	for dy in range(-reach, reach + 1):
+		for dx in range(-reach, reach + 1):
+			var p := c + Vector2i(dx, dy) - r.position
+			if p.x < 0 or p.y < 0 or p.x >= r.size.x or p.y >= r.size.y: continue
+			var v := int(clampf(Vector2(dx, dy).length() / FIELD_CELLS, 0.0, 1.0) * 255.0)
+			var i := p.y * r.size.x + p.x
+			if v < _field[i]: _field[i] = v
+
+
+func _upload_field() -> void:
+	_field_img.set_data(_vis.rect.size.x, _vis.rect.size.y, false, Image.FORMAT_R8, _field)
+	_field_tex.update(_field_img)
 
 
 func process_fog(real_dt: float) -> void:

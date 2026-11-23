@@ -2,6 +2,8 @@ extends RefCounted
 ## Membership infrastructure only; never modifies field tick payloads.
 ## Cell buckets avoid scanning every field for every moving actor. Expanded fields
 ## retain their existing radius rule. Callbacks drain after membership is committed.
+const CombatRoutes := preload("res://scripts/combat_routes.gd")
+
 var combat_ref: WeakRef
 var counts: Dictionary = {}
 var _cells: Dictionary = {}
@@ -33,11 +35,13 @@ func _index() -> void:
 		if not _cells.has(f.pos):
 			_cells[f.pos] = []
 		_cells[f.pos].append(f)
-		if float(f.get("expand", 0.0)) > 0.0:
+		if f.has("route_flow") or float(f.get("expand", 0.0)) > 0.0:
 			_expanded.append(f)
 	_dirty = false
 
 func _inside(f: Dictionary, e) -> bool:
+	if f.has("route_flow"):
+		return CombatRoutes.eligible(combat_ref.get_ref(), e, str(f.route_id)) and CombatRoutes.inside(f, e)
 	var cb = combat_ref.get_ref()
 	return cb._cellv(e.tile_pos()) == f.pos or (float(f.get("expand", 0.0)) > 0.0 and (e.tile_pos() - f.pos).length() <= float(f.r))
 
@@ -107,7 +111,7 @@ func remove_enemy(e, reason: String, event_budget = null) -> void:
 		f.reentry.erase(e.eid)
 	_flush(event_budget)
 
-func moved(e, forced: bool, event_budget = null) -> void:
+func moved(e, forced: bool, event_budget = null, defer_events := false) -> void:
 	_index()
 	var cb = combat_ref.get_ref()
 	var candidates: Dictionary = _actors.get(e.eid, {}).duplicate()
@@ -117,7 +121,8 @@ func moved(e, forced: bool, event_budget = null) -> void:
 		candidates[f.fid] = f
 	for f in candidates.values():
 		_sync(f, e, forced)
-	_flush(event_budget)
+	if not defer_events:
+		_flush(event_budget)
 
 func step() -> void:
 	var cb = combat_ref.get_ref()
@@ -140,7 +145,7 @@ func step() -> void:
 				_exit(f, eid, "despawned")
 			else:
 				_sync(f, present[eid], false)
-		var candidates: Array = cb.game.enemies if float(f.get("expand", 0.0)) > 0.0 else occupants.get(f.pos, [])
+		var candidates: Array = cb.game.enemies if f.has("route_flow") or float(f.get("expand", 0.0)) > 0.0 else occupants.get(f.pos, [])
 		for e in candidates:
 			_sync(f, e, false)
 	_flush()
@@ -154,6 +159,8 @@ func _flush(event_budget = null) -> void:
 	while not _pending.is_empty():
 		var record: Dictionary = _pending.pop_front()
 		var f: Dictionary = record.field
+		if f.has("route_flow") and cb._epoch(int(f.tower)) != int(f.epoch):
+			continue
 		var e = record.target.get_ref()
 		if e == null or int(f.gen) + 1 > int(cb.BUD.max_generation_hard) or int(budget.left) <= 0:
 			continue
@@ -170,6 +177,12 @@ func _flush(event_budget = null) -> void:
 				if e.alive:
 					target = null # escaped/removed actors cannot receive single-target payloads
 			var ctx: Dictionary = cb.ctx_new(int(f.tower), int(f.gen) + 1, budget, float(f.get("power", 1.0)))
+			if f.has("route_flow"):
+				ctx = cb.child_ctx(f.ctx, int(f.gen) + 1, float(f.get("power", 1.0)))
+				ctx.budget = budget
+				ctx.lineage = f.ctx.get("propagation_lineage", {}).duplicate()
+				ctx = cb.with_lineage(ctx, str(f.source))
+			ctx["element"] = str(f.get("element", ctx.element))
 			ctx.artifact_child = f.get("artifact_child", false)
 			ctx.artifact_status_mult = f.get("artifact_status_mult", 1.0)
 			ctx["field_id"] = f.fid

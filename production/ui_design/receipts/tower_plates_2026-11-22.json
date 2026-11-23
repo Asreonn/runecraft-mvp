@@ -1,0 +1,12 @@
+{
+ "date": "2026-11-22",
+ "source": "Penpot 13 Rün Dili · Kit rune / slot / tower / r-* (glyph + beads hidden for export)",
+ "tool": "production/ui_design/tools/export_tower_plates.py",
+ "files": {
+  "assets/ui/rune/slot__tower__plate__r-common.png": "193744ef070b8a1f4d1e9de419f6460ec0deba123f78a5a1b2615946b2ac406c",
+  "assets/ui/rune/slot__tower__plate__r-uncommon.png": "13824776353227b79e74af6db67bbb434c5727c46252b8d5a3632b9b87039539",
+  "assets/ui/rune/slot__tower__plate__r-rare.png": "f58f50431c6d827bf550ab03272ad2c2be910903e072b7d203072a30baa05589",
+  "assets/ui/rune/slot__tower__plate__r-epic.png": "0a0963cffa72d30ea1ab3713ae8439d58b82368e6eb967095d0c11e5fbbf0eaf",
+  "assets/ui/rune/slot__tower__plate__r-legendary.png": "2c99b77632d1cc1e82e0b34e43adf69cf8c161340299d3a26ff0341a454119f0"
+ }
+}

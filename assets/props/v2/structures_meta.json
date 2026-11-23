@@ -1,0 +1,59 @@
+{
+ "doc": "idle part height + motion [lift, bob amp, bob speed, turn rad/s] per structure",
+ "models": {
+  "runestone2": {
+   "idle_y": 1.2,
+   "motion": [
+    0.0,
+    0.06,
+    1.2,
+    0.6
+   ]
+  },
+  "altar2": {
+   "idle_y": 0.64,
+   "motion": [
+    0.0,
+    0.08,
+    1.4,
+    0.5
+   ]
+  },
+  "cave2": {
+   "idle_y": 0.56,
+   "motion": [
+    0.0,
+    0.08,
+    1.3,
+    0.0
+   ]
+  },
+  "tribe3": {
+   "idle_y": 0.56,
+   "motion": [
+    0.0,
+    0.08,
+    0.8,
+    0.2
+   ]
+  },
+  "camp4_fire": {
+   "idle_y": 0.72,
+   "motion": [
+    0.0,
+    0.08,
+    0.8,
+    0.2
+   ]
+  },
+  "castle2": {
+   "idle_y": 2.72,
+   "motion": [
+    0.0,
+    0.08,
+    1.0,
+    0.5
+   ]
+  }
+ }
+}

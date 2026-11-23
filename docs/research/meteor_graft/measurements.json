@@ -1,0 +1,570 @@
+{
+  "scope": "Six real paid single-tower W15/M1 builds, 45s cap, seed3, dt .05; six 12s uncrafted base controls. Provisional bounded measurements; not campaign acceptance.",
+  "craft": [
+    {
+      "phase": "before",
+      "metadata": {
+        "complete": true,
+        "effective_spec_sha256": "ca3b7bd3f8b58c72e3469a7e6dc287e3ac9ee9894486d386bf3e9830e8b64f80",
+        "effective_towers_sha256": "88e5de9ee529b195b866b7570a88027dec6e7310c4f51a0ff1e4a0f6e25448e3",
+        "limits": [
+          "Six authored builds, one tower, W15/M1, 45s censor; not campaign balance acceptance"
+        ],
+        "override": "",
+        "probe_sha256": "e8662749616941cd90c625540626b71292ef6fdfb6807447ace2a723adf27845",
+        "scope": "M07 paired version comparison; identical paid recipes and wallets",
+        "spec_sha256": "2539da33e46d0954c2915383949cb56787c4ffd496f458f88bfb6e0d846fe944",
+        "runtime_log": "tests/artifacts/bg/craft-54-1794192687581250020.log",
+        "runtime_error_lines": 8,
+        "runtime_warning_lines": 87
+      },
+      "rows": [
+        {
+          "id": "electric_alone",
+          "damage_real": 1707.76862885088,
+          "kills": 0,
+          "leaked": 20.0,
+          "castle_hp": 0,
+          "spent_mana": 224.0,
+          "spent_stones": 8,
+          "frozen_share": 0.0,
+          "duration_s": 31.0000000000003,
+          "stop_reason": "lost",
+          "survival_censored": true,
+          "stats": {
+            "prop.ChainTransfer.hit": 164.0,
+            "prop.ChainTransfer.no_target": 4.0,
+            "prop.ChainTransfer.run": 57.0
+          }
+        },
+        {
+          "id": "chain_meteor",
+          "damage_real": 2527.74350287431,
+          "kills": 0,
+          "leaked": 20.0,
+          "castle_hp": 0,
+          "spent_mana": 558.0,
+          "spent_stones": 8,
+          "frozen_share": 0.0,
+          "duration_s": 31.0000000000003,
+          "stop_reason": "lost",
+          "survival_censored": true,
+          "stats": {
+            "icd.blocked_mini": 159.0,
+            "mini_payload.attack": 5.0,
+            "prop.ChainTransfer.hit": 164.0,
+            "prop.ChainTransfer.no_target": 4.0,
+            "prop.ChainTransfer.run": 57.0
+          }
+        },
+        {
+          "id": "chain_volcano",
+          "damage_real": 2633.31467674733,
+          "kills": 0,
+          "leaked": 20.0,
+          "castle_hp": 0,
+          "spent_mana": 558.0,
+          "spent_stones": 8,
+          "frozen_share": 0.0,
+          "duration_s": 31.0000000000003,
+          "stop_reason": "lost",
+          "survival_censored": true,
+          "stats": {
+            "icd.blocked_mini": 159.0,
+            "mini_payload.attack": 15.0,
+            "prop.ChainTransfer.hit": 164.0,
+            "prop.ChainTransfer.no_target": 4.0,
+            "prop.ChainTransfer.run": 57.0
+          }
+        },
+        {
+          "id": "chain_golem",
+          "damage_real": 2534.13511992215,
+          "kills": 1.0,
+          "leaked": 20.0,
+          "castle_hp": 0,
+          "spent_mana": 558.0,
+          "spent_stones": 8,
+          "frozen_share": 0.0,
+          "duration_s": 31.0000000000003,
+          "stop_reason": "lost",
+          "survival_censored": true,
+          "stats": {
+            "golem.damaged": 1520.0,
+            "golem.ended": 3.0,
+            "golem.incoming": 2591.12814012034,
+            "golem.lifetime": 18.1500000000002,
+            "golem.prevented": 0.0,
+            "golem.spawn": 4.0,
+            "icd.blocked_mini": 160.0,
+            "mini_payload.attack": 19.0,
+            "prop.ChainTransfer.hit": 164.0,
+            "prop.ChainTransfer.no_target": 4.0,
+            "prop.ChainTransfer.run": 57.0
+          }
+        },
+        {
+          "id": "burn_meteor",
+          "damage_real": 9372.97308886802,
+          "kills": 12.0,
+          "leaked": 13.0,
+          "castle_hp": 7,
+          "spent_mana": 558.0,
+          "spent_stones": 8,
+          "frozen_share": 0.0,
+          "duration_s": 45.0499999999996,
+          "stop_reason": "simulation time cap",
+          "survival_censored": true,
+          "stats": {
+            "icd.blocked_mini": 169.0,
+            "mini_payload.attack": 7.0
+          }
+        },
+        {
+          "id": "fragments_fire",
+          "damage_real": 1838.05354,
+          "kills": 0,
+          "leaked": 20.0,
+          "castle_hp": 0,
+          "spent_mana": 558.0,
+          "spent_stones": 8,
+          "frozen_share": 0.0,
+          "duration_s": 31.0000000000003,
+          "stop_reason": "lost",
+          "survival_censored": true,
+          "stats": {
+            "prop.AreaImpact.hit": 56.0,
+            "prop.AreaImpact.run": 25.0,
+            "prop.SpawnFragments.hit": 40.0,
+            "prop.SpawnFragments.run": 23.0
+          }
+        }
+      ]
+    },
+    {
+      "phase": "after",
+      "metadata": {
+        "complete": true,
+        "effective_spec_sha256": "11b056cc7850fcc99c7867935613f065be1ce56d4a40a69e6a9222bbd3054e54",
+        "effective_towers_sha256": "88e5de9ee529b195b866b7570a88027dec6e7310c4f51a0ff1e4a0f6e25448e3",
+        "limits": [
+          "Six authored builds, one tower, W15/M1, 45s censor; not campaign balance acceptance"
+        ],
+        "override": "",
+        "probe_sha256": "e8662749616941cd90c625540626b71292ef6fdfb6807447ace2a723adf27845",
+        "scope": "M07 paired version comparison; identical paid recipes and wallets",
+        "spec_sha256": "41e7c4f133e336830c120438e1d66e964977533c43fd2db35781bea8654f4452",
+        "runtime_log": "tests/artifacts/bg/craft-61-1794193102647534392.log",
+        "runtime_error_lines": 8,
+        "runtime_warning_lines": 87
+      },
+      "rows": [
+        {
+          "id": "electric_alone",
+          "damage_real": 1707.76862885088,
+          "kills": 0,
+          "leaked": 20.0,
+          "castle_hp": 0,
+          "spent_mana": 224.0,
+          "spent_stones": 8,
+          "frozen_share": 0.0,
+          "duration_s": 31.0000000000003,
+          "stop_reason": "lost",
+          "survival_censored": true,
+          "stats": {
+            "prop.ChainTransfer.hit": 164.0,
+            "prop.ChainTransfer.no_target": 4.0,
+            "prop.ChainTransfer.run": 57.0
+          }
+        },
+        {
+          "id": "chain_meteor",
+          "damage_real": 2486.23438291431,
+          "kills": 0,
+          "leaked": 20.0,
+          "castle_hp": 0,
+          "spent_mana": 558.0,
+          "spent_stones": 8,
+          "frozen_share": 0.0,
+          "duration_s": 31.0000000000003,
+          "stop_reason": "lost",
+          "survival_censored": true,
+          "stats": {
+            "icd.blocked_mini": 159.0,
+            "mini.meteor.impact": 3.0,
+            "mini.meteor.miss": 2.0,
+            "mini_payload.attack": 5.0,
+            "prop.ChainTransfer.hit": 164.0,
+            "prop.ChainTransfer.no_target": 4.0,
+            "prop.ChainTransfer.run": 57.0
+          }
+        },
+        {
+          "id": "chain_volcano",
+          "damage_real": 2442.15534850733,
+          "kills": 0,
+          "leaked": 20.0,
+          "castle_hp": 0,
+          "spent_mana": 558.0,
+          "spent_stones": 8,
+          "frozen_share": 0.0,
+          "duration_s": 31.0000000000003,
+          "stop_reason": "lost",
+          "survival_censored": true,
+          "stats": {
+            "icd.blocked_mini": 159.0,
+            "mini_payload.attack": 15.0,
+            "prop.ChainTransfer.hit": 164.0,
+            "prop.ChainTransfer.no_target": 4.0,
+            "prop.ChainTransfer.run": 57.0
+          }
+        },
+        {
+          "id": "chain_golem",
+          "damage_real": 2376.58353836141,
+          "kills": 0,
+          "leaked": 20.0,
+          "castle_hp": 0,
+          "spent_mana": 558.0,
+          "spent_stones": 8,
+          "frozen_share": 0.0,
+          "duration_s": 31.0000000000003,
+          "stop_reason": "lost",
+          "survival_censored": true,
+          "stats": {
+            "golem.damaged": 1293.0,
+            "golem.ended": 3.0,
+            "golem.incoming": 2084.79529853841,
+            "golem.lifetime": 18.1500000000002,
+            "golem.prevented": 0.0,
+            "golem.spawn": 4.0,
+            "icd.blocked_mini": 160.0,
+            "mini_payload.attack": 23.0,
+            "prop.ChainTransfer.hit": 164.0,
+            "prop.ChainTransfer.no_target": 4.0,
+            "prop.ChainTransfer.run": 57.0
+          }
+        },
+        {
+          "id": "burn_meteor",
+          "damage_real": 9372.97308886802,
+          "kills": 12.0,
+          "leaked": 13.0,
+          "castle_hp": 7,
+          "spent_mana": 558.0,
+          "spent_stones": 8,
+          "frozen_share": 0.0,
+          "duration_s": 45.0499999999996,
+          "stop_reason": "simulation time cap",
+          "survival_censored": true,
+          "stats": {
+            "icd.blocked_mini": 169.0,
+            "mini.meteor.impact": 7.0,
+            "mini_payload.attack": 7.0
+          }
+        },
+        {
+          "id": "fragments_fire",
+          "damage_real": 1556.442868,
+          "kills": 0,
+          "leaked": 20.0,
+          "castle_hp": 0,
+          "spent_mana": 558.0,
+          "spent_stones": 8,
+          "frozen_share": 0.0,
+          "duration_s": 31.0000000000003,
+          "stop_reason": "lost",
+          "survival_censored": true,
+          "stats": {
+            "prop.AreaImpact.hit": 56.0,
+            "prop.AreaImpact.run": 25.0,
+            "prop.SpawnFragments.hit": 40.0,
+            "prop.SpawnFragments.run": 23.0
+          }
+        }
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "phase": "before",
+      "metadata": {
+        "complete": true,
+        "cost_policy": "fresh shop actual G1 purchases and combine fees; first tower stone price",
+        "dt_s": 0.05,
+        "effective_spec_sha256": "ca3b7bd3f8b58c72e3469a7e6dc287e3ac9ee9894486d386bf3e9830e8b64f80",
+        "effective_towers_sha256": "88e5de9ee529b195b866b7570a88027dec6e7310c4f51a0ff1e4a0f6e25448e3",
+        "geometry": "classic fixed seed 3; map 2/3 campaign HP scaling, not generated map layouts",
+        "headless": true,
+        "limits": [
+          "No attacking/healing enemies: defence and heal suppression value unmeasured",
+          "Finite moving targets: DPS includes travel and downtime",
+          "Crowd is three-wide ranks every 0.6s, max 120 spawns/96 alive"
+        ],
+        "measured_rows": 6,
+        "override": "",
+        "probe_sha256": "2077439581772c2264fe1a9fea5c0181905f17bff56a914484cd94424e06ebc7",
+        "scope": "Unchanged base rune control group",
+        "seconds_limit": 12.0,
+        "seed": 3,
+        "tower_policy": "forced class/common seeded stats; diagnostic, not random shop availability",
+        "ttk_policy": "elapsed spawn-to-death of first target; null on leak/time cap; never HP/DPS formula",
+        "runtime_log": "tests/artifacts/bg/metrics-54-1794192739704676731.log",
+        "runtime_error_lines": 8,
+        "runtime_warning_lines": 79
+      },
+      "rows": [
+        {
+          "recipe": "electric3",
+          "rune": "electric",
+          "formation": "single",
+          "grade": 3.0,
+          "damage_real": 188.459325,
+          "killed": 0,
+          "leaked": 0,
+          "frozen_share": 0.0,
+          "elapsed_s": 12.0,
+          "target_hp": 318.70851558608,
+          "ttk_measured_s": null,
+          "stats": {
+            "prop.ChainTransfer.no_target": 15.0,
+            "prop.ChainTransfer.run": 15.0
+          }
+        },
+        {
+          "recipe": "electric3",
+          "rune": "electric",
+          "formation": "crowd",
+          "grade": 3.0,
+          "damage_real": 721.877814852479,
+          "killed": 0,
+          "leaked": 0,
+          "frozen_share": 0.0,
+          "elapsed_s": 12.0,
+          "target_hp": 318.70851558608,
+          "ttk_measured_s": null,
+          "stats": {
+            "prop.ChainTransfer.hit": 66.0,
+            "prop.ChainTransfer.run": 22.0
+          }
+        },
+        {
+          "recipe": "meteor3",
+          "rune": "meteor",
+          "formation": "single",
+          "grade": 3.0,
+          "damage_real": 103.652274,
+          "killed": 0,
+          "leaked": 0,
+          "frozen_share": 0.0,
+          "elapsed_s": 12.0,
+          "target_hp": 318.70851558608,
+          "ttk_measured_s": null,
+          "stats": {
+            "prop.AreaImpact.hit": 1.0,
+            "prop.AreaImpact.run": 7.0,
+            "prop.SpawnFragments.hit": 2.0,
+            "prop.SpawnFragments.run": 7.0
+          }
+        },
+        {
+          "recipe": "meteor3",
+          "rune": "meteor",
+          "formation": "crowd",
+          "grade": 3.0,
+          "damage_real": 521.402348,
+          "killed": 0,
+          "leaked": 0,
+          "frozen_share": 0.0,
+          "elapsed_s": 12.0,
+          "target_hp": 318.70851558608,
+          "ttk_measured_s": null,
+          "stats": {
+            "prop.AreaImpact.hit": 22.0,
+            "prop.AreaImpact.run": 10.0,
+            "prop.SpawnFragments.hit": 20.0,
+            "prop.SpawnFragments.run": 10.0
+          }
+        },
+        {
+          "recipe": "golem3",
+          "rune": "golem",
+          "formation": "single",
+          "grade": 3.0,
+          "damage_real": 318.708515586081,
+          "killed": 1.0,
+          "leaked": 0,
+          "frozen_share": 0.0,
+          "elapsed_s": 11.8,
+          "target_hp": 318.70851558608,
+          "ttk_measured_s": 11.8,
+          "stats": {
+            "golem.damaged": 202.0,
+            "golem.incoming": 230.994505896081,
+            "golem.prevented": 25.6660562106757,
+            "golem.spawn": 1.0
+          }
+        },
+        {
+          "recipe": "golem3",
+          "rune": "golem",
+          "formation": "crowd",
+          "grade": 3.0,
+          "damage_real": 846.39462558608,
+          "killed": 1.0,
+          "leaked": 0,
+          "frozen_share": 0.0,
+          "elapsed_s": 12.0,
+          "target_hp": 318.70851558608,
+          "ttk_measured_s": 11.75,
+          "stats": {
+            "golem.damaged": 1158.0,
+            "golem.incoming": 1324.21602884981,
+            "golem.prevented": 147.135114316645,
+            "golem.spawn": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "phase": "after",
+      "metadata": {
+        "complete": true,
+        "cost_policy": "fresh shop actual G1 purchases and combine fees; first tower stone price",
+        "dt_s": 0.05,
+        "effective_spec_sha256": "11b056cc7850fcc99c7867935613f065be1ce56d4a40a69e6a9222bbd3054e54",
+        "effective_towers_sha256": "88e5de9ee529b195b866b7570a88027dec6e7310c4f51a0ff1e4a0f6e25448e3",
+        "geometry": "classic fixed seed 3; map 2/3 campaign HP scaling, not generated map layouts",
+        "headless": true,
+        "limits": [
+          "No attacking/healing enemies: defence and heal suppression value unmeasured",
+          "Finite moving targets: DPS includes travel and downtime",
+          "Crowd is three-wide ranks every 0.6s, max 120 spawns/96 alive"
+        ],
+        "measured_rows": 6,
+        "override": "",
+        "probe_sha256": "2077439581772c2264fe1a9fea5c0181905f17bff56a914484cd94424e06ebc7",
+        "scope": "Unchanged base rune control group",
+        "seconds_limit": 12.0,
+        "seed": 3,
+        "tower_policy": "forced class/common seeded stats; diagnostic, not random shop availability",
+        "ttk_policy": "elapsed spawn-to-death of first target; null on leak/time cap; never HP/DPS formula",
+        "runtime_log": "tests/artifacts/bg/metrics-61-1794193156756489102.log",
+        "runtime_error_lines": 8,
+        "runtime_warning_lines": 79
+      },
+      "rows": [
+        {
+          "recipe": "electric3",
+          "rune": "electric",
+          "formation": "single",
+          "grade": 3.0,
+          "damage_real": 188.459325,
+          "killed": 0,
+          "leaked": 0,
+          "frozen_share": 0.0,
+          "elapsed_s": 12.0,
+          "target_hp": 318.70851558608,
+          "ttk_measured_s": null,
+          "stats": {
+            "prop.ChainTransfer.no_target": 15.0,
+            "prop.ChainTransfer.run": 15.0
+          }
+        },
+        {
+          "recipe": "electric3",
+          "rune": "electric",
+          "formation": "crowd",
+          "grade": 3.0,
+          "damage_real": 721.877814852479,
+          "killed": 0,
+          "leaked": 0,
+          "frozen_share": 0.0,
+          "elapsed_s": 12.0,
+          "target_hp": 318.70851558608,
+          "ttk_measured_s": null,
+          "stats": {
+            "prop.ChainTransfer.hit": 66.0,
+            "prop.ChainTransfer.run": 22.0
+          }
+        },
+        {
+          "recipe": "meteor3",
+          "rune": "meteor",
+          "formation": "single",
+          "grade": 3.0,
+          "damage_real": 103.652274,
+          "killed": 0,
+          "leaked": 0,
+          "frozen_share": 0.0,
+          "elapsed_s": 12.0,
+          "target_hp": 318.70851558608,
+          "ttk_measured_s": null,
+          "stats": {
+            "prop.AreaImpact.hit": 1.0,
+            "prop.AreaImpact.run": 7.0,
+            "prop.SpawnFragments.hit": 2.0,
+            "prop.SpawnFragments.run": 7.0
+          }
+        },
+        {
+          "recipe": "meteor3",
+          "rune": "meteor",
+          "formation": "crowd",
+          "grade": 3.0,
+          "damage_real": 521.402348,
+          "killed": 0,
+          "leaked": 0,
+          "frozen_share": 0.0,
+          "elapsed_s": 12.0,
+          "target_hp": 318.70851558608,
+          "ttk_measured_s": null,
+          "stats": {
+            "prop.AreaImpact.hit": 22.0,
+            "prop.AreaImpact.run": 10.0,
+            "prop.SpawnFragments.hit": 20.0,
+            "prop.SpawnFragments.run": 10.0
+          }
+        },
+        {
+          "recipe": "golem3",
+          "rune": "golem",
+          "formation": "single",
+          "grade": 3.0,
+          "damage_real": 318.708515586081,
+          "killed": 1.0,
+          "leaked": 0,
+          "frozen_share": 0.0,
+          "elapsed_s": 11.8,
+          "target_hp": 318.70851558608,
+          "ttk_measured_s": 11.8,
+          "stats": {
+            "golem.damaged": 202.0,
+            "golem.incoming": 230.994505896081,
+            "golem.prevented": 25.6660562106757,
+            "golem.spawn": 1.0
+          }
+        },
+        {
+          "recipe": "golem3",
+          "rune": "golem",
+          "formation": "crowd",
+          "grade": 3.0,
+          "damage_real": 846.39462558608,
+          "killed": 1.0,
+          "leaked": 0,
+          "frozen_share": 0.0,
+          "elapsed_s": 12.0,
+          "target_hp": 318.70851558608,
+          "ttk_measured_s": 11.75,
+          "stats": {
+            "golem.damaged": 1158.0,
+            "golem.incoming": 1324.21602884981,
+            "golem.prevented": 147.135114316645,
+            "golem.spawn": 1.0
+          }
+        }
+      ]
+    }
+  ]
+}

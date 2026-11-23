@@ -1,0 +1,5 @@
+{"world": "classic", "seed": 3, "duration": 60, "warmup": 8, "speed": 3,
+ "enemies": {"interval": 0.6, "kinds": ["normal"], "hp": 400},
+ "towers": [{"recipe": "electric3{electric_hit:[poison3:poison_tick]}", "at": 8.0},
+            {"recipe": "poison3", "at": 8.6},
+            {"recipe": "fire1", "at": 8.3, "body": "support_horizon", "grade": 1, "mode": "ally", "_note": "same tower slot, a supporter with a rune that matches nothing (control)"}]}

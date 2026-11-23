@@ -509,7 +509,21 @@ static func decor_family(id: String) -> String:
 	return "flower"
 
 
-static func decorate_map(props: Array[Dictionary], apron_props: Array[Dictionary], seed: int, blocked: Dictionary = {}) -> void:
+## Smooth 0..1 value noise over cells (`size` cells per lattice step), the shared "where do small things gather"
+## field for the v2 decor (G06/G12): high = a patch of flowers / stones, low = open lawn left on purpose.
+static func patch_value(salt: int, cell: Vector2i, size := 4.5) -> float:
+	var p := Vector2(cell) / size
+	var i := Vector2i(floori(p.x), floori(p.y))
+	var f := p - Vector2(i)
+	f = f * f * (Vector2(3.0, 3.0) - 2.0 * f)
+	var a := float(posmod(hash([salt, i.x, i.y]), 10007)) / 10006.0
+	var b := float(posmod(hash([salt, i.x + 1, i.y]), 10007)) / 10006.0
+	var c := float(posmod(hash([salt, i.x, i.y + 1]), 10007)) / 10006.0
+	var d := float(posmod(hash([salt, i.x + 1, i.y + 1]), 10007)) / 10006.0
+	return lerpf(lerpf(a, b, f.x), lerpf(c, d, f.x), f.y)
+
+
+static func decorate_map(props: Array[Dictionary], apron_props: Array[Dictionary], seed: int, blocked: Dictionary = {}, v2 := false) -> void:
 	var large := {}
 	for p in props + apron_props:
 		if p.large: large[p.cell] = true
@@ -517,16 +531,24 @@ static func decorate_map(props: Array[Dictionary], apron_props: Array[Dictionary
 		# POIs are chosen after props. Clear their whole cell without moving any gameplay feature.
 		for i in range(output.size() - 1, -1, -1):
 			if not output[i].large and blocked.has(output[i].cell): output.remove_at(i)
+		# v2 (G06/G12, user 2026-11-09: "dağınık çiçek/taş noktalarını azaltıp küçük gruplar halinde; boş alanlarda
+		# bilinçli açıklıklar"): small decor stays only inside patches of the shared field, stones in fewer of them.
+		if v2:
+			for i in range(output.size() - 1, -1, -1):
+				var q: Dictionary = output[i]
+				if q.large or q.id == "deco_reeds": continue
+				var pv := patch_value(seed, q.cell)
+				if pv < 0.45 or (decor_family(str(q.id)) == "stone" and pv < 0.6): output.remove_at(i)
 		var heads: Array[Dictionary] = []
 		for p in output:
 			# Reeds belong to the authored river bank; never scatter companions into water.
 			if not p.large and p.id != "deco_reeds": heads.append(p)
 		var budget := floori(heads.size() * DECOR_EXTRA_RATIO)
 		for head in heads:
-			budget -= _decorate(output, head, seed, large, budget)
+			budget -= _decorate(output, head, seed, large, budget, v2)
 
 
-static func _decorate(output: Array[Dictionary], head: Dictionary, seed: int, large: Dictionary, budget: int) -> int:
+static func _decorate(output: Array[Dictionary], head: Dictionary, seed: int, large: Dictionary, budget: int, v2 := false) -> int:
 	var cell: Vector2i = head.cell
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash([seed, cell.x, cell.y, 7717])
@@ -539,6 +561,8 @@ static func _decorate(output: Array[Dictionary], head: Dictionary, seed: int, la
 	var fam: Array = DECOR_FAMILIES[decor_family(str(head.id))]
 	# Coherent four-cell patches mix single plants with occasional dense clumps.
 	var patch := float(posmod(hash([seed, floori(cell.x / 4.0), floori(cell.y / 4.0), 991]), 1000)) / 999.0
+	if v2:
+		patch = clampf((patch_value(seed, cell) - 0.45) / 0.3, 0.0, 1.0) * 1.4    # fuller clumps inside a patch
 	var extras := mini(budget, rng.randi_range(1, DECOR_MAX_PER_CELL - 1)) if rng.randf() < lerpf(0.08, 0.38, patch) else 0
 	var centre := Vector2(rng.randf_range(lo.x + 8, hi.x - 8), rng.randf_range(lo.y + 8, hi.y - 8))
 	var placed := []

@@ -6,6 +6,7 @@ extends RefCounted
 ## reason, and modal pause restoration while a wave is fighting.
 const Session = preload("res://tools/player_session.gd")
 const T = preload("res://ui/i18n.gd")
+const Towers = preload("res://scripts/towers.gd")
 
 func _fixture(g, kind: String, seraph := false, win := true) -> Dictionary:
 	for p in g.map.pois:
@@ -32,16 +33,13 @@ func _fill_inventory(g, item: Dictionary) -> void:
 		g.inventory[i] = item.duplicate(true)
 
 func _free_armory_kinds(g) -> void:
+	# VN3-2b: the armory holds bodies only; free one body cell for escrow delivery.
 	var saw_tower := false
-	var saw_passive := false
 	for i in g.armory.size():
 		var x = g.armory[i]
 		if x != null and x.has("tower") and not saw_tower:
 			g.armory[i] = null
 			saw_tower = true
-		elif x != null and x.has("passive") and not saw_passive:
-			g.armory[i] = null
-			saw_passive = true
 
 func any_item(bag: Array, needle: Dictionary) -> bool:
 	for item in bag:
@@ -115,6 +113,7 @@ func _test_caravan_escrow(t) -> void:
 	var pending: Array = [
 		{"kind": "rune", "item": t.node("fire", 1)},
 		{"kind": "body", "item": {"tower": "sharpshooter", "rarity": "common", "rolls": {"attack": 1.0, "power": 1.0, "range_add": 0.0}}},
+		# VN3-2b: a passive still pending in an old save's escrow pays its shop value when granted.
 		{"kind": "passive", "item": {"passive": "echo", "tier": 1}},
 	]
 	c.state(id).pending = pending.duplicate(true)
@@ -133,10 +132,13 @@ func _test_caravan_escrow(t) -> void:
 	g2.inventory[0] = null
 	_free_armory_kinds(g2)
 	var mana_before: float = g2.mana
+	var stones_before: int = g2.stones
 	t.check(c.choose(0), "qa caravan retake grants escrow")
-	t.check(any_item(g2.inventory, t.node("fire", 1)) and any_item(g2.armory, pending[1].item) and any_item(g2.armory, pending[2].item), "qa caravan escrow items delivered exactly")
+	var Bodies := preload("res://scripts/bodies.gd")
+	t.check(any_item(g2.inventory, t.node("fire", 1)) and g2.armory.any(func(x): return x != null and Towers.is_v2_body(x) and int(x.grade) == 1 and Bodies.rarity(str(x.tower)) == "common"), "qa caravan body escrow delivers its v2 body equivalent")
+	t.check(g2.stones == stones_before + preload("res://scripts/packs.gd").removed_value(pending[2].item, g2.economy.tower_cost(0, false)), "qa caravan passive escrow pays its shop value")
 	t.check(c.state(id).pending.is_empty() and c.state(id).history.size() == 1 and c.state(id).used, "qa caravan used once, escrow cleared")
-	t.check(is_equal_approx(g2.mana, mana_before) and g2.stones == 45, "qa caravan item rewards do not touch wallet")
+	t.check(is_equal_approx(g2.mana, mana_before), "qa caravan item rewards do not touch mana")
 	c.choose(0)
 	t.check(not c.interact(id), "qa caravan cannot be used twice")
 	var p2 := _fixture(g2, "runestone")

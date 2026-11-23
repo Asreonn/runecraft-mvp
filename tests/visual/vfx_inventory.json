@@ -1,0 +1,243 @@
+{
+ "schema": 1,
+ "groups": {
+  "projectile": [
+   "fire",
+   "ice",
+   "electric",
+   "poison",
+   "water",
+   "physical",
+   "blood",
+   "arcane",
+   "wind",
+   "lava blob"
+  ],
+  "beam": [
+   "light beam"
+  ],
+  "chain": [
+   "chain lightning",
+   "contagion arc",
+   "pierce beam",
+   "ice shards",
+   "stone fragments",
+   "water push backward",
+   "water push backward turned",
+   "water push forward",
+   "water push forward turned",
+   "route gather backward",
+   "route gather backward turned",
+   "route gather forward",
+   "route gather forward turned",
+   "route stream backward",
+   "route stream backward turned",
+   "route stream forward",
+   "route stream forward turned"
+  ],
+  "area": [
+   "fire",
+   "ice",
+   "electric",
+   "poison",
+   "water",
+   "physical",
+   "light",
+   "blood",
+   "arcane",
+   "impact",
+   "lava",
+   "wind",
+   "shield",
+   "frost ring",
+   "heat wave",
+   "aftershock",
+   "cast ring"
+  ],
+  "burst": [
+   "fire",
+   "ice",
+   "electric",
+   "poison",
+   "water",
+   "physical",
+   "light",
+   "blood",
+   "arcane",
+   "impact",
+   "lava",
+   "shield",
+   "wind",
+   "steam extinguish",
+   "contact fire",
+   "contact ice",
+   "contact electric",
+   "contact poison",
+   "contact water",
+   "contact physical",
+   "contact light",
+   "contact blood",
+   "contact arcane",
+   "contact impact",
+   "contact lava",
+   "contact shield",
+   "contact wind"
+  ],
+  "status": [
+   "burn",
+   "poison",
+   "bleed",
+   "charge",
+   "cold",
+   "slow",
+   "wet",
+   "lit",
+   "blind",
+   "shred",
+   "mana_mark",
+   "support_buff",
+   "imprint",
+   "frozen",
+   "stun",
+   "clear all",
+   "prime",
+   "trailing",
+   "haste"
+  ],
+  "death": [
+   "poof",
+   "ash",
+   "shatter",
+   "melt",
+   "spark",
+   "blood",
+   "crystal"
+  ],
+  "enemy": [
+   "spawn puff",
+   "champion arrival",
+   "champion death",
+   "shield hit / break",
+   "support pulse",
+   "support small radius",
+   "support suppressed",
+   "castle hit"
+  ],
+  "summon": [
+   "golem + punch + slam",
+   "volcano eruption + blobs",
+   "hive + beetles + focus",
+   "meteor strike",
+   "meteor shower"
+  ],
+  "field": [
+   "fire trail",
+   "lava pool",
+   "clear fields",
+   "route_current",
+   "route_vortex",
+   "fire_field",
+   "ash",
+   "ash_crown",
+   "crater"
+  ],
+  "tower": [
+   "trap set / trigger",
+   "charge + muzzle (all elements)",
+   "build",
+   "sell",
+   "rune socket",
+   "rune unsocket",
+   "rune socket prism",
+   "rune unsocket prism",
+   "camp cleared",
+   "death wave",
+   "castle hurt"
+  ],
+  "tick": [
+   "burn tick",
+   "poison tick",
+   "bleed tick",
+   "charge tick",
+   "burn + poison tick",
+   "stun + bleed tick"
+  ]
+ },
+ "required_events": {
+  "shield hit / break": [
+   "shield_hit",
+   "shield_break"
+  ],
+  "support pulse": [
+   "support_cast"
+  ],
+  "support small radius": [
+   "support_cast"
+  ],
+  "support suppressed": [
+   "support_cast",
+   "support_suppressed"
+  ],
+  "trap set / trigger": [
+   "trap_set",
+   "trap_fire"
+  ],
+  "route_current": [
+   "route_current"
+  ],
+  "route_vortex": [
+   "route_vortex"
+  ],
+  "water push backward": [
+   "push"
+  ],
+  "water push backward turned": [
+   "push"
+  ],
+  "water push forward": [
+   "push"
+  ],
+  "water push forward turned": [
+   "push"
+  ],
+  "route gather backward": [
+   "route_gather"
+  ],
+  "route gather backward turned": [
+   "route_gather"
+  ],
+  "route gather forward": [
+   "route_gather"
+  ],
+  "route gather forward turned": [
+   "route_gather"
+  ],
+  "route stream backward": [
+   "route_stream"
+  ],
+  "route stream backward turned": [
+   "route_stream"
+  ],
+  "route stream forward": [
+   "route_stream"
+  ],
+  "route stream forward turned": [
+   "route_stream"
+  ],
+  "steam extinguish": [
+   "steam"
+  ],
+  "cast ring": [
+   "cast_ring"
+  ],
+  "golem + punch + slam": [
+   "unsummon"
+  ],
+  "volcano eruption + blobs": [
+   "unsummon"
+  ],
+  "hive + beetles + focus": [
+   "unsummon"
+  ]
+ }
+}

@@ -3,6 +3,7 @@ extends RefCounted
 const MapGen = preload("res://scripts/map_gen.gd")
 const DIRS: Array[Vector2i] = [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]
 const EDGES: Array[String] = ["east", "west", "north", "south"]
+const HILL_BUSHES: Array[String] = ["deco_bush_block_a", "deco_bush_block_b", "deco_rock_outcrop"]
 
 
 static func generate(seed: int, w: int = 64, h: int = 64, apron: int = 6, structures_enabled: bool = true, modifiers: Dictionary = {}) -> Dictionary:
@@ -11,12 +12,16 @@ static func generate(seed: int, w: int = 64, h: int = 64, apron: int = 6, struct
 		return {}
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed
+	# Layout v2 (TODO BE G01/G02/G04/G06, user 2026-11-09): varied road straights, groves with clearings, rocks and
+	# bushes around hills, clustered small decor. New runs set it in campaign.run.modifiers; saves without it (and the
+	# decor baseline) keep the v1 layout, so a loaded game regenerates exactly the map it was saved on.
+	var v2 := bool(modifiers.get("layout_v2", false))
 	var edge := EDGES[rng.randi_range(0, 3)]
 	var path: Array[Vector2i] = []
 	var blocked: Array[Vector2i] = []
 	var rivers: Array[Array] = []
 	for _attempt in range(160):
-		path = _path(edge, w, h, rng)
+		path = _path_v2(edge, w, h, rng) if v2 else _path(edge, w, h, rng)
 		if path.is_empty():
 			continue
 		blocked = _castle_block(path[-1], edge)
@@ -109,6 +114,17 @@ static func generate(seed: int, w: int = 64, h: int = 64, apron: int = 6, struct
 	var clearing: Dictionary = {}
 	for region: Dictionary in regions:
 		clearing.merge(MapGen._cell_set(region.cells))
+	# Wide structures may extend two cells beyond their anchor's original clearing. Reserve that dry,
+	# flat-land envelope before trees/rocks are drawn, rather than silently omitting a POI later.
+	# No flag: the exact legacy RNG/forest/POI stream stays untouched.
+	if structures_enabled and bool(modifiers.get("structure_spread_v1", false)):
+		for region: Dictionary in regions:
+			for anchor: Vector2i in region.cells:
+				for dy: int in range(3):
+					for dx: int in range(3):
+						var cell: Vector2i = anchor + Vector2i(dx, dy)
+						if MapGen._inside(cell, w, h) and not region_forbidden.has(cell):
+							clearing[cell] = true
 	var tiles: Array[Dictionary] = []
 	var apron_tiles: Array[Dictionary] = []
 	var lookup: Dictionary = {}
@@ -146,16 +162,31 @@ static func generate(seed: int, w: int = 64, h: int = 64, apron: int = 6, struct
 	MapGen._rank(eligible, w + apron * 2)
 	MapGen._rank(outer, w + apron * 2)
 	var forest: Dictionary = {}
-	for i in range(roundi(eligible.size() * 0.40)):
-		forest[eligible[i].cell] = true
-	for i in range(roundi(outer.size() * 0.84)):
-		forest[outer[i].cell] = true
-	var depths := MapGen.forest_depths(forest)
+	var depths: Dictionary
 	var large := mountain_set.duplicate()
-	for cell: Vector2i in forest:
-		var output: Array[Dictionary] = props if MapGen._inside(cell, w, h) else apron_props
-		MapGen._forest(cell, depths[cell], lookup[cell].level, output, reserved, rng)
-		large[cell] = true
+	if v2:
+		var frng := RandomNumberGenerator.new()
+		frng.seed = hash([seed, 4021])
+		depths = _forest_v2(eligible, outer, seed, frng)
+		forest = depths
+		for cell: Vector2i in _sorted_cells(forest):
+			var output: Array[Dictionary] = props if MapGen._inside(cell, w, h) else apron_props
+			var before := output.size()
+			MapGen._forest(cell, depths[cell], lookup[cell].level, output, reserved, frng)
+			if output.size() > before:
+				output[-1].scale = snappedf(frng.randf_range(0.9, 1.1), 0.01)   # G08: same model, slightly different size
+			large[cell] = true
+		_hill_dressing(plateaus, w, h, hazards, blocked_set, large, clearing, stairs, lookup, props, reserved, frng)
+	else:
+		for i in range(roundi(eligible.size() * 0.40)):
+			forest[eligible[i].cell] = true
+		for i in range(roundi(outer.size() * 0.84)):
+			forest[outer[i].cell] = true
+		depths = MapGen.forest_depths(forest)
+		for cell: Vector2i in forest:
+			var output: Array[Dictionary] = props if MapGen._inside(cell, w, h) else apron_props
+			MapGen._forest(cell, depths[cell], lookup[cell].level, output, reserved, rng)
+			large[cell] = true
 	var buildable: Array[Vector2i] = []
 	for tile: Dictionary in tiles + apron_tiles:
 		var cell: Vector2i = tile.cell
@@ -196,7 +227,7 @@ static func generate(seed: int, w: int = 64, h: int = 64, apron: int = 6, struct
 		buildable.erase(cell)
 	if structures_enabled:
 		_replace_structures(pois, buildable, poi_cells, lookup, large, regions, path_set, blocked_set, path[-1], seed, Vector2i(w, h), modifiers)
-	MapGen.decorate_map(props, apron_props, seed, poi_cells)
+	MapGen.decorate_map(props, apron_props, seed, poi_cells, v2)
 	var path_world: Array[Vector3] = []
 	for cell in path:
 		path_world.append(Vector3(cell.x * 2.0, 0.0, -cell.y * 2.0))
@@ -267,6 +298,174 @@ static func _path(edge: String, w: int, h: int, rng: RandomNumberGenerator) -> A
 	if Vector2(result[0] - result[-1]).length() < 0.6 * w:
 		return []
 	return result
+
+
+## v2 road (G02, user 2026-11-09: "yolun genişliği sabit; grid korunarak farklı uzunluklarda düz bölümler ve kontrollü
+## zikzaklar; tamamen kıvrımlı da olmasın"). Same frame and acceptance rules as _path: advance on the major axis,
+## sweep across the minor axis, turn back at the bounds. The straights vary (3–4 mostly, now and then 5–8 along the
+## road; 3–11 across), and a sweep sometimes doubles back for one short leg (a controlled zigzag). Every straight
+## between two opposite legs is >= 3 cells, so parallel legs keep room for towers.
+static func _path_v2(edge: String, w: int, h: int, rng: RandomNumberGenerator) -> Array[Vector2i]:
+	var horizontal := edge in ["east", "west"]
+	var major := w if horizontal else h
+	var minor := h if horizontal else w
+	var u := 2
+	var v := rng.randi_range(2, minor / 4)
+	var route: Array[Vector2i] = [Vector2i(u, v)]
+	var tendency := 1
+	var compact := major < w or w < 48
+	if compact:
+		for _i in range(rng.randi_range(6 if w <= major * 1.15 else 8, 8)):
+			v += 1
+			route.append(Vector2i(u, v))
+	var low := route[0].y
+	var high := v
+	var previous := tendency if compact else 0
+	while u < major - 3:
+		var left := major - 3 - u
+		var k := rng.randf()
+		var run := 3 if k < 0.45 else (4 if k < 0.8 else (rng.randi_range(5, 6) if k < 0.95 else rng.randi_range(7, 8)))
+		run = mini(run, left)
+		if left - run in [1, 2]:
+			run = left if left <= 8 else left - 3
+		for _i in range(run):
+			u += 1
+			route.append(Vector2i(u, v))
+		if u == major - 3:
+			break
+		k = rng.randf()
+		var length := rng.randi_range(3, 5) if k < 0.12 else (rng.randi_range(6, 9) if k < 0.45 else rng.randi_range(9, 11))
+		var step := tendency
+		if previous == tendency and rng.randf() < 0.15:
+			step = -tendency
+			length = rng.randi_range(3, 5)
+		if v + step * length < 2 or v + step * length > minor - 3:
+			step = -step
+			tendency = step
+		if v + step * length < 2 or v + step * length > minor - 3:
+			return []
+		for _i in range(length):
+			v += step
+			route.append(Vector2i(u, v))
+		previous = step
+		low = mini(low, v)
+		high = maxi(high, v)
+	if v < ceili(minor * 0.25) or v > floori(minor * 0.75) or high - low < minor * 0.6:
+		return []
+	if route.size() < ceili(2.6 * w) or route.size() > floori(4.2 * w):
+		return []
+	var result: Array[Vector2i] = []
+	for cell in route:
+		match edge:
+			"east": result.append(cell)
+			"west": result.append(Vector2i(w - 1 - cell.x, cell.y))
+			"north": result.append(Vector2i(cell.y, cell.x))
+			"south": result.append(Vector2i(cell.y, h - 1 - cell.x))
+	if Vector2(result[0] - result[-1]).length() < 0.6 * w:
+		return []
+	return result
+
+
+## v2 trees (G01, user 2026-11-09: "mevcut ağaç modelleri korunsun; rastgele tek tek yerine 3–7 ağaçlık gruplar,
+## aralarında küçük açıklıklar ve bazen tek başına ağaçlar; kenardaki orman da fazla düzenli görünmesin").
+## Returns forest cell -> size tier (1 small, 2 medium, 3 big, MapGen._forest's depth): a few coherent woods with
+## small clearings inside, groves of 3–7 with open ground between them, a few lone trees, and a ragged edge forest
+## with meadow pockets. `eligible` / `outer` are the noise-ranked candidates (best first), as in v1.
+static func _forest_v2(eligible: Array[Dictionary], outer: Array[Dictionary], seed: int, rng: RandomNumberGenerator) -> Dictionary:
+	var woods: Dictionary = {}
+	for i in range(roundi(eligible.size() * 0.26)):
+		woods[eligible[i].cell] = true
+	for i in range(roundi(outer.size() * 0.86)):
+		var c: Vector2i = outer[i].cell
+		if posmod(hash([seed, c.x, c.y, 31]), 100) >= 9:      # meadow pockets break the edge forest's wall
+			woods[c] = true
+	var depth := MapGen.forest_depths(woods)
+	var tiers: Dictionary = {}
+	for c: Vector2i in _sorted_cells(woods):
+		var d: int = depth[c]
+		if d >= 3 and posmod(hash([seed, c.x, c.y, 57]), 100) < 9:
+			continue                                           # a small clearing inside the wood
+		# sizes step inward but not in rings: an edge tree may be medium, a core tree medium
+		tiers[c] = clampi(d + rng.randi_range(-1, 1) if d > 1 else rng.randi_range(1, 2), 1, 3)
+	# groves in the open: 3–7 trees, never touching another wood or grove, so small gaps stay between them
+	var open: Dictionary = {}
+	for e: Dictionary in eligible:
+		if not woods.has(e.cell):
+			open[e.cell] = true
+	var candidates: Array = open.keys()
+	candidates.sort()
+	for i in range(candidates.size() - 1, 0, -1):
+		var j := rng.randi_range(0, i)
+		var tmp = candidates[i]; candidates[i] = candidates[j]; candidates[j] = tmp
+	var grove_target := roundi(eligible.size() * 0.10)
+	var lone_target := roundi(eligible.size() * 0.015)
+	var grove_cells := 0
+	var lone := 0
+	for start: Vector2i in candidates:
+		if grove_cells >= grove_target and lone >= lone_target:
+			break
+		if _touches(start, tiers, 2):
+			continue
+		var want := rng.randi_range(3, 7) if grove_cells < grove_target else 1
+		if want == 1 and lone >= lone_target:
+			continue
+		var grove: Array[Vector2i] = [start]
+		for _grow in range(want * 4):
+			if grove.size() >= want:
+				break
+			var next: Vector2i = grove[rng.randi_range(0, grove.size() - 1)] + DIRS[rng.randi_range(0, 3)]
+			if open.has(next) and next not in grove and not _touches(next, tiers, 2):
+				grove.append(next)
+		if want > 1 and grove.size() < 3:
+			continue
+		for i in grove.size():
+			tiers[grove[i]] = rng.randi_range(2, 3) if i == 0 else rng.randi_range(1, 2)   # one taller tree leads
+		if want == 1:
+			lone += 1
+		else:
+			grove_cells += grove.size()
+	return tiers
+
+
+## v2 hills (G04, user 2026-11-09: "tepeler zaten var; merdiven ve patikalar korunsun; tepe çevresine birkaç kaya/çalı
+## grubu"): 2–4 large rocks or bushes on free ground cells touching each plateau, never next to its stairs.
+static func _hill_dressing(plateaus: Array[Dictionary], w: int, h: int, hazards: Dictionary, blocked: Dictionary,
+		large: Dictionary, clearing: Dictionary, stairs: Dictionary, lookup: Dictionary, props: Array[Dictionary],
+		reserved: Dictionary, rng: RandomNumberGenerator) -> void:
+	for plateau: Dictionary in plateaus:
+		var rect: Rect2i = plateau.rect
+		var ring: Array[Vector2i] = []
+		for y in range(rect.position.y - 1, rect.end.y + 1):
+			for x in range(rect.position.x - 1, rect.end.x + 1):
+				var c := Vector2i(x, y)
+				if rect.has_point(c) or not MapGen._inside(c, w, h) or not lookup.has(c) or int(lookup[c].level) != 0:
+					continue
+				if hazards.has(c) or blocked.has(c) or large.has(c) or clearing.has(c) or MapGen._near(c, stairs, 1) \
+						or MapGen._near(c, hazards, 1) or int(lookup[c].mask) != 0:
+					continue
+				ring.append(c)
+		var want := mini(ring.size(), rng.randi_range(2, 4))
+		var rocky := rng.randf() < 0.6
+		for _i in range(want):
+			var c: Vector2i = ring.pop_at(rng.randi_range(0, ring.size() - 1))
+			var ids: Array[String] = MapGen.ROCKS if rocky else HILL_BUSHES
+			if MapGen._place(c, ids[rng.randi_range(0, ids.size() - 1)], true, 0, props, reserved, rng):
+				props[-1].scale = snappedf(rng.randf_range(0.85, 1.05), 0.01)
+				large[c] = true
+
+
+static func _touches(c: Vector2i, cells: Dictionary, radius: int) -> bool:
+	for dy in range(-radius, radius + 1):
+		for dx in range(-radius, radius + 1):
+			if (dx != 0 or dy != 0) and cells.has(c + Vector2i(dx, dy)):
+				return true
+	return false
+
+
+static func _sorted_cells(cells: Dictionary) -> Array:
+	var out: Array = cells.keys()
+	out.sort()
+	return out
 
 
 static func _castle_block(c: Vector2i, edge: String) -> Array[Vector2i]:
@@ -423,7 +622,8 @@ static func _replace_structures(pois: Array[Dictionary], buildable: Array[Vector
 			if roll <= 0.0:
 				kind = k
 				break
-		var dims: Array = cfg.kinds[kind].footprint
+		var spread: bool = bool(modifiers.get("structure_spread_v1", false))
+		var dims: Array = [3, 3] if spread else cfg.kinds[kind].footprint
 		var footprint := Vector2i(int(dims[0]), int(dims[1]))
 		var old_cell: Vector2i = poi.cell
 		old_anchors.append(old_cell)
@@ -471,6 +671,7 @@ static func _replace_structures(pois: Array[Dictionary], buildable: Array[Vector
 			poi.cell = start
 			poi.region = candidate.region
 			poi["footprint"] = dims.duplicate()
+			if spread: poi["dressing_version"] = 2
 			poi["cells"] = cells
 			poi["front"] = front
 			poi["approach"] = approach

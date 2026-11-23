@@ -28,10 +28,20 @@ python3 tests/python/test_player_transport.py 2>&1 | tee tests/artifacts/python-
 python3 tests/python/test_army_feel.py 2>&1 | tee tests/artifacts/python-army-feel.log
 python3 tests/python/test_army_balance.py 2>&1 | tee tests/artifacts/python-army-balance.log
 python3 tests/python/test_altar_blessing.py 2>&1 | tee tests/artifacts/python-altar-blessing.log
+python3 tools/vnext/build_spec.py --check 2>&1 | tee tests/artifacts/python-spec-check.log
+python3 tools/crafting_v4/build_130_fixtures.py --check 2>&1 | tee tests/artifacts/python-v4-fixtures-check.log
+python3 tests/python/test_wind.py 2>&1 | tee tests/artifacts/python-wind.log
+python3 tests/python/test_v4_geometry.py 2>&1 | tee tests/artifacts/python-v4-geometry.log
+python3 tests/python/test_crafting_v4.py 2>&1 | tee tests/artifacts/python-crafting-v4.log
+python3 tests/python/test_crafting_v4_130_matrix.py 2>&1 | tee tests/artifacts/python-crafting-v4-130-matrix.log
 python3 tests/python/test_crafting_v3.py 2>&1 | tee tests/artifacts/python-crafting-v3.log
 python3 tests/python/test_mechanics.py | tee tests/artifacts/python-mechanics.log
 python3 tests/python/test_golem_defense.py 2>&1 | tee tests/artifacts/python-golem-defense.log
+python3 tests/python/test_meteor_graft.py 2>&1 | tee tests/artifacts/python-meteor-graft.log
 python3 tests/python/test_mechanics_v3.py 2>&1 | tee tests/artifacts/python-mechanics-v3.log
+python3 tests/python/test_vnext_sim.py 2>&1 | tee tests/artifacts/python-vnext-sim.log
+python3 tests/python/test_vn3_odds.py 2>&1 | tee tests/artifacts/python-vn3-odds.log
+python3 tools/vn3/quality_parity_fixture.py --check 2>&1 | tee tests/artifacts/python-vn3-quality-fixture.log
 python3 tests/python/test_field_events.py 2>&1 | tee tests/artifacts/python-field-events.log
 python3 tests/python/test_monotone_v2.py | tee tests/artifacts/python-monotone.log
 # This is the only unguarded engine caller in the Python suite. Graft modes below
@@ -42,3 +52,17 @@ python3 tests/python/test_graft_modes.py 2>&1 | tee tests/artifacts/python-graft
 python3 tests/python/test_family_identity.py 2>&1 | tee tests/artifacts/python-family-identity.log
 
 python3 tests/python/test_artifacts.py 2>&1 | tee tests/artifacts/python-artifacts.log
+python3 tests/python/test_trees_v3.py 2>&1 | tee tests/artifacts/python-trees-v3.log
+python3 tests/python/test_crit_v3.py 2>&1 | tee tests/artifacts/python-crit-v3.log
+python3 tests/python/test_meta_targeting.py 2>&1 | tee tests/artifacts/python-meta-targeting.log
+python3 tests/python/test_meta_chain.py 2>&1 | tee tests/artifacts/python-meta-chain.log
+python3 tests/python/test_meta_fire.py 2>&1 | tee tests/artifacts/python-meta-fire.log
+python3 tests/python/test_meta_poison.py 2>&1 | tee tests/artifacts/python-meta-poison.log
+python3 tests/python/test_meta_craft.py 2>&1 | tee tests/artifacts/python-meta-craft.log
+python3 tests/python/test_meta_artifacts.py 2>&1 | tee tests/artifacts/python-meta-artifacts.log
+python3 tests/python/test_vfx_capture.py 2>&1 | tee tests/artifacts/python-vfx-capture.log
+python3 tests/python/test_vfx_sheets.py 2>&1 | tee tests/artifacts/python-vfx-sheets.log
+python3 tests/python/test_vfx_clock_runtime.py 2>&1 | tee tests/artifacts/python-vfx-clock-runtime.log
+
+python3 tests/python/test_vfx_status_atlas.py 2>&1 | tee tests/artifacts/python-vfx-status-atlas.log
+python3 tests/python/test_vfx_cli_selection.py 2>&1 | tee tests/artifacts/python-vfx-cli-selection.log

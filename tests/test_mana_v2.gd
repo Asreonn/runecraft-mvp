@@ -1,9 +1,9 @@
 extends RefCounted
 ## Economy R1: exact formula fixtures match tests/python/test_mechanics.py.
 
-func _op(game, recipe: Dictionary, family: String):
+func _op(game, recipe: Dictionary, family: String, status := ""):
 	for op in game.rl.walk(game.rl.compile_recipe(recipe).ops):
-		if op.family == family:
+		if op.family == family and (status == "" or str(op.params.get("status", "")) == status):
 			return op
 	return null
 
@@ -41,7 +41,7 @@ func run(game, t) -> void:
 	var c = game.combat
 	var sip = _op(game, t.node("mana", 5), "ManaSiphon")
 	var damage = _op(game, t.node("fire"), "Damage")
-	var mark = _op(game, t.node("mana", 5), "ApplyStatus")
+	var mark = _op(game, t.node("mana", 5), "ApplyStatus", "mana_mark")   # vNext Mana G5 also carries Harvest Strike
 	var victims := _victims(game)
 	var a = victims[0]
 	var b = victims[1]
@@ -78,7 +78,7 @@ func run(game, t) -> void:
 		c.deal(a, 1000, "fire", c.ctx_new(tower, 0))
 	paid = game.economy.total_rune_income - before
 	t.check(paid <= float(game.spec.runes.mana.grades["5"].income_cap) + 1e-7, "eight damaging towers share marked node limit", str(paid))
-	t.check(int(mark.params.crystal) == 1, "G5 crystallizes one stone")
+	t.check(is_equal_approx(float(mark.params.crystal_chance), 0.2), "vNext: G5 crystallize is a 20% stone chance per marked kill")
 
 	game.now = 105.0
 	var whole: float = game.economy.rune_income(1, "partition", 1, 0, Vector3.ZERO, "siphon")

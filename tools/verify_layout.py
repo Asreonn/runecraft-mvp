@@ -14,7 +14,14 @@ def main():
     def live(p):        # work/<task>/ holds disposable agent copies of the whole game while a task runs
         return 'node_modules' not in p.parts and p.relative_to(ROOT).parts[0] not in ('work', '_build')
     projects = [p.relative_to(ROOT).as_posix() for p in ROOT.rglob('project.godot') if live(p)]
-    if projects != ['project.godot']:
+    # Nested projects the game never loads (Godot skips a folder holding its own project.godot): the documented
+    # export include-filter probe, and untouched upstream projects inside .gdignore'd source folders (VFX packs).
+    def nested_ok(rel):
+        parts = Path(rel).parts[:-1]
+        if rel in ('tools/export_filter_probe/project.godot',):
+            return True
+        return any((ROOT.joinpath(*parts[:i]) / '.gdignore').is_file() for i in range(1, len(parts) + 1))
+    if 'project.godot' not in projects or any(p != 'project.godot' and not nested_ok(p) for p in projects):
         errors.append({'projects': projects})
     for folder in ['production', 'docs', 'rules', 'work', 'assets', 'fonts', '_build', 'tests/artifacts']:
         if not (ROOT/folder/'.gdignore').is_file():
@@ -22,7 +29,8 @@ def main():
     for old in ['archive', 'asset-work', 'release', 'scenes', 'ui_design', 'mvp']:
         if (ROOT/old).exists():
             errors.append('Obsolete root folder: '+old)
-    active_tasks = sorted(p.name for p in (ROOT/'work').iterdir() if p.is_dir())
+    work = ROOT/'work'
+    active_tasks = sorted(p.name for p in work.iterdir() if p.is_dir()) if work.is_dir() else []
     manifest = json.loads((ROOT/'production/specs/asset_manifest.json').read_text())
     for entry in manifest['assets']:
         p = ROOT/entry['path']
@@ -30,7 +38,10 @@ def main():
             errors.append('Asset manifest mismatch: '+entry['path'])
     tower = ROOT/'production/vox/user/standartTower.vox'
     final = ROOT/'production/vox/final/standartTower.vox'
-    if tower.read_bytes() != final.read_bytes():
+    for source in [tower, final]:
+        if not source.is_file():
+            errors.append('Missing approved tower source: '+source.relative_to(ROOT).as_posix())
+    if tower.is_file() and final.is_file() and tower.read_bytes() != final.read_bytes():
         errors.append('Approved tower differs from user source')
     specs = [p.relative_to(ROOT).as_posix() for p in ROOT.rglob('rune_mechanics_v1.json') if live(p)]
     if specs != ['data/rune_mechanics_v1.json']:
@@ -42,8 +53,8 @@ def main():
     missing = []
     for base in ['scripts', 'ui', 'shaders', 'tests', 'tools']:
         for p in (ROOT/base).rglob('*'):
-            if p.suffix not in {'.gd', '.tscn', '.tres', '.gdshader'}:
-                continue
+            if p.suffix not in {'.gd', '.tscn', '.tres', '.gdshader'} or 'artifacts' in p.relative_to(ROOT).parts:
+                continue   # tests/artifacts holds dated before/after snapshots of old files, not live code
             for ref in re.findall(r'["\']res://([^"\'\s]+)["\']', p.read_text()):
                 if any(token in ref for token in ['%', '{', '+']) or ref.startswith('tests/artifacts/'):
                     continue
@@ -51,6 +62,8 @@ def main():
                     missing.append({'file': p.relative_to(ROOT).as_posix(), 'reference': ref})
     if missing:
         errors.append({'missing_res_references': missing})
+    if not (ROOT/'production/skills/rune-voxel-factory/SKILL.md').is_file():
+        errors.append('Missing canonical skill: production/skills/rune-voxel-factory/SKILL.md')
     for client in ['.claude', '.cursor']:
         p = ROOT/client/'skills/rune-voxel-factory/SKILL.md'
         if p.resolve() != ROOT/'production/skills/rune-voxel-factory/SKILL.md':

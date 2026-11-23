@@ -7,7 +7,8 @@ extends Node3D
 
 const GLB := preload("res://scripts/glb.gd")
 const VoxelSnap := preload("res://scripts/voxel_snap.gd")
-const WB := preload("res://scripts/world_builder.gd")
+const WB := preload("res://scripts/world/grid_coords.gd")
+const MapGen := preload("res://scripts/map_gen.gd")
 const CHUNK := 16
 const Faces := preload("res://scripts/world/terrain_faces.gd")
 ## Tiles draw with one ground shader (natural tone drift instead of the light/dark checker); see the shader header.
@@ -41,14 +42,25 @@ static var _catalog_prepared := false
 var _chunk_nodes: Dictionary = {}      # chunk -> Node3D
 var _chunk_batches: Dictionary = {}    # chunk -> mesh key -> persistent batch
 var _removed_small: Dictionary = {}    # cell -> true
+var _removed_large: Dictionary = {}    # cell -> true (VN3: structures clear the big decor around them)
 var draw_calls := 0                    # MultiMeshInstances alive (perf reports)
 var instances := 0
 
 
 func setup(m: Dictionary, vis: RefCounted) -> void:
 	_vis = vis
+	if GROUND_MAT == null:
+		GROUND_MAT = ShaderMaterial.new()
+		GROUND_MAT.shader = load("res://shaders/ground_tiles.gdshader")
+	var piers := PackedVector4Array()
+	for b in m.get("bridges", [m.get("bridge")]):
+		if b is Vector2i and piers.size() < 8: piers.append(Vector4(b.x * 2.0, -b.y * 2.0, 0.0, 0.0))
+	piers.resize(8)
+	GROUND_MAT.set_shader_parameter("bridges", piers)
+	GROUND_MAT.set_shader_parameter("bridge_count", mini(8, m.get("bridges", [m.get("bridge")]).filter(func(b): return b is Vector2i).size()))
 	_cells.clear()
 	_removed_small.clear()
+	_removed_large.clear()
 	_tile_geometry.clear()
 	_face_masks.clear()
 	_draw_masks.clear()
@@ -122,6 +134,21 @@ const DETAIL_GRASS := [["deco_grass_tiny", 0.8, 1.25, 10], ["deco_flower_tiny_ye
 	["deco_flower_clover_white", 0.38, 0.5, 1], ["deco_flower_clover_red", 0.38, 0.5, 1], ["deco_flower_clover_blue", 0.38, 0.5, 1]]
 const N4 := [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
 
+## View-only ground detail (no map data, no save). v2 composition (TODO BE, user 2026-11-09): small things gather in
+## patches of one shared field (MapGen.patch_value) and the lawn between them stays open on purpose (G06/G12); a patch
+## is one kind of flower among tufts; stones, bushes and logs come in their own sparser groups; reeds and bank stones
+## only at some stretches of the river (G03); the road verge gets sparse grass and the odd pebble, never covering the
+## dirt (G07); each discovery structure gets two or three objects of its own around it (G09).
+const POI_DRESSING := {
+	"altar": ["deco_stone_pair", "deco_stone_cube", "deco_flower_clover_white"],
+	"runestone": ["deco_stone_pair", "deco_flower_clover_blue", "deco_stone_cube"],
+	"cave": ["deco_rock_block_c", "deco_bush_single", "deco_stone_pair"],
+	"caravan": ["deco_crate", "deco_log_short", "deco_crate"],
+	"tribe": ["deco_log_short", "deco_crate", "deco_bush_single"],
+}
+const FLORA := ["deco_flower_tiny_yellow", "deco_flower_tiny_white", "deco_flower_clover_white",
+	"deco_flower_clover_red", "deco_flower_clover_blue", "deco_flower_tiny_yellow"]
+
 func _detail(m: Dictionary) -> void:
 	if OS.get_environment("RC_NO_DETAIL") != "": return     # perf probes: measure the bare terrain
 	var kind := {}
@@ -132,13 +159,14 @@ func _detail(m: Dictionary) -> void:
 		level[t.cell] = int(t.get("level", 0))
 	var keep_out := {}
 	var castle = m.get("castle", null)
+	var salt := hash(castle) if castle is Vector2i else 0
 	var anchors: Array = [castle] if castle is Vector2i else []
 	for poi in m.get("pois", []): anchors.append(poi.cell)
 	for a: Vector2i in anchors:
 		for dy in range(-2, 3):
 			for dx in range(-2, 3): keep_out[a + Vector2i(dx, dy)] = true
-	var weights: Array = DETAIL_GRASS.map(func(d): return float(d[3]))
-	var total: float = weights.reduce(func(a, b): return a + b, 0.0)
+	var scale_of := {}
+	for d: Array in DETAIL_GRASS: scale_of[d[0]] = [float(d[1]), float(d[2])]
 	for c: Vector2i in kind:
 		if keep_out.has(c) or kind[c] in ["other", "river"]: continue
 		var crowded := false
@@ -147,33 +175,72 @@ func _detail(m: Dictionary) -> void:
 		if crowded: continue
 		var rng := RandomNumberGenerator.new()
 		rng.seed = hash([c.x, c.y, 5113])
+		var pv := MapGen.patch_value(salt, c)
+		var av := MapGen.patch_value(salt + 1, c, 7.0)
 		var items: Array = []
+		var spot := func(lo: float, hi: float) -> Vector2: return Vector2(rng.randf_range(lo, hi), rng.randf_range(lo, hi))
 		if kind[c] == "grass":
-			for i in rng.randi_range(1, 4):
-				var r := rng.randf() * total
-				var pick: Array = DETAIL_GRASS[0]
-				for d: Array in DETAIL_GRASS:
-					r -= float(d[3])
-					if r <= 0.0: pick = d; break
-				items.append([pick[0], Vector2(rng.randf_range(6, 44), rng.randf_range(6, 44)), rng.randf_range(pick[1], pick[2])])
-			# now and then a bigger accent so open lawns are not empty
-			var accent := rng.randf()
-			if accent < 0.05: items.append(["deco_bush_single", Vector2(rng.randf_range(14, 36), rng.randf_range(14, 36)), rng.randf_range(0.6, 0.8)])
-			elif accent < 0.08: items.append(["deco_stone_pair", Vector2(rng.randf_range(14, 36), rng.randf_range(14, 36)), rng.randf_range(0.5, 0.7)])
-			elif accent < 0.095: items.append(["deco_log_short", Vector2(rng.randf_range(16, 34), rng.randf_range(16, 34)), rng.randf_range(0.6, 0.8)])
-			for n: Vector2i in N4:
-				if kind.get(c + n, "") == "river" and rng.randf() < 0.55:
-					items.append(["deco_reeds", _edge_point(n, rng, 6.0), rng.randf_range(0.7, 1.0)])
+			var n := 0
+			if pv >= 0.62: n = 3 + mini(3, int((pv - 0.62) * 14.0))
+			elif pv >= 0.45: n = rng.randi_range(0, 2)
+			elif rng.randf() < 0.08: n = 1
+			var flower: String = FLORA[posmod(hash([salt, floori(c.x / 6.0), floori(c.y / 6.0)]), FLORA.size())]
+			# a patch huddles toward one point of the cell instead of spreading evenly over it
+			var heart: Vector2 = spot.call(14.0, 36.0)
+			for i in n:
+				var id := flower if pv >= 0.62 and rng.randf() < 0.65 else "deco_grass_tiny"
+				var at: Vector2 = (heart + Vector2(rng.randf_range(-11, 11), rng.randf_range(-11, 11))).clamp(Vector2(5, 5), Vector2(45, 45))
+				items.append([id, at, rng.randf_range(scale_of[id][0], scale_of[id][1])])
+			if av > 0.8 and rng.randf() < 0.75:
+				var group := posmod(hash([salt, floori(c.x / 9.0), floori(c.y / 9.0), 3]), 3)
+				var accent: String = ["deco_stone_pair", "deco_bush_single", "deco_bush_single"][group]
+				if rng.randf() < 0.12: accent = "deco_log_short"
+				items.append([accent, spot.call(14.0, 36.0), rng.randf_range(0.55, 0.8)])
+			for nb: Vector2i in N4:
+				if kind.get(c + nb, "") != "river": continue
+				if rng.randf() < (0.75 if pv > 0.55 else 0.06):
+					items.append(["deco_reeds", _edge_point(nb, rng, 6.0), rng.randf_range(0.7, 1.0)])
+				if av > 0.66 and rng.randf() < 0.35:
+					items.append(["deco_stone_pair", _edge_point(nb, rng, 7.0), rng.randf_range(0.45, 0.65)])
 		else:
-			# path: soft grass creeping in from the verges, a few pebbles on the dirt
-			for n: Vector2i in N4:
-				if kind.get(c + n, "") == "grass" and rng.randf() < 0.7:
-					items.append(["deco_grass_tiny", _edge_point(n, rng, 3.0), rng.randf_range(0.7, 1.05)])
-			for i in rng.randi_range(0, 2):
-				items.append(["deco_stone_pair", Vector2(rng.randf_range(10, 40), rng.randf_range(10, 40)), rng.randf_range(0.22, 0.32)])
+			# path: sparse grass creeping in from the verges, the odd pebble; the dirt stays readable
+			for nb: Vector2i in N4:
+				if kind.get(c + nb, "") == "grass" and rng.randf() < (0.55 if pv > 0.5 else 0.12):
+					items.append(["deco_grass_tiny", _edge_point(nb, rng, 3.0), rng.randf_range(0.7, 1.0)])
+			if rng.randf() < 0.3:
+				items.append(["deco_stone_pair", spot.call(10.0, 40.0), rng.randf_range(0.22, 0.3)])
 		for it: Array in items:
 			var p := {"cell": c, "anchor": Vector2i.ZERO, "foot": Vector2i.ONE, "center": it[1], "yaw": rng.randi_range(0, 3) * PI * 0.5, "scale": it[2], "level": level[c]}
 			_add(c, "props/%s.glb" % it[0], WB.prop_xform(p), true)
+	_poi_dressing(m, kind, level, salt)
+
+
+## G09: two or three objects of the structure's own kind on free grass cells touching it, near the shared edge.
+func _poi_dressing(m: Dictionary, kind: Dictionary, level: Dictionary, salt: int) -> void:
+	for poi in m.get("pois", []):
+		var ids: Array = POI_DRESSING.get(str(poi.kind), [])
+		if ids.is_empty(): continue
+		var cells: Array = poi.get("cells", [poi.cell])
+		var own := {}
+		for c in cells: own[c] = true
+		var ring: Array = []
+		for c: Vector2i in cells:
+			for nb: Vector2i in N4:
+				var o: Vector2i = c + nb
+				if own.has(o) or kind.get(o, "") != "grass" or ring.any(func(r): return r[0] == o): continue
+				var busy := false
+				for e in _cells.get(o, []):
+					if (e[0] as String).begins_with("props/") and not e[2]: busy = true
+				if not busy: ring.append([o, -nb])
+		ring.sort_custom(func(a, b): return a[0] < b[0])
+		var rng := RandomNumberGenerator.new()
+		rng.seed = hash([salt, str(poi.id), 9001])
+		for i in mini(ids.size(), maxi(2, ring.size() / 3)):
+			if ring.is_empty(): break
+			var r: Array = ring.pop_at(rng.randi_range(0, ring.size() - 1))
+			var p := {"cell": r[0], "anchor": Vector2i.ZERO, "foot": Vector2i.ONE, "center": _edge_point(r[1], rng, 12.0),
+				"yaw": rng.randi_range(0, 3) * PI * 0.5, "scale": rng.randf_range(0.6, 0.85), "level": level.get(r[0], 0)}
+			_add(r[0], "props/%s.glb" % ids[i], WB.prop_xform(p), true)
 
 
 ## A tile-local point (voxels, 0..50) a few voxels inside the edge that faces neighbour `n`.
@@ -209,6 +276,17 @@ func process_terrain() -> void:
 ## Camera compatibility hook. Decor visibility belongs only to fog and cell occupation.
 func set_zoom(_ortho_size: float) -> void:
 	pass
+
+
+## VN3 (user 2026-11-19: structures must never touch decoration): remove every decor model (large too, never the
+## ground tile) on cell `c`. Used for the cells around a structure / camp piece / merchant stall.
+func clear_decor(c: Vector2i) -> void:
+	if _removed_large.has(c) and _removed_small.has(c):
+		return
+	_removed_large[c] = true
+	_removed_small[c] = true
+	if ready_for_play:
+		_rebuild(Vector2i(floori(c.x / float(CHUNK)), floori(c.y / float(CHUNK))))
 
 
 func remove_small(c: Vector2i) -> void:
@@ -268,6 +346,8 @@ func _rebuild(k: Vector2i) -> void:
 				continue                         # deep fog: nothing at all
 			for e in _cells[c]:
 				if e[2] and _removed_small.has(c):
+					continue
+				if not e[2] and _removed_large.has(c) and not (e[0] as String).begins_with("tiles/"):
 					continue
 				var is_tile: bool = (e[0] as String).begins_with("tiles/")
 				if not explored and not is_tile:
@@ -467,7 +547,7 @@ func _prepare_faces() -> void:
 func _warm_catalog() -> void:
 	if _catalog_prepared: return
 	for folder in ["tiles", "props"]:
-		for file in DirAccess.get_files_at(ProjectSettings.globalize_path("res://assets/" + folder)):
+		for file in DirAccess.get_files_at("res://assets/" + folder):
 			if not file.ends_with(".glb"): continue
 			var parts := _meshes(folder + "/" + file)
 			if folder != "tiles" or parts.size() != 1: continue

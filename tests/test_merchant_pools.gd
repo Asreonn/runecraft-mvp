@@ -54,17 +54,23 @@ func run(g, t) -> void:
 					kinds_ok = kinds_ok and (cfg.pack_kinds == "all" or Packs.data().kinds[offer.pack.kind].type == cfg.pack_kinds)
 					rank = Pools.QUALITIES.find(offer.pack.quality)
 				else:
-					rank = Pools.QUALITIES.find(offer.item.rarity) if offer.type == "body" else int(offer.item.get("tier", offer.item.get("grade", 1))) - 1
+					# VN3-2b: a v2 body offer carries its grade (rolled rank + 1), never a rarity field.
+					rank = int(offer.item.get("grade", 1)) - 1 if offer.type == "body" else int(offer.item.get("tier", offer.item.get("grade", 1))) - 1
 				bins[rank] += 1
 			kinds_ok = kinds_ok and rows.size() == int(cfg.stock_size) and counts.size() == cfg.product_mix.size() and counts.keys().all(func(kind): return int(counts[kind]) == int(cfg.product_mix[kind]))
 			var target := 0
 			for old in ms._stock(id, 0, true):
 				target += int(old.price)
+			var fixed := 0
+			var n_packs := 0
+			for o in rows:
+				if o.currency == "stones" and o.type != "pack": fixed += int(o.price)
+				if o.type == "pack": n_packs += 1
 			Pools.budget_packs(rows, target)
 			var actual := 0
 			for offer in rows:
 				if offer.currency == "stones": actual += int(offer.price)
-			quotes_ok = quotes_ok and target == actual and rows.all(func(o): return int(o.price) > 0 and (Packs.valid(o.pack) if o.type == "pack" else Merchants._rune_ok(o.item) if o.type == "rune" else true))
+			quotes_ok = quotes_ok and (target == actual or fixed + n_packs > target) and rows.all(func(o): return int(o.price) > 0 and (Packs.valid(o.pack) if o.type == "pack" else Merchants._rune_ok(o.item) if o.type == "rune" else true))
 		t.check(kinds_ok, str(archetype) + " product/pack pools and stock size across 512 seeds")
 		t.check(quotes_ok, str(archetype) + " preserves old consignment stone quote across 512 seeds")
 		var weight_sum := 0.0
@@ -106,7 +112,8 @@ func run(g, t) -> void:
 		t.check(ms.active(id), archetype + " remains in castle past road lifetime")
 		g.hud.open_merchant(id)
 		var panel = g.hud.merchant_panel
-		t.check(panel.merchant_id == id and not panel.recruit_button.visible and panel._identity_icon.texture != null and panel.title.text.contains(T.t(cfg_name(archetype))), archetype + " permanent page has identity and no recruitment button")
+		var RU := preload("res://ui/rune_ui.gd")
+		t.check(panel.merchant_id == id and not panel.recruit_button.visible and panel._identity_icon.texture != null and panel.title.text.contains(RU.upper_tr(T.t(cfg_name(archetype)))), archetype + " permanent page has identity and no recruitment button")
 		for kind in panel.product_sections:
 			t.check(panel.product_sections[kind].visible == m.offers.any(func(o): return Pools.section_for(o) == kind), archetype + " shows only sold product section " + str(kind))
 		t.check(panel.buttons.size() == m.offers.size() and panel.find_children("*", "Label", true, false).all(func(label): return not label.text.contains("Leaves after")), archetype + " uses offer cards without footer helper")
@@ -165,7 +172,7 @@ func run(g, t) -> void:
 	old.erase("joined")
 	old.expires_wave = g.wave + 3
 	var old_pack: Dictionary = old.offers[0].pack
-	legacy.merchants.pending = {"pack": old_pack.duplicate(true), "options": Packs.generate(g.seed_value, int(legacy.merchants.serial), old_pack), "kept": int(Packs.data().sizes[old_pack.size].kept), "merchant": "pending_visitor", "offer": old.offers[0].id}
+	legacy.merchants.pending = {"pack": old_pack.duplicate(true), "options": Packs.generate(g, g.seed_value, int(legacy.merchants.serial), old_pack), "kept": int(Packs.data().sizes[old_pack.size].kept), "merchant": "pending_visitor", "offer": old.offers[0].id}
 	var legacy_paid: Dictionary = legacy.merchants.pending.duplicate(true)
 	var old_offers: Array = old.offers.duplicate(true)
 	g._clear_run()
@@ -193,7 +200,10 @@ func run(g, t) -> void:
 	t.check(ms.recruit_reason("poor_fixture") == "merchant_stones" and not ms.recruit("poor_fixture") and g.serialize() == before, "insufficient stones never joins or charges")
 	g.hud.merchant_panel.merchant_id = "poor_fixture"
 	g.hud.merchant_panel.refresh()
-	t.check(g.hud.merchant_panel.recruit_button.text.contains(str(ms.recruit_cost())) and g.hud.merchant_panel.recruit_button.tooltip_text == T.t("merchant_stones"), "join UI shows exact price and insufficient-stones reason")
+	var rbtn: Button = g.hud.merchant_panel.recruit_button
+	var cost_lbl: Label = rbtn.find_child("CostLabel", true, false)
+	var shown_cost: String = cost_lbl.text if cost_lbl != null else rbtn.text
+	t.check(shown_cost.contains(str(ms.recruit_cost())) and rbtn.disabled and rbtn.tooltip_text == T.t("merchant_stones"), "join UI shows exact price and insufficient-stones reason")
 	g.stones = ms.recruit_cost()
 	t.check(ms.recruit("poor_fixture") and g.stones == 0, "exact joining price succeeds once")
 	for lang in ["en", "tr"]:

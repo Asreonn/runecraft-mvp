@@ -12,12 +12,16 @@ func defeat(g, n: int) -> void:
 func run(g, t) -> void:
 	t.context = "artifacts/transactions"
 	var a = g.artifacts
-	var native_pack: int = g.passive_pack_cost()
+	# VN3-2b: the bot passive-pack quote went with the passive pack kinds; C02's discount is asserted on
+	# a real merchant pack offer instead.
+	var Bodies := preload("res://scripts/bodies.gd")
 	g.hud.refresh()
 	a.add("C02")
 	g.hud.refresh(false)
 	t.check(g.hud.refresh_ui.prices.fire == g.rune_cost("fire"), "C02 cached HUD quote updates when artifact added")
-	t.check(g.passive_pack_cost() == maxi(1, roundi(native_pack * 0.95)), "bot pack applies C02 to final quote once")
+	var pack_offer: Dictionary = {"id": "c02_pack", "type": "pack", "pack": {"kind": "tower_any", "size": "small", "quality": "common"}, "currency": "stones", "price": 20, "sold": false}
+	g.merchants.castle.offers = [pack_offer]
+	t.check(g.merchants.price_for("castle", pack_offer.id) == maxi(1, roundi(20 * 0.95)), "C02 merchant pack quote applies once")
 	var offer: Dictionary = {"id": "artifact_rune", "type": "rune", "item": t.node("fire", 2), "currency": "mana", "price": 10, "sold": false}
 	g.merchants.castle.offers = [offer]
 	var raw: int = preload("res://scripts/merchant_pools.gd").rune_quote(g, offer.item)
@@ -27,15 +31,18 @@ func run(g, t) -> void:
 	var stones: int = g.stones
 	t.check(g.merchants.buy_offer("castle", offer.id) and g.mana == mana - quote and g.stones == stones, "C02 rune purchase debits mana only")
 	a.add("R08")
+	var r08_pack: Dictionary = {"id": "r08_pack", "type": "pack", "pack": {"kind": "tower_any", "size": "small", "quality": "common"}, "currency": "stones", "price": 20, "sold": false}
 	g.stones = 0
-	t.check(not g.buy_passive_pack() and a.pack_extra_options("castle") == 1, "failed bot pack purchase does not consume R08")
+	g.merchants.castle.offers = [r08_pack]
+	t.check(not g.merchants.buy_offer("castle", r08_pack.id) and a.pack_extra_options("castle") == 1, "failed pack purchase does not consume R08")
 	g.stones = stones
-	t.check(g.buy_passive_pack() and a.pack_extra_options("castle") == 0, "successful bot pack shares castle first-pack receipt")
+	t.check(g.merchants.buy_offer("castle", r08_pack.id) and a.pack_extra_options("castle") == 0, "successful pack purchase shares castle first-pack receipt")
+	g.merchants.confirm_pack([])
 	a.restore()
 	# Full paid pack escrow with R08 must remain loadable after saving.
 	a.add("R08")
 	g.merchants.refresh_castle()
-	var pack: Dictionary = {"kind": "passive_wild", "size": "small", "quality": "common"}
+	var pack: Dictionary = {"kind": "tower_any", "size": "small", "quality": "common"}
 	offer = {"id": "artifact_paid_pack", "type": "pack", "pack": pack, "currency": "stones", "price": 20, "sold": false}
 	g.merchants.castle.offers = [offer]
 	t.check(g.merchants.buy_offer("castle", offer.id), "R08 paid pack enters escrow")

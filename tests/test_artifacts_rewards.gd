@@ -36,7 +36,7 @@ func run(g, t) -> void:
 	t.check(g.artifacts.remove("C01") and not g.artifacts.has("C01"), "stand-in remove")
 	# Data catalog: 22 ids with rarity.
 	var cat: Dictionary = g.artifacts.catalog()
-	t.check(cat.artifacts.keys().size() == 27, "catalog lists 27 artifacts")
+	t.check(cat.artifacts.keys().size() == 63, "catalog lists 63 artifacts (27 + 36 tree-v2 X*)")
 	var rarities := {}
 	for aid in IDs:
 		t.check(cat.artifacts.has(aid) and cat.artifacts[aid].rarity in ["common", "rare", "epic", "legendary"], "catalog " + aid + " has rarity")

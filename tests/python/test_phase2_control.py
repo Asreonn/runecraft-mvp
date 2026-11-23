@@ -23,8 +23,13 @@ class ControlTraits(unittest.TestCase):
         for r in [0,.5,1]:
             w,e,c = self.world(r)
             w.freeze(e,op,2,c)
-            self.assertAlmostEqual(e.frozen_until-w.t,2*(1-r))
-            self.assertIs(e.frozen_by,op)
+            if r >= 1:
+                self.assertLessEqual(e.frozen_until, w.t)
+                self.assertIsNone(e.frozen_by)
+                self.assertEqual(w.stats.get('frozen', 0), 0)
+            else:
+                self.assertAlmostEqual(e.frozen_until-w.t,2*(1-r))
+                self.assertIs(e.frozen_by,op)
 
     def test_slow_scales_movement_not_status_expiry(self):
         for r in [0,.5,1]:

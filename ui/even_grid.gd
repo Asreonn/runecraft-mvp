@@ -32,6 +32,22 @@ func _get_minimum_size() -> Vector2:
 	return Vector2(0.0, rows * cell + maxf(0.0, rows - 1) * gap)
 
 
+var _last_min := Vector2(-1.0, -1.0)
+var _last_min_frame := -1
+
+
+func _sync_min_size() -> void:
+	var want := _get_minimum_size()
+	if absf(want.y - _last_min.y) <= 0.5 and absf(want.x - _last_min.x) <= 0.5:
+		return
+	var f := Engine.get_process_frames()
+	if f == _last_min_frame:
+		return
+	_last_min_frame = f
+	_last_min = want
+	update_minimum_size()
+
+
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_SORT_CHILDREN:
 		var cell := cell_size()
@@ -41,6 +57,6 @@ func _notification(what: int) -> void:
 			var row := i / columns
 			fit_child_in_rect(c, Rect2(Vector2(col * (cell + gap), row * (cell + gap)), Vector2(cell, cell)))
 			i += 1
-		update_minimum_size()
+		_sync_min_size()
 	elif what == NOTIFICATION_RESIZED:
-		update_minimum_size()
+		_sync_min_size()

@@ -41,8 +41,8 @@ Her işlem `type` alanı taşır. Yuvalar sıfırdan başlar; kule kimliği `tow
 | type | Diğer alanlar |
 |---|---|
 | `buy_rune` | `rune` |
-| `buy_tower` | `class` |
-| `buy_offer` | `merchant`, `offer` — rün, gövde, pasif veya paket teklifi |
+| `buy_tower` | `body` (ve isteğe bağlı `grade`, varsayılan G1) — açık gövdeyi `game.buy_body` ile satın alır |
+| `buy_offer` | `merchant`, `offer` — rün, gövde veya paket teklifi |
 | `open_pack` | yok — alınan paketi tekrar gösterir, yeni seçenek üretmez |
 | `pick_pack` | `indices: [seçenek, …]` — boş dizi paketi bırakır |
 | `join_merchant` | `merchant` |
@@ -50,9 +50,7 @@ Her işlem `type` alanı taşır. Yuvalar sıfırdan başlar; kule kimliği `tow
 | `sell` | `tower` |
 | `socket` | `tower`, `inventory` |
 | `unsocket` | `tower` |
-| `socket_passive` | `tower`, `slot`, `armory` |
-| `unsocket_passive` | `tower`, `slot` |
-| `combine` / `combine_passive` | `a`, `b` — ilgili çantadaki iki yuva |
+| `combine` / `combine_body` | `a`, `b` — ilgili çantadaki iki yuva (`combine_passive` eski betikler için `combine_body`'nin takma adıdır) |
 | `craft_base` | `inventory` |
 | `graft` | `ability`, `inventory`, `pick` — masanın hedef yeteneği, donör yuvası ve donör yeteneği |
 | `craft` / `cancel_craft` | yok |
@@ -61,6 +59,9 @@ Her işlem `type` alanı taşır. Yuvalar sıfırdan başlar; kule kimliği `tow
 | `start_wave` / `early_call` | yok |
 | `speed` | `value` — gözlemdeki hızlardan biri |
 | `wait` | `seconds` — gözlemdeki sınırlar içinde |
+
+> VN3-2b: pasif sistemi kaldırıldı; `socket_passive` / `unsocket_passive` eylemleri ve pasif teklifleri yoktur.
+> Eski kayıtlardaki pasifler yükleme sırasında Mana Taşı iadesine çevrilir.
 
 Örnek işlem dosyası:
 

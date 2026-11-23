@@ -3,15 +3,18 @@ extends VBoxContainer
 ## Enemy: portrait slot, name, health + shield bars, two-column stats, status slots (icon, live count).
 ## Camp: name, wave stones (spent grey / left gold), army as inventory slots with ×count; champion has the gold frame.
 ## The node tree is rebuilt only when its shape changes (selection, status set, army kinds); values update in place.
+const Assets := preload("res://scripts/runtime_assets.gd")
 const S := preload("res://ui/style.gd")
 const V8 := preload("res://ui/style_v8.gd")
 const T := preload("res://ui/i18n.gd")
 const HW := preload("res://ui/hud_widgets.gd")
 const UISkin := preload("res://ui/skin.gd")
 const Bar := preload("res://ui/bar.gd")
+const RaritySlot := preload("res://ui/rarity_slot.gd")
 const Selection := preload("res://scripts/enemy_selection.gd")
 const Camps := preload("res://scripts/enemy_camps.gd")
-const WIDTH := 460.0
+const RU := preload("res://ui/rune_ui.gd")
+const WIDTH := 440.0
 const NARROW := 356.0
 ## families without their own status glyph borrow the nearest ability glyph
 const STATUS_ICON := {"frozen": "icon_ab_freeze", "trailing": "icon_ab_fire_trail", "support_buff": "icon_ab_stone_skin", "static": "icon_st_charge", "ramp": "icon_ab_intensity"}
@@ -37,7 +40,7 @@ func setup(g) -> void:
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", 14)
 	add_child(head)
-	portrait = _slot("icon_enemy", 64, "slot15_frame_normal")
+	portrait = _slot("icon_enemy", 64)
 	head.add_child(portrait)
 	var col := VBoxContainer.new()
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -60,6 +63,9 @@ func setup(g) -> void:
 	col.add_child(pips)
 	scroll = ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	# QoL (user 2026-11-19: no panel shows a scroll bar): the shared bottom-left card keeps its fixed frame, so
+	# very long status lists still scroll — but the bar is never drawn (wheel/drag keeps working).
+	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	add_child(scroll)
 	detail = VBoxContainer.new()
@@ -88,8 +94,10 @@ func refresh() -> void:
 		game.hud.tower_card.modulate.a = 1.0
 		game.hud.tower_card.offset_bottom = -24.0
 	# Same bottom-left anchor; camp/enemy use the wider S8/S9 frame, the tower card keeps its own width.
-	game.hud.tower_card.offset_top = -324.0 if visible else -206.0
-	game.hud.tower_card.offset_right = 24.0 + (WIDTH if visible else NARROW - 24.0)
+	var Card := preload("res://ui/hud_tower_card.gd")
+	game.hud.tower_card.offset_bottom = -24.0
+	game.hud.tower_card.offset_top = -24.0 - Card.CARD_H
+	game.hud.tower_card.offset_right = 24.0 + Card.CARD_W
 	if not visible:
 		_signature = ""
 		_shape = ""
@@ -103,8 +111,8 @@ func refresh() -> void:
 	else:
 		_camp(game.camps.inspect(game.selected_camp))
 		# the army never scrolls: the card hugs its rows instead of leaving an empty well
-		var h := get_combined_minimum_size().y - scroll.get_combined_minimum_size().y + detail.get_combined_minimum_size().y + 48.0
-		game.hud.tower_card.offset_top = -24.0 - clampf(ceilf(h), 160.0, 300.0)
+		var h := get_combined_minimum_size().y - scroll.get_combined_minimum_size().y + detail.get_combined_minimum_size().y + 64.0
+		game.hud.tower_card.offset_top = -24.0 - clampf(ceilf(h), 176.0, Card.CARD_H)
 
 
 ## Every visible word of the inspector, including the status slots' names (their tooltips) — for content checks.
@@ -146,7 +154,7 @@ func _enemy(e) -> void:
 			flow.add_theme_constant_override("v_separation", 8)
 			detail.add_child(flow)
 			for family: String in families:
-				var slot := _slot(_status_icon(family), 48, "slot15_frame_normal")
+				var slot := _slot(_status_icon(family), 48)
 				var n := S.label("", 12, S.TEXT, "bold")
 				n.add_theme_constant_override("outline_size", 4)
 				n.add_theme_color_override("font_outline_color", Color(0.05, 0.05, 0.06, 0.95))
@@ -214,6 +222,14 @@ func _extra_lines(e) -> Array[String]:
 			"cleanse": "%.0f" % (float(e.support.get("status_shorten", 0.0)) * 100.0)}))
 		out.append(T.t("inspect_support_buff", {"armor": "%.0f" % (float(e.support.get("armor_up", 0.0)) * 100.0),
 			"resist": "%.0f" % (float(e.support.get("control_resist_up", 0.0)) * 100.0), "seconds": "%.1f" % float(e.support.get("buff_duration", 0.0))}))
+	var spec = game.get("spec_fx")
+	if spec != null and spec.has("poison.source_view"):
+		# F7 UP03: poison stacks per source tower (records are already per tower)
+		var keys: Array = e.st.keys().filter(func(k): return str(k).begins_with("poison|") and float(e.st[k].get("left", 0.0)) > 0.0)
+		keys.sort_custom(func(a, b): return int(e.st[a].get("tower", 0)) < int(e.st[b].get("tower", 0)))
+		for k in keys:
+			var v: Dictionary = e.st[k]
+			out.append(T.t("inspect_poison_source", {"t": int(v.get("tower", 0)) + 1, "n": int(v.get("stacks", 1)), "seconds": "%.1f" % float(v.get("left", 0.0))}))
 	return out
 
 
@@ -234,12 +250,12 @@ func _stat_grid(keys: Array) -> GridContainer:
 
 ## Orthographic renders of the real enemy models (tools/render_enemy_icons.gd).
 func _kind_icon(kind: String) -> String:
-	return "enemy_" + kind if FileAccess.file_exists("res://assets/ui/enemy_%s.png" % kind) else "icon_enemy"
+	return "enemy_" + kind if Assets.exists("res://assets/ui/enemy_%s.png" % kind) else "icon_enemy"
 
 
 func _status_icon(family: String) -> String:
 	var key: String = STATUS_ICON.get(family, "icon_st_" + family)
-	return key if FileAccess.file_exists("res://assets/ui/%s.png" % key) else "icon_enemy"
+	return key if Assets.exists("res://assets/ui/%s.png" % key) else "icon_enemy"
 
 
 # ------------------------------------------------------------------ camp (S9)
@@ -255,10 +271,11 @@ func _camp(row: Dictionary) -> void:
 		portrait.visible = false
 		bars.visible = false
 		pips.visible = true
-		for i in Camps.WAVES_PER_CAMP:
-			var gem := HW.tex_rect("gem15_common", Vector2(14, 14))
-			gem.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-			pips.add_child(gem)
+		for _i in Camps.WAVES_PER_CAMP:
+			var pip := ColorRect.new()
+			pip.custom_minimum_size = Vector2(14, 14)
+			pip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			pips.add_child(pip)
 		var state := S.label("", 14, V8.DIM)
 		pips.add_child(state)
 		_labels["state"] = state
@@ -271,7 +288,7 @@ func _camp(row: Dictionary) -> void:
 			var cell := HBoxContainer.new()
 			cell.add_theme_constant_override("separation", 8)
 			cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			cell.add_child(_slot(_kind_icon(kind), 48, "slot15_frame_selected" if kind == "boss" else "slot15_frame_normal"))
+			cell.add_child(_slot(_kind_icon(kind), 48, kind == "boss"))
 			var col := VBoxContainer.new()
 			col.add_theme_constant_override("separation", 0)
 			col.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -287,9 +304,8 @@ func _camp(row: Dictionary) -> void:
 	if title.text != str(row.name): title.text = str(row.name)
 	var spent := Camps.WAVES_PER_CAMP - int(row.waves_left)
 	for i in Camps.WAVES_PER_CAMP:
-		var gem: TextureRect = pips.get_child(i)
-		gem.texture = UISkin.tex("gem15_common" if i < spent else "gem15_legendary")
-		gem.modulate = Color(1, 1, 1, 0.55) if i < spent else Color.WHITE
+		var pip: ColorRect = pips.get_child(i)
+		pip.color = Color("#1D2030") if i < spent else RU.GOLD
 	_put("state", T.t("camp_waves_n", {"n": int(row.waves_left)}) + " · " + T.t("camp_" + str(row.status)))
 	for kind: String in kinds:
 		_put("kind:" + kind, "×%d" % int(row.counts[kind]))
@@ -297,16 +313,23 @@ func _camp(row: Dictionary) -> void:
 
 # ------------------------------------------------------------------ helpers
 
-func _slot(icon: String, px: int, frame: String) -> Control:
+func _slot(icon: String, px: int, selected: bool = false) -> Control:
 	var slot := Control.new()
 	slot.custom_minimum_size = Vector2(px, px)
 	slot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var bg: Control
+	if selected:
+		bg = RaritySlot.new()
+		bg.setup("epic")
+		bg.size = Vector2(px, px)
+	else:
+		bg = HW.tex_rect("rune/slot__inventory__empty", Vector2(px, px))
+	slot.add_child(bg)
 	# model renders fill the slot; flat glyphs sit inset like the inventory's
-	var inset: float = 0.06 if icon.begins_with("enemy_") else 0.18
-	for part: Array in [["slot15_bg", 0.0, px], [icon, px * inset, px * (1.0 - 2.0 * inset)], [frame, 0.0, px]]:
-		var t := HW.tex_rect(part[0], Vector2(part[2], part[2]))
-		t.position = Vector2(part[1], part[1])
-		slot.add_child(t)
+	var inset: float = 0.08 if icon.begins_with("enemy_") else 0.18
+	var fg := HW.tex_rect(icon, Vector2(px * (1.0 - 2.0 * inset), px * (1.0 - 2.0 * inset)))
+	fg.position = Vector2(px * inset, px * inset)
+	slot.add_child(fg)
 	return slot
 
 

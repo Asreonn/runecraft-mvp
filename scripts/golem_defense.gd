@@ -41,6 +41,13 @@ func step(state: Dictionary, dt: float, tower: int, power: float) -> bool:
 	for op in state.incoming:
 		reduction = maxf(reduction, float(op.params.pct))
 		reactions.append_array(op.slots.get("defense", []))
+	var guard: Dictionary = state.get("guard", {})
+	if not guard.is_empty():
+		if game.now < float(guard.until):
+			reduction = maxf(reduction, float(guard.pct))
+			reactions.append_array(guard.get("reactions", []))
+		else:
+			state.erase("guard")
 	reduction = clampf(reduction, 0.0, 1.0)
 	var contacts: Array = cb.alive().filter(func(e): return e.tile_pos().distance_to(pos) <= radius)
 	var hit := false
@@ -57,7 +64,7 @@ func step(state: Dictionary, dt: float, tower: int, power: float) -> bool:
 		cb.count("golem.prevented", raw * reduction)
 		cb.count("golem.damaged")
 		if not reactions.is_empty():
-			var ctx: Dictionary = cb.ctx_new(tower, 0, null, power)
+			var ctx: Dictionary = cb.ctx_new(tower, 0, null, power, str(state.get("element", "")))
 			ctx["golem_damaged"] = true
 			cb.run_event(reactions, enemy, enemy.tile_pos(), ctx)
 		if state.hp <= 0.0:

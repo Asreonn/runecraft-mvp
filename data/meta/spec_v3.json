@@ -1,0 +1,3165 @@
+{
+ "version": 3,
+ "tree": "spec",
+ "currency": "hrp",
+ "root": "S00",
+ "source": "tools/meta/trees_v3.py",
+ "branches": [
+  "dot",
+  "area",
+  "control",
+  "crit",
+  "towers",
+  "chain",
+  "graft",
+  "mana",
+  "merchant",
+  "artifacts"
+ ],
+ "nodes": [
+  {
+   "id": "S00",
+   "tree": "spec",
+   "category": "core",
+   "branch": "core",
+   "sub": "",
+   "tier": "small",
+   "cost": 0,
+   "prerequisites": [],
+   "excludes": "",
+   "tags": [
+    "core"
+   ],
+   "effects": [],
+   "eligibility": {},
+   "start_open": true,
+   "ui": {
+    "name_key": "st3_S00",
+    "icon": "",
+    "pos": [
+     0.0,
+     0.0
+    ]
+   },
+   "migration_key": [
+    "U00"
+   ]
+  },
+  {
+   "id": "SD1",
+   "tree": "spec",
+   "category": "dot",
+   "branch": "dot",
+   "sub": "",
+   "tier": "small",
+   "cost": 1,
+   "prerequisites": [
+    "S00"
+   ],
+   "excludes": "",
+   "tags": [
+    "dot"
+   ],
+   "effects": [
+    {
+     "stat": "damage",
+     "kind": "inc",
+     "value": 0.08,
+     "filter": {
+      "dot": true
+     }
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SD1",
+    "icon": "",
+    "pos": [
+     447.4,
+     -106.8
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SD2",
+   "tree": "spec",
+   "category": "dot",
+   "branch": "dot",
+   "sub": "",
+   "tier": "small",
+   "cost": 1,
+   "prerequisites": [
+    "SD1"
+   ],
+   "excludes": "",
+   "tags": [
+    "dot"
+   ],
+   "effects": [
+    {
+     "stat": "dot_duration",
+     "kind": "inc",
+     "value": 0.12
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SD2",
+    "icon": "",
+    "pos": [
+     632.2,
+     -150.9
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SD3",
+   "tree": "spec",
+   "category": "dot",
+   "branch": "dot",
+   "sub": "",
+   "tier": "notable",
+   "cost": 2,
+   "prerequisites": [
+    "SD2"
+   ],
+   "excludes": "",
+   "tags": [
+    "dot"
+   ],
+   "effects": [
+    {
+     "stat": "dot_tick_rate",
+     "kind": "more",
+     "value": 0.25
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SD3",
+    "icon": "",
+    "pos": [
+     823.4,
+     -166.1
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SD4",
+   "tree": "spec",
+   "category": "dot",
+   "branch": "dot",
+   "sub": "",
+   "tier": "small",
+   "cost": 1,
+   "prerequisites": [
+    "SD3"
+   ],
+   "excludes": "",
+   "tags": [
+    "dot"
+   ],
+   "effects": [
+    {
+     "stat": "damage",
+     "kind": "inc",
+     "value": 0.08,
+     "filter": {
+      "dot": true
+     }
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SD4",
+    "icon": "",
+    "pos": [
+     1015.3,
+     -173.5
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SD5",
+   "tree": "spec",
+   "category": "dot",
+   "branch": "dot",
+   "sub": "",
+   "tier": "notable",
+   "cost": 2,
+   "prerequisites": [
+    "SD4"
+   ],
+   "excludes": "",
+   "tags": [
+    "dot"
+   ],
+   "effects": [
+    {
+     "stat": "dot_max_stacks",
+     "kind": "flat",
+     "value": 1
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SD5",
+    "icon": "",
+    "pos": [
+     1207.5,
+     -174.4
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SD6",
+   "tree": "spec",
+   "category": "dot",
+   "branch": "dot",
+   "sub": "",
+   "tier": "keystone",
+   "cost": 3,
+   "prerequisites": [
+    "SD5"
+   ],
+   "excludes": "dot_tempo",
+   "tags": [
+    "dot"
+   ],
+   "effects": [
+    {
+     "stat": "dot_tick_rate",
+     "kind": "more",
+     "value": 1.0
+    },
+    {
+     "stat": "damage",
+     "kind": "more",
+     "value": -0.4,
+     "filter": {
+      "dot": true
+     }
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SD6",
+    "icon": "",
+    "pos": [
+     1402.0,
+     -150.1
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SD7",
+   "tree": "spec",
+   "category": "dot",
+   "branch": "dot",
+   "sub": "",
+   "tier": "keystone",
+   "cost": 3,
+   "prerequisites": [
+    "SD5"
+   ],
+   "excludes": "dot_tempo",
+   "tags": [
+    "dot"
+   ],
+   "effects": [
+    {
+     "stat": "dot_tick_rate",
+     "kind": "more",
+     "value": -0.34
+    },
+    {
+     "stat": "damage",
+     "kind": "more",
+     "value": 0.6,
+     "filter": {
+      "dot": true
+     }
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SD7",
+    "icon": "",
+    "pos": [
+     1387.1,
+     -252.9
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SDF1",
+   "tree": "spec",
+   "category": "dot",
+   "branch": "dot",
+   "sub": "fire",
+   "tier": "small",
+   "cost": 1,
+   "prerequisites": [
+    "SD2"
+   ],
+   "excludes": "",
+   "tags": [
+    "fire",
+    "dot"
+   ],
+   "effects": [
+    {
+     "stat": "damage",
+     "kind": "inc",
+     "value": 0.12,
+     "filter": {
+      "status": "burn"
+     }
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SDF1",
+    "icon": "",
+    "pos": [
+     785.1,
+     -298.7
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SDF2",
+   "tree": "spec",
+   "category": "dot",
+   "branch": "dot",
+   "sub": "fire",
+   "tier": "notable",
+   "cost": 2,
+   "prerequisites": [
+    "SDF1"
+   ],
+   "excludes": "",
+   "tags": [
+    "fire",
+    "dot"
+   ],
+   "effects": [
+    {
+     "stat": "dot_duration",
+     "kind": "inc",
+     "value": 0.25,
+     "filter": {
+      "status": "burn"
+     }
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SDF2",
+    "icon": "",
+    "pos": [
+     962.7,
+     -366.3
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SDP1",
+   "tree": "spec",
+   "category": "dot",
+   "branch": "dot",
+   "sub": "poison",
+   "tier": "small",
+   "cost": 1,
+   "prerequisites": [
+    "SD4"
+   ],
+   "excludes": "",
+   "tags": [
+    "poison",
+    "dot"
+   ],
+   "effects": [
+    {
+     "stat": "damage",
+     "kind": "inc",
+     "value": 0.12,
+     "filter": {
+      "status": "poison"
+     }
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SDP1",
+    "icon": "",
+    "pos": [
+     1184.2,
+     -293.5
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SDP2",
+   "tree": "spec",
+   "category": "dot",
+   "branch": "dot",
+   "sub": "poison",
+   "tier": "notable",
+   "cost": 2,
+   "prerequisites": [
+    "SDP1"
+   ],
+   "excludes": "",
+   "tags": [
+    "poison",
+    "dot"
+   ],
+   "effects": [
+    {
+     "stat": "dot_max_stacks",
+     "kind": "flat",
+     "value": 1,
+     "filter": {
+      "status": "poison"
+     }
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SDP2",
+    "icon": "",
+    "pos": [
+     1368.6,
+     -339.2
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SDB1",
+   "tree": "spec",
+   "category": "dot",
+   "branch": "dot",
+   "sub": "blood",
+   "tier": "small",
+   "cost": 1,
+   "prerequisites": [
+    "SD3"
+   ],
+   "excludes": "",
+   "tags": [
+    "blood",
+    "dot"
+   ],
+   "effects": [
+    {
+     "stat": "damage",
+     "kind": "inc",
+     "value": 0.12,
+     "filter": {
+      "status": "bleed"
+     }
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SDB1",
+    "icon": "",
+    "pos": [
+     984.5,
+     -302.9
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SDB2",
+   "tree": "spec",
+   "category": "dot",
+   "branch": "dot",
+   "sub": "blood",
+   "tier": "notable",
+   "cost": 2,
+   "prerequisites": [
+    "SDB1"
+   ],
+   "excludes": "",
+   "tags": [
+    "blood",
+    "dot"
+   ],
+   "effects": [
+    {
+     "stat": "dot_duration",
+     "kind": "inc",
+     "value": 0.25,
+     "filter": {
+      "status": "bleed"
+     }
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SDB2",
+    "icon": "",
+    "pos": [
+     1166.1,
+     -358.8
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SA1",
+   "tree": "spec",
+   "category": "area",
+   "branch": "area",
+   "sub": "",
+   "tier": "small",
+   "cost": 1,
+   "prerequisites": [
+    "S00"
+   ],
+   "excludes": "",
+   "tags": [
+    "area"
+   ],
+   "effects": [
+    {
+     "stat": "area_radius",
+     "kind": "inc",
+     "value": 0.06
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SA1",
+    "icon": "",
+    "pos": [
+     404.5,
+     -219.0
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SA2",
+   "tree": "spec",
+   "category": "area",
+   "branch": "area",
+   "sub": "",
+   "tier": "small",
+   "cost": 1,
+   "prerequisites": [
+    "SA1"
+   ],
+   "excludes": "",
+   "tags": [
+    "area"
+   ],
+   "effects": [
+    {
+     "stat": "field_duration",
+     "kind": "inc",
+     "value": 0.12
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SA2",
+    "icon": "",
+    "pos": [
+     571.6,
+     -309.5
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SA3",
+   "tree": "spec",
+   "category": "area",
+   "branch": "area",
+   "sub": "",
+   "tier": "notable",
+   "cost": 2,
+   "prerequisites": [
+    "SA2"
+   ],
+   "excludes": "",
+   "tags": [
+    "area"
+   ],
+   "effects": [
+    {
+     "stat": "area_radius",
+     "kind": "inc",
+     "value": 0.15
+    },
+    {
+     "stat": "field_radius",
+     "kind": "inc",
+     "value": 0.1
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SA3",
+    "icon": "",
+    "pos": [
+     751.6,
+     -375.1
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SA4",
+   "tree": "spec",
+   "category": "area",
+   "branch": "area",
+   "sub": "",
+   "tier": "notable",
+   "cost": 2,
+   "prerequisites": [
+    "SA3"
+   ],
+   "excludes": "",
+   "tags": [
+    "area"
+   ],
+   "effects": [
+    {
+     "stat": "field_duration",
+     "kind": "inc",
+     "value": 0.3
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SA4",
+    "icon": "",
+    "pos": [
+     933.8,
+     -434.7
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SA5",
+   "tree": "spec",
+   "category": "area",
+   "branch": "area",
+   "sub": "",
+   "tier": "small",
+   "cost": 1,
+   "prerequisites": [
+    "SA4"
+   ],
+   "excludes": "",
+   "tags": [
+    "area"
+   ],
+   "effects": [
+    {
+     "stat": "field_radius",
+     "kind": "inc",
+     "value": 0.1
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SA5",
+    "icon": "",
+    "pos": [
+     1106.0,
+     -514.9
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SA6",
+   "tree": "spec",
+   "category": "area",
+   "branch": "area",
+   "sub": "",
+   "tier": "keystone",
+   "cost": 3,
+   "prerequisites": [
+    "SA5"
+   ],
+   "excludes": "",
+   "tags": [
+    "area"
+   ],
+   "effects": [
+    {
+     "stat": "area_radius",
+     "kind": "more",
+     "value": 0.3
+    },
+    {
+     "stat": "damage",
+     "kind": "more",
+     "value": -0.12
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SA6",
+    "icon": "",
+    "pos": [
+     1278.3,
+     -595.1
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SAM1",
+   "tree": "spec",
+   "category": "area",
+   "branch": "area",
+   "sub": "meteor",
+   "tier": "small",
+   "cost": 1,
+   "prerequisites": [
+    "SA2"
+   ],
+   "excludes": "",
+   "tags": [
+    "meteor",
+    "area"
+   ],
+   "effects": [
+    {
+     "stat": "damage",
+     "kind": "inc",
+     "value": 0.12,
+     "filter": {
+      "rune": "meteor"
+     }
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SAM1",
+    "icon": "",
+    "pos": [
+     711.5,
+     -446.5
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SAV1",
+   "tree": "spec",
+   "category": "area",
+   "branch": "area",
+   "sub": "volcano",
+   "tier": "small",
+   "cost": 1,
+   "prerequisites": [
+    "SA3"
+   ],
+   "excludes": "",
+   "tags": [
+    "volcano",
+    "area"
+   ],
+   "effects": [
+    {
+     "stat": "damage",
+     "kind": "inc",
+     "value": 0.12,
+     "filter": {
+      "rune": "volcano"
+     }
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SAV1",
+    "icon": "",
+    "pos": [
+     904.0,
+     -493.6
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SK1",
+   "tree": "spec",
+   "category": "control",
+   "branch": "control",
+   "sub": "",
+   "tier": "small",
+   "cost": 1,
+   "prerequisites": [
+    "S00"
+   ],
+   "excludes": "",
+   "tags": [
+    "control"
+   ],
+   "effects": [
+    {
+     "stat": "status_duration",
+     "kind": "inc",
+     "value": 0.08
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SK1",
+    "icon": "",
+    "pos": [
+     352.2,
+     -295.9
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SK2",
+   "tree": "spec",
+   "category": "control",
+   "branch": "control",
+   "sub": "",
+   "tier": "small",
+   "cost": 1,
+   "prerequisites": [
+    "SK1"
+   ],
+   "excludes": "",
+   "tags": [
+    "control"
+   ],
+   "effects": [
+    {
+     "stat": "status_duration",
+     "kind": "inc",
+     "value": 0.08
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SK2",
+    "icon": "",
+    "pos": [
+     497.6,
+     -418.2
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SK3",
+   "tree": "spec",
+   "category": "control",
+   "branch": "control",
+   "sub": "",
+   "tier": "notable",
+   "cost": 2,
+   "prerequisites": [
+    "SK2"
+   ],
+   "excludes": "",
+   "tags": [
+    "control"
+   ],
+   "effects": [
+    {
+     "stat": "status_duration",
+     "kind": "inc",
+     "value": 0.15
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SK3",
+    "icon": "",
+    "pos": [
+     661.8,
+     -517.4
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SK4",
+   "tree": "spec",
+   "category": "control",
+   "branch": "control",
+   "sub": "",
+   "tier": "notable",
+   "cost": 2,
+   "prerequisites": [
+    "SK3"
+   ],
+   "excludes": "",
+   "tags": [
+    "control"
+   ],
+   "effects": [
+    {
+     "stat": "threshold_reduce",
+     "kind": "flat",
+     "value": 1
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SK4",
+    "icon": "",
+    "pos": [
+     828.4,
+     -612.1
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SK5",
+   "tree": "spec",
+   "category": "control",
+   "branch": "control",
+   "sub": "",
+   "tier": "keystone",
+   "cost": 3,
+   "prerequisites": [
+    "SK4"
+   ],
+   "excludes": "",
+   "tags": [
+    "control"
+   ],
+   "effects": [
+    {
+     "stat": "status_duration",
+     "kind": "more",
+     "value": 0.25
+    },
+    {
+     "stat": "damage",
+     "kind": "more",
+     "value": -0.1
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SK5",
+    "icon": "",
+    "pos": [
+     981.2,
+     -725.0
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SKI1",
+   "tree": "spec",
+   "category": "control",
+   "branch": "control",
+   "sub": "ice",
+   "tier": "small",
+   "cost": 1,
+   "prerequisites": [
+    "SK2"
+   ],
+   "excludes": "",
+   "tags": [
+    "ice",
+    "control"
+   ],
+   "effects": [
+    {
+     "stat": "status_duration",
+     "kind": "inc",
+     "value": 0.2,
+     "filter": {
+      "element": "ice"
+     }
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SKI1",
+    "icon": "",
+    "pos": [
+     603.8,
+     -583.9
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SKI2",
+   "tree": "spec",
+   "category": "control",
+   "branch": "control",
+   "sub": "ice",
+   "tier": "notable",
+   "cost": 2,
+   "prerequisites": [
+    "SKI1"
+   ],
+   "excludes": "",
+   "tags": [
+    "ice",
+    "control"
+   ],
+   "effects": [
+    {
+     "stat": "threshold_reduce",
+     "kind": "flat",
+     "value": 1,
+     "filter": {
+      "status": "cold"
+     }
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SKI2",
+    "icon": "",
+    "pos": [
+     740.4,
+     -716.0
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SKW1",
+   "tree": "spec",
+   "category": "control",
+   "branch": "control",
+   "sub": "water",
+   "tier": "small",
+   "cost": 1,
+   "prerequisites": [
+    "SK3"
+   ],
+   "excludes": "",
+   "tags": [
+    "water",
+    "control"
+   ],
+   "effects": [
+    {
+     "stat": "status_duration",
+     "kind": "inc",
+     "value": 0.25,
+     "filter": {
+      "status": "wet"
+     }
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SKW1",
+    "icon": "",
+    "pos": [
+     783.7,
+     -668.4
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SC1",
+   "tree": "spec",
+   "category": "crit",
+   "branch": "crit",
+   "sub": "",
+   "tier": "small",
+   "cost": 1,
+   "prerequisites": [
+    "S00"
+   ],
+   "excludes": "",
+   "tags": [
+    "crit"
+   ],
+   "effects": [
+    {
+     "stat": "crit_chance",
+     "kind": "flat",
+     "value": 0.03
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SC1",
+    "icon": "",
+    "pos": [
+     251.8,
+     -384.9
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SC2",
+   "tree": "spec",
+   "category": "crit",
+   "branch": "crit",
+   "sub": "",
+   "tier": "small",
+   "cost": 1,
+   "prerequisites": [
+    "SC1"
+   ],
+   "excludes": "",
+   "tags": [
+    "crit"
+   ],
+   "effects": [
+    {
+     "stat": "crit_mult",
+     "kind": "flat",
+     "value": 0.15
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SC2",
+    "icon": "",
+    "pos": [
+     398.1,
+     -513.8
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SC3",
+   "tree": "spec",
+   "category": "crit",
+   "branch": "crit",
+   "sub": "",
+   "tier": "small",
+   "cost": 1,
+   "prerequisites": [
+    "SC2"
+   ],
+   "excludes": "",
+   "tags": [
+    "crit"
+   ],
+   "effects": [
+    {
+     "stat": "crit_chance",
+     "kind": "flat",
+     "value": 0.03
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SC3",
+    "icon": "",
+    "pos": [
+     514.5,
+     -664.0
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SC4",
+   "tree": "spec",
+   "category": "crit",
+   "branch": "crit",
+   "sub": "",
+   "tier": "notable",
+   "cost": 2,
+   "prerequisites": [
+    "SC3"
+   ],
+   "excludes": "",
+   "tags": [
+    "crit"
+   ],
+   "effects": [
+    {
+     "stat": "crit_chance",
+     "kind": "flat",
+     "value": 0.06
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SC4",
+    "icon": "",
+    "pos": [
+     659.2,
+     -791.4
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SC5",
+   "tree": "spec",
+   "category": "crit",
+   "branch": "crit",
+   "sub": "",
+   "tier": "notable",
+   "cost": 2,
+   "prerequisites": [
+    "SC3"
+   ],
+   "excludes": "",
+   "tags": [
+    "crit"
+   ],
+   "effects": [
+    {
+     "stat": "crit_mult",
+     "kind": "flat",
+     "value": 0.35
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SC5",
+    "icon": "",
+    "pos": [
+     570.3,
+     -857.7
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SC6",
+   "tree": "spec",
+   "category": "crit",
+   "branch": "crit",
+   "sub": "",
+   "tier": "notable",
+   "cost": 2,
+   "prerequisites": [
+    "SC5"
+   ],
+   "excludes": "",
+   "tags": [
+    "crit"
+   ],
+   "effects": [
+    {
+     "stat": "crit_dot",
+     "kind": "flat",
+     "value": 0.25
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SC6",
+    "icon": "",
+    "pos": [
+     675.6,
+     -1015.9
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SC7",
+   "tree": "spec",
+   "category": "crit",
+   "branch": "crit",
+   "sub": "",
+   "tier": "notable",
+   "cost": 2,
+   "prerequisites": [
+    "SC4"
+   ],
+   "excludes": "",
+   "tags": [
+    "crit"
+   ],
+   "effects": [
+    {
+     "stat": "crit_status",
+     "kind": "inc",
+     "value": 0.15
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SC7",
+    "icon": "",
+    "pos": [
+     820.0,
+     -903.3
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SC8",
+   "tree": "spec",
+   "category": "crit",
+   "branch": "crit",
+   "sub": "",
+   "tier": "keystone",
+   "cost": 3,
+   "prerequisites": [
+    "SC4",
+    "SC5"
+   ],
+   "excludes": "crit_way",
+   "tags": [
+    "crit"
+   ],
+   "effects": [
+    {
+     "stat": "graft_crit",
+     "kind": "flag",
+     "value": true
+    },
+    {
+     "stat": "crit_mult",
+     "kind": "more",
+     "value": -0.2
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SC8",
+    "icon": "",
+    "pos": [
+     752.5,
+     -960.3
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SC9",
+   "tree": "spec",
+   "category": "crit",
+   "branch": "crit",
+   "sub": "",
+   "tier": "keystone",
+   "cost": 3,
+   "prerequisites": [
+    "SC1"
+   ],
+   "excludes": "crit_way",
+   "tags": [
+    "crit"
+   ],
+   "effects": [
+    {
+     "stat": "crit_chance",
+     "kind": "set",
+     "value": 0.0
+    },
+    {
+     "stat": "damage",
+     "kind": "more",
+     "value": 0.12
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SC9",
+    "icon": "",
+    "pos": [
+     295.3,
+     -579.0
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "ST1",
+   "tree": "spec",
+   "category": "towers",
+   "branch": "towers",
+   "sub": "",
+   "tier": "small",
+   "cost": 1,
+   "prerequisites": [
+    "S00"
+   ],
+   "excludes": "",
+   "tags": [
+    "towers"
+   ],
+   "effects": [
+    {
+     "stat": "damage",
+     "kind": "inc",
+     "value": 0.06
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_ST1",
+    "icon": "",
+    "pos": [
+     93.3,
+     -450.4
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "ST2",
+   "tree": "spec",
+   "category": "towers",
+   "branch": "towers",
+   "sub": "",
+   "tier": "small",
+   "cost": 1,
+   "prerequisites": [
+    "ST1"
+   ],
+   "excludes": "",
+   "tags": [
+    "towers"
+   ],
+   "effects": [
+    {
+     "stat": "attack_speed",
+     "kind": "inc",
+     "value": 0.05
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_ST2",
+    "icon": "",
+    "pos": [
+     131.8,
+     -636.5
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "ST3",
+   "tree": "spec",
+   "category": "towers",
+   "branch": "towers",
+   "sub": "",
+   "tier": "small",
+   "cost": 1,
+   "prerequisites": [
+    "ST2"
+   ],
+   "excludes": "",
+   "tags": [
+    "towers"
+   ],
+   "effects": [
+    {
+     "stat": "range",
+     "kind": "flat",
+     "value": 0.25
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_ST3",
+    "icon": "",
+    "pos": [
+     234.4,
+     -806.6
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "ST4",
+   "tree": "spec",
+   "category": "towers",
+   "branch": "towers",
+   "sub": "",
+   "tier": "notable",
+   "cost": 2,
+   "prerequisites": [
+    "ST3"
+   ],
+   "excludes": "",
+   "tags": [
+    "towers"
+   ],
+   "effects": [
+    {
+     "stat": "effect_flag",
+     "kind": "flag",
+     "value": "tower.long_aim",
+     "params": {}
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_ST4",
+    "icon": "",
+    "pos": [
+     322.1,
+     -978.3
+    ]
+   },
+   "migration_key": [
+    "UT06"
+   ]
+  },
+  {
+   "id": "ST5",
+   "tree": "spec",
+   "category": "towers",
+   "branch": "towers",
+   "sub": "",
+   "tier": "notable",
+   "cost": 2,
+   "prerequisites": [
+    "ST3"
+   ],
+   "excludes": "",
+   "tags": [
+    "towers"
+   ],
+   "effects": [
+    {
+     "stat": "effect_flag",
+     "kind": "flag",
+     "value": "tower.no_empty_shot",
+     "params": {}
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_ST5",
+    "icon": "",
+    "pos": [
+     213.9,
+     -1007.6
+    ]
+   },
+   "migration_key": [
+    "UT10"
+   ]
+  },
+  {
+   "id": "ST6",
+   "tree": "spec",
+   "category": "towers",
+   "branch": "towers",
+   "sub": "",
+   "tier": "small",
+   "cost": 1,
+   "prerequisites": [
+    "ST4",
+    "ST5"
+   ],
+   "excludes": "",
+   "tags": [
+    "towers"
+   ],
+   "effects": [
+    {
+     "stat": "attack_speed",
+     "kind": "inc",
+     "value": 0.06
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_ST6",
+    "icon": "",
+    "pos": [
+     381.6,
+     -1158.8
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "ST7",
+   "tree": "spec",
+   "category": "towers",
+   "branch": "towers",
+   "sub": "",
+   "tier": "notable",
+   "cost": 2,
+   "prerequisites": [
+    "ST2"
+   ],
+   "excludes": "",
+   "tags": [
+    "towers"
+   ],
+   "effects": [
+    {
+     "stat": "effect_flag",
+     "kind": "flag",
+     "value": "tower.first_threat",
+     "params": {
+      "focus_s": 2.0
+     }
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_ST7",
+    "icon": "",
+    "pos": [
+     109.4,
+     -832.8
+    ]
+   },
+   "migration_key": [
+    "UT13"
+   ]
+  },
+  {
+   "id": "ST11",
+   "tree": "spec",
+   "category": "towers",
+   "branch": "towers",
+   "sub": "",
+   "tier": "small",
+   "cost": 1,
+   "prerequisites": [
+    "ST2"
+   ],
+   "excludes": "",
+   "tags": [
+    "towers"
+   ],
+   "effects": [
+    {
+     "stat": "support_potency",
+     "kind": "inc",
+     "value": 0.1
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_ST11",
+    "icon": "",
+    "pos": [
+     43.7,
+     -838.9
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "ST12",
+   "tree": "spec",
+   "category": "towers",
+   "branch": "towers",
+   "sub": "",
+   "tier": "notable",
+   "cost": 2,
+   "prerequisites": [
+    "ST11"
+   ],
+   "excludes": "",
+   "tags": [
+    "towers"
+   ],
+   "effects": [
+    {
+     "stat": "support_radius",
+     "kind": "flat",
+     "value": 0.5
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_ST12",
+    "icon": "",
+    "pos": [
+     53.5,
+     -1028.6
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "ST9",
+   "tree": "spec",
+   "category": "towers",
+   "branch": "towers",
+   "sub": "",
+   "tier": "keystone",
+   "cost": 3,
+   "prerequisites": [
+    "ST6"
+   ],
+   "excludes": "tower_doctrine",
+   "tags": [
+    "towers"
+   ],
+   "effects": [
+    {
+     "stat": "tower_limit",
+     "kind": "set",
+     "value": 4
+    },
+    {
+     "stat": "rune_power",
+     "kind": "more",
+     "value": 0.75
+    },
+    {
+     "stat": "attack_speed",
+     "kind": "inc",
+     "value": 0.1
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_ST9",
+    "icon": "",
+    "pos": [
+     490.0,
+     -1322.1
+    ]
+   },
+   "migration_key": [
+    "UT22"
+   ]
+  },
+  {
+   "id": "ST10",
+   "tree": "spec",
+   "category": "towers",
+   "branch": "towers",
+   "sub": "",
+   "tier": "keystone",
+   "cost": 3,
+   "prerequisites": [
+    "ST6"
+   ],
+   "excludes": "tower_doctrine",
+   "tags": [
+    "towers"
+   ],
+   "effects": [
+    {
+     "stat": "tower_cost",
+     "kind": "more",
+     "value": -0.3
+    },
+    {
+     "stat": "rune_power",
+     "kind": "more",
+     "value": -0.12
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_ST10",
+    "icon": "",
+    "pos": [
+     391.4,
+     -1354.6
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SZ1",
+   "tree": "spec",
+   "category": "chain",
+   "branch": "chain",
+   "sub": "",
+   "tier": "small",
+   "cost": 1,
+   "prerequisites": [
+    "S00"
+   ],
+   "excludes": "",
+   "tags": [
+    "chain"
+   ],
+   "effects": [
+    {
+     "stat": "chain_range",
+     "kind": "inc",
+     "value": 0.1
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SZ1",
+    "icon": "",
+    "pos": [
+     -57.3,
+     -456.4
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SZ2",
+   "tree": "spec",
+   "category": "chain",
+   "branch": "chain",
+   "sub": "",
+   "tier": "notable",
+   "cost": 2,
+   "prerequisites": [
+    "SZ1"
+   ],
+   "excludes": "",
+   "tags": [
+    "chain"
+   ],
+   "effects": [
+    {
+     "stat": "chain_bounces",
+     "kind": "flat",
+     "value": 1
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SZ2",
+    "icon": "",
+    "pos": [
+     -44.8,
+     -648.5
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SZ3",
+   "tree": "spec",
+   "category": "chain",
+   "branch": "chain",
+   "sub": "",
+   "tier": "notable",
+   "cost": 2,
+   "prerequisites": [
+    "SZ1"
+   ],
+   "excludes": "",
+   "tags": [
+    "chain"
+   ],
+   "effects": [
+    {
+     "stat": "body_targets",
+     "kind": "flat",
+     "value": 1,
+     "filter": {
+      "mechanic": [
+       "bounce",
+       "pierce",
+       "split"
+      ]
+     }
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SZ3",
+    "icon": "",
+    "pos": [
+     -135.9,
+     -635.6
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SZ4",
+   "tree": "spec",
+   "category": "chain",
+   "branch": "chain",
+   "sub": "",
+   "tier": "small",
+   "cost": 1,
+   "prerequisites": [
+    "SZ2",
+    "SZ3"
+   ],
+   "excludes": "",
+   "tags": [
+    "chain"
+   ],
+   "effects": [
+    {
+     "stat": "chain_range",
+     "kind": "inc",
+     "value": 0.1
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SZ4",
+    "icon": "",
+    "pos": [
+     -28.3,
+     -839.5
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SZ5",
+   "tree": "spec",
+   "category": "chain",
+   "branch": "chain",
+   "sub": "",
+   "tier": "keystone",
+   "cost": 3,
+   "prerequisites": [
+    "SZ4"
+   ],
+   "excludes": "",
+   "tags": [
+    "chain"
+   ],
+   "effects": [
+    {
+     "stat": "chain_bounces",
+     "kind": "flat",
+     "value": 2
+    },
+    {
+     "stat": "attack_speed",
+     "kind": "more",
+     "value": -0.15
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SZ5",
+    "icon": "",
+    "pos": [
+     -34.7,
+     -1029.4
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SZE1",
+   "tree": "spec",
+   "category": "chain",
+   "branch": "chain",
+   "sub": "electric",
+   "tier": "small",
+   "cost": 1,
+   "prerequisites": [
+    "SZ2"
+   ],
+   "excludes": "",
+   "tags": [
+    "electric",
+    "chain"
+   ],
+   "effects": [
+    {
+     "stat": "damage",
+     "kind": "inc",
+     "value": 0.12,
+     "filter": {
+      "element": "electric"
+     }
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SZE1",
+    "icon": "",
+    "pos": [
+     -100.1,
+     -834.0
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SZE2",
+   "tree": "spec",
+   "category": "chain",
+   "branch": "chain",
+   "sub": "electric",
+   "tier": "notable",
+   "cost": 2,
+   "prerequisites": [
+    "SZE1"
+   ],
+   "excludes": "",
+   "tags": [
+    "electric",
+    "chain"
+   ],
+   "effects": [
+    {
+     "stat": "threshold_reduce",
+     "kind": "flat",
+     "value": 1,
+     "filter": {
+      "status": "charge"
+     }
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SZE2",
+    "icon": "",
+    "pos": [
+     -122.7,
+     -1022.7
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SG1",
+   "tree": "spec",
+   "category": "graft",
+   "branch": "graft",
+   "sub": "",
+   "tier": "small",
+   "cost": 1,
+   "prerequisites": [
+    "S00"
+   ],
+   "excludes": "",
+   "tags": [
+    "graft"
+   ],
+   "effects": [
+    {
+     "stat": "damage",
+     "kind": "inc",
+     "value": 0.1,
+     "filter": {
+      "summon": true
+     }
+    }
+   ],
+   "eligibility": {
+    "requires_pool_tag": "summon"
+   },
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SG1",
+    "icon": "",
+    "pos": [
+     -159.1,
+     -431.6
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SG2",
+   "tree": "spec",
+   "category": "graft",
+   "branch": "graft",
+   "sub": "",
+   "tier": "small",
+   "cost": 1,
+   "prerequisites": [
+    "SG1"
+   ],
+   "excludes": "",
+   "tags": [
+    "graft"
+   ],
+   "effects": [
+    {
+     "stat": "damage",
+     "kind": "inc",
+     "value": 0.1,
+     "filter": {
+      "summon": true
+     }
+    }
+   ],
+   "eligibility": {
+    "requires_pool_tag": "summon"
+   },
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SG2",
+    "icon": "",
+    "pos": [
+     -224.8,
+     -609.9
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SG3",
+   "tree": "spec",
+   "category": "graft",
+   "branch": "graft",
+   "sub": "",
+   "tier": "notable",
+   "cost": 2,
+   "prerequisites": [
+    "S00"
+   ],
+   "excludes": "",
+   "tags": [
+    "graft"
+   ],
+   "effects": [
+    {
+     "stat": "damage",
+     "kind": "inc",
+     "value": 0.15,
+     "filter": {
+      "native": false
+     }
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SG3",
+    "icon": "",
+    "pos": [
+     -259.5,
+     -379.8
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SG4",
+   "tree": "spec",
+   "category": "graft",
+   "branch": "graft",
+   "sub": "",
+   "tier": "keystone",
+   "cost": 3,
+   "prerequisites": [
+    "SG3"
+   ],
+   "excludes": "",
+   "tags": [
+    "graft"
+   ],
+   "effects": [
+    {
+     "stat": "damage",
+     "kind": "more",
+     "value": 0.3,
+     "filter": {
+      "native": false
+     }
+    },
+    {
+     "stat": "damage",
+     "kind": "more",
+     "value": -0.15,
+     "filter": {
+      "native": true
+     }
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SG4",
+    "icon": "",
+    "pos": [
+     -322.7,
+     -564.2
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SG5",
+   "tree": "spec",
+   "category": "graft",
+   "branch": "graft",
+   "sub": "",
+   "tier": "keystone",
+   "cost": 3,
+   "prerequisites": [
+    "SG3"
+   ],
+   "excludes": "",
+   "tags": [
+    "graft"
+   ],
+   "effects": [
+    {
+     "stat": "rune_pool_exclude",
+     "kind": "flag",
+     "value": "summon"
+    },
+    {
+     "stat": "damage",
+     "kind": "more",
+     "value": 0.12,
+     "filter": {
+      "native": true
+     }
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SG5",
+    "icon": "",
+    "pos": [
+     -408.4,
+     -505.7
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SGG1",
+   "tree": "spec",
+   "category": "graft",
+   "branch": "graft",
+   "sub": "golem",
+   "tier": "notable",
+   "cost": 2,
+   "prerequisites": [
+    "SG2"
+   ],
+   "excludes": "",
+   "tags": [
+    "golem",
+    "graft"
+   ],
+   "effects": [
+    {
+     "stat": "damage",
+     "kind": "inc",
+     "value": 0.15,
+     "filter": {
+      "rune": "golem"
+     }
+    }
+   ],
+   "eligibility": {
+    "requires_rune": "golem"
+   },
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SGG1",
+    "icon": "",
+    "pos": [
+     -256.1,
+     -800.0
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SGH1",
+   "tree": "spec",
+   "category": "graft",
+   "branch": "graft",
+   "sub": "hive",
+   "tier": "notable",
+   "cost": 2,
+   "prerequisites": [
+    "SG2"
+   ],
+   "excludes": "",
+   "tags": [
+    "hive",
+    "graft"
+   ],
+   "effects": [
+    {
+     "stat": "damage",
+     "kind": "inc",
+     "value": 0.15,
+     "filter": {
+      "rune": "hive"
+     }
+    }
+   ],
+   "eligibility": {
+    "requires_rune": "hive"
+   },
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SGH1",
+    "icon": "",
+    "pos": [
+     -324.3,
+     -774.9
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SM1",
+   "tree": "spec",
+   "category": "merchant",
+   "branch": "merchant",
+   "sub": "",
+   "tier": "small",
+   "cost": 1,
+   "prerequisites": [
+    "S00"
+   ],
+   "excludes": "",
+   "tags": [
+    "merchant"
+   ],
+   "effects": [
+    {
+     "stat": "shop_first_discount",
+     "kind": "flat",
+     "value": 0.15
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SM1",
+    "icon": "",
+    "pos": [
+     -398.0,
+     -230.7
+    ]
+   },
+   "migration_key": [
+    "UM01"
+   ]
+  },
+  {
+   "id": "SM2",
+   "tree": "spec",
+   "category": "merchant",
+   "branch": "merchant",
+   "sub": "",
+   "tier": "notable",
+   "cost": 2,
+   "prerequisites": [
+    "SM1"
+   ],
+   "excludes": "",
+   "tags": [
+    "merchant"
+   ],
+   "effects": [
+    {
+     "stat": "shop_rerolls",
+     "kind": "flat",
+     "value": 1
+    }
+   ],
+   "eligibility": {
+    "requires_feature": "shop_reroll"
+   },
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SM2",
+    "icon": "",
+    "pos": [
+     -538.0,
+     -364.8
+    ]
+   },
+   "migration_key": [
+    "UM02"
+   ]
+  },
+  {
+   "id": "SM3",
+   "tree": "spec",
+   "category": "merchant",
+   "branch": "merchant",
+   "sub": "",
+   "tier": "notable",
+   "cost": 2,
+   "prerequisites": [
+    "SM2"
+   ],
+   "excludes": "",
+   "tags": [
+    "merchant"
+   ],
+   "effects": [
+    {
+     "stat": "shop_offer_lock",
+     "kind": "flat",
+     "value": 1
+    }
+   ],
+   "eligibility": {
+    "requires_feature": "shop_reroll"
+   },
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SM3",
+    "icon": "",
+    "pos": [
+     -674.2,
+     -501.1
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SM4",
+   "tree": "spec",
+   "category": "merchant",
+   "branch": "merchant",
+   "sub": "",
+   "tier": "small",
+   "cost": 1,
+   "prerequisites": [
+    "SM1"
+   ],
+   "excludes": "",
+   "tags": [
+    "merchant"
+   ],
+   "effects": [
+    {
+     "stat": "shop_quality",
+     "kind": "flat",
+     "value": 1,
+     "filter": {
+      "unit": "rune"
+     }
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SM4",
+    "icon": "",
+    "pos": [
+     -590.4,
+     -271.9
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SM5",
+   "tree": "spec",
+   "category": "merchant",
+   "branch": "merchant",
+   "sub": "",
+   "tier": "small",
+   "cost": 1,
+   "prerequisites": [
+    "SM4"
+   ],
+   "excludes": "",
+   "tags": [
+    "merchant"
+   ],
+   "effects": [
+    {
+     "stat": "shop_quality",
+     "kind": "flat",
+     "value": 1,
+     "filter": {
+      "unit": "tower"
+     }
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SM5",
+    "icon": "",
+    "pos": [
+     -763.0,
+     -351.4
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SM6",
+   "tree": "spec",
+   "category": "merchant",
+   "branch": "merchant",
+   "sub": "",
+   "tier": "notable",
+   "cost": 2,
+   "prerequisites": [
+    "SM5"
+   ],
+   "excludes": "inventory_focus",
+   "tags": [
+    "merchant"
+   ],
+   "effects": [
+    {
+     "stat": "effect_flag",
+     "kind": "flag",
+     "value": "merchant.see_missing",
+     "params": {
+      "weight": 1.5
+     }
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SM6",
+    "icon": "",
+    "pos": [
+     -919.7,
+     -463.7
+    ]
+   },
+   "migration_key": [
+    "UM10"
+   ]
+  },
+  {
+   "id": "SM7",
+   "tree": "spec",
+   "category": "merchant",
+   "branch": "merchant",
+   "sub": "",
+   "tier": "notable",
+   "cost": 2,
+   "prerequisites": [
+    "SM5"
+   ],
+   "excludes": "inventory_focus",
+   "tags": [
+    "merchant"
+   ],
+   "effects": [
+    {
+     "stat": "effect_flag",
+     "kind": "flag",
+     "value": "merchant.narrow_specialty",
+     "params": {
+      "weight": 1.6,
+      "tags": 2
+     }
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SM7",
+    "icon": "",
+    "pos": [
+     -950.1,
+     -397.6
+    ]
+   },
+   "migration_key": [
+    "UM14"
+   ]
+  },
+  {
+   "id": "SM8",
+   "tree": "spec",
+   "category": "merchant",
+   "branch": "merchant",
+   "sub": "",
+   "tier": "notable",
+   "cost": 2,
+   "prerequisites": [
+    "SM2"
+   ],
+   "excludes": "",
+   "tags": [
+    "merchant"
+   ],
+   "effects": [
+    {
+     "stat": "effect_flag",
+     "kind": "flag",
+     "value": "merchant.offer_tag",
+     "params": {}
+    }
+   ],
+   "eligibility": {
+    "requires_feature": "shop_reroll"
+   },
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SM8",
+    "icon": "",
+    "pos": [
+     -718.1,
+     -435.8
+    ]
+   },
+   "migration_key": [
+    "UM06"
+   ]
+  },
+  {
+   "id": "SM9",
+   "tree": "spec",
+   "category": "merchant",
+   "branch": "merchant",
+   "sub": "",
+   "tier": "keystone",
+   "cost": 3,
+   "prerequisites": [
+    "SM3",
+    "SM8"
+   ],
+   "excludes": "",
+   "tags": [
+    "merchant"
+   ],
+   "effects": [
+    {
+     "stat": "shop_price",
+     "kind": "more",
+     "value": -0.2
+    },
+    {
+     "stat": "artifact_slots",
+     "kind": "flat",
+     "value": -1
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SM9",
+    "icon": "",
+    "pos": [
+     -826.6,
+     -614.5
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SE1",
+   "tree": "spec",
+   "category": "artifacts",
+   "branch": "artifacts",
+   "sub": "",
+   "tier": "small",
+   "cost": 1,
+   "prerequisites": [
+    "S00"
+   ],
+   "excludes": "",
+   "tags": [
+    "artifacts"
+   ],
+   "effects": [
+    {
+     "stat": "artifact_power",
+     "kind": "inc",
+     "value": 0.05
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SE1",
+    "icon": "",
+    "pos": [
+     -449.4,
+     -98.3
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SE2",
+   "tree": "spec",
+   "category": "artifacts",
+   "branch": "artifacts",
+   "sub": "",
+   "tier": "small",
+   "cost": 1,
+   "prerequisites": [
+    "SE1"
+   ],
+   "excludes": "",
+   "tags": [
+    "artifacts"
+   ],
+   "effects": [
+    {
+     "stat": "artifact_luck",
+     "kind": "flat",
+     "value": 0.5
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SE2",
+    "icon": "",
+    "pos": [
+     -618.9,
+     -198.7
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SE3",
+   "tree": "spec",
+   "category": "artifacts",
+   "branch": "artifacts",
+   "sub": "",
+   "tier": "notable",
+   "cost": 2,
+   "prerequisites": [
+    "SE2"
+   ],
+   "excludes": "",
+   "tags": [
+    "artifacts"
+   ],
+   "effects": [
+    {
+     "stat": "artifact_common_weight",
+     "kind": "more",
+     "value": -0.5
+    },
+    {
+     "stat": "artifact_luck",
+     "kind": "flat",
+     "value": 0.5
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SE3",
+    "icon": "",
+    "pos": [
+     -799.8,
+     -256.8
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SE4",
+   "tree": "spec",
+   "category": "artifacts",
+   "branch": "artifacts",
+   "sub": "",
+   "tier": "notable",
+   "cost": 2,
+   "prerequisites": [
+    "SE1"
+   ],
+   "excludes": "",
+   "tags": [
+    "artifacts"
+   ],
+   "effects": [
+    {
+     "stat": "effect_flag",
+     "kind": "flag",
+     "value": "artifact.focus",
+     "params": {
+      "head": 1.2,
+      "others": 0.95
+     }
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SE4",
+    "icon": "",
+    "pos": [
+     -641.2,
+     -106.8
+    ]
+   },
+   "migration_key": [
+    "UA05"
+   ]
+  },
+  {
+   "id": "SE5",
+   "tree": "spec",
+   "category": "artifacts",
+   "branch": "artifacts",
+   "sub": "",
+   "tier": "keystone",
+   "cost": 3,
+   "prerequisites": [
+    "SE3"
+   ],
+   "excludes": "",
+   "tags": [
+    "artifacts"
+   ],
+   "effects": [
+    {
+     "stat": "legendary_capacity",
+     "kind": "flat",
+     "value": 1
+    },
+    {
+     "stat": "artifact_slots",
+     "kind": "flat",
+     "value": -1
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SE5",
+    "icon": "",
+    "pos": [
+     -980.7,
+     -314.8
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SE6",
+   "tree": "spec",
+   "category": "artifacts",
+   "branch": "artifacts",
+   "sub": "",
+   "tier": "keystone",
+   "cost": 3,
+   "prerequisites": [
+    "SE4"
+   ],
+   "excludes": "",
+   "tags": [
+    "artifacts"
+   ],
+   "effects": [
+    {
+     "stat": "artifact_power",
+     "kind": "more",
+     "value": 0.15
+    }
+   ],
+   "eligibility": {
+    "requires_derived": {
+     "artifact_slots": 8
+    }
+   },
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SE6",
+    "icon": "",
+    "pos": [
+     -823.5,
+     -165.6
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SE7",
+   "tree": "spec",
+   "category": "artifacts",
+   "branch": "artifacts",
+   "sub": "",
+   "tier": "small",
+   "cost": 1,
+   "prerequisites": [
+    "SE4"
+   ],
+   "excludes": "",
+   "tags": [
+    "artifacts"
+   ],
+   "effects": [
+    {
+     "stat": "artifact_power",
+     "kind": "inc",
+     "value": 0.05
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SE7",
+    "icon": "",
+    "pos": [
+     -835.5,
+     -86.5
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SN1",
+   "tree": "spec",
+   "category": "mana",
+   "branch": "mana",
+   "sub": "",
+   "tier": "small",
+   "cost": 1,
+   "prerequisites": [
+    "S00"
+   ],
+   "excludes": "",
+   "tags": [
+    "mana"
+   ],
+   "effects": [
+    {
+     "stat": "mana_income",
+     "kind": "inc",
+     "value": 0.06
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SN1",
+    "icon": "",
+    "pos": [
+     -336.4,
+     -313.8
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SN2",
+   "tree": "spec",
+   "category": "mana",
+   "branch": "mana",
+   "sub": "",
+   "tier": "small",
+   "cost": 1,
+   "prerequisites": [
+    "SN1"
+   ],
+   "excludes": "",
+   "tags": [
+    "mana"
+   ],
+   "effects": [
+    {
+     "stat": "kill_mana",
+     "kind": "inc",
+     "value": 0.06
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SN2",
+    "icon": "",
+    "pos": [
+     -475.3,
+     -443.3
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SN3",
+   "tree": "spec",
+   "category": "mana",
+   "branch": "mana",
+   "sub": "",
+   "tier": "notable",
+   "cost": 2,
+   "prerequisites": [
+    "SN2"
+   ],
+   "excludes": "",
+   "tags": [
+    "mana"
+   ],
+   "effects": [
+    {
+     "stat": "mana_income",
+     "kind": "inc",
+     "value": 0.15
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SN3",
+    "icon": "",
+    "pos": [
+     -614.3,
+     -572.9
+    ]
+   },
+   "migration_key": []
+  },
+  {
+   "id": "SN4",
+   "tree": "spec",
+   "category": "mana",
+   "branch": "mana",
+   "sub": "",
+   "tier": "keystone",
+   "cost": 3,
+   "prerequisites": [
+    "SN3"
+   ],
+   "excludes": "",
+   "tags": [
+    "mana"
+   ],
+   "effects": [
+    {
+     "stat": "mana_income",
+     "kind": "more",
+     "value": 0.3
+    },
+    {
+     "stat": "kill_mana",
+     "kind": "more",
+     "value": 0.15
+    },
+    {
+     "stat": "damage",
+     "kind": "more",
+     "value": -0.08
+    }
+   ],
+   "eligibility": {},
+   "start_open": false,
+   "ui": {
+    "name_key": "st3_SN4",
+    "icon": "",
+    "pos": [
+     -753.2,
+     -702.5
+    ]
+   },
+   "migration_key": []
+  }
+ ],
+ "bridges": [
+  [
+   "SD3",
+   "SA3"
+  ],
+  [
+   "SA4",
+   "SK3"
+  ],
+  [
+   "SK4",
+   "SC4"
+  ],
+  [
+   "SC7",
+   "ST7"
+  ],
+  [
+   "ST3",
+   "SZ1"
+  ],
+  [
+   "SZ4",
+   "SG2"
+  ],
+  [
+   "SG3",
+   "SN2"
+  ],
+  [
+   "SN3",
+   "SM4"
+  ],
+  [
+   "SM5",
+   "SE2"
+  ],
+  [
+   "SDF1",
+   "SAM1"
+  ]
+ ]
+}

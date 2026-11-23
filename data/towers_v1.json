@@ -1,5 +1,6 @@
 {
   "version": 1,
+  "passive_tables_note": "VN3-2b: the passive tables (passives, passive_tier_weights, passive_combine_mana) are validation and migration data ONLY — pre-v12 blob checks (passive_ok, blood-oath cap) and the Mana Stone refund quote read them; no live producer, combat path or UI does.",
   "classes": {
     "sharpshooter": {
       "shape": "single",

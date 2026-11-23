@@ -84,6 +84,8 @@ func refresh(force := false) -> void:
 			if g.inventory[i] != null:
 				used += 1
 		hud.inv_count.text = "%d / %d" % [used, g.inventory_limit()]
+		if hud.craft_ui != null and hud.craft_ui.rune_head != null:
+			hud.craft_ui.rune_head.set_values(T.t("runes"), "%d / %d" % [used, g.inventory_limit()])
 		var fill := float(used) / float(maxi(1, g.inventory_limit()))
 		if hud.inv_bar.value != fill:
 			hud.inv_bar.value = fill
@@ -108,12 +110,10 @@ func refresh(force := false) -> void:
 				if hud.shop_slots.has(rid):
 					hud.shop_slots[rid].dim = not can_buy
 					hud.shop_slots[rid].locked = not can_buy
-				var base := int(g.spec.economy.rune_buy_g1_mana[g.spec.runes[rid].buy])
-				hud.shop_prices[rid].add_theme_color_override("font_color", (S.MANA.lightened(0.3) if cost <= base else S.GOLD) if can_buy else S.BAD)
 				counts.shop_styles += 1
 	if tower_changed or owned_changed or settings_changed:
 		counts.tower += 1
-		hud.tower_ring.refresh()
+		# VN3-2b: the world strip under a selected tower (tower_ring.gd) was passive slots only — removed.
 		hud.card_ui.content.visible = t != null
 		hud.tower_card.visible = t != null or g.selected_camp >= 0 or is_instance_valid(g.selected_enemy)
 		if t != null:

@@ -1,6 +1,7 @@
 extends RefCounted
 ## v8 contracts exercised without a renderer. Pixel/real-pointer acceptance stays in tests/ui/run_ui.gd.
 const V8 := preload("res://ui/style_v8.gd")
+const RU := preload("res://ui/rune_ui.gd")
 const Card := preload("res://ui/card_v8.gd")
 const Offer := preload("res://ui/offer_card.gd")
 const Pack := preload("res://ui/pack_view.gd")
@@ -21,7 +22,7 @@ func run(g, t) -> void:
 	g.hud._input(space)
 	t.check(g.paused == was_paused, "Space toggles back")
 	var fresh = load("res://scripts/game.gd").new()
-	t.check(not fresh.settings.has("ui_scale") and is_equal_approx(load("res://ui/hud.gd").DESIGN_SCALE, 0.8), "no UI scale setting; the HUD is designed at a fixed 80 percent (AO1)")
+	t.check(not fresh.settings.has("ui_scale") and is_equal_approx(load("res://ui/hud.gd").DESIGN_SCALE, 1.0), "no UI scale setting; the HUD is designed at authoritative 1:1 1920x1080 scale")
 	fresh.free()
 	t.check(hud.panel_collapsed and not hud.right_panel.visible, "run starts with panel closed")
 	t.check(hud.panel_handle == null, "obsolete collapse handle absent")
@@ -59,15 +60,20 @@ func run(g, t) -> void:
 	await t.process_frame
 	var rect: Rect2 = hud.right_panel.get_global_rect()
 	var screen: Rect2 = hud.ui_rect()
-	t.check(is_equal_approx(rect.size.x, 604.0) and is_equal_approx(rect.position.y, V8.PANEL_TOP), "panel width604 at the shared top")
-	t.check(is_equal_approx(rect.end.x, screen.end.x - 24.0), "side panel keeps24 pixel right inset")
+	t.check(is_equal_approx(rect.size.x, 472.0) and is_equal_approx(rect.position.y, V8.PANEL_TOP), "panel width 472 at the shared top")
+	t.check(is_equal_approx(rect.end.x, screen.end.x - 24.0), "side panel keeps 24 pixel right inset")
 	if screen.size.is_equal_approx(Vector2(1920, 1080)):
-		t.check(is_equal_approx(rect.position.x, 1292.0), "1080p panel x1292")
+		t.check(is_equal_approx(rect.position.x, 1424.0), "1080p panel x1424")
 	t.check(rect.size.y <= _panel_max(hud) and screen.encloses(rect), "content height within the panel room and inside the HUD")
-	t.check(hud.pages.craft.find_children("*", "ScrollContainer", true, false).is_empty(), "Craft has no scroll container")
+	var sc_list: Array = hud.pages.craft.find_children("*", "ScrollContainer", true, false)
+	var sc_bar_max := 0.0
+	if not sc_list.is_empty():
+		var sb: VScrollBar = (sc_list[0] as ScrollContainer).get_v_scroll_bar()
+		sc_bar_max = maxf(0.0, sb.max_value - sb.page) if sb != null else 0.0
+	t.check(sc_list.size() <= 1 and sc_bar_max <= 1.0, "Craft inventory needs no scroll at 1080p", "scroll_max=%.1f" % sc_bar_max)
 	t.check(hud.merchant_panel.find_children("*", "ScrollContainer", true, false).is_empty(), "Merchant has no scroll container")
 	t.check(hud.inv_grid.columns == 8 and hud.inv_slots.size() == 24, "rune inventory8 by3")
-	t.check(hud.armory_slots.size() == g.ARMORY_SIZE and g.ARMORY_SIZE == 32 and int(g.armory_unlocked.tower) == 8 and int(g.armory_unlocked.passive) == 8 and hud.armory_slots.all(func(slot): return hud.pages.craft.is_ancestor_of(slot)), "armory 16 passive + 16 tower cells (8 + 8 unlocked, AV2 / AV11) lives under Craft")
+	t.check(hud.armory_slots.size() == g.ARMORY_SIZE and g.ARMORY_SIZE == 32 and int(g.armory_unlocked.tower) == 8 and hud.armory_slots.all(func(slot): return hud.pages.craft.is_ancestor_of(slot)), "armory is one tower-body category (32 cells, 8 unlocked, AV2 / AV11) under Craft")
 	t.check(hud.inv_slots.all(func(slot): return hud.pages.craft.get_global_rect().encloses(slot.get_global_rect())), "every inventory slot inside unscrolled Craft")
 	t.check(g.cam.global_transform.is_equal_approx(camera) and g.cam_rig._target.is_equal_approx(target), "shell operations preserve camera")
 	await _geometry(g, t)
@@ -84,8 +90,8 @@ func run(g, t) -> void:
 	hud.refresh()
 	# Old saves retain recovered storage beyond the nominal shared capacity.
 	var original_armory: Array = g.armory.duplicate(true)
-	g.armory.fill({"passive": "echo", "tier": 1})
-	g.armory.append({"passive": "echo", "tier": 1})
+	g.armory.fill({"tower": "hunter", "grade": 1})
+	g.armory.append({"tower": "hunter", "grade": 1})
 	g.store.invalidate_armory()
 	hud.refresh()
 	# no pager since AV2: a kind's grid simply grows past its 16 cells, so every recovered item stays visible
@@ -125,9 +131,9 @@ func _geometry(g, t) -> void:
 	var contents: Control = hud.merchant_panel.get_node("MerchantContents")
 	var merchant_budget: float = hud.ui_rect().size.y - V8.PANEL_TOP - 24.0 - 2.0 * hud.PAD - 4.0
 	t.check(hud.merchant_panel.get_combined_minimum_size().y <= merchant_budget and contents.get_combined_minimum_size().y <= merchant_budget, "actual Merchant and inner list fit available logical height inside frame", "%s / %s" % [hud.merchant_panel.get_combined_minimum_size(), contents.get_combined_minimum_size()])
-	t.check(hud.tower_shop_slots.size() == 6 and hud.merchant_panel.singles.get_child_count() == 6, "castle has six tower cards")
+	t.check(hud.tower_shop_slots.size() == (preload("res://ui/hud_towers.gd").open_bodies(g) as Array).size() and hud.merchant_panel.singles.get_child_count() == (preload("res://ui/hud_towers.gd").open_bodies(g) as Array).size(), "castle sells one card per open body (VN3-2b)")
 	t.check(hud.merchant_panel.pack_cards().is_empty(), "castle sells no packs (AV5)")
-	t.check(hud.shop_slots.size() == 13, "castle has thirteen rune cards")
+	t.check(hud.shop_slots.size() == g.rl.spec.runes.size(), "castle has every unlocked rune card")
 	var products: Array = hud.tower_shop_slots.values() + hud.merchant_panel.pack_cards() + hud.shop_slots.values()
 	for i: int in products.size():
 		var product: Control = products[i]
@@ -162,9 +168,9 @@ func _viewport_sweep(g, t) -> void:
 		var screen: Rect2 = hud.ui_rect()             # HUD space: the canvas at the fixed 80 % design size (AO1)
 		var rect: Rect2 = hud.right_panel.get_global_rect()
 		t.check(canvas_rect.size.is_equal_approx(Vector2(canvas)), "probe exposes expanded logical canvas", "%s expected%s" % [canvas_rect.size, canvas])
-		t.check(is_equal_approx(rect.size.x, 604.0) and is_equal_approx(rect.position.y, V8.PANEL_TOP) and is_equal_approx(rect.end.x, screen.end.x - 24.0) and rect.size.y <= _panel_max(hud) and screen.encloses(rect), "Craft panel geometry fits expanded canvas", str(rect))
+		t.check(is_equal_approx(rect.size.x, 472.0) and is_equal_approx(rect.position.y, V8.PANEL_TOP) and is_equal_approx(rect.end.x, screen.end.x - 24.0) and rect.size.y <= _panel_max(hud) and screen.encloses(rect), "Craft panel geometry fits expanded canvas", str(rect))
 		if physical == Vector2i(1920, 1080):
-			t.check(rect.position.is_equal_approx(Vector2(screen.end.x - 24.0 - 604.0, V8.PANEL_TOP)), "1920 panel origin at the right inset and the shared top", str(rect))
+			t.check(rect.position.is_equal_approx(Vector2(screen.end.x - 24.0 - 472.0, V8.PANEL_TOP)), "1920 panel origin at the right inset and the shared top", str(rect))
 		t.check(hud.pages.craft.get_combined_minimum_size().y <= _panel_max(hud) - 52.0, "actual Craft content fits without scrolling")
 		t.check(hud.inv_slots.all(func(slot): return rect.encloses(slot.get_global_rect())), "all24 rune slots enclosed")
 		t.check(hud.armory_slots.all(func(slot): return rect.encloses(slot.get_global_rect())), "all12 armory slots enclosed")
@@ -176,7 +182,7 @@ func _viewport_sweep(g, t) -> void:
 		t.check(hud.merchant_panel.get_node("MerchantContents").get_combined_minimum_size().y <= merchant_budget, "actual Merchant content fits available logical height without scrolling")
 		t.check(hud.tower_shop_slots.values().all(func(card): return card.is_visible_in_tree() and rect.encloses(card.get_global_rect())), "all6 tower cards enclosed")
 		t.check(hud.merchant_panel.pack_cards().all(func(card): return card.is_visible_in_tree() and rect.encloses(card.get_global_rect())), "all4 pack cards enclosed")
-		t.check(hud.shop_slots.values().all(func(card): return card.is_visible_in_tree() and rect.encloses(card.get_global_rect())), "all13 rune cards enclosed")
+		t.check(hud.shop_slots.values().all(func(card): return card.is_visible_in_tree() and rect.encloses(card.get_global_rect())), "all rune cards enclosed")
 		t.check(screen.encloses(hud.menu_button.get_global_rect()) and hud.tabs.values().all(func(tab): return screen.encloses(tab.get_global_rect())), "tabs and standalone menu stay on canvas")
 		hud.set_panel_collapsed(true, false, false)
 		t.check(not hud.right_panel.is_visible_in_tree(), "closed panel releases full play area")
@@ -196,9 +202,10 @@ func _arena(g, t) -> void:
 	t.context = "v8/arena"
 	var table = g.hud.table
 	t.check(preload("res://ui/skin.gd").tex("craft_circle").get_width() > 4, "restored round circle uses existing Penpot export")
-	t.check(g.hud.right_panel.get_node("PanelArt").get_theme_stylebox("panel").texture == V8.tex("panel13_thin") and g.hud.right_panel.get_node("PanelArt").has_node("StoneDecor"), "craft panel: thin Penpot frame + seam moss decals (AM17 / AO3)")
-	t.check(table.craft_btn.get_theme_stylebox("normal").texture == V8.tex("btn13_gold_normal") and table.craft_btn.get_theme_stylebox("disabled").texture == V8.tex("btn13_disabled"), "Craft is the gold stone brick button (AN3, any width)")
-	t.check(table.cancel_btn.get_theme_stylebox("normal").texture == V8.tex("btn13_stone_normal") and table.cancel_btn.size == Vector2(156, 50) and table.cancel_btn.has_node("StoneDecor"), "Cancel is the stone brick button with seeded cracks")
+	# Rün Dili kiti (Argon, 20 Kas)
+	t.check(g.hud.right_panel.get_node("PanelArt").get_theme_stylebox("panel").texture == V8.tex("rune/panel__hud-tall") and not g.hud.right_panel.get_node("PanelArt").has_node("StoneDecor"), "craft panel: Rün Dili hud-tall frame, moss removed")
+	t.check(table.craft_btn.get_theme_stylebox("normal").texture == V8.tex("rune/button__primary__normal") and table.craft_btn.get_theme_stylebox("disabled").texture == V8.tex("rune/button__primary__disabled"), "Craft is the Rün Dili primary gold button")
+	t.check(table.cancel_btn.get_theme_stylebox("normal").texture == V8.tex("rune/button__secondary__normal") and table.cancel_btn.size.y >= 40.0 and not table.cancel_btn.has_node("StoneDecor"), "Cancel is the Rün Dili secondary stone button, cracks removed")
 	g.inventory.fill(null)
 	g.craft = {"base": t.node("ice", 5), "pending": {}, "output": null}
 	g.store.invalidate()
@@ -208,66 +215,66 @@ func _arena(g, t) -> void:
 	for i: int in table.ab_slots.size():
 		var slot: Control = table.ab_slots[i].slot
 		var p: Vector2 = slot.position + slot.size * 0.5 - centre
-		t.check(is_equal_approx(p.length(), 94.0) and absf(wrapf(p.angle() - deg_to_rad(angles[i]), -PI, PI)) < 0.001, "ability socket matches restored round radius94 and angle: %d" % i)
+		t.check(absf(p.length() - table.slot_r) <= 1.5 and absf(wrapf(p.angle() - deg_to_rad(angles[i]), -PI, PI)) < 0.03, "ability socket matches Rune Language ring radius and angle: %d" % i)
 	g.craft.base = g.rl.parse("ice5{freeze:[fire3:fire_trail{fire_trail:[ice2:chill{chill:[water1:water_hit{water_hit:[poison2:toxic_stack]}]}]}]}")
 	g.store.invalidate()
 	g.hud.refresh()
-	t.check(table.nested_circles.size() == 3, "three nested graft circles survive beyond old two-level cutoff")
-	var previous := 1000.0
-	for circle in table.nested_circles:
-		t.check(circle.radius < previous, "each graft circle shrinks from its parent")
-		previous = circle.radius
-		var radius: float = circle.radius * table.nested_fit * 1.25
-		var bounds := Rect2(table._nested_point(circle.centre) - Vector2.ONE * radius, Vector2.ONE * radius * 2.0)
-		t.check(Rect2(0, 0, 552, 400).encloses(bounds), "nested circle remains inside arena")
+	t.check(int(table.graph_tree.get("max_depth", 0)) >= 4, "deep depth-4+ graft tree extracted without old two-level cutoff")
+	var audit: Dictionary = table.audit_graph()
+	t.check(int(audit.get("node_collisions", 1)) == 0 and int(audit.get("out_of_bounds", 1)) == 0, "adaptive nested graph remains collision-free inside arena", str(audit))
 	g.craft_clear()
 
 func _cards(g, t) -> void:
 	t.context = "v8/cards"
+	var RU := preload("res://ui/rune_ui.gd")
 	for i: int in QUALITIES.size():
 		var quality: String = QUALITIES[i]
 		var tower := Offer.new()
 		tower.setup({"tower": "volley", "rarity": quality, "rolls": {"attack": 1.0, "power": 1.0, "range_add": 0.0}}, 17)
 		var face = tower.card_face
-		t.check(face.frame.texture == V8.tex("tower15_window") and tower.get_meta("texture_key") == "tower15_window" and face.get_node("Layers/Rim").texture == V8.tex("tower15_rim_" + quality), "tower v15 window + rim per rarity: " + quality)
+		t.check(face.frame.texture == V8.tex("rune/panel__card__normal") and face.get_node("Layers/TowerSlot").offer == tower.item, "tower Rune Language card uses clean rarity slot renderer: " + quality)
 		t.check(not tower.type_label.visible and face.price_seat.visible and face.price_label.text == "17", "tower price seat and no helper subtitle: " + quality)
-		t.check(face.price_seat.position == Vector2(36, 157) and face.get_node("Layers/ClassEmblem").position == Vector2(52, 32), "tower v15 layers (132 × 180): " + quality)
+		t.check(face.base_size == Vector2(100, 150) and face.get_node("Layers/TowerSlot").offer.tower == "volley", "tower Rune Language card dimensions and item renderer (100x150): " + quality)
 		tower.free()
-		var passive := Card.new()
-		passive.setup({"passive": "echo", "tier": i + 1}, 23)
-		t.check(passive.frame.texture == V8.tex("passive15_window") and passive.get_node("Layers/Rim").texture == V8.tex("passive15_rim_%d" % (i + 1)), "passive v15 window + rim per tier: %d" % (i + 1))
-		t.check(passive.price_seat.position == Vector2(36, 157) and passive.get_node("Layers/PassiveIcon").position == Vector2(51, 29), "passive v15 layers (tower card size): %d" % (i + 1))
-		var glow: TextureRect = passive.get_node("Layers/BackLight")
-		t.check(glow.texture == V8.tex("card13_backlight") and glow.material is CanvasItemMaterial and glow.get_index() == 0 and glow.size == passive.base_size * 1.5, "card back light sits behind the face, additive, 1.5x: %d" % (i + 1))
-		var seat: Control = passive.price_seat
-		var group_l: float = seat.get_child(0).position.x
-		var group_r: float = passive.price_label.position.x + passive.price_label.get_theme_font("font").get_string_size(passive.price_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, passive.price_label.get_theme_font_size("font_size")).x
-		t.check(absf(group_l - (seat.size.x - group_r)) <= 1.5, "price icon + number centred in the seat: %d" % (i + 1), "%.1f / %.1f" % [group_l, seat.size.x - group_r])
-		passive.set_hover(true)
-		t.check(passive.highlight.visible and passive.highlight.modulate.a < 0.6, "hover shows the rim faintly: %d" % (i + 1))
-		passive.set_selected(true)
-		t.check(passive.highlight.modulate.a == 1.0, "selected lights the rim fully: %d" % (i + 1))
-		passive.free()
+		var body_id: String = {"common": "sentinel", "uncommon": "hunter", "rare": "ricochet", "epic": "bell", "legendary": "executioner"}[quality]
+		var body_face := Card.new()
+		body_face.setup({"tower": body_id, "grade": i + 1}, 23)
+		t.check(body_face.frame.texture == V8.tex("rune/panel__card__normal") and body_face.get_node("Layers/TowerSlot").offer.tower == body_id, "body card uses clean rarity slot renderer: " + quality)
+		t.check(body_face.get_node("Layers/TowerSlot").offer.grade == i + 1, "body renderer receives its exact grade for one bead row: " + quality)
+		var glow: TextureRect = body_face.get_node("Layers/BackLight")
+		t.check(glow.texture == RU.soft_glow_tex() and glow.material is CanvasItemMaterial and glow.get_index() == 0, "Rune Language soft card back light sits behind the face, additive: " + quality)
+		body_face.set_hover(true)
+		t.check(body_face.frame.texture == V8.tex("rune/panel__card__hover"), "hover switches card to Rune Language hover frame: " + quality)
+		body_face.set_selected(true)
+		t.check(body_face.frame.texture == V8.tex("rune/panel__card__selected") and body_face.highlight.visible, "selected switches card to Rune Language selected frame: " + quality)
+		body_face.free()
 		var pack := Pack.new()
-		pack.setup({"kind": "passive_wild", "size": "small", "quality": quality}, 31, {"shown": 2, "kept": 1})
-		t.check(pack.card_face.frame.texture == V8.tex("pack15_body_" + quality), "pack v15 body per quality: " + quality)
-		t.check(pack.card_face.price_seat.position == Vector2(34.5, 168), "pack v15 price seat: " + quality)
+		pack.setup({"kind": "tower_any", "size": "small", "quality": quality}, 31, {"shown": 2, "kept": 1})
+		t.check(pack.card_face.frame.texture == V8.tex("rune/panel__card__normal") and pack.card_face.get_node("Layers/PackSlot").get_script() == preload("res://ui/rarity_slot.gd") and pack.card_face.get_node("Layers/KindIcon").texture == V8.tex("rune/pack__pouch__" + quality), "pack uses clean rarity slot and pouch per quality: " + quality)
+		t.check(pack.card_face.price_seat.visible and pack.card_face.price_label.text == "31", "pack Rune Language price seat: " + quality)
 		pack.free()
+	var die := Pack.new()
+	die.setup({"kind": "tower_any", "size": "die", "quality": "common"}, 17, {"shown": 1, "kept": 1})
+	var die_face: TextureRect = die.card_face.find_child("DieFace", true, false)
+	t.check(die_face != null and die_face.texture == V8.tex("rune/pack__die__idle") and die_face.stretch_mode == TextureRect.STRETCH_KEEP_ASPECT_CENTERED, "die storefront card shows the Rune Language die face, aspect kept")
+	t.check(die.card_face.find_child("PickLine", true, false) == null, "a single-result die carries no pick line")
+	t.check(die.card_face.title_label.text == RU.upper_tr(preload("res://ui/i18n.gd").t("v8_die_name_tower")), "the die plaque names the die", die.card_face.title_label.text)
+	t.check(preload("res://ui/merchant_skin.gd").pack_name(die.pack) == preload("res://ui/i18n.gd").t("v8_die_name_tower"), "the die tooltip names the die, not a pack")
+	die.free()
 	var rune := Card.new()
 	rune.setup({"rune": "fire", "grade": 1}, 13, "mana")
-	t.check(rune.frame.texture == V8.tex("slot15_bg") and rune.price_seat.position == Vector2(7, 64) and rune.get_node("Layers/FrameTop").get_index() > rune.get_node("Layers/GradeLight").get_index(), "rune card texture and price seat")
+	t.check(rune.frame.texture == V8.tex("rune/panel__card__normal") and rune.get_node("Layers/RuneSlot").texture == V8.tex("rune/slot__inventory__empty") and rune.get_node("Layers/GradeBeads").texture == V8.tex("rune/card__grade-beads__g1"), "rune card uses Rune Language card + spotless empty stone slot + grade beads")
 	rune.free()
 	var face := Card.new()
-	face.setup({"passive": "echo", "tier": 5}, 0, "stones", false)
+	face.setup({"tower": "executioner", "grade": 5}, 0, "stones", false)
 	t.check(not face.price_seat.visible, "ritual hides price seat contents")
 	face.set_selected(true)
-	t.check(face.highlight.visible and face.highlight.texture == V8.tex("card13_rim_passive"), "selection lights the card rim (card13_rim)")
+	t.check(face.highlight.visible and face.highlight.texture == V8.tex("rune/panel__card__selected"), "selection lights the Rune Language card frame")
 	face.set_offer_state(true)
-	t.check(face.overlay.get_node("SoldStamp").texture == V8.tex("stamp8_sold") and is_equal_approx(face.overlay.get_child(0).color.a, 0.55), "Sold stamp plus55 percent dim")
+	t.check(face.frame.texture == V8.tex("rune/panel__card__disabled") and face.overlay.get_child_count() > 0 and face.overlay.get_child(0).color.a >= 0.4, "Sold state uses disabled card frame and dim veil")
 	face.set_offer_state(false, "blocked")
-	var plaque: Control = face.overlay.get_node_or_null("BlockedPlaque")
-	t.check(plaque != null and plaque.has_node("BlockedLock") and is_equal_approx(face.overlay.get_child(0).color.a, 0.3), "Blocked: lock + reason in one plaque, light 30 percent veil (AN6)")
-	t.check(plaque != null and Rect2(Vector2.ZERO, face.base_size).encloses(plaque.get_rect()), "blocked plaque stays inside the card")
+	var why: Control = face.overlay.get_node_or_null("BlockedReason")
+	t.check(why != null and why.text == "blocked", "Blocked state stores reason text and red price plaque")
 	face.free()
 
 func _feedback(g, t) -> void:
@@ -309,23 +316,23 @@ func _ritual(g, t) -> void:
 	g.armory.fill(null)
 	g.stones = 99999
 	var m = g.merchants
-	m.castle.offers = [{"id": "v8_ritual", "type": "pack", "pack": {"kind": "passive_wild", "size": "mega", "quality": "legendary"}, "price": 80, "currency": "stones", "sold": false}]
+	m.castle.offers = [{"id": "v8_ritual", "type": "pack", "pack": {"kind": "tower_any", "size": "mega", "quality": "legendary"}, "price": 80, "currency": "stones", "sold": false}]
 	t.check(m.buy_offer("castle", "v8_ritual"), "paid ritual fixture opens")
 	var stage = g.hud.pack_stage
 	stage.sync()
-	t.check(is_equal_approx(stage.get_node("RitualScrim").color.a, 0.72), "ritual dims world72 percent")
-	t.check(stage.cards.all(func(card): return is_equal_approx(float(card.get_meta("card_scale")), 1.3)), "ritual cards use1.3 scale")
+	# VN3 (user 2026-11-19): the ritual opens like any panel — no darkened world — and every option card is drawn at
+	# the stage's card height (bigger than the old ×1.3), shrinking only to fit beside an open right panel.
+	t.check(is_equal_approx(stage.get_node("RitualScrim").color.a, 0.0), "ritual does not darken the world")
+	t.check(stage.cards.all(func(card): return absf(card.size.y - stage._card_h) < 0.5 and stage._card_h >= 140.0), "ritual cards use the stage card height", str(stage._card_h))
 	t.check(stage._pack_art.has_node("BrokenSeal"), "opened Penpot pack carries broken seal")
 	var tower = t.build(g)
 	g.select_tower(tower)
 	g.hud.refresh()
-	t.check(g.hud.card_ui.passive_slots.all(func(slot): return slot.locked and not str(slot.tooltip_fn.call()).is_empty()), "common tower locks both absent passive slots without indexing them")
+	# VN3-2b: the tower card shows the body's own face (name, rarity colour, grade, damage, APS); the
+	# passive rows and their locked-slot tooltips are gone with the passive system.
 	if tower != null:
 		tower.set_rune(t.node("fire", 3, {"fire_hit": [t.node("ice", 2)]}))
-		var fits: String = stage._fits({"passive": "echo", "tier": 1})
-		t.check(fits.contains(g.rl.rune_name("fire")), "fits line names a placed tower with a matching effect")
-		tower.set_rune(null)
-		t.check(stage._fits({"passive": "echo", "tier": 1}) == preload("res://ui/i18n.gd").t("v8_fits_none"), "fits line excludes placed towers without matching effects")
+		t.check(stage._fits({"tower": tower.body_id, "grade": tower.body_grade}) == preload("res://ui/i18n.gd").t("v8_fits_tower"), "fits line keeps a body option readable")
 	var pending: Dictionary = m.pending.duplicate(true)
 	stage.request_close()
 	t.check(stage.discard_question.visible and m.pending == pending, "Esc request never loses paid options")
@@ -345,7 +352,7 @@ func _ritual(g, t) -> void:
 	var faces: Array = stage.cards[0].find_children("*", "Control", true, false).filter(func(n): return n.get_script() == Card)
 	if t.check(faces.size() == 1, "ritual reuses shared card face"):
 		var face = faces[0]
-		t.check(face.highlight.visible and face.highlight.texture == V8.tex("card13_rim_" + face.kind) and face.highlight.modulate.a == 1.0, "ritual selected card lights its own rim")
+		t.check(face.highlight.visible and face.highlight.texture == V8.tex("rune/panel__card__selected") and face.highlight.modulate.a == 1.0, "ritual selected card lights its own rim")
 		t.check(not face.price_seat.visible, "ritual has no price text")
 	stage._select(2)
 	t.check(m.pending.is_empty() and not stage.visible and g.armory.count(null) == g.ARMORY_SIZE - 2, "final pick auto resolves exactly two paid items")

@@ -2,10 +2,15 @@ extends Control
 ## A rune slot: square well + rune icon on its grade (rarity) light. Drag source and drop target via callbacks.
 ## kind: "inv" | "base" | "graft" | "pending" | "output" | "socket" | "shop"
 
+const Motion := preload("res://ui/ui_motion.gd")
+const Fx := preload("res://ui/ui_fx.gd")
+const Prim := preload("res://ui/ui_primitives.gd")
+
 const W := preload("res://ui/widgets.gd")
 const S := preload("res://ui/style.gd")
 const Icon := preload("res://ui/rune_icon.gd")
 const UISkin := preload("res://ui/skin.gd")
+const RU := preload("res://ui/rune_ui.gd")
 
 var game
 var kind := "inv"
@@ -43,6 +48,7 @@ var hover_t := 0.0
 var drop_t := 0.0                  # 0..1 "can accept the current drag" glow
 var drop_hint: Callable            # func(data) -> String shown next to the dragged rune
 var pulse := 0.0
+var invalid_flash := 0.0
 var bad_t := 0.0                   # 0..1 "the hovered drag cannot land here" (incompatible / locked)
 var no_effect: bool = false:
 	set(value):
@@ -103,6 +109,8 @@ func _ready() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_DRAG_BEGIN or what == NOTIFICATION_DRAG_END:
 		set_process(true)
+		if what == NOTIFICATION_DRAG_END and hover and not get_viewport().gui_is_drag_successful():
+			_invalid_drop()
 
 
 func _tip(on: bool) -> void:
@@ -114,6 +122,7 @@ func _tip(on: bool) -> void:
 
 
 func _process(dt: float) -> void:
+	var motion_dt := 1.0 if Motion.reduced_motion else dt
 	var target := 1.0 if hover else 0.0
 	var vp := get_viewport()
 	var dragging := vp.gui_is_dragging()
@@ -131,13 +140,13 @@ func _process(dt: float) -> void:
 		target = 0.0 if dt_target == 0.0 else target
 	var changed := false
 	if absf(bad_t - bad_target) > 0.01:
-		bad_t = move_toward(bad_t, bad_target, dt * 10.0)
+		bad_t = move_toward(bad_t, bad_target, motion_dt * 10.0)
 		changed = true
 	if absf(hover_t - target) > 0.01:
-		hover_t = move_toward(hover_t, target, dt * 9.0)
+		hover_t = move_toward(hover_t, target, motion_dt * 9.0)
 		changed = true
 	if absf(drop_t - dt_target) > 0.01:
-		drop_t = move_toward(drop_t, dt_target, dt * 8.0)
+		drop_t = move_toward(drop_t, dt_target, motion_dt * 8.0)
 		changed = true
 	if drop_t > 0.01 or bad_t > 0.01:
 		pulse += dt
@@ -148,12 +157,13 @@ func _process(dt: float) -> void:
 		set_process(false)
 
 
-## Socket art is the Penpot export for the current state (slot5_normal / hover / selected / drop / invalid / output /
-## pending / locked): square wells with one rim colour per state — nothing round behind the rune.
+## Socket art uses the Rune Language (Rün Dili) octagonal Penpot exports mapped pixel-exact via Icon.slot_tex_rect().
 func _draw() -> void:
 	if size.x < 8.0 or size.y < 8.0:
 		return
 	var r := Rect2(Vector2.ZERO, size.round())
+	var tex_r := Icon.slot_tex_rect(r)
+	var well := Icon.slot_well_rect(r)
 	var st := "normal"
 	if hover_t > 0.5:
 		st = "hover"
@@ -167,59 +177,68 @@ func _draw() -> void:
 		st = "output"
 	if drop_t > 0.05:
 		st = "drop"
-	if bad_t > 0.05 or no_effect:
+	if bad_t > 0.05 or invalid_flash > 0.01 or no_effect:
 		st = "invalid"
-	# square slots (user, 2026-11-03: "it put diamonds everywhere, the earlier squares were good")
-	if drop_t > 0.01 or bad_t > 0.01:          # square rune light around a slot that can (or cannot) take the drag
-		var a := maxf(drop_t, bad_t) * (0.55 + 0.25 * sin(pulse * 6.0))
-		draw_texture_rect(UISkin.tex("slot5_glow_bad" if bad_t > drop_t else "slot5_glow"), r.grow(r.size.x * 0.25), false, Color(1, 1, 1, a))
-	# slot15 layers (user, 2026-11-05): background (full cell) → grade light (full cell, under the rim) → icon →
-	# frame (same outer size, centre empty) on top.
-	draw_texture_rect(UISkin.tex("slot15_bg"), r, false)
-	var well := r.grow(-r.size.x * 5.0 / 64.0)
-	var framed := false
-	if glyph != null:
-		var gs := size.x * 0.56
-		var gr := Rect2(r.get_center() - Vector2(gs, gs) * 0.5, Vector2(gs, gs))
-		draw_texture_rect(glyph, gr, false, Color(S.TEXT_MUTED, 0.6) if locked else glyph_tint.lerp(Color.WHITE, 0.15 * hover_t))
+	if drop_t > 0.01 or bad_t > 0.01:
+		var a := maxf(drop_t, bad_t) * (0.7 if Motion.reduced_motion else (0.55 + 0.25 * sin(pulse * 6.0)))
+		RU.draw_soft_glow(self, r.get_center(), r.size * 0.72, Color("#F06A5A") if bad_t > drop_t else Color("#7FE3F0"), a)
+	if node != null and not conceal:
+		# Unified 5-layer grade-driven slot rendering for both Rune and Tower items (outer frame + bevel + body + icon + beads)
+		Icon.draw(self, well, node, game, dim, hover_t, func() -> void: _overlay_state(st, r), r)
+	elif glyph != null:
+		draw_texture_rect(UISkin.tex("rune/slot__armory__empty"), tex_r, false)
+		var gs := well.size.x * (0.52 if locked else 0.62)
+		var gr := Rect2(well.get_center() - Vector2(gs, gs) * 0.5, Vector2(gs, gs))
 		if locked:
-			var ls := minf(14.0, size.x * 0.3)
-			draw_texture_rect(UISkin.tex("icon_lock"), Rect2(r.end - Vector2(ls + 3.0, ls + 3.0), Vector2(ls, ls)), false, Color(1, 1, 1, 0.7))
-	elif node != null and not conceal:
-		# the frame is a separate top layer: the grade light / icon stay behind it, never over the rim (user, 2026-11-04);
-		# graft marks and the tier numeral still sit above the frame
-		Icon.draw(self, well, node, game, dim, hover_t, func() -> void: _frame(st, r), r)
-		framed = true
+			draw_texture_rect(glyph, gr, false, Color(S.TEXT_MUTED, 0.45))
+		else:
+			draw_texture_rect(glyph, gr, false, glyph_tint.lerp(Color.WHITE, 0.15 * hover_t))
+			_overlay_state(st, r)
 	elif locked:
-		var ls := minf(22.0, size.x * 0.4)
-		draw_texture_rect(UISkin.tex("icon_lock"), Rect2(r.get_center() - Vector2(ls, ls) * 0.5, Vector2(ls, ls)), false, Color(1, 1, 1, 0.55))
-	elif hint != "":
-		var f := S.font("medium")
-		var fs := 22 if hint.length() <= 1 else 12
-		var ts := f.get_string_size(hint, HORIZONTAL_ALIGNMENT_CENTER, -1, fs)
-		draw_string(f, Vector2(roundf((size.x - ts.x) * 0.5), roundf(size.y * 0.5 + fs * 0.35)), hint, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(S.TEXT_MUTED, 0.8 + 0.2 * drop_t))
-	if not framed:
-		_frame(st, r)
+		draw_texture_rect(UISkin.tex("rune/slot__locked"), tex_r, false, Color("#9C9EA8"))
+	else:
+		draw_texture_rect(UISkin.tex("rune/slot__armory__empty"), tex_r, false, Color("#8E94A6"))
+		_overlay_state(st, r)
+		if hint != "":
+			var f := S.font("medium")
+			var fs := 22 if hint.length() <= 1 else 12
+			var ts := f.get_string_size(hint, HORIZONTAL_ALIGNMENT_CENTER, -1, fs)
+			draw_string(f, Vector2(roundf((size.x - ts.x) * 0.5), roundf(size.y * 0.5 + fs * 0.35)), hint, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color("#7FE3F0", 0.85) if hint == "+" else Color(S.TEXT_MUTED, 0.8 + 0.2 * drop_t))
 	if stack_pending > 0:
 		W.badge(self, "+%d" % stack_pending, Vector2(size.x - 1, size.y - 16), "badge8")
 	if stack_existing > 0:
 		W.badge(self, "%d" % stack_existing, Vector2(size.x - 1, 1), "badge8")
 
 
-static var _boxes: Dictionary = {}
-
-## The frame is exported at the cell's full size (128 board, 2x of 64), so it is stretched as one picture into the cell:
-## a nine-slice with 12 px margins drew the 15 px band about twice as thick and covered the icon's grade bead (AV10).
-func _frame(st: String, r: Rect2) -> void:
-	draw_texture_rect(UISkin.tex("slot15_frame_" + st), r, false)
-
-
-func _box(st: String) -> StyleBox:
-	if not _boxes.has(st):
-		_boxes[st] = UISkin.box("slot5_" + st, Vector4(12, 12, 12, 12))
-	return _boxes[st]
-
-
+func _overlay_state(st: String, r: Rect2) -> void:
+	var col := Color(0, 0, 0, 0)
+	var lw := 2.0
+	if st == "selected":
+		# Crisp warm-ivory outer rim + dark contrast groove keeps selected slots unmistakable even on G5 gold
+		col = Color("#FFF7D6")
+		lw = 2.5
+	elif st == "drop":
+		col = Color("#7FE3F0")
+		lw = 2.2
+	elif st == "invalid":
+		col = Color("#F06A5A")
+		lw = 2.2
+	elif st == "hover":
+		col = Color("#7FE3F0", 0.84)
+		lw = 2.0
+	if col.a <= 0.01:
+		return
+	var rr := r.grow(-0.5 if st == "selected" else -1.0)
+	var c := minf(rr.size.x, rr.size.y) * Icon.OUTER_CHAMFER
+	var pts := PackedVector2Array([
+		Vector2(rr.position.x + c, rr.position.y), Vector2(rr.end.x - c, rr.position.y),
+		Vector2(rr.end.x, rr.position.y + c), Vector2(rr.end.x, rr.end.y - c),
+		Vector2(rr.end.x - c, rr.end.y), Vector2(rr.position.x + c, rr.end.y),
+		Vector2(rr.position.x, rr.end.y - c), Vector2(rr.position.x, rr.position.y + c),
+		Vector2(rr.position.x + c, rr.position.y)])
+	if st == "selected":
+		draw_polyline(pts, Color("#10111A", 0.90), lw + 2.0, true)
+	draw_polyline(pts, col, lw, true)
 
 
 func _gui_input(ev: InputEvent) -> void:
@@ -237,7 +256,7 @@ func _gui_input(ev: InputEvent) -> void:
 			on_click.call(_table_double)
 		accept_event()
 	elif ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_RIGHT and node != null:
-		if node.has("passive") or node.has("tower"):
+		if node.has("tower"):
 			_tip(true)
 			accept_event()
 			return
@@ -264,7 +283,7 @@ func _get_drag_data(_p: Vector2) -> Variant:
 	prev.add_child(holder)
 	set_drag_preview(prev)
 	game.hud.on_drag_start(kind)
-	return {"src": kind, "idx": index, "node": node, "from": self, "tower": game.selected_tower if kind == "passive" else null}
+	return {"src": kind, "idx": index, "node": node, "from": self}
 
 
 func _can_drop_data(_p: Vector2, data: Variant) -> bool:
@@ -277,6 +296,21 @@ func _can_drop_data(_p: Vector2, data: Variant) -> bool:
 	return ok
 
 
+func _invalid_drop() -> void:
+	Prim.nudge_invalid(self)
+	Motion.stop(self, "invalid_flash_tw")
+	invalid_flash = 1.0
+	queue_redraw()
+	var tw := create_tween()
+	set_meta("invalid_flash_tw", tw)
+	tw.tween_interval(Motion.CLOSE)
+	tw.tween_method(func(value: float): invalid_flash = value; queue_redraw(), 1.0, 0.0, Motion.duration(Motion.CLOSE))
+
+
 func _drop_data(_p: Vector2, data: Variant) -> void:
-	if on_drop.is_valid():
-		on_drop.call(data)
+	if not _can_drop_data(_p, data) or not on_drop.is_valid():
+		_invalid_drop()
+		return
+	on_drop.call(data)
+	Fx.pop(self, 0.08)
+	Fx.land(self, size * 0.5, Color("#7FE3F0"), size.x * 0.85)

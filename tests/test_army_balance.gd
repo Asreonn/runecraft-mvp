@@ -9,7 +9,8 @@ func run(g, t) -> void:
 	var compiled: Dictionary = g.rl.compile_recipe("fire3{fire_hit:[mana3:mana_siphon]}")
 	for op in compiled.ops:
 		if op.family == "ManaSiphon":
-			t.check(is_equal_approx(op.params.siphon, float(g.rl.grade_stats("mana", 3).siphon) * 0.72), "grafted economy rate unchanged")
+			# vNext: one economy normalization, R^-0.70 x 0.9^(depth-1) from the node's trigger pressure (no flat x0.72).
+			t.check(is_equal_approx(op.params.siphon, float(g.rl.grade_stats("mana", 3).siphon) * float(op.params.pressure.econ)), "vNext: grafted economy rate follows the pressure model")
 	var meteor: Dictionary = g.rl.compile_recipe("meteor3")
 	for op in meteor.ops:
 		if op.family == "AreaImpact":

@@ -15,6 +15,7 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from data_override import load_data
+import rune_modes
 
 ROOT = Path(__file__).resolve().parents[2]
 SPEC_PATH = ROOT / "data" / "rune_mechanics_v1.json"
@@ -32,7 +33,7 @@ SPEC = load_spec()
 BLESSING = load_data(ROOT / "data" / "structures_v1.json")["blessing"]
 HOST_ONLY = {"SummonVolcano", "SummonGolem", "SummonHive", "MeteorCall"}   # summons: host runtime at depth 0, mini summons when grafted
 PAYLOAD = {"Damage", "ApplyStatus", "ForceMove", "CreateGroundField", "ModifyIncomingDamage", "ManaSiphon"}
-PROPAGATORS = {"ChainTransfer", "Pierce", "AreaImpact", "SpawnFragments", "MultiImpact"}
+PROPAGATORS = {"ChainTransfer", "Pierce", "AreaImpact", "SpawnFragments", "MultiImpact", "PathGather", "PathStream"}
 
 
 class RecipeError(ValueError):
@@ -51,6 +52,7 @@ class Node:
 
     pick: str = ""  # trailing fields preserve every legacy positional Node API
     blessed: bool = False
+    root_replacement: "Node | None" = None
 
     def to_json(self) -> dict:
         out = {"rune": self.rune, "grade": self.grade, "grafts": {a: [k.to_json() for k in kids] for a, kids in self.grafts.items()}}
@@ -58,20 +60,34 @@ class Node:
             out["pick"] = self.pick
         if self.blessed:
             out["blessed"] = True
+        if self.root_replacement is not None:
+            out["root_replacement"] = self.root_replacement.to_json()
         return out
 
     @classmethod
     def from_json(cls, data):
-        return cls(data["rune"], int(data["grade"]), {a: [cls.from_json(k) for k in kids] for a, kids in data.get("grafts", {}).items()}, data.get("pick", ""), data.get("blessed", False))
+        rr = data.get("root_replacement")
+        return cls(
+            data["rune"],
+            int(data["grade"]),
+            {a: [cls.from_json(k) for k in kids] for a, kids in data.get("grafts", {}).items()},
+            data.get("pick", ""),
+            data.get("blessed", False),
+            cls.from_json(rr) if isinstance(rr, dict) and rr else None,
+        )
 
     def size(self) -> int:
-        return 1 + sum(c.size() for cs in self.grafts.values() for c in cs)
+        extra = self.root_replacement.size() if self.root_replacement is not None else 0
+        return 1 + extra + sum(c.size() for cs in self.grafts.values() for c in cs)
 
     def depth(self) -> int:
-        return 1 + max((c.depth() for cs in self.grafts.values() for c in cs), default=0)
+        depths = [c.depth() for cs in self.grafts.values() for c in cs]
+        if self.root_replacement is not None:
+            depths.append(self.root_replacement.depth())
+        return 1 + max(depths, default=0)
 
 
-_TOKEN = re.compile(r"\s*([a-z_]+\d|[a-z_]+|[{}\[\]:,!])")
+_TOKEN = re.compile(r"\s*([a-z_]+\d|[a-z_]+|[{}\[\]:,!()=])")
 
 
 def parse(text: str, spec: dict = SPEC) -> Node:
@@ -102,9 +118,17 @@ def parse(text: str, spec: dict = SPEC) -> Node:
         if not 1 <= g <= 5:
             raise RecipeError("bad_grade", t)
         n = Node(rid, g)
-        if peek() == ":":
-            take(":")
-            n.pick = take()
+        for _ in range(2):
+            if peek() == "=" and n.root_replacement is None:
+                take("=")
+                take("(")
+                n.root_replacement = node()
+                take(")")
+            elif peek() == ":" and not n.pick:
+                take(":")
+                n.pick = take()
+            else:
+                break
         if peek() == "!":
             take("!")
             n.blessed = True
@@ -134,9 +158,18 @@ def parse(text: str, spec: dict = SPEC) -> Node:
 
 
 def validate(n: Node, spec: dict = SPEC) -> None:
+    if n.rune not in spec["runes"]:
+        raise RecipeError("unknown_rune", n.rune)
     r = spec["runes"][n.rune]
     if not isinstance(n.blessed, bool):
         raise RecipeError("syntax", "invalid blessing marker")
+    if n.root_replacement is not None:
+        if not isinstance(n.root_replacement, Node):
+            raise RecipeError("root_invalid", "invalid root_replacement")
+        rr_err = rune_modes.validate_root_replacement(spec, n, n.root_replacement)
+        if rr_err:
+            raise RecipeError(rr_err["code"], str(rr_err.get("reason", rr_err["code"])))
+        validate(n.root_replacement, spec)
     ability_by_id = {a["id"]: a for a in r["abilities"]}
     if n.pick:
         picked = ability_by_id.get(n.pick)
@@ -161,7 +194,13 @@ def validate(n: Node, spec: dict = SPEC) -> None:
 
 def canonical(n: Node, spec: dict = SPEC) -> str:
     r = spec["runes"][n.rune]
-    s = f"{n.rune}{n.grade}" + (f":{n.pick}" if n.pick else "") + ("!" if n.blessed else "")
+    s = f"{n.rune}{n.grade}"
+    if n.root_replacement is not None:
+        s += f"=({canonical(n.root_replacement, spec)})"
+    if n.pick:
+        s += f":{n.pick}"
+    if n.blessed:
+        s += "!"
     parts = []
     for a in r["abilities"]:  # ability order = grade order, fixed by spec
         kids = n.grafts.get(a["id"])
@@ -189,6 +228,9 @@ class Op:
     slot_meta: dict = field(default_factory=dict)   # slot -> {carrier, ability, verb}
     carrier: str = ""          # carrier where this op was attached (host: '')
     verb: str = ""             # chain verb inherited from the receiving ability
+    node: str = ""             # recipe node path that produced this op (blessings, presentation, pressure)
+    transformed_by: list = field(default_factory=list)   # vNext transform grafts applied to this status op
+    patched_by: list = field(default_factory=list)       # vNext summon patches applied to this summon op
 
     def to_json(self) -> dict:
         return {"uid": self.uid, "family": self.family, "params": _round(self.params),
@@ -237,56 +279,8 @@ def _resolve(v, stats):
 
 
 def model(spec: dict) -> str:
-    """'v2' (current) or 'v1' (old graft model, kept selectable for measurements)."""
-    return spec["coefficients"].get("model", "v1")
-
-
-def _scale(params: dict, depth: int, spec: dict) -> dict:
-    c = spec["coefficients"]
-    dd = c["v1"]["depth_damage"] if model(spec) == "v1" and "v1" in c else c["depth_damage"]
-    kd, kc = dd ** depth, c["depth_control"] ** depth
-    out = {}
-    for k, v in params.items():
-        if isinstance(v, (int, float)) and not isinstance(v, bool):
-            if k in c.get("economy_params", []) and model(spec) != "v1":
-                v = v * c["depth_economy"] ** depth
-            elif k in c["damage_params"]:
-                v = v * kd
-            elif k in c["control_params"]:
-                v = v * kc
-        elif k == "native" and isinstance(v, list):
-            v = [dict(o, **_scale({kk: vv for kk, vv in o.items()}, depth, spec)) for o in v]
-        out[k] = v
-    return out
-
-
-def _mul(params: dict, k: float, spec: dict) -> dict:
-    """Damage- and control-class numbers x k (off-carrier power), natives included; everything else unchanged."""
-    c = spec["coefficients"]
-    out = {}
-    for n, v in params.items():
-        if isinstance(v, (int, float)) and not isinstance(v, bool) and (n in c["damage_params"] or n in c["control_params"]):
-            v = v * k
-        elif n == "native" and isinstance(v, list):
-            v = [dict(o, **_mul({kk: vv for kk, vv in o.items()}, k, spec)) for o in v]
-        out[n] = v
-    return out
-
-
-def _make_mini(op, built: dict, spec: dict) -> None:
-    """Decision 16: a grafted summon becomes a mini summon. Its attacks deal the donor node's Damage of the same
-    ability x power; shorter life, one blob / beetle, no slam; cooldown icd per tower and graft node."""
-    ms = spec["graft_everywhere"]["mini_summon"]
-    p = op.params
-    p["mini"] = 1
-    p["native"] = [{"family": "Damage", "element": d.params["element"], "amount": d.params["amount"] * ms["power"]}
-                   for d in built.values() if d.family == "Damage" and set(d.abilities) & set(op.abilities)]
-    p.update(ms["set"].get(op.family, {}))
-    if op.family == "MeteorCall":
-        p["icd"] = p["period"] * ms["meteor_icd_periods"]
-    else:
-        p["life"] = p["life"] * ms["life"]
-        p["icd"] = p["life"] + ms["icd_after_s"]
+    """The graft model in use. vNext (2026-11-09) is the only compiled model."""
+    return spec["coefficients"].get("model", "vnext")
 
 
 def _round(x):
@@ -300,16 +294,17 @@ def _round(x):
 
 
 def compile_recipe(recipe, spec: dict = SPEC, artifacts=None) -> Compiled:
+    """Rune Kit vNext compiler (twin of rune_lib.compile_recipe). Natives run every open ability; a graft node runs
+    only its picked ability (an unpicked legacy donor runs each open ability as its own pick). Graft ops inherit the
+    host context (element, status, summon, carrier, trigger pressure) and are power-normalized once by R = N / N0."""
     root = parse(recipe, spec) if isinstance(recipe, str) else recipe
     validate(root, spec)
     rejected, notes = [], []
-    ops = _compile_node(root, 0, 1.0, None, "", "r", rejected, notes, spec)
-    if model(spec) == "v2":
-        _widen(ops, spec)
-    _host_grade_scale(ops, root.grade, spec)
-    _area_balance(ops, spec)
+    ops = _compile_node(root, 0, {}, "r", rejected, notes, spec, root.grade)
     _apply_blessings(ops, root, spec)
     _plan_event(ops, spec)
+    if not ops:
+        raise RecipeError("empty", canonical(root, spec))
     return Compiled(root, canonical(root, spec), ops, rejected, notes, tuple(artifacts or ()))
 
 
@@ -326,9 +321,10 @@ def _apply_blessings(ops, root, spec):
     paths = []
 
     def collect(node, path):
-        if node.blessed:
+        if rune_modes.any_blessed_in_chain(node):
             paths.append(path)
-        for ability, kids in node.grafts.items():
+        gmap = rune_modes.collect_replacement_grafts(node) if node.root_replacement is not None else node.grafts
+        for ability, kids in gmap.items():
             for i, kid in enumerate(sorted_kids(kids, spec)):
                 collect(kid, f"{path}.{ability}{i}")
 
@@ -344,167 +340,681 @@ def _apply_blessings(ops, root, spec):
     collect(root, "r")
     if not paths:
         return
+    root_blessed = bool(rune_modes.any_blessed_in_chain(root))
     for op in _walk(ops):
-        source = op.uid.rsplit(".", 2)[0]
+        source = op.node
         if any(source == path or source.startswith(path + ".") for path in paths):
-            scale(op.params, op.depth == 0 and root.blessed)
+            scale(op.params, op.depth == 0 and root_blessed)
 
 
-def _host_grade_scale(ops: list, host_grade: int, spec: dict) -> None:
-    """BA18 B: a grafted op's damage-class numbers x (1 + k * max(0, host grade - donor grade)); host = tower
-    rune. k = coefficients.host_grade_scale, 0 / absent = off. Host ops (depth 0) are never scaled."""
-    k = spec["coefficients"].get("host_grade_scale", 0.0)
-    if not k:
+# ---------------------------------------------------------------- vNext pressure model
+
+def _pv(spec):
+    return spec["vnext"]["pressure"]
+
+
+def area_targets(r: float, spec: dict = SPEC) -> float:
+    return 1.0 + float(_pv(spec)["crowd_density"]) * math.pi * r * r
+
+
+def root_ctx(rune_id: str, grade: int, spec: dict = SPEC) -> dict:
+    r = spec["runes"][rune_id]
+    s = grade_stats(r, grade)
+    w = float(_pv(spec)["window_s"])
+    kind = r["kind"]
+    if kind == "meteor":
+        rate = w / float(s.get("period", 3.0))
+    elif kind == "volcano":
+        life = float(s.get("life", 6.0))
+        rate = w / float(s.get("period", 2.5)) * float(s.get("blobs", 1)) * life / (life + 1.0)
+    elif kind == "golem":
+        rate = w / 1.0 * 0.8
+    elif kind == "hive":
+        rate = float(s.get("beetles", 2)) * w / 1.0 * 0.75
+    else:
+        rate = w / float(r.get("attack_s", spec["reference"]["attack_period_s"]))
+    return {"rate": rate, "targets": 1.0, "element": r["element"], "rune": rune_id, "grade": grade}
+
+
+def slot_ctx(h: dict, carrier: str, p: dict, spec: dict = SPEC) -> dict:
+    pv = _pv(spec)
+    w = float(pv["window_s"])
+    rate = float(h.get("rate", 0.0))
+    tg = max(1.0, float(h.get("targets", 1.0)))
+    out = dict(h)
+    out["carrier"] = carrier
+    if "route_flow" in p and carrier == "field":
+        c = contacts_per_trigger("CreateGroundField", p, spec)
+        out["rate"] = rate * c
+        out["targets"] = max(1.0, 2.0 * float(p.get("route_radius", p.get("r", 0.0))) * float(pv.get("route_density", 1.0)))
+    elif carrier in ("dot_tick", "movement"):
+        dur = float(p.get("dur", 4.0))
+        cov = min(1.0, rate * dur / (w * tg)) if w > 0.0 else 1.0
+        per = w / max(0.05, float(p.get("interval", 1.0))) if carrier == "dot_tick" else w * float(pv["move_tiles_s"])
+        out["rate"] = tg * cov * per
+        out["targets"] = tg
+    elif carrier == "retarget":
+        n = float(p.get("hops", p.get("n", p.get("k", 1.0))))
+        if "length" in p:
+            n = 1.3
+            if "direction" in p:
+                out["rate"] = rate * contacts_per_trigger("PathStream", p, spec)
+                out["targets"] = contacts_per_trigger("PathStream", p, spec)
+                return out
+        out["rate"] = rate * max(1.0, n) * float(pv["success"])
+        out["targets"] = max(1.0, n * float(pv["success"]))
+    elif carrier == "impact_area":
+        t = area_targets(float(p.get("r", p.get("nova_r", p.get("slam_r", 0.5)))), spec)
+        out["rate"] = rate * t
+        out["targets"] = t
+    elif carrier == "field":
+        fd = float(p.get("trail_dur", p.get("dur", 4.0)))
+        out["rate"] = rate * min(fd, w) * float(pv["field_targets"])
+        out["targets"] = float(pv["field_targets"])
+    elif carrier == "threshold":
+        n2 = float(p.get("threshold", p.get("max", p.get("max_stacks", p.get("max_int", pv["default_threshold"])))))
+        out["rate"] = rate / max(1.0, n2)
+        out["targets"] = 1.0
+    elif carrier == "death":
+        out["rate"] = rate * float(pv["kill_share"])
+        out["targets"] = 1.0
+    elif carrier == "heal":
+        out["rate"] = rate * float(pv["heal_share"])
+    return out
+
+
+def contacts_per_trigger(family: str, p: dict, spec: dict = SPEC) -> float:
+    pv = _pv(spec)
+    c = 1.0
+    if family == "PathGather":
+        c = max(1.0, 2.0 * float(p.get("route_radius", 0.0)) * float(pv.get("route_density", 1.0)))
+    elif family == "PathStream":
+        c = max(1.0, float(p.get("length", 0.0)) * float(pv.get("route_density", 1.0)) * float(pv["success"]))
+    elif family in ("AreaImpact", "Ring", "ExpandingRing"):
+        c = area_targets(float(p.get("r", 0.5)), spec)
+    elif family == "SpawnFragments":
+        c = float(p.get("n", 1)) * float(pv["success"])
+    elif family in ("Fork", "Volley"):
+        c = float(p.get("k", p.get("n", 1))) * float(pv["success"])
+    elif family == "ChainTransfer":
+        c = float(p.get("hops", 1)) * float(pv["success"])
+    elif family == "Pierce":
+        c = float(p.get("n", 1)) * float(pv["success"])
+    elif family in ("Line", "Wave"):
+        c = 1.3
+    elif family == "TravelingWave":
+        c = 1.6
+    elif family in ("MultiImpact", "ScatteredImpacts"):
+        c = float(p.get("n", 1)) * area_targets(float(p.get("r", 0.3)), spec)
+    elif family == "MeteorFall":
+        c = float(p.get("n", 1)) * area_targets(float(p.get("r", 0.45)), spec)
+    elif family == "SummonVolcano":
+        c = float(p.get("life", 6)) / max(0.1, float(p.get("period", 2.5))) * float(p.get("blobs", 1)) * 0.9
+    elif family == "SummonGolem":
+        c = float(p.get("life", 10)) / max(0.1, float(p.get("attack_s", 1.0))) * 0.8
+    elif family == "SummonHive":
+        c = float(p.get("beetles", 2)) * float(p.get("life", 10)) / max(0.1, float(p.get("bite_s", 1.0))) * 0.75
+    elif family == "OnKill":
+        if bool(p.get("child_event", False)):
+            c = float(pv["kill_share"])
+        else:
+            c = float(pv["kill_share"]) * float(p.get("life", 4)) / max(0.1, float(p.get("bite_s", 1.0))) * 0.75
+    elif family == "CreateGroundField":
+        if "route_flow" in p:
+            ticks = math.floor((float(p.get("dur", 1.0)) + 1e-9) / max(0.05, float(p.get("tick_interval", 1.0))))
+            targets = max(1.0, 2.0 * float(p.get("route_radius", p.get("r", 0.0))) * float(pv.get("route_density", 1.0)))
+            c = ticks * targets
+        else:
+            c = float(p.get("dur", 1.0)) * float(pv["field_targets"])
+    elif family == "OnDeath":
+        c = float(pv["kill_share"]) * 3.0
+    elif family == "ThresholdCounter":
+        c = 1.0 / max(1.0, float(p.get("threshold", 3)))
+    elif family in ("InvokeNativeAttack", "Intercept", "CadenceRamp"):
+        c = 1.0
+    every = float(p.get("every", 0))
+    if every > 1.0:
+        c /= every
+    return c
+
+
+def pressure_contacts(family: str, p: dict, h: dict, spec: dict = SPEC) -> float:
+    if family == "ApplyStatus" and p.get("status", "") in spec["vnext"]["statuses_dot"]:
+        dot = slot_ctx(h, "dot_tick" if p["status"] != "bleed" else "movement", p, spec)
+        return float(dot["rate"]) * max(1.0, float(p.get("max_stacks", 1)) * 0.5 + 0.5)
+    return float(h.get("rate", 0.0)) * contacts_per_trigger(family, p, spec)
+
+
+def native_ctx(rune_id: str, grade: int, ability: dict, spec: dict = SPEC) -> dict:
+    r = spec["runes"][rune_id]
+    stats = grade_stats(r, grade)
+    h = root_ctx(rune_id, grade, spec)
+    for key in ability["ops"]:
+        d = r["ops"][key]
+        if "under" in d:
+            parent = r["ops"][d["under"][0]]
+            for a in r["abilities"]:
+                if a["slot"] == d["under"][1] and d["under"][0] in a["ops"]:
+                    return slot_ctx(h, a["carrier"], _resolve(parent, stats), spec)
+    trig = ability.get("vnext", {}).get("native_trigger", "")
+    if trig and trig in r["ability_by_id"]:
+        a2 = r["ability_by_id"][trig]
+        owner = r["ops"][a2["ops"][-1]]
+        return slot_ctx(h, a2["carrier"], _resolve(owner, stats), spec)
+    return h
+
+
+def pressure_mult(ops_defs: list, h: dict, native: dict, depth: int, donor_grade: int, host_grade: int, spec: dict = SPEC) -> dict:
+    n = 0.0
+    n0 = 0.0
+    for d in ops_defs:
+        n += pressure_contacts(d["family"], d, h, spec)
+        n0 += pressure_contacts(d["family"], d, native, spec) if d["family"] not in HOST_ONLY else float(native.get("rate", 0.0))
+    pv = _pv(spec)
+    r = max(1.0, n / n0) if n0 > 0.0 else 1.0
+    depth_k = float(pv["depth_base"]) ** max(0, depth - 1)
+    q = 1.0 + float(pv["quality_host_grade"]) * max(0, host_grade - donor_grade)
+    econ_k = float(pv.get("economy_depth_base", pv["depth_base"])) ** max(0, depth - 1)   # VN2-B: deep mana grafts do not snowball
+    return {"m": r ** -float(pv["alpha"]) * depth_k * q, "econ": r ** -float(pv["economy_alpha"]) * econ_k,
+            "n": n, "n0": n0, "r": r}
+
+
+# ---------------------------------------------------------------- compile
+
+_INLINE_SLOTS = ("attack", "impact", "then")
+
+
+def _bind(v, stats, element):
+    if isinstance(v, str):
+        if v == "@element":
+            return element
+        if v.startswith("$"):
+            return stats.get(v[1:], 0)
+        return v
+    if isinstance(v, dict):
+        return {k: _bind(x, stats, element) for k, x in v.items()}
+    if isinstance(v, list):
+        return [_bind(x, stats, element) for x in v]
+    return v
+
+
+def _make_op(d: dict, uid: str, n: Node, depth: int, carrier: str, verb: str, node_path: str) -> Op:
+    from copy import deepcopy
+    params = {k: deepcopy(v) for k, v in d.items() if k not in ("family", "under")}
+    op = Op(uid=uid, family=d["family"], params=params, rune=n.rune, grade=n.grade, depth=depth, abilities=[],
+            carrier=carrier, verb=verb, node=node_path)
+    for slot in _INLINE_SLOTS:
+        if isinstance(params.get(slot), list):
+            kids = [_make_op(kd, f"{uid}.{slot}{i}", n, depth, carrier, verb, node_path) for i, kd in enumerate(params[slot])]
+            del params[slot]
+            op.slots[slot] = kids
+            op.slot_meta[slot] = {"carrier": "entity_attack" if slot == "attack" else ("impact_hit" if slot == "impact" else "threshold")}
+    return op
+
+
+def _scale_op(op: Op, m: float, econ: float, spec: dict) -> None:
+    if op.family == "PathGather" and "dist" in op.params:
+        op.params["dist"] = float(op.params["dist"]) * min(1.0, max(0.0, m))
+    _scale_params(op.params, m, econ, spec)
+    for slot in _INLINE_SLOTS:
+        for kid in op.slots.get(slot, []):
+            _scale_op(kid, m, econ, spec)
+
+
+def _scale_same_depth(op: Op, target_depth: int, m: float, econ: float, spec: dict) -> None:
+    if op.family == "PathGather" and "dist" in op.params:
+        op.params["dist"] = float(op.params["dist"]) * min(1.0, max(0.0, m))
+    _scale_params(op.params, m, econ, spec)
+    for kids in op.slots.values():
+        for kid in kids:
+            if int(kid.depth) == target_depth:
+                _scale_same_depth(kid, target_depth, m, econ, spec)
+
+
+def _carry_pressure_same_depth(op: Op, target_depth: int, info: dict) -> None:
+    op.params["pressure"] = info
+    for kids in op.slots.values():
+        for kid in kids:
+            if int(kid.depth) == target_depth:
+                _carry_pressure_same_depth(kid, target_depth, info)
+
+
+def _scale_params(p: dict, m: float, econ: float, spec: dict) -> None:
+    c = spec["coefficients"]
+    for k, v in list(p.items()):
+        if isinstance(v, (int, float)) and not isinstance(v, bool):
+            if k in c.get("economy_params", []):
+                p[k] = float(v) * econ
+            elif k in c["damage_params"] and k not in ("power", "frac"):
+                p[k] = float(v) * m
+        elif k == "route_flow" and isinstance(v, dict):
+            if "dist" in v:
+                v["dist"] = float(v["dist"]) * min(1.0, max(0.0, m))
+        elif k == "native" and isinstance(v, list):
+            for x in v:
+                _scale_params(x, m, econ, spec)
+    if "frac" in p or "power" in p or ("pct" in p and "range" in p):
+        p["scale"] = float(p.get("scale", 1.0)) * m
+
+
+def _own(op: Op, ability_id: str) -> None:
+    op.abilities.append(ability_id)
+    for slot in _INLINE_SLOTS:
+        for kid in op.slots.get(slot, []):
+            _own(kid, ability_id)
+
+
+def _carry_pressure(op: Op, info: dict) -> None:
+    op.params["pressure"] = info
+    for slot in _INLINE_SLOTS:
+        for kid in op.slots.get(slot, []):
+            _carry_pressure(kid, info)
+
+
+def _transformable(o, spec) -> bool:
+    return o is not None and o.family == "ApplyStatus" and (o.params.get("status", "") in spec["vnext"]["statuses_dot"] or o.params.get("status", "") == "mana_mark")
+
+
+def _host_status(ops: list, depth: int, spec: dict):
+    for o in ops:
+        if o.depth == depth and o.family == "ApplyStatus" and _transformable(o, spec):
+            return o
+    return None
+
+
+def _host_summon(ops: list, depth: int, family: str = ""):
+    for o in ops:
+        if o.depth == depth and o.family in HOST_ONLY and (not family or o.family == family):
+            return o
+    return None
+
+
+def _patch_status(op: Op, patch: dict, spec: dict) -> float:
+    p = op.params
+    rules = spec["vnext"]["transform_keys"]
+    old_max = max(1.0, float(p.get("max_stacks", 1)))
+    old_acc = float(p.get("accel", 1.0)) if float(p.get("accel", 1.0)) > 0.0 else 1.0
+    for k, v in patch.items():
+        if k == "extra_max_stacks":
+            p["extra_max_stacks"] = max(int(p.get("extra_max_stacks", 0)), int(v))
+            continue
+        rule = rules.get(k, "max")
+        if k not in p or float(p.get(k, 0)) == 0.0:
+            p[k] = v
+        elif rule == "min":
+            p[k] = min(float(p[k]), float(v))
+        elif rule == "add":
+            p[k] = float(p[k]) + float(v)
+        else:
+            p[k] = max(float(p[k]), float(v))
+    new_max = old_max + float(p.get("extra_max_stacks", 0))
+    new_acc = float(p.get("accel", 1.0)) if float(p.get("accel", 1.0)) > 0.0 else 1.0
+    before = old_max / old_acc ** (old_max - 1.0)
+    after = new_max / new_acc ** (new_max - 1.0)
+    return max(1.0, after / before)
+
+
+def _imprint_op(path: str, n: Node, depth: int, element: str, carrier: str, adapter: str, spec: dict) -> Op:
+    a = spec["vnext"]["adapters"].get(adapter, spec["vnext"]["adapters"]["imprint"])
+    if adapter == "micro_mark":
+        d = {"family": "ApplyStatus", "status": "mana_mark", "mark_pct": float(a["mark_pct"]), "r": 1.0, "dur": float(a["dur"]), "adapter": adapter}
+    else:
+        d = {"family": "ApplyStatus", "status": "imprint", "element": element, "dur": float(a["dur"]), "max_stacks": 1,
+             "amp": float(a["amp_per_level"]), "adapter": "imprint"}
+    return _make_op(d, f"{path}.{n.rune}{n.grade}.imprint", n, depth, carrier, "", path)
+
+
+def _slot_host(h: dict, a: dict, owner, node_ops: list, depth: int, spec: dict) -> dict:
+    carrier = a["carrier"]
+    p = owner.params if owner is not None else {}
+    out = slot_ctx(h, carrier, p, spec)
+    if owner is not None and owner.family != "ApplyStatus" and owner.family not in ("ChainTransfer", "Pierce", "AreaImpact", "SpawnFragments", "Fork"):
+        c = contacts_per_trigger(owner.family, owner.params, spec)
+        out["rate"] = float(h.get("rate", 0.0)) * c
+        out["targets"] = max(1.0, c)
+    out["depth"] = depth
+    out["status"] = None
+    out["summon"] = None
+    if _transformable(owner, spec):
+        out["status"] = owner
+    elif a["slot"] == "event":
+        out["status"] = _host_status(node_ops, depth, spec)
+    if owner is not None and owner.family in HOST_ONLY:
+        out["summon"] = owner
+    elif a["slot"] == "event":
+        out["summon"] = _host_summon(node_ops, depth)
+    return out
+
+
+def _chain_verb(a: dict, spec: dict) -> str:
+    return a.get("chain_verb") or spec["carriers"][a["carrier"]]["chain_verb"]
+
+
+def _attach(out: list, owner, slot: str, a: dict, children: list, spec: dict) -> None:
+    if not children:
         return
-    dmg = spec["coefficients"]["damage_params"]
-
-    def mul(params, m):
-        for n, v in params.items():
-            if isinstance(v, (int, float)) and not isinstance(v, bool) and n in dmg:
-                params[n] = v * m
-            elif n == "native" and isinstance(v, list):
-                for o in v:
-                    mul(o, m)
-    for op in ops:
-        if op.depth > 0:
-            m = 1.0 + k * max(0, host_grade - op.grade)
-            if m != 1.0:
-                mul(op.params, m)
-        for children in op.slots.values():
-            _host_grade_scale(children, host_grade, spec)
+    if owner is None:
+        out.extend(children)
+        return
+    owner.slots.setdefault(slot, []).extend(children)
+    owner.slot_meta[slot] = {"carrier": a["carrier"], "ability": a["id"], "verb": _chain_verb(a, spec)}
+    for option in ("exit_reasons", "allow_dead"):
+        if option in a:
+            owner.slot_meta[slot][option] = a[option]
 
 
-def _area_balance(ops: list, spec: dict) -> None:
-    """AO6: one spec coefficient for area carry and ground damage, once after depth/width.
-
-    Activation, radii, single-target hits/DoT and economy rates keep their authored values.
-    Like any AreaImpact fraction, area carry also scales its carried ForceMove distance.
-    """
-    factor = spec["coefficients"].get("area_secondary_damage", 1.0)
-    for op in ops:
-        p = op.params
-        if op.family == "AreaImpact":
-            p["frac"] *= factor
-        elif op.family == "CreateGroundField":
-            for native in p.get("native", []):
-                if native["family"] == "Damage":
-                    native["amount"] *= factor
-        elif op.family == "ApplyStatus" and "trail_dps" in p:
-            p["trail_dps"] *= factor
-        for children in op.slots.values():
-            _area_balance(children, spec)
+def _compile_kids(n: Node, a: dict, kids: list, depth: int, sh: dict, path: str, rejected, notes, spec, host_grade) -> list:
+    children = []
+    sh["verb"] = _chain_verb(a, spec)
+    for i, k in enumerate(sorted_kids(kids, spec)):
+        children += _compile_node(k, depth, sh, f"{path}.{a['id']}{i}", rejected, notes, spec, host_grade)
+    return children
 
 
-def _compile_node(n: Node, depth: int, coef: float, carrier, verb: str, path: str,
-                  rejected, notes, spec) -> list:
+def _compile_node(n: Node, depth: int, host: dict, path: str, rejected, notes, spec, host_grade) -> list:
+    craft_mode = rune_modes.resolve_craft_mode(spec, n, depth)
+    if depth == 0:
+        if craft_mode == rune_modes.MODE_ROOT_REPLACEMENT:
+            src = rune_modes.effective_root(n)
+            sr = spec["runes"][src.rune]
+            sstats = grade_stats(sr, src.grade)
+            sopen = [a for a in sr["abilities"] if a["grade"] <= src.grade]
+            merged_grafts = rune_modes.collect_replacement_grafts(n)
+            return _compile_native(src, sr, sstats, sopen, path, rejected, notes, spec, src.grade, merged_grafts, True)
+        r0 = spec["runes"][n.rune]
+        stats0 = grade_stats(r0, n.grade)
+        open0 = [a for a in r0["abilities"] if a["grade"] <= n.grade and (not n.pick or a["id"] == n.pick)]
+        return _compile_native(n, r0, stats0, open0, path, rejected, notes, spec, host_grade)
+    if craft_mode == rune_modes.MODE_NATIVE_ATTACK:
+        return _compile_native_attack(n, depth, host, path, rejected, notes, spec, host_grade)
     r = spec["runes"][n.rune]
     stats = grade_stats(r, n.grade)
-    mode = spec.get("graft_pick_mode", "picked")
-    expanded = bool(n.pick) and depth > 0 and mode == "all_open"
-    open_abs = [a for a in r["abilities"] if a["grade"] <= n.grade and (not n.pick or expanded or a["id"] == n.pick)]
+    open_abs = [a for a in r["abilities"] if a["grade"] <= n.grade and (not n.pick or a["id"] == n.pick)]
     if depth > 0 and not n.pick:
         locked = [a for a in r["abilities"] if a["grade"] > n.grade]
         if locked:
             nxt = locked[0]
             notes.append({"path": path, "text": f"✗ {r['tr']} G{n.grade}: '{nxt['tr']}' yok ({r['tr']} {gde(nxt['grade'])} açılır)"})
-    # one Op per op key, in ability order
-    built: dict[str, Op] = {}
-    order = []
-    for a in open_abs:
-        definitions = a["graft_export"] if n.pick and (not expanded or a["id"] == n.pick) else {key: r["ops"][key] for key in a["ops"]}
-        definitions = dict(definitions)
-        if n.pick and depth > 0 and mode == "picked_plus_hit":
-            for base in r["abilities"]:
-                if base["grade"] == 1:
-                    for key in base["ops"]:
-                        if r["ops"][key]["family"] == "Damage":
-                            definitions.setdefault(key, r["ops"][key])
-        for key, d in definitions.items():
-            if key not in built:
-                params = _resolve({k: v for k, v in d.items() if k != "family"}, stats)
-                if n.pick and d["family"] == "CreateGroundField":
-                    params["tick_slot"] = a["slot"]
-                params = _scale(params, depth, spec)
-                if depth > 0 and d["family"] == "Damage":
-                    params["amount"] = params["amount"] * coef
-                op = Op(uid=f"{path}.{n.rune}{n.grade}.{key}", family=d["family"], params=params,
-                        rune=n.rune, grade=n.grade, depth=depth, abilities=[], carrier=carrier or "",
-                        verb=verb)
-                built[key] = op
-                order.append(op)
-            built[key].abilities.append(a["id"])
-    # grafted contributions are never rejected (decision 16): summons become mini summons, families the carrier
-    # does not allow run off-carrier (reduced power, rate-limited)
     out = []
-    for op in order:
-        if depth > 0:
-            if op.family in HOST_ONLY:
-                _make_mini(op, built, spec)
-                if n.pick:
-                    op.params["picked"] = 1
-                    owner = r["ability_by_id"][n.pick] if n.pick in op.abilities else next(a for a in open_abs if a["id"] in op.abilities)
-                    op.params.update(_resolve(owner.get("graft_mini_set", {}), stats))
-            elif op.family not in spec["carriers"][carrier]["allows"]:
-                oc = spec["graft_everywhere"]["off_carrier"]
-                op.params = _mul(op.params, oc["power"], spec)
-                op.params["off_carrier"] = max(oc.get("family_icd_s", {}).get(op.family, oc["icd_s"]), spec["carriers"][carrier].get("off_carrier_min_icd_s", 0.0))
-        out.append(op)
-    kept = {id(o) for o in out}
-    # attach this node's own grafts
     for a in open_abs:
-        kids = n.grafts.get(a["id"])
-        if not kids:
-            continue
-        car = a["carrier"]
-        ccoef = spec["carriers"][car]["coef"]
-        cverb = a.get("chain_verb") or spec["carriers"][car]["chain_verb"]
-        children = []
-        for i, k in enumerate(sorted_kids(kids, spec)):
-            children += _compile_node(k, depth + 1, ccoef if a["slot"] != "event" or depth == 0 else coef,
-                                      car, cverb, f"{path}.{a['id']}{i}", rejected, notes, spec)
-        if model(spec) == "v1":
-            _diminish(children, depth + 1, spec)
-        if a["slot"] == "event":
-            out += children
-        else:
-            # attach to the (first kept) op of this ability
-            keys = [key for key in a["ops"] if key in built]
-            if not keys and n.pick:
-                keys = a["graft_export"]
-            host_ops = [built[k] for k in keys if id(built[k]) in kept]
-            if not host_ops:
-                continue
-            tgt = host_ops[-1]
-            tgt.slots.setdefault(a["slot"], []).extend(children)
-            tgt.slot_meta[a["slot"]] = {"carrier": car, "ability": a["id"], "verb": cverb}
-            for key in ("exit_reasons", "allow_dead"):
-                if key in a:
-                    tgt.slot_meta[a["slot"]][key] = a[key]
-    if depth == 0 and not out:
-        raise RecipeError("empty", canonical(n, spec))
-    if depth > 0 and not out and n.grafts:
-        pass
-    for op in order:
-        if op.params.get("mini"):
-            op.slots["attack"] = _mini_attack(out, spec)
-            if op.family == "SummonGolem":
-                from copy import deepcopy
-                op.slots["incoming"] = deepcopy([o for o in out if o.family == "ModifyIncomingDamage"])
-            op.slot_meta["attack"] = {"carrier": "entity_attack"}
+        out += _compile_graft(n, r, stats, a, depth, host, path, rejected, notes, spec, host_grade)
     return out
 
 
-def _mini_attack(ops, spec):
-    from copy import deepcopy
-    ms = spec["graft_everywhere"]["mini_summon"]
+def _compile_native(n: Node, r: dict, stats: dict, open_abs: list, path: str, rejected, notes, spec, host_grade, extra_grafts: dict | None = None, replace_grafts: bool = False) -> list:
+    built: dict = {}
     out = []
-    for op in ops:
-        if op.family not in ms["attack_families"]:
+    element = r["element"]
+    for a in open_abs:
+        for key in a["ops"]:
+            if key not in built:
+                d = _bind(r["ops"][key], stats, element)
+                op = _make_op(d, f"{path}.{n.rune}{n.grade}.{key}", n, 0, "", "", path)
+                built[key] = op
+                under = r["ops"][key].get("under")
+                if under and under[0] in built:
+                    parent = built[under[0]]
+                    slot = under[1]
+                    parent.slots.setdefault(slot, []).append(op)
+                    for ab2 in r["abilities"]:
+                        if ab2["slot"] == slot and under[0] in ab2["ops"] and slot not in parent.slot_meta:
+                            parent.slot_meta[slot] = {"carrier": ab2["carrier"], "ability": ab2["id"], "verb": _chain_verb(ab2, spec)}
+                else:
+                    out.append(op)
+            built[key].abilities.append(a["id"])
+    h = root_ctx(n.rune, n.grade, spec)
+    h["depth"] = 0
+    for a in open_abs:
+        kids = list((extra_grafts or {}).get(a["id"], [])) if replace_grafts else list(n.grafts.get(a["id"], []))
+        if not replace_grafts and extra_grafts and a["id"] in extra_grafts:
+            kids.extend(extra_grafts[a["id"]])
+        if not kids:
             continue
-        copy = deepcopy(op)
-        copy.params = _mul(copy.params, ms["power"], spec)
-        copy.slots = {slot: _mini_attack(kids, spec) for slot, kids in op.slots.items()}
-        out.append(copy)
+        owner = None
+        for key in a["ops"]:
+            if key in built:
+                owner = built[key]
+        if a["slot"] == "event":
+            owner = None
+        sh = _slot_host(h, a, owner, out, 0, spec)
+        children = _compile_kids(n, a, kids, 1, sh, path, rejected, notes, spec, host_grade)
+        _attach(out, owner, a["slot"], a, children, spec)
+    return out
+
+
+def _compile_native_attack(n: Node, depth: int, host: dict, path: str, rejected, notes, spec, host_grade) -> list:
+    has_rr = n.root_replacement is not None
+    src = rune_modes.effective_root(n)
+    r = spec["runes"][src.rune]
+    stats = grade_stats(r, src.grade)
+    element = r["element"]
+    carrier = host.get("carrier", "event")
+    verb = host.get("verb", "")
+    g1_ab = r["abilities"][0]
+    open_abs = [a for a in r["abilities"] if a["grade"] <= src.grade]
+    built: dict = {}
+    native_ops = []
+    for a in open_abs:
+        for key in a["ops"]:
+            if key not in built:
+                d = _bind(r["ops"][key], stats, element)
+                op = _make_op(d, f"{path}.{src.rune}{src.grade}.{key}", src, depth, carrier, verb, path)
+                built[key] = op
+                under = r["ops"][key].get("under")
+                if under and under[0] in built:
+                    parent = built[under[0]]
+                    slot = under[1]
+                    parent.slots.setdefault(slot, []).append(op)
+                    for ab2 in r["abilities"]:
+                        if ab2["slot"] == slot and under[0] in ab2["ops"] and slot not in parent.slot_meta:
+                            parent.slot_meta[slot] = {"carrier": ab2["carrier"], "ability": ab2["id"], "verb": _chain_verb(ab2, spec)}
+                else:
+                    native_ops.append(op)
+            built[key].abilities.append(a["id"])
+    summon_op = None
+    for op in native_ops:
+        if op.family in HOST_ONLY:
+            summon_op = op
+            break
+    payload_slot = "attack"
+    if summon_op is not None and summon_op.family == "MeteorCall":
+        payload_slot = "impact"
+        fall_def = {
+            "family": "MeteorFall",
+            "n": 1,
+            "delay": float(stats.get("delay", 0.8)),
+            "spread": 0.0,
+            "r": 0.45,
+            "element": element,
+            "native_attack": 1,
+            "donor_rune": src.rune,
+            "donor_grade": src.grade,
+        }
+        wrapper = _make_op(fall_def, f"{path}.{src.rune}{src.grade}.meteor", src, depth, carrier, verb, path)
+        wrapper.abilities.append(g1_ab["id"])
+        wrapper.slots["impact"] = [op for op in native_ops if op is not summon_op]
+        wrapper.slot_meta["impact"] = {"carrier": "impact_hit", "ability": g1_ab["id"], "verb": _chain_verb(g1_ab, spec)}
+    elif summon_op is not None:
+        payload_slot = "attack"
+        wrapper = summon_op
+        wrapper.params["mini"] = 1
+        wrapper.params["picked"] = 1
+        wrapper.params["element"] = element
+        wrapper.params["native_attack"] = 1
+        wrapper.params["donor_rune"] = src.rune
+        wrapper.params["donor_grade"] = src.grade
+        atk_ops = []
+        inc_ops = []
+        for op in native_ops:
+            if op is summon_op:
+                continue
+            if op.family == "ModifyIncomingDamage":
+                inc_ops.append(op)
+            else:
+                atk_ops.append(op)
+        if atk_ops:
+            wrapper.slots["attack"] = atk_ops
+            wrapper.slot_meta["attack"] = {"carrier": "entity_attack", "ability": g1_ab["id"], "verb": _chain_verb(g1_ab, spec)}
+        if inc_ops:
+            wrapper.slots["incoming"] = inc_ops
+            wrapper.slot_meta["incoming"] = {"carrier": "defense"}
+    else:
+        payload_slot = "attack"
+        inv_def = {
+            "family": "InvokeNativeAttack",
+            "kind": r["kind"],
+            "element": element,
+            "donor_rune": src.rune,
+            "donor_grade": src.grade,
+            "native_attack": 1,
+        }
+        wrapper = _make_op(inv_def, f"{path}.{src.rune}{src.grade}.native_attack", src, depth, carrier, verb, path)
+        wrapper.abilities.append(g1_ab["id"])
+        wrapper.slots["attack"] = native_ops
+        wrapper.slot_meta["attack"] = {"carrier": g1_ab["carrier"], "ability": g1_ab["id"], "verb": _chain_verb(g1_ab, spec)}
+    native_r = root_ctx(src.rune, src.grade, spec)
+    scale_def = dict(wrapper.params)
+    scale_def["family"] = wrapper.family
+    info = pressure_mult([scale_def], host, native_r, depth, src.grade, host_grade, spec)
+    info["node"] = path
+    _scale_same_depth(wrapper, depth, info["m"], info["econ"], spec)
+    _carry_pressure_same_depth(wrapper, depth, info)
+    payload_list = wrapper.slots.setdefault(payload_slot, [])
+    sub_h = root_ctx(src.rune, src.grade, spec)
+    c_trig = contacts_per_trigger(wrapper.family, wrapper.params, spec)
+    sub_h["rate"] = float(host.get("rate", 0.0)) * c_trig
+    sub_h["targets"] = max(1.0, c_trig)
+    sub_h["depth"] = depth
+    merged_b_grafts = rune_modes.collect_replacement_grafts(n, g1_ab["id"]) if has_rr else {g1_ab["id"]: n.grafts.get(g1_ab["id"], [])}
+    for a in open_abs:
+        kids = list(merged_b_grafts.get(a["id"], []))
+        if not kids:
+            continue
+        owner = None
+        for key in a["ops"]:
+            if key in built and (summon_op is None or built[key] is not summon_op):
+                owner = built[key]
+        if owner is None and summon_op is not None and summon_op.family != "MeteorCall" and a["id"] != g1_ab["id"] and a["slot"] != "event":
+            for key in a["ops"]:
+                if key in built and built[key] is summon_op:
+                    owner = wrapper
+                    break
+        if a["slot"] == "event":
+            owner = None
+        sh = _slot_host(sub_h, a, owner, payload_list, depth, spec)
+        sh["element"] = element
+        if owner is None:
+            sh["rate"] = float(sub_h["rate"])
+        children = _compile_kids(src, a, kids, depth + 1, sh, path, rejected, notes, spec, host_grade)
+        _attach(payload_list, owner, a["slot"], a, children, spec)
+    return [wrapper]
+
+
+def _compile_graft(n: Node, r: dict, stats: dict, a: dict, depth: int, host: dict, path: str, rejected, notes, spec, host_grade) -> list:
+    if "graft" not in a:
+        return []  # a native-only (test) ability has no donor form
+    ad = rune_modes.resolve_adapter(spec, a, host)
+    if not ad["ok"]:
+        rejected.append(Rejection(path, f"{n.rune}{n.grade}", str(a.get("v4", {}).get("operator", a["id"])), str(ad["reason"])))
+        return []
+    g = a["graft"]
+    element = host.get("element", r["element"])
+    carrier = host.get("carrier", "event")
+    verb = host.get("verb", "")
+    out = []
+    owner = None
+    owner_slot = g.get("owner_slot", a["slot"])
+    native = native_ctx(n.rune, n.grade, a, spec)
+    hs = host.get("summon")
+    sp = g.get("summon_patch", {})
+    if sp and hs is not None and (not sp.get("family", "") or hs.family == sp["family"]):
+        bound = _bind(sp, stats, element)
+        for k, v in bound.get("params", {}).items():
+            hs.params[k] = v
+        if "incoming" in bound:
+            inc = _make_op(bound["incoming"], f"{path}.{n.rune}{n.grade}.incoming", n, depth, carrier, verb, path)
+            inc.abilities.append(a["id"])
+            hs.slots.setdefault("incoming", []).append(inc)
+            owner = inc  # the subtree reacts when the guarded unit is hit
+            owner_slot = a["slot"]
+        hs.patched_by.append({"node": path, "rune": n.rune, "grade": n.grade, "ability": a["id"], "depth": depth,
+                              "patch": bound.get("params", {}), "incoming": bound.get("incoming", {}), "target": hs.family})
+    elif ad["adapter"] == "threshold_counter" and "counter_fallback" in g:
+        cf_def = _bind(g["counter_fallback"], stats, element)
+        info_cf = pressure_mult([cf_def], host, native, depth, n.grade, host_grade, spec)
+        info_cf["node"] = path
+        op_cf = _make_op(cf_def, f"{path}.{n.rune}{n.grade}.counter", n, depth, carrier, verb, path)
+        _own(op_cf, a["id"])
+        op_cf.params["adapter"] = "threshold_counter"
+        _scale_op(op_cf, info_cf["m"], info_cf["econ"], spec)
+        _carry_pressure(op_cf, info_cf)
+        out.append(op_cf)
+        owner = op_cf
+        owner_slot = a["slot"]
+    elif ad["adapter"] == "cadence_ramp" and "cadence_fallback" in g:
+        cr_def = _bind(g["cadence_fallback"], stats, element)
+        op_cr = _make_op(cr_def, f"{path}.{n.rune}{n.grade}.cadence", n, depth, carrier, verb, path)
+        _own(op_cr, a["id"])
+        op_cr.params["adapter"] = "cadence_ramp"
+        op_cr.params["pressure"] = {"m": 1.0, "econ": 1.0, "n": 0.0, "n0": 0.0, "r": 1.0, "node": path}
+        out.append(op_cr)
+        owner = op_cr
+        owner_slot = a["slot"]
+    elif g["mode"] == "transform":
+        st = host.get("status")
+        made = False
+        if st is None:
+            st = _imprint_op(path, n, depth, element, carrier, g.get("adapter", "imprint"), spec)
+            st.abilities.append(a["id"])
+            out.append(st)
+            host["status"] = st
+            made = True
+        patch = _bind(g["patch"], stats, element)
+        f = rune_modes.apply_transform_normalized(spec, st, patch, depth)
+        st.transformed_by.append({"node": path, "rune": n.rune, "grade": n.grade, "ability": a["id"], "depth": depth,
+                                  "patch": patch, "f": f, "target": st.params.get("status", ""), "imprint": made})
+        owner = st
+        owner_slot = a["slot"]
+        if made:
+            st.params["pressure"] = {"m": 1.0, "econ": 1.0, "n": 0.0, "n0": 0.0, "r": 1.0, "node": path}
+    else:
+        defs = [_bind(d, stats, element) for d in g["ops"].values()]
+        info = pressure_mult(defs, host, native, depth, n.grade, host_grade, spec)
+        info["node"] = path
+        for key, d in zip(g["ops"].keys(), defs):
+            op = _make_op(d, f"{path}.{n.rune}{n.grade}.{key}", n, depth, carrier, verb, path)
+            _own(op, a["id"])
+            if op.family == "CreateGroundField":
+                op.params["tick_slot"] = a["slot"]
+            if ad["anchor_fallback"]:
+                op.params["anchor_fallback"] = ad["anchor_fallback"]
+            _scale_op(op, info["m"], info["econ"], spec)
+            _carry_pressure(op, info)
+            if op.family in HOST_ONLY:
+                op.params["mini"] = 1
+                op.params["picked"] = 1
+            out.append(op)
+        own = g.get("owner", "")
+        if not own:
+            owner = out[-1] if out else None
+        else:
+            parts = own.split(".")
+            for op in out:
+                if op.uid.endswith("." + parts[0]):
+                    owner = op
+            if owner is not None and len(parts) == 3:
+                owner = owner.slots.get(parts[1], [])[int(parts[2])]
+    kids = n.grafts.get(a["id"])
+    if kids:
+        nested_owner = owner
+        if owner is not None and owner.family == "ApplyStatus" and g["mode"] != "transform" and a["slot"] == "event":
+            nested_owner = None
+        sh = _slot_host(host, a, nested_owner, out, depth, spec)
+        sh["element"] = element
+        if nested_owner is None:
+            sh["rate"] = host.get("rate", 0.0)
+        children = _compile_kids(n, a, kids, depth + 1, sh, path, rejected, notes, spec, host_grade)
+        _attach(out, nested_owner, owner_slot, a, children, spec)
     return out
 
 
@@ -532,85 +1042,25 @@ def _plan_event(ops, spec, carrier=""):
     ops.sort(key=lambda op: op.params["event_order"])
 
 
-def _diminish(ops: list, depth: int, spec: dict) -> None:
-    """Same-element grafted Damage at one event: biggest x1, next x0.5, ..."""
-    mult = spec["coefficients"]["sibling_same_damage"]
-    by_el: dict = {}
-    for o in ops:
-        if o.family == "Damage" and o.depth == depth:
-            by_el.setdefault(o.params["element"], []).append(o)
-    for lst in by_el.values():
-        lst.sort(key=lambda o: (-o.params["amount"], o.uid))
-        for i, o in enumerate(lst):
-            o.params["amount"] *= mult[min(i, len(mult) - 1)]
-
-
-def _width_family(o: Op, spec: dict):
-    """(family key, scaled param names) of a grafted op, or (None, None) when width never scales it."""
-    wp = spec["coefficients"]["width_params"]
-    f, p = o.family, o.params
-    if f == "Damage":
-        return ("Damage", p["element"]), wp["Damage"]
-    if f == "ApplyStatus":
-        k = f"ApplyStatus:{p['status']}"
-        return ((k,), wp[k]) if k in wp else (None, None)
-    if f == "CreateGroundField":
-        return (f, p["kind"]), wp[f]
-    if f in wp:
-        return (f,), wp[f]
-    return None, None
-
-
-def _width_value(o: Op, names) -> float:
-    n = names[0]
-    if n.startswith("native."):
-        return sum(x.get(n[7:], 0) for x in o.params.get("native", []))
-    return o.params.get(n, 0)
-
-
-def _widen(ops: list, spec: dict) -> None:
-    """Rune Mechanics v2 width rule, applied to every op list (one event, or one sub-event slot), recursively.
-    Grafted ops (depth > 0) of one effect family are ranked strongest first; rank r is scaled by decay^r.
-    Adding a weaker graft never lowers the family total (it ranks last); there is no floor, so a family on one
-    event stays below 1 / (1 - decay) times its strongest graft."""
-    decay = spec["coefficients"]["width_decay"]
-    groups: dict = {}
-    for o in ops:
-        if o.depth == 0:
-            continue
-        key, names = _width_family(o, spec)
-        if key is not None:
-            groups.setdefault(key, (names, []))[1].append(o)
-    for names, lst in groups.values():
-        lst.sort(key=lambda o: (-_width_value(o, names), o.uid))
-        for r, o in enumerate(lst):
-            m = decay ** r
-            if m == 1.0:
-                continue
-            for n in names:
-                if n.startswith("native."):
-                    o.params["native"] = [dict(x, **{n[7:]: x[n[7:]] * m}) if n[7:] in x else x for x in o.params.get("native", [])]
-                elif n in o.params:
-                    o.params[n] = o.params[n] * m
-    for o in ops:
-        for slot in o.slots.values():
-            _widen(slot, spec)
-
-
 def check_graft(host_recipe: str, ability: str, donor_recipe: str, spec: dict = SPEC):
     """Craft-table check: is the donor accepted on that slot? Returns (ok, reasons)."""
     host = parse(host_recipe, spec)
     donor = parse(donor_recipe, spec)
-    r = spec["runes"][host.rune]
+    eff = rune_modes.effective_root(host)
+    r = spec["runes"][eff.rune]
     a = r["ability_by_id"].get(ability)
     if a is None:
         return False, [f"unknown_ability: {ability}"]
-    if a["grade"] > host.grade:
+    if a["grade"] > eff.grade:
         return False, [f"locked_on_receiver: '{a['tr']}' {r['tr']} {gde(a['grade'])} açılır"]
-    probe = Node(host.rune, host.grade, {ability: [donor]})
+    probe = Node(host.rune, host.grade, {ability: [donor]}, root_replacement=host.root_replacement)
     c = compile_recipe(probe, spec)
-    donor_ops = [o for o in _walk(c.ops) if o.depth == 1]
-    if not donor_ops:
+    donor_found = any(
+        o.depth == 1
+        or any(int(entry.get("depth", 0)) == 1 for entry in (o.transformed_by + o.patched_by))
+        for o in _walk(c.ops)
+    )
+    if not donor_found:
         return False, [f"uyumsuz: {x.reason}" for x in c.rejected] or ["uyumsuz"]
     return True, [x.reason for x in c.rejected]
 
@@ -652,9 +1102,13 @@ def _op_text(o: Op, spec: dict = SPEC) -> str:
     p, el = o.params, spec["element_tr"]
     f = o.family
     if p.get("mini"):
-        nat = ", ".join(_op_text(Op("", x["family"], x, o.rune, o.grade, o.depth, []), spec) for x in p.get("native", []))
+        nat = ", ".join(_op_text(x, spec) for x in o.slots.get("attack", []) + o.slots.get("impact", []))
         life = f" {_f(p['life'])} sn" if "life" in p else ""
-        return f"{_MINI_TR[f]}{life} ({nat}; en çok {_f(p['icd'])} sn'de bir)"
+        return f"{_MINI_TR[f]}{life} ({nat}; her olayda bir, sınırsız)"
+    if f not in ("Damage", "ApplyStatus", "ForceMove", "PathGather", "PathStream", "ChainTransfer", "Pierce", "AreaImpact", "SpawnFragments",
+                 "MultiImpact", "CreateGroundField", "ModifyIncomingDamage", "ManaSiphon", "SummonVolcano",
+                 "SummonGolem", "SummonHive", "MeteorCall"):
+        return spec.get("family_tr", {}).get(f, f)
     if f == "Damage":
         return f"{_f(p['amount'])} {el[p['element']]} hasarı"
     if f == "ApplyStatus":
@@ -707,6 +1161,10 @@ def _op_text(o: Op, spec: dict = SPEC) -> str:
                 t += f", tavanda yırtılma {_f(p['rupture'])}"
             return t
         return s
+    if f == "PathGather":
+        return f"yolda {_f(p.get('route_radius', 0))} karo içinden {_f(p.get('dist', 0))} karo yakınsama"
+    if f == "PathStream":
+        return f"yolda geriye {_f(p.get('length', 0))} karo tek geçiş (×{_f(p.get('frac', 1))})"
     if f == "ForceMove":
         return f"{_f(p['dist'])} karo geri itiş"
     if f == "ManaSiphon":
@@ -722,6 +1180,13 @@ def _op_text(o: Op, spec: dict = SPEC) -> str:
     if f == "MultiImpact":
         return f"{_f(p['n'])} küçük meteor (%{_pct(p['frac'])})"
     if f == "CreateGroundField":
+        if p.get("route_flow"):
+            flow = p["route_flow"]
+            action = "geriye akış" if flow.get("mode") == "rewind" else "merkeze çekiş"
+            text = f"yolda {_f(p.get('route_radius', p.get('r', 0)))} karo {action}, tikte {_f(flow.get('dist', 0))} karo, {_f(p['dur'])} sn / {_f(p.get('tick_interval', 0.5))} sn"
+            if p.get("carry_host"):
+                text += f", konak yükü ×{_f(p.get('frac', 1))}"
+            return text
         nat = ", ".join(_op_text(Op("", x["family"], x, o.rune, o.grade, o.depth, []), spec) for x in p.get("native", []))
         kind = {"lava_pool": "lav birikintisi", "fire_field": spec["runes"]["fire"]["ability_by_id"]["fire_trail"]["tr"]}.get(p["kind"], p["kind"])
         return f"{kind} {_f(p['dur'])} sn ({nat}/sn)"
@@ -831,6 +1296,13 @@ def cost(recipe, spec: dict = SPEC) -> dict:
     def build(n: Node):
         runes = rune_value(n.rune, n.grade, spec)
         fees, size, steps = 0.0, 1, 0
+        if n.root_replacement is not None:
+            kr, kf, ks, kst = build(n.root_replacement)
+            runes += kr
+            fees += kf
+            size += ks
+            steps += kst + 1
+            fees += graft_fee(size, spec)
         r = spec["runes"][n.rune]
         for a in r["abilities"]:
             for k in sorted_kids(n.grafts.get(a["id"], []), spec):

@@ -80,6 +80,12 @@
    "frame": "#17505A",
    "core": "#2CC6BE",
    "glow": "#D6FFF4"
+  },
+  "wind": {
+   "name": "Rüzgâr",
+   "frame": "#354A40",
+   "core": "#86AF98",
+   "glow": "#F0FFF4"
   }
  }
 }

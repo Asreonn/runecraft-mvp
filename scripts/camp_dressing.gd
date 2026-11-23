@@ -10,11 +10,38 @@ const VoxelSnap := preload("res://scripts/voxel_snap.gd")
 const TILE := 2.0
 
 ## [cell offset (forward, side), prop, yaw: 0 = door faces the road, nudge along the road in tiles]
+## VN3 (2026-11-19, user: "the enemy camp spreads to the right and left of the road"): tile-sized pieces
+## (props/v2/camp4_*, production/units/pipeline/structures_v2.py). The 5th field "gate" turns a piece like the gate
+## (palisade wings continue the gate line across the road); the others face the road from their side.
+const GATE := "props/v2/camp4_gate.glb"
+const LEGACY_LAYOUT := [
+	[Vector2i(0, 1), "props/v2/camp4_wall.glb", 0.0, 0.0, "gate"],
+	[Vector2i(0, -1), "props/v2/camp4_wall.glb", 0.0, 0.0, "gate"],
+	[Vector2i(-1, 1), "props/v2/camp4_tent_big.glb", 0.0, 0.0],
+	[Vector2i(-1, -1), "props/v2/camp4_tower.glb", 0.0, 0.0],
+	[Vector2i(-1, 2), "props/v2/camp4_tent_small.glb", 0.0, 0.0],
+	[Vector2i(-1, -2), "props/v2/camp4_fire.glb", 0.0, 0.0],
+	[Vector2i(1, 1), "props/v2/camp4_barricade.glb", 0.0, 0.0],
+	[Vector2i(1, -1), "props/v2/camp4_barricade.glb", 0.0, 0.0],
+]
+
+## Symmetric 5-cell-wide camp. Each static piece keeps its native voxel size and owns one full square.
+## Opt in with structure_spread_v1; flagless saves retain their original dressing/buildable cells.
 const LAYOUT := [
-	[Vector2i(0, 1), "props/camp_tent_b.glb", 0.0, -0.25],
-	[Vector2i(0, -1), "props/camp_tent_a.glb", 0.0, -0.2],
-	[Vector2i(-1, 1), "props/camp_tent_a.glb", PI * 0.5, 0.0],
-	[Vector2i(-1, -1), "props/camp_fire.glb", 0.0, 0.0],
+	[Vector2i(0, 1), "props/v2/camp4_wall.glb", 0.0, 0.0, "gate"],
+	[Vector2i(0, -1), "props/v2/camp4_wall.glb", 0.0, 0.0, "gate"],
+	[Vector2i(0, 2), "props/v2/camp4_wall.glb", 0.0, 0.0, "gate"],
+	[Vector2i(0, -2), "props/v2/camp4_wall.glb", 0.0, 0.0, "gate"],
+	[Vector2i(-1, 1), "props/v2/camp4_tent_big.glb", 0.0, 0.0],
+	[Vector2i(-1, -1), "props/v2/camp4_tent_big.glb", 0.0, 0.0],
+	[Vector2i(-1, 2), "props/v2/camp4_tent_small.glb", 0.0, 0.0],
+	[Vector2i(-1, -2), "props/v2/camp4_tent_small.glb", 0.0, 0.0],
+	[Vector2i(-2, 1), "props/v2/camp4_tower.glb", 0.0, 0.0],
+	[Vector2i(-2, -1), "props/v2/camp4_tower.glb", 0.0, 0.0],
+	[Vector2i(-2, 2), "props/v2/camp4_fire.glb", 0.0, 0.0],
+	[Vector2i(-2, -2), "props/v2/camp4_fire.glb", 0.0, 0.0],
+	[Vector2i(1, 1), "props/v2/camp4_barricade.glb", 0.0, 0.0],
+	[Vector2i(1, -1), "props/v2/camp4_barricade.glb", 0.0, 0.0],
 ]
 
 
@@ -25,13 +52,17 @@ static func build(game, n: Node3D, s: float, cell: Vector2i) -> Array:
 	var fwd: Vector2i = spot[1]
 	var side := Vector2i(-fwd.y, fwd.x)
 	var taken := []
-	var gate := GLB.instance("props/camp_gate.glb")
+	var gate := GLB.instance(GATE)
 	n.add_child(gate)                       # child 0: the tests read the first prop's visibility
 	_orient(gate, fwd, 0.0)
 	gate.position = game.cell_world(at) - n.position
 	VoxelSnap.node(gate)
+	for dy in range(-1, 2):                      # VN3: no decor canopy on or around the gate
+		for dx in range(-1, 2):
+			game.wb.clear_decor(at + Vector2i(dx, dy))
 	cell = at
-	for row in LAYOUT:
+	var rows: Array = LAYOUT if bool(game.campaign.run.modifiers.get("structure_spread_v1", false)) else LEGACY_LAYOUT
+	for row in rows:
 		var off: Vector2i = row[0]
 		var c: Vector2i = cell + fwd * off.x + side * off.y
 		if not _free(game, c, cell):
@@ -39,19 +70,16 @@ static func build(game, n: Node3D, s: float, cell: Vector2i) -> Array:
 		var prop := GLB.instance(str(row[1]))
 		n.add_child(prop)
 		prop.set_meta("cell", c)            # hidden if an older save already has a tower here (enemy_camps._sync_props)
-		_orient(prop, side * off.y, float(row[2]))    # model +X points away, so its front (door, VOX X = 0) faces the road
+		_orient(prop, fwd if row.size() > 4 and row[4] == "gate" else side * off.y, float(row[2]))    # model +X points away, so its front (door, VOX X = 0) faces the road
+		preload("res://scripts/structure_dressing.gd").attach_idle(prop, str(row[1]).trim_prefix("props/").trim_suffix(".glb"))
 		prop.position = game.cell_world(c) - n.position + _w(fwd) * float(row[3]) * TILE
 		VoxelSnap.node(prop)
 		taken.append(c)
+		for dy in range(-1, 2):                  # VN3: keep decor canopies off the camp pieces
+			for dx in range(-1, 2):
+				game.wb.clear_decor(c + Vector2i(dx, dy))
 		game.wb.take_cell(c)
 		game.wb.buildable_all.erase(c)
-		if off.x == 0:                      # a crate by the gate post on this side, just ahead of the gate
-			var crate := GLB.instance("props/deco_crate.glb")
-			n.add_child(crate)
-			crate.set_meta("cell", c)
-			crate.scale = Vector3.ONE * 0.8
-			crate.position = game.cell_world(cell) - n.position + _w(side) * off.y * 1.6 + _w(fwd) * 0.85
-			VoxelSnap.node(crate)
 	return taken
 
 

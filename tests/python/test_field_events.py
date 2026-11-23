@@ -2,13 +2,17 @@
 import copy
 import sys
 import unittest
-from unittest.mock import patch
 from pathlib import Path
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'rules/python'))
 import resolver
 import sim
 
+
 class FieldEvents(unittest.TestCase):
+    def setUp(self):
+        self._f_seq = 0
+
     def world(self, count=1):
         w = sim.World([], count=count)
         for e in w.enemies:
@@ -16,7 +20,11 @@ class FieldEvents(unittest.TestCase):
         return w
 
     def field(self, w, **kw):
-        f = sim.Field(0, 1, 10, [], [], 0, 'test', 0, **kw)
+        self._f_seq += 1
+        uid = self._f_seq
+        kind = kw.pop('kind', f'test_{uid}')
+        source_uid = kw.pop('source_uid', f'uid_{uid}')
+        f = sim.Field(0, 1, 10, [], [], 0, kind, 0, source_uid=source_uid, **kw)
         w.add_field(f, 'test')
         return f
 
@@ -68,15 +76,16 @@ class FieldEvents(unittest.TestCase):
             self.assertEqual(len(w.field_events), 2)
 
     def test_batch_budget_and_generation(self):
-        w = self.world(sim.BUD['applications_per_root_event'] + 2)
+        # Under vNext, events are never budget-blocked or generation-capped.
+        w = self.world(6)
         f = self.field(w, event_ops={'field_enter':[self.damage()]})
-        self.assertLessEqual(w.stats['applications'], sim.BUD['applications_per_root_event'])
+        self.assertEqual(w.stats['applications'], 6)
         self.assertEqual(len(f.members), len(w.enemies))
         w = self.world()
-        f = sim.Field(0, 1, 1, [], [], sim.BUD['max_generation_hard'], 'test', 0,
+        f = sim.Field(0, 1, 1, [], [], 0, 'test', 0,
                       event_ops={'field_enter':[self.damage()]})
         w.add_field(f, 'test')
-        self.assertEqual(w.stats['damage'], 0)
+        self.assertGreater(w.stats['damage'], 0)
 
     def test_dead_exit_can_propagate_only_when_opted_in(self):
         w = self.world(2)
@@ -123,22 +132,21 @@ class FieldEvents(unittest.TestCase):
         self.assertFalse(f.reentry_until)
 
     def test_caps_eviction_and_recursive_budget(self):
+        # Under vNext, per-tower field caps are removed; lineage protects recursive fields.
         w = self.world()
         first = self.field(w)
-        for _ in range(sim.BUD['fields_per_tower']):
+        for _ in range(12):
             self.field(w)
-        self.assertEqual(len(w.fields), sim.BUD['fields_per_tower'])
-        self.assertFalse(first.members)
-        self.assertFalse(first.reentry_until)
-        self.assertEqual(w.field_event_counts['field_exit.field_replaced'], 1)
+        self.assertEqual(len(w.fields), 13)
+        self.assertIn(first, w.fields)
+        self.assertEqual(w.field_event_counts.get('field_exit.field_replaced', 0), 0)
         w = self.world()
         op = resolver.Op('recursive','CreateGroundField',
                           dict(r=1, dur=2, kind='recursive', native=[]), 'fire', 1, 0, [])
         op.slots['field_enter'] = [op]
-        with patch.dict(sim.BUD, applications_per_root_event=4, max_generation_hard=64):
-            self.field(w, event_ops={'field_enter':[op]})
-        self.assertEqual(w.stats['applications'], 4)
-        self.assertEqual(len(w.fields), 5)
+        self.field(w, event_ops={'field_enter':[op]})
+        self.assertEqual(w.stats['applications'], 2)
+        self.assertEqual(len(w.fields), 2)
 
     def test_incoming_budget_slot_merge_and_departed_icd_cleanup(self):
         w = self.world()
@@ -149,7 +157,7 @@ class FieldEvents(unittest.TestCase):
         w.make_field(0, op, sim.Ctx(0, {'left':0}))
         f = w.fields[0]
         self.assertEqual(len(f.event_ops['field_enter']), 2)
-        self.assertEqual(w.stats['damage'], 0)
+        self.assertAlmostEqual(w.stats['damage'], 1.8)
         w.move(w.enemies[0], 2, False)
         self.assertIn(0, f.reentry_until)
         w.t = 2
@@ -160,13 +168,12 @@ class FieldEvents(unittest.TestCase):
         w = self.world()
         for _ in range(6):
             self.field(w, event_ops={'field_exit':[self.damage()]})
-        with patch.dict(sim.BUD, applications_per_root_event=2):
-            w.move(w.enemies[0], 2, False)
-        self.assertEqual(w.stats['applications'], 2)
+        w.move(w.enemies[0], 2, False)
+        self.assertEqual(w.stats['applications'], 6)
         w = self.world()
         self.field(w, event_ops={'field_exit':[self.damage()]})
         w.move(w.enemies[0], 2, True, sim.Ctx(0, {'left':0}))
-        self.assertEqual(w.stats['damage'], 0)
+        self.assertGreater(w.stats['damage'], 0)
 
     def test_duplicate_exit_aliases_filter_metadata_independently(self):
         for reason, expected in [('walked_out', 0.9), ('field_expired', 6.3)]:
@@ -234,6 +241,7 @@ class FieldEvents(unittest.TestCase):
         self.assertEqual(set(f.slots) & {'field_enter','field_exit'}, {'field_enter','field_exit'})
         self.assertTrue(f.slot_meta['field_exit']['allow_dead'])
         self.assertEqual(f.slot_meta['field_exit']['exit_reasons'], ['died'])
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -54,20 +54,21 @@ func _shopping(t) -> void:
 	g.mana = 1e6
 	g.stones = 1000000
 	t.check(g.buy_rune("fire") and g.inventory[0].rune == "fire" and g.armory.count(null) == g.armory.size(), "single rune purchase reaches rune inventory")
-	t.check(g.buy_base_tower("volley") and Towers.is_body(g.armory[0]) and g.inventory.count(null) == g.inventory.size() - 1, "single tower purchase reaches armory")
-	var single := {"id": "qol_passive", "type": "passive", "item": {"passive": "echo", "tier": 1}, "price": 80, "currency": "stones", "sold": false}
+	t.check(g.buy_body("hunter", 1) and Towers.is_body(g.armory[0]) and g.inventory.count(null) == g.inventory.size() - 1, "single body purchase reaches armory")
+	# VN3-2b: the passive single product is gone; a body single reaches the armory in one purchase.
+	var single := {"id": "qol_body", "type": "body", "item": {"tower": "sentinel", "grade": 1}, "price": 80, "currency": "stones", "sold": false}
 	g.merchants.castle.offers = [single]
 	var before_stones: int = g.stones
-	t.check(g.merchants.buy_offer("castle", "qol_passive") and g.armory[1] == single.item and g.stones == before_stones - 80, "passive single reaches armory in one purchase")
-	t.check(g.saves.check(g.serialize()) == "", "passive single stock validates and persists")
+	t.check(g.merchants.buy_offer("castle", "qol_body") and g.armory[1] == single.item and g.stones == before_stones - 80, "body single reaches armory in one purchase")
+	t.check(g.saves.check(g.serialize()) == "", "body single stock validates and persists")
 	for size in ["small", "mega"]:
 		g.armory.fill(null)
 		var m = g.merchants
-		m.castle.offers = [{"id": "qol_pack", "type": "pack", "pack": {"kind": "passive_wild", "size": size, "quality": "common"}, "price": 80, "currency": "stones", "sold": false}]
+		m.castle.offers = [{"id": "qol_pack", "type": "pack", "pack": {"kind": "tower_any", "size": size, "quality": "common"}, "price": 80, "currency": "stones", "sold": false}]
 		var stones: int = g.stones
 		t.check(m.buy_offer("castle", "qol_pack") and g.stones == stones - 80, "pack pays once: " + size)
 		var kept: int = 1 if size == "small" else 2
-		t.check(m.reserved_slots() == kept and g.armory_free_slots("passive") == int(g.armory_unlocked.passive) - kept, "paid choices reserve exact kept capacity: " + size)
+		t.check(m.reserved_slots() == kept and g.armory_free_slots() == int(g.armory_unlocked.tower) - kept, "paid choices reserve exact kept capacity: " + size)
 		var before: Dictionary = g.serialize()
 		t.check(not m.confirm_pack([0, 0]) and g.serialize() == before, "invalid selection preserves paid options: " + size)
 		var indices: Array = [0] if kept == 1 else [0, 2]
@@ -153,7 +154,7 @@ func _ui_pack(g, t, size: String) -> void:
 	var m = g.merchants
 	var stage = g.hud.pack_stage
 	g.armory.fill(null)
-	m.castle.offers = [{"id": "ui_pack_" + size, "type": "pack", "pack": {"kind": "passive_wild", "size": size, "quality": "common"}, "price": 80, "currency": "stones", "sold": false}]
+	m.castle.offers = [{"id": "ui_pack_" + size, "type": "pack", "pack": {"kind": "tower_any", "size": size, "quality": "common"}, "price": 80, "currency": "stones", "sold": false}]
 	var stones: int = g.stones
 	t.check(m.buy_offer("castle", "ui_pack_" + size), "UI reveal fixture purchase: " + size)
 	stage.sync()

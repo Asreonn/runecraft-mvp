@@ -23,7 +23,8 @@ func _run_base(g, t) -> void:
 		var ratio: float = float(g.wave_plan_count(n))/old.size()
 		t.check(ratio >= 1.45 and ratio <= 1.55,"wave %d: 50%% larger army" % n)
 		var old_hp := 0.0; var new_hp := 0.0
-		for kind in old: old_hp += 14.0 * pow(1.22,n-1) * 0.67 * float(Enemy.TYPES[kind].hp)
+		# vNext: the frozen AP army used the pre-vNext growth 1.22; the threat comparison follows the current spec growth.
+		for kind in old: old_hp += 14.0 * pow(float(g.spec.waves.hp_growth),n-1) * 0.67 * float(Enemy.TYPES[kind].hp)
 		for kind in g.wave_plan(n): new_hp += g.wave_hp(n)*float(Enemy.TYPES[kind].hp)
 		t.check(absf(new_hp/old_hp-1.0) < 0.10,"wave %d: total HP threat within 10%%" % n)
 		Clear.clear(g); g.wave = n
@@ -31,10 +32,12 @@ func _run_base(g, t) -> void:
 		var e = g.enemies.back()
 		var hp: float = e.hp
 		var grade: int = mini(5, 1+(n-1)/5)
-		var hit: Dictionary = g.rl.compile_recipe("light"+str(grade))
+		# vNext (2026-11-09): the heavy single hit is Stone's; a single hit now carries ~35-60 % of its grade budget (the
+		# rest is shrapnel, fracture, stagger), so the feel band is 4-55 % of a normal enemy's HP. Flagged for review.
+		var hit: Dictionary = g.rl.compile_recipe("stone"+str(grade))
 		g.combat.run_event(hit.ops.filter(func(o): return o.family=="Damage"),e,e.tile_pos(),g.combat.ctx_new(0,0,null,g.pace("hit_damage")))
 		var share: float = (hp-e.hp)/hp
-		t.check(share >= 0.145 and share <= 0.55,"wave %d: single-heavy hit removes about 15–55%% HP" % n,str(share))
+		t.check(share >= 0.04 and share <= 0.55,"wave %d: single heavy (Stone) hit removes about 4–55%% HP" % n,str(share))
 		Clear.clear(g)
 	for grade in [3,4,5]:
 		var ops: Array = g.rl.compile_recipe("ice"+str(grade)).ops
@@ -62,7 +65,10 @@ func _run_base(g, t) -> void:
 	var cold: Dictionary = combo.ops.filter(func(o): return o.family=="ApplyStatus" and o.params.status=="cold")[0]
 	for i in int(cold.params.threshold): cb.apply_status(target,cold,cb.ctx_new(0))
 	var before: float = cb.damage_real
-	cb.update_fields(0.05)
+	# V4 (K-V4-06): ground fields start their tick clock on creation and deliver their first tick after field_tick_s.
+	var tick_s: float = float(g.spec.reference.get("field_tick_s", 1.0))
+	g.now += tick_s + 0.05
+	cb.update_fields(tick_s + 0.05)
 	t.check(cb.fields.size()==1 and cb.damage_real>before,"AF2 freeze really delivers fire field damage")
 	t.check(g.enemies.all(func(e): return e.has("slow")),"AF2 field slows three real rank neighbours")
 	var cold_child := false

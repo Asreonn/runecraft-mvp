@@ -1,0 +1,24 @@
+{
+  "world": "classic",
+  "seed": 3,
+  "duration": 30,
+  "warmup": 4,
+  "speed": 3,
+  "enemies": {
+    "interval": 0.3,
+    "kinds": [
+      "normal"
+    ],
+    "hp": 5000,
+    "pack": 3,
+    "pack_gap": 0.15
+  },
+  "towers": [
+    {
+      "recipe": "electric3{chain:[meteor3:meteor_strike]}",
+      "at": 8,
+      "class": "sharpshooter",
+      "rarity": "common"
+    }
+  ]
+}

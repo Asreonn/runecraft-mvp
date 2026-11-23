@@ -1,5 +1,5 @@
 {
-  "blender": "5.2.3 LTS",
+  "blender": "5.3.0",
   "generator": "production/vfx/blender/make_vfx_meshes.py",
   "seed": 1108,
   "outputs": {
@@ -37,6 +37,26 @@
       "sha256": "d6bd6f34268abda4ba989779dec8a072a72de4f98d3a30f3fd6f90f3af03c5a9",
       "verts": 75,
       "faces": 48
+    },
+    "assets/vfx/meshes/slash.glb": {
+      "sha256": "4ca746e8669759366d7d0eac52fd9e4878e58b55fcaaf407d59034a8bd0eae3c",
+      "verts": 132,
+      "faces": 96
+    },
+    "assets/vfx/meshes/impact.glb": {
+      "sha256": "48736c220bec1c6586a140484952961a10b78ef2f0a4297984d390cb7f2e892c",
+      "verts": 51,
+      "faces": 32
+    },
+    "assets/vfx/meshes/crown.glb": {
+      "sha256": "6d21ba1258d65e62aeead4718abfbd5af4d37f1b37bda3c18dc0feb3a599e20a",
+      "verts": 148,
+      "faces": 108
+    },
+    "assets/vfx/meshes/funnel.glb": {
+      "sha256": "5092a2be7155996c498d25b77c50168df2730a842c522d73dd10d401134e2481",
+      "verts": 319,
+      "faces": 280
     }
   }
 }

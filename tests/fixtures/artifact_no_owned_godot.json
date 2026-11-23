@@ -1,130 +1,219 @@
 {
-	"damage": 41.2715,
-	"hp": 999958.7285,
-	"stats": {
-		"dmg.fire": 33.602,
-		"dmg.poison": 7.6695,
-		"graft_burst": 2.0,
-		"graft_trigger": 2.0,
-		"hp_hit": 4.0,
-		"real.fire": 33.602,
-		"real.poison": 7.6695,
-		"status.burn": 1.0,
-		"status.poison": 2.0,
-		"tick.burn": 2.0,
-		"tick.poison": 1.0,
-		"tower.0": 41.2715
-	},
-	"statuses": {
-		"burn|t0|r.fire3.burn": {
-			"dps": 5.844,
-			"gen": 0,
-			"last_drop_pos": "(12.0, -5.0)",
-			"last_drop_t": 12.0,
-			"left": 3.0,
-			"next": 1.0,
-			"op": {
-				"abilities": [
-					"burn",
-					"fire_trail"
-				],
-				"carrier": "",
-				"depth": 0,
-				"family": "ApplyStatus",
-				"grade": 3,
-				"params": {
-					"dps": 5.844,
-					"dur": 5.0,
-					"event_order": 2050,
-					"event_phase": "status",
-					"status": "burn",
-					"trail_dps": 8.766,
-					"trail_dur": 4.0,
-					"trail_r": 0.6
-				},
-				"rune": "fire",
-				"slot_meta": {
-					"tick": {
-						"ability": "burn",
-						"carrier": "dot_tick",
-						"verb": "durum yandakine atlayarak"
-					}
-				},
-				"slots": {
-					"tick": [
-						{
-							"abilities": [
-								"poison_tick",
-								"toxic_stack",
-								"heal_suppression"
-							],
-							"carrier": "dot_tick",
-							"depth": 1,
-							"family": "ApplyStatus",
-							"grade": 3,
-							"params": {
-								"armor_bypass": 0.5,
-								"contagion": 0,
-								"dps": 5.113,
-								"dur": 5.0,
-								"event_order": 2050,
-								"event_phase": "status",
-								"heal_supp": 0.3,
-								"max_stacks": 4.0,
-								"stack_bonus": 0.5,
-								"status": "poison"
-							},
-							"rune": "poison",
-							"slot_meta": {},
-							"slots": {},
-							"uid": "r.burn0.poison3.poison",
-							"verb": "durum yandakine atlayarak"
-						}
-					]
-				},
-				"uid": "r.fire3.burn",
-				"verb": ""
-			},
-			"rate": 1.0,
-			"spread": true,
-			"tower": 0
-		},
-		"poison|t0|r.burn0.poison3.poison": {
-			"gen": 0,
-			"left": 4.75,
-			"next": 1.0,
-			"op": {
-				"abilities": [
-					"poison_tick",
-					"toxic_stack",
-					"heal_suppression"
-				],
-				"carrier": "dot_tick",
-				"depth": 1,
-				"family": "ApplyStatus",
-				"grade": 3,
-				"params": {
-					"armor_bypass": 0.5,
-					"contagion": 0,
-					"dps": 5.113,
-					"dur": 5.0,
-					"event_order": 2050,
-					"event_phase": "status",
-					"heal_supp": 0.3,
-					"max_stacks": 4.0,
-					"stack_bonus": 0.5,
-					"status": "poison"
-				},
-				"rune": "poison",
-				"slot_meta": {},
-				"slots": {},
-				"uid": "r.burn0.poison3.poison",
-				"verb": "durum yandakine atlayarak"
-			},
-			"rate": 1.0,
-			"spread": true,
-			"stacks": 2,
-			"tower": 0
-		}
-	}
+  "damage": 45.4812200490392,
+  "hp": 999954.518779951,
+  "stats": {
+    "dmg.fire": 31.4812200490392,
+    "dmg.poison": 14.0,
+    "field.created_logical": 1.0,
+    "graft_burst": 2.0,
+    "graft_trigger": 2.0,
+    "hp_hit": 4.0,
+    "pressure.contacts": 1.0,
+    "real.fire": 31.4812200490392,
+    "real.poison": 14.0,
+    "src.rune.0": 45.4812200490392,
+    "status.burn": 1.0,
+    "status.poison": 2.0,
+    "tick.burn": 2.0,
+    "tick.poison": 1.0,
+    "tower.0": 45.4812200490392
+  },
+  "statuses": {
+    "burn|t0|r.fire3.burn": {
+      "acc": 0.0,
+      "age": 2.0,
+      "dps": 4.24061002451961,
+      "element": "fire",
+      "gen": 0,
+      "int": 1,
+      "last_drop_pos": "(12.0, -5.0)",
+      "last_drop_t": 12.0,
+      "left": 2.5,
+      "next": 1.0,
+      "op": {
+        "_tf_base": {
+          "accel": 1.0,
+          "dps": 6.5,
+          "has_dps": true,
+          "has_per_tile": false,
+          "max_stacks": 1.0,
+          "min_depth": 1,
+          "per_tile": 0.0
+        },
+        "abilities": [
+          "burn",
+          "fire_trail"
+        ],
+        "carrier": "",
+        "depth": 0,
+        "family": "ApplyStatus",
+        "grade": 3,
+        "node": "r",
+        "params": {
+          "accel": 0.85,
+          "dps": 4.24061002451961,
+          "dur": 4.5,
+          "element": "fire",
+          "event_order": 2050,
+          "event_phase": "status",
+          "extra_max_stacks": 2,
+          "heal_supp": 0.3,
+          "max_stacks": 1.0,
+          "status": "burn",
+          "trail_dps": 2.0,
+          "trail_dur": 4.0,
+          "trail_r": 0.6,
+          "transform_r": 4.1522491349481
+        },
+        "rune": "fire",
+        "slot_meta": {
+          "tick": {
+            "ability": "burn",
+            "carrier": "dot_tick",
+            "verb": "durum yandakine atlayarak"
+          }
+        },
+        "slots": {
+          "tick": [
+            {
+              "abilities": [
+                "poison_tick"
+              ],
+              "carrier": "dot_tick",
+              "depth": 1,
+              "family": "ApplyStatus",
+              "grade": 3,
+              "host_element": "fire",
+              "node": "r.burn0",
+              "params": {
+                "armor_bypass": 0.5,
+                "dps": 7.0,
+                "dur": 5.0,
+                "element": "poison",
+                "event_order": 2050,
+                "event_phase": "status",
+                "max_stacks": 4.0,
+                "pressure": {
+                  "econ": 1.0,
+                  "m": 1.0,
+                  "n": 15.0,
+                  "n0": 15.0,
+                  "node": "r.burn0",
+                  "r": 1.0
+                },
+                "status": "poison"
+              },
+              "rune": "poison",
+              "slot_meta": {},
+              "slots": {},
+              "uid": "r.burn0.poison3.poison",
+              "verb": "durum yandakine atlayarak"
+            }
+          ]
+        },
+        "transformed_by": [
+          {
+            "ability": "toxic_stack",
+            "depth": 1,
+            "f": 4.1522491349481,
+            "grade": 3,
+            "imprint": false,
+            "node": "r.burn0",
+            "patch": {
+              "accel": 0.85,
+              "extra_max_stacks": 2.0
+            },
+            "rune": "poison",
+            "target": "burn"
+          },
+          {
+            "ability": "heal_suppression",
+            "depth": 1,
+            "f": 4.1522491349481,
+            "grade": 3,
+            "imprint": false,
+            "node": "r.burn0",
+            "patch": {
+              "heal_supp": 0.3
+            },
+            "rune": "poison",
+            "target": "burn"
+          }
+        ],
+        "uid": "r.fire3.burn",
+        "verb": ""
+      },
+      "per_tile": 0.0,
+      "power": 1.0,
+      "propagation_lineage": {},
+      "rate": 1.0,
+      "spread": false,
+      "stack_left": [
+        2.5
+      ],
+      "stacks": 1,
+      "ticks": 2,
+      "tower": 0,
+      "wacc": 0.0
+    },
+    "poison|t0|r.burn0.poison3.poison": {
+      "acc": 0.0,
+      "age": 1.0,
+      "dps": 7.0,
+      "element": "poison",
+      "gen": 0,
+      "int": 1,
+      "last_drop_pos": "(12.0, -5.0)",
+      "last_drop_t": 11.0,
+      "left": 4.75,
+      "next": 1.0,
+      "op": {
+        "abilities": [
+          "poison_tick"
+        ],
+        "carrier": "dot_tick",
+        "depth": 1,
+        "family": "ApplyStatus",
+        "grade": 3,
+        "host_element": "fire",
+        "node": "r.burn0",
+        "params": {
+          "armor_bypass": 0.5,
+          "dps": 7.0,
+          "dur": 5.0,
+          "element": "poison",
+          "event_order": 2050,
+          "event_phase": "status",
+          "max_stacks": 4.0,
+          "pressure": {
+            "econ": 1.0,
+            "m": 1.0,
+            "n": 15.0,
+            "n0": 15.0,
+            "node": "r.burn0",
+            "r": 1.0
+          },
+          "status": "poison"
+        },
+        "rune": "poison",
+        "slot_meta": {},
+        "slots": {},
+        "uid": "r.burn0.poison3.poison",
+        "verb": "durum yandakine atlayarak"
+      },
+      "per_tile": 0.0,
+      "power": 1.0,
+      "propagation_lineage": {},
+      "rate": 1.0,
+      "spread": false,
+      "stack_left": [
+        4.0,
+        4.75
+      ],
+      "stacks": 2,
+      "ticks": 1,
+      "tower": 0,
+      "wacc": 0.0
+    }
+  }
 }

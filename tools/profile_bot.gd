@@ -386,6 +386,14 @@ func _shop() -> void:
 
 func _body_upgrade_target(item: Dictionary):
 	if not Towers.body_ok(item): return null
+	if Towers.is_v2_body(item):
+		# VN3: a v2 body upgrades a tower of the SAME body: equal grade merges one up, higher grade swaps in.
+		var best_v2 = null
+		for tower in game.towers:
+			if profile == "expert" and tower.body_id != str(item.tower): continue     # the average profile keeps its historical cross-body swaps
+			if tower.body_id == str(item.tower) and (int(item.grade) < tower.body_grade or (int(item.grade) == tower.body_grade and tower.body_grade >= 5)): continue
+			if best_v2 == null or tower.body_grade < best_v2.body_grade: best_v2 = tower
+		return best_v2
 	var rarity: Dictionary=Towers.data().rarities[item.rarity]
 	var best = null
 	var best_score := -INF

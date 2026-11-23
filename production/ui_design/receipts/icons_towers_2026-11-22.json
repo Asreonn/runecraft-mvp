@@ -1,0 +1,132 @@
+{
+ "date": "2026-11-22",
+ "reason": "user 19 Kas / 22 Kas: tower icons redesigned in the Rune Language \u2014 14 v2 bodies borrowed ability/passive/class glyphs",
+ "files": [
+  {
+   "output": "assets/ui/icon_tw_bell.png",
+   "penpot_page": "02 Icons",
+   "penpot_board": "icon / tower / bell",
+   "export": "png scale 2 (Penpot plugin Board.export \u2192 uploadMediaData 'rcui__icon_tw_bell')",
+   "media_id": "11a110d9-b49f-442e-8670-f572e88068d9",
+   "source_svg": "production/ui_design/icons_v8.py TOWER_ICONS",
+   "sha256": "b54ed6b81e3194cd8f92f784c668fad203ab58ffa6053575c6548ca6c0ffd9ed"
+  },
+  {
+   "output": "assets/ui/icon_tw_current.png",
+   "penpot_page": "02 Icons",
+   "penpot_board": "icon / tower / current",
+   "export": "png scale 2 (Penpot plugin Board.export \u2192 uploadMediaData 'rcui__icon_tw_current')",
+   "media_id": "7f9b19a6-db9c-49c8-89b4-f9f9b2ff14ad",
+   "source_svg": "production/ui_design/icons_v8.py TOWER_ICONS",
+   "sha256": "4262b9d39dcb16ee6564527e088439d637995b46715d2c433a7a4621908223f2"
+  },
+  {
+   "output": "assets/ui/icon_tw_disruptor.png",
+   "penpot_page": "02 Icons",
+   "penpot_board": "icon / tower / disruptor",
+   "export": "png scale 2 (Penpot plugin Board.export \u2192 uploadMediaData 'rcui__icon_tw_disruptor')",
+   "media_id": "6e729591-4f9a-4d80-b5a7-603e080109d1",
+   "source_svg": "production/ui_design/icons_v8.py TOWER_ICONS",
+   "sha256": "744b4e62e2210c32716c38abc44622bf20d2cc086b6da1756e2a606dc2cd09bd"
+  },
+  {
+   "output": "assets/ui/icon_tw_executioner.png",
+   "penpot_page": "02 Icons",
+   "penpot_board": "icon / tower / executioner",
+   "export": "png scale 2 (Penpot plugin Board.export \u2192 uploadMediaData 'rcui__icon_tw_executioner')",
+   "media_id": "532c2824-22ef-4767-97a7-4408326b71b7",
+   "source_svg": "production/ui_design/icons_v8.py TOWER_ICONS",
+   "sha256": "344218ed91a826c59e3cb6accf94d5a241e27f849209b310d49bd7e227599b76"
+  },
+  {
+   "output": "assets/ui/icon_tw_harvest.png",
+   "penpot_page": "02 Icons",
+   "penpot_board": "icon / tower / harvest",
+   "export": "png scale 2 (Penpot plugin Board.export \u2192 uploadMediaData 'rcui__icon_tw_harvest')",
+   "media_id": "bea0de97-fa0e-4454-ba61-7949241318b5",
+   "source_svg": "production/ui_design/icons_v8.py TOWER_ICONS",
+   "sha256": "d1bfa2b7fc7e43121a37cc2ca9b47998783314a023c28dde1cf151e69d8e35ae"
+  },
+  {
+   "output": "assets/ui/icon_tw_hunter.png",
+   "penpot_page": "02 Icons",
+   "penpot_board": "icon / tower / hunter",
+   "export": "png scale 2 (Penpot plugin Board.export \u2192 uploadMediaData 'rcui__icon_tw_hunter')",
+   "media_id": "e28bc577-87ba-4058-9653-314ceba9a261",
+   "source_svg": "production/ui_design/icons_v8.py TOWER_ICONS",
+   "sha256": "c845e2d4976752076ce31e549958362b5eec1a72914da72f7c44f43dd8381b35"
+  },
+  {
+   "output": "assets/ui/icon_tw_marker.png",
+   "penpot_page": "02 Icons",
+   "penpot_board": "icon / tower / marker",
+   "export": "png scale 2 (Penpot plugin Board.export \u2192 uploadMediaData 'rcui__icon_tw_marker')",
+   "media_id": "f8610c26-3f5a-4441-bbaa-ac8d1d657b56",
+   "source_svg": "production/ui_design/icons_v8.py TOWER_ICONS",
+   "sha256": "9a0110782fe9ed4a0a46748ca877ccfddd753949276cba280f219127f352e5b4"
+  },
+  {
+   "output": "assets/ui/icon_tw_piercer.png",
+   "penpot_page": "02 Icons",
+   "penpot_board": "icon / tower / piercer",
+   "export": "png scale 2 (Penpot plugin Board.export \u2192 uploadMediaData 'rcui__icon_tw_piercer')",
+   "media_id": "92d0d91a-b2b3-4b35-ac82-7daa6720e421",
+   "source_svg": "production/ui_design/icons_v8.py TOWER_ICONS",
+   "sha256": "d19f3bc6e9892a916d6c712f8d747d84f91de787d5560b3a13fb5ae621f8c812"
+  },
+  {
+   "output": "assets/ui/icon_tw_prism.png",
+   "penpot_page": "02 Icons",
+   "penpot_board": "icon / tower / prism",
+   "export": "png scale 2 (Penpot plugin Board.export \u2192 uploadMediaData 'rcui__icon_tw_prism')",
+   "media_id": "558d9aad-be57-412f-95bb-f9da8c82ef78",
+   "source_svg": "production/ui_design/icons_v8.py TOWER_ICONS",
+   "sha256": "d3e968b02f641a2bf33d73b1ade392704e77af3334b4c0e77af1a36b0bca5209"
+  },
+  {
+   "output": "assets/ui/icon_tw_resonance.png",
+   "penpot_page": "02 Icons",
+   "penpot_board": "icon / tower / resonance",
+   "export": "png scale 2 (Penpot plugin Board.export \u2192 uploadMediaData 'rcui__icon_tw_resonance')",
+   "media_id": "883ff9a9-3d30-4fd5-b642-ba4970bf3687",
+   "source_svg": "production/ui_design/icons_v8.py TOWER_ICONS",
+   "sha256": "6ccda679f9de0699b7df08d3caf4a099e911e4ad93b6606c8ceeed2817fe4702"
+  },
+  {
+   "output": "assets/ui/icon_tw_rhythm.png",
+   "penpot_page": "02 Icons",
+   "penpot_board": "icon / tower / rhythm",
+   "export": "png scale 2 (Penpot plugin Board.export \u2192 uploadMediaData 'rcui__icon_tw_rhythm')",
+   "media_id": "0d9ce2b8-5e81-4b6d-a712-bf2013bcc792",
+   "source_svg": "production/ui_design/icons_v8.py TOWER_ICONS",
+   "sha256": "bff1e5ff278bd14a1dac404ab524bff1e07ae6017962eaa3bf329a8a0f7ba497"
+  },
+  {
+   "output": "assets/ui/icon_tw_ricochet.png",
+   "penpot_page": "02 Icons",
+   "penpot_board": "icon / tower / ricochet",
+   "export": "png scale 2 (Penpot plugin Board.export \u2192 uploadMediaData 'rcui__icon_tw_ricochet')",
+   "media_id": "719e5978-fb46-4e50-b831-ba005372929e",
+   "source_svg": "production/ui_design/icons_v8.py TOWER_ICONS",
+   "sha256": "b6450de652aae8c3dca52de4bb03853fba9c1e603c29a22a0a186a435bf46cdf"
+  },
+  {
+   "output": "assets/ui/icon_tw_sentinel.png",
+   "penpot_page": "02 Icons",
+   "penpot_board": "icon / tower / sentinel",
+   "export": "png scale 2 (Penpot plugin Board.export \u2192 uploadMediaData 'rcui__icon_tw_sentinel')",
+   "media_id": "0e53abc9-b6dd-4c97-9302-1aa2a1ea10ef",
+   "source_svg": "production/ui_design/icons_v8.py TOWER_ICONS",
+   "sha256": "8939131223ea7a3367562c8e14f851ab0bf35d53c305c697955fc439ef9b130c"
+  },
+  {
+   "output": "assets/ui/icon_tw_trapper.png",
+   "penpot_page": "02 Icons",
+   "penpot_board": "icon / tower / trapper",
+   "export": "png scale 2 (Penpot plugin Board.export \u2192 uploadMediaData 'rcui__icon_tw_trapper')",
+   "media_id": "9188eac9-d080-418f-902b-fa44c362635d",
+   "source_svg": "production/ui_design/icons_v8.py TOWER_ICONS",
+   "sha256": "b430d26526eea982e5568acc5ee917b9b8d3bd35775f194f767e75826cedcbfe"
+  }
+ ]
+}

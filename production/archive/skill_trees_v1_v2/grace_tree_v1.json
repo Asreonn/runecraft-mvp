@@ -1,0 +1,1702 @@
+{
+ "version": 1,
+ "source": "docs/design/meta/GDD_Lutuf_Uzmanlik_v1.md (v1.1)",
+ "currency": "hrp",
+ "root": "D00",
+ "nodes": [
+  {
+   "id": "D00",
+   "cost": 0,
+   "parents_all": [],
+   "parents_any": [],
+   "name_tr": "Lütuf Çekirdeği",
+   "text_tr": "Kamp sonrası meta menü ve bu iki ağaca erişim; mevcut özellikleri geriye dönük kilitlemez.",
+   "section": "3.1. Merkez / Uzun Vadeli Keşif"
+  },
+  {
+   "id": "D01",
+   "cost": 0,
+   "parents_all": [
+    "D00"
+   ],
+   "parents_any": [],
+   "name_tr": "Kutsal Arşiv",
+   "text_tr": "Açılan içerik ve henüz bulunmamış ödülleri kaydeden kalıcı keşif defteri.",
+   "section": "3.1. Merkez / Uzun Vadeli Keşif"
+  },
+  {
+   "id": "D02",
+   "cost": 0,
+   "parents_all": [
+    "D00"
+   ],
+   "parents_any": [],
+   "name_tr": "Rota Hafızası",
+   "text_tr": "Koşu öncesi dizilim profillerini saklama ve seçili profili koruma arayüzü.",
+   "section": "3.1. Merkez / Uzun Vadeli Keşif"
+  },
+  {
+   "id": "D03",
+   "cost": 1,
+   "parents_all": [
+    "D01"
+   ],
+   "parents_any": [],
+   "name_tr": "Kamp Kronikleri",
+   "text_tr": "Yenilen boss tipleri, zayıflık ipuçları ve önceden görülen düşman arketipleri arşivi.",
+   "section": "3.1. Merkez / Uzun Vadeli Keşif"
+  },
+  {
+   "id": "D04",
+   "cost": 1,
+   "parents_all": [
+    "D02"
+   ],
+   "parents_any": [],
+   "name_tr": "İkinci Yemin",
+   "text_tr": "Rün yemini dışındaki ikinci başlangıç yeminini seçebilme.",
+   "section": "3.1. Merkez / Uzun Vadeli Keşif"
+  },
+  {
+   "id": "D05",
+   "cost": 1,
+   "parents_all": [
+    "D04"
+   ],
+   "parents_any": [],
+   "name_tr": "Yemin Meclisi",
+   "text_tr": "Tüm başlangıç yeminlerinin araştırma şubelerini açar; ilgili içerik kilitleri ayrıca geçerlidir.",
+   "section": "3.1. Merkez / Uzun Vadeli Keşif"
+  },
+  {
+   "id": "D06",
+   "cost": 0,
+   "parents_all": [
+    "D01"
+   ],
+   "parents_any": [],
+   "name_tr": "Eser Kitaplığı",
+   "text_tr": "Keşfedilmiş kutsal eserlerin istatistik ve etiket sözlüğünü ücretsiz altyapı olarak ekler.",
+   "section": "3.1. Merkez / Uzun Vadeli Keşif"
+  },
+  {
+   "id": "D07",
+   "cost": 0,
+   "parents_all": [
+    "D03"
+   ],
+   "parents_any": [],
+   "name_tr": "Yeniden Doğuş Kaydı",
+   "text_tr": "Önceki koşuları yapı, kamp, boss, dizilim ve kayıp nedenleriyle karşılaştırır.",
+   "section": "3.1. Merkez / Uzun Vadeli Keşif"
+  },
+  {
+   "id": "D08",
+   "cost": 2,
+   "parents_all": [
+    "D05",
+    "D07"
+   ],
+   "parents_any": [],
+   "name_tr": "Hazırlık Masası",
+   "text_tr": "Yemin, uzmanlık profili ve ödül yönelimini tek koşu öncesi menüde birleştirir.",
+   "section": "3.1. Merkez / Uzun Vadeli Keşif"
+  },
+  {
+   "id": "D09",
+   "cost": 0,
+   "parents_all": [
+    "D07"
+   ],
+   "parents_any": [],
+   "name_tr": "Strateji Taslakları",
+   "text_tr": "Keşfedilen düşmanlara karşı önceki başarılı/başarısız savunma düzenlerini arşivler.",
+   "section": "3.1. Merkez / Uzun Vadeli Keşif"
+  },
+  {
+   "id": "D10",
+   "cost": 0,
+   "parents_all": [
+    "D08"
+   ],
+   "parents_any": [],
+   "name_tr": "Kalıcı Şablonlar",
+   "text_tr": "Farklı yeminler için uzmanlık profili kopyalama, etiketleme ve favoriye alma.",
+   "section": "3.1. Merkez / Uzun Vadeli Keşif"
+  },
+  {
+   "id": "D11",
+   "cost": 2,
+   "parents_all": [
+    "D03",
+    "D09"
+   ],
+   "parents_any": [],
+   "name_tr": "Savaş Atlası",
+   "text_tr": "Bilinen düşman rolleri için savunma hazırlığı bilgilerini biyom ekranına ekler.",
+   "section": "3.1. Merkez / Uzun Vadeli Keşif"
+  },
+  {
+   "id": "D12",
+   "cost": 3,
+   "parents_all": [
+    "D11",
+    "DE05"
+   ],
+   "parents_any": [],
+   "name_tr": "Kadim Zamanın Kapısı",
+   "text_tr": "İlk tam 3-biyom zaferinden sonra Lanet Atlası erişimi; zorluk seçenekleri ayrı yönetilir.",
+   "section": "3.1. Merkez / Uzun Vadeli Keşif"
+  },
+  {
+   "id": "DR01",
+   "cost": 1,
+   "parents_all": [
+    "D00"
+   ],
+   "parents_any": [],
+   "name_tr": "Rün Çalışmaları",
+   "text_tr": "İlk dört rünün dışında kilitli rün aileleri için keşif dalını gösterir.",
+   "section": "3.2. Rünler ve Grade Erişimi"
+  },
+  {
+   "id": "DR02",
+   "cost": 1,
+   "parents_all": [
+    "DR01"
+   ],
+   "parents_any": [],
+   "name_tr": "Zehir Geleneği",
+   "text_tr": "Zehir rün ailesini elde edilebilir havuza ekler; başlangıçta garanti rün vermez.",
+   "section": "3.2. Rünler ve Grade Erişimi"
+  },
+  {
+   "id": "DR03",
+   "cost": 1,
+   "parents_all": [
+    "DR01"
+   ],
+   "parents_any": [],
+   "name_tr": "Toprak Külliyatı",
+   "text_tr": "Toprak/taş mekaniği olan ve içerik kaydında hazır bulunan rün ailesini açar.",
+   "section": "3.2. Rünler ve Grade Erişimi"
+  },
+  {
+   "id": "DR04",
+   "cost": 1,
+   "parents_all": [
+    "DR01"
+   ],
+   "parents_any": [],
+   "name_tr": "Rüzgâr Külliyatı",
+   "text_tr": "İtme/akış davranışlarına sahip, içerik kaydında hazır bulunan rün ailesini açar.",
+   "section": "3.2. Rünler ve Grade Erişimi"
+  },
+  {
+   "id": "DR05",
+   "cost": 1,
+   "parents_all": [
+    "DR02"
+   ],
+   "parents_any": [],
+   "name_tr": "Kan ve Çürüme",
+   "text_tr": "süreli hasar/bozunma temalı mevcut veya gelecekteki rune-family ID'lerini ödül havuzuna alır.",
+   "section": "3.2. Rünler ve Grade Erişimi"
+  },
+  {
+   "id": "DR06",
+   "cost": 1,
+   "parents_all": [
+    "DR03"
+   ],
+   "parents_any": [],
+   "name_tr": "Meteor Yazıtları",
+   "text_tr": "Meteor/kuşatma tipi yetenek tariflerine sahip rün ailesinin ödül erişimini açar.",
+   "section": "3.2. Rünler ve Grade Erişimi"
+  },
+  {
+   "id": "DR07",
+   "cost": 1,
+   "parents_all": [
+    "DR04"
+   ],
+   "parents_any": [],
+   "name_tr": "Alan Mühürleri",
+   "text_tr": "Hazır olduğunda kalıcı alan oluşturma odaklı yeni rün ailesini ödül havuzuna ekler.",
+   "section": "3.2. Rünler ve Grade Erişimi"
+  },
+  {
+   "id": "DR08",
+   "cost": 1,
+   "parents_all": [
+    "DR05"
+   ],
+   "parents_any": [],
+   "name_tr": "Gölge Öğretisi",
+   "text_tr": "Hedef işaretleme/gecikmeli etki mekaniği bulunan yeni rün ailesinin erişimi.",
+   "section": "3.2. Rünler ve Grade Erişimi"
+  },
+  {
+   "id": "DR09",
+   "cost": 1,
+   "parents_all": [
+    "DR06"
+   ],
+   "parents_any": [],
+   "name_tr": "Işık Öğretisi",
+   "text_tr": "Korumacı/destekleyici mekanik rün ailesinin erişimi.",
+   "section": "3.2. Rünler ve Grade Erişimi"
+  },
+  {
+   "id": "DR10",
+   "cost": 1,
+   "parents_all": [
+    "DR07"
+   ],
+   "parents_any": [],
+   "name_tr": "Çağrı Yazıtı",
+   "text_tr": "Kısıtlı çağrı davranışlı rün ailelerini (**Golem**, **Kovan**) ödül havuzuna ekler; sınırsız çağrı doğurmaz.",
+   "section": "3.2. Rünler ve Grade Erişimi"
+  },
+  {
+   "id": "DR11",
+   "cost": 0,
+   "parents_all": [
+    "DR01"
+   ],
+   "parents_any": [],
+   "name_tr": "Derece II",
+   "text_tr": "**v1.1: başlangıçtan açık.** Rün G2 oyunda zaten açıktır; düğüm bedelsiz temel olarak yerini ve bağlarını korur (eski bedel 1).",
+   "section": "3.2. Rünler ve Grade Erişimi",
+   "start_open": true,
+   "cost_gdd_v1": 1
+  },
+  {
+   "id": "DR12",
+   "cost": 0,
+   "parents_all": [
+    "DR11",
+    "D03"
+   ],
+   "parents_any": [],
+   "name_tr": "Derece III",
+   "text_tr": "**v1.1: başlangıçtan açık.** Rün G3; bedelsiz temel (eski bedel 2). DR13 (G4) zinciri buradan sürer.",
+   "section": "3.2. Rünler ve Grade Erişimi",
+   "start_open": true,
+   "cost_gdd_v1": 2
+  },
+  {
+   "id": "DR13",
+   "cost": 2,
+   "parents_all": [
+    "DR12"
+   ],
+   "parents_any": [],
+   "name_tr": "Derece IV",
+   "text_tr": "G4'e erişim; rün kayıtlarının ilgili derece alanlarını açar. **v1.1:** önkoşul DR12; DR06 bağ olarak kalır; şart: başlangıç dışı ≥1 rün ailesini savaşta kullanmak.",
+   "section": "3.2. Rünler ve Grade Erişimi",
+   "parents_gdd_v1": [
+    "DR12",
+    "DR06"
+   ],
+   "links_visual": [
+    "DR06"
+   ],
+   "requirements": [
+    {
+     "stat": "new_families_used_in_combat",
+     "min": 1
+    }
+   ]
+  },
+  {
+   "id": "DR14",
+   "cost": 3,
+   "parents_all": [
+    "DR13"
+   ],
+   "parents_any": [],
+   "name_tr": "Derece V",
+   "text_tr": "G5'e erişim; son yetenekler yalnız ilgili rün/derece bulunduğunda çalışır. **v1.1:** önkoşul DR13; DF18 bağ olarak kalır; şart: ≥3 aile savaşta + ≥1 aileler arası zanaat.",
+   "section": "3.2. Rünler ve Grade Erişimi",
+   "parents_gdd_v1": [
+    "DR13",
+    "DF18"
+   ],
+   "links_visual": [
+    "DF18"
+   ],
+   "requirements": [
+    {
+     "stat": "families_used_in_combat",
+     "min": 3
+    },
+    {
+     "stat": "cross_family_crafts",
+     "min": 1
+    }
+   ]
+  },
+  {
+   "id": "DR15",
+   "cost": 1,
+   "parents_all": [
+    "DR11"
+   ],
+   "parents_any": [],
+   "name_tr": "Rün Seçki Belgesi",
+   "text_tr": "İlk rün ödülü seçerken bir kez aynı erişilebilir havuzdan alternatif kart yenileme hakkı; yüksek grade garantisi yok.",
+   "section": "3.2. Rünler ve Grade Erişimi"
+  },
+  {
+   "id": "DR16",
+   "cost": 1,
+   "parents_all": [
+    "DR15"
+   ],
+   "parents_any": [],
+   "name_tr": "Element Yönelimi",
+   "text_tr": "Koşu başında tek element etiketi seçerek ödül ağırlığını küçük oranda yönlendirme hakkı.",
+   "section": "3.2. Rünler ve Grade Erişimi"
+  },
+  {
+   "id": "DR17",
+   "cost": 1,
+   "parents_all": [
+    "DR15"
+   ],
+   "parents_any": [],
+   "name_tr": "Tetik Odaklı Seçki",
+   "text_tr": "süreli hasar, zincir, alan, vuruş vb. mekanik etiketiyle ödül yönelimi seçebilme.",
+   "section": "3.2. Rünler ve Grade Erişimi"
+  },
+  {
+   "id": "DR18",
+   "cost": 2,
+   "parents_all": [
+    "DR16",
+    "DR17"
+   ],
+   "parents_any": [],
+   "name_tr": "Odak Dengesi",
+   "text_tr": "İki yönelimi birlikte kullanma; ağırlık toplamı sabit tutulur, hiçbir aile sıfırlanmaz.",
+   "section": "3.2. Rünler ve Grade Erişimi"
+  },
+  {
+   "id": "DR19",
+   "cost": 1,
+   "parents_all": [
+    "DR12"
+   ],
+   "parents_any": [],
+   "name_tr": "Rün Kimlik Atlası",
+   "text_tr": "Her açılmış rün ailesi için özel keşif görevi havuzunu açar; gerçek grade/yetenek bilgisi normal UI'da ücretsiz kalır.",
+   "section": "3.2. Rünler ve Grade Erişimi"
+  },
+  {
+   "id": "DR20",
+   "cost": 2,
+   "parents_all": [
+    "DR19"
+   ],
+   "parents_any": [],
+   "name_tr": "Nadir Rün İpuçları",
+   "text_tr": "Tamamlanmış rün keşif görevlerinden sonra nadir rün içeren özel karşılaşma/ödül seçeneklerini açar; otomatik düşme bonusu yok.",
+   "section": "3.2. Rünler ve Grade Erişimi"
+  },
+  {
+   "id": "DR21",
+   "cost": 2,
+   "parents_all": [
+    "DR08",
+    "DR09"
+   ],
+   "parents_any": [],
+   "name_tr": "İkiz Kökenler",
+   "text_tr": "Farklı rün aileleri arasındaki özel keşif görevlerini ve ödül havuzunu açar.",
+   "section": "3.2. Rünler ve Grade Erişimi"
+  },
+  {
+   "id": "DR22",
+   "cost": 2,
+   "parents_all": [
+    "DR10",
+    "DR21"
+   ],
+   "parents_any": [],
+   "name_tr": "Kadim Rün Envanteri",
+   "text_tr": "Çağrı, alan ve hibrit rün keşiflerini kapsayan gelecekteki ayrı ödül kategorisini açar.",
+   "section": "3.2. Rünler ve Grade Erişimi"
+  },
+  {
+   "id": "DR23",
+   "cost": 1,
+   "parents_all": [
+    "DR01"
+   ],
+   "parents_any": [],
+   "name_tr": "Mana Öğretisi",
+   "text_tr": "**v1.1 eklendi.** Mana rün ailesini (sifon, mana işareti, yankı, kristalleşme) havuza ekler. Gölge (DR08) ayrı bir mekaniktir, onun yerine geçmez.",
+   "section": "3.2. Rünler ve Grade Erişimi",
+   "added_in": "v1.1"
+  },
+  {
+   "id": "DR24",
+   "cost": 1,
+   "parents_all": [
+    "DR06"
+   ],
+   "parents_any": [],
+   "name_tr": "Volkan Yazıtı",
+   "text_tr": "**v1.1 eklendi.** Volkan rün ailesini (lav topu, geniş patlama, ısınan krater, lav havuzu) havuza ekler. Alan Mühürleri (DR07) ayrı, yeni bir ailedir.",
+   "section": "3.2. Rünler ve Grade Erişimi",
+   "added_in": "v1.1"
+  },
+  {
+   "id": "DF01",
+   "cost": 0,
+   "parents_all": [
+    "D00"
+   ],
+   "parents_any": [],
+   "name_tr": "Aşı Kılavuzu",
+   "text_tr": "Mevcut tek seçili donör yeteneği ve alt ağacı kuralını anlatan görsel tarif/olay önizlemesi.",
+   "section": "3.3. Crafting Teknolojileri"
+  },
+  {
+   "id": "DF02",
+   "cost": 0,
+   "parents_all": [
+    "DF01"
+   ],
+   "parents_any": [],
+   "name_tr": "Aşı Kimliği",
+   "text_tr": "Her aşı'ı hangi donör yeteneğinden geldiğine göre etiketleyen işçilik kayıtları.",
+   "section": "3.3. Crafting Teknolojileri"
+  },
+  {
+   "id": "DF03",
+   "cost": 1,
+   "parents_all": [
+    "DF01"
+   ],
+   "parents_any": [],
+   "name_tr": "İkinci Aşı Lisansı",
+   "text_tr": "Başlangıçtaki en fazla bir aşı limitinin üzerine yeni aşı işlemi hakkı; olay bütçesine bağlı.",
+   "section": "3.3. Crafting Teknolojileri"
+  },
+  {
+   "id": "DF04",
+   "cost": 2,
+   "parents_all": [
+    "DF03"
+   ],
+   "parents_any": [],
+   "name_tr": "Derin Aşı Lisansı",
+   "text_tr": "Uygun rünlere üçüncü aşılama adımını açar; her işlem yine tek yetenek seçer.",
+   "section": "3.3. Crafting Teknolojileri"
+  },
+  {
+   "id": "DF05",
+   "cost": 0,
+   "parents_all": [
+    "DF02"
+   ],
+   "parents_any": [],
+   "name_tr": "Tarif Defteri",
+   "text_tr": "Başarılı fusion etkileşimlerini tekrar üretilebilir reçete olarak ücretsiz saklar; içerik açılımı değildir.",
+   "section": "3.3. Crafting Teknolojileri"
+  },
+  {
+   "id": "DF06",
+   "cost": 0,
+   "parents_all": [
+    "DF05"
+   ],
+   "parents_any": [],
+   "name_tr": "Uyum Haritası",
+   "text_tr": "Ana olay ↔ donör yetenek etkileşimlerini zanaat öncesi geçerli/geçersiz gösterir.",
+   "section": "3.3. Crafting Teknolojileri"
+  },
+  {
+   "id": "DF07",
+   "cost": 1,
+   "parents_all": [
+    "DF05"
+   ],
+   "parents_any": [],
+   "name_tr": "Simya Katalizörü",
+   "text_tr": "Gelişmiş tariflerde tüketilen katalizör malzemesi kategorisini ödül havuzuna ekler.",
+   "section": "3.3. Crafting Teknolojileri"
+  },
+  {
+   "id": "DF08",
+   "cost": 1,
+   "parents_all": [
+    "DF07"
+   ],
+   "parents_any": [],
+   "name_tr": "İletken Çekirdek",
+   "text_tr": "Sekme/zincir olayını başka bir geçerli mekanik olayına bağlayan katalizör tarifleri.",
+   "section": "3.3. Crafting Teknolojileri"
+  },
+  {
+   "id": "DF09",
+   "cost": 1,
+   "parents_all": [
+    "DF07"
+   ],
+   "parents_any": [],
+   "name_tr": "Süreklilik Özü",
+   "text_tr": "Tik/süreli durum mekaniklerini dönüştüren özel katalizör tarifleri.",
+   "section": "3.3. Crafting Teknolojileri"
+  },
+  {
+   "id": "DF10",
+   "cost": 1,
+   "parents_all": [
+    "DF07"
+   ],
+   "parents_any": [],
+   "name_tr": "Rezonans Kristali",
+   "text_tr": "İki farklı durumun/elementin etkileşim koşulunu değiştiren özel tarifler.",
+   "section": "3.3. Crafting Teknolojileri"
+  },
+  {
+   "id": "DF11",
+   "cost": 2,
+   "parents_all": [
+    "DF08",
+    "DR11"
+   ],
+   "parents_any": [],
+   "name_tr": "Zincir Mühendisliği",
+   "text_tr": "Zincir üzerindeki tetik konumu ve hedef sınırı bulunan tarif sınıfını açar.",
+   "section": "3.3. Crafting Teknolojileri"
+  },
+  {
+   "id": "DF12",
+   "cost": 2,
+   "parents_all": [
+    "DF09",
+    "DR11"
+   ],
+   "parents_any": [],
+   "name_tr": "Periyodik Simya",
+   "text_tr": "süreli hasar tick ↔ aşı olayları için ek tarif sınıfını açar.",
+   "section": "3.3. Crafting Teknolojileri"
+  },
+  {
+   "id": "DF13",
+   "cost": 2,
+   "parents_all": [
+    "DF10",
+    "DR12"
+   ],
+   "parents_any": [],
+   "name_tr": "Element Dönüşümü",
+   "text_tr": "Hasar tipi dönüşüm şablonlarını açar; durum otomatik dönüşmez.",
+   "section": "3.3. Crafting Teknolojileri"
+  },
+  {
+   "id": "DF14",
+   "cost": 0,
+   "parents_all": [
+    "DF06"
+   ],
+   "parents_any": [],
+   "name_tr": "Güvenli Bağlama",
+   "text_tr": "Aşı sonucundaki kayıp/iade ve çakışan olayları gösteren işlem önizlemesi.",
+   "section": "3.3. Crafting Teknolojileri"
+  },
+  {
+   "id": "DF15",
+   "cost": 0,
+   "parents_all": [
+    "DF14"
+   ],
+   "parents_any": [],
+   "name_tr": "Katman Görünümü",
+   "text_tr": "Nested aşı ağacını zoom ve döngü/derinlik göstergesiyle gösterir.",
+   "section": "3.3. Crafting Teknolojileri"
+  },
+  {
+   "id": "DF16",
+   "cost": 1,
+   "parents_all": [
+    "DF06"
+   ],
+   "parents_any": [],
+   "name_tr": "Alan Olayları Protokolü",
+   "text_tr": "M09 giriş/çıkış olayını sadece bu olayı tanımlayan **yeni** yetenek tariflerinde açar.",
+   "section": "3.3. Crafting Teknolojileri"
+  },
+  {
+   "id": "DF17",
+   "cost": 2,
+   "parents_all": [
+    "DF16",
+    "DF12"
+   ],
+   "parents_any": [],
+   "name_tr": "Alana Tepki Tarifleri",
+   "text_tr": "Alan giriş/çıkış olayları için tekrar tetiklenme korumalı katalizör tarifleri.",
+   "section": "3.3. Crafting Teknolojileri"
+  },
+  {
+   "id": "DF18",
+   "cost": 2,
+   "parents_all": [
+    "DF04",
+    "DF13"
+   ],
+   "parents_any": [],
+   "name_tr": "Kadim Bağ Teknikleri",
+   "text_tr": "Yüksek-grade rünlerle çalışabilen özel, olay bütçeli çok aşamalı tarifleri açar.",
+   "section": "3.3. Crafting Teknolojileri"
+  },
+  {
+   "id": "DF19",
+   "cost": 0,
+   "parents_all": [
+    "DF15"
+   ],
+   "parents_any": [],
+   "name_tr": "Savaşta Ölçüm",
+   "text_tr": "Zanaat önizlemesinde tetik/hasar kaynağı grafiğini Geliştirici Modu ölçümleriyle ilişkilendirir.",
+   "section": "3.3. Crafting Teknolojileri"
+  },
+  {
+   "id": "DF20",
+   "cost": 2,
+   "parents_all": [
+    "DF19",
+    "DF18"
+   ],
+   "parents_any": [],
+   "name_tr": "Simya Laboratuvarı",
+   "text_tr": "Gelişmiş reçeteleri risksiz simülasyonda karşılaştırma sahnesi ve test araçları açar.",
+   "section": "3.3. Crafting Teknolojileri"
+  },
+  {
+   "id": "DF21",
+   "cost": 2,
+   "parents_all": [
+    "DF11",
+    "DF12"
+   ],
+   "parents_any": [],
+   "name_tr": "Bileşik Reaksiyon Atlası",
+   "text_tr": "İki ayrı olay ailesinin tarif eşleşme tablolarını ve yanlış kombinasyon uyarılarını açar.",
+   "section": "3.3. Crafting Teknolojileri"
+  },
+  {
+   "id": "DF22",
+   "cost": 3,
+   "parents_all": [
+    "DF17",
+    "DF21"
+   ],
+   "parents_any": [],
+   "name_tr": "Büyük Simya",
+   "text_tr": "Nadir katalizör kullanarak açıkça tanımlı tek özel aşı dönüşümü yapabilen tarif grubunu açar.",
+   "section": "3.3. Crafting Teknolojileri"
+  },
+  {
+   "id": "DT01",
+   "cost": 0,
+   "parents_all": [
+    "D00"
+   ],
+   "parents_any": [],
+   "name_tr": "Kule Çizimleri",
+   "text_tr": "Yeni kule türleri için şema ağını ve karşılaştırmalı sınıf kartlarını gösterir.",
+   "section": "3.4. Kuleler ve Mimari"
+  },
+  {
+   "id": "DT02",
+   "cost": 1,
+   "parents_all": [
+    "DT01"
+   ],
+   "parents_any": [],
+   "name_tr": "Nişancı Gövdesi",
+   "text_tr": "Hedef önceliği/menzil konseptli ilk yeni kule sınıfı.",
+   "section": "3.4. Kuleler ve Mimari"
+  },
+  {
+   "id": "DT03",
+   "cost": 1,
+   "parents_all": [
+    "DT01"
+   ],
+   "parents_any": [],
+   "name_tr": "Burç Gövdesi",
+   "text_tr": "Kale çevresi dayanım/alan kontrolü konseptli kule sınıfı.",
+   "section": "3.4. Kuleler ve Mimari"
+  },
+  {
+   "id": "DT04",
+   "cost": 1,
+   "parents_all": [
+    "DT01"
+   ],
+   "parents_any": [],
+   "name_tr": "Reaktör Gövdesi",
+   "text_tr": "Periyodik veya alan etkili rünler için uygun kule sınıfı.",
+   "section": "3.4. Kuleler ve Mimari"
+  },
+  {
+   "id": "DT05",
+   "cost": 1,
+   "parents_all": [
+    "DT02"
+   ],
+   "parents_any": [],
+   "name_tr": "İşaretçi Gövde",
+   "text_tr": "Hedef işaretleme ve tek hedef destek amaçlı kule sınıfı.",
+   "section": "3.4. Kuleler ve Mimari"
+  },
+  {
+   "id": "DT06",
+   "cost": 1,
+   "parents_all": [
+    "DT03"
+   ],
+   "parents_any": [],
+   "name_tr": "Gözetmen Gövde",
+   "text_tr": "Komşu kulelere etki/alan görüşü sunan kule sınıfı.",
+   "section": "3.4. Kuleler ve Mimari"
+  },
+  {
+   "id": "DT07",
+   "cost": 1,
+   "parents_all": [
+    "DT04"
+   ],
+   "parents_any": [],
+   "name_tr": "İletken Gövde",
+   "text_tr": "Zincir/rezonans etkileri için taşıyıcı kule sınıfı.",
+   "section": "3.4. Kuleler ve Mimari"
+  },
+  {
+   "id": "DT08",
+   "cost": 0,
+   "parents_all": [
+    "DT01"
+   ],
+   "parents_any": [],
+   "name_tr": "Kule Derecesi II",
+   "text_tr": "**v1.1: başlangıçtan açık.** Gövde G2; bedelsiz temel (eski bedel 1).",
+   "section": "3.4. Kuleler ve Mimari",
+   "start_open": true,
+   "cost_gdd_v1": 1
+  },
+  {
+   "id": "DT09",
+   "cost": 0,
+   "parents_all": [
+    "DT08",
+    "DT02"
+   ],
+   "parents_any": [],
+   "name_tr": "Kule Derecesi III",
+   "text_tr": "**v1.1: başlangıçtan açık.** Gövde G3; bedelsiz temel (eski bedel 2).",
+   "section": "3.4. Kuleler ve Mimari",
+   "start_open": true,
+   "cost_gdd_v1": 2
+  },
+  {
+   "id": "DT10",
+   "cost": 2,
+   "parents_all": [
+    "DT09"
+   ],
+   "parents_any": [],
+   "name_tr": "Kule Derecesi IV",
+   "text_tr": "Gövde G4 havuzu ve görev/biyom koşulları. **v1.1:** önkoşul DT09; DT04 bağ; şart: ≥3 gövde savaşta + ≥3 kamp bossu.",
+   "section": "3.4. Kuleler ve Mimari",
+   "parents_gdd_v1": [
+    "DT09",
+    "DT04"
+   ],
+   "links_visual": [
+    "DT04"
+   ],
+   "requirements": [
+    {
+     "stat": "bodies_used_in_combat",
+     "min": 3
+    },
+    {
+     "stat": "camp_bosses_defeated",
+     "min": 3
+    }
+   ]
+  },
+  {
+   "id": "DT11",
+   "cost": 3,
+   "parents_all": [
+    "DT10"
+   ],
+   "parents_any": [],
+   "name_tr": "Kule Derecesi V",
+   "text_tr": "Gövde G5 havuzu; yeni yapılandırma sınırları kaynak kaydından alınır. **v1.1:** önkoşul DT10; DT07 bağ; şart: ≥5 gövde savaşta + ≥8 kamp bossu.",
+   "section": "3.4. Kuleler ve Mimari",
+   "parents_gdd_v1": [
+    "DT10",
+    "DT07"
+   ],
+   "links_visual": [
+    "DT07"
+   ],
+   "requirements": [
+    {
+     "stat": "bodies_used_in_combat",
+     "min": 5
+    },
+    {
+     "stat": "camp_bosses_defeated",
+     "min": 8
+    }
+   ]
+  },
+  {
+   "id": "DT12",
+   "cost": 0,
+   "parents_all": [
+    "DT01"
+   ],
+   "parents_any": [],
+   "name_tr": "Nadir Mimari",
+   "text_tr": "**v1.1: başlangıçtan açık.** Başlangıç gövdeleri Sekme ve Prizma nadirdir; nadir erişimi kapatılmaz (eski bedel 1).",
+   "section": "3.4. Kuleler ve Mimari",
+   "start_open": true,
+   "cost_gdd_v1": 1
+  },
+  {
+   "id": "DT13",
+   "cost": 0,
+   "parents_all": [
+    "DT12",
+    "DT09"
+   ],
+   "parents_any": [],
+   "name_tr": "Destansı Mimari",
+   "text_tr": "**v1.1: başlangıçtan açık.** Mevcut oynanışta destansı gövdeler (Çan, Rezonans) açıktır; ölçülmeden kapatılmaz (eski bedel 2).",
+   "section": "3.4. Kuleler ve Mimari",
+   "start_open": true,
+   "cost_gdd_v1": 2
+  },
+  {
+   "id": "DT14",
+   "cost": 3,
+   "parents_all": [
+    "DT13",
+    "DT11"
+   ],
+   "parents_any": [],
+   "name_tr": "Efsanevi Mimari",
+   "text_tr": "Başlangıçta **%0** olan Efsanevi düşme ağırlığını >0 yapar; hiçbir kesin düşme garantisi yoktur.",
+   "section": "3.4. Kuleler ve Mimari"
+  },
+  {
+   "id": "DT15",
+   "cost": 1,
+   "parents_all": [
+    "DT02"
+   ],
+   "parents_any": [],
+   "name_tr": "Nişan Talimatları",
+   "text_tr": "Gövde sınıflarına özel hazır hedefleme politikalarını kule UI'sine ekler.",
+   "section": "3.4. Kuleler ve Mimari"
+  },
+  {
+   "id": "DT16",
+   "cost": 0,
+   "parents_all": [
+    "DT03"
+   ],
+   "parents_any": [],
+   "name_tr": "Çevre Ölçümleri",
+   "text_tr": "Kule yerleşiminin komşuluk/menzil görsel önizlemesini açar.",
+   "section": "3.4. Kuleler ve Mimari"
+  },
+  {
+   "id": "DT17",
+   "cost": 0,
+   "parents_all": [
+    "DT04"
+   ],
+   "parents_any": [],
+   "name_tr": "Yük Analizörü",
+   "text_tr": "Kulelerin tetik/saldırı yükünü savaş ölçüm göstergesinde görünür yapar.",
+   "section": "3.4. Kuleler ve Mimari"
+  },
+  {
+   "id": "DT18",
+   "cost": 2,
+   "parents_all": [
+    "DT05",
+    "DT06"
+   ],
+   "parents_any": [],
+   "name_tr": "İkiz Kule Projeleri",
+   "text_tr": "İki kule sınıfı arasında özel ortak yapı kartlarını ödül havuzuna ekler.",
+   "section": "3.4. Kuleler ve Mimari"
+  },
+  {
+   "id": "DT19",
+   "cost": 2,
+   "parents_all": [
+    "DT07",
+    "DT14"
+   ],
+   "parents_any": [],
+   "name_tr": "Efsanevi Kule Defteri",
+   "text_tr": "Efsanevi kulelerin olası sinerjilerini ve ihtiyaçlarını arşive ekler.",
+   "section": "3.4. Kuleler ve Mimari"
+  },
+  {
+   "id": "DT20",
+   "cost": 1,
+   "parents_all": [
+    "DT04"
+   ],
+   "parents_any": [],
+   "name_tr": "Hasat Gövdesi",
+   "text_tr": "**v1.1 eklendi.** Ölüm dalgası bırakan Hasat gövdesini havuza ekler.",
+   "section": "3.4. Kuleler ve Mimari",
+   "added_in": "v1.1"
+  },
+  {
+   "id": "DT21",
+   "cost": 1,
+   "parents_all": [
+    "DT05"
+   ],
+   "parents_any": [],
+   "name_tr": "Bozucu Gövde",
+   "text_tr": "**v1.1 eklendi.** Zırh bozan Bozucu gövdesini havuza ekler.",
+   "section": "3.4. Kuleler ve Mimari",
+   "added_in": "v1.1"
+  },
+  {
+   "id": "DM01",
+   "cost": 0,
+   "parents_all": [
+    "D00"
+   ],
+   "parents_any": [],
+   "name_tr": "Ticaret Sicili",
+   "text_tr": "Mevcut dört tüccar ID'sinin envanter profili ve teklif türleri için arşiv açar.",
+   "section": "3.5. Tüccarlar ve Ödül Havuzları"
+  },
+  {
+   "id": "DM02",
+   "cost": 1,
+   "parents_all": [
+    "DM01"
+   ],
+   "parents_any": [],
+   "name_tr": "Kale Pazarı Arşivi",
+   "text_tr": "Mevcut kale tüccarının ileride eklenebilen yeni ürün listesini araştırmaya açar; paket kuralı korunur.",
+   "section": "3.5. Tüccarlar ve Ödül Havuzları"
+  },
+  {
+   "id": "DM03",
+   "cost": 1,
+   "parents_all": [
+    "DM01"
+   ],
+   "parents_any": [],
+   "name_tr": "Gezgin Ticaret Defteri",
+   "text_tr": "Gezgin tüccarların özel ürün/seyahat olaylarını açar.",
+   "section": "3.5. Tüccarlar ve Ödül Havuzları"
+  },
+  {
+   "id": "DM04",
+   "cost": 1,
+   "parents_all": [
+    "DM01"
+   ],
+   "parents_any": [],
+   "name_tr": "Tılsım Ustalığı",
+   "text_tr": "mevcut tüccar türleriyle doğrulanan tılsım/pasif satış havuzu genişletmeleri.",
+   "section": "3.5. Tüccarlar ve Ödül Havuzları"
+  },
+  {
+   "id": "DM05",
+   "cost": 1,
+   "parents_all": [
+    "DM01"
+   ],
+   "parents_any": [],
+   "name_tr": "Dördüncü Lonca",
+   "text_tr": "Mevcut dördüncü tüccar ID'si için gerçek konfigürasyondaki özel ürün havuzu genişletmesi.",
+   "section": "3.5. Tüccarlar ve Ödül Havuzları"
+  },
+  {
+   "id": "DM06",
+   "cost": 1,
+   "parents_all": [
+    "DM02"
+   ],
+   "parents_any": [],
+   "name_tr": "Rün Pazarı",
+   "text_tr": "Rune-family/grade etiketli özel tüccar tekliflerini açar.",
+   "section": "3.5. Tüccarlar ve Ödül Havuzları"
+  },
+  {
+   "id": "DM07",
+   "cost": 1,
+   "parents_all": [
+    "DM03"
+   ],
+   "parents_any": [],
+   "name_tr": "Kule Fuarı",
+   "text_tr": "Kule gövdeleri ve sınıf kombinasyonlarına özgü teklif türlerini açar.",
+   "section": "3.5. Tüccarlar ve Ödül Havuzları"
+  },
+  {
+   "id": "DM08",
+   "cost": 1,
+   "parents_all": [
+    "DM04"
+   ],
+   "parents_any": [],
+   "name_tr": "Kutsal Eser Tezgâhı",
+   "text_tr": "Yalnız eserler açılmışsa özel eser satışı havuzunu ekler.",
+   "section": "3.5. Tüccarlar ve Ödül Havuzları"
+  },
+  {
+   "id": "DM09",
+   "cost": 1,
+   "parents_all": [
+    "DM05"
+   ],
+   "parents_any": [],
+   "name_tr": "Malzeme Kervanı",
+   "text_tr": "Katalizör/özel crafting malzemeleri için alışveriş havuzu açar.",
+   "section": "3.5. Tüccarlar ve Ödül Havuzları"
+  },
+  {
+   "id": "DM10",
+   "cost": 1,
+   "parents_all": [
+    "DM06"
+   ],
+   "parents_any": [],
+   "name_tr": "Nadir Teklifler",
+   "text_tr": "Erişilebilir Nadir öğelerin tüccar havuzuna girebilmesi için ağırlık katmanı.",
+   "section": "3.5. Tüccarlar ve Ödül Havuzları"
+  },
+  {
+   "id": "DM11",
+   "cost": 2,
+   "parents_all": [
+    "DM10",
+    "DT13"
+   ],
+   "parents_any": [],
+   "name_tr": "Destansı Açık Artırma",
+   "text_tr": "Erişilebilir Destansı öğeler için sınırlı bir özel teklif kategorisi.",
+   "section": "3.5. Tüccarlar ve Ödül Havuzları"
+  },
+  {
+   "id": "DM12",
+   "cost": 2,
+   "parents_all": [
+    "DM11",
+    "DT14"
+   ],
+   "parents_any": [],
+   "name_tr": "Efsanevi Simsar",
+   "text_tr": "Efsanevi ürünü uygun koşullarda gösterebilen nadir tüccar seçeneği; düşme kilidini aşamaz.",
+   "section": "3.5. Tüccarlar ve Ödül Havuzları"
+  },
+  {
+   "id": "DM13",
+   "cost": 1,
+   "parents_all": [
+    "DM07"
+   ],
+   "parents_any": [],
+   "name_tr": "Sipariş Panosu",
+   "text_tr": "Tüccarın sunduğu koşullu takas/görev teklif kartlarını ekler.",
+   "section": "3.5. Tüccarlar ve Ödül Havuzları"
+  },
+  {
+   "id": "DM14",
+   "cost": 2,
+   "parents_all": [
+    "DM08",
+    "DA09"
+   ],
+   "parents_any": [],
+   "name_tr": "Koleksiyon Seçkisi",
+   "text_tr": "Kutsal eser ailelerinin eksik parçalarına yönelik teklif türleri.",
+   "section": "3.5. Tüccarlar ve Ödül Havuzları"
+  },
+  {
+   "id": "DM15",
+   "cost": 2,
+   "parents_all": [
+    "DM09",
+    "DF07"
+   ],
+   "parents_any": [],
+   "name_tr": "Usta Tedarikçi",
+   "text_tr": "Crafting katalizörleri için çeşitlendirilmiş paket kategorisi.",
+   "section": "3.5. Tüccarlar ve Ödül Havuzları"
+  },
+  {
+   "id": "DM16",
+   "cost": 3,
+   "parents_all": [
+    "DM12",
+    "DM15"
+   ],
+   "parents_any": [],
+   "name_tr": "Kara Pazar Sözleşmesi",
+   "text_tr": "Yüksek riskli, görünür bedelli ileri tüccar olaylarını açar; zorunlu değil.",
+   "section": "3.5. Tüccarlar ve Ödül Havuzları"
+  },
+  {
+   "id": "DS01",
+   "cost": 0,
+   "parents_all": [
+    "D00"
+   ],
+   "parents_any": [],
+   "name_tr": "Keşif Defteri",
+   "text_tr": "Mevcut POI tipleri ve sonucunu loglayan kayıt; eski yapı kilitlerini değiştirmez.",
+   "section": "3.6. Yapılar, POI ve Karşılaşmalar"
+  },
+  {
+   "id": "DS02",
+   "cost": 1,
+   "parents_all": [
+    "DS01"
+   ],
+   "parents_any": [],
+   "name_tr": "Kabile Bağlantısı",
+   "text_tr": "Göçebe Kabile'nin harita gösterme/ödeme sistemine ek alternatif karar kartı havuzu.",
+   "section": "3.6. Yapılar, POI ve Karşılaşmalar"
+  },
+  {
+   "id": "DS03",
+   "cost": 1,
+   "parents_all": [
+    "DS01"
+   ],
+   "parents_any": [],
+   "name_tr": "Sunak Yazıtları",
+   "text_tr": "Kadim Sunak'ın mevcut kutsama seçeneğine alternatif ödül kartları.",
+   "section": "3.6. Yapılar, POI ve Karşılaşmalar"
+  },
+  {
+   "id": "DS04",
+   "cost": 1,
+   "parents_all": [
+    "DS01"
+   ],
+   "parents_any": [],
+   "name_tr": "Kervan İzleri",
+   "text_tr": "Terk Edilmiş Kervan'ın olay/ganimet çeşidini artırır.",
+   "section": "3.6. Yapılar, POI ve Karşılaşmalar"
+  },
+  {
+   "id": "DS05",
+   "cost": 1,
+   "parents_all": [
+    "DS01"
+   ],
+   "parents_any": [],
+   "name_tr": "Mağara Mührü",
+   "text_tr": "Gizemli Mağara'nın en fazla 10 kat mekaniğini koruyan yeni karşılaşma/ödül şablonları.",
+   "section": "3.6. Yapılar, POI ve Karşılaşmalar"
+  },
+  {
+   "id": "DS06",
+   "cost": 1,
+   "parents_all": [
+    "DS01"
+   ],
+   "parents_any": [],
+   "name_tr": "Rün Taşı Vahyi",
+   "text_tr": "Mevcut Kutsal Rün Taşı üçlü kutsal seçim ekranına yeni armağan kategorileri.",
+   "section": "3.6. Yapılar, POI ve Karşılaşmalar"
+  },
+  {
+   "id": "DS07",
+   "cost": 1,
+   "parents_all": [
+    "DS02"
+   ],
+   "parents_any": [],
+   "name_tr": "Gözetleme Noktası",
+   "text_tr": "Haritada yeni bir düşman bilgisi POI türünün çıkabilmesi.",
+   "section": "3.6. Yapılar, POI ve Karşılaşmalar"
+  },
+  {
+   "id": "DS08",
+   "cost": 1,
+   "parents_all": [
+    "DS03"
+   ],
+   "parents_any": [],
+   "name_tr": "Unutulmuş Dövmehane",
+   "text_tr": "Haritada tek kullanımlık crafting/repair imkânı olan POI türü.",
+   "section": "3.6. Yapılar, POI ve Karşılaşmalar"
+  },
+  {
+   "id": "DS09",
+   "cost": 1,
+   "parents_all": [
+    "DS04"
+   ],
+   "parents_any": [],
+   "name_tr": "Harabe Mezarı",
+   "text_tr": "İsteğe bağlı elit karşılaşması bulunan arkeolojik POI türü.",
+   "section": "3.6. Yapılar, POI ve Karşılaşmalar"
+  },
+  {
+   "id": "DS10",
+   "cost": 1,
+   "parents_all": [
+    "DS05"
+   ],
+   "parents_any": [],
+   "name_tr": "Yeraltı Odaları",
+   "text_tr": "Mağaranın belirli katlarında farklı karar/ganimet şablonlarını açar.",
+   "section": "3.6. Yapılar, POI ve Karşılaşmalar"
+  },
+  {
+   "id": "DS11",
+   "cost": 1,
+   "parents_all": [
+    "DS06"
+   ],
+   "parents_any": [],
+   "name_tr": "Lanetli Yazıt",
+   "text_tr": "Seçime bağlı sonraki kamp şartını değiştiren küçük yapı olayı.",
+   "section": "3.6. Yapılar, POI ve Karşılaşmalar"
+  },
+  {
+   "id": "DS12",
+   "cost": 2,
+   "parents_all": [
+    "DS07",
+    "DS09"
+   ],
+   "parents_any": [],
+   "name_tr": "İz Sürücü Olayları",
+   "text_tr": "Gözetleme bilgisiyle harabe/elit avı bağlantılı mini görev zinciri.",
+   "section": "3.6. Yapılar, POI ve Karşılaşmalar"
+  },
+  {
+   "id": "DS13",
+   "cost": 2,
+   "parents_all": [
+    "DS08",
+    "DF07"
+   ],
+   "parents_any": [],
+   "name_tr": "Gezgin İşçilik Ocağı",
+   "text_tr": "Zanaat malzemesi karşılığında geçici özel atölye açan nadir yapı.",
+   "section": "3.6. Yapılar, POI ve Karşılaşmalar"
+  },
+  {
+   "id": "DS14",
+   "cost": 2,
+   "parents_all": [
+    "DS10",
+    "DS11"
+   ],
+   "parents_any": [],
+   "name_tr": "Kadim Geçit",
+   "text_tr": "Özel rota/alternatif risk sunan yeni harita olay türü; grid erişimi doğrulanmalı.",
+   "section": "3.6. Yapılar, POI ve Karşılaşmalar"
+  },
+  {
+   "id": "DS15",
+   "cost": 1,
+   "parents_all": [
+    "DS09"
+   ],
+   "parents_any": [],
+   "name_tr": "Hazine Nöbetçisi",
+   "text_tr": "Ödülü önceden gösterilen, savaşla kazanılan yapı ganimeti seçeneği.",
+   "section": "3.6. Yapılar, POI ve Karşılaşmalar"
+  },
+  {
+   "id": "DS16",
+   "cost": 1,
+   "parents_all": [
+    "DS02",
+    "DM03"
+   ],
+   "parents_any": [],
+   "name_tr": "Kervan İstasyonu",
+   "text_tr": "Tüccar ziyaretiyle ilişkili yapı olayı; mevcut tüccar NPC'si alanı kapanmaz.",
+   "section": "3.6. Yapılar, POI ve Karşılaşmalar"
+  },
+  {
+   "id": "DS17",
+   "cost": 2,
+   "parents_all": [
+    "DS12",
+    "DS13"
+   ],
+   "parents_any": [],
+   "name_tr": "Mühürlü Araştırma",
+   "text_tr": "Belirli POI kombinasyonlarını tamamlayınca ortaya çıkan tekil keşif olayları.",
+   "section": "3.6. Yapılar, POI ve Karşılaşmalar"
+  },
+  {
+   "id": "DS18",
+   "cost": 2,
+   "parents_all": [
+    "DS14",
+    "DS15"
+   ],
+   "parents_any": [],
+   "name_tr": "Yitik Krallık",
+   "text_tr": "İleri biyomda çevresel risk ve bir adet seçmeli özel karşılaşma ekler.",
+   "section": "3.6. Yapılar, POI ve Karşılaşmalar"
+  },
+  {
+   "id": "DS19",
+   "cost": 3,
+   "parents_all": [
+    "DS17",
+    "DS18"
+   ],
+   "parents_any": [],
+   "name_tr": "Kutsal Kapılar",
+   "text_tr": "Gelecekteki özel endgame yapı havuzunu açar; etkileşim basit stat bonusu değildir.",
+   "section": "3.6. Yapılar, POI ve Karşılaşmalar"
+  },
+  {
+   "id": "DA01",
+   "cost": 2,
+   "parents_all": [
+    "D00",
+    "D03"
+   ],
+   "parents_any": [],
+   "name_tr": "İlk Kutsal Eser",
+   "text_tr": "İlk başarının ardından Sıradan kutsal eserleri ödül havuzuna ekler; ilk koşu şartını korur.",
+   "section": "3.7. Kutsal Eserler ve Slotlar"
+  },
+  {
+   "id": "DA02",
+   "cost": 1,
+   "parents_all": [
+    "DA01"
+   ],
+   "parents_any": [],
+   "name_tr": "Eser Taşıyıcısı",
+   "text_tr": "İlk iki eser yuvasını kullanıma açar; sekiz yuva görselde görülebilir.",
+   "section": "3.7. Kutsal Eserler ve Slotlar"
+  },
+  {
+   "id": "DA03",
+   "cost": 1,
+   "parents_all": [
+    "DA02"
+   ],
+   "parents_any": [],
+   "name_tr": "Üçüncü Yuva",
+   "text_tr": "Üçüncü eseri taşıma hakkı.",
+   "section": "3.7. Kutsal Eserler ve Slotlar"
+  },
+  {
+   "id": "DA04",
+   "cost": 1,
+   "parents_all": [
+    "DA03"
+   ],
+   "parents_any": [],
+   "name_tr": "Dördüncü Yuva",
+   "text_tr": "Dördüncü eseri taşıma hakkı.",
+   "section": "3.7. Kutsal Eserler ve Slotlar"
+  },
+  {
+   "id": "DA05",
+   "cost": 2,
+   "parents_all": [
+    "DA04"
+   ],
+   "parents_any": [],
+   "name_tr": "Beşinci Yuva",
+   "text_tr": "Beşinci eseri taşıma hakkı; güçlü eserler için uyum bütçesi izlenir.",
+   "section": "3.7. Kutsal Eserler ve Slotlar"
+  },
+  {
+   "id": "DA06",
+   "cost": 2,
+   "parents_all": [
+    "DA05"
+   ],
+   "parents_any": [],
+   "name_tr": "Altıncı Yuva",
+   "text_tr": "Altıncı eseri taşıma hakkı.",
+   "section": "3.7. Kutsal Eserler ve Slotlar"
+  },
+  {
+   "id": "DA07",
+   "cost": 2,
+   "parents_all": [
+    "DA06"
+   ],
+   "parents_any": [],
+   "name_tr": "Yedinci Yuva",
+   "text_tr": "Yedinci eseri taşıma hakkı.",
+   "section": "3.7. Kutsal Eserler ve Slotlar"
+  },
+  {
+   "id": "DA08",
+   "cost": 2,
+   "parents_all": [
+    "DA07"
+   ],
+   "parents_any": [],
+   "name_tr": "Sekizinci Yuva",
+   "text_tr": "Sekizinci eseri taşıma hakkı; bedelsiz sınırsız güç yoktur.",
+   "section": "3.7. Kutsal Eserler ve Slotlar"
+  },
+  {
+   "id": "DA09",
+   "cost": 1,
+   "parents_all": [
+    "DA01"
+   ],
+   "parents_any": [],
+   "name_tr": "Eser Aileleri",
+   "text_tr": "Kutsal eserleri temalara göre sınıflandıran ayrı ödül havuzları.",
+   "section": "3.7. Kutsal Eserler ve Slotlar"
+  },
+  {
+   "id": "DA10",
+   "cost": 1,
+   "parents_all": [
+    "DA09"
+   ],
+   "parents_any": [],
+   "name_tr": "Savunma Eserleri",
+   "text_tr": "Kale/yerleşim temalı yeni artifact ailesinin ödül erişimi.",
+   "section": "3.7. Kutsal Eserler ve Slotlar"
+  },
+  {
+   "id": "DA11",
+   "cost": 1,
+   "parents_all": [
+    "DA09"
+   ],
+   "parents_any": [],
+   "name_tr": "Simya Eserleri",
+   "text_tr": "Rün etkileşim temalı yeni artifact ailesinin ödül erişimi.",
+   "section": "3.7. Kutsal Eserler ve Slotlar"
+  },
+  {
+   "id": "DA12",
+   "cost": 1,
+   "parents_all": [
+    "DA09"
+   ],
+   "parents_any": [],
+   "name_tr": "Ticaret Eserleri",
+   "text_tr": "Tüccar/ekonomi temalı yeni artifact ailesinin ödül erişimi.",
+   "section": "3.7. Kutsal Eserler ve Slotlar"
+  },
+  {
+   "id": "DA13",
+   "cost": 1,
+   "parents_all": [
+    "DA09"
+   ],
+   "parents_any": [],
+   "name_tr": "Keşif Eserleri",
+   "text_tr": "Harita/POI temalı yeni artifact ailesinin ödül erişimi.",
+   "section": "3.7. Kutsal Eserler ve Slotlar"
+  },
+  {
+   "id": "DA14",
+   "cost": 1,
+   "parents_all": [
+    "DA10"
+   ],
+   "parents_any": [],
+   "name_tr": "Nadir Eser Arşivi",
+   "text_tr": "Nadir artifact havuzunu açar; ödül maliyet/rarity verisini kullanır.",
+   "section": "3.7. Kutsal Eserler ve Slotlar"
+  },
+  {
+   "id": "DA15",
+   "cost": 2,
+   "parents_all": [
+    "DA14",
+    "DA11"
+   ],
+   "parents_any": [],
+   "name_tr": "Destansı Eser Arşivi",
+   "text_tr": "Destansı artifact havuzunu açar; düşük rarity'leri havuzdan atmaz.",
+   "section": "3.7. Kutsal Eserler ve Slotlar"
+  },
+  {
+   "id": "DA16",
+   "cost": 3,
+   "parents_all": [
+    "DA15",
+    "DA08"
+   ],
+   "parents_any": [],
+   "name_tr": "Efsanevi Eser Arşivi",
+   "text_tr": "Efsanevi artifactları uygun boss/POI havuzuna katar.",
+   "section": "3.7. Kutsal Eserler ve Slotlar"
+  },
+  {
+   "id": "DA17",
+   "cost": 2,
+   "parents_all": [
+    "DA12",
+    "DA13"
+   ],
+   "parents_any": [],
+   "name_tr": "Set Hikâyeleri",
+   "text_tr": "Birbiriyle ilişkili eserleri açan görev/kolleksiyon ödül kategorisi.",
+   "section": "3.7. Kutsal Eserler ve Slotlar"
+  },
+  {
+   "id": "DA18",
+   "cost": 2,
+   "parents_all": [
+    "DA17",
+    "DA16"
+   ],
+   "parents_any": [],
+   "name_tr": "Tanrıların Mirası",
+   "text_tr": "Tanrı temalı yüksek riskli eser senaryolarını endgame havuzuna ekler.",
+   "section": "3.7. Kutsal Eserler ve Slotlar"
+  },
+  {
+   "id": "DE01",
+   "cost": 1,
+   "parents_all": [
+    "D03"
+   ],
+   "parents_any": [],
+   "name_tr": "Kamp Arketipleri",
+   "text_tr": "İleri kamp boss rolü/özelliği arşivini açar; mevcut kampları kapatmaz.",
+   "section": "3.8. Endgame ve Sistem Genişlemeleri"
+  },
+  {
+   "id": "DE02",
+   "cost": 2,
+   "parents_all": [
+    "DE01",
+    "DS12"
+   ],
+   "parents_any": [],
+   "name_tr": "Değişken Kuşatma",
+   "text_tr": "Gelecekte yeni formasyon/mekanik sunan opsiyonel kamp varyantları.",
+   "section": "3.8. Endgame ve Sistem Genişlemeleri"
+  },
+  {
+   "id": "DE03",
+   "cost": 2,
+   "parents_all": [
+    "DE01",
+    "DR12"
+   ],
+   "parents_any": [],
+   "name_tr": "İkinci Biyom Arşivi",
+   "text_tr": "Yeni biyom düşman rolü ve karşı oyun bilgisi açılımları.",
+   "section": "3.8. Endgame ve Sistem Genişlemeleri"
+  },
+  {
+   "id": "DE04",
+   "cost": 2,
+   "parents_all": [
+    "DE03",
+    "DT09"
+   ],
+   "parents_any": [],
+   "name_tr": "Üçüncü Biyom Arşivi",
+   "text_tr": "İleri biyom boss/seçkin davranış çeşitlerini açabilen ödül kayıtları.",
+   "section": "3.8. Endgame ve Sistem Genişlemeleri"
+  },
+  {
+   "id": "DE05",
+   "cost": 2,
+   "parents_all": [
+    "DE04",
+    "DA01"
+   ],
+   "parents_any": [],
+   "name_tr": "İblis Tanrısı Kaydı",
+   "text_tr": "İlk üç biyomun son karşılaşmasının ilerleme dönüm noktası kaydı.",
+   "section": "3.8. Endgame ve Sistem Genişlemeleri"
+  },
+  {
+   "id": "DE06",
+   "cost": 1,
+   "parents_all": [
+    "D12"
+   ],
+   "parents_any": [],
+   "name_tr": "Lanet Sicili",
+   "text_tr": "Lanet Atlası için koşul, geçmiş en iyi derece ve ödül kontrol ekranları.",
+   "section": "3.8. Endgame ve Sistem Genişlemeleri"
+  },
+  {
+   "id": "DE07",
+   "cost": 2,
+   "parents_all": [
+    "DE06"
+   ],
+   "parents_any": [],
+   "name_tr": "Kamp Lanetleri",
+   "text_tr": "Atlas'ta kamp düzeni/dalga davranışı değiştiren endgame seçenekleri.",
+   "section": "3.8. Endgame ve Sistem Genişlemeleri"
+  },
+  {
+   "id": "DE08",
+   "cost": 2,
+   "parents_all": [
+    "DE06"
+   ],
+   "parents_any": [],
+   "name_tr": "Ekonomi Lanetleri",
+   "text_tr": "Atlas'ta ticaret, hazine ve mana yönetimini değiştiren seçenekler.",
+   "section": "3.8. Endgame ve Sistem Genişlemeleri"
+  },
+  {
+   "id": "DE09",
+   "cost": 2,
+   "parents_all": [
+    "DE07",
+    "DE08"
+   ],
+   "parents_any": [],
+   "name_tr": "Boss Lanetleri",
+   "text_tr": "Atlas'ta boss mekaniği değiştiren ve özel başarı ödülleri sunan seçenekler.",
+   "section": "3.8. Endgame ve Sistem Genişlemeleri"
+  },
+  {
+   "id": "DE10",
+   "cost": 3,
+   "parents_all": [
+    "DE09",
+    "DS19"
+   ],
+   "parents_any": [],
+   "name_tr": "Kadim Kıyamet",
+   "text_tr": "Üst seviye seçmeli tehdit kombinasyonları; kendi kalıcı KRP düşme çarpanı yok.",
+   "section": "3.8. Endgame ve Sistem Genişlemeleri"
+  }
+ ]
+}

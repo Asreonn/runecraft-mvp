@@ -11,10 +11,10 @@ const PRESETS := ["low", "medium", "high", "ultra"]
 const DEFAULT := "high"
 
 const TABLE := {
-	"low":    {"ssao": false, "ssao_half": true,  "ssil": false, "msaa": Viewport.MSAA_DISABLED, "shadow_splits": 2, "shadow_blur": 1.0},
-	"medium": {"ssao": true,  "ssao_half": true,  "ssil": false, "msaa": Viewport.MSAA_2X,      "shadow_splits": 2, "shadow_blur": 1.0},
-	"high":   {"ssao": true,  "ssao_half": false, "ssil": false, "msaa": Viewport.MSAA_4X,      "shadow_splits": 2, "shadow_blur": 1.3},
-	"ultra":  {"ssao": true,  "ssao_half": false, "ssil": true,  "msaa": Viewport.MSAA_4X,      "shadow_splits": 4, "shadow_blur": 1.3},
+	"low":    {"ssao": false, "ssao_half": true,  "ssil": false, "msaa": Viewport.MSAA_DISABLED, "shadow_splits": 2, "shadow_blur": 1.0, "shadow_q": 2},
+	"medium": {"ssao": true,  "ssao_half": true,  "ssil": false, "msaa": Viewport.MSAA_2X,      "shadow_splits": 2, "shadow_blur": 1.5, "shadow_q": 3},
+	"high":   {"ssao": true,  "ssao_half": false, "ssil": false, "msaa": Viewport.MSAA_4X,      "shadow_splits": 2, "shadow_blur": 2.0, "shadow_q": 5},
+	"ultra":  {"ssao": true,  "ssao_half": false, "ssil": true,  "msaa": Viewport.MSAA_4X,      "shadow_splits": 4, "shadow_blur": 2.0, "shadow_q": 5},
 }
 
 
@@ -29,9 +29,9 @@ static func apply(name, env: Environment, sun: DirectionalLight3D, viewport: Vie
 	if env != null:
 		# Contact shadow in every crease of the voxel models (the biggest single lift for voxel art).
 		env.ssao_enabled = p.ssao
-		env.ssao_radius = 1.1
-		env.ssao_intensity = 3.2
-		env.ssao_power = 1.8
+		env.ssao_radius = 1.0        # VN2 (2026-11-18): deeper contact AO at block bases (was 1.1 / 3.2 / 1.8)
+		env.ssao_intensity = 4.0
+		env.ssao_power = 2.0
 		env.ssao_detail = 0.8
 		env.ssao_horizon = 0.06
 		env.ssao_sharpness = 0.98
@@ -48,6 +48,8 @@ static func apply(name, env: Environment, sun: DirectionalLight3D, viewport: Vie
 		RenderingServer.environment_set_ssao_quality(
 			RenderingServer.ENV_SSAO_QUALITY_MEDIUM if p.ssao_half else RenderingServer.ENV_SSAO_QUALITY_HIGH,
 			p.ssao_half, 0.5, 2, 50.0, 300.0)
+	# Soft-shadow filter quality (0 hard … 5 ultra): soft, grain-free penumbra on voxel edges; ultra ≈ +0.5 ms at 1080p.
+	RenderingServer.directional_soft_shadow_filter_set_quality(p.shadow_q)
 	if sun != null:
 		sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS if p.shadow_splits == 4 else DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 		sun.shadow_blur = p.shadow_blur

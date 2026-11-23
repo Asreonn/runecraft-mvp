@@ -50,7 +50,8 @@ func run(g, t) -> void:
 	e.leaked = false
 	var armored := _state(g, "golem3", p)
 	defense.step(armored, 1.0, 71, 1.0)
-	t.check(is_equal_approx(armored.hp, 89.1), "stone skin reduces incoming contact by ten percent")
+	var skin: float = float(g.rl.grade_stats("golem", 3).armor)
+	t.check(is_equal_approx(armored.hp, 90.0 - (1.0 - skin)), "stone skin reduces incoming contact by its grade's share")
 	var lethal := _state(g, "golem2{stone_skin:[fire1:fire_hit]}", p)
 	var other = _enemy(g, p + Vector3(1.1, 0, 0))
 	e.hp = 1.0
@@ -71,10 +72,11 @@ func run(g, t) -> void:
 	t.check(e.has("slow") or cb.stats.get("status.slow", 0) > 0, "nested poison tick delivers G2 chill")
 	var triggers: float = cb.stats.get("golem.defense_trigger", 0)
 	defense.step(s, 0.1, 73, 1.0)
-	t.check(cb.stats.get("golem.defense_trigger", 0) == triggers, "same node defense obeys off-carrier ICD")
+	# vNext: no off-carrier cooldown - every damaged step runs the defense branch.
+	t.check(cb.stats.get("golem.defense_trigger", 0) == triggers + 1, "vNext: each damaging contact runs the defense branch (no ICD)")
 	g.now += 2.01
 	defense.step(s, 0.1, 73, 1.0)
-	t.check(cb.stats.get("golem.defense_trigger", 0) == triggers + 1, "defense reopens after two seconds")
+	t.check(cb.stats.get("golem.defense_trigger", 0) == triggers + 2, "vNext: and keeps running later")
 	# Dead golem immediately leaves gameplay and cannot swing on the death step.
 	for old in g.enemies: old.alive = false
 	var tower = t.build(g)
@@ -95,9 +97,10 @@ func run(g, t) -> void:
 	# Mini whole donors retain armor and defense branches; selected punch does not invent stone skin.
 	for old in g.enemies: old.alive = false
 	e = _enemy(g, p)
-	var mini_prog: Dictionary = g.rl.compile_recipe("fire3{fire_hit:[golem3{stone_skin:[poison2]}]}")
+	# V4 (K-V4-09): Mode C prepares a Golem carrying its Stone Skin graft; Mode B (G1) summons it intact.
+	var mini_prog: Dictionary = g.rl.compile_recipe("fire3{fire_hit:[golem3=(golem3{stone_skin:[poison2]}):golem_punch]}")
 	var mini: Dictionary = mini_prog.ops.filter(func(o): return o.family == "SummonGolem")[0]
-	t.check(mini.slots.incoming.size() == 1 and not mini.slots.incoming[0].slots.defense.is_empty(), "mini compiler preserves incoming modifier and grafts")
+	t.check(mini.slots.incoming.size() == 1 and not mini.slots.incoming[0].slots.defense.is_empty(), "grafted golem keeps its incoming modifier and defense grafts")
 	cb.minis.spawn(mini, e, e.tile_pos(), cb.ctx_new(81))
 	var m: Dictionary = cb.minis.list.back()
 	m.pos = p
@@ -111,7 +114,7 @@ func run(g, t) -> void:
 	t.check(not cb.minis.list.has(m) and not m.node.is_in_group("summons"), "mini death removes state and unsummons")
 	var picked: Dictionary = g.rl.compile_recipe("fire3{fire_hit:[golem3:golem_punch]}")
 	var picked_mini: Dictionary = picked.ops.filter(func(o): return o.family == "SummonGolem")[0]
-	t.check(picked_mini.slots.incoming.is_empty(), "picked punch mini does not gain unpicked armor")
+	t.check(picked_mini.slots.get("incoming", []).size() == 1 and picked_mini.slots.incoming[0].family == "ModifyIncomingDamage", "Mode B punch mini brings Golem G3 native stone skin (K-V4-09)")
 	var saved_locale: String = g.rl.locale_id
 	for lang in ["en", "tr"]:
 		g.rl.set_locale("res://scripts/locale/%s.json" % lang)
@@ -121,7 +124,7 @@ func run(g, t) -> void:
 	# The defense carrier's explicit 2s floor also covers the generic field family's 0.25s exception.
 	var field_program: Dictionary = g.rl.compile_recipe("golem3{stone_skin:[fire3:fire_trail]}")
 	var field: Dictionary = g.rl.walk(field_program.ops).filter(func(o): return o.family == "CreateGroundField")[0]
-	t.check(is_equal_approx(float(field.params.off_carrier), 2.0), "defense fields honor the two-second carrier floor")
+	t.check(not field.params.has("off_carrier"), "vNext: defense fields have no carrier cooldown")
 	# Both sides of contact use identical normal HP ratio, including table and map growth.
 	var scale_rows: Array = []
 	for map_index in [1, 2, 3]:

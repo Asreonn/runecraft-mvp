@@ -40,8 +40,42 @@ static func color(el: String, key: String) -> Color:
 	return c
 
 
+## Two existing palette keys for the carried element. Ice uses its cyan core;
+## water keeps its blue body and wind never borrows the near-white core.
+static func duo(el: String, crest := false) -> Color:
+	var keys: Array = {
+		"ice": ["mid", "core"], "water": ["body", "mid"],
+		"wind": ["body", "mid"], "physical": ["mid", "core"],
+		"impact": ["mid", "core"], "fire": ["body", "mid"],
+		"lava": ["body", "mid"]
+	}.get(el, ["body", "mid"])
+	return color(el, keys[1] if crest else keys[0])
+
+
 static func layers(el: String, key: String) -> Array:
 	return element(el).get(key, [])
+
+
+## Family overlay layers (hit / area / burst): shape by event family, colours from the element palette.
+static func family(kind: String) -> Array:
+	return data().get("families", {}).get(kind, [])
+
+
+## Toon flipbook registry (data/vfx_flipbooks_v1.json, built by tools/vfx_packs/build_flipbooks.py).
+static var _flip: Dictionary = {}
+static func flipbook(id: String) -> Dictionary:
+	if _flip.is_empty():
+		var parsed = JSON.parse_string(FileAccess.get_file_as_string("res://data/vfx_flipbooks_v1.json"))
+		_flip = parsed.get("books", {}) if parsed is Dictionary else {"_": {}}
+	return _flip.get(id, {})
+
+
+## The element's own flipbook layers for an event family ("hit" / "area" / "burst"): families.element_flip[el][kind],
+## falling back to families.element_flip["*"][kind]. One row per element, never per combination.
+static func element_flip(kind: String, el: String) -> Array:
+	var ef: Dictionary = data().get("families", {}).get("element_flip", {})
+	var row: Dictionary = ef.get(el, ef.get("*", {}))
+	return row.get(kind, ef.get("*", {}).get(kind, []))
 
 
 static func quality(name: String) -> Dictionary:

@@ -15,8 +15,10 @@ func _tests() -> void:
 		check(_execute({"kind":"build","rune":"electric","class":"volley"}),"native opening body")
 		check(_execute({"kind":"upgrade","tower":game.towers.back().tid}),"native G2 backbone")
 	var tower=game.towers[0]
-	var wrong: Dictionary={"tower":"trapper","rarity":"legendary","rolls":{"attack":1.2,"power":1.2,"range_add":1.0}}
-	var right: Dictionary=wrong.duplicate(true); right.tower="volley"
+	# VN3: towers are v2 bodies; the expert upgrades only the same body (merge at equal grade / swap to higher)
+	var other_body: String = "trapper" if tower.body_id != "trapper" else "hunter"
+	var wrong: Dictionary={"tower":other_body,"grade":5}
+	var right: Dictionary={"tower":tower.body_id,"grade":tower.body_grade}
 	check(_body_upgrade_target(wrong)==null,"expert rejects cross-class rarity replacement")
 	check(_body_upgrade_target(right)!=null,"expert accepts same-class socket/rarity upgrade")
 	profile="average"

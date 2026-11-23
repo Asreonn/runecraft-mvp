@@ -1,0 +1,1173 @@
+{
+ "version": 1,
+ "provisional": true,
+ "source": "docs/design/supporter/RuneCraft_Supporter_Sistemi_14_Kule_Uygulama_Plani.md §3; operator-based default projection (plan §3.4: `support_projection` or operator default). One generic table keyed by the ability's v4 operator; the rune catalogue stays data/rune_mechanics_v1.json (no second rune list).",
+ "roles": {
+  "attacker": {
+   "attacks": true,
+   "tr": "Saldırgan",
+   "en": "Attacker"
+  },
+  "supporter": {
+   "attacks": false,
+   "tr": "Destekçi",
+   "en": "Supporter"
+  }
+ },
+ "modes": [
+  "ally",
+  "enemy"
+ ],
+ "default_mode": "ally",
+ "refresh_s": 0.2,
+ "grade_potency": [
+  1.0,
+  1.15,
+  1.3,
+  1.45,
+  1.6
+ ],
+ "donor_grade_scale": [
+  0.6,
+  0.8,
+  1.0,
+  1.2,
+  1.4
+ ],
+ "base": {
+  "doc": "Main rune projection (depth 0): ally = the covered attacker's damage that already carries the rune's tags grows; enemy = covered enemies take more damage of those tags, with no history condition (plan §3.2).",
+  "ally_pct": [
+   0.1,
+   0.13,
+   0.16,
+   0.19,
+   0.22
+  ],
+  "enemy_pct": [
+   0.08,
+   0.1,
+   0.12,
+   0.14,
+   0.16
+  ]
+ },
+ "branch": {
+  "doc": "First grafts need the parent's eligibility: ally = the attacker produces the parent's tags; enemy = took parent-tag damage within window_s (data, plan §3.2 T).",
+  "window_s": 3.0
+ },
+ "grant": {
+  "doc": "0→1: an attacker without the family gets a light version of the donor ability's own op (counts capped, power scaled); `supporter_generated` provenance.",
+  "power": 0.5,
+  "count_keys": [
+   "hops",
+   "n",
+   "k",
+   "count",
+   "targets",
+   "shards"
+  ],
+  "count_cap": 1
+ },
+ "transform": {
+  "doc": "A deep graft under an extend/grant parent runs inside the parent family's event slot (the parent ability's slot), sharing a small part of that event's power; never an independent attack or a new crit roll.",
+  "share": 0.35,
+  "radius_mult": 0.6
+ },
+ "stack": {
+  "doc": "Stacking contract C: amp/vuln add per tag (capped); integer extensions add (capped); multiplicative extensions take the strongest; one grant / transform per family (strongest power wins); control goes through control_dur; jolt merges while the enemy is still stopped.",
+  "amp_cap": 0.8,
+  "vuln_cap": 0.6,
+  "add_cap": 2,
+  "slow_cap": 0.35,
+  "armor_cap": 0.3,
+  "heal_cap": 0.6,
+  "control_cap": 0.5,
+  "refund_cap_per_chain": 3
+ },
+ "jolt": {
+  "tr": "Sarsıntı",
+  "en": "Jolt",
+  "stop_s": 0.12,
+  "recover_s": 0.9,
+  "merge_below": 0.5,
+  "doc": "Plan §4: a micro stop, then speed eases back (smoothstep) to whatever the other effects allow over recover_s; stop length goes through combat.control_dur (resistance), Freeze/stun still win, repeated jolts merge while the enemy is mostly stopped."
+ },
+ "body_mechanics": {
+  "doc": "Integer extensions also reach the attacker body's own mechanic of the same kind (Ricochet bounces = ChainTransfer hops, Prism split = Fork k, Piercer line = Pierce n).",
+  "ChainTransfer.hops": "bounce",
+  "Fork.k": "split",
+  "Pierce.n": "pierce"
+ },
+ "operators": {
+  "InvokeNativeAttack": {
+   "tags": [
+    "$rune"
+   ],
+   "ally": {
+    "kind": "amp",
+    "tags": [
+     "$rune"
+    ],
+    "pct": 0.5,
+    "of_base": true
+   },
+   "enemy": {
+    "kind": "vuln",
+    "tags": [
+     "$rune"
+    ],
+    "pct": 0.5,
+    "of_base": true
+   }
+  },
+  "AddPeriodicPayload": {
+   "tags": [
+    "dot",
+    "$status"
+   ],
+   "ally": {
+    "kind": "extend",
+    "family": "$family",
+    "status": "$status",
+    "mult": {
+     "dur": 1.25
+    },
+    "grant": true
+   },
+   "enemy": {
+    "kind": "vuln",
+    "tags": [
+     "$status"
+    ],
+    "pct": 0.15
+   }
+  },
+  "CreateField": {
+   "tags": [
+    "field",
+    "$rune"
+   ],
+   "ally": {
+    "kind": "extend",
+    "family": "$family",
+    "mult": {
+     "dur": 1.2,
+     "r": 1.1
+    },
+    "grant": false
+   },
+   "enemy": {
+    "kind": "slow",
+    "pct": 0.08
+   }
+  },
+  "StationaryField": {
+   "tags": [
+    "field",
+    "$rune"
+   ],
+   "ally": {
+    "kind": "extend",
+    "family": "$family",
+    "mult": {
+     "dur": 1.2,
+     "r": 1.1
+    },
+    "grant": false
+   },
+   "enemy": {
+    "kind": "vuln",
+    "tags": [
+     "$rune"
+    ],
+    "pct": 0.12
+   }
+  },
+  "ShortFork": {
+   "tags": [
+    "fork"
+   ],
+   "ally": {
+    "kind": "extend",
+    "family": "$family",
+    "add": {
+     "k": 1
+    },
+    "grant": true
+   },
+   "enemy": {
+    "kind": "vuln",
+    "tags": [
+     "$rune"
+    ],
+    "pct": 0.1
+   }
+  },
+  "DualFork": {
+   "tags": [
+    "fork"
+   ],
+   "ally": {
+    "kind": "extend",
+    "family": "$family",
+    "add": {
+     "k": 1
+    },
+    "grant": true
+   },
+   "enemy": {
+    "kind": "vuln",
+    "tags": [
+     "$rune"
+    ],
+    "pct": 0.1
+   }
+  },
+  "AngleSplit": {
+   "tags": [
+    "fork"
+   ],
+   "ally": {
+    "kind": "extend",
+    "family": "$family",
+    "add": {
+     "k": 1
+    },
+    "grant": true
+   },
+   "enemy": {
+    "kind": "vuln",
+    "tags": [
+     "$rune"
+    ],
+    "pct": 0.1
+   }
+  },
+  "ExpandingRing": {
+   "tags": [
+    "ring",
+    "area"
+   ],
+   "ally": {
+    "kind": "extend",
+    "family": "$family",
+    "mult": {
+     "r": 1.15
+    },
+    "grant": false
+   },
+   "enemy": {
+    "kind": "vuln",
+    "tags": [
+     "$rune"
+    ],
+    "pct": 0.12
+   }
+  },
+  "DelayedRing": {
+   "tags": [
+    "ring",
+    "area"
+   ],
+   "ally": {
+    "kind": "extend",
+    "family": "$family",
+    "mult": {
+     "r": 1.15
+    },
+    "grant": false
+   },
+   "enemy": {
+    "kind": "jolt",
+    "cooldown_s": 2.5
+   }
+  },
+  "ApplySlow": {
+   "tags": [
+    "control",
+    "slow"
+   ],
+   "ally": {
+    "kind": "extend",
+    "family": "$family",
+    "status": "$status",
+    "mult": {
+     "dur": 1.2,
+     "pct": 1.1
+    },
+    "grant": true
+   },
+   "enemy": {
+    "kind": "slow",
+    "pct": 0.12
+   }
+  },
+  "CountControl": {
+   "tags": [
+    "control",
+    "freeze"
+   ],
+   "ally": {
+    "kind": "extend",
+    "family": "$family",
+    "status": "$status",
+    "add": {
+     "threshold": -1
+    },
+    "grant": true
+   },
+   "enemy": {
+    "kind": "control_taken",
+    "pct": 0.2
+   }
+  },
+  "CountDischarge": {
+   "tags": [
+    "control",
+    "charge"
+   ],
+   "ally": {
+    "kind": "extend",
+    "family": "$family",
+    "status": "$status",
+    "add": {
+     "max": -1
+    },
+    "grant": true
+   },
+   "enemy": {
+    "kind": "control_taken",
+    "pct": 0.15
+   }
+  },
+  "Stagger": {
+   "tags": [
+    "control",
+    "stun"
+   ],
+   "ally": {
+    "kind": "extend",
+    "family": "$family",
+    "status": "$status",
+    "mult": {
+     "dur": 1.25
+    },
+    "grant": true
+   },
+   "enemy": {
+    "kind": "jolt",
+    "cooldown_s": 2.5
+   }
+  },
+  "AccuracyDebuff": {
+   "tags": [
+    "control",
+    "blind"
+   ],
+   "ally": {
+    "kind": "extend",
+    "family": "$family",
+    "status": "$status",
+    "mult": {
+     "dur": 1.25
+    },
+    "grant": true
+   },
+   "enemy": {
+    "kind": "control_taken",
+    "pct": 0.1
+   }
+  },
+  "OnDeathFragments": {
+   "tags": [
+    "death",
+    "fragments"
+   ],
+   "ally": {
+    "kind": "extend",
+    "family": "SpawnFragments",
+    "add": {
+     "n": 1
+    },
+    "grant": false
+   },
+   "enemy": {
+    "kind": "vuln",
+    "tags": [
+     "$rune"
+    ],
+    "pct": 0.1
+   }
+  },
+  "BallisticFragments": {
+   "tags": [
+    "fragments"
+   ],
+   "ally": {
+    "kind": "extend",
+    "family": "$family",
+    "add": {
+     "n": 1
+    },
+    "grant": true
+   },
+   "enemy": {
+    "kind": "vuln",
+    "tags": [
+     "$rune"
+    ],
+    "pct": 0.1
+   }
+  },
+  "ImpactShards": {
+   "tags": [
+    "fragments"
+   ],
+   "ally": {
+    "kind": "extend",
+    "family": "$family",
+    "add": {
+     "n": 1
+    },
+    "grant": true
+   },
+   "enemy": {
+    "kind": "vuln",
+    "tags": [
+     "$rune"
+    ],
+    "pct": 0.1
+   }
+  },
+  "SerialChain": {
+   "tags": [
+    "bounce",
+    "chain"
+   ],
+   "ally": {
+    "kind": "extend",
+    "family": "$family",
+    "add": {
+     "hops": 1
+    },
+    "grant": true
+   },
+   "enemy": {
+    "kind": "hop_refund"
+   }
+  },
+  "TargetLinkGraph": {
+   "tags": [
+    "chain",
+    "link"
+   ],
+   "ally": {
+    "kind": "extend",
+    "family": "$family",
+    "status": "$status",
+    "mult": {
+     "link_range": 1.2,
+     "dur": 1.2
+    },
+    "grant": true
+   },
+   "enemy": {
+    "kind": "vuln",
+    "tags": [
+     "$rune"
+    ],
+    "pct": 0.12
+   }
+  },
+  "StackScaling": {
+   "tags": [
+    "dot",
+    "stacks"
+   ],
+   "ally": {
+    "kind": "status_patch",
+    "status": "$host_status",
+    "patch": {
+     "extra_max_stacks": 1
+    }
+   },
+   "enemy": {
+    "kind": "vuln",
+    "tags": [
+     "dot"
+    ],
+    "pct": 0.1
+   }
+  },
+  "HealDebuff": {
+   "tags": [
+    "dot",
+    "heal_cut"
+   ],
+   "ally": {
+    "kind": "status_patch",
+    "status": "$host_status",
+    "patch": {
+     "heal_supp": 0.1
+    }
+   },
+   "enemy": {
+    "kind": "heal_cut",
+    "pct": 0.25
+   }
+  },
+  "DeathStatusTransfer": {
+   "tags": [
+    "dot",
+    "death",
+    "spread"
+   ],
+   "ally": {
+    "kind": "status_patch",
+    "status": "$host_status",
+    "patch": {
+     "contagion_n": 1
+    }
+   },
+   "enemy": {
+    "kind": "vuln",
+    "tags": [
+     "$rune"
+    ],
+    "pct": 0.1
+   }
+  },
+  "RefreshPersist": {
+   "tags": [
+    "dot"
+   ],
+   "ally": {
+    "kind": "status_patch",
+    "status": "$host_status",
+    "patch": {
+     "persist": 0.15
+    }
+   },
+   "enemy": {
+    "kind": "vuln",
+    "tags": [
+     "dot"
+    ],
+    "pct": 0.08
+   }
+  },
+  "IntensityScaling": {
+   "tags": [
+    "dot",
+    "stacks"
+   ],
+   "ally": {
+    "kind": "status_patch",
+    "status": "$host_status",
+    "patch": {
+     "max_int": 1
+    }
+   },
+   "enemy": {
+    "kind": "vuln",
+    "tags": [
+     "$host_status"
+    ],
+    "pct": 0.12
+   }
+  },
+  "MovementRefresh": {
+   "tags": [
+    "dot",
+    "movement"
+   ],
+   "ally": {
+    "kind": "status_patch",
+    "status": "$host_status",
+    "patch": {
+     "wound_ext": 0.5
+    }
+   },
+   "enemy": {
+    "kind": "vuln",
+    "tags": [
+     "$host_status"
+    ],
+    "pct": 0.12
+   }
+  },
+  "CounterRupture": {
+   "tags": [
+    "dot",
+    "threshold"
+   ],
+   "ally": {
+    "kind": "status_patch",
+    "status": "$host_status",
+    "patch": {
+     "rupture": 0.25
+    }
+   },
+   "enemy": {
+    "kind": "vuln",
+    "tags": [
+     "$host_status"
+    ],
+    "pct": 0.12
+   }
+  },
+  "DeathMarkEcho": {
+   "tags": [
+    "mana",
+    "death"
+   ],
+   "ally": {
+    "kind": "status_patch",
+    "status": "$host_status",
+    "patch": {
+     "echo_n": 1
+    }
+   },
+   "enemy": {
+    "kind": "vuln",
+    "tags": [
+     "$rune"
+    ],
+    "pct": 0.08
+   }
+  },
+  "DeathResourceContribution": {
+   "tags": [
+    "mana",
+    "death"
+   ],
+   "ally": {
+    "kind": "status_patch",
+    "status": "$host_status",
+    "patch": {
+     "crystal_chance": 0.05
+    }
+   },
+   "enemy": {
+    "kind": "vuln",
+    "tags": [
+     "$rune"
+    ],
+    "pct": 0.08
+   }
+  },
+  "PrimeStatus": {
+   "tags": [
+    "mark",
+    "wet"
+   ],
+   "ally": {
+    "kind": "extend",
+    "family": "$family",
+    "status": "$status",
+    "mult": {
+     "prime_bonus": 1.2,
+     "dur": 1.2
+    },
+    "grant": true
+   },
+   "enemy": {
+    "kind": "vuln",
+    "tags": [
+     "$rune",
+     "electric"
+    ],
+    "pct": 0.1
+   }
+  },
+  "ForceMove": {
+   "tags": [
+    "movement",
+    "push"
+   ],
+   "ally": {
+    "kind": "extend",
+    "family": "$family",
+    "mult": {
+     "dist": 1.2
+    },
+    "grant": true
+   },
+   "enemy": {
+    "kind": "slow",
+    "pct": 0.08
+   }
+  },
+  "DelayedExactReplay": {
+   "tags": [
+    "replay"
+   ],
+   "ally": {
+    "kind": "extend",
+    "family": "$family",
+    "mult": {
+     "frac": 1.15
+    },
+    "grant": false
+   },
+   "enemy": {
+    "kind": "vuln",
+    "tags": [
+     "$rune"
+    ],
+    "pct": 0.1
+   }
+  },
+  "TravelingFanWave": {
+   "tags": [
+    "wave",
+    "area"
+   ],
+   "ally": {
+    "kind": "extend",
+    "family": "$family",
+    "mult": {
+     "length": 1.15
+    },
+    "grant": false
+   },
+   "enemy": {
+    "kind": "vuln",
+    "tags": [
+     "$rune"
+    ],
+    "pct": 0.1
+   }
+  },
+  "PropagatingWave": {
+   "tags": [
+    "wave",
+    "area"
+   ],
+   "ally": {
+    "kind": "extend",
+    "family": "$family",
+    "mult": {
+     "length": 1.15
+    },
+    "grant": false
+   },
+   "enemy": {
+    "kind": "vuln",
+    "tags": [
+     "$rune"
+    ],
+    "pct": 0.1
+   }
+  },
+  "ArmorDebuff": {
+   "tags": [
+    "armor",
+    "shred"
+   ],
+   "ally": {
+    "kind": "extend",
+    "family": "$family",
+    "status": "$status",
+    "mult": {
+     "pct": 1.2,
+     "dur": 1.2
+    },
+    "grant": true
+   },
+   "enemy": {
+    "kind": "armor_down",
+    "pct": 0.1
+   }
+  },
+  "LineDelivery": {
+   "tags": [
+    "line"
+   ],
+   "ally": {
+    "kind": "extend",
+    "family": "$family",
+    "mult": {
+     "length": 1.2
+    },
+    "grant": false
+   },
+   "enemy": {
+    "kind": "vuln",
+    "tags": [
+     "$rune"
+    ],
+    "pct": 0.1
+   }
+  },
+  "DirectionalPierce": {
+   "tags": [
+    "pierce"
+   ],
+   "ally": {
+    "kind": "extend",
+    "family": "$family",
+    "add": {
+     "n": 1
+    },
+    "grant": true
+   },
+   "enemy": {
+    "kind": "vuln",
+    "tags": [
+     "$rune"
+    ],
+    "pct": 0.1
+   }
+  },
+  "TeamVulnerability": {
+   "tags": [
+    "mark",
+    "lit"
+   ],
+   "ally": {
+    "kind": "extend",
+    "family": "$family",
+    "status": "$status",
+    "mult": {
+     "pct": 1.2,
+     "dur": 1.2
+    },
+    "grant": true
+   },
+   "enemy": {
+    "kind": "vuln",
+    "tags": [
+     "all"
+    ],
+    "pct": 0.06
+   }
+  },
+  "LinkedDamage": {
+   "tags": [
+    "link"
+   ],
+   "ally": {
+    "kind": "extend",
+    "family": "$family",
+    "mult": {
+     "pct": 1.2
+    },
+    "grant": false
+   },
+   "enemy": {
+    "kind": "vuln",
+    "tags": [
+     "$rune"
+    ],
+    "pct": 0.1
+   }
+  },
+  "PointImpactDisc": {
+   "tags": [
+    "area_impact",
+    "area"
+   ],
+   "ally": {
+    "kind": "extend",
+    "family": "$family",
+    "mult": {
+     "r": 1.2
+    },
+    "grant": true
+   },
+   "enemy": {
+    "kind": "jolt",
+    "cooldown_s": 2.5
+   }
+  },
+  "LocalSplash": {
+   "tags": [
+    "area_impact",
+    "area"
+   ],
+   "ally": {
+    "kind": "extend",
+    "family": "$family",
+    "mult": {
+     "r": 1.2
+    },
+    "grant": true
+   },
+   "enemy": {
+    "kind": "jolt",
+    "cooldown_s": 2.5
+   }
+  },
+  "GroundedShockwave": {
+   "tags": [
+    "area_impact",
+    "area"
+   ],
+   "ally": {
+    "kind": "extend",
+    "family": "$family",
+    "mult": {
+     "r": 1.2
+    },
+    "grant": true
+   },
+   "enemy": {
+    "kind": "jolt",
+    "cooldown_s": 2.5
+   }
+  },
+  "ScatteredImpacts": {
+   "tags": [
+    "area_impact",
+    "area"
+   ],
+   "ally": {
+    "kind": "extend",
+    "family": "$family",
+    "add": {
+     "n": 1
+    },
+    "grant": false
+   },
+   "enemy": {
+    "kind": "vuln",
+    "tags": [
+     "$rune"
+    ],
+    "pct": 0.1
+   }
+  },
+  "ParallelVolley": {
+   "tags": [
+    "volley"
+   ],
+   "ally": {
+    "kind": "extend",
+    "family": "$family",
+    "add": {
+     "n": 1
+    },
+    "grant": false
+   },
+   "enemy": {
+    "kind": "vuln",
+    "tags": [
+     "$rune"
+    ],
+    "pct": 0.1
+   }
+  },
+  "CadenceRamp": {
+   "tags": [
+    "summon",
+    "cadence"
+   ],
+   "ally": {
+    "kind": "speed",
+    "pct": 0.08
+   },
+   "enemy": {
+    "kind": "vuln",
+    "tags": [
+     "summon"
+    ],
+    "pct": 0.1
+   }
+  },
+  "DefensiveGuard": {
+   "tags": [
+    "summon",
+    "guard"
+   ],
+   "ally": {
+    "kind": "amp",
+    "tags": [
+     "summon"
+    ],
+    "pct": 0.12
+   },
+   "enemy": {
+    "kind": "slow",
+    "pct": 0.06
+   }
+  },
+  "AllyIntercept": {
+   "tags": [
+    "summon",
+    "intercept"
+   ],
+   "ally": {
+    "kind": "amp",
+    "tags": [
+     "summon"
+    ],
+    "pct": 0.1
+   },
+   "enemy": {
+    "kind": "slow",
+    "pct": 0.1
+   }
+  },
+  "OnKillOffspringEvent": {
+   "tags": [
+    "kill",
+    "spread"
+   ],
+   "ally": {
+    "kind": "extend",
+    "family": "$family",
+    "mult": {
+     "frac": 1.15
+    },
+    "grant": false
+   },
+   "enemy": {
+    "kind": "vuln",
+    "tags": [
+     "$rune"
+    ],
+    "pct": 0.1
+   }
+  },
+  "FocusTarget": {
+   "tags": [
+    "mark",
+    "focus"
+   ],
+   "ally": {
+    "kind": "extend",
+    "family": "$family",
+    "status": "$status",
+    "mult": {
+     "dur": 1.25
+    },
+    "grant": true
+   },
+   "enemy": {
+    "kind": "vuln",
+    "tags": [
+     "summon"
+    ],
+    "pct": 0.15
+   }
+  },
+  "RelayNetwork": {
+   "tags": [
+    "relay"
+   ],
+   "ally": {
+    "kind": "extend",
+    "family": "$family",
+    "mult": {
+     "range": 1.15
+    },
+    "grant": false
+   },
+   "enemy": {
+    "kind": "vuln",
+    "tags": [
+     "$rune"
+    ],
+    "pct": 0.1
+   }
+  },
+  "AllySupportAura": {
+   "tags": [
+    "summon",
+    "aura"
+   ],
+   "ally": {
+    "kind": "speed",
+    "pct": 0.08
+   },
+   "enemy": {
+    "kind": "vuln",
+    "tags": [
+     "summon"
+    ],
+    "pct": 0.1
+   }
+  },
+  "NextRealDamagePayout": {
+   "tags": [
+    "mana",
+    "mark"
+   ],
+   "ally": {
+    "kind": "extend",
+    "family": "$family",
+    "status": "$status",
+    "mult": {
+     "mana": 1.2
+    },
+    "grant": true
+   },
+   "enemy": {
+    "kind": "vuln",
+    "tags": [
+     "$rune"
+    ],
+    "pct": 0.08
+   }
+  },
+  "NearbyDamagePayout": {
+   "tags": [
+    "mana",
+    "mark"
+   ],
+   "ally": {
+    "kind": "extend",
+    "family": "$family",
+    "status": "$status",
+    "mult": {
+     "mark_pct": 1.2
+    },
+    "grant": true
+   },
+   "enemy": {
+    "kind": "vuln",
+    "tags": [
+     "all"
+    ],
+    "pct": 0.05
+   }
+  },
+  "PathGather": {
+   "tags": [
+    "route",
+    "movement"
+   ],
+   "ally": {
+    "kind": "extend",
+    "family": "$family",
+    "mult": {
+     "dist": 1.15
+    },
+    "grant": false
+   },
+   "enemy": {
+    "kind": "slow",
+    "pct": 0.06
+   }
+  },
+  "PathStream": {
+   "tags": [
+    "route",
+    "wave"
+   ],
+   "ally": {
+    "kind": "extend",
+    "family": "$family",
+    "mult": {
+     "length": 1.15
+    },
+    "grant": false
+   },
+   "enemy": {
+    "kind": "slow",
+    "pct": 0.06
+   }
+  }
+ }
+}

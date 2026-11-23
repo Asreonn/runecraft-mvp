@@ -1,0 +1,285 @@
+{
+ "doc": "functional v4 tower-like: idle part heights + rune float height (model units)",
+ "models": {
+  "hunter_g1": {
+   "idle_y": 1.92,
+   "rune_y": 2.0
+  },
+  "hunter_g2": {
+   "idle_y": 1.92,
+   "rune_y": 2.0
+  },
+  "hunter_g3": {
+   "idle_y": 2.24,
+   "rune_y": 2.32
+  },
+  "hunter_g4": {
+   "idle_y": 2.24,
+   "rune_y": 2.32
+  },
+  "hunter_g5": {
+   "idle_y": 2.4,
+   "rune_y": 2.48
+  },
+  "ricochet_g1": {
+   "idle_y": 1.44,
+   "rune_y": 1.84
+  },
+  "ricochet_g2": {
+   "idle_y": 1.44,
+   "rune_y": 1.84
+  },
+  "ricochet_g3": {
+   "idle_y": 1.76,
+   "rune_y": 2.16
+  },
+  "ricochet_g4": {
+   "idle_y": 1.76,
+   "rune_y": 2.16
+  },
+  "ricochet_g5": {
+   "idle_y": 1.76,
+   "rune_y": 2.16
+  },
+  "prism_g1": {
+   "idle_y": 1.12,
+   "rune_y": 2.64
+  },
+  "prism_g2": {
+   "idle_y": 1.12,
+   "rune_y": 2.64
+  },
+  "prism_g3": {
+   "idle_y": 1.28,
+   "rune_y": 2.96
+  },
+  "prism_g4": {
+   "idle_y": 1.28,
+   "rune_y": 2.96
+  },
+  "prism_g5": {
+   "idle_y": 1.28,
+   "rune_y": 3.12
+  },
+  "bell_g1": {
+   "idle_y": 1.44,
+   "rune_y": 2.0
+  },
+  "bell_g2": {
+   "idle_y": 1.44,
+   "rune_y": 2.0
+  },
+  "bell_g3": {
+   "idle_y": 1.76,
+   "rune_y": 2.32
+  },
+  "bell_g4": {
+   "idle_y": 1.76,
+   "rune_y": 2.32
+  },
+  "bell_g5": {
+   "idle_y": 1.92,
+   "rune_y": 2.48
+  },
+  "piercer_g1": {
+   "idle_y": 1.76,
+   "rune_y": 2.16
+  },
+  "piercer_g2": {
+   "idle_y": 1.76,
+   "rune_y": 2.16
+  },
+  "piercer_g3": {
+   "idle_y": 2.08,
+   "rune_y": 2.48
+  },
+  "piercer_g4": {
+   "idle_y": 2.08,
+   "rune_y": 2.48
+  },
+  "piercer_g5": {
+   "idle_y": 2.24,
+   "rune_y": 2.64
+  },
+  "marker_g1": {
+   "idle_y": 1.6,
+   "rune_y": 2.0
+  },
+  "marker_g2": {
+   "idle_y": 1.6,
+   "rune_y": 2.0
+  },
+  "marker_g3": {
+   "idle_y": 1.92,
+   "rune_y": 2.32
+  },
+  "marker_g4": {
+   "idle_y": 1.92,
+   "rune_y": 2.32
+  },
+  "marker_g5": {
+   "idle_y": 1.92,
+   "rune_y": 2.32
+  },
+  "resonance_g1": {
+   "idle_y": 0.64,
+   "rune_y": 1.2
+  },
+  "resonance_g2": {
+   "idle_y": 0.64,
+   "rune_y": 1.2
+  },
+  "resonance_g3": {
+   "idle_y": 0.8,
+   "rune_y": 1.36
+  },
+  "resonance_g4": {
+   "idle_y": 0.8,
+   "rune_y": 1.36
+  },
+  "resonance_g5": {
+   "idle_y": 0.96,
+   "rune_y": 1.52
+  },
+  "harvest_g1": {
+   "idle_y": 1.12,
+   "rune_y": 1.36
+  },
+  "harvest_g2": {
+   "idle_y": 1.12,
+   "rune_y": 1.36
+  },
+  "harvest_g3": {
+   "idle_y": 1.12,
+   "rune_y": 1.36
+  },
+  "harvest_g4": {
+   "idle_y": 1.12,
+   "rune_y": 1.36
+  },
+  "harvest_g5": {
+   "idle_y": 1.12,
+   "rune_y": 1.36
+  },
+  "trapper_g1": {
+   "idle_y": 1.12,
+   "rune_y": 1.2
+  },
+  "trapper_g2": {
+   "idle_y": 1.12,
+   "rune_y": 1.2
+  },
+  "trapper_g3": {
+   "idle_y": 1.12,
+   "rune_y": 1.2
+  },
+  "trapper_g4": {
+   "idle_y": 1.12,
+   "rune_y": 1.2
+  },
+  "trapper_g5": {
+   "idle_y": 1.12,
+   "rune_y": 1.2
+  },
+  "sentinel_g1": {
+   "idle_y": 0.64,
+   "rune_y": 1.2
+  },
+  "sentinel_g2": {
+   "idle_y": 0.8,
+   "rune_y": 1.36
+  },
+  "sentinel_g3": {
+   "idle_y": 0.8,
+   "rune_y": 1.36
+  },
+  "sentinel_g4": {
+   "idle_y": 0.8,
+   "rune_y": 1.36
+  },
+  "sentinel_g5": {
+   "idle_y": 0.8,
+   "rune_y": 1.36
+  },
+  "rhythm_g1": {
+   "idle_y": 0.64,
+   "rune_y": 1.52
+  },
+  "rhythm_g2": {
+   "idle_y": 0.64,
+   "rune_y": 1.52
+  },
+  "rhythm_g3": {
+   "idle_y": 0.8,
+   "rune_y": 1.68
+  },
+  "rhythm_g4": {
+   "idle_y": 0.8,
+   "rune_y": 1.68
+  },
+  "rhythm_g5": {
+   "idle_y": 0.96,
+   "rune_y": 2.0
+  },
+  "current_g1": {
+   "idle_y": 0.96,
+   "rune_y": 1.2
+  },
+  "current_g2": {
+   "idle_y": 0.96,
+   "rune_y": 1.2
+  },
+  "current_g3": {
+   "idle_y": 0.96,
+   "rune_y": 1.2
+  },
+  "current_g4": {
+   "idle_y": 0.96,
+   "rune_y": 1.2
+  },
+  "current_g5": {
+   "idle_y": 0.96,
+   "rune_y": 1.2
+  },
+  "disruptor_g1": {
+   "idle_y": 1.28,
+   "rune_y": 1.68
+  },
+  "disruptor_g2": {
+   "idle_y": 1.28,
+   "rune_y": 1.68
+  },
+  "disruptor_g3": {
+   "idle_y": 1.44,
+   "rune_y": 1.84
+  },
+  "disruptor_g4": {
+   "idle_y": 1.44,
+   "rune_y": 1.84
+  },
+  "disruptor_g5": {
+   "idle_y": 1.44,
+   "rune_y": 1.84
+  },
+  "executioner_g1": {
+   "idle_y": 1.28,
+   "rune_y": 2.0
+  },
+  "executioner_g2": {
+   "idle_y": 1.28,
+   "rune_y": 2.0
+  },
+  "executioner_g3": {
+   "idle_y": 1.44,
+   "rune_y": 2.16
+  },
+  "executioner_g4": {
+   "idle_y": 1.44,
+   "rune_y": 2.16
+  },
+  "executioner_g5": {
+   "idle_y": 1.6,
+   "rune_y": 2.32
+  }
+ }
+}

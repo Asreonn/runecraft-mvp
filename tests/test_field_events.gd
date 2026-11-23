@@ -93,10 +93,11 @@ func run(game, t) -> void:
 
 	_reset(cb)
 	e = _enemy(game)
-	var capped: Dictionary = cb.ctx_new(906, int(cb.BUD.max_generation_hard))
+	# vNext: generations no longer cap events (lineage does); a deep-generation field still delivers its enter event.
+	var capped: Dictionary = cb.ctx_new(906, 50)
 	cb.make_field(e.tile_pos(), _op(payload), capped)
 	cb.update_fields(0.0)
-	t.check(e.hp == 1000000.0 and cb.field_event_counts.get("field_enter", 0) == 1, "M09 event child obeys generation hard cap while observing membership")
+	t.check(e.hp < 1000000.0 and cb.field_event_counts.get("field_enter", 0) == 1, "vNext: a deep-generation field event still runs (no generation cap)")
 
 	_reset(cb)
 	e = _enemy(game)
@@ -109,16 +110,16 @@ func run(game, t) -> void:
 	t.check(e.hp == 1000000.0, "M09 legacy fields without new slots gain no payload")
 
 	_reset(cb)
-	var capacity: int = int(cb.BUD.applications_per_root_event)
+	var capacity: int = 18                          # vNext: no shared application budget; every member is reached
 	var crowd: Array = []
-	for i in capacity + 2:
+	for i in capacity:
 		crowd.append(_enemy(game))
 	cb.make_field(crowd[0].tile_pos(), _op(payload), cb.ctx_new(908))
 	var damaged := 0
 	for actor in crowd:
 		if actor.hp < 1000000.0:
 			damaged += 1
-	t.check(damaged == capacity and cb.field_event_counts.get("field_enter", 0) == capacity + 2, "M09 batch shares budget but records every member", str(damaged))
+	t.check(damaged == capacity and cb.field_event_counts.get("field_enter", 0) == capacity, "vNext: a field batch reaches and records every member", str(damaged))
 
 	# Creating another field from a callback cannot mint a fresh root budget.
 	_reset(cb)
@@ -167,12 +168,12 @@ func run(game, t) -> void:
 	e = _enemy(game)
 	cb.make_field(e.tile_pos(), _op([], ["field_replaced"]), cb.ctx_new(912))
 	var evicted: Dictionary = cb.fields[0]
-	for i in int(cb.BUD.fields_per_tower):
+	for i in 12:
 		var replacement := _op([])
 		replacement.params.kind = "m09_cap_" + str(i)
 		cb.make_field(e.tile_pos(), replacement, cb.ctx_new(912))
-	t.check(cb.fields.size() == int(cb.BUD.fields_per_tower) and cb.field_event_counts.get("field_exit.field_replaced", 0) == 1, "M09 actual tower field cap emits replacement exit")
-	t.check(evicted.members.is_empty() and evicted.reentry.is_empty(), "M09 evicted field releases member and cooldown state")
+	t.check(cb.fields.size() == 13 and cb.field_event_counts.get("field_exit.field_replaced", 0) == 0, "vNext: no per-tower field cap, nothing is replaced")
+	t.check(cb.fields.has(evicted), "vNext: the first field still exists")
 
 	for freed in [false, true]:
 		_reset(cb)

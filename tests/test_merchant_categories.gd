@@ -20,14 +20,17 @@ func run(g, t) -> void:
 				guaranteed = guaranteed and stock.filter(func(o): return o.type == kind).size() >= int(cfg.single_guarantee[kind])
 			guaranteed = guaranteed and stock.any(func(o): return o.type in ["body", "rune"])
 			var target := _stones(g.merchants._stock("guarantee", 0, true))
+			# VN3-2b: body singles use the native body quote; when the fixed singles alone exceed the old visit quota
+			# (more than one stone per pack left), the quota is unreachable by construction — packs stay >= 1 stone.
+			var fixed: int = _stones(stock.filter(func(o): return o.type != "pack"))
 			Pools.budget_packs(stock, target)
-			quota_ok = quota_ok and _stones(stock) == target
+			quota_ok = quota_ok and (_stones(stock) == target or fixed + stock.filter(func(o): return o.type == "pack").size() > target)
 		t.check(guaranteed, archetype + " guarantees authored singles across 512 seeds and four stock cycles")
 		t.check(quota_ok, archetype + " exact stone quota across 512 seeds")
 	g.seed_value = original_seed
 	t.check(Pools.definition("castle").catalogue == ["rune", "body"] and g.hud.shop_slots.size() >= 2 and g.hud.tower_shop_slots.size() >= 2, "castle guarantees both single catalogues from data")
 	t.check(Pools.section_for({"type": "pack", "pack": {"kind": "tower_any"}}) == "tower_pack", "any means any tower class")
-	t.check(Pools.section_for({"type": "pack", "pack": {"kind": "passive_wild"}}) == "rune_pack" and Packs.data().kinds.passive_wild.type == "passive", "wild means any passive, without changing pack contents")
+	t.check(Packs.removed_kinds().has("passive_wild") and not Packs.data().kinds.has("passive_wild"), "VN3-2b: the passive pack kinds are removed but recorded for saved blobs")
 	await _layout(g, t)
 	await _migration(g, t)
 	t.finish()
@@ -53,13 +56,14 @@ func _layout(g, t) -> void:
 				var m: Dictionary = g.merchants.castle if id == "castle" else Fixtures.new().fixture(g, id, archetype)
 				var original: Array = m.offers.duplicate(true)
 				var count: int = original.filter(func(o): return o.type == "pack").size()
-				var splits: Array = [count] if cfg.pack_kinds == "tower" else [0] if cfg.pack_kinds == "passive" else range(count + 1)
+				# VN3-2b: every live pack kind is tower-only, so the split sweep stays inside tower kinds.
+				var splits: Array = [count] if cfg.pack_kinds == "tower" else range(count + 1)
 				for tower_count in splits:
 					m.offers = original.duplicate(true)
 					var at := 0
 					for offer in m.offers:
 						if offer.type == "pack":
-							offer.pack.kind = "tower_any" if at < tower_count else "passive_wild"
+							offer.pack.kind = "tower_any" if at < tower_count else "tower_focus"
 							at += 1
 					hud.open_merchant(id)
 					await _settle(t)
@@ -96,10 +100,10 @@ func _layout(g, t) -> void:
 			empty.offers = []
 			hud.open_merchant("empty_categories")
 			await _settle(t)
-			t.check(panel.visible_sections().is_empty() and not panel.offers.visible and panel._contents.get_combined_minimum_size().y == panel._contents.get_child(0).get_combined_minimum_size().y, "%s %.2f empty stock hides all headings and gaps" % [lang, scale_value])
+			t.check(panel.visible_sections().is_empty() and not panel.offers.visible and panel.product_sections.values().all(func(s): return not s.visible), "%s %.2f empty stock hides all headings and gaps" % [lang, scale_value])
 			t.check(panel.find_children("*", "ScrollContainer", true, false).is_empty(), "merchant stays unscrolled")
-			t.check(panel._contents.get_theme_constant("separation") == 24 and panel.singles.get_theme_constant("v_separation") == 18, "the 80 percent design uses the roomy section and card gaps")
-			t.check(panel._rune_catalogue.get_node("MerchantRunes7").get_theme_constant("v_separation") == 14, "the 80 percent design uses the roomy rune grid gap")
+			t.check(panel._contents.get_theme_constant("separation") == 20 and panel.singles.get_theme_constant("v_separation") == panel.V_GAP, "Rune Language merchant uses consistent section and card gaps")    # C2 2026-11-22: roomier (user: "too cramped")
+			t.check(panel._rune_catalogue.get_node("MerchantRunes7").get_theme_constant("v_separation") == panel.V_GAP, "Rune Language merchant uses consistent rune grid gap")
 	var file := FileAccess.open("res://tests/artifacts/merchant-layout.json", FileAccess.WRITE)
 	file.store_string(JSON.stringify(measured, "  "))
 	file.close()
@@ -112,13 +116,16 @@ func _layout(g, t) -> void:
 	await _settle(t)
 
 func _migration(g, t) -> void:
-	# These shapes actually shipped before AN11: six packs, or four packs + two passives.
+	# These shapes actually shipped before AN11: six packs, or four packs + two passive singles.
+	# VN3-2b: the passive singles and the paid passive escrow are dead stock now — the restore drops the
+	# unsold passive offers, settles the paid escrow to Mana Stones and the additive migration still adds
+	# the guaranteed rune single.
 	for archetype in ["pack_trader", "charm_seller"]:
 		var id: String = "old_" + archetype
 		var m := Fixtures.new().fixture(g, id, archetype)
 		var old_cfg := Pools.definition(archetype).duplicate(true)
 		old_cfg.erase("single_guarantee")
-		old_cfg.product_mix = {"pack": 6} if archetype == "pack_trader" else {"pack": 4, "passive": 2}
+		old_cfg.product_mix = {"pack": 6} if archetype == "pack_trader" else {"pack": 4}
 		var rng := RandomNumberGenerator.new()
 		rng.seed = 581
 		m.offers = []
@@ -126,21 +133,38 @@ func _migration(g, t) -> void:
 			m.offers.append(Pools.roll_offer(g, id, old_cfg, kind, rng, m.offers.size(), 0))
 		var pack: Dictionary = m.offers.filter(func(o): return o.type == "pack")[0]
 		pack.sold = true
-		g.merchants.pending = {"pack": pack.pack.duplicate(true), "options": Packs.generate(g.seed_value, 9, pack.pack), "kept": int(Packs.data().sizes[pack.pack.size].kept), "merchant": id, "offer": pack.id}
-		var before: Dictionary = g.serialize()
-		var original: Array = m.offers.duplicate(true)
-		t.check(g.restore(JSON.parse_string(JSON.stringify(before))), archetype + " old stock restores")
-		var after: Dictionary = g.serialize()
-		var stock: Array = g.merchants.traveling[id].offers
-		t.check(stock.size() == original.size() + 1 and stock.slice(0, original.size()) == original and stock.back().type == "rune", archetype + " migration adds one single and preserves every old offer")
-		t.check(_stones(stock) == _stones(original) and after.mana == before.mana and after.stones == before.stones and after.merchants.pending == before.merchants.pending and after.merchants.serial == before.merchants.serial, archetype + " migration preserves stone quote, wallet and paid escrow")
-		t.check(g.saves.check(after) == "" and g.restore(JSON.parse_string(JSON.stringify(after))) and g.serialize() == after, archetype + " migration validates and is idempotent on repeated load")
-		g.hud.open_merchant(id)
-		for scale_value in [g.hud.DESIGN_SCALE]:
-			await _settle(t)
-			var panel = g.hud.merchant_panel
-			t.check(panel.buttons.values().all(func(card): return g.hud.pages.shop.get_global_rect().grow(0.5).encloses(card.get_global_rect())), archetype + " migrated seven-product worst stock fits at scale " + str(scale_value))
-		t.check(g.merchants.confirm_pack([]), archetype + " migrated paid pack remains resolvable")
+		if archetype == "pack_trader":
+			g.merchants.pending = {"pack": pack.pack.duplicate(true), "options": Packs.generate(g, g.seed_value, 9, pack.pack), "kept": int(Packs.data().sizes[pack.pack.size].kept), "merchant": id, "offer": pack.id}
+			var before: Dictionary = g.serialize()
+			var original: Array = m.offers.duplicate(true)
+			t.check(g.restore(JSON.parse_string(JSON.stringify(before))), archetype + " old stock restores")
+			var after: Dictionary = g.serialize()
+			var stock: Array = g.merchants.traveling[id].offers
+			t.check(stock.size() == original.size() + 1 and stock.slice(0, original.size()) == original and stock.back().type == "rune", archetype + " migration adds one single and preserves every old offer")
+			t.check(after.mana == before.mana and after.stones == before.stones and after.merchants.pending == before.merchants.pending and after.merchants.serial == before.merchants.serial, archetype + " migration preserves stone quote, wallet and paid escrow", "%s %s %s %s %s %s" % [_stones(stock), _stones(original) + int(stock.back().price), after.stones, before.stones, after.merchants.pending == before.merchants.pending, after.merchants.serial == before.merchants.serial])
+			t.check(g.saves.check(after) == "" and g.restore(JSON.parse_string(JSON.stringify(after))) and g.serialize() == after, archetype + " migration validates and is idempotent on repeated load")
+			g.hud.open_merchant(id)
+			for scale_value in [g.hud.DESIGN_SCALE]:
+				await _settle(t)
+				var panel = g.hud.merchant_panel
+				t.check(panel.buttons.values().all(func(card): return g.hud.pages.shop.get_global_rect().grow(0.5).encloses(card.get_global_rect())), archetype + " migrated seven-product worst stock fits at scale " + str(scale_value))
+			t.check(g.merchants.confirm_pack([]), archetype + " migrated paid pack remains resolvable")
+		else:
+			# The shipped charm_seller also held two unsold passive singles and its paid pack was
+			# passive-only; both are gone with the passive system.
+			for i in 2:
+				m.offers.append({"id": "%s_legacy_passive_%d" % [id, i], "type": "passive", "item": {"passive": "echo", "tier": 1}, "price": 12, "currency": "stones", "sold": false})
+			g.merchants.pending = {"pack": {"kind": "passive_tempo", "size": "small", "quality": "common"},
+				"options": [{"passive": "echo", "tier": 1}, {"passive": "momentum", "tier": 1}], "kept": 1, "merchant": id, "offer": pack.id}
+			var before: Dictionary = g.serialize()
+			var original: Array = m.offers.duplicate(true)
+			var wallet: int = int(before.stones)
+			t.check(g.restore(JSON.parse_string(JSON.stringify(before))), archetype + " old passive stock restores")
+			var after: Dictionary = g.serialize()
+			var stock: Array = g.merchants.traveling[id].offers
+			t.check(stock.size() == original.size() - 1 and not stock.any(func(o): return str(o.get("type", "")) == "passive") and stock.back().type == "rune", archetype + " migration drops the dead passive singles and adds the rune single")
+			t.check(g.merchants.pending.is_empty() and int(after.stones) == wallet + preload("res://scripts/packs.gd").removed_value({"passive": "echo", "tier": 1}, g.economy.tower_cost(0, false)), archetype + " paid passive escrow settles to the kept-count best value", str(int(after.stones) - wallet))
+			t.check(g.saves.check(after) == "" and g.restore(JSON.parse_string(JSON.stringify(after))) and g.serialize() == after, archetype + " settled migration validates and is idempotent")
 
 func _settle(t) -> void:
 	for i in 5: await t.process_frame

@@ -1268,3 +1268,954 @@ kez çalışır; `combat.gd` değişmedi; durum/kalkan/aura/destek/doğuş/kale 
 + 0,03 içinde kalır; tek hedef **vuruş** geri bildirimi çizili gövde × 1,75 + 0,03'e kadar büyüyebilir
 (`budget.target_extent_scale`; 1,0 eski sıkı sınırdır). Eski "AN10 öncesi tabandan küçük" kontrolü ×1,0 gövdeyi
 ölçtüğü için kaldırıldı. Python referansı etkilenmez (VFX yalnız Godot'tadır).
+
+### BE / M01, M06, M07 — meteor ve tetik sıklığı (09 Kasım, c2 görev kopyası)
+
+**Kullanıcının istediği genel denge kuralı uygulandı; katsayı kalibrasyonu provisional.**
+`coefficients.graft_event_power.mode = all_payload`, mevcut `carriers.*.coef` değerini
+yalnız anlık Damage yerine bütün aşı yükünün mevcut damage/control sınıfı sayılarına bir kez uygular.
+Alanların native hasarı, çağrı saldırıları, DoT, kontrol gücü ve yayıcı power/frac aynı yolu kullanır.
+Bu, mevcut taşıyıcı katsayılarını beklenen tetik sıklığı ağırlığı olarak seçen modeldir;
+dinamik `1/sqrt(gerçekleşen sekme)` hesabı değildir. Örneğin RETARGET 0,6,
+DOT_TICK 0,45, FIELD 0,3; ters kareleri 2,78 / 4,94 / 11,11 beklenen olay ağırlığına denktir.
+Bu sayılar yeni ölçülmüş tetik tahminleri veya kesin denge onayı değildir. Ana rünlerin sayıları,
+grade büyümesi, adet/süre/yarıçap, derinlik/genişlik ve mevcut ICD değerleri değiştirilmedi.
+Seçim önizlemesi gerçek alıcı tarif üzerinden grade/genişlik/kutsama dahil derlenir; yeni açıklama metni yoktur.
+
+**M06 bulgusu:** beş elektrik sekmesinde bir mini meteor çağrısı + dört node ICD reddi;
+Meteor G3 ICD'si 3×2=6 sn. Karar 16'daki düğüm başına tek aktif çağrı ve ICD korunur.
+Her sekmede ayrı meteor aktörü üretmek bu kuralın ayrıca değiştirilmesini gerektirir;
+bu görev bunu gizlice kaldırmaz. Seçili çağrının ayrıca mevcut anlık graft yükü vardır
+(`picked_plus_hit`); çağrı kapalıyken bu yükün çalışması mevcut crafting sözleşmesidir.
+Bütçe yokken çağrı üretimi, kota reddinde boşa ICD tüketimi ve gecikmeli çağrıda olay gücünün
+kaybolması düzeltildi. Mini, tetikleyici `ctx.power` değerini saklar; Godot pace ve sekme
+düşüşü artık gecikmeli saldırıda da korunur. Rün/owner temizlenince eski meteor/lav geri çağrısı hasar vermez.
+Hedefsiz çağrı da bir uygulama öder; kota reddi kabul edilmiş aşı sayılmaz.
+
+**M01 yalnız görüntü:** `meteor_rock_v2` yeni VOX/GLB ve hash makbuzudur; eski kaynaklar durur.
+Kayanın 12³ voxel şekli, paleti ve 0,04 ölçeği korunur; kuyruk işleminin örttüğü taş geri kazanılır.
+Kuyruk bağımsız ateş şeridi + mevcut ortak parçacık batch'idir (`vfx_styles_v1.movers.meteor`).
+Uçuş süresi/varış callback'i değişmez. GPU/kullanıcı görünüş kabulü Claude'a aittir.
+
+Godot/Python aynı derleyici ve çağrı gücü/bütçe kurallarını kullanır. Mevcut bilinçli farklar sürer:
+Godot hücre/rota/şerit hedeflemesi ve runtime pace; Python 1B sürekli hedefleme ve pace'siz referans.
+Python owner temizleme API'si test içindir; normal referans kuleleri rün sökmez/satılmaz.
+Save v10 ve eşya/para biçimi değişmez; aktif çağrılar zaten kaydedilmez.
+Ölçüm kapsamı ve GPU kontrol listesi: `research/meteor_graft/README.md`.
+
+## Rune Kit vNext — mekanik motoru, denge modeli, Geliştirici Modu (09 Kasım, Claude)
+
+**Kullanıcı kararı (iki belge: `RUNECRAFT_RUNE_KIT_VNEXT.md`, `RUNECRAFT_ONE_SHOT_OVERHAUL_PROMPT.md`); uygulandı.
+Bu bölüm daha eski graft/denge kararlarının (karar 16 mini çağrı, taşıyıcı dışı ICD, M07 olay ağırlığı, genişlik/derinlik
+çarpanları, bütçe/kuşak/alan sınırları) önüne geçer.** Ayrıntı ve ölçümler: `docs/RUNE_VNEXT_IMPLEMENTATION_REPORT.md`.
+
+- **65 yetenek veri olarak:** 13 rün × G1–G5, her grade ayrı fiil (`runes.*.abilities[].vnext`, `graft`). Kaynak
+  `tools/vnext/build_spec.py` (bütçe tabloları + tanımlar) → tek mekanik dosyası `data/rune_mechanics_v1.json`
+  (`version 2`, `coefficients.model = "vnext"`, yeni `vnext` bölümü). Dosya adı geriye uyumluluk için korundu.
+- **Aşı = seçilmiş fiil + alt ağaç.** `graft.mode = add` yeni etki ekler (element `@element` ile ev sahibinden);
+  `transform` ev sahibinin mevcut DoT/işaret durumunu değiştirir (Yığılma, Yoğunluk, Bulaşma, Dirençli Toksin, İyileşme
+  Baskısı, Açık Yara, Yırtılma, Mana Yankısı, Kristalleşme). Ev sahibinde durum yoksa `imprint` (3 sn, hasarsız taşıyıcı;
+  sahibinin o hedefe hasarı yığın/yoğunluk başına +%8) ya da mana için küçük işaret oluşur. `summon_patch`: ev sahibinde
+  aynı tür çağrı varsa (golem/volkan/kovan) mekanik o çağrıya eklenir. Seçimsiz eski verici, açık her yeteneğini ayrı
+  seçim gibi taşır (eski paket; kayıtlar bozulmaz). Rün çifti kodu yok.
+- **Güç modeli (tek yer):** her aşı düğümü için derlemede N (ev sahibi yuvasının 6 sn tetik hızı × fiilin temas sayısı) ve
+  N0 (aynı fiilin doğal bağlamı) hesaplanır; R = max(1, N/N0); temas başına hasar × R^-0,45 × 0,9^(d−1) × Q,
+  Q = 1 + 0,15·max(0, kök grade − verici grade) (BA18 ev sahibi grade terimi Q'ya taşındı); ekonomi R^-0,70. Çalışırken
+  düğümün son 6 sn'deki gerçek temasları projeksiyonu aşarsa ek (R_gerçek/R_proj)^-0,45 uygulanır; planlanmış
+  patlamalar (meteor) planlandığı anda sayılır. Sayı, süre, yarıçap, çağrı ömrü hiç ölçeklenmez. Dönüştürücü yığınlama
+  F = (yeni tavan/eski)/hızlanma ise ev sahibi dps × F^-0,45 (spec örneği: Yanma+Yığılma 4,15b → 2,19b).
+- **Kaldırılan oyun sınırları:** kök olay başına 16 uygulama, kule başına 8 alan, yayılım kuşağı tavanı, taşıyıcı dışı
+  ICD/×0,5, mini çağrı ICD/×0,5 güç/×0,5 ömür/tek top/tek böcek/slam yok, meteor ×2 periyot, kovan üreme tavanı (2),
+  durumun yalnız ilk tikte yayılması, sersemletme ICD'si. `budgets.*` anahtarları çalışma zamanında sınırsız değere
+  çekilir (eserler ve alan üyeliği aynı API'yi kullanmaya devam eder). Döngü önleme = **soy (lineage)**: tetikleyici düğüm
+  kendi soyunda yeniden çalışmaz; doğal sonraki olaylar (tik, birim saldırısı, alan tiki, ölüm) yeni soy başlatır.
+  Aynı kaynağın aynı hücredeki alanı aynı mantıksal alan sayılır (yenilenir, `field.merged` sayılır).
+- **Durum motoru:** yanma/zehir/kanama/imprint tek genel kayıt: yığın başına zamanlayıcı, tavan + `extra_max_stacks`,
+  yığın başına tik hızlanması (`accel`), tavanda: tek yığın yenilenir / `persist` en eskiyi yeniler / yoksa harcanır;
+  yoğunluk ayrı eksen (`int`, tik ya da karo başına); eşik/yırtılma/bulaşma/yara uzatma parametre. Tik yaşlanmadan önce
+  atılır (4 sn yanma = 4 tik). Ölüm atfı: öldüren tik ya da öldüren olayın uyguladığı durum (`source_effect`).
+- **Kontrol doygunluğu:** donma/sersemletme/tutma hedefte direnç biriktirir (`vnext.control`); olay asla reddedilmez.
+- **Yeni aileler:** Fork, Line, Wave, Ring, Replay, Volley, Relay, MeteorFall, Aura (yayıcı), OnDeath, OnKill, Link, Guard
+  (yük); her yayıcıda `every`/`every_scope` sayacı, `scale`, `native`. Gecikmeli oyun olayları `combat.schedule` ile
+  simülasyon zamanında; VFX yalnız görüntü (meteor görsel bütçesi 48, birim modeli bütçesi 160 — üstü mantıkta tam).
+- **Doğal yerel ölçek:** DoT tik alt olayları artık kulenin olay gücüyle (`pace.hit_damage` × sınıf) çalışır; tikin kendi
+  hasarı değişmedi (tik dalına aşılanan meteor, isabete aşılananla aynı güçte vurur).
+- **Kayıt v11:** biçim aynı; v1–v10 yüklenir, `vnext_migration` raporu ve oyuncu mesajı; diskten yüklenen eski kayıt bir
+  kez `*.pre_v11.json` olarak yedeklenir.
+- **Geliştirici Modu:** Ayarlar → Geliştirici Modu (yerel tercih) → Geliştirici Test Haritası (`scripts/dev/`,
+  `ui/dev_lab.gd`). Kampanya dalga arasında park edilir (bellek + `user://runecraft_dev_parked_run.json`), çıkışta
+  aynen geri gelir; harita sandbox, sınırsız cüzdan, kayıt kapalı. Dalga laboratuvarı gerçek `wave_schedule`/`wave_hp`
+  ile "Map M / Camp C / Wave N" üretir. Geliştirici araç metinleri yalnız İngilizce ve `ui/dev_lab.gd` içinde merkezi.
+- **Python:** derleyici ikizi tam (eşleşme 2.683 + 204 + 29 tarif). `sim.py` çalışma zamanı portu ayrı (agy, Claude
+  inceler); kalan farklar raporda.
+- **Bilinen açıklar:** 18 yeni yeteneğin kendi glifi Penpot'ta yok (Penpot sunucusu kapalıydı) → `ui/skin.gd`
+  aile içindeki en yakın Penpot glifini gösterir; denge sayıları prototip (bkz. rapor, ölçümler).
+- **Denge ölçümü (10 Kas):** `tools/vnext/balance_sims.gd` gerçek oyunda koşar: ana harita, rota boyunca sis açık,
+  sandbox kale, yolun girişinden 12 karo sonra TEK kule; DPS kulenin ilk menzil temasından son düşmanın menzili geçmesine
+  kadar (çatışma süresi) ölçülür; "kaçak" = tek kuleyi geçen düşman. Mermi/meteor hareketi VFX taşıyıcısında olduğundan
+  başsız koşu `vfx._process(dt)` çağırır. 26 yapı × 10 senaryo + 3 ekonomi kolu = 263 simülasyon
+  (`docs/research/vnext_balance/BALANCE_SIMS.md`, `python3 tools/vnext/balance_report.py`).
+- **Ayar (10 Kas, ölçüme göre, yalnız `build_spec.py`):** Ateş G3 tek başına baskındı → yanma/iz dps G3 6,5/2,0,
+  G4 14/4, G5 30/9 (bütçe içine); Elektrik G3 isabet 16 → 20 (G3'te geride kalıyordu); Mana gelir tavanı
+  G1–G5 3/5/10/19/22, sifon G4 0,42 / G5 0,45 → ekonomi kolu Mana G4 1,43×, G5 1,67× (hedef 1,5–2×; G4 hedefin
+  biraz altında, bilerek bırakıldı: G4 kulesi hasarını da veriyor).
+- **Meteor/volkan (10 Kas, ölçüme göre):** 280 manalık yerli meteor3/volkan3 kalabalıkta 200 manalık ateş3'ün üçte biri
+  kadardı. Meteor çağrı aralığı G3–G5 2,0/1,8/1,6 sn (eski 3,0/2,9/2,8), isabet G4 60 / G5 110; volkan lav hasarı ×1,6
+  (G1–G5 25/32/33/51/80). Aşılanmış meteor düşüşü (MeteorFall) artık yerli meteor gibi hedefin 0,9 × gecikme sonraki
+  yerine nişan alır (Godot + Python, Python 1-B ekseninde) ve yayılma mesafesi Python ikiziyle aynı kural:
+  1–2 meteorda spread/2, sonra spread/2 halkalar (Godot eskiden tam spread kullanıyordu → 2'li Meteor Yağmuru tek
+  hedefi hiç vurmuyordu: 0,6 > r 0,45). Sonuç: meteor3 kalabalık 11,8 → 15,0, volkan3 9,0 → 14,5, ateş3+Meteor Yağmuru
+  (1.440 mana) tek boss 10,8 → 23,0, kalabalık 44,4 → 62,5. Pahalı meteor aşıları mana başına hâlâ ateş5/zehir5'in
+  altında (açık denge sorusu, bkz. rapor).
+- **Test önbelleği:** `tests/python/test_graft_modes.py` Godot dökümünü yalnız tarif listesi + spec/derleyici
+  (`rune_lib.gd`) dökümden eski değilse yeniden kullanır (eski döküm, spec değişince 63 sahte eşleşmezlik veriyordu).
+
+## VN3 — Kule gövdeleri V2, unlock, ortak kalite roll'u (18 Kasım, Claude)
+
+Kaynak: kullanıcının VN3 görevi + `docs/design/vn3/*_V2.md`; plan ve kararlar `docs/design/vn3/VN3_PLAN.md` (K1–K8).
+
+- **Gövde = kulenin kimliği** (`data/tower_bodies_v2.json`, `scripts/bodies.gd`): 14 gövde, sabit nadirlik, G1–G5
+  gövdeye özel hasar/APS çarpanları; G yalnız sayıları büyütür. Temel atış rünsüz de vardır.
+- **Tek zamanlayıcı, ayrı kredi (K1):** gövde vuruşu `src.body`, rün olayı `src.rune` olarak aynı saldırıda ayrı yük;
+  rün hasarı gövdeyle çarpılmaz. Periyot = (rün attack_s / 1,5) / gövde APS. Çağırıcı rünler kendi teslimatını korur.
+- **Destek ayrı (K3):** İşaretçi'nin "lit" işareti ve Rezonans aurası `support.<tid>` sayılır, kendi hasarına eklenmez.
+- **Runtime-only:** gövdeler Godot çalışma zamanındadır; Python referans simülatörü rün mekaniğinin referansı olarak
+  gövdesiz kalır (nötr kule = `body_id ""`, denge simleri bununla VN2 tabanıyla kıyaslanabilir).
+- **Unlock (K6/K7):** `data/unlocks_v1.json` + `scripts/unlocks.gd`; yeni koşu Ateş/Su/Elektrik/Buz, 1 aşı katmanı,
+  eser yok, Legendary gövde yok. Tüm üreticiler filtreden geçer; kilit yalnız yeni içeriği keser. VN3 öncesi kayıtlar
+  her şey açık yüklenir. Lütuf Ağacı ilerleme ekonomisi tasarlanmadı.
+- **Kayıt v12 (K5):** sınıf→gövde haritası, eski rarity derecesi → G, pasifler mağaza fiyatıyla Mana Taşı iadesi.
+- **Ortak kalite roll'u:** `rules/python/quality.py` referans, `scripts/quality.gd` port (tablo+fiyat paritesi testli),
+  sayılar `data/quality_v1.json` (provisional). MC: Kumarbaz gövde paketleri provisional sayılarla oyuncu lehine →
+  kalibrasyon VN3-4b'de.
+- **Görseller ertelendi (kullanıcı, 18 Kas):** prosedürel gövde modelleri reddedildi; gövdeler geçici olarak standart
+  kuleyi kullanır.
+- **V1 tüccar taş kotası (VN3-2b sonrası):** gövde tekleri yerli gövde fiyatıyla (`game.body_price`, nadirlik ×
+  derece) satıldığından, eski "yeni ziyaretin taş kotası eski ziyarete birebir eşit" kuralı yalnız ulaşılabilir
+  olduğunda geçerli (sabit tekler kotayı aşıyorsa paketler ≥ 1 taşta kalır). V1 tüccar mantığı V2 tüccarlarla
+  (`scripts/merchant_offers.gd`) değişecek; testler bu sınırla güncellendi.
+- **Yapılar, kamplar, tüccar tezgâhları (VN3-6b, 19 Kas):** kullanıcı referans setine göre `assets/props/v2/`
+  kompozisyonları; yapı/kamp parçası/tezgâh çevresindeki 3×3 hücrede büyük dekor da kaldırılır
+  (`clear_decor`) → hiçbir model suya, kendi karesi dışına ya da dekora değmez (`test_vn3_structure_clearance`).
+- **Tüccar V2 yalnız yeni koşularda (VN3-4, 19 Kas):** `merchants.v2` bayrağı yeni koşuda açılır ve kayıtta
+  saklanır; bayraksız kayıtlar ile dondurulmuş fikstürler V1 tüccarda kalır (`layout_v2` ile aynı yaklaşım; test
+  koşucusu `fresh_merchants_v2`). V2 tüccar, ikon/tezgâh/yenileme süresi için türünün V1 arketipini kullanır
+  (Rün Taciri → runesmith, Kule Mimarı → tower_smith, Kumarbaz → pack_trader); **Eser Sahafı = V1 eser satıcısı
+  değişmeden** (bir eser satar, sonra gider). V2 tekleri Mana Taşı ile satılır (V1 rün teki mana ile kalır). Paket
+  içeriği teklifin kendi tohumundan açılır; kumar boş çıkarsa ödeme alınır, ürün ve emanet yoktur; zar sonucu
+  doğrudan çanta/cephaneliğe girer. Kaleye en fazla iki tüccar, tür başına bir. Kalede yenilenen V2 tüccar
+  satılmamış eski teklifleri taşımaz, yeni tohumla tam stok açar. Rün paketi ikonu Penpot'ta yok → şimdilik mana glifi.
+- **Hasar defteri (VN3-5c/5d):** yalnız gösterim; `combat.deal`'in zaten saydığı uygulamayı kaydeder. Kuleler haritalar
+  arası taşınmadığından (kimlikler yeniden başlar) harita geçişinde koşu satırları kuleye bağlı olmayan `past`
+  toplamına katlanır; panel yalnız haritadaki kuleleri listeler.
+- **Gövde modeli görünümü (VN3-6a):** simülasyon `SIM_RUNE_Y` ile aynı kalır; yalnız görünen rün yüksekliği ve
+  mermi çıkış noktası gövdenin yuvasından (`bodies_meta.json` `rune_y`) okunur.
+- **Kulenin kendi vuruşu yok (kullanıcı, 19 Kas — VN3 K1'i değiştirir):** "kulelerin base vuruşları olmamalı, rün vuruşu
+  olacak sadece ama rün vuruşuna çarpan olacak". Rünsüz kule saldırmaz; rünlü kulede yalnız rün vurur. Gövdenin hasar
+  değeri rün vuruşuna çarpan olur: `rune_mult = 1 + 0,5 × (gövde hasarı / 9) × (1 + 0,25 × (G − 1))`
+  (`data/tower_bodies_v2.json` `rune_power`; Avcı G1 ×1,5 / G5 ×2,0, Cellat G5 ×2,6). **Geçici:** aynı grade'de eski
+  toplamı yaklaşık korur (eski gövde vuruşu rün vuruşunun ~yarısıydı); oyunda ölçülecek. Saldırı hızı (APS) ve 14
+  mekanik rün saldırısını şekillendirmeye devam eder; mermi/ışın rünleri gövdenin ritmiyle atar, diğer rün türleri kendi
+  teslimatlarıyla aynı çarpanı `tower.power_mult()` üzerinden alır. Gövde kaynağı (`src.body`) artık hasar üretmez.
+  **20 Kas (araştırma B2):** yanma/zehir/kanama tikleri de aynı `rune_mult` ile ölçeklenir (`combat.dot_body_mult`;
+  eski sınıf kuleleri ×1). Yalnız Godot: Python referansında gövde yoktur.
+- **Yayıcı aşılar ve taşınan etki (20 Kas, araştırma G1–G4):** kendi yükü olmayan alt olaylar (durum uygulama, işaret,
+  sersemletme, eşik boşalması, dondurma, kanama adımı, itme) tetikleyen etkiyi taşır (`host_ctx`) — üstlerindeki
+  zincir/delme/dalga/halka o etkiyi yayar; statü-yalnız alan (aşılanmış buz halkası) kendi soğutmasını korur. Ölümcül
+  DoT tiki tik aşılarını yine çalıştırır (cesede yük yok). Hasarsız olaydaki Mana Emme her tetiklenişte taban gelir
+  verir: emme × Mana rününün o dereceki vuruşu, olağan saniyelik gelir bütçesinden (kullanıcı: "mana gibi şeylerin
+  base'i olsun"). Link bu olaylarda yansıtacak hasar olmadığından etkinin kendisini (itme, yavaşlatma, sersemletme)
+  en yakın bağlı düşmana aktarır (kullanıcı, 20 Kas: "hasar değil CC'yi de aktarabilir"). Destek düşmanının durum kısaltması yığınlı DoT'ların
+  yığın zamanlayıcılarını da kısaltır. Godot + Python birlikte.
+- **Duraklatma sahipliği (19 Kas):** oyuncunun duraklatması ile modalların (menü, yapı kararı) duraklatmaları ayrı
+  tutulur (`game.set_menu_pause(on, owner)`); bir modal kapanınca diğerinin arkasında oyun sürmez. Kullanıcının
+  "3× hızda 15. dalgayı durduramadım" bildirimi üzerine (15. dalga bir kampın son dalgası, ardından yapı kararı açılır).
+- **Destek düşmanları arkada (19 Kas):** "supportlar ana enemylerin arkasında olmalı" → v2 ordu dizilişinde destek ve
+  büyücüler sona alınır (diğerlerinin sırası korunur, şampiyon önde), destek hızı 1,05 → 0,95 (normalden yavaş).
+- **Kalıcı hesap ve KRP (F2/F3, 20 Kas):** kalıcı para Kutsal Rün Parçası (KRP; kod `hrp`) koşu kaydında değil ayrı
+  hesap dosyasında tutulur (`user://runecraft_account.json`, `scripts/meta/account.gd`): her değişiklik tekil işlem
+  kimlikli deftere yazılır ve anında atomik kaydedilir (tmp → bak → rename), cüzdan defterden hesaplanır. Ölüm,
+  kapanış, eski kaydı yükleme veya dalga tekrarı kazanılmış KRP'yi silmez ve tekrar ödemez. `--script` süreçleri ve
+  Developer Test Map bellek/sandbox hesabı kullanır. Ödüller (`scripts/meta/meta_rewards.gd`, tablolar
+  `data/meta/meta_rules_v1.json`): kamp bossu (harita tablosu, hesabın ilk bossu garanti, 3 boşta sonra pity, Hücum ×2
+  alanı) ve beş POI'de yapının seçeneklerine **eklenen** KRP kartı (POI pity; görülen kartı reddetmek kaçırma değil).
+  Meta ekonomisi yalnız Godot'ta (savaş kuralı değil, Python referansı yok). Godot test koşucusu ödülleri kapalı başlatır
+  (dondurulmuş yapı fixture'ları seçenek sayar); `tests/test_meta_account.gd` açar.
+- **Merkezi önkoşul kuralı (20 Kas):** Lütuf önkoşulları tek kuralla değerlendirilir (`policy.channel`): geliştirmede
+  uygulanmamış ara önkoşul loglanarak atlanır (kalıcı sahiplik yazmaz, bedel düşmez), release'te tam denetlenir;
+  geliştirici katmanı hazır düğümü yalnız oturumda açar, hesaba yazmaz; `planned` düğüm hiçbir yoldan satılmaz.
+  G4/G5 KRP + hesap geneli deneyim şartıyla açılır (`grade_gates`), belirli aile/gövde satın alma şartı yok.
+- **İngilizce kod adları (20 Kas, proje geneli):** kod, değişken, JSON anahtarı, kimlik ve tag'ler İngilizce;
+  oyuncuya görünen metin EN/TR yerelleştirmesinden.
+- **Ana menü (20 Kas):** oyun `ui/meta_menu.tscn` ile açılır (Devam Et / Yeni Koşu / Hesap ve Profil / Çıkış); oyun
+  içi menüde "Ana menü" (arada kaydeder). Düzen geçicidir, Penpot exportlarından kurulu; tasarlanmış meta ekranları UI
+  kitinden sonra. `--seed/--world/--econ/--demo` argümanlı başlatmalar menüyü atlar.
+- **Lütuf → kilitler (F4, 20 Kas):** yeni koşunun kilit anlık görüntüsü hesaptan kurulur (`Unlocks.from_account`:
+  `data/unlocks_v1.json` başlangıcı + sahip olunan her Lütuf düğümünün registry `effect_id`'si). Başlangıç: 4 aile,
+  4 gövde, rün/gövde G1–G3, rare/epic gövde, aşı derinliği 1, eser yok. Tavanlar içeriğin **üretildiği** yerde uygulanır
+  (teklif, paket, zar, ödül, birleştirme, gövde yükseltme); koşunun zaten sahip olduğu üst grade eşyalar çalışmaya devam
+  eder. Eser: DA01 sıradan havuz + DA02–DA08 yuva + DA14–16 rarity; Eser Sahafı DM08 ister. Satın alma koşu dışında
+  (ana menü → Lütuf Ağacı); süren/kayıtlı koşu kendi anlık görüntüsünü korur. F4 öncesi anlık görüntüler ve eski
+  kayıtlar açık yüklenir; Developer Mode ve araç/test süreçleri her şeyi açar.
+- **Rarity / grade gösterimi (20 Kas, kullanıcı):** rarity renkle (rarity renk merdiveni eşyanın ışığı/çerçevesi),
+  grade eşyanın altındaki boncuk sayısıyla gösterilir; grade için renk kullanılmaz. Kemik taş önerisi (B) düştü.
+- **Koşu sonu akışı (F5, 20 Kas):** kale düşünce ekranı karartmayan koşu sonu paneli açılır (harita/dalga, bu koşunun
+  KRP'si boss/yapı ayrımıyla, kamp bossları); Ana menü / Yeni Koşu / Tekrar Oyna (aynı tohum, yeni koşu kimliği →
+  ödüller yeni koşuya ait). Görünüm geçici; tasarım UI kitinden (Penpot sayfa 14).
+
+- **Uzmanlık motoru (F6, 20 Kas):** `scripts/meta/spec_web.gd`. Profil = yemin + aktif düğümler (ekleme sırası) +
+  planlanan (hayalet) rota. GDD §5.2 denetimi: kullanılan puan ≤ kapasite ≤ 48 (seçili köken bedelsiz), her aktif düğüm
+  kökene aktif düğümlerle bağlı (atlama yok), keşif kapıları (merkezi muafiyet kuralı), hibrit "+" iki ucu aktif,
+  dışlayıcı grupta en fazla bir. Ek kural: **etkisi oyunda olmayan düğüm aktif edilemez, yalnız planlanır**
+  (`meta_rules_v1.json` → `spec.ready_effects`; F7 her etkiyi testi geçince ekler). Geçersiz profil `needs_review` olur,
+  koşu son geçerli build'i kullanır, onarım ücretsiz ve hiçbir şey eklemez; yemin değişince düğüm silinmez. Koşu başında
+  build `unlocks.spec_build` ile kayda sabitlenir.
+- **Hedefleme politikası (F7, 20 Kas; Lütuf DT15 → `unlock.flag:targeting_policies`):** kule başına önde / arkada /
+  en güçlü / en zayıf (`scripts/targeting.gd`, Python ikizi `sim.choose_target`). Hedef menzilde kaldıkça korunur
+  (yapışkan); yalnız YENİ hedef seçimi politikaya uyar. Çok hedefli şekiller (volley/nova/split) ve çağrı yerleşimi yol
+  sırasını korur. DT15 yoksa her kule "önde" (eski kural). Politika kule kaydına yazılır (`policy`, yoksa "önde").
+  Geçici arayüz: kule kartında dördüncü düğme (tıkla: sonraki kural; U06 sağ tık: koşu varsayılanı; U11 Shift: tüm
+  kuleler); tasarım Penpot kitinden gelecek.
+- **İlk uzmanlık efektleri (F7 1. parti, 20 Kas):** U06 koşu varsayılanı (yeni kulelere), U09 iki hat (kaleye ≤4 karo
+  "önde", diğerleri "arkada"), U11 toplu değişim (yapım evresinde bir kez), UT01 Saha Planı (koşunun ilk kulesi
+  menzildeki bossu alır; ilk kule `campaign.run.first_tower_tid`), UT13 İlk Tehdit (dalganın ilk görülen elitine —
+  boss + kalkanlı/büyücü/destek, `Targeting.ELITE_KINDS` — menzilindeki kuleler 2 sn odaklanır, dalgada bir kez), UT06
+  Uzun Nişan (hedefi ölen/kaçan mermi bir kez menzildeki yeni hedefe uçar), UT10 Boş Atış Yok (vuruş anında menzil
+  dışında kalacak hedef yerine kalan bir hedef). Etkiler savaş sayaçlarında görünür (`target.*`). UT06/UT10 yalnız
+  Godot: Python 1-B simülatörde mermi uçuşu yok (bilinçli fark). Yüklenen koşu Uzmanlık etkilerini kayıttaki build'den
+  yeniden kurar (`save_system.restore` → `spec_fx`).
+- **Elektrik zinciri uzmanlıkları (F7 2. parti, 20 Kas):** yalnız kulenin kendi zincirinde (etkileşim sekmelerinde değil),
+  Godot `combat.chain_mods` / `_chain_pick` = Python `chain_mods` / `chain_pick`. UE06 +1 sekme ×0,9; UE07 −1 sekme
+  (en az 1), sekme düşüşü +0,10 (tavan 1,0); UE10 +2 sekme, 2. sekmeden sonra her sekme −%15; UE02 ilk sekme ×1,10;
+  UE01 2. sekmeden itibaren kulenin son 1,5 sn'de vurmadığı düşman önce (yoksa en yakın); UE05 pencere 3 sn ve 1.
+  sekmeden itibaren; UE03 son 0,5 sn'de bu kulenin zincirlediği düşmana sekme yok; UE04 hedef yoksa zincir başına bir kez
+  ×1,5 menzilli köprü araması; UE08 zincir yuvasındaki aşılar zincir başına bir kez (ilk sekmede) ×1,25, taşınan yük
+  sekmeye devam eder. Kule başına "son vuruş / son zincir" belleği `combat.hit_memory` / `chain_memory` (yalnız ilgili
+  düğüm aktifken yazılır). Uzmanlık yokken zincir birebir eskisi gibi (sekme gücü yalnız düğüm değiştirirse 1,0 ile sınırlanır).
+- **Ateş uzmanlıkları (F7 3. parti, 20 Kas; Godot `combat._burn_fx` / `_fire_hit_mult` / `_fire_death` = Python
+  `burn_fx` / `fire_hit_mult` / `fire_death`):** UF05 5 sn yanmamış hedefe ilk yanma ×1,4 süre; UF02 yanan hedefe ateş
+  vuruşu ×1,15 ve o olayın yanması mevcut yanmayı tazelemez; UF03 iki kulenin yanmasından dps'i güçlü olan kalır
+  (zayıf yeni yanma düşer, güçlüsü eskiyi siler); UF04 süresi biten Ateş İzi parçası aynı yerde 1,5 sn kül bırakır
+  (izin dps'inin %30'u; kül kül bırakmaz); UF07 yanarken ölen düşman 1 karo/2 sn kül tacı bırakır, içindeki düşmanlar
+  ×1,10 ateş hasarı alır, taç içindeki ölüm yeni taç bırakmaz; UF09 kule 3 sn'de 4 yeni tutuşturma yaparsa sonraki iz
+  parçası ×1,5 geniş (6 sn bekleme); UF10 yanmayla ölüm 1 karo/2 sn kül alanı (öldüren yanmanın dps'inin %40'ı), bedeli
+  hedef başına ilk doğrudan ateş vuruşu ×0,8; UF01 alandaki yanan düşmana 2 sn ısı işareti, sonraki ateş vuruşu ×1,10
+  (hedef başına 4 sn'de bir; "alana girme" alan tikinde ölçülür). Vuruş çarpanları yalnız Damage yükünde (DoT tikinde
+  değil). Python izi zamanla, Godot mesafeyle bırakır (önceki bilinçli fark); kül/taç alan türleri `ash` / `ash_crown`.
+- **Uzmanlık Ağı düzeni (20 Kas, kullanıcı: "PoE2 gibi düzgün, sistemsel kötü bağları düzelt; uygun gördüğünü uygula"):**
+  konumlar artık veride (`data/meta/specialization_layout_v1.json`, üretici `tools/meta/spec_layout.py`, deterministik):
+  sektör kamaları, merkezden halka halka dallar, kesişmeyi azaltan kardeş sırası, sektörler arası bağlar ve hibritler dış
+  köprü halkasında (radyal çıkış + yay). Yapısal sorun: 24 hibrit 19 sektör çiftini bağlıyordu, halkada en fazla 10 komşu
+  çift olur. Kural: **hibrit yalnız komşu iki sektörü bağlar**; sıra Ateş–Buz–Zehir–Yapılar–Tüccar–Eser–Kule–Crafting–
+  Elektrik–Su; 10 hibrit, temasını taşıyan sektör korunarak yeniden bağlandı (GDD v1.2 satırları, eski önkoşullar
+  `revisions.HYBRIDS_V12`; ad değişenler: UX10 Sur Emaneti (UT09 ile çakışmasın diye), UX13 Buhar Topçusu, UX14 Kırağı Damarı, UX19 Salgın Avcısı).
+  Sonuç: uzak hibrit 11 → 0, düz bağ kesişmesi 284 → 17. Hibritlerin hepsi `planned` (etkisi yok), oynanış değişmedi.
+- **Zehir uzmanlıkları (F7 4. parti, 20 Kas; Godot `combat._poison_death` / `_poison_mark` + `_dot_tick` /
+  `_apply_dot` kancaları = Python `poison_death` / `poison_mark`):** UP07 tavandaki uygulama yığın kaybı yerine +1
+  yoğunluk (kayıt başına en çok +2); UP09 zehir tikine takılı aşılar hedef başına 0,5 sn'de bir, ×1,2 güçle (arada
+  kalan tiklerin aşısı atlanır); UP10 zehirli ölüm tüm yığınları en yakın 2 düşmana geçirir (1,5 karo), zehir tikleri
+  ×0,8; UP06 zehirli ölüm yığınların yarısını (en az 1) en yakına geçirir; kopya alan kayıt (o kulenin zehiri) bir daha
+  yayılmaz (`no_spread`), UP10 varken UP06 yerine UP10 işler; UP05 eşik−1 yığında görsel işaret; UP01 zehirli kuleye
+  iki hedef kuralı daha: "eşiğe yakın" (tavanın altındaki en çok yığın) ve "temiz" (zehirsiz önce), Python
+  `choose_target` aynı; UP03 düşman denetçisinde kaynak kule başına zehir satırı; UP08 hasar kaydı zehir tik / uygulama
+  hasarını hep ayrı sayar (`poison_tick` / `poison_hit`), Ekstra Detaylar'da satırlar düğüm varken görünür (UP03/UP08
+  yalnız Godot arayüzü).
+- **Crafting uzmanlıkları (F7 6. parti, 20 Kas; Godot `combat._graft_gate` / `_late_graft` = Python `graft_gate` /
+  `late_graft`):** her teslimat (kök olay) bir `delivery` kimliği taşır (alt bağlamlara geçer). UC03 bir aşı düğümü
+  teslimat başına yalnız bir kez (en erken) ×1,15 tetiklenir; UC09 aynı düğüm aynı hedefte 0,2 sn içinde tekrar
+  gelirse birleşir: tekrar düşer, gücü o düğümün o hedefteki sonraki tetiğine eklenir (toplam en çok ×2 — anlık
+  birleştirme yerine "sonraki tetiğe aktarma", gecikme eklemez); UC07 aynı aşı aynı hedefe 1 sn içinde tekrar gelirse en
+  yakın başka düşmana gider (1,5 karo); UC05 aşılanmış gecikmeli düğümler (meteor düşüşü, halka, tekrar) +0,25 sn, ×1,15;
+  UC01 her kule için ana yeteneklerin olay sayısı dalga başına tutulur, rün ipucunda son dalganın sayıları görünür (UI
+  yalnız Godot; Penpot tasarımı UI kitinden). Ayrı çalıştırılan aşılar `graft_gated` bayrağıyla ikinci kez süzülmez.
+- **Kule yerleşim/sayı uzmanlıkları (F7 7. parti, 20 Kas; `scripts/meta/spec_towers.gd`, yalnız Godot — 2-B harita,
+  kale uzaklığı, yol bölümleri, gövde türleri Python 1-B simde yok):** UT02 kaleye ≥6 karo kule yolun ilk yarısındaki
+  düşmana +1 menzil; UT04 menzili yolun iki bölümünü kapsayan kule ilk bölümde işaretler, sonraki bölümde işaretli
+  düşmana ×1,15; UT08 iki farklı kule 1 sn içinde aynı düşmanı vurursa o vuruş ×1,10 (hedef başına 2 sn); UT11 2 karo
+  içindeki farklı gövde hedefini paylaşır; UT14 Rezonans aurası +1 karo; UT15 2 karo içinde farklı gövde türü varsa
+  ×1,08 (yığılmaz); UT16 ≥4 karo uzaktaki kulenin hedefinden, başka seçenek varsa kaçınılır; UT17 İşaretçi ışığı +1 sn
+  (Rezonans aurasının süresi yok); UT19 kulenin kendi yol üçte birindeki düşmana ×1,06; UT20 yanında (≤2 karo) kule
+  olan kulenin alanları ×1,15 yarıçap; UT22 (kilit taşı) kule tavanı = max(3, 10 × 0,6) = 6 (oyunda tavan yoktu; 10
+  geçici referans, F8'de ölçülecek), rün gücü ×1,35; UT23 (kilit taşı) her kuleden ≥5 karo uzak ×1,15, ≤2 karo komşu
+  ×0,9. Güç çarpanları `tower.power_mult`, vuruş bonusları Damage yükünde, tavan oyuncunun kurma yollarında (yükleme değil).
+- **Tüccar + eser uzmanlıkları (F7 8. parti, 20 Kas):** UM02 gezgin V2 tüccarın ilk ziyaretinde bir teklif uygun havuzdan
+  yeniden çekilir (tüccar başına bir kez; paket = yeni tohum); UM06 bu yeniden çekim, tüccara özgü iki rün ailesinden
+  birini göstermek zorunda (geçici arayüz: teklife sağ tık = 1. aile, Shift+sağ tık = 2. aile; Penpot tüccar kitine kadar);
+  UM10 oyuncunun hiç rünü olmayan aileler ×1,5, UM14 seçilen iki etiket (rün ailesi; seçilmemişse en çok sahip olunan iki
+  aile) ×1,6 — ağırlık havuzda tekrar eden girişlerle (çekiliş tekdüze; kilitli aile zaten süzülü, hiçbiri 0'a düşmez);
+  UA01 eser ipucunda bu koşunun olay sayısı (`artifacts_v1.json` `counter`, 8 olaylı eser; sürekli bonuslu eserlerde sayı
+  yok); UA03 eserler edinme sırasıyla çalışır (`campaign.run.artifact_acquired`); UA07 oyuncunun öncelik listesiyle
+  (`campaign.run.ua07_order`); UA05 baş eser (seçilmemişse ilk edinilen) parametreleri ×1,2, diğerleri ×0,95 — yalnız bonus
+  türü parametreler (`*_mult` bonus kısmı, `*_frac`/`*_bonus`/`*_pct`/`*discount*`), sayılar/listeler/bayraklar değişmez
+  (Python `artifacts.focus_scale` aynı kural). Tüccar ağırlıkları ve eser sırası yalnız Godot (Python MC'de yok).
+- **F7 tamam (20 Kas):** 64 `scheduled` uzmanlık düğümünün 58 etkisi oyunda ve `spec.ready_effects` içinde (+6 yapısal
+  merkez/köken düğümü); her birinin kendi testi var, etkiler savaş sayaçlarında görünür.
+- **KRP ekonomisi (F8, 20 Kas; `tools/meta/hrp_sim.py`, `docs/research/meta_economy/HRP_SIM.md`):** oyuncu modelleri
+  ölçülmüş ölümlerden (acemi 1. harita W23–26; ortalama 1. harita sonu yazı-tura, 2. harita W20–30; uzman biraz ileri),
+  meta güç varsayımı +1 dalga / 15 KRP (en çok +10). GDD §1.3'ün pity 3/4 değerleri hedefle çelişiyordu (garanti her 4.
+  bossta ≥4,5 KRP/koşu → her şey ≈35 koşu). Tablo `hrp_v2`: boss %14/%16/%24 (harita ≥3'te %10 ihtimalle 2), boss pity 8,
+  POI kartı %5–7, POI pity 10 → ortalama oyuncu 15 KRP ≈6. koşu, tamamı ≈57 (hedef 45–70), uzman ≈46. 40 KRP (≈iki gelişkin
+  build) ≈13. koşuda, hedefin (15–25) biraz önünde. Bot koşuları yapılmadı; Hücum (×2) yok. Testler pity/oranları veriden okur.
+- **VN3-2e erken crafting (20 Kas; `tools/vn3/early_craft_probe.gd`, `docs/research/vn3_early_craft/REPORT.md`):** başlangıç
+  kilitleriyle ilk aşı dalga 2 hazırlığından alınabilir (8/8 tohum; ~150 manada 60 mana), 16 başlangıç aşı çiftinin hepsi
+  geçerli. Oyun değişikliği ve tanıtım metni yok (açıklama yazısı yok kararı).
+- **VN3-5a tüccar risk yüzdesi gösterilmez (20 Kas):** spec "risk % ödeme öncesi görünür" diyor; kullanıcının kalıcı tercihi
+  "kumarda oranlar ve sonraki adımlar gizli" öncelikli. Görünen: N aday / K seçim, fiyat, tüccar seviyesi + nadirliği.
+- **VN3-5b kule kartı (20 Kas):** üçüncü satır bu dalganın hasarı ve gerçek can kısmı (`damage_ledger`); döküm Ekstra Detaylar'da.
+- **VN3-8 denge simi belirlenimciliği (20 Kas):** VN2'deki "alt küme ≠ tam koşu" sapmasının beş kök nedeni bulundu,
+  hepsi `tools/vnext/balance_sims.gd` simleri arasında taşınan durum: (1) kampanya senaryoları (`wave_m3_w12`)
+  `game.wave`/`campaign.run`'ı 12 / harita 3'te bırakıyordu → sonraki yapıların yapay senaryoları dalga 12 / harita 3 hızı,
+  hız tavanı ve kalkanıyla koştu (en büyük etki); (2) şerit kabulü (`enemy_lanes.gd`) seri/sıra üyeliklerini tutuyordu →
+  yeni düşmanın şeridi önceki simlerin düşman sayısına bağlıydı; (3) uçuştaki ok/meteorlar (`vfx.movers`, oyun geri
+  çağrılarını taşır) bir sonraki simde düştü; (4) `enemy.gd` yana kaçış yönünü `eid % 2` ile seçiyor → kayan eid sayacı
+  aynı düşmanı ters yöne kaçırdı; (5) aura yenileme fazı ve gelir kovaları. `_clear` artık hepsini geri yükler
+  (`vfx.drop_movers()` yeni, yalnız araçlar çağırır); kule kimlikleri artmaya devam eder (kuleye bağlı belleklerde çakışma
+  olmasın). Kontrol `tools/vnext/determinism_check.sh` (tek başına = başka yapılardan sonra = ikinci süreç, float 1e-9):
+  golem5, chain4+frags (3 yapıdan sonra), deep volcano (7 yapıdan sonra) PASS; `--legacy-carry` eski davranışı yeniden
+  üretir (golem5 tek boss hasarı 1116 → 4091). `--state` sim başı durum dökümünü satıra ekler. Sonuç: VN2 tam koşularında
+  ilk yapı dışındaki yapıların yapay senaryo satırları dalga 12 / harita 3 düşmanlarıyla ve kaymış şerit/eid durumuyla
+  ölçülmüştü; denge tablosu yeniden ölçülmeli.
+- **VN3-8 gövde dengesi (20 Kas; `docs/research/vn3_balance/BODIES.md`):** ölçüldü, değer değiştirilmedi (gövde sayıları
+  tasarım kodeksinden birebir). Sekme baskın (G5/G1 2,11; 6 senaryonun 5'inde birinci), nadirlik fiyata göre güç getirmiyor
+  (efsanevi Cellat en iyi sıradandan %8 güçlü, 3,75× fiyat), derece büyümesi düz (1,3–1,5×), destek gövdeleri karma üçlüde
+  fark yaratmıyor. Öneriler raporda; karar kullanıcıda.
+
+## AF12 — Uzak kamera sınırı (22 Kasım, çalışma kopyası)
+
+**Kullanıcı isteği:** Daha çok uzaklaşabilme; performansı ölçme.
+**Uygulama:** Rig varsayılanı ve büyük dünyadaki gerçek üst sınır 40 → **52**
+(+%30). Başlangıç görüşü 24, 45° eğim, çapraz köşeler ve Q/E geçişi korunur.
+Görüntünün tamamı mevcut harita + 24 karoluk apron içinde sınırlanır; küçük
+haritada/dar sınırlarda geometrik sığma üst sınırdan önce gelir. AC13'teki
+21:9 çapraz kaydırma istisnası için apron genişletilmez.
+
+AW kararı geçerlidir: küçük dekor uzak zoomda kaybolmaz; `terrain.set_zoom`
+uyumluluk kancasıdır. VFX'in mevcut 30 üstünde ×0,6 uzaklık bütçesi 52'de de
+devrededir; eşikler değiştirilmez. Gölge kapsamı 60 + 52/2 için 85 → **86**
+olur; önceki 90 mesafe bütçesinin içinde kalır.
+
+**Ölçüldü (tur 2):** `tools/vfx_bench.gd --cpu-only` sabit adımlı W25
+simülasyonu + VFX + kamera CPU süresini ölçer; eski 40 ve yeni 52 görüşü aynı
+kaynak/fixture üzerinde karşılaştırılır. High, seed 3, 14 kule, kozmetikler
+açık; beş dönüşümlü tekrar/görüş, tekrar başına 420 ısınma + 600 ölçüm adımı.
+Her tekrarın yüzdeliklerinin medyanı (ms):
+
+| Kamera boyutu | CPU p50 | CPU p95 | CPU p99 |
+| --- | ---: | ---: | ---: |
+| 40 (önceki sınır) | 10,019 | 15,049 | 17,066 |
+| 52 (yeni sınır) | 9,918 | 15,386 | 17,429 |
+
+Ölçüm kontrolleri **31/31**, on koşunun savaş izi SHA256 değeri aynıdır.
+Bu, çizim/GPU kare süresi veya FPS kabulü değildir; küçük farklar bu deneyde
+CPU dağılımını gösterir, istatistiksel performans eşitliği iddiası değildir.
+Ham sonuç: `tests/artifacts/af12/round2-cpu-before-after.json`.
+Kamera testleri tur 2'de **283/283**, son tam başsız paket **19641/19641**
+(124 dosya), çıkış 0; GDScript/parse/harness hatası 0. Başsız kapanışta
+447 ObjectDB (kamera koşusu) / 2379 ObjectDB (tam paket) ve Dummy renderer RID
+sızıntıları vardır; kesin döküm görev `ROUND_2.md` raporundadır.
+GPU ve beş boyutlu görsel inceleme Claude'a kalır. Genel import kontrolünün
+editör soketi engeli ve layout kontrolünün eksik `standartTower.vox` kaynağı
+ayrı host kapılarıdır; AF12'nin başsız işçi kabulü bunları geçmiş saymaz.
+
+## Crafting Engine V4 — onaylı tasarım sözleşmesi (2026-11-22)
+
+**Durum:** `decided` (kullanıcı tarafından `K-V4-01`..`K-V4-10` tek tek onaylandı; **henüz uygulanmadı**, P0→P8 uygulama onayı bekleniyor). Kaynak belgeler ve canlı kod boşluk analizi: `docs/design/crafting_v4/` (`GAP_ANALYSIS_AND_DECISIONS.md`).
+
+- **Üç crafting modu (`K-V4-09`, istisnasız):**
+  - **Mode A — `MECHANIC_FUSION` (G2–G5 donör seçimi):** Yalnız seçilen yeteneğin davranış operatörü ve o yeteneğin kendi alt graft dalı taşınır; element, hasar/durum sahipliği ve hedef konaktan miras alınır. Donörün doğal G1 hasarı, elementi, çağrısı veya diğer açık yetenekleri sızmaz (`Heating Crater` G5 = yalnız konak hızlanma `RampCadence`, asla `SummonVolcano` çağırmaz).
+  - **Mode B — `NATIVE_ATTACK` (G1 donör seçimi):** Poison G1 dahil **tüm G1 seçimleri** donör rünün **gerçek item grade'inde** açık tüm doğal yetenekleriyle tam doğal saldırısını (donörün kendi doğal elementiyle) tetikler; yalnız G1 yuvasındaki alt graftlar taşınır, G2–G5 yuvalarındaki üçüncü taraf graftlar envantere iade edilir. Her geçerli konak tetiğinde bir doğal saldırı çalışır; güç dengesi basınç modeliyle (`R = N/N0`) kurulur.
+  - **Mode C — `ROOT_REPLACEMENT` (aynı aileden hazırlanmış tam rün devri):** Hazırlanmış `A` rünü, aynı aileden ve `B.grade >= max_used_grade(A)` şartını sağlayan `B` rününün G1/kökünü **değiştirir** (asla `A + B` çift ateş etmez). `A`'nın açık tüm doğal yetenekleri ve bütün açık yuvalarındaki hazırlanmış graftlar tek saldırı olarak çalışır; `B:G1` başka rüne Mode B ile aşılanabilir (`M-ROOT-001` kabul senaryosu).
+- **Geometri ve alan ayrıştırması (`K-V4-01`):** `Crater Impact` = anlık dolu disk (`PointDisc`); `Volcano Splash` = dar lokal sıçrama (`LocalSplash`); `Frost Ring` / `Heat Wave` / `Aftershock` = zamanla genişleyen halka cephesi (`ExpandingRing`, tek geçişte hedef başına tek temas; `Frost Ring` zorunlu `slow` sızıntısı kaldırılır); `Water Tide` / `Golem Quake Step` = yönlü ilerleyen dalga (`TravelingWave`, `Quake Step`'te donör fiziksel stun/VFX sızıntısı yok); `Meteor Shower` (G5) = meteor modeli çağırmadan dağınık gecikmeli konak darbeleri (`ScatteredImpacts`).
+- **Golem G3 `Ground Slam` (`K-V4-02`):** Geleceğe hazırlık için `grounded` hedef etiketi taşır; bugün oyundaki 7 düşman türünün 7'si de yerde yürüdüğünden gerçek davranış farkı olarak **her 2. temasta tetiklenen kısa sarsmalı zemin şoku** şeklinde `Crater Impact`'ten (her temasta temiz anlık disk) ayrılır.
+- **Su G2 `Wet` (`K-V4-03`):** G2+ Su aşısı saf V4 kuralıyla generic `PrimeStatus(HOST)` (sonraki konak darbesine/uygulamasına hassasiyet hazırlığı) olur; gerçek `Wet` durumu ve çapraz-element etkileşimleri (`wet_conducts`, `wet_freezes_faster`, `wet_douses_burn`) yalnız doğal ve Mode B (G1) Su saldırılarında çalışır.
+- **Ölüm yetenekleri (`K-V4-04`):** `Contagion` (Zehir G4) = hedefteki kalan konak yığın/süresini devreder; `Mana Echo` (Mana G4) = yeni hedefte sıfırdan taze konak işareti/durumu kurar; `Brood` (Kovan G2) = ölümde tek çocuk konak olayı üretir (böcek yalnız yerli Kovan çağrısında doğar).
+- **Kan G4 `Rupture` (`K-V4-05`):** Yığınsız/utility konaklarda donör Kanama uydurmadan `(kaynak, hedef, geçerli_olay)` anahtarlı `valid_event_counter` tutulur; her N (3–4) geçerli konak olayı/tikinde konak elementli Rupture patlaması tetiklenir.
+- **Eşik sayaçları, alan ilk tiki ve CC (`K-V4-06`):** Her geçerli temas benzersiz `valid_hit_uid` taşır (tek AoE veya aynı kare çift sayımı engellenir); `field_enter` ile ilk `field_tick` ayrılır (ilk tik alan aralığı sonunda atılır); yüksek frekansta perma-CC oluşmadığı otomatik testle kanıtlanır.
+- **Hedefleme, bağlantı ve topoloji (`K-V4-07`):** `Conductive` = yerel `TargetLinkGraph` yönlendirme ağı; `Swarm Focus` = tüm yayıcı/parçacıklarda öncelikli odak + en yakın hedef fallback'i; `Swarm Relay` = işaretli hedefler arası yerel ağ iletimi (ağ yoksa hedef konumu fallback'i); `Pierce` = gerçek doğrultu hattı delmesi; `Prism` = çıkıştan açılı bölünme.
+- **Müttefik destek yetenekleri (`K-V4-08`):** Kesin ally-only (asla düşmanı buff'lamaz). `Stone Skin` = tüm dost çağrılar (golem/kovan/volkan) → kule → kale sırasıyla koruma; `Intercept` = dost koruma / tehdit engelleme (birim varsa müdahale, yoksa koruyucu engel); `Mother Hive` = `uid` bazlı tek tazelenen dost aurası (birim yoksa kule desteği).
+- **Crafting UX ve önizleme (`K-V4-10`, Karar 5 güncellemesi):** Yeni ekran açılmadan mevcut yetenek seçicisi genişletilir: G1 = Mode B, G2–G5 = Mode A, aynı aileden hazırlanmış `A` rünü `B`'nin (`B.grade >= max_used_grade(A)`) G1 yuvasına bırakılınca Mode C seçeneği sunulur; seçicide tek satırlık net mod/sonuç özeti ve uyumsuzluk gerekçesi gösterilir.
+- **Kayıt ve parite sözleşmesi:** Canlı kayıt sürümü halihazırda `v12` olduğundan V4 şeması **Save `v13`** olarak tasarlanır (v12 ve önceki kayıtlar kırılmadan göç eder); rün çifti `if/else` yasağı sürer; Godot (`scripts/`) ve Python (`rules/python/`) derleyici/simülasyon paritesi birlikte korunur.
+
+### Uyarlanabilir VFX aileleri + anime "impact" kartları (22 Kasım, Claude — orkestrasyon C9)
+
+**Uygulandı; kullanıcı görsel onayı bekliyor.** VFX şekli olay ailesinden (hit / area / burst, `data/vfx_styles_v1.json`
+`families`), rengi taşınan elementin paletinden gelir; aşı/mod bir mekaniğin şeklini ya da elementini değiştirince efekt
+kendiliğinden uyar, kombinasyon başına veri yoktur. Anime vuruş karesi için iki kameraya dönük Blender-CLI kartı
+(`production/vfx/blender/make_vfx_meshes.py`: `impact` 8 ışınlı yıldız, `slash` sivri uçlu kesik; enerji shader'ı
+mod 8/9) eklendi. Boyut kuralı: tek atış **hit** kartı çizili gövde sınırında kalır (AN10); **eşik patlamaları**
+(aşırı yük boşalması, rupture, kalkan kırılması) seyrek, büyük anlar olduğu için meteor iniş / volkan püskürmesi gibi
+"aktör" kapsamında sayılır (≤ 1,0 dünya birimi, `tools/vfx_size_probe.gd` `ACTOR`). Blender MCP bağlanamadı → CLI.
+
+## VFX from the user's packs (2026-11-22)
+User: "build the VFX from scratch directly with the assets I gave you". Every in-game VFX recipe in
+`data/vfx_styles_v1.json` is authored by `tools/vfx_packs/author_from_packs.py` from the user's packs only:
+BinbunVFX scenes (`vfx_packs/`, played by `scripts/vfx/vfx_packfx.gd` as pooled, element-coloured instances;
+lights/audio off, local-space particles) and Vefects/TinyLantern flipbooks (`assets/vfx/flipbooks/`). Desktop
+renderer is Forward+ (the pack shaders need it). Size rules (AN10 body cap, half-tile actor scope) still apply.
+The earlier procedural pipeline is archived under `production/vfx/styles_history/`.
+
+### İşlev odaklı alan dili — vfx_rebuild Tur 1 (23 Kasım 2026)
+
+**Görev kopyasında uygulama adayı; GPU/eleştirmen/kullanıcı görsel kabulü bekliyor.**
+Kullanıcının paketlerinden alınan Vefects/TinyLantern siluetleri, alan içinde gerçek
+yarıçap birimleriyle dağıtılır: alev sütunları, buz dişleri, mor dallanan boşalma,
+zehir bacaları, su tacı, taş kırığı, altın ışınlar, kan kesikleri, arcane emiş
+mührü, meteor kırığı, lav çatlakları ve nane spirali. Her anlık alanın dış sınırı
+ilk kareden gerçek R'dedir; yayılan bir hasar cephesi uydurulmaz. İç siluetler iki
+doygun element tonu ve aşınarak çözülme kullanır; siyah kontur/beyaz çekirdek yoktur.
+Kaynak `tools/vfx_packs/area_recipes.py`; üreticide tarihsel tarif ezme zinciri
+kaldırılmıştır. Diğer VFX gruplarının bu tur öncesindeki paket tarifleri korunur;
+onların sıfırdan yeniden tasarımı bu kaydın tamamlanmış işi değildir.
+
+Kart köşeleri ve ömür boyunca yatay hareketleri alan içinde tutulur; kalite/LOD
+kopya sayısını azaltırken gerçek sınır kalır. Birleştirme yalnız aynı yarıçap ve
+en çok bir voxel uzaklıktaki merkezler içindir. Oyun mekaniği, renk paleti,
+hasar/denge, kayıtlar ve Penpot UI sanatı değiştirilmez. Başsız kontroller görüntü
+kalitesi veya GPU shader kabulü anlamına gelmez; ölçümler tur raporundadır.
+
+**Tur 2 düzeltmesi (23 Kasım; uygulama adayı):** Yukarıdaki sabit sınır yalnız
+anlık disk içindir. Frost Ring / Heat Wave / Aftershock `ExpandingRing` cephesi
+ayrı `vfx_waves.gd` gözlemcisiyle `combat.active_waves` durumundan salt-okur çizilir.
+`cur_r`, `front_width`, `center_exclude`, gecikme ve bitiş gerçek dalgaya bağlıdır;
+görsel saat dalgayı ilerletemez. İç bölge dolmaz; iki tonlu cephe ve kullanıcının
+paket kartları yalnız o anki hasar bandındadır. Tek eski disk VFX çağrısı kaldırılır;
+hareket/temas/hasar/zamanlama kodu, spec ve Python referansı değişmez. En fazla 24
+cephe × (1 zemin mesh'i + 8 kart) havuzlanır; kozmetik sınır dalga mantığını kesmez.
+GPU render, temas sayfaları ve grup başına ≥9/10 bağımsız eleştirmen puanı ayrı
+kabul kapılarıdır; başsız kontroller bu kapıları kapatmaz. Diğer VFX grupları hâlâ
+sonraki turlarda yeniden tasarlanacaktır.
+
+**Tur 3 düzeltmesi (23 Kasım; uygulama adayı, görsel kabul açık):** Claude'un
+`claude_r2/sheets/1_areas.jpg` ve `1_wavefronts.jpg` GPU sayfaları açılarak
+incelendi: ince sınır ve küçük kartlar uzak görünüşte zayıf, halka düz bir bant.
+Anlık disk artık kullanıcı paket dokusunu gerçek R çapına yayarak **dairesel
+kesimle** sınırlar (`area_surface`). İki tonlu iç akış/çatlak/sıvı desenleri ve
+aşınma disk içinde okunur kütle sağlar; bu bir hasar yayılma animasyonu değildir.
+Kare kartların köşe zarfı kuralı kaldırılmaz; yüzey ayrı, dairesel bir shader'dır.
+Birleşen darbelerde yüzey tekrarlanmaz; bir saniyelik kabul penceresinde en çok
+8 ayrıntılı yüzey, yükte mevcut batch sınırı kalır. Duraklama kit saatini korur.
+
+Gerçek ExpandingRing'deki küçük kartlar, kullanıcı paket dokusunu çevresine
+saran tek ortak halka mesh'iyle değiştirildi. Zemin teması ve yükselen omuz aynı
+`inner_radius`/`outer_radius` değerlerini izler; yatay geometri hasar bandından
+çıkmaz. Artık cephe başına 2 havuz düğümü, en fazla 24 cephe vardır. Görsel
+yükseklik hasar alanını veya hedeflemeyi değiştirmez. Oynanış, spec, paletler,
+diğer VFX tarifleri ve UI değişmez. Yeni GPU çekimi Claude tarafından
+`tests/artifacts/vfx_stage/claude_r3/` altında alınmalı; bağımsız eleştirmenin
+≥9/10 puanı ve diğer grupların yeniden tasarımı olmadan genel görev kapanmaz.
+
+
+**Tur 4 düzeltmesi (23 Kasım; uygulama adayı, REVIEW_3 sonrası):** Önceki
+paragraflardaki "diğer tarifler değişmedi" sınırı bu tur için geçersizdir.
+Temas kısa element yıldızı + elementin kendi paket silueti + aşınan artıkla
+kurulur. Yanma gövde boyunca birkaç dik alev bölgesidir; zehir/su/kan damlaları
+ve elektrik boşalmaları gövdeye bağlı döngülerdir, baş üstü paket küresi yoktur.
+Döngü kareleri kit'in duraklamaya uyan simülasyon saatini okur. Kül dumanı,
+parçalanan buz, sıvıya erime ve kan ölümü ayrı erken/geç kompozisyonlardır.
+Kurma taşların yerleşmesi, satış içe çöküş, rün takma/çıkarma ters yönlü soket
+hareketiyle gösterilir; genel loot sütunu kaldırılır. Küçük yeşil/beyaz kamp
+ödülü korunur. Çağrı doğuşları taş/kristal yerleşmesi ve element siluetleriyle
+ilgili varlığa bağlanır. Beyaz şeritler yerine doygun gövdeli ince bağlar vardır.
+
+Anlık alan yüzeyinin üzerine gerçek R içinde kalan çapraz paket siluetleri
+yükselir: alevin yukarı kıvrılması, buzun asimetrik kırık yüzeyi ve suyun taç
+hareketi ayrı shader dallarıdır. Dalga cepheleri canlı iç/dış yarıçapa bağlı
+kalır; ortak sürekli omuz yerine aralıklı alev dilleri/kırık buz sırtı kurulur.
+Buz mid/core, su body/mid, rüzgâr body/mid kullanır; mevcut paletler değişmez.
+Kalıcı ateş alanı bağlı alevler ve tüketilen yamalar, lav ise sabit kabuk
+adaları arasındaki akış ve kabarcıklarla ayrılır. Bitiş gerçek field_end'dir.
+
+Çekimler `--fixed-fps 60` ile her simülasyon tikine bir gerçek motor karesi
+ayırır; indeks istenen yaşı, 1/60'a yuvarlanmış yaşı ve motor karesi farkını
+ayrı kaydeder. Her örnek alanları, durumları, gecikmiş işleri ve geçici
+katmanları temizler. Yakın/oyun kamerası ve erken/tepe/geç kareler ayrı
+kayıtlardır; temas sayfası bütün indeksi kırpmadan sayfalar.
+**Tur 4 ölçümü (başsız; görsel kabul değildir):** Sekiz zorunlu VFX hedefi
+yeşil; test_vfx 1880/1880, perf 11/11, kapsam 242/242, düşman 371/371,
+boyut 147/147, element akışı 1159/1159, kamp 881/881, gövde 86/86.
+Tam paket 21801/21802; tek açık hata meta_run_end'deki Play again kontrolüdür.
+Run-id üreticisinde saniyelik zaman + tekrar tohumlanan RNG çakışması salt
+okunur probda tekrarlandı; kayıt/oynanış koduna müdahale edilmedi.
+Import soketi ve yerleşimdeki 8 kaynak hatası da açık. Tam kanıt ROUND_4.md'de.
+
+**Görsel kabul açık:** Bu tur işçi GPU çalıştırmadı. Eski tur 3'ün 164 karesini
+19 sayfada yeniden sunmak yeni shader/kalite onayı değildir. Claude tur 4
+çekiminden sonra bağımsız her grup ≥9/10 puan almadan genel görev kapanmaz.
+
+## Kamp/yapı yayılımı — tur 1 (22 Kasım 2026)
+
+- **Kullanıcı kararı:** kamp yolun iki yanına tam kareler üzerinde yayılsın; model ölçeği büyütülmeden mevcut
+  kalın bloklu parçalarla daha geniş yapı kompozisyonları kurulsun. Yol ve çarpışma kuralları değişmez.
+- **Uygulama:** yeni koşunun kaydedilen `structure_spread_v1` bayrağı kampın iki tarafında aynı düzeni açar
+  (kapı, dört çit kanadı, ikişer gözcü/büyük çadır/küçük çadır/ateş/barikat). Yan parçalar yalnız mevcut serbest,
+  düz, yol dışı hücrelere konur; uygunsuz hücrede parça atlanır. Kampın mevcut hücre ayırma/geri verme ve sis
+  yaşam döngüsü korunur. Yapılar aynı bayrakla 3×3 hücre ayırır; yerel `dressing_version: 2` beş parçalı düzeni seçer.
+  3×3 için bölge açıklığının pozitif X/Y yönündeki iki hücrelik zarfı orman/dekor çiziminden önce ayrılır;
+  su, dağ, yükselti, yol ve bölge verileri değişmez. Bu ayırma da yalnız yeni bayraktadır.
+  Mevcut `assets/props/v2/` modelleri ölçeklenmeden, statik parçalarda çeyrek dönüş ve `voxel_snap` ile kullanılır;
+  mevcut boşta efekt animasyonları sürer. Ödül, savaş, yol, arazi ve çarpışma kodu değişmez.
+- **Kayıt uyumluluğu:** bayraksız/eski kayıtlar özgün ayak izi, POI kimlikleri ve kamp düzenini kullanır; kayıt
+  sürümü değişmez. `layout_v2` tek başına geniş yerleşimi açmaz.
+- **Ölçüm/onay ayrımı:** headless doğrulama sayıları `work/camp_spread/ROUND_1.md` teslim raporundadır;
+  görsel onay henüz yoktur. GPU harita çekimi Claude’a aittir; yeni Penpot sanatı gerekmez.
+
+### Wind — yol kontrolü uygulama adayı (22 Kasım, wind_impl tur 1)
+
+**Durum: provisional; görev kopyasında uygulama, birleşim/GPU/varlık kabulü bekliyor.** Kaynak
+`docs/design/wind_rune.md`; bu kayıt yeni sayıların kullanıcı tarafından tek tek onaylandığı
+veya dengenin ölçüldüğü anlamına gelmez. Wind G1–G5 sırasıyla Air Cut, Confluence,
+Countercurrent, Wind Tunnel ve Vortex açar. Katalog 14 aile / 70 yetenektir. Önceki 13 rünün,
+ortak basınç katsayılarının ve başlangıç kilitlerinin sayıları değiştirilmez.
+
+- Genel `PathGather` ve `PathStream` aileleri ile `CreateGroundField.route_flow` kullanılır;
+  rün çifti tablosu yoktur. Alan sabit rota çapası, aynı rota üyeliği ve 0,5 saniye tik
+  takvimi taşır. Toplama yalnız gerçek hareketten sonra alt olay üretir; hortum merkezinde
+  hareket sıfırken alan yükü yine teslim edilir. Yenileme fazı, çapa ve taşınan yükü korur.
+- Yeni genel `vnext.route_control` yalnız bu yol kontrol sınıfını etkiler: hedef başına
+  1 karo geri taşıma kredisi, gerçek doğal ileri yürüyüşün 0,25'i kadar dolum ve mevcut
+  kredinin tavanına oranlı yumuşak azalma. Farklı kaynaklar aynı krediyi paylaşır; ileri
+  çekiş kredi üretmez. Eski Su `ForceMove` davranışı değişmez. Alt sınır hedefin kamp/doğum
+  ilerlemesi, üst sınır rota sonundan 0,02 karo öncesidir. Kanama gerçek mutlak yolu alır.
+  Henüz doğum ilerlemesine ulaşmamış hedefler rota hareketinden, alan üyeliğinden ve
+  taşınan alan/tünel yükünden iki motorda da dışlanır.
+- Basınç ortak spec'ten gelir; `route_density=1` hedef/karo yalnız yol temas tahminidir.
+  Çekiş mesafesi en çok 1 olan güç çarpanıyla azalır; yarıçap/süre/tik sayısı/hız değişmez.
+  Belgedeki tarihsel alpha/depth ile canlı spec farkı bu görevde uzlaştırılmaz.
+- Python yol kimliği/doğum sınırı/takvim/kredi/soy modelini taşır. Godot şerit çarpışması,
+  iki boyutlu görünürlük ve runtime `scale` katmanları bağımsız kabul kapısıdır.
+- DR04 mevcut `rune_family:wind` kilidi kullanılabilir olur; yeni koşuların başlangıç
+  havuzu açılmaz, v13 kayıt şeması değişmez. Var olan Wind eşyası yüklemede silinmez.
+- VFX paleti ve genel olay kancaları uygulama tabanıdır; görsel onay değildir. Kopyada
+  kanonik voxel üretim skill'i/kaynakları yoktur ve ortak kural GPU çalıştırmayı yasaklar.
+  Model/ikonlar üretilmiş/onaylanmış sayılmaz: eksik isteğe bağlı rün GLB'si uyarılı boş
+  düğümdür. Zorunlu model yükleme hataları hata olarak kalır; başka rünün sanatı ödünç alınmaz.
+
+### VFX element bağlamı — uygulandı; başsız kabul doğrulandı (22 Kasım 2026, vfx_element_flow Tur 2)
+
+**Kapsam kararı değişmez:** `ctx.element` yalnız sunumdur; hasar elementi, direnç,
+durum kuralları, denge sayıları ve derleyici op şeması değişmez. Mode A konağı,
+Mode B doğal donörü izler; Mode C aynı ailede kalır ve görsel dereceyi
+`effective_root.grade` üzerinden alır. Yeni kök açan durum/alan/yayılım/çağrı
+olayları kayıttaki elementi taşır. Dinamik durum elementi, eski durum-adı renk
+varsayımından önce gelir. `mana_mark` elementi kaydeder, `imprint` monitöre dahildir.
+
+**Uygulama:** `docs/VFX_ARCHITECTURE.md` element akışı bölümü ve
+`tests/test_vfx_element_flow.gd`. `link_impact` mevcut kullanıcı-paketi `hit_star`
+kartıdır; gövde sınırında kalır ve paketten yeniden üretimde korunur. Yeni sanat
+üretilmedi; önceki kullanıcı-paketi kararı ve tüm oyun sayıları korunur.
+
+**Ölçüm ve sınır:** Tur 2 tam başsız paket 20495/20495, element akışı 1067/1067;
+Python 406 geçti / 3 atlandı, derleyici eşliği 2683/2683. Gerçek sandbox JSON
+sonucu alındı (60 öldürme, 0 kaçış, 35,52 gerçek DPS). Komutlar ve ayrıntılı
+kanıtlar çalışma turu raporunda tutulur. Import soketi ve kopyadaki eksik kullanıcı
+VOX kaynağı nedeniyle yerleşim kontrolü ayrı host kapılarıdır; geçiş sayılmaz.
+GPU/gamescope çalıştırılmadı (orkestrasyon kuralı); görsel kullanıcı onayı veya
+fiziksel makine kabulü iddia edilmez. Bu kayıt yeni bir görsel onay değildir.
+
+- **Uzmanlık Ağacı v2 (23 Kas 2026, kullanıcı: "skill tree anlaşılır, basit, gelişim hissi veren, yoğun olmayan; çoğu şey
+  artefakt olabilir"; Claude tasarımı `docs/design/skill_tree_v2.md`):** 202 düğümlük ağ yerine merkez + 4 düz dal = 23
+  düğüm (37 puan, tavan 48). Dallar: Komutan (hedefleme), Tüccar, Eser Ustası, Bilge (bilgi/düzen). 36 savaş kuralı ince
+  ayarı `X*` eser oldu (`grants_effect`, aynı etki kodu; etkin küme = ağaç ∪ eserler, Godot `SpecEffects.sync_artifacts` /
+  Python `World.sync_artifact_effects`). Eski profiller: v1 kimlikleri düşer, puan iade, U00 köken. Lütuf ağacı değişmedi.
+
+- **İki skill tree v3 — ST3 (23 Kas 2026, kullanıcı promptu `RuneCraft_Iki_Skill_Tree_Rework_Uygulama_Promptu.md`; v2'nin
+  yerini alır):** tek kompozisyon, iki ekonomi. **Lütuf (aşağı)** `data/meta/grace_v3.json` 61 düğüm (51 satın alınabilir,
+  73 puan): rünler/gövdeler tek tek, eser grupları, tüccarlar tek tek (Rün Taciri açık), özellikler (hedef seçimi, reroll,
+  5× hız). Puan = oyuncu seviyesi; seviye = koşularda kesinleşmiş gerçek öldürme toplamı (1 XP/öldürme, elit/boss bonusu
+  yok), `xp_to_next(L)=round(38.84·L^1.1)`, en yüksek seviye = 1 + satın alınabilir puan toplamı (ağaç hep tamamlanır).
+  Settlement run id ile idempotent: kale düşünce, koşu terk edilince (kayıtlı koşunun üstüne yeni koşu, "Koşuyu
+  Bitir") ve yeni koşu eskisinin yerini alınca; menüye dönmek ya da çökme koşuyu açık bırakır (Devam). **Uzmanlık
+  (yukarı)** `data/meta/spec_v3.json` 82 düğüm, 142 puan, tahsis tavanı 60 KRP: yatır/iade/tümünü sıfırla yalnız koşu
+  dışında, koşu başında anlık görüntü; dışlama grupları + bütün build üzerinden türetilmiş kısıt (eser yuvası, Legendary
+  kapasitesi, rün havuzu dışlama). Değiştirici sırası base → flat → inc (toplamsal) → more (çarpımsal) → set/cap.
+  **Kritik:** gövde başına şans/çarpan (`tower_bodies_v2.json`), saldırı oluşturulurken tek zar, snapshot bağımlı tüm
+  vuruşlara taşınır; varsayılan yalnız yerli (depth 0) işlemler, aşı yalnız "Tam Kritik" ile; DoT yığını kendi çarpanını
+  saklar; kritik yalnız yeni koşularda (`crit_v1` modifier) — eski kayıtlar ve donmuş fixture'lar eskisi gibi. Godot +
+  Python ikizi (`rules/python/crit.py`). Hesap v1 → v2 göçü: eski Lütuf alımları `legacy` olarak bedava sahip, eski
+  build kimlikleri `migration_key` ile eşlenir, eşlenemeyenin puanı iade.
+- **ST3 aura pasifleri bekletiliyor (kullanıcı 23 Kas 02:49):** aura kuleleri için ayrı geniş bir dal gelecek; o güne
+  kadar Uzmanlık ağacında aura düğümü yok (ST8 Komuta Merkezi çıkarıldı, `tower.command_post` çalışma zamanı etkisi
+  yerinde, eski UT14 build'i göçte puan iadesi alır).
+- **ST3 5× hız alt adımı:** yalnız hız > 3 iken bir kare `MAX_SIM_DT = 0,05` sn'lik alt adımlara bölünür; 1–3× her karede
+  tek adım (yavaş karelerde de) — mevcut davranış ve testler birebir.
+
+## Oyuncu seviyesi UI yedirmesi — st3_level_ui tur 1 (23 Kasım 2026)
+
+**Kullanıcı isteği ("bu seviye sistemini oyuna yedir, hem UI hem backend"); mevcut ST3 backend'i korundu, denge sayıları
+değişmedi.** Seviye motoru (`scripts/meta/progression.gd`) menüye tam gömülür: ana menü üst plaketinde KRP yanında
+oyuncu seviyesi rozeti (ağaç glifi + sayı) ve sonraki seviyeye ince XP çubuğu (ipucu "Seviye N — X / Y öldürme",
+EN/TR `st3_level_tip`); sol menü Lütuf düğmesinin köşesinde harcanmamış Lütuf puanı sayısı (`badge8` Penpot rozet
+dokusu, 0 iken rozet yok); menü açılışında `take_level_notice` ile TEK kısa "+N seviye · +N Lütuf puanı" satırı üst
+plaket altında ~3,4 sn yumuşak giriş/çıkış yapar (popup/modal yok, ikinci açılışta yok); Lütuf ağacı üst çubuğundaki
+puan sayısı görünür boş puan varken açılış başına bir kez parlar. Yeni çizilmiş sanat yok: yalnız mevcut Penpot
+dokuları ve RU/S/HW yardımcıları. Koşu kesinleşmesi yolları (kale düşüşü, kayıtlı koşunun üstüne yeni koşu, Koşuyu
+Bitir, menüden çıkış) gerçek oyun üzerinden "tam bir kez" diye sınanır (`tests/test_trees_v3.gd` settle_paths,
+`tests/test_meta_level_ui.gd` yeni). `data/meta/*`, `tools/meta/trees_v3*`, savunma ve VFX dosyaları değişmedi;
+kayıt şeması ve mekanik sayıları aynı. Görsel/GPU kabul Claude'un host kapısıdır.
+
+**Tur 2 (QA REVIEW_1 #1): ipuçları yalnız yazılı değil ERİŞİLEBİLİR olmalı.** Godot 4.7'de `gui_find_control`
+`MOUSE_FILTER_IGNORE` denetimleri atladığından (bu, `S.label` ve `RU.segmented_bar` varsayılanıdır) tur 1'de yazılan
+"Seviye N — X / Y öldürme" ipucu canlı oyunda hiç görünmüyordu. Düzeltme: üst plaket seviye rozeti + XP çubuğu
+`MOUSE_FILTER_STOP`; hesap sayfası tamamlama çubuğu (`gr_bar.tooltip_text` aynı sebepten ölüydü) `MOUSE_FILTER_PASS`
+(ipucu canlanır, ScrollContainer'a iletilmemiş sürükleme/tekerlek korunur). `tests/test_meta_level_ui.gd` bunu
+başsız gerçek imleç simülasyonuyla sabitler (`Viewport.push_input`; yöntem kanıtı `tests/artifacts/probe_hover.gd`
+— `Input.parse_input_event` başsızta ölüdür): simüle imleç rozetin/çubuğun üzerinde tam olarak onları bulur.
+
+**Tur 5 düzeltmesi (23 Kasım; REVIEW_4 sonrası, görsel kabul açık):**
+Yükselen `area_sculpt` silueti artık yüzeyle aynı normalize ömür saatini okur;
+ara yaş, geç aşınma ve havuza dönüş başsız regresyonla doğrulanır. Tur 4'teki
+"gerçek Tower.RUNE_Y" ifadesi hatalıydı: bu sabit yalnız tarihsel kule içindir.
+Takma/çıkarma, ilgili kulenin görünüşteki `orbit.position.y` soketini kullanır;
+araç çağrısında açık `socket_y` önceliklidir. Oyun ve kayıt çağrıları değişmez.
+
+Kalkan vitrini önce canlı kalkanı gözlemletir, sonra ayrı zamanda vuruş ve
+kırılma üretir. Destek aktörü gerçek sahneye eklendi; ilk destek saat örneği
+kurulup sonradan atım oynatılır. Her kamera başlangıcı bu fixture'ları sıfırlar.
+İndeks yalnız katalog etiketini değil olayın gerçek katman emisyonunu kaydeder.
+Çekim aracı sabit 60 motor karesi, oyun/kit yaş eşliği, her örnekte iki kamera
+ve en az üç yaş ile kalkan/destek emisyonlarını sayfa üretmeden doğrular.
+Bu teknik kanıt görsel kalite puanı değildir. Claude'un yeni GPU çekimi ve
+bütün gruplarda bağımsız ≥9/10 kabulü olmadan genel görev tamamlanmaz.
+
+**Tur 5 ölçümü (başsız; görsel kabul değildir):** Sekiz zorunlu hedef yeşil;
+VFX 1944/1944, performans 11/11, kapsam 242/242, düşman 371/371,
+boyut 147/147, element akışı 1159/1159, kamp 881/881, gövdeler 86/86.
+Tam paket 21864/21865; tek hata meta_account ödül örneklemindeki çift ödül
+sayısının 2 olup >3 koşulunu sağlayamamasıdır. Önceki turdaki run-id testi
+bu koşuda geçti; herhangi bir oyun/kayıt düzeltmesi yapılmadı. Python 446
+geçti / 2 atlandı; yeni çekim doğrulayıcısı 10/10, sayfalama 5/5. Sandbox
+gerçek sonuç üretti. Import soketi, 8 yerleşim hatası ve yeni GPU kabulü açık.
+
+
+**Tur 6 düzeltmesi (23 Kasım; REVIEW_5 sonrası, görsel kabul açık):**
+Destek atımı mekanik yarıçapını karo→dünya ×2 dönüşümüyle tam disk ve
+sabit dış sınır olarak gösterir; müttefik iyileşmesi ve zehir baskılanması
+gerçek atım saatinden gözlenir. Destek oyuncusu kendi pulsu ile iyileştirilmez;
+ölü/sızmış/görünmeyen müttefiklerde kozmetik temas üretilmez.
+
+İtme artık hareket öncesi konumu kaydeder, hareket sonrası gözlemde gerçek
+rota örnekleri boyunca kullanıcı paketi kartlarını taşır. Yakınsama son gözlenen
+rota konumundan yeni konuma iz bırakır; tünel teması canlı akışın yönünü ve
+rota teğetini okur. Görsel yön kamera dönüşünden bağımsızdır. Oyun hareketi,
+hasar, çağrı zamanı ve mekanik sayılar değişmez; örnek yoksa yön uydurulmaz.
+
+Vitrinde Wind mermisi, imprint/prime/trailing/haste, crystal ölümü, destek baskılanması/iki
+yarıçap, tuzak kurma/tetiklenme, iki yön ve iki kamera köşesinde üç rota
+kontrolü ve gerçek ömürlü route_current/route_vortex bulunur. Bağımsız
+`tests/visual/vfx_inventory.json` 12 grupta 104 zorunlu örneği tanımlar.
+Çekim doğrulayıcısı örneğin tümü eksilince de başarısızdır; iki yakınlık,
+erken/tepe/geç kareler, gerçek emisyon, destek temas sınırı ve yönlü yol
+kanıtı aranır. Bu başsız yapısal kabul, premium görünüş veya ≥9/10 puan
+anlamına gelmez. GPU çekimi yalnız Claude üzerinde güncel
+`bash tools/vfx_stage.sh claude_r6` ile yapılır; 60 sabit motor karesi
+koruması korunur ve varsayılan çağrı 12 grubun tümünü içerir.
+
+**Tur 6 çekim saati düzeltmesi (Claude'un 08:15 talimatı):** Godot motor
+seçeneklerini komut satırı API'sinde bırakmadığı için `--fixed-fps` argümanı
+aranmaz. Çekim başlamadan sekiz gerçek `_process(delta)` örneği ölçülür;
+her biri 1/60 saniye değilse çekim çıkış 2 ile reddedilir. Ölçümler GPU
+indeksine yazılır ve doğrulayıcı tarafından da zorunlu tutulur. Aynı stage
+girişi `--clock-check-only` ile GPU olmadan sınanır; bu seçenek görüntü
+kanıtı üretmez. Araç oturumun `XDG_RUNTIME_DIR` değerini korur; uzun proje
+yolunda Wayland soketi oluşturmayı dayatmaz. GPU çekimi ve bağımsız puan
+kapısı açık kalır.
+
+**Tur 6 ölçümü (başsız; görsel kabul değildir):** Sekiz zorunlu hedef yeşil;
+VFX 2065/2065, performans 11/11, kapsam 242/242, düşman 371/371,
+boyut 147/147, element akışı 1159/1159, kamp 881/881, gövdeler 86/86.
+Python 471 geçti / 2 atlandı; çekim doğrulayıcısı 17/17, sayfalama 5/5,
+aynı stage girişinde ölçülen saat regresyonu 3/3. Tam paket 132 dosyada
+21985/21986; tek hata `meta_run_end` yeni run-id kontrolü. Sandbox gerçek
+sonuç üretti; import 4 soket hatası, layout 8 hata girdisi ve yeni GPU
+çekimi/bağımsız ≥9 puan kapısı açık. Kesin kanıtlar
+`tests/artifacts/vfx_stage/round_6/current/` ve `ROUND_6.md` raporundadır.
+
+**Tur 7 — Claude 23 Kasım 09:40 kapsam/boyut kararı (önceki AN10 VFX sınırını geçersiz kılar):**
+Oyun mekaniği, hedefleme ve onaylı modeller değişmeden tek hedef temasının görünüş
+yarıçapı 0,55–0,9; threshold burst 1,0–1,8; ölüm ≥0,8 dünya birimidir.
+Mermi başı ≥0,25, iz ≥0,8 dünya birimi. Durum hedefi gövdeye sarılı,
+gövdenin 1,5–2,5 katı yükseklik ve zoom 24'te ayırt edilir siluettir;
+eski gövde+0,03 kuralı bütün VFX'e artık uygulanamaz. Gerçek mekanik alan
+R'si ve kalkan kabuğunun gövde sınırı korunur. Vuruş yorumlayıcısının hedef
+birimi 0,72 ve tavanı 0,9'dur; kart köşegeni, saçılma ve yükselme bütçelenir.
+Paketler omurgadır: Binbun doğal hacim/hareketi ve kullanıcının flipbook kesitleri
+birlikte oynar. Paletler ve Penpot UI sanatı değişmez.
+
+**Uygulama adayı / ölçüm ayrımı:** Tur 7 temas ve burst tarifleri yeniden kuruldu;
+bütün element burst örnekleri, steam/cast_ring ve eksik zemin girişleri vitrinde.
+Aktörün doğuş tween'i çekim temizliğinde erken kesilince kalan yassı kök ölçeği
+fixture'da gerçek Vector3.ONE'a geri yüklenir; kaynak/model ölçeği değiştirilmez.
+Close=8, game=24; her örnekte altı farklı gerçek motor karesi ve ölçülen basis/yaw
+vardır. Turned kamera gerçek rotate_step ile döner. Destek varsayılanı spec'ten
+2,5 karo→5 dünya birimidir. Zıt stream yönü yeni ziyaret farkından okunur.
+Rota UV'sindeki kalıcı akım teğet boyunca geriye akar; girdap gerçek anchor'a
+iki yandan toplanır ve merkezde döner. Bunlar GPU kalite kabulü değildir.
+
+Paket eşleme: `docs/design/vfx_pack_map.md`. R8 durum/ölüm, R9 mermi/bağ/kule/çağrı,
+R10 alan içi ve eksik kapsam planı sürer. ≥30 Binbun / ≥45 flipbook kullanım testi
+kayıt sayısından değil açık runtime katmanlarından ölçer; mevcut 17/34 eksikliği
+başarısızlık olarak tutulur. Bağımsız her grupta ≥9 puan ve host kapıları olmadan
+genel görev kapanmaz. Kesin komut/ölçümler ROUND_7.md teslim raporundadır.
+
+**Tur 7 ölçümü (başsız; görsel kabul değildir):** Son kaynakla VFX 2610/2612;
+iki hata yeni kullanım eşiğidir (17/30 Binbun, 34/45 flipbook). Performans 11/11,
+kapsam 242/242, düşman 371/371, boyut 297/297, element akışı 1159/1159,
+kamp 881/881, gövdeler 86/86. Tam paket 135 dosyada 22531/22533; aynı iki eşik
+dışında başarısız kontrol ve script/parse hatası yok. Python 485 geçti / 2 atlandı;
+çekim doğrulayıcısı 31/31, sayfalama 5/5 ve gerçek stage saat girişi 3/3 buna dahildir.
+Sandbox 52 saniyede 71 doğan, 60 öldürülen, 0 sızan ve 1847,2 gerçek hasar üretti.
+Import 4 soket ERROR, layout 8 hata girdisi; yeni GPU sayfaları ve bağımsız ≥9 puan
+kapısı açık. Kesin kanıt `tests/artifacts/vfx_stage/round_7/current/` altındadır.
+
+**Tur 8 — durum/ölüm uygulama adayı (REVIEW_7):** Bağlayıcı 1,5–2,5 H
+sözleşmesinde H, onaylı düşman modelinin import/yerel dönüşümleri uygulanmış
+mesh sınırıdır; gövde yarıçapı değildir. Durumlar gövde kartları + ayrı baş üstü
+siluetle toplam 1,94 H kaplar. Atlasın yalnız dolu first/last aralığı oynar,
+saydam kenarlar UV crop ile kaldırılır; kaynak pikseller değişmez. Kartların
+fazları roll'dan ayrıdır. Burn gövde alevi/taç, poison kabaran sıvı, blind
+başta çapraz kesit + duman kullanır; frozen dışındaki durumlar modeli boyamaz.
+Gerçek model boyut probu burn/poison/blind için altı modeli ölçer. Bu geometrik
+kanıt, zoom 24 GPU okunurluk kabulünün yerine geçmez.
+
+Ash kısa yanma → çöken koyu parçalar → gecikmeli duman/zemin külü;
+shatter erken kırılma → dışa ayrılan kırıklar; melt dik sıçrama → yere yayılan
+sıvı olarak kuruldu. Ölüm ≥0,8 yarıçapı korunur; bütün ölümlere tek paket
+sütunu eklenmez. Fire burst'te kapalı ImpactSphere ve merkez dolgusu gizlenir;
+ışık temasının parçacık kapağı çıkarılır. Bunlar yeni GPU dizisiyle
+karşılaştırılacak kompozisyon adaylarıdır, premium puan kararı değildir.
+
+**Saat kararı / teknik uygulama:** Paket AnimationPlayer'ları manual advance(sdt)
+ile ilerler; native parçacık speed_scale'ı oyun hızına (pause=0) bağlanır.
+Vendor shader'larının kaynak kopyalarında TIME yerine kit'in yaşlandırdığı
+pack_time kullanılır; relatif include'lar aynı kaynak konumundan çözülür.
+Kaynak paketler değişmez. Tekrar kullanım native fazı sıfırlar; vendor'ın
+animation_finished üzerinde kendi kendini çağıran play döngüsü kullanılmaz.
+Eski motor CLI `--only "beam "`/`"death "` boşluğu kaybetse de tam grup seçer;
+örnek adına göre arama tam örnek adıyla, yeni araçlar --group ile yapılır.
+
+**Tur 8 tamamlama ölçümü (başsız + gerçek CLI; görsel ≥9 puan kapısı ayrı):**
+Paket omurgası hedefi aşıldı ve ölçüldü: **33/30 Binbun, 48/45 flipbook**
+(vfx_pack_usage 168/168; test_vfx 3869/3869). Boyut probu 8 yeni olay vakası
+ekledi (rune/tower ≥0,45, kamp ödülü ≥0,55, çağrı ≥0,8; vfx_sizes 392/392).
+Kamp ödülü artık kademeli bir tören: anlık flaş + simülasyon saatinde
+gecikmeli 12 sahnelik ödül merdiveni (bb_loot_* yükselen, bb_ground_loot_*
+zemin); tower_sell taş iadesi iki zemin ödülü çizer. Summon/unsummon
+bb_simple_portal + bb_portal doğuş/çözülme anı; cast_ring gerçek paket dökümü
++ gerçek menzil R'de magic_circle zemin rune'u; charge bb_blank_charge kısa
+ön oynaması; stun bb_hit_a döngüsü; çözülme bb_status_shatter mini (r 0,45).
+Rüzgâr paleti nane yeşiline döndü (mid #9BEFC9, body #3FBF7F); iptal edilen
+AN10 `target_extent_scale`/doc alanları veriden kaldırıldı; ateş/arcane/poison
+alan yüzeyleri gerçek paket dokularına (bb_fire_area/bb_dark_area) taşındı.
+Gerçek motor CLI sınırı `tests/python/test_vfx_cli_selection.py` ile 12 grubun
+herbirinde kancanın birebir çağrısıyla sınıyor; beam/death GPU'da yeniden çekildi
+(beam 12 PNG yalnız light beam; death 84 PNG yalnız 7 ölüm; doğrulayıcı
+96 kare/16 dizi ok, sayfalar `tests/artifacts/vfx_stage/claude_r8/`).
+
+**Açık genel kapılar:** R9 mermi native başları (bb_mprojectile_* 14 sahne),
+zincir gövdesi ve kule/çağrı görsel detayı; R10 alan içi/rota paket
+kompozisyonları ve kalan eşleme. R7'nin düşük grup puanları kapanmış sayılmaz;
+Claude'un R8 tam grup çekimi, her grupta bağımsız ≥9 puan ve host kabulü beklenir.
+Dış teslim artefaktı işçinin yazma kapsamı dışındadır; içeride CODEMAP dahil
+66/66 replay makbuzu üretilir (SHA-256
+55ce58355e65f369d6f0f5bf562b402c2942afece2c6c4cf28978a33ea18656c).
+
+**Tur 9 — mermi/zincir/ışın/kule/çağrı paket omurgası (REVIEW_8):** Her elementin
+mermi BAŞI artık farklı bir native Binbun sahnesi: basic_01..04 küre, javelin_01..04
+mızrak, wave_01/03/04 dalga, bb_evil_projectile_01 kan, bb_fire_projectile_01 impact;
+wave_02 zehirin namlu patlaması oynar — kayıtlı 47 sahnenin tamamı çağrılıyor ve her
+baş ≥0,25 dünya yarıçapında ölçülüyor (lava blob/lav bağları 0,034'ten 0,30'a çıktı;
+bullet bağı 0,36). Işın GÖVDESİ bb_base_beam sahnesi beam_length özelliğiyle
+kaynaktan hedefe gerilir; zincir GÖVDESİ bb_zap_lightning_01 hop mesafesinde
+ölçeklenir (taban sıçraması gizli) ve bolt atlas kartı a→b akar; ribbon yalnız
+çekirdek çizgiyi tutar. Havuz hijyeni: take() durum döngüsünün atlas penceresini
+(loop_first/last/uv_crop/loop_phase) her materyal altında koşulsuz sıfırlar; shader
+kırpması yalnız kimlik dışı crop'ta çalışır — test_vfx_round9 aynı düğümün tek atım
+ve döngülü başta tam pencereyle kullanıldığını kanıtlar. Durum silüetleri yeniden
+kuruldu (burn ayrık diller, blind üç açık kesit, stun başta yıldız, imprint çift
+sigil; 1,5–2,5 H korunur), kül ince aşınan dumana, burst kademeli star→cut→body→
+residue + zemin halkasına döndü. vfx.mark() prosedürel torus yerine gerçek
+yarıçapta dönen rune_ring zemin kartı; haste aurası arcane palet + zemin sigili
+(boyut probunda haste_aura vakası); wind.push yön okuyan akış kartı; castle_leak
+paket vuruşu; stun onset küp/literal kaldırıldı. Kamp ödülünün altı karesi artık
+törenin BİTİŞİNİ kapsar (1,75 s; doğrulayıcı age ≥1,70 ve sıfır canlı paket şartı).
+Bunlar uygulama adayıdır; zoom-24 görsel puan Claude'un r9 çekimiyle verilir.
+
+**Tur 9 ölçümü (başsız; görsel kabul değil):** test_vfx 4134/4134 (içinde
+pack_usage 216/216: 47/47 Binbun, 58 açık flip katmanı; sizes 411/411 —
+link_lava/lava_blob/link_bullet 0,30/0,30/0,36 ≥0,25; round9 185/185), perf_vfx
+11/11, visual_coverage 242/242, düşman 371/371, element akışı 1158/1158, kamp
+881/881, gövdeler 86/86. Python 491 çalıştırılan / 2 atlanan / 0 hata (çekim
+doğrulayıcısı kamp bitiş kurallarını da sınıyor). Ayrıntılar ROUND_9.md'dedir.
+
+**Tur 10 — REVIEW_9 düzeltmeleri; işlev/okunurluk kapanışı (23 Kasım 2026):**
+
+1. **Işın ucu dünyada tam hedefe oturur.** `_beam_body` yerel `beam_length`'i spawn'ın
+   kök ölçeğine böler; native uç her kalınlık rampında (0,55–1,0) ve her mesafede
+   `BeamEndPivot.global_position ≈ hedef` (test_vfx_round10 dört ramp/uzunlukta dünyada
+   ölçer). Işın delme TEMASI artık yönsüz ışın silindiri değil: kesik + kısa flaş
+   (`bb_slash` + `bb_beam` kart); ışın GÖVDESİ gerçek sahne olarak kalır, kullanım
+   sayımına gövde omurgası (elements.X.beam / chain.body) dâhildir (47/47 sahneye dönük).
+2. **Rün tak/çıkar GERÇEK soket yüksekliğinde.** `socket: true` katmanları çağıranın
+   `socket_y`'sine (tower.orbit.position.y; current/prism G1 = 0,864/1,9008 dünya)
+   bağlanır; zemin magic_circle zeminde kalır. Takma sokette TOPLANIR (charge AT
+   sokette, yıldız taç, dönen rune_ring), çıkarma soketten AYRILIR (ring rise ile
+   yukarı kalkar). Vitrin izolasyonu kule modelini `Tower.VIEW_SCALE`'e, rünü kanonik
+   ölçeğine geri getirir (pop tween'i düz platform bırakıyordu) ve çekim indeksi
+   `tower_evidence` taşır; doğrulayıcı gerçek gövde + gerçek soket konumunu şart koşar.
+3. **Durum silüetleri (REVIEW_9-2):** blind = baş üstü AÇIK çapraz (iki bb_slash ±45°)
+   + alçak pus; stun = başın çevresinde AYRI dönen hit_star yıldızları + altın taç;
+   imprint = okunur rune taç sigili (0,6 H) + zemin dairesi; burn = gövdeyi ÖRTMEYEN
+   dar yükselen diller (gövde görünür kalır) + alçak titreme; poison = sarma + üstünde
+   damla taç TEK birim. Zarflar 1,5–2,5 H testte ölçülür; ölçek şişirme yok.
+4. **Burst kompozisyonu (REVIEW_9-7):** ateş gövdesi = açık merkez çevresinde dört İNCE
+   yükselen alev kartı (flames, rise ile tırmanır), geç artık seyrek lick; elektrik
+   gövdesi = merkezden AYRILAN az sayıda yönlü elec_bolt dalı (çekirdeği ball pack
+   taşır). Alt/üst boyut sınırları aynen testte.
+5. **Ölüm külü İNEREK yükselir (REVIEW_9-8):** flip katmanlarına `rise` (dünya
+   birim/saniye) eklendi; ash dumanı/yönlü kül simülasyon saatinde gerçekten yukarı
+   taşır (test dünyada konum değişimini ölçer), yerinde büyüyüp sönmüyor.
+6. **Çağrı (REVIEW_9-5):** portal ZEMİNDE açılır (bb_portal ground halkası) ve doğuş
+   kesitleri modelin yanında küçük/alfa ile açılır — model örtülmez. Golem çekimi
+   unsummon penceresinin İÇİNDE kare taşır (1,70/2,05 s ∈ 1,60–2,05); doğrulayıcı
+   aktif unsummon karesi + emission kanıtı ister, python reddi/onay testleri vardı.
+7. **Alan/rota içleri (REVIEW_9-9):** akım şeridi parlak merkez şerit + yumuşak kenar
+   (yönlü akış), girdap İKİ yandan merkeze sıkışan intake + ayrı göz hacmi (shader
+   mod 2/3 yeniden yazıldı); rota bantları 0,45 s'de bir İÇ flow kartı atar — akım
+   gerçek teğet boyunca, girdap iki uçtan anchor'a (test yakınsamayı ölçer).
+   tick üç element için iki vuruşlu kendi aksanı (fire/poison ≥ blood okunurlukta);
+   support_heal müttefik gövdesinde yıldız + yükselen kıvılcım.
+8. **Tam matris + temizlik (GLM-9):** vfx_size_probe 13 elementin HER impact/burst
+   girişini ölçer (impact_<el>/burst_<el>; minimum 0,55/1,0, tavan 0,9/1,8 testte),
+   tick_fire/poison/blood ve support_heal dâhil. Boş families.hit/area/"*" anahtarları
+   ve ölü çağrılar kaldırıldı (unutulan satır artık testte düşer). Mermi döngü kartı
+   küçük/alfa (native baş silueti okunur), fire/physical/lava wake'i daha az/düşük.
+   Bilinçli istisnalar pack_map'te: focus prosedürel nişan UI'si; punch/golem_hurt
+   tabansız küçük ipucu; camp_cleared hot = yeşil-beyaz ödül anı.
+   Bunlar uygulama adayıdır; zoom-24 görsel puan orkestratör claude_r10 çekimiyle
+   bağımsız verilir.
+
+## VFX Tur 11 — RADİKAL YÖN kararları (23 Kasım 2026; TASK 17:00/17:10, REVIEW_10/GLM-10)
+
+Öncelik dört grupta: ALAN + DURUM + KALICI ZEMİN + TICK. Diğer gruplar bunlar ≥8 görsel
+puanı almadan sıraya girmez.
+
+1. **Durumlar gövde malzemesiyle de boyanır (eski "modeller statüyle boyanmaz, yalnız
+   frozen" kararı KALDIRILDI).** Her görünür durum düşmanı TEK paylaşımlı ShaderMaterial'i
+   (`shaders/vfx/status_skin.gdshader`) `material_overlay` olarak taşır; mod, element iki
+   tonu, gövde yüksekliği ve tik nabzı instance uniform'lardır — düşman başına materyal
+   yoktur. Üstte ekran-sabit Penpot durum glifi + açık hale plakası durumu 24 zoom'da
+   okutur. Durum paket döngüleri gövdeyi sarmaz: 1–1,5× gövde dar yükselen siluetlerdir
+   (yanma dili, zehir kabarcık kolonu); native pack yalnız küçük yükselen parçacık
+   katmanıdır. Öncelik: frozen > stun > burn > charge > poison > bleed > wet > cold/slow >
+   blind > işaret ailesi. Durum bitince overlay, glif, hale ve fx kaydı kalkar.
+2. **Tick = durumun nabzı.** DoT tik anında gövde-skin sıcak tonda TÜM gövdede çakar
+   (st_pulse), üstteki glif büyüyüp söner, iki vuruşlu küçük aksan tamamlar (tek hedef vuruşunun 0,55 tabanı
+   bu bağlı aksana uygulanmaz; üst sınır 0,9); hangi durumun tik attığı tek bakışta okunur. Vitrin tik satırı
+   hedeflerinde gerçek yanma/zehir/kanama durumu kurar.
+3. **Alan içi opak toon yüzeydir, ince çerçeve değil.** Gerçek yarıçapın tüm içi: açılışta
+   kısa parlak dolu disk flaşı → merkezden kenara yayılan TAM opak sert kenarlı element
+   deseni (aralar boş, gövde tonu koyu + parlak ikinci ton) → aşınma. Kenar kalın iki tonlu
+   banttır (dış üçte biri hot). Işık alanının kimliği dönen heksagram + dikey ışık
+   sütunudur. Dikey hacim (sculpt) 24 zoom'da siluet verir.
+4. **Kalıcı zemin yaşayan yüzeydir.** Akım = rota boyunca GERÇEK şevron ok başları + dar
+   parlak çekirdek; girdap = iki uçtan besleme + dönen sarmal + anchor'da duran göz;
+   lav = koyu kabuk arası dolu sıcak kanallar; ateş izi = sert diller + dönen alev
+   kartları. Rota iç nabzı eğriyi örnekleyerek atar (üç nokta uydurma yok).
+5. **Çekim doğrulayıcı gerçek kanıt ister, uydurma eşik değil:** kule gövdesi = görünür
+   (is_visible_in_tree) mesh + gerçek 3B bounds + gerçek soket yüksekliği; sabit "üç
+   mesh" eşiği kalktı (gerçek current/prism gövdeleri iki mesh gösterir).
+6. **Bilinçli taban kararları:** tick (tur 11 ölçümü: fire/poison 0,576, blood 0,5184) ve support_heal
+   (tur 11 ölçümü: 0,3024; tarif yıldızı 0,42) tabansız küçük aksanlardır — asıl okumayı skin nabzı ve glif taşır
+   (pack_map'te belgeli). Meteor izinin ölçülen uzunluğu 0,55 < 0,8; bu açık mermi grubunun işidir, bu turun kapsamı
+   dışında sıradadır.
+
+## VFX Tur 12 — REVIEW_11 düzeltme adayı (23 Kasım 2026)
+
+Bu bölüm uygulanan tasarımı kaydeder; GPU ölçümü ve sanat kabulü değildir. Öncelik dört
+grupta kalır; diğer sekiz grubun açıkları bunlar ≥8 olmadan ertelenir.
+
+- Durum: burn/poison native dolu yüzeyleri render katmanından çıkarılır (zehirde Aura,
+  Ball ve Core dahil); sahnenin 12 seyrek parçacığı sonlu 0,6 s yükselen yörüngededir.
+  Ölçüm artık istek yarıçapını kullanmaz: alt ağaç mesh köşeleri + parçacıkların ömür
+  boyunca muhafazakâr yörünge zarfı. Shader piksel taşması için host GPU çekimi gerekir.
+- Tik: kalıcı overlay önceliği korunur; tik elementi instance renk VE desen moduna
+  taşınır. Kısa tik glifi sönerken kalıcı glif geri gelir. Farklı element tikleri aynı
+  düşmanın tek debounce anahtarı yüzünden birbirini yutmaz. Küçük aksana yeni/keyfî taban
+  eklenmez; 0,55–0,9 vuruş sözleşmesinde olduğu iddiası kaldırıldı.
+- Skin deseni kit.time ortak uniform'uyla duraklar ve 3× ilerler. Kozmetikler kapatılınca
+  skin/glif/hale ve pulse/loop kayıtları temizlenir; açılış yalnız canlı durumları kurar.
+  Öncelik: frozen > stun > burn > charge > poison > bleed > wet > cold/slow > lit/blind
+  > shred/prime/imprint/mana_mark.
+- Alan: ateşin opak koyu kabuğunda parlak çatlak + ayrık dar alev; arcane üç gerçek
+  yükseklikte ters yönlü dönen paket rün yüzeyi; ışıkta tek merkezî dar sütun. Gerçek R
+  korunur, açılış diski kalıcı kompozisyonun yerine geçmez.
+- Kalıcı zemin: girdapta anchor'da tutulan ayrı göz ve açık sarmal kaburgalı 1,3 birim
+  huni; iki uçtan akış oraya beslenir. Lavda opak koyu kabuk + sıcak kanallar + dört
+  kabarcık hacmi; ateş izinde dar dik diller + bitişte kül rengi/aşınma. Rota testi her
+  bacak/kartı ve virajda hareketin ara konumlarını sınar.
+- Dış teslim: kopyadaki mkdiff CODEMAP'i korur. Bu işçi ana orkestratör dosyasını
+  değiştiremez; iç patch makbuzu dış diff eşitliği diye sunulmaz. Dış üretim/yeniden
+  oynatma ve GL Compatibility çekimi orkestratör kapısıdır.
+
+**Tur 12 başsız ölçümü (görsel kabul değil):** son test_vfx 4765/4765 (16 dosya,
+round12 173/173), perf_vfx 11/11, visual_coverage 242/242, test_enemy 371/371,
+vfx_sizes 692/692, vfx_element_flow 1159/1159, camp 881/881, bodies 86/86;
+her pakette script/parse 0 ve bilinen Dummy kapanış ERROR 5. Python 493 unittest:
+491 PASS / 2 SKIP / 0 hata, çıkış 0. Boyut makbuzu 413 satır; gerçek model/native
+zarfıyla 18 durum satırı yaklaşık 1,60–1,80 H. Tikler 0,576/0,576/0,5184;
+support_heal 0,3024. Sandbox gerçek JSON verdi; import soket ve tabandan eksik
+varlıkların layout kapısı açık. Ayrıntı/komut/loglar ROUND_12.md'de.
+
+## Supporter sistemi v1 — yalnız backend (24 Kasım 2026)
+
+Kaynak: kullanıcı isteği (24 Kas) + `docs/design/supporter/RuneCraft_Supporter_Sistemi_14_Kule_Uygulama_Plani.md`.
+Ayrıntı ve tablo: `docs/design/supporter/SUPPORTER_V1.md`.
+
+**Kararlar**
+- `role` kaydı: `data/tower_bodies_v2.json` içindeki 14 gövdenin hepsi `role: attacker`. 14 Supporter gövdesi
+  `data/supporter_bodies_v1.json` içinde; `scripts/bodies.gd` bunları yükleme anında aynı gövde kaydına `role: supporter`
+  olarak ekler (envanter, birleştirme, mağaza havuzu, açılım, kayıt yeni kod istemez). Eski Rezonans (aura) gövdesi
+  Attacker olarak kalır; `support_resonator` ayrı kimliktir.
+- Supporter hiç saldırmaz: `tower.step` erken döner; `combat.deal` kaynağı Supporter olan hasarı reddeder
+  (`support.invariant.blocked_damage`). Eklenen hasar payı Attacker'ındır; pay `support.<tid>` ve
+  `damage_ledger.support` olarak ayrıca yazılır (İşaretçi/Rezonans ile aynı kanal).
+- Rün → destek: ikinci bir rün kataloğu yok. `data/support_projections_v1.json` her yeteneğin **v4 operatörüne** göre tek
+  genel projeksiyon tablosu tutar (plan §3.4'teki “operatör tabanlı varsayılan projeksiyon”). 14 rün × 5 = 70 yeteneğin
+  hepsi dost ve düşman modunda çözülür; bilinmeyen operatör `UNRESOLVED_SUPPORT_PROJECTION` hatasıdır (test).
+- SupportProgram: derinlik 0 = ana rün (koşulsuz; dost: Attacker'ın zaten o etiketi taşıyan hasarına çarpan,
+  düşman: alandaki düşmanlara o etiketten fazla hasar). Derinlik 1 = ilk graft (dost: Attacker ebeveyn etiketlerini
+  üretmeli; düşman: düşman son `window_s` = 3 sn içinde ebeveyn etiketli hasar almış olmalı). Derinlik ≥ 2 = ebeveynin
+  kendi olayında çalışır (dost: ebeveyn ailesinin olay yuvasında küçük dönüşüm; düşman: ebeveyn olay ops'unun hedefinde).
+- Operatör türleri (genel, kule/rün çifti kodu yok): dost `amp`, `extend` (+tamsayı / ×çarpan, gerekirse 0→1 `grant`),
+  `status_patch`, `speed`, `range`; düşman `vuln`, `slow`, `armor_down`, `heal_cut`, `control_taken`, `hop_refund`, `jolt`.
+- Kapsama sağlayıcıları (gövde verisi): circle, annulus, cone (8 yön, en yoğun yöne otomatik, 1 sn histerezis),
+  attacker_area (yakın Attacker'ların gerçek zemin alanları), overlap (en az iki başka Supporter'ın gerçek kapsaması),
+  graph (en yakın Attacker zinciri), triangle (kendisi + en yakın iki Supporter; yoksa “eksik bağlantı” düşük etkinlik).
+  Saat: always / pulse / dwell / threshold. Hedef politikası: kapasite, (mesafe², id) sıralaması, tutma süresi, İz
+  Sürücü'de hedef değişim boşluğu. Oyuncu yalnız Dost/Düşman seçer (kule kartındaki mevcut hedef düğmesi).
+- Yenileme 5 Hz (`refresh_s` 0,2) + yapı/satış/rün/mod değişiminde anında (invalidate); kare başına tarama yok.
+- Yığılma C: amp/vuln etiket başına toplanır (tavan 0,8 / 0,6), tamsayı ekleri toplanır (tavan 2), çarpanlarda güçlü
+  olan, aile başına tek grant/dönüşüm (güçlü olan), yavaşlatma/zırh/iyileşme kesme/kontrol en güçlü; Sarsıntı
+  durma sürerken birleşir. Supporter → Supporter doğrudan sayısal buff yok (dost hedefler yalnız Attacker).
+- **Sarsıntı (Jolt)**: 0,12 sn durma (`combat.control_dur` direncinden geçer) + 0,9 sn smoothstep toparlanma; diğer
+  yavaşlatmalar üstünde kalır, donma/sersemleme 0'da tutar.
+- Ağaçlar: Lütuf'a 14 tekil Supporter açılımı (`sub: supporter`; Çekirdek 1 puanla kökten erken erişim, Alan
+  Rezonatörü eski Rezonans hattından da açılır, Takımyıldız efsanevi erişim ister). Uzmanlık'a ST8'in beklediği aura
+  dalı yerine iki genel düğüm: ST11 Destek Yoğunluğu (`support_potency` +%10), ST12 Geniş Kapsama (`support_radius`
+  +0,5 kare). Lütuf toplamı 73 → 90 puan; seviye eğrisi `tools/meta/level_sim.py --write` ile yeniden ölçüldü
+  (a 37,63, p 1,00, en yüksek seviye 91).
+- Görsel: model standart kule (yer tutucu), ikon mevcut gövde glifleri (yer tutucu), Sarsıntı VFX olayı
+  `support_jolt` (görüntü kancası; şimdilik özel efekt yok). Kapsama önizlemesi/aura VFX sonraki tur.
+
+**Bilinçli farklar / sınırlar (v1)**
+- Python referans simülatörü Supporter'ı modellemez; Supporter içeren tarif Python paritesinin dışında
+  (tüm mevcut parite testleri Supporter'sız).
+- Crater dönüşümü olayın gücünün küçük bir payını (`transform.share` 0,35, yarıçap ×0,6) alan olarak verir; hop
+  hasarının kendisi düşürülmez (bütçe paylaşımı yaklaşık). Kritik yeniden atılmaz (aynı anlık görüntü).
+- Eşik gövdesinin koşulu hedefi bilinen sorgularda (hasar, uzatma) değerlendirilir; hedefsiz hız/menzil katkısı yok.
+- Sarsıntı ve Supporter durumları kayda yazılmaz (yalnız gövde, derece, rün, mod); yüklemede yeniden hesaplanır.
+- Sayılar plan başlangıçlarıdır; denge ölçümü yapılmadı.
+- **Kale rafı (kullanıcı, 24 Kas):** koşu başına tohumdan 4 rastgele **common** gövde, en az 2'si Attacker, kalan ikisi
+  her iki rolden olabilir (Supporter yalnız `supporters_v1` koşularında). Açık common Attacker 2'den azsa Attacker
+  yuvaları en düşük açık Attacker nadirliğinden dolar (yeni hesapta yalnız Nöbetçi common olduğu için). Veri:
+  `tower_bodies_v2.json` `castle_shelf`; kod `Bodies.castle_shelf`. Tüccar/paket havuzları değişmedi.

@@ -1,0 +1,2934 @@
+{
+ "version": 1,
+ "source": "docs/design/meta/GDD_Lutuf_Uzmanlik_v1.md (v1.1)",
+ "currency": "hrp",
+ "hub": "U00",
+ "capacity_max": 48,
+ "origins": {
+  "oath_rune": "U01",
+  "oath_tower": "U02",
+  "oath_merchant": "U03",
+  "oath_explorer": "U04",
+  "oath_artifact": "U05"
+ },
+ "exclusive_groups": {
+  "tower_doctrine": [
+   "UT22",
+   "UT23"
+  ],
+  "electric_doctrine": [
+   "UE10",
+   "UE11"
+  ],
+  "cold_doctrine": [
+   "UI10",
+   "UI11"
+  ],
+  "merchant_doctrine": [
+   "UM16",
+   "UM17"
+  ],
+  "artifact_doctrine": [
+   "UA16",
+   "UA17"
+  ],
+  "fusion_doctrine": [
+   "UC26",
+   "UC28"
+  ],
+  "poison_doctrine": [
+   "UP10",
+   "UP11"
+  ]
+ },
+ "nodes": [
+  {
+   "id": "U00",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Kader Geçidi",
+   "text_tr": "Seçili başlangıç bölgesinden başka bir uzmanlık sektörüne geçiş hakkı verir; ilk çapraz uzmanlık olayının hedef önceliğini değiştirme seçeneği sunar.",
+   "section": "4.1. Merkez, Profiller ve Yemin Kapıları"
+  },
+  {
+   "id": "U01",
+   "type": "origin",
+   "cost": 0,
+   "neighbors_any": [
+    "U00"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [
+    "D00"
+   ],
+   "name_tr": "Rün Uyanışı Kapısı",
+   "text_tr": "Rün yemini seçilince burası ücretsiz başlangıç kökü olur; bir başlangıç rünü seçimi koşu kuralındadır.",
+   "section": "4.1. Merkez, Profiller ve Yemin Kapıları"
+  },
+  {
+   "id": "U02",
+   "type": "origin",
+   "cost": 0,
+   "neighbors_any": [
+    "U00"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [
+    "D04"
+   ],
+   "name_tr": "Mimarın Yemini Kapısı",
+   "text_tr": "Kule yemini için ücretsiz başlangıç kökü; erken kule kurulum avantajı yemin kuralındadır.",
+   "section": "4.1. Merkez, Profiller ve Yemin Kapıları"
+  },
+  {
+   "id": "U03",
+   "type": "origin",
+   "cost": 0,
+   "neighbors_any": [
+    "U00"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [
+    "D04"
+   ],
+   "name_tr": "Kervan Yemini Kapısı",
+   "text_tr": "Tüccar yemini için ücretsiz başlangıç kökü; erken teklif avantajı yemin kuralındadır.",
+   "section": "4.1. Merkez, Profiller ve Yemin Kapıları"
+  },
+  {
+   "id": "U04",
+   "type": "origin",
+   "cost": 0,
+   "neighbors_any": [
+    "U00"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [
+    "D05"
+   ],
+   "name_tr": "Kâşifin Yemini Kapısı",
+   "text_tr": "Keşif yemini için ücretsiz başlangıç kökü; kısmi keşif bilgisi yemin kuralındadır.",
+   "section": "4.1. Merkez, Profiller ve Yemin Kapıları"
+  },
+  {
+   "id": "U05",
+   "type": "origin",
+   "cost": 0,
+   "neighbors_any": [
+    "U00"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [
+    "D05",
+    "DA01"
+   ],
+   "name_tr": "Eser Muhafızı Kapısı",
+   "text_tr": "Eser yemini için ücretsiz başlangıç kökü; artifact kilidi açılmadan kullanılamaz.",
+   "section": "4.1. Merkez, Profiller ve Yemin Kapıları"
+  },
+  {
+   "id": "U06",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "U00"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Açık Hesap",
+   "text_tr": "İlk karşılaşmadan sonra bir kere hedef önceliği stratejisi seçebilme; sonraki dalgalarda bu strateji varsayılan olur.",
+   "section": "4.1. Merkez, Profiller ve Yemin Kapıları"
+  },
+  {
+   "id": "U07",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "U06"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Dikkatli Hazırlık",
+   "text_tr": "Yaklaşan kampın daha önce öğrenilmiş baskın düşman rolüne göre ilk kule hedefleme ayarını otomatik önerip seçme.",
+   "section": "4.1. Merkez, Profiller ve Yemin Kapıları"
+  },
+  {
+   "id": "U08",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "U07"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Geriye Dönük Takti̇k",
+   "text_tr": "Önceki kayıp türünü (kaleye kaçan, elit, sürü) seçip ilk savunma dalgasında buna karşı tekil hazırlık modu alma.",
+   "section": "4.1. Merkez, Profiller ve Yemin Kapıları"
+  },
+  {
+   "id": "U09",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "U00"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Tek Hat Savunması",
+   "text_tr": "İlk kule kurulduğunda kalenin ön veya arka savunma hattını öncelik olarak seçer; o koşu ilk dalga hedef politikası buna göre başlar.",
+   "section": "4.1. Merkez, Profiller ve Yemin Kapıları"
+  },
+  {
+   "id": "U10",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "U09"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Çoklu Tehdit Analizi",
+   "text_tr": "Birden çok tür düşmanın aynı anda saldırdığı anlarda hedefleme politikasını geçici yeniden düzenleme hakkı sağlar.",
+   "section": "4.1. Merkez, Profiller ve Yemin Kapıları"
+  },
+  {
+   "id": "U11",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "U07",
+    "U09"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Taktik Değişimi",
+   "text_tr": "Bir dalga öncesi seçili kulelerin hedef öncelik setini bir defa topluca değiştirme; savaş devam ederken spam yok.",
+   "section": "4.1. Merkez, Profiller ve Yemin Kapıları"
+  },
+  {
+   "id": "UF01",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "U01"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Köz İzleri",
+   "text_tr": "Yanma süresi bitmeden hedef başka bir alan etkisine girerse kayıtta bir ısı izi işaretler; tek hedef başına sınırlıdır.",
+   "section": "4.2. Rün — Ateş ve Yanma"
+  },
+  {
+   "id": "UF02",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "UF01"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Kor Alev",
+   "text_tr": "Yanmakta olan hedefe yapılan ateş vuruşları süre uzatmak yerine ilk darbeye kısa bir etki penceresi bırakır.",
+   "section": "4.2. Rün — Ateş ve Yanma"
+  },
+  {
+   "id": "UF03",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "UF01"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Yakıt Seçimi",
+   "text_tr": "Yanma uygulayan kule, aynı anda birden çok yanma kaynağı varsa en yeni yerine en güçlü kaynak kaydını korur.",
+   "section": "4.2. Rün — Ateş ve Yanma"
+  },
+  {
+   "id": "UF04",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UF02"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Sönmeyen Yol",
+   "text_tr": "Mevcut Ateş İzi yeteneği varsa, iz süresi bitiminde kısa bir kül izi bırakır; diğer ateş alanlarını değiştirmez.",
+   "section": "4.2. Rün — Ateş ve Yanma"
+  },
+  {
+   "id": "UF05",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "UF03"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "İlk Tutuşma",
+   "text_tr": "Uzun süre yanmamış hedefe uygulanan ilk yanma ile mevcut yanmayı yenilemek farklı işlenir; ilkine öncelik verilir.",
+   "section": "4.2. Rün — Ateş ve Yanma"
+  },
+  {
+   "id": "UF06",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UF03",
+    "UF04"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Yanıcı Geçiş",
+   "text_tr": "Bir hedefin yanma alanını terk etmesi, o alandaki en yakın düşmana bir defalık kıvılcım etkisi taşır.",
+   "section": "4.2. Rün — Ateş ve Yanma"
+  },
+  {
+   "id": "UF07",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "UF04"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Kül Tacı",
+   "text_tr": "Yanma altında ölen düşmanın pozisyonu kısa süreli çizimle işaretlenir; tekil ölüm tetikleyicisi yeniden ölüm olayı doğurmaz.",
+   "section": "4.2. Rün — Ateş ve Yanma"
+  },
+  {
+   "id": "UF08",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UF06"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Karşı Ateş",
+   "text_tr": "Aynı hedefte buz/soğuk mekanizması görüldüğünde, iki mekanikten yalnız birine öncelik veren geçiş seçeneği açar.",
+   "section": "4.2. Rün — Ateş ve Yanma"
+  },
+  {
+   "id": "UF09",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UF07",
+    "UF08"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Alev Dalgası",
+   "text_tr": "Aynı kule yakın sürede çok sayıda farklı hedefi tutuşturduğunda sonraki ateş izi bir defa genişler.",
+   "section": "4.2. Rün — Ateş ve Yanma"
+  },
+  {
+   "id": "UF10",
+   "type": "keystone",
+   "cost": 3,
+   "neighbors_any": [
+    "UF09"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Külün Mirası",
+   "text_tr": "Yanmayla öldürülen düşmanlar kısa bir kül alanı bırakabilir; buna karşılık kulelerin ilk doğrudan ateş vuruşu zayıflar.",
+   "section": "4.2. Rün — Ateş ve Yanma"
+  },
+  {
+   "id": "UF11",
+   "type": "keystone",
+   "cost": 3,
+   "neighbors_any": [],
+   "requires_active_all": [
+    "UF08",
+    "UC14"
+   ],
+   "required_discovery_all": [
+    "DF13"
+   ],
+   "name_tr": "Ters Sıcaklık",
+   "text_tr": "Ateş hasarının bir bölümü soğuk hasara dönüşür; yanma odaklı güç azalır. Hasar dönüşümü tek başına Üşütme/Donma uygulamaz.",
+   "section": "4.2. Rün — Ateş ve Yanma"
+  },
+  {
+   "id": "UF12",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UF09",
+    "UF11"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Ateş Nöbeti",
+   "text_tr": "Ateş kullanan kuleler son tutuşturdukları konuma kısa süre öncelik tanır; hedef yoksa normal davranışa döner.",
+   "section": "4.2. Rün — Ateş ve Yanma"
+  },
+  {
+   "id": "UI01",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "U01"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Soğuk Sayacı",
+   "text_tr": "Üşütme biriktirmeyi hedefin hızını düşürme veya freeze eşiğine ulaşma şeklinde önceliklendirme; iki hedef aynı anda ücretsiz güçlenmez.",
+   "section": "4.3. Rün — Buz, Chill ve Donma"
+  },
+  {
+   "id": "UI02",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "UI01"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Dondurucu Mesafe",
+   "text_tr": "Kule menzilinin dışına çıkan dondurulmuş hedef için son bir kontrol penceresi tanımlar; yeni dondurma üretmez.",
+   "section": "4.3. Rün — Buz, Chill ve Donma"
+  },
+  {
+   "id": "UI03",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "UI01"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Parçacık Hafızası",
+   "text_tr": "Bir hedefin Üşütme durumu kalkınca kısa süre yeniden Üşütme alabilen hedef işareti kalır; eski yığın geri verilmez.",
+   "section": "4.3. Rün — Buz, Chill ve Donma"
+  },
+  {
+   "id": "UI04",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UI02"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Buz Çemberi",
+   "text_tr": "Bir freeze olayı gerçekleştiğinde yakındaki en fazla iki düşmana zayıf Üşütme yayılır; ikinci yayılım kök olayı oluşturmaz.",
+   "section": "4.3. Rün — Buz, Chill ve Donma"
+  },
+  {
+   "id": "UI05",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "UI03"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Kırılma İşareti",
+   "text_tr": "Donma çözülürken hedef yeni bir hız kontrolüne girerse o durum daha kolay tanınır; otomatik freeze üretmez.",
+   "section": "4.3. Rün — Buz, Chill ve Donma"
+  },
+  {
+   "id": "UI06",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UI04"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Kısmi Çözülme",
+   "text_tr": "Büyük düşmanlar freeze'den çıktıklarında tamamen normal yerine kısa bir kontrollü yavaş geçiş yaşar.",
+   "section": "4.3. Rün — Buz, Chill ve Donma"
+  },
+  {
+   "id": "UI07",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "UI05"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Kilitli Hedef",
+   "text_tr": "Aynı hedefe aralıksız freeze denemesi yapan kuleler yeni hedefe öncelik verebilir.",
+   "section": "4.3. Rün — Buz, Chill ve Donma"
+  },
+  {
+   "id": "UI08",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UI06",
+    "UI07"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Soğuk Siper",
+   "text_tr": "Kale yakınındaki kısa süreli freeze, hedefin ilerleyişini durduran son savunma etkisi kazanır; aynı hedefte bekleme süresi.",
+   "section": "4.3. Rün — Buz, Chill ve Donma"
+  },
+  {
+   "id": "UI09",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UI08"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Buzun Ritmi",
+   "text_tr": "Bir hedef çözüldükten hemen sonra yeniden donarsa tekrar donma yerine güçlendirilmiş Üşütme uygulama tercihi.",
+   "section": "4.3. Rün — Buz, Chill ve Donma"
+  },
+  {
+   "id": "UI10",
+   "type": "keystone",
+   "cost": 3,
+   "neighbors_any": [
+    "UI09"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Ebedi Kış",
+   "text_tr": "Donma süresi/kontrol kapasitesi artar; donmuş hedefe doğrudan zarar veren rünlerin etkinliği azalır.",
+   "section": "4.3. Rün — Buz, Chill ve Donma",
+   "exclusive_group": "cold_doctrine"
+  },
+  {
+   "id": "UI11",
+   "type": "keystone",
+   "cost": 3,
+   "neighbors_any": [],
+   "requires_active_all": [
+    "UI08",
+    "UC21"
+   ],
+   "required_discovery_all": [
+    "DF13"
+   ],
+   "name_tr": "Termal Çatlama",
+   "text_tr": "Dondurulmuş hedefte uygun yanma miktarı oluşursa donmayı tüketip bir alan reaksiyonu tetikler; reaksiyon aynı olayı yeniden başlatamaz.",
+   "section": "4.3. Rün — Buz, Chill ve Donma",
+   "exclusive_group": "cold_doctrine"
+  },
+  {
+   "id": "UI12",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UI09",
+    "UI11"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Kristal Hat",
+   "text_tr": "Donma çözülmesi ile diğer kulelerin hedef önceliğine kısa ve tekil bir işaret gönderilir.",
+   "section": "4.3. Rün — Buz, Chill ve Donma"
+  },
+  {
+   "id": "UE01",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "U01"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Akım Haritası",
+   "text_tr": "Elektrik zinciri hedef seçimini en yakın düşman veya henüz vurulmamış düşman arasında seçebilir; sekme sayısı değişmez.",
+   "section": "4.4. Rün — Elektrik ve Zincir"
+  },
+  {
+   "id": "UE02",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "UE01"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "İlk İletken",
+   "text_tr": "İlk sekme doğrudan vuruştan farklı bir hasar kaynağı işareti taşır; aşı etkileri hangi olaya bağlı olduğunu bilir.",
+   "section": "4.4. Rün — Elektrik ve Zincir"
+  },
+  {
+   "id": "UE03",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "UE01"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Dengeleyici Kıvılcım",
+   "text_tr": "Zincirin aynı hedefe ikinci kez yönelmesini kısıtlar; mevcut doğrudan hedefleme davranışını bozmaz.",
+   "section": "4.4. Rün — Elektrik ve Zincir"
+  },
+  {
+   "id": "UE04",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UE02"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Köprü Atlama",
+   "text_tr": "İlk zincir hedefi yoksa kule tek defalık alternatif yakın hedef araması yapar; zincir sonsuza uzamaz.",
+   "section": "4.4. Rün — Elektrik ve Zincir"
+  },
+  {
+   "id": "UE05",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "UE03"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Yük Takibi",
+   "text_tr": "Zincir üstündeki ilk vurulmamış hedef, tekrar vurulmuş hedeften öncelikli seçilebilir.",
+   "section": "4.4. Rün — Elektrik ve Zincir"
+  },
+  {
+   "id": "UE06",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UE04"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Dağıtılmış Akım",
+   "text_tr": "Kalabalık gruba yönelen zincir daha çok farklı hedefe yayılır; tekil hedef üzerindeki güç payı azalır.",
+   "section": "4.4. Rün — Elektrik ve Zincir"
+  },
+  {
+   "id": "UE07",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UE05"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Odaklanmış Akım",
+   "text_tr": "Zincir daha az hedef arar; son hedefe aktarılan etki daha iyi korunur.",
+   "section": "4.4. Rün — Elektrik ve Zincir"
+  },
+  {
+   "id": "UE08",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "UE06",
+    "UE07"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Sekme Mührü",
+   "text_tr": "Yalnız zincir üzerinde izin verilen aşı olaylarının işaretlerini aktarır; özgün aşı olay limitini geçmez.",
+   "section": "4.4. Rün — Elektrik ve Zincir"
+  },
+  {
+   "id": "UE09",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UE08"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Kıvılcım Gecikmesi",
+   "text_tr": "Zincir sonunda uygun aşı patlaması hemen değil gecikmeli sıraya alınabilir; görsel ve hedef sırası netleşir.",
+   "section": "4.4. Rün — Elektrik ve Zincir"
+  },
+  {
+   "id": "UE10",
+   "type": "keystone",
+   "cost": 3,
+   "neighbors_any": [],
+   "requires_active_all": [
+    "UE06",
+    "UE08"
+   ],
+   "required_discovery_all": [],
+   "name_tr": "Fırtına Ağı",
+   "text_tr": "Ek zincir hedef fırsatı, ancak her sekmeden sonra kalan etki bütçesi azalır; önceden vurmaya devam edilen hedeflere döngü yok.",
+   "section": "4.4. Rün — Elektrik ve Zincir",
+   "exclusive_group": "electric_doctrine"
+  },
+  {
+   "id": "UE11",
+   "type": "keystone",
+   "cost": 3,
+   "neighbors_any": [],
+   "requires_active_all": [
+    "UE07",
+    "UC19"
+   ],
+   "required_discovery_all": [
+    "DF11"
+   ],
+   "name_tr": "Göğün Çekici",
+   "text_tr": "Daha az zincir hedefi ve daha uzun tetik aralığı karşılığında büyük tekil son-vuruş reaksiyonu.",
+   "section": "4.4. Rün — Elektrik ve Zincir",
+   "exclusive_group": "electric_doctrine"
+  },
+  {
+   "id": "UE12",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UE09",
+    "UE10"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "İletken Savunma",
+   "text_tr": "Birden fazla kule aynı zincir hedefini işaretlediğinde gereksiz tekrar yerine farklı hedefe yönelme seçeneği.",
+   "section": "4.4. Rün — Elektrik ve Zincir"
+  },
+  {
+   "id": "UW01",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "U01"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Akış İzleyicisi",
+   "text_tr": "Su rünleri uygun olduğunda hedefi yoldan uzaklaştıran kontrol ile aynı yerde tutan kontrol hedefleme modundan birini seçer.",
+   "section": "4.5. Rün — Su, Islaklık ve Akış"
+  },
+  {
+   "id": "UW02",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "UW01"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Kenar Akıntısı",
+   "text_tr": "Su alanı kenarından geçen hedefler için alan giriş olayını görselleştirir; M09 tarif kilidi gerektiğinde ayrıca aranır.",
+   "section": "4.5. Rün — Su, Islaklık ve Akış"
+  },
+  {
+   "id": "UW03",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "UW01"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Derinlik Ayrımı",
+   "text_tr": "Su yeteneklerini doğrudan etki ve kalıcı alan olarak ayrı hedefleme profilinde seçebilir.",
+   "section": "4.5. Rün — Su, Islaklık ve Akış"
+  },
+  {
+   "id": "UW04",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UW02"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [
+    "DF16"
+   ],
+   "name_tr": "Taşkın Kapısı",
+   "text_tr": "M09 destekleyen **yeni su alanı** girişinde tekil itme/yavaşlatma reaksiyonu; eski alanların davranışı değişmez.",
+   "section": "4.5. Rün — Su, Islaklık ve Akış"
+  },
+  {
+   "id": "UW05",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "UW03"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Akış Rotası",
+   "text_tr": "Su etkisinde hedeflenen düşman grubu, en öndeki düşman yerine kümeye göre seçilebilir.",
+   "section": "4.5. Rün — Su, Islaklık ve Akış"
+  },
+  {
+   "id": "UW06",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UW04"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Geri Akış",
+   "text_tr": "Su alanından çıkan düşman kısa süre aynı alanın tekrar giriş tetiklerini bastırır; spam kontrolü sağlar.",
+   "section": "4.5. Rün — Su, Islaklık ve Akış"
+  },
+  {
+   "id": "UW07",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UW05"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Sığ Geçit",
+   "text_tr": "Su etkisi, kaleye en yakın olan hedefin yoluna göre farklı hedefleme önceliği alır; yol genişliği değişmez.",
+   "section": "4.5. Rün — Su, Islaklık ve Akış"
+  },
+  {
+   "id": "UW08",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "UW06",
+    "UW07"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Damla Zinciri",
+   "text_tr": "Elektrik ile aşılanmış uygun su mekaniklerinde sadece ilk akış olayını zincire bağlama fırsatı.",
+   "section": "4.5. Rün — Su, Islaklık ve Akış"
+  },
+  {
+   "id": "UW09",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UW08"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Basınç Odası",
+   "text_tr": "Su ile donma birlikte kullanılınca hızlı freeze yerine yoğun kontrollü yavaşlatma yönünde optimize eder.",
+   "section": "4.5. Rün — Su, Islaklık ve Akış"
+  },
+  {
+   "id": "UW10",
+   "type": "keystone",
+   "cost": 3,
+   "neighbors_any": [
+    "UW09"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Taşkın Ustası",
+   "text_tr": "Geniş su alanlarının kontrolü artar ama alan dışı doğrudan su vuruşları zayıflar; yeni alan gerektirir.",
+   "section": "4.5. Rün — Su, Islaklık ve Akış"
+  },
+  {
+   "id": "UW11",
+   "type": "keystone",
+   "cost": 3,
+   "neighbors_any": [],
+   "requires_active_all": [
+    "UW08",
+    "UC22"
+   ],
+   "required_discovery_all": [
+    "DF13"
+   ],
+   "name_tr": "Buhar Çemberi",
+   "text_tr": "Ateş ve su uyumlu aşı edildiğinde kısa görüş/işaret/alan reaksiyonu oluşturur; yanma/ıslaklık otomatik üretilmez.",
+   "section": "4.5. Rün — Su, Islaklık ve Akış"
+  },
+  {
+   "id": "UW12",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UW09",
+    "UW11"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Nehrin Hafızası",
+   "text_tr": "Aynı düşman farklı su etkilerine arka arkaya yakalanırsa ikinci etki yeni bir rota göstergesiyle öncelik kazanır.",
+   "section": "4.5. Rün — Su, Islaklık ve Akış"
+  },
+  {
+   "id": "UP01",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "U01"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [
+    "DR02"
+   ],
+   "name_tr": "Toksin İzleri",
+   "text_tr": "Zehir kullanan kuleler eşiğe yakın hedef veya yeni hedef arasında öncelik seçer; tavan/eşik değeri değişmez.",
+   "section": "4.6. Rün — Zehir ve DoT"
+  },
+  {
+   "id": "UP02",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "UP01"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [
+    "DR02"
+   ],
+   "name_tr": "İlk Damla",
+   "text_tr": "Henüz zehirlenmemiş hedefe ilk zehir uygulaması için ayrı olay etiketi oluşturur.",
+   "section": "4.6. Rün — Zehir ve DoT"
+  },
+  {
+   "id": "UP03",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "UP01"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [
+    "DR02"
+   ],
+   "name_tr": "Birikim Koruyucu",
+   "text_tr": "Aynı hedefteki farklı kaynakların zehir durumunu kaynak bilgisiyle takip eder.",
+   "section": "4.6. Rün — Zehir ve DoT"
+  },
+  {
+   "id": "UP04",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UP02"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [
+    "DR02"
+   ],
+   "name_tr": "Toksik Giriş",
+   "text_tr": "Zehirli hedef yeni bir alan etkisine girdiğinde yalnız uyumlu tarif varsa ek bir reaksiyon penceresi açılır.",
+   "section": "4.6. Rün — Zehir ve DoT"
+  },
+  {
+   "id": "UP05",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "UP03"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [
+    "DR02"
+   ],
+   "name_tr": "Kritik Eşik",
+   "text_tr": "Yığın eşiğine yaklaşan hedefleri belirler; **yığın tavanına** dokunmaz.",
+   "section": "4.6. Rün — Zehir ve DoT"
+  },
+  {
+   "id": "UP06",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UP04"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [
+    "DR02"
+   ],
+   "name_tr": "Bulaşıcı Son",
+   "text_tr": "Zehirli ölümde en yakın tek düşmana zayıflatılmış bir kopya taşıma; kopya kendi ölümüne yeni kopya hakkı doğurmaz.",
+   "section": "4.6. Rün — Zehir ve DoT"
+  },
+  {
+   "id": "UP07",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UP05"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [
+    "DR02"
+   ],
+   "name_tr": "Yoğunlaştırma",
+   "text_tr": "Yeni hedefe dağıtmak yerine var olan zehirli hedefin uygulama tutarlılığına odaklanır; alan yayılımı zayıflar.",
+   "section": "4.6. Rün — Zehir ve DoT"
+  },
+  {
+   "id": "UP08",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "UP06",
+    "UP07"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [
+    "DR02"
+   ],
+   "name_tr": "süreli hasar Kaynak Ayrımı",
+   "text_tr": "Tik vuruşu ve tetiklenmiş durum uygulaması combat log'da ayrı görünür; optimize edilmiş hedef seçimine veri sağlar.",
+   "section": "4.6. Rün — Zehir ve DoT"
+  },
+  {
+   "id": "UP09",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UP08"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [
+    "DR02"
+   ],
+   "name_tr": "Zehirli Saat",
+   "text_tr": "Belirli aralıkla gerçekleşen uygun tick reaksiyonlarının sırası daha öngörülebilir hale gelir; kök olay artmaz.",
+   "section": "4.6. Rün — Zehir ve DoT"
+  },
+  {
+   "id": "UP10",
+   "type": "keystone",
+   "cost": 3,
+   "neighbors_any": [
+    "UP09"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [
+    "DR02"
+   ],
+   "name_tr": "Salgın Doktrini",
+   "text_tr": "Zehirli ölümde yayılım kapasitesi kazanılır, fakat doğrudan zehir hasarı azalır; her ölüm olayı tek jenerasyon.",
+   "section": "4.6. Rün — Zehir ve DoT",
+   "exclusive_group": "poison_doctrine"
+  },
+  {
+   "id": "UP11",
+   "type": "keystone",
+   "cost": 3,
+   "neighbors_any": [],
+   "requires_active_all": [
+    "UP07",
+    "UC15"
+   ],
+   "required_discovery_all": [
+    "DR02",
+    "DF12"
+   ],
+   "name_tr": "Yavaş Zehir",
+   "text_tr": "Daha seyrek süreli hasar tick fakat her uygun tick üzerinde daha güçlü tek aşı; toplam olay bütçesi sabit.",
+   "section": "4.6. Rün — Zehir ve DoT",
+   "exclusive_group": "poison_doctrine"
+  },
+  {
+   "id": "UP12",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UP09",
+    "UP11"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [
+    "DR02"
+   ],
+   "name_tr": "Temiz Çürüme",
+   "text_tr": "Zehir yığın tavanına dayanmış hedefler, fazladan yığın denemesi yerine başka hedefe aktarım önceliği kazanır.",
+   "section": "4.6. Rün — Zehir ve DoT"
+  },
+  {
+   "id": "UC01",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "U01",
+    "U00"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Olay Okuyucu",
+   "text_tr": "Zanaat öncesinde geçerli ana olay konumu arasından tek etkin tetik noktası seçilebilir; seçilen donör yeteneği değişmez.",
+   "section": "4.7. Crafting — Olay Grafiği ve Simya"
+  },
+  {
+   "id": "UC02",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "UC01"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Kaynak Damgası",
+   "text_tr": "Aşılanmış olayın ilk kaynak kimliğini koruyarak birden çok donörün aynı zararı çift saymasını engeller.",
+   "section": "4.7. Crafting — Olay Grafiği ve Simya"
+  },
+  {
+   "id": "UC03",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "UC01"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "İlk Bağ",
+   "text_tr": "Aynı grafikte iki geçerli ana olay varsa en erken veya en seyrek olaya aşı önceliği verme seçeneği.",
+   "section": "4.7. Crafting — Olay Grafiği ve Simya"
+  },
+  {
+   "id": "UC04",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UC02"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Olay Çapa",
+   "text_tr": "Tek aşı, kaynak hedef öldüğünde boşa düşerse uygun başka hedefe bir defalık bağlanabilir.",
+   "section": "4.7. Crafting — Olay Grafiği ve Simya"
+  },
+  {
+   "id": "UC05",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "UC03"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Gecikmeli Uyarı",
+   "text_tr": "Gecikmeli aşı tetikleri anında işlem yerine kısa bir reaksiyon penceresine alınabilir; olay sıklığı buna göre sınırlandırılır.",
+   "section": "4.7. Crafting — Olay Grafiği ve Simya"
+  },
+  {
+   "id": "UC06",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UC04"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Kökten Gelen",
+   "text_tr": "Zincirlenmiş grafikte ana kök olayının etki taşıma verimi artar; alt olay tekrarı sınırlanır.",
+   "section": "4.7. Crafting — Olay Grafiği ve Simya"
+  },
+  {
+   "id": "UC07",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "UC05"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "İkinci Vuruşun Yeri",
+   "text_tr": "Aynı hedefe iki vurma olayı varsa aşı tetik önceliğini hedef değiştirme şartına bağlama seçeneği.",
+   "section": "4.7. Crafting — Olay Grafiği ve Simya"
+  },
+  {
+   "id": "UC08",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UC06"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Bağlayıcı Eşik",
+   "text_tr": "Aşı yeteneği, belirli durum yığını eşiğini geçince işleme girebilir; alt olay sınırsız üretilemez.",
+   "section": "4.7. Crafting — Olay Grafiği ve Simya"
+  },
+  {
+   "id": "UC09",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "UC07"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Tekrar Filtresi",
+   "text_tr": "Aynı hedefte peş peşe gelen aynı kaynak olayları kısa pencerede birleştirerek gereksiz aşı tüketimini önler.",
+   "section": "4.7. Crafting — Olay Grafiği ve Simya"
+  },
+  {
+   "id": "UC10",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UC08"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "İki Evreli Tetik",
+   "text_tr": "İlk uygun olay bir işaret kurar, ikinci uygun olay tek bir daha kuvvetli aşı reaksiyonu yürütür.",
+   "section": "4.7. Crafting — Olay Grafiği ve Simya"
+  },
+  {
+   "id": "UC11",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "UC09"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Akış Sırası",
+   "text_tr": "Aynı tick'te gelen farklı aşı olayları için sabit deterministik öncelik uygular; etki sayısını artırmaz.",
+   "section": "4.7. Crafting — Olay Grafiği ve Simya"
+  },
+  {
+   "id": "UC12",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UC10"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [
+    "DF03"
+   ],
+   "name_tr": "Karmaşık İz",
+   "text_tr": "İç içe aşı zincirinde seçili tek dalın olay izini derinlemesine optimize eder; bağlanmamış dalı aktaramaz.",
+   "section": "4.7. Crafting — Olay Grafiği ve Simya"
+  },
+  {
+   "id": "UC13",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UC11"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Zamanlı İletim",
+   "text_tr": "Seçilmiş bir aşı olayı kısa gecikmeyle kuyruğa alınabilir; karşılığında tetik frekansı azalır.",
+   "section": "4.7. Crafting — Olay Grafiği ve Simya"
+  },
+  {
+   "id": "UC14",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UC12",
+    "UC13"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [
+    "DF13"
+   ],
+   "name_tr": "Element Köprüsü",
+   "text_tr": "Hazır dönüşüm tariflerinde hasar tipi dönüşümünü doğru olay basamağına taşır; durum değişimi otomatik değildir.",
+   "section": "4.7. Crafting — Olay Grafiği ve Simya"
+  },
+  {
+   "id": "UC15",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UC12"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [
+    "DF12"
+   ],
+   "name_tr": "Periyodik Yolak",
+   "text_tr": "Tik kaynaklı graftların etki verimi artar, doğrudan hit aşı verimi azalır.",
+   "section": "4.7. Crafting — Olay Grafiği ve Simya"
+  },
+  {
+   "id": "UC16",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "UC15"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [
+    "DF12"
+   ],
+   "name_tr": "Süreli Hasar Ritmi",
+   "text_tr": "Tik tetikleri biriken duruma göre değil olay önceliğine göre sıraya alınabilir; hasar tiki çifte sayılmaz.",
+   "section": "4.7. Crafting — Olay Grafiği ve Simya"
+  },
+  {
+   "id": "UC17",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UC16"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [
+    "DF12"
+   ],
+   "name_tr": "Yan Etki İzleği",
+   "text_tr": "Tik üzerinde uygulanan ikincil durum, kaynak yetenek kimliği ve bağlı alt-ağaç sınırını korur.",
+   "section": "4.7. Crafting — Olay Grafiği ve Simya"
+  },
+  {
+   "id": "UC18",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UC17"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [
+    "DF21"
+   ],
+   "name_tr": "Bileşik Hesap",
+   "text_tr": "İki farklı mekanik family birlikteyse aynı düşmana her reaksiyonda ayrı bütçe yerine paylaşılan tek bütçe kullanılır, verim iyi dağılır.",
+   "section": "4.7. Crafting — Olay Grafiği ve Simya"
+  },
+  {
+   "id": "UC19",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UC14"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [
+    "DF11"
+   ],
+   "name_tr": "Zincir Mimarı",
+   "text_tr": "Sekme üzerinde graftın ilk, orta veya son geçerli olayda tetiklenmesini seçebilme (tarifin izin verdiği konumlarda).",
+   "section": "4.7. Crafting — Olay Grafiği ve Simya"
+  },
+  {
+   "id": "UC20",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "UC19"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [
+    "DF11"
+   ],
+   "name_tr": "Hedef Defteri",
+   "text_tr": "Zincir graftı gerçek vuruş hedeflerini tekrar vurmadan önce ziyaret edilmiş hedef listesini kullanır.",
+   "section": "4.7. Crafting — Olay Grafiği ve Simya"
+  },
+  {
+   "id": "UC21",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UC18"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [
+    "DF13"
+   ],
+   "name_tr": "Reaksiyon Tartısı",
+   "text_tr": "Ateş/buz veya diğer gerçek fusion çiftlerinde iki durumu tüketme sırası açık seçilebilir; tarif buna izin vermeli.",
+   "section": "4.7. Crafting — Olay Grafiği ve Simya"
+  },
+  {
+   "id": "UC22",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UC19"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [
+    "DF13"
+   ],
+   "name_tr": "Dönüşüm Kapısı",
+   "text_tr": "Dönüşüm tariflerinde hangi etki yüzdesinin hangi hasar türüne geçeceğini yalnız sabit seçenekler arasından belirler.",
+   "section": "4.7. Crafting — Olay Grafiği ve Simya"
+  },
+  {
+   "id": "UC23",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UC20",
+    "UC21"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [
+    "DF18"
+   ],
+   "name_tr": "Derinlik Disiplini",
+   "text_tr": "Aşı derinliği fazla olan ründe ilk iki reaksiyona daha çok verim, sonrakilere daha az verim paylaştırır; toplam bütçe değişmez.",
+   "section": "4.7. Crafting — Olay Grafiği ve Simya"
+  },
+  {
+   "id": "UC24",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "UC23"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [
+    "DF15"
+   ],
+   "name_tr": "Aşı Haritacısı",
+   "text_tr": "Nested aşı'ta ilk uygun donör alt dalını önceliklendirme; seçili dal dışındaki graftlar etkinleşmez ve bütçe değişmez.",
+   "section": "4.7. Crafting — Olay Grafiği ve Simya"
+  },
+  {
+   "id": "UC25",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UC23"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [
+    "DF17"
+   ],
+   "name_tr": "Alan Kapıcısı",
+   "text_tr": "M09 destekli **yeni** alan graftında giriş/çıkış olaylarının hangisini ana tetik yapacağını seçer.",
+   "section": "4.7. Crafting — Olay Grafiği ve Simya"
+  },
+  {
+   "id": "UC26",
+   "type": "keystone",
+   "cost": 3,
+   "neighbors_any": [],
+   "requires_active_all": [
+    "UC18",
+    "UC23"
+   ],
+   "required_discovery_all": [
+    "DF18"
+   ],
+   "name_tr": "Yaşayan Mekanizma",
+   "text_tr": "En az iki farklı geçerli olay family kullanan graftın kombinasyon etkinliği yükselir; her ek bağın bireysel katsayısı düşer.",
+   "section": "4.7. Crafting — Olay Grafiği ve Simya",
+   "exclusive_group": "fusion_doctrine"
+  },
+  {
+   "id": "UC27",
+   "type": "keystone",
+   "cost": 3,
+   "neighbors_any": [],
+   "requires_active_all": [
+    "UC19",
+    "UC25"
+   ],
+   "required_discovery_all": [
+    "DF22"
+   ],
+   "name_tr": "Usta Simyacı",
+   "text_tr": "Tarif ve katalizör uygunsa tetik konumu + element dönüşüm koşulunu birlikte seçebilir; tek aşı, aynı olay bütçesi.",
+   "section": "4.7. Crafting — Olay Grafiği ve Simya"
+  },
+  {
+   "id": "UC28",
+   "type": "keystone",
+   "cost": 3,
+   "neighbors_any": [],
+   "requires_active_all": [
+    "UC15",
+    "UC08"
+   ],
+   "required_discovery_all": [
+    "DF12"
+   ],
+   "name_tr": "Kusursuz Döngü",
+   "text_tr": "Periyodik zincirdeki mekanik paylaşımı verimli olur, ancak doğrudan vuruş olaylarının aşı etkinliği azalır; sonsuz recursion yok.",
+   "section": "4.7. Crafting — Olay Grafiği ve Simya",
+   "exclusive_group": "fusion_doctrine"
+  },
+  {
+   "id": "UT01",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "U02",
+    "U00"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Kule Saha Planı",
+   "text_tr": "İlk yerleştirilen kuleye bütün dalga boyunca sabit öncelikli savunma rolü atanabilir; ilk kule değersizse rol sonraki dalgada değiştirilebilir.",
+   "section": "4.8. Kule — Savunma Mimarisi"
+  },
+  {
+   "id": "UT02",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "UT01"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Dış Hat",
+   "text_tr": "Kaleden uzak kurulan kuleler ilk karşılaşma hedefini belirlemek için daha geniş rota ipucu kullanır.",
+   "section": "4.8. Kule — Savunma Mimarisi"
+  },
+  {
+   "id": "UT03",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "UT01"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "İç Hat",
+   "text_tr": "Kaleye yakın kuleler kritik yaklaşan düşmanı ayrı işaretler; her zaman en yakına saldırmak zorunlu değildir.",
+   "section": "4.8. Kule — Savunma Mimarisi"
+  },
+  {
+   "id": "UT04",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UT02"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Yol Kesici",
+   "text_tr": "Uzun zikzak yol üzerindeki uygun kuleler, aynı düşmana iki ayrı noktadan vurma fırsatını hedeflemede kullanır.",
+   "section": "4.8. Kule — Savunma Mimarisi"
+  },
+  {
+   "id": "UT05",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UT03"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Son Siper",
+   "text_tr": "Kaleye yaklaşan elit için en yakın iki kule kısa süre tek bir savunma hedefinde birleşebilir.",
+   "section": "4.8. Kule — Savunma Mimarisi"
+  },
+  {
+   "id": "UT06",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "UT02"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Uzun Nişan",
+   "text_tr": "Menzil sınırındaki hedefler kaybolunca kule vuruşunu boşa tüketmek yerine sıradaki geçerli hedefi bulabilir.",
+   "section": "4.8. Kule — Savunma Mimarisi"
+  },
+  {
+   "id": "UT07",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "UT03"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Nokta Savunması",
+   "text_tr": "Saldırıların çoğu belirli hücreye yöneliyorsa kuleler hedef önceliğini o konuma kilitleyebilir.",
+   "section": "4.8. Kule — Savunma Mimarisi"
+  },
+  {
+   "id": "UT08",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UT04"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Çapraz Ateş",
+   "text_tr": "Aynı düşmanı farklı açılardan vuran iki kule, tekil kısa işaret üzerinden etkileşir; doğrudan düz hasar bonusu yok.",
+   "section": "4.8. Kule — Savunma Mimarisi"
+  },
+  {
+   "id": "UT09",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UT05"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Kale Muhafızı",
+   "text_tr": "Son savunma hattında kontrol rünlerinin tekrar hedef seçme süresi iyileşir; uzak kulelerin erken hedefleme esnekliği azalır.",
+   "section": "4.8. Kule — Savunma Mimarisi"
+  },
+  {
+   "id": "UT10",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "UT06"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Boş Atış Yasağı",
+   "text_tr": "Kule vuruşu menzilden çıkan hedef yüzünden boşa gidecekse mümkünse başka geçerli hedefe yönlenir.",
+   "section": "4.8. Kule — Savunma Mimarisi"
+  },
+  {
+   "id": "UT11",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UT08"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Kardeş Kuleler",
+   "text_tr": "İki uygun farklı kule sınıfı aynı hedef işaretini paylaşabilir; bağımsız hasar kaynakları çifte sayılmaz.",
+   "section": "4.8. Kule — Savunma Mimarisi"
+  },
+  {
+   "id": "UT12",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UT09"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Geri Çekilme Planı",
+   "text_tr": "Hedef tipi kritik değiştiğinde seçili kuleler dalga arasında alternatif öncelik düzenini otomatik önerir.",
+   "section": "4.8. Kule — Savunma Mimarisi"
+  },
+  {
+   "id": "UT13",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "UT10"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "İlk Tehdit Uyarısı",
+   "text_tr": "İlk elit görülünce tek kule hedefini geçici yüksek önceliğe almak için tek seferlik işaret verir.",
+   "section": "4.8. Kule — Savunma Mimarisi"
+  },
+  {
+   "id": "UT14",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UT11"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [
+    "DT06"
+   ],
+   "name_tr": "Komuta Merkezi",
+   "text_tr": "Destek kule sınıfı varsa komşu kulelere yalnız mevcut destek işaretlerini iletir; aşı olayları yeniden tetiklemez.",
+   "section": "4.8. Kule — Savunma Mimarisi"
+  },
+  {
+   "id": "UT15",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UT11",
+    "UT12"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Birleşik Savunma",
+   "text_tr": "Yakın konumlu farklı kule tipleri aynı hedefte mekanik iş birliği kurar; tek tür kule yığınına bonus vermez.",
+   "section": "4.8. Kule — Savunma Mimarisi"
+  },
+  {
+   "id": "UT16",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UT04",
+    "UT13"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Dağıtık Gözcü",
+   "text_tr": "Birbirinden uzak kuleler aynı düşman kümesine gereksiz saldırmayı azaltır; komşuluk sinerjileri zayıflar.",
+   "section": "4.8. Kule — Savunma Mimarisi"
+  },
+  {
+   "id": "UT17",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "UT14"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Destek Bandı",
+   "text_tr": "Support rün kaynağı ve ana saldırı rünü kaynakları ayrı kanalda işlenir, destek sonsuz çoğalmaz.",
+   "section": "4.8. Kule — Savunma Mimarisi"
+  },
+  {
+   "id": "UT18",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UT15"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Döngüsel Hedef",
+   "text_tr": "Yakın kuleler tek güçlü hedefi durmaksızın vurmak yerine daha az vurulmuş hedeflere dönüşümlü geçebilir.",
+   "section": "4.8. Kule — Savunma Mimarisi"
+  },
+  {
+   "id": "UT19",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UT16"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Geniş Savunma",
+   "text_tr": "Farklı yol bölümlerine yerleşmiş kuleler, grupları sırayla kontrol edecek hedefleme koordinasyonu kurar.",
+   "section": "4.8. Kule — Savunma Mimarisi"
+  },
+  {
+   "id": "UT20",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UT17"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [
+    "DT04"
+   ],
+   "name_tr": "Alan Üssü",
+   "text_tr": "Alan taşıyan kule sınıfının etkin alanını komşu kule yerleşimine göre optimize etme seçeneği.",
+   "section": "4.8. Kule — Savunma Mimarisi"
+  },
+  {
+   "id": "UT21",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UT18"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [
+    "DT05"
+   ],
+   "name_tr": "İşaretçi Okçu",
+   "text_tr": "İşaretçi kuleye öncelikli hedef veren diğer kuleler, hedef değişimini kontrollü izler.",
+   "section": "4.8. Kule — Savunma Mimarisi"
+  },
+  {
+   "id": "UT22",
+   "type": "keystone",
+   "cost": 3,
+   "neighbors_any": [],
+   "requires_active_all": [
+    "UT15",
+    "UT20"
+   ],
+   "required_discovery_all": [],
+   "name_tr": "Tek Taç",
+   "text_tr": "Aktif kule sınırı düşer; ana rün taşıyan az sayıda kulenin tekil etkileri güçlenir. Güç kaynağı sayısı artmaz.",
+   "section": "4.8. Kule — Savunma Mimarisi",
+   "exclusive_group": "tower_doctrine"
+  },
+  {
+   "id": "UT23",
+   "type": "keystone",
+   "cost": 3,
+   "neighbors_any": [],
+   "requires_active_all": [
+    "UT16",
+    "UT19"
+   ],
+   "required_discovery_all": [],
+   "name_tr": "Dağıtık Krallık",
+   "text_tr": "Uzak savunma hatları kendi hedefleme koordinasyonunu iyileştirir; yakın kule destek sinerjilerinin etkinliği azalır.",
+   "section": "4.8. Kule — Savunma Mimarisi",
+   "exclusive_group": "tower_doctrine"
+  },
+  {
+   "id": "UT24",
+   "type": "keystone",
+   "cost": 3,
+   "neighbors_any": [],
+   "requires_active_all": [
+    "UT17",
+    "UT21"
+   ],
+   "required_discovery_all": [
+    "DT06"
+   ],
+   "name_tr": "Ortak Rezonans",
+   "text_tr": "Seçili destek etkisi bir komşuya zayıflatılmış biçimde iletilir; iletilmiş etki tekrar iletilemez/yeniden aşı başlatamaz.",
+   "section": "4.8. Kule — Savunma Mimarisi"
+  },
+  {
+   "id": "UM01",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "U03",
+    "U00"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Fiyat Hafızası",
+   "text_tr": "**v1.1:** oyunda tekrar alımda fiyat artışı yoktur; bunun yerine her tüccar ziyaretindeki ilk alım 1 Mana Taşı ucuzdur (en az 1).",
+   "section": "4.9. Tüccar — Ekonomi ve Teklif Stratejisi"
+  },
+  {
+   "id": "UM02",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "UM01"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Pazar İncelemesi",
+   "text_tr": "İlk tüccar ziyaretinde bir teklif satırını mevcut erişilebilir ürün havuzundan yeniden çekme; yeni rarity açılmaz.",
+   "section": "4.9. Tüccar — Ekonomi ve Teklif Stratejisi"
+  },
+  {
+   "id": "UM03",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "UM01"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Erken Sipariş",
+   "text_tr": "İlk görülen tüccarda tek bir uygun teklifi sonraki ziyarete rezerve etme hakkı; bedel/koşul önceden görünür.",
+   "section": "4.9. Tüccar — Ekonomi ve Teklif Stratejisi"
+  },
+  {
+   "id": "UM04",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UM02"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Küratör",
+   "text_tr": "Teklif sayısı azalırken farklı sınıf/ürünlerden en az birer temsilci tutmaya çalışan seçim havuzu.",
+   "section": "4.9. Tüccar — Ekonomi ve Teklif Stratejisi"
+  },
+  {
+   "id": "UM05",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UM03"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Kervan Ortaklığı",
+   "text_tr": "Bir tüccarı seçince sonraki ilgili tüccar karşılaşmasında koşullu takip teklifi açılır.",
+   "section": "4.9. Tüccar — Ekonomi ve Teklif Stratejisi"
+  },
+  {
+   "id": "UM06",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "UM02"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Teklif Etiketi",
+   "text_tr": "Bir yeniden çekimde iki ürün etiketinden birinin garanti temsil edilmesini seçebilme; ürün sayısı artmaz.",
+   "section": "4.9. Tüccar — Ekonomi ve Teklif Stratejisi"
+  },
+  {
+   "id": "UM07",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "UM03"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Fiyat Sabitleme",
+   "text_tr": "Tek seçilen teklifi sabitleyince tekrar satın alma çarpanı yalnız bu işlem için önceden bildirilir; sınırsız sabitleme yok.",
+   "section": "4.9. Tüccar — Ekonomi ve Teklif Stratejisi"
+  },
+  {
+   "id": "UM08",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UM04"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [
+    "DM10"
+   ],
+   "name_tr": "Nadir Koleksiyoncu",
+   "text_tr": "Nadir erişimi açıksa tüccar seçiminde daha az yaygın, ama uygun ürünü yüksek önceliğe alır; bilinmeyen rarity garantilenmez.",
+   "section": "4.9. Tüccar — Ekonomi ve Teklif Stratejisi"
+  },
+  {
+   "id": "UM09",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UM05"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Takas Defteri",
+   "text_tr": "İki ürün kategorisini birbiriyle takas edebilen mevcut hazır sözleşme tekliflerini öne çıkarır; meta para kullanılmaz.",
+   "section": "4.9. Tüccar — Ekonomi ve Teklif Stratejisi"
+  },
+  {
+   "id": "UM10",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "UM06"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Eksiği Gör",
+   "text_tr": "Eksik rün mekanik etiketini bir sonraki yasal tüccar teklif dağılımında öne alma; kapalı rün havuza girmez.",
+   "section": "4.9. Tüccar — Ekonomi ve Teklif Stratejisi"
+  },
+  {
+   "id": "UM11",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UM07"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Kısa Pazarlık",
+   "text_tr": "Bir pahalı teklifi kabul etmeyip başka açık ürünü alırsan sonraki ziyarette küçük tekil pazarlık olayı tetiklenebilir.",
+   "section": "4.9. Tüccar — Ekonomi ve Teklif Stratejisi"
+  },
+  {
+   "id": "UM12",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UM08"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [
+    "DM11"
+   ],
+   "name_tr": "Yüksek Seçki",
+   "text_tr": "Destansı erişimi varsa yüksek rarity teklifleri için daha az teklifli fakat daha niş bir havuz kullanır.",
+   "section": "4.9. Tüccar — Ekonomi ve Teklif Stratejisi"
+  },
+  {
+   "id": "UM13",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "UM09"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Ürün Kaydı",
+   "text_tr": "Teklif edilmeyen ürün yerine vazgeçilen bir ürünün fiyatını bir sonraki tek ziyarete kadar sabitleme; ürünün gelmesi garanti değil.",
+   "section": "4.9. Tüccar — Ekonomi ve Teklif Stratejisi"
+  },
+  {
+   "id": "UM14",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UM10"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Dar Uzmanlık",
+   "text_tr": "Seçilen iki ürün etiketine ağırlık verilerek dizilim uyumu artar; diğer etiketler tamamen dışlanmaz.",
+   "section": "4.9. Tüccar — Ekonomi ve Teklif Stratejisi"
+  },
+  {
+   "id": "UM15",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UM11",
+    "UM12"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [
+    "DM13"
+   ],
+   "name_tr": "Sözleşme Pazarı",
+   "text_tr": "Koşullu satın alma görevlerini koşu içerisinde daha görünür kılar; başarı olmadan ödül verilmez.",
+   "section": "4.9. Tüccar — Ekonomi ve Teklif Stratejisi"
+  },
+  {
+   "id": "UM16",
+   "type": "keystone",
+   "cost": 3,
+   "neighbors_any": [],
+   "requires_active_all": [
+    "UM14",
+    "UM15"
+   ],
+   "required_discovery_all": [],
+   "name_tr": "Pazar Hâkimiyeti",
+   "text_tr": "Tüccar tekliflerine dayanan dizilimde ürün seçimi güçlenir, karşılığında normal savaş ödüllerinin bazıları düşer; KRP etkilenmez.",
+   "section": "4.9. Tüccar — Ekonomi ve Teklif Stratejisi",
+   "exclusive_group": "merchant_doctrine"
+  },
+  {
+   "id": "UM17",
+   "type": "keystone",
+   "cost": 3,
+   "neighbors_any": [],
+   "requires_active_all": [
+    "UM12",
+    "UM15"
+   ],
+   "required_discovery_all": [
+    "DM16"
+   ],
+   "name_tr": "Kara Pazar",
+   "text_tr": "Riskli sözleşmelerin en özel seçki biçimini açar; alınan bedel görünür ve seçmelidir.",
+   "section": "4.9. Tüccar — Ekonomi ve Teklif Stratejisi",
+   "exclusive_group": "merchant_doctrine"
+  },
+  {
+   "id": "UM18",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UM14",
+    "UM17"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Kervan Dedektifi",
+   "text_tr": "Merchant gelişini kesinleştirmeden, görülen farklı tüccar tiplerinden bir sonraki ziyarette eşleşen ticaret sözleşmesi önceliği elde etme.",
+   "section": "4.9. Tüccar — Ekonomi ve Teklif Stratejisi"
+  },
+  {
+   "id": "US01",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "U04",
+    "U00"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Keşif Çerçevesi",
+   "text_tr": "İlk keşfedilen POI etrafındaki birkaç erişilebilir hücreyi sis üzerinden açma; düşman kampını otomatik temizlemez.",
+   "section": "4.10. Yapılar — Keşif ve Kamp Okuma"
+  },
+  {
+   "id": "US02",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "US01"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Yolun Kokusu",
+   "text_tr": "Keşfedilmiş patika üzerinde seçilen tek yöne POI keşfi ipucu sağlama; bütün yapıları otomatik açmaz.",
+   "section": "4.10. Yapılar — Keşif ve Kamp Okuma"
+  },
+  {
+   "id": "US03",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "US01"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Kamp İzi",
+   "text_tr": "Daha önce öğrenilmiş düşman rolünün mevcut kamp içinde bulunup bulunmadığını sınırlı erken keşif bilgisiyle belirleme.",
+   "section": "4.10. Yapılar — Keşif ve Kamp Okuma"
+  },
+  {
+   "id": "US04",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "US02"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Harabe Okuyucusu",
+   "text_tr": "Harabeye girerken karşılaşma mı ödül mü olduğu konusunda tek ek ipucu gösterir.",
+   "section": "4.10. Yapılar — Keşif ve Kamp Okuma"
+  },
+  {
+   "id": "US05",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "US03"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Düşman Kâşifi",
+   "text_tr": "Önceden karşılaşılan düşman arketiplerinden yaklaşan dalga bileşimindeki baskın rolü belirtir.",
+   "section": "4.10. Yapılar — Keşif ve Kamp Okuma"
+  },
+  {
+   "id": "US06",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "US02"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Kabile Dili",
+   "text_tr": "Göçebe Kabile'den harita gösterme hizmeti alınırsa kapsadığı alanın içindeki tek en yakın POI girişini ayrıca gösterir.",
+   "section": "4.10. Yapılar — Keşif ve Kamp Okuma"
+  },
+  {
+   "id": "US07",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "US03"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Mağara Haritacısı",
+   "text_tr": "Gizemli Mağara'da kat sınırı, risk ve olası ödül sınıfını görünür kılar; maksimum 10 kat.",
+   "section": "4.10. Yapılar — Keşif ve Kamp Okuma"
+  },
+  {
+   "id": "US08",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "US04"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Güvenli Keşif",
+   "text_tr": "Gizli tehlike içeren POI'de ilk seçenek için daha açıklayıcı uyarı verir; ödül katlamaz.",
+   "section": "4.10. Yapılar — Keşif ve Kamp Okuma"
+  },
+  {
+   "id": "US09",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "US05"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Tehdit Senaryosu",
+   "text_tr": "Kamp arketipinden birine karşı dalga başlamadan savunma hedefleme preset'i önerebilir.",
+   "section": "4.10. Yapılar — Keşif ve Kamp Okuma"
+  },
+  {
+   "id": "US10",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "US06"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Gözlem Notu",
+   "text_tr": "Kabilenin açtığı yeni alanda görülen rün/tüccar/POI işaretlerini arşive ekler.",
+   "section": "4.10. Yapılar — Keşif ve Kamp Okuma"
+  },
+  {
+   "id": "US11",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "US07"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Derinlik Kararı",
+   "text_tr": "Mağarada bir kat daha ilerlemeden tahmini risk bandı gösterir; yeni kat limiti yaratmaz.",
+   "section": "4.10. Yapılar — Keşif ve Kamp Okuma"
+  },
+  {
+   "id": "US12",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "US08"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Kadim Anlaşma",
+   "text_tr": "Kadim Sunak'ta alternatif fayda/bedeli net gösteren özel karar kıyas ekranı kullanılır.",
+   "section": "4.10. Yapılar — Keşif ve Kamp Okuma"
+  },
+  {
+   "id": "US13",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "US09"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Savunma Keşfi",
+   "text_tr": "Bir kampın elit rolü belli olduğunda seçili kule sınıflarının uygun konumlarını önizler.",
+   "section": "4.10. Yapılar — Keşif ve Kamp Okuma"
+  },
+  {
+   "id": "US14",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "US10",
+    "US11"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Gezgin Tarihçi",
+   "text_tr": "Keşif zinciri sonunda içerik açılmış yeni POI türü görülürse birbirine bağlı olası sonuçları gösterir.",
+   "section": "4.10. Yapılar — Keşif ve Kamp Okuma"
+  },
+  {
+   "id": "US15",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "US12"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Lanet Okuyucu",
+   "text_tr": "Lanetli yazıt veya riskli yapıdan önce bir sonraki kampın hangi kuralının değişeceğini açıklar.",
+   "section": "4.10. Yapılar — Keşif ve Kamp Okuma"
+  },
+  {
+   "id": "US16",
+   "type": "keystone",
+   "cost": 3,
+   "neighbors_any": [],
+   "requires_active_all": [
+    "US13",
+    "US14"
+   ],
+   "required_discovery_all": [
+    "DS12"
+   ],
+   "name_tr": "Tehlike Avcısı",
+   "text_tr": "Gönüllü elit/özel yapı karşılaşmalarını daha sık seçilebilir hale getirir; karşılığında sıradan POI ödüllerinin seçenek sayısı azalır, KRP oranı artmaz.",
+   "section": "4.10. Yapılar — Keşif ve Kamp Okuma"
+  },
+  {
+   "id": "US17",
+   "type": "keystone",
+   "cost": 3,
+   "neighbors_any": [],
+   "requires_active_all": [
+    "US14",
+    "US15"
+   ],
+   "required_discovery_all": [
+    "DS14"
+   ],
+   "name_tr": "Kadim Rehber",
+   "text_tr": "Harita başlangıç bilgisi genişler; ilk savaşların koşu içi kaynak kazanımı azalır, meta KRP oranı sabit.",
+   "section": "4.10. Yapılar — Keşif ve Kamp Okuma"
+  },
+  {
+   "id": "US18",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "US16",
+    "US17"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [],
+   "name_tr": "Patika Stratejisti",
+   "text_tr": "Haritada yeni açılmış yol ayrımı seçeneklerini ilerleme ve savunma maliyetine göre karşılaştırır.",
+   "section": "4.10. Yapılar — Keşif ve Kamp Okuma"
+  },
+  {
+   "id": "UA01",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "U05",
+    "U00"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [
+    "DA01"
+   ],
+   "name_tr": "Eser Sözlüğü",
+   "text_tr": "Aktif tek esere uygun rün/kule etiketi taşıyan savunma birimi varsa eserin ilk ilgili olayını o birime yönlendirme tercihi.",
+   "section": "4.11. Artifact — Eser Kombinasyonları"
+  },
+  {
+   "id": "UA02",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "UA01"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [
+    "DA01"
+   ],
+   "name_tr": "Etiket Köprüsü",
+   "text_tr": "Aynı mekanik etiketi olan eser ve rün, bir defalık kaynak-etiket uyuşması olayı kazanır; efekt kendini tetiklemez.",
+   "section": "4.11. Artifact — Eser Kombinasyonları"
+  },
+  {
+   "id": "UA03",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "UA01"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [
+    "DA01"
+   ],
+   "name_tr": "Bütçe Göstergesi",
+   "text_tr": "Takılan ilk eseri öncelikli veya gecikmeli tetikleme pozisyonuna alma; toplam uyum bütçesi değişmez.",
+   "section": "4.11. Artifact — Eser Kombinasyonları"
+  },
+  {
+   "id": "UA04",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UA02"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [
+    "DA01"
+   ],
+   "name_tr": "Çifte Uyum",
+   "text_tr": "İki farklı eserin benzer etiket taşımaması durumunda tamamlayıcı etki için tekil bonus doğar.",
+   "section": "4.11. Artifact — Eser Kombinasyonları"
+  },
+  {
+   "id": "UA05",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UA03"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [
+    "DA01"
+   ],
+   "name_tr": "Odak Eseri",
+   "text_tr": "Bir eseri baş eser seçerek bazı etkileşimleri ona önceliklendirir; diğer eserler tamamen kapanmaz.",
+   "section": "4.11. Artifact — Eser Kombinasyonları"
+  },
+  {
+   "id": "UA06",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "UA02"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [
+    "DA01"
+   ],
+   "name_tr": "Savaş Eseri Kaynağı",
+   "text_tr": "Eser kaynaklı mekanikler, zaten işlenmiş aynı rün kaynağı olayını yeniden üretmek yerine farklı hedefe yönlenebilir.",
+   "section": "4.11. Artifact — Eser Kombinasyonları"
+  },
+  {
+   "id": "UA07",
+   "type": "road",
+   "cost": 1,
+   "neighbors_any": [
+    "UA03"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [
+    "DA01"
+   ],
+   "name_tr": "Yuva Esnekliği",
+   "text_tr": "Eser tetik sırası yuva yerine önceden seçilen bir öncelik düzenine göre yürütülebilir; daha çok yuva vermez.",
+   "section": "4.11. Artifact — Eser Kombinasyonları"
+  },
+  {
+   "id": "UA08",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UA04"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [
+    "DA09"
+   ],
+   "name_tr": "Koleksiyon Yankısı",
+   "text_tr": "Farklı tema ailesinden iki eser birlikteyse aralarındaki uyum etkileşiminde bir defalık olay doğar.",
+   "section": "4.11. Artifact — Eser Kombinasyonları"
+  },
+  {
+   "id": "UA09",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UA05"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [
+    "DA09"
+   ],
+   "name_tr": "Tek Eser Rotası",
+   "text_tr": "Tek bir esere odaklanınca sıradan diğer eserlerden gelen yardımcı etkilerin bir kısmını ona bağlar.",
+   "section": "4.11. Artifact — Eser Kombinasyonları"
+  },
+  {
+   "id": "UA10",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UA06"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [
+    "DA11"
+   ],
+   "name_tr": "Rün Rezonansı",
+   "text_tr": "Mekanik etiketi eşleşen eser, aşı sonucuna küçük tekil utility olay ekleyebilir; aşı zincirine yeniden girmez.",
+   "section": "4.11. Artifact — Eser Kombinasyonları"
+  },
+  {
+   "id": "UA11",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UA07"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [
+    "DA10"
+   ],
+   "name_tr": "Kale Mührü",
+   "text_tr": "Kale koruma etiketli eserler savunma hattının son bölümündeki kule hedeflemeye koşullu destek sağlar.",
+   "section": "4.11. Artifact — Eser Kombinasyonları"
+  },
+  {
+   "id": "UA12",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UA08"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [
+    "DA17"
+   ],
+   "name_tr": "Eser Hikâyesi",
+   "text_tr": "Uyumlu set temaları bir aradaysa özel görev etkisi seçilebilir; kapalı eseri doğurmaz.",
+   "section": "4.11. Artifact — Eser Kombinasyonları"
+  },
+  {
+   "id": "UA13",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UA09"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [
+    "DA01"
+   ],
+   "name_tr": "Asil Yalnızlık",
+   "text_tr": "Sadece bir eser takılıyken onun bekleme süreli temel mekanik etkisi farklı bir çalışma modu kazanır.",
+   "section": "4.11. Artifact — Eser Kombinasyonları"
+  },
+  {
+   "id": "UA14",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UA10"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [
+    "DA11"
+   ],
+   "name_tr": "Simya Bağışçısı",
+   "text_tr": "Eserle ilişkilendirilmiş rün etiketi özel bir aşı önceliğine yol açar; kalıcı crafting tarifini açmaz.",
+   "section": "4.11. Artifact — Eser Kombinasyonları"
+  },
+  {
+   "id": "UA15",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UA11",
+    "UA12"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [
+    "DA09"
+   ],
+   "name_tr": "Kutsal Hiyerarşi",
+   "text_tr": "Eserlerin tetik sırası oyuncunun seçtiği iki öncelik grubuna göre düzenlenir; aynı olay iki kere işlemez.",
+   "section": "4.11. Artifact — Eser Kombinasyonları"
+  },
+  {
+   "id": "UA16",
+   "type": "keystone",
+   "cost": 3,
+   "neighbors_any": [],
+   "requires_active_all": [
+    "UA13",
+    "UA14"
+   ],
+   "required_discovery_all": [
+    "DA01"
+   ],
+   "name_tr": "Tek Kutsal Eser",
+   "text_tr": "Kullanılabilir eser sayısı önemli ölçüde azalır; seçilen bir eserin sınıfına özgü mekanik modu güçlenir.",
+   "section": "4.11. Artifact — Eser Kombinasyonları",
+   "exclusive_group": "artifact_doctrine"
+  },
+  {
+   "id": "UA17",
+   "type": "keystone",
+   "cost": 3,
+   "neighbors_any": [],
+   "requires_active_all": [
+    "UA12",
+    "UA15"
+   ],
+   "required_discovery_all": [
+    "DA17"
+   ],
+   "name_tr": "Kırık Panteon",
+   "text_tr": "Birbiriyle farklı aileden eserler birlikteyken çapraz reaksiyonlar kazanılır; aynı aile bonusları kısılır.",
+   "section": "4.11. Artifact — Eser Kombinasyonları",
+   "exclusive_group": "artifact_doctrine"
+  },
+  {
+   "id": "UA18",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [
+    "UA15",
+    "UA17"
+   ],
+   "requires_active_all": [],
+   "required_discovery_all": [
+    "DA01"
+   ],
+   "name_tr": "Tanrıların Yankısı",
+   "text_tr": "Aynı anda iki eser olayı tetiklenirse yalnız birini ana olay, diğerini sınırlı ikincil olay olarak uygular.",
+   "section": "4.11. Artifact — Eser Kombinasyonları"
+  },
+  {
+   "id": "UX01",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [],
+   "requires_active_all": [
+    "UC14",
+    "UT15"
+   ],
+   "required_discovery_all": [
+    "DF13"
+   ],
+   "name_tr": "Büyülü Mühendis",
+   "text_tr": "Fusion ile oluşan mekanik etiketleri, uyumlu kule sınıfının hedefleme kararını bir kez değiştirebilir.",
+   "section": "4.12. Çapraz Kümeler — Hibrit Keystone ve Köprüler"
+  },
+  {
+   "id": "UX02",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [],
+   "requires_active_all": [
+    "UC19",
+    "UE09"
+   ],
+   "required_discovery_all": [
+    "DF11"
+   ],
+   "name_tr": "Fırtına Atölyesi",
+   "text_tr": "Zincir sonunda üretilen uygun aşı, farklı hedefe yönlendirilirse tetik zamanını değiştirir; olay bütçesi aynı.",
+   "section": "4.12. Çapraz Kümeler — Hibrit Keystone ve Köprüler"
+  },
+  {
+   "id": "UX03",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [],
+   "requires_active_all": [
+    "UP09",
+    "US15"
+   ],
+   "required_discovery_all": [
+    "DR02",
+    "DF12"
+   ],
+   "name_tr": "Çürümenin Saati",
+   "text_tr": "Lanetli ya da keşfedilmiş kamp düşmanında zehir tikleri periyodik olayları biriktirir; nadir tek büyük reaksiyon zamanlanabilir.",
+   "section": "4.12. Çapraz Kümeler — Hibrit Keystone ve Köprüler",
+   "parents_gdd_v1": "UC15+UP09"
+  },
+  {
+   "id": "UX04",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [],
+   "requires_active_all": [
+    "UI08",
+    "UF12"
+   ],
+   "required_discovery_all": [],
+   "name_tr": "Donmuş Siper",
+   "text_tr": "Donmuş düşmanı ateş eritmeden önce kale yakınındaki kuleler sırayla hedef önceliği alır; donma ve yanma aynı anda harcanmaz.",
+   "section": "4.12. Çapraz Kümeler — Hibrit Keystone ve Köprüler",
+   "parents_gdd_v1": "UI08+UT09"
+  },
+  {
+   "id": "UX05",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [],
+   "requires_active_all": [
+    "UF08",
+    "UI08"
+   ],
+   "required_discovery_all": [],
+   "name_tr": "Mevsim Çatışması",
+   "text_tr": "Ateş ve buz kulelerinin aynı hedefe yönelik reaksiyon tercihi dizilime göre seçilebilir.",
+   "section": "4.12. Çapraz Kümeler — Hibrit Keystone ve Köprüler"
+  },
+  {
+   "id": "UX06",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [],
+   "requires_active_all": [
+    "UW08",
+    "UE08"
+   ],
+   "required_discovery_all": [
+    "DF16"
+   ],
+   "name_tr": "Su İletkenliği",
+   "text_tr": "Yeni su alanı olayları elektrik graftına yalnız geçerli katalizör varsa zincir kaynağı olabilir.",
+   "section": "4.12. Çapraz Kümeler — Hibrit Keystone ve Köprüler"
+  },
+  {
+   "id": "UX07",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [],
+   "requires_active_all": [
+    "UM14",
+    "UA08"
+   ],
+   "required_discovery_all": [
+    "DA09"
+   ],
+   "name_tr": "Eser Antikacısı",
+   "text_tr": "Tüccarda eser ararken eksik etiketleri vurgular; yeni eşya ödül havuzu açmaz.",
+   "section": "4.12. Çapraz Kümeler — Hibrit Keystone ve Köprüler"
+  },
+  {
+   "id": "UX08",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [],
+   "requires_active_all": [
+    "UM05",
+    "US14"
+   ],
+   "required_discovery_all": [],
+   "name_tr": "Gezginin Rotası",
+   "text_tr": "Keşfedilmiş POI rotalarıyla tüccar ziyaret kararlarını entegre eder; çıkma garantisi vermez.",
+   "section": "4.12. Çapraz Kümeler — Hibrit Keystone ve Köprüler"
+  },
+  {
+   "id": "UX09",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [],
+   "requires_active_all": [
+    "US09",
+    "UM15"
+   ],
+   "required_discovery_all": [],
+   "name_tr": "Kamp Stratejisti",
+   "text_tr": "Kamp dalga rolü biliniyorsa sonraki tüccar teklifinde o role karşı bir savunma etiketi bir kez öne çıkar.",
+   "section": "4.12. Çapraz Kümeler — Hibrit Keystone ve Köprüler",
+   "parents_gdd_v1": "US09+UT13"
+  },
+  {
+   "id": "UX10",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [],
+   "requires_active_all": [
+    "UA11",
+    "UT21"
+   ],
+   "required_discovery_all": [
+    "DA01"
+   ],
+   "name_tr": "Sur Emaneti",
+   "text_tr": "Kale savunma eseri, kale yakınındaki özel savunma olayında yalnız bir sonraki işaretli hedefe tetik avantajı verir.",
+   "section": "4.12. Çapraz Kümeler — Hibrit Keystone ve Köprüler",
+   "parents_gdd_v1": "US12+UA11"
+  },
+  {
+   "id": "UX11",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [],
+   "requires_active_all": [
+    "UM09",
+    "UA14"
+   ],
+   "required_discovery_all": [
+    "DF18"
+   ],
+   "name_tr": "Usta Alışverişi",
+   "text_tr": "Tüccardan alınan hazır katalizör ya da eser, aynı koşudaki tarif planına bağlanır ve eksik malzemeyi işaretler.",
+   "section": "4.12. Çapraz Kümeler — Hibrit Keystone ve Köprüler",
+   "parents_gdd_v1": "UM09+UC23"
+  },
+  {
+   "id": "UX12",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [],
+   "requires_active_all": [
+    "UC22",
+    "UE12"
+   ],
+   "required_discovery_all": [
+    "DR14",
+    "DF13"
+   ],
+   "name_tr": "Kadim Element",
+   "text_tr": "G5 rün ile conversion tarifinin uyumlu reaksiyon etkisini daha iyi dağıtır; elde olmayan G5'i doğurmaz.",
+   "section": "4.12. Çapraz Kümeler — Hibrit Keystone ve Köprüler",
+   "parents_gdd_v1": "UC22+UF11"
+  },
+  {
+   "id": "UX13",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [],
+   "requires_active_all": [
+    "UF10",
+    "UW09"
+   ],
+   "required_discovery_all": [],
+   "name_tr": "Buhar Topçusu",
+   "text_tr": "Ateş izi ıslak zeminde buhar alanına döner; alanlar birikince tek kontrollü alan seçilir, tüm yanmalar aynı anda patlamaz.",
+   "section": "4.12. Çapraz Kümeler — Hibrit Keystone ve Köprüler",
+   "parents_gdd_v1": "UF10+UT20"
+  },
+  {
+   "id": "UX14",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [],
+   "requires_active_all": [
+    "UI06",
+    "UP07"
+   ],
+   "required_discovery_all": [
+    "DA11"
+   ],
+   "name_tr": "Kırağı Damarı",
+   "text_tr": "Donma çözülünce hedefteki zehir bir kez yoğunlaşır; sınırlı kontrol işareti, tekrar tetiklenmez.",
+   "section": "4.12. Çapraz Kümeler — Hibrit Keystone ve Köprüler",
+   "parents_gdd_v1": "UI06+UA10"
+  },
+  {
+   "id": "UX15",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [],
+   "requires_active_all": [
+    "UE10",
+    "UW12"
+   ],
+   "required_discovery_all": [],
+   "name_tr": "Uzak Fırtına",
+   "text_tr": "Islak hedefler üzerinden giden zincirler, uzak kulelerin hedef listelerini tekrar etmemek için ortak öncelik etiketi kullanır.",
+   "section": "4.12. Çapraz Kümeler — Hibrit Keystone ve Köprüler",
+   "parents_gdd_v1": "UE10+UT19"
+  },
+  {
+   "id": "UX16",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [],
+   "requires_active_all": [
+    "UP06",
+    "US13"
+   ],
+   "required_discovery_all": [
+    "DR02"
+   ],
+   "name_tr": "Zehir Avı",
+   "text_tr": "Zehir bulaşmış elit, keşfedilmiş kamp tehlike rolüne karşı kulelerin hedef önceliğini etkiler.",
+   "section": "4.12. Çapraz Kümeler — Hibrit Keystone ve Köprüler"
+  },
+  {
+   "id": "UX17",
+   "type": "keystone",
+   "cost": 3,
+   "neighbors_any": [],
+   "requires_active_all": [
+    "UC26",
+    "UT22"
+   ],
+   "required_discovery_all": [
+    "DF18"
+   ],
+   "name_tr": "Tek Simya Kalesi",
+   "text_tr": "Az kule, derin mekanik fusion. Kule üst sınırı ve aşı toplam olay bütçesi azalır; kalan birleşimler özel tetik verimi kazanır.",
+   "section": "4.12. Çapraz Kümeler — Hibrit Keystone ve Köprüler"
+  },
+  {
+   "id": "UX18",
+   "type": "keystone",
+   "cost": 3,
+   "neighbors_any": [],
+   "requires_active_all": [
+    "UM16",
+    "UA17"
+   ],
+   "required_discovery_all": [
+    "DA17"
+   ],
+   "name_tr": "Kutsal Pazaryeri",
+   "text_tr": "Eser-temalı ticaret odaklı dizilim daha niş ürün seçer; savaşın sıradan mana/taş ödülleri azalır, KRP değişmez.",
+   "section": "4.12. Çapraz Kümeler — Hibrit Keystone ve Köprüler"
+  },
+  {
+   "id": "UX19",
+   "type": "keystone",
+   "cost": 3,
+   "neighbors_any": [],
+   "requires_active_all": [
+    "US16",
+    "UP10"
+   ],
+   "required_discovery_all": [
+    "DS12"
+   ],
+   "name_tr": "Salgın Avcısı",
+   "text_tr": "İsteğe bağlı elit karşılaşmalarında zehir salgını elitten bir kez daha yayılır; karşılığında sıradan POI'lerde zehir eşiği geç dolar.",
+   "section": "4.12. Çapraz Kümeler — Hibrit Keystone ve Köprüler",
+   "parents_gdd_v1": "US16+UT23"
+  },
+  {
+   "id": "UX20",
+   "type": "keystone",
+   "cost": 3,
+   "neighbors_any": [],
+   "requires_active_all": [
+    "UF11",
+    "UW11"
+   ],
+   "required_discovery_all": [
+    "DF13"
+   ],
+   "name_tr": "Buhar Fırtınası",
+   "text_tr": "Su+ateş dönüşüm tariflerinden gelen uygun alan reaksiyonları güçlü kontrol sağlar; doğrudan hasar potansiyeli düşer.",
+   "section": "4.12. Çapraz Kümeler — Hibrit Keystone ve Köprüler"
+  },
+  {
+   "id": "UX21",
+   "type": "keystone",
+   "cost": 3,
+   "neighbors_any": [],
+   "requires_active_all": [
+    "UI11",
+    "UP11"
+   ],
+   "required_discovery_all": [
+    "DR02",
+    "DF13"
+   ],
+   "name_tr": "Soğuk Zehir",
+   "text_tr": "Donma tabanlı tetik ile yavaş süreli hasar graftı özel bir kontrollü reaksiyona dönüşür; saldırı sıklığı düşer.",
+   "section": "4.12. Çapraz Kümeler — Hibrit Keystone ve Köprüler"
+  },
+  {
+   "id": "UX22",
+   "type": "keystone",
+   "cost": 3,
+   "neighbors_any": [],
+   "requires_active_all": [
+    "UE11",
+    "UC27"
+   ],
+   "required_discovery_all": [
+    "DF22"
+   ],
+   "name_tr": "Gök Simyası",
+   "text_tr": "Gecikmeli az sayıda dev elektrik/meteor aşı reaksiyonu; tek hedef odaklanma ve yüksek kaynak maliyeti.",
+   "section": "4.12. Çapraz Kümeler — Hibrit Keystone ve Köprüler"
+  },
+  {
+   "id": "UX23",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [],
+   "requires_active_all": [
+    "UA15",
+    "UT24"
+   ],
+   "required_discovery_all": [
+    "DA09"
+   ],
+   "name_tr": "Kutsal Ağ",
+   "text_tr": "Bir eserin destek etiketini komşu kuleye iletir; tekrar iletme ve zincir aşı olayına sokma yasak.",
+   "section": "4.12. Çapraz Kümeler — Hibrit Keystone ve Köprüler"
+  },
+  {
+   "id": "UX24",
+   "type": "notable",
+   "cost": 2,
+   "neighbors_any": [],
+   "requires_active_all": [
+    "US18",
+    "UM18"
+   ],
+   "required_discovery_all": [],
+   "name_tr": "Bilgili Kervan",
+   "text_tr": "Görülen bir POI rotasını tüccar sözleşmesine bağlayarak o koşuda tek seferlik takas seçeneği tetikleyebilir; yeni tüccar çıkma garantisi yok.",
+   "section": "4.12. Çapraz Kümeler — Hibrit Keystone ve Köprüler"
+  }
+ ]
+}

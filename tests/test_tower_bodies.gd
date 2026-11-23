@@ -1,8 +1,9 @@
 extends RefCounted
+## VN3-2b: v2 body item flow (the legacy class-item upgrade ladder and its passive-overflow bookkeeping
+## went with the passive system; legacy class towers stay only as the neutral sim tower and in migration).
 const Towers := preload("res://scripts/towers.gd")
+const Bodies := preload("res://scripts/bodies.gd")
 
-func _body(cls := "volley", rarity := "epic", serial := 3) -> Dictionary:
-	return {"tower": cls, "rarity": rarity, "rolls": Towers.roll_stats(17, serial, rarity)}
 
 func run(g, t) -> void:
 	t.context = "tower_bodies"
@@ -15,10 +16,10 @@ func run(g, t) -> void:
 		var tw = t.build(g)
 		if tw == null:
 			continue
-		t.check(tw.tower_class == cls and tw.rarity == "common", cls + " build uses Common body")
+		t.check(tw.body_id == str(Bodies.data().legacy_class_map.get(cls, "hunter")) and tw.body_grade == 1, cls + " build maps to its G1 body")
 		t.check(g.stones == wallet - cost and g.economy.tower_buys == buys + 1, cls + " build keeps purchase price growth")
 	var cell: Vector2i = g.wb.buildable.keys()[0]
-	g.armory[0] = _body()
+	g.armory[0] = {"tower": "sentinel", "grade": 2, "paid": 7}
 	var item: Dictionary = g.armory[0].duplicate(true)
 	var wallet := [g.mana, g.stones, g.economy.tower_buys]
 	t.check(g.use_tower_body(0, cell), "paid body places on explored free build cell")
@@ -27,33 +28,35 @@ func run(g, t) -> void:
 		t.finish()
 		return
 	t.check(g.armory[0] == null and [g.mana, g.stones, g.economy.tower_buys] == wallet, "body consumes item without extra charge or build purchase")
-	t.check(tower.tower_class == item.tower and tower.rarity == item.rarity and tower.rolls == item.rolls, "placed body uses exact contract stats")
+	t.check(tower.body_id == "sentinel" and tower.body_grade == 2 and int(tower.get_meta("paid", 0)) == 7, "placed body uses exact item identity and paid price")
 	tower.set_rune(t.node("fire", 3, {"fire_hit": [t.node("water")]}))
-	tower.passives[0] = {"passive": "blood_oath", "tier": 3}
-	tower.passives[1] = {"passive": "harvest", "tier": 2}
-	tower.blood_oath = 0.12
 	tower.attacks = 29
 	var before_rune: Dictionary = tower.rune.duplicate(true)
-	var before_passives: Array = tower.passives.duplicate(true)
-	g.armory[0] = _body("focus", "legendary", 4)
-	item = g.armory[0].duplicate(true)
-	t.check(g.use_tower_body(0, cell), "higher rarity upgrades existing tower")
-	t.check(g.tower_at_cell(cell) == tower and tower.cell == cell, "upgrade preserves tower identity and cell")
-	t.check(tower.rune == before_rune and tower.attacks == 29 and tower.passives == before_passives, "upgrade preserves rune tree attack rhythm and passives")
-	t.check(is_equal_approx(tower.blood_oath, 0.12), "upgrade preserves accumulated blood progress")
-	t.check(tower.tower_class == "focus" and tower.rarity == "legendary" and tower.rolls == item.rolls, "upgrade takes class rarity and rolls")
-	g.armory[0] = _body("siege", "epic")
+	# merge: 2x the same body at the same grade -> one grade up, rune tree and rhythm preserved
+	g.armory[0] = {"tower": "sentinel", "grade": 2, "paid": 5}
+	t.check(g.use_tower_body(0, cell), "same body same grade merges")
+	t.check(g.tower_at_cell(cell) == tower and tower.cell == cell, "merge preserves tower identity and cell")
+	t.check(tower.rune == before_rune and tower.attacks == 29, "merge preserves rune tree and attack rhythm")
+	t.check(tower.body_id == "sentinel" and tower.body_grade == 3 and int(tower.get_meta("paid", 0)) == 12, "merge raises the grade and accumulates the paid price")
+	# merge at the cap is refused atomically (a G5 tower with a G5 item of the same body)
+	var keep_grade: int = tower.body_grade
+	tower.configure_body("sentinel", 5)
+	g.armory[0] = {"tower": "sentinel", "grade": 5}
 	var snapshot: Dictionary = g.serialize()
-	t.check(not g.use_tower_body(0, cell) and g.serialize() == snapshot, "rarity downgrade refused atomically")
-	g.armory[0] = _body("siege", "legendary")
-	t.check(g.use_tower_body(0, cell) and tower.tower_class == "siege", "equal rarity class replacement allowed")
+	t.check(not g.use_tower_body(0, cell) and g.serialize() == snapshot, "G5 merge refused atomically")
+	tower.configure_body("sentinel", keep_grade)
+	# swap: another body replaces the tower's, the old body returns to the consumed item's own cell
+	g.armory[0] = {"tower": "hunter", "grade": 1, "paid": 4}
+	t.check(g.use_tower_body(0, cell), "different body swaps")
+	t.check(tower.body_id == "hunter" and tower.body_grade == 1 and tower.rune == before_rune, "swap takes the new body and keeps the rune")
+	t.check(g.armory[0] == {"tower": "sentinel", "grade": 3, "paid": 12}, "swap returns the old body to the armory, never losing it")
 	for bad in [-1, g.ARMORY_SIZE]:
 		snapshot = g.serialize()
 		t.check(not g.use_tower_body(bad, cell) and g.serialize() == snapshot, "bad inventory index refused atomically %d" % bad)
 	g.armory[0] = t.node("fire")
 	snapshot = g.serialize()
 	t.check(not g.use_tower_body(0, cell) and g.serialize() == snapshot, "rune cannot be used as body")
-	g.armory[0] = _body()
+	g.armory[0] = {"tower": "hunter", "grade": 1}
 	var blocked: Vector2i = g.map.path[0]
 	snapshot = g.serialize()
 	t.check(not g.use_tower_body(0, blocked) and g.serialize() == snapshot, "path placement refused atomically")
@@ -66,19 +69,9 @@ func run(g, t) -> void:
 		t.check(hidden != Vector2i(-999, -999), "fixture has hidden build cell")
 		snapshot = g.serialize()
 		t.check(not g.use_tower_body(0, hidden) and g.serialize() == snapshot, "fog placement refused atomically")
-	# Defensive overflow case: stale imported slot counts must not silently discard items.
-	# Current authored rarity slots never decrease on a valid equal-or-higher upgrade.
+	# A full armory still allows a swap: the consumed item frees its own cell for the returning body.
 	t.fill_armory(g, true)
-	# AV2 / AV11: passives and bodies have their own capacity, so the excess passives need passive room
-	var body_at: int = int(g.armory_unlocked.passive)          # the fixture's first body cell
-	g.armory[body_at] = _body("volley", "legendary")
-	tower.passives = [{"passive": "echo", "tier": 1}, {"passive": "harvest", "tier": 2}, {"passive": "momentum", "tier": 3}, {"passive": "expanse", "tier": 4}]
+	g.armory[0] = {"tower": "hunter", "grade": 2}
 	snapshot = g.serialize()
-	t.check(not g.use_tower_body(body_at, cell) and g.serialize() == snapshot, "overflow exceeding passive room refused atomically")
-	g.armory[0] = null
-	snapshot = g.serialize()
-	t.check(not g.use_tower_body(body_at, cell) and g.serialize() == snapshot, "one passive cell is not enough for two excess passives")
-	g.armory[1] = null
-	t.check(g.use_tower_body(body_at, cell), "overflow fits once two passive cells are free")
-	t.check(tower.passives.size() == 2 and g.armory[0] == {"passive": "momentum", "tier": 3} and g.armory[1] == {"passive": "expanse", "tier": 4}, "excess passives return intact in slot order", str(g.armory.slice(0, 3)) + " " + str(tower.passives))
+	t.check(g.use_tower_body(0, cell) and g.armory[0] == {"tower": "hunter", "grade": 1, "paid": 4}, "full armory swap returns the old body into the freed cell", str(g.armory[0]))
 	t.finish()

@@ -40,10 +40,13 @@ class EnemySupport(unittest.TestCase):
     def test_shortens_remaining_once_on_pulse_and_keeps_buffs(self):
         source, ally = self.actors()
         ally.st[('slow','x')]={'left':8,'pct':.5}
+        ally.st[('poison','p')]={'left':6,'stack_left':[4.0, 6.0],'stacks':2}
         ally.st[('support_buff','old')]={'left':10,'armor_up':.3}
         ally.frozen_until, ally.stun_until = 14, 12
         support.pulse(source,[ally],10)
         self.assertEqual(ally.st[('slow','x')]['left'],6)
+        self.assertEqual(ally.st[('poison','p')]['left'],4.5)
+        self.assertEqual(ally.st[('poison','p')]['stack_left'],[3.0, 4.5])
         self.assertEqual(ally.st[('support_buff','old')]['left'],10)
         self.assertEqual((ally.frozen_until,ally.stun_until),(13,11.5))
 

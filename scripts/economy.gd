@@ -84,6 +84,9 @@ func converter_load(src: String, grade: int) -> float:
 func rune_income(amount: float, src: String, grade: int, tower_id: int, at: Vector3, why: String) -> float:
 	if amount <= 0.0:
 		return 0.0
+	var bm = game.get("mods")
+	if bm != null and bm.any("mana_income"):          # ST3 Mana Flow / Spring / Economy (before the per-second budget)
+		amount *= bm.value("mana_income", 1.0)
 	var now: float = game.now
 	var b: Dictionary = _bucket.get(src, {"t": floorf(now), "amt": 0.0})
 	if b.t != floorf(now):
@@ -137,7 +140,7 @@ func _rate(lst: Array, window := 10.0) -> float:
 	return s / window
 
 
-## Mana per second shown to the player: passive regen + rune income over the last 10 s.
+## Mana per second shown to the player: idle regen + rune income over the last 10 s.
 func mana_rate() -> float:
 	return game.effective_mana_regen() + _rate(_income_log)
 

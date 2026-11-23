@@ -3,6 +3,7 @@ const T := preload("res://ui/i18n.gd")
 const M := preload("res://ui/merchant_skin.gd")
 const A := preload("res://scripts/artifacts.gd")
 const Towers := preload("res://scripts/towers.gd")
+const Bodies := preload("res://scripts/bodies.gd")
 const HT := preload("res://ui/hud_towers.gd")
 const Decor := preload("res://ui/stone_decor.gd")
 const Plain := preload("res://tests/test_tips_v2.gd")
@@ -14,6 +15,7 @@ func run(g, t) -> void:
 		T.load_lang(locale)
 		for cls: String in Towers.data().classes:
 			var item := {"tower": cls, "rarity": "epic", "rolls": {"attack": 1.17, "power": 1.21, "range_add": 0.75}}
+			tower.body_id = ""                 # legacy class tower (pre-v12 saves before migration)
 			tower.configure(cls, item.rarity, item.rolls)
 			var tip := M.body_tip(item)
 			t.check(not tip.contains("{") and tip.contains(M.number(1.17)) and tip.contains(M.number(1.21)), locale + "/" + cls + " resolves own rolls")
@@ -21,13 +23,14 @@ func run(g, t) -> void:
 			t.check(tip.contains(M.exact_number(tower.attack_speed())) and tip.contains(M.exact_number(tower.power_mult())), locale + "/" + cls + " combined multipliers match runtime")
 			var common := item.duplicate(true)
 			common.rarity = "common"; common.rolls = {"attack": 1.0, "power": 1.0, "range_add": 0.0}
-			t.check(M.body_tip(common) != tip and tip.contains(T.t("body_passive_slots", {"n": 2})), locale + "/" + cls + " rarity and sockets are per card")
-		for id: String in Towers.data().passives:
-			var previous := ""
-			for tier in range(1, 6):
-				var tip := HT.passive_tip({"passive": id, "tier": tier})
-				t.check(not tip.contains("{") and tip.contains(T.t("passive_tier", {"n": tier})) and tip != previous, locale + "/" + id + "/T%d exact tier description" % tier)
-				previous = tip
+			t.check(M.body_tip(common) != tip, locale + "/" + cls + " rarity is per card")
+		# VN3-2b: a v2 body card describes its data identity (name, rarity, G, rune power/APS, mechanic).
+		for id: String in Bodies.data().bodies:
+			var body_tip := M.body_tip({"tower": id, "grade": 3})
+			t.check(not body_tip.contains("{") and body_tip.contains(HT.body_name(id)) and body_tip.contains(T.t("rarity_" + Bodies.rarity(id))), locale + "/" + id + " resolves its body identity")
+			t.check(body_tip.contains(M.number(Bodies.rune_mult(id, 3))) and body_tip.contains(M.number(Bodies.aps(id, 3))), locale + "/" + id + " rune power and APS match runtime data")   # no basic attack (2026-11-19)
+			tower.configure_body(id, 3)
+			t.check(g.hud.card_ui._tower_tip(tower) == body_tip, locale + "/" + id + " placed body inspector shares the card content")
 		for id: String in A.known_ids():
 			var desc := A.text(id, "desc")
 			t.check(not desc.contains("{") and desc != id and not desc.contains("artifact_"), locale + "/" + id + " artifact params resolved")

@@ -3,6 +3,7 @@ extends RefCounted
 ## and builds StyleBoxes from them. Nothing here is drawn procedurally — Penpot is the design source.
 
 const TexBox := preload("res://ui/tex_box.gd")
+const Assets := preload("res://scripts/runtime_assets.gd")
 
 ## 9-slice margins (1x design px) for each exported piece
 const NINE := {
@@ -13,13 +14,25 @@ const NINE := {
 }
 
 static var _tex: Dictionary = {}
+static var _audited: Dictionary = {}
 
+
+static func res_exists(path: String) -> bool:
+	return Assets.exists(path)
+
+
+static func load_png(path: String) -> Image:
+	return Assets.png(path)
+
+
+## The 18 Rune Kit vNext ability glyphs now have their own Penpot exports (02 Icons, 2026-11-22); the borrowed-icon
+## fallback table is gone.
 
 static func tex(name: String) -> Texture2D:
+	_audit_requested_texture(name)
 	if not _tex.has(name):
 		if OS.has_environment("RC_TEX_LOG"): print("TEXLOAD ", name)     # Penpot kit audit: which exports the game really uses
-		var path := ProjectSettings.globalize_path("res://assets/ui/%s.png" % name)
-		var img := Image.load_from_file(path) if FileAccess.file_exists(path) else null
+		var img: Image = Assets.png("res://assets/ui/%s.png" % name)
 		if img == null:
 			push_warning("missing UI texture: " + name)
 			img = Image.create(4, 4, false, Image.FORMAT_RGBA8)
@@ -35,9 +48,69 @@ static func tex(name: String) -> Texture2D:
 	return _tex[name]
 
 
-const MOSS_VARIANT := {"hud8_resources": "a", "hud8_wave": "b", "hud8_tower": "c", "panel8": "b"}
+static func _audit_requested_texture(name: String) -> void:
+	if _audited.has(name):
+		return
+	_audited[name] = true
+	if not OS.has_environment("RC_TEX_AUDIT"):
+		return
+	var path := OS.get_environment("RC_TEX_AUDIT")
+	if path.is_empty():
+		return
+	var file := FileAccess.open(path, FileAccess.READ_WRITE)
+	if file == null:
+		file = FileAccess.open(path, FileAccess.WRITE_READ)
+	if file == null:
+		push_warning("could not write UI texture audit: " + path)
+		return
+	file.seek_end()
+	file.store_line(name)
+
+
+## Rün Dili kiti (Argon, 20 Kas): eski panel anahtarı → [kit dokusu, 9-slice payları (1x), clean_top_u (@2x), top_frieze, frieze_lit, lit_keystones].
+## clean_top_u samples ONLY the spotless glyph-free stone strip measured directly from the exported PNGs;
+## top_frieze stamps crisp 1:1 vector rune staves matching kit_v1.py:rune_frieze (never black-background VFX sprites).
+const RUNE_PANEL := {
+	"hud8_craft_panel": ["rune/panel__hud-tall", Vector4(30, 30, 30, 34), Vector2(429, 464), true, 2, true],
+	"hud8_merchant_panel": ["rune/panel__hud-tall", Vector4(30, 30, 30, 34), Vector2(429, 464), true, 2, true],
+	"hud8_travel_panel": ["rune/panel__hud-tall", Vector4(30, 30, 30, 34), Vector2(429, 464), true, 2, true],
+	"hud8_meta_panel": ["rune/panel__hud", Vector4(30, 30, 30, 34), Vector2(612, 654), true, 2, false],
+	"hud8_resources": ["rune/panel__plaque", Vector4(18, 16, 18, 26), Vector2(440, 760), false, 0, false],
+	"hud8_wave": ["rune/panel__plaque", Vector4(18, 16, 18, 26), Vector2(440, 760), false, 0, false],
+	"hud8_tower": ["rune/panel__hud", Vector4(30, 30, 30, 34), Vector2(612, 654), true, 0, false],
+	"hud8_inspector": ["rune/panel__hud", Vector4(30, 30, 30, 34), Vector2(612, 654), true, 2, false],
+	"panel8": ["rune/panel__hud", Vector4(30, 30, 30, 34), Vector2(612, 654), true, 2, false],
+	"panel9_v2": ["rune/panel__hud", Vector4(30, 30, 30, 34), Vector2(612, 654), true, 0, false],
+	"panel13_thin": ["rune/panel__hud-small", Vector4(28, 28, 28, 32), Vector2(318, 362), false, 0, false],
+}
+
+## Nine-slice margins (1x) that fully contain each panel corner: outer chamfer, inner-well chamfer, corner gems and the
+## carved crack. Measured on the @2x exports (2026-11-22): rows/columns settle at top 64 px, bottom 89 px for the HUD
+## panels and 41 / 56 px for the plaque. Smaller margins cut the chamfer and stretched its remainder along the edges
+## (the light notches and the smeared bottom the user saw on every panel).
+const SAFE_SLICE := {
+	"rune/panel__hud": Vector4(34, 34, 34, 46),
+	"rune/panel__hud-tall": Vector4(34, 34, 34, 46),
+	"rune/panel__hud-small": Vector4(34, 34, 34, 46),
+	"rune/panel__plaque": Vector4(22, 21, 22, 28),
+}
 
 static func box(name: String, margins := Vector4(-1, -1, -1, -1), content := Vector4(-1, -1, -1, -1)) -> StyleBox:
+	if RUNE_PANEL.has(name) and Assets.exists("res://assets/ui/%s.png" % RUNE_PANEL[name][0]):
+		var entry: Array = RUNE_PANEL[name]
+		var rp: Vector4 = entry[1]
+		# Sampling margins come from the texture itself (SAFE_SLICE, measured on the @2x export) so no edge slice
+		# carries a piece of the inner-well chamfer or the corner crack; the content padding keeps the old layout.
+		var rb = TexBox.new().setup(tex(entry[0]), SAFE_SLICE.get(entry[0], rp), rp - Vector4(8, 8, 8, 8) if content.x < 0 else content)
+		# Plaques (panel__plaque.png: 8px top pad, 6px bottom 3D stone depth + 14px shadow pad) hang their depth
+		# cleanly below the 44px face so the inner dark well stays 30px tall and vertically centered.
+		rb.expand = Vector4(8, 8, 8, 20) if entry[0] == "rune/panel__plaque" else Vector4(8, 8, 8, 8)
+		rb.tile_edges_x = true
+		rb.clean_top_u = entry[2]
+		rb.top_frieze = bool(entry[3])
+		rb.frieze_lit = int(entry[4])
+		rb.lit_keystones = bool(entry[5])
+		return rb
 	var m := margins
 	if m.x < 0:
 		var key := name

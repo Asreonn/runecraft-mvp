@@ -65,11 +65,21 @@ var stones := 1
 var navigation = null
 var lane := 0
 var lateral_offset := 0.0
+var spawn_s := -1.0              # assigned at spawn; never reset by route control
+var route_id := ""               # empty means the current Curve3D identity
+var rewind_credit := -1.0        # lazy initial spec credit, shared across all route sources
 var s := 0.0                      # distance along the path (tiles)
 var alive := true
 var leaked := false
 var st: Dictionary = {}           # "status|uid" -> Dictionary
 var frozen_until := -1.0
+var sup_slow := 0.0                  # Supporter enemy mode (scripts/support/support_runtime.gd): aura slow / armor down /
+var sup_armor := 0.0                 # heal cut / longer control, rewritten every support refresh (view of the aggregate)
+var sup_heal := 0.0
+var sup_control := 0.0
+var jolt_t0 := -INF                  # Sarsıntı (Jolt): stop at jolt_t0 for jolt_stop s, then ease back over jolt_rec s
+var jolt_stop := 0.0
+var jolt_rec := 0.0
 var frozen_by = null
 var frozen_tower := -1               # tower that froze it (owns the frozen-death shards)
 var stun_until := -1.0
@@ -166,6 +176,7 @@ func setup(id: int, type: String, hp_base: float, curve: Curve3D, spec: Dictiona
 	model = GLB.instance(t.glb)
 	model.scale = Vector3.ONE * t.scale * preload("res://scripts/enemy_lanes.gd").MODEL_SCALE * VIEW_SCALE
 	add_child(model)
+	_add_contact_shadow()
 	for mi in model.find_children("*", "MeshInstance3D", true, false):
 		var m := mi as MeshInstance3D
 		for si in m.mesh.get_surface_count():
@@ -247,6 +258,7 @@ func cell() -> Vector2i:
 
 ## Snap the node onto its path distance right away (forced moves happen mid-event, before the next visual refresh).
 func sync_position() -> void:
+	if spawn_s < 0.0: spawn_s = s
 	position = world_pos()
 
 
@@ -286,7 +298,7 @@ func effective_armor() -> float:
 	var reduction := 0.0
 	for value in get_all("shred"):
 		if float(value.get("left", 1.0)) > 0.0: reduction = maxf(reduction, float(value.pct))
-	return clampf(armor + _strongest_status_value("armor_up") - reduction, 0.0, armor_cap)
+	return clampf(armor + _strongest_status_value("armor_up") - maxf(reduction, sup_armor), 0.0, armor_cap)
 
 
 func control_factor() -> float:
@@ -301,14 +313,26 @@ func speed_factor(now: float) -> float:
 		if k.begins_with("slow|"):
 			slow = maxf(slow, st[k].pct)
 		slow = maxf(slow, float(st[k].get("slow_pct", 0.0)))
+	slow = maxf(slow, sup_slow)
 	var slow_mult := maxf(0.2, 1.0 - slow * control_factor())
-	var final_speed_factor := slow_mult * (1.0 + haste)
+	var final_speed_factor := slow_mult * (1.0 + haste) * jolt_factor(now)
 	if speed_cap > 0.0 and base_speed > 0.0:
 		final_speed_factor = minf(final_speed_factor, speed_cap / base_speed)
 	return final_speed_factor
 
 
+## Sarsıntı: 0 during the micro stop, then a smoothstep back to 1 (the other effects still apply on top).
+func jolt_factor(now: float) -> float:
+	var t := now - jolt_t0
+	if t < 0.0 or t >= jolt_stop + jolt_rec:
+		return 1.0
+	if t < jolt_stop:
+		return 0.0
+	return smoothstep(0.0, 1.0, (t - jolt_stop) / maxf(0.001, jolt_rec))
+
+
 func refresh_visual(now: float, dt: float) -> void:
+	if spawn_s < 0.0: spawn_s = s
 	var p := world_pos()
 	var ahead: Vector3 = navigation.position_at(s + 0.02, lateral_offset) if navigation != null else path.sample_baked(clampf(s * 2.0 + 0.3, 0.0, path.get_baked_length()))
 	bob += dt * 9.0 * speed_factor(now)
@@ -331,17 +355,18 @@ func refresh_visual(now: float, dt: float) -> void:
 			qms.center_offset.x = -(bar_w - qms.size.x) * 0.5
 		else:
 			shield_bar.visible = false
-	# status tint (frozen > burn > poison > slow > wet), plus hit flash
+	# status tint: only frozen tints the model now; burn / poison / slow / wet read from their own status cues
+	# (statuses.<kind>.cue, VFX critic 22 Nov) so the model keeps its colours. Hit flash unchanged.
 	var tint := Color(0, 0, 0)
 	var energy := 0.0
 	if now < frozen_until:
 		tint = Color(0.6, 0.85, 1.0); energy = 0.9
 	elif has("burn"):
-		tint = Color(1.0, 0.45, 0.15); energy = 0.35 + 0.12 * sin(now * 10.0)
+		tint = Color(1.0, 0.45, 0.15); energy = 0.0    # light cast; the status cue carries the read (VFX critic r1)
 	elif has("poison"):
-		tint = Color(0.45, 0.95, 0.3); energy = 0.3
+		tint = Color(0.45, 0.95, 0.3); energy = 0.0
 	elif has("slow") or has("wet"):
-		tint = Color(0.4, 0.7, 1.0); energy = 0.25
+		tint = Color(0.4, 0.7, 1.0); energy = 0.0
 	if flash > 0.0:
 		flash -= dt
 		tint = Color(1, 1, 1); energy = 1.2 * flash / 0.12
@@ -350,3 +375,34 @@ func refresh_visual(now: float, dt: float) -> void:
 		sm.emission_enabled = energy > 0.01
 		sm.emission = tint
 		sm.emission_energy_multiplier = energy
+
+
+## Contact shadow under the feet (user 22 Nov: "enemies float"). The sun's shadow_normal_bias (1.6, game.gd) fights
+## voxel shadow acne but lifts a small body's cast shadow off its feet; this soft dark ellipse (the decor's
+## shaders/contact_shadow.gdshader) grounds every enemy. It sits a hair above the ground in the enemy's frame, so it
+## does not ride the walk bob.
+static var _shadow_mat: ShaderMaterial
+static var _shadow_mesh: PlaneMesh
+var contact_shadow: MeshInstance3D
+
+func _add_contact_shadow() -> void:
+	if _shadow_mat == null:
+		_shadow_mat = ShaderMaterial.new()
+		_shadow_mat.shader = load("res://shaders/contact_shadow.gdshader")
+		_shadow_mat.set_shader_parameter("strength", 0.5)
+		_shadow_mesh = PlaneMesh.new()
+		_shadow_mesh.size = Vector2.ONE
+	var w := 0.3
+	for mi in model.find_children("*", "MeshInstance3D", true, false):
+		var bb: AABB = (mi as MeshInstance3D).get_aabb()
+		var sc: Vector3 = (mi as MeshInstance3D).global_transform.basis.get_scale() if mi.is_inside_tree() else model.scale
+		w = maxf(w, maxf(bb.size.x * sc.x, bb.size.z * sc.z))
+	contact_shadow = MeshInstance3D.new()
+	contact_shadow.name = "ContactShadow"
+	contact_shadow.mesh = _shadow_mesh
+	contact_shadow.material_override = _shadow_mat
+	contact_shadow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	contact_shadow.scale = Vector3(w * 1.6, 1.0, w * 1.6)
+	contact_shadow.position = Vector3(0.0, 0.012, 0.0)
+	add_child(contact_shadow)
+

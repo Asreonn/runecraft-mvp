@@ -11,7 +11,7 @@ func clear_camp(g, wave: int) -> void:
 	g.camps.finish_wave()
 
 func pack_offer(g, merchant: String, suffix: String = "0") -> Dictionary:
-	var pack: Dictionary = {"kind": "passive_wild", "size": "small", "quality": "common"}
+	var pack: Dictionary = {"kind": "tower_any", "size": "small", "quality": "common"}
 	var o: Dictionary = {"id": merchant + suffix, "type": "pack", "pack": pack, "price": 20, "currency": "stones", "sold": false}
 	if merchant == "castle":
 		g.merchants.castle.offers = [o]
@@ -22,7 +22,7 @@ func pack_offer(g, merchant: String, suffix: String = "0") -> Dictionary:
 func run(g, t) -> void:
 	t.context = "artifacts/data-api"
 	var a = g.artifacts
-	t.check(Artifacts.data().artifacts.size() == 27 and int(Artifacts.data().slots) == 8, "27 catalogue entries and eight runtime slots")
+	t.check(Artifacts.data().artifacts.size() == 63 and int(Artifacts.data().slots) == 8, "63 catalogue entries (27 + 36 tree-v2 X*) and eight runtime slots")
 	for id in Artifacts.data().artifacts:
 		var row: Dictionary = Artifacts.data().artifacts[id]
 		t.check(row.name_key == "artifact_%s_name" % id and row.desc_key == "artifact_%s_desc" % id, id + " uses locale keys only")
@@ -189,7 +189,7 @@ func run(g, t) -> void:
 	t.context = "artifacts/save-map"
 	var saved: Dictionary = g.serialize()
 	var artifact_state: Dictionary = a.serialize()
-	t.check(int(saved.version) == 10 and g.saves.check(saved) == "", "v10 snapshot validates")
+	t.check(int(saved.version) == g.SAVE_VERSION and g.saves.check(saved) == "", "current (v%d) snapshot validates" % g.SAVE_VERSION)
 	var path: String = "res://tests/artifacts/fixtures/artifacts-v10.json"
 	t.check(g.save_game(path) and g.load_game(path), "actual artifact save file round-trip")
 	t.check(a.serialize() == artifact_state and a.attack_speed_mult(g.towers[0]) == 1.1, "save keeps ownership counters supply first tower and merchant use")

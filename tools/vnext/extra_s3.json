@@ -1,0 +1,21 @@
+[
+  ["A d1 volcano/burn", "fire3{burn:[volcano3:lava_blob]}", "A"],
+  ["A d1 volcano/electric", "electric3{chain:[volcano3:lava_blob]}", "A"],
+  ["A d1 volcano/beam", "light3{light_beam:[volcano3:lava_blob]}", "A"],
+  ["A d1 freeze/tick", "poison3{poison_tick:[ice3:freeze]}", "A"],
+  ["A d1 hive/stone", "stone3{stone_hit:[hive3:beetle_bite]}", "A"],
+  ["A d1 hive/burn", "fire3{burn:[hive3:beetle_bite]}", "A"],
+  ["A d1 golem/chill", "ice3{chill:[golem3:golem_punch]}", "A"],
+  ["A d2 volcano/burn", "fire3{burn:[ice3:freeze{freeze:[volcano3:lava_blob]}]}", "A"],
+  ["A d2 golem/tick", "poison3{poison_tick:[ice3:freeze{freeze:[golem3:golem_punch]}]}", "A"],
+  ["B d1 pool/burn", "fire5{burn:[volcano4:lava_pool]}", "B"],
+  ["B d2 pool/burn", "fire5{burn:[ice3:freeze{freeze:[volcano4:lava_pool]}]}", "B"],
+  ["B d3 volcano G4", "fire5{burn:[ice4:freeze{freeze:[electric4:chain{chain:[volcano4:lava_blob]}]}]}", "B"],
+  ["B d1 golem/chain", "electric5{chain:[golem4:golem_punch]}", "B"],
+  ["B d2 golem/chain", "electric5{chain:[ice3:freeze{freeze:[golem4:golem_punch]}]}", "B"],
+  ["B d1 shards/pierce", "light5{pierce:[ice4:ice_shards]}", "B"],
+  ["B d1 relay/tick", "poison5{poison_tick:[hive4:swarm_relay]}", "B"],
+  ["B d1 slam/golem", "golem5{golem_punch:[golem4:ground_slam]}", "B"],
+  ["B d3 golem G4", "fire5{burn:[ice4:freeze{freeze:[electric4:chain{chain:[golem4:golem_punch]}]}]}", "B"],
+  ["B d3 golem elec", "electric4{chain:[ice3:freeze{freeze:[electric3:chain{chain:[golem4:golem_punch]}]}]}", "B"]
+]

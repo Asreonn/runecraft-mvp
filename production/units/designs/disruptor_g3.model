@@ -1,0 +1,15 @@
+:materials
+[name:stone;color:RGBA(0.600,0.580,0.640,1.000);scale:(1.00,1.00);shader:Default;mapping:0;valueA:0.35;valueB:0.25;]
+[name:stone_dark;color:RGBA(0.420,0.400,0.460,1.000);scale:(1.00,1.00);shader:Default;mapping:0;valueA:0.35;valueB:0.25;]
+[name:metal_dark;color:RGBA(0.380,0.370,0.630,1.000);scale:(1.00,1.00);shader:Default;mapping:0;valueA:0.35;valueB:0.25;]
+[name:disruptor;color:RGBA(0.800,0.480,0.800,1.000);scale:(1.00,1.00);shader:Default;mapping:0;valueA:0.35;valueB:0.25;]
+
+:models
+[name:;collection:Structures;type:structure-wood;position:(0.000,0.100,0.000);rotation:(0.000,0.000,0.000);scale:(0.950,0.200,0.950);group:;locked:False;hidden:False;materials:stone_dark+stone;]
+[name:;collection:Structures;type:structure-wood-fortified;position:(0.000,0.975,0.000);rotation:(0.000,0.000,0.000);scale:(0.280,1.550,0.280);group:;locked:False;hidden:False;materials:stone_dark+disruptor;]
+[name:;collection:Structures;type:plate-metal-damaged;position:(0.420,1.053,0.000);rotation:(16.000,0.000,10.000);scale:(0.300,0.070,0.120);group:;locked:False;hidden:False;materials:metal_dark+disruptor;]
+[name:;collection:Structures;type:plate-metal-damaged;position:(0.130,1.053,0.399);rotation:(16.000,72.000,10.000);scale:(0.300,0.070,0.120);group:;locked:False;hidden:False;materials:metal_dark+disruptor;]
+[name:;collection:Structures;type:plate-metal-damaged;position:(-0.340,1.053,0.247);rotation:(16.000,144.000,10.000);scale:(0.300,0.070,0.120);group:;locked:False;hidden:False;materials:metal_dark+disruptor;]
+[name:;collection:Structures;type:plate-metal-damaged;position:(-0.340,1.053,-0.247);rotation:(16.000,216.000,10.000);scale:(0.300,0.070,0.120);group:;locked:False;hidden:False;materials:metal_dark+disruptor;]
+[name:;collection:Structures;type:plate-metal-damaged;position:(0.130,1.053,-0.399);rotation:(16.000,288.000,10.000);scale:(0.300,0.070,0.120);group:;locked:False;hidden:False;materials:metal_dark+disruptor;]
+[name:;collection:Greebles;type:detail_ventSquare;position:(0.000,0.975,0.000);rotation:(0.000,0.000,0.000);scale:(0.160,0.220,0.160);group:;locked:False;hidden:False;materials:disruptor+glow;]

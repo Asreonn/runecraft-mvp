@@ -33,11 +33,6 @@ func _can_drop_data(p: Vector2, data: Variant) -> bool:
 		var valid: bool = data.src == "armory" and cell != null and game.can_use_tower_body(int(data.idx), cell)
 		game.hud.set_drag_hint(self, T.t("body_place_hint"), valid)
 		return valid
-	if data.get("node", {}).has("passive"):
-		var t = game.tower_under(get_global_transform_with_canvas() * p)
-		var valid: bool = data.src == "armory" and preload("res://ui/hud_armory.gd").passive_slot(t) >= 0
-		game.hud.set_drag_hint(self, T.t("passive_equip"), valid)
-		return valid
 	if data.src == "armory":
 		return false
 	var t = game.tower_under(get_global_transform_with_canvas() * p)
@@ -62,11 +57,6 @@ func _drop_data(p: Vector2, data: Variant) -> void:
 	game.drop_tower = null
 	if t != null:
 		game.select_tower(t)
-		if data.node.has("passive"):
-			var index: int = preload("res://ui/hud_armory.gd").passive_slot(t)
-			if index >= 0:
-				game.equip_passive(t, index, int(data.idx))
-			return
 		if data.src == "output":
 			game.socket_output(t)
 		else:

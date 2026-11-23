@@ -17,12 +17,13 @@ func run(g, t) -> void:
 			t.check(text.contains(g.rl._f(stats.cold_threshold)) and text.contains(g.rl._f(stats.freeze)) and text.contains(g.rl._f(g.spec.statuses.cold.reapply_immunity_s)), "%s ice G%d uses running thresholds, duration and immunity" % [lang, grade])
 		var donor := {"rune": "fire", "grade": 3, "grafts": {}}
 		var c: Dictionary = g.rl.compile_recipe("ice3{freeze:[fire3:fire_trail]}")
-		var preview: String = g.rl.picked_export_preview(donor, "fire_trail", "threshold")
+		# vNext: the chooser previews the exact resulting recipe (host binding + trigger pressure), picked mechanic only.
+		var preview: String = g.rl.picked_export_preview(donor, "fire_trail", "threshold", g.rl.parse("ice3"), "freeze")
 		for op in g.rl.walk(c.ops):
 			if int(op.depth) == 1:
-				t.check(preview.contains(g.rl.op_text(op)), "%s preview includes actual donor hit AND picked field" % lang)
+				t.check(preview.contains(g.rl.op_text(op)), "%s preview is the actual compiled picked field" % lang)
 		t.check(preview.contains("while it walks" if lang == "en" else "yürüdükçe") and preview.contains("frozen" if lang == "en" else "donmuşken"), "%s picked trail follows walking and frozen target" % lang)
-		t.check(preview.contains("0.25" if lang == "en" else "0,25"), "%s field cooldown precision" % lang)
+		t.check(preview.contains("no limit" if lang == "en" else "sınırı yok"), "%s vNext: no field cooldown or cap" % lang)
 		var before: Dictionary = g.rl.to_json(c)
 		g.rl.describe(c); g.rl.rune_summary(c)
 		t.check(before == g.rl.to_json(c), "%s text leaves mechanics unchanged" % lang)

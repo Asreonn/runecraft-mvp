@@ -23,15 +23,24 @@ const Economy := preload("res://scripts/economy.gd")
 const SaveSystem := preload("res://scripts/save_system.gd")
 const WorldRuntime := preload("res://scripts/world/world_runtime.gd")
 const SessionModes := preload("res://scripts/dev/session_modes.gd")
+const Unlocks := preload("res://scripts/unlocks.gd")
+const Targeting := preload("res://scripts/targeting.gd")
+const SpecEffects := preload("res://scripts/meta/spec_effects.gd")
+const Account := preload("res://scripts/meta/account.gd")
+const MetaRewards := preload("res://scripts/meta/meta_rewards.gd")
+const Bodies := preload("res://scripts/bodies.gd")
+const DamageLedger := preload("res://scripts/damage_ledger.gd")
 const LEVEL_H := 0.96                    # one terrain level (24 voxels)
 
 const COLOR_ID := {"fire": "ates", "ice": "buz", "electric": "elektrik", "poison": "zehir", "water": "su",
 	"stone": "tas", "light": "isik", "blood": "kan", "meteor": "meteor", "volcano": "volkan", "golem": "golem",
-	"hive": "kovan", "mana": "mana"}
+	"hive": "kovan", "mana": "mana", "wind": "wind"}
 const ELEMENT_RUNE := {"fire": "fire", "ice": "ice", "electric": "electric", "poison": "poison", "water": "water",
-	"physical": "stone", "light": "light", "blood": "blood", "impact": "meteor", "lava": "volcano", "arcane": "mana"}
+	"physical": "stone", "light": "light", "blood": "blood", "impact": "meteor", "lava": "volcano", "arcane": "mana", "wind": "wind"}
 const INV_SIZE := 24                   # rune cells (user 2026-11-05: the 8 added rune cells removed again); `inv_unlocked` stays generic
 # Placeholder capacity comes from shop data, independently of the rune inventory.
+var post_mat: ShaderMaterial          # screen post-process (vignette + castle-hurt red edge)
+var hurt_flash := 0.0                  # 0..1, castle hit → red screen edge, decays in _process
 var ARMORY_SIZE: int = int(Packs.data().get("armory", {}).get("size", 12))
 ## Lockable cells (user, 2026-11-05: "the last 8 of everything locked, openable by other means later"). A bag's
 ## cells past its unlocked count show the sealed look and never receive items; unlock_slots() is the one hook.
@@ -100,38 +109,88 @@ var next_eid := 0
 var next_tid := 0
 var enemies: Array = []
 var sandbox := false                     # tools/sandbox.gd: endless enemies, unkillable castle, no economy
+var castle_leak_debt := 0.0
+var bodies_migration: Dictionary = {}     # VN3: report of the last pre-v12 save migrated to tower bodies (save_system)
+var vnext_migration: Dictionary = {}       # report of the last pre-vNext save loaded (save_system.migration_report)
+var v4_migration: Dictionary = {}          # V4 (2026-11-22): report of the last pre-v13 save loaded (save_system)
+var dev_map := false                     # Settings → Developer Mode → Developer Test Map (scripts/dev/dev_session.gd)
+var dev_lab = null                       # ui/dev_lab.gd on the dev map
+var step_once := false                   # dev lab "Step": advance one simulation frame while paused               # fractional leak cost under a Stone Skin castle ward (vNext)
 var sandbox_hp := -1.0                   # sandbox: base HP of every spawned enemy (before the kind multiplier)
 
 # towers / runes
 var towers: Array = []
 var chosen_class := "sharpshooter"
+## VN3-2b: legacy save key kept for format compatibility (pre-VN3 pack serials round-trip); no live producer.
 var passive_pack_serial := 0
 var base_tower_serial := 0
 var merchants
 var selected_body := -1
 var selected_tower = null
 var ghost: Node3D
-var armory: Array = []                 # bodies and passives only; legacy overflow is retained
+var armory: Array = []                 # body items only (VN3-2b); legacy migration overflow is retained
 var inventory: Array = []               # INV_SIZE entries: node dict or null
-var craft := {"base": null, "pending": {}, "output": null}
+var craft := {"base": null, "pending": {}, "output": null, "root_replacement": null}
 var unplaced_runes: Array = []         # runes a load could not place anywhere (never dropped; inventory takes them back)
 var message := ""
 var message_t := 0.0
 var speed := 1.0
-var paused := false
+## Paused = the player's own pause (Space / button) OR any open modal that owns a pause (menu, structure decision).
+## Each modal holds its own claim (set_menu_pause(on, owner)), so one closing can never resume the game behind
+## another (user 2026-11-19: a wave could not be paused at 3×). Writing `paused` sets only the player's pause.
+var _player_paused := false
+var _pause_owners: Dictionary = {}
+var paused: bool:
+	get: return _player_paused or not _pause_owners.is_empty()
+	set(v): _player_paused = v
 
 var dmg_log: Dictionary = {}           # tower id -> Array[[time, amount]]
 # grid indicators
 var range_ov                            # hovered tower / build ghost range
 var cover_ov                            # faint coverage of all towers while building
 var drop_ov                             # rune drag: candidate towers + the one under the cursor
+var cell_ov                             # build preview: the one cell under the cursor
+var _ghost_ok := -1                     # ghost material set in use (1 valid, 0 invalid)
 var hovered_tower = null
 var drop_tower = null                   # tower under the cursor while a rune is dragged
 var drop_ghost: Node3D
 var drop_ghost_key := ""
 var args := {}
+## New runs use map layout v2. The Godot invariant runner turns it off: its frozen fixtures and baselines were made on
+## v1 maps; tests/test_layout_v2.gd turns it back on for its own v2 game.
+static var new_runs_layout_v2 := true
+## Wider dressing is opt-in so existing seeds/saves retain their reserved structure cells.
+static var new_runs_structure_spread := true
+## VN3-1b: new runs start with the data/unlocks_v1.json starting unlocks. The Godot invariant runner opens everything
+## (its frozen fixtures buy any rune family); VN3 tests turn it back off. Developer Mode always opens everything.
+## Tools and bots (`--script` runs: research, balance and measurement harnesses) start fully unlocked so their
+## frozen procedures keep working; real play (no --script) starts with the Grace Tree's starting unlocks.
+## VN3-4: new runs meet the four V2 merchants; the Godot test runner keeps V1 for its frozen fixtures (like layout_v2).
+static var new_runs_merchants_v2 := true
+static var new_runs_all_unlocked: bool = "--script" in OS.get_cmdline_args()
+var unlocks                              # scripts/unlocks.gd: run snapshot of the Grace Tree unlocks
+## F2/F3 (2026-11-20): the persistent account (hrp wallet, claims, stats; scripts/meta/account.gd) and the run's hrp
+## reward resolver. The Developer Test Map plays on a memory sandbox copy; `--script` processes on a memory account.
+## The Godot invariant runner turns rewards off (its frozen structure fixtures count options); meta tests turn them on.
+static var new_runs_meta_rewards := true
+## Set by the main menu (ui/meta_menu.gd): "Yeni Koşu" must start a fresh run even if a parked dev run exists.
+static var menu_new_run := false
+## F5 "Play again": the next new run uses this seed (-1 = random).
+static var replay_seed := -1
+var account
+var meta                                 # scripts/meta/meta_rewards.gd or null
+var spec_fx                              # scripts/meta/spec_effects.gd: this run's Specialization effects (F7)
+var mods                                 # scripts/meta/build_mods.gd: this run's Specialization modifiers (ST3)
+var crit_on := false                     # ST3 crits (campaign modifier crit_v1: new runs only)
+## ST3: new runs roll crits (tests/run_all.gd keeps frozen fixtures off unless a crit test switches it on).
+static var new_runs_crit := true
+## Supporter system (2026-11-24): new runs draw supporter bodies into merchant / pack pools (modifier supporters_v1);
+## older saves regenerate their offers without them. tests/run_all.gd keeps frozen fixtures off.
+static var new_runs_supporters := true
+var threat_focus: Dictionary = {}        # UT13: {eid, until, wave} of this wave's first seen elite
+var damage_ledger = DamageLedger.new()   # VN3-5c/5d: per-tower damage for the HUD panel and Extra Details (display)
 var settings := {"lang": "en", "numbers": true, "fullscreen": false, "cam_speed": 1.0, "edge_pan": false, "camera_effects": true,
-	"max_fps": "vsync", "show_fps": false, "panel_collapsed": true, "graphics": "high"}
+	"reduced_motion": false, "max_fps": "vsync", "show_fps": false, "panel_collapsed": true, "graphics": "high", "autosave_keep": 5}
 ## Frame-rate limit choices (Menu → Settings): "vsync" = the monitor's rate; a number = that cap with vsync off
 ## (lower input delay); "0" = unlimited.
 const FPS_LIMITS := ["vsync", "30", "60", "120", "144", "240", "0"]
@@ -162,8 +221,24 @@ func _ready() -> void:
 	economy = Economy.new(self)
 	saves = SaveSystem.new(self)
 	seed_value = int(args.get("seed", randi() % 100000))
+	if replay_seed >= 0 and not args.has("seed"):
+		seed_value = replay_seed                 # F5 "Play again": same map seed, a new run (new run id, new claims)
+	replay_seed = -1
 	var loaded = pending_load
 	pending_load = null
+	var DevSession := preload("res://scripts/dev/dev_session.gd")
+	if DevSession.pending != null:
+		# Developer Test Map: an isolated fresh scene; the campaign stays parked in DevSession.
+		dev_map = true
+		DevSession.active_preset = str(DevSession.pending)
+		var preset: Dictionary = DevSession.PRESETS[DevSession.active_preset]
+		DevSession.pending = null
+		loaded = null
+		args["world"] = str(preset.world)
+		args["seed"] = int(preset.seed)
+		seed_value = int(preset.seed)
+	elif loaded == null and not menu_new_run and not args.has("seed") and not args.has("econ") and not args.has("demo"):
+		loaded = DevSession.recover_parked()   # the app closed while the dev map ran: the parked run comes back
 	if args.has("econ") and not args.has("world"):
 		world_kind = "classic"            # the economy probe is defined on the classic map (comparable measurements)
 	if args.has("world"):
@@ -178,15 +253,41 @@ func _ready() -> void:
 		world_size = int(lw.get("size", 0))
 	campaign = preload("res://scripts/world/campaign.gd").new(self)
 	campaign.run.seed = seed_value
+	if loaded == null and new_runs_layout_v2:
+		campaign.run.modifiers["layout_v2"] = true    # new runs: v2 map layout (world_gen.gd); saves keep their own
+	if loaded == null and new_runs_structure_spread:
+		campaign.run.modifiers["structure_spread_v1"] = true
+	if loaded == null and new_runs_crit:
+		campaign.run.modifiers["crit_v1"] = true      # ST3 crits (older saves keep playing without)
+	if loaded == null and new_runs_supporters:
+		campaign.run.modifiers["supporters_v1"] = true   # supporter bodies in random body pools (new runs only)
 	artifacts = preload("res://scripts/artifacts.gd").new(self)
 	if loaded != null and loaded.get("run") is Dictionary:
 		campaign.restore(loaded.run)
+	elif loaded == null:
+		# a new run's id keys its hrp claims (old saves without one use "legacy-<seed>", see meta_rewards.gd)
+		campaign.run["run_id"] = ("dev-%s-%08x" % [DevSession.active_preset, randi()]) if dev_map else Account.new_run_id()
+	menu_new_run = false
+	account = Account.shared().sandbox_copy() if dev_map else Account.shared()
 	_build_world()
 	lanes = preload("res://scripts/enemy_lanes.gd").new(self)
 	camps = preload("res://scripts/enemy_camps.gd").new(self)
+	if loaded != null:
+		unlocks = Unlocks.restore(loaded.get("unlocks"))     # pre-VN3 saves: everything open (no content loss)
+	elif dev_map or new_runs_all_unlocked:
+		unlocks = Unlocks.everything()
+	else:
+		unlocks = Unlocks.from_account(account)               # F4: start + the account's owned Grace nodes
+	spec_fx = SpecEffects.from_build(unlocks.spec_build)       # F7: the run's frozen Specialization build
+	sync_build()
+	if artifacts != null: artifacts.sync_effects()             # tree v2: owned artifacts' granted effects
+	if loaded == null and not dev_map and account != null and account.persistent():
+		preload("res://scripts/meta/progression.gd").begin_run(account, str(campaign.run.get("run_id", "")))   # ST3 tree lock
 	merchants = Merchants.new(self)
+	merchants.v2 = loaded == null and new_runs_merchants_v2      # a save restores its own flag
 	merchants.setup()
 	structures = preload("res://scripts/structures.gd").new(self)
+	meta = MetaRewards.new(self, account) if new_runs_meta_rewards else null
 	structures.setup()
 	hud = HudScript.new()
 	add_child(hud)
@@ -195,6 +296,8 @@ func _ready() -> void:
 	_apply_settings()
 	if loaded != null:
 		saves.restore(loaded)
+	if dev_map:
+		_setup_dev_map()
 	if args.has("demo") or args.has("econ") or args.has("auto") or args.has("savetest"):
 		var dev := SessionModes.new()          # developer / verification modes (scripts/dev/session_modes.gd)
 		dev.name = "SessionModes"
@@ -218,6 +321,9 @@ func _exit_tree() -> void:
 	if _map_worker != null and _map_worker.is_started():
 		_map_worker.wait_to_finish()
 	_map_worker = null
+	# Delayed gameplay events are lambdas that capture combat/minis: drop them so that cycle cannot outlive the game.
+	if combat != null:
+		combat.scheduled.clear()
 
 
 func _parse_args(a: PackedStringArray) -> Dictionary:
@@ -258,15 +364,11 @@ func _build_world(prepared: Dictionary = {}) -> void:
 		world_rt.attach()
 	ghost = GLB.instance("units/tower.glb")
 	ghost.scale = Vector3.ONE * preload("res://scripts/tower.gd").VIEW_SCALE
-	for mi in ghost.find_children("*", "MeshInstance3D", true, false):
-		var m := StandardMaterial3D.new()
-		m.albedo_color = Color(0.6, 1.0, 0.7, 0.45)
-		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		(mi as MeshInstance3D).material_override = m
+	_ghost_materials()
 	ghost.visible = false
 	add_child(ghost)
 	range_ov = Overlay.new(); add_child(range_ov)
+	cell_ov = Overlay.new(); add_child(cell_ov)
 	cover_ov = Overlay.new(); add_child(cover_ov)
 	drop_ov = Overlay.new(); add_child(drop_ov)
 	drop_ov.pulse_amp = 0.45
@@ -279,15 +381,19 @@ var world_env: Environment
 
 func _setup_env() -> void:
 	sun = DirectionalLight3D.new()
-	sun.rotation_degrees = Vector3(-48, -22, 0)
-	sun.light_energy = float(args.get("sun", "0.58"))
+	# VN2 look (2026-11-18, user reference: voxel diorama): key light from the front-right of the default view so one
+	# face of every block is lit and the other sits in sky fill, long readable cast shadows; brighter key (was 0.58,
+	# yaw -22). Penumbra comes from shadow_blur + the ultra soft-shadow filter (graphics.gd), not light_angular_distance
+	# (PCSS turned voxel shadows grainy in tools/lookdev.gd variants ref_sun/vn2b).
+	sun.rotation_degrees = Vector3(-38, 70, 0)
+	sun.light_energy = float(args.get("sun", "0.85"))
 	sun.light_color = Color(1.0, 0.95, 0.86)
 	sun.shadow_enabled = true
 	sun.shadow_bias = 0.03
 	sun.shadow_normal_bias = 1.6       # 0.6 (visual v1) striped flat voxel faces with shadow acne; 1.0 still did (2026-11-08)
 	# One sun, two cascades; shorter reach concentrates the existing shadow budget on voxel bodies.
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
-	sun.directional_shadow_max_distance = 85.0
+	sun.directional_shadow_max_distance = 86.0      # AF12: cover distance 60 + half of the new size-52 view
 	add_child(sun)
 	var we := WorldEnvironment.new()
 	var env := Environment.new()
@@ -295,8 +401,8 @@ func _setup_env() -> void:
 	env.background_mode = Environment.BG_COLOR
 	env.background_color = Color("#0E1410")
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color("#DDE6F0")
-	env.ambient_light_energy = float(args.get("amb", "0.24"))
+	env.ambient_light_color = Color("#BFD6F2")      # sky-tinted fill (was #DDE6F0 at 0.24)
+	env.ambient_light_energy = float(args.get("amb", "0.30"))
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	env.tonemap_exposure = float(args.get("exp", "1.0"))
 	env.tonemap_white = 6.0
@@ -330,6 +436,7 @@ func _setup_env() -> void:
 	sh.code = FileAccess.get_file_as_string("res://shaders/runecraft_post.gdshader")
 	sm.shader = sh
 	sm.set_shader_parameter("vignette_strength", 0.22)
+	post_mat = sm
 	rect.material = sm
 	post.add_child(rect)
 
@@ -356,7 +463,7 @@ func _frame_camera() -> void:
 		# large world: start close to the castle, looking from the castle's side of the map so the path runs
 		# away from the viewer; zooming out may show the whole (fogged) world
 		size = 24.0
-		cam_rig.max_size = clampf(cam_rig.max_size * 0.84, size, 40.0)      # zoom-out cap: bounds the worst case
+		cam_rig.max_size = clampf(cam_rig.max_size * 0.84, size, 52.0)      # AF12: +30%; the footprint still fits map + apron
 		cam_rig.yaw_index = cam_rig.corner_facing(wb.castle_pos - centre)
 		focus = wb.castle_pos + cam_rig.screen_up() * 1.0
 	# keep the focus in the part of the screen the right panel leaves free
@@ -428,15 +535,22 @@ func path_point(s_tiles: float) -> Vector3:
 # ------------------------------------------------------------------ colours
 
 func color_id(rune_id: String) -> String:
-	return COLOR_ID.get(rune_id, "mana")
+	var custom := str(spec.get("runes", {}).get(rune_id, {}).get("color_id", ""))
+	if not custom.is_empty() and colors.has(custom):
+		return custom
+	return COLOR_ID.get(rune_id, rune_id if colors.has(rune_id) else "mana")
 
 
 func rune_colors(rune_id: String) -> Dictionary:
-	return colors[color_id(rune_id)]
+	var rdef: Dictionary = spec.get("runes", {}).get(rune_id, {})
+	if rdef.get("colors") is Dictionary and rdef.colors.has("core"):
+		return rdef.colors
+	return colors.get(color_id(rune_id), colors["mana"])
 
 
 func element_color(el: String, which := "mid") -> Color:
-	var c: Dictionary = rune_colors(ELEMENT_RUNE.get(el, "mana"))
+	var rid: String = ELEMENT_RUNE.get(el, el if spec.get("runes", {}).has(el) else "mana")
+	var c: Dictionary = rune_colors(rid)
 	match which:
 		"hot":
 			return Color(c.glow).lerp(Color.WHITE, 0.3)
@@ -456,16 +570,39 @@ func time_mult() -> float:
 
 
 func _process(real_dt: float) -> void:
+	if hurt_flash > 0.0 and post_mat != null:
+		hurt_flash = maxf(0.0, hurt_flash - real_dt * 1.4)
+		post_mat.set_shader_parameter("hurt", hurt_flash)
 	message_t -= real_dt
 	if merchants != null:
 		merchants.process()
 	_update_indicators()
 	var dt := real_dt * time_mult()           # 0 while paused or lost (the one predicate)
+	if dev_map:
+		_dev_tick()
+		if step_once and dt == 0.0:
+			step_once = false
+			dt = speed / 60.0                  # dev lab "Step": exactly one simulation frame
 	if world_rt != null:
 		world_rt.process(real_dt, dt)
 	if dt == 0.0:
 		_update_ghost()
 		return
+	# ST3 5x speed: one simulation step never exceeds MAX_SIM_DT (the measured step-size equivalence bound,
+	# tools/dt_equivalence.py). Speeds up to 3x keep the single step exactly as before (also on slow frames).
+	var n := maxi(1, ceili(dt / MAX_SIM_DT - 1e-6)) if speed > 3.0 else 1
+	for i in n:
+		if i > 0 and time_mult() == 0.0:
+			break                               # lost / travel / paused inside this frame: stop like a single step would
+		_sim_step(dt / float(n))
+	_cleanup_dead()
+	_update_ghost()
+
+
+const MAX_SIM_DT := 0.05
+
+
+func _sim_step(dt: float) -> void:
 	now += dt
 	# Preparation income ends with the countdown. Early calls pay its unused part.
 	mana += effective_mana_regen() * (minf(dt, maxf(0.0, countdown)) if wave_state == "build" else dt)
@@ -496,12 +633,16 @@ func _process(real_dt: float) -> void:
 		if e.s * 2.0 >= wb.curve.get_baked_length() - 0.4 and e.alive:
 			_leak(e)
 	combat.update_fields(dt)
+	combat.step_scheduled(dt)
+	if dev_lab != null:
+		dev_lab.lab.step(dt)
 	combat.minis.step(dt)
+	combat.support.step(dt)                    # supporters: coverage + automatic targets + aggregated support (5 Hz)
 	for t in towers:
 		t.step(dt)
 	if lanes.has_method("end_step"): lanes.end_step()
-	_cleanup_dead()
-	_update_ghost()
+	if wave_state == "lost":
+		return
 
 
 func _cleanup_dead() -> void:
@@ -510,6 +651,8 @@ func _cleanup_dead() -> void:
 		changed.emit()
 	for e in enemies.duplicate():
 		if not e.alive or e.leaked:
+			if dev_lab != null:
+				dev_lab.lab.on_enemy_removed(e, e.leaked)
 			combat.remove_field_enemy(e, "leaked" if e.leaked else "died")
 			enemies.erase(e)
 			if not e.leaked:
@@ -528,13 +671,25 @@ func _leak(e) -> void:
 	combat.count("leak")
 	if sandbox:                               # tools/sandbox.gd: the castle never falls
 		return
-	castle_hp -= 2 if e.kind == "boss" else 1
+	# vNext Stone Skin support adapter: an active castle ward softens leaks (fractional debt, never a skipped leak).
+	var cost := 2.0 if e.kind == "boss" else 1.0
+	if now < float(combat.castle_ward.until):
+		cost *= 1.0 - clampf(float(combat.castle_ward.pct), 0.0, 1.0)
+		combat.count("guard.castle_leak")
+	castle_leak_debt += cost
+	var whole := int(floor(castle_leak_debt + 1e-9))
+	castle_leak_debt -= whole
+	castle_hp -= whole
 	cam_rig.impact(0.85 if e.kind == "boss" else 0.35)
-	vfx.particles(wb.castle_pos + Vector3(0, 1.2, 0), Color(1, 0.6, 0.5), Color(0.8, 0.2, 0.2), 20, 3.0, 0.1, 0.6)
+	hurt_flash = minf(1.0, hurt_flash + (0.9 if e.kind == "boss" else 0.55))     # red screen edge (post shader `hurt`)
+	if not vfx.event("castle_leak", wb.castle_pos + Vector3(0, 0.6, 0), "blood"):      # the castle takes the hit (packs)
+		vfx.particles(wb.castle_pos + Vector3(0, 1.2, 0), Color(1, 0.6, 0.5), Color(0.8, 0.2, 0.2), 20, 3.0, 0.1, 0.6)
 	if castle_hp <= 0:
 		castle_hp = 0
 		wave_state = "lost"
 		notify(T.t("msg_castle_fell", {"n": wave}))
+		saves.write_run_record()        # user 2026-11-19: a lost run stays inspectable (user://runecraft_last_run.json)
+		settle_run("lost")
 	changed.emit()
 
 
@@ -585,6 +740,7 @@ func _waves(dt: float) -> void:
 					notify(T.t("campaign_boss_retry"))
 					changed.emit()
 					return
+				if meta != null: meta.on_wave_cleared()
 				economy.on_wave_cleared()
 				merchants.on_wave_cleared()
 				var reward := wave_clear_reward(wave)
@@ -603,7 +759,8 @@ func _waves(dt: float) -> void:
 				camps.preview(wave + 1)
 				if world_rt != null:
 					world_rt.update_rift()
-				notify(T.t("msg_wave_cleared_reward", {"n": wave, "reward": reward}))
+				notify(T.t("msg_wave_cleared_reward", {"n": wave, "reward": roundi(reward)}))
+				saves.autosave()                  # user 2026-11-19: every cleared wave, rolling backups
 				changed.emit()
 
 
@@ -618,11 +775,13 @@ func complete_map() -> void:
 
 ## A short victory beat, then release the old map before allocating the next one.
 func _next_map() -> void:
+	if meta != null: meta.on_map_completed()
 	await get_tree().create_timer(1.0).timeout
 	campaign.run.carry = {"mana": mana, "stones": stones, "artifacts": artifacts.ids()}
 	campaign.run.map_index = int(campaign.run.map_index) + 1
 	seed_value = campaign.map_seed()
 	artifacts.on_new_map()
+	damage_ledger.new_map()
 	# One CPU worker computes pure map data while the main thread keeps the victory HUD responsive.
 	# No scene nodes, GLBs, resources or shared RNG enter the worker.
 	var started: int = Time.get_ticks_usec()
@@ -676,7 +835,9 @@ func rebuild_map(prepared: Dictionary = {}) -> void:
 	_build_world(prepared)
 	lanes = preload("res://scripts/enemy_lanes.gd").new(self)
 	camps = preload("res://scripts/enemy_camps.gd").new(self)
+	var merchants_v2: bool = merchants.v2
 	merchants = Merchants.new(self)
+	merchants.v2 = merchants_v2
 	merchants.setup()
 	structures = preload("res://scripts/structures.gd").new(self)
 	structures.setup()
@@ -693,17 +854,24 @@ func start_wave() -> void:
 	if structures != null and structures.is_open(): return
 	if wave_state != "build":
 		return
+	var bonus := early_call_bonus()       # before the state leaves "build"
 	wave += 1
+	damage_ledger.start_wave(wave)
+	combat.ability_events_last = combat.ability_events      # F7 UC01: the craft page reads the last wave's counts
+	combat.ability_events = {}
 	var sched := wave_schedule(wave)
 	to_spawn = sched[0]
 	spawn_gaps = sched[1]
 	camps.prepare(wave, to_spawn, true)
 	wave_state = "spawning"
 	spawn_timer = 0.0
-	if countdown > 0.0:
-		var bonus := countdown * effective_mana_regen()
+	if bonus > 0.0:
 		mana += bonus
 		notify(T.t("msg_early_call", {"n": snappedf(bonus, 0.01)}))
+		# M05 (user 2026-11-09: "atlanan sürenin mana kazancını peşin ver ve miktarı göster"): the amount also rises
+		# over the castle; the start button showed it before the click (hud.gd)
+		if vfx != null and map.has("castle"):
+			vfx.float_text(cell_world(map.castle) + Vector3(0, 2.4, 0), "+%d" % roundi(bonus), Color(0.55, 0.8, 1.0))
 	countdown = 0.0
 	if world_rt != null:
 		world_rt.update_rift()
@@ -729,12 +897,20 @@ func army_base_count(n: int) -> int:
 	var rule: Dictionary = army_rule(n)
 	return roundi(mini(int(rule.get("base_count", 6)) + n * int(rule.get("per_wave_count", 2)), int(rule.get("max_count", 34))) * pace("enemy_count"))
 
+const REAR_KINDS := ["support", "mage"]
+
 func _wave_schedule_v2(n: int) -> Array:
 	var camp_idx: int = maxi(0, n - 1) / 5
 	var wave_in_camp: int = (maxi(0, n - 1) % 5) + 1
 	var run_seed: int = int(campaign.run.seed) if campaign != null else 0
 	var gen: Dictionary = preload("res://scripts/camp_threat.gd").generate_wave(camp_idx, wave_in_camp, n, campaign.map_seed() if campaign != null else run_seed, spec, campaign.multiplier(n, "count"))
-	var planned: Array = gen.troops
+	# VN3 (user 2026-11-19: "supports ran ahead of the main enemies — shouldn't they stay behind?"): healers and
+	# casters march at the rear of the army; everyone else keeps the drawn order (stable; the champion stays first).
+	var planned: Array = []
+	var rear: Array = []
+	for k in gen.troops:
+		(rear if k in REAR_KINDS else planned).append(k)
+	planned.append_array(rear)
 	var army: Dictionary = army_rule(n)
 	var rule: Array = spec.waves.packs[0]
 	for r in spec.waves.packs:
@@ -869,6 +1045,7 @@ func _spawn(kind: String, entry := -1.0, lane_id := 99) -> void:
 	e.setup(next_eid, kind, wave_hp(wave) * campaign.multiplier(wave, "hp", kind == "boss"), wb.curve, spec, wave, int(campaign.run.map_index) if campaign != null else 1)
 	next_eid += 1
 	e.s = entry if entry >= 0.0 else (world_rt.entry_s(wave) if world_rt != null else 0.0)
+	e.spawn_s = e.s
 	if lane_id == 99:
 		lane_id = lanes.admission(kind, e.s)
 	# Low-level fixtures may overlap; managed waves choose a clear rank_entry first.
@@ -882,11 +1059,37 @@ func _spawn(kind: String, entry := -1.0, lane_id := 99) -> void:
 	enemies.append(e)
 
 
+## ST3: credit this run's real kills to the account's player level, once per run id (scripts/meta/progression.gd).
+## `reason`: lost | abandoned. Developer maps never touch the account (their account is a sandbox copy).
+var last_settlement: Dictionary = {}
+
+func settle_run(reason: String) -> Dictionary:
+	if dev_map or account == null or campaign == null:
+		return {}
+	var P = preload("res://scripts/meta/progression.gd")
+	var before: Dictionary = P.level_info(P.total_kills(account))
+	var r: Dictionary = P.settle(account, str(campaign.run.get("run_id", "")), int(campaign.run.get("kills", 0)), reason)
+	r["before"] = before
+	r["after"] = P.level_info(P.total_kills(account))
+	r["kills"] = int(campaign.run.get("kills", 0))
+	last_settlement = r
+	return r
+
+
+## ST3: the run's build modifiers + crit switch from its frozen snapshot (new run, load, dev reset).
+func sync_build() -> void:
+	var b: Dictionary = unlocks.spec_build if unlocks != null else {}
+	mods = preload("res://scripts/meta/build_mods.gd").from_ids(b.get("active_node_ids", []) if int(b.get("tree_version", 0)) == 3 else [])
+	crit_on = campaign != null and bool(campaign.run.get("modifiers", {}).get("crit_v1", false))
+
+
 func on_enemy_killed(e) -> void:
 	if e.kind == "boss": camps.champion_killed()
 	if e.kind == "mage" or not e.aura.is_empty():
 		preload("res://scripts/enemy_auras.gd").on_mage_death(e, enemies)
-	add_mana(float(e.mana_reward), e.global_position, "kill")
+	add_mana(float(e.mana_reward) * (mods.value("kill_mana", 1.0) if mods != null else 1.0), e.global_position, "kill")
+	if campaign != null:
+		campaign.run["kills"] = int(campaign.run.get("kills", 0)) + 1      # ST3: real kills of this run (player level XP)
 	add_stones(int(e.stones), e.global_position)
 
 
@@ -935,6 +1138,8 @@ func notify(t: String) -> void:
 # ------------------------------------------------------------------ building
 
 func tower_cost() -> int:
+	if mods != null and mods.any("tower_cost"):       # ST3 Swarm Doctrine
+		return maxi(1, roundi(float(economy.tower_cost()) * mods.value("tower_cost", 1.0)))
 	return economy.tower_cost()
 
 
@@ -983,10 +1188,33 @@ func _update_ghost() -> void:
 		return
 	ghost.visible = true
 	ghost.position = cell_world(c)
-	var ok := can_use_tower_body(idx, c)
-	for mi in ghost.find_children("*", "MeshInstance3D", true, false):
-		var m := (mi as MeshInstance3D).material_override as StandardMaterial3D
-		m.albedo_color = Color(0.55, 1.0, 0.65, 0.45) if ok else Color(1.0, 0.45, 0.4, 0.45)
+	var ok := 1 if can_use_tower_body(idx, c) else 0
+	if ok != _ghost_ok:
+		_ghost_ok = ok
+		for mi: MeshInstance3D in ghost.find_children("*", "MeshInstance3D", true, false):
+			var set: Array = mi.get_meta("ghost_materials")[ok]
+			for i in set.size():
+				mi.set_surface_override_material(i, set[i])
+
+
+## Build preview (G16, user 2026-11-09: "yarı saydam kule modeli; geçersiz hücrede yalnızca önizleme kırmızıya
+## dönsün"): the tower keeps its own colours, half transparent; on a cell it cannot use it turns red. Two material
+## sets per surface, made once.
+func _ghost_materials() -> void:
+	for mi: MeshInstance3D in ghost.find_children("*", "MeshInstance3D", true, false):
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var sets := [[], []]
+		for i in mi.mesh.get_surface_count():
+			var base := mi.get_active_material(i)
+			for ok in 2:
+				var m: BaseMaterial3D = base.duplicate() if base is BaseMaterial3D else StandardMaterial3D.new()
+				m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+				m.albedo_color = Color(1.0, 1.0, 1.0, 0.55) if ok == 1 else Color(1.0, 0.32, 0.28, 0.6)
+				if ok == 0:
+					m.emission_enabled = true
+					m.emission = Color(0.55, 0.06, 0.04)
+				sets[ok].append(m)
+		mi.set_meta("ghost_materials", sets)
 
 
 func build_range(c: Vector2i) -> float:
@@ -994,7 +1222,11 @@ func build_range(c: Vector2i) -> float:
 
 
 func body_range(item: Dictionary, c: Vector2i) -> float:
-	var cls: Dictionary = Towers.data().classes[item.tower]
+	if Towers.is_v2_body(item):              # VN3: bodies carry no range modifiers; the cell level sets the range
+		return tower_range(cell_level(c))
+	var cls: Dictionary = Towers.data().classes.get(str(item.tower), {})
+	if not item.has("rolls"):
+		return tower_range(cell_level(c))
 	return (tower_range(cell_level(c)) + float(cls.get("range_add", 0.0)) + float(item.rolls.range_add)) * float(cls.get("range_mult", 1.0))
 
 
@@ -1004,35 +1236,59 @@ func can_place(c: Vector2i) -> bool:
 	return wb.buildable.has(c) and cell_visible(c) and merchants.at_cell(c) == "" and stones >= tower_cost()
 
 
-func buy_base_tower_reason(cls: String) -> String:
-	if not Towers.data().classes.has(cls):
+const BODY_RARITY_PRICE := {"common": 1.0, "uncommon": 1.25, "rare": 1.65, "epic": 2.4, "legendary": 3.75}
+const BODY_GRADE_PRICE := [1.0, 1.85, 3.4, 6.4, 12.0]
+
+
+## Mana Stone price of a body item (merchant spec V2 §4 multipliers on the current base tower cost; provisional).
+func body_price(body_id: String, grade := 1) -> int:
+	return ceili(float(tower_cost()) * float(BODY_RARITY_PRICE[Bodies.rarity(body_id)]) * float(BODY_GRADE_PRICE[clampi(grade, 1, 5) - 1]))
+
+
+func buy_body_reason(body_id: String, grade := 1) -> String:
+	if not Bodies.has(body_id) or (unlocks != null and not unlocks.body_open(body_id, Bodies.rarity(body_id))):
 		return "merchant_invalid"
 	if armory_free_slots("tower") < 1:
 		return "merchant_full"
-	if stones < tower_cost():
+	if stones < body_price(body_id, grade):
 		return "merchant_stones"
 	return ""
 
 
-func buy_base_tower(cls: String) -> bool:
-	var reason := buy_base_tower_reason(cls)
+func buy_body(body_id: String, grade := 1) -> bool:
+	var reason := buy_body_reason(body_id, grade)
 	if reason != "":
 		notify(T.t(reason))
 		return false
-	var cost := tower_cost()
-	var serial := maxi(next_tid, base_tower_serial)
-	var item := {"tower": cls, "rarity": "common", "rolls": Towers.roll_stats(seed_value, serial, "common"), "paid": cost}
-	if not store.put_armory(item):
+	var cost := body_price(body_id, grade)
+	if not store.put_armory({"tower": body_id, "grade": grade, "paid": cost}):
 		return false
 	stones -= cost
 	economy.tower_buys += 1
-	base_tower_serial = serial + 1
 	return _done(true)
+
+
+## Compatibility for bots/tools written against the class shelf: the old class buys its G1 body
+## (tower_bodies_v2 legacy_class_map). Never produces a legacy class item.
+func buy_base_tower_reason(cls: String) -> String:
+	return buy_body_reason(str(Bodies.data().legacy_class_map.get(cls, "")), 1)
+
+
+func buy_base_tower(cls: String) -> bool:
+	return buy_body(str(Bodies.data().legacy_class_map.get(cls, "")), 1)
+
+
+## VN3-2b: the original `buy_base_tower` / `buy_base_tower_reason` (legacy class single producer) were removed with the
+## passive-era shelf — a legacy class item purchased now could never become a body without the load-time
+## migration. The castle shelf sells v2 bodies at G1 through buy_body; the neutral class tower stays for
+## the balance sims (tools/vnext) and inside old-save migration only.
 
 
 func try_build(c: Vector2i) -> bool:
 	if not wb.buildable.has(c) or not cell_visible(c) or merchants.at_cell(c) != "":
 		notify(T.t("msg_cant_build"))
+		return false
+	if tower_cap_reached():
 		return false
 	var cost := tower_cost()
 	if stones < cost:
@@ -1041,13 +1297,35 @@ func try_build(c: Vector2i) -> bool:
 	stones -= cost
 	economy.tower_buys += 1
 	var t = place_tower(c, cost)
-	var quality := "common"
-	t.configure(chosen_class, quality, Towers.roll_stats(seed_value, t.tid, quality))
+	# VN3: every built tower is a G1 body; the legacy class choice maps to its body (tower_bodies_v2 legacy_class_map)
+	t.configure_body(str(Bodies.data().legacy_class_map.get(chosen_class, "hunter")), 1)
 	t.pop_in()
-	vfx.ring(t.position, Color("#EECB8E"), 2.2, 0.5)
-	vfx.particles(t.position + Vector3(0, 0.3, 0), Color(1, 0.95, 0.8), Color(0.7, 0.6, 0.45), 16, 2.0, 0.1, 0.5)
+	if not vfx.event("tower_build", t.position, "light"):
+		vfx.ring(t.position, Color("#EECB8E"), 2.2, 0.5)
+		vfx.particles(t.position + Vector3(0, 0.3, 0), Color(1, 0.95, 0.8), Color(0.7, 0.6, 0.45), 16, 2.0, 0.1, 0.5)
 	select_tower(t)
 	base_tower_serial = maxi(base_tower_serial, next_tid)
+	changed.emit()
+	return true
+
+
+## F7 Specialization UT22 Single Crown: a tower cap for this run (no cap otherwise). `say` = tell the player.
+func tower_cap_reached(say := true) -> bool:
+	var cap: int = preload("res://scripts/meta/spec_towers.gd").cap(self)
+	if mods != null and mods.any("tower_limit"):      # ST3 Single Crown: the lowest limit of the build
+		var lim := roundi(mods.value("tower_limit", 99.0))
+		cap = lim if cap < 0 else mini(cap, lim)
+	if cap < 0 or towers.size() < cap:
+		return false
+	if say: notify(T.t("msg_tower_cap", {"n": cap}))
+	return true
+
+
+## Supporter Dost/Düşman switch (the tower card button); returns false for attackers / unknown modes.
+func set_support_mode(t, mode: String) -> bool:
+	if t == null or not t in towers or not t.set_support_mode(mode):
+		return false
+	combat.count("support.mode.%s" % mode)
 	changed.emit()
 	return true
 
@@ -1063,14 +1341,121 @@ func place_tower(c: Vector2i, paid: int):
 	t.set_meta("paid", paid)
 	next_tid += 1
 	towers.append(t)
+	combat.support.invalidate()
+	if not campaign.run.has("first_tower_tid"):
+		campaign.run["first_tower_tid"] = t.tid          # UT01: the run's first tower (kept in the run save)
+	t.target_policy = new_tower_policy(c)
 	artifacts.tower_placed(t)
 	return t
 
 
+# ------------------------------------------------------------------ targeting policies (F7: Grace DT15, U06/U09/U11)
+
+## The per-tower selector exists once Grace DT15 is owned (dev map / old saves: everything open).
+func policies_open() -> bool:
+	return unlocks != null and (bool(unlocks.all_open) or bool(unlocks.flag("targeting_policies")))
+
+
+## A new tower's policy: U09 splits inner/outer lines by distance to the castle, else U06's run default, else "first".
+func new_tower_policy(c: Vector2i) -> String:
+	if not policies_open() or spec_fx == null:
+		return Targeting.DEFAULT
+	if spec_fx.has("target.two_lines"):
+		var w: Vector3 = cell_world(c) - wb.castle_pos
+		var tiles := Vector2(w.x, w.z).length() * 0.5
+		return "first" if tiles <= float(spec_fx.p("target.two_lines", "inner_tiles", 4.0)) else "last"
+	if spec_fx.has("target.run_default"):
+		return str(campaign.run.get("target_default", Targeting.DEFAULT))
+	return Targeting.DEFAULT
+
+
+## The rules this tower may use: the four base rules, + UP01's poison rules when its rune applies poison.
+func tower_policies(t) -> Array:
+	var out: Array = Targeting.POLICIES.duplicate()
+	if spec_fx != null and spec_fx.has("target.poison_modes") and t != null and t.hit_ops.any(func(o): return str(o.get("family", "")) == "ApplyStatus" and str(o.params.get("status", "")) == "poison"):
+		out.append_array(Targeting.POISON_POLICIES)
+	return out
+
+
+func set_tower_policy(t, policy: String) -> bool:
+	if t == null or not policies_open() or not policy in tower_policies(t):
+		return false
+	t.target_policy = policy
+	t.target = null                                  # the next pick follows the new policy
+	t.ui_version += 1                                # the open tower card shows the new policy at once
+	changed.emit()
+	return true
+
+
+## U06: the run's default for towers built from now on.
+func set_run_policy(policy: String) -> bool:
+	if spec_fx == null or not spec_fx.has("target.run_default") or not policies_open() or not Targeting.valid(policy):
+		return false
+	campaign.run["target_default"] = policy
+	for t in towers:
+		t.ui_version += 1          # live card / tooltip refresh, like set_tower_policy (QA claude_ui_pass1 P6)
+	changed.emit()
+	return true
+
+
+## Overrides of the tower's own choice (null = none):
+##   UT13 first threat: the first elite seen in a wave (in any tower's range) is focused by every tower that has it in
+##        range for focus_s seconds, once per wave;
+##   UT01 site plan: the run's first tower always takes a boss in its range.
+func priority_target(t, tg: Array):
+	if spec_fx == null or tg.is_empty():
+		return null
+	if spec_fx.has("tower.first_threat"):
+		if int(threat_focus.get("wave", -1)) != wave:
+			var e = Targeting.first_of(tg, Targeting.ELITE_KINDS)
+			if e != null:
+				threat_focus = {"eid": e.eid, "until": now + float(spec_fx.p("tower.first_threat", "focus_s", 2.0)), "wave": wave}
+				combat.count("target.first_threat")
+		if int(threat_focus.get("wave", -1)) == wave and now <= float(threat_focus.until):
+			for e in tg:
+				if e.eid == int(threat_focus.eid):
+					if t.target != e: combat.count("target.focus")
+					return e
+	var sib = preload("res://scripts/meta/spec_towers.gd").sibling_target(self, t, tg)      # UT11 sibling mark
+	if sib != null:
+		if t.target != sib: combat.count("tower.sibling_mark")
+		return sib
+	if spec_fx.has("tower.site_plan") and t.tid == int(campaign.run.get("first_tower_tid", -1)):
+		var b = Targeting.first_of(tg, ["boss"])
+		if b != null:
+			if t.target != b: combat.count("target.site_plan")
+			return b
+	return null
+
+
+## U11: once per build phase (between waves), every tower at once.
+func bulk_policy_ready() -> bool:
+	return spec_fx != null and spec_fx.has("target.bulk_change") and policies_open() \
+		and not wave_state in ["spawning", "fighting"] and int(campaign.run.get("target_bulk_wave", -1)) != wave
+
+
+func bulk_set_policy(policy: String) -> bool:
+	if not bulk_policy_ready() or not Targeting.valid(policy):
+		return false
+	for t in towers:
+		t.target_policy = policy
+		t.target = null
+		t.ui_version += 1
+	campaign.run["target_bulk_wave"] = wave
+	combat.count("target.bulk")
+	changed.emit()
+	return true
+
+
 func select_tower(t) -> void:
+	var prev = selected_tower
 	selected_enemy = null
 	selected_camp = -1
 	selected_tower = t
+	if t != null and is_instance_valid(t) and t != prev and vfx != null:
+		t.select_pulse()
+		var col: Color = element_color(spec.runes[t.rune.rune].element, "glow") if t.rune != null and spec.runes.has(t.rune.rune) else Color("#F2C14E")
+		vfx.ring(t.position, col, 1.35, 0.32)
 	changed.emit()
 
 
@@ -1114,14 +1499,23 @@ func _update_indicators() -> void:
 	if not dragging:
 		drop_tower = null
 	var hf := func(cc): return cell_height(cc)
+	# Build preview (G16, user 2026-11-09: "çok sayıda yerleştirme dairesi aynı anda hem çirkin hem gereksiz"):
+	# one soft cell under the cursor, the ghost tower and its range; the whole map's free cells and the other
+	# towers' coverage only while Shift is held.
+	var show_all := has_body and Input.is_key_pressed(KEY_SHIFT)
 	if has_body and over_world:
 		var c = hovered_tower.cell if hovered_tower != null else mouse_cell()
 		if c != null and in_map(c):
 			var ok := can_use_tower_body(body_idx, c)
-			range_ov.show_circles([[c, body_range(armory[body_idx], c)]], hf,
-				Color(0.55, 1.0, 0.65, 0.16) if ok else Color(1.0, 0.45, 0.4, 0.12),
-				Color(0.75, 1.0, 0.8, 0.85) if ok else Color(1.0, 0.55, 0.5, 0.7))
+			cell_ov.show_cells([c], hf, Color(1.0, 1.0, 0.92, 0.16) if ok else Color(1.0, 0.4, 0.35, 0.16),
+				Color(1.0, 1.0, 0.92, 0.55) if ok else Color(1.0, 0.45, 0.4, 0.6))
+			if ok:
+				range_ov.show_circles([[c, body_range(armory[body_idx], c)]], hf, Color(1.0, 0.95, 0.8, 0.07),
+					Color(1.0, 0.95, 0.8, 0.5))
+			else:
+				range_ov.clear()
 		else:
+			cell_ov.clear()
 			range_ov.clear()
 		var sig := towers.size()                 # coverage changes only when a tower or its range changes
 		for t in towers:
@@ -1134,9 +1528,17 @@ func _update_indicators() -> void:
 					cover[cc] = true
 			_cover_cells = cover.keys()
 			_cover_circles = towers.map(func(t): return [t.cell, t.range_tiles()])
-		cover_ov.show_circles(_cover_circles, hf, Color(1.0, 0.95, 0.8, 0.05), Color(1.0, 0.95, 0.8, 0.28), sig)
+		if show_all:
+			cover_ov.show_circles(_cover_circles, hf, Color(1.0, 0.95, 0.8, 0.05), Color(1.0, 0.95, 0.8, 0.28), sig)
+		else:
+			cover_ov.clear()
 	else:
 		cover_ov.clear()
+		if selected_tower != null and is_instance_valid(selected_tower):
+			var scol: Color = element_color(spec.runes[selected_tower.rune.rune].element, "glow") if selected_tower.rune != null and spec.runes.has(selected_tower.rune.rune) else Color("#F2C14E")
+			cell_ov.show_circles([[selected_tower.cell, 0.72]], hf, Color(scol, 0.09), Color(scol, 0.62), hash([selected_tower.tid, selected_tower.cell, scol.to_html()]))
+		else:
+			cell_ov.clear()
 		var show = drop_tower if drop_tower != null else hovered_tower
 		if show != null and is_instance_valid(show):
 			range_ov.show_circles([[show.cell, show.range_tiles()]], hf, Color(1.0, 0.93, 0.7, 0.13), Color(1.0, 0.93, 0.7, 0.75))
@@ -1144,7 +1546,7 @@ func _update_indicators() -> void:
 			range_ov.clear()
 	# rune drag: every tower is a target (outlined); the one under the cursor shows the incoming rune
 	var dd = vp.gui_get_drag_data() if dragging else null
-	if has_body:
+	if show_all:
 		var cells := []
 		for c in wb.buildable:
 			if can_use_tower_body(body_idx, c):
@@ -1152,16 +1554,12 @@ func _update_indicators() -> void:
 		for t in towers:
 			if can_use_tower_body(body_idx, t.cell):
 				cells.append(t.cell)
-		drop_ov.show_circles(cells.map(func(cc): return [cc, 0.62]), hf, Color(0.5, 0.9, 0.95, 0.10), Color(0.5, 0.9, 0.95, 0.9))
+		drop_ov.show_circles(cells.map(func(cc): return [cc, 0.22]), hf, Color(0.5, 0.9, 0.95, 0.18), Color(0.5, 0.9, 0.95, 0.55))
 		_drop_ghost(null)
-	elif dd is Dictionary and dd.get("src") == "armory" and Towers.passive_ok(dd.get("node")):
-		var cells := []
-		for t in towers:
-			if t.passives.has(null):
-				cells.append(t.cell)
-		drop_ov.show_circles(cells.map(func(cc): return [cc, 0.62]), hf, Color(0.5, 0.9, 0.95, 0.10), Color(0.5, 0.9, 0.95, 0.9))
+	elif has_body:
+		drop_ov.clear()
 		_drop_ghost(null)
-	elif dd is Dictionary and dd.get("src", "") in ["inv", "output"] and not Towers.is_passive(dd.get("node")) and not Towers.is_body(dd.get("node")) and not towers.is_empty():
+	elif dd is Dictionary and dd.get("src", "") in ["inv", "output"] and not towers.is_empty():
 		var cells := []
 		for t in towers:
 			cells.append(t.cell)
@@ -1190,13 +1588,13 @@ func _drop_ghost(node) -> void:
 		for t in towers:
 			t.preview_hide()
 		drop_ghost_key = key
-		drop_ghost = GLB.instance("runes/%s_g%d.glb" % [color_id(node.rune), int(node.grade)])
+		drop_ghost = GLB.instance("runes/%s_g%d.glb" % [color_id(node.rune), int(node.grade)], true)
 		drop_ghost.scale = Vector3.ONE * 0.5 * drop_tower.VIEW_SCALE
 		add_child(drop_ghost)
 		drop_tower.preview_hide(true)
 		vfx.ring(drop_tower.position, element_color(spec.runes[node.rune].element, "glow"), 1.4, 0.35)
 	var t := Time.get_ticks_msec() * 0.001
-	drop_ghost.position = drop_tower.position + Vector3(0, drop_tower.RUNE_Y + 0.35 + sin(t * 6.0) * 0.08, 0)
+	drop_ghost.position = drop_tower.position + Vector3(0, drop_tower.orbit.position.y + 0.35 + sin(t * 6.0) * 0.08, 0)
 	drop_ghost.rotation.y = t * 2.5
 
 
@@ -1212,7 +1610,7 @@ func tower_at_screen(mp: Vector2):
 	var best_y := -INF
 	for t in towers:
 		var a: Vector2 = cam.unproject_position(t.global_position)
-		var b: Vector2 = cam.unproject_position(t.global_position + Vector3(0, t.RUNE_Y + 0.45, 0))
+		var b: Vector2 = cam.unproject_position(t.global_position + Vector3(0, t.orbit.position.y + 0.45, 0))
 		var ab := b - a
 		var k := clampf((mp - a).dot(ab) / maxf(ab.length_squared(), 0.001), 0.0, 1.0)
 		if mp.distance_to(a + ab * k) <= r and a.y > best_y:     # lower base on screen = nearer the camera
@@ -1242,24 +1640,19 @@ func tower_at_cell(c: Vector2i):
 func sell_tower(t) -> bool:
 	if t == null or not t in towers:
 		return false
-	var returns: int = t.passives.filter(func(p): return p != null).size()
 	if store.free_slots() < (1 if t.rune != null else 0):
 		notify(T.t("msg_inv_full"))
 		return false
-	if armory_free_slots("passive") < returns:
-		notify(T.t("merchant_full"))
-		return false
-	for p in t.passives:
-		if p != null:
-			armory_put(p)
-	t.passives.fill(null)
 	var refund: int = economy.tower_refund(t)
 	if t.rune != null:
 		inv_put(t.rune)
 		t.set_rune(null)
 	stones += refund
+	if vfx != null:
+		vfx.event("tower_sell", t.position, "physical")       # collapse + stone refund (view only)
 	t.cleanup()
 	towers.erase(t)
+	combat.support.invalidate()                # coverage / partners / bond graph re-solve without the sold tower
 	wb.release_cell(t.cell)
 	dmg_log.erase(t.tid)
 	if selected_tower == t:
@@ -1337,39 +1730,40 @@ func _unhandled_input(ev: InputEvent) -> void:
 				set_speed(2.0)
 			KEY_3:
 				set_speed(3.0)
+			KEY_5:
+				set_speed(5.0)
 
 
 # ------------------------------------------------------------------ speed
 
-## While the menu modal owns the pause (_menu_paused), speed keys only change the speed and Space does nothing:
-## the simulation must not run behind the menu. Closing the modal resumes (set_menu_pause).
+## While a modal owns a pause, speed keys only change the speed and Space does nothing: the simulation must not run
+## behind the menu / a decision. Closing the last modal resumes, unless the player had paused themselves.
 func set_speed(x: float) -> void:
+	if x > 3.0 and not speed5_open():
+		return                                  # ST3: 5x is a Grace feature (Beşli Hız)
 	speed = x
-	if not _menu_paused:
-		paused = false
+	if _pause_owners.is_empty():
+		_player_paused = false
 	changed.emit()
+
+
+func speed5_open() -> bool:
+	return unlocks != null and unlocks.feature("speed5")
 
 
 func toggle_pause() -> void:
-	if _menu_paused:
+	if not _pause_owners.is_empty():
 		return
-	paused = not paused
+	_player_paused = not _player_paused
 	changed.emit()
 
 
-var _menu_paused := false
-var _menu_was_paused := false
-
-
-## The menu modal owns pause while open and restores the prior pause state.
-func set_menu_pause(on: bool) -> void:
-	if on and not _menu_paused:
-		_menu_was_paused = paused
-		_menu_paused = true
-		paused = true
-	elif not on and _menu_paused:
-		paused = _menu_was_paused
-		_menu_paused = false
+## A modal claims (on) or releases (off) its pause; `owner` keeps the menu and a structure decision apart.
+func set_menu_pause(on: bool, owner := "menu") -> void:
+	if on:
+		_pause_owners[owner] = true
+	else:
+		_pause_owners.erase(owner)
 	changed.emit()
 
 
@@ -1395,6 +1789,7 @@ func apply_setting(key: String, value) -> void:
 
 
 func _apply_settings() -> void:
+	preload("res://ui/rune_ui.gd").reduced_motion = bool(settings.get("reduced_motion", false))
 	if hud != null and hud.right_panel != null and hud.panel_collapsed != bool(settings.get("panel_collapsed", true)):
 		hud.set_panel_collapsed(bool(settings.get("panel_collapsed", true)), true, false)
 	if world_env != null:
@@ -1428,12 +1823,18 @@ func restore(d: Dictionary) -> bool:
 
 
 func save_game(path := SAVE_PATH) -> bool:
+	if dev_map:
+		notify(T.t("dev_save_disabled"))      # sandbox actions never reach a save
+		return false
 	return saves.save(path)
 
 
 ## Validates the file first; a bad file changes nothing. A save of the current map is applied in place; a save of
 ## another map reloads the scene with that seed.
 func load_game(path := SAVE_PATH) -> bool:
+	if dev_map:
+		notify(T.t("dev_leave_first"))
+		return false
 	var d = saves.read(path)
 	if d == null:
 		return false
@@ -1448,6 +1849,29 @@ func load_game(path := SAVE_PATH) -> bool:
 		notify(T.t("msg_load_failed", {"why": "reload"}))
 		return false
 	return true
+
+
+## F5 run end: "menu" → main menu, "new" → a fresh run, "replay" → a fresh run on the same seed. The account already
+## holds everything the run earned (written when won); nothing here touches it.
+func end_run(kind: String) -> void:
+	set_menu_pause(false, "menu")
+	match kind:
+		"menu":
+			get_tree().change_scene_to_file("res://ui/meta_menu.tscn")
+		"new", "replay":
+			menu_new_run = true
+			replay_seed = int(campaign.run.seed) if kind == "replay" else -1
+			get_tree().change_scene_to_file("res://main.tscn")
+
+
+## Back to the main menu (ui/meta_menu.tscn). Between waves the run is saved first (Continue resumes it); the account
+## (hrp) is written the moment it changes, so leaving mid-wave loses only that wave, never a won hrp.
+func leave_to_menu() -> void:
+	if not dev_map and wave_state == "build" and (structures == null or not structures.is_open()):
+		save_game()
+	set_menu_pause(false, "menu")
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://ui/meta_menu.tscn")
 
 
 ## Remove everything a run owns (towers, summons, enemies, fields, items, prices) — the map stays.
@@ -1466,18 +1890,21 @@ func _clear_run() -> void:
 	enemies.clear()
 	to_spawn.clear()
 	spawn_gaps.clear()
-	for f in combat.fields:
-		vfx.field_end(f)
-	combat.fields.clear()
-	combat.membership.clear()
-	combat.minis.clear()
+	if combat != null:
+		for f in combat.fields:
+			vfx.field_end(f)
+		combat.fields.clear()
+		combat.membership.clear()
+		combat.minis.clear()
+	if combat != null and combat.has_method("reset"):
+		combat.reset()
 	for i in INV_SIZE:
 		inventory[i] = null
 	armory.clear()
 	armory.resize(ARMORY_SIZE)
 	store.invalidate_armory()
 	base_tower_serial = 0
-	craft = {"base": null, "pending": {}, "output": null}
+	craft = {"base": null, "pending": {}, "output": null, "root_replacement": null}
 	unplaced_runes.clear()
 	dmg_log.clear()
 	economy = Economy.new(self)
@@ -1515,7 +1942,8 @@ func inv_free_slots() -> int:
 	return store.free_slots()
 
 
-## bag: "inv" | "tower" | "passive". Raises the usable cell count of that bag (clamped to its size).
+## bag: "inv" | "tower". Raises the usable cell count of that bag (clamped to its size).
+## VN3-2b: the removed passive kind's count can still be restored from old saves but has no live meaning.
 func unlock_slots(bag: String, n: int) -> void:
 	if bag == "inv":
 		inv_unlocked = clampi(inv_unlocked + n, 0, INV_SIZE)
@@ -1524,14 +1952,21 @@ func unlock_slots(bag: String, n: int) -> void:
 	changed.emit()
 
 
+## Mana an early wave call pays now: the preparation income of the countdown it skips (artifact multipliers included).
+func early_call_bonus() -> float:
+	return maxf(0.0, countdown) * effective_mana_regen() if wave_state == "build" else 0.0
+
+
 func effective_mana_regen() -> float:
 	return mana_regen * (artifacts.mana_regen_mult() if artifacts != null else 1.0)
 
 ## Base unlocks stay in the existing save field. Owned bonuses are derived once.
-func armory_limit(kind: String) -> int:
+## VN3-2b: bodies only — the removed passive kind's cells no longer exist; the legacy per-kind save field
+## "passive" is still restored (save compatibility) but never limits anything.
+func armory_limit(kind: String = "tower") -> int:
 	var held: int = 0
 	for item in armory:
-		if item != null and (item.has("tower") if kind == "tower" else item.has("passive")): held += 1
+		if item != null and item.has("tower"): held += 1
 	return maxi(held, mini(ARMORY_PER_KIND, int(armory_unlocked.get(kind, 0)) + (artifacts.armory_bonus(kind) if artifacts != null else 0)))
 
 
@@ -1560,6 +1995,8 @@ func _done(ok: bool) -> bool:
 
 
 func buy_rune(rid: String) -> bool:
+	if unlocks != null and not unlocks.rune_open(rid):
+		return false                                  # VN3-1b: locked families are never sold
 	var c := rune_cost(rid)
 	if mana < c:
 		notify(T.t("msg_need_mana", {"n": c}))
@@ -1583,8 +2020,10 @@ func combine(a: int, b: int) -> bool:
 func _socket_fx(t) -> void:
 	if t != null and t.rune != null:
 		var el: String = spec.runes[t.rune.rune].element
-		vfx.ring(t.position, element_color(el, "glow"), 1.8, 0.45)
-		vfx.particles(t.position + Vector3(0, 2.0, 0), element_color(el, "hot"), element_color(el), 16, 2.2, 0.08, 0.5)
+		t.rune_socket_pop()
+		if not vfx.event("rune_socket", t.position, el):
+			vfx.ring(t.position, element_color(el, "glow"), 1.8, 0.45)
+			vfx.particles(t.position + Vector3(0, 2.0, 0), element_color(el, "hot"), element_color(el), 16, 2.2, 0.08, 0.5)
 
 
 func socket(t, idx: int) -> bool:
@@ -1602,13 +2041,19 @@ func socket_output(t) -> bool:
 
 
 func unsocket(t) -> bool:
-	return _done(store.unsocket(t))
+	var ok: bool = store.unsocket(t)
+	if ok and t != null and is_instance_valid(t) and vfx != null:
+		if not vfx.event("rune_unsocket", t.position, "physical"):
+			vfx.ring(t.position, Color("#B9B2C4"), 1.05, 0.28)
+		t.select_pulse()
+	return _done(ok)
 
 
 func recipe(node) -> String:
+	# VN3-2b: legacy passives are refunded at load and never reach the table; only bodies and runes label here.
 	if Towers.is_body(node):
 		return "body:%s:%s:%s" % [node.tower, node.rarity, JSON.stringify(node.rolls)]
-	return "%s T%d" % [node.passive, int(node.tier)] if Towers.is_passive(node) else rl.canonical(node)
+	return rl.canonical(node)
 
 
 # ------------------------------------------------------------------ craft table
@@ -1631,13 +2076,22 @@ var _graft_cache: Dictionary = {}
 
 ## [ok, reasons] for grafting `donor` onto the current base's `ability` (cached; used every frame while dragging).
 func graft_check(ability: String, donor) -> Array:
-	if Towers.is_passive(donor) or Towers.is_body(donor):
-		return [false, [T.t("passive_only")]]
+	if Towers.is_body(donor):
+		return [false, [T.t("armory_item_only")]]
 	if craft.base == null or donor == null:
 		return [false, ["no base rune"]]
-	var key := "%s|%s|%s" % [recipe(craft.base), ability, recipe(donor)]
+	# VN3-1b / K7: a new graft may not create more graft layers than unlocked (donor layers + this one). Existing
+	# deep runes keep working; only new depth is refused.
+	if unlocks != null and rl.node_depth(donor) > int(unlocks.graft_depth_limit()):
+		return [false, [T.t("graft_depth_locked")]]
+	var merged: Dictionary = store.merged()
+	var host_recipe := recipe(merged)
+	var donor_recipe := recipe(donor)
+	var key := "%s|%s|%s" % [host_recipe, ability, donor_recipe]
 	if not _graft_cache.has(key):
-		_graft_cache[key] = rl.check_graft(recipe(craft.base), ability, recipe(donor))
+		_graft_cache[key] = rl.check_graft(host_recipe, ability, donor_recipe)
+		if _graft_cache[key][0] and not store.graft_slots_open(merged, {ability: []}):
+			_graft_cache[key] = [false, [T.t("incompatible")]]
 	return _graft_cache[key]
 
 
@@ -1653,14 +2107,32 @@ func craft_ungraft(ability: String, i: int) -> bool:
 	return _done(store.ungraft(ability, i))
 
 
+func can_root_replace(idx_or_node) -> Dictionary:
+	var prepared = inventory[idx_or_node] if idx_or_node is int and idx_or_node >= 0 and idx_or_node < inventory.size() else idx_or_node
+	return store.can_root_replace(craft.base, prepared)
+
+
+func craft_set_root_replacement(idx: int) -> bool:
+	return _done(store.set_root_replacement(idx))
+
+
+func craft_remove_root_replacement() -> bool:
+	return _done(store.remove_root_replacement())
+
+
 func craft_fee() -> int:
-	if craft.base == null:
+	return craft_fee_for(craft.base, craft.get("root_replacement"), craft.pending)
+
+
+## Prices the staged or projected transaction. Mode C returns the carrier's old subtree.
+func craft_fee_for(base, replacement, pending: Dictionary) -> int:
+	if base == null:
 		return 0
-	var n: int = rl.node_size(craft.base)
-	var fee := 0.0
-	for ab in craft.pending:
-		for d in craft.pending[ab]:
-			n += rl.node_size(d)
+	var n: int = rl.node_size(base) if replacement == null else 1 + rl.node_size(replacement)
+	var fee: float = rl.graft_fee(n) if replacement != null else 0.0
+	for kids in pending.values():
+		for donor in kids:
+			n += rl.node_size(donor)
 			fee += rl.graft_fee(n)
 	return artifacts.graft_price(fee * (structures.modifier("graft") if structures != null else 1.0))
 
@@ -1677,26 +2149,8 @@ func output_to_slot(i: int) -> bool:
 	return _done(store.output_to_slot(i))
 
 
-func passive_pack_cost() -> int:
-	var pack: Dictionary = {"kind": "passive_wild", "size": "small", "quality": "common"}
-	if artifacts.has("C02"):
-		return artifacts.merchant_price(Packs.price(pack, economy.tower_cost(0, false)) * (structures.modifier("merchant") if structures != null else 1.0))
-	return Packs.price(pack, economy.tower_cost(0))
-
-
-func buy_passive_pack() -> bool:
-	# Public bot API: a small common wild pack, with its first choice kept automatically.
-	var cost := passive_pack_cost()
-	if stones < cost or armory_free_slots("passive") < 1 or not merchants.pending.is_empty():
-		return false
-	var pack := {"kind": "passive_wild", "size": "small", "quality": "common"}
-	var options := Packs.generate(seed_value, passive_pack_serial, pack, towers, artifacts.pack_extra_options("castle"))
-	if not store.put_armory(options[0]):
-		return false
-	passive_pack_serial += 1
-	artifacts.pack_bought("castle")
-	stones -= cost
-	return _done(true)
+## VN3-2b: `passive_pack_cost` / `buy_passive_pack` were removed with the passive pack kinds; the public
+## bot pack API is the merchant's own stock (merchants.buy_offer) whose pack outputs are now v2 bodies.
 
 
 func open_merchant(id := "castle") -> void:
@@ -1709,17 +2163,24 @@ func can_use_tower_body(idx: int, c: Vector2i) -> bool:
 		return false
 	var item: Dictionary = armory[idx]
 	var t = tower_at_cell(c)
+	if Towers.is_v2_body(item):
+		return _v2_body_action(item, t, c) != ""
 	if t == null:
 		return wb.buildable.has(c) and merchants.at_cell(c) == ""
-	if int(Towers.data().rarities[item.rarity].grade) < int(Towers.data().rarities[t.rarity].grade):
-		return false
-	var slots := int(Towers.data().rarities[item.rarity].slots)
-	var back := 0
-	for i in range(slots, t.passives.size()):
-		if t.passives[i] != null:
-			back += 1
-	# excess passives return to the passive cells (AV2 / AV11 per-kind capacity); the consumed body frees a cell too
-	return back == 0 or back <= mini(store.free_armory_slots("passive"), armory.count(null) + 1 - merchants.reserved_slots())
+	# Legacy class item on a placed tower: equal-or-higher rarity rule. VN3-2b: towers carry no passive slots,
+	# so the old overflow-return check is gone with the passive system.
+	return int(Towers.data().rarities[item.rarity].grade) >= int(Towers.data().rarities[t.rarity].grade)
+
+
+## VN3 body item on cell `c`: "place" (empty buildable cell), "merge" (same body + same grade tower, below G5:
+## the tower goes one grade up, its rune and graft tree stay), "swap" (another body on a tower: the old body returns to
+## the armory as an item, the rune stays on the tower). "" = not possible. Never loses an item.
+func _v2_body_action(item: Dictionary, t, c: Vector2i) -> String:
+	if t == null:
+		return "place" if wb.buildable.has(c) and merchants.at_cell(c) == "" and not tower_cap_reached(false) else ""
+	if t.body_id == str(item.tower) and t.body_grade == int(item.grade):
+		return "merge" if t.body_grade < 5 and (unlocks == null or t.body_grade < unlocks.body_grade_cap()) else ""
+	return "swap"       # the consumed item frees its own cell for the returning body
 
 
 func use_tower_body(idx: int, c: Vector2i) -> bool:
@@ -1727,29 +2188,86 @@ func use_tower_body(idx: int, c: Vector2i) -> bool:
 		return false
 	var item: Dictionary = armory[idx]
 	var t = tower_at_cell(c)
-	var back := []
-	if t != null:
-		var slots := int(Towers.data().rarities[item.rarity].slots)
-		for i in range(slots, t.passives.size()):
-			if t.passives[i] != null:
-				back.append(t.passives[i])
-	# The consumed body frees a slot before overflow passives return.
+	if Towers.is_v2_body(item):
+		var act := _v2_body_action(item, t, c)
+		armory[idx] = null
+		match act:
+			"place":
+				t = place_tower(c, int(item.get("paid", 0)))
+				t.pop_in()
+				t.configure_body(str(item.tower), int(item.grade))
+			"merge":
+				t.configure_body(t.body_id, t.body_grade + 1)
+				t.set_meta("paid", int(t.get_meta("paid", 0)) + int(item.get("paid", 0)))
+			"swap":
+				var old := {"tower": t.body_id, "grade": t.body_grade, "paid": int(t.get_meta("paid", 0))} if t.body_id != "" else {}
+				armory[idx] = old if not old.is_empty() else null
+				t.configure_body(str(item.tower), int(item.grade))
+				t.set_meta("paid", int(item.get("paid", 0)))
+		store.invalidate_armory()
+		selected_body = -1
+		select_tower(t)
+		return _done(true)
 	armory[idx] = null
 	if t == null:
 		t = place_tower(c, int(item.get("paid", 0)))
 		t.pop_in()
 	t.configure(str(item.tower), str(item.rarity), item.rolls)
-	for passive in back:
-		store.put_armory(passive)
 	store.invalidate_armory()
 	selected_body = -1
 	select_tower(t)
 	return _done(true)
 
 
-func equip_passive(t, slot: int, idx: int) -> bool:
-	return _done(store.equip_passive(t, slot, idx))
+## VN3-2b: `equip_passive` / `remove_passive` were removed with the passive system (no sockets other than
+## the rune; body items are applied through use_tower_body).
 
 
-func remove_passive(t, slot: int, idx := -1) -> bool:
-	return _done(store.remove_passive(t, slot, idx))
+# ------------------------------------------------------------------ Developer Test Map (Settings → Developer Mode)
+
+## The dev map is the real game with an unlimited wallet, a castle that never falls, no automatic waves and the
+## Developer Lab panel. Its own campaign state is scratch; the player's run is parked in scripts/dev/dev_session.gd.
+func _setup_dev_map() -> void:
+	sandbox = true
+	countdown = 1e9
+	var DevSession := preload("res://scripts/dev/dev_session.gd")
+	if world_rt != null and bool(DevSession.PRESETS.get(DevSession.active_preset, {}).get("reveal", true)):
+		var cells: Array[Vector2i] = []
+		var r: Rect2i = world_rt.rect()
+		for y in range(r.position.y, r.end.y):
+			for x in range(r.position.x, r.end.x):
+				if world_rt.vis.explore(Vector2i(x, y)):
+					cells.append(Vector2i(x, y))
+		if not cells.is_empty():
+			world_rt._on_revealed(cells)
+	_dev_tick()
+	dev_lab = load("res://ui/dev_lab.gd").new()
+	dev_lab.name = "DevLab"
+	add_child(dev_lab)
+	dev_lab.setup(self)
+	notify(T.t("dev_banner"))
+	changed.emit()
+
+
+func _dev_tick() -> void:
+	if mana < 1e8:
+		mana = 1e9
+	if stones < 1 << 29:
+		stones = 1 << 30
+	if wave_state == "build":
+		countdown = maxf(countdown, 1e8)
+	castle_hp = maxi(castle_hp, 1)
+
+
+func enter_dev_map(preset := "arena") -> void:
+	var DevSession := preload("res://scripts/dev/dev_session.gd")
+	if wave_state in ["spawning", "fighting"]:
+		notify(T.t("dev_need_build"))
+		return
+	if not DevSession.enter(self, preset):
+		notify(T.t("dev_enter_failed"))
+
+
+func exit_dev_map() -> void:
+	if dev_map:
+		preload("res://scripts/dev/dev_session.gd").leave(self)

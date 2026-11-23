@@ -1,17 +1,27 @@
 extends RefCounted
 ## Runtime GLB cache. Assets live under res://assets (ignored by the importer) and are
 ## loaded with GLTFDocument once, then duplicated per instance (meshes/materials shared).
+const Assets := preload("res://scripts/runtime_assets.gd")
 
 static var _cache: Dictionary = {}
 
 
-static func instance(rel: String) -> Node3D:
+static func instance(rel: String, optional: bool = false) -> Node3D:
+	# A new optional presentation asset may be pending authoring/approval. Never substitute another rune's art.
+	# Mandatory assets continue through the strict GLTF load below, preserving their existing error behavior.
+	if optional and not FileAccess.file_exists("res://assets/" + rel):
+		push_warning("optional model pending: " + rel)
+		var placeholder := Node3D.new()
+		placeholder.name = "PendingOptionalModel"
+		placeholder.set_meta("missing_asset", rel)
+		return placeholder
 	var proto: Node3D = _cache.get(rel)
 	if proto == null:
-		var path := ProjectSettings.globalize_path("res://assets/" + rel)
+		var path: String = "res://assets/" + rel
 		var doc := GLTFDocument.new()
 		var st := GLTFState.new()
-		var err := doc.append_from_file(path, st)
+		var data: PackedByteArray = Assets.bytes(path)
+		var err: Error = doc.append_from_buffer(data, path.get_base_dir(), st) if not data.is_empty() else ERR_FILE_NOT_FOUND
 		if err != OK:
 			push_error("GLB load failed: %s (%d)" % [path, err])
 			return Node3D.new()

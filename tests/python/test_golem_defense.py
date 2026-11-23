@@ -35,8 +35,10 @@ class GolemDefenseTests(unittest.TestCase):
     def test_stone_skin(self):
         w, t, g = self.fixture()
         defense.step(w, g, 1, 0)
-        self.assertAlmostEqual(g['hp'], 89.1)
-        self.assertAlmostEqual(w.stats['golem.prevented'], .1)
+        # vNext: Golem G3 armor is the spec value (0.15)
+        skin = float(resolver.grade_stats(resolver.SPEC['runes']['golem'], 3)['armor'])
+        self.assertAlmostEqual(g['hp'], 90.0 - (1.0 - skin))
+        self.assertAlmostEqual(w.stats['golem.prevented'], skin)
 
     def test_frozen_stunned_dead_leaked(self):
         for field, value in [('frozen_until', 1), ('stun_until', 1), ('alive', False), ('leaked', True)]:
@@ -53,10 +55,11 @@ class GolemDefenseTests(unittest.TestCase):
         self.assertFalse(w.enemies[1].has('poison'))
         self.assertEqual(w.stats['golem.defense_trigger'], 1)
         defense.step(w, g, .1, 0)
-        self.assertEqual(w.stats['golem.defense_trigger'], 1)
+        # vNext: no off-carrier cooldown; the next event triggers again
+        self.assertEqual(w.stats['golem.defense_trigger'], 2)
         w.t = 2.01
         defense.step(w, g, .1, 0)
-        self.assertEqual(w.stats['golem.defense_trigger'], 2)
+        self.assertEqual(w.stats['golem.defense_trigger'], 3)
         w.tick_statuses(w.enemies[0], 1)
         self.assertTrue(w.enemies[0].has('slow'))
 
@@ -78,10 +81,12 @@ class GolemDefenseTests(unittest.TestCase):
         self.assertEqual(w.stats['golem.death'], 1)
 
     def test_mini_hp_armor_reaction_and_death(self):
-        w = sim.World(['fire3{fire_hit:[golem3{stone_skin:[poison2]}]}'], count=1, hp=1000000)
+        # V4 (K-V4-09): Mode C prepares a Golem carrying its Stone Skin graft; Mode B (G1) summons it intact.
+        recipe = 'fire3{fire_hit:[golem3=(golem3{stone_skin:[poison2]}):golem_punch]}'
+        w = sim.World([recipe], count=1, hp=1000000)
         e = w.enemies[0]
         o = next(o for o in w.towers[0].c.ops if o.family == 'SummonGolem')
-        w.spawn_mini(o, e, e.x, sim.Ctx(0, {'left': sim.BUD['applications_per_root_event']}, tower=0))
+        w.spawn_mini(o, e, e.x, sim.Ctx(0, {'left': sim.UNLIMITED}, tower=0))
         m = w.minis[0]
         self.assertEqual(m['hp'], o.params['hp'])
         self.assertEqual(len(m['incoming']), 1)
@@ -93,20 +98,24 @@ class GolemDefenseTests(unittest.TestCase):
         self.assertNotIn(m, w.minis)
         self.assertFalse(m['alive'])
 
-    def test_picked_punch_omits_stone_skin(self):
+    def test_picked_punch_is_mode_b_with_native_stone_skin(self):
+        # V4 (K-V4-09): picking G1 golem_punch is Mode B (NATIVE_ATTACK), so Golem G3 brings its open G1-G3 kit including Stone Skin.
         c = resolver.compile_recipe('fire3{fire_hit:[golem3:golem_punch]}')
         o = next(o for o in c.ops if o.family == 'SummonGolem')
-        self.assertEqual(o.slots['incoming'], [])
+        self.assertEqual(len(o.slots.get('incoming', [])), 1)
+        self.assertEqual(o.slots['incoming'][0].family, 'ModifyIncomingDamage')
 
     def test_same_node_icd_shared_between_two_golems(self):
         w, t, g = self.fixture('golem3{stone_skin:[poison2]}')
         other = copy.copy(g)
         defense.step(w, g, .1, 0)
         defense.step(w, other, .1, 0)
-        self.assertEqual(w.stats['golem.defense_trigger'], 1)
+        # vNext: no node cooldown on reactions
+        self.assertEqual(w.stats['golem.defense_trigger'], 2)
 
     def test_wave_table_map_scaling_and_proportional_durability(self):
         spec = resolver.SPEC
+        skin = float(resolver.grade_stats(spec['runes']['golem'], 3)['armor'])
         for wave in [1, 5, 13, 23, 30]:
             for map_index in [1, 2, 3]:
                 with self.subTest(wave=wave, map_index=map_index):
@@ -114,17 +123,17 @@ class GolemDefenseTests(unittest.TestCase):
                     scale = defense.hp_scale(spec, wave, map_index)
                     self.assertAlmostEqual(g['hp'], 90 * scale)
                     defense.step(w, g, 1, 0)
-                    self.assertAlmostEqual(g['hp'] / g['max_hp'], 1 - .9 / 90)
+                    self.assertAlmostEqual(g['hp'] / g['max_hp'], 1 - (1.0 - skin) / 90)
         self.assertEqual(defense.hp_scale(spec), 1)
         self.assertGreater(defense.hp_scale(spec, 23, 2), defense.hp_scale(spec, 23, 1))
 
     def test_defense_carrier_minimum_icd_covers_fields(self):
         c = resolver.compile_recipe('golem3{stone_skin:[fire3:fire_trail]}')
         field = next(o for o in resolver._walk(c.ops) if o.family == 'CreateGroundField')
-        self.assertEqual(field.params['off_carrier'], 2.0)
+        self.assertNotIn('off_carrier', field.params)
         c = resolver.compile_recipe('ice3{freeze:[fire3:fire_trail]}')
         field = next(o for o in resolver._walk(c.ops) if o.family == 'CreateGroundField')
-        self.assertEqual(field.params['off_carrier'], .25)
+        self.assertNotIn('off_carrier', field.params)
 
     def test_finite_lifetime_without_contact(self):
         w, t, g = self.fixture()

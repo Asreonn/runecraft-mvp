@@ -78,7 +78,8 @@ func run(g, t) -> void:
 		if not frag.is_empty():
 			var fragment_op := _effect(frag, "SpawnFragments")
 			var native_fragment: Dictionary = g.rl.walk(g.rl.compile_recipe("meteor3").ops).filter(func(op): return op.family == "SpawnFragments")[0]
-			var actual_share := _share(g.rl, float(fragment_op.params.frac), lang)
+			# vNext: the shown share is the fraction x the node's pressure multiplier (one normalization, compiled)
+			var actual_share := _share(g.rl, float(fragment_op.params.frac) * float(fragment_op.params.get("scale", 1.0)), lang)
 			var native_share := _share(g.rl, float(native_fragment.params.frac), lang)
 			var donor_text := plain(RV.describe(g, frag))
 			t.check(donor_text.contains(actual_share) and (actual_share == native_share or not donor_text.contains(native_share)), "%s graft detail has only the actual fragment share" % lang)
@@ -87,9 +88,9 @@ func run(g, t) -> void:
 			t.check(ability_text.contains(actual_share) and (actual_share == native_share or not ability_text.contains(native_share)), "%s nested ability detail keeps actual fragment share" % lang)
 			var chill := _find(frag, "ice2:chill", g.rl)
 			var slow := _effect(chill, "ApplyStatus", "slow")
-			t.check(branch.contains(g.rl.op_text(slow)) and branch.contains("No Freeze" if lang == "en" else "Donma yok"), "%s saved branch explicitly slows by actual amount/duration, does not freeze" % lang)
-			var cooldown: String = g.rl._f(float(fragment_op.params.off_carrier)) + (" s" if lang == "en" else " sn")
-			t.check(branch.contains("not called" if lang == "en" else "çağrılmaz") and branch.contains(cooldown), "%s chosen fragments exclude meteor and expose actual cooldown" % lang)
+			t.check(branch.contains(g.rl.op_text(slow)) and branch.contains(("No %s" if lang == "en" else "%s yok") % g.rl.ability_name("ice", "freeze")), "%s saved branch explicitly slows by actual amount/duration, does not freeze" % lang)
+			# vNext: no carrier cooldown exists any more; the branch states its trigger pressure instead.
+			t.check(branch.contains("not included" if lang == "en" else "dahil değil") and branch.contains("6 s" if lang == "en" else "6 sn"), "%s chosen fragments exclude meteor and expose the trigger pressure" % lang)
 		g.craft.base = saved
 		g.craft.pending = {}
 		g.hud.table.rebuild()

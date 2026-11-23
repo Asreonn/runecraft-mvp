@@ -1,0 +1,302 @@
+[
+ [
+  "A fire1+strike",
+  "fire1{fire_hit:[meteor2:meteor_strike]}",
+  "A"
+ ],
+ [
+  "A burn+strike",
+  "fire2{burn:[meteor3:meteor_strike]}",
+  "A"
+ ],
+ [
+  "A ice+strike",
+  "ice3{ice_hit:[meteor3:meteor_strike]}",
+  "A"
+ ],
+ [
+  "A stone+shower",
+  "stone3{stone_hit:[meteor2:meteor_area]}",
+  "A"
+ ],
+ [
+  "A chain+ring",
+  "electric3{chain:[meteor4:aftershock]}",
+  "A"
+ ],
+ [
+  "A beam+shards",
+  "light3{light_beam:[stone3:fragments]}",
+  "A"
+ ],
+ [
+  "A burn+shards",
+  "fire2{burn:[stone3:fragments]}",
+  "A"
+ ],
+ [
+  "A chain+push",
+  "electric2{chain:[water3:push]}",
+  "A"
+ ],
+ [
+  "B burn5+strike",
+  "fire4{burn:[meteor5:meteor_strike]}",
+  "B"
+ ],
+ [
+  "B chain+shower",
+  "electric4{chain:[meteor5:meteor_shower]}",
+  "B"
+ ],
+ [
+  "B stonehit+shower",
+  "stone5{stone_hit:[meteor5:meteor_shower]}",
+  "B"
+ ],
+ [
+  "B poison+shower",
+  "poison5{poison_tick:[meteor5:meteor_shower]}",
+  "B"
+ ],
+ [
+  "B ice+shrapnel",
+  "ice5{ice_hit:[meteor5:meteor_fragments]}",
+  "B"
+ ],
+ [
+  "B beam+strike deep",
+  "light5{light_beam:[meteor4:meteor_strike{meteor_strike:[stone5:fragments]}]}",
+  "B"
+ ],
+ [
+  "B deep shower",
+  "fire4{burn:[poison4:toxic_stack{toxic_stack:[meteor5:meteor_shower]}]}",
+  "B"
+ ],
+ [
+  "B chain+wave",
+  "electric4{chain:[water5:wave]}",
+  "B"
+ ],
+ [
+  "B deep stone line",
+  "electric4{chain:[stone4:fracture_line{fracture_line:[water5:wave]}]}",
+  "B"
+ ],
+ [
+  "B deep strike",
+  "electric4{chain:[meteor3:meteor_fragments{meteor_fragments:[meteor4:meteor_strike]}]}",
+  "B"
+ ],
+ [
+  "B deep3 shower",
+  "fire3{burn:[ice3:freeze{freeze:[electric3:chain{chain:[meteor5:meteor_shower]}]}]}",
+  "B"
+ ],
+ [
+  "s2a_burn_bounce",
+  "electric3{chain:[fire2:burn]}",
+  "A"
+ ],
+ [
+  "s2a_chain_bleed",
+  "electric3{chain:[blood2:bleed]}",
+  "A"
+ ],
+ [
+  "s2a_frags_poison",
+  "stone3{fragments:[poison3:poison_tick]}",
+  "A"
+ ],
+ [
+  "s2a_pierce_burn",
+  "light3{pierce:[fire2:burn]}",
+  "A"
+ ],
+ [
+  "s2a_trail_poison",
+  "fire3{fire_trail:[poison2:poison_tick]}",
+  "A"
+ ],
+ [
+  "s2a_bleed_toxic",
+  "blood2{bleed:[poison3:toxic_stack]}",
+  "A"
+ ],
+ [
+  "s2a_push_bleed",
+  "water3{push:[blood3:bleed]}",
+  "A"
+ ],
+ [
+  "s2a_poison_trail",
+  "poison3{poison_tick:[fire3:fire_trail]}",
+  "A"
+ ],
+ [
+  "s2a_hit_pierce",
+  "fire3{fire_hit:[light3:pierce]}",
+  "A"
+ ],
+ [
+  "s2a_deep_bleed",
+  "ice3{freeze:[electric2:chain{chain:[blood2:bleed]}]}",
+  "A"
+ ],
+ [
+  "s2b_prism_burn",
+  "light4{prism:[fire4:ember_splash]}",
+  "B"
+ ],
+ [
+  "s2b_bleed_contagion",
+  "blood4{bleed:[poison4:contagion]}",
+  "B"
+ ],
+ [
+  "s2b_poison_ember",
+  "poison4{poison_tick:[fire4:ember_splash]}",
+  "B"
+ ],
+ [
+  "s2b_poison_rupture",
+  "poison4{poison_tick:[blood4:rupture]}",
+  "B"
+ ],
+ [
+  "s2b_burn_intensity",
+  "fire4{burn:[blood4:intensity]}",
+  "B"
+ ],
+ [
+  "s2b_chain_prism",
+  "electric4{chain:[light4:prism]}",
+  "B"
+ ],
+ [
+  "s2b_burn_fork",
+  "fire4{burn:[electric5:fork_arc]}",
+  "B"
+ ],
+ [
+  "s2b_burn_overload",
+  "fire4{burn:[electric4:overload]}",
+  "B"
+ ],
+ [
+  "s2b_link_chain",
+  "electric4{chain:[blood5:arterial_link]}",
+  "B"
+ ],
+ [
+  "s2b_freeze_heat",
+  "ice4{freeze:[fire5:heat_wave]}",
+  "B"
+ ],
+ [
+  "s2b_deep_plague",
+  "fire3{burn:[poison3:poison_tick{poison_tick:[electric3:chain]}]}",
+  "B"
+ ],
+ [
+  "s2b_deep_burn_chain",
+  "fire3{burn:[ice3:freeze{freeze:[electric3:chain{chain:[fire4:ember_splash]}]}]}",
+  "B"
+ ],
+ [
+  "A d1 volcano/burn",
+  "fire3{burn:[volcano3:lava_blob]}",
+  "A"
+ ],
+ [
+  "A d1 volcano/electric",
+  "electric3{chain:[volcano3:lava_blob]}",
+  "A"
+ ],
+ [
+  "A d1 volcano/beam",
+  "light3{light_beam:[volcano3:lava_blob]}",
+  "A"
+ ],
+ [
+  "A d1 freeze/tick",
+  "poison3{poison_tick:[ice3:freeze]}",
+  "A"
+ ],
+ [
+  "A d1 hive/stone",
+  "stone3{stone_hit:[hive3:beetle_bite]}",
+  "A"
+ ],
+ [
+  "A d1 hive/burn",
+  "fire3{burn:[hive3:beetle_bite]}",
+  "A"
+ ],
+ [
+  "A d1 golem/chill",
+  "ice3{chill:[golem3:golem_punch]}",
+  "A"
+ ],
+ [
+  "A d2 volcano/burn",
+  "fire3{burn:[ice3:freeze{freeze:[volcano3:lava_blob]}]}",
+  "A"
+ ],
+ [
+  "A d2 golem/tick",
+  "poison3{poison_tick:[ice3:freeze{freeze:[golem3:golem_punch]}]}",
+  "A"
+ ],
+ [
+  "B d1 pool/burn",
+  "fire5{burn:[volcano4:lava_pool]}",
+  "B"
+ ],
+ [
+  "B d2 pool/burn",
+  "fire5{burn:[ice3:freeze{freeze:[volcano4:lava_pool]}]}",
+  "B"
+ ],
+ [
+  "B d3 volcano G4",
+  "fire5{burn:[ice4:freeze{freeze:[electric4:chain{chain:[volcano4:lava_blob]}]}]}",
+  "B"
+ ],
+ [
+  "B d1 golem/chain",
+  "electric5{chain:[golem4:golem_punch]}",
+  "B"
+ ],
+ [
+  "B d2 golem/chain",
+  "electric5{chain:[ice3:freeze{freeze:[golem4:golem_punch]}]}",
+  "B"
+ ],
+ [
+  "B d1 shards/pierce",
+  "light5{pierce:[ice4:ice_shards]}",
+  "B"
+ ],
+ [
+  "B d1 relay/tick",
+  "poison5{poison_tick:[hive4:swarm_relay]}",
+  "B"
+ ],
+ [
+  "B d1 slam/golem",
+  "golem5{golem_punch:[golem4:ground_slam]}",
+  "B"
+ ],
+ [
+  "B d3 golem G4",
+  "fire5{burn:[ice4:freeze{freeze:[electric4:chain{chain:[golem4:golem_punch]}]}]}",
+  "B"
+ ],
+ [
+  "B d3 golem elec",
+  "electric4{chain:[ice3:freeze{freeze:[electric3:chain{chain:[golem4:golem_punch]}]}]}",
+  "B"
+ ]
+]
