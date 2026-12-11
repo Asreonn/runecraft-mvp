@@ -1,0 +1,49 @@
+{
+ "id": "component.hudv3.beads",
+ "kind": "component",
+ "version": "1.0.0",
+ "size": {
+  "w": 76,
+  "h": 76
+ },
+ "params": {
+  "count": {
+   "type": "integer",
+   "default": 3
+  }
+ },
+ "layers": [
+  {
+   "ref": "decoration.beads.grade",
+   "params": {
+    "w": 76,
+    "h": 76,
+    "count": "$param.count"
+   }
+  }
+ ],
+ "states": {
+  "default": {}
+ },
+ "stretch": {
+  "mode": "layout"
+ },
+ "layout": {
+  "resize": "fixed",
+  "adaptation": [
+   "reallocate",
+   "relayout",
+   "reflow",
+   "compact",
+   "scroll",
+   "bounded_scale"
+  ],
+  "minimum_scale": 0.85,
+  "preview_bleed": [
+   4,
+   4,
+   4,
+   4
+  ]
+ }
+}

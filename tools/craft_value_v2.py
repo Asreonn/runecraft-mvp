@@ -9,6 +9,7 @@ import math
 from pathlib import Path
 import sys
 from balance_combat import run_probe, write_csv, project_output
+from craft_target import tower_stones
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'rules/python'))
@@ -107,8 +108,7 @@ def manifest(budgets, mixes=('native',), rarities=('common','realistic'), models
             builds=[layout(*form,recipe_set) for form in FORMS]
             for b in builds:
                 b['quote_mana'],b['quote_sinks']=quote(b['recipes'])
-                shop=SPEC['economy']['shop']
-                b['quote_stones']=sum(rounded(shop['tower_cost_base']*min(shop['tower_cost_growth']**i,shop['tower_price_max_mult'])) for i in range(b['towers']))
+                b['quote_stones']=tower_stones(b['towers'])
             for mix in mixes:
                 for rarity in rarities:
                     for model in models:

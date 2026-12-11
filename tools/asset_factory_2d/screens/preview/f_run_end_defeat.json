@@ -1,0 +1,207 @@
+{
+  "id": "screen.preview.f_run_end_defeat",
+  "kind": "screen",
+  "version": "1.0.0",
+  "size": {"w": 1920, "h": 1080},
+  "layers": [
+    {"type": "rect", "x": 0, "y": 0, "w": 1920, "h": 1080, "fill": "@craft.geometry.black"},
+    {
+      "type": "image",
+      "src": "tools/asset_factory_2d/screens/preview/backdrops/bg_clean.png",
+      "fit": "none",
+      "x": -144,
+      "y": -161,
+      "w": 2208,
+      "h": 1242
+    },
+    {"type": "rect", "x": 0, "y": 0, "w": 1920, "h": 1080, "fill": "@batch_e.paint.scrim_40"},
+    {
+      "ref": "component.panel.modal",
+      "params": {"w": 820, "h": 704, "origin": [550, 196]},
+      "variant": {"surface": "reference_e"},
+      "transform": {"translate": [550, 196]}
+    },
+    {
+      "ref": "component.lintel.defeat",
+      "params": {
+        "w": {"$calc": ["+", {"$text_width": ["The Castle Fell", "@batch_e.type.title_40"]}, 120]},
+        "title": "The Castle Fell",
+        "title_size": 40
+      },
+      "transform": {
+        "translate": [
+          {
+            "$calc": [
+              "-",
+              960,
+              {
+                "$calc": ["/", {"$calc": ["+", {"$text_width": ["The Castle Fell", "@batch_e.type.title_40"]}, 120]}, 2]
+              }
+            ]
+          },
+          156
+        ]
+      }
+    },
+    {
+      "ref": "component.chip.label",
+      "params": {
+        "label": "Map 1 · Wave 25",
+        "w": {"$calc": ["+", {"$text_width": ["Map 1 · Wave 25", "@batch_e.type.sans_17_900"]}, 40]}
+      },
+      "transform": {
+        "translate": [
+          {
+            "$calc": [
+              "-",
+              960,
+              {
+                "$calc": ["/", {"$calc": ["+", {"$text_width": ["Map 1 · Wave 25", "@batch_e.type.sans_17_900"]}, 40]}, 2]
+              }
+            ]
+          },
+          240
+        ]
+      }
+    },
+    {
+      "ref": "component.section_header.carved",
+      "params": {"w": 776, "title": "Holy Rune Pieces"},
+      "variant": {"surface": "reference_e"},
+      "transform": {"translate": [572, 299]}
+    },
+    {
+      "type": "rect",
+      "x": 576,
+      "y": 348,
+      "w": 112,
+      "h": 112,
+      "fill": {
+        "type": "linear",
+        "from": [0, 0],
+        "to": [0, 1],
+        "stops": [
+          {"position": 0, "color": "@batch_e.palette.gold_50"},
+          {"position": 0.5, "color": "@batch_e.palette.gold_200"},
+          {"position": 1, "color": "@batch_e.palette.gold_300"}
+        ]
+      },
+      "corner": {"chamfer": 32},
+      "stroke": {"color": "@batch_e.palette.ink_900", "width": 2.2}
+    },
+    {
+      "type": "rect",
+      "x": 583,
+      "y": 355,
+      "w": 98,
+      "h": 98,
+      "fill": "@batch_e.palette.night_800",
+      "corner": {"chamfer": 28},
+      "stroke": {"color": "@batch_e.palette.gold_500", "width": 1.3}
+    },
+    {
+      "type": "circle",
+      "cx": 632,
+      "cy": 404,
+      "r": 44,
+      "fill": {
+        "type": "radial",
+        "stops": [
+          {"position": 0, "color": "@batch_e.palette.gold_200", "opacity": 0.32},
+          {"position": 1, "color": "@batch_e.palette.gold_200", "opacity": 0}
+        ]
+      }
+    },
+    {"type": "image", "src": "assets/ui/rune/resource__icon__krp-64.png", "x": 596, "y": 366, "w": 72, "h": 72},
+    {
+      "type": "text",
+      "text": "+14",
+      "x": 712,
+      "y": 418,
+      "typography": "@batch_e.type.sans_54_900",
+      "fill": "@batch_e.palette.gold_200",
+      "align": "start"
+    },
+    {
+      "ref": "component.row.stat",
+      "params": {"w": 436, "label": "Camp bosses", "value": "+6", "value_color": "@batch_e.palette.gold_200", "has_icon": false},
+      "variant": {"surface": "narrow"},
+      "transform": {"translate": [912, 350]}
+    },
+    {
+      "ref": "component.row.stat",
+      "params": {"w": 436, "label": "Structures", "value": "+5", "value_color": "@batch_e.palette.gold_200", "has_icon": false},
+      "variant": {"surface": "narrow"},
+      "transform": {"translate": [912, 380]}
+    },
+    {
+      "ref": "component.row.stat",
+      "params": {"w": 436, "label": "Waves", "value": "+3", "value_color": "@batch_e.palette.gold_200", "has_icon": false},
+      "variant": {"surface": "narrow"},
+      "transform": {"translate": [912, 410]}
+    },
+    {
+      "type": "line",
+      "x1": 912,
+      "y1": 450,
+      "x2": 1348,
+      "y2": 450,
+      "stroke": {"color": "@batch_e.palette.night_450", "width": 1.2}
+    },
+    {
+      "ref": "component.row.stat",
+      "params": {"w": 436, "label": "Spendable", "value": "128", "value_color": "@batch_e.palette.bone_50", "has_icon": true},
+      "variant": {"surface": "wide"},
+      "transform": {"translate": [912, 458]}
+    },
+    {
+      "ref": "component.section_header.carved",
+      "params": {"w": 776, "title": "Camp bosses"},
+      "variant": {"surface": "reference_e"},
+      "transform": {"translate": [572, 499]}
+    },
+    {
+      "ref": "component.portrait.boss",
+      "params": {"label": "Camp 1"},
+      "state": "defeated",
+      "transform": {"translate": [582, 556]}
+    },
+    {
+      "ref": "component.portrait.boss",
+      "params": {"label": "Camp 2"},
+      "state": "defeated",
+      "transform": {"translate": [706, 556]}
+    },
+    {
+      "ref": "component.portrait.boss",
+      "params": {"label": "Camp 3"},
+      "state": "undefeated",
+      "transform": {"translate": [830, 556]}
+    },
+    {
+      "ref": "component.section_header.carved",
+      "params": {"w": 776, "title": "Experience"},
+      "variant": {"surface": "reference_e"},
+      "transform": {"translate": [572, 685]}
+    },
+    {"ref": "component.xp.block", "params": {"w": 772}, "state": "normal", "transform": {"translate": [576, 732]}},
+    {
+      "ref": "component.button.secondary",
+      "params": {"w": 230, "h": 48, "label": "Main menu"},
+      "variant": {"surface": "reference_e"},
+      "transform": {"translate": [593, 828]}
+    },
+    {
+      "ref": "component.button.secondary",
+      "params": {"w": 230, "h": 48, "label": "New run"},
+      "variant": {"surface": "reference_e"},
+      "transform": {"translate": [845, 828]}
+    },
+    {
+      "ref": "component.button.primary",
+      "params": {"w": 230, "h": 48, "label": "Play again"},
+      "variant": {"surface": "reference_e"},
+      "transform": {"translate": [1097, 828]}
+    }
+  ]
+}

@@ -1,0 +1,272 @@
+{
+  "id": "primitive.material.goldmetal",
+  "kind": "primitive",
+  "version": "1.0.0",
+  "params": {
+    "w": {
+      "type": "number",
+      "default": 200
+    },
+    "h": {
+      "type": "number",
+      "default": 44
+    },
+    "corner": {
+      "type": "number",
+      "default": "@corner.button"
+    },
+    "border": {
+      "type": "color",
+      "default": "@color.ink.900"
+    }
+  },
+  "size": {
+    "w": "$param.w",
+    "h": "$param.h"
+  },
+  "layers": [
+    {
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": {
+        "$calc": [
+          "-",
+          "$param.w",
+          0
+        ]
+      },
+      "h": {
+        "$calc": [
+          "-",
+          "$param.h",
+          0
+        ]
+      },
+      "corner": {
+        "chamfer": {
+          "$calc": [
+            "max",
+            0,
+            {
+              "$calc": [
+                "-",
+                "$param.corner",
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "fill": {
+        "type": "linear",
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          {
+            "position": 0,
+            "color": "@material.goldmetal.top"
+          },
+          {
+            "position": 0.5,
+            "color": "@material.goldmetal.mid"
+          },
+          {
+            "position": 1,
+            "color": "@material.goldmetal.bottom"
+          }
+        ]
+      },
+      "stroke": {
+        "color": "$param.border",
+        "width": 2,
+        "align": "inside"
+      }
+    },
+    {
+      "type": "rect",
+      "x": 4,
+      "y": 4,
+      "w": {
+        "$calc": [
+          "-",
+          "$param.w",
+          8
+        ]
+      },
+      "h": {
+        "$calc": [
+          "-",
+          "$param.h",
+          8
+        ]
+      },
+      "corner": {
+        "chamfer": {
+          "$calc": [
+            "max",
+            0,
+            {
+              "$calc": [
+                "-",
+                "$param.corner",
+                2
+              ]
+            }
+          ]
+        }
+      },
+      "fill": "none",
+      "stroke": {
+        "color": "@material.goldmetal.inlay",
+        "width": 1.2,
+        "align": "inside"
+      }
+    },
+    {
+      "type": "regular_polygon",
+      "n": 4,
+      "cx": 14,
+      "cy": {
+        "$calc": [
+          "/",
+          "$param.h",
+          2
+        ]
+      },
+      "r": 4,
+      "fill": "@material.goldmetal.inlay"
+    },
+    {
+      "type": "regular_polygon",
+      "n": 4,
+      "cx": {
+        "$calc": [
+          "-",
+          "$param.w",
+          14
+        ]
+      },
+      "cy": {
+        "$calc": [
+          "/",
+          "$param.h",
+          2
+        ]
+      },
+      "r": 4,
+      "fill": "@material.goldmetal.inlay"
+    }
+  ],
+  "exceptions": [
+    {
+      "rule": "R_LAYER",
+      "path": "/params/border/default",
+      "reason": "Canonical F2 material geometry and palette source; reusable factory primitive or ornament, not a screen override."
+    },
+    {
+      "rule": "R_LAYER",
+      "path": "/params/corner/default",
+      "reason": "Canonical F2 material geometry and palette source; reusable factory primitive or ornament, not a screen override."
+    }
+  ],
+  "variants": {
+    "surface": {
+      "default": {},
+      "orbit": {
+        "params": {
+          "disabled": {"type": "boolean", "default": false},
+          "shade": {"type": "number", "default": 0},
+          "shine": {"type": "number", "default": 0}
+        },
+        "layers": [
+          {
+            "type": "rect",
+            "x": 0,
+            "y": 0,
+            "w": "$param.w",
+            "h": "$param.h",
+            "corner": {"chamfer": "$param.corner"},
+            "fill": {
+              "$if": [
+                "$param.disabled",
+                "@craft.geometry.stone_edge",
+                {
+                  "type": "linear",
+                  "from": [0, 0],
+                  "to": [0, 1],
+                  "stops": [
+                    {"position": 0, "color": "@material.goldmetal.top"},
+                    {"position": 0.5, "color": "@material.goldmetal.mid"},
+                    {"position": 1, "color": "@material.goldmetal.bottom"}
+                  ]
+                }
+              ]
+            },
+            "stroke": {"color": "$param.border", "width": 2}
+          },
+          {
+            "type": "rect",
+            "x": 0,
+            "y": 0,
+            "w": "$param.w",
+            "h": "$param.h",
+            "corner": {"chamfer": "$param.corner"},
+            "fill": "@craft.geometry.black",
+            "opacity": "$param.shade"
+          },
+          {
+            "type": "rect",
+            "x": 0,
+            "y": 0,
+            "w": "$param.w",
+            "h": "$param.h",
+            "corner": {"chamfer": "$param.corner"},
+            "fill": "@craft.geometry.white",
+            "opacity": "$param.shine"
+          },
+          {
+            "type": "rect",
+            "x": 4,
+            "y": 4,
+            "w": {"$calc": ["-", "$param.w", 8]},
+            "h": {"$calc": ["-", "$param.h", 8]},
+            "corner": {"chamfer": 5},
+            "fill": "none",
+            "stroke": {"color": "@material.goldmetal.inlay", "width": "@craft.geometry.button_well_edge"}
+          }
+        ]
+      },
+      "reference_e": {
+        "layers": [
+          {
+            "type": "rect",
+            "x": 0,
+            "y": 0,
+            "w": "$param.w",
+            "h": "$param.h",
+            "fill": {
+              "type": "linear",
+              "from": [0, 0],
+              "to": [0, 1],
+              "stops": [
+                {"position": 0, "color": "@batch_e.palette.gold_50"},
+                {"position": 0.5, "color": "@batch_e.palette.gold_200"},
+                {"position": 1, "color": "@batch_e.palette.gold_300"}
+              ]
+            },
+            "corner": {"chamfer": "$param.corner"},
+            "stroke": {"color": "$param.border", "width": "$param.edge_width"}
+          }
+        ],
+        "params": {"edge_width": {"type": "number", "default": 2}}
+      }
+    }
+  }
+}

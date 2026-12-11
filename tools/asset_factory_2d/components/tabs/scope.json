@@ -1,0 +1,117 @@
+{
+  "id": "component.tabs.scope",
+  "kind": "component",
+  "version": "1.0.0",
+  "size": {
+    "w": "@batch_d.size.scope.w",
+    "h": "@batch_d.size.scope.h",
+    "min": ["@batch_d.size.scope.w", "@batch_d.size.scope.h"],
+    "max": ["@batch_d.size.scope.w", "@batch_d.size.scope.h"]
+  },
+  "params": {
+    "origin": {"type": "array", "default": [0, 0]},
+    "active": {"type": "integer", "default": 0},
+    "wave_label": {"type": "string", "default": "This wave"},
+    "total_label": {"type": "string", "default": "Total"}
+  },
+  "layers": [
+    {
+      "ref": "primitive.material.lightstone",
+      "params": {
+        "w": 120,
+        "h": 36,
+        "corner": 7,
+        "drop_shadow": false,
+        "origin_x": {"$calc": ["+", {"$at": ["$param.origin", 0]}, 0]},
+        "origin_y": {"$calc": ["+", {"$at": ["$param.origin", 1]}, 0]}
+      },
+      "transform": {"translate": [0, 0]},
+      "variant": {"surface": "reference_c"},
+      "visible": {"$eq": ["$param.active", 0]}
+    },
+    {
+      "type": "text",
+      "text": "$param.wave_label",
+      "x": 60,
+      "y": 24,
+      "typography": "@batch_d.type.active_tab",
+      "fill": "@batch_c.palette.ink_800",
+      "align": "middle",
+      "visible": {"$eq": ["$param.active", 0]}
+    },
+    {
+      "type": "rect",
+      "x": 0,
+      "y": 3,
+      "w": 120,
+      "h": 33,
+      "fill": "@batch_c.palette.night_800",
+      "corner": {"chamfer": 7},
+      "stroke": {"color": "@batch_c.palette.ink_900", "width": 1.6},
+      "visible": {"$eq": [{"$eq": ["$param.active", 0]}, false]}
+    },
+    {
+      "type": "text",
+      "text": "$param.wave_label",
+      "x": 60,
+      "y": 25,
+      "typography": "@batch_d.type.caption",
+      "fill": "@color.text.secondary",
+      "align": "middle",
+      "visible": {"$eq": [{"$eq": ["$param.active", 0]}, false]}
+    },
+    {
+      "ref": "primitive.material.lightstone",
+      "params": {
+        "w": 120,
+        "h": 36,
+        "corner": 7,
+        "drop_shadow": false,
+        "origin_x": {"$calc": ["+", {"$at": ["$param.origin", 0]}, 124]},
+        "origin_y": {"$calc": ["+", {"$at": ["$param.origin", 1]}, 0]}
+      },
+      "transform": {"translate": [124, 0]},
+      "variant": {"surface": "reference_c"},
+      "visible": {"$eq": ["$param.active", 1]}
+    },
+    {
+      "type": "text",
+      "text": "$param.total_label",
+      "x": 184,
+      "y": 24,
+      "typography": "@batch_d.type.active_tab",
+      "fill": "@batch_c.palette.ink_800",
+      "align": "middle",
+      "visible": {"$eq": ["$param.active", 1]}
+    },
+    {
+      "type": "rect",
+      "x": 124,
+      "y": 3,
+      "w": 120,
+      "h": 33,
+      "fill": "@batch_c.palette.night_800",
+      "corner": {"chamfer": 7},
+      "stroke": {"color": "@batch_c.palette.ink_900", "width": 1.6},
+      "visible": {"$eq": [{"$eq": ["$param.active", 1]}, false]}
+    },
+    {
+      "type": "text",
+      "text": "$param.total_label",
+      "x": 184,
+      "y": 25,
+      "typography": "@batch_d.type.caption",
+      "fill": "@color.text.secondary",
+      "align": "middle",
+      "visible": {"$eq": [{"$eq": ["$param.active", 1]}, false]}
+    }
+  ],
+  "states": {"default": {}, "total": {"params": {"active": {"type": "integer", "default": 1}}}},
+  "stretch": {"mode": "layout"},
+  "layout": {
+    "resize": "fixed",
+    "adaptation": ["reallocate", "relayout", "reflow", "compact", "scroll", "bounded_scale"],
+    "minimum_scale": 0.85,
+    "preview_bleed": [2, 2, 2, 2]
+  }
+}

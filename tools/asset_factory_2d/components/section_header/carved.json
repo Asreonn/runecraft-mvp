@@ -1,0 +1,241 @@
+{
+ "id": "component.section_header.carved",
+ "kind": "component",
+ "version": "1.0.0",
+ "params": {
+  "w": {
+   "type": "number",
+   "default": 392
+  },
+  "h": {
+   "type": "number",
+   "default": 34
+  },
+  "title": {
+   "type": "string",
+   "default": "Towers"
+  },
+  "label_w": {
+   "type": "number",
+   "default": 100
+  }
+ },
+ "size": {
+  "w": "$param.w",
+  "h": "$param.h",
+  "min": [
+   32,
+   24
+  ],
+  "max": [
+   4096,
+   4096
+  ]
+ },
+ "layers": [
+  {
+   "type": "text",
+   "text": "$param.title",
+   "x": 0,
+   "y": 25,
+   "typography": "@type.section",
+   "fill": "@color.text.primary",
+   "align": "left",
+   "content": true
+  },
+  {
+   "ref": "decoration.section_rule.carved",
+   "params": {
+    "length": {
+     "$calc": [
+      "-",
+      "$param.w",
+      "$param.label_w"
+     ]
+    }
+   },
+   "transform": {
+    "translate": [
+     "$param.label_w",
+     18
+    ]
+   }
+  }
+ ],
+ "layout": {
+  "resize": "reflow",
+  "adaptation": [
+   "reallocate",
+   "relayout",
+   "reflow",
+   "compact",
+   "scroll",
+   "bounded_scale"
+  ],
+  "minimum_scale": 0.85
+ },
+ "stretch": {
+  "mode": "nine_slice",
+  "margins": [
+   8,
+   8,
+   8,
+   8
+  ],
+  "content_margins": [
+   8,
+   8,
+   8,
+   8
+  ],
+  "center": "tile",
+  "edges": "tile"
+ },
+ "states": {
+  "default": {}
+ },
+ "variants": {
+  "surface": {
+   "default": {},
+   "orbit": {
+    "layers": [
+     {
+      "type": "text",
+      "text": "$param.title",
+      "x": 0,
+      "y": "@craft.geometry.panel_section_baseline",
+      "typography": "@type.section",
+      "fill": "@craft.geometry.bone_muted",
+      "align": "start",
+      "content": true
+     },
+     {
+      "type": "line",
+      "x1": "$param.label_w",
+      "y1": "@craft.geometry.panel_section_rule_y",
+      "x2": "$param.w",
+      "y2": "@craft.geometry.panel_section_rule_y",
+      "stroke": {
+       "color": "@craft.geometry.deep",
+       "width": 2
+      }
+     },
+     {
+      "type": "line",
+      "x1": "$param.label_w",
+      "y1": "@craft.geometry.panel_section_highlight_y",
+      "x2": "$param.w",
+      "y2": "@craft.geometry.panel_section_highlight_y",
+      "stroke": {
+       "color": "@craft.geometry.tab_inner",
+       "width": 1
+      }
+     },
+     {
+      "type": "path",
+      "d": "M0 -7 L0 7 M0 -2 L5 -6 M0 3 L-5 -1",
+      "fill": "none",
+      "stroke": {
+       "color": "@material.channel.line",
+       "width": 2
+      },
+      "transform": {
+       "translate": [
+        {
+         "$calc": [
+          "-",
+          "$param.w",
+          "@craft.geometry.panel_section_mark_x"
+         ]
+        },
+        "@craft.geometry.panel_section_rule_y"
+       ],
+       "scale": "@craft.geometry.panel_section_mark_scale"
+      },
+      "glow": {
+       "blur": "@craft.geometry.glyph_glow"
+      }
+     }
+    ]
+   },
+   "reference_e": {
+    "params": {
+     "label_w": {
+      "type": "number",
+      "default": {
+       "$calc": [
+        "+",
+        {
+         "$text_width": [
+          "$param.title",
+          "@batch_e.type.title_24"
+         ]
+        },
+        16
+       ]
+      }
+     }
+    },
+    "layers": [
+     {
+      "type": "text",
+      "text": "$param.title",
+      "x": 0,
+      "y": 25,
+      "typography": "@batch_e.type.title_24",
+      "fill": "@batch_e.palette.bone_100",
+      "align": "start",
+      "content": true
+     },
+     {
+      "type": "line",
+      "x1": "$param.label_w",
+      "y1": 18,
+      "x2": "$param.w",
+      "y2": 18,
+      "stroke": {
+       "color": "@batch_e.palette.night_900",
+       "width": 2
+      }
+     },
+     {
+      "type": "line",
+      "x1": "$param.label_w",
+      "y1": 19.5,
+      "x2": "$param.w",
+      "y2": 19.5,
+      "stroke": {
+       "color": "@batch_e.paint.stone_500_55",
+       "width": 1
+      }
+     },
+     {
+      "type": "path",
+      "d": "M0 -7 L0 7 M0 -2 L5 -6 M0 3 L-5 -1",
+      "fill": "none",
+      "stroke": {
+       "color": "@batch_e.palette.rune_cyan",
+       "width": 2
+      },
+      "glow": {
+       "blur": "@craft.geometry.glyph_glow"
+      },
+      "transform": {
+       "translate": [
+        {
+         "$calc": [
+          "-",
+          "$param.w",
+          6
+         ]
+        },
+        18
+       ],
+       "scale": 0.6
+      }
+     }
+    ]
+   }
+  }
+ }
+}

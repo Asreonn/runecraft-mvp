@@ -1,0 +1,955 @@
+{
+ "color": {
+  "$type": "color",
+  "surface": {
+   "primary": {
+    "$value": "{color.night.550}",
+    "$description": "panel body (FIELD)"
+   },
+   "secondary": {
+    "$value": "{color.night.450}",
+    "$description": "lit rows, hovered cells"
+   },
+   "inset": {
+    "$value": "{color.night.700}",
+    "$description": "wells, slot interiors"
+   },
+   "deep": {
+    "$value": "{color.night.800}",
+    "$description": "grooves, deepest recess"
+   },
+   "raised": {
+    "$value": "{color.night.400}",
+    "$description": "inner bevel of wells"
+   },
+   "overlay": {
+    "$value": "{color.alpha.scrim}",
+    "$description": "modal scrim (use sparingly: no screen dim on centre panels)"
+   }
+  },
+  "frame": {
+   "face": {
+    "$value": "{color.stone.300}"
+   }
+  },
+  "text": {
+   "primary": {
+    "$value": "{color.bone.100}"
+   },
+   "secondary": {
+    "$value": "{color.bone.300}"
+   },
+   "muted": {
+    "$value": "{color.bone.500}"
+   },
+   "disabled": {
+    "$value": "{color.bone.700}",
+    "$description": "on light stone"
+   },
+   "on_light": {
+    "$value": "{color.ink.800}",
+    "$description": "labels on stone/gold buttons"
+   },
+   "accent": {
+    "$value": "{color.gold.200}"
+   },
+   "risk": {
+    "$value": "{color.red.300}"
+   },
+   "mana": {
+    "$value": "{color.mana.300}"
+   },
+   "manastone": {
+    "$value": "{color.violet.200}"
+   },
+   "number": {
+    "$value": "{color.gold.200}",
+    "$description": "numbers inside rich descriptions (keyword_text)"
+   }
+  },
+  "border": {
+   "subtle": {
+    "$value": "{color.night.300}"
+   },
+   "strong": {
+    "$value": "{color.stone.300}"
+   },
+   "selected": {
+    "$value": "{color.bone.50}"
+   },
+   "focus": {
+    "$value": "{color.rune.cyan}"
+   },
+   "risk": {
+    "$value": "{color.red.700}"
+   }
+  },
+  "accent": {
+   "primary": {
+    "$value": "{color.gold.200}"
+   },
+   "rune": {
+    "$value": "{color.rune.cyan}"
+   },
+   "rune_hot": {
+    "$value": "{color.rune.cyan_hot}"
+   }
+  },
+  "action": {
+   "confirm": {
+    "$value": "{color.gold.200}"
+   },
+   "cancel": {
+    "$value": "{color.stone.300}"
+   },
+   "destructive": {
+    "$value": "{color.red.400}"
+   }
+  },
+  "state": {
+   "success": {
+    "$value": "{color.green.400}"
+   },
+   "warning": {
+    "$value": "{color.amber.400}",
+    "$description": "proposed"
+   },
+   "danger": {
+    "$value": "{color.red.400}"
+   },
+   "info": {
+    "$value": "{color.mana.400}"
+   },
+   "poor": {
+    "$value": "{color.red.900}"
+   }
+  },
+  "resource": {
+   "mana": {
+    "$value": "{color.mana.400}"
+   },
+   "manastone": {
+    "$value": "{color.violet.200}"
+   },
+   "gold": {
+    "$value": "{color.gold.200}"
+   }
+  },
+  "rarity": {
+   "common": {
+    "$value": "{color.gem.common}"
+   },
+   "uncommon": {
+    "$value": "{color.gem.uncommon}"
+   },
+   "rare": {
+    "$value": "{color.gem.rare}"
+   },
+   "epic": {
+    "$value": "{color.gem.epic}"
+   },
+   "legendary": {
+    "$value": "{color.gem.legendary}"
+   }
+  },
+  "grade": {
+   "bead": {
+    "$value": "{color.bone.50}"
+   },
+   "bead_bg": {
+    "$value": "{color.ink.900}"
+   },
+   "light": {
+    "g1": {
+     "$value": "{color.gem.common}",
+     "$description": "PROPOSED: replaces 4 divergent grade palettes (ui_fx GRADE_LIGHT, rune_view, rune_icon GRADE_VISUALS, bar FILL_COLORS)"
+    },
+    "g2": {
+     "$value": "{color.gem.uncommon}",
+     "$description": "PROPOSED: replaces 4 divergent grade palettes (ui_fx GRADE_LIGHT, rune_view, rune_icon GRADE_VISUALS, bar FILL_COLORS)"
+    },
+    "g3": {
+     "$value": "{color.gem.rare}",
+     "$description": "PROPOSED: replaces 4 divergent grade palettes (ui_fx GRADE_LIGHT, rune_view, rune_icon GRADE_VISUALS, bar FILL_COLORS)"
+    },
+    "g4": {
+     "$value": "{color.gem.epic}",
+     "$description": "PROPOSED: replaces 4 divergent grade palettes (ui_fx GRADE_LIGHT, rune_view, rune_icon GRADE_VISUALS, bar FILL_COLORS)"
+    },
+    "g5": {
+     "$value": "{color.gem.legendary}",
+     "$description": "PROPOSED: replaces 4 divergent grade palettes (ui_fx GRADE_LIGHT, rune_view, rune_icon GRADE_VISUALS, bar FILL_COLORS)"
+    }
+   }
+  },
+  "element": {
+   "fire": {
+    "$value": "{color.family.fire}"
+   },
+   "ice": {
+    "$value": "{color.family.ice}"
+   },
+   "electric": {
+    "$value": "{color.family.electric}"
+   },
+   "poison": {
+    "$value": "{color.family.poison}"
+   },
+   "water": {
+    "$value": "{color.family.water}"
+   },
+   "stone": {
+    "$value": "{color.family.stone}"
+   },
+   "light": {
+    "$value": "{color.family.light}"
+   },
+   "blood": {
+    "$value": "{color.family.blood}"
+   },
+   "meteor": {
+    "$value": "{color.family.meteor}"
+   },
+   "volcano": {
+    "$value": "{color.family.volcano}"
+   },
+   "golem": {
+    "$value": "{color.family.golem}"
+   },
+   "hive": {
+    "$value": "{color.family.hive}"
+   },
+   "mana": {
+    "$value": "{color.family.mana}"
+   },
+   "wind": {
+    "$value": "{color.family.wind}"
+   },
+   "lightning": {
+    "$value": "{color.family.electric}",
+    "$description": "alias: brief name for electric"
+   }
+  }
+ },
+ "space": {
+  "$type": "dimension",
+  "inset": {
+   "xs": {
+    "$value": "{space.4}"
+   },
+   "sm": {
+    "$value": "{space.8}"
+   },
+   "md": {
+    "$value": "{space.12}"
+   },
+   "lg": {
+    "$value": "{space.16}"
+   },
+   "xl": {
+    "$value": "{space.24}"
+   }
+  },
+  "gap": {
+   "xs": {
+    "$value": "{space.4}"
+   },
+   "sm": {
+    "$value": "{space.6}",
+    "$description": "slot grid gap"
+   },
+   "md": {
+    "$value": "{space.8}"
+   },
+   "lg": {
+    "$value": "{space.12}"
+   },
+   "xl": {
+    "$value": "{space.16}"
+   },
+   "section": {
+    "$value": "{space.20}"
+   }
+  },
+  "icon_text": {
+   "$value": "{space.6}"
+  },
+  "badge_inset": {
+   "$value": "{space.10}",
+   "$description": "badges stay ≥ 10 px inside a frame's inner edge (DECISIONS 27 Nov)"
+  },
+  "screen_edge": {
+   "$value": "{space.24}",
+   "$description": "ui/rune_ui.gd EDGE"
+  },
+  "screen_top": {
+   "$value": "{space.16}",
+   "$description": "ui/rune_ui.gd TOP"
+  },
+  "tooltip_offset": {
+   "$value": "{space.12}"
+  },
+  "panel_external": {
+   "$value": "{space.16}"
+  }
+ },
+ "type": {
+  "display": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{font.family.eczar}",
+    "fontWeight": "{font.weight.bold}",
+    "fontSize": "{font.size.54}",
+    "lineHeight": "{font.line_height.tight}",
+    "letterSpacing": "{font.tracking.none}"
+   },
+   "$description": "run end / title screen",
+   "$extensions": {
+    "runecraft": {
+     "textCase": "none"
+    }
+   }
+  },
+  "screen_title": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{font.family.eczar}",
+    "fontWeight": "{font.weight.bold}",
+    "fontSize": "{font.size.40}",
+    "lineHeight": "{font.line_height.tight}",
+    "letterSpacing": "{font.tracking.none}"
+   },
+   "$description": "full-screen menus",
+   "$extensions": {
+    "runecraft": {
+     "textCase": "none"
+    }
+   }
+  },
+  "lintel": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{font.family.eczar}",
+    "fontWeight": "{font.weight.bold}",
+    "fontSize": "{font.size.32}",
+    "lineHeight": "{font.line_height.tight}",
+    "letterSpacing": "{font.tracking.none}"
+   },
+   "$description": "title lintel on modals (ink on light runestone)",
+   "$extensions": {
+    "runecraft": {
+     "textCase": "none"
+    }
+   }
+  },
+  "panel_title": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{font.family.eczar}",
+    "fontWeight": "{font.weight.bold}",
+    "fontSize": "{font.size.32}",
+    "lineHeight": "{font.line_height.tight}",
+    "letterSpacing": "{font.tracking.none}"
+   },
+   "$description": "main panel titles (bone on granite)",
+   "$extensions": {
+    "runecraft": {
+     "textCase": "none"
+    }
+   }
+  },
+  "card_title": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{font.family.eczar}",
+    "fontWeight": "{font.weight.bold}",
+    "fontSize": "{font.size.26}",
+    "lineHeight": "{font.line_height.tight}",
+    "letterSpacing": "{font.tracking.none}"
+   },
+   "$description": "choice cards, tooltip titles, name plates",
+   "$extensions": {
+    "runecraft": {
+     "textCase": "none"
+    }
+   }
+  },
+  "tab": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{font.family.eczar}",
+    "fontWeight": "{font.weight.bold}",
+    "fontSize": "{font.size.24}",
+    "lineHeight": "{font.line_height.tight}",
+    "letterSpacing": "{font.tracking.none}"
+   },
+   "$description": "tabs",
+   "$extensions": {
+    "runecraft": {
+     "textCase": "none"
+    }
+   }
+  },
+  "section": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{font.family.eczar}",
+    "fontWeight": "{font.weight.bold}",
+    "fontSize": "{font.size.24}",
+    "lineHeight": "{font.line_height.tight}",
+    "letterSpacing": "{font.tracking.none}"
+   },
+   "$description": "section headers inside panels",
+   "$extensions": {
+    "runecraft": {
+     "textCase": "none"
+    }
+   }
+  },
+  "button": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{font.family.nunito}",
+    "fontWeight": "{font.weight.black}",
+    "fontSize": "{font.size.19}",
+    "lineHeight": "{font.line_height.tight}",
+    "letterSpacing": "{font.tracking.label}"
+   },
+   "$description": "button labels (sentence case)",
+   "$extensions": {
+    "runecraft": {
+     "textCase": "none"
+    }
+   }
+  },
+  "body": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{font.family.nunito}",
+    "fontWeight": "{font.weight.semibold}",
+    "fontSize": "{font.size.17}",
+    "lineHeight": "{font.line_height.relaxed}",
+    "letterSpacing": "{font.tracking.none}"
+   },
+   "$description": "body text, descriptions, tooltips",
+   "$extensions": {
+    "runecraft": {
+     "textCase": "none"
+    }
+   }
+  },
+  "body_strong": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{font.family.nunito}",
+    "fontWeight": "{font.weight.extrabold}",
+    "fontSize": "{font.size.17}",
+    "lineHeight": "{font.line_height.relaxed}",
+    "letterSpacing": "{font.tracking.none}"
+   },
+   "$description": "emphasis",
+   "$extensions": {
+    "runecraft": {
+     "textCase": "none"
+    }
+   }
+  },
+  "secondary": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{font.family.nunito}",
+    "fontWeight": "{font.weight.bold}",
+    "fontSize": "{font.size.18}",
+    "lineHeight": "{font.line_height.base}",
+    "letterSpacing": "{font.tracking.none}"
+   },
+   "$description": "secondary lines (class · rune · grade)",
+   "$extensions": {
+    "runecraft": {
+     "textCase": "none"
+    }
+   }
+  },
+  "number": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{font.family.nunito}",
+    "fontWeight": "{font.weight.black}",
+    "fontSize": "{font.size.20}",
+    "lineHeight": "{font.line_height.tight}",
+    "letterSpacing": "{font.tracking.none}"
+   },
+   "$description": "stat values",
+   "$extensions": {
+    "runecraft": {
+     "textCase": "none"
+    }
+   }
+  },
+  "counter": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{font.family.nunito}",
+    "fontWeight": "{font.weight.black}",
+    "fontSize": "{font.size.22}",
+    "lineHeight": "{font.line_height.tight}",
+    "letterSpacing": "{font.tracking.none}"
+   },
+   "$description": "resource counters",
+   "$extensions": {
+    "runecraft": {
+     "textCase": "none"
+    }
+   }
+  },
+  "value_large": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{font.family.nunito}",
+    "fontWeight": "{font.weight.black}",
+    "fontSize": "{font.size.40}",
+    "lineHeight": "{font.line_height.tight}",
+    "letterSpacing": "{font.tracking.none}"
+   },
+   "$description": "reward amounts on cards",
+   "$extensions": {
+    "runecraft": {
+     "textCase": "none"
+    }
+   }
+  },
+  "label_small": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{font.family.nunito}",
+    "fontWeight": "{font.weight.extrabold}",
+    "fontSize": "{font.size.13}",
+    "lineHeight": "{font.line_height.tight}",
+    "letterSpacing": "{font.tracking.label}"
+   },
+   "$description": "small labels; floor",
+   "$extensions": {
+    "runecraft": {
+     "textCase": "none"
+    }
+   }
+  },
+  "caption": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{font.family.nunito}",
+    "fontWeight": "{font.weight.bold}",
+    "fontSize": "{font.size.14}",
+    "lineHeight": "{font.line_height.base}",
+    "letterSpacing": "{font.tracking.none}"
+   },
+   "$description": "captions",
+   "$extensions": {
+    "runecraft": {
+     "textCase": "none"
+    }
+   }
+  },
+  "combat": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{font.family.nunito}",
+    "fontWeight": "{font.weight.black}",
+    "fontSize": "{font.size.20}",
+    "lineHeight": "{font.line_height.tight}",
+    "letterSpacing": "{font.tracking.none}"
+   },
+   "$description": "floating combat numbers (outlined)",
+   "$extensions": {
+    "runecraft": {
+     "textCase": "none"
+    }
+   }
+  },
+  "story": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{font.family.eczar}",
+    "fontWeight": "{font.weight.regular}",
+    "fontSize": "{font.size.18}",
+    "lineHeight": "{font.line_height.relaxed}",
+    "letterSpacing": "{font.tracking.none}"
+   },
+   "$description": "narrative lines (no slant)",
+   "$extensions": {
+    "runecraft": {
+     "textCase": "none"
+    }
+   }
+  }
+ },
+ "motion": {
+  "duration": {
+   "$type": "duration",
+   "hover": {
+    "$value": "{duration.hover}"
+   },
+   "press": {
+    "$value": "{duration.press}"
+   },
+   "select": {
+    "$value": "{duration.open}"
+   },
+   "open": {
+    "$value": "{duration.open}"
+   },
+   "close": {
+    "$value": "{duration.press}"
+   },
+   "tooltip": {
+    "$value": "{duration.press}"
+   },
+   "notify": {
+    "$value": "{duration.pop}"
+   },
+   "reveal": {
+    "$value": "{duration.reveal}"
+   },
+   "emphasis": {
+    "$value": "{duration.emphasis}"
+   },
+   "reduced": {
+    "$value": "{duration.instant}"
+   }
+  },
+  "easing": {
+   "$type": "cubicBezier",
+   "standard": {
+    "$value": "{easing.out}"
+   },
+   "spring": {
+    "$value": "{easing.out_back}"
+   },
+   "exit": {
+    "$value": "{easing.in}"
+   },
+   "loop": {
+    "$value": "{easing.in_out}"
+   }
+  },
+  "craft": {
+   "$description": "Craft ritual and craft interactions; same constants as ui/craft_ritual.gd. Reduced motion: result appears in its slot after duration.instant. craft concept approved 29 Nov (work/f2d_directions/craft_variants.py OrbitSeal, craft_f.py)",
+   "charge_end": {
+    "$type": "duration",
+    "$value": "950ms"
+   },
+   "pull_start": {
+    "$type": "duration",
+    "$value": "300ms"
+   },
+   "lift": {
+    "$type": "duration",
+    "$value": "140ms"
+   },
+   "pull": {
+    "$type": "duration",
+    "$value": "620ms"
+   },
+   "implode": {
+    "$type": "duration",
+    "$value": "1100ms"
+   },
+   "burst": {
+    "$type": "duration",
+    "$value": "1300ms"
+   },
+   "deliver": {
+    "$type": "duration",
+    "$value": "2000ms"
+   },
+   "deliver_time": {
+    "$type": "duration",
+    "$value": "420ms"
+   },
+   "total": {
+    "$type": "duration",
+    "$value": "2460ms"
+   },
+   "socket_fade": {
+    "$type": "duration",
+    "$value": "280ms"
+   },
+   "spin_max": {
+    "$type": "number",
+    "$value": 520,
+    "$description": "deg/s glyph band speed at full charge (ease-in to it)"
+   },
+   "spin_decay": {
+    "$type": "number",
+    "$value": 3.2,
+    "$description": "1/s exponential decay after the burst"
+   },
+   "bead_interval": {
+    "$type": "duration",
+    "$value": "120ms"
+   },
+   "reveal_pop": {
+    "$type": "duration",
+    "$value": "360ms"
+   },
+   "shock": {
+    "$type": "duration",
+    "$value": "500ms"
+   },
+   "shards": {
+    "$type": "duration",
+    "$value": "750ms"
+   },
+   "drag_lift": {
+    "$type": "duration",
+    "$value": "120ms"
+   },
+   "snap": {
+    "$type": "duration",
+    "$value": "220ms"
+   },
+   "channel_grow": {
+    "$type": "duration",
+    "$value": "250ms"
+   },
+   "ring_chip": {
+    "$type": "duration",
+    "$value": "180ms"
+   },
+   "ring_stagger": {
+    "$type": "duration",
+    "$value": "80ms"
+   },
+   "cost_roll": {
+    "$type": "duration",
+    "$value": "350ms"
+   },
+   "hover": {
+    "$type": "duration",
+    "$value": "{duration.hover}"
+   },
+   "spin_ramp": {"$type": "duration", "$value": "1000ms", "$extensions": {"runecraft": {"factory_only": true}}},
+   "glyph_glow_rise": {"$type": "duration", "$value": "300ms", "$extensions": {"runecraft": {"factory_only": true}}},
+   "glyph_glow_fall": {"$type": "duration", "$value": "900ms", "$extensions": {"runecraft": {"factory_only": true}}},
+   "molten_fall": {"$type": "duration", "$value": "600ms", "$extensions": {"runecraft": {"factory_only": true}}},
+   "layer_stagger": {"$type": "duration", "$value": "60ms", "$extensions": {"runecraft": {"factory_only": true}}},
+   "mote_window": {"$type": "duration", "$value": "1200ms", "$extensions": {"runecraft": {"factory_only": true}}},
+   "mote_delay_max": {"$type": "duration", "$value": "900ms", "$extensions": {"runecraft": {"factory_only": true}}},
+   "mote_lifetime_min": {"$type": "duration", "$value": "550ms", "$extensions": {"runecraft": {"factory_only": true}}},
+   "mote_lifetime_max": {"$type": "duration", "$value": "950ms", "$extensions": {"runecraft": {"factory_only": true}}},
+   "chip_flash": {"$type": "duration", "$value": "300ms", "$extensions": {"runecraft": {"factory_only": true}}},
+   "disc_recoil": {"$type": "duration", "$value": "280ms", "$extensions": {"runecraft": {"factory_only": true}}},
+   "host_reveal_fade": {"$type": "duration", "$value": "60ms", "$extensions": {"runecraft": {"factory_only": true}}},
+   "bead_delay": {"$type": "duration", "$value": "200ms", "$extensions": {"runecraft": {"factory_only": true}}},
+   "halo_rise": {"$type": "duration", "$value": "200ms", "$extensions": {"runecraft": {"factory_only": true}}},
+   "inventory_pop": {"$type": "duration", "$value": "220ms", "$extensions": {"runecraft": {"factory_only": true}}},
+   "inventory_glow": {"$type": "duration", "$value": "500ms", "$extensions": {"runecraft": {"factory_only": true}}},
+   "inventory_ring_fade": {"$type": "duration", "$value": "800ms", "$extensions": {"runecraft": {"factory_only": true}}},
+   "inventory_shock": {"$type": "duration", "$value": "400ms", "$extensions": {"runecraft": {"factory_only": true}}},
+   "hover_end": {"$type": "duration", "$value": "550ms", "$extensions": {"runecraft": {"factory_only": true}}},
+   "drag_duration": {"$type": "duration", "$value": "900ms", "$extensions": {"runecraft": {"factory_only": true}}},
+   "drop_at": {"$type": "duration", "$value": "1450ms", "$extensions": {"runecraft": {"factory_only": true}}},
+   "drop_flash": {"$type": "duration", "$value": "400ms", "$extensions": {"runecraft": {"factory_only": true}}},
+   "spoke_rise": {"$type": "duration", "$value": "300ms", "$extensions": {"runecraft": {"factory_only": true}}},
+   "ring_delay": {"$type": "duration", "$value": "350ms", "$extensions": {"runecraft": {"factory_only": true}}},
+   "ring_fade_in": {"$type": "duration", "$value": "150ms", "$extensions": {"runecraft": {"factory_only": true}}},
+   "ring_hover_at": {"$type": "duration", "$value": "800ms", "$extensions": {"runecraft": {"factory_only": true}}},
+   "ring_pick_at": {"$type": "duration", "$value": "1250ms", "$extensions": {"runecraft": {"factory_only": true}}},
+   "ring_pick_fly": {"$type": "duration", "$value": "300ms", "$extensions": {"runecraft": {"factory_only": true}}},
+   "ring_loser_fade": {"$type": "duration", "$value": "150ms", "$extensions": {"runecraft": {"factory_only": true}}},
+   "ring_pick_fade_delay": {"$type": "duration", "$value": "200ms", "$extensions": {"runecraft": {"factory_only": true}}},
+   "ring_pick_fade": {"$type": "duration", "$value": "150ms", "$extensions": {"runecraft": {"factory_only": true}}},
+   "ring_landing_flash": {"$type": "duration", "$value": "600ms", "$extensions": {"runecraft": {"factory_only": true}}},
+   "corner_chip_pop": {"$type": "duration", "$value": "200ms", "$extensions": {"runecraft": {"factory_only": true}}},
+   "cost_glow_start": {"$type": "duration", "$value": "300ms", "$extensions": {"runecraft": {"factory_only": true}}},
+   "cost_glow_fade_at": {"$type": "duration", "$value": "600ms", "$extensions": {"runecraft": {"factory_only": true}}},
+   "cost_glow_fade": {"$type": "duration", "$value": "300ms", "$extensions": {"runecraft": {"factory_only": true}}},
+   "drag_preview_total": {"$type": "duration", "$value": "1850ms", "$extensions": {"runecraft": {"factory_only": true}}},
+   "ring_preview_total": {"$type": "duration", "$value": "2600ms", "$extensions": {"runecraft": {"factory_only": true}}},
+   "smoothstep": {
+        "$type": "cubicBezier",
+        "$value": [0.3333333333333333, 0, 0.6666666666666666, 1],
+        "$extensions": {"runecraft": {"factory_only": true}}
+      },
+   "cubic_in": {
+        "$type": "cubicBezier",
+        "$value": [0.3333333333333333, 0, 0.6666666666666666, 0],
+        "$extensions": {"runecraft": {"factory_only": true}}
+      },
+   "cubic_out": {
+        "$type": "cubicBezier",
+        "$value": [0.3333333333333333, 1, 0.6666666666666666, 1],
+        "$extensions": {"runecraft": {"factory_only": true}}
+      },
+   "back_out": {
+        "$type": "cubicBezier",
+        "$value": [0.3333333333333333, 1.6333333333333333, 0.6666666666666666, 1],
+        "$extensions": {"runecraft": {"factory_only": true}}
+      },
+   "drop_pulse_rad_s": {"$type": "number", "$value": 14, "$extensions": {"runecraft": {"factory_only": true}}},
+   "host_breath_rad_s": {"$type": "number", "$value": 5, "$extensions": {"runecraft": {"factory_only": true}}}
+  }
+ },
+ "elevation": {
+  "$type": "shadow",
+  "panel": {
+   "$value": "{shadow.soft}"
+  },
+  "raised": {
+   "$value": "{shadow.drop}"
+  },
+  "text": {
+   "$value": "{shadow.text}"
+  },
+  "glow": {
+   "$value": "{shadow.glow_rune}"
+  }
+ },
+ "material": {
+  "granite": {
+   "base": {
+    "$type": "color",
+    "$value": "{color.night.700}"
+   },
+   "speck_light": {
+    "$type": "color",
+    "$value": "{color.night.450}"
+   },
+   "speck_dark": {
+    "$type": "color",
+    "$value": "{color.night.900}"
+   },
+   "groove": {
+    "$type": "color",
+    "$value": "{color.night.900}"
+   },
+   "groove_light": {
+    "$type": "color",
+    "$value": "#78809866",
+    "$description": "stone.500 @ 40 %"
+   },
+   "density": {
+    "$type": "number",
+    "$value": "{texture.granite_density}"
+   }
+  },
+  "lightstone": {
+   "top": {
+    "$type": "color",
+    "$value": "{color.stone.100}"
+   },
+   "mid": {
+    "$type": "color",
+    "$value": "{color.stone.300}"
+   },
+   "bottom": {
+    "$type": "color",
+    "$value": "{color.stone.500}"
+   },
+   "inlay": {
+    "$type": "color",
+    "$value": "{color.stone.500}"
+   },
+   "text": {
+    "$type": "color",
+    "$value": "{color.ink.800}"
+   },
+   "subtext": {
+    "$type": "color",
+    "$value": "{color.stone.700}"
+   }
+  },
+  "tablet": {
+   "top": {
+    "$type": "color",
+    "$value": "{color.night.450}"
+   },
+   "bottom": {
+    "$type": "color",
+    "$value": "{color.night.700}"
+   },
+   "bevel": {
+    "$type": "color",
+    "$value": "#ACB8CC88"
+   }
+  },
+  "obsidian": {
+   "fill": {
+    "$type": "color",
+    "$value": "{color.alpha.scrim}"
+   },
+   "edge": {
+    "$type": "color",
+    "$value": "{color.rune.cyan}"
+   },
+   "border": {
+    "$type": "color",
+    "$value": "#78809866"
+   }
+  },
+  "goldmetal": {
+   "top": {
+    "$type": "color",
+    "$value": "{color.gold.50}"
+   },
+   "mid": {
+    "$type": "color",
+    "$value": "{color.gold.200}"
+   },
+   "bottom": {
+    "$type": "color",
+    "$value": "{color.gold.300}"
+   },
+   "inlay": {
+    "$type": "color",
+    "$value": "{color.gold.500}"
+   },
+   "text": {
+    "$type": "color",
+    "$value": "{color.ink.800}"
+   }
+  },
+  "redstone": {
+   "fill": {
+    "$type": "color",
+    "$value": "{color.red.900}"
+   },
+   "inlay": {
+    "$type": "color",
+    "$value": "{color.red.400}"
+   },
+   "text": {
+    "$type": "color",
+    "$value": "{color.red.300}"
+   }
+  },
+  "channel": {
+   "line": {
+    "$type": "color",
+    "$value": "{color.rune.cyan}"
+   },
+   "glyph": {
+    "$type": "color",
+    "$value": "{color.rune.cyan_hot}"
+   },
+   "width": {
+    "$type": "dimension",
+    "$value": "{border.channel}"
+   }
+  },
+  "socket": {
+   "fill": {
+    "$type": "color",
+    "$value": "{color.night.800}"
+   },
+   "inlay": {
+    "$type": "color",
+    "$value": "#78809866"
+   },
+   "selected": {
+    "$type": "color",
+    "$value": "{color.gold.200}"
+   }
+  }
+ }
+}

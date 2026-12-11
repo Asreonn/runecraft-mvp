@@ -1,0 +1,193 @@
+{
+  "id": "component.control.slider",
+  "kind": "component",
+  "version": "1.0.0",
+  "size": {
+    "w": {
+      "$calc": [
+        "+",
+        "@batch_c.controls.track_x",
+        "@batch_c.controls.track_w",
+        "@batch_c.slider.value_x",
+        {"$text_width": ["100 %", "@batch_c.type.number"]}
+      ]
+    },
+    "h": "@batch_c.slider.knob_h",
+    "min": [
+      {
+        "$calc": [
+          "+",
+          "@batch_c.controls.track_x",
+          "@batch_c.controls.track_w",
+          "@batch_c.slider.value_x",
+          {"$text_width": ["100 %", "@batch_c.type.number"]}
+        ]
+      },
+      "@batch_c.slider.knob_h"
+    ],
+    "max": [
+      {
+        "$calc": [
+          "+",
+          "@batch_c.controls.track_x",
+          "@batch_c.controls.track_w",
+          "@batch_c.slider.value_x",
+          {"$text_width": ["100 %", "@batch_c.type.number"]}
+        ]
+      },
+      "@batch_c.slider.knob_h"
+    ]
+  },
+  "params": {
+    "label": {"type": "string", "default": "Music volume"},
+    "value": {"type": "number", "default": "@batch_c.slider.default_value"},
+    "origin": {"type": "array", "default": [0, 0]}
+  },
+  "layers": [
+    {
+      "type": "text",
+      "text": "$param.label",
+      "x": 0,
+      "y": "@batch_c.slider.label_y",
+      "typography": "@batch_c.type.setting_label",
+      "fill": "@color.text.primary",
+      "align": "start"
+    },
+    {
+      "type": "line",
+      "x1": "@batch_c.controls.track_x",
+      "y1": 0,
+      "x2": {"$calc": ["+", "@batch_c.controls.track_x", "@batch_c.controls.track_w"]},
+      "y2": 0,
+      "stroke": {"color": "@batch_c.palette.ink_900", "width": "@batch_c.slider.ink_line", "cap": "round"}
+    },
+    {
+      "type": "line",
+      "x1": "@batch_c.controls.track_x",
+      "y1": 0,
+      "x2": {"$calc": ["+", "@batch_c.controls.track_x", "@batch_c.controls.track_w"]},
+      "y2": 0,
+      "stroke": {"color": "@batch_c.palette.night_800", "width": "@batch_c.slider.track_line", "cap": "round"}
+    },
+    {
+      "type": "line",
+      "x1": "@batch_c.controls.track_x",
+      "y1": 0,
+      "x2": {
+        "$calc": [
+          "+",
+          "@batch_c.controls.track_x",
+          {
+            "$calc": ["*", "@batch_c.controls.track_w", {"$calc": ["min", 1, {"$calc": ["max", 0, "$param.value"]}]}]
+          }
+        ]
+      },
+      "y2": 0,
+      "stroke": {"color": "@batch_c.palette.rune_cyan", "width": "@batch_c.slider.fill_line", "cap": "round"}
+    },
+    {
+      "type": "repeat",
+      "count": "@batch_c.slider.count",
+      "step": [{"$calc": ["/", "@batch_c.controls.track_w", "@batch_c.slider.intervals"]}, 0],
+      "layer": {
+        "type": "line",
+        "x1": "@batch_c.controls.track_x",
+        "y1": "@batch_c.slider.tick_y",
+        "x2": "@batch_c.controls.track_x",
+        "y2": "@batch_c.slider.tick_end",
+        "stroke": {"color": "@batch_c.palette.stone_500", "width": "@batch_c.shared.outline_thin"}
+      }
+    },
+    {
+      "ref": "primitive.material.lightstone",
+      "params": {
+        "w": "@batch_c.slider.knob_w",
+        "h": "@batch_c.slider.knob_h",
+        "corner": "@batch_c.slider.knob_corner",
+        "origin_x": {
+          "$calc": [
+            "+",
+            {"$at": ["$param.origin", 0]},
+            {
+              "$calc": [
+                "-",
+                {
+                  "$calc": [
+                    "+",
+                    "@batch_c.controls.track_x",
+                    {
+                      "$calc": [
+                        "*",
+                        "@batch_c.controls.track_w",
+                        {"$calc": ["min", 1, {"$calc": ["max", 0, "$param.value"]}]}
+                      ]
+                    }
+                  ]
+                },
+                {"$calc": ["/", "@batch_c.slider.knob_w", 2]}
+              ]
+            }
+          ]
+        },
+        "origin_y": {
+          "$calc": ["+", {"$at": ["$param.origin", 1]}, {"$calc": ["-", 0, {"$calc": ["/", "@batch_c.slider.knob_h", 2]}]}]
+        },
+        "drop_shadow": true
+      },
+      "variant": {"surface": "reference_c"},
+      "transform": {
+        "translate": [
+          {
+            "$calc": [
+              "-",
+              {
+                "$calc": [
+                  "+",
+                  "@batch_c.controls.track_x",
+                  {
+                    "$calc": [
+                      "*",
+                      "@batch_c.controls.track_w",
+                      {"$calc": ["min", 1, {"$calc": ["max", 0, "$param.value"]}]}
+                    ]
+                  }
+                ]
+              },
+              {"$calc": ["/", "@batch_c.slider.knob_w", 2]}
+            ]
+          },
+          {"$calc": ["-", 0, {"$calc": ["/", "@batch_c.slider.knob_h", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "$concat": [
+          {
+            "$calc": [
+              "floor",
+              {
+                "$calc": ["*", {"$calc": ["min", 1, {"$calc": ["max", 0, "$param.value"]}]}, "@batch_c.slider.percent"]
+              }
+            ]
+          },
+          " %"
+        ]
+      },
+      "x": {"$calc": ["+", "@batch_c.controls.track_x", "@batch_c.controls.track_w", "@batch_c.slider.value_x"]},
+      "y": "@batch_c.slider.value_y",
+      "typography": "@batch_c.type.number",
+      "fill": "@color.text.number",
+      "align": "start"
+    }
+  ],
+  "states": {"default": {}},
+  "stretch": {"mode": "layout"},
+  "layout": {
+    "resize": "fixed",
+    "adaptation": ["reallocate", "relayout", "reflow", "compact", "scroll", "bounded_scale"],
+    "minimum_scale": "@batch_c.shared.minimum_scale",
+    "preview_bleed": ["@batch_c.slider.knob_h", "@batch_c.slider.knob_h", "@batch_c.slider.knob_h", "@batch_c.slider.knob_h"]
+  }
+}

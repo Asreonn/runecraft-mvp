@@ -1,0 +1,73 @@
+{
+  "id": "component.link.skill",
+  "kind": "component",
+  "version": "1.0.0",
+  "size": {
+    "w": {"$calc": ["max", 1, {"$at": ["$param.start", 0]}, {"$at": ["$param.end", 0]}]},
+    "h": {"$calc": ["max", 1, {"$at": ["$param.start", 1]}, {"$at": ["$param.end", 1]}]},
+    "min": [
+      {"$calc": ["max", 1, {"$at": ["$param.start", 0]}, {"$at": ["$param.end", 0]}]},
+      {"$calc": ["max", 1, {"$at": ["$param.start", 1]}, {"$at": ["$param.end", 1]}]}
+    ],
+    "max": [
+      {"$calc": ["max", 1, {"$at": ["$param.start", 0]}, {"$at": ["$param.end", 0]}]},
+      {"$calc": ["max", 1, {"$at": ["$param.start", 1]}, {"$at": ["$param.end", 1]}]}
+    ]
+  },
+  "params": {
+    "start": {"type": "array", "default": [0, "@batch_c.link.rise"]},
+    "end": {"type": "array", "default": ["@batch_c.link.width", 0]},
+    "state_color": {"type": "color", "default": "@batch_c.palette.gold_300"},
+    "dashed": {"type": "boolean", "default": false}
+  },
+  "layers": [
+    {
+      "type": "line",
+      "x1": {"$at": ["$param.start", 0]},
+      "y1": {"$at": ["$param.start", 1]},
+      "x2": {"$at": ["$param.end", 0]},
+      "y2": {"$at": ["$param.end", 1]},
+      "stroke": {"color": "@batch_c.palette.ink_900", "width": "@batch_c.link.ink_line", "cap": "round"}
+    },
+    {
+      "type": "line",
+      "x1": {"$at": ["$param.start", 0]},
+      "y1": {"$at": ["$param.start", 1]},
+      "x2": {"$at": ["$param.end", 0]},
+      "y2": {"$at": ["$param.end", 1]},
+      "stroke": {"color": "$param.state_color", "width": "@batch_c.link.line", "cap": "round"},
+      "visible": {"$eq": ["$param.dashed", false]}
+    },
+    {
+      "type": "line",
+      "x1": {"$at": ["$param.start", 0]},
+      "y1": {"$at": ["$param.start", 1]},
+      "x2": {"$at": ["$param.end", 0]},
+      "y2": {"$at": ["$param.end", 1]},
+      "stroke": {
+        "color": "$param.state_color",
+        "width": "@batch_c.link.line",
+        "cap": "round",
+        "dash": ["@batch_c.link.dash_on", "@batch_c.link.dash_off"]
+      },
+      "visible": "$param.dashed"
+    }
+  ],
+  "states": {
+    "owned": {},
+    "available": {"params": {"state_color": {"default": "@batch_c.palette.stone_500", "type": "color"}}},
+    "locked": {
+      "params": {
+        "state_color": {"default": "@batch_c.palette.night_450", "type": "color"},
+        "dashed": {"default": true, "type": "boolean"}
+      }
+    }
+  },
+  "stretch": {"mode": "layout"},
+  "layout": {
+    "resize": "fixed",
+    "adaptation": ["reallocate", "relayout", "reflow", "compact", "scroll", "bounded_scale"],
+    "minimum_scale": "@batch_c.shared.minimum_scale",
+    "preview_bleed": ["@batch_c.link.bleed", "@batch_c.link.bleed", "@batch_c.link.bleed", "@batch_c.link.bleed"]
+  }
+}

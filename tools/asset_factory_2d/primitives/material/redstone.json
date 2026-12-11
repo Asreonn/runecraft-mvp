@@ -1,0 +1,187 @@
+{
+  "id": "primitive.material.redstone",
+  "kind": "primitive",
+  "version": "1.0.0",
+  "params": {
+    "w": {
+      "type": "number",
+      "default": 200
+    },
+    "h": {
+      "type": "number",
+      "default": 44
+    },
+    "corner": {
+      "type": "number",
+      "default": "@corner.button"
+    },
+    "border": {
+      "type": "color",
+      "default": "@color.ink.900"
+    }
+  },
+  "size": {
+    "w": "$param.w",
+    "h": "$param.h"
+  },
+  "layers": [
+    {
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": {
+        "$calc": [
+          "-",
+          "$param.w",
+          0
+        ]
+      },
+      "h": {
+        "$calc": [
+          "-",
+          "$param.h",
+          0
+        ]
+      },
+      "corner": {
+        "chamfer": {
+          "$calc": [
+            "max",
+            0,
+            {
+              "$calc": [
+                "-",
+                "$param.corner",
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "fill": "@material.redstone.fill",
+      "stroke": {
+        "color": "$param.border",
+        "width": 2,
+        "align": "inside"
+      }
+    },
+    {
+      "type": "rect",
+      "x": 4,
+      "y": 4,
+      "w": {
+        "$calc": [
+          "-",
+          "$param.w",
+          8
+        ]
+      },
+      "h": {
+        "$calc": [
+          "-",
+          "$param.h",
+          8
+        ]
+      },
+      "corner": {
+        "chamfer": {
+          "$calc": [
+            "max",
+            0,
+            {
+              "$calc": [
+                "-",
+                "$param.corner",
+                2
+              ]
+            }
+          ]
+        }
+      },
+      "fill": "none",
+      "stroke": {
+        "color": "@material.redstone.inlay",
+        "width": 1.4,
+        "align": "inside"
+      }
+    }
+  ],
+  "exceptions": [
+    {
+      "rule": "R_LAYER",
+      "path": "/params/border/default",
+      "reason": "Canonical F2 material geometry and palette source; reusable factory primitive or ornament, not a screen override."
+    },
+    {
+      "rule": "R_LAYER",
+      "path": "/params/corner/default",
+      "reason": "Canonical F2 material geometry and palette source; reusable factory primitive or ornament, not a screen override."
+    }
+  ],
+  "variants": {
+    "surface": {
+      "default": {},
+      "enemy": {
+        "params": {"inset": {"type": "number", "default": 4}, "inlay_chamfer": {"type": "number", "default": 14}},
+        "layers": [
+          {
+            "type": "rect",
+            "x": 0,
+            "y": 0,
+            "w": "$param.w",
+            "h": "$param.h",
+            "fill": "@batch_c.palette.red_900",
+            "corner": {"chamfer": "$param.corner"},
+            "stroke": {"color": "$param.border", "width": 2},
+            "id": "enemy-frame-face",
+            "shape_class": "enemy_redstone"
+          },
+          {
+            "type": "rect",
+            "x": "$param.inset",
+            "y": "$param.inset",
+            "w": {"$calc": ["-", "$param.w", {"$calc": ["*", 2, "$param.inset"]}]},
+            "h": {"$calc": ["-", "$param.h", {"$calc": ["*", 2, "$param.inset"]}]},
+            "fill": "none",
+            "corner": {"chamfer": "$param.inlay_chamfer"},
+            "stroke": {"color": "@batch_c.palette.red_400", "width": 1.4}
+          }
+        ]
+      },
+      "reference_e": {
+        "layers": [
+          {
+            "type": "rect",
+            "x": 0,
+            "y": 0,
+            "w": "$param.w",
+            "h": "$param.h",
+            "fill": {
+              "$if": [
+                "$param.graded",
+                {
+                  "type": "linear",
+                  "from": [0, 0],
+                  "to": [0, 1],
+                  "stops": [
+                    {"position": 0, "color": "@batch_e.palette.red_500"},
+                    {"position": 0.6, "color": "@batch_e.palette.red_700"},
+                    {"position": 1, "color": "@batch_e.palette.red_900"}
+                  ]
+                },
+                "$param.face_color"
+              ]
+            },
+            "corner": {"chamfer": "$param.corner"},
+            "stroke": {"color": "$param.border", "width": "$param.edge_width"}
+          }
+        ],
+        "params": {
+          "face_color": {"type": "color", "default": "@batch_e.palette.red_900"},
+          "graded": {"type": "boolean", "default": false},
+          "edge_width": {"type": "number", "default": 2}
+        }
+      }
+    }
+  }
+}

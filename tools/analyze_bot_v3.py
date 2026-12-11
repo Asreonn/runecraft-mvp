@@ -54,7 +54,10 @@ def parse_result(path: Path, persona: str, seed: int, runs: Path):
             raise ValueError(f"{path.name} W{row['wave']}: nonpositive duration")
         damage = number(row["real_damage"], "real_damage")
         attributed = sum(as_counter_dict(row["damage_by_tower"]).values())
-        residual = damage - attributed
+        shield = number(row.get("real_shield_damage", 0.0), "real_shield_damage")
+        if "real_shield_damage" in row and abs(shield - number(row["combat_stats"].get("real.shield", 0.0), "real.shield")) > EPS:
+            raise ValueError(f"{path.name} W{row['wave']}: shield damage does not match the combat counter")
+        residual = damage + shield - attributed
         recorded = number(row.get("tower_damage_residual", residual), "tower_damage_residual")
         if abs(residual) > EPS or abs(recorded - residual) > EPS:
             raise ValueError(f"{path.name} W{row['wave']}: damage attribution residual {residual:.12g}")
@@ -193,10 +196,11 @@ def markdown(records):
 
 
 def main():
+    from run_personas import WORK
+
     here = Path(__file__).resolve()
-    task_root = here.parents[2]
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--runs", type=Path, default=task_root / "runs", help="raw v3 results directory (default: task runs/)")
+    ap.add_argument("--runs", type=Path, default=WORK / "runs", help="raw v3 results directory")
     ap.add_argument("--v2-csv", type=Path, default=here.parents[1] / "docs/research/bot_v2/persona-waves.csv")
     ap.add_argument("--output", type=Path, default=None, help="output directory (default: --runs)")
     args = ap.parse_args()

@@ -1,0 +1,192 @@
+{
+ "id": "component.plaque.resource",
+ "kind": "component",
+ "version": "1.0.0",
+ "params": {
+  "w": {
+   "type": "number",
+   "default": 380
+  },
+  "h": {
+   "type": "number",
+   "default": 60
+  },
+  "mana": {
+   "type": "string",
+   "default": "100 063"
+  },
+  "stones": {
+   "type": "string",
+   "default": "99 991"
+  },
+  "origin": {
+   "type": "array",
+   "default": [
+    0,
+    0
+   ]
+  }
+ },
+ "size": {
+  "w": "$param.w",
+  "h": "$param.h",
+  "min": [
+   32,
+   24
+  ],
+  "max": [
+   4096,
+   4096
+  ]
+ },
+ "layers": [
+  {
+   "ref": "primitive.material.lightstone",
+   "params": {
+    "w": "$param.w",
+    "h": "$param.h",
+    "corner": "@plaque.corner",
+    "origin_x": {
+     "$at": [
+      "$param.origin",
+      0
+     ]
+    },
+    "origin_y": {
+     "$at": [
+      "$param.origin",
+      1
+     ]
+    },
+    "drop_shadow": true
+   },
+   "variant": {
+    "surface": "reference_c"
+   }
+  },
+  {
+   "type": "rect",
+   "x": 10,
+   "y": 10,
+   "w": 176,
+   "h": 40,
+   "fill": "@plaque.well",
+   "corner": {
+    "chamfer": 6
+   },
+   "stroke": {
+    "color": "@color.stone.700",
+    "width": "@border.inlay"
+   },
+   "content": true
+  },
+  {
+   "type": "image",
+   "src": "assets/ui/rune/resource__icon__mana.png",
+   "x": 14,
+   "y": 12,
+   "w": 36,
+   "h": 36,
+   "content": true
+  },
+  {
+   "type": "text",
+   "text": "$param.mana",
+   "x": 56,
+   "y": 38,
+   "typography": "@type.counter",
+   "fill": "@color.text.mana",
+   "align": "left",
+   "content": true
+  },
+  {
+   "type": "rect",
+   "x": 194,
+   "y": 10,
+   "w": 176,
+   "h": 40,
+   "fill": "@plaque.well",
+   "corner": {
+    "chamfer": 6
+   },
+   "stroke": {
+    "color": "@color.stone.700",
+    "width": "@border.inlay"
+   },
+   "content": true
+  },
+  {
+   "type": "image",
+   "src": "assets/ui/rune/resource__icon__mana-stone.png",
+   "x": 198,
+   "y": 12,
+   "w": 36,
+   "h": 36,
+   "content": true
+  },
+  {
+   "type": "text",
+   "text": "$param.stones",
+   "x": 240,
+   "y": 38,
+   "typography": "@type.counter",
+   "fill": "@color.text.manastone",
+   "align": "left",
+   "content": true
+  }
+ ],
+ "layout": {
+  "resize": "reflow",
+  "adaptation": [
+   "reallocate",
+   "relayout",
+   "reflow",
+   "compact",
+   "scroll",
+   "bounded_scale"
+  ],
+  "minimum_scale": 0.85
+ },
+ "stretch": {
+  "mode": "nine_slice",
+  "margins": [
+   12,
+   12,
+   12,
+   12
+  ],
+  "content_margins": [
+   12,
+   12,
+   12,
+   12
+  ],
+  "center": "tile",
+  "edges": "tile"
+ },
+ "states": {
+  "default": {}
+ },
+ "exceptions": [
+  {
+   "rule": "R_LAYER",
+   "path": "/layers/1/stroke/color",
+   "reason": "F2 canonical component geometry uses shared palette, outline and corner tokens; no literal artwork colors."
+  },
+  {
+   "rule": "R_LAYER",
+   "path": "/layers/1/stroke/width",
+   "reason": "F2 canonical component geometry uses shared palette, outline and corner tokens; no literal artwork colors."
+  },
+  {
+   "rule": "R_LAYER",
+   "path": "/layers/4/stroke/color",
+   "reason": "F2 canonical component geometry uses shared palette, outline and corner tokens; no literal artwork colors."
+  },
+  {
+   "rule": "R_LAYER",
+   "path": "/layers/4/stroke/width",
+   "reason": "F2 canonical component geometry uses shared palette, outline and corner tokens; no literal artwork colors."
+  }
+ ]
+}

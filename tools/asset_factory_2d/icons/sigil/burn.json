@@ -1,0 +1,54 @@
+{
+  "id": "icon.sigil.burn",
+  "kind": "icon",
+  "version": "1.0.0",
+  "size": {"w": "@craft.geometry.sigil_canvas", "h": "@craft.geometry.sigil_canvas"},
+  "params": {
+    "color": {"type": "color", "default": "@color.element.fire"},
+    "scale": {"type": "number", "default": "@craft.geometry.sigil_default_scale"},
+    "engraved": {"type": "boolean", "default": true},
+    "square": {"type": "boolean", "default": false}
+  },
+  "layers": [
+    {
+      "type": "group",
+      "layers": [
+        {
+          "type": "path",
+          "d": "M0 -9 L5 -1 L2 0 L4 8 L-4 8 L-2 0 L-5 -1 Z",
+          "fill": "none",
+          "transform": {"scale": "$param.scale"},
+          "stroke_pair": {
+            "groove": {
+              "color": "@craft.geometry.ink",
+              "width": {
+                "$if": ["$param.engraved", {"$calc": ["/", "@craft.geometry.sigil_groove", "$param.scale"]}, 0]
+              },
+              "join": "round",
+              "cap": "round"
+            },
+            "offset": [0, {"$calc": ["/", "@craft.geometry.sigil_engrave", "$param.scale"]}],
+            "inlay": {
+              "color": "$param.color",
+              "width": {
+                "$if": [
+                  "$param.square",
+                  "@craft.geometry.sigil_width",
+                  {"$calc": ["/", "@craft.geometry.sigil_width", "$param.scale"]}
+                ]
+              },
+              "join": {"$if": ["$param.square", "miter", "round"]},
+              "cap": {"$if": ["$param.square", "square", "round"]}
+            }
+          }
+        }
+      ],
+      "transform": {
+        "translate": [
+          {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]},
+          {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}
+        ]
+      }
+    }
+  ]
+}

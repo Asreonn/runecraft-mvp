@@ -54,10 +54,10 @@ func _initialize() -> void:
 	_run.call_deferred()
 
 func _shop() -> void:
-	# Common purchased checkpoint policy. Build eight G2 roots first, then Ice4/5;
-	# after W10 bring support roots to G3. No grafts/passives/free resources.
+	# Pay for the target Ice grade once the available defence has G2 roots.
+	# New-wave stone income can delay the eighth tower past the intervention.
 	super._shop()
-	if game.towers.size() < 8: return
+	if game.towers.size() < 3: return
 	for t in game.towers:
 		if int(t.rune.grade) < 2: return
 	while int(game.towers[2].rune.grade) < base_ice_grade:
@@ -188,17 +188,26 @@ func _run() -> void:
 	game.vfx.set_process(false)
 	game.set_process_unhandled_input(false)
 	game.speed = 1.0
-	_require(game.world_kind == "classic" and not game.sandbox,"real classic")
+	_require(not game.sandbox, "expected a native campaign or classic map")
+	if failed: return
 	if arm != "baseline":
-		var source: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(checkpoint_path))
-		_require(game.restore(source.save),"public save restore")
+		var source = JSON.parse_string(FileAccess.get_file_as_string(checkpoint_path))
+		if not source is Dictionary or not source.get("save") is Dictionary:
+			_require(false, "checkpoint is missing or invalid: " + checkpoint_path)
+			return
+		if not game.restore(source.save):
+			_require(false, "public save restore refused: " + checkpoint_path)
+			return
 		spent = float(source.spent)
 		stone_spent = int(source.stones_spent)
 		_require(game.wave == origin_wave and game.wave_state == "build","checkpoint boundary")
 		_setup()
 		if failed: return
 	else:
-		_require(game.mana == 80.0 and game.stones == 6 and game.castle_hp == 20,"starting resources")
+		if not _capture_opening_wallet(): return
+		if origin_wave < 1 or origin_wave >= game.camps.last_wave():
+			_require(false, "checkpoint wave must precede the end of this map")
+			return
 		max_waves = origin_wave
 	var path_receipt: Array = []
 	for cell in game.map.path: path_receipt.append([cell.x,cell.y])
@@ -214,7 +223,9 @@ func _run() -> void:
 	var time_mark: float = game.now
 	var stats_mark: Dictionary = game.combat.stats.duplicate(true)
 	var wave_rows: Array = []
-	while game.wave_state != "lost":
+	while game.wave_state not in ["lost", "travel"]:
+		if not _resolve_camp_decisions(): return
+		if game.wave_state == "travel": break
 		if failed: return
 		if game.wave_state == "build":
 			if game.wave > wave_mark:
@@ -240,14 +251,19 @@ func _run() -> void:
 		if game.now > 12000.0:
 			_require(false,"simulation timeout")
 			return
-	if game.wave_state == "lost": wave_rows.append(_control_row(true,hp_mark,damage_mark,kills_mark,leaks_mark,time_mark,stats_mark))
+	if game.wave_state in ["lost", "travel"] and game.wave > wave_mark:
+		wave_rows.append(_control_row(game.wave_state == "lost",hp_mark,damage_mark,kills_mark,leaks_mark,time_mark,stats_mark))
 	if arm == "baseline" and game.wave_state == "build":
 		var checkpoint: FileAccess = FileAccess.open(checkpoint_path,FileAccess.WRITE)
+		_require(checkpoint != null, "cannot write checkpoint: " + checkpoint_path)
+		if failed: return
 		checkpoint.store_string(JSON.stringify({"save":game.serialize(),"spent":spent,"stones_spent":stone_spent,"origin_wave":game.wave,"setup":_state(),"purchases":actions}))
 		checkpoint.close()
 	var hashes: Dictionary = _hashes()
-	var result: Dictionary = {"schema":4,"scenario":scenario,"mini_spawned_total":game.combat.minis.spawned.duplicate(true),"hashes_at_start":hashes_at_start,"map_path_sha256":map_path_sha256,"mana_source_income":game.economy.source_income.duplicate(true),"allowed_rune_pool":game.spec.runes.keys(),"kind":"graft_control","arm":arm,"seed":bot_seed,"world":game.world_kind,"checkpoint":checkpoint_path,"checkpoint_sha256":FileAccess.get_sha256(checkpoint_path) if FileAccess.file_exists(checkpoint_path) else "","origin_wave":origin_wave,"budget_cap":control_cap,"checkpoint_wallet":checkpoint_wallet,"setup_spent":spent-setup_start_spent,"budget_unspent":control_cap-(spent-setup_start_spent),"spent":spent,"stones_spent":stone_spent,"before_setup":before_setup,"setup":_state(),"setup_purchases":setup_receipts,"baseline_purchases":actions if arm == "baseline" else [],"waves":wave_rows,"completed":game.wave-(1 if game.wave_state == "lost" else 0),"lost_wave":game.wave if game.wave_state == "lost" else null,"hp":game.castle_hp,"final_stats":game.combat.stats,"wallet_end":game.mana,"rune_income":game.economy.total_rune_income,"hashes":hashes,"dt":0.05}
+	var result: Dictionary = {"schema":4,"scenario":scenario,"mini_spawned_total":game.combat.minis.spawned.duplicate(true),"hashes_at_start":hashes_at_start,"map_path_sha256":map_path_sha256,"mana_per_stone":game.spec.economy.mana_per_stone,"mana_source_income":game.economy.source_income.duplicate(true),"allowed_rune_pool":game.spec.runes.keys(),"kind":"graft_control","arm":arm,"seed":bot_seed,"world":game.world_kind,"checkpoint":checkpoint_path,"checkpoint_sha256":FileAccess.get_sha256(checkpoint_path) if FileAccess.file_exists(checkpoint_path) else "","origin_wave":origin_wave,"budget_cap":control_cap,"checkpoint_wallet":checkpoint_wallet,"setup_spent":spent-setup_start_spent,"budget_unspent":control_cap-(spent-setup_start_spent),"spent":spent,"stones_spent":stone_spent,"before_setup":before_setup,"setup":_state(),"setup_purchases":setup_receipts,"baseline_purchases":actions if arm == "baseline" else [],"waves":wave_rows,"completed":game.wave-(1 if game.wave_state == "lost" else 0),"lost_wave":game.wave if game.wave_state == "lost" else null,"hp":game.castle_hp,"final_stats":game.combat.stats,"wallet_end":game.mana,"rune_income":game.economy.total_rune_income,"hashes":hashes,"dt":0.05}
 	var output: FileAccess = FileAccess.open(out,FileAccess.WRITE)
+	_require(output != null, "cannot write result: " + out)
+	if failed: return
 	output.store_string(JSON.stringify(result,"  "))
 	output.close()
 	print("GRAFT_CONTROL arm=%s seed=%d completed=%d hp=%d setup=%.0f cap=%.0f wallet=%.0f" % [arm,bot_seed,result.completed,result.hp,result.setup_spent,control_cap,game.mana])

@@ -1,0 +1,275 @@
+{
+ "_doc": "Reviewed player-text rewrites applied last by tools/vnext/locale_vnext.py (Claude, 9 Dec 2026: free-model clarity audit docs/research/desc_audit/, every flag verified against the code before use). Round 2 (9 Dec evening): fire/ice/electric/stone/light/blood/meteor/volcano/golem. Round 3 (10 Dec): wind/hive/mana (triggers + hit-point origin on wind fields, no 'before Mother Hive', 'income budget' jargon -> the tower's mana gain limit).",
+ "tr": {
+  "poison": {
+   "identity": "Zehir düşmanda yığın yığın birikir; zehirli düşman daha az iyileşir. Bulaşma ile ölen düşmanın Zehri yanındakilere geçer.",
+   "poison_tick": {
+    "name": "Zehirli Vuruş",
+    "desc": "Her isabet {dur} sn süren bir Zehir yığını ekler; en çok {max_stacks} yığın birikebilir. Her yığın saniyede bir {dps} Zehir hasarı verir ve hedefin zırhının %{op_poison_armor_bypass_pct} kadarını yok sayar. Zehirli düşman %{heal_supp_pct} daha az iyileşir.",
+    "short": "Her yığın {dur} sn boyunca saniyede bir {dps} Zehir hasarı verir"
+   },
+   "toxic_stack": {
+    "desc": "Zehir en çok {max_stacks} yığına çıkar. İlk yığından sonraki her yığın Zehir hasarının daha sık vurmasını sağlar.",
+    "short": "En çok {max_stacks} Zehir yığını; her ek yığın hasarı sıklaştırır"
+   },
+   "corrosion": {
+    "desc": "Bu Zehir’in her yığını düşmanın zırhından %{acid_shred_pct} eritir; yığınların süresi doldukça zırh geri gelir."
+   },
+   "contagion": {
+    "desc": "Bu kule kendi Zehrini taşıyan bir düşmanı öldürünce, ölen düşmanın {op_poison_contagion_range} karo çevresindeki en çok {contagion} düşman aynı Zehir yığınlarını kalan süreleriyle alır."
+   },
+   "resistant_toxin": {
+    "name": "Dinmeyen Zehir"
+   }
+  },
+  "water": {
+   "wet": {
+    "desc": "İsabet düşmana {wet_dur} sn Islaklık verir: kontrol direnci düşer, ıslak düşmandan seken Zincir daha uzağa sıçrar ve düşman daha az Soğuk yığınıyla Donar. Sonraki Yanma daha kısa başlar ve Islaklığı tüketir."
+   },
+   "hydrostatic_head": {
+    "desc": "Islak düşmanda basınç birikir: 1’den başlar, her {wet_head_step_s} sn 1 artar, en çok {wet_head_cap} olur. Bu kulenin ıslak düşmana doğrudan isabetleri, o düşmandaki her basınç puanı için %{head_dmg_pct} fazla hasar verir.",
+    "short": "Basınç puanı başına +%{head_dmg_pct} doğrudan hasar"
+   },
+   "decompression": {
+    "desc": "Basınç dolu ({wet_head_cap}) bir düşmana doğrudan isabet, Su Basıncı bonusuna ek olarak %{op_decompression_head_bonus_pct} fazla hasar verir ve bu isabetin %{op_decompression_splash_frac_pct} kadarını {decomp_r} karo içindeki düşmanlara sıçratır."
+   },
+   "pressure_wave": {
+    "desc": "Basınç Dalgası {decomp_r} karoya ulaşır. Sıçramadan sağ çıkan ıslak düşmanların basıncı {decomp_spread_head} artar."
+   }
+  },
+  "fire": {
+   "fire_trail": {
+    "desc": "Yanan düşman yürürken arkasında ateş bırakır. Her ateş parçası {trail_dur} sn yanar ve üstündeki düşmanlara saniyede {trail_dps} Ateş hasarı verir."
+   },
+   "ember_splash": {
+    "desc": "Bir düşmandaki her {ember_every} Yanma tikinde bir köz yakındaki düşmana sıçrar. {ember_dmg} Ateş hasarı verir ve o düşmana da Yanma uygular."
+   }
+  },
+  "ice": {
+   "chill": {
+    "desc": "Her isabet hedefi {slow_dur} sn boyunca %{slow_pct} yavaşlatır; kontrol direnci bu süreyi kısaltabilir."
+   },
+   "frost_nova": {
+    "desc": "Bir düşman donunca {nova_r} karo içindeki diğer düşmanlar da donar. Onların Donması temel Donma süresinin yarısı kadar sürer."
+   }
+  },
+  "electric": {
+   "overload": {
+    "desc": "Elektrik isabetleri hedefte Yük biriktirir. Yük {charge_max} olunca boşalır: {discharge} Elektrik hasarı verir ve hedefi {shock} sn sersemletir; kontrol direnci bu süreyi kısaltabilir."
+   }
+  },
+  "stone": {
+   "fragments": {
+    "desc": "Her vuruş yakındaki düşmanlara {frags} parça fırlatır. Her parça, o vuruşun %{op_frags_frac_pct} gücüyle düşmana çarpar."
+   }
+  },
+  "light": {
+   "pierce": {
+    "desc": "Işın aynı hat üzerinde en çok {pierce} düşmanın daha içinden geçer. Her sonraki vuruş, bir öncekinin %{op_pierce_power_pct} gücüyle vurur."
+   },
+   "prism": {
+    "desc": "Vuruş, açılı olarak dağılan {prism} ışına bölünür. Her ışın bir düşmana ilk vuruşun %{op_prism_frac_pct} gücüyle vurur."
+   }
+  },
+  "blood": {
+   "identity": "Hareket eden düşmanlar Kanama hasarı alır ve yaraları güçlenir. Hasarın bir kısmı yakındaki kanayan başka düşmanlara da geçer.",
+   "intensity": {
+    "desc": "Düşman her karo gittiğinde yara yoğunluğu artar, en çok {max_int} olur. İlk yoğunluktan sonraki her yoğunluk, temel Kanama hasarının %{op_bleed_int_step_pct} kadarını ekler."
+   },
+   "rupture": {
+    "desc": "Yara en yüksek yoğunluğa ulaşınca {rupture} Kan hasarıyla patlar. Sonra yoğunluğu 1’e döner."
+   },
+   "arterial_link": {
+    "desc": "Yakında kanayan başka bir düşman varsa, her Kanama vuruşu hasarının %{link_pct_pct} kadarını o düşmana da verir.",
+    "short": "Kanama hasarının %{link_pct_pct} kadarı yakındaki kanayan düşmana da işler"
+   }
+  },
+  "meteor": {
+   "meteor_fragments": {
+    "desc": "Çarpma {frags} parçayı farklı yönlere savurur. Her parça bir düşmana çarpmanın %{op_frags_frac_pct} gücüyle çarpar.",
+    "short": "Çarpınca {frags} parça çevreye saçılır"
+   },
+   "meteor_shower": {
+    "desc": "Her ana meteor çevresine {minis} küçük meteor gönderir; her biri ana meteorun %{op_shower_frac_pct} gücüyle çarpar."
+   },
+   "aftershock": {
+    "desc": "Çarptıktan {op_ring_delay} sn sonra bir halka {op_ring_r} karoya genişler ve ulaştığı düşmanlara çarpma hasarının %{ring_pct} kadarını verir."
+   }
+  },
+  "volcano": {
+   "lava_blob": {
+    "desc": "{life} sn süren bir volkan çıkarır. Volkan her {period} sn’de bir düşmanlara lav topu fırlatır; her lav topu {lava} Lav hasarı verir."
+   },
+   "splash": {
+    "desc": "Lav topu isabet edince {splash_r} karo içindeki en çok {op_splash_max_targets} düşmana, lav topu hasarının %{splash_frac_pct} kadarı sıçrar."
+   }
+  },
+  "golem": {
+   "golem_punch": {
+    "desc": "Bir golem çağırır. Golemin {hp} temel canı vardır ve bu can dalga ve haritayla artar. Düşman vurmazsa canı {decay_s} sn içinde erir; golem düşmana yürür ve her {op_summon_attack_s} sn yumruk atarak {punch} fiziksel hasar verir."
+   },
+   "ground_slam": {
+    "desc": "Her {slam_every} yumrukta bir yer darbesi, {slam_r} karo içindeki yerde yürüyen düşmanlara yumruk hasarı verir ve onları kısa süre sendeletir."
+   },
+   "intercept": {
+    "desc": "Yumruk hedefi en çok {intercept} sn yerinde tutar, sonra kısa süre yavaşlatır."
+   }
+  },
+  "wind": {
+   "countercurrent": {
+    "desc": "İsabet noktasında yol üzerinde {current_dur} sn süren bir akım oluşur; her {current_tick_s} sn'de içindeki düşmanları yol boyunca en çok {current_dist} karo geri iter.",
+    "short": "İsabette {current_dur} sn boyunca her {current_tick_s} sn'de geri iter"
+   },
+   "wind_tunnel": {
+    "desc": "Saldırı, isabet noktasından yol boyunca {stream_length} karo geriye, hasarının %{stream_frac_pct}'i ile ilerler. Ulaştığı her düşmana bir kez vurur.",
+    "short": "Saldırının %{stream_frac_pct}'i isabet noktasından {stream_length} karo geriye gider"
+   },
+   "vortex": {
+    "desc": "İsabet noktasında {vortex_dur} sn süren bir girdap oluşur. Her {vortex_tick_s} sn'de düşmanları merkezine doğru en çok {vortex_dist} karo çeker ve saldırının %{vortex_frac_pct}'i kadar hasar verir.",
+    "short": "İsabette girdap: düşmanları çeker, saldırının %{vortex_frac_pct}'i kadar vurur"
+   }
+  },
+  "hive": {
+   "beetle_bite": {
+    "desc": "Kovanın canı {decay_s} sn içinde azalır. Önce {initial_beetles} böcek birlikte çıkar, kalanlar {op_summon_spawn_s} sn arayla gelir ve toplam en çok {beetles} böcek olur; her böcek {op_summon_bite_s} sn arayla {bite} fiziksel hasar verir."
+   },
+   "swarm_focus": {
+    "desc": "Böcekler bir düşmanı işaretler. İşaret sürdüğü sürece sürü önce bu hedefe saldırır."
+   },
+   "swarm_relay": {
+    "desc": "Bir böcek ilk kez ısırdığında, o an başka bir düşmana saldırmayan bir böcek aynı hedefi hemen ısırır."
+   },
+   "mother_hive": {
+    "desc": "Kovan ayakta kaldıkça böcekler %{mother_speed_pct} daha hızlı ısırır."
+   }
+  },
+  "mana": {
+   "mana_siphon": {
+    "desc": "Mana oku {hit} hasar verir. Kulenin mana kazanç sınırına kadar, eksilttiği canın %{siphon_pct}'i manaya dönüşür.",
+    "short": "{hit} mana hasarı; eksilttiği canın %{siphon_pct}'i manaya döner"
+   },
+   "harvest": {
+    "desc": "İşaret {op_harvest_dur} sn sürer. Kulenin mana kazanç sınırına kadar, herhangi bir kule o düşmanın canını bir sonraki eksilttiğinde {harvest} mana verir."
+   },
+   "mana_mark": {
+    "desc": "Düşmanı {mark_dur} sn işaretler. Kulenin mana kazanç sınırına kadar, herhangi bir kulenin ondan eksilttiği canın %{mark_pct_pct}'i manaya dönüşür."
+   },
+   "crystallize": {
+    "desc": "İşaretliyken ölen her düşman, bir Mana Taşı için gereken ilerlemeye %{crystal_pct} ekler. İlerleme öldürmeler arasında korunur.",
+    "short": "İşaretli ölüm bir Mana Taşı ilerlemesine %{crystal_pct} ekler"
+   }
+  }
+ },
+ "en": {
+  "poison": {
+   "identity": "Poison builds up in stacks; poisoned enemies heal less. With Contagion, a dying enemy passes its Poison to those nearby.",
+   "poison_tick": {
+    "name": "Poison Strike",
+    "desc": "Each hit adds one Poison stack that lasts {dur} s, up to {max_stacks} stacks. Each stack deals {dps} Poison damage once per second and ignores {op_poison_armor_bypass_pct}% of the target's armor. Poisoned enemies heal {heal_supp_pct}% less.",
+    "short": "Each stack: {dps} Poison damage per second for {dur} s"
+   },
+   "toxic_stack": {
+    "desc": "Poison can build up to {max_stacks} stacks. Each stack after the first makes the Poison damage land more often.",
+    "short": "Up to {max_stacks} Poison stacks; each extra stack makes the damage land more often"
+   },
+   "corrosion": {
+    "desc": "Each stack of this Poison melts {acid_shred_pct}% off the target's armor; the armor returns as the stacks expire."
+   },
+   "contagion": {
+    "desc": "When this tower kills an enemy carrying its Poison, up to {contagion} enemies within {op_poison_contagion_range} tiles of the dead enemy get copies of the same Poison stacks with the time they have left."
+   }
+  },
+  "water": {
+   "wet": {
+    "desc": "A hit makes the enemy Wet for {wet_dur} s: control resistance drops, Chain jumps farther from the wet enemy, and it Freezes with fewer Cold stacks. The next Burn starts shorter and uses up Wet."
+   },
+   "hydrostatic_head": {
+    "desc": "A Wet enemy builds pressure: it starts at 1 and rises by 1 every {wet_head_step_s} s, up to {wet_head_cap}. This tower's direct hits on a Wet enemy deal {head_dmg_pct}% more damage per point of pressure on it.",
+    "short": "+{head_dmg_pct}% direct damage per point of pressure"
+   },
+   "decompression": {
+    "desc": "A direct hit on an enemy at full pressure ({wet_head_cap}) deals {op_decompression_head_bonus_pct}% more damage on top of the Water Pressure bonus and splashes {op_decompression_splash_frac_pct}% of that hit onto enemies within {decomp_r} tiles."
+   },
+   "pressure_wave": {
+    "desc": "The Pressure Wave reaches {decomp_r} tiles. Wet enemies that survive the splash gain {decomp_spread_head} pressure."
+   }
+  },
+  "fire": {
+   "fire_trail": {
+    "desc": "A burning enemy leaves fire behind it as it walks. Each patch burns for {trail_dur} s and deals {trail_dps} Fire damage per second to enemies standing on it."
+   },
+   "ember_splash": {
+    "desc": "Every {ember_every} Burn ticks on an enemy, an ember jumps to a nearby enemy. It deals {ember_dmg} Fire damage and sets that enemy Burning too."
+   }
+  },
+  "ice": {
+   "chill": {
+    "desc": "Each hit slows the target by {slow_pct}% for {slow_dur} s; control resistance can shorten that time."
+   }
+  },
+  "electric": {
+   "overload": {
+    "desc": "Electric hits build Charge on the target. At {charge_max} Charge it discharges, dealing {discharge} Electric damage and Stunning the target for {shock} s; control resistance can shorten the Stun."
+   }
+  },
+  "blood": {
+   "identity": "Moving enemies take Bleed damage and their wounds get stronger. Part of the damage also hits other bleeding enemies nearby.",
+   "intensity": {
+    "desc": "Every tile the enemy moves raises its wound intensity, up to {max_int}. Each intensity above the first adds {op_bleed_int_step_pct}% of the base Bleed damage."
+   },
+   "rupture": {
+    "desc": "When the wound reaches its maximum intensity, it bursts for {rupture} Blood damage. Then its intensity drops back to 1."
+   },
+   "arterial_link": {
+    "desc": "If another bleeding enemy is nearby, each Bleed hit also deals {link_pct_pct}% of its damage to that enemy.",
+    "short": "{link_pct_pct}% of Bleed damage also hits a nearby bleeding enemy"
+   }
+  },
+  "volcano": {
+   "lava_blob": {
+    "desc": "Raises a volcano for {life} s. Every {period} s it hurls lava blobs at enemies, each dealing {lava} Lava damage."
+   }
+  },
+  "golem": {
+   "golem_punch": {
+    "desc": "Summons a golem with {hp} base HP that grows with the wave and map. Its health drains over {decay_s} s if enemies do not hit it; it walks to enemies and punches every {op_summon_attack_s} s for {punch} physical damage."
+   }
+  },
+  "wind": {
+   "countercurrent": {
+    "desc": "On hit, a current forms on the path at the hit point for {current_dur} s; every {current_tick_s} s it pushes the enemies in it back along the path by up to {current_dist} tiles.",
+    "short": "On hit, pushes back every {current_tick_s} s for {current_dur} s"
+   },
+   "wind_tunnel": {
+    "desc": "The attack runs {stream_length} tiles back along the path from the hit point, dealing {stream_frac_pct}% of its damage. It hits each enemy it reaches once.",
+    "short": "Sends {stream_frac_pct}% of the attack {stream_length} tiles back from the hit"
+   },
+   "vortex": {
+    "desc": "On hit, a vortex forms at the hit point for {vortex_dur} s. Every {vortex_tick_s} s it pulls enemies up to {vortex_dist} tiles toward its centre and deals {vortex_frac_pct}% of the attack as damage.",
+    "short": "On hit, a vortex pulls enemies in and deals {vortex_frac_pct}% of the attack"
+   }
+  },
+  "hive": {
+   "beetle_bite": {
+    "desc": "A hive’s health drains away over {decay_s} s. Its first {initial_beetles} beetles leave together and the rest follow every {op_summon_spawn_s} s up to {beetles} in all; each bites for {bite} physical damage every {op_summon_bite_s} s."
+   },
+   "swarm_relay": {
+    "desc": "When a beetle bites for the first time, another beetle that is not attacking a different enemy bites the same target straight away."
+   }
+  },
+  "mana": {
+   "mana_siphon": {
+    "desc": "A mana bolt deals {hit} damage. Up to the tower's mana gain limit, {siphon_pct}% of the health it removes turns into mana."
+   },
+   "harvest": {
+    "desc": "The mark lasts {op_harvest_dur} s. Up to the tower's mana gain limit, it pays {harvest} mana the next time any tower removes health from that enemy."
+   },
+   "mana_mark": {
+    "desc": "Marks the enemy for {mark_dur} s. Up to the tower's mana gain limit, {mark_pct_pct}% of the health any tower removes from it becomes mana."
+   },
+   "crystallize": {
+    "desc": "Each enemy that dies while marked adds {crystal_pct}% toward a Mana Stone. The progress is kept between kills."
+   }
+  }
+ }
+}

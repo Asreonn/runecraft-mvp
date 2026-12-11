@@ -1,0 +1,44 @@
+{
+  "id": "decoration.price_well.merchant",
+  "kind": "decoration",
+  "version": "1.0.0",
+  "size": {"w": "$param.w", "h": "@batch_c.price.height"},
+  "params": {
+    "w": {"type": "number", "default": "@batch_c.price.offer_width"},
+    "cost": {"type": "string", "default": "640"},
+    "poor": {"type": "boolean", "default": false}
+  },
+  "layers": [
+    {
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": "$param.w",
+      "h": "@batch_c.price.height",
+      "fill": "@batch_c.palette.night_700",
+      "corner": {"chamfer": "@batch_c.price.corner"},
+      "id": "price-well-face",
+      "stroke": {
+        "color": {"$if": ["$param.poor", "@batch_c.palette.red_400", "@batch_c.paint.stone_500_aa"]},
+        "width": "@batch_c.shared.outline_medium"
+      }
+    },
+    {
+      "type": "image",
+      "src": "assets/ui/rune/resource__icon__mana.png",
+      "x": "@batch_c.price.icon_x",
+      "y": "@batch_c.price.icon_y",
+      "w": "@batch_c.price.icon_size",
+      "h": "@batch_c.price.icon_size"
+    },
+    {
+      "type": "text",
+      "text": "$param.cost",
+      "x": {"$calc": ["-", "$param.w", "@batch_c.price.text_right"]},
+      "y": "@batch_c.price.text_baseline",
+      "typography": "@batch_c.type.value",
+      "fill": {"$if": ["$param.poor", "@batch_c.palette.red_300", "@color.text.mana"]},
+      "align": "end"
+    }
+  ]
+}

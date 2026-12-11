@@ -8,7 +8,7 @@ class CampGame extends "res://scripts/game.gd":
 	var hp_mult := 1.0
 	var mix_counts: Dictionary = {}
 	func _parse_args(_args: PackedStringArray) -> Dictionary:
-		return {"seed": str(case_cfg.seed), "world": "large", "lang": "en"}
+		return {"seed": str(case_cfg.seed), "world": "large", "lang": "en", "roads": "0"}
 	func _build_world(prepared: Dictionary = {}) -> void:
 		campaign.run.map_index = int(case_cfg.map_index)
 		seed_value = campaign.map_seed()

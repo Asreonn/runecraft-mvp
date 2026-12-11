@@ -6,7 +6,14 @@ extends SceneTree
 ##   gamescope --backend headless -w 640 -h 640 -- godot --path . --script tools/render_enemy_icons.gd -- [out_dir]
 ## Writes <out_dir>/enemy_<kind>.png (default assets/ui) and production/exports/claude_units_v2/enemy_icons_sheet.png.
 
-const KINDS := ["normal", "fast", "brute", "boss", "mage", "shielded", "support"]
+## 6 Dec: every enemy model in assets/units (new kinds, commanders) — not a fixed list
+static func _kinds() -> Array:
+	var out: Array = []
+	for f in DirAccess.get_files_at("res://assets/units"):
+		if f.begins_with("enemy_") and f.ends_with(".glb"):
+			out.append(f.trim_prefix("enemy_").trim_suffix(".glb"))
+	out.sort()
+	return out
 const GLB := preload("res://scripts/glb.gd")
 const OUT := 256
 const SS := OUT * 3              # render size (3x supersampled)
@@ -82,6 +89,7 @@ func _load(rel: String) -> Node3D:
 
 func _run(out_dir: String) -> void:
 	DirAccess.make_dir_recursive_absolute(out_dir)
+	var KINDS := _kinds()
 	var sheet := Image.create(OUT * KINDS.size(), OUT, false, Image.FORMAT_RGBA8)
 	for i in KINDS.size():
 		for c in holder.get_children():
@@ -111,8 +119,10 @@ func _run(out_dir: String) -> void:
 		var icon := _post(img)
 		icon.save_png("%s/enemy_%s.png" % [out_dir, KINDS[i]])
 		sheet.blit_rect(icon, Rect2i(0, 0, OUT, OUT), Vector2i(i * OUT, 0))
-	sheet.save_png(ProjectSettings.globalize_path("res://production/exports/claude_units_v2/enemy_icons_sheet.png"))
-	print("ENEMY ICONS rendered %d kinds -> %s" % [KINDS.size(), out_dir])
+	var sheet_path := ProjectSettings.globalize_path("res://tests/artifacts/enemy_icons_sheet.png")
+	DirAccess.make_dir_recursive_absolute(sheet_path.get_base_dir())
+	sheet.save_png(sheet_path)
+	print("ENEMY ICONS rendered %d kinds -> %s (sheet: %s)" % [KINDS.size(), out_dir, sheet_path])
 	quit()
 
 

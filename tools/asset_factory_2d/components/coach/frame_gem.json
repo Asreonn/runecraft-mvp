@@ -1,0 +1,15 @@
+{
+  "id": "component.coach.frame_gem",
+  "kind": "component",
+  "version": "2.0.0",
+  "size": {
+    "w": 10,
+    "h": 10
+  },
+  "layers": [
+    {"type": "regular_polygon", "n": 4, "cx": 5, "cy": 5, "r": 4, "fill": "@material.channel.glyph"}
+  ],
+  "states": {
+    "default": {}
+  }
+}

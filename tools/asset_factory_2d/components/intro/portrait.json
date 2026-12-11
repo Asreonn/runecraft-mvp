@@ -1,0 +1,28 @@
+{
+  "id": "component.intro.portrait",
+  "kind": "component",
+  "version": "1.0.0",
+  "size": {
+    "w": 72,
+    "h": 72
+  },
+  "layers": [
+    {
+      "ref": "primitive.material.redstone",
+      "params": {
+        "w": 72,
+        "h": 72,
+        "corner": 18,
+        "inset": 4,
+        "inlay_chamfer": 15
+      },
+      "variant": {
+        "surface": "enemy"
+      }
+    }
+  ],
+  "states": {
+    "default": {}
+  },
+  "exceptions": []
+}

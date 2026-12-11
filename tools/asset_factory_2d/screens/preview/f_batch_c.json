@@ -1,0 +1,900 @@
+{
+  "id": "screen.preview.f_batch_c",
+  "kind": "screen",
+  "version": "1.0.0",
+  "size": {"w": "@batch_c.sheet.width", "h": "@batch_c.sheet.height"},
+  "params": {},
+  "layers": [
+    {
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": "@batch_c.sheet.width",
+      "h": "@batch_c.sheet.height",
+      "fill": "@batch_c.palette.night_900"
+    },
+    {
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": "@batch_c.sheet.width",
+      "h": "@batch_c.sheet.height",
+      "fill": {
+        "type": "speckle",
+        "base": "@batch_c.palette.night_700",
+        "colors": ["@batch_c.palette.night_450", "@batch_c.palette.night_900", "@batch_c.palette.night_400"],
+        "tile": "@batch_c.sheet.granite_tile",
+        "count": "@batch_c.sheet.granite_speck_count",
+        "size": "@batch_c.sheet.granite_speck",
+        "seed": "@batch_c.sheet.granite_seed",
+        "opacity": "@batch_c.sheet.granite_speck_alpha"
+      },
+      "opacity": "@batch_c.sheet.granite_alpha"
+    },
+    {
+      "type": "text",
+      "text": "Batch C · components the F concept did not show yet",
+      "x": 60,
+      "y": 80,
+      "typography": "@batch_c.type.sheet_title",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "Merchant offer card",
+      "x": 60,
+      "y": 160,
+      "typography": "@batch_c.type.sheet_heading",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "line",
+      "x1": 60,
+      "y1": {"$calc": ["+", 160, "@batch_c.sheet.rule_gap"]},
+      "x2": {"$calc": ["+", 60, "@batch_c.sheet.rule_w"]},
+      "y2": {"$calc": ["+", 160, "@batch_c.sheet.rule_gap"]},
+      "stroke": {"color": "@batch_c.palette.rune_cyan", "width": 2}
+    },
+    {"ref": "component.card.offer", "transform": {"translate": [60, 200]}, "state": "default"},
+    {
+      "type": "text",
+      "text": "default",
+      "x": 144,
+      "y": 464,
+      "typography": "@batch_c.type.sheet_caption",
+      "fill": "@color.text.secondary",
+      "align": "middle"
+    },
+    {"ref": "component.card.offer", "transform": {"translate": [260, 200]}, "state": "hover"},
+    {
+      "type": "text",
+      "text": "hover",
+      "x": 344,
+      "y": 464,
+      "typography": "@batch_c.type.sheet_caption",
+      "fill": "@color.text.secondary",
+      "align": "middle"
+    },
+    {"ref": "component.card.offer", "transform": {"translate": [460, 200]}, "state": "poor"},
+    {
+      "type": "text",
+      "text": "cannot afford",
+      "x": 544,
+      "y": 464,
+      "typography": "@batch_c.type.sheet_caption",
+      "fill": "@color.text.secondary",
+      "align": "middle"
+    },
+    {"ref": "component.card.offer", "transform": {"translate": [660, 200]}, "state": "sold"},
+    {
+      "type": "text",
+      "text": "sold",
+      "x": 744,
+      "y": 464,
+      "typography": "@batch_c.type.sheet_caption",
+      "fill": "@color.text.secondary",
+      "align": "middle"
+    },
+    {
+      "type": "text",
+      "text": "Rune pack (3D chest renders)",
+      "x": 900,
+      "y": 160,
+      "typography": "@batch_c.type.sheet_heading",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "line",
+      "x1": 900,
+      "y1": {"$calc": ["+", 160, "@batch_c.sheet.rule_gap"]},
+      "x2": {"$calc": ["+", 900, "@batch_c.sheet.rule_w"]},
+      "y2": {"$calc": ["+", 160, "@batch_c.sheet.rule_gap"]},
+      "stroke": {"color": "@batch_c.palette.rune_cyan", "width": 2}
+    },
+    {"ref": "component.card.pack", "transform": {"translate": [900, 200]}, "state": "rare"},
+    {
+      "type": "text",
+      "text": "rare · supply chest",
+      "x": 988,
+      "y": 472,
+      "typography": "@batch_c.type.sheet_caption",
+      "fill": "@color.text.secondary",
+      "align": "middle"
+    },
+    {"ref": "component.card.pack", "transform": {"translate": [1110, 200]}, "state": "epic"},
+    {
+      "type": "text",
+      "text": "epic · merchant chest",
+      "x": 1198,
+      "y": 472,
+      "typography": "@batch_c.type.sheet_caption",
+      "fill": "@color.text.secondary",
+      "align": "middle"
+    },
+    {"ref": "component.card.pack", "transform": {"translate": [1320, 200]}, "state": "legendary"},
+    {
+      "type": "text",
+      "text": "legendary · sealed chest",
+      "x": 1408,
+      "y": 472,
+      "typography": "@batch_c.type.sheet_caption",
+      "fill": "@color.text.secondary",
+      "align": "middle"
+    },
+    {
+      "type": "text",
+      "text": "Artifact slot",
+      "x": 1580,
+      "y": 160,
+      "typography": "@batch_c.type.sheet_heading",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "line",
+      "x1": 1580,
+      "y1": {"$calc": ["+", 160, "@batch_c.sheet.rule_gap"]},
+      "x2": {"$calc": ["+", 1580, "@batch_c.sheet.rule_w"]},
+      "y2": {"$calc": ["+", 160, "@batch_c.sheet.rule_gap"]},
+      "stroke": {"color": "@batch_c.palette.rune_cyan", "width": 2}
+    },
+    {
+      "ref": "component.slot.artifact",
+      "params": {"sigil": "eye"},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1640, {"$calc": ["/", "@batch_c.artifact.width", 2]}]},
+          {"$calc": ["-", 250, "@batch_c.artifact.radius"]}
+        ]
+      },
+      "state": "empty"
+    },
+    {
+      "type": "text",
+      "text": "empty",
+      "x": 1640,
+      "y": 316,
+      "typography": "@batch_c.type.sheet_caption",
+      "fill": "@color.text.secondary",
+      "align": "middle"
+    },
+    {
+      "ref": "component.slot.artifact",
+      "params": {"sigil": "crown"},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1750, {"$calc": ["/", "@batch_c.artifact.width", 2]}]},
+          {"$calc": ["-", 250, "@batch_c.artifact.radius"]}
+        ]
+      },
+      "state": "filled"
+    },
+    {
+      "type": "text",
+      "text": "filled",
+      "x": 1750,
+      "y": 316,
+      "typography": "@batch_c.type.sheet_caption",
+      "fill": "@color.text.secondary",
+      "align": "middle"
+    },
+    {
+      "ref": "component.slot.artifact",
+      "params": {"sigil": "might"},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1860, {"$calc": ["/", "@batch_c.artifact.width", 2]}]},
+          {"$calc": ["-", 250, "@batch_c.artifact.radius"]}
+        ]
+      },
+      "state": "selected"
+    },
+    {
+      "type": "text",
+      "text": "selected",
+      "x": 1860,
+      "y": 316,
+      "typography": "@batch_c.type.sheet_caption",
+      "fill": "@color.text.secondary",
+      "align": "middle"
+    },
+    {
+      "ref": "component.slot.artifact",
+      "params": {"sigil": "ward"},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1970, {"$calc": ["/", "@batch_c.artifact.width", 2]}]},
+          {"$calc": ["-", 250, "@batch_c.artifact.radius"]}
+        ]
+      },
+      "state": "locked"
+    },
+    {
+      "type": "text",
+      "text": "locked",
+      "x": 1970,
+      "y": 316,
+      "typography": "@batch_c.type.sheet_caption",
+      "fill": "@color.text.secondary",
+      "align": "middle"
+    },
+    {
+      "type": "text",
+      "text": "Panel handle",
+      "x": 1580,
+      "y": 390,
+      "typography": "@batch_c.type.sheet_heading",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "line",
+      "x1": 1580,
+      "y1": {"$calc": ["+", 390, "@batch_c.sheet.rule_gap"]},
+      "x2": {"$calc": ["+", 1580, "@batch_c.sheet.rule_w"]},
+      "y2": {"$calc": ["+", 390, "@batch_c.sheet.rule_gap"]},
+      "stroke": {"color": "@batch_c.palette.rune_cyan", "width": 2}
+    },
+    {
+      "type": "rect",
+      "x": 1628,
+      "y": {"$calc": ["+", 410, "@batch_c.shared.shadow_large"]},
+      "w": "@batch_c.sheet.handle_w",
+      "h": "@batch_c.sheet.handle_h",
+      "fill": "@batch_c.paint.shadow_heavy",
+      "corner": {"chamfer": "@batch_c.sheet.handle_corner"},
+      "blur": "@batch_c.shared.soft_blur"
+    },
+    {
+      "type": "rect",
+      "x": 1628,
+      "y": 410,
+      "w": "@batch_c.sheet.handle_w",
+      "h": "@batch_c.sheet.handle_h",
+      "fill": {
+        "type": "speckle",
+        "base": "@batch_c.palette.night_700",
+        "colors": ["@batch_c.palette.night_450", "@batch_c.palette.night_900", "@batch_c.palette.night_400"],
+        "tile": "@batch_c.sheet.granite_tile",
+        "count": "@batch_c.sheet.granite_speck_count",
+        "size": "@batch_c.sheet.granite_speck",
+        "seed": "@batch_c.sheet.granite_seed",
+        "opacity": "@batch_c.sheet.granite_speck_alpha"
+      },
+      "corner": {"chamfer": "@batch_c.sheet.handle_corner"},
+      "stroke": {"color": "@batch_c.palette.ink_900", "width": 2}
+    },
+    {
+      "type": "rect",
+      "x": {"$calc": ["+", 1628, "@batch_c.sheet.handle_inlay"]},
+      "y": {"$calc": ["+", 410, "@batch_c.sheet.handle_inlay"]},
+      "w": {"$calc": ["-", "@batch_c.sheet.handle_w", {"$calc": ["*", 2, "@batch_c.sheet.handle_inlay"]}]},
+      "h": {"$calc": ["-", "@batch_c.sheet.handle_h", {"$calc": ["*", 2, "@batch_c.sheet.handle_inlay"]}]},
+      "fill": "none",
+      "corner": {"chamfer": {"$calc": ["-", "@batch_c.sheet.handle_corner", "@batch_c.sheet.handle_cut"]}},
+      "groove": {
+        "dark": "@batch_c.palette.night_900",
+        "light": "@batch_c.paint.stone_500_66",
+        "width": 2,
+        "light_width": "@batch_c.lightstone.bevel_width",
+        "offset": ["@batch_c.sheet.groove_x", "@batch_c.sheet.groove_y"]
+      }
+    },
+    {
+      "ref": "component.handle.panel",
+      "params": {"origin": [1600, 452]},
+      "transform": {"translate": [1600, 452]},
+      "state": "open"
+    },
+    {
+      "type": "text",
+      "text": "open",
+      "x": 1630,
+      "y": 600,
+      "typography": "@batch_c.type.sheet_caption",
+      "fill": "@color.text.secondary",
+      "align": "middle"
+    },
+    {
+      "type": "rect",
+      "x": 1808,
+      "y": {"$calc": ["+", 410, "@batch_c.shared.shadow_large"]},
+      "w": "@batch_c.sheet.handle_w",
+      "h": "@batch_c.sheet.handle_h",
+      "fill": "@batch_c.paint.shadow_heavy",
+      "corner": {"chamfer": "@batch_c.sheet.handle_corner"},
+      "blur": "@batch_c.shared.soft_blur"
+    },
+    {
+      "type": "rect",
+      "x": 1808,
+      "y": 410,
+      "w": "@batch_c.sheet.handle_w",
+      "h": "@batch_c.sheet.handle_h",
+      "fill": {
+        "type": "speckle",
+        "base": "@batch_c.palette.night_700",
+        "colors": ["@batch_c.palette.night_450", "@batch_c.palette.night_900", "@batch_c.palette.night_400"],
+        "tile": "@batch_c.sheet.granite_tile",
+        "count": "@batch_c.sheet.granite_speck_count",
+        "size": "@batch_c.sheet.granite_speck",
+        "seed": "@batch_c.sheet.granite_seed",
+        "opacity": "@batch_c.sheet.granite_speck_alpha"
+      },
+      "corner": {"chamfer": "@batch_c.sheet.handle_corner"},
+      "stroke": {"color": "@batch_c.palette.ink_900", "width": 2}
+    },
+    {
+      "type": "rect",
+      "x": {"$calc": ["+", 1808, "@batch_c.sheet.handle_inlay"]},
+      "y": {"$calc": ["+", 410, "@batch_c.sheet.handle_inlay"]},
+      "w": {"$calc": ["-", "@batch_c.sheet.handle_w", {"$calc": ["*", 2, "@batch_c.sheet.handle_inlay"]}]},
+      "h": {"$calc": ["-", "@batch_c.sheet.handle_h", {"$calc": ["*", 2, "@batch_c.sheet.handle_inlay"]}]},
+      "fill": "none",
+      "corner": {"chamfer": {"$calc": ["-", "@batch_c.sheet.handle_corner", "@batch_c.sheet.handle_cut"]}},
+      "groove": {
+        "dark": "@batch_c.palette.night_900",
+        "light": "@batch_c.paint.stone_500_66",
+        "width": 2,
+        "light_width": "@batch_c.lightstone.bevel_width",
+        "offset": ["@batch_c.sheet.groove_x", "@batch_c.sheet.groove_y"]
+      }
+    },
+    {
+      "ref": "component.handle.panel",
+      "params": {"origin": [1780, 452]},
+      "transform": {"translate": [1780, 452]},
+      "state": "collapsed"
+    },
+    {
+      "type": "text",
+      "text": "collapsed",
+      "x": 1810,
+      "y": 600,
+      "typography": "@batch_c.type.sheet_caption",
+      "fill": "@color.text.secondary",
+      "align": "middle"
+    },
+    {
+      "type": "text",
+      "text": "Drag chip",
+      "x": 60,
+      "y": 560,
+      "typography": "@batch_c.type.sheet_heading",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "line",
+      "x1": 60,
+      "y1": {"$calc": ["+", 560, "@batch_c.sheet.rule_gap"]},
+      "x2": {"$calc": ["+", 60, "@batch_c.sheet.rule_w"]},
+      "y2": {"$calc": ["+", 560, "@batch_c.sheet.rule_gap"]},
+      "stroke": {"color": "@batch_c.palette.rune_cyan", "width": 2}
+    },
+    {
+      "ref": "component.chip.drag",
+      "transform": {
+        "translate": [{"$calc": ["-", 110, "@batch_c.drag.art_left"]}, {"$calc": ["-", 640, "@batch_c.drag.art_top"]}]
+      },
+      "state": "combine"
+    },
+    {
+      "type": "text",
+      "text": "on a same-family rune",
+      "x": 170,
+      "y": 730,
+      "typography": "@batch_c.type.sheet_caption",
+      "fill": "@color.text.secondary",
+      "align": "middle"
+    },
+    {
+      "ref": "component.chip.drag",
+      "transform": {
+        "translate": [{"$calc": ["-", 420, "@batch_c.drag.art_left"]}, {"$calc": ["-", 640, "@batch_c.drag.art_top"]}]
+      },
+      "state": "socket"
+    },
+    {
+      "type": "text",
+      "text": "over a tower socket",
+      "x": 460,
+      "y": 730,
+      "typography": "@batch_c.type.sheet_caption",
+      "fill": "@color.text.secondary",
+      "align": "middle"
+    },
+    {
+      "type": "text",
+      "text": "Toast",
+      "x": 900,
+      "y": 560,
+      "typography": "@batch_c.type.sheet_heading",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "line",
+      "x1": 900,
+      "y1": {"$calc": ["+", 560, "@batch_c.sheet.rule_gap"]},
+      "x2": {"$calc": ["+", 900, "@batch_c.sheet.rule_w"]},
+      "y2": {"$calc": ["+", 560, "@batch_c.sheet.rule_gap"]},
+      "stroke": {"color": "@batch_c.palette.rune_cyan", "width": 2}
+    },
+    {"ref": "component.toast", "transform": {"translate": [900, 600]}},
+    {
+      "type": "text",
+      "text": "Wave banner",
+      "x": 900,
+      "y": 700,
+      "typography": "@batch_c.type.sheet_heading",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "line",
+      "x1": 900,
+      "y1": {"$calc": ["+", 700, "@batch_c.sheet.rule_gap"]},
+      "x2": {"$calc": ["+", 900, "@batch_c.sheet.rule_w"]},
+      "y2": {"$calc": ["+", 700, "@batch_c.sheet.rule_gap"]},
+      "stroke": {"color": "@batch_c.palette.rune_cyan", "width": 2}
+    },
+    {
+      "ref": "component.banner.wave",
+      "params": {
+        "origin": [
+          {
+            "$calc": [
+              "-",
+              1160,
+              {
+                "$calc": ["/", {"$calc": ["+", "@batch_c.banner.label_width", "@batch_c.banner.label_padding"]}, 2]
+              }
+            ]
+          },
+          730
+        ]
+      },
+      "transform": {
+        "translate": [
+          {
+            "$calc": [
+              "-",
+              1160,
+              {
+                "$calc": ["/", {"$calc": ["+", "@batch_c.banner.label_width", "@batch_c.banner.label_padding"]}, 2]
+              }
+            ]
+          },
+          730
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "Damage rows (this wave)",
+      "x": 60,
+      "y": 850,
+      "typography": "@batch_c.type.sheet_heading",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "line",
+      "x1": 60,
+      "y1": {"$calc": ["+", 850, "@batch_c.sheet.rule_gap"]},
+      "x2": {"$calc": ["+", 60, "@batch_c.sheet.rule_w"]},
+      "y2": {"$calc": ["+", 850, "@batch_c.sheet.rule_gap"]},
+      "stroke": {"color": "@batch_c.palette.rune_cyan", "width": 2}
+    },
+    {
+      "ref": "component.row.damage",
+      "params": {
+        "family": "fire",
+        "name": "Ember Warden",
+        "families": ["fire", "electric"],
+        "weights": [70, 30],
+        "percent": 100,
+        "total": "9 840"
+      },
+      "transform": {"translate": [70, 890]},
+      "state": "top"
+    },
+    {
+      "ref": "component.row.damage",
+      "params": {
+        "family": "ice",
+        "name": "Frost Spire",
+        "families": ["ice", "water"],
+        "weights": [80, 20],
+        "percent": 72,
+        "total": "7 084"
+      },
+      "transform": {"translate": [70, 956]},
+      "state": "default"
+    },
+    {
+      "ref": "component.row.damage",
+      "params": {
+        "family": "electric",
+        "name": "Storm Pillar",
+        "families": ["electric"],
+        "weights": [100],
+        "percent": 51,
+        "total": "5 018"
+      },
+      "transform": {"translate": [70, 1022]},
+      "state": "default"
+    },
+    {
+      "ref": "component.row.damage",
+      "params": {
+        "family": "poison",
+        "name": "Blight Root",
+        "families": ["poison", "hive"],
+        "weights": [60, 40],
+        "percent": 33,
+        "total": "3 247"
+      },
+      "transform": {"translate": [70, 1088]},
+      "state": "default"
+    },
+    {
+      "type": "text",
+      "text": "Skill-tree nodes and links",
+      "x": 700,
+      "y": 850,
+      "typography": "@batch_c.type.sheet_heading",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "line",
+      "x1": 700,
+      "y1": {"$calc": ["+", 850, "@batch_c.sheet.rule_gap"]},
+      "x2": {"$calc": ["+", 700, "@batch_c.sheet.rule_w"]},
+      "y2": {"$calc": ["+", 850, "@batch_c.sheet.rule_gap"]},
+      "stroke": {"color": "@batch_c.palette.rune_cyan", "width": 2}
+    },
+    {
+      "ref": "component.link.skill",
+      "params": {"start": [0, 70], "end": [140, 0]},
+      "transform": {"translate": [800, 930]},
+      "state": "owned"
+    },
+    {
+      "ref": "component.link.skill",
+      "params": {"start": [0, 0], "end": [140, 70]},
+      "transform": {"translate": [800, 1000]},
+      "state": "owned"
+    },
+    {
+      "ref": "component.link.skill",
+      "params": {"start": [0, 0], "end": [140, 0]},
+      "transform": {"translate": [940, 930]},
+      "state": "owned"
+    },
+    {
+      "ref": "component.link.skill",
+      "params": {"start": [0, 0], "end": [140, 0]},
+      "transform": {"translate": [940, 1070]},
+      "state": "available"
+    },
+    {
+      "ref": "component.link.skill",
+      "params": {"start": [0, 0], "end": [140, 70]},
+      "transform": {"translate": [1080, 930]},
+      "state": "locked"
+    },
+    {
+      "ref": "component.link.skill",
+      "params": {"start": [0, 70], "end": [140, 0]},
+      "transform": {"translate": [1080, 1000]},
+      "state": "locked"
+    },
+    {
+      "ref": "component.node.skill",
+      "params": {"sigil": "might", "rank": "5/5"},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 800, {"$calc": ["/", "@batch_c.node.size", 2]}]},
+          {"$calc": ["-", 1000, {"$calc": ["/", "@batch_c.node.size", 2]}]}
+        ]
+      },
+      "state": "maxed"
+    },
+    {
+      "ref": "component.node.skill",
+      "params": {"sigil": "ward", "rank": "2/3"},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 940, {"$calc": ["/", "@batch_c.node.size", 2]}]},
+          {"$calc": ["-", 930, {"$calc": ["/", "@batch_c.node.size", 2]}]}
+        ]
+      },
+      "state": "owned"
+    },
+    {
+      "ref": "component.node.skill",
+      "params": {"sigil": "eye", "rank": "1/3"},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 940, {"$calc": ["/", "@batch_c.node.size", 2]}]},
+          {"$calc": ["-", 1070, {"$calc": ["/", "@batch_c.node.size", 2]}]}
+        ]
+      },
+      "state": "owned"
+    },
+    {
+      "ref": "component.node.skill",
+      "params": {"sigil": "crown", "rank": "0/3"},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1080, {"$calc": ["/", "@batch_c.node.size", 2]}]},
+          {"$calc": ["-", 930, {"$calc": ["/", "@batch_c.node.size", 2]}]}
+        ]
+      },
+      "state": "available"
+    },
+    {
+      "ref": "component.node.skill",
+      "params": {"sigil": "tree", "rank": "0/1"},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1080, {"$calc": ["/", "@batch_c.node.size", 2]}]},
+          {"$calc": ["-", 1070, {"$calc": ["/", "@batch_c.node.size", 2]}]}
+        ]
+      },
+      "state": "available"
+    },
+    {
+      "ref": "component.node.skill",
+      "params": {"sigil": "might", "rank": ""},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1220, {"$calc": ["/", "@batch_c.node.size", 2]}]},
+          {"$calc": ["-", 1000, {"$calc": ["/", "@batch_c.node.size", 2]}]}
+        ]
+      },
+      "state": "locked"
+    },
+    {
+      "type": "text",
+      "text": "maxed",
+      "x": 800,
+      "y": 1076,
+      "typography": "@batch_c.type.sheet_caption",
+      "fill": "@color.text.secondary",
+      "align": "middle"
+    },
+    {
+      "type": "text",
+      "text": "owned",
+      "x": 940,
+      "y": 1006,
+      "typography": "@batch_c.type.sheet_caption",
+      "fill": "@color.text.secondary",
+      "align": "middle"
+    },
+    {
+      "type": "text",
+      "text": "available",
+      "x": 1080,
+      "y": 1006,
+      "typography": "@batch_c.type.sheet_caption",
+      "fill": "@color.text.secondary",
+      "align": "middle"
+    },
+    {
+      "type": "text",
+      "text": "locked",
+      "x": 1220,
+      "y": 1058,
+      "typography": "@batch_c.type.sheet_caption",
+      "fill": "@color.text.secondary",
+      "align": "middle"
+    },
+    {
+      "type": "text",
+      "text": "Menu navigation",
+      "x": 60,
+      "y": 1210,
+      "typography": "@batch_c.type.sheet_heading",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "line",
+      "x1": 60,
+      "y1": {"$calc": ["+", 1210, "@batch_c.sheet.rule_gap"]},
+      "x2": {"$calc": ["+", 60, "@batch_c.sheet.rule_w"]},
+      "y2": {"$calc": ["+", 1210, "@batch_c.sheet.rule_gap"]},
+      "stroke": {"color": "@batch_c.palette.rune_cyan", "width": 2}
+    },
+    {
+      "ref": "component.button.nav",
+      "params": {"label": "Play", "sigil": "play", "origin": [60, 1250]},
+      "transform": {"translate": [60, 1250]},
+      "state": "active"
+    },
+    {
+      "type": "text",
+      "text": "active",
+      "x": 380,
+      "y": 1285,
+      "typography": "@batch_c.type.sheet_caption",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.button.nav",
+      "params": {"label": "Skill Trees", "sigil": "tree", "origin": [60, 1324]},
+      "transform": {"translate": [60, 1324]},
+      "state": "hover"
+    },
+    {
+      "type": "text",
+      "text": "hover",
+      "x": 380,
+      "y": 1359,
+      "typography": "@batch_c.type.sheet_caption",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.button.nav",
+      "params": {"label": "Codex", "sigil": "book", "origin": [60, 1398]},
+      "transform": {"translate": [60, 1398]},
+      "state": "default"
+    },
+    {
+      "type": "text",
+      "text": "default",
+      "x": 380,
+      "y": 1433,
+      "typography": "@batch_c.type.sheet_caption",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.button.nav",
+      "params": {"label": "Settings", "sigil": "gear", "origin": [60, 1472]},
+      "transform": {"translate": [60, 1472]},
+      "state": "default"
+    },
+    {
+      "type": "text",
+      "text": "default",
+      "x": 380,
+      "y": 1507,
+      "typography": "@batch_c.type.sheet_caption",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.button.nav",
+      "params": {"label": "Quit", "sigil": "door", "origin": [60, 1546]},
+      "transform": {"translate": [60, 1546]},
+      "state": "disabled"
+    },
+    {
+      "type": "text",
+      "text": "disabled",
+      "x": 380,
+      "y": 1581,
+      "typography": "@batch_c.type.sheet_caption",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "Settings controls",
+      "x": 700,
+      "y": 1210,
+      "typography": "@batch_c.type.sheet_heading",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "line",
+      "x1": 700,
+      "y1": {"$calc": ["+", 1210, "@batch_c.sheet.rule_gap"]},
+      "x2": {"$calc": ["+", 700, "@batch_c.sheet.rule_w"]},
+      "y2": {"$calc": ["+", 1210, "@batch_c.sheet.rule_gap"]},
+      "stroke": {"color": "@batch_c.palette.rune_cyan", "width": 2}
+    },
+    {
+      "ref": "component.control.toggle",
+      "params": {"origin": [700, 1260]},
+      "transform": {"translate": [700, 1260]},
+      "state": "off"
+    },
+    {
+      "ref": "component.control.toggle",
+      "params": {"label": "Reduced motion", "origin": [700, 1310]},
+      "transform": {"translate": [700, 1310]},
+      "state": "on"
+    },
+    {
+      "ref": "component.control.slider",
+      "params": {"origin": [700, 1384]},
+      "transform": {"translate": [700, 1384]},
+      "state": "default"
+    },
+    {
+      "ref": "component.control.slider",
+      "params": {"label": "Effects volume", "value": 0.4, "origin": [700, 1434]},
+      "transform": {"translate": [700, 1434]},
+      "state": "default"
+    },
+    {
+      "ref": "component.control.select",
+      "params": {"origin": [700, 1480]},
+      "transform": {"translate": [700, 1480]},
+      "state": "open"
+    },
+    {
+      "type": "text",
+      "text": "Save rows",
+      "x": 1580,
+      "y": 850,
+      "typography": "@batch_c.type.sheet_heading",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "line",
+      "x1": 1580,
+      "y1": {"$calc": ["+", 850, "@batch_c.sheet.rule_gap"]},
+      "x2": {"$calc": ["+", 1580, "@batch_c.sheet.rule_w"]},
+      "y2": {"$calc": ["+", 850, "@batch_c.sheet.rule_gap"]},
+      "stroke": {"color": "@batch_c.palette.rune_cyan", "width": 2}
+    },
+    {
+      "ref": "component.row.save",
+      "params": {"index": "1", "title": "Map 3 · Wave 14", "subtitle": "Today 08:12 · 41 min", "origin": [1580, 890]},
+      "transform": {"translate": [1580, 890]},
+      "state": "hover"
+    },
+    {
+      "ref": "component.row.save",
+      "params": {
+        "index": "2",
+        "title": "Map 2 · Wave 25",
+        "subtitle": "Yesterday 22:40 · 1 h 12 min",
+        "origin": [1580, 966]
+      },
+      "transform": {"translate": [1580, 966]},
+      "state": "default"
+    },
+    {
+      "ref": "component.row.save",
+      "params": {"index": "3", "title": "Map 1 · Wave 6", "subtitle": "27 Nov · 18 min", "origin": [1580, 1042]},
+      "transform": {"translate": [1580, 1042]},
+      "state": "default"
+    }
+  ]
+}

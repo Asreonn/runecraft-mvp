@@ -1,0 +1,28 @@
+{
+  "id": "component.intro.dot",
+  "kind": "component",
+  "version": "1.0.0",
+  "size": {
+    "w": 6,
+    "h": 6
+  },
+  "layers": [
+    {
+      "type": "circle",
+      "cx": 3,
+      "cy": 3,
+      "r": 3,
+      "fill": "@color.gold.500"
+    }
+  ],
+  "states": {
+    "default": {}
+  },
+  "exceptions": [
+    {
+      "rule": "R_LAYER",
+      "path": "layers/0/fill",
+      "reason": "Claude tutorial specification uses this palette color for the accent."
+    }
+  ]
+}

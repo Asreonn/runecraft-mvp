@@ -1,0 +1,494 @@
+{
+  "id": "primitive.material.lightstone",
+  "kind": "primitive",
+  "version": "1.0.0",
+  "params": {
+    "w": {
+      "type": "number",
+      "default": 240
+    },
+    "h": {
+      "type": "number",
+      "default": 60
+    },
+    "corner": {
+      "type": "number",
+      "default": "@corner.plaque"
+    },
+    "border": {
+      "type": "color",
+      "default": "@color.ink.900"
+    }
+  },
+  "size": {
+    "w": "$param.w",
+    "h": "$param.h"
+  },
+  "layers": [
+    {
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": {
+        "$calc": [
+          "-",
+          "$param.w",
+          0
+        ]
+      },
+      "h": {
+        "$calc": [
+          "-",
+          "$param.h",
+          0
+        ]
+      },
+      "corner": {
+        "chamfer": {
+          "$calc": [
+            "max",
+            0,
+            {
+              "$calc": [
+                "-",
+                "$param.corner",
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "fill": {
+        "type": "speckle",
+        "base": {
+          "type": "linear",
+          "from": [
+            0,
+            0
+          ],
+          "to": [
+            0,
+            1
+          ],
+          "stops": [
+            {
+              "position": 0,
+              "color": "@material.lightstone.top"
+            },
+            {
+              "position": 0.55,
+              "color": "@material.lightstone.mid"
+            },
+            {
+              "position": 1,
+              "color": "@material.lightstone.bottom"
+            }
+          ]
+        },
+        "colors": [
+          "@material.lightstone.inlay"
+        ],
+        "tile": 64,
+        "count": {
+          "$calc": [
+            "max",
+            1,
+            {
+              "$calc": [
+                "floor",
+                {
+                  "$calc": [
+                    "*",
+                    4096,
+                    "@texture.lightstone_density"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "size": 2,
+        "seed": 77,
+        "opacity": 0.53
+      },
+      "stroke": {
+        "color": "$param.border",
+        "width": 2,
+        "align": "inside"
+      }
+    },
+    {
+      "type": "rect",
+      "x": 4,
+      "y": 4,
+      "w": {
+        "$calc": [
+          "-",
+          "$param.w",
+          8
+        ]
+      },
+      "h": {
+        "$calc": [
+          "-",
+          "$param.h",
+          8
+        ]
+      },
+      "corner": {
+        "chamfer": {
+          "$calc": [
+            "max",
+            0,
+            {
+              "$calc": [
+                "-",
+                "$param.corner",
+                2
+              ]
+            }
+          ]
+        }
+      },
+      "fill": "none",
+      "stroke": {
+        "color": "@material.lightstone.inlay",
+        "width": 1.2,
+        "align": "inside"
+      }
+    },
+    {
+      "type": "line",
+      "x1": "$param.corner",
+      "x2": {
+        "$calc": [
+          "-",
+          "$param.w",
+          "$param.corner"
+        ]
+      },
+      "y1": 3,
+      "y2": 3,
+      "stroke": {
+        "color": "@color.stone.50",
+        "width": 1.5
+      }
+    }
+  ],
+  "exceptions": [
+    {
+      "rule": "R_LAYER",
+      "path": "/layers/0/fill/count/$calc/2/$calc/1/$calc/2",
+      "reason": "Canonical F2 material geometry and palette source; reusable factory primitive or ornament, not a screen override."
+    },
+    {
+      "rule": "R_LAYER",
+      "path": "/layers/2/stroke/color",
+      "reason": "Canonical F2 material geometry and palette source; reusable factory primitive or ornament, not a screen override."
+    },
+    {
+      "rule": "R_LAYER",
+      "path": "/params/border/default",
+      "reason": "Canonical F2 material geometry and palette source; reusable factory primitive or ornament, not a screen override."
+    },
+    {
+      "rule": "R_LAYER",
+      "path": "/params/corner/default",
+      "reason": "Canonical F2 material geometry and palette source; reusable factory primitive or ornament, not a screen override."
+    }
+  ],
+  "variants": {
+    "surface": {
+      "reference_c": {
+        "params": {
+          "origin_x": {
+            "type": "number",
+            "default": 0
+          },
+          "origin_y": {
+            "type": "number",
+            "default": 0
+          },
+          "drop_shadow": {
+            "type": "boolean",
+            "default": true
+          }
+        },
+        "layers": [
+          {
+            "type": "rect",
+            "x": 0,
+            "y": "@batch_c.shared.shadow_small",
+            "w": "$param.w",
+            "h": "$param.h",
+            "fill": "@batch_c.paint.shadow_light",
+            "corner": {
+              "chamfer": "$param.corner"
+            },
+            "blur": "@batch_c.shared.soft_blur",
+            "visible": "$param.drop_shadow"
+          },
+          {
+            "type": "rect",
+            "x": 0,
+            "y": 0,
+            "w": "$param.w",
+            "h": "$param.h",
+            "fill": {
+              "type": "linear",
+              "from": [
+                0,
+                0
+              ],
+              "to": [
+                0,
+                1
+              ],
+              "stops": [
+                {
+                  "position": 0,
+                  "color": "@material.lightstone.top"
+                },
+                {
+                  "position": "@batch_c.lightstone.middle_stop",
+                  "color": "@material.lightstone.mid"
+                },
+                {
+                  "position": 1,
+                  "color": "@material.lightstone.bottom"
+                }
+              ]
+            },
+            "corner": {
+              "chamfer": "$param.corner"
+            },
+            "stroke": {
+              "color": "$param.border",
+              "width": 2
+            }
+          },
+          {
+            "type": "rect",
+            "x": "@batch_c.lightstone.inlay",
+            "y": "@batch_c.lightstone.inlay",
+            "w": {
+              "$calc": [
+                "-",
+                "$param.w",
+                {
+                  "$calc": [
+                    "*",
+                    2,
+                    "@batch_c.lightstone.inlay"
+                  ]
+                }
+              ]
+            },
+            "h": {
+              "$calc": [
+                "-",
+                "$param.h",
+                {
+                  "$calc": [
+                    "*",
+                    2,
+                    "@batch_c.lightstone.inlay"
+                  ]
+                }
+              ]
+            },
+            "fill": "none",
+            "corner": {
+              "chamfer": {
+                "$calc": [
+                  "-",
+                  "$param.corner",
+                  2
+                ]
+              }
+            },
+            "stroke": {
+              "color": "@batch_c.palette.stone_500",
+              "width": "@batch_c.shared.outline_thin"
+            }
+          },
+          {
+            "type": "line",
+            "x1": "$param.corner",
+            "y1": "@batch_c.lightstone.bevel_y",
+            "x2": {
+              "$calc": [
+                "-",
+                "$param.w",
+                "$param.corner"
+              ]
+            },
+            "y2": "@batch_c.lightstone.bevel_y",
+            "stroke": {
+              "color": "@batch_c.palette.stone_50",
+              "width": "@batch_c.lightstone.bevel_width"
+            },
+            "opacity": "@batch_c.lightstone.bevel_alpha"
+          },
+          {
+            "type": "repeat",
+            "count": {
+              "$calc": [
+                "floor",
+                {
+                  "$calc": [
+                    "/",
+                    {
+                      "$calc": [
+                        "*",
+                        "$param.w",
+                        "$param.h"
+                      ]
+                    },
+                    "@batch_c.lightstone.area_per_speck"
+                  ]
+                }
+              ]
+            },
+            "scatter": {
+              "origin": [
+                "@batch_c.lightstone.scatter_inset",
+                "@batch_c.lightstone.scatter_inset"
+              ],
+              "extent": [
+                {
+                  "$calc": [
+                    "-",
+                    "$param.w",
+                    {
+                      "$calc": [
+                        "*",
+                        2,
+                        "@batch_c.lightstone.scatter_inset"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "$calc": [
+                    "-",
+                    "$param.h",
+                    {
+                      "$calc": [
+                        "*",
+                        2,
+                        "@batch_c.lightstone.scatter_inset"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "seed": {
+                "$calc": [
+                  "%",
+                  {
+                    "$calc": [
+                      "floor",
+                      {
+                        "$calc": [
+                          "+",
+                          {
+                            "$calc": [
+                              "*",
+                              "$param.origin_x",
+                              "@batch_c.lightstone.seed_x_factor"
+                            ]
+                          },
+                          "$param.origin_y"
+                        ]
+                      }
+                    ]
+                  },
+                  "@batch_c.lightstone.seed_modulus"
+                ]
+              }
+            },
+            "layer": {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": "@batch_c.lightstone.speck_size",
+              "h": "@batch_c.lightstone.speck_size",
+              "fill": "@batch_c.paint.stone_500_88"
+            }
+          }
+        ]
+      },
+      "default": {},
+      "orbit": {
+        "params": {
+          "catch_light": {"type": "boolean", "default": true},
+          "inlay_cut": {"type": "number", "default": 2},
+          "shade": {"type": "number", "default": 0},
+          "shine": {"type": "number", "default": 0}
+        },
+        "layers": [
+          {
+            "type": "rect",
+            "x": 0,
+            "y": 0,
+            "w": "$param.w",
+            "h": "$param.h",
+            "corner": {"chamfer": "$param.corner"},
+            "fill": {
+              "type": "linear",
+              "from": [0, 0],
+              "to": [0, 1],
+              "stops": [
+                {"position": 0, "color": "@material.lightstone.top"},
+                {"position": 0.55, "color": "@material.lightstone.mid"},
+                {"position": 1, "color": "@material.lightstone.bottom"}
+              ]
+            },
+            "stroke": {"color": "$param.border", "width": 2}
+          },
+          {
+            "type": "rect",
+            "x": 4,
+            "y": 4,
+            "w": {"$calc": ["-", "$param.w", 8]},
+            "h": {"$calc": ["-", "$param.h", 8]},
+            "corner": {"chamfer": {"$calc": ["-", "$param.corner", "$param.inlay_cut"]}},
+            "fill": "none",
+            "stroke": {"color": "@craft.geometry.stone_edge", "width": "@craft.geometry.button_well_edge"}
+          },
+          {
+            "type": "line",
+            "x1": "$param.corner",
+            "y1": 3,
+            "x2": {"$calc": ["-", "$param.w", "$param.corner"]},
+            "y2": 3,
+            "stroke": {"color": "@craft.geometry.highlight", "width": 1.5},
+            "opacity": 0.9,
+            "visible": "$param.catch_light"
+          },
+          {
+            "type": "rect",
+            "x": 0,
+            "y": 0,
+            "w": "$param.w",
+            "h": "$param.h",
+            "corner": {"chamfer": "$param.corner"},
+            "fill": "@craft.geometry.black",
+            "opacity": "$param.shade"
+          },
+          {
+            "type": "rect",
+            "x": 0,
+            "y": 0,
+            "w": "$param.w",
+            "h": "$param.h",
+            "corner": {"chamfer": "$param.corner"},
+            "fill": "@craft.geometry.white",
+            "opacity": "$param.shine"
+          }
+        ]
+      }
+    }
+  }
+}

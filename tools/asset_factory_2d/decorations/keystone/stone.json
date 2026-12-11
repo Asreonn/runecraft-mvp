@@ -1,0 +1,96 @@
+{
+  "id": "decoration.keystone.stone",
+  "kind": "decoration",
+  "version": "1.0.0",
+  "params": {
+    "w": {
+      "type": "number",
+      "default": 28
+    },
+    "h": {
+      "type": "number",
+      "default": 28
+    },
+    "corner": {
+      "type": "number",
+      "default": "@corner.keystone"
+    },
+    "color": {
+      "type": "color",
+      "default": "@material.channel.line"
+    }
+  },
+  "size": {
+    "w": "$param.w",
+    "h": "$param.h"
+  },
+  "layers": [
+    {
+      "ref": "primitive.material.lightstone",
+      "params": {
+        "w": "$param.w",
+        "h": "$param.h",
+        "corner": "$param.corner"
+      }
+    },
+    {
+      "type": "regular_polygon",
+      "n": 4,
+      "cx": {
+        "$calc": [
+          "/",
+          "$param.w",
+          2
+        ]
+      },
+      "cy": {
+        "$calc": [
+          "/",
+          "$param.h",
+          2
+        ]
+      },
+      "r": 5,
+      "fill": "$param.color",
+      "glow": "@elevation.glow"
+    }
+  ],
+  "exceptions": [
+    {
+      "rule": "R_LAYER",
+      "path": "/params/corner/default",
+      "reason": "Canonical F2 material geometry and palette source; reusable factory primitive or ornament, not a screen override."
+    }
+  ],
+  "variants": {
+    "surface": {
+      "default": {},
+      "reference_e": {
+        "params": {"origin": {"type": "array", "default": [0, 0]}},
+        "layers": [
+          {
+            "ref": "primitive.material.lightstone",
+            "params": {
+              "w": "$param.w",
+              "h": "$param.h",
+              "corner": "$param.corner",
+              "origin_x": {"$calc": ["+", {"$at": ["$param.origin", 0]}, 0, 0]},
+              "origin_y": {"$calc": ["+", {"$at": ["$param.origin", 1]}, 0, 0]},
+              "drop_shadow": false
+            },
+            "variant": {"surface": "reference_c"}
+          },
+          {
+            "type": "regular_polygon",
+            "cx": {"$calc": ["/", "$param.w", 2]},
+            "cy": {"$calc": ["/", "$param.h", 2]},
+            "r": 5,
+            "n": 4,
+            "fill": "$param.color",
+            "glow": {"blur": "@craft.geometry.glyph_glow"}
+          }
+        ]
+      }
+    }
+  }
+}

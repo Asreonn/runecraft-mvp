@@ -1,0 +1,238 @@
+{
+  "id": "component.row.save",
+  "kind": "component",
+  "version": "1.0.0",
+  "size": {
+    "w": "@batch_c.save.width",
+    "h": "@batch_c.save.height",
+    "min": ["@batch_c.save.width", "@batch_c.save.height"],
+    "max": ["@batch_c.save.width", "@batch_c.save.height"]
+  },
+  "params": {
+    "index": {"type": "string", "default": "1"},
+    "title": {"type": "string", "default": "Map 3 · Wave 14"},
+    "subtitle": {"type": "string", "default": "Today 08:12 · 41 min"},
+    "hovered": {"type": "boolean", "default": false},
+    "origin": {"type": "array", "default": [0, 0]}
+  },
+  "layers": [
+    {
+      "ref": "primitive.material.tablet",
+      "params": {
+        "w": "@batch_c.save.width",
+        "h": "@batch_c.save.height",
+        "corner": "@batch_c.save.corner",
+        "catch_light": false
+      },
+      "variant": {"surface": "reference_c"}
+    },
+    {
+      "type": "rect",
+      "x": {"$calc": ["-", 0, "@batch_c.shared.rim_inset"]},
+      "y": {"$calc": ["-", 0, "@batch_c.shared.rim_inset"]},
+      "w": {"$calc": ["+", "@batch_c.save.width", {"$calc": ["*", 2, "@batch_c.shared.rim_inset"]}]},
+      "h": {"$calc": ["+", "@batch_c.save.height", {"$calc": ["*", 2, "@batch_c.shared.rim_inset"]}]},
+      "fill": "none",
+      "corner": {"chamfer": "@batch_c.save.hover_corner"},
+      "stroke": {"color": "@batch_c.palette.rune_cyan", "width": 2},
+      "glow": {"blur": "@craft.geometry.glyph_glow"},
+      "visible": "$param.hovered"
+    },
+    {
+      "type": "rect",
+      "x": "@batch_c.save.index_x",
+      "y": "@batch_c.save.index_y",
+      "w": "@batch_c.save.index_size",
+      "h": "@batch_c.save.index_size",
+      "fill": "@batch_c.palette.night_900",
+      "corner": {"chamfer": "@batch_c.save.index_corner"},
+      "stroke": {"color": "@batch_c.palette.stone_500", "width": "@batch_c.shared.outline_thin"},
+      "id": "save-index"
+    },
+    {
+      "type": "text",
+      "text": "$param.index",
+      "x": {"$calc": ["+", "@batch_c.save.index_x", {"$calc": ["/", "@batch_c.save.index_size", 2]}]},
+      "y": "@batch_c.save.index_baseline",
+      "typography": "@batch_c.type.number",
+      "fill": "@batch_c.palette.bone_100",
+      "align": "middle"
+    },
+    {
+      "type": "text",
+      "text": "$param.title",
+      "x": "@batch_c.save.title_x",
+      "y": "@batch_c.save.title_y",
+      "typography": "@batch_c.type.card_title",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "$param.subtitle",
+      "x": "@batch_c.save.title_x",
+      "y": "@batch_c.save.sub_y",
+      "typography": "@batch_c.type.save_subtitle",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "primitive.material.lightstone",
+      "params": {
+        "w": "@batch_c.save.action_w",
+        "h": "@batch_c.save.action_h",
+        "corner": "@batch_c.save.action_corner",
+        "origin_x": {
+          "$calc": [
+            "+",
+            {"$at": ["$param.origin", 0]},
+            {"$calc": ["-", "@batch_c.save.width", "@batch_c.save.actions_right"]}
+          ]
+        },
+        "origin_y": {"$calc": ["+", {"$at": ["$param.origin", 1]}, "@batch_c.save.action_y"]},
+        "drop_shadow": false
+      },
+      "variant": {"surface": "reference_c"},
+      "transform": {
+        "translate": [{"$calc": ["-", "@batch_c.save.width", "@batch_c.save.actions_right"]}, "@batch_c.save.action_y"]
+      }
+    },
+    {
+      "ref": "icon.sigil.load",
+      "params": {"scale": "@batch_c.save.sigil_scale", "color": "@batch_c.palette.ink_800", "engraved": false},
+      "transform": {
+        "translate": [
+          {
+            "$calc": [
+              "-",
+              {
+                "$calc": [
+                  "+",
+                  {"$calc": ["-", "@batch_c.save.width", "@batch_c.save.actions_right"]},
+                  {"$calc": ["/", "@batch_c.save.action_w", 2]}
+                ]
+              },
+              {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}
+            ]
+          },
+          {"$calc": ["-", "@batch_c.save.action_sigil_y", {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "rect",
+      "x": {
+        "$calc": ["+", {"$calc": ["-", "@batch_c.save.width", "@batch_c.save.actions_right"]}, "@batch_c.save.action_step"]
+      },
+      "y": "@batch_c.save.action_y",
+      "w": "@batch_c.save.action_w",
+      "h": "@batch_c.save.action_h",
+      "fill": "@batch_c.palette.red_900",
+      "corner": {"chamfer": "@batch_c.save.action_corner"},
+      "stroke": {"color": "@batch_c.palette.ink_900", "width": 2}
+    },
+    {
+      "type": "rect",
+      "x": {
+        "$calc": [
+          "+",
+          {
+            "$calc": [
+              "+",
+              {"$calc": ["-", "@batch_c.save.width", "@batch_c.save.actions_right"]},
+              "@batch_c.save.action_step"
+            ]
+          },
+          "@batch_c.save.danger_inset"
+        ]
+      },
+      "y": {"$calc": ["+", "@batch_c.save.action_y", "@batch_c.save.danger_inset"]},
+      "w": {"$calc": ["-", "@batch_c.save.action_w", {"$calc": ["*", 2, "@batch_c.save.danger_inset"]}]},
+      "h": {"$calc": ["-", "@batch_c.save.action_h", {"$calc": ["*", 2, "@batch_c.save.danger_inset"]}]},
+      "fill": "none",
+      "corner": {"chamfer": "@batch_c.save.danger_corner"},
+      "stroke": {"color": "@batch_c.palette.red_400", "width": "@batch_c.shared.outline_medium"}
+    },
+    {
+      "ref": "icon.sigil.cross",
+      "params": {"scale": "@batch_c.save.sigil_scale", "color": "@batch_c.palette.red_300", "engraved": false},
+      "transform": {
+        "translate": [
+          {
+            "$calc": [
+              "-",
+              {
+                "$calc": [
+                  "+",
+                  {
+                    "$calc": [
+                      "+",
+                      {"$calc": ["-", "@batch_c.save.width", "@batch_c.save.actions_right"]},
+                      "@batch_c.save.action_step"
+                    ]
+                  },
+                  {"$calc": ["/", "@batch_c.save.action_w", 2]}
+                ]
+              },
+              {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}
+            ]
+          },
+          {"$calc": ["-", "@batch_c.save.action_sigil_y", {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    }
+  ],
+  "states": {"default": {}, "hover": {"params": {"hovered": {"default": true, "type": "boolean"}}}},
+  "stretch": {"mode": "layout"},
+  "layout": {
+    "resize": "fixed",
+    "adaptation": ["reallocate", "relayout", "reflow", "compact", "scroll", "bounded_scale"],
+    "minimum_scale": "@batch_c.shared.minimum_scale",
+    "preview_bleed": [
+      "@batch_c.shared.glow_bleed",
+      "@batch_c.shared.glow_bleed",
+      "@batch_c.shared.glow_bleed",
+      "@batch_c.shared.glow_bleed"
+    ]
+  },
+  "variants": {
+    "presentation": {
+      "default": {},
+      "profile_actions": {
+        "params": {"w": {"type": "number", "default": 140}, "h": {"type": "number", "default": 38}},
+        "size": {"w": "$param.w", "h": "$param.h", "min": [32, 24], "max": [4096, 4096]},
+        "layers": [
+          {
+            "ref": "component.button.icon",
+            "params": {
+              "sigil": "load",
+              "w": 40,
+              "origin": [{"$calc": ["+", {"$at": ["$param.origin", 0]}, 0]}, {"$at": ["$param.origin", 1]}]
+            },
+            "variant": {"surface": "profile"}
+          },
+          {
+            "ref": "component.button.icon",
+            "params": {
+              "sigil": "gear",
+              "w": 40,
+              "origin": [{"$calc": ["+", {"$at": ["$param.origin", 0]}, 50]}, {"$at": ["$param.origin", 1]}]
+            },
+            "variant": {"surface": "profile"},
+            "transform": {"translate": [50, 0]}
+          },
+          {
+            "ref": "component.button.danger",
+            "params": {
+              "sigil": "cross",
+              "w": 40,
+              "origin": [{"$calc": ["+", {"$at": ["$param.origin", 0]}, 100]}, {"$at": ["$param.origin", 1]}]
+            },
+            "variant": {"surface": "profile_icon"},
+            "transform": {"translate": [100, 0]}
+          }
+        ]
+      }
+    }
+  }
+}

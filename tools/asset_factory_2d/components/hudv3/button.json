@@ -1,0 +1,407 @@
+{
+ "id": "component.hudv3.button",
+ "kind": "component",
+ "version": "1.0.0",
+ "size": {
+  "w": "$param.w",
+  "h": "$param.h",
+  "min": [
+   40,
+   32
+  ],
+  "max": [
+   1024,
+   128
+  ]
+ },
+ "params": {
+  "w": {
+   "type": "number",
+   "default": 160
+  },
+  "h": {
+   "type": "number",
+   "default": 44
+  }
+ },
+ "layers": [
+  {
+   "ref": "primitive.material.goldmetal",
+   "params": {
+    "w": "$param.w",
+    "h": "$param.h",
+    "corner": "@button.corner"
+   },
+   "shadow": "@elevation.raised"
+  }
+ ],
+ "states": {
+  "default": {},
+  "primary": {
+   "layers": [
+    {
+     "ref": "primitive.material.goldmetal",
+     "params": {
+      "w": "$param.w",
+      "h": "$param.h",
+      "corner": "@button.corner"
+     },
+     "shadow": "@elevation.raised"
+    }
+   ]
+  },
+  "primary_hover": {
+   "layers": [
+    {
+     "ref": "primitive.material.goldmetal",
+     "params": {
+      "w": "$param.w",
+      "h": "$param.h",
+      "corner": "@button.corner"
+     },
+     "shadow": "@elevation.raised"
+    },
+    {
+     "type": "rect",
+     "x": 2,
+     "y": 2,
+     "w": {
+      "$calc": [
+       "-",
+       "$param.w",
+       4
+      ]
+     },
+     "h": {
+      "$calc": [
+       "-",
+       "$param.h",
+       4
+      ]
+     },
+     "fill": "#FFFFFF",
+     "opacity": 0.12,
+     "corner": {
+      "chamfer": 5
+     }
+    }
+   ]
+  },
+  "primary_pressed": {
+   "layers": [
+    {
+     "type": "group",
+     "transform": {
+      "translate": [
+       0,
+       2
+      ]
+     },
+     "layers": [
+      {
+       "ref": "primitive.material.goldmetal",
+       "params": {
+        "w": "$param.w",
+        "h": "$param.h",
+        "corner": "@button.corner"
+       },
+       "shadow": "@elevation.raised"
+      },
+      {
+       "type": "rect",
+       "x": 2,
+       "y": 2,
+       "w": {
+        "$calc": [
+         "-",
+         "$param.w",
+         4
+        ]
+       },
+       "h": {
+        "$calc": [
+         "-",
+         "$param.h",
+         4
+        ]
+       },
+       "fill": "#000000",
+       "opacity": 0.14,
+       "corner": {
+        "chamfer": 5
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "secondary": {
+   "layers": [
+    {
+     "ref": "primitive.material.lightstone",
+     "params": {
+      "w": "$param.w",
+      "h": "$param.h",
+      "corner": "@button.corner"
+     },
+     "shadow": "@elevation.raised"
+    }
+   ]
+  },
+  "secondary_hover": {
+   "layers": [
+    {
+     "ref": "primitive.material.lightstone",
+     "params": {
+      "w": "$param.w",
+      "h": "$param.h",
+      "corner": "@button.corner"
+     },
+     "shadow": "@elevation.raised"
+    },
+    {
+     "type": "rect",
+     "x": 2,
+     "y": 2,
+     "w": {
+      "$calc": [
+       "-",
+       "$param.w",
+       4
+      ]
+     },
+     "h": {
+      "$calc": [
+       "-",
+       "$param.h",
+       4
+      ]
+     },
+     "fill": "#FFFFFF",
+     "opacity": 0.12,
+     "corner": {
+      "chamfer": 5
+     }
+    }
+   ]
+  },
+  "secondary_pressed": {
+   "layers": [
+    {
+     "type": "group",
+     "transform": {
+      "translate": [
+       0,
+       2
+      ]
+     },
+     "layers": [
+      {
+       "ref": "primitive.material.lightstone",
+       "params": {
+        "w": "$param.w",
+        "h": "$param.h",
+        "corner": "@button.corner"
+       },
+       "shadow": "@elevation.raised"
+      },
+      {
+       "type": "rect",
+       "x": 2,
+       "y": 2,
+       "w": {
+        "$calc": [
+         "-",
+         "$param.w",
+         4
+        ]
+       },
+       "h": {
+        "$calc": [
+         "-",
+         "$param.h",
+         4
+        ]
+       },
+       "fill": "#000000",
+       "opacity": 0.14,
+       "corner": {
+        "chamfer": 5
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "danger": {
+   "layers": [
+    {
+     "ref": "primitive.material.redstone",
+     "params": {
+      "w": "$param.w",
+      "h": "$param.h",
+      "corner": "@button.corner"
+     },
+     "shadow": "@elevation.raised"
+    }
+   ]
+  },
+  "danger_hover": {
+   "layers": [
+    {
+     "ref": "primitive.material.redstone",
+     "params": {
+      "w": "$param.w",
+      "h": "$param.h",
+      "corner": "@button.corner"
+     },
+     "shadow": "@elevation.raised"
+    },
+    {
+     "type": "rect",
+     "x": 2,
+     "y": 2,
+     "w": {
+      "$calc": [
+       "-",
+       "$param.w",
+       4
+      ]
+     },
+     "h": {
+      "$calc": [
+       "-",
+       "$param.h",
+       4
+      ]
+     },
+     "fill": "#FFFFFF",
+     "opacity": 0.12,
+     "corner": {
+      "chamfer": 5
+     }
+    }
+   ]
+  },
+  "danger_pressed": {
+   "layers": [
+    {
+     "type": "group",
+     "transform": {
+      "translate": [
+       0,
+       2
+      ]
+     },
+     "layers": [
+      {
+       "ref": "primitive.material.redstone",
+       "params": {
+        "w": "$param.w",
+        "h": "$param.h",
+        "corner": "@button.corner"
+       },
+       "shadow": "@elevation.raised"
+      },
+      {
+       "type": "rect",
+       "x": 2,
+       "y": 2,
+       "w": {
+        "$calc": [
+         "-",
+         "$param.w",
+         4
+        ]
+       },
+       "h": {
+        "$calc": [
+         "-",
+         "$param.h",
+         4
+        ]
+       },
+       "fill": "#000000",
+       "opacity": 0.14,
+       "corner": {
+        "chamfer": 5
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "disabled": {
+   "layers": [
+    {
+     "ref": "primitive.material.lightstone",
+     "params": {
+      "w": "$param.w",
+      "h": "$param.h",
+      "corner": "@button.corner"
+     },
+     "shadow": "@elevation.raised"
+    },
+    {
+     "type": "rect",
+     "x": 2,
+     "y": 2,
+     "w": {
+      "$calc": [
+       "-",
+       "$param.w",
+       4
+      ]
+     },
+     "h": {
+      "$calc": [
+       "-",
+       "$param.h",
+       4
+      ]
+     },
+     "fill": "#141520",
+     "opacity": 0.22,
+     "corner": {
+      "chamfer": 5
+     }
+    }
+   ]
+  }
+ },
+ "stretch": {
+  "mode": "nine_slice",
+  "margins": [
+   16,
+   14,
+   16,
+   14
+  ],
+  "content_margins": [
+   18,
+   6,
+   18,
+   6
+  ],
+  "center": "tile",
+  "edges": "tile"
+ },
+ "layout": {
+  "resize": "fixed",
+  "adaptation": [
+   "reallocate",
+   "relayout",
+   "reflow",
+   "compact",
+   "scroll",
+   "bounded_scale"
+  ],
+  "minimum_scale": 0.85,
+  "preview_bleed": [
+   4,
+   4,
+   4,
+   4
+  ]
+ }
+}

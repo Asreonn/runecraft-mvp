@@ -4,22 +4,30 @@ import argparse
 import concurrent.futures
 import json
 import os
-from pathlib import Path
+import re
 import subprocess
 import time
 
-ROOT = Path(__file__).resolve().parents[1]
-WORK = ROOT.parent
+from balance_common import LOCK, ROOT
+
+WORK = ROOT / "tests/artifacts/persona"
 
 
 def run_one(name, args, script="persona_bot.gd", seconds=180):
+    if not re.fullmatch(r"[A-Za-z0-9._-]+", name):
+        raise ValueError(f"Invalid run name: {name}")
     runs = WORK / "runs"
-    runs.mkdir(exist_ok=True)
+    runs.mkdir(parents=True, exist_ok=True)
     out = runs / f"{name}.json"
+    out.unlink(missing_ok=True)
     env = dict(os.environ, GODOT_SILENCE_ROOT_WARNING="1")
     for key, folder in [("XDG_DATA_HOME", "xdg-data"), ("XDG_CONFIG_HOME", "xdg-config"), ("XDG_CACHE_HOME", "xdg-cache")]:
-        env[key] = str(runs / folder)
-    cmd = ["timeout", "--kill-after=10", str(seconds), "godot", "--headless", "--path", str(ROOT),
+        directory = WORK / "userdata" / name / folder
+        directory.mkdir(parents=True, exist_ok=True)
+        env[key] = str(directory)
+    cmd = ["timeout", "--kill-after=10", str(seconds + 1240), "flock", "-w", "1200", str(LOCK),
+           "timeout", "--kill-after=10", str(seconds), "nice", "-n", "10",
+           env.get("GODOT_BIN", "godot"), "--headless", "--path", str(ROOT),
            "--log-file", str(runs / f"{name}.engine.log"), "--script", f"res://tools/{script}", "--", *map(str,args), "--out", str(out)]
     start = time.monotonic()
     with (runs / f"{name}.log").open("w") as log:
@@ -44,12 +52,13 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--personas", nargs="+", default=["simple","builder","crafter","greedy","novice"])
     parser.add_argument("--seeds", nargs="+", type=int, default=[3,17,42])
-    parser.add_argument("--jobs", type=int, default=3)
+    parser.add_argument("--jobs", type=int, default=1)
     parser.add_argument("--waves", type=int, default=25)
+    parser.add_argument("--world", choices=("classic", "large"), default="classic")
     parser.add_argument("--tag", default="main")
     parser.add_argument("--budget", type=float, default=-1)
     a = parser.parse_args()
-    tasks = [(f"{a.tag}-{p}-s{s}",["--world","classic","--seed",s,"--persona",p,"--waves",a.waves,"--budget",a.budget]) for p in a.personas for s in a.seeds]
+    tasks = [(f"{a.tag}-{p}-s{s}",["--world",a.world,"--seed",s,"--persona",p,"--waves",a.waves,"--budget",a.budget]) for p in a.personas for s in a.seeds]
     with concurrent.futures.ThreadPoolExecutor(max_workers=a.jobs) as pool:
         results = list(pool.map(lambda task: run_one(*task, script="persona_crafter_v2.gd" if task[1][task[1].index("--persona") + 1] == "crafter_v2" else "persona_bot.gd"), tasks))
     (WORK/"runs"/f"{a.tag}-manifest.json").write_text(json.dumps(results,indent=2))

@@ -1,0 +1,1562 @@
+{
+ "color": {
+  "$type": "color",
+  "stone": {
+   "50": {
+    "$value": "#F0F4F8",
+    "$extensions": {
+     "runecraft": {
+      "source": "sampled from assets/ui/rune/panel__hud.png rim specks"
+     }
+    }
+   },
+   "100": {
+    "$value": "#D0D8E4",
+    "$extensions": {
+     "runecraft": {
+      "source": "sampled from assets/ui/rune/panel__hud.png rim light"
+     }
+    }
+   },
+   "200": {
+    "$value": "#C4CCDC",
+    "$extensions": {
+     "runecraft": {
+      "source": "sampled from assets/ui/rune/panel__hud.png rim highlight (top band)"
+     }
+    }
+   },
+   "300": {
+    "$value": "#ACB8CC",
+    "$extensions": {
+     "runecraft": {
+      "source": "sampled from assets/ui/rune/panel__hud.png rim face"
+     }
+    }
+   },
+   "500": {
+    "$value": "#788098",
+    "$extensions": {
+     "runecraft": {
+      "source": "sampled from assets/ui/rune/panel__hud.png bottom lip"
+     }
+    }
+   },
+   "700": {
+    "$value": "#545968",
+    "$extensions": {
+     "runecraft": {
+      "source": "sampled from assets/ui/rune/panel__hud.png corner shade"
+     }
+    }
+   }
+  },
+  "night": {
+   "300": {
+    "$value": "#4A4655",
+    "$extensions": {
+     "runecraft": {
+      "source": "ui/rune_ui.gd RULE_HI"
+     }
+    }
+   },
+   "400": {
+    "$value": "#383C4C",
+    "$extensions": {
+     "runecraft": {
+      "source": "sampled from assets/ui/rune/panel__hud.png inner bevel"
+     }
+    }
+   },
+   "450": {
+    "$value": "#2D3044",
+    "$extensions": {
+     "runecraft": {
+      "source": "ui/rune_ui.gd FIELD_LIT"
+     }
+    }
+   },
+   "500": {
+    "$value": "#282C3C",
+    "$extensions": {
+     "runecraft": {
+      "source": "sampled from assets/ui/rune/panel__hud.png inner groove"
+     }
+    }
+   },
+   "550": {
+    "$value": "#242636",
+    "$extensions": {
+     "runecraft": {
+      "source": "ui/rune_ui.gd FIELD"
+     }
+    }
+   },
+   "600": {
+    "$value": "#202438",
+    "$extensions": {
+     "runecraft": {
+      "source": "sampled from assets/ui/rune/panel__hud.png well (78% of pixels)"
+     }
+    }
+   },
+   "700": {
+    "$value": "#1B1D2A",
+    "$extensions": {
+     "runecraft": {
+      "source": "ui/rune_ui.gd WELL"
+     }
+    }
+   },
+   "750": {
+    "$value": "#181828",
+    "$extensions": {
+     "runecraft": {
+      "source": "sampled from assets/ui/rune/slot__rune__empty.png well"
+     }
+    }
+   },
+   "800": {
+    "$value": "#141520",
+    "$extensions": {
+     "runecraft": {
+      "source": "ui/rune_ui.gd GROOVE (52 literals, most used colour)"
+     }
+    }
+   },
+   "900": {
+    "$value": "#100F14",
+    "$extensions": {
+     "runecraft": {
+      "source": "ui/*.gd literal x3"
+     }
+    }
+   }
+  },
+  "ink": {
+   "800": {
+    "$value": "#1E1D24",
+    "$extensions": {
+     "runecraft": {
+      "source": "ui/skin.gd button() font_col (text on stone/gold)"
+     }
+    }
+   },
+   "900": {
+    "$value": "#1C1C20",
+    "$extensions": {
+     "runecraft": {
+      "source": "sampled from assets/ui/outline of every kit piece"
+     }
+    }
+   }
+  },
+  "bone": {
+   "50": {
+    "$value": "#F4ECDC",
+    "$extensions": {
+     "runecraft": {
+      "source": "sampled from assets/ui/rune/panel__card__selected.png border, grade beads"
+     }
+    }
+   },
+   "100": {
+    "$value": "#ECE6D6",
+    "$extensions": {
+     "runecraft": {
+      "source": "ui/rune_ui.gd INK / style.gd TRIM_LIGHT"
+     }
+    }
+   },
+   "150": {
+    "$value": "#F1EBDD",
+    "$extensions": {
+     "runecraft": {
+      "source": "ui/style.gd TEXT (near-duplicate of bone.100)"
+     }
+    }
+   },
+   "300": {
+    "$value": "#B9B2C4",
+    "$extensions": {
+     "runecraft": {
+      "source": "ui/rune_ui.gd TEXT_DIM"
+     }
+    }
+   },
+   "500": {
+    "$value": "#8C8590",
+    "$extensions": {
+     "runecraft": {
+      "source": "ui/rune_ui.gd TEXT_MUTED"
+     }
+    }
+   },
+   "700": {
+    "$value": "#3E3C44",
+    "$extensions": {
+     "runecraft": {
+      "source": "ui/skin.gd font_disabled_color"
+     }
+    }
+   }
+  },
+  "gold": {
+   "50": {
+    "$value": "#FFD86B",
+    "$extensions": {
+     "runecraft": {
+      "source": "ui/rune_ui.gd GOLD_HI"
+     }
+    }
+   },
+   "100": {
+    "$value": "#ECC868",
+    "$extensions": {
+     "runecraft": {
+      "source": "sampled from assets/ui/btn13_gold_hover.png face"
+     }
+    }
+   },
+   "200": {
+    "$value": "#F2C14E",
+    "$extensions": {
+     "runecraft": {
+      "source": "ui/rune_ui.gd GOLD (19 literals)"
+     }
+    }
+   },
+   "300": {
+    "$value": "#D8A43C",
+    "$extensions": {
+     "runecraft": {
+      "source": "sampled from assets/ui/btn13_gold_pressed.png face"
+     }
+    }
+   },
+   "500": {
+    "$value": "#907430",
+    "$extensions": {
+     "runecraft": {
+      "source": "sampled from assets/ui/btn13_gold_normal.png lip"
+     }
+    }
+   },
+   "600": {
+    "$value": "#8C6F30",
+    "$extensions": {
+     "runecraft": {
+      "source": "ui/rune_ui.gd GOLD_DIM"
+     }
+    }
+   },
+   "900": {
+    "$value": "#3A240A",
+    "$extensions": {
+     "runecraft": {
+      "source": "ui/*.gd literal x9 (dark gold ink)"
+     }
+    }
+   }
+  },
+  "rune": {
+   "cyan": {
+    "$value": "#7FE3F0",
+    "$extensions": {
+     "runecraft": {
+      "source": "ui/rune_ui.gd RUNE / style.gd RUNE"
+     }
+    }
+   },
+   "cyan_hot": {
+    "$value": "#5CEBFF",
+    "$extensions": {
+     "runecraft": {
+      "source": "sampled from assets/ui/rune/panel__header-band.png diamonds"
+     }
+    }
+   },
+   "teal": {
+    "$value": "#3E6A72",
+    "$extensions": {
+     "runecraft": {
+      "source": "sampled from assets/ui/rune/panel__hud.png corner gem"
+     }
+    }
+   },
+   "teal_dark": {
+    "$value": "#2E434A",
+    "$extensions": {
+     "runecraft": {
+      "source": "sampled from assets/ui/rune/panel__hud.png corner gem shade"
+     }
+    }
+   }
+  },
+  "green": {
+   "400": {
+    "$value": "#8ED45E",
+    "$extensions": {
+     "runecraft": {
+      "source": "ui/rune_ui.gd GOOD / style.gd GOOD"
+     }
+    }
+   }
+  },
+  "red": {
+   "300": {
+    "$value": "#FF9EA8",
+    "$extensions": {
+     "runecraft": {
+      "source": "ui/*.gd literal x7 (light risk ink)"
+     }
+    }
+   },
+   "400": {
+    "$value": "#F06A5A",
+    "$extensions": {
+     "runecraft": {
+      "source": "ui/rune_ui.gd BAD (9 literals)"
+     }
+    }
+   },
+   "500": {
+    "$value": "#E4505E",
+    "$extensions": {
+     "runecraft": {
+      "source": "ui/style.gd FAMILY_TINT.blood"
+     }
+    }
+   },
+   "700": {
+    "$value": "#8E353F",
+    "$extensions": {
+     "runecraft": {
+      "source": "ui/*.gd literal x3 (risk frame)"
+     }
+    }
+   },
+   "900": {
+    "$value": "#4A2026",
+    "$extensions": {
+     "runecraft": {
+      "source": "ui/rune_ui.gd POOR_BG"
+     }
+    }
+   }
+  },
+  "amber": {
+   "400": {
+    "$value": "#F0A040",
+    "$extensions": {
+     "runecraft": {
+      "source": "PROPOSED: no warning colour exists today; between gold.200 and red.400"
+     }
+    },
+    "$description": "Proposed new value"
+   }
+  },
+  "mana": {
+   "300": {
+    "$value": "#9FD6FF",
+    "$extensions": {
+     "runecraft": {
+      "source": "ui/style_v8.gd MANA_INK"
+     }
+    }
+   },
+   "400": {
+    "$value": "#5CB9FF",
+    "$extensions": {
+     "runecraft": {
+      "source": "ui/style.gd MANA"
+     }
+    }
+   }
+  },
+  "violet": {
+   "200": {
+    "$value": "#E2C8FF",
+    "$extensions": {
+     "runecraft": {
+      "source": "ui/style_v8.gd STONE_INK (manastone ink)"
+     }
+    }
+   }
+  },
+  "family": {
+   "fire": {
+    "$value": "#FF9A3C",
+    "$extensions": {
+     "runecraft": {
+      "source": "ui/style.gd FAMILY_TINT"
+     }
+    }
+   },
+   "ice": {
+    "$value": "#A6E2F7",
+    "$extensions": {
+     "runecraft": {
+      "source": "ui/style.gd FAMILY_TINT"
+     }
+    }
+   },
+   "electric": {
+    "$value": "#B79BFF",
+    "$extensions": {
+     "runecraft": {
+      "source": "ui/style.gd FAMILY_TINT"
+     }
+    }
+   },
+   "poison": {
+    "$value": "#A6E35C",
+    "$extensions": {
+     "runecraft": {
+      "source": "ui/style.gd FAMILY_TINT"
+     }
+    }
+   },
+   "water": {
+    "$value": "#5AA8F0",
+    "$extensions": {
+     "runecraft": {
+      "source": "ui/style.gd FAMILY_TINT"
+     }
+    }
+   },
+   "stone": {
+    "$value": "#C9B796",
+    "$extensions": {
+     "runecraft": {
+      "source": "ui/style.gd FAMILY_TINT"
+     }
+    }
+   },
+   "light": {
+    "$value": "#F6E08A",
+    "$extensions": {
+     "runecraft": {
+      "source": "ui/style.gd FAMILY_TINT"
+     }
+    }
+   },
+   "blood": {
+    "$value": "#E4505E",
+    "$extensions": {
+     "runecraft": {
+      "source": "ui/style.gd FAMILY_TINT"
+     }
+    }
+   },
+   "meteor": {
+    "$value": "#FF74DA",
+    "$extensions": {
+     "runecraft": {
+      "source": "ui/style.gd FAMILY_TINT"
+     }
+    }
+   },
+   "volcano": {
+    "$value": "#FF6A1A",
+    "$extensions": {
+     "runecraft": {
+      "source": "ui/style.gd FAMILY_TINT"
+     }
+    }
+   },
+   "golem": {
+    "$value": "#6FF0D0",
+    "$extensions": {
+     "runecraft": {
+      "source": "ui/style.gd FAMILY_TINT"
+     }
+    }
+   },
+   "hive": {
+    "$value": "#F7C452",
+    "$extensions": {
+     "runecraft": {
+      "source": "ui/style.gd FAMILY_TINT"
+     }
+    }
+   },
+   "mana": {
+    "$value": "#D6FFF4",
+    "$extensions": {
+     "runecraft": {
+      "source": "ui/style.gd FAMILY_TINT"
+     }
+    }
+   },
+   "wind": {
+    "$value": "#B7D9C1",
+    "$extensions": {
+     "runecraft": {
+      "source": "ui/style.gd FAMILY_TINT"
+     }
+    }
+   }
+  },
+  "alpha": {
+   "scrim": {
+    "$value": "#0A0A12E6",
+    "$extensions": {
+     "runecraft": {
+      "source": "ui/*.gd literal x4 (modal scrim)"
+     }
+    }
+   },
+   "shadow": {
+    "$value": "#00000052",
+    "$extensions": {
+     "runecraft": {
+      "source": "sampled from assets/ui/hard drop shadow under kit pieces"
+     }
+    }
+   },
+   "text_shadow": {
+    "$value": "#00000099",
+    "$extensions": {
+     "runecraft": {
+      "source": "ui/style.gd label() font_shadow_color 0.6"
+     }
+    }
+   },
+   "transparent": {
+    "$value": "#00000000",
+    "$extensions": {
+     "runecraft": {
+      "source": "ui/*.gd literal x51"
+     }
+    }
+   }
+  },
+  "gem": {
+   "common": {
+    "$value": "#8B909C",
+    "$extensions": {
+     "runecraft": {
+      "source": "ui/style_v8.gd RARITY"
+     }
+    }
+   },
+   "uncommon": {
+    "$value": "#58C153",
+    "$extensions": {
+     "runecraft": {
+      "source": "ui/style_v8.gd RARITY"
+     }
+    }
+   },
+   "rare": {
+    "$value": "#3B95EA",
+    "$extensions": {
+     "runecraft": {
+      "source": "ui/style_v8.gd RARITY"
+     }
+    }
+   },
+   "epic": {
+    "$value": "#A35EE9",
+    "$extensions": {
+     "runecraft": {
+      "source": "ui/style_v8.gd RARITY"
+     }
+    }
+   },
+   "legendary": {
+    "$value": "#E9A12B",
+    "$extensions": {
+     "runecraft": {
+      "source": "ui/style_v8.gd RARITY"
+     }
+    }
+   }
+  }
+ },
+ "font": {
+  "family": {
+   "$type": "fontFamily",
+   "eczar": {
+    "$value": "Eczar",
+    "$extensions": {
+     "runecraft": {
+      "source": "fonts/Eczar.ttf (OFL, variable wght 400\u2013800) \u2014 titles"
+     }
+    }
+   },
+   "nunito": {
+    "$value": "Nunito",
+    "$extensions": {
+     "runecraft": {
+      "source": "fonts/Nunito.ttf (OFL, variable wght 200\u20131000) \u2014 text, numbers, buttons"
+     }
+    }
+   }
+  },
+  "weight": {
+   "$type": "fontWeight",
+   "regular": {
+    "$value": 400,
+    "$extensions": {
+     "runecraft": {
+      "source": "-"
+     }
+    }
+   },
+   "semibold": {
+    "$value": 600,
+    "$extensions": {
+     "runecraft": {
+      "source": "Nunito body"
+     }
+    }
+   },
+   "bold": {
+    "$value": 700,
+    "$extensions": {
+     "runecraft": {
+      "source": "Eczar titles"
+     }
+    }
+   },
+   "extrabold": {
+    "$value": 800,
+    "$extensions": {
+     "runecraft": {
+      "source": "Nunito labels"
+     }
+    }
+   },
+   "black": {
+    "$value": 900,
+    "$extensions": {
+     "runecraft": {
+      "source": "Nunito numbers / buttons"
+     }
+    }
+   }
+  },
+  "size": {
+   "$type": "dimension",
+   "12": {
+    "$value": "12px",
+    "$extensions": {
+     "runecraft": {
+      "source": "direction F (user 29 Nov), reference work/f2d_directions/directions2.py ElderRunestone2"
+     }
+    }
+   },
+   "13": {
+    "$value": "13px",
+    "$extensions": {
+     "runecraft": {
+      "source": "direction F (user 29 Nov), reference work/f2d_directions/directions2.py ElderRunestone2"
+     }
+    }
+   },
+   "14": {
+    "$value": "14px",
+    "$extensions": {
+     "runecraft": {
+      "source": "direction F (user 29 Nov), reference work/f2d_directions/directions2.py ElderRunestone2"
+     }
+    }
+   },
+   "15": {
+    "$value": "15px",
+    "$extensions": {
+     "runecraft": {
+      "source": "direction F (user 29 Nov), reference work/f2d_directions/directions2.py ElderRunestone2"
+     }
+    }
+   },
+   "16": {
+    "$value": "16px",
+    "$extensions": {
+     "runecraft": {
+      "source": "direction F (user 29 Nov), reference work/f2d_directions/directions2.py ElderRunestone2"
+     }
+    }
+   },
+   "17": {
+    "$value": "17px",
+    "$extensions": {
+     "runecraft": {
+      "source": "direction F (user 29 Nov), reference work/f2d_directions/directions2.py ElderRunestone2"
+     }
+    }
+   },
+   "18": {
+    "$value": "18px",
+    "$extensions": {
+     "runecraft": {
+      "source": "direction F (user 29 Nov), reference work/f2d_directions/directions2.py ElderRunestone2"
+     }
+    }
+   },
+   "19": {
+    "$value": "19px",
+    "$extensions": {
+     "runecraft": {
+      "source": "direction F (user 29 Nov), reference work/f2d_directions/directions2.py ElderRunestone2"
+     }
+    }
+   },
+   "20": {
+    "$value": "20px",
+    "$extensions": {
+     "runecraft": {
+      "source": "direction F (user 29 Nov), reference work/f2d_directions/directions2.py ElderRunestone2"
+     }
+    }
+   },
+   "22": {
+    "$value": "22px",
+    "$extensions": {
+     "runecraft": {
+      "source": "direction F (user 29 Nov), reference work/f2d_directions/directions2.py ElderRunestone2"
+     }
+    }
+   },
+   "24": {
+    "$value": "24px",
+    "$extensions": {
+     "runecraft": {
+      "source": "direction F (user 29 Nov), reference work/f2d_directions/directions2.py ElderRunestone2"
+     }
+    }
+   },
+   "26": {
+    "$value": "26px",
+    "$extensions": {
+     "runecraft": {
+      "source": "direction F (user 29 Nov), reference work/f2d_directions/directions2.py ElderRunestone2"
+     }
+    }
+   },
+   "28": {
+    "$value": "28px",
+    "$extensions": {
+     "runecraft": {
+      "source": "direction F (user 29 Nov), reference work/f2d_directions/directions2.py ElderRunestone2"
+     }
+    }
+   },
+   "32": {
+    "$value": "32px",
+    "$extensions": {
+     "runecraft": {
+      "source": "direction F (user 29 Nov), reference work/f2d_directions/directions2.py ElderRunestone2"
+     }
+    }
+   },
+   "40": {
+    "$value": "40px",
+    "$extensions": {
+     "runecraft": {
+      "source": "direction F (user 29 Nov), reference work/f2d_directions/directions2.py ElderRunestone2"
+     }
+    }
+   },
+   "54": {
+    "$value": "54px",
+    "$extensions": {
+     "runecraft": {
+      "source": "direction F (user 29 Nov), reference work/f2d_directions/directions2.py ElderRunestone2"
+     }
+    }
+   }
+  },
+  "line_height": {
+   "$type": "number",
+   "tight": {
+    "$value": 1.15,
+    "$extensions": {
+     "runecraft": {
+      "source": "Cinzel caps headings"
+     }
+    }
+   },
+   "base": {
+    "$value": 1.35,
+    "$extensions": {
+     "runecraft": {
+      "source": "body"
+     }
+    }
+   },
+   "relaxed": {
+    "$value": 1.45,
+    "$extensions": {
+     "runecraft": {
+      "source": "descriptions/tooltips"
+     }
+    }
+   }
+  },
+  "tracking": {
+   "$type": "dimension",
+   "$description": "letter spacing (DTCG dimension, px)",
+   "none": {
+    "$value": "0px",
+    "$extensions": {
+     "runecraft": {
+      "source": "body"
+     }
+    }
+   },
+   "label": {
+    "$value": "0.5px",
+    "$extensions": {
+     "runecraft": {
+      "source": "small caps labels"
+     }
+    }
+   },
+   "caps": {
+    "$value": "1px",
+    "$extensions": {
+     "runecraft": {
+      "source": "Cinzel caps titles \u22480.06 em at 16 px"
+     }
+    }
+   },
+   "wide": {
+    "$value": "2px",
+    "$extensions": {
+     "runecraft": {
+      "source": "display / screen titles"
+     }
+    }
+   }
+  },
+  "slant": {
+   "$type": "number",
+   "none": {
+    "$value": 0,
+    "$extensions": {
+     "runecraft": {
+      "source": "no slanted faces in F"
+     }
+    }
+   }
+  }
+ },
+ "space": {
+  "$type": "dimension",
+  "0": {
+   "$value": "0px",
+   "$extensions": {
+    "runecraft": {
+     "source": "-"
+    }
+   }
+  },
+  "2": {
+   "$value": "2px",
+   "$extensions": {
+    "runecraft": {
+     "source": "hairline gaps"
+    }
+   }
+  },
+  "4": {
+   "$value": "4px",
+   "$extensions": {
+    "runecraft": {
+     "source": "icon nudges"
+    }
+   }
+  },
+  "6": {
+   "$value": "6px",
+   "$extensions": {
+    "runecraft": {
+     "source": "ui/rune_ui.gd CGAP slot gap"
+    }
+   }
+  },
+  "8": {
+   "$value": "8px",
+   "$extensions": {
+    "runecraft": {
+     "source": "ui/hud.gd TAB_GAP"
+    }
+   }
+  },
+  "10": {
+   "$value": "10px",
+   "$extensions": {
+    "runecraft": {
+     "source": "DECISIONS badge inset \u2265 10 px"
+    }
+   }
+  },
+  "12": {
+   "$value": "12px",
+   "$extensions": {
+    "runecraft": {
+     "source": "panel rim"
+    }
+   }
+  },
+  "16": {
+   "$value": "16px",
+   "$extensions": {
+    "runecraft": {
+     "source": "ui/rune_ui.gd TOP"
+    }
+   }
+  },
+  "20": {
+   "$value": "20px",
+   "$extensions": {
+    "runecraft": {
+     "source": "-"
+    }
+   }
+  },
+  "24": {
+   "$value": "24px",
+   "$extensions": {
+    "runecraft": {
+     "source": "ui/rune_ui.gd EDGE / RP_PAD 23"
+    }
+   }
+  },
+  "32": {
+   "$value": "32px",
+   "$extensions": {
+    "runecraft": {
+     "source": "-"
+    }
+   }
+  },
+  "40": {
+   "$value": "40px",
+   "$extensions": {
+    "runecraft": {
+     "source": "ui/rune_ui.gd BTN_H"
+    }
+   }
+  },
+  "48": {
+   "$value": "48px",
+   "$extensions": {
+    "runecraft": {
+     "source": "ui/rune_ui.gd CELL"
+    }
+   }
+  },
+  "64": {
+   "$value": "64px",
+   "$extensions": {
+    "runecraft": {
+     "source": "DECISIONS banner 64 px"
+    }
+   }
+  },
+  "88": {
+   "$value": "88px",
+   "$extensions": {
+    "runecraft": {
+     "source": "DECISIONS banner 88 px"
+    }
+   }
+  }
+ },
+ "border": {
+  "$type": "dimension",
+  "hair": {
+   "$value": "1px",
+   "$extensions": {
+    "runecraft": {
+     "source": "dividers"
+    }
+   }
+  },
+  "outline": {
+   "$value": "2px",
+   "$extensions": {
+    "runecraft": {
+     "source": "sampled from assets/ui/dark outline on every kit piece (4 px @2x)"
+    }
+   }
+  },
+  "rule": {
+   "$value": "2px",
+   "$extensions": {
+    "runecraft": {
+     "source": "rune_ui.gd groove rules"
+    }
+   }
+  },
+  "focus": {
+   "$value": "2px",
+   "$extensions": {
+    "runecraft": {
+     "source": "-"
+    }
+   }
+  },
+  "groove": {
+   "$value": "2px",
+   "$extensions": {
+    "runecraft": {
+     "source": "direction F (user 29 Nov), reference work/f2d_directions/directions2.py ElderRunestone2 carved dark groove"
+    }
+   }
+  },
+  "groove_light": {
+   "$value": "1.5px",
+   "$extensions": {
+    "runecraft": {
+     "source": "direction F (user 29 Nov), reference work/f2d_directions/directions2.py ElderRunestone2 light lip of a groove"
+    }
+   }
+  },
+  "inlay": {
+   "$value": "1.2px",
+   "$extensions": {
+    "runecraft": {
+     "source": "direction F (user 29 Nov), reference work/f2d_directions/directions2.py ElderRunestone2 inner inlay line"
+    }
+   }
+  },
+  "channel": {
+   "$value": "1.6px",
+   "$extensions": {
+    "runecraft": {
+     "source": "direction F (user 29 Nov), reference work/f2d_directions/directions2.py ElderRunestone2 glowing rune channel"
+    }
+   }
+  },
+  "select": {
+   "$value": "2.5px",
+   "$extensions": {
+    "runecraft": {
+     "source": "direction F (user 29 Nov), reference work/f2d_directions/directions2.py ElderRunestone2"
+    }
+   }
+  }
+ },
+ "corner": {
+  "$type": "dimension",
+  "none": {
+   "$value": "0px",
+   "$extensions": {
+    "runecraft": {
+     "source": "-"
+    }
+   }
+  },
+  "tooltip": {
+   "$value": "6px",
+   "$extensions": {
+    "runecraft": {
+     "source": "direction F (user 29 Nov), reference work/f2d_directions/directions2.py ElderRunestone2"
+    }
+   }
+  },
+  "bead": {
+   "$value": "4px",
+   "$extensions": {
+    "runecraft": {
+     "source": "direction F (user 29 Nov), reference work/f2d_directions/directions2.py ElderRunestone2"
+    }
+   }
+  },
+  "keystone": {
+   "$value": "7px",
+   "$extensions": {
+    "runecraft": {
+     "source": "direction F (user 29 Nov), reference work/f2d_directions/directions2.py ElderRunestone2"
+    }
+   }
+  },
+  "button": {
+   "$value": "8px",
+   "$extensions": {
+    "runecraft": {
+     "source": "direction F (user 29 Nov), reference work/f2d_directions/directions2.py ElderRunestone2"
+    }
+   }
+  },
+  "plaque": {
+   "$value": "8px",
+   "$extensions": {
+    "runecraft": {
+     "source": "direction F (user 29 Nov), reference work/f2d_directions/directions2.py ElderRunestone2"
+    }
+   }
+  },
+  "panel": {
+   "$value": "12px",
+   "$extensions": {
+    "runecraft": {
+     "source": "direction F (user 29 Nov), reference work/f2d_directions/directions2.py ElderRunestone2"
+    }
+   }
+  },
+  "card": {
+   "$value": "14px",
+   "$extensions": {
+    "runecraft": {
+     "source": "direction F (user 29 Nov), reference work/f2d_directions/directions2.py ElderRunestone2"
+    }
+   }
+  }
+ },
+ "ratio": {
+  "$type": "number",
+  "octagon_chamfer": {
+   "$value": 0.29,
+   "$extensions": {
+    "runecraft": {
+     "source": "sampled from assets/ui/rune/slot__rune chamfer / side (ui_primitives.oct_points)"
+    }
+   }
+  },
+  "hexagon_tip": {
+   "$value": 0.25,
+   "$extensions": {
+    "runecraft": {
+     "source": "ui/relic_socket.gd pointed hexagon"
+    }
+   }
+  },
+  "slot_rim": {
+   "$value": 0.12,
+   "$extensions": {
+    "runecraft": {
+     "source": "sampled from assets/ui/rune/slot__rune__g3.png (22/184 px rim)"
+    }
+   }
+  },
+  "slot_icon": {
+   "$value": 0.42,
+   "$extensions": {
+    "runecraft": {
+     "source": "rune cube \u2248 42 % of the slot well (slot__rune__g3.png)"
+    }
+   }
+  },
+  "slot_render": {
+   "$value": 0.84,
+   "$extensions": {
+    "runecraft": {
+     "source": "direction F (user 29 Nov), reference work/f2d_directions/directions2.py ElderRunestone2 processed 3D rune render = 84 % of the socket"
+    }
+   }
+  },
+  "channel_glyph_step": {
+   "$value": 120,
+   "$extensions": {
+    "runecraft": {
+     "source": "direction F (user 29 Nov), reference work/f2d_directions/directions2.py ElderRunestone2 px between carved sigils on a channel"
+    }
+   }
+  }
+ },
+ "opacity": {
+  "$type": "number",
+  "disabled": {
+   "$value": 0.55,
+   "$extensions": {
+    "runecraft": {
+     "source": "-"
+    }
+   }
+  },
+  "muted": {
+   "$value": 0.7,
+   "$extensions": {
+    "runecraft": {
+     "source": "-"
+    }
+   }
+  },
+  "scrim": {
+   "$value": 0.9,
+   "$extensions": {
+    "runecraft": {
+     "source": "#0A0A12E6"
+    }
+   }
+  },
+  "ghost": {
+   "$value": 0.35,
+   "$extensions": {
+    "runecraft": {
+     "source": "drag preview"
+    }
+   }
+  }
+ },
+ "duration": {
+  "$type": "duration",
+  "instant": {
+   "$value": "0ms",
+   "$extensions": {
+    "runecraft": {
+     "source": "reduced motion"
+    }
+   }
+  },
+  "press": {
+   "$value": "120ms",
+   "$extensions": {
+    "runecraft": {
+     "source": "ui/ui_motion.gd PRESS/CLOSE"
+    }
+   }
+  },
+  "hover": {
+   "$value": "140ms",
+   "$extensions": {
+    "runecraft": {
+     "source": "ui/ui_motion.gd HOVER"
+    }
+   }
+  },
+  "open": {
+   "$value": "180ms",
+   "$extensions": {
+    "runecraft": {
+     "source": "ui/ui_motion.gd OPEN"
+    }
+   }
+  },
+  "pop": {
+   "$value": "220ms",
+   "$extensions": {
+    "runecraft": {
+     "source": "ui/ui_motion.gd POP/LIGHT"
+    }
+   }
+  },
+  "emphasis": {
+   "$value": "340ms",
+   "$extensions": {
+    "runecraft": {
+     "source": "tween literal x5"
+    }
+   }
+  },
+  "reveal": {
+   "$value": "420ms",
+   "$extensions": {
+    "runecraft": {
+     "source": "tween literal 0.42"
+    }
+   }
+  },
+  "ritual": {
+   "$value": "1000ms",
+   "$extensions": {
+    "runecraft": {
+     "source": "craft ritual phases ~1.0\u20131.15 s"
+    }
+   }
+  }
+ },
+ "easing": {
+  "$type": "cubicBezier",
+  "out": {
+   "$value": [
+    0.33,
+    1,
+    0.68,
+    1
+   ],
+   "$extensions": {
+    "runecraft": {
+     "source": "Tween TRANS_CUBIC EASE_OUT (11 uses)"
+    }
+   }
+  },
+  "out_back": {
+   "$value": [
+    0.34,
+    1.56,
+    0.64,
+    1
+   ],
+   "$extensions": {
+    "runecraft": {
+     "source": "TRANS_BACK EASE_OUT (18 uses)"
+    }
+   }
+  },
+  "in": {
+   "$value": [
+    0.32,
+    0,
+    0.67,
+    0
+   ],
+   "$extensions": {
+    "runecraft": {
+     "source": "EASE_IN (3 uses)"
+    }
+   }
+  },
+  "in_out": {
+   "$value": [
+    0.37,
+    0,
+    0.63,
+    1
+   ],
+   "$extensions": {
+    "runecraft": {
+     "source": "TRANS_SINE EASE_IN_OUT"
+    }
+   }
+  }
+ },
+ "scale": {
+  "$type": "number",
+  "open_from": {
+   "$value": 0.96,
+   "$extensions": {
+    "runecraft": {
+     "source": "ui/ui_motion.gd START_SCALE"
+    }
+   }
+  },
+  "press": {
+   "$value": 0.97,
+   "$extensions": {
+    "runecraft": {
+     "source": "brief: button press"
+    }
+   }
+  },
+  "hover": {
+   "$value": 1.03,
+   "$extensions": {
+    "runecraft": {
+     "source": "-"
+    }
+   }
+  }
+ },
+ "size": {
+  "$type": "dimension",
+  "icon": {
+   "xs": {
+    "$value": "16px",
+    "$extensions": {
+     "runecraft": {
+      "source": "-"
+     }
+    }
+   },
+   "sm": {
+    "$value": "20px",
+    "$extensions": {
+     "runecraft": {
+      "source": "rune_ui.sigil_icon default"
+     }
+    }
+   },
+   "md": {
+    "$value": "24px",
+    "$extensions": {
+     "runecraft": {
+      "source": "-"
+     }
+    }
+   },
+   "lg": {
+    "$value": "32px",
+    "$extensions": {
+     "runecraft": {
+      "source": "-"
+     }
+    }
+   },
+   "xl": {
+    "$value": "48px",
+    "$extensions": {
+     "runecraft": {
+      "source": "slot icon"
+     }
+    }
+   },
+   "xxl": {
+    "$value": "64px",
+    "$extensions": {
+     "runecraft": {
+      "source": "card art"
+     }
+    }
+   }
+  },
+  "slot": {
+   "sm": {
+    "$value": "48px",
+    "$extensions": {
+     "runecraft": {
+      "source": "dense lists"
+     }
+    }
+   },
+   "md": {
+    "$value": "64px",
+    "$extensions": {
+     "runecraft": {
+      "source": "inventory"
+     }
+    }
+   },
+   "lg": {
+    "$value": "84px",
+    "$extensions": {
+     "runecraft": {
+      "source": "direction F (user 29 Nov), reference work/f2d_directions/directions2.py ElderRunestone2 featured sockets"
+     }
+    }
+   }
+  },
+  "hit_min": {
+   "$value": "32px",
+   "$extensions": {
+    "runecraft": {
+     "source": "PROPOSED minimum interactive size at 1080p design"
+    }
+   }
+  },
+  "button_h": {
+   "$value": "44px",
+   "$extensions": {
+    "runecraft": {
+     "source": "direction F (user 29 Nov), reference work/f2d_directions/directions2.py ElderRunestone2"
+    }
+   }
+  },
+  "bar_h": {
+   "$value": "44px",
+   "$extensions": {
+    "runecraft": {
+     "source": "ui/rune_ui.gd BAR_H"
+    }
+   }
+  },
+  "card": {
+   "w": {
+    "$value": "100px",
+    "$extensions": {
+     "runecraft": {
+      "source": "ui/rune_ui.gd CARD_W"
+     }
+    }
+   },
+   "h": {
+    "$value": "150px",
+    "$extensions": {
+     "runecraft": {
+      "source": "ui/rune_ui.gd CARD_H"
+     }
+    }
+   }
+  },
+  "panel_right_w": {
+   "$value": "472px",
+   "$extensions": {
+    "runecraft": {
+     "source": "ui/rune_ui.gd RP_W / hud.gd PANEL_W"
+    }
+   }
+  },
+  "plaque_h": {
+   "$value": "60px",
+   "$extensions": {
+    "runecraft": {
+     "source": "direction F (user 29 Nov), reference work/f2d_directions/directions2.py ElderRunestone2"
+    }
+   }
+  }
+ },
+ "shadow": {
+  "$type": "shadow",
+  "soft": {
+   "$value": {
+    "color": "#00000070",
+    "offsetX": "0px",
+    "offsetY": "10px",
+    "blur": "10px",
+    "spread": "0px"
+   },
+   "$extensions": {
+    "runecraft": {
+     "source": "direction F (user 29 Nov), reference work/f2d_directions/directions2.py ElderRunestone2 panels / plaques"
+    }
+   }
+  },
+  "drop": {
+   "$value": {
+    "color": "#00000073",
+    "offsetX": "0px",
+    "offsetY": "4px",
+    "blur": "0px",
+    "spread": "0px"
+   },
+   "$extensions": {
+    "runecraft": {
+     "source": "direction F (user 29 Nov), reference work/f2d_directions/directions2.py ElderRunestone2 buttons / cards"
+    }
+   }
+  },
+  "text": {
+   "$value": {
+    "color": "{color.alpha.text_shadow}",
+    "offsetX": "0px",
+    "offsetY": "1px",
+    "blur": "0px",
+    "spread": "0px"
+   },
+   "$extensions": {
+    "runecraft": {
+     "source": "-"
+    }
+   }
+  },
+  "glow_rune": {
+   "$value": {
+    "color": "#7FE3F0CC",
+    "offsetX": "0px",
+    "offsetY": "0px",
+    "blur": "3.2px",
+    "spread": "0px"
+   },
+   "$extensions": {
+    "runecraft": {
+     "source": "direction F (user 29 Nov), reference work/f2d_directions/directions2.py ElderRunestone2 rune channels, selection, element sockets"
+    }
+   }
+  }
+ },
+ "texture": {
+  "$type": "number",
+  "granite_density": {
+   "$value": 70,
+   "$extensions": {
+    "runecraft": {
+     "source": "direction F (user 29 Nov), reference work/f2d_directions/directions2.py ElderRunestone2 speckles per 64 px tile"
+    }
+   }
+  },
+  "lightstone_density": {
+   "$value": 0.0011,
+   "$extensions": {
+    "runecraft": {
+     "source": "direction F (user 29 Nov), reference work/f2d_directions/directions2.py ElderRunestone2 speckles per px\u00b2"
+    }
+   }
+  }
+ }
+}

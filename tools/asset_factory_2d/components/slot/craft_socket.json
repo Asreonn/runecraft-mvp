@@ -1,0 +1,140 @@
+{
+  "id": "component.slot.craft_socket",
+  "kind": "component",
+  "version": "1.0.0",
+  "size": {
+    "w": "$param.size",
+    "h": "$param.size",
+    "min": ["$param.size", "$param.size"],
+    "max": ["$param.size", "$param.size"]
+  },
+  "stretch": {"mode": "layout"},
+  "layout": {
+    "resize": "fixed",
+    "adaptation": ["reallocate", "relayout", "reflow", "compact", "scroll", "bounded_scale"],
+    "minimum_scale": 0.85,
+    "preview_bleed": [
+      "@craft.geometry.slot_bleed",
+      "@craft.geometry.slot_bleed",
+      "@craft.geometry.slot_bleed",
+      "@craft.geometry.slot_bleed"
+    ]
+  },
+  "params": {
+    "size": {"type": "number", "default": "@craft.slot.ability"},
+    "family": {"type": "string", "default": "fire"},
+    "grade": {"type": "integer", "default": 3},
+    "ring": {"type": "boolean", "default": false},
+    "render": {"type": "boolean", "default": false},
+    "render_alpha": {"type": "number", "default": 1},
+    "dashed": {"type": "boolean", "default": false},
+    "ring_color": {
+      "type": "color",
+      "default": {
+        "$at": [
+          {
+            "blood": "@color.element.blood",
+            "electric": "@color.element.electric",
+            "fire": "@color.element.fire",
+            "golem": "@color.element.golem",
+            "hive": "@color.element.hive",
+            "ice": "@color.element.ice",
+            "light": "@color.element.light",
+            "mana": "@color.element.mana",
+            "meteor": "@color.element.meteor",
+            "poison": "@color.element.poison",
+            "stone": "@color.element.stone",
+            "volcano": "@color.element.volcano",
+            "water": "@color.element.water",
+            "wind": "@color.element.wind"
+          },
+          "$param.family"
+        ]
+      }
+    },
+    "ring_alpha": {"type": "number", "default": "@craft.geometry.inventory_ring_alpha"},
+    "render_ratio": {"type": "number", "default": "@craft.geometry.socket_render"},
+    "beads": {"type": "boolean", "default": true},
+    "dash_alpha": {"type": "number", "default": "@craft.geometry.host_breath"},
+    "dash_color": {"type": "color", "default": "@material.channel.line"},
+    "dash_on": {"type": "number", "default": "@craft.geometry.socket_dash_on"},
+    "dash_off": {"type": "number", "default": "@craft.geometry.socket_dash_off"}
+  },
+  "layers": [
+    {
+      "ref": "primitive.material.socket",
+      "variant": {"surface": "orbit"},
+      "params": {
+        "w": "$param.size",
+        "h": "$param.size",
+        "corner": {"$calc": ["*", "$param.size", "@craft.geometry.socket_chamfer"]}
+      }
+    },
+    {
+      "type": "rect",
+      "x": "@craft.geometry.socket_inlay_inset",
+      "y": "@craft.geometry.socket_inlay_inset",
+      "w": {"$calc": ["-", "$param.size", {"$calc": ["*", "@craft.geometry.socket_inlay_inset", 2]}]},
+      "h": {"$calc": ["-", "$param.size", {"$calc": ["*", "@craft.geometry.socket_inlay_inset", 2]}]},
+      "corner": {
+        "chamfer": {
+          "$calc": [
+            "-",
+            {"$calc": ["*", "$param.size", "@craft.geometry.socket_chamfer"]},
+            "@craft.geometry.socket_inlay_corner"
+          ]
+        }
+      },
+      "fill": "none",
+      "visible": "$param.ring",
+      "stroke": {"color": "$param.ring_color", "width": "@craft.geometry.socket_inlay_width"},
+      "opacity": "$param.ring_alpha",
+      "glow": {"blur": "@craft.geometry.glyph_glow"}
+    },
+    {
+      "type": "rect",
+      "x": "@craft.geometry.socket_inlay_inset",
+      "y": "@craft.geometry.socket_inlay_inset",
+      "w": {"$calc": ["-", "$param.size", {"$calc": ["*", "@craft.geometry.socket_inlay_inset", 2]}]},
+      "h": {"$calc": ["-", "$param.size", {"$calc": ["*", "@craft.geometry.socket_inlay_inset", 2]}]},
+      "corner": {
+        "chamfer": {
+          "$calc": [
+            "-",
+            {"$calc": ["*", "$param.size", "@craft.geometry.socket_chamfer"]},
+            "@craft.geometry.socket_inlay_corner"
+          ]
+        }
+      },
+      "fill": "none",
+      "visible": "$param.dashed",
+      "stroke": {
+        "color": "$param.dash_color",
+        "width": "@craft.geometry.socket_dash_width",
+        "dash": ["$param.dash_on", "$param.dash_off"]
+      },
+      "opacity": "$param.dash_alpha",
+      "glow": {"blur": "@craft.geometry.glyph_glow"}
+    },
+    {
+      "type": "image",
+      "src": {"$concat": ["assets/ui/rune_", "$param.family", "_g", "$param.grade", ".png"]},
+      "x": {
+        "$calc": ["/", {"$calc": ["-", "$param.size", {"$calc": ["*", "$param.size", "$param.render_ratio"]}]}, 2]
+      },
+      "y": {
+        "$calc": ["/", {"$calc": ["-", "$param.size", {"$calc": ["*", "$param.size", "$param.render_ratio"]}]}, 2]
+      },
+      "w": {"$calc": ["*", "$param.size", "$param.render_ratio"]},
+      "h": {"$calc": ["*", "$param.size", "$param.render_ratio"]},
+      "visible": "$param.render",
+      "opacity": "$param.render_alpha",
+      "postprocess": "rune"
+    },
+    {
+      "ref": "decoration.beads.grade",
+      "visible": "$param.beads",
+      "params": {"count": "$param.grade", "w": "$param.size", "h": "$param.size"}
+    }
+  ]
+}

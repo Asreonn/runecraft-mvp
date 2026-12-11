@@ -1,0 +1,424 @@
+{
+  "id": "screen.preview.f_craft_panel",
+  "kind": "screen",
+  "version": "1.0.0",
+  "size": {
+    "w": "@craft.geometry.panel_w",
+    "h": "@craft.geometry.panel_h",
+    "min": ["@craft.geometry.panel_w", "@craft.geometry.panel_h"],
+    "max": ["@craft.geometry.panel_w", "@craft.geometry.panel_h"]
+  },
+  "stretch": {"mode": "layout"},
+  "layout": {
+    "resize": "fixed",
+    "adaptation": ["reallocate", "relayout", "reflow", "compact", "scroll", "bounded_scale"],
+    "minimum_scale": 0.85,
+    "preview_bleed": [
+      "@craft.geometry.panel_bleed_x",
+      "@craft.geometry.panel_bleed_y",
+      "@craft.geometry.panel_bleed_x",
+      "@craft.geometry.panel_bleed_y"
+    ]
+  },
+  "params": {
+    "grafts": {
+      "type": "object",
+      "default": {
+        "0": ["electric", 2, [["spark", null], ["chain", ["poison", 1, [["venom", null]]]]]],
+        "1": [
+          "ice",
+          2,
+          [
+            ["chill", null],
+            ["frost", ["electric", 2, [["spark", null], ["chain", ["fire", 1, [["burn", null]]]]]]]
+          ]
+        ]
+      }
+    },
+    "inventory": {
+      "type": "array",
+      "default": [
+        ["ice", 2],
+        ["poison", 1],
+        ["electric", 4],
+        ["water", 2],
+        ["light", 5],
+        ["blood", 1],
+        ["meteor", 3],
+        ["golem", 2],
+        ["hive", 1],
+        ["volcano", 4],
+        ["wind", 2],
+        ["stone", 1],
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "towers": {"type": "array", "default": [["golem", 2], ["hive", 1], null, null, null, null]},
+    "inventory_count": {
+      "type": "string",
+      "default": {
+        "$concat": [
+          {"$calc": ["-", {"$count": ["$param.inventory"]}, {"$count": ["$param.inventory", null]}]},
+          " / ",
+          {"$calc": ["*", "@inventory.columns", "@craft.geometry.panel_inventory_rows"]}
+        ]
+      }
+    },
+    "host_family": {"type": "string", "default": "fire"},
+    "host_grade": {"type": "integer", "default": 3},
+    "host_present": {"type": "boolean", "default": true},
+    "craft_button_state": {"type": "string", "default": "default"},
+    "cost": {"type": "string", "default": "1 730"},
+    "abilities": {
+      "type": "array",
+      "default": [
+        {"label": "Burn", "sigil": "burn", "locked": false},
+        {"label": "Fire Trail", "sigil": "trail", "locked": false},
+        {"label": "Flare", "sigil": "flare", "locked": false},
+        {"label": "G4", "sigil": "lock", "locked": true},
+        {"label": "G5", "sigil": "lock", "locked": true}
+      ]
+    },
+    "charged": {"type": "boolean", "default": false},
+    "drop_target": {"type": "integer", "default": -1}
+  },
+  "layers": [
+    {
+      "type": "each",
+      "items": ["Craft", "Merchant", "Armory"],
+      "template": {
+        "ref": "component.tab.craft",
+        "params": {
+          "w": {
+            "$calc": [
+              "/",
+              {
+                "$calc": ["-", "@craft.geometry.panel_w", {"$calc": ["*", "@craft.geometry.panel_tab_gap", 2]}]
+              },
+              3
+            ]
+          },
+          "label": "$item"
+        },
+        "transform": {
+          "translate": [
+            {
+              "$calc": [
+                "*",
+                "$index",
+                {
+                  "$calc": [
+                    "+",
+                    {
+                      "$calc": [
+                        "/",
+                        {
+                          "$calc": [
+                            "-",
+                            "@craft.geometry.panel_w",
+                            {"$calc": ["*", "@craft.geometry.panel_tab_gap", 2]}
+                          ]
+                        },
+                        3
+                      ]
+                    },
+                    "@craft.geometry.panel_tab_gap"
+                  ]
+                }
+              ]
+            },
+            0
+          ]
+        },
+        "state": {"$if": [{"$eq": ["$index", 0]}, "active", "inactive"]}
+      }
+    },
+    {
+      "ref": "component.panel.main",
+      "variant": {"surface": "orbit"},
+      "params": {"w": "@craft.geometry.panel_w", "h": "@craft.geometry.panel_frame_h", "title": "Rune Table"},
+      "transform": {"translate": [0, "@craft.geometry.panel_frame_top"]}
+    },
+    {
+      "ref": "component.button.icon",
+      "transform": {
+        "translate": [
+          {
+            "$calc": [
+              "-",
+              {"$calc": ["-", "@craft.geometry.panel_w", "@craft.geometry.panel_inset"]},
+              "@craft.geometry.icon_button_size"
+            ]
+          },
+          {"$calc": ["-", "@craft.geometry.panel_title_y", "@craft.geometry.panel_icon_lift"]}
+        ]
+      }
+    },
+    {
+      "ref": "component.altar.graft_tree",
+      "params": {
+        "grafts": "$param.grafts",
+        "host_family": "$param.host_family",
+        "host_grade": "$param.host_grade",
+        "host_present": "$param.host_present",
+        "abilities": "$param.abilities",
+        "drop_target": "$param.drop_target"
+      },
+      "transform": {
+        "translate": [
+          {"$calc": ["/", {"$calc": ["-", "@craft.geometry.panel_w", "@craft.geometry.tree_canvas"]}, 2]},
+          {
+            "$calc": [
+              "-",
+              "@craft.altar.centre_y",
+              "@craft.geometry.panel_bleed_y",
+              {"$calc": ["/", "@craft.geometry.tree_canvas", 2]}
+            ]
+          }
+        ]
+      },
+      "state": {"$if": ["$param.charged", "charged", "rest"]}
+    },
+    {
+      "ref": "component.button.craft",
+      "params": {"cost": "$param.cost"},
+      "transform": {"translate": ["@craft.geometry.panel_inset", "@craft.geometry.panel_button_y"]},
+      "state": "$param.craft_button_state"
+    },
+    {
+      "ref": "component.button.secondary",
+      "variant": {"surface": "orbit"},
+      "opacity": {
+        "$if": [{"$eq": ["$param.craft_button_state", "disabled"]}, "@craft.geometry.button_disabled_alpha", 1]
+      },
+      "params": {
+        "w": {
+          "$calc": [
+            "-",
+            {"$calc": ["-", "@craft.geometry.panel_w", {"$calc": ["*", "@craft.geometry.panel_inset", 2]}]},
+            "@craft.geometry.panel_cancel_x"
+          ]
+        },
+        "h": "@craft.geometry.panel_cancel_h",
+        "label": "Cancel"
+      },
+      "transform": {
+        "translate": [
+          {"$calc": ["+", "@craft.geometry.panel_inset", "@craft.geometry.panel_cancel_x"]},
+          {"$calc": ["+", "@craft.geometry.panel_button_y", 2]}
+        ]
+      }
+    },
+    {
+      "ref": "component.section_header.carved",
+      "variant": {"surface": "orbit"},
+      "params": {
+        "w": {
+          "$calc": [
+            "-",
+            {"$calc": ["-", "@craft.geometry.panel_w", {"$calc": ["*", "@craft.geometry.panel_inset", 2]}]},
+            "@craft.geometry.panel_capacity_well"
+          ]
+        },
+        "label_w": "@craft.geometry.panel_divider_runes",
+        "title": "Runes"
+      },
+      "transform": {
+        "translate": [
+          "@craft.geometry.panel_inset",
+          {"$calc": ["-", "@craft.geometry.panel_runes_heading", "@craft.geometry.panel_section_baseline"]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "$param.inventory_count",
+      "x": {"$calc": ["-", "@craft.geometry.panel_w", "@craft.geometry.panel_inset"]},
+      "y": "@craft.geometry.panel_runes_heading",
+      "typography": "@craft.geometry.craft_count",
+      "fill": "@color.text.secondary",
+      "align": "end"
+    },
+    {
+      "type": "each",
+      "items": "$param.inventory",
+      "template": {
+        "ref": "component.slot.craft_socket",
+        "id": "inventory-socket",
+        "params": {
+          "size": "@inventory.cell",
+          "family": {"$if": [{"$eq": [{"$eq": ["$item", null]}, false]}, {"$at": ["$item", 0]}, "fire"]},
+          "grade": {"$if": [{"$eq": [{"$eq": ["$item", null]}, false]}, {"$at": ["$item", 1]}, 1]},
+          "ring": {"$eq": [{"$eq": ["$item", null]}, false]},
+          "render": {"$eq": [{"$eq": ["$item", null]}, false]},
+          "beads": {"$eq": [{"$eq": ["$item", null]}, false]}
+        },
+        "transform": {
+          "translate": [
+            {
+              "$calc": [
+                "+",
+                "@craft.geometry.panel_inset",
+                {
+                  "$calc": [
+                    "*",
+                    {"$calc": ["%", "$index", "@inventory.columns"]},
+                    {
+                      "$calc": [
+                        "/",
+                        {
+                          "$calc": [
+                            "-",
+                            {
+                              "$calc": [
+                                "-",
+                                "@craft.geometry.panel_w",
+                                {"$calc": ["*", "@craft.geometry.panel_inset", 2]}
+                              ]
+                            },
+                            "@inventory.cell"
+                          ]
+                        },
+                        {"$calc": ["-", "@inventory.columns", 1]}
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "$calc": [
+                "+",
+                "@craft.geometry.panel_runes_offset",
+                {
+                  "$calc": [
+                    "*",
+                    {"$calc": ["floor", {"$calc": ["/", "$index", "@inventory.columns"]}]},
+                    "@inventory.row_step"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "ref": "component.section_header.carved",
+      "variant": {"surface": "orbit"},
+      "params": {
+        "w": {"$calc": ["-", "@craft.geometry.panel_w", {"$calc": ["*", "@craft.geometry.panel_inset", 2]}]},
+        "label_w": "@craft.geometry.panel_divider_towers",
+        "title": "Towers"
+      },
+      "transform": {
+        "translate": [
+          "@craft.geometry.panel_inset",
+          {
+            "$calc": [
+              "-",
+              {
+                "$calc": [
+                  "+",
+                  "@craft.geometry.panel_runes_offset",
+                  {"$calc": ["*", "@craft.geometry.panel_inventory_rows", "@inventory.row_step"]},
+                  "@craft.geometry.panel_tower_top"
+                ]
+              },
+              "@craft.geometry.panel_section_baseline"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "each",
+      "items": "$param.towers",
+      "template": {
+        "ref": "component.slot.craft_socket",
+        "id": "inventory-socket",
+        "params": {
+          "size": "@inventory.cell",
+          "family": {"$if": [{"$eq": [{"$eq": ["$item", null]}, false]}, {"$at": ["$item", 0]}, "fire"]},
+          "grade": {"$if": [{"$eq": [{"$eq": ["$item", null]}, false]}, {"$at": ["$item", 1]}, 1]},
+          "ring": {"$eq": [{"$eq": ["$item", null]}, false]},
+          "render": {"$eq": [{"$eq": ["$item", null]}, false]},
+          "beads": {"$eq": [{"$eq": ["$item", null]}, false]}
+        },
+        "transform": {
+          "translate": [
+            {
+              "$calc": [
+                "+",
+                "@craft.geometry.panel_inset",
+                {
+                  "$calc": [
+                    "*",
+                    {"$calc": ["%", "$index", "@inventory.columns"]},
+                    {
+                      "$calc": [
+                        "/",
+                        {
+                          "$calc": [
+                            "-",
+                            {
+                              "$calc": [
+                                "-",
+                                "@craft.geometry.panel_w",
+                                {"$calc": ["*", "@craft.geometry.panel_inset", 2]}
+                              ]
+                            },
+                            "@inventory.cell"
+                          ]
+                        },
+                        {"$calc": ["-", "@inventory.columns", 1]}
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "$calc": [
+                "+",
+                {
+                  "$calc": [
+                    "+",
+                    {
+                      "$calc": [
+                        "+",
+                        "@craft.geometry.panel_runes_offset",
+                        {"$calc": ["*", "@craft.geometry.panel_inventory_rows", "@inventory.row_step"]},
+                        "@craft.geometry.panel_tower_top"
+                      ]
+                    },
+                    "@craft.geometry.panel_tower_gap"
+                  ]
+                },
+                {
+                  "$calc": [
+                    "*",
+                    {"$calc": ["floor", {"$calc": ["/", "$index", "@inventory.columns"]}]},
+                    "@inventory.row_step"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "states": {"rest": {}, "charged": {"params": {"charged": {"default": true, "type": "boolean"}}}}
+}

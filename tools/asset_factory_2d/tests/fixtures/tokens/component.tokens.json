@@ -1,0 +1,15 @@
+{
+  "button": {
+    "$type": "color",
+    "surface": {"$value": "{surface.panel}"},
+    "label": {"$value": "{surface.text}"}
+  },
+  "sample": {
+    "$extensions": {"runecraft": {"factory_only": true}},
+    "button": {
+      "label": {"$type": "color", "$value": "#EAEBEF"},
+      "hover_face": {"$type": "color", "$value": "#555F6B"},
+      "disabled_label": {"$type": "color", "$value": "#8D929B"}
+    }
+  }
+}

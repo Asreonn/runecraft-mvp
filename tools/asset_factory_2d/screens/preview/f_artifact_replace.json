@@ -1,0 +1,94 @@
+{
+  "id": "screen.preview.f_artifact_replace",
+  "kind": "screen",
+  "version": "1.0.0",
+  "size": {"w": 1920, "h": 1080},
+  "layers": [
+    {"type": "rect", "x": 0, "y": 0, "w": 1920, "h": 1080, "fill": "@craft.geometry.black"},
+    {
+      "type": "image",
+      "src": "tools/asset_factory_2d/screens/preview/backdrops/bg_clean.png",
+      "fit": "none",
+      "x": -144,
+      "y": -161,
+      "w": 2208,
+      "h": 1242
+    },
+    {"type": "rect", "x": 0, "y": 0, "w": 1920, "h": 1080, "fill": "@batch_e.paint.scrim_33"},
+    {
+      "ref": "component.panel.modal",
+      "params": {
+        "w": 886,
+        "h": 560,
+        "origin": [517, 230],
+        "title_show": true,
+        "title_size": 34,
+        "title_y": -34,
+        "title": "Replace an Artifact"
+      },
+      "variant": {"surface": "reference_e"},
+      "transform": {"translate": [517, 230]}
+    },
+    {
+      "ref": "component.card.artifact",
+      "params": {
+        "rarity": "rare",
+        "sigil": "r03",
+        "name": "Path Carver",
+        "description": "Each Field extends 1 extra tile along the path"
+      },
+      "state": "default",
+      "transform": {"translate": [557, 282]}
+    },
+    {
+      "ref": "component.card.artifact",
+      "params": {
+        "rarity": "epic",
+        "sigil": "e02",
+        "name": "Echo Seed",
+        "description": "Each tower repeats every 3rd Graft activation once"
+      },
+      "state": "selected",
+      "transform": {"translate": [835, 282]}
+    },
+    {
+      "ref": "component.card.artifact",
+      "params": {
+        "rarity": "legendary",
+        "sigil": "l01",
+        "name": "Venomous Winter",
+        "description": "Each new poison stack adds 1 cold; poison holds +2 stacks"
+      },
+      "state": "default",
+      "transform": {"translate": [1113, 282]}
+    },
+    {
+      "ref": "component.belt.artifact",
+      "params": {
+        "owned": [
+          {"rarity": "common", "sigil": "c02"},
+          {"rarity": "rare", "sigil": "r05"},
+          {"rarity": "rare", "sigil": "r01"},
+          {"rarity": "epic", "sigil": "e04"},
+          {"rarity": "common", "sigil": "c03"},
+          {"rarity": "legendary", "sigil": "l03"}
+        ],
+        "replace": 2
+      },
+      "state": "replace",
+      "transform": {"translate": [578, 718]}
+    },
+    {
+      "ref": "component.button.secondary",
+      "params": {"w": 200, "h": 48, "label": "Leave"},
+      "variant": {"surface": "reference_e"},
+      "transform": {"translate": [961, 720]}
+    },
+    {
+      "ref": "component.button.primary",
+      "params": {"w": 204, "h": 48, "label": "Replace"},
+      "variant": {"surface": "reference_e"},
+      "transform": {"translate": [1177, 720]}
+    }
+  ]
+}

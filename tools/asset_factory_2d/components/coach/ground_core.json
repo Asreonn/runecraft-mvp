@@ -1,0 +1,29 @@
+{
+  "id": "component.coach.ground_core",
+  "kind": "component",
+  "version": "2.0.0",
+  "size": {
+    "w": 128,
+    "h": 128
+  },
+  "layers": [
+    {
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 128,
+      "h": 128,
+      "fill": {
+        "type": "radial",
+        "stops": [
+          {"position": 0, "color": "@material.channel.line", "opacity": 0.65},
+          {"position": 0.48, "color": "@material.channel.line", "opacity": 0.2},
+          {"position": 1, "color": "@material.channel.line", "opacity": 0}
+        ]
+      }
+    }
+  ],
+  "states": {
+    "default": {}
+  }
+}

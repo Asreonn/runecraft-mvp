@@ -12,6 +12,8 @@ Rules: 1 XP per real kill (no elite / boss bonus: the game has none); +1 Grace p
 xp_to_next(L) = round(a · L^p). Kills of the lost wave: a uniform 0-60 % of that wave died before the castle fell.
 Meta power: every 6 Grace points bought add one wave before the measured death (cap +8) — an assumption, listed.
 --write stores a, p and the measured table in data/meta/progression_v1.json.
+--keep-curve re-measures with the stored a, p instead of refitting (quality pass 2026-11-27: the tree lost its
+5 relic-slot points when every run got 6 base slots; the per-level XP must not change silently).
 """
 import json
 import math
@@ -116,7 +118,11 @@ def fit(accounts):
 
 def main():
     accounts = int(sys.argv[sys.argv.index("--accounts") + 1]) if "--accounts" in sys.argv else 2000
-    a, p = fit(accounts)
+    if "--keep-curve" in sys.argv:
+        cur = json.loads(PROG_PATH.read_text())["level"]["curve"]
+        a, p = float(cur["a"]), float(cur["p"])
+    else:
+        a, p = fit(accounts)
     res = simulate(a, p, accounts)
     table = [{"level": L, "xp_to_next": xp_to_next(L, a, p)} for L in (1, 2, 3, 5, 10, 20, 30, 40, 50, 60, MAX_LEVEL - 1)]
     total = sum(xp_to_next(L, a, p) for L in range(1, MAX_LEVEL))

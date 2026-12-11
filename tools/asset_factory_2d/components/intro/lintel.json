@@ -1,0 +1,76 @@
+{
+  "id": "component.intro.lintel",
+  "kind": "component",
+  "version": "2.0.0",
+  "size": {
+    "w": 360,
+    "h": 52
+  },
+  "layers": [
+    {
+      "ref": "primitive.material.lightstone",
+      "params": {
+        "w": 360,
+        "h": 52,
+        "corner": 10
+      },
+      "variant": {
+        "surface": "reference_c"
+      }
+    },
+    {"ref": "decoration.keystone.banner_stone", "params": {"origin_x": 0, "origin_y": 12},
+     "transform": {"translate": [0, 12]}},
+    {"ref": "decoration.keystone.banner_stone", "params": {"origin_x": 332, "origin_y": 12},
+     "transform": {"translate": [332, 12]}}
+  ],
+  "states": {
+    "enemy": {
+      "layers": [
+        {
+          "$replace": 0,
+          "ref": "primitive.material.redstone",
+          "params": {
+            "w": 360,
+            "h": 52,
+            "corner": 10,
+            "border": "@color.ink.900",
+            "edge_width": 2.4,
+            "graded": true
+          },
+          "variant": {
+            "surface": "reference_e"
+          }
+        }
+      ]
+    },
+    "tower": {
+      "layers": [
+        {
+          "$replace": 0,
+          "ref": "primitive.material.goldmetal",
+          "params": {
+            "w": 360,
+            "h": 52,
+            "corner": 10
+          },
+          "variant": {
+            "surface": "reference_e"
+          }
+        }
+      ]
+    },
+    "default": {}
+  },
+  "exceptions": [
+    {
+      "rule": "R_LAYER",
+      "path": "states/enemy/layers/0/params/border",
+      "reason": "Claude tutorial specification uses this palette color for the accent."
+    },
+    {
+      "rule": "R_LAYER",
+      "path": "layers/0/params/border",
+      "reason": "The enemy lintel reuses the defeat ink outline."
+    }
+  ]
+}

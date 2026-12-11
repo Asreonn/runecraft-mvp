@@ -1,0 +1,473 @@
+{
+ "id": "component.card.choice",
+ "kind": "component",
+ "version": "1.0.0",
+ "params": {
+  "w": {
+   "type": "number",
+   "default": 252
+  },
+  "h": {
+   "type": "number",
+   "default": 360
+  },
+  "rarity_color": {
+   "type": "color",
+   "default": "@color.rarity.rare"
+  },
+  "image": {
+   "type": "string",
+   "default": "assets/ui/rune_ice_g3.png"
+  },
+  "value": {
+   "type": "string",
+   "default": "G3"
+  },
+  "title": {
+   "type": "string",
+   "default": "Ice rune"
+  },
+  "value_color": {
+   "type": "color",
+   "default": "@color.rarity.rare"
+  },
+  "tablet_shell": {
+   "type": "boolean",
+   "default": false
+  },
+  "selected": {
+   "type": "boolean",
+   "default": false
+  },
+  "selected_rim": {
+   "type": "boolean",
+   "default": false
+  }
+ },
+ "size": {
+  "w": "$param.w",
+  "h": "$param.h",
+  "min": [
+   32,
+   24
+  ],
+  "max": [
+   4096,
+   4096
+  ]
+ },
+ "layers": [
+  {
+   "ref": "primitive.material.tablet",
+   "params": {
+    "w": "$param.w",
+    "h": "$param.h",
+    "corner": "@card.choice.corner"
+   },
+   "shadow": "@elevation.raised",
+   "visible": {
+    "$eq": [
+     "$param.tablet_shell",
+     false
+    ]
+   }
+  },
+  {
+   "ref": "decoration.rarity_gem.inlay",
+   "params": {
+    "color": "$param.rarity_color"
+   },
+   "transform": {
+    "translate": [
+     {
+      "$calc": [
+       "-",
+       {
+        "$calc": [
+         "/",
+         "$param.w",
+         2
+        ]
+       },
+       10
+      ]
+     },
+     -8
+    ]
+   },
+   "content": true,
+   "visible": {
+    "$eq": [
+     "$param.tablet_shell",
+     false
+    ]
+   }
+  },
+  {
+   "type": "circle",
+   "cx": {
+    "$calc": [
+     "/",
+     "$param.w",
+     2
+    ]
+   },
+   "cy": 134,
+   "r": 100,
+   "fill": {
+    "type": "radial",
+    "stops": [
+     {
+      "position": 0,
+      "color": "$param.rarity_color"
+     },
+     {
+      "position": 1,
+      "color": "@color.alpha.transparent"
+     }
+    ]
+   },
+   "opacity": 0.32,
+   "content": true,
+   "visible": {
+    "$eq": [
+     "$param.tablet_shell",
+     false
+    ]
+   }
+  },
+  {
+   "type": "image",
+   "src": "$param.image",
+   "x": {
+    "$calc": [
+     "-",
+     {
+      "$calc": [
+       "/",
+       "$param.w",
+       2
+      ]
+     },
+     90
+    ]
+   },
+   "y": 46,
+   "w": 180,
+   "h": 180,
+   "content": true,
+   "postprocess": "rune",
+   "visible": {
+    "$eq": [
+     "$param.tablet_shell",
+     false
+    ]
+   }
+  },
+  {
+   "type": "text",
+   "text": "$param.value",
+   "x": {
+    "$calc": [
+     "/",
+     "$param.w",
+     2
+    ]
+   },
+   "y": {
+    "$calc": [
+     "-",
+     "$param.h",
+     76
+    ]
+   },
+   "typography": "@type.value_large",
+   "fill": "$param.value_color",
+   "align": "center",
+   "content": true,
+   "visible": {
+    "$eq": [
+     "$param.tablet_shell",
+     false
+    ]
+   }
+  },
+  {
+   "type": "text",
+   "text": "$param.title",
+   "x": {
+    "$calc": [
+     "/",
+     "$param.w",
+     2
+    ]
+   },
+   "y": {
+    "$calc": [
+     "-",
+     "$param.h",
+     34
+    ]
+   },
+   "typography": "@type.card_title",
+   "fill": "@color.text.primary",
+   "align": "center",
+   "content": true,
+   "visible": {
+    "$eq": [
+     "$param.tablet_shell",
+     false
+    ]
+   }
+  },
+  {
+   "type": "rect",
+   "x": -4,
+   "y": -4,
+   "w": {
+    "$calc": [
+     "+",
+     "$param.w",
+     8
+    ]
+   },
+   "h": {
+    "$calc": [
+     "+",
+     "$param.h",
+     8
+    ]
+   },
+   "fill": "@color.alpha.transparent",
+   "corner": {
+    "chamfer": 16
+   },
+   "stroke": {
+    "color": "@card.choice.selected",
+    "width": "@border.select"
+   },
+   "glow": {
+    "blur": 3.2,
+    "color": "@card.choice.selected"
+   },
+   "content": true,
+   "visible": {
+    "$if": [
+     "$param.tablet_shell",
+     false,
+     "$param.selected"
+    ]
+   }
+  },
+  {
+   "type": "group",
+   "visible": "$param.tablet_shell",
+   "layers": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 6,
+     "w": "$param.w",
+     "h": "$param.h",
+     "fill": "@batch_e.paint.shadow_45",
+     "corner": {
+      "chamfer": 14
+     }
+    },
+    {
+     "ref": "primitive.material.tablet",
+     "params": {
+      "w": "$param.w",
+      "h": "$param.h",
+      "corner": 14,
+      "border": "@batch_e.palette.ink_900"
+     },
+     "variant": {
+      "surface": "reference_c"
+     }
+    },
+    {
+     "ref": "decoration.rarity_gem.inlay",
+     "params": {
+      "color": "$param.rarity_color",
+      "tinted_glow": false
+     },
+     "content": true,
+     "rule_class": "decoration_inlay",
+     "transform": {
+      "translate": [
+       {
+        "$calc": [
+         "-",
+         {
+          "$calc": [
+           "/",
+           "$param.w",
+           2
+          ]
+         },
+         10
+        ]
+       },
+       -8
+      ]
+     }
+    },
+    {
+     "type": "rect",
+     "x": -4,
+     "y": -4,
+     "w": {
+      "$calc": [
+       "+",
+       "$param.w",
+       8
+      ]
+     },
+     "h": {
+      "$calc": [
+       "+",
+       "$param.h",
+       8
+      ]
+     },
+     "fill": "none",
+     "corner": {
+      "chamfer": 16
+     },
+     "stroke": {
+      "color": "@batch_e.palette.gold_200",
+      "width": 2.5
+     },
+     "glow": {
+      "blur": "@craft.geometry.glyph_glow"
+     },
+     "visible": "$param.selected_rim"
+    }
+   ]
+  }
+ ],
+ "layout": {
+  "resize": "reflow",
+  "adaptation": [
+   "reallocate",
+   "relayout",
+   "reflow",
+   "compact",
+   "scroll",
+   "bounded_scale"
+  ],
+  "minimum_scale": 0.85,
+  "preview_bleed": [
+   12,
+   16,
+   12,
+   16
+  ]
+ },
+ "stretch": {
+  "mode": "nine_slice",
+  "margins": [
+   20,
+   20,
+   20,
+   20
+  ],
+  "content_margins": [
+   20,
+   20,
+   20,
+   20
+  ],
+  "center": "tile",
+  "edges": "tile"
+ },
+ "states": {
+  "default": {},
+  "selected": {
+   "params": {
+    "selected": {
+     "type": "boolean",
+     "default": true
+    }
+   }
+  }
+ },
+ "variants": {
+  "rarity": {
+   "common": {
+    "params": {
+     "rarity_color": {
+      "type": "color",
+      "default": "@color.rarity.common"
+     }
+    }
+   },
+   "uncommon": {
+    "params": {
+     "rarity_color": {
+      "type": "color",
+      "default": "@color.rarity.uncommon"
+     }
+    }
+   },
+   "rare": {
+    "params": {
+     "rarity_color": {
+      "type": "color",
+      "default": "@color.rarity.rare"
+     }
+    }
+   },
+   "epic": {
+    "params": {
+     "rarity_color": {
+      "type": "color",
+      "default": "@color.rarity.epic"
+     }
+    }
+   },
+   "legendary": {
+    "params": {
+     "rarity_color": {
+      "type": "color",
+      "default": "@color.rarity.legendary"
+     }
+    }
+   }
+  }
+ },
+ "exceptions": [
+  {
+   "rule": "R_LAYER",
+   "path": "/layers/2/fill/stops/1/color",
+   "reason": "F2 canonical component geometry uses shared palette, outline and corner tokens; no literal artwork colors."
+  },
+  {
+   "rule": "R_LAYER",
+   "path": "/layers/6/fill",
+   "reason": "F2 canonical component geometry uses shared palette, outline and corner tokens; no literal artwork colors."
+  },
+  {
+   "rule": "R_LAYER",
+   "path": "/layers/6/corner/chamfer",
+   "reason": "F2 canonical component geometry uses shared palette, outline and corner tokens; no literal artwork colors."
+  },
+  {
+   "rule": "R_LAYER",
+   "path": "/layers/6/stroke/width",
+   "reason": "F2 canonical component geometry uses shared palette, outline and corner tokens; no literal artwork colors."
+  },
+  {
+   "rule": "R_LAYER",
+   "path": "/layers/6/glow",
+   "reason": "F2 canonical component geometry uses shared palette, outline and corner tokens; no literal artwork colors."
+  },
+  {
+   "rule": "R_BADGE_INSET",
+   "path": "/layers/7/layers/2",
+   "reason": "Approved rarity gem set into the top edge.",
+   "class": "decoration_inlay"
+  }
+ ]
+}

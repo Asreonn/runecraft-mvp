@@ -1,0 +1,592 @@
+{
+  "id": "component.merchant.chest",
+  "kind": "component",
+  "version": "1.0.0",
+  "size": {
+    "w": "$param.w",
+    "h": "$param.h",
+    "min": [
+      48,
+      40
+    ],
+    "max": [
+      64,
+      48
+    ]
+  },
+  "params": {
+    "w": {
+      "type": "number",
+      "default": 48
+    },
+    "h": {
+      "type": "number",
+      "default": 40
+    },
+    "has_rivets": {
+      "type": "boolean",
+      "default": false
+    },
+    "is_mega": {
+      "type": "boolean",
+      "default": false
+    },
+    "is_rune": {
+      "type": "boolean",
+      "default": true
+    },
+    "gem": {
+      "type": "color",
+      "default": "@color.rarity.common"
+    },
+    "emboss_sides": {
+      "type": "number",
+      "default": 8
+    },
+    "emboss_rot": {
+      "type": "number",
+      "default": 22.5
+    }
+  },
+  "layers": [
+    {
+      "type": "rect",
+      "x": 2,
+      "y": 2,
+      "w": {
+        "$calc": [
+          "-",
+          "$param.w",
+          4
+        ]
+      },
+      "h": {
+        "$calc": [
+          "-",
+          "$param.h",
+          4
+        ]
+      },
+      "corner": {
+        "chamfer": 5
+      },
+      "fill": {
+        "type": "linear",
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          {
+            "position": 0,
+            "color": "@merchant.chest.walnut_top"
+          },
+          {
+            "position": 0.42,
+            "color": "@merchant.chest.walnut_mid"
+          },
+          {
+            "position": 1,
+            "color": "@merchant.chest.walnut_dark"
+          }
+        ]
+      },
+      "stroke": {
+        "color": "@merchant.chest.ink",
+        "width": 2
+      }
+    },
+    {
+      "type": "rect",
+      "x": 3,
+      "y": 3,
+      "w": {
+        "$calc": [
+          "-",
+          "$param.w",
+          6
+        ]
+      },
+      "h": {
+        "$calc": [
+          "-",
+          {
+            "$calc": [
+              "*",
+              "$param.h",
+              0.4
+            ]
+          },
+          2
+        ]
+      },
+      "corner": {
+        "chamfer": 4
+      },
+      "fill": "none",
+      "stroke": {
+        "color": "@merchant.chest.gold_trim",
+        "width": 2.2
+      },
+      "visible": "$param.is_mega"
+    },
+    {
+      "type": "rect",
+      "x": 4,
+      "y": {
+        "$calc": [
+          "-",
+          {
+            "$calc": [
+              "*",
+              "$param.h",
+              0.42
+            ]
+          },
+          1
+        ]
+      },
+      "w": {
+        "$calc": [
+          "-",
+          "$param.w",
+          8
+        ]
+      },
+      "h": 3,
+      "fill": "@merchant.chest.ink"
+    },
+    {
+      "type": "rect",
+      "x": 2,
+      "y": {
+        "$calc": [
+          "-",
+          {
+            "$calc": [
+              "*",
+              "$param.h",
+              0.34
+            ]
+          },
+          2
+        ]
+      },
+      "w": {
+        "$calc": [
+          "-",
+          "$param.w",
+          4
+        ]
+      },
+      "h": 5.5,
+      "corner": {
+        "chamfer": 1.5
+      },
+      "fill": {
+        "type": "linear",
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          {
+            "position": 0,
+            "color": "@merchant.chest.iron_light"
+          },
+          {
+            "position": 0.55,
+            "color": "@merchant.chest.iron_mid"
+          },
+          {
+            "position": 1,
+            "color": "@merchant.chest.iron_dark"
+          }
+        ]
+      },
+      "stroke": {
+        "color": "@merchant.chest.ink",
+        "width": 1.4
+      }
+    },
+    {
+      "type": "rect",
+      "x": 2,
+      "y": {
+        "$calc": [
+          "-",
+          "$param.h",
+          12
+        ]
+      },
+      "w": {
+        "$calc": [
+          "-",
+          "$param.w",
+          4
+        ]
+      },
+      "h": 5.5,
+      "corner": {
+        "chamfer": 1.5
+      },
+      "fill": {
+        "type": "linear",
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          {
+            "position": 0,
+            "color": "@merchant.chest.iron_light"
+          },
+          {
+            "position": 0.55,
+            "color": "@merchant.chest.iron_mid"
+          },
+          {
+            "position": 1,
+            "color": "@merchant.chest.iron_dark"
+          }
+        ]
+      },
+      "stroke": {
+        "color": "@merchant.chest.ink",
+        "width": 1.4
+      }
+    },
+    {
+      "type": "rect",
+      "x": 5,
+      "y": 3,
+      "w": 5,
+      "h": {
+        "$calc": [
+          "-",
+          "$param.h",
+          6
+        ]
+      },
+      "fill": "@merchant.chest.iron_mid",
+      "stroke": {
+        "color": "@merchant.chest.ink",
+        "width": 1.2
+      }
+    },
+    {
+      "type": "rect",
+      "x": {
+        "$calc": [
+          "-",
+          "$param.w",
+          10
+        ]
+      },
+      "y": 3,
+      "w": 5,
+      "h": {
+        "$calc": [
+          "-",
+          "$param.h",
+          6
+        ]
+      },
+      "fill": "@merchant.chest.iron_mid",
+      "stroke": {
+        "color": "@merchant.chest.ink",
+        "width": 1.2
+      }
+    },
+    {
+      "type": "circle",
+      "cx": 7.5,
+      "cy": 7.5,
+      "r": 2.0,
+      "fill": "@merchant.chest.rivet",
+      "stroke": {
+        "color": "@merchant.chest.ink",
+        "width": 1.0
+      },
+      "visible": "$param.has_rivets"
+    },
+    {
+      "type": "circle",
+      "cx": {
+        "$calc": [
+          "-",
+          "$param.w",
+          7.5
+        ]
+      },
+      "cy": 7.5,
+      "r": 2.0,
+      "fill": "@merchant.chest.rivet",
+      "stroke": {
+        "color": "@merchant.chest.ink",
+        "width": 1.0
+      },
+      "visible": "$param.has_rivets"
+    },
+    {
+      "type": "rect",
+      "x": {
+        "$calc": [
+          "-",
+          {
+            "$calc": [
+              "*",
+              "$param.w",
+              0.5
+            ]
+          },
+          4.5
+        ]
+      },
+      "y": 5.5,
+      "w": 9,
+      "h": 7,
+      "corner": {
+        "chamfer": 2
+      },
+      "fill": "@merchant.chest.walnut_emboss",
+      "stroke": {
+        "color": "@merchant.chest.ink",
+        "width": 1.1
+      },
+      "visible": "$param.is_rune"
+    },
+    {
+      "type": "rect",
+      "x": {
+        "$calc": [
+          "-",
+          {
+            "$calc": [
+              "*",
+              "$param.w",
+              0.5
+            ]
+          },
+          2.2
+        ]
+      },
+      "y": 7.2,
+      "w": 4.4,
+      "h": 3.4,
+      "corner": {
+        "chamfer": 0.8
+      },
+      "fill": "@merchant.chest.emboss_hi",
+      "visible": "$param.is_rune"
+    },
+    {
+      "type": "regular_polygon",
+      "n": "$param.emboss_sides",
+      "cx": {
+        "$calc": [
+          "*",
+          "$param.w",
+          0.5
+        ]
+      },
+      "cy": 9.0,
+      "r": 4.8,
+      "rotation": "$param.emboss_rot",
+      "fill": "@merchant.chest.walnut_emboss",
+      "stroke": {
+        "color": "@merchant.chest.ink",
+        "width": 1.1
+      },
+      "visible": {
+        "$eq": [
+          "$param.is_rune",
+          false
+        ]
+      }
+    },
+    {
+      "type": "regular_polygon",
+      "n": "$param.emboss_sides",
+      "cx": {
+        "$calc": [
+          "*",
+          "$param.w",
+          0.5
+        ]
+      },
+      "cy": 9.0,
+      "r": 2.2,
+      "rotation": "$param.emboss_rot",
+      "fill": "@merchant.chest.emboss_hi",
+      "visible": {
+        "$eq": [
+          "$param.is_rune",
+          false
+        ]
+      }
+    },
+    {
+      "type": "circle",
+      "cx": {
+        "$calc": [
+          "*",
+          "$param.w",
+          0.5
+        ]
+      },
+      "cy": {
+        "$calc": [
+          "*",
+          "$param.h",
+          0.52
+        ]
+      },
+      "r": 12.0,
+      "fill": "$param.gem",
+      "opacity": 0.35,
+      "blur": 3.0,
+      "visible": "$param.is_mega"
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": {
+        "$calc": [
+          "*",
+          "$param.w",
+          0.5
+        ]
+      },
+      "cy": {
+        "$calc": [
+          "*",
+          "$param.h",
+          0.52
+        ]
+      },
+      "r": 8.6,
+      "rotation": -90,
+      "fill": "@merchant.chest.lock_bezel",
+      "stroke": {
+        "color": "@merchant.chest.ink",
+        "width": 1.6
+      }
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": {
+        "$calc": [
+          "*",
+          "$param.w",
+          0.5
+        ]
+      },
+      "cy": {
+        "$calc": [
+          "*",
+          "$param.h",
+          0.52
+        ]
+      },
+      "r": 5.6,
+      "rotation": -90,
+      "fill": "$param.gem",
+      "stroke": {
+        "color": "@merchant.chest.ink",
+        "width": 1.2
+      }
+    },
+    {
+      "type": "line",
+      "x1": {
+        "$calc": [
+          "-",
+          {
+            "$calc": [
+              "*",
+              "$param.w",
+              0.5
+            ]
+          },
+          2.4
+        ]
+      },
+      "y1": {
+        "$calc": [
+          "-",
+          {
+            "$calc": [
+              "*",
+              "$param.h",
+              0.52
+            ]
+          },
+          2.8
+        ]
+      },
+      "x2": {
+        "$calc": [
+          "+",
+          {
+            "$calc": [
+              "*",
+              "$param.w",
+              0.5
+            ]
+          },
+          2.4
+        ]
+      },
+      "y2": {
+        "$calc": [
+          "-",
+          {
+            "$calc": [
+              "*",
+              "$param.h",
+              0.52
+            ]
+          },
+          2.8
+        ]
+      },
+      "stroke": {
+        "color": "@merchant.chest.gem_hi",
+        "width": 1.0
+      }
+    }
+  ],
+  "states": {
+    "default": {}
+  },
+  "stretch": {
+    "mode": "layout"
+  },
+  "layout": {
+    "resize": "fixed",
+    "adaptation": [
+      "reallocate"
+    ],
+    "minimum_scale": 1.0,
+    "preview_bleed": [
+      2,
+      2,
+      2,
+      2
+    ]
+  }
+}

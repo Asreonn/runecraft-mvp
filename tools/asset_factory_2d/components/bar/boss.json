@@ -1,0 +1,102 @@
+{
+  "id": "component.bar.boss",
+  "kind": "component",
+  "version": "1.0.0",
+  "size": {
+    "w": "@batch_d.size.boss.w",
+    "h": "@batch_d.size.boss.h",
+    "min": ["@batch_d.size.boss.w", "@batch_d.size.boss.h"],
+    "max": ["@batch_d.size.boss.w", "@batch_d.size.boss.h"]
+  },
+  "params": {
+    "enemy": {"type": "string", "default": "boss"},
+    "name": {"type": "string", "default": "Warlord of the Mire"},
+    "hp": {"type": "string", "default": "18 420 / 30 000"},
+    "progress": {"type": "number", "default": 0.61}
+  },
+  "layers": [
+    {
+      "ref": "primitive.material.redstone",
+      "params": {"w": 66, "h": 66, "corner": 16, "inset": 4, "inlay_chamfer": 14},
+      "transform": {"translate": [0, 0]},
+      "variant": {"surface": "enemy"}
+    },
+    {
+      "type": "image",
+      "src": {"$concat": ["assets/ui/", "enemy", "_", "$param.enemy", ".png"]},
+      "x": 5,
+      "y": 2,
+      "w": 56,
+      "h": 56,
+      "postprocess": "world_icon",
+      "source_size": 64
+    },
+    {
+      "type": "text",
+      "text": "$param.name",
+      "x": 80,
+      "y": 20,
+      "typography": "@batch_d.type.boss_title",
+      "fill": "@batch_c.palette.red_300",
+      "align": "start"
+    },
+    {
+      "type": "rect",
+      "x": 77,
+      "y": 30,
+      "w": 566,
+      "h": 28,
+      "fill": "@batch_c.palette.ink_900",
+      "corner": {"chamfer": 6}
+    },
+    {"type": "rect", "x": 80, "y": 33, "w": 560, "h": 22, "fill": "@batch_c.palette.night_900"},
+    {
+      "type": "rect",
+      "x": 80,
+      "y": 33,
+      "w": {"$calc": ["*", 560, {"$calc": ["min", 1, {"$calc": ["max", 0, "$param.progress"]}]}]},
+      "h": 22,
+      "fill": "@batch_c.palette.red_400",
+      "visible": {"$eq": [{"$eq": [{"$calc": ["min", 1, {"$calc": ["max", 0, "$param.progress"]}]}, 0]}, false]}
+    },
+    {
+      "type": "rect",
+      "x": 80,
+      "y": 33,
+      "w": {"$calc": ["*", 560, {"$calc": ["min", 1, {"$calc": ["max", 0, "$param.progress"]}]}]},
+      "h": 6,
+      "fill": "@batch_d.paint.boss_glint",
+      "visible": {"$eq": [{"$eq": [{"$calc": ["min", 1, {"$calc": ["max", 0, "$param.progress"]}]}, 0]}, false]}
+    },
+    {
+      "type": "polygon",
+      "points": [[220, 30], [225, 36], [220, 42], [215, 36]],
+      "fill": "@batch_c.palette.bone_100",
+      "stroke": {"color": "@batch_c.palette.ink_900", "width": 1.2}
+    },
+    {
+      "type": "polygon",
+      "points": [[500, 30], [505, 36], [500, 42], [495, 36]],
+      "fill": "@batch_c.palette.bone_100",
+      "stroke": {"color": "@batch_c.palette.ink_900", "width": 1.2}
+    },
+    {
+      "type": "text",
+      "text": "$param.hp",
+      "x": 360,
+      "y": 50,
+      "typography": "@batch_d.type.boss_hp",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "middle",
+      "text_outline": {"color": "@batch_c.palette.ink_900", "width": 3}
+    }
+  ],
+  "states": {"default": {}},
+  "stretch": {"mode": "layout"},
+  "layout": {
+    "resize": "fixed",
+    "adaptation": ["reallocate", "relayout", "reflow", "compact", "scroll", "bounded_scale"],
+    "minimum_scale": 0.85,
+    "preview_bleed": [5, 5, 5, 5]
+  }
+}

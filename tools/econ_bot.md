@@ -1,6 +1,6 @@
 # Gerçek satın alma ekonomi botu
 
-`econ_bot.gd` ana sahneyi çalıştırır; 80 mana, 6 taş ve 20 HP başlangıcını doğrular. Kaynak, ücretsiz rün, kale bağışıklığı, zorunlu nadirlik veya düşman değişikliği vermez. Başarısız satın alma / kurma / birleştirme / aşılama / takma işlemi çıkış kodu 2 üretir. 50 ms sabit adım simülasyon zamanıdır; her 100 adımda sahne ağacının silme ve tween işlemleri yürütülür.
+`econ_bot.gd` ana sahneyi çalıştırır; etkin verideki başlangıç cüzdanı ve kale canını doğrular (güncel başlangıç 80 mana, 20 taş, 20 HP). Kaynak, ücretsiz rün, kale bağışıklığı, zorunlu nadirlik veya düşman değişikliği vermez. Başarısız satın alma / kurma / birleştirme / aşılama / takma işlemi çıkış kodu 2 üretir. 50 ms sabit adım simülasyon zamanıdır; her 100 adımda sahne ağacının silme ve tween işlemleri yürütülür.
 
 Proje kökünden, bütün çıktıları proje içinde tutarak:
 
@@ -18,10 +18,10 @@ Kurulum sırası Electric / Fire / Ice / Poison / Electric / Water / Light / Hiv
 Yalnız bu süreçte geçerli karşılaştırma parametreleri:
 
 - `--g1-price 50`: normal G1 rün fiyatı; summon fiyatı korunur.
-- `--passives --passive-price 8`: mana taşıyla gerçek tohumlu pasif paketlerini satın alır ve boş gerçek yuvalara takar. `--passive-price` mana taşı cinsindedir; varsayılan fiyat `data/shop_v1.json` üzerinden temel kule maliyetinden türetilir. `--passives` olmadan fiyat parametresi raporlanır ama paket alınmaz.
+- `--passives` ve `--passive-price` ile VN3-2b öncesi pasif paketi deneyi artık reddedilir.
 - `--graft-base 40 --graft-growth 1.25`: gerçek aşı ücret fonksiyonunun parametreleri. Baseline için bu seçenekleri vermeyin.
 
-JSON; dosya hashlerini, etkin ekonomi/kule/spec scale değerlerini, CLI override'larını, bütün satın almaları, her dalganın brüt/net gelirini, gerçek harcamayı, taşları, HP'yi, gerçek hasarı/DPS'yi, öldürme/kaçışları, kurulumları, kaybedilen dalgayı ve 5/10/15/20/25 anlık görüntülerini kaydeder. Brüt gelir başlangıç 80 manayı içermez; `gross = wallet_change + spending`. Net gelir cüzdan değişimidir. Kaybedilen dalga tamamlanmış sayılmaz. DPS paydası dalga arası zamanı da kapsar. Mana yatırım maliyeti gerçek satın alma/birleştirme/aşı maliyetidir; kaynak geliri satın alma anındaki defterden çıkarılarak takip edilir, geri ödeme ilk yeterli gelirin görüldüğü dalgada raporlanır (dalga hassasiyetinde). Kaybedilmeden önce alınamayan yatırımlar uydurulmaz.
+JSON; dosya hashlerini, etkin ekonomi/kule/spec scale değerlerini, CLI override'larını, bütün satın almaları, her dalganın brüt/net gelirini, gerçek harcamayı, taşları, HP'yi, gerçek hasarı/DPS'yi, öldürme/kaçışları, kurulumları, kaybedilen dalgayı ve 5/10/15/20/25 anlık görüntülerini kaydeder. Brüt gelir başlangıç manasını içermez; `gross = wallet_change + spending`. Net gelir cüzdan değişimidir. Kaybedilen dalga tamamlanmış sayılmaz. DPS paydası dalga arası zamanı da kapsar. Mana yatırım maliyeti gerçek satın alma/birleştirme/aşı maliyetidir; kaynak geliri satın alma anındaki defterden çıkarılarak takip edilir, geri ödeme ilk yeterli gelirin görüldüğü dalgada raporlanır (dalga hassasiyetinde). Kaybedilmeden önce alınamayan yatırımlar uydurulmaz.
 
 GPU / pencere / editör kabulü bu headless botun kapsamı dışındadır; proje kabul komutları ayrıca yürütülmelidir.
 
@@ -30,6 +30,6 @@ GPU / pencere / editör kabulü bu headless botun kapsamı dışındadır; proje
 
 `--mana-mode hybrid` alternatifi: ilk yatırım 0. kulede satın alınan Mana gövdesidir. İkinci yatırım 4. Electric kulenin hit yeteneğine, üçüncü yatırım 3. Poison kulenin tick yeteneğine satın alınan Mana G5 aşısıdır. İlk aşı altı G2 savunucudan sonra; üçüncü yatırım bütün gövdeler en az G3 olduktan sonra alınır. Bu sayede ek yatırımlar aynı savunma gövdelerini değiştirmez. `--mana-mode root` ve `graft` araştırma alternatifleridir.
 
-Gelir ayrıştırması `income_sources` ve `cumulative_income_sources` alanlarındadır: `passive` gerçek işlem öncesi dt/countdown koşuluyla toplanır; `early` gerçek erken çağrıdaki cüzdan farkıdır; `kill` gerçek öldürme sayısı × ödül; `clear` gerçek tamamlanma geçişlerinde verilen ödül; `rune` gerçek kaynak defteridir. `residual` geriye kalan gelir (pasif hasat dahil) ve yuvarlama farkıdır. `cumulative_elapsed` ile uzun dövüşün zaman gelirini ayrıca değerlendirin.
+Gelir ayrıştırması `income_sources` ve `cumulative_income_sources` alanlarındadır: `passive` gerçek işlem öncesi dt/countdown koşuluyla toplanır; `early` gerçek erken çağrıdaki cüzdan farkıdır; `kill` gerçek düşman türüne göre ödenen gerçek ödül; `clear` gerçek tamamlanma geçişlerinde verilen ödül; `rune` gerçek kaynak defteridir. `residual` diğer kazançlar ve yuvarlama farkıdır. `cumulative_elapsed` ile uzun dövüşün zaman gelirini ayrıca değerlendirin.
 
 Yeniden üretilebilirlik için `runtime_script_sha256`, sahne başlatılmadan önce ana oyun, ekonomi, savaş, kule, düşman, rün derleyici/deposu, kule sınıfları ve bot betiğinin hashlerini kaydeder.

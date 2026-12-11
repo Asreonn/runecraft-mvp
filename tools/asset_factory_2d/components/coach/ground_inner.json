@@ -1,0 +1,22 @@
+{
+  "id": "component.coach.ground_inner",
+  "kind": "component",
+  "version": "2.0.0",
+  "size": {
+    "w": {"$calc": ["*", "@craft.altar.radius", 2]},
+    "h": {"$calc": ["*", "@craft.altar.radius", 2]}
+  },
+  "layers": [
+    {
+      "type": "circle",
+      "cx": 124,
+      "cy": 124,
+      "r": 99,
+      "fill": "none",
+      "stroke": {"color": "@material.channel.line", "width": 2}
+    }
+  ],
+  "states": {
+    "default": {}
+  }
+}

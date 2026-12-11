@@ -34,7 +34,7 @@ def main():
     def baseline(task):
         s,w,g=task
         checkpoint=WORK/'runs'/f'{a.tag}-base-g{g}-s{s}-w{w}.save.json'
-        args=['--world','classic','--seed',s,'--waves',25,'--origin-wave',w,'--checkpoint',checkpoint,'--budget-cap',1600,'--scenario',f'ice{g}_chain','--arm','baseline']
+        args=['--world','large','--seed',s,'--waves',25,'--origin-wave',w,'--checkpoint',checkpoint,'--budget-cap',1600,'--scenario',f'ice{g}_chain','--arm','baseline']
         name=f'{a.tag}-base-g{g}-s{s}-w{w}'
         r=invoke(name,args,a.reuse)
         return task,r
@@ -52,7 +52,7 @@ def main():
         if not b.get('valid_result') or b['result']['completed']!=w:
             return {'valid_result':False,'blocked_checkpoint':task,'baseline':b}
         checkpoint=WORK/'runs'/f'{a.tag}-base-g{g}-s{s}-w{w}.save.json'
-        return invoke(f'{a.tag}-{scenario}-w{w}-{arm}-s{s}', ['--world','classic','--seed',s,'--waves',25,'--origin-wave',w,'--checkpoint',checkpoint,'--budget-cap',1600,'--scenario',scenario,'--arm',arm],a.reuse)
+        return invoke(f'{a.tag}-{scenario}-w{w}-{arm}-s{s}', ['--world','large','--seed',s,'--waves',25,'--origin-wave',w,'--checkpoint',checkpoint,'--budget-cap',1600,'--scenario',scenario,'--arm',arm],a.reuse)
     results=list(base.values())
     manifest=WORK/'runs'/f'{a.tag}-manifest.json'
     with concurrent.futures.ThreadPoolExecutor(max_workers=a.jobs) as pool:

@@ -1,0 +1,43 @@
+{
+  "id": "component.intro.body",
+  "kind": "component",
+  "version": "1.0.0",
+  "size": {
+    "w": 360,
+    "h": 120
+  },
+  "layers": [
+    {
+      "ref": "primitive.material.granite",
+      "params": {
+        "w": 360,
+        "h": 120,
+        "corner": 12
+      },
+      "variant": {
+        "surface": "reference_d"
+      }
+    }
+  ],
+  "stretch": {
+    "mode": "nine_slice",
+    "margins": [
+      14,
+      14,
+      14,
+      14
+    ],
+    "content_margins": [
+      14,
+      14,
+      14,
+      14
+    ],
+    "center": "tile",
+    "edges": "tile"
+  },
+  "states": {
+    "default": {}
+  },
+  "exceptions": []
+}

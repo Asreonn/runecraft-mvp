@@ -1,0 +1,86 @@
+{
+ "id": "component.hudv3.channel",
+ "kind": "component",
+ "version": "1.0.0",
+ "size": {
+  "w": 240,
+  "h": 14
+ },
+ "layers": [
+  {
+   "type": "line",
+   "x1": 0,
+   "y1": 7,
+   "x2": 50,
+   "y2": 7,
+   "stroke": {
+    "color": "@batch_c.palette.rune_cyan",
+    "width": 1.6
+   }
+  },
+  {
+   "type": "path",
+   "d": "M60 2 L60 12 M56 2 L60 6 L64 2",
+   "fill": "none",
+   "stroke": {
+    "color": "@batch_c.palette.rune_cyan_hot",
+    "width": 1.8
+   }
+  },
+  {
+   "type": "line",
+   "x1": 70,
+   "y1": 7,
+   "x2": 170,
+   "y2": 7,
+   "stroke": {
+    "color": "@batch_c.palette.rune_cyan",
+    "width": 1.6
+   }
+  },
+  {
+   "type": "path",
+   "d": "M176 2 L180 12 L184 2 M177 7 L183 7",
+   "fill": "none",
+   "stroke": {
+    "color": "@batch_c.palette.rune_cyan_hot",
+    "width": 1.8
+   }
+  },
+  {
+   "type": "line",
+   "x1": 190,
+   "y1": 7,
+   "x2": 240,
+   "y2": 7,
+   "stroke": {
+    "color": "@batch_c.palette.rune_cyan",
+    "width": 1.6
+   }
+  }
+ ],
+ "states": {
+  "default": {}
+ },
+ "stretch": {
+  "mode": "layout"
+ },
+ "layout": {
+  "resize": "fixed",
+  "adaptation": [
+   "reallocate",
+   "relayout",
+   "reflow",
+   "compact",
+   "scroll",
+   "bounded_scale"
+  ],
+  "minimum_scale": 0.85,
+  "preview_bleed": [
+   4,
+   4,
+   4,
+   4
+  ]
+ }
+}

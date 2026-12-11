@@ -1,0 +1,24 @@
+{
+  "id": "component.coach.ground",
+  "kind": "component",
+  "version": "2.0.0",
+  "size": {
+    "w": {"$calc": ["*", "@craft.altar.radius", 2]},
+    "h": {"$calc": ["*", "@craft.altar.radius", 2]}
+  },
+  "layers": [
+    {
+      "ref": "decoration.lip_script",
+      "params": {
+        "label_mask": 0,
+        "lit": 0,
+        "ring_top": "@material.goldmetal.top",
+        "ring_face": "@material.goldmetal.mid",
+        "ring_bottom": "@material.goldmetal.bottom"
+      }
+    }
+  ],
+  "states": {
+    "default": {}
+  }
+}

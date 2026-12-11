@@ -1,0 +1,287 @@
+{
+  "id": "component.dialog.confirm",
+  "kind": "component",
+  "version": "1.0.0",
+  "size": {
+    "w": "@batch_d.size.confirm.w",
+    "h": "@batch_d.size.confirm.h",
+    "min": ["@batch_d.size.confirm.w", "@batch_d.size.confirm.h"],
+    "max": ["@batch_d.size.confirm.w", "@batch_d.size.confirm.h"]
+  },
+  "params": {
+    "origin": {"type": "array", "default": [0, 0]},
+    "title": {"type": "string", "default": "Sell tower?"},
+    "message": {"type": "string", "default": "Ember Warden returns 4 mana stones."},
+    "cancel": {"type": "string", "default": "Keep"},
+    "confirm": {"type": "string", "default": "Sell"}
+  },
+  "layers": [
+    {
+      "ref": "primitive.material.granite",
+      "params": {
+        "w": 460,
+        "h": 210,
+        "corner": 12,
+        "origin_x": {"$calc": ["+", {"$at": ["$param.origin", 0]}, 0]},
+        "origin_y": {"$calc": ["+", {"$at": ["$param.origin", 1]}, 0]}
+      },
+      "transform": {"translate": [0, 0]},
+      "variant": {"surface": "reference_d"}
+    },
+    {
+      "type": "group",
+      "layers": [
+        {
+          "type": "line",
+          "x1": 18,
+          "y1": 14,
+          "x2": 28,
+          "y2": 14,
+          "stroke": {"color": "@batch_c.palette.rune_cyan", "width": 1.6}
+        },
+        {
+          "type": "path",
+          "d": "M0 -7 L0 7 M0 -2 L5 -6 M0 3 L-5 -1",
+          "fill": "none",
+          "stroke": {"color": "@batch_c.palette.rune_cyan_hot", "width": 1.8, "cap": "round"},
+          "transform": {"translate": [38, 14], "scale": 0.8}
+        },
+        {
+          "type": "line",
+          "x1": 48,
+          "y1": 14,
+          "x2": 148,
+          "y2": 14,
+          "stroke": {"color": "@batch_c.palette.rune_cyan", "width": 1.6}
+        },
+        {
+          "type": "path",
+          "d": "M0 -7 L0 7 M-4 -5 L4 5",
+          "fill": "none",
+          "stroke": {"color": "@batch_c.palette.rune_cyan_hot", "width": 1.8, "cap": "round"},
+          "transform": {"translate": [158, 14], "scale": 0.8}
+        },
+        {
+          "type": "line",
+          "x1": 168,
+          "y1": 14,
+          "x2": 268,
+          "y2": 14,
+          "stroke": {"color": "@batch_c.palette.rune_cyan", "width": 1.6}
+        },
+        {
+          "type": "path",
+          "d": "M-4 6 L0 -6 L4 6",
+          "fill": "none",
+          "stroke": {"color": "@batch_c.palette.rune_cyan_hot", "width": 1.8, "cap": "round"},
+          "transform": {"translate": [278, 14], "scale": 0.8}
+        },
+        {
+          "type": "line",
+          "x1": 288,
+          "y1": 14,
+          "x2": 388,
+          "y2": 14,
+          "stroke": {"color": "@batch_c.palette.rune_cyan", "width": 1.6}
+        },
+        {
+          "type": "path",
+          "d": "M0 -7 L0 7 M0 -7 L5 -3 L0 1",
+          "fill": "none",
+          "stroke": {"color": "@batch_c.palette.rune_cyan_hot", "width": 1.8, "cap": "round"},
+          "transform": {"translate": [398, 14], "scale": 0.8}
+        },
+        {
+          "type": "line",
+          "x1": 408,
+          "y1": 14,
+          "x2": 442,
+          "y2": 14,
+          "stroke": {"color": "@batch_c.palette.rune_cyan", "width": 1.6}
+        }
+      ],
+      "glow": {"blur": "@craft.geometry.glyph_glow"}
+    },
+    {
+      "type": "polygon",
+      "points": [[9, 99], [13, 105], [9, 111], [5, 105]],
+      "fill": "@batch_c.palette.rune_cyan",
+      "glow": {"blur": "@craft.geometry.glyph_glow"}
+    },
+    {
+      "type": "polygon",
+      "points": [[451, 99], [455, 105], [451, 111], [447, 105]],
+      "fill": "@batch_c.palette.rune_cyan",
+      "glow": {"blur": "@craft.geometry.glyph_glow"}
+    },
+    {
+      "type": "group",
+      "layers": [
+        {
+          "ref": "primitive.material.lightstone",
+          "params": {
+            "w": {"$calc": ["+", {"$text_width": ["$param.title", "@batch_d.type.confirm_title"]}, 72]},
+            "h": 54,
+            "corner": 10,
+            "drop_shadow": true,
+            "origin_x": {
+              "$calc": [
+                "+",
+                {"$at": ["$param.origin", 0]},
+                {
+                  "$calc": [
+                    "-",
+                    230,
+                    {
+                      "$calc": [
+                        "/",
+                        {
+                          "$calc": ["+", {"$text_width": ["$param.title", "@batch_d.type.confirm_title"]}, 72]
+                        },
+                        2
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "origin_y": {"$calc": ["+", {"$at": ["$param.origin", 1]}, -26]}
+          },
+          "transform": {
+            "translate": [
+              {
+                "$calc": [
+                  "-",
+                  230,
+                  {
+                    "$calc": [
+                      "/",
+                      {
+                        "$calc": ["+", {"$text_width": ["$param.title", "@batch_d.type.confirm_title"]}, 72]
+                      },
+                      2
+                    ]
+                  }
+                ]
+              },
+              -26
+            ]
+          },
+          "variant": {"surface": "reference_c"}
+        },
+        {
+          "type": "text",
+          "text": "$param.title",
+          "x": 230,
+          "y": 10,
+          "typography": "@batch_d.type.confirm_title",
+          "fill": "@batch_c.palette.ink_800",
+          "align": "middle"
+        }
+      ]
+    },
+    {
+      "ref": "primitive.material.lightstone",
+      "params": {
+        "w": 28,
+        "h": 28,
+        "corner": 7,
+        "drop_shadow": false,
+        "origin_x": {"$calc": ["+", {"$at": ["$param.origin", 0]}, -14]},
+        "origin_y": {"$calc": ["+", {"$at": ["$param.origin", 1]}, -14]}
+      },
+      "transform": {"translate": [-14, -14]},
+      "variant": {"surface": "reference_c"}
+    },
+    {
+      "type": "polygon",
+      "points": [[0, -5], [5, 0], [0, 5], [-5, 0]],
+      "fill": "@batch_c.palette.rune_cyan",
+      "glow": {"blur": "@craft.geometry.glyph_glow"}
+    },
+    {
+      "ref": "primitive.material.lightstone",
+      "params": {
+        "w": 28,
+        "h": 28,
+        "corner": 7,
+        "drop_shadow": false,
+        "origin_x": {"$calc": ["+", {"$at": ["$param.origin", 0]}, 446]},
+        "origin_y": {"$calc": ["+", {"$at": ["$param.origin", 1]}, -14]}
+      },
+      "transform": {"translate": [446, -14]},
+      "variant": {"surface": "reference_c"}
+    },
+    {
+      "type": "polygon",
+      "points": [[460, -5], [465, 0], [460, 5], [455, 0]],
+      "fill": "@batch_c.palette.rune_cyan",
+      "glow": {"blur": "@craft.geometry.glyph_glow"}
+    },
+    {
+      "ref": "primitive.material.lightstone",
+      "params": {
+        "w": 28,
+        "h": 28,
+        "corner": 7,
+        "drop_shadow": false,
+        "origin_x": {"$calc": ["+", {"$at": ["$param.origin", 0]}, -14]},
+        "origin_y": {"$calc": ["+", {"$at": ["$param.origin", 1]}, 196]}
+      },
+      "transform": {"translate": [-14, 196]},
+      "variant": {"surface": "reference_c"}
+    },
+    {
+      "type": "polygon",
+      "points": [[0, 205], [5, 210], [0, 215], [-5, 210]],
+      "fill": "@batch_c.palette.rune_cyan",
+      "glow": {"blur": "@craft.geometry.glyph_glow"}
+    },
+    {
+      "ref": "primitive.material.lightstone",
+      "params": {
+        "w": 28,
+        "h": 28,
+        "corner": 7,
+        "drop_shadow": false,
+        "origin_x": {"$calc": ["+", {"$at": ["$param.origin", 0]}, 446]},
+        "origin_y": {"$calc": ["+", {"$at": ["$param.origin", 1]}, 196]}
+      },
+      "transform": {"translate": [446, 196]},
+      "variant": {"surface": "reference_c"}
+    },
+    {
+      "type": "polygon",
+      "points": [[460, 205], [465, 210], [460, 215], [455, 210]],
+      "fill": "@batch_c.palette.rune_cyan",
+      "glow": {"blur": "@craft.geometry.glyph_glow"}
+    },
+    {
+      "type": "text",
+      "text": "$param.message",
+      "x": 230,
+      "y": 88,
+      "typography": "@batch_d.type.message",
+      "fill": "@color.text.primary",
+      "align": "middle"
+    },
+    {
+      "ref": "decoration.button.reference",
+      "params": {"w": 174, "label": "$param.cancel", "danger": false},
+      "transform": {"translate": [46, 144]}
+    },
+    {
+      "ref": "decoration.button.reference",
+      "params": {"w": 174, "label": "$param.confirm", "danger": true},
+      "transform": {"translate": [240, 144]}
+    }
+  ],
+  "states": {"default": {}},
+  "stretch": {"mode": "layout"},
+  "layout": {
+    "resize": "fixed",
+    "adaptation": ["reallocate", "relayout", "reflow", "compact", "scroll", "bounded_scale"],
+    "minimum_scale": 0.85,
+    "preview_bleed": [32, 32, 32, 32]
+  }
+}

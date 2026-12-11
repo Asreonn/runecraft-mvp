@@ -1,0 +1,61 @@
+{
+  "id": "component.chip.enemy_count",
+  "kind": "component",
+  "version": "1.0.0",
+  "size": {
+    "w": "@batch_d.size.enemy_count.w",
+    "h": "@batch_d.size.enemy_count.h",
+    "min": ["@batch_d.size.enemy_count.w", "@batch_d.size.enemy_count.h"],
+    "max": ["@batch_d.size.enemy_count.w", "@batch_d.size.enemy_count.h"]
+  },
+  "params": {"enemy": {"type": "string", "default": "normal"}, "count": {"type": "string", "default": "×8"}, "frame": {"type": "number", "default": 56}},
+  "layers": [
+    {
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": "$param.frame",
+      "h": "$param.frame",
+      "fill": "@batch_c.palette.night_800",
+      "corner": {"chamfer": 14},
+      "stroke": {"color": "@batch_d.paint.red_rim_faint", "width": 1.4}
+    },
+    {
+      "type": "image",
+      "src": {"$concat": ["assets/ui/", "enemy", "_", "$param.enemy", ".png"]},
+      "x": {"$calc": ["/", {"$calc": ["-", "$param.frame", 32]}, 2]},
+      "y": {"$calc": ["/", {"$calc": ["-", "$param.frame", 36]}, 2]},
+      "w": 32,
+      "h": 32,
+      "postprocess": "world_icon",
+      "source_size": 64
+    },
+    {
+      "type": "rect",
+      "x": 36,
+      "y": 44,
+      "w": 38,
+      "h": 24,
+      "fill": "@batch_c.palette.night_900",
+      "corner": {"chamfer": 6},
+      "stroke": {"color": "@batch_c.palette.stone_500", "width": 1.2}
+    },
+    {
+      "type": "text",
+      "text": "$param.count",
+      "x": 55,
+      "y": 61,
+      "typography": "@batch_d.type.number",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "middle"
+    }
+  ],
+  "states": {"default": {}},
+  "stretch": {"mode": "layout"},
+  "layout": {
+    "resize": "fixed",
+    "adaptation": ["reallocate", "relayout", "reflow", "compact", "scroll", "bounded_scale"],
+    "minimum_scale": 0.85,
+    "preview_bleed": [2, 2, 2, 2]
+  }
+}

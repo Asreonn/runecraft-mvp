@@ -1,0 +1,59 @@
+{
+  "id": "component.well.number",
+  "kind": "component",
+  "version": "1.0.0",
+  "params": {
+    "w": {"type": "number", "default": 160},
+    "value": {"type": "string", "default": "128"},
+    "label": {"type": "string", "default": "Spendable"}
+  },
+  "size": {"w": "$param.w", "h": 84},
+  "layers": [
+    {
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": "$param.w",
+      "h": 84,
+      "fill": "@batch_e.palette.night_700",
+      "corner": {"chamfer": 10},
+      "stroke": {"color": "@batch_e.palette.ink_900", "width": 2}
+    },
+    {
+      "type": "rect",
+      "x": 4,
+      "y": 4,
+      "w": {"$calc": ["-", "$param.w", 8]},
+      "h": 76,
+      "fill": "none",
+      "corner": {"chamfer": 8},
+      "stroke": {"color": "@batch_e.paint.stone_500_55", "width": 1}
+    },
+    {
+      "type": "text",
+      "text": "$param.value",
+      "x": {"$calc": ["/", "$param.w", 2]},
+      "y": 46,
+      "typography": "@batch_e.type.sans_32_900",
+      "fill": "@batch_e.palette.text_number",
+      "align": "middle"
+    },
+    {
+      "type": "text",
+      "text": "$param.label",
+      "x": {"$calc": ["/", "$param.w", 2]},
+      "y": 70,
+      "typography": "@batch_e.type.sans_15_800",
+      "fill": "@batch_e.palette.text_secondary",
+      "align": "middle"
+    }
+  ],
+  "states": {"default": {}},
+  "stretch": {"mode": "layout"},
+  "layout": {
+    "resize": "reflow",
+    "adaptation": ["reallocate", "relayout", "reflow", "compact", "scroll", "bounded_scale"],
+    "minimum_scale": 0.85,
+    "preview_bleed": [24, 24, 24, 24]
+  }
+}

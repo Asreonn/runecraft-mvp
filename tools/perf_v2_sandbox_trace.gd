@@ -47,10 +47,10 @@ func _process(_dt: float) -> bool:
 	var enemies: Array = []
 	for enemy: Node in game.enemies:
 		enemies.append([enemy.eid, enemy.kind, enemy.hp, enemy.max_hp, enemy.s, enemy.alive, enemy.leaked,
-			enemy.frozen_until, enemy.frozen_tower, enemy.frozen_by, enemy.stun_until, enemy.stun_icd, enemy.st])
+			enemy.frozen_until, enemy.frozen_tower, enemy.frozen_by, enemy.stun_until, enemy.st])
 	var towers: Array = []
 	for tower: Node in game.towers:
-		towers.append([tower.tid, tower.timer, tower.attacks, tower.target, tower.blood_oath,
+		towers.append([tower.tid, tower.timer, tower.attacks, tower.target,
 			tower.lock_id, tower.lock_time, tower.entity, tower.beetles, tower.traps])
 	var state: Array = [game.now, game.mana, game.stones, game.castle_hp, game.wave, game.wave_state,
 		game.countdown, game.spawn_timer, game.to_spawn, game.spawn_gaps, game.next_eid,

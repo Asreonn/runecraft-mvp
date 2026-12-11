@@ -1,0 +1,131 @@
+{
+  "id": "component.card.profile",
+  "kind": "component",
+  "version": "1.0.0",
+  "params": {
+    "w": {"type": "number", "default": 426.666667},
+    "h": {"type": "number", "default": 150},
+    "origin": {"type": "array", "default": [0, 0]},
+    "title": {"type": "string", "default": "Profile 1"},
+    "subtitle": {"type": "string", "default": "Level 7 · Spec 3 / 8"},
+    "selected": {"type": "boolean", "default": true}
+  },
+  "size": {"w": "$param.w", "h": "$param.h"},
+  "layers": [
+    {
+      "type": "group",
+      "layers": [
+        {
+          "ref": "component.card.choice",
+          "params": {
+            "w": "$param.w",
+            "h": "$param.h",
+            "rarity_color": "@batch_e.palette.rarity_rare",
+            "tablet_shell": true,
+            "selected_rim": true
+          }
+        },
+        {
+          "type": "rect",
+          "x": 18,
+          "y": 22,
+          "w": 56,
+          "h": 56,
+          "fill": "@batch_e.palette.night_900",
+          "corner": {"chamfer": 14},
+          "stroke": {"color": "@batch_e.palette.gold_300", "width": 1.6}
+        },
+        {
+          "ref": "icon.sigil.profile",
+          "params": {"scale": 1.3, "color": "@batch_e.palette.gold_200"},
+          "transform": {"translate": [{"$calc": ["-", 46, 24]}, {"$calc": ["-", 50, 24]}]}
+        },
+        {
+          "type": "text",
+          "text": "$param.title",
+          "x": 90,
+          "y": 50,
+          "typography": "@batch_e.type.title_26",
+          "fill": "@batch_e.palette.bone_50",
+          "align": "start"
+        },
+        {
+          "type": "text",
+          "text": "$param.subtitle",
+          "x": 90,
+          "y": 76,
+          "typography": "@batch_e.type.sans_16_800",
+          "fill": "@batch_e.palette.text_secondary",
+          "align": "start"
+        },
+        {
+          "ref": "component.row.save",
+          "params": {
+            "origin": [
+              {"$calc": ["+", {"$at": ["$param.origin", 0]}, {"$calc": ["-", "$param.w", 166]}]},
+              {"$calc": ["+", {"$at": ["$param.origin", 1]}, {"$calc": ["-", "$param.h", 54]}]}
+            ]
+          },
+          "variant": {"presentation": "profile_actions"},
+          "transform": {"translate": [{"$calc": ["-", "$param.w", 166]}, {"$calc": ["-", "$param.h", 54]}]}
+        }
+      ],
+      "visible": "$param.selected"
+    },
+    {
+      "type": "group",
+      "layers": [
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 0,
+          "w": "$param.w",
+          "h": "$param.h",
+          "fill": "@batch_e.paint.night_800_cc",
+          "corner": {"chamfer": 14},
+          "stroke": {"color": "@batch_e.palette.ink_900", "width": 2}
+        },
+        {
+          "type": "rect",
+          "x": 5,
+          "y": 5,
+          "w": {"$calc": ["-", "$param.w", 10]},
+          "h": {"$calc": ["-", "$param.h", 10]},
+          "fill": "none",
+          "corner": {"chamfer": 12},
+          "stroke": {"color": "@batch_e.paint.stone_500_44", "width": 1.2, "dash": [6, 5]}
+        },
+        {
+          "ref": "component.button.icon",
+          "params": {
+            "w": 48,
+            "h": 48,
+            "corner": 9,
+            "scale": 0.95,
+            "sigil": "plus",
+            "origin": [
+              {"$calc": ["+", {"$at": ["$param.origin", 0]}, {"$calc": ["-", {"$calc": ["/", "$param.w", 2]}, 24]}]},
+              {"$calc": ["+", {"$at": ["$param.origin", 1]}, {"$calc": ["-", {"$calc": ["/", "$param.h", 2]}, 24]}]}
+            ]
+          },
+          "variant": {"surface": "profile"},
+          "transform": {
+            "translate": [
+              {"$calc": ["-", {"$calc": ["/", "$param.w", 2]}, 24]},
+              {"$calc": ["-", {"$calc": ["/", "$param.h", 2]}, 24]}
+            ]
+          }
+        }
+      ],
+      "visible": {"$eq": ["$param.selected", false]}
+    }
+  ],
+  "states": {"selected": {}, "empty": {"params": {"selected": {"type": "boolean", "default": false}}}},
+  "stretch": {"mode": "layout"},
+  "layout": {
+    "resize": "reflow",
+    "adaptation": ["reallocate", "relayout", "reflow", "compact", "scroll", "bounded_scale"],
+    "minimum_scale": 0.85,
+    "preview_bleed": [24, 24, 24, 24]
+  }
+}

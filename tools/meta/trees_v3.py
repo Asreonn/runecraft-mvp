@@ -16,9 +16,11 @@ ui (name key, icon, position), migration_key (v1/v2 node ids or old effect ids t
 Writes data/meta/grace_v3.json, data/meta/spec_v3.json and the EN/TR names (scripts/locale/{en,tr}.json "ui"
 keys st3_<id>). Deterministic. Run: python3 tools/meta/trees_v3.py
 """
+import argparse
 import json
 import math
 import os
+from pathlib import Path
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 P = lambda *a: os.path.join(ROOT, *a)
@@ -132,12 +134,19 @@ for b, cost, parents in SUPPORTER_NODES:
     g("GT_" + b, "towers", 1 if parents == ["G00"] else 2, cost, parents, SUP[b]["tr"] + " Gövdesi", SUP[b]["en"] + " Body",
       [unlock("body", b)], sub="supporter", icon="body:" + b)
 
-# Artifacts: first relic + slots one by one, rarity archives, family packages (each a real catalogue group)
-g("GA_first", "artifacts", 1, 1, ["G00"], "İlk Kutsal Eser", "First Holy Relic",
-  [unlock("artifacts", "common"), unlock("artifact_slots", 2), unlock("artifact_group", "basic")], migration=["DA01", "DA02"], sub="slots")
+# Artifacts: first relic, rarity archives, family packages (each a real catalogue group).
+# Quality pass 2026-11-27 (user-approved contract §2): every run starts with ARTIFACT_BASE_SLOTS (6) open relic slots
+# (data/meta/progression_v1.json artifacts.base_slots, applied in scripts/meta/tree_engine.gd derived()), so GA_first no
+# longer grants 2 slots and the old GA_slot3..GA_slot6 nodes are gone (an owner of one gets its points back
+# automatically: grace_spent() only counts nodes that exist). The real maximum stays 8: Relic Slot 7 and 8 remain.
+# Final polish 2026-11-27 (review forwarded by the user: "İlk Kutsal Eser başlangıçta açık olsun"): GA_first is open
+# from the start at no cost, so a clean profile already earns common basic relics from the first camp boss; rarity
+# archives and family packages stay Grace purchases. Owners get its 1 point back (grace_spent counts the cost, now 0).
+g("GA_first", "artifacts", 1, 0, ["G00"], "İlk Kutsal Eser", "First Holy Relic",
+  [unlock("artifacts", "common"), unlock("artifact_group", "basic")], migration=["DA01", "DA02"], sub="slots", start_open=True)
 prev = "GA_first"
-for n in range(3, 9):
-    g("GA_slot%d" % n, "artifacts", 1 + (n - 1) // 2, 1 if n <= 5 else 2, [prev], "%d. Eser Yuvası" % n, "Relic Slot %d" % n,
+for n in range(7, 9):
+    g("GA_slot%d" % n, "artifacts", n - 5, 2, [prev], "%d. Eser Yuvası" % n, "Relic Slot %d" % n,
       [unlock("artifact_slots", n)], migration=["DA0%d" % n], sub="slots")
     prev = "GA_slot%d" % n
 g("GA_rare", "artifacts", 2, 1, ["GA_first"], "Nadir Eser Arşivi", "Rare Relic Archive", [unlock("artifact_rarity", "rare")], migration=["DA14"], sub="rarity")
@@ -166,7 +175,7 @@ g("GF_targeting", "features", 1, 1, ["G00"], "Nişan Talimatları", "Targeting O
   grants=["target.run_default", "target.bulk_change", "target.poison_modes"])
 g("GF_reroll", "features", 2, 1, ["GF_targeting", "GM_tower_architect"], "Pazar Yenileme", "Market Reroll",
   [unlock("feature", "shop_reroll")], sub="play")
-g("GF_speed5", "features", 2, 1, ["GF_targeting"], "Beşli Hız", "5× Speed", [unlock("feature", "speed5")], sub="play")
+g("GF_speed5", "features", 2, 1, ["GF_targeting"], "5× Hız", "5× Speed", [unlock("feature", "speed5")], sub="play")
 
 # ----------------------------------------------------------------------------------------------- SPEC (up)
 SPEC = []
@@ -182,7 +191,7 @@ s("S00", "core", "small", [], "Kader Geçidi", "Fate Crossing", [], cost=0, root
 # I — DoT / Tick (+ Fire, Poison, Blood)
 s("SD1", "dot", "small", ["S00"], "Kor Bilgisi", "Ember Lore", [fx("damage", "inc", 0.08, dot=True)])
 s("SD2", "dot", "small", ["SD1"], "Uzun Yanış", "Long Burn", [fx("dot_duration", "inc", 0.12)])
-s("SD3", "dot", "notable", ["SD2"], "Tick Ustalığı", "Tick Mastery", [fx("dot_tick_rate", "more", 0.25)])
+s("SD3", "dot", "notable", ["SD2"], "Tik Ustalığı", "Tick Mastery", [fx("dot_tick_rate", "more", 0.25)])
 s("SD4", "dot", "small", ["SD3"], "Süren Acı", "Lingering Pain", [fx("damage", "inc", 0.08, dot=True)])
 s("SD5", "dot", "notable", ["SD4"], "Derin Yara", "Deep Wound", [fx("dot_max_stacks", "flat", 1)])
 s("SD6", "dot", "keystone", ["SD5"], "Hızlı Çürüme", "Rapid Decay",
@@ -234,7 +243,7 @@ s("ST1", "towers", "small", ["S00"], "Kule Gücü", "Tower Might", [fx("damage",
 s("ST2", "towers", "small", ["ST1"], "Hızlı Mekanizma", "Quick Mechanism", [fx("attack_speed", "inc", 0.05)])
 s("ST3", "towers", "small", ["ST2"], "Yüksek Gözcü", "High Lookout", [fx("range", "flat", 0.25)])
 s("ST4", "towers", "notable", ["ST3"], "Uzun Nişan", "Long Aim", [flag("tower.long_aim")], migration=["UT06"])
-s("ST5", "towers", "notable", ["ST3"], "Boş Atış Yasağı", "No Wasted Shot", [flag("tower.no_empty_shot")], migration=["UT10"])
+s("ST5", "towers", "notable", ["ST3"], "Boşa Atış Yok", "No Wasted Shot", [flag("tower.no_empty_shot")], migration=["UT10"])
 s("ST6", "towers", "small", ["ST4", "ST5"], "Sabırlı Nişancı", "Patient Marksman", [fx("attack_speed", "inc", 0.06)])
 s("ST7", "towers", "notable", ["ST2"], "İlk Tehdit", "First Threat", [flag("tower.first_threat", focus_s=2.0)], migration=["UT13"])
 # Supporter build nodes (2026-11-24): the "separate aura branch" ST8 was waiting for — generic supporter stats read by
@@ -251,7 +260,7 @@ s("ST10", "towers", "keystone", ["ST6"], "Sürü Doktrini", "Swarm Doctrine",
 
 # VI — Chain / projectiles / bounces (+ Electric)
 s("SZ1", "chain", "small", ["S00"], "Uzun Kol", "Long Reach", [fx("chain_range", "inc", 0.1)])
-s("SZ2", "chain", "notable", ["SZ1"], "Ek Halka", "Extra Link", [fx("chain_bounces", "flat", 1)])
+s("SZ2", "chain", "notable", ["SZ1"], "Ek Sekme", "Extra Link", [fx("chain_bounces", "flat", 1)])
 s("SZ3", "chain", "notable", ["SZ1"], "Sekme Rotası", "Ricochet Route", [fx("body_targets", "flat", 1, mechanic=["bounce", "pierce", "split"])])
 s("SZ4", "chain", "small", ["SZ2", "SZ3"], "İletken Hava", "Conductive Air", [fx("chain_range", "inc", 0.1)])
 s("SZ5", "chain", "keystone", ["SZ4"], "Fırtına Ağı", "Storm Web", [fx("chain_bounces", "flat", 2), fx("attack_speed", "more", -0.15)])
@@ -309,8 +318,8 @@ SECTOR_EN = {"dot": "Decay & Tick", "area": "Area & Ground", "control": "Control
              "towers": "Tower Architecture", "chain": "Chain & Bounce", "graft": "Summon & Graft", "mana": "Mana",
              "merchant": "Merchant", "artifacts": "Relics"}
 GRACE_BRANCHES = ["runes", "towers", "features", "merchants", "artifacts"]
-GRACE_BR_TR = {"runes": "Rünler", "towers": "Kuleler", "features": "Özellikler", "merchants": "Tüccarlar", "artifacts": "Eserler"}
-GRACE_BR_EN = {"runes": "Runes", "towers": "Towers", "features": "Features", "merchants": "Merchants", "artifacts": "Relics"}
+GRACE_BR_TR = {"towers_support": "Destekçiler", "runes": "Rünler", "towers": "Kuleler", "features": "Özellikler", "merchants": "Tüccarlar", "artifacts": "Eserler"}
+GRACE_BR_EN = {"towers_support": "Supporters", "runes": "Runes", "towers": "Towers", "features": "Features", "merchants": "Merchants", "artifacts": "Relics"}
 
 
 # ----------------------------------------------------------------------------------------------- layout
@@ -385,17 +394,245 @@ def layout(nodes, root, branches, up, r0, step, span, gap=36.0):
     return pos
 
 
+# ----------------------------------------------------------------------------------------------- V6 PoE-style wheels
+# User 3 Dec 2026 ("does it look like this in PoE2? it is very bad"): the Path of Exile look is one dense web of WHEELS:
+# an anchor stone (notable, keystone or a branching point) sits at a wheel centre; the chain of single-child stones
+# that leads into it sits on the wheel's orbit, on the side facing the parent wheel, consecutive slots joined by orbit
+# ARCS; wheels hang outward from each other on short links around a small start ring at the root. No region discs,
+# no names on the map (hover / selection show them). Positions in screen proportions (x / XS).
+LAYOUT_VERSION = "v6_wheels"
+XS = 1.35
+ORBIT = 92.0
+
+
+def layout_wheels(nodes, root, branches, up, span, r0=420.0, step=215.0, gap=34.0):
+    by = {n["id"]: n for n in nodes}
+    d = depth_map(nodes, root)
+    par = {}
+    kids = {n["id"]: [] for n in nodes}
+    for n in nodes:
+        if n["id"] == root:
+            continue
+        ps = sorted([p for p in n["parents"] if p in d], key=lambda p: (d[p], n["parents"].index(p)))
+        par[n["id"]] = ps[0]
+        kids[ps[0]].append(n["id"])
+    tier = lambda i: str(by[i]["tier"])
+    anchor = lambda i: i == root or tier(i) in ("notable", "keystone") or len(kids[i]) != 1 or (
+        par.get(i) == root and False)
+    # group of every stone: its own wheel if it is an anchor, else the wheel of the anchor its single-child chain ends in
+    group = {}
+    def end_of(i):
+        while not anchor(i):
+            i = kids[i][0]
+        return i
+    for n in nodes:
+        group[n["id"]] = n["id"] if anchor(n["id"]) else end_of(n["id"])
+    chain = {g: [] for g in sorted(set(group.values()))}
+    for n in nodes:
+        if group[n["id"]] != n["id"]:
+            chain[group[n["id"]]].append(n["id"])
+    for g in chain:
+        chain[g].sort(key=lambda i: d[i])
+    # wheel tree: the parent wheel of g = group of the parent of g's first stone
+    gpar, gkids = {}, {g: [] for g in chain}
+    for g in chain:
+        if g == root:
+            continue
+        first = chain[g][0] if chain[g] else g
+        gp = group[par[first]]
+        gpar[g] = gp
+        gkids[gp].append(g)
+    gd = {root: 0}
+    def setgd(g):
+        for c in gkids[g]:
+            gd[c] = gd[g] + 1
+            setgd(c)
+    setgd(root)
+    size = lambda g: ORBIT + RADIUS.get(tier(g), 19.0) + gap if chain[g] else RADIUS.get(tier(g), 19.0) + gap
+    need = {}
+    R = lambda g: r0 + step * (gd[g] - 1)
+    def calc(g):
+        own = 2.0 * size(g) / max(R(g), 1.0)
+        need[g] = max(own, sum(calc(c) for c in gkids[g]))
+        return need[g]
+    top = []
+    for br in branches:
+        top += sorted([g for g in gkids[root] if by[g]["branch"] == br], key=lambda g: g)
+    total = sum(calc(g) for g in top)
+    a0, a1 = math.radians(span[0]), math.radians(span[1])
+    for _ in range(40):                              # not enough angle: widen only the start ring, rings keep their step
+        if total <= (a1 - a0):
+            break
+        r0 *= 1.08
+        R = lambda g: r0 + step * (gd[g] - 1)
+        total = sum(calc(g) for g in top)
+    sign = -1.0 if up else 1.0
+    centre, ang = {root: (0.0, 0.0)}, {}
+    def place(g, lo, hi):
+        th = (lo + hi) / 2.0
+        ang[g] = th
+        centre[g] = (math.cos(th) * R(g), sign * math.sin(th) * R(g))
+        tot = sum(need[c] for c in gkids[g])
+        a = lo
+        for c in gkids[g]:
+            w = (hi - lo) * need[c] / tot
+            place(c, a, a + w)
+            a += w
+    a = a0 + ((a1 - a0) - total) / 2.0
+    for g in top:
+        place(g, a, a + need[g])
+        a += need[g]
+    pos, meta = {root: (0.0, 0.0)}, {}
+    for g, (cx, cy) in centre.items():
+        if g == root:
+            continue
+        pos[g] = (cx, cy)
+        meta[g] = {"wheel": g, "orbit": 0}
+        ps = centre[gpar[g]]
+        face = math.atan2(ps[1] - cy, ps[0] - cx)          # towards the parent wheel
+        k = len(chain[g])
+        slot = math.radians(56.0)
+        for idx, i in enumerate(chain[g]):
+            th = face + (idx - (k - 1) / 2.0) * slot * (1 if idx % 1 == 0 else 1)
+            pos[i] = (cx + math.cos(th) * ORBIT, cy + math.sin(th) * ORBIT)
+            meta[i] = {"wheel": g, "orbit": 1}
+    wheels = [{"id": g, "center": [round(c[0] / XS, 1), round(c[1], 1)], "orbit": ORBIT, "branch": by[g]["branch"]}
+              for g, c in centre.items() if g != root and chain[g]]
+    out = {i: [round(p[0] / XS, 1), round(p[1], 1)] for i, p in pos.items()}
+    return out, wheels, meta
+
+
+# ----------------------------------------------------------------------------------------------- V7 tree (round-2 decision)
+# User 3 Dec: "it should look like a TREE and feel BRANCHED; majestic from afar, ordered by category up close".
+# Round-2 decision (Claude, after Neon + C2 critiques of work/skill_tree_poe/DECISION.md, docs/design/SKILL_TREE_V4.md
+# §6): B's silhouette — a trunk from the root, Specialization crown up, Grace roots down — drawn with smooth tapered
+# branches. Categories in the bridge-friendly order (every Specialization bridge joins neighbours); categories grouped
+# into three boughs with clear gaps; every subtree gets the angle its leaves need (tidy radial tree), so paths never
+# cross. Root entries run along their bough (ui.route) instead of a star of long spokes. Grace towers split into
+# Towers + Supporters (two sibling roots). Positions in screen proportions (x / XS).
+LAYOUT_TREE = "v7_tree"
+SPEC_BOUGHS = [["dot", "area", "control"], ["crit", "towers", "chain"], ["graft", "mana", "merchant", "artifacts"]]
+GRACE_BOUGHS = [["runes"], ["towers", "towers_support"], ["features", "merchants", "artifacts"]]
+
+
+def grace_cat(n):
+    return "towers_support" if n["id"].startswith("GT_support_") else n["branch"]
+
+
+def layout_tree(nodes, root, boughs, up, span, cat_of=lambda n: n["branch"], r0=300.0, step=132.0, gap=30.0,
+                cat_gap=0.045, bough_gap=0.16):
+    by = {n["id"]: n for n in nodes}
+    d = depth_map(nodes, root)
+    kids = {n["id"]: [] for n in nodes}
+    for n in nodes:
+        if n["id"] == root:
+            continue
+        ps = sorted([p for p in n["parents"] if p in d], key=lambda p: (d[p], n["parents"].index(p)))
+        kids[ps[0]].append(n["id"])
+    for k in kids:
+        kids[k].sort(key=lambda i: (-len(kids[i]), i))
+    # spacing radii: the view keeps a screen-size floor per tier at the fitted zoom (~0.26), so notables and keystones
+    # (with its outer ring) need more world room than their nominal radius
+    rad = lambda i: {"small": 17.0, "notable": 30.0, "keystone": 52.0}.get(str(by[i]["tier"]), 19.0)
+    leaves = {}
+
+    def count(i):
+        leaves[i] = 1 if not kids[i] else sum(count(k) for k in kids[i])
+        return leaves[i]
+    count(root)
+    cats = [c for b in boughs for c in b]
+    top = {c: [k for k in kids[root] if cat_of(by[k]) == c] for c in cats}
+    for c in cats:                      # widest subtree in the middle of its category fan
+        t = sorted(top[c], key=lambda i: -leaves[i])
+        mid = []
+        for idx, i in enumerate(t):
+            (mid.append if idx % 2 == 0 else (lambda x: mid.insert(0, x)))(i)
+        top[c] = mid
+    need = {}
+
+    def solve(r0_, step_):
+        R = lambda i: r0_ + step_ * (d[i] - 1)
+
+        def calc(i):
+            own = (2.0 * rad(i) + gap) / R(i)
+            need[i] = max(own, sum(calc(k) for k in kids[i]))
+            return need[i]
+        tot = sum(calc(k) for c in cats for k in top[c])
+        tot += cat_gap * (len(cats) - len(boughs)) + bough_gap * (len(boughs) - 1)
+        return tot, R
+    a0, a1 = math.radians(span[0]), math.radians(span[1])
+    total, R = solve(r0, step)
+    for _ in range(60):
+        if total <= (a1 - a0):
+            break
+        r0 *= 1.05
+        step *= 1.03
+        total, R = solve(r0, step)
+    spare = (a1 - a0) - total
+    fixed = cat_gap * (len(cats) - len(boughs)) + bough_gap * (len(boughs) - 1)
+    k_scale = ((a1 - a0) - fixed) / max(total - fixed, 1e-6)
+    sign = -1.0 if up else 1.0
+    polar = lambda r, th: (math.cos(th) * r, sign * math.sin(th) * r)
+    pos, meta = {root: (0.0, 0.0)}, {}
+
+    def place(i, lo, hi):
+        th = (lo + hi) / 2.0
+        pos[i] = polar(R(i), th)
+        meta[i] = {"leaves": leaves[i]}
+        ks = kids[i]
+        tot = sum(need[k] for k in ks)
+        a = lo
+        for k in ks:
+            w = (hi - lo) * need[k] / tot
+            place(k, a, a + w)
+            a += w
+    a = a0
+    trunk = (0.0, sign * r0 * 0.30)
+    for bi, bough in enumerate(boughs):
+        b_lo = a
+        cat_mid = {}
+        for ci, c in enumerate(bough):
+            c_lo = a
+            for k in top[c]:
+                w = need[k] * k_scale
+                place(k, a, a + w)
+                a += w
+            cat_mid[c] = (c_lo + a) / 2.0
+            if ci < len(bough) - 1:
+                a += cat_gap
+        b_mid = (b_lo + a) / 2.0
+        bough_base = polar(r0 * 0.58, b_mid)
+        for c in bough:
+            limb = polar(r0 * 0.84, cat_mid[c])
+            for k in top[c]:
+                meta[k]["route"] = [[round(p[0] / XS, 1), round(p[1], 1)] for p in (trunk, bough_base, limb)]
+        if bi < len(boughs) - 1:
+            a += bough_gap
+    print("tree %s: r0 %.0f step %.0f, spare %.2f rad" % (root, r0, step, spare))
+    for n in nodes:
+        meta.setdefault(n["id"], {})["cat"] = cat_of(n)
+    out = {i: [round(p[0] / XS, 1), round(p[1], 1)] for i, p in pos.items()}
+    return out, meta
+
+
 # ----------------------------------------------------------------------------------------------- write
 
-def build(entries, tree, root, currency, branches, up, r0, step, span, gap=24.0):
-    pos = layout(entries, root, branches, up, r0, step, span, gap)
+def build(entries, tree, root, currency, branches, up, r0, step, span, gap=24.0, rc=None, boughs=None, cat_of=None):
+    regions, routes, meta = [], {}, {}
+    if boughs:
+        pos, meta = layout_tree(entries, root, boughs, up, span, cat_of=cat_of or (lambda n: n["branch"]), gap=gap)
+    elif rc:
+        pos, regions, meta = layout_wheels(entries, root, branches, up, span)
+    else:
+        pos = layout(entries, root, branches, up, r0, step, span, gap)
     nodes = []
     for e in entries:
         n = {"id": e["id"], "tree": tree, "category": e["branch"], "branch": e["branch"], "sub": e.get("sub", e.get("rune", "")),
              "tier": e["tier"], "cost": e["cost"], "prerequisites": e["parents"], "excludes": e.get("excludes", ""),
              "tags": [t for t in [e.get("rune", ""), e["branch"]] if t], "effects": e["effects"],
              "eligibility": e.get("eligibility", {}), "start_open": bool(e.get("start_open", False) or e.get("root", False)),
-             "ui": {"name_key": "st3_" + e["id"], "icon": e.get("icon", ""), "pos": pos[e["id"]]},
+             "ui": dict({"name_key": "st3_" + e["id"], "icon": e.get("icon", ""), "pos": pos[e["id"]]},
+                        **(meta.get(e["id"], {}))),
              "migration_key": [m for m in e.get("migration", []) if m]}
         if e.get("requirements"):
             n["requirements_ref"] = e["requirements"]
@@ -403,12 +640,34 @@ def build(entries, tree, root, currency, branches, up, r0, step, span, gap=24.0)
             n["effects"] = n["effects"] + [flag(x) for x in e["grants"]]
         nodes.append(n)
     return {"version": 3, "tree": tree, "currency": currency, "root": root, "source": "tools/meta/trees_v3.py",
-            "branches": branches, "nodes": nodes}
+            "layout": LAYOUT_TREE if boughs else (LAYOUT_VERSION if rc else "v3"),
+            "boughs": boughs or [], "branches": branches, "wheels": regions, "nodes": nodes}
+
+
+def keep_authored_positions(path, tree):
+    """A data refresh of the same topology keeps the approved node layout (TEXT-V2, 30 Nov)."""
+    if not path.exists():
+        return
+    previous = json.loads(path.read_text(encoding="utf-8"))
+    if previous.get("layout", "v3") != tree.get("layout", "v3") or tree.get("layout") in (LAYOUT_VERSION, LAYOUT_TREE):
+        return                       # v4 orbit layout is fully generated (deterministic); v3 kept hand-tuned positions
+    old = {node["id"]: node for node in previous.get("nodes", [])}
+    nodes = tree["nodes"]
+    if (old.keys() == {node["id"] for node in nodes}
+            and previous.get("bridges", []) == tree.get("bridges", [])
+            and all(old[node["id"]]["prerequisites"] == node["prerequisites"] for node in nodes)):
+        for node in nodes:
+            node["ui"]["pos"] = old[node["id"]]["ui"]["pos"]
 
 
 def main():
-    grace = build(GRACE, "grace", "G00", "grace_points", GRACE_BRANCHES, False, 360.0, 190.0, (4.0, 176.0), 24.0)
-    spec = build(SPEC, "spec", "S00", "hrp", SECTORS, True, 460.0, 190.0, (4.0, 176.0), 20.0)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="Verify generated content without writing")
+    args = parser.parse_args()
+    stale = []
+    grace = build(GRACE, "grace", "G00", "grace_points", GRACE_BRANCHES, False, 360.0, 190.0, (10.0, 170.0), 46.0,
+                  boughs=GRACE_BOUGHS, cat_of=grace_cat)
+    spec = build(SPEC, "spec", "S00", "hrp", SECTORS, True, 460.0, 190.0, (8.0, 172.0), 30.0, boughs=SPEC_BOUGHS)
     edges = []
     for a, b in BRIDGES:
         edges.append([a, b])
@@ -419,20 +678,36 @@ def main():
         ref = n.pop("requirements_ref", None)
         if ref:
             n["requirements"] = rules["grade_gates"][ref]["requirements"]
-    open(P("data/meta/grace_v3.json"), "w").write(json.dumps(grace, indent=1, ensure_ascii=False) + "\n")
-    open(P("data/meta/spec_v3.json"), "w").write(json.dumps(spec, indent=1, ensure_ascii=False) + "\n")
-    loc = {lang: json.load(open(P("scripts/locale/%s.json" % lang))) for lang in ("en", "tr")}
+    for relative, tree in (("data/meta/grace_v3.json", grace), ("data/meta/spec_v3.json", spec)):
+        path = Path(P(relative))
+        keep_authored_positions(path, tree)
+        generated = json.dumps(tree, indent=1, ensure_ascii=False) + "\n"
+        if not path.exists() or path.read_text(encoding="utf-8") != generated:
+            if args.check:
+                stale.append(relative)
+            else:
+                path.write_text(generated, encoding="utf-8")
+    loc = {lang: json.loads(Path(P(f"scripts/locale/{lang}.json")).read_text(encoding="utf-8")) for lang in ("en", "tr")}
+    original_ui = {lang: document["ui"].copy() for lang, document in loc.items()}
     for e in GRACE + SPEC:
         loc["tr"]["ui"]["st3_" + e["id"]] = e["tr"]
         loc["en"]["ui"]["st3_" + e["id"]] = e["en"]
     for k in SECTORS:
         loc["tr"]["ui"]["st3_sector_" + k] = SECTOR_TR[k]
         loc["en"]["ui"]["st3_sector_" + k] = SECTOR_EN[k]
-    for k in GRACE_BRANCHES:
+    for k in GRACE_BRANCHES + ["towers_support"]:
         loc["tr"]["ui"]["st3_branch_" + k] = GRACE_BR_TR[k]
         loc["en"]["ui"]["st3_branch_" + k] = GRACE_BR_EN[k]
-    for lang, d in loc.items():
-        open(P("scripts/locale/%s.json" % lang), "w").write(json.dumps(d, indent=2, ensure_ascii=False) + "\n")
+    for lang, document in loc.items():
+        if document["ui"] == original_ui[lang]:
+            continue
+        relative = f"scripts/locale/{lang}.json"
+        if args.check:
+            stale.append(relative)
+        else:
+            Path(P(relative)).write_text(json.dumps(document, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    if stale:
+        parser.exit(1, "Stale generated ST3 output: " + ", ".join(stale) + "\n")
     buy = [n for n in grace["nodes"] if not n["start_open"]]
     print("grace: %d nodes (%d purchasable, %d points)" % (len(grace["nodes"]), len(buy), sum(n["cost"] for n in buy)))
     print("spec: %d nodes, %d points total, %d keystones" % (len(spec["nodes"]), sum(n["cost"] for n in spec["nodes"]),

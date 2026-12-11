@@ -1,4 +1,4 @@
-extends "res://scripts/game.gd"
+extends "res://tools/econ_bot_game.gd"
 ## Measurement-only historical schedules. Never instantiated by gameplay.
 ## Classic-map comparisons isolate the AN9 cadence from its changed camp origin.
 var measure_mode := OS.get_environment("RUNE_BALANCE_MODE")

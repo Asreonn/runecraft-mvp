@@ -1,0 +1,70 @@
+{
+ "id": "component.hudv3.sweep",
+ "kind": "component",
+ "version": "1.0.0",
+ "size": {
+  "w": 98,
+  "h": 36
+ },
+ "layers": [
+  {
+   "type": "rect",
+   "x": 0,
+   "y": 0,
+   "w": 98,
+   "h": 36,
+   "fill": {
+    "type": "linear",
+    "from": [
+     0,
+     0
+    ],
+    "to": [
+     0,
+     1
+    ],
+    "stops": [
+     {
+      "position": 0,
+      "color": "#FFFFFF",
+      "opacity": 0
+     },
+     {
+      "position": 0.5,
+      "color": "#FFFFFF",
+      "opacity": 0.85
+     },
+     {
+      "position": 1,
+      "color": "#FFFFFF",
+      "opacity": 0
+     }
+    ]
+   }
+  }
+ ],
+ "states": {
+  "default": {}
+ },
+ "stretch": {
+  "mode": "layout"
+ },
+ "layout": {
+  "resize": "fixed",
+  "adaptation": [
+   "reallocate",
+   "relayout",
+   "reflow",
+   "compact",
+   "scroll",
+   "bounded_scale"
+  ],
+  "minimum_scale": 0.85,
+  "preview_bleed": [
+   4,
+   4,
+   4,
+   4
+  ]
+ }
+}

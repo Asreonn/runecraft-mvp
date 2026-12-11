@@ -1,0 +1,87 @@
+{
+ "id": "component.hudv3.gem",
+ "kind": "component",
+ "version": "1.0.0",
+ "size": {
+  "w": 16,
+  "h": 18
+ },
+ "params": {},
+ "layers": [
+  {
+   "type": "polygon",
+   "points": [
+    [
+     8,
+     0
+    ],
+    [
+     15,
+     9
+    ],
+    [
+     8,
+     18
+    ],
+    [
+     1,
+     9
+    ]
+   ],
+   "fill": "@batch_c.palette.stone_500",
+   "stroke": {
+    "color": "@batch_e.palette.ink_900",
+    "width": 1.4
+   }
+  }
+ ],
+ "states": {
+  "default": {},
+  "lit": {
+   "layers": [
+    {
+     "type": "polygon",
+     "points": [
+      [
+       8,
+       0
+      ],
+      [
+       15,
+       9
+      ],
+      [
+       8,
+       18
+      ],
+      [
+       1,
+       9
+      ]
+     ],
+     "fill": "@batch_e.palette.gold_200",
+     "stroke": {
+      "color": "@batch_e.palette.ink_900",
+      "width": 1.4
+     }
+    }
+   ]
+  }
+ },
+ "stretch": {
+  "mode": "layout"
+ },
+ "layout": {
+  "resize": "fixed",
+  "adaptation": [
+   "reallocate"
+  ],
+  "minimum_scale": 0.85,
+  "preview_bleed": [
+   2,
+   2,
+   2,
+   2
+  ]
+ }
+}

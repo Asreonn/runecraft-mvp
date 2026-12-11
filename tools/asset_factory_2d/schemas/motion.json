@@ -1,0 +1,218 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "id",
+    "kind",
+    "version",
+    "duration",
+    "tracks",
+    "reduced_motion"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^motion\\."
+    },
+    "kind": {
+      "const": "motion"
+    },
+    "version": {
+      "type": "string"
+    },
+    "clock": {
+      "type": "string"
+    },
+    "scene": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "object",
+          "required": [
+            "size",
+            "layers"
+          ]
+        }
+      ]
+    },
+    "duration": {
+      "$ref": "#/$defs/time"
+    },
+    "tracks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/track"
+      },
+      "minItems": 1
+    },
+    "reduced_motion": {
+      "type": "object",
+      "required": [
+        "duration"
+      ],
+      "properties": {
+        "duration": {
+          "$ref": "#/$defs/time"
+        },
+        "tracks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/track"
+          }
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "target",
+              "effect"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "target": {
+                "type": "string",
+                "minLength": 1
+              },
+              "effect": {
+                "type": "string",
+                "minLength": 1
+              },
+              "params": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "tracks"
+          ]
+        },
+        {
+          "required": [
+            "actions"
+          ]
+        }
+      ],
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "time": {
+      "oneOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "string",
+          "pattern": "^@"
+        }
+      ]
+    },
+    "easing": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^@"
+        },
+        {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "number"
+          }
+        }
+      ]
+    },
+    "track": {
+      "type": "object",
+      "required": [
+        "target"
+      ],
+      "properties": {
+        "target": {
+          "type": "string",
+          "minLength": 1
+        },
+        "property": {
+          "type": "string",
+          "pattern": "^[a-z_]+(\\.[a-z_]+)*$"
+        },
+        "effect": {
+          "type": "string",
+          "minLength": 1
+        },
+        "start": {
+          "$ref": "#/$defs/time"
+        },
+        "until": {
+          "$ref": "#/$defs/time"
+        },
+        "duration": {
+          "$ref": "#/$defs/time"
+        },
+        "easing": {
+          "$ref": "#/$defs/easing"
+        },
+        "from": {},
+        "to": {},
+        "params": {
+          "type": "object"
+        },
+        "stagger": {
+          "$ref": "#/$defs/time"
+        },
+        "keyframes": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": [
+              "time",
+              "value"
+            ],
+            "properties": {
+              "time": {
+                "type": "number",
+                "minimum": 0
+              },
+              "value": {},
+              "easing": {
+                "$ref": "#/$defs/easing"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "property",
+            "keyframes"
+          ]
+        },
+        {
+          "required": [
+            "property",
+            "from",
+            "to"
+          ]
+        },
+        {
+          "required": [
+            "effect"
+          ]
+        }
+      ],
+      "additionalProperties": false
+    }
+  }
+}

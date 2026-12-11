@@ -1,0 +1,73 @@
+{
+  "id": "motion.craft.drag_drop",
+  "kind": "motion",
+  "version": "1.0.0",
+  "clock": "pointer_hover",
+  "duration": "@motion.craft.drag_preview_total",
+  "tracks": [
+    {
+      "target": "inventory.source_slot",
+      "effect": "hover",
+      "duration": "@motion.craft.hover",
+      "easing": "@motion.craft.smoothstep",
+      "params": {"scale": 1.07, "glow": 0.35}
+    },
+    {
+      "target": "inventory.source_slot",
+      "effect": "ghost",
+      "start": "@motion.craft.hover_end",
+      "until": "@motion.craft.drop_at",
+      "params": {"opacity": 0.28, "beads": false}
+    },
+    {
+      "target": "dragged_rune",
+      "effect": "lift",
+      "start": "@motion.craft.hover_end",
+      "duration": "@motion.craft.drag_lift",
+      "easing": "@motion.craft.smoothstep",
+      "params": {"scale": 1.2, "offset_y": -4, "shadow_offset": [4, 10]}
+    },
+    {
+      "target": "dragged_rune",
+      "effect": "drag_quadratic",
+      "start": "@motion.craft.hover_end",
+      "duration": "@motion.craft.drag_duration",
+      "easing": "@motion.craft.smoothstep",
+      "params": {"source": "inventory.source_slot", "destination": "ability.drop_target", "control_offset": [120, 40]}
+    },
+    {
+      "target": "ability.drop_target",
+      "effect": "pulse",
+      "start": "@motion.craft.hover_end",
+      "until": "@motion.craft.drop_at",
+      "params": {
+        "angular_frequency": "@motion.craft.drop_pulse_rad_s",
+        "state": "drop_target",
+        "other_locked_state": "locked"
+      }
+    },
+    {
+      "target": "ability.drop_target",
+      "effect": "snap",
+      "start": "@motion.craft.drop_at",
+      "duration": "@motion.craft.snap",
+      "easing": "@motion.craft.back_out",
+      "params": {"scale": [0.75, 1], "flash": "@motion.craft.drop_flash"}
+    },
+    {
+      "target": "layer_channel",
+      "effect": "grow",
+      "start": "@motion.craft.drop_at",
+      "duration": "@motion.craft.channel_grow",
+      "easing": "@motion.craft.smoothstep",
+      "params": {"inlay_rise": "@motion.craft.spoke_rise"}
+    }
+  ],
+  "reduced_motion": {
+    "duration": "@motion.duration.reduced",
+    "actions": [
+      {"target": "dragged_rune", "effect": "follow_pointer_without_lift"},
+      {"target": "ability.drop_target", "effect": "seat_donor_on_drop"}
+    ]
+  }
+}

@@ -8,7 +8,7 @@ from run_personas import run_one, WORK
 
 def run_seed(seed, tag, waves, cap):
     checkpoint=WORK/'runs'/f'{tag}-baseline-s{seed}-w10.save.json'
-    common=['--world','classic','--seed',seed,'--checkpoint',checkpoint,'--waves',waves,'--budget-cap',cap]
+    common=['--world','large','--seed',seed,'--checkpoint',checkpoint,'--waves',waves,'--budget-cap',cap]
     baseline=run_one(f'{tag}-baseline-s{seed}',[*common,'--arm','baseline'],'graft_control.gd')
     results=[baseline]
     if not baseline['valid_result'] or baseline.get('result',{}).get('completed',0)<10:

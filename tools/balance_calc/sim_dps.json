@@ -1,0 +1,1555 @@
+{
+  "source_sha256": "cc8a3036adc101ecb8e277c4f567f64f8fd39a0d5feda431ad2d250c3db4f8c1",
+  "scenarios": {
+    "single": [
+      1,
+      0.35
+    ],
+    "crowd": [
+      48,
+      0.35
+    ]
+  },
+  "recipes": {
+    "blood1": {
+      "single": {
+        "damage": 37.631250000000094,
+        "dps": 5.43160307936054,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 259.9875000000006,
+        "dps": 11.12093591791984,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "blood2": {
+      "single": {
+        "damage": 86.17500000000004,
+        "dps": 12.438289861854006,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 638.5500000000015,
+        "dps": 27.313904054570763,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "blood3": {
+      "single": {
+        "damage": 189.67499999999964,
+        "dps": 27.377228077135516,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 2223.2250000000236,
+        "dps": 95.09819801381815,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "blood4": {
+      "single": {
+        "damage": 384.0,
+        "dps": 55.42562584220408,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 4323.000000000002,
+        "dps": 184.9158362350782,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "blood5": {
+      "single": {
+        "damage": 753.400000000001,
+        "dps": 108.74392320186617,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 12905.944999999885,
+        "dps": 552.0503382093231,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "electric1": {
+      "single": {
+        "damage": 42.0,
+        "dps": 6.062177826491071,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 126.0,
+        "dps": 5.389635754249327,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "electric2": {
+      "single": {
+        "damage": 51.0,
+        "dps": 7.361215932167729,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 335.07,
+        "dps": 14.332581366478745,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "electric3": {
+      "single": {
+        "damage": 120.0,
+        "dps": 17.320508075688775,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 940.1932800000003,
+        "dps": 40.216661252325004,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "electric4": {
+      "single": {
+        "damage": 188.0,
+        "dps": 27.135462651912412,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 1801.9375,
+        "dps": 77.07767283271941,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "electric5": {
+      "single": {
+        "damage": 262.0,
+        "dps": 37.81644263192049,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 4709.595645419524,
+        "dps": 201.45242125880952,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "fire1": {
+      "single": {
+        "damage": 40.0,
+        "dps": 5.773502691896258,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 128.0,
+        "dps": 5.475185528126301,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "fire2": {
+      "single": {
+        "damage": 82.6,
+        "dps": 11.922283058765771,
+        "fractions": {
+          "direct": 0.665859564164649,
+          "tick": 0.33414043583535114,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 392.2000000000003,
+        "dps": 16.776310657274504,
+        "fractions": {
+          "direct": 0.4487506374298829,
+          "tick": 0.551249362570117,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "fire3": {
+      "single": {
+        "damage": 168.0,
+        "dps": 24.248711305964285,
+        "fractions": {
+          "direct": 0.6845238095238095,
+          "tick": 0.23214285714285715,
+          "field": 0.08333333333333333
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 1345.5,
+        "dps": 57.55361037573388,
+        "fractions": {
+          "direct": 0.27350427350427353,
+          "tick": 0.22705314009661837,
+          "field": 0.49944258639910816
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "fire4": {
+      "single": {
+        "damage": 362.0,
+        "dps": 52.25019936166113,
+        "fractions": {
+          "direct": 0.6906077348066298,
+          "tick": 0.23204419889502761,
+          "field": 0.07734806629834254
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 4098.0,
+        "dps": 175.2914866739186,
+        "fractions": {
+          "direct": 0.23621278672523183,
+          "tick": 0.345046364080039,
+          "field": 0.41874084919472915
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "fire5": {
+      "single": {
+        "damage": 838.0,
+        "dps": 120.95488139522661,
+        "fractions": {
+          "direct": 0.7100238663484487,
+          "tick": 0.21479713603818615,
+          "field": 0.07517899761336516
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 12908.0,
+        "dps": 552.1382406019866,
+        "fractions": {
+          "direct": 0.4570808800743725,
+          "tick": 0.2347381468856523,
+          "field": 0.3081809730399752
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "golem1": {
+      "single": {
+        "damage": 36.6,
+        "dps": 5.282754963085076,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 109.79999999999997,
+        "dps": 4.69668258584584,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "golem2": {
+      "single": {
+        "damage": 81.6,
+        "dps": 11.777945491468365,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 299.2,
+        "dps": 12.798246171995228,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "golem3": {
+      "single": {
+        "damage": 138.0,
+        "dps": 19.91858428704209,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 1357.0,
+        "dps": 58.04552157552648,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "golem4": {
+      "single": {
+        "damage": 282.0,
+        "dps": 40.70319397786862,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 3196.0,
+        "dps": 136.70853865540357,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "golem5": {
+      "single": {
+        "damage": 765.0,
+        "dps": 110.41823898251593,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 11730.0,
+        "dps": 501.74942378844923,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "hive1": {
+      "single": {
+        "damage": 58.80000000000002,
+        "dps": 8.487048957087502,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 184.7999999999999,
+        "dps": 7.904799106232342,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "hive2": {
+      "single": {
+        "damage": 114.80000000000003,
+        "dps": 16.569952725742265,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 377.1999999999997,
+        "dps": 16.13468735319718,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "hive3": {
+      "single": {
+        "damage": 231.99999999999991,
+        "dps": 33.48631561299828,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 614.8000000000005,
+        "dps": 26.29800048978166,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "hive4": {
+      "single": {
+        "damage": 396.0,
+        "dps": 57.15767664977295,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 1221.0,
+        "dps": 52.22813695189229,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "hive5": {
+      "single": {
+        "damage": 1325.0,
+        "dps": 191.24727666906355,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 4900.0,
+        "dps": 209.59694599858494,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "ice1": {
+      "single": {
+        "damage": 40.0,
+        "dps": 5.773502691896258,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 128.0,
+        "dps": 5.475185528126301,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "ice2": {
+      "single": {
+        "damage": 65.0,
+        "dps": 9.38194187433142,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 208.0,
+        "dps": 8.897176483205238,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "ice3": {
+      "single": {
+        "damage": 135.0,
+        "dps": 19.48557158514987,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 432.0,
+        "dps": 18.478751157426263,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "ice4": {
+      "single": {
+        "damage": 290.0,
+        "dps": 41.85789451624787,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 928.0,
+        "dps": 39.69509507891568,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "ice5": {
+      "single": {
+        "damage": 625.0,
+        "dps": 90.21097956087903,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 2000.0,
+        "dps": 85.54977387697345,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "light1": {
+      "single": {
+        "damage": 38.4,
+        "dps": 5.542562584220407,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 128.00000000000003,
+        "dps": 5.4751855281263015,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "light2": {
+      "single": {
+        "damage": 72.0,
+        "dps": 10.392304845413264,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 240.0,
+        "dps": 10.265972865236813,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "light3": {
+      "single": {
+        "damage": 132.0,
+        "dps": 19.05255888325765,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 664.4000000000001,
+        "dps": 28.41963488193058,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "light4": {
+      "single": {
+        "damage": 198.0,
+        "dps": 28.578838324886476,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 1198.5599999999997,
+        "dps": 51.26826848899263,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "light5": {
+      "single": {
+        "damage": 486.00000000000006,
+        "dps": 70.14805770653955,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 2710.9440000000004,
+        "dps": 115.96032309656897,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "mana1": {
+      "single": {
+        "damage": 25.0,
+        "dps": 3.6084391824351614,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 85.0,
+        "dps": 3.6358653897713715,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "mana2": {
+      "single": {
+        "damage": 55.0,
+        "dps": 7.938566201357355,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 187.0,
+        "dps": 7.998903857497017,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "mana3": {
+      "single": {
+        "damage": 120.0,
+        "dps": 17.320508075688775,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 408.0,
+        "dps": 17.45215387090258,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "mana4": {
+      "single": {
+        "damage": 260.0,
+        "dps": 37.52776749732568,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 884.0,
+        "dps": 37.81300005362226,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "mana5": {
+      "single": {
+        "damage": 575.0,
+        "dps": 82.99410119600871,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 1955.0,
+        "dps": 83.62490396474155,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "meteor1": {
+      "single": {
+        "damage": 34.0,
+        "dps": 4.907477288111819,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 119.0,
+        "dps": 5.09021154567992,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "meteor2": {
+      "single": {
+        "damage": 42.0,
+        "dps": 6.062177826491071,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 331.80000000000007,
+        "dps": 14.192707486189898,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "meteor3": {
+      "single": {
+        "damage": 116.0,
+        "dps": 16.74315780649915,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 1067.2,
+        "dps": 45.64935934075303,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "meteor4": {
+      "single": {
+        "damage": 303.0,
+        "dps": 43.734282891114155,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 4281.0,
+        "dps": 183.11929098366167,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "meteor5": {
+      "single": {
+        "damage": 594.0,
+        "dps": 85.73651497465943,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 11583.0,
+        "dps": 495.4615154084917,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "poison1": {
+      "single": {
+        "damage": 26.0,
+        "dps": 3.7527767497325675,
+        "fractions": {
+          "direct": 0.0,
+          "tick": 1.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 137.79999999999987,
+        "dps": 5.894379420123465,
+        "fractions": {
+          "direct": 0.0,
+          "tick": 1.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "poison2": {
+      "single": {
+        "damage": 61.2,
+        "dps": 8.833459118601276,
+        "fractions": {
+          "direct": 0.0,
+          "tick": 1.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 223.1999999999998,
+        "dps": 9.547354764670228,
+        "fractions": {
+          "direct": 0.0,
+          "tick": 1.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "poison3": {
+      "single": {
+        "damage": 133.0,
+        "dps": 19.19689645055506,
+        "fractions": {
+          "direct": 0.0,
+          "tick": 1.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 518.0,
+        "dps": 22.157391434136123,
+        "fractions": {
+          "direct": 0.0,
+          "tick": 1.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "poison4": {
+      "single": {
+        "damage": 280.0,
+        "dps": 40.414518843273804,
+        "fractions": {
+          "direct": 0.0,
+          "tick": 1.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 1064.0,
+        "dps": 45.512479702549875,
+        "fractions": {
+          "direct": 0.0,
+          "tick": 1.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "poison5": {
+      "single": {
+        "damage": 560.0,
+        "dps": 80.82903768654761,
+        "fractions": {
+          "direct": 0.0,
+          "tick": 1.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 2436.0,
+        "dps": 104.19962458215366,
+        "fractions": {
+          "direct": 0.0,
+          "tick": 1.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "stone1": {
+      "single": {
+        "damage": 46.8,
+        "dps": 6.754998149518621,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 128.70000000000002,
+        "dps": 5.505127948983242,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "stone2": {
+      "single": {
+        "damage": 84.0,
+        "dps": 12.124355652982143,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 231.0,
+        "dps": 9.880998882790433,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "stone3": {
+      "single": {
+        "damage": 160.0,
+        "dps": 23.094010767585033,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 792.0,
+        "dps": 33.87771045528148,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "stone4": {
+      "single": {
+        "damage": 256.0,
+        "dps": 36.950417228136054,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 2086.399999999998,
+        "dps": 89.24552410845861,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "stone5": {
+      "single": {
+        "damage": 540.0,
+        "dps": 77.94228634059948,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 5319.0,
+        "dps": 227.51962362581088,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "volcano1": {
+      "single": {
+        "damage": 50.0,
+        "dps": 7.216878364870323,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 250.0,
+        "dps": 10.69372173462168,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "volcano2": {
+      "single": {
+        "damage": 64.0,
+        "dps": 9.237604307034013,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 460.79999999999995,
+        "dps": 19.71066790125468,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "volcano3": {
+      "single": {
+        "damage": 132.0,
+        "dps": 19.05255888325765,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 1095.5999999999997,
+        "dps": 46.86416612980604,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "volcano4": {
+      "single": {
+        "damage": 204.0,
+        "dps": 29.444863728670917,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 2387.599999999999,
+        "dps": 102.12932005433086,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "volcano5": {
+      "single": {
+        "damage": 320.0,
+        "dps": 46.188021535170066,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 4592.0,
+        "dps": 196.42228082153102,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "water1": {
+      "single": {
+        "damage": 40.0,
+        "dps": 5.773502691896258,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 128.0,
+        "dps": 5.475185528126301,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "water2": {
+      "single": {
+        "damage": 70.0,
+        "dps": 10.103629710818451,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 224.0,
+        "dps": 9.581574674221025,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "water3": {
+      "single": {
+        "damage": 166.6,
+        "dps": 24.046638711747914,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 474.6,
+        "dps": 20.3009613410058,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "water4": {
+      "single": {
+        "damage": 435.2900000000001,
+        "dps": 62.82869966888806,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 1251.4225000000001,
+        "dps": 53.5294559497784,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "water5": {
+      "single": {
+        "damage": 929.7000000000002,
+        "dps": 134.1906363163988,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 2938.6050000000005,
+        "dps": 125.69849663187179,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "wind1": {
+      "single": {
+        "damage": 24.0,
+        "dps": 3.464101615137755,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 76.79999999999998,
+        "dps": 3.2851113168757795,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "wind2": {
+      "single": {
+        "damage": 40.0,
+        "dps": 5.773502691896258,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 128.0,
+        "dps": 5.475185528126301,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "wind3": {
+      "single": {
+        "damage": 80.0,
+        "dps": 11.547005383792516,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 256.0,
+        "dps": 10.950371056252601,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "wind4": {
+      "single": {
+        "damage": 150.0,
+        "dps": 21.65063509461097,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 1497.0,
+        "dps": 64.03400574691462,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    },
+    "wind5": {
+      "single": {
+        "damage": 390.0,
+        "dps": 56.29165124598852,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 6.928203230275509
+      },
+      "crowd": {
+        "damage": 7752.0,
+        "dps": 331.5909235471491,
+        "fractions": {
+          "direct": 1.0,
+          "tick": 0.0,
+          "field": 0.0
+        },
+        "window_s": 23.37820323027551
+      }
+    }
+  }
+}

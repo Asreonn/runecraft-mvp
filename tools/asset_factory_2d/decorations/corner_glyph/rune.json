@@ -1,0 +1,50 @@
+{
+  "id": "decoration.corner_glyph.rune",
+  "kind": "decoration",
+  "version": "1.0.0",
+  "params": {
+    "size": {
+      "type": "number",
+      "default": 16
+    },
+    "color": {
+      "type": "color",
+      "default": "@material.channel.line"
+    }
+  },
+  "size": {
+    "w": "$param.size",
+    "h": "$param.size"
+  },
+  "layers": [
+    {
+      "type": "path",
+      "d": "M0 -7 L0 7 M0 -2 L5 -6 M0 3 L-5 -1",
+      "transform": {
+        "translate": [
+          {
+            "$calc": [
+              "/",
+              "$param.size",
+              2
+            ]
+          },
+          {
+            "$calc": [
+              "/",
+              "$param.size",
+              2
+            ]
+          }
+        ]
+      },
+      "fill": "none",
+      "stroke": {
+        "color": "$param.color",
+        "width": 1.2,
+        "cap": "round"
+      },
+      "glow": "@elevation.glow"
+    }
+  ]
+}

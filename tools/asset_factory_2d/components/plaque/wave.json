@@ -1,0 +1,131 @@
+{
+ "id": "component.plaque.wave",
+ "kind": "component",
+ "version": "1.0.0",
+ "params": {
+  "w": {
+   "type": "number",
+   "default": 440
+  },
+  "h": {
+   "type": "number",
+   "default": 60
+  },
+  "title": {
+   "type": "string",
+   "default": "Wave 12"
+  },
+  "subtitle": {
+   "type": "string",
+   "default": "of 25 \u00b7 boss in 3"
+  },
+  "origin": {
+   "type": "array",
+   "default": [
+    0,
+    0
+   ]
+  }
+ },
+ "size": {
+  "w": "$param.w",
+  "h": "$param.h",
+  "min": [
+   32,
+   24
+  ],
+  "max": [
+   4096,
+   4096
+  ]
+ },
+ "layers": [
+  {
+   "ref": "primitive.material.lightstone",
+   "params": {
+    "w": "$param.w",
+    "h": "$param.h",
+    "corner": "@plaque.corner",
+    "origin_x": {
+     "$at": [
+      "$param.origin",
+      0
+     ]
+    },
+    "origin_y": {
+     "$at": [
+      "$param.origin",
+      1
+     ]
+    },
+    "drop_shadow": true
+   },
+   "variant": {
+    "surface": "reference_c"
+   }
+  },
+  {
+   "type": "text",
+   "text": "$param.title",
+   "x": 22,
+   "y": 41,
+   "typography": "@batch_d.type.heading",
+   "fill": "@plaque.text",
+   "align": "left",
+   "content": true
+  },
+  {
+   "type": "text",
+   "text": "$param.subtitle",
+   "x": {
+    "$calc": [
+     "+",
+     36,
+     {
+      "$text_width": [
+       "$param.title",
+       "@batch_d.type.heading"
+      ]
+     }
+    ]
+   },
+   "y": 38,
+   "typography": "@batch_d.type.tower_subline",
+   "fill": "@material.lightstone.subtext",
+   "align": "left",
+   "content": true
+  }
+ ],
+ "layout": {
+  "resize": "reflow",
+  "adaptation": [
+   "reallocate",
+   "relayout",
+   "reflow",
+   "compact",
+   "scroll",
+   "bounded_scale"
+  ],
+  "minimum_scale": 0.85
+ },
+ "stretch": {
+  "mode": "nine_slice",
+  "margins": [
+   12,
+   12,
+   12,
+   12
+  ],
+  "content_margins": [
+   12,
+   12,
+   12,
+   12
+  ],
+  "center": "tile",
+  "edges": "tile"
+ },
+ "states": {
+  "default": {}
+ }
+}

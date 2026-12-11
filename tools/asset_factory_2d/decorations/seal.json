@@ -1,0 +1,283 @@
+{
+  "id": "decoration.seal",
+  "kind": "decoration",
+  "version": "1.0.0",
+  "size": {"w": {"$calc": ["*", "@craft.altar.radius", 2]}, "h": {"$calc": ["*", "@craft.altar.radius", 2]}},
+  "params": {"host_family": {"type": "string", "default": "fire"}, "charged": {"type": "boolean", "default": false}},
+  "layers": [
+    {
+      "type": "group",
+      "layers": [
+        {
+          "type": "circle",
+          "r": {"$calc": ["-", "@craft.altar.lip_inner", "@craft.geometry.seal_inset"]},
+          "fill": "none",
+          "stroke_pair": {
+            "groove": {
+              "color": "@craft.geometry.ink",
+              "width": {"$calc": ["+", "@craft.altar.seal_line", "@craft.altar.seal_groove"]}
+            },
+            "inlay": {
+              "color": {
+                "$at": [
+                  {
+                    "blood": "@color.element.blood",
+                    "electric": "@color.element.electric",
+                    "fire": "@color.element.fire",
+                    "golem": "@color.element.golem",
+                    "hive": "@color.element.hive",
+                    "ice": "@color.element.ice",
+                    "light": "@color.element.light",
+                    "mana": "@color.element.mana",
+                    "meteor": "@color.element.meteor",
+                    "poison": "@color.element.poison",
+                    "stone": "@color.element.stone",
+                    "volcano": "@color.element.volcano",
+                    "water": "@color.element.water",
+                    "wind": "@color.element.wind"
+                  },
+                  "$param.host_family"
+                ]
+              },
+              "width": "@craft.altar.seal_line"
+            },
+            "opacity": {
+              "$if": ["$param.charged", "@craft.altar.seal_charged_opacity", "@craft.altar.seal_rest_opacity"]
+            }
+          }
+        },
+        {
+          "type": "circle",
+          "r": "@craft.geometry.seal_inner",
+          "fill": "none",
+          "stroke_pair": {
+            "groove": {
+              "color": "@craft.geometry.ink",
+              "width": {"$calc": ["+", "@craft.altar.seal_line", "@craft.altar.seal_groove"]}
+            },
+            "inlay": {
+              "color": {
+                "$at": [
+                  {
+                    "blood": "@color.element.blood",
+                    "electric": "@color.element.electric",
+                    "fire": "@color.element.fire",
+                    "golem": "@color.element.golem",
+                    "hive": "@color.element.hive",
+                    "ice": "@color.element.ice",
+                    "light": "@color.element.light",
+                    "mana": "@color.element.mana",
+                    "meteor": "@color.element.meteor",
+                    "poison": "@color.element.poison",
+                    "stone": "@color.element.stone",
+                    "volcano": "@color.element.volcano",
+                    "water": "@color.element.water",
+                    "wind": "@color.element.wind"
+                  },
+                  "$param.host_family"
+                ]
+              },
+              "width": "@craft.altar.seal_line"
+            },
+            "opacity": {
+              "$if": ["$param.charged", "@craft.altar.seal_charged_opacity", "@craft.altar.seal_rest_opacity"]
+            }
+          }
+        },
+        {
+          "type": "polygon",
+          "points": [
+            {
+              "$polar": [
+                {
+                  "$calc": ["+", "@craft.slot.ability_angles", {"$calc": ["*", "@craft.slot.angle_step", 0]}]
+                },
+                "@craft.slot.ability_orbit"
+              ]
+            },
+            {
+              "$polar": [
+                {
+                  "$calc": ["+", "@craft.slot.ability_angles", {"$calc": ["*", "@craft.slot.angle_step", 2]}]
+                },
+                "@craft.slot.ability_orbit"
+              ]
+            },
+            {
+              "$polar": [
+                {
+                  "$calc": ["+", "@craft.slot.ability_angles", {"$calc": ["*", "@craft.slot.angle_step", 4]}]
+                },
+                "@craft.slot.ability_orbit"
+              ]
+            },
+            {
+              "$polar": [
+                {
+                  "$calc": ["+", "@craft.slot.ability_angles", {"$calc": ["*", "@craft.slot.angle_step", 1]}]
+                },
+                "@craft.slot.ability_orbit"
+              ]
+            },
+            {
+              "$polar": [
+                {
+                  "$calc": ["+", "@craft.slot.ability_angles", {"$calc": ["*", "@craft.slot.angle_step", 3]}]
+                },
+                "@craft.slot.ability_orbit"
+              ]
+            }
+          ],
+          "fill": "none",
+          "stroke_pair": {
+            "groove": {
+              "color": "@craft.geometry.ink",
+              "width": {"$calc": ["+", "@craft.geometry.seal_tick_width", "@craft.altar.seal_groove"]}
+            },
+            "inlay": {
+              "color": {
+                "$at": [
+                  {
+                    "blood": "@color.element.blood",
+                    "electric": "@color.element.electric",
+                    "fire": "@color.element.fire",
+                    "golem": "@color.element.golem",
+                    "hive": "@color.element.hive",
+                    "ice": "@color.element.ice",
+                    "light": "@color.element.light",
+                    "mana": "@color.element.mana",
+                    "meteor": "@color.element.meteor",
+                    "poison": "@color.element.poison",
+                    "stone": "@color.element.stone",
+                    "volcano": "@color.element.volcano",
+                    "water": "@color.element.water",
+                    "wind": "@color.element.wind"
+                  },
+                  "$param.host_family"
+                ]
+              },
+              "width": "@craft.geometry.seal_tick_width"
+            },
+            "opacity": {
+              "$if": ["$param.charged", "@craft.altar.seal_charged_opacity", "@craft.altar.seal_rest_opacity"]
+            }
+          }
+        },
+        {
+          "type": "each",
+          "items": {"$range": ["@craft.geometry.seal_ticks"]},
+          "template": {
+            "type": "line",
+            "x1": {
+              "$at": [
+                {
+                  "$polar": [
+                    {"$calc": ["*", "$index", {"$calc": ["/", 360, "@craft.geometry.seal_ticks"]}]},
+                    {"$calc": ["-", "@craft.altar.lip_inner", "@craft.geometry.seal_inset"]}
+                  ]
+                },
+                0
+              ]
+            },
+            "y1": {
+              "$at": [
+                {
+                  "$polar": [
+                    {"$calc": ["*", "$index", {"$calc": ["/", 360, "@craft.geometry.seal_ticks"]}]},
+                    {"$calc": ["-", "@craft.altar.lip_inner", "@craft.geometry.seal_inset"]}
+                  ]
+                },
+                1
+              ]
+            },
+            "x2": {
+              "$at": [
+                {
+                  "$polar": [
+                    {"$calc": ["*", "$index", {"$calc": ["/", 360, "@craft.geometry.seal_ticks"]}]},
+                    {
+                      "$calc": [
+                        "-",
+                        {"$calc": ["-", "@craft.altar.lip_inner", "@craft.geometry.seal_inset"]},
+                        {
+                          "$if": [
+                            {"$eq": [{"$calc": ["%", "$index", "@craft.geometry.seal_tick_major"]}, 0]},
+                            "@craft.geometry.seal_tick_long",
+                            "@craft.geometry.seal_tick_short"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                0
+              ]
+            },
+            "y2": {
+              "$at": [
+                {
+                  "$polar": [
+                    {"$calc": ["*", "$index", {"$calc": ["/", 360, "@craft.geometry.seal_ticks"]}]},
+                    {
+                      "$calc": [
+                        "-",
+                        {"$calc": ["-", "@craft.altar.lip_inner", "@craft.geometry.seal_inset"]},
+                        {
+                          "$if": [
+                            {"$eq": [{"$calc": ["%", "$index", "@craft.geometry.seal_tick_major"]}, 0]},
+                            "@craft.geometry.seal_tick_long",
+                            "@craft.geometry.seal_tick_short"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                1
+              ]
+            },
+            "stroke_pair": {
+              "groove": {
+                "color": "@craft.geometry.ink",
+                "width": {"$calc": ["+", "@craft.geometry.seal_tick_width", "@craft.altar.seal_groove"]}
+              },
+              "inlay": {
+                "color": {
+                  "$at": [
+                    {
+                      "blood": "@color.element.blood",
+                      "electric": "@color.element.electric",
+                      "fire": "@color.element.fire",
+                      "golem": "@color.element.golem",
+                      "hive": "@color.element.hive",
+                      "ice": "@color.element.ice",
+                      "light": "@color.element.light",
+                      "mana": "@color.element.mana",
+                      "meteor": "@color.element.meteor",
+                      "poison": "@color.element.poison",
+                      "stone": "@color.element.stone",
+                      "volcano": "@color.element.volcano",
+                      "water": "@color.element.water",
+                      "wind": "@color.element.wind"
+                    },
+                    "$param.host_family"
+                  ]
+                },
+                "width": "@craft.geometry.seal_tick_width"
+              },
+              "opacity": {
+                "$if": ["$param.charged", "@craft.altar.seal_charged_opacity", "@craft.altar.seal_rest_opacity"]
+              }
+            }
+          }
+        }
+      ],
+      "transform": {
+        "translate": [
+          {"$calc": ["/", {"$calc": ["*", "@craft.altar.radius", 2]}, 2]},
+          {"$calc": ["/", {"$calc": ["*", "@craft.altar.radius", 2]}, 2]}
+        ]
+      }
+    }
+  ]
+}

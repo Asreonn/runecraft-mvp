@@ -1,0 +1,154 @@
+{
+ "id": "component.bar.health",
+ "kind": "component",
+ "version": "1.0.0",
+ "params": {
+  "w": {
+   "type": "number",
+   "default": 320
+  },
+  "h": {
+   "type": "number",
+   "default": 32
+  },
+  "fraction": {
+   "type": "number",
+   "default": 0.7
+  },
+  "label": {
+   "type": "string",
+   "default": "70 / 100"
+  }
+ },
+ "size": {
+  "w": "$param.w",
+  "h": "$param.h",
+  "min": [
+   32,
+   24
+  ],
+  "max": [
+   4096,
+   4096
+  ]
+ },
+ "layers": [
+  {
+   "type": "rect",
+   "x": 0,
+   "y": 0,
+   "w": "$param.w",
+   "h": "$param.h",
+   "fill": "@bar.track",
+   "corner": {
+    "chamfer": 6
+   },
+   "stroke": {
+    "color": "@color.ink.900",
+    "width": "@border.outline"
+   }
+  },
+  {
+   "type": "rect",
+   "x": 4,
+   "y": 4,
+   "w": {
+    "$calc": [
+     "*",
+     {
+      "$calc": [
+       "-",
+       "$param.w",
+       8
+      ]
+     },
+     "$param.fraction"
+    ]
+   },
+   "h": {
+    "$calc": [
+     "-",
+     "$param.h",
+     8
+    ]
+   },
+   "fill": "@bar.health",
+   "corner": {
+    "chamfer": 4
+   },
+   "content": true
+  },
+  {
+   "type": "text",
+   "text": "$param.label",
+   "x": {
+    "$calc": [
+     "/",
+     "$param.w",
+     2
+    ]
+   },
+   "y": {
+    "$calc": [
+     "+",
+     {
+      "$calc": [
+       "/",
+       "$param.h",
+       2
+      ]
+     },
+     7
+    ]
+   },
+   "typography": "@type.number",
+   "fill": "@color.text.primary",
+   "align": "center",
+   "content": true
+  }
+ ],
+ "layout": {
+  "resize": "reflow",
+  "adaptation": [
+   "reallocate",
+   "relayout",
+   "reflow",
+   "compact",
+   "scroll",
+   "bounded_scale"
+  ],
+  "minimum_scale": 0.85
+ },
+ "stretch": {
+  "mode": "nine_slice",
+  "margins": [
+   8,
+   8,
+   8,
+   8
+  ],
+  "content_margins": [
+   8,
+   8,
+   8,
+   8
+  ],
+  "center": "tile",
+  "edges": "tile"
+ },
+ "states": {
+  "default": {}
+ },
+ "exceptions": [
+  {
+   "rule": "R_LAYER",
+   "path": "/layers/0/stroke/color",
+   "reason": "F2 canonical component geometry uses shared palette, outline and corner tokens; no literal artwork colors."
+  },
+  {
+   "rule": "R_LAYER",
+   "path": "/layers/0/stroke/width",
+   "reason": "F2 canonical component geometry uses shared palette, outline and corner tokens; no literal artwork colors."
+  }
+ ]
+}

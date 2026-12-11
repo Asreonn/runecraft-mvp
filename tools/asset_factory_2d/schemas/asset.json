@@ -1,0 +1,495 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "id",
+    "kind",
+    "version"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^(?:[a-z0-9_]+(?:\\.[a-z0-9_]+){2,}|decoration\\.[a-z0-9_]+|component\\.(?:toast|scrollbar))$"
+    },
+    "kind": {
+      "enum": [
+        "primitive",
+        "component",
+        "icon",
+        "decoration",
+        "effect",
+        "animation",
+        "pattern",
+        "screen",
+        "sheet"
+      ]
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)(?:-[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$"
+    },
+    "extends": {
+      "type": "string",
+      "pattern": "^(?:[a-z0-9_]+(?:\\.[a-z0-9_]+){2,}|decoration\\.[a-z0-9_]+|component\\.(?:toast|scrollbar))$"
+    },
+    "requires": {
+      "type": "object",
+      "patternProperties": {
+        "^(?:[a-z0-9_]+(?:\\.[a-z0-9_]+){2,}|decoration\\.[a-z0-9_]+|component\\.(?:toast|scrollbar))$": {
+          "type": "string",
+          "pattern": "^\\^?(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)(?:-[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "size": {
+      "$ref": "#/$defs/size"
+    },
+    "params": {
+      "type": "object",
+      "patternProperties": {
+        "^[a-z0-9_]+$": {
+          "$ref": "#/$defs/param"
+        }
+      },
+      "additionalProperties": false
+    },
+    "layers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/layer"
+      }
+    },
+    "layout": {
+      "type": "object"
+    },
+    "stretch": {
+      "$ref": "#/$defs/stretch"
+    },
+    "exceptions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/exception"
+      }
+    },
+    "variants": {
+      "type": "object",
+      "patternProperties": {
+        "^[a-z0-9_]+$": {
+          "type": "object",
+          "patternProperties": {
+            "^[a-z0-9_]+$": {
+              "$ref": "#/$defs/overrides"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "states": {
+      "type": "object",
+      "patternProperties": {
+        "^[a-z0-9_]+$": {
+          "$ref": "#/$defs/overrides"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "layer": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "ref": {
+          "type": "string",
+          "pattern": "^(?:[a-z0-9_]+(?:\\.[a-z0-9_]+){2,}|decoration\\.[a-z0-9_]+|component\\.(?:toast|scrollbar))$"
+        },
+        "$insert": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "$replace": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "text": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 4096
+            },
+            {
+              "$ref": "#/$defs/concat"
+            },
+            {
+              "$ref": "#/$defs/at"
+            }
+          ]
+        },
+        "layers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/layer"
+          }
+        },
+        "layer": {
+          "$ref": "#/$defs/layer"
+        },
+        "template": {
+          "$ref": "#/$defs/layer"
+        },
+        "clip": {
+          "$ref": "#/$defs/layer"
+        },
+        "mask": {
+          "$ref": "#/$defs/layer"
+        },
+        "content": {
+          "type": "boolean"
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "required": [
+            "ref"
+          ]
+        },
+        {
+          "required": [
+            "$insert"
+          ]
+        },
+        {
+          "required": [
+            "$replace"
+          ]
+        }
+      ]
+    },
+    "size": {
+      "type": "object",
+      "properties": {
+        "w": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "string",
+              "pattern": "^(?:@|\\$param\\.|\\$data\\.)[a-z0-9_]+(?:\\.[a-z0-9_]+)*$"
+            },
+            {
+              "$ref": "#/$defs/calc"
+            }
+          ]
+        },
+        "h": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "string",
+              "pattern": "^(?:@|\\$param\\.|\\$data\\.)[a-z0-9_]+(?:\\.[a-z0-9_]+)*$"
+            },
+            {
+              "$ref": "#/$defs/calc"
+            }
+          ]
+        },
+        "min": {
+          "anyOf": [
+            {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^(?:@|\\$param\\.|\\$data\\.)[a-z0-9_]+(?:\\.[a-z0-9_]+)*$"
+                  },
+                  {
+                    "$ref": "#/$defs/calc"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "string",
+              "pattern": "^(?:@|\\$param\\.|\\$data\\.)[a-z0-9_]+(?:\\.[a-z0-9_]+)*$"
+            }
+          ]
+        },
+        "max": {
+          "anyOf": [
+            {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^(?:@|\\$param\\.|\\$data\\.)[a-z0-9_]+(?:\\.[a-z0-9_]+)*$"
+                  },
+                  {
+                    "$ref": "#/$defs/calc"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "string",
+              "pattern": "^(?:@|\\$param\\.|\\$data\\.)[a-z0-9_]+(?:\\.[a-z0-9_]+)*$"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "param": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "default": true
+      }
+    },
+    "stretch": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": ["nine_slice", "layout"]
+        },
+        "margins": {
+          "anyOf": [
+            {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "left",
+                "top",
+                "right",
+                "bottom"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "left": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "top": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "right": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "bottom": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            },
+            {
+              "type": "string",
+              "pattern": "^(?:@|\\$param\\.|\\$data\\.)[a-z0-9_]+(?:\\.[a-z0-9_]+)*$"
+            }
+          ]
+        },
+        "content_margins": {
+          "anyOf": [
+            {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "left",
+                "top",
+                "right",
+                "bottom"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "left": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "top": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "right": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "bottom": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            },
+            {
+              "type": "string",
+              "pattern": "^(?:@|\\$param\\.|\\$data\\.)[a-z0-9_]+(?:\\.[a-z0-9_]+)*$"
+            }
+          ]
+        },
+        "center": {
+          "enum": [
+            "stretch",
+            "tile"
+          ]
+        },
+        "edges": {
+          "enum": [
+            "stretch",
+            "tile"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "exception": {
+      "type": "object",
+      "required": [
+        "rule",
+        "path",
+        "reason"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "class": {"const": "decoration_inlay"},
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "overrides": {
+      "type": "object",
+      "properties": {
+        "size": {
+          "$ref": "#/$defs/size"
+        },
+        "params": {
+          "type": "object",
+          "patternProperties": {
+            "^[a-z0-9_]+$": {
+              "$ref": "#/$defs/param"
+            }
+          },
+          "additionalProperties": false
+        },
+        "layers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/layer"
+          }
+        },
+        "layout": {
+          "type": "object"
+        },
+        "stretch": {
+          "$ref": "#/$defs/stretch"
+        },
+        "exceptions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/exception"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "calc": {
+      "type": "object",
+      "required": [
+        "$calc"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "$calc": {
+          "type": "array",
+          "minItems": 2
+        }
+      }
+    },
+    "at": {
+      "type": "object",
+      "required": ["$at"],
+      "additionalProperties": false,
+      "properties": {
+        "$at": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 3
+        }
+      }
+    },
+    "concat": {
+      "type": "object",
+      "required": [
+        "$concat"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "$concat": {
+          "type": "array",
+          "minItems": 1
+        }
+      }
+    }
+  }
+}

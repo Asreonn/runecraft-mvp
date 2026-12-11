@@ -50,7 +50,7 @@ geçmez. Rarity nedeniyle hiç pasif yuvası olmayan kuleye paket zorla takılma
 
 ## Çalıştırma ve kayıtlar
 
-Bu görev paketinde oyun `repo/`, ham çıktı oyun kopyasının kardeşi `runs/` içindedir.
+Ham çıktılar ve makbuzlar oyunun `tests/artifacts/persona/runs/` dizinindedir.
 Araçlar kökü kendi dosyalarından bulur; klasörün staging adını kodlamaz. Bütün XDG
 verileri de bu görev klasöründe kalır. Görev kökünden:
 

@@ -1,0 +1,45 @@
+{
+  "id": "component.coach.pointer",
+  "kind": "component",
+  "version": "2.0.0",
+  "size": {
+    "w": 44,
+    "h": 56
+  },
+  "layers": [
+    {
+      "type": "polygon",
+      "points": [[22, 55], [1, 29], [7, 21], [16, 27], [12, 1], [32, 1], [28, 27], [37, 21], [43, 29]],
+      "fill": {
+        "type": "linear",
+        "from": [0, 0],
+        "to": [0, 1],
+        "stops": [
+          {"position": 0.0, "color": "@material.goldmetal.top"},
+          {"position": 0.5, "color": "@material.goldmetal.mid"},
+          {"position": 1.0, "color": "@material.goldmetal.bottom"}
+        ]
+      },
+      "stroke": {"color": "@batch_e.palette.ink_900", "width": 1}
+    },
+    {
+      "type": "polygon",
+      "points": [[13.5, 2.5], [30.5, 2.5], [30, 5], [16.5, 5], [19, 31], [16, 28]],
+      "fill": "@material.lightstone.top"
+    },
+    {
+      "type": "path",
+      "d": "M2.5 29 L7 23 L16 29 M37 23 L41.5 29",
+      "fill": "none",
+      "stroke": {"color": "@material.lightstone.top", "width": 1, "join": "round", "cap": "round"}
+    },
+    {
+      "ref": "decoration.keystone.banner_gem",
+      "params": {"radius": 5, "glow": 0},
+      "transform": {"translate": [22, 12]}
+    }
+  ],
+  "states": {
+    "default": {}
+  }
+}

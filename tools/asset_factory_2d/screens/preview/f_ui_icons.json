@@ -1,0 +1,1189 @@
+{
+  "id": "screen.preview.f_ui_icons",
+  "kind": "screen",
+  "version": "1.0.0",
+  "size": {"w": 1500, "h": 560},
+  "params": {},
+  "layers": [
+    {"type": "rect", "x": 0, "y": 0, "w": 1500, "h": 560, "fill": "@batch_c.palette.night_900"},
+    {
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 1500,
+      "h": 560,
+      "fill": {
+        "type": "speckle",
+        "base": "@batch_c.palette.night_700",
+        "colors": ["@batch_c.palette.night_450", "@batch_c.palette.night_900", "@batch_c.palette.night_400"],
+        "tile": "@batch_c.sheet.granite_tile",
+        "count": "@batch_c.sheet.granite_speck_count",
+        "size": "@batch_c.sheet.granite_speck",
+        "seed": "@batch_c.sheet.granite_seed",
+        "opacity": "@batch_c.sheet.granite_speck_alpha"
+      },
+      "opacity": 0.5
+    },
+    {
+      "type": "text",
+      "text": "UI icons · ink glyphs on the lightstone icon button",
+      "x": 40,
+      "y": 70,
+      "typography": "@batch_d.type.icon_sheet_title",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "ref": "primitive.material.lightstone",
+      "params": {
+        "w": 48,
+        "h": 48,
+        "corner": 9,
+        "drop_shadow": true,
+        "origin_x": {"$calc": ["+", {"$at": [[0, 0], 0]}, 60]},
+        "origin_y": {"$calc": ["+", {"$at": [[0, 0], 1]}, 130]}
+      },
+      "transform": {"translate": [60, 130]},
+      "variant": {"surface": "reference_c"}
+    },
+    {
+      "ref": "icon.ui.pause",
+      "params": {"scale": 1.15},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 84, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 154, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "pause",
+      "x": 84,
+      "y": 206,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_100",
+      "align": "middle"
+    },
+    {
+      "ref": "primitive.material.lightstone",
+      "params": {
+        "w": 48,
+        "h": 48,
+        "corner": 9,
+        "drop_shadow": true,
+        "origin_x": {"$calc": ["+", {"$at": [[0, 0], 0]}, 178]},
+        "origin_y": {"$calc": ["+", {"$at": [[0, 0], 1]}, 130]}
+      },
+      "transform": {"translate": [178, 130]},
+      "variant": {"surface": "reference_c"}
+    },
+    {
+      "ref": "icon.ui.play",
+      "params": {"scale": 1.15},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 202, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 154, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "play",
+      "x": 202,
+      "y": 206,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_100",
+      "align": "middle"
+    },
+    {
+      "ref": "primitive.material.lightstone",
+      "params": {
+        "w": 48,
+        "h": 48,
+        "corner": 9,
+        "drop_shadow": true,
+        "origin_x": {"$calc": ["+", {"$at": [[0, 0], 0]}, 296]},
+        "origin_y": {"$calc": ["+", {"$at": [[0, 0], 1]}, 130]}
+      },
+      "transform": {"translate": [296, 130]},
+      "variant": {"surface": "reference_c"}
+    },
+    {
+      "ref": "icon.ui.menu",
+      "params": {"scale": 1.15},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 320, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 154, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "menu",
+      "x": 320,
+      "y": 206,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_100",
+      "align": "middle"
+    },
+    {
+      "ref": "primitive.material.lightstone",
+      "params": {
+        "w": 48,
+        "h": 48,
+        "corner": 9,
+        "drop_shadow": true,
+        "origin_x": {"$calc": ["+", {"$at": [[0, 0], 0]}, 414]},
+        "origin_y": {"$calc": ["+", {"$at": [[0, 0], 1]}, 130]}
+      },
+      "transform": {"translate": [414, 130]},
+      "variant": {"surface": "reference_c"}
+    },
+    {
+      "ref": "icon.ui.cross",
+      "params": {"scale": 1.15},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 438, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 154, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "cross",
+      "x": 438,
+      "y": 206,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_100",
+      "align": "middle"
+    },
+    {
+      "ref": "primitive.material.lightstone",
+      "params": {
+        "w": 48,
+        "h": 48,
+        "corner": 9,
+        "drop_shadow": true,
+        "origin_x": {"$calc": ["+", {"$at": [[0, 0], 0]}, 532]},
+        "origin_y": {"$calc": ["+", {"$at": [[0, 0], 1]}, 130]}
+      },
+      "transform": {"translate": [532, 130]},
+      "variant": {"surface": "reference_c"}
+    },
+    {
+      "ref": "icon.ui.expand",
+      "params": {"scale": 1.15},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 556, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 154, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "expand",
+      "x": 556,
+      "y": 206,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_100",
+      "align": "middle"
+    },
+    {
+      "ref": "primitive.material.lightstone",
+      "params": {
+        "w": 48,
+        "h": 48,
+        "corner": 9,
+        "drop_shadow": true,
+        "origin_x": {"$calc": ["+", {"$at": [[0, 0], 0]}, 650]},
+        "origin_y": {"$calc": ["+", {"$at": [[0, 0], 1]}, 130]}
+      },
+      "transform": {"translate": [650, 130]},
+      "variant": {"surface": "reference_c"}
+    },
+    {
+      "ref": "icon.ui.collapse",
+      "params": {"scale": 1.15},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 674, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 154, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "collapse",
+      "x": 674,
+      "y": 206,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_100",
+      "align": "middle"
+    },
+    {
+      "ref": "primitive.material.lightstone",
+      "params": {
+        "w": 48,
+        "h": 48,
+        "corner": 9,
+        "drop_shadow": true,
+        "origin_x": {"$calc": ["+", {"$at": [[0, 0], 0]}, 768]},
+        "origin_y": {"$calc": ["+", {"$at": [[0, 0], 1]}, 130]}
+      },
+      "transform": {"translate": [768, 130]},
+      "variant": {"surface": "reference_c"}
+    },
+    {
+      "ref": "icon.ui.plus",
+      "params": {"scale": 1.15},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 792, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 154, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "plus",
+      "x": 792,
+      "y": 206,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_100",
+      "align": "middle"
+    },
+    {
+      "ref": "primitive.material.lightstone",
+      "params": {
+        "w": 48,
+        "h": 48,
+        "corner": 9,
+        "drop_shadow": true,
+        "origin_x": {"$calc": ["+", {"$at": [[0, 0], 0]}, 886]},
+        "origin_y": {"$calc": ["+", {"$at": [[0, 0], 1]}, 130]}
+      },
+      "transform": {"translate": [886, 130]},
+      "variant": {"surface": "reference_c"}
+    },
+    {
+      "ref": "icon.ui.minus",
+      "params": {"scale": 1.15},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 910, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 154, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "minus",
+      "x": 910,
+      "y": 206,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_100",
+      "align": "middle"
+    },
+    {
+      "ref": "primitive.material.lightstone",
+      "params": {
+        "w": 48,
+        "h": 48,
+        "corner": 9,
+        "drop_shadow": true,
+        "origin_x": {"$calc": ["+", {"$at": [[0, 0], 0]}, 1004]},
+        "origin_y": {"$calc": ["+", {"$at": [[0, 0], 1]}, 130]}
+      },
+      "transform": {"translate": [1004, 130]},
+      "variant": {"surface": "reference_c"}
+    },
+    {
+      "ref": "icon.ui.fit",
+      "params": {"scale": 1.15},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1028, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 154, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "fit",
+      "x": 1028,
+      "y": 206,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_100",
+      "align": "middle"
+    },
+    {
+      "ref": "primitive.material.lightstone",
+      "params": {
+        "w": 48,
+        "h": 48,
+        "corner": 9,
+        "drop_shadow": true,
+        "origin_x": {"$calc": ["+", {"$at": [[0, 0], 0]}, 1122]},
+        "origin_y": {"$calc": ["+", {"$at": [[0, 0], 1]}, 130]}
+      },
+      "transform": {"translate": [1122, 130]},
+      "variant": {"surface": "reference_c"}
+    },
+    {
+      "ref": "icon.ui.check",
+      "params": {"scale": 1.15},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1146, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 154, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "check",
+      "x": 1146,
+      "y": 206,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_100",
+      "align": "middle"
+    },
+    {
+      "ref": "primitive.material.lightstone",
+      "params": {
+        "w": 48,
+        "h": 48,
+        "corner": 9,
+        "drop_shadow": true,
+        "origin_x": {"$calc": ["+", {"$at": [[0, 0], 0]}, 1240]},
+        "origin_y": {"$calc": ["+", {"$at": [[0, 0], 1]}, 130]}
+      },
+      "transform": {"translate": [1240, 130]},
+      "variant": {"surface": "reference_c"}
+    },
+    {
+      "ref": "icon.ui.info",
+      "params": {"scale": 1.15},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1264, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 154, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "info",
+      "x": 1264,
+      "y": 206,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_100",
+      "align": "middle"
+    },
+    {
+      "ref": "primitive.material.lightstone",
+      "params": {
+        "w": 48,
+        "h": 48,
+        "corner": 9,
+        "drop_shadow": true,
+        "origin_x": {"$calc": ["+", {"$at": [[0, 0], 0]}, 1358]},
+        "origin_y": {"$calc": ["+", {"$at": [[0, 0], 1]}, 130]}
+      },
+      "transform": {"translate": [1358, 130]},
+      "variant": {"surface": "reference_c"}
+    },
+    {
+      "ref": "icon.ui.warn",
+      "params": {"scale": 1.15},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1382, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 154, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "warn",
+      "x": 1382,
+      "y": 206,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_100",
+      "align": "middle"
+    },
+    {
+      "ref": "primitive.material.lightstone",
+      "params": {
+        "w": 48,
+        "h": 48,
+        "corner": 9,
+        "drop_shadow": true,
+        "origin_x": {"$calc": ["+", {"$at": [[0, 0], 0]}, 60]},
+        "origin_y": {"$calc": ["+", {"$at": [[0, 0], 1]}, 270]}
+      },
+      "transform": {"translate": [60, 270]},
+      "variant": {"surface": "reference_c"}
+    },
+    {
+      "ref": "icon.ui.help",
+      "params": {"scale": 1.15},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 84, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 294, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "help",
+      "x": 84,
+      "y": 346,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_100",
+      "align": "middle"
+    },
+    {
+      "ref": "primitive.material.lightstone",
+      "params": {
+        "w": 48,
+        "h": 48,
+        "corner": 9,
+        "drop_shadow": true,
+        "origin_x": {"$calc": ["+", {"$at": [[0, 0], 0]}, 178]},
+        "origin_y": {"$calc": ["+", {"$at": [[0, 0], 1]}, 270]}
+      },
+      "transform": {"translate": [178, 270]},
+      "variant": {"surface": "reference_c"}
+    },
+    {
+      "ref": "icon.ui.trash",
+      "params": {"scale": 1.15},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 202, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 294, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "trash",
+      "x": 202,
+      "y": 346,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_100",
+      "align": "middle"
+    },
+    {
+      "ref": "primitive.material.lightstone",
+      "params": {
+        "w": 48,
+        "h": 48,
+        "corner": 9,
+        "drop_shadow": true,
+        "origin_x": {"$calc": ["+", {"$at": [[0, 0], 0]}, 296]},
+        "origin_y": {"$calc": ["+", {"$at": [[0, 0], 1]}, 270]}
+      },
+      "transform": {"translate": [296, 270]},
+      "variant": {"surface": "reference_c"}
+    },
+    {
+      "ref": "icon.ui.refresh",
+      "params": {"scale": 1.15},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 320, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 294, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "refresh",
+      "x": 320,
+      "y": 346,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_100",
+      "align": "middle"
+    },
+    {
+      "ref": "primitive.material.lightstone",
+      "params": {
+        "w": 48,
+        "h": 48,
+        "corner": 9,
+        "drop_shadow": true,
+        "origin_x": {"$calc": ["+", {"$at": [[0, 0], 0]}, 414]},
+        "origin_y": {"$calc": ["+", {"$at": [[0, 0], 1]}, 270]}
+      },
+      "transform": {"translate": [414, 270]},
+      "variant": {"surface": "reference_c"}
+    },
+    {
+      "ref": "icon.ui.sort",
+      "params": {"scale": 1.15},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 438, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 294, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "sort",
+      "x": 438,
+      "y": 346,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_100",
+      "align": "middle"
+    },
+    {
+      "ref": "primitive.material.lightstone",
+      "params": {
+        "w": 48,
+        "h": 48,
+        "corner": 9,
+        "drop_shadow": true,
+        "origin_x": {"$calc": ["+", {"$at": [[0, 0], 0]}, 532]},
+        "origin_y": {"$calc": ["+", {"$at": [[0, 0], 1]}, 270]}
+      },
+      "transform": {"translate": [532, 270]},
+      "variant": {"surface": "reference_c"}
+    },
+    {
+      "ref": "icon.ui.filter",
+      "params": {"scale": 1.15},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 556, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 294, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "filter",
+      "x": 556,
+      "y": 346,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_100",
+      "align": "middle"
+    },
+    {
+      "ref": "primitive.material.lightstone",
+      "params": {
+        "w": 48,
+        "h": 48,
+        "corner": 9,
+        "drop_shadow": true,
+        "origin_x": {"$calc": ["+", {"$at": [[0, 0], 0]}, 650]},
+        "origin_y": {"$calc": ["+", {"$at": [[0, 0], 1]}, 270]}
+      },
+      "transform": {"translate": [650, 270]},
+      "variant": {"surface": "reference_c"}
+    },
+    {
+      "ref": "icon.ui.lock",
+      "params": {"scale": 1.15},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 674, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 294, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "lock",
+      "x": 674,
+      "y": 346,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_100",
+      "align": "middle"
+    },
+    {
+      "ref": "primitive.material.lightstone",
+      "params": {
+        "w": 48,
+        "h": 48,
+        "corner": 9,
+        "drop_shadow": true,
+        "origin_x": {"$calc": ["+", {"$at": [[0, 0], 0]}, 768]},
+        "origin_y": {"$calc": ["+", {"$at": [[0, 0], 1]}, 270]}
+      },
+      "transform": {"translate": [768, 270]},
+      "variant": {"surface": "reference_c"}
+    },
+    {
+      "ref": "icon.ui.gear",
+      "params": {"scale": 1.15},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 792, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 294, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "gear",
+      "x": 792,
+      "y": 346,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_100",
+      "align": "middle"
+    },
+    {
+      "ref": "primitive.material.lightstone",
+      "params": {
+        "w": 48,
+        "h": 48,
+        "corner": 9,
+        "drop_shadow": true,
+        "origin_x": {"$calc": ["+", {"$at": [[0, 0], 0]}, 886]},
+        "origin_y": {"$calc": ["+", {"$at": [[0, 0], 1]}, 270]}
+      },
+      "transform": {"translate": [886, 270]},
+      "variant": {"surface": "reference_c"}
+    },
+    {
+      "ref": "icon.ui.sound",
+      "params": {"scale": 1.15},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 910, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 294, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "sound",
+      "x": 910,
+      "y": 346,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_100",
+      "align": "middle"
+    },
+    {
+      "ref": "primitive.material.lightstone",
+      "params": {
+        "w": 48,
+        "h": 48,
+        "corner": 9,
+        "drop_shadow": true,
+        "origin_x": {"$calc": ["+", {"$at": [[0, 0], 0]}, 1004]},
+        "origin_y": {"$calc": ["+", {"$at": [[0, 0], 1]}, 270]}
+      },
+      "transform": {"translate": [1004, 270]},
+      "variant": {"surface": "reference_c"}
+    },
+    {
+      "ref": "icon.ui.mute",
+      "params": {"scale": 1.15},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1028, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 294, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "mute",
+      "x": 1028,
+      "y": 346,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_100",
+      "align": "middle"
+    },
+    {
+      "ref": "primitive.material.lightstone",
+      "params": {
+        "w": 48,
+        "h": 48,
+        "corner": 9,
+        "drop_shadow": true,
+        "origin_x": {"$calc": ["+", {"$at": [[0, 0], 0]}, 1122]},
+        "origin_y": {"$calc": ["+", {"$at": [[0, 0], 1]}, 270]}
+      },
+      "transform": {"translate": [1122, 270]},
+      "variant": {"surface": "reference_c"}
+    },
+    {
+      "ref": "icon.ui.save",
+      "params": {"scale": 1.15},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1146, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 294, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "save",
+      "x": 1146,
+      "y": 346,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_100",
+      "align": "middle"
+    },
+    {
+      "ref": "primitive.material.lightstone",
+      "params": {
+        "w": 48,
+        "h": 48,
+        "corner": 9,
+        "drop_shadow": true,
+        "origin_x": {"$calc": ["+", {"$at": [[0, 0], 0]}, 1240]},
+        "origin_y": {"$calc": ["+", {"$at": [[0, 0], 1]}, 270]}
+      },
+      "transform": {"translate": [1240, 270]},
+      "variant": {"surface": "reference_c"}
+    },
+    {
+      "ref": "icon.ui.load",
+      "params": {"scale": 1.15},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1264, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 294, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "load",
+      "x": 1264,
+      "y": 346,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_100",
+      "align": "middle"
+    },
+    {
+      "ref": "primitive.material.lightstone",
+      "params": {
+        "w": 48,
+        "h": 48,
+        "corner": 9,
+        "drop_shadow": true,
+        "origin_x": {"$calc": ["+", {"$at": [[0, 0], 0]}, 1358]},
+        "origin_y": {"$calc": ["+", {"$at": [[0, 0], 1]}, 270]}
+      },
+      "transform": {"translate": [1358, 270]},
+      "variant": {"surface": "reference_c"}
+    },
+    {
+      "ref": "icon.ui.home",
+      "params": {"scale": 1.15},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1382, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 294, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "home",
+      "x": 1382,
+      "y": 346,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_100",
+      "align": "middle"
+    },
+    {
+      "ref": "primitive.material.lightstone",
+      "params": {
+        "w": 48,
+        "h": 48,
+        "corner": 9,
+        "drop_shadow": true,
+        "origin_x": {"$calc": ["+", {"$at": [[0, 0], 0]}, 60]},
+        "origin_y": {"$calc": ["+", {"$at": [[0, 0], 1]}, 410]}
+      },
+      "transform": {"translate": [60, 410]},
+      "variant": {"surface": "reference_c"}
+    },
+    {
+      "ref": "icon.ui.door",
+      "params": {"scale": 1.15},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 84, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 434, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "door",
+      "x": 84,
+      "y": 486,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_100",
+      "align": "middle"
+    },
+    {
+      "ref": "primitive.material.lightstone",
+      "params": {
+        "w": 48,
+        "h": 48,
+        "corner": 9,
+        "drop_shadow": true,
+        "origin_x": {"$calc": ["+", {"$at": [[0, 0], 0]}, 178]},
+        "origin_y": {"$calc": ["+", {"$at": [[0, 0], 1]}, 410]}
+      },
+      "transform": {"translate": [178, 410]},
+      "variant": {"surface": "reference_c"}
+    },
+    {
+      "ref": "icon.ui.up",
+      "params": {"scale": 1.15},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 202, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 434, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "up",
+      "x": 202,
+      "y": 486,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_100",
+      "align": "middle"
+    },
+    {
+      "ref": "primitive.material.lightstone",
+      "params": {
+        "w": 48,
+        "h": 48,
+        "corner": 9,
+        "drop_shadow": true,
+        "origin_x": {"$calc": ["+", {"$at": [[0, 0], 0]}, 296]},
+        "origin_y": {"$calc": ["+", {"$at": [[0, 0], 1]}, 410]}
+      },
+      "transform": {"translate": [296, 410]},
+      "variant": {"surface": "reference_c"}
+    },
+    {
+      "ref": "icon.ui.down",
+      "params": {"scale": 1.15},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 320, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 434, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "down",
+      "x": 320,
+      "y": 486,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_100",
+      "align": "middle"
+    },
+    {
+      "ref": "primitive.material.lightstone",
+      "params": {
+        "w": 48,
+        "h": 48,
+        "corner": 9,
+        "drop_shadow": true,
+        "origin_x": {"$calc": ["+", {"$at": [[0, 0], 0]}, 414]},
+        "origin_y": {"$calc": ["+", {"$at": [[0, 0], 1]}, 410]}
+      },
+      "transform": {"translate": [414, 410]},
+      "variant": {"surface": "reference_c"}
+    },
+    {
+      "ref": "icon.ui.left",
+      "params": {"scale": 1.15},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 438, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 434, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "left",
+      "x": 438,
+      "y": 486,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_100",
+      "align": "middle"
+    },
+    {
+      "ref": "primitive.material.lightstone",
+      "params": {
+        "w": 48,
+        "h": 48,
+        "corner": 9,
+        "drop_shadow": true,
+        "origin_x": {"$calc": ["+", {"$at": [[0, 0], 0]}, 532]},
+        "origin_y": {"$calc": ["+", {"$at": [[0, 0], 1]}, 410]}
+      },
+      "transform": {"translate": [532, 410]},
+      "variant": {"surface": "reference_c"}
+    },
+    {
+      "ref": "icon.ui.right",
+      "params": {"scale": 1.15},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 556, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 434, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "right",
+      "x": 556,
+      "y": 486,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_100",
+      "align": "middle"
+    },
+    {
+      "ref": "primitive.material.lightstone",
+      "params": {
+        "w": 48,
+        "h": 48,
+        "corner": 9,
+        "drop_shadow": true,
+        "origin_x": {"$calc": ["+", {"$at": [[0, 0], 0]}, 650]},
+        "origin_y": {"$calc": ["+", {"$at": [[0, 0], 1]}, 410]}
+      },
+      "transform": {"translate": [650, 410]},
+      "variant": {"surface": "reference_c"}
+    },
+    {
+      "ref": "icon.ui.chev_l",
+      "params": {"scale": 1.15},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 674, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 434, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "chev l",
+      "x": 674,
+      "y": 486,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_100",
+      "align": "middle"
+    },
+    {
+      "ref": "primitive.material.lightstone",
+      "params": {
+        "w": 48,
+        "h": 48,
+        "corner": 9,
+        "drop_shadow": true,
+        "origin_x": {"$calc": ["+", {"$at": [[0, 0], 0]}, 768]},
+        "origin_y": {"$calc": ["+", {"$at": [[0, 0], 1]}, 410]}
+      },
+      "transform": {"translate": [768, 410]},
+      "variant": {"surface": "reference_c"}
+    },
+    {
+      "ref": "icon.ui.chev_r",
+      "params": {"scale": 1.15},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 792, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 434, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "chev r",
+      "x": 792,
+      "y": 486,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_100",
+      "align": "middle"
+    },
+    {
+      "ref": "primitive.material.lightstone",
+      "params": {
+        "w": 48,
+        "h": 48,
+        "corner": 9,
+        "drop_shadow": true,
+        "origin_x": {"$calc": ["+", {"$at": [[0, 0], 0]}, 886]},
+        "origin_y": {"$calc": ["+", {"$at": [[0, 0], 1]}, 410]}
+      },
+      "transform": {"translate": [886, 410]},
+      "variant": {"surface": "reference_c"}
+    },
+    {
+      "ref": "icon.ui.chev_d",
+      "params": {"scale": 1.15},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 910, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 434, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "chev d",
+      "x": 910,
+      "y": 486,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_100",
+      "align": "middle"
+    },
+    {
+      "ref": "primitive.material.lightstone",
+      "params": {
+        "w": 48,
+        "h": 48,
+        "corner": 9,
+        "drop_shadow": true,
+        "origin_x": {"$calc": ["+", {"$at": [[0, 0], 0]}, 1004]},
+        "origin_y": {"$calc": ["+", {"$at": [[0, 0], 1]}, 410]}
+      },
+      "transform": {"translate": [1004, 410]},
+      "variant": {"surface": "reference_c"}
+    },
+    {
+      "ref": "icon.ui.arrow",
+      "params": {"scale": 1.15},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1028, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 434, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "arrow",
+      "x": 1028,
+      "y": 486,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_100",
+      "align": "middle"
+    },
+    {
+      "ref": "primitive.material.lightstone",
+      "params": {
+        "w": 48,
+        "h": 48,
+        "corner": 9,
+        "drop_shadow": true,
+        "origin_x": {"$calc": ["+", {"$at": [[0, 0], 0]}, 1122]},
+        "origin_y": {"$calc": ["+", {"$at": [[0, 0], 1]}, 410]}
+      },
+      "transform": {"translate": [1122, 410]},
+      "variant": {"surface": "reference_c"}
+    },
+    {
+      "ref": "icon.ui.eye_on",
+      "params": {"scale": 1.15},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1146, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 434, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "eye on",
+      "x": 1146,
+      "y": 486,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_100",
+      "align": "middle"
+    },
+    {
+      "ref": "primitive.material.lightstone",
+      "params": {
+        "w": 48,
+        "h": 48,
+        "corner": 9,
+        "drop_shadow": true,
+        "origin_x": {"$calc": ["+", {"$at": [[0, 0], 0]}, 1240]},
+        "origin_y": {"$calc": ["+", {"$at": [[0, 0], 1]}, 410]}
+      },
+      "transform": {"translate": [1240, 410]},
+      "variant": {"surface": "reference_c"}
+    },
+    {
+      "ref": "icon.ui.eye_off",
+      "params": {"scale": 1.15},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1264, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 434, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "eye off",
+      "x": 1264,
+      "y": 486,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_100",
+      "align": "middle"
+    },
+    {
+      "ref": "primitive.material.lightstone",
+      "params": {
+        "w": 48,
+        "h": 48,
+        "corner": 9,
+        "drop_shadow": true,
+        "origin_x": {"$calc": ["+", {"$at": [[0, 0], 0]}, 1358]},
+        "origin_y": {"$calc": ["+", {"$at": [[0, 0], 1]}, 410]}
+      },
+      "transform": {"translate": [1358, 410]},
+      "variant": {"surface": "reference_c"}
+    },
+    {
+      "ref": "icon.ui.camera",
+      "params": {"scale": 1.15},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1382, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 434, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "camera",
+      "x": 1382,
+      "y": 486,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_100",
+      "align": "middle"
+    }
+  ]
+}

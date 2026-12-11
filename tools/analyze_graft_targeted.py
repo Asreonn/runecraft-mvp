@@ -5,9 +5,9 @@ import collections
 import hashlib
 import json
 from pathlib import Path
-from analyze_graft_control import flatten, compact, summary
+from analyze_graft_control import flatten, compact, summary, damage_attribution_matches
 
-WORK = Path(__file__).resolve().parents[2]
+from run_personas import WORK
 ARMS = ('root', 'shallow', 'depth2', 'deep')
 COUNTERS = ('graft_trigger', 'graft_burst', 'freeze', 'freeze_nova', 'kill_frozen', 'shard', 'shard_miss', 'mini_payload.attack')
 
@@ -150,7 +150,7 @@ def analyze(manifest):
                 check(arm + '_dondurulmuş', all(w['setup'] == x['setup'] for w in x['waves']))
                 check(arm + '_ücret', abs(sum(p['mana'] for p in x['setup_purchases']) - x['setup_spent']) < 1e-6 and 0 <= x['setup_spent'] <= x['budget_cap'] + 1e-6)
                 check(arm + '_satın_alma_dalgası', all(p['wave'] == origin for p in x['setup_purchases']))
-                check(arm + '_hasar_atfı', all(abs(w['tower_damage_residual']) < .001 and abs(sum(w['damage_by_tower'].values()) - w['real_damage']) < .001 for w in x['waves']))
+                check(arm + '_hasar_atfı', all(damage_attribution_matches(w) for w in x['waves']))
                 check(arm + '_mini_doğum_korunumu', all(sum(w['mini_spawned'].get(k,0) for w in x['waves']) == x['mini_spawned_total'].get(k,0) for k in ['golem','hive','volcano','meteor']))
                 check(arm + '_ödenen_mana_korunumu', abs(sum(w['conversion_paid_mana'] for w in x['waves'])-x['rune_income']) < 1e-6)
                 check(arm + '_sabit_zaman_pencereleri', all(abs(z['duration']-z['seconds']) < 0.001 and 0 <= z['observation']['controlled_s'] <= z['observation']['enemy_s']+0.001 and 0 <= z['mean_max_progress'] <= 1 for w in x['waves'] for z in w.get('fixed_time_windows',[])))

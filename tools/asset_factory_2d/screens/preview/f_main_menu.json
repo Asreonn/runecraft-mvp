@@ -1,0 +1,106 @@
+{
+  "id": "screen.preview.f_main_menu",
+  "kind": "screen",
+  "version": "1.0.0",
+  "size": {"w": 1920, "h": 1080},
+  "layers": [
+    {"type": "rect", "x": 0, "y": 0, "w": 1920, "h": 1080, "fill": "@craft.geometry.black"},
+    {
+      "type": "image",
+      "src": "tools/asset_factory_2d/screens/preview/backdrops/bg_clean.png",
+      "fit": "none",
+      "x": -144,
+      "y": -161,
+      "w": 2208,
+      "h": 1242
+    },
+    {"type": "rect", "x": 0, "y": 0, "w": 1920, "h": 1080, "fill": "@batch_e.paint.scrim_19"},
+    {"ref": "component.plaque.profile", "params": {"origin": [24, 18]}, "transform": {"translate": [24, 18]}},
+    {
+      "ref": "component.slot.rune",
+      "variant": {"element": "mana", "grade": "g5"},
+      "state": "emblem",
+      "transform": {"translate": [186, 146]}
+    },
+    {
+      "ref": "component.lintel.stone",
+      "params": {
+        "w": {"$calc": ["+", {"$text_width": ["RuneCraft", "@batch_e.type.title_50"]}, 72]},
+        "title": "RuneCraft",
+        "title_size": 50,
+        "origin": [
+          {
+            "$calc": [
+              "-",
+              250,
+              {"$calc": ["/", {"$calc": ["+", {"$text_width": ["RuneCraft", "@batch_e.type.title_50"]}, 72]}, 2]}
+            ]
+          },
+          290
+        ]
+      },
+      "variant": {"surface": "reference_e"},
+      "transform": {
+        "translate": [
+          {
+            "$calc": [
+              "-",
+              250,
+              {"$calc": ["/", {"$calc": ["+", {"$text_width": ["RuneCraft", "@batch_e.type.title_50"]}, 72]}, 2]}
+            ]
+          },
+          290
+        ]
+      }
+    },
+    {
+      "ref": "component.button.nav",
+      "params": {"label": "Continue", "sigil": "play", "origin": [90, 400]},
+      "variant": {"surface": "resume"},
+      "state": "default",
+      "transform": {"translate": [90, 400]}
+    },
+    {
+      "ref": "component.button.nav",
+      "params": {"label": "New run", "sigil": "plus", "origin": [90, 476]},
+      "variant": {"surface": "menu"},
+      "state": "default",
+      "transform": {"translate": [90, 476]}
+    },
+    {
+      "ref": "component.button.nav",
+      "params": {"label": "Account & Profile", "sigil": "profile", "origin": [90, 552]},
+      "variant": {"surface": "menu"},
+      "state": "default",
+      "transform": {"translate": [90, 552]}
+    },
+    {
+      "ref": "component.button.nav",
+      "params": {"label": "Grace Tree", "sigil": "tree", "origin": [90, 628]},
+      "variant": {"surface": "menu"},
+      "state": "default",
+      "transform": {"translate": [90, 628]}
+    },
+    {
+      "ref": "component.button.nav",
+      "params": {"label": "Specialization", "sigil": "crown", "origin": [90, 704]},
+      "variant": {"surface": "menu"},
+      "state": "default",
+      "transform": {"translate": [90, 704]}
+    },
+    {
+      "ref": "component.button.nav",
+      "params": {"label": "Settings", "sigil": "gear", "origin": [90, 780]},
+      "variant": {"surface": "menu"},
+      "state": "default",
+      "transform": {"translate": [90, 780]}
+    },
+    {
+      "ref": "component.button.nav",
+      "params": {"label": "Quit", "sigil": "door", "origin": [90, 870]},
+      "variant": {"surface": "menu_danger"},
+      "state": "default",
+      "transform": {"translate": [90, 870]}
+    }
+  ]
+}

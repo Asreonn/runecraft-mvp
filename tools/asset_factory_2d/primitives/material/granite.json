@@ -1,0 +1,397 @@
+{
+ "id": "primitive.material.granite",
+ "kind": "primitive",
+ "version": "1.0.0",
+ "params": {
+  "w": {
+   "type": "number",
+   "default": 400
+  },
+  "h": {
+   "type": "number",
+   "default": 240
+  },
+  "corner": {
+   "type": "number",
+   "default": "@corner.panel"
+  },
+  "border": {
+   "type": "color",
+   "default": "@color.ink.900"
+  }
+ },
+ "size": {
+  "w": "$param.w",
+  "h": "$param.h"
+ },
+ "layers": [
+  {
+   "type": "rect",
+   "x": 0,
+   "y": 0,
+   "w": {
+    "$calc": [
+     "-",
+     "$param.w",
+     0
+    ]
+   },
+   "h": {
+    "$calc": [
+     "-",
+     "$param.h",
+     0
+    ]
+   },
+   "corner": {
+    "chamfer": {
+     "$calc": [
+      "max",
+      0,
+      {
+       "$calc": [
+        "-",
+        "$param.corner",
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "fill": {
+    "type": "speckle",
+    "base": "@material.granite.base",
+    "colors": [
+     "@material.granite.speck_light",
+     "@material.granite.speck_dark",
+     "@color.night.400"
+    ],
+    "tile": 64,
+    "count": "@material.granite.density",
+    "size": 2,
+    "seed": 77,
+    "opacity": 0.4
+   },
+   "stroke": {
+    "color": "$param.border",
+    "width": 2,
+    "align": "inside"
+   }
+  },
+  {
+   "type": "rect",
+   "x": 6,
+   "y": 6,
+   "w": {
+    "$calc": [
+     "-",
+     "$param.w",
+     12
+    ]
+   },
+   "h": {
+    "$calc": [
+     "-",
+     "$param.h",
+     12
+    ]
+   },
+   "corner": {
+    "chamfer": {
+     "$calc": [
+      "max",
+      0,
+      {
+       "$calc": [
+        "-",
+        "$param.corner",
+        3
+       ]
+      }
+     ]
+    }
+   },
+   "fill": "none",
+   "groove": {
+    "dark": "@material.granite.groove",
+    "light": "@material.granite.groove_light",
+    "width": 2,
+    "light_width": 1.5,
+    "offset": [
+     1,
+     1.5
+    ]
+   }
+  }
+ ],
+ "exceptions": [
+  {
+   "rule": "R_LAYER",
+   "path": "/layers/0/fill/colors/2",
+   "reason": "Canonical F2 material geometry and palette source; reusable factory primitive or ornament, not a screen override."
+  },
+  {
+   "rule": "R_LAYER",
+   "path": "/params/border/default",
+   "reason": "Canonical F2 material geometry and palette source; reusable factory primitive or ornament, not a screen override."
+  },
+  {
+   "rule": "R_LAYER",
+   "path": "/params/corner/default",
+   "reason": "Canonical F2 material geometry and palette source; reusable factory primitive or ornament, not a screen override."
+  }
+ ],
+ "variants": {
+  "surface": {
+   "reference_d": {
+    "params": {
+     "origin_x": {
+      "type": "number",
+      "default": 0
+     },
+     "origin_y": {
+      "type": "number",
+      "default": 0
+     }
+    },
+    "layers": [
+     {
+      "type": "rect",
+      "x": 0,
+      "y": 12,
+      "w": "$param.w",
+      "h": "$param.h",
+      "fill": "@batch_d.paint.slab_shadow",
+      "corner": {
+       "chamfer": "$param.corner"
+      },
+      "blur": "@batch_c.shared.soft_blur"
+     },
+     {
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": "$param.w",
+      "h": "$param.h",
+      "fill": {
+       "type": "speckle",
+       "base": "@batch_c.palette.night_700",
+       "colors": [
+        "@batch_c.palette.night_450",
+        "@batch_c.palette.night_900",
+        "@batch_c.palette.night_400"
+       ],
+       "tile": "@batch_c.sheet.granite_tile",
+       "count": "@batch_c.sheet.granite_speck_count",
+       "size": "@batch_c.sheet.granite_speck",
+       "seed": "@batch_c.sheet.granite_seed",
+       "opacity": "@batch_c.sheet.granite_speck_alpha",
+       "offset": [
+        {
+         "$calc": [
+          "-",
+          0,
+          "$param.origin_x"
+         ]
+        },
+        {
+         "$calc": [
+          "-",
+          0,
+          "$param.origin_y"
+         ]
+        }
+       ]
+      },
+      "corner": {
+       "chamfer": "$param.corner"
+      },
+      "stroke": {
+       "color": "$param.border",
+       "width": 2
+      }
+     },
+     {
+      "type": "rect",
+      "x": 7,
+      "y": 7.5,
+      "w": {
+       "$calc": [
+        "-",
+        "$param.w",
+        12
+       ]
+      },
+      "h": {
+       "$calc": [
+        "-",
+        "$param.h",
+        12
+       ]
+      },
+      "fill": "none",
+      "corner": {
+       "chamfer": {
+        "$calc": [
+         "-",
+         "$param.corner",
+         3
+        ]
+       }
+      },
+      "stroke": {
+       "color": "@batch_d.paint.stone_rim_faint",
+       "width": 1.5
+      }
+     },
+     {
+      "type": "rect",
+      "x": 6,
+      "y": 6,
+      "w": {
+       "$calc": [
+        "-",
+        "$param.w",
+        12
+       ]
+      },
+      "h": {
+       "$calc": [
+        "-",
+        "$param.h",
+        12
+       ]
+      },
+      "fill": "none",
+      "corner": {
+       "chamfer": {
+        "$calc": [
+         "-",
+         "$param.corner",
+         3
+        ]
+       }
+      },
+      "stroke": {
+       "color": "@batch_c.palette.night_900",
+       "width": 2
+      }
+     }
+    ]
+   },
+   "default": {},
+   "orbit": {
+    "layers": [
+     {
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": {
+       "$calc": [
+        "-",
+        "$param.w",
+        0
+       ]
+      },
+      "h": {
+       "$calc": [
+        "-",
+        "$param.h",
+        0
+       ]
+      },
+      "corner": {
+       "chamfer": "@craft.geometry.panel_edge_corner"
+      },
+      "fill": {
+       "type": "speckle",
+       "base": "@material.granite.base",
+       "colors": [
+        "@material.granite.speck_light",
+        "@material.granite.speck_dark",
+        "@color.night.400"
+       ],
+       "tile": 64,
+       "count": "@material.granite.density",
+       "size": 2,
+       "seed": 77,
+       "opacity": 0.55,
+       "offset": [
+        {
+         "$calc": [
+          "-",
+          0,
+          "@craft.geometry.panel_x"
+         ]
+        },
+        {
+         "$calc": [
+          "-",
+          0,
+          {
+           "$calc": [
+            "+",
+            "@craft.geometry.panel_bleed_y",
+            "@craft.geometry.panel_frame_top"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "stroke": {
+       "color": "$param.border",
+       "width": 2,
+       "align": "center"
+      }
+     },
+     {
+      "type": "rect",
+      "x": 6,
+      "y": 6,
+      "w": {
+       "$calc": [
+        "-",
+        "$param.w",
+        12
+       ]
+      },
+      "h": {
+       "$calc": [
+        "-",
+        "$param.h",
+        12
+       ]
+      },
+      "corner": {
+       "chamfer": {
+        "$calc": [
+         "max",
+         0,
+         {
+          "$calc": [
+           "-",
+           "$param.corner",
+           3
+          ]
+         }
+        ]
+       }
+      },
+      "fill": "none",
+      "groove": {
+       "dark": "@material.granite.groove",
+       "light": "@material.granite.groove_light",
+       "width": 2,
+       "light_width": 1.5,
+       "offset": [
+        1,
+        1.5
+       ]
+      }
+     }
+    ]
+   }
+  }
+ }
+}

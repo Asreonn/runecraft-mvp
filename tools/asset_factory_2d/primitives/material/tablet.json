@@ -1,0 +1,155 @@
+{
+  "id": "primitive.material.tablet",
+  "kind": "primitive",
+  "version": "1.0.0",
+  "params": {
+    "w": {
+      "type": "number",
+      "default": 220
+    },
+    "h": {
+      "type": "number",
+      "default": 360
+    },
+    "corner": {
+      "type": "number",
+      "default": "@corner.card"
+    },
+    "border": {
+      "type": "color",
+      "default": "@color.ink.900"
+    }
+  },
+  "size": {
+    "w": "$param.w",
+    "h": "$param.h"
+  },
+  "layers": [
+    {
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": {
+        "$calc": [
+          "-",
+          "$param.w",
+          0
+        ]
+      },
+      "h": {
+        "$calc": [
+          "-",
+          "$param.h",
+          0
+        ]
+      },
+      "corner": {
+        "chamfer": {
+          "$calc": [
+            "max",
+            0,
+            {
+              "$calc": [
+                "-",
+                "$param.corner",
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "fill": {
+        "type": "linear",
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          {
+            "position": 0,
+            "color": "@material.tablet.top"
+          },
+          {
+            "position": 1,
+            "color": "@material.tablet.bottom"
+          }
+        ]
+      },
+      "stroke": {
+        "color": "$param.border",
+        "width": 2,
+        "align": "inside"
+      }
+    },
+    {
+      "type": "line",
+      "x1": "$param.corner",
+      "x2": {
+        "$calc": [
+          "-",
+          "$param.w",
+          "$param.corner"
+        ]
+      },
+      "y1": 3,
+      "y2": 3,
+      "stroke": {
+        "color": "@material.tablet.bevel",
+        "width": 1.5
+      }
+    }
+  ],
+  "exceptions": [
+    {
+      "rule": "R_LAYER",
+      "path": "/params/border/default",
+      "reason": "Canonical F2 material geometry and palette source; reusable factory primitive or ornament, not a screen override."
+    },
+    {
+      "rule": "R_LAYER",
+      "path": "/params/corner/default",
+      "reason": "Canonical F2 material geometry and palette source; reusable factory primitive or ornament, not a screen override."
+    }
+  ],
+  "variants": {
+    "surface": {
+      "default": {},
+      "reference_c": {
+        "params": {"catch_light": {"type": "boolean", "default": true}},
+        "layers": [
+          {
+            "type": "rect",
+            "x": 0,
+            "y": 0,
+            "w": "$param.w",
+            "h": "$param.h",
+            "fill": {
+              "type": "linear",
+              "from": [0, 0],
+              "to": [0, 1],
+              "stops": [
+                {"position": 0, "color": "@material.tablet.top"},
+                {"position": 1, "color": "@material.tablet.bottom"}
+              ]
+            },
+            "corner": {"chamfer": "$param.corner"},
+            "stroke": {"color": "$param.border", "width": 2}
+          },
+          {
+            "type": "line",
+            "x1": "$param.corner",
+            "y1": "@batch_c.tablet.edge_y",
+            "x2": {"$calc": ["-", "$param.w", "$param.corner"]},
+            "y2": "@batch_c.tablet.edge_y",
+            "stroke": {"color": "@batch_c.paint.stone_300_88", "width": "@batch_c.tablet.edge_width"},
+            "visible": "$param.catch_light"
+          }
+        ]
+      }
+    }
+  }
+}

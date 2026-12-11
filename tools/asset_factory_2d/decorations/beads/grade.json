@@ -1,0 +1,74 @@
+{
+  "id": "decoration.beads.grade",
+  "kind": "decoration",
+  "version": "1.0.0",
+  "params": {
+    "count": {"type": "number", "default": 3},
+    "color": {"type": "color", "default": "@beads.bead"},
+    "w": {"type": "number", "default": "@slot.rune.size"},
+    "h": {"type": "number", "default": "@slot.rune.size"},
+    "radius_x": {
+      "type": "number",
+      "default": {"$calc": ["+", {"$calc": ["/", "$param.w", 2]}, "@craft.geometry.bead_offset"]}
+    },
+    "radius_y": {
+      "type": "number",
+      "default": {"$calc": ["+", {"$calc": ["/", "$param.h", 2]}, "@craft.geometry.bead_offset"]}
+    },
+    "diamond": {
+      "type": "number",
+      "default": {
+        "$calc": [
+          "max",
+          "@craft.geometry.bead_min_radius",
+          {"$calc": ["*", {"$calc": ["min", "$param.w", "$param.h"]}, "@craft.geometry.bead_ratio"]}
+        ]
+      }
+    },
+    "edge": {"type": "number", "default": {"$calc": ["+", "$param.diamond", "@craft.geometry.bead_edge"]}},
+    "start_angle": {"type": "number", "default": "@craft.geometry.bead_start"},
+    "preview_margin": {
+      "type": "number",
+      "default": {"$calc": ["ceil", {"$calc": ["+", "$param.edge", "@craft.geometry.bead_offset",
+        {"$calc": ["*", 3, "@craft.geometry.glyph_glow"]}]}]}
+    }
+  },
+  "size": {"w": "$param.w", "h": "$param.h"},
+  "layout": {
+    "preview_bleed": ["$param.preview_margin", "$param.preview_margin", "$param.preview_margin", "$param.preview_margin"]
+  },
+  "layers": [
+    {
+      "type": "repeat",
+      "count": "$param.count",
+      "radial": {
+        "center": [{"$calc": ["/", "$param.w", 2]}, {"$calc": ["/", "$param.h", 2]}],
+        "radius": ["$param.radius_x", "$param.radius_y"],
+        "start": "$param.start_angle"
+      },
+      "layers": [
+        {
+          "type": "polygon",
+          "points": [
+            [0, {"$calc": ["-", 0, "$param.edge"]}],
+            ["$param.edge", 0],
+            [0, "$param.edge"],
+            [{"$calc": ["-", 0, "$param.edge"]}, 0]
+          ],
+          "fill": "@beads.plate"
+        },
+        {
+          "type": "polygon",
+          "points": [
+            [0, {"$calc": ["-", 0, "$param.diamond"]}],
+            ["$param.diamond", 0],
+            [0, "$param.diamond"],
+            [{"$calc": ["-", 0, "$param.diamond"]}, 0]
+          ],
+          "fill": "$param.color",
+          "glow": {"blur": "@craft.geometry.glyph_glow"}
+        }
+      ]
+    }
+  ]
+}

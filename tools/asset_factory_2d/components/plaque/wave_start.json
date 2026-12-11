@@ -1,0 +1,89 @@
+{
+  "id": "component.plaque.wave_start",
+  "kind": "component",
+  "version": "1.0.0",
+  "params": {
+    "w": {
+      "type": "number",
+      "default": 440
+    },
+    "h": {
+      "type": "number",
+      "default": 124
+    },
+    "title": {
+      "type": "string",
+      "default": "Wave 12"
+    },
+    "subtitle": {
+      "type": "string",
+      "default": "of 25 \u00b7 boss in 3"
+    },
+    "origin": {
+      "type": "array",
+      "default": [
+        0,
+        0
+      ]
+    },
+    "label": {
+      "type": "string",
+      "default": "Start wave"
+    }
+  },
+  "size": {
+    "w": "$param.w",
+    "h": "$param.h",
+    "min": [
+      32,
+      24
+    ],
+    "max": [
+      4096,
+      4096
+    ]
+  },
+  "layers": [
+    {
+      "ref": "component.plaque.wave",
+      "params": {
+        "w": "$param.w",
+        "h": 60,
+        "title": "$param.title",
+        "subtitle": "$param.subtitle",
+        "origin": "$param.origin"
+      }
+    },
+    {
+      "ref": "component.button.start_wave",
+      "params": {
+        "w": 220,
+        "label": "$param.label"
+      },
+      "transform": {
+        "translate": [
+          110,
+          80
+        ]
+      }
+    }
+  ],
+  "layout": {
+    "resize": "reflow",
+    "adaptation": [
+      "reallocate",
+      "relayout",
+      "reflow",
+      "compact",
+      "scroll",
+      "bounded_scale"
+    ],
+    "minimum_scale": 0.85
+  },
+  "stretch": {
+    "mode": "layout"
+  },
+  "states": {
+    "default": {}
+  }
+}

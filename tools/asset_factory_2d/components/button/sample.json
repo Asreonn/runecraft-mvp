@@ -1,0 +1,23 @@
+{
+  "id": "component.button.sample",
+  "kind": "component",
+  "version": "1.0.0",
+  "requires": {"primitive.frame.sample": "^1.0.0"},
+  "params": {"label": {"type": "string", "default": "Sample"}},
+  "size": {"w": 80, "h": 40},
+  "layers": [
+    {"ref": "primitive.frame.sample"},
+    {"type": "text", "x": 40, "y": 25, "text": "$param.label",
+     "fontFamily": "fonts/NotoSans-Regular.ttf", "size": 14, "align": "center", "fill": "@sample.button.label"}
+  ],
+  "states": {
+    "hover": {"layers": [
+      {"$insert": 1, "type": "rect", "x": 4, "y": 4, "w": 72, "h": 32,
+       "corner": {"chamfer": 3}, "fill": "@sample.button.hover_face"}
+    ]},
+    "disabled": {"layers": [
+      {"$replace": 1, "type": "text", "x": 40, "y": 25, "text": "$param.label",
+       "fontFamily": "fonts/NotoSans-Regular.ttf", "size": 14, "align": "center", "fill": "@sample.button.disabled_label"}
+    ]}
+  }
+}

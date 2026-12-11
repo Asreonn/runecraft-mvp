@@ -1,0 +1,13 @@
+{
+  "raw": {
+    "color": {
+      "$type": "color",
+      "paper": {"$value": "#D5D6DB"},
+      "ink": {"$value": "#39414C"},
+      "unused": {"$value": "#707780"}
+    },
+    "spacing": {"$type": "dimension", "small": {"$value": "4px"}},
+    "motion": {"$type": "duration", "fast": {"$value": "120ms"}},
+    "font": {"$type": "fontFamily", "body": {"$value": "fonts/NotoSans-Regular.ttf"}}
+  }
+}

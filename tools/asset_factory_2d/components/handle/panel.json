@@ -1,0 +1,86 @@
+{
+  "id": "component.handle.panel",
+  "kind": "component",
+  "version": "1.0.0",
+  "size": {
+    "w": "@batch_c.handle.width",
+    "h": "@batch_c.handle.height",
+    "min": ["@batch_c.handle.width", "@batch_c.handle.height"],
+    "max": ["@batch_c.handle.width", "@batch_c.handle.height"]
+  },
+  "params": {"closed": {"type": "boolean", "default": false}, "origin": {"type": "array", "default": [0, 0]}},
+  "layers": [
+    {
+      "ref": "primitive.material.lightstone",
+      "params": {
+        "w": "@batch_c.handle.width",
+        "h": "@batch_c.handle.height",
+        "corner": "@batch_c.handle.corner",
+        "origin_x": {"$calc": ["+", {"$at": ["$param.origin", 0]}, 0]},
+        "origin_y": {"$calc": ["+", {"$at": ["$param.origin", 1]}, 0]},
+        "drop_shadow": true
+      },
+      "variant": {"surface": "reference_c"},
+      "transform": {"translate": [0, 0]}
+    },
+    {
+      "ref": "icon.sigil.chev_l",
+      "params": {"scale": "@batch_c.handle.sigil_scale", "color": "@batch_c.palette.ink_800", "engraved": false},
+      "transform": {
+        "translate": [
+          {
+            "$calc": [
+              "-",
+              {"$calc": ["/", "@batch_c.handle.width", 2]},
+              {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}
+            ]
+          },
+          {
+            "$calc": [
+              "-",
+              {"$calc": ["/", "@batch_c.handle.height", 2]},
+              {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}
+            ]
+          }
+        ]
+      },
+      "visible": {"$eq": ["$param.closed", false]}
+    },
+    {
+      "ref": "icon.sigil.chev_r",
+      "params": {"scale": "@batch_c.handle.sigil_scale", "color": "@batch_c.palette.ink_800", "engraved": false},
+      "transform": {
+        "translate": [
+          {
+            "$calc": [
+              "-",
+              {"$calc": ["/", "@batch_c.handle.width", 2]},
+              {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}
+            ]
+          },
+          {
+            "$calc": [
+              "-",
+              {"$calc": ["/", "@batch_c.handle.height", 2]},
+              {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}
+            ]
+          }
+        ]
+      },
+      "visible": "$param.closed"
+    }
+  ],
+  "states": {"open": {}, "collapsed": {"params": {"closed": {"default": true, "type": "boolean"}}}},
+  "stretch": {"mode": "layout"},
+  "layout": {
+    "resize": "fixed",
+    "adaptation": ["reallocate", "relayout", "reflow", "compact", "scroll", "bounded_scale"],
+    "minimum_scale": "@batch_c.shared.minimum_scale",
+    "preview_bleed": [
+      "@batch_c.shared.glow_bleed",
+      "@batch_c.shared.glow_bleed",
+      "@batch_c.shared.glow_bleed",
+      "@batch_c.shared.glow_bleed"
+    ]
+  }
+}

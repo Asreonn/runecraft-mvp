@@ -8,8 +8,7 @@ import json
 from pathlib import Path
 import statistics
 
-ROOT=Path(__file__).resolve().parents[1]
-WORK=ROOT.parent
+from run_personas import WORK
 ARMS=['root','shallow','deep']
 
 
@@ -29,14 +28,27 @@ def summary(values):
     return {'n':len(values),'mean':statistics.mean(values),'sd':statistics.stdev(values) if len(values)>1 else 0,'min':min(values),'max':max(values)} if values else {'n':0}
 
 
+def damage_attribution_matches(row):
+    shield = row.get('real_shield_damage', 0.0)
+    attributed = sum(row['damage_by_tower'].values())
+    residual = row['real_damage'] + shield - attributed
+    return (
+        abs(residual) < 0.001
+        and abs(row.get('tower_damage_residual', 1) - residual) < 0.001
+        and ('real_shield_damage' not in row or abs(shield - row['combat_stats'].get('real.shield', 0.0)) < 0.001)
+    )
+
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--tag',default='graft-accepted')
     p.add_argument('--out',type=Path)
     p.add_argument('--manifest',type=Path)
     a=p.parse_args()
-    destination=a.out or WORK/'runs'/f'{a.tag}-analysis.json'
-    manifest=json.loads((a.manifest or WORK/'runs'/f'{a.tag}-manifest.json').read_text())
+    manifest_path = a.manifest or WORK/'runs'/f'{a.tag}-manifest.json'
+    run_dir = manifest_path.parent
+    destination = a.out or run_dir/f'{a.tag}-analysis.json'
+    manifest = json.loads(manifest_path.read_text())
     errors=[]
     controls=[]
     runs={}
@@ -45,7 +57,7 @@ def main():
     for seed in manifest['seeds']:
         ds={}
         for arm in ARMS:
-            path=WORK/'runs'/f'{a.tag}-{arm}-s{seed}.json'
+            path=run_dir/f'{a.tag}-{arm}-s{seed}.json'
             if not path.exists():
                 errors.append(f's{seed} missing {arm}')
                 continue
@@ -62,7 +74,7 @@ def main():
             'runtime_hashes_identical':r['hashes']==s['hashes']==d['hashes'],
             'source_unchanged_during_run':all(x.get('hashes_at_start')==x['hashes'] for x in ds.values()),
             'map_path_identical':r.get('map_path_sha256')==s.get('map_path_sha256')==d.get('map_path_sha256'),
-            'all_real_damage_attributed':all(abs(row.get('tower_damage_residual',1))<0.001 for x in ds.values() for row in x['waves']),
+            'all_real_damage_attributed':all(damage_attribution_matches(row) for x in ds.values() for row in x['waves']),
             'allowed_pool_identical':r.get('allowed_rune_pool')==s.get('allowed_rune_pool')==d.get('allowed_rune_pool'),
             'receipt_spending_reconciles':all(abs(sum(p['mana'] for p in x['setup_purchases'])-x['setup_spent'])<1e-6 for x in ds.values()),
             'mini_spawn_deltas_reconcile':all(all(sum(row['mini_spawned'].get(kind,0) for row in x['waves'])==x['mini_spawned_total'].get(kind,0) for kind in ['volcano','hive','golem','meteor']) for x in ds.values()),

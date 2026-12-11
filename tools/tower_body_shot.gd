@@ -89,6 +89,13 @@ func _run() -> void:
 		holder.add_child(std)
 		for gr in 5:
 			var m := _load("%s/%s_g%d.glb" % [dir, body, gr + 1])
+			# c3 2026-11-25: the idle part (<body>_g<N>_idle.glb) at its meta.json height, so ring/halo/head show
+			var ip := "%s/%s_g%d_idle.glb" % [dir, body, gr + 1]
+			if FileAccess.file_exists(ip):
+				var idle := _load(ip)
+				var meta: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(dir + "/meta.json")).get("models", {}) if FileAccess.file_exists(dir + "/meta.json") else {}
+				idle.position.y = float(meta.get("%s_g%d" % [body, gr + 1], {}).get("idle_y", 0.0))
+				m.add_child(idle)
 			m.scale = Vector3.ONE * VIEW_SCALE
 			m.position = g.cell_world(row_start + Vector2i(gr + 1, 0))
 			holder.add_child(m)
@@ -101,6 +108,7 @@ func _run() -> void:
 			# the installed game models through scripts/body_view.gd: idle motion + a pulse at frame 12
 			for c in holder.get_children(): c.queue_free()
 			var BV := preload("res://scripts/body_view.gd")
+			BV.source_dir = dir          # c3: animate the review export's modular parts (meta.json "parts")
 			var views: Array = []
 			for gr in 5:
 				var bv := BV.make(body, gr + 1)

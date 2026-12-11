@@ -1,0 +1,191 @@
+{
+  "id": "runecraft_biome_volcanic_v1",
+  "notes": "Ash & Volcanic Field: dark charcoal basalt ground, light pumice road, glowing molten lava river, basalt columns & charred snags.",
+  "colors": {
+    "grass": {
+      "index": 1,
+      "hex": "#484A54",
+      "role": "charcoal basalt ash A"
+    },
+    "grass_b": {
+      "index": 2,
+      "hex": "#50525C",
+      "role": "charcoal basalt ash B"
+    },
+    "grass_dark": {
+      "index": 3,
+      "hex": "#363842",
+      "role": "ash shadow"
+    },
+    "soil": {
+      "index": 4,
+      "hex": "#2D2F38",
+      "role": "obsidian tile body"
+    },
+    "dirt": {
+      "index": 5,
+      "hex": "#968E88",
+      "role": "light pumice road A"
+    },
+    "dirt_b": {
+      "index": 6,
+      "hex": "#A49C96",
+      "role": "light pumice road B"
+    },
+    "dirt_edge": {
+      "index": 7,
+      "hex": "#706964",
+      "role": "pumice road curb"
+    },
+    "water": {
+      "index": 8,
+      "hex": "#FF7E1A",
+      "role": "molten lava mid (lava-keyed)"
+    },
+    "water_light": {
+      "index": 9,
+      "hex": "#FFC238",
+      "role": "molten lava hot rim"
+    },
+    "water_deep": {
+      "index": 10,
+      "hex": "#DE3E12",
+      "role": "molten lava deep core"
+    },
+    "riverbed": {
+      "index": 11,
+      "hex": "#8A1E0A",
+      "role": "magma bed"
+    },
+    "water_glint": {
+      "index": 12,
+      "hex": "#FFE268",
+      "role": "molten gold glint"
+    },
+    "sand": {
+      "index": 13,
+      "hex": "#343038",
+      "role": "scorched obsidian bank"
+    },
+    "sand_shadow": {
+      "index": 14,
+      "hex": "#28242C",
+      "role": "scorched shade"
+    },
+    "bank_wall": {
+      "index": 15,
+      "hex": "#232028",
+      "role": "lava channel obsidian wall"
+    },
+    "wood": {
+      "index": 16,
+      "hex": "#6E6C76",
+      "role": "forged basalt bridge slab A"
+    },
+    "wood_light": {
+      "index": 17,
+      "hex": "#7E7B86",
+      "role": "forged basalt bridge slab B"
+    },
+    "wood_dark": {
+      "index": 18,
+      "hex": "#3A3842",
+      "role": "obsidian bridge rails"
+    },
+    "plank_seam": {
+      "index": 19,
+      "hex": "#4A4852",
+      "role": "basalt slab mortar seam"
+    },
+    "stone": {
+      "index": 20,
+      "hex": "#54525E",
+      "role": "obsidian pier block"
+    },
+    "stone_dark": {
+      "index": 21,
+      "hex": "#383A44",
+      "role": "basalt cliff upper strata"
+    },
+    "stone_light": {
+      "index": 22,
+      "hex": "#787684",
+      "role": "lit basalt cap"
+    },
+    "earth": {
+      "index": 23,
+      "hex": "#5C5B66",
+      "role": "ash mineral vein"
+    },
+    "earth_b": {
+      "index": 24,
+      "hex": "#666570",
+      "role": "ash vein B"
+    },
+    "earth_dark": {
+      "index": 25,
+      "hex": "#3A3B45",
+      "role": "sub-rim basalt"
+    },
+    "rock": {
+      "index": 26,
+      "hex": "#88827E",
+      "role": "pumice stairs tread"
+    },
+    "rock_b": {
+      "index": 27,
+      "hex": "#96908C",
+      "role": "pumice tread B"
+    },
+    "rock_dark": {
+      "index": 28,
+      "hex": "#282A33",
+      "role": "deep obsidian cliff strata"
+    },
+    "grass_light": {
+      "index": 29,
+      "hex": "#5E606B",
+      "role": "ash highlight"
+    },
+    "basalt_mid": {
+      "index": 30,
+      "hex": "#3E404C",
+      "role": "basalt column sides"
+    },
+    "basalt_top": {
+      "index": 31,
+      "hex": "#6A6C7A",
+      "role": "ash-dusted column top"
+    },
+    "obsidian": {
+      "index": 32,
+      "hex": "#24222E",
+      "role": "obsidian spire dark"
+    },
+    "obsidian_lit": {
+      "index": 33,
+      "hex": "#49435E",
+      "role": "obsidian purple-grey highlight"
+    },
+    "charred": {
+      "index": 34,
+      "hex": "#3B3336",
+      "role": "charred dead-wood snag"
+    },
+    "ash_light": {
+      "index": 35,
+      "hex": "#8C8684",
+      "role": "pale volcanic ash crust"
+    },
+    "ember": {
+      "index": 36,
+      "hex": "#F5641A",
+      "role": "glowing volcanic ember"
+    },
+    "ember_hot": {
+      "index": 37,
+      "hex": "#FFD24A",
+      "role": "bright molten ember core"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "g110": {"files": {"data/camps_v2.json": {"economy": {"tower_price": {"model": "exp", "growth": 1.10}}}}},
+  "g115": {"files": {"data/camps_v2.json": {"economy": {"tower_price": {"model": "exp", "growth": 1.15}}}}},
+  "g118": {"files": {"data/camps_v2.json": {"economy": {"tower_price": {"model": "exp", "growth": 1.18}}}}},
+  "g120": {"files": {"data/camps_v2.json": {"economy": {"tower_price": {"model": "exp", "growth": 1.20}}}}},
+  "g122": {"files": {"data/camps_v2.json": {"economy": {"tower_price": {"model": "exp", "growth": 1.22}}}}},
+  "pw120_108k6": {"files": {"data/camps_v2.json": {"economy": {"tower_price": {"model": "piecewise", "growth": 1.20, "knee": 6, "growth_after": 1.08}}}}},
+  "lin15": {"files": {"data/camps_v2.json": {"economy": {"tower_price": {"model": "linear", "step": 0.15}}}}},
+  "g118_split": {"files": {"data/camps_v2.json": {"economy": {"tower_price": {"model": "exp", "growth": 1.18, "counters": "split"}}}}},
+  "g118_split_sup110": {"files": {"data/camps_v2.json": {"economy": {"tower_price": {"model": "exp", "growth": 1.18, "counters": "split", "supporter_growth": 1.10}}}}},
+  "outpost_relic15": {"files": {"data/camps_v2.json": {"archetypes": {"outpost": {"reward": {"relic": 0.15}}}}}},
+  "outpost_relic25": {"files": {"data/camps_v2.json": {"archetypes": {"outpost": {"reward": {"relic": 0.25}}}}}}
+}

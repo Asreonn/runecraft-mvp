@@ -1,0 +1,130 @@
+{
+  "id": "component.ring.graft_chip",
+  "kind": "component",
+  "version": "1.0.0",
+  "size": {
+    "w": "$param.size",
+    "h": "$param.size",
+    "min": ["$param.size", "$param.size"],
+    "max": ["$param.size", "$param.size"]
+  },
+  "stretch": {"mode": "layout"},
+  "layout": {
+    "resize": "fixed",
+    "adaptation": ["reallocate", "relayout", "reflow", "compact", "scroll", "bounded_scale"],
+    "minimum_scale": 0.85,
+    "preview_bleed": [48, 30, 48, 12]
+  },
+  "params": {
+    "size": {"type": "number", "default": "@craft.graft_ring.chip"},
+    "family": {"type": "string", "default": "wind"},
+    "sigil": {"type": "string", "default": "gust"},
+    "label": {"type": "string", "default": "Gust"},
+    "scale": {"type": "number", "default": 1},
+    "hover": {"type": "boolean", "default": false}
+  },
+  "layers": [
+    {
+      "type": "rect",
+      "x": 0,
+      "y": "@craft.geometry.ring_chip_shadow",
+      "w": "$param.size",
+      "h": "$param.size",
+      "corner": {"chamfer": {"$calc": ["*", "$param.size", "@craft.geometry.socket_chamfer"]}},
+      "fill": "@craft.geometry.black",
+      "opacity": "@craft.geometry.ring_chip_shadow_alpha"
+    },
+    {
+      "ref": "primitive.material.obsidian",
+      "visible": {"$eq": ["$param.hover", false]},
+      "variant": {"surface": "orbit"},
+      "params": {
+        "w": "$param.size",
+        "h": "$param.size",
+        "corner": {"$calc": ["*", "$param.size", "@craft.geometry.socket_chamfer"]},
+        "border": "@craft.geometry.chip_edge",
+        "edge": "@craft.geometry.ring_chip_line"
+      }
+    },
+    {
+      "ref": "primitive.material.obsidian",
+      "visible": "$param.hover",
+      "variant": {"surface": "orbit"},
+      "glow": {"blur": "@craft.geometry.glyph_glow"},
+      "params": {
+        "w": "$param.size",
+        "h": "$param.size",
+        "corner": {"$calc": ["*", "$param.size", "@craft.geometry.socket_chamfer"]},
+        "border": "@material.channel.line",
+        "edge": 2
+      }
+    },
+    {
+      "ref": "decoration.sigil.select",
+      "params": {
+        "sigil": "$param.sigil",
+        "color": {
+          "$at": [
+            {
+              "blood": "@color.element.blood",
+              "electric": "@color.element.electric",
+              "fire": "@color.element.fire",
+              "golem": "@color.element.golem",
+              "hive": "@color.element.hive",
+              "ice": "@color.element.ice",
+              "light": "@color.element.light",
+              "mana": "@color.element.mana",
+              "meteor": "@color.element.meteor",
+              "poison": "@color.element.poison",
+              "stone": "@color.element.stone",
+              "volcano": "@color.element.volcano",
+              "water": "@color.element.water",
+              "wind": "@color.element.wind"
+            },
+            "$param.family"
+          ]
+        },
+        "scale": {"$calc": ["*", "@craft.geometry.ring_sigil_scale", "$param.scale"]}
+      },
+      "transform": {
+        "translate": [
+          {
+            "$calc": [
+              "-",
+              {"$at": [[{"$calc": ["/", "$param.size", 2]}, {"$calc": ["/", "$param.size", 2]}], 0]},
+              {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}
+            ]
+          },
+          {
+            "$calc": [
+              "-",
+              {"$at": [[{"$calc": ["/", "$param.size", 2]}, {"$calc": ["/", "$param.size", 2]}], 1]},
+              {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "$param.label",
+      "x": {"$calc": ["/", "$param.size", 2]},
+      "y": {"$calc": ["-", 0, "@craft.geometry.ring_label_lift"]},
+      "typography": "@craft.geometry.graft_name",
+      "fill": "@craft.geometry.gold",
+      "align": "middle",
+      "visible": "$param.hover",
+      "outline": {
+        "color": "@craft.geometry.ink",
+        "width": "@craft.geometry.ring_label_outline",
+        "align": "center",
+        "join": "round"
+      }
+    }
+  ],
+  "states": {
+    "default": {},
+    "hover": {"params": {"hover": {"default": true, "type": "boolean"}}},
+    "picked": {"params": {"hover": {"default": true, "type": "boolean"}}}
+  }
+}

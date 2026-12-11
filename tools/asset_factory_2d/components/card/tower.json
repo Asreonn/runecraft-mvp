@@ -1,0 +1,219 @@
+{
+  "id": "component.card.tower",
+  "kind": "component",
+  "version": "2.0.0",
+  "size": {
+    "w": "@batch_d.size.tower.w",
+    "h": "@batch_d.size.tower.h",
+    "min": ["@batch_d.size.tower.w", "@batch_d.size.tower.h"],
+    "max": ["@batch_d.size.tower.w", "@batch_d.size.tower.h"]
+  },
+  "params": {
+    "origin": {"type": "array", "default": [0, 0]},
+    "body": {"type": "string", "default": "hunter"},
+    "grade": {"type": "integer", "default": 3},
+    "family": {"type": "string", "default": "fire"},
+    "rune_grade": {"type": "integer", "default": 3},
+    "color": {
+      "type": "color",
+      "default": {
+        "$at": [
+          {
+            "fire": "@color.element.fire",
+            "ice": "@color.element.ice",
+            "electric": "@color.element.electric",
+            "poison": "@color.element.poison",
+            "water": "@color.element.water",
+            "stone": "@color.element.stone",
+            "light": "@color.element.light",
+            "blood": "@color.element.blood",
+            "meteor": "@color.element.meteor",
+            "volcano": "@color.element.volcano",
+            "golem": "@color.element.golem",
+            "hive": "@color.element.hive",
+            "mana": "@color.element.mana",
+            "wind": "@color.element.wind"
+          },
+          "$param.family"
+        ]
+      }
+    },
+    "name": {"type": "string", "default": "Ember Warden"},
+    "detail": {"type": "string", "default": "Hunter · Fire G3"},
+    "stats": {"type": "array", "default": [["Damage", "184"], ["Attacks/s", "1.15"], ["Range", "4.8"]]},
+    "details": {"type": "string", "default": "Details"},
+    "sell": {"type": "string", "default": "Sell · 4"},
+    "action_width": {"type": "number", "default": 180},
+    "action_y": {"type": "number", "default": 256},
+    "sell_x": {"type": "number", "default": 226}
+  },
+  "layers": [
+    {
+      "ref": "primitive.material.granite",
+      "params": {
+        "w": 420,
+        "h": 316,
+        "corner": 12,
+        "origin_x": {"$calc": ["+", {"$at": ["$param.origin", 0]}, 0]},
+        "origin_y": {"$calc": ["+", {"$at": ["$param.origin", 1]}, 0]}
+      },
+      "transform": {"translate": [0, 0]},
+      "variant": {"surface": "reference_d"}
+    },
+    {
+      "type": "rect",
+      "x": 20,
+      "y": 26,
+      "w": 96,
+      "h": 96,
+      "fill": "@craft.geometry.black",
+      "corner": {"chamfer": 27.84},
+      "opacity": 0.35
+    },
+    {
+      "type": "rect",
+      "x": 20,
+      "y": 24,
+      "w": 96,
+      "h": 96,
+      "fill": "@batch_c.palette.night_800",
+      "corner": {"chamfer": 27.84},
+      "stroke": {"color": "@batch_c.palette.ink_900", "width": 2},
+      "id": "tower-portrait-face"
+    },
+    {
+      "type": "rect",
+      "x": 24,
+      "y": 28,
+      "w": 88,
+      "h": 88,
+      "fill": "none",
+      "corner": {"chamfer": 26.34},
+      "stroke": {"color": "@batch_d.paint.stone_rim_faint", "width": 1.5}
+    },
+    {
+      "type": "circle",
+      "cx": 68,
+      "cy": 72,
+      "r": 44,
+      "fill": {
+        "type": "radial",
+        "stops": [
+          {"position": 0, "color": "$param.color", "opacity": 0.32},
+          {"position": 1, "color": "$param.color", "opacity": 0}
+        ]
+      }
+    },
+    {
+      "type": "image",
+      "src": {"$concat": ["assets/ui/bodies/", "$param.body", "_g", "$param.grade", ".png"]},
+      "x": 22,
+      "y": 22,
+      "w": 92,
+      "h": 92,
+      "postprocess": "body",
+      "tint": "$param.color",
+      "id": "tower-body-render"
+    },
+    {
+      "ref": "decoration.beads.grade",
+      "params": {"w": 96, "h": 96, "count": "$param.grade"},
+      "transform": {"translate": [20, 24]}
+    },
+    {
+      "type": "rect",
+      "x": 83,
+      "y": 87,
+      "w": 38,
+      "h": 38,
+      "fill": "@batch_c.palette.night_900",
+      "corner": {"chamfer": 11},
+      "stroke": {"color": "$param.color", "width": 1.6},
+      "id": "socketed-rune-badge",
+      "rule_class": "badge"
+    },
+    {
+      "type": "image",
+      "src": {"$concat": ["assets/ui/rune_", "$param.family", "_g", "$param.rune_grade", ".png"]},
+      "x": 85,
+      "y": 89,
+      "w": 34,
+      "h": 34,
+      "postprocess": "rune",
+      "id": "socketed-rune-render"
+    },
+    {
+      "ref": "primitive.material.lightstone",
+      "params": {
+        "w": {"$calc": ["+", {"$text_width": ["$param.name", "@batch_d.type.tower_name"]}, 40]},
+        "h": 44,
+        "corner": 8,
+        "drop_shadow": false,
+        "origin_x": {"$calc": ["+", {"$at": ["$param.origin", 0]}, 130]},
+        "origin_y": {"$calc": ["+", {"$at": ["$param.origin", 1]}, 30]}
+      },
+      "transform": {"translate": [130, 30]},
+      "variant": {"surface": "reference_c"}
+    },
+    {
+      "type": "text",
+      "text": "$param.name",
+      "x": 150,
+      "y": 62,
+      "typography": "@batch_d.type.tower_name",
+      "fill": "@batch_c.palette.ink_800",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "$param.detail",
+      "x": 132,
+      "y": 102,
+      "typography": "@batch_d.type.tower_subline",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "type": "each",
+      "items": "$param.stats",
+      "template": {
+        "ref": "component.row.stat",
+        "params": {
+          "label": {"$at": ["$item", 0]},
+          "value": {"$at": ["$item", 1]},
+          "leader_start": 110,
+          "leader_end": 316
+        },
+        "transform": {"translate": [22, {"$calc": ["+", 138, {"$calc": ["*", 28, "$index"]}]}]}
+      }
+    },
+    {
+      "ref": "decoration.button.reference",
+      "params": {"w": "$param.action_width", "label": "$param.details", "danger": false},
+      "transform": {"translate": [22, "$param.action_y"]}
+    },
+    {
+      "ref": "decoration.button.reference",
+      "params": {"w": "$param.action_width", "label": "$param.sell", "danger": true},
+      "transform": {"translate": ["$param.sell_x", "$param.action_y"]}
+    }
+  ],
+  "states": {
+    "default": {},
+    "f2_hud": {
+      "params": {
+        "sell": {"type": "string", "default": "Sell"},
+        "action_width": {"type": "number", "default": 178},
+        "action_y": {"type": "number", "default": 258},
+        "sell_x": {"type": "number", "default": 220}
+      }
+    }
+  },
+  "stretch": {"mode": "layout"},
+  "layout": {
+    "resize": "fixed",
+    "adaptation": ["reallocate", "relayout", "reflow", "compact", "scroll", "bounded_scale"],
+    "minimum_scale": 0.85,
+    "preview_bleed": [30, 30, 30, 30]
+  }
+}

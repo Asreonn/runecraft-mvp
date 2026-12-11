@@ -1,0 +1,37 @@
+{
+  "id": "decoration.keystone.banner_stone",
+  "kind": "decoration",
+  "version": "1.0.0",
+  "size": {
+    "w": "@batch_c.banner.keystone_size",
+    "h": "@batch_c.banner.keystone_size"
+  },
+  "params": {
+    "origin_x": {"type": "number", "default": 0},
+    "origin_y": {"type": "number", "default": 0}
+  },
+  "layers": [
+    {
+      "ref": "primitive.material.lightstone",
+      "params": {
+        "w": "@batch_c.banner.keystone_size",
+        "h": "@batch_c.banner.keystone_size",
+        "corner": "@batch_c.banner.keystone_corner",
+        "origin_x": "$param.origin_x",
+        "origin_y": "$param.origin_y",
+        "drop_shadow": false
+      },
+      "variant": {"surface": "reference_c"}
+    },
+    {
+      "ref": "decoration.keystone.banner_gem",
+      "params": {"radius": "@batch_c.banner.gem_radius", "glow": "@craft.geometry.glyph_glow"},
+      "transform": {
+        "translate": [
+          {"$calc": ["/", "@batch_c.banner.keystone_size", 2]},
+          {"$calc": ["/", "@batch_c.banner.keystone_size", 2]}
+        ]
+      }
+    }
+  ]
+}

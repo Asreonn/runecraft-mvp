@@ -1,0 +1,2863 @@
+{
+  "id": "screen.preview.f_ability_sigils",
+  "kind": "screen",
+  "version": "1.0.0",
+  "size": {"w": 1500, "h": 1484},
+  "params": {},
+  "layers": [
+    {"type": "rect", "x": 0, "y": 0, "w": 1500, "h": 1484, "fill": "@batch_c.palette.night_900"},
+    {
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 1500,
+      "h": 1484,
+      "fill": {
+        "type": "speckle",
+        "base": "@batch_c.palette.night_700",
+        "colors": ["@batch_c.palette.night_450", "@batch_c.palette.night_900", "@batch_c.palette.night_400"],
+        "tile": "@batch_c.sheet.granite_tile",
+        "count": "@batch_c.sheet.granite_speck_count",
+        "size": "@batch_c.sheet.granite_speck",
+        "seed": "@batch_c.sheet.granite_seed",
+        "opacity": "@batch_c.sheet.granite_speck_alpha"
+      },
+      "opacity": 0.5
+    },
+    {
+      "type": "text",
+      "text": "Ability sigils · 70 (14 families, five grades each)",
+      "x": 40,
+      "y": 70,
+      "typography": "@batch_d.type.icon_sheet_title",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "Fire",
+      "x": 40,
+      "y": 164,
+      "typography": "@batch_d.type.family_heading",
+      "fill": "@color.element.fire",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.fire",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [201, 129]}
+    },
+    {
+      "ref": "icon.sigil.ability.fire_hit",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 228, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 156, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "fire hit",
+      "x": 266,
+      "y": 152,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G1",
+      "x": 266,
+      "y": 174,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.fire",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [461, 129]}
+    },
+    {
+      "ref": "icon.sigil.ability.burn",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 488, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 156, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "burn",
+      "x": 526,
+      "y": 152,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G2",
+      "x": 526,
+      "y": 174,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.fire",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [721, 129]}
+    },
+    {
+      "ref": "icon.sigil.ability.fire_trail",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 748, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 156, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "fire trail",
+      "x": 786,
+      "y": 152,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G3",
+      "x": 786,
+      "y": 174,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.fire",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [981, 129]}
+    },
+    {
+      "ref": "icon.sigil.ability.ember_splash",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1008, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 156, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "ember splash",
+      "x": 1046,
+      "y": 152,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G4",
+      "x": 1046,
+      "y": 174,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.fire",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [1241, 129]}
+    },
+    {
+      "ref": "icon.sigil.ability.heat_wave",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1268, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 156, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "heat wave",
+      "x": 1306,
+      "y": 152,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G5",
+      "x": 1306,
+      "y": 174,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "Ice",
+      "x": 40,
+      "y": 260,
+      "typography": "@batch_d.type.family_heading",
+      "fill": "@color.element.ice",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {"size": 54, "ring": true, "ring_color": "@color.element.ice", "ring_alpha": 0.55, "beads": false},
+      "transform": {"translate": [201, 225]}
+    },
+    {
+      "ref": "icon.sigil.ability.ice_hit",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 228, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 252, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "ice hit",
+      "x": 266,
+      "y": 248,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G1",
+      "x": 266,
+      "y": 270,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {"size": 54, "ring": true, "ring_color": "@color.element.ice", "ring_alpha": 0.55, "beads": false},
+      "transform": {"translate": [461, 225]}
+    },
+    {
+      "ref": "icon.sigil.ability.chill",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 488, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 252, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "chill",
+      "x": 526,
+      "y": 248,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G2",
+      "x": 526,
+      "y": 270,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {"size": 54, "ring": true, "ring_color": "@color.element.ice", "ring_alpha": 0.55, "beads": false},
+      "transform": {"translate": [721, 225]}
+    },
+    {
+      "ref": "icon.sigil.ability.freeze",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 748, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 252, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "freeze",
+      "x": 786,
+      "y": 248,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G3",
+      "x": 786,
+      "y": 270,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {"size": 54, "ring": true, "ring_color": "@color.element.ice", "ring_alpha": 0.55, "beads": false},
+      "transform": {"translate": [981, 225]}
+    },
+    {
+      "ref": "icon.sigil.ability.ice_shards",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1008, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 252, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "ice shards",
+      "x": 1046,
+      "y": 248,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G4",
+      "x": 1046,
+      "y": 270,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {"size": 54, "ring": true, "ring_color": "@color.element.ice", "ring_alpha": 0.55, "beads": false},
+      "transform": {"translate": [1241, 225]}
+    },
+    {
+      "ref": "icon.sigil.ability.frost_nova",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1268, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 252, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "frost nova",
+      "x": 1306,
+      "y": 248,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G5",
+      "x": 1306,
+      "y": 270,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "Electric",
+      "x": 40,
+      "y": 356,
+      "typography": "@batch_d.type.family_heading",
+      "fill": "@color.element.electric",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.electric",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [201, 321]}
+    },
+    {
+      "ref": "icon.sigil.ability.electric_hit",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 228, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 348, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "electric hit",
+      "x": 266,
+      "y": 344,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G1",
+      "x": 266,
+      "y": 366,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.electric",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [461, 321]}
+    },
+    {
+      "ref": "icon.sigil.ability.chain",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 488, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 348, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "chain",
+      "x": 526,
+      "y": 344,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G2",
+      "x": 526,
+      "y": 366,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.electric",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [721, 321]}
+    },
+    {
+      "ref": "icon.sigil.ability.conductive",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 748, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 348, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "conductive",
+      "x": 786,
+      "y": 344,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G3",
+      "x": 786,
+      "y": 366,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.electric",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [981, 321]}
+    },
+    {
+      "ref": "icon.sigil.ability.overload",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1008, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 348, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "overload",
+      "x": 1046,
+      "y": 344,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G4",
+      "x": 1046,
+      "y": 366,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.electric",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [1241, 321]}
+    },
+    {
+      "ref": "icon.sigil.ability.fork_arc",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1268, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 348, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "fork arc",
+      "x": 1306,
+      "y": 344,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G5",
+      "x": 1306,
+      "y": 366,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "Poison",
+      "x": 40,
+      "y": 452,
+      "typography": "@batch_d.type.family_heading",
+      "fill": "@color.element.poison",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.poison",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [201, 417]}
+    },
+    {
+      "ref": "icon.sigil.ability.poison_tick",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 228, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 444, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "poison tick",
+      "x": 266,
+      "y": 440,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G1",
+      "x": 266,
+      "y": 462,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.poison",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [461, 417]}
+    },
+    {
+      "ref": "icon.sigil.ability.toxic_stack",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 488, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 444, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "toxic stack",
+      "x": 526,
+      "y": 440,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G2",
+      "x": 526,
+      "y": 462,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.poison",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [721, 417]}
+    },
+    {
+      "ref": "icon.sigil.ability.corrosion",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 748, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 444, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "heal suppression",
+      "x": 786,
+      "y": 440,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G3",
+      "x": 786,
+      "y": 462,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.poison",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [981, 417]}
+    },
+    {
+      "ref": "icon.sigil.ability.contagion",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1008, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 444, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "contagion",
+      "x": 1046,
+      "y": 440,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G4",
+      "x": 1046,
+      "y": 462,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.poison",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [1241, 417]}
+    },
+    {
+      "ref": "icon.sigil.ability.resistant_toxin",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1268, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 444, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "resistant toxin",
+      "x": 1306,
+      "y": 440,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G5",
+      "x": 1306,
+      "y": 462,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "Water",
+      "x": 40,
+      "y": 548,
+      "typography": "@batch_d.type.family_heading",
+      "fill": "@color.element.water",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.water",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [201, 513]}
+    },
+    {
+      "ref": "icon.sigil.ability.water_hit",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 228, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 540, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "water hit",
+      "x": 266,
+      "y": 536,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G1",
+      "x": 266,
+      "y": 558,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.water",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [461, 513]}
+    },
+    {
+      "ref": "icon.sigil.ability.wet",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 488, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 540, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "wet",
+      "x": 526,
+      "y": 536,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G2",
+      "x": 526,
+      "y": 558,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.water",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [721, 513]}
+    },
+    {
+      "ref": "icon.sigil.ability.hydrostatic_head",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 748, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 540, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "hydrostatic_head",
+      "x": 786,
+      "y": 536,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G3",
+      "x": 786,
+      "y": 558,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.water",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [981, 513]}
+    },
+    {
+      "ref": "icon.sigil.ability.decompression",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1008, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 540, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "decompression",
+      "x": 1046,
+      "y": 536,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G4",
+      "x": 1046,
+      "y": 558,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.water",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [1241, 513]}
+    },
+    {
+      "ref": "icon.sigil.ability.pressure_wave",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1268, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 540, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "pressure_wave",
+      "x": 1306,
+      "y": 536,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G5",
+      "x": 1306,
+      "y": 558,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "Stone",
+      "x": 40,
+      "y": 644,
+      "typography": "@batch_d.type.family_heading",
+      "fill": "@color.element.stone",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.stone",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [201, 609]}
+    },
+    {
+      "ref": "icon.sigil.ability.stone_hit",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 228, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 636, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "stone hit",
+      "x": 266,
+      "y": 632,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G1",
+      "x": 266,
+      "y": 654,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.stone",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [461, 609]}
+    },
+    {
+      "ref": "icon.sigil.ability.armor_shred",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 488, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 636, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "armor shred",
+      "x": 526,
+      "y": 632,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G2",
+      "x": 526,
+      "y": 654,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.stone",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [721, 609]}
+    },
+    {
+      "ref": "icon.sigil.ability.fragments",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 748, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 636, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "fragments",
+      "x": 786,
+      "y": 632,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G3",
+      "x": 786,
+      "y": 654,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.stone",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [981, 609]}
+    },
+    {
+      "ref": "icon.sigil.ability.fracture_line",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1008, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 636, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "fracture line",
+      "x": 1046,
+      "y": 632,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G4",
+      "x": 1046,
+      "y": 654,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.stone",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [1241, 609]}
+    },
+    {
+      "ref": "icon.sigil.ability.concussion",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1268, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 636, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "concussion",
+      "x": 1306,
+      "y": 632,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G5",
+      "x": 1306,
+      "y": 654,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "Light",
+      "x": 40,
+      "y": 740,
+      "typography": "@batch_d.type.family_heading",
+      "fill": "@color.element.light",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.light",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [201, 705]}
+    },
+    {
+      "ref": "icon.sigil.ability.light_beam",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 228, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 732, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "light beam",
+      "x": 266,
+      "y": 728,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G1",
+      "x": 266,
+      "y": 750,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.light",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [461, 705]}
+    },
+    {
+      "ref": "icon.sigil.ability.dazzle",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 488, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 732, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "dazzle",
+      "x": 526,
+      "y": 728,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G2",
+      "x": 526,
+      "y": 750,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.light",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [721, 705]}
+    },
+    {
+      "ref": "icon.sigil.ability.pierce",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 748, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 732, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "pierce",
+      "x": 786,
+      "y": 728,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G3",
+      "x": 786,
+      "y": 750,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.light",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [981, 705]}
+    },
+    {
+      "ref": "icon.sigil.ability.prism",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1008, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 732, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "prism",
+      "x": 1046,
+      "y": 728,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G4",
+      "x": 1046,
+      "y": 750,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.light",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [1241, 705]}
+    },
+    {
+      "ref": "icon.sigil.ability.illuminate",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1268, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 732, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "illuminate",
+      "x": 1306,
+      "y": 728,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G5",
+      "x": 1306,
+      "y": 750,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "Blood",
+      "x": 40,
+      "y": 836,
+      "typography": "@batch_d.type.family_heading",
+      "fill": "@color.element.blood",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.blood",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [201, 801]}
+    },
+    {
+      "ref": "icon.sigil.ability.bleed",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 228, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 828, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "bleed",
+      "x": 266,
+      "y": 824,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G1",
+      "x": 266,
+      "y": 846,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.blood",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [461, 801]}
+    },
+    {
+      "ref": "icon.sigil.ability.intensity",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 488, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 828, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "intensity",
+      "x": 526,
+      "y": 824,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G2",
+      "x": 526,
+      "y": 846,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.blood",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [721, 801]}
+    },
+    {
+      "ref": "icon.sigil.ability.open_wound",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 748, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 828, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "open wound",
+      "x": 786,
+      "y": 824,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G3",
+      "x": 786,
+      "y": 846,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.blood",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [981, 801]}
+    },
+    {
+      "ref": "icon.sigil.ability.rupture",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1008, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 828, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "rupture",
+      "x": 1046,
+      "y": 824,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G4",
+      "x": 1046,
+      "y": 846,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.blood",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [1241, 801]}
+    },
+    {
+      "ref": "icon.sigil.ability.arterial_link",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1268, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 828, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "arterial link",
+      "x": 1306,
+      "y": 824,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G5",
+      "x": 1306,
+      "y": 846,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "Meteor",
+      "x": 40,
+      "y": 932,
+      "typography": "@batch_d.type.family_heading",
+      "fill": "@color.element.meteor",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.meteor",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [201, 897]}
+    },
+    {
+      "ref": "icon.sigil.ability.meteor_strike",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 228, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 924, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "meteor strike",
+      "x": 266,
+      "y": 920,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G1",
+      "x": 266,
+      "y": 942,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.meteor",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [461, 897]}
+    },
+    {
+      "ref": "icon.sigil.ability.meteor_area",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 488, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 924, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "meteor area",
+      "x": 526,
+      "y": 920,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G2",
+      "x": 526,
+      "y": 942,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.meteor",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [721, 897]}
+    },
+    {
+      "ref": "icon.sigil.ability.meteor_fragments",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 748, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 924, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "meteor fragments",
+      "x": 786,
+      "y": 920,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G3",
+      "x": 786,
+      "y": 942,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.meteor",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [981, 897]}
+    },
+    {
+      "ref": "icon.sigil.ability.aftershock",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1008, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 924, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "aftershock",
+      "x": 1046,
+      "y": 920,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G4",
+      "x": 1046,
+      "y": 942,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.meteor",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [1241, 897]}
+    },
+    {
+      "ref": "icon.sigil.ability.meteor_shower",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1268, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 924, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "meteor shower",
+      "x": 1306,
+      "y": 920,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G5",
+      "x": 1306,
+      "y": 942,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "Volcano",
+      "x": 40,
+      "y": 1028,
+      "typography": "@batch_d.type.family_heading",
+      "fill": "@color.element.volcano",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.volcano",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [201, 993]}
+    },
+    {
+      "ref": "icon.sigil.ability.lava_blob",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 228, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 1020, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "lava blob",
+      "x": 266,
+      "y": 1016,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G1",
+      "x": 266,
+      "y": 1038,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.volcano",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [461, 993]}
+    },
+    {
+      "ref": "icon.sigil.ability.splash",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 488, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 1020, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "splash",
+      "x": 526,
+      "y": 1016,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G2",
+      "x": 526,
+      "y": 1038,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.volcano",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [721, 993]}
+    },
+    {
+      "ref": "icon.sigil.ability.wide_eruption",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 748, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 1020, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "wide eruption",
+      "x": 786,
+      "y": 1016,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G3",
+      "x": 786,
+      "y": 1038,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.volcano",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [981, 993]}
+    },
+    {
+      "ref": "icon.sigil.ability.lava_pool",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1008, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 1020, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "lava pool",
+      "x": 1046,
+      "y": 1016,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G4",
+      "x": 1046,
+      "y": 1038,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.volcano",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [1241, 993]}
+    },
+    {
+      "ref": "icon.sigil.ability.heating_crater",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1268, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 1020, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "heating crater",
+      "x": 1306,
+      "y": 1016,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G5",
+      "x": 1306,
+      "y": 1038,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "Golem",
+      "x": 40,
+      "y": 1124,
+      "typography": "@batch_d.type.family_heading",
+      "fill": "@color.element.golem",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.golem",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [201, 1089]}
+    },
+    {
+      "ref": "icon.sigil.ability.golem_punch",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 228, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 1116, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "golem punch",
+      "x": 266,
+      "y": 1112,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G1",
+      "x": 266,
+      "y": 1134,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.golem",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [461, 1089]}
+    },
+    {
+      "ref": "icon.sigil.ability.stone_skin",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 488, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 1116, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "stone skin",
+      "x": 526,
+      "y": 1112,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G2",
+      "x": 526,
+      "y": 1134,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.golem",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [721, 1089]}
+    },
+    {
+      "ref": "icon.sigil.ability.ground_slam",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 748, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 1116, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "ground slam",
+      "x": 786,
+      "y": 1112,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G3",
+      "x": 786,
+      "y": 1134,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.golem",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [981, 1089]}
+    },
+    {
+      "ref": "icon.sigil.ability.intercept",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1008, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 1116, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "intercept",
+      "x": 1046,
+      "y": 1112,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G4",
+      "x": 1046,
+      "y": 1134,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.golem",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [1241, 1089]}
+    },
+    {
+      "ref": "icon.sigil.ability.quake_step",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1268, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 1116, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "quake step",
+      "x": 1306,
+      "y": 1112,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G5",
+      "x": 1306,
+      "y": 1134,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "Hive",
+      "x": 40,
+      "y": 1220,
+      "typography": "@batch_d.type.family_heading",
+      "fill": "@color.element.hive",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.hive",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [201, 1185]}
+    },
+    {
+      "ref": "icon.sigil.ability.beetle_bite",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 228, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 1212, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "beetle bite",
+      "x": 266,
+      "y": 1208,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G1",
+      "x": 266,
+      "y": 1230,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.hive",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [461, 1185]}
+    },
+    {
+      "ref": "icon.sigil.ability.brood",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 488, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 1212, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "brood",
+      "x": 526,
+      "y": 1208,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G2",
+      "x": 526,
+      "y": 1230,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.hive",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [721, 1185]}
+    },
+    {
+      "ref": "icon.sigil.ability.swarm_focus",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 748, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 1212, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "swarm focus",
+      "x": 786,
+      "y": 1208,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G3",
+      "x": 786,
+      "y": 1230,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.hive",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [981, 1185]}
+    },
+    {
+      "ref": "icon.sigil.ability.swarm_relay",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1008, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 1212, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "swarm relay",
+      "x": 1046,
+      "y": 1208,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G4",
+      "x": 1046,
+      "y": 1230,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.hive",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [1241, 1185]}
+    },
+    {
+      "ref": "icon.sigil.ability.mother_hive",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1268, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 1212, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "mother hive",
+      "x": 1306,
+      "y": 1208,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G5",
+      "x": 1306,
+      "y": 1230,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "Mana",
+      "x": 40,
+      "y": 1316,
+      "typography": "@batch_d.type.family_heading",
+      "fill": "@color.element.mana",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.mana",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [201, 1281]}
+    },
+    {
+      "ref": "icon.sigil.ability.mana_siphon",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 228, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 1308, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "mana siphon",
+      "x": 266,
+      "y": 1304,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G1",
+      "x": 266,
+      "y": 1326,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.mana",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [461, 1281]}
+    },
+    {
+      "ref": "icon.sigil.ability.harvest",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 488, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 1308, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "harvest",
+      "x": 526,
+      "y": 1304,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G2",
+      "x": 526,
+      "y": 1326,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.mana",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [721, 1281]}
+    },
+    {
+      "ref": "icon.sigil.ability.mana_mark",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 748, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 1308, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "mana mark",
+      "x": 786,
+      "y": 1304,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G3",
+      "x": 786,
+      "y": 1326,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.mana",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [981, 1281]}
+    },
+    {
+      "ref": "icon.sigil.ability.mana_echo",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1008, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 1308, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "mana echo",
+      "x": 1046,
+      "y": 1304,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G4",
+      "x": 1046,
+      "y": 1326,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.mana",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [1241, 1281]}
+    },
+    {
+      "ref": "icon.sigil.ability.crystallize",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1268, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 1308, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "crystallize",
+      "x": 1306,
+      "y": 1304,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G5",
+      "x": 1306,
+      "y": 1326,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "Wind",
+      "x": 40,
+      "y": 1412,
+      "typography": "@batch_d.type.family_heading",
+      "fill": "@color.element.wind",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.wind",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [201, 1377]}
+    },
+    {
+      "ref": "icon.sigil.ability.wind_hit",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 228, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 1404, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "wind hit",
+      "x": 266,
+      "y": 1400,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G1",
+      "x": 266,
+      "y": 1422,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.wind",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [461, 1377]}
+    },
+    {
+      "ref": "icon.sigil.ability.confluence",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 488, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 1404, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "confluence",
+      "x": 526,
+      "y": 1400,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G2",
+      "x": 526,
+      "y": 1422,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.wind",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [721, 1377]}
+    },
+    {
+      "ref": "icon.sigil.ability.countercurrent",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 748, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 1404, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "countercurrent",
+      "x": 786,
+      "y": 1400,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G3",
+      "x": 786,
+      "y": 1422,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.wind",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [981, 1377]}
+    },
+    {
+      "ref": "icon.sigil.ability.wind_tunnel",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1008, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 1404, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "wind tunnel",
+      "x": 1046,
+      "y": 1400,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G4",
+      "x": 1046,
+      "y": 1422,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": 54,
+        "ring": true,
+        "ring_color": "@color.element.wind",
+        "ring_alpha": 0.55,
+        "beads": false
+      },
+      "transform": {"translate": [1241, 1377]}
+    },
+    {
+      "ref": "icon.sigil.ability.vortex",
+      "params": {"scale": 1.25},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1268, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 1404, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "vortex",
+      "x": 1306,
+      "y": 1400,
+      "typography": "@batch_d.type.glyph_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "G5",
+      "x": 1306,
+      "y": 1422,
+      "typography": "@batch_d.type.glyph_grade",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    }
+  ]
+}

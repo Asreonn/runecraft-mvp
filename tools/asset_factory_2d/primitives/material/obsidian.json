@@ -1,0 +1,96 @@
+{
+  "id": "primitive.material.obsidian",
+  "kind": "primitive",
+  "version": "1.0.0",
+  "params": {
+    "w": {
+      "type": "number",
+      "default": 380
+    },
+    "h": {
+      "type": "number",
+      "default": 126
+    },
+    "corner": {
+      "type": "number",
+      "default": "@corner.tooltip"
+    },
+    "border": {
+      "type": "color",
+      "default": "@material.obsidian.border"
+    }
+  },
+  "size": {
+    "w": "$param.w",
+    "h": "$param.h"
+  },
+  "layers": [
+    {
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": {
+        "$calc": [
+          "-",
+          "$param.w",
+          0
+        ]
+      },
+      "h": {
+        "$calc": [
+          "-",
+          "$param.h",
+          0
+        ]
+      },
+      "corner": {
+        "chamfer": {
+          "$calc": [
+            "max",
+            0,
+            {
+              "$calc": [
+                "-",
+                "$param.corner",
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "fill": "@material.obsidian.fill",
+      "stroke": {
+        "color": "$param.border",
+        "width": 1.2,
+        "align": "inside"
+      }
+    }
+  ],
+  "exceptions": [
+    {
+      "rule": "R_LAYER",
+      "path": "/params/corner/default",
+      "reason": "Canonical F2 material geometry and palette source; reusable factory primitive or ornament, not a screen override."
+    }
+  ],
+  "variants": {
+    "surface": {
+      "default": {},
+      "orbit": {
+        "params": {"edge": {"type": "number", "default": "@craft.geometry.ring_chip_line"}},
+        "layers": [
+          {
+            "type": "rect",
+            "x": 0,
+            "y": 0,
+            "w": "$param.w",
+            "h": "$param.h",
+            "corner": {"chamfer": "$param.corner"},
+            "fill": "@material.obsidian.fill",
+            "stroke": {"color": "$param.border", "width": "$param.edge"}
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,436 @@
+{
+ "generator": "production/units/pipeline/camp_v6.py",
+ "note": "Claude 4 Dec 2026: camp kit v6 in the forge language + generated ruins",
+ "files": [
+  {
+   "id": "camp4_gate",
+   "cells": [
+    6,
+    18,
+    17
+   ],
+   "tris": 80,
+   "sha256": "f71b81dabca82a8f99e7324d71a9b50586b3a2d047cbc9e559ad00e6a0310f4d"
+  },
+  {
+   "id": "camp4_gate_ruin",
+   "cells": [
+    6,
+    18,
+    17
+   ],
+   "tris": 158,
+   "sha256": "8dc2a36b206fbd7afbda7b8f16786bf6d3ab220b72a487c16e8ea30879cd8d29"
+  },
+  {
+   "id": "camp4_gate_b",
+   "cells": [
+    6,
+    18,
+    17
+   ],
+   "tris": 108,
+   "sha256": "f679b07af9d4b7ddfb8537df24ac5f379ee07e4110f6d3fa086b2505c6aa8328"
+  },
+  {
+   "id": "camp4_gate_b_ruin",
+   "cells": [
+    6,
+    18,
+    17
+   ],
+   "tris": 148,
+   "sha256": "6b96d769ea423923bd0de2ca5d2e6f678bb0ca376966657af82fbd44387d7749"
+  },
+  {
+   "id": "camp4_gate_c",
+   "cells": [
+    6,
+    18,
+    17
+   ],
+   "tris": 96,
+   "sha256": "0b0cbbb7e37b4bcb1ed4ec3b65f9704ab156d9d897105ea939f168f55616168c"
+  },
+  {
+   "id": "camp4_gate_c_ruin",
+   "cells": [
+    6,
+    18,
+    17
+   ],
+   "tris": 158,
+   "sha256": "f2ba31c7a3c75ee673cb086ca791d1bbecb1878e65b81729cd3d3a0e9a8f5269"
+  },
+  {
+   "id": "camp4_wall",
+   "cells": [
+    6,
+    12,
+    13
+   ],
+   "tris": 124,
+   "sha256": "a40ae4362b8b940dc520ace735cd55ca02f9612f22ca34726d6d394b3a1a59dd"
+  },
+  {
+   "id": "camp4_wall_ruin",
+   "cells": [
+    6,
+    12,
+    13
+   ],
+   "tris": 152,
+   "sha256": "1f5f16b558f998911d268371f09f1f82266510b60e429bb6041d71f4b5361f03"
+  },
+  {
+   "id": "camp4_tower",
+   "cells": [
+    10,
+    10,
+    22
+   ],
+   "tris": 406,
+   "sha256": "816490639362bba93265929542b7b6b4dbd3c0b5b304dbe56b14dc6614df6410"
+  },
+  {
+   "id": "camp4_tower_ruin",
+   "cells": [
+    10,
+    10,
+    22
+   ],
+   "tris": 264,
+   "sha256": "04d0525d2f22d8a16aea2275ed454a3500772d700f7e0d68181c7d0f94b171fe"
+  },
+  {
+   "id": "camp4_tower_b",
+   "cells": [
+    10,
+    10,
+    22
+   ],
+   "tris": 384,
+   "sha256": "1a228a432135bce554c1f479f88687d969edee1a9a2698314dfcc64780115f1e"
+  },
+  {
+   "id": "camp4_tower_b_ruin",
+   "cells": [
+    10,
+    10,
+    22
+   ],
+   "tris": 284,
+   "sha256": "4fb2384cd7c93a901482115dd922f8e0b8603a74186f54a61c2d680b6ec6c8af"
+  },
+  {
+   "id": "camp4_tower_c",
+   "cells": [
+    10,
+    10,
+    22
+   ],
+   "tris": 208,
+   "sha256": "a18fb20599d56db13a58e7825da6572efd59ee70c9c3259b1e7e59d1e1de4200"
+  },
+  {
+   "id": "camp4_tower_c_ruin",
+   "cells": [
+    10,
+    10,
+    22
+   ],
+   "tris": 188,
+   "sha256": "ba640e5c2cc792bbc7cfbf40c6317a17e202cd894b9147271de9b71367f870ee"
+  },
+  {
+   "id": "camp4_tent_big",
+   "cells": [
+    12,
+    10,
+    12
+   ],
+   "tris": 96,
+   "sha256": "1b007da1983db4025dfacc9535a8eea316ab2804bf7a5d827d723f4e1efcb3f4"
+  },
+  {
+   "id": "camp4_tent_big_ruin",
+   "cells": [
+    12,
+    10,
+    12
+   ],
+   "tris": 218,
+   "sha256": "46b44aafce6f51c1f826a1aa4fcc64c005f3bdd89228886a368bf73e92385ddf"
+  },
+  {
+   "id": "camp4_tent_small",
+   "cells": [
+    10,
+    8,
+    9
+   ],
+   "tris": 74,
+   "sha256": "bd3b27206690242e0649791c8a22510ebaf9740c2e7014df148d5860e9e31f05"
+  },
+  {
+   "id": "camp4_tent_small_ruin",
+   "cells": [
+    10,
+    8,
+    9
+   ],
+   "tris": 138,
+   "sha256": "7425eb5cdc4520ffa648ff94c4370186dfb65926a86003295f53df0ef8492948"
+  },
+  {
+   "id": "camp4_tent_round",
+   "cells": [
+    11,
+    11,
+    12
+   ],
+   "tris": 244,
+   "sha256": "34d80bf34d8c5dc4e1d1cdfbc04aed8c53638c8a873d8a21d9fbdb0c2f0e681e"
+  },
+  {
+   "id": "camp4_tent_round_ruin",
+   "cells": [
+    11,
+    11,
+    12
+   ],
+   "tris": 268,
+   "sha256": "b20369577df053335a6107b9b6b0f02feee89ad3d1fe28895453e3d927ac9436"
+  },
+  {
+   "id": "camp4_command_tent",
+   "cells": [
+    11,
+    11,
+    21
+   ],
+   "tris": 136,
+   "sha256": "b5c2d8d20dfc5073c6b0c7c2e395eb61188a5fe3d5515a7422037642beabd9b6"
+  },
+  {
+   "id": "camp4_command_tent_ruin",
+   "cells": [
+    11,
+    11,
+    21
+   ],
+   "tris": 296,
+   "sha256": "7da40e247dea2693f8dd6371ec376a38c537d02b072b1cdd8d08e7461de40368"
+  },
+  {
+   "id": "camp4_fire",
+   "cells": [
+    11,
+    11,
+    4
+   ],
+   "tris": 162,
+   "sha256": "88ec5c1ae2f97bfad03e93d67cff0d982216970619595794b085b8b87ac81afa"
+  },
+  {
+   "id": "camp4_fire_ruin",
+   "cells": [
+    11,
+    11,
+    4
+   ],
+   "tris": 212,
+   "sha256": "b53b0ba41a1772f31068dd891bc44805fd19c85147875e5349551eaba41904f0"
+  },
+  {
+   "id": "camp4_fire_flame",
+   "cells": [
+    2,
+    2,
+    5
+   ],
+   "tris": 24,
+   "sha256": "2d6d2a2421468209157d1ddee23baad598fa954c7f07961fd4ece1c65d96e3f2"
+  },
+  {
+   "id": "camp4_barricade",
+   "cells": [
+    12,
+    9,
+    7
+   ],
+   "tris": 232,
+   "sha256": "36c8ef503a444aac2f0906b2c2c93b69b9390b7f6bd59f23aa10670035d6721b"
+  },
+  {
+   "id": "camp4_barricade_ruin",
+   "cells": [
+    12,
+    9,
+    7
+   ],
+   "tris": 158,
+   "sha256": "77ba5cfde884b67a51e5749c4649cbdd5e325f9bbc741ba4854a3dc1ff74189a"
+  },
+  {
+   "id": "camp4_barricade_b",
+   "cells": [
+    12,
+    9,
+    7
+   ],
+   "tris": 124,
+   "sha256": "e73097f983d6076fa6fda0a4035cb6e2d23aebef3a77b4359fd22f2b798e54a0"
+  },
+  {
+   "id": "camp4_barricade_b_ruin",
+   "cells": [
+    12,
+    9,
+    7
+   ],
+   "tris": 136,
+   "sha256": "67b4a9aeaae7d0762b7e12a3c79160f2451f37fd1db2b02836dae9c964d84e93"
+  },
+  {
+   "id": "camp4_banner",
+   "cells": [
+    4,
+    5,
+    19
+   ],
+   "tris": 78,
+   "sha256": "2db2bf88695c9d577a0ed7cf33f0731d4e513b2ea440a1eaf5e4ccbf86ce351b"
+  },
+  {
+   "id": "camp4_banner_ruin",
+   "cells": [
+    4,
+    5,
+    19
+   ],
+   "tris": 48,
+   "sha256": "422737ff144bce8799e35a39f9b92b6986a650109c92de371d7367433f6931fa"
+  },
+  {
+   "id": "camp4_rack",
+   "cells": [
+    9,
+    11,
+    10
+   ],
+   "tris": 130,
+   "sha256": "a61ef5b79f3d0037ef1ad2dfc8becb14662724913832f2d11ffab156ba5c470a"
+  },
+  {
+   "id": "camp4_rack_ruin",
+   "cells": [
+    9,
+    11,
+    10
+   ],
+   "tris": 194,
+   "sha256": "f9f730b0ff420f28c109bc45041f0705adefdc4cec1993b27b6b9207106a78e6"
+  },
+  {
+   "id": "camp4_supplies",
+   "cells": [
+    9,
+    9,
+    6
+   ],
+   "tris": 156,
+   "sha256": "07a393f013c28a4cc4b65897bc91467f43613d140fa6ae208f0715a81e39138a"
+  },
+  {
+   "id": "camp4_supplies_ruin",
+   "cells": [
+    9,
+    9,
+    6
+   ],
+   "tris": 170,
+   "sha256": "703acc911efdafc71ce61bf3f4c276bfcacdc9b64026a3825a4a4ecd4e43aab0"
+  },
+  {
+   "id": "camp4_cage",
+   "cells": [
+    6,
+    6,
+    10
+   ],
+   "tris": 136,
+   "sha256": "9bf184a74e6b3c9957b319d31e655b7145d5e5b8c8555c3a8adf77ff7d1f355f"
+  },
+  {
+   "id": "camp4_cage_ruin",
+   "cells": [
+    6,
+    6,
+    10
+   ],
+   "tris": 126,
+   "sha256": "c85329d9813cb8853d41ac2d30687b1cee5d875936b5ec48a1e3a9d26ba498a9"
+  },
+  {
+   "id": "camp4_drum",
+   "cells": [
+    6,
+    7,
+    7
+   ],
+   "tris": 90,
+   "sha256": "389f16da3b3e8dd62ad3a4a882f2442daf83a7b1a0fd08393849d379348f0d18"
+  },
+  {
+   "id": "camp4_drum_ruin",
+   "cells": [
+    6,
+    7,
+    7
+   ],
+   "tris": 104,
+   "sha256": "d1177a90f74ca02f1b63c22c8cccc3bbee3384df46eae6afaab7e0a68be143fe"
+  },
+  {
+   "id": "camp4_siege",
+   "cells": [
+    9,
+    9,
+    12
+   ],
+   "tris": 178,
+   "sha256": "9de42e64e7a010fa9da598f6ac1234884ceb39acebd7fb9914e96441ed47ee6e"
+  },
+  {
+   "id": "camp4_siege_ruin",
+   "cells": [
+    9,
+    9,
+    12
+   ],
+   "tris": 182,
+   "sha256": "487363ede8240bb62a9b3b7c8ca68ef2d61e660d27f6ad044c7f70b8b7dadc53"
+  },
+  {
+   "id": "camp4_totem",
+   "cells": [
+    8,
+    7,
+    19
+   ],
+   "tris": 162,
+   "sha256": "2388a2349ae544c7a390bb20d1cd1da4999f64de1241e2968391a8b3d9c810cc"
+  },
+  {
+   "id": "camp4_totem_ruin",
+   "cells": [
+    8,
+    7,
+    19
+   ],
+   "tris": 116,
+   "sha256": "182e965f5543c347917a92df80a7fa89b537fbba228b23138c0ec8a7f19e5853"
+  }
+ ]
+}

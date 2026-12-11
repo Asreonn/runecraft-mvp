@@ -1,0 +1,159 @@
+{
+  "id": "component.row.stat",
+  "kind": "component",
+  "version": "1.0.0",
+  "size": {"w": 376, "h": 28, "min": [376, 28], "max": [376, 28]},
+  "params": {
+    "label": {"type": "string", "default": "Health"},
+    "value": {"type": "string", "default": "2 140 / 3 000"},
+    "leader_start": {"type": "number", "default": 90},
+    "leader_end": {"type": "number", "default": 246}
+  },
+  "layers": [
+    {
+      "type": "text",
+      "text": "$param.label",
+      "x": 0,
+      "y": 20,
+      "typography": "@batch_d.type.stat_label",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "type": "line",
+      "x1": "$param.leader_start",
+      "y1": 14,
+      "x2": "$param.leader_end",
+      "y2": 14,
+      "stroke": {"color": "@batch_c.palette.night_450", "width": 1, "dash": [2, 5]}
+    },
+    {
+      "type": "text",
+      "text": "$param.value",
+      "x": 376,
+      "y": 20,
+      "typography": "@batch_d.type.stat_value",
+      "fill": "@color.text.number",
+      "align": "end"
+    }
+  ],
+  "states": {"default": {}},
+  "stretch": {"mode": "layout"},
+  "layout": {
+    "resize": "fixed",
+    "adaptation": ["reallocate", "relayout", "reflow", "compact", "scroll", "bounded_scale"],
+    "minimum_scale": 0.85,
+    "preview_bleed": [0, 0, 0, 0]
+  },
+  "variants": {
+    "surface": {
+      "default": {},
+      "narrow": {
+        "params": {
+          "w": {"type": "number", "default": 436},
+          "value_color": {"type": "color", "default": "@batch_e.palette.text_number"},
+          "has_icon": {"type": "boolean", "default": false},
+          "icon": {"type": "string", "default": "assets/ui/rune/resource__icon__krp-64.png"}
+        },
+        "size": {"w": "$param.w", "h": 28, "min": [32, 24], "max": [4096, 4096]},
+        "layers": [
+          {
+            "type": "text",
+            "text": "$param.label",
+            "x": 0,
+            "y": 20,
+            "typography": "@batch_e.type.sans_17_700",
+            "fill": "@batch_e.palette.text_secondary",
+            "align": "start"
+          },
+          {
+            "type": "line",
+            "x1": {"$calc": ["+", {"$text_width": ["$param.label", "@batch_e.type.sans_17_700"]}, 12]},
+            "y1": 14,
+            "x2": {
+              "$calc": [
+                "-",
+                {"$calc": ["-", "$param.w", {"$if": ["$param.has_icon", 34, 0]}]},
+                {"$text_width": ["$param.value", "@batch_e.type.sans_19_900"]},
+                12
+              ]
+            },
+            "y2": 14,
+            "stroke": {"color": "@batch_e.palette.night_450", "width": 1, "dash": [2, 5]}
+          },
+          {
+            "type": "text",
+            "text": "$param.value",
+            "x": {"$calc": ["-", "$param.w", {"$if": ["$param.has_icon", 34, 0]}]},
+            "y": 20,
+            "typography": "@batch_e.type.sans_19_900",
+            "fill": "$param.value_color",
+            "align": "end"
+          },
+          {
+            "type": "image",
+            "src": "$param.icon",
+            "x": {"$calc": ["-", "$param.w", 26]},
+            "y": 0,
+            "w": 26,
+            "h": 26,
+            "visible": "$param.has_icon"
+          }
+        ]
+      },
+      "wide": {
+        "params": {
+          "w": {"type": "number", "default": 436},
+          "value_color": {"type": "color", "default": "@batch_e.palette.text_number"},
+          "has_icon": {"type": "boolean", "default": false},
+          "icon": {"type": "string", "default": "assets/ui/rune/resource__icon__krp-64.png"}
+        },
+        "size": {"w": "$param.w", "h": 28, "min": [32, 24], "max": [4096, 4096]},
+        "layers": [
+          {
+            "type": "text",
+            "text": "$param.label",
+            "x": 0,
+            "y": 20,
+            "typography": "@batch_e.type.sans_18_700",
+            "fill": "@batch_e.palette.text_secondary",
+            "align": "start"
+          },
+          {
+            "type": "line",
+            "x1": {"$calc": ["+", {"$text_width": ["$param.label", "@batch_e.type.sans_18_700"]}, 12]},
+            "y1": 14,
+            "x2": {
+              "$calc": [
+                "-",
+                {"$calc": ["-", "$param.w", {"$if": ["$param.has_icon", 34, 0]}]},
+                {"$text_width": ["$param.value", "@batch_e.type.sans_20_900"]},
+                12
+              ]
+            },
+            "y2": 14,
+            "stroke": {"color": "@batch_e.palette.night_450", "width": 1, "dash": [2, 5]}
+          },
+          {
+            "type": "text",
+            "text": "$param.value",
+            "x": {"$calc": ["-", "$param.w", {"$if": ["$param.has_icon", 34, 0]}]},
+            "y": 20,
+            "typography": "@batch_e.type.sans_20_900",
+            "fill": "$param.value_color",
+            "align": "end"
+          },
+          {
+            "type": "image",
+            "src": "$param.icon",
+            "x": {"$calc": ["-", "$param.w", 26]},
+            "y": 0,
+            "w": 26,
+            "h": 26,
+            "visible": "$param.has_icon"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "id": "component.stage.structure",
+  "kind": "component",
+  "version": "1.0.0",
+  "size": {
+    "w": "@batch_d.size.stage.w",
+    "h": "@batch_d.size.stage.h",
+    "min": ["@batch_d.size.stage.w", "@batch_d.size.stage.h"],
+    "max": ["@batch_d.size.stage.w", "@batch_d.size.stage.h"]
+  },
+  "params": {
+    "origin": {"type": "array", "default": [0, 0]},
+    "structure": {"type": "string", "default": "runestone"},
+    "name": {"type": "string", "default": "Sacred Rune Stone"}
+  },
+  "layers": [
+    {
+      "ref": "primitive.material.granite",
+      "params": {
+        "w": 300,
+        "h": 180,
+        "corner": 14,
+        "origin_x": {"$calc": ["+", {"$at": ["$param.origin", 0]}, 0]},
+        "origin_y": {"$calc": ["+", {"$at": ["$param.origin", 1]}, 30]}
+      },
+      "transform": {"translate": [0, 30]},
+      "variant": {"surface": "reference_d"}
+    },
+    {
+      "type": "rect",
+      "x": 14,
+      "y": 44,
+      "w": 272,
+      "h": 152,
+      "fill": "@batch_c.palette.night_900",
+      "corner": {"chamfer": 10},
+      "stroke": {"color": "@batch_c.palette.ink_900", "width": 2}
+    },
+    {
+      "type": "ellipse",
+      "cx": 150,
+      "cy": 130,
+      "rx": 130,
+      "ry": 80,
+      "fill": {
+        "type": "radial",
+        "stops": [
+          {"position": 0, "color": "@batch_c.palette.gold_200", "opacity": 0.32},
+          {"position": 0.5, "color": "@batch_c.palette.gold_200", "opacity": 0.12},
+          {"position": 1, "color": "@batch_c.palette.gold_200", "opacity": 0}
+        ]
+      }
+    },
+    {
+      "type": "ellipse",
+      "cx": 150,
+      "cy": 176,
+      "rx": 80,
+      "ry": 12,
+      "fill": "@craft.geometry.black",
+      "opacity": 0.5
+    },
+    {
+      "type": "image",
+      "src": {"$concat": ["assets/ui/", "structure", "_", "$param.structure", ".png"]},
+      "x": 45,
+      "y": -20,
+      "w": 210,
+      "h": 210,
+      "postprocess": "world_icon",
+      "source_size": 256
+    },
+    {
+      "type": "group",
+      "layers": [
+        {
+          "ref": "primitive.material.lightstone",
+          "params": {
+            "w": {"$calc": ["+", {"$text_width": ["$param.name", "@batch_d.type.tower_name"]}, 72]},
+            "h": 50,
+            "corner": 10,
+            "drop_shadow": true,
+            "origin_x": {
+              "$calc": [
+                "+",
+                {"$at": ["$param.origin", 0]},
+                {
+                  "$calc": [
+                    "-",
+                    150,
+                    {
+                      "$calc": [
+                        "/",
+                        {
+                          "$calc": ["+", {"$text_width": ["$param.name", "@batch_d.type.tower_name"]}, 72]
+                        },
+                        2
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "origin_y": {"$calc": ["+", {"$at": ["$param.origin", 1]}, 192]}
+          },
+          "transform": {
+            "translate": [
+              {
+                "$calc": [
+                  "-",
+                  150,
+                  {
+                    "$calc": [
+                      "/",
+                      {"$calc": ["+", {"$text_width": ["$param.name", "@batch_d.type.tower_name"]}, 72]},
+                      2
+                    ]
+                  }
+                ]
+              },
+              192
+            ]
+          },
+          "variant": {"surface": "reference_c"}
+        },
+        {
+          "type": "text",
+          "text": "$param.name",
+          "x": 150,
+          "y": 224,
+          "typography": "@batch_d.type.tower_name",
+          "fill": "@batch_c.palette.ink_800",
+          "align": "middle"
+        }
+      ]
+    }
+  ],
+  "states": {"default": {}},
+  "stretch": {"mode": "layout"},
+  "layout": {
+    "resize": "fixed",
+    "adaptation": ["reallocate", "relayout", "reflow", "compact", "scroll", "bounded_scale"],
+    "minimum_scale": 0.85,
+    "preview_bleed": [32, 32, 32, 32]
+  }
+}

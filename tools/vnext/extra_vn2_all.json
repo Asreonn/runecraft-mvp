@@ -36,7 +36,7 @@
  ],
  [
   "A chain+push",
-  "electric2{chain:[water3:push]}",
+  "electric2{chain:[water3:hydrostatic_head]}",
   "A"
  ],
  [
@@ -76,12 +76,12 @@
  ],
  [
   "B chain+wave",
-  "electric4{chain:[water5:wave]}",
+  "electric4{chain:[water5:pressure_wave]}",
   "B"
  ],
  [
   "B deep stone line",
-  "electric4{chain:[stone4:fracture_line{fracture_line:[water5:wave]}]}",
+  "electric4{chain:[stone4:fracture_line{fracture_line:[water5:pressure_wave]}]}",
   "B"
  ],
  [
@@ -126,7 +126,7 @@
  ],
  [
   "s2a_push_bleed",
-  "water3{push:[blood3:bleed]}",
+  "water3{hydrostatic_head:[blood3:bleed]}",
   "A"
  ],
  [

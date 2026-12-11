@@ -1,0 +1,40 @@
+{
+  "id": "component.coach.frame",
+  "kind": "component",
+  "version": "2.0.0",
+  "size": {
+    "w": 26,
+    "h": 26
+  },
+  "layers": [
+    {
+      "type": "polygon",
+      "points": [[0.5, 0.5], [25.5, 0.5], [25.5, 5.5], [5.5, 5.5], [5.5, 25.5], [0.5, 25.5]],
+      "fill": {
+        "type": "linear",
+        "from": [0, 0],
+        "to": [0, 1],
+        "stops": [
+          {"position": 0.0, "color": "@material.goldmetal.top"},
+          {"position": 0.5, "color": "@material.goldmetal.mid"},
+          {"position": 1.0, "color": "@material.goldmetal.bottom"}
+        ]
+      },
+      "stroke": {"color": "@batch_e.palette.ink_900", "width": 1}
+    },
+    {
+      "type": "path",
+      "d": "M1.5 24.5 V1.5 H24.5",
+      "fill": "none",
+      "stroke": {"color": "@material.lightstone.top", "width": 1, "join": "round", "cap": "round"}
+    },
+    {
+      "ref": "decoration.keystone.banner_gem",
+      "params": {"radius": 5, "glow": 0},
+      "transform": {"translate": [5, 5]}
+    }
+  ],
+  "states": {
+    "default": {}
+  }
+}

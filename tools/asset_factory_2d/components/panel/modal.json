@@ -1,0 +1,484 @@
+{
+  "id": "component.panel.modal",
+  "kind": "component",
+  "version": "1.0.0",
+  "params": {
+    "w": {
+      "type": "number",
+      "default": 860
+    },
+    "h": {
+      "type": "number",
+      "default": 560
+    },
+    "title": {
+      "type": "string",
+      "default": "Sacred Rune Stone"
+    },
+    "lintel_w": {
+      "type": "number",
+      "default": 368
+    }
+  },
+  "size": {
+    "w": "$param.w",
+    "h": "$param.h",
+    "min": [
+      32,
+      24
+    ],
+    "max": [
+      4096,
+      4096
+    ]
+  },
+  "layers": [
+    {
+      "ref": "primitive.material.granite",
+      "params": {
+        "w": "$param.w",
+        "h": "$param.h",
+        "corner": "@corner.panel"
+      },
+      "shadow": "@elevation.panel"
+    },
+    {
+      "ref": "decoration.rune_channel.track",
+      "params": {
+        "length": {
+          "$calc": [
+            "-",
+            "$param.w",
+            36
+          ]
+        }
+      },
+      "transform": {
+        "translate": [
+          18,
+          6
+        ]
+      }
+    },
+    {
+      "ref": "decoration.keystone.stone",
+      "transform": {
+        "translate": [
+          {
+            "$calc": [
+              "-",
+              0,
+              14
+            ]
+          },
+          {
+            "$calc": [
+              "-",
+              0,
+              14
+            ]
+          }
+        ]
+      },
+      "content": true
+    },
+    {
+      "ref": "decoration.keystone.stone",
+      "transform": {
+        "translate": [
+          {
+            "$calc": [
+              "-",
+              "$param.w",
+              14
+            ]
+          },
+          {
+            "$calc": [
+              "-",
+              0,
+              14
+            ]
+          }
+        ]
+      },
+      "content": true
+    },
+    {
+      "ref": "decoration.keystone.stone",
+      "transform": {
+        "translate": [
+          {
+            "$calc": [
+              "-",
+              0,
+              14
+            ]
+          },
+          {
+            "$calc": [
+              "-",
+              "$param.h",
+              14
+            ]
+          }
+        ]
+      },
+      "content": true
+    },
+    {
+      "ref": "decoration.keystone.stone",
+      "transform": {
+        "translate": [
+          {
+            "$calc": [
+              "-",
+              "$param.w",
+              14
+            ]
+          },
+          {
+            "$calc": [
+              "-",
+              "$param.h",
+              14
+            ]
+          }
+        ]
+      },
+      "content": true
+    },
+    {
+      "ref": "component.lintel.stone",
+      "params": {
+        "w": "$param.lintel_w",
+        "h": 54,
+        "title": "$param.title"
+      },
+      "transform": {
+        "translate": [
+          {
+            "$calc": [
+              "/",
+              {
+                "$calc": [
+                  "-",
+                  "$param.w",
+                  "$param.lintel_w"
+                ]
+              },
+              2
+            ]
+          },
+          -26
+        ]
+      },
+      "content": true
+    },
+    {
+      "type": "polygon",
+      "points": [
+        [
+          4,
+          0
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          0,
+          6
+        ]
+      ],
+      "fill": "@color.rune.cyan",
+      "glow": "@shadow.glow_rune",
+      "content": true,
+      "transform": {
+        "translate": [
+          5,
+          {
+            "$calc": [
+              "-",
+              {
+                "$calc": [
+                  "/",
+                  "$param.h",
+                  2
+                ]
+              },
+              6
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "polygon",
+      "points": [
+        [
+          4,
+          0
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          0,
+          6
+        ]
+      ],
+      "fill": "@color.rune.cyan",
+      "glow": "@shadow.glow_rune",
+      "content": true,
+      "transform": {
+        "translate": [
+          {
+            "$calc": [
+              "-",
+              "$param.w",
+              13
+            ]
+          },
+          {
+            "$calc": [
+              "-",
+              {
+                "$calc": [
+                  "/",
+                  "$param.h",
+                  2
+                ]
+              },
+              6
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "layout": {
+    "resize": "reflow",
+    "adaptation": [
+      "reallocate",
+      "relayout",
+      "reflow",
+      "compact",
+      "scroll",
+      "bounded_scale"
+    ],
+    "minimum_scale": 0.85,
+    "preview_bleed": [
+      20,
+      34,
+      20,
+      20
+    ]
+  },
+  "stretch": {
+    "mode": "nine_slice",
+    "margins": [
+      60,
+      24,
+      80,
+      24
+    ],
+    "content_margins": [
+      24,
+      24,
+      24,
+      24
+    ],
+    "center": "tile",
+    "edges": "tile"
+  },
+  "states": {
+    "default": {}
+  },
+  "exceptions": [
+    {
+      "rule": "R_LAYER",
+      "path": "/layers/0/params/corner",
+      "reason": "F2 canonical component geometry uses shared palette, outline and corner tokens; no literal artwork colors."
+    },
+    {
+      "rule": "R_LAYER",
+      "path": "/layers/7/fill",
+      "reason": "F2 canonical component geometry uses shared palette, outline and corner tokens; no literal artwork colors."
+    },
+    {
+      "rule": "R_LAYER",
+      "path": "/layers/7/glow",
+      "reason": "F2 canonical component geometry uses shared palette, outline and corner tokens; no literal artwork colors."
+    },
+    {
+      "rule": "R_LAYER",
+      "path": "/layers/8/fill",
+      "reason": "F2 canonical component geometry uses shared palette, outline and corner tokens; no literal artwork colors."
+    },
+    {
+      "rule": "R_LAYER",
+      "path": "/layers/8/glow",
+      "reason": "F2 canonical component geometry uses shared palette, outline and corner tokens; no literal artwork colors."
+    }
+  ],
+  "variants": {
+    "surface": {
+      "default": {},
+      "reference_e": {
+        "params": {
+          "origin": {"type": "array", "default": [0, 0]},
+          "title_first": {"type": "boolean", "default": false},
+          "title_show": {"type": "boolean", "default": false},
+          "title_size": {"type": "number", "default": 32},
+          "lintel_w": {"type": "number", "default": {"$calc": ["+",{"$text_width": ["$param.title",{"fontFamily": "Eczar","fontSize": "$param.title_size","fontWeight": 700,"lineHeight": 1,"letterSpacing": 0}]},72]}},
+          "lintel_x": {"type": "number", "default": {"$calc": ["/", {"$calc": ["-", "$param.w", "$param.lintel_w"]}, 2]}},
+          "title_y": {"type": "number", "default": -26}
+        },
+        "layers": [
+          {
+            "ref": "primitive.material.granite",
+            "params": {
+              "w": "$param.w",
+              "h": "$param.h",
+              "corner": 12,
+              "origin_x": {"$at": ["$param.origin", 0]},
+              "origin_y": {"$at": ["$param.origin", 1]},
+              "border": "@batch_e.palette.ink_900"
+            },
+            "variant": {"surface": "reference_d"}
+          },
+          {
+            "ref": "decoration.rune_channel.track",
+            "params": {"length": {"$calc": ["-", "$param.w", 36]}},
+            "variant": {"surface": "orbit"},
+            "transform": {"translate": [18, 6]}
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [9, {"$calc": ["-", {"$calc": ["/", "$param.h", 2]}, 6]}],
+              [{"$calc": ["+", 9, 4]}, {"$calc": ["/", "$param.h", 2]}],
+              [9, {"$calc": ["+", {"$calc": ["/", "$param.h", 2]}, 6]}],
+              [{"$calc": ["-", 9, 4]}, {"$calc": ["/", "$param.h", 2]}]
+            ],
+            "fill": "@batch_e.palette.rune_cyan",
+            "glow": {"blur": "@craft.geometry.glyph_glow"}
+          },
+          {
+            "type": "polygon",
+            "points": [
+              [{"$calc": ["-", "$param.w", 9]}, {"$calc": ["-", {"$calc": ["/", "$param.h", 2]}, 6]}],
+              [{"$calc": ["+", {"$calc": ["-", "$param.w", 9]}, 4]}, {"$calc": ["/", "$param.h", 2]}],
+              [{"$calc": ["-", "$param.w", 9]}, {"$calc": ["+", {"$calc": ["/", "$param.h", 2]}, 6]}],
+              [{"$calc": ["-", {"$calc": ["-", "$param.w", 9]}, 4]}, {"$calc": ["/", "$param.h", 2]}]
+            ],
+            "fill": "@batch_e.palette.rune_cyan",
+            "glow": {"blur": "@craft.geometry.glyph_glow"}
+          },
+          {
+            "ref": "component.lintel.stone",
+            "params": {
+              "w": "$param.lintel_w",
+              "title": "$param.title",
+              "title_size": "$param.title_size",
+              "origin": [
+                {"$calc": ["+", {"$at": ["$param.origin", 0]}, "$param.lintel_x"]},
+                {"$calc": ["+", {"$at": ["$param.origin", 1]}, "$param.title_y"]}
+              ]
+            },
+            "variant": {"surface": "reference_e"},
+            "content": true,
+            "visible": {"$if": ["$param.title_show", "$param.title_first", false]},
+            "transform": {
+              "translate": ["$param.lintel_x", "$param.title_y"]
+            }
+          },
+          {
+            "ref": "decoration.keystone.stone",
+            "params": {
+              "corner": 7,
+              "color": "@batch_e.palette.rune_cyan",
+              "origin": [
+                {"$calc": ["+", {"$at": ["$param.origin", 0]}, -14, 0]},
+                {"$calc": ["+", {"$at": ["$param.origin", 1]}, -14, 0]}
+              ]
+            },
+            "variant": {"surface": "reference_e"},
+            "content": true,
+            "transform": {"translate": [-14, -14]}
+          },
+          {
+            "ref": "decoration.keystone.stone",
+            "params": {
+              "corner": 7,
+              "color": "@batch_e.palette.rune_cyan",
+              "origin": [
+                {"$calc": ["+", {"$at": ["$param.origin", 0]}, {"$calc": ["-", "$param.w", 14]}, 0]},
+                {"$calc": ["+", {"$at": ["$param.origin", 1]}, -14, 0]}
+              ]
+            },
+            "variant": {"surface": "reference_e"},
+            "content": true,
+            "transform": {"translate": [{"$calc": ["-", "$param.w", 14]}, -14]}
+          },
+          {
+            "ref": "decoration.keystone.stone",
+            "params": {
+              "corner": 7,
+              "color": "@batch_e.palette.rune_cyan",
+              "origin": [
+                {"$calc": ["+", {"$at": ["$param.origin", 0]}, -14, 0]},
+                {"$calc": ["+", {"$at": ["$param.origin", 1]}, {"$calc": ["-", "$param.h", 14]}, 0]}
+              ]
+            },
+            "variant": {"surface": "reference_e"},
+            "content": true,
+            "transform": {"translate": [-14, {"$calc": ["-", "$param.h", 14]}]}
+          },
+          {
+            "ref": "decoration.keystone.stone",
+            "params": {
+              "corner": 7,
+              "color": "@batch_e.palette.rune_cyan",
+              "origin": [
+                {"$calc": ["+", {"$at": ["$param.origin", 0]}, {"$calc": ["-", "$param.w", 14]}, 0]},
+                {"$calc": ["+", {"$at": ["$param.origin", 1]}, {"$calc": ["-", "$param.h", 14]}, 0]}
+              ]
+            },
+            "variant": {"surface": "reference_e"},
+            "content": true,
+            "transform": {"translate": [{"$calc": ["-", "$param.w", 14]}, {"$calc": ["-", "$param.h", 14]}]}
+          },
+          {
+            "ref": "component.lintel.stone",
+            "params": {
+              "w": "$param.lintel_w",
+              "title": "$param.title",
+              "title_size": "$param.title_size",
+              "origin": [
+                {"$calc": ["+", {"$at": ["$param.origin", 0]}, "$param.lintel_x"]},
+                {"$calc": ["+", {"$at": ["$param.origin", 1]}, "$param.title_y"]}
+              ]
+            },
+            "variant": {"surface": "reference_e"},
+            "content": true,
+            "visible": {"$if": ["$param.title_show", {"$eq": ["$param.title_first", false]}, false]},
+            "transform": {
+              "translate": ["$param.lintel_x", "$param.title_y"]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

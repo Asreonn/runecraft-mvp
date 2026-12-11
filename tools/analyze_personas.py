@@ -70,7 +70,9 @@ def check_result(path, data, errors, expected_end=25):
     waves = data["waves"]
     ids = [int(row["wave"]) for row in waves]
     origin = int(data.get("origin_wave", 0))
+    expected_end = int(data.get("wave_limit", expected_end))
     check(ids == list(range(origin + 1, ids[-1] + 1)), "dalga sırası/kapsamı kesintili")
+    check(ids[-1] <= expected_end, f"koşu W{expected_end} ufkunu aştı")
     check(data.get("lost_wave") is not None or ids[-1] == expected_end, f"kayıpsız koşu hedef W{expected_end}'e ulaşmamış")
     check(int(data.get("completed", -1)) == ids[-1] - bool(data.get("lost_wave")), "completed terminal dalgayla uyumsuz")
     check(data.get("lost_wave") is None or int(data["lost_wave"]) == ids[-1], "kayıp dalgası uyumsuz")
@@ -78,13 +80,16 @@ def check_result(path, data, errors, expected_end=25):
         for key in METRICS + ("hp",):
             check(number(row.get(key)), f"W{row['wave']} geçersiz {key}")
         damage = float(row["real_damage"])
-        residual = damage - sum(float(v) for v in row["damage_by_tower"].values())
+        shield = float(row.get("real_shield_damage", 0.0))
+        if "real_shield_damage" in row:
+            check(abs(shield - float(row["combat_stats"].get("real.shield", 0.0))) <= EPS, f"W{row['wave']} kalkan sayacı uyumsuz")
+        residual = damage + shield - sum(float(v) for v in row["damage_by_tower"].values())
         max_residual = max(max_residual, abs(residual))
         check(abs(residual) <= EPS, f"W{row['wave']} hasar atıf kalanı {residual:.9g} > {EPS}")
         if "tower_damage_residual" in row:
             check(abs(float(row["tower_damage_residual"]) - residual) <= EPS, f"W{row['wave']} kayıtlı kalan uyumsuz")
         if "class_damage" in row:
-            check(abs(sum(row["class_damage"].values()) - damage) <= EPS, f"W{row['wave']} sınıf hasarı korunmuyor")
+            check(abs(sum(row["class_damage"].values()) - damage - shield) <= EPS, f"W{row['wave']} sınıf hasarı korunmuyor")
         if "wallet" in row:
             check(number(row["wallet"]) and row["wallet"] >= -EPS, f"W{row['wave']} negatif/geçersiz cüzdan")
         check(float(row["duration"]) > 0, f"W{row['wave']} süre pozitif değil")
@@ -93,7 +98,7 @@ def check_result(path, data, errors, expected_end=25):
         if "real_dps" in row:
             check(abs(float(row["real_dps"]) - damage / float(row["duration"])) <= EPS, f"W{row['wave']} DPS uyumsuz")
     if "purchases" in data:
-        check(data.get("world") == "classic" and data.get("dt") == 0.05, "beklenen dünya/adım classic/0.05 değil")
+        check(data.get("world") in ("classic", "large") and data.get("dt") == 0.05, "dünya veya 0.05 s simülasyon adımı geçersiz")
         check(not data.get("ablate_passive") and not data.get("substitute_class") and not data.get("replay"), "ana politika koşusunda deney müdahalesi var")
         actions = data["purchases"]
         paid = sum(float(action["mana"]) for action in actions)
@@ -360,6 +365,8 @@ def analyze(runs: Path, allow_partial=False, tag="accepted"):
         if unknown:
             errors.append(f"{name}: bilinmeyen harcama bağlamları {sorted(unknown)}")
     hash_keys = set().union(*(d.get("runtime_script_sha256", {}) for d in raw_study.values()))
+    if len({d["world"] for d in raw_study.values()}) > 1:
+        errors.append("study dünya türleri karışık")
     hash_comparison = {}
     for key in sorted(hash_keys):
         values = {d.get("runtime_script_sha256", {}).get(key) for d in raw_study.values()}
@@ -520,8 +527,10 @@ def csv_text(rows):
 
 
 def main():
+    from run_personas import WORK
+
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--runs", type=Path, default=Path(__file__).resolve().parents[2] / "runs")
+    parser.add_argument("--runs", type=Path, default=WORK / "runs")
     parser.add_argument("--allow-partial", action="store_true", help="Eksik study matrisini açık eksik etiketiyle incele")
     parser.add_argument("--tag", default="accepted", help="Ana doğal politika kayıt etiketi (varsayılan: accepted)")
     args = parser.parse_args()

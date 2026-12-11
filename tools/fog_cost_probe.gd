@@ -18,7 +18,7 @@ func _run() -> void:
 	for _i in 12:
 		game.world_rt.process(0.1, 0.0)
 		await process_frame
-	game.toggle_pause()
+	game.paused = true                  # tool freeze (there is no player pause any more)
 	var rows := []
 	for view in ["start", "far"]:
 		game.cam_rig.focus(game.wb.castle_pos, game.cam_rig.max_size if view == "far" else 24.0)

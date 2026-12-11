@@ -1,0 +1,5 @@
+{
+  "s118_hp200": {"files": {"data/camps_v2.json": {"economy": {"tower_price": {"model": "exp", "growth": 1.18, "counters": "split"}}}}},
+  "s118_hp160": {"files": {"data/camps_v2.json": {"economy": {"tower_price": {"model": "exp", "growth": 1.18, "counters": "split"}}, "director": {"hp_curve": {"mode": "bounded_exp", "growth": 1.095, "cap_mult": 4.0, "map_mult": [1.0, 1.6, 2.8]}}}}},
+  "s118_hp140": {"files": {"data/camps_v2.json": {"economy": {"tower_price": {"model": "exp", "growth": 1.18, "counters": "split"}}, "director": {"hp_curve": {"mode": "bounded_exp", "growth": 1.095, "cap_mult": 4.0, "map_mult": [1.0, 1.4, 2.2]}}}}}
+}

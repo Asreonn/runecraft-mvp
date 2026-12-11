@@ -1,0 +1,149 @@
+{
+  "id": "decoration.layer_channel",
+  "kind": "decoration",
+  "version": "1.0.0",
+  "size": {"w": "@craft.geometry.tree_canvas", "h": "@craft.geometry.tree_canvas"},
+  "layout": {
+    "preview_bleed": [
+      "@craft.geometry.tree_bleed",
+      "@craft.geometry.tree_bleed",
+      "@craft.geometry.tree_bleed",
+      "@craft.geometry.tree_bleed"
+    ]
+  },
+  "params": {
+    "angle": {"type": "number", "default": "@craft.slot.ability_angles"},
+    "stub_radius": {
+      "type": "number",
+      "default": {
+        "$calc": ["-", {"$calc": ["+", "@craft.slot.ability_orbit", {"$calc": ["/", "@craft.slot.ability", 2]}]}, 2]
+      }
+    },
+    "radius": {"type": "number", "default": "@craft.layer.2.radius"},
+    "start": {"type": "number", "default": -150},
+    "end": {"type": "number", "default": -102},
+    "width": {"type": "number", "default": "@craft.layer.2.channel"},
+    "cap": {"type": "number", "default": "@craft.geometry.channel_cap_l2"},
+    "family": {"type": "string", "default": "electric"}
+  },
+  "layers": [
+    {
+      "type": "group",
+      "layers": [
+        {
+          "type": "arc_channel",
+          "stub_radius": "$param.stub_radius",
+          "stub_angle": "$param.angle",
+          "r": "$param.radius",
+          "start": "$param.start",
+          "end": "$param.end",
+          "stroke_pair": {
+            "groove": {
+              "color": "@craft.geometry.ink",
+              "width": {"$calc": ["+", "$param.width", "@craft.layer.channel_outline"]},
+              "cap": "round",
+              "join": "round"
+            },
+            "inlay": {
+              "color": {
+                "$at": [
+                  {
+                    "blood": "@color.element.blood",
+                    "electric": "@color.element.electric",
+                    "fire": "@color.element.fire",
+                    "golem": "@color.element.golem",
+                    "hive": "@color.element.hive",
+                    "ice": "@color.element.ice",
+                    "light": "@color.element.light",
+                    "mana": "@color.element.mana",
+                    "meteor": "@color.element.meteor",
+                    "poison": "@color.element.poison",
+                    "stone": "@color.element.stone",
+                    "volcano": "@color.element.volcano",
+                    "water": "@color.element.water",
+                    "wind": "@color.element.wind"
+                  },
+                  "$param.family"
+                ]
+              },
+              "width": "$param.width",
+              "cap": "round",
+              "join": "round"
+            },
+            "opacity": 1
+          }
+        },
+        {
+          "type": "polygon",
+          "points": [
+            [0, {"$calc": ["-", 0, "$param.cap"]}],
+            ["@craft.geometry.channel_cap_width", 0],
+            [0, "$param.cap"],
+            [{"$calc": ["-", 0, "@craft.geometry.channel_cap_width"]}, 0]
+          ],
+          "fill": {
+            "$at": [
+              {
+                "blood": "@color.element.blood",
+                "electric": "@color.element.electric",
+                "fire": "@color.element.fire",
+                "golem": "@color.element.golem",
+                "hive": "@color.element.hive",
+                "ice": "@color.element.ice",
+                "light": "@color.element.light",
+                "mana": "@color.element.mana",
+                "meteor": "@color.element.meteor",
+                "poison": "@color.element.poison",
+                "stone": "@color.element.stone",
+                "volcano": "@color.element.volcano",
+                "water": "@color.element.water",
+                "wind": "@color.element.wind"
+              },
+              "$param.family"
+            ]
+          },
+          "stroke": {"color": "@craft.geometry.ink", "width": "@craft.geometry.channel_cap_edge"},
+          "transform": {"translate": {"$polar": ["$param.start", "$param.radius"]}, "rotate": "$param.start"}
+        },
+        {
+          "type": "polygon",
+          "points": [
+            [0, {"$calc": ["-", 0, "$param.cap"]}],
+            ["@craft.geometry.channel_cap_width", 0],
+            [0, "$param.cap"],
+            [{"$calc": ["-", 0, "@craft.geometry.channel_cap_width"]}, 0]
+          ],
+          "fill": {
+            "$at": [
+              {
+                "blood": "@color.element.blood",
+                "electric": "@color.element.electric",
+                "fire": "@color.element.fire",
+                "golem": "@color.element.golem",
+                "hive": "@color.element.hive",
+                "ice": "@color.element.ice",
+                "light": "@color.element.light",
+                "mana": "@color.element.mana",
+                "meteor": "@color.element.meteor",
+                "poison": "@color.element.poison",
+                "stone": "@color.element.stone",
+                "volcano": "@color.element.volcano",
+                "water": "@color.element.water",
+                "wind": "@color.element.wind"
+              },
+              "$param.family"
+            ]
+          },
+          "stroke": {"color": "@craft.geometry.ink", "width": "@craft.geometry.channel_cap_edge"},
+          "transform": {"translate": {"$polar": ["$param.end", "$param.radius"]}, "rotate": "$param.end"}
+        }
+      ],
+      "transform": {
+        "translate": [
+          {"$calc": ["/", "@craft.geometry.tree_canvas", 2]},
+          {"$calc": ["/", "@craft.geometry.tree_canvas", 2]}
+        ]
+      }
+    }
+  ]
+}

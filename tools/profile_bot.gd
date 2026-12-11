@@ -349,6 +349,7 @@ func _initialize() -> void:
 
 func _shop() -> void:
 	if game.now < next_think: return
+	if game.has_method("can_act") and not game.can_act("shop"): return      # Gameplay V2 D3: combat is read-only
 	active_reason="install paid usable support body/passive while preserving its rune"
 	if profile!="novice":
 		if _use_owned_bodies() or _buy_socket_body_pack():
@@ -447,7 +448,7 @@ func _passive_action(c: Dictionary) -> bool:
 	for id in _pack_merchants():
 		for offer in game.merchants.offers_for(id):
 			if str(offer.type)!="pack": continue
-			if str(BodyPacks.data().kinds[offer.pack.kind].type)!="passive": continue
+			if str(BodyPacks.data().kinds.get(offer.pack.kind, {}).get("type", ""))!="passive": continue
 			if game.merchants.offer_reason(id,str(offer.id))!="": continue
 			var mb: float=game.mana
 			var sb: int=game.stones
@@ -476,16 +477,20 @@ func _buy_socket_body_pack_from(merchant_id: String) -> bool:
 	for offer in game.merchants.offers_for(merchant_id):
 		if str(offer.type)!="pack": continue
 		var pack: Dictionary=offer.pack
-		if str(BodyPacks.data().kinds[pack.kind].type)!="tower": continue
+		var v2: Dictionary = offer.get("v2", {})
+		if v2.is_empty():
+			if str(BodyPacks.data().kinds.get(pack.kind, {}).get("type", "")) != "tower": continue
+			var weights: Array=BodyPacks.data().quality_weights[pack.quality].tower
+			var possible := false
+			var rarities: Array=Towers.data().rarities.keys()
+			for rank in weights.size():
+				if float(weights[rank])>0.0 and int(Towers.data().rarities[rarities[rank]].slots)>0: possible=true
+			if not possible: continue
+		elif v2.unit != "tower" or v2.type != "pack":
+			continue
 		if game.merchants.offer_reason(merchant_id,str(offer.id))!="": continue
 		var price: int=game.merchants.price_for(merchant_id,str(offer.id))
 		if game.stones<price+reserve: continue
-		var weights: Array=BodyPacks.data().quality_weights[pack.quality].tower
-		var possible := false
-		var rarities: Array=Towers.data().rarities.keys()
-		for rank in weights.size():
-			if float(weights[rank])>0.0 and int(Towers.data().rarities[rarities[rank]].slots)>0: possible=true
-		if not possible: continue
 		var before: float=game.mana
 		var stones_before: int=game.stones
 		if not game.merchants.buy_offer(merchant_id,str(offer.id)): continue
@@ -493,17 +498,23 @@ func _buy_socket_body_pack_from(merchant_id: String) -> bool:
 		_account("packs",before-game.mana,stones_before-game.stones)
 		var pending: Dictionary=game.merchants.pending
 		var choices: Array=[]
-		for idx in pending.options.size():
+		for idx in pending.get("options", []).size():
 			var item: Dictionary=pending.options[idx]
 			var target = _body_upgrade_target(item)
 			if target==null: continue
-			var r: Dictionary=Towers.data().rarities[item.rarity]
-			choices.append({"index":idx,"score":int(r.slots)*100+int(r.grade)+(20 if str(item.tower)==target.tower_class else 0)})
+			var score: int
+			if Towers.is_v2_body(item):
+				score = maxi(1, int(item.grade) - int(target.body_grade))
+			else:
+				var r: Dictionary=Towers.data().rarities[item.rarity]
+				score = int(r.slots)*100+int(r.grade)+(20 if str(item.tower)==target.tower_class else 0)
+			choices.append({"index":idx,"score":score})
 		choices.sort_custom(func(a,b):return int(a.score)>int(b.score) if a.score!=b.score else int(a.index)<int(b.index))
 		var picks: Array=[]
 		# offer_reason reserved enough native slots of the pack's actual kind.
-		for i in mini(int(pending.kept),choices.size()): picks.append(int(choices[i].index))
-		_require(game.merchants.confirm_pack(picks),"confirm paid tower pack")
+		for i in mini(int(pending.get("kept", 0)),choices.size()): picks.append(int(choices[i].index))
+		if not pending.is_empty():
+			_require(game.merchants.confirm_pack(picks),"confirm paid tower pack")
 		actions.append({"kind":"tower_pack","map":game.campaign.run.map_index,"wave":logical_wave,"logical_wave":logical_wave,"time":game.now,"mana":before-game.mana,"stones":stones_before-game.stones,"offer":str(offer.id),"picks":picks,"reason":"advertised body pack can add sockets; reserve one tower cost; keep only paid improving rolls","note":"Paid random outcomes can contain no improving body; those options are declined natively."})
 		_use_owned_bodies()
 		return true
@@ -512,7 +523,7 @@ func _buy_socket_body_pack_from(merchant_id: String) -> bool:
 const BLOCKED_UPGRADES := 2
 const BLOCKED_GRADE := 4
 var blocked_upgrades: Dictionary = {}
-const SYNERGY_4X3 := "electric2{chain:[fire3:fire_trail{fire_trail:[ice3:freeze{freeze:[water3:push]}]}]}"
+const SYNERGY_4X3 := "electric2{chain:[fire3:fire_trail{fire_trail:[ice3:freeze{freeze:[water3:hydrostatic_head]}]}]}"  # Water push → hydrostatic_head (2026-12-02 migration)
 const OPENING_GRADE: int=2
 
 func _recipe_contains(actual: Variant, planned: Dictionary) -> bool:
@@ -797,9 +808,11 @@ func _close_native_decisions() -> void:
 		var view: Dictionary=game.structures.decision_view()
 		var options: Array=view.get("options",[])
 		var mode: String=str(game.structures.meta().decision.get("mode",""))
-		var choice: int=-1
-		for idx in options.size():
-			if not bool(options[idx].get("disabled",false)): choice=idx; break
+		var choice: int=int(view.get("default_option",-1))
+		if choice < 0:
+			choice=0 if mode == "receipt" else -1
+			for idx in options.size():
+				if not bool(options[idx].get("disabled",false)): choice=idx; break
 		var result: Dictionary=session.apply({"type":"choose","index":choice} if choice>=0 else {"type":"cancel"})
 		decision_log.append({"map":int(game.campaign.run.map_index),"wave":_logical_wave(),"frame":frame,"time":game.now,"command":{"kind":"native_decision","mode":mode,"choice":choice},"reason":"answer a game-opened decision so the run can continue","ok":bool(result.get("ok",false))})
 		if not bool(result.get("ok",false)):
@@ -925,7 +938,7 @@ func _scout() -> void:
 func _stone_value() -> float:
 	# Public opportunity cost: stones are worth more while a body is missing.
 	var demand: float=1.0 if game.towers.size()<_goal() else 0.25
-	return demand*_quote("electric",1)/maxf(1.0,float(game.tower_cost()))
+	return demand * float(game.spec.economy.mana_per_stone)
 
 func _reward_value(expected: Dictionary, depth: int=0) -> float:
 	var rune_value: float=0.0
@@ -1033,11 +1046,11 @@ func _handle_structures() -> void:
 			var enabled: Array=[]
 			for idx in options.size():
 				if not bool(options[idx].get("disabled",false)): enabled.append(idx)
-			var choice: int=-1
+			var choice: int=int(view.get("default_option",0 if mode == "receipt" else -1))
 			state=game.structures.state(id)
 			evaluation=_structure_evaluation(kind,int(state.depth),int(state.rights))
-			if not enabled.is_empty():
-				if mode in ["receipt","reveal","seraph"]: choice=int(enabled[0])
+			if choice < 0 and not enabled.is_empty():
+				if mode in ["receipt","reveal","seraph","artifact"]: choice=int(enabled[0])
 				elif profile=="novice":
 					if kind!="cave" or int(state.depth)<1: choice=int(enabled[policy.randi_range(0,enabled.size()-1)])
 				elif kind=="cave":
@@ -1181,13 +1194,19 @@ func _run() -> void:
 		partial.close()
 		if reason in ["wave_timeout","simulation_stalled","wall_time_cap"]: break
 		if game.wave_state=="lost": reason="castle_lost"; break
-	var result := {"schema":2,"policy_version":"phase20-v10-expert-blocked-upgrades","profile":profile,"policy_persona":persona,"seed":bot_seed,"dt":simulation_step,"stop":reason,"death":ledger.back() if game.wave_state=="lost" else null,"waves":ledger,"purchases":actions,"decisions":decision_log,"checkpoints":checkpoints,"merchant_discoveries":discovery_rows,"exploration_results":exploration_rows,"initial_wallet":initial_wallet,"final_wallet":{"mana":game.mana,"stones":game.stones},"combat_stats":game.combat.stats,"earned":total_income,"spent":total_outflow,"sinks":sinks,"effective_spec_sha256":JSON.stringify(game.spec).sha256_text(),"effective_towers_sha256":JSON.stringify(Towers.data()).sha256_text(),"effective_campaign_sha256":JSON.stringify(game.campaign.cfg).sha256_text(),"effective_structures_sha256":JSON.stringify(game.structures.data()).sha256_text(),"limits":["Research policy knows public mechanics and wave forecasts; scouting uses revealed terrain and its fog frontier, never hidden POI coordinates. Not a blind-player evaluation.","Paid bodies replace eligible towers natively; at most one castle tower pack per logical wave, with one tower-cost stone reserve. Random packs may yield no upgrade; unused runes may remain in inventory.","Full run ends on death, three cleared maps, or 120 wave attempts."]}
+	var result := {"schema":2,"policy_version":"phase20-v11-current-stone-value","profile":profile,"policy_persona":persona,"seed":bot_seed,"dt":simulation_step,"stop":reason,"death":ledger.back() if game.wave_state=="lost" else null,"waves":ledger,"purchases":actions,"decisions":decision_log,"checkpoints":checkpoints,"merchant_discoveries":discovery_rows,"exploration_results":exploration_rows,"initial_wallet":initial_wallet,"mana_per_stone":game.spec.economy.mana_per_stone,"final_wallet":{"mana":game.mana,"stones":game.stones},"combat_stats":game.combat.stats,"earned":total_income,"spent":total_outflow,"sinks":sinks,"effective_spec_sha256":JSON.stringify(game.spec).sha256_text(),"effective_towers_sha256":JSON.stringify(Towers.data()).sha256_text(),"effective_campaign_sha256":JSON.stringify(game.campaign.cfg).sha256_text(),"effective_structures_sha256":JSON.stringify(game.structures.data()).sha256_text(),"limits":["Research policy knows public mechanics and wave forecasts; scouting uses revealed terrain and its fog frontier, never hidden POI coordinates. Not a blind-player evaluation.","Paid bodies replace eligible towers natively; at most one castle tower pack per logical wave, with one tower-cost stone reserve. Random packs may yield no upgrade; unused runes may remain in inventory.","Full run ends on death, three cleared maps, or 120 wave attempts."]}
 	result["complete"] = true
 	var f := FileAccess.open(out,FileAccess.WRITE)
 	if f==null: quit(2); return
 	f.store_string(JSON.stringify(result,"  ")); f.close()
+	if not _write_probe_result():
+		quit(2)
+		return
 	print("PROFILE_RESULT ",profile," seed=",bot_seed," stop=",reason," attempts=",ledger.size())
 	game.combat.minis.combat=null
 	session.close()
 	await process_frame
 	quit()
+
+func _write_probe_result() -> bool:
+	return true

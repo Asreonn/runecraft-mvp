@@ -6,17 +6,14 @@ extends SceneTree
 const GLB := preload("res://scripts/glb.gd")
 ## name -> footprint (tiles) and pieces [glb, x, z, yaw_deg] in tile units from the footprint's corner cell
 const LAYOUTS := {
-	"tribe": {"size": Vector2i(2, 2), "pieces": [["poi_tribe_yurt", 0.55, 0.6, 20.0], ["poi_tribe_yurt", 1.45, 1.35, -35.0],
-		["poi_tribe_totem", 1.35, 0.5, 45.0], ["camp_fire", 0.6, 1.45, 0.0]]},
-	"altar": {"size": Vector2i(2, 2), "pieces": [["poi_altar", 1.0, 1.0, 0.0], ["poi_altar_pillar_a", 0.25, 0.25, 0.0],
-		["poi_altar_pillar_b", 1.75, 0.3, 90.0], ["poi_altar_pillar_a", 1.75, 1.75, 0.0], ["poi_altar_pillar_b", 0.3, 1.7, 180.0]]},
-	"caravan": {"size": Vector2i(2, 1), "pieces": [["poi_caravan_wagon", 0.85, 0.5, 8.0], ["poi_caravan_cargo", 1.7, 0.55, -25.0]]},
-	"cave": {"size": Vector2i(2, 2), "pieces": [["poi_cave", 1.0, 1.0, 0.0]]},
-	"runestone": {"size": Vector2i(1, 1), "pieces": [["poi_runestone", 0.5, 0.5, 0.0]]},
-	"seraph_cave": {"size": Vector2i(2, 2), "pieces": [["poi_cave", 1.0, 1.0, 0.0], ["poi_seraph_standard", 0.15, 1.85, 0.0]]},
+	"tribe": {"size": Vector2i(3, 3), "pieces": [["v2/tribe3", 1.5, 1.5, 180.0]]},
+	"altar": {"size": Vector2i(3, 3), "pieces": [["v2/altar2", 1.5, 1.5, 180.0]]},
+	"caravan": {"size": Vector2i(3, 3), "pieces": [["v2/caravan3", 1.5, 1.5, 180.0]]},
+	"cave": {"size": Vector2i(3, 3), "pieces": [["v2/cave2", 1.5, 1.5, 180.0]]},
+	"runestone": {"size": Vector2i(3, 3), "pieces": [["v2/runestone2", 1.5, 1.5, 180.0]]},
+	"seraph_cave": {"size": Vector2i(3, 3), "pieces": [["v2/cave2", 1.5, 1.5, 180.0], ["v2/seraph_standard", 1.5, 2.5, 0.0]]},
 }
-## doors / the cave mouth face VOX X = 0; this yaw turns them toward the default diagonal camera
-const FRONT_YAW := 135.0
+const FRONT_YAW := 90.0
 
 var out := "tests/artifacts/poi_shot"
 

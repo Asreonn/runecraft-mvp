@@ -1,0 +1,46 @@
+{
+  "id": "primitive.material.basin",
+  "kind": "primitive",
+  "version": "1.0.0",
+  "size": {"w": {"$calc": ["*", "@craft.altar.lip_inner", 2]}, "h": {"$calc": ["*", "@craft.altar.lip_inner", 2]}},
+  "stretch": {"mode": "layout"},
+  "layout": {
+    "preview_bleed": [
+      "@craft.geometry.script_safe",
+      "@craft.geometry.script_safe",
+      "@craft.geometry.script_safe",
+      "@craft.geometry.script_safe"
+    ]
+  },
+  "layers": [
+    {
+      "type": "group",
+      "layers": [
+        {
+          "type": "circle",
+          "r": "@craft.altar.lip_inner",
+          "fill": "@craft.altar.basin",
+          "stroke": {"color": "@craft.geometry.ink", "width": "@craft.geometry.basin_edge"}
+        },
+        {
+          "type": "circle",
+          "r": {"$calc": ["-", "@craft.altar.lip_inner", "@craft.geometry.basin_rim"]},
+          "fill": {
+            "type": "radial",
+            "stops": [
+              {"position": 0, "color": "@craft.altar.basin_deep", "opacity": 1},
+              {"position": "@craft.geometry.basin_stop", "color": "@craft.altar.basin_deep", "opacity": 1},
+              {"position": 1, "color": "@craft.altar.basin_deep", "opacity": 0}
+            ]
+          }
+        }
+      ],
+      "transform": {
+        "translate": [
+          {"$calc": ["/", {"$calc": ["*", "@craft.altar.lip_inner", 2]}, 2]},
+          {"$calc": ["/", {"$calc": ["*", "@craft.altar.lip_inner", 2]}, 2]}
+        ]
+      }
+    }
+  ]
+}

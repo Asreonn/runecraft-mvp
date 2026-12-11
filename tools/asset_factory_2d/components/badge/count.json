@@ -1,0 +1,87 @@
+{
+  "id": "component.badge.count",
+  "kind": "component",
+  "version": "1.0.0",
+  "size": {
+    "w": {
+      "$calc": [
+        "max",
+        "@batch_d.size.count.w",
+        {"$calc": ["+", {"$text_width": ["$param.label", "@batch_d.type.count"]}, 14]}
+      ]
+    },
+    "h": "@batch_d.size.count.h",
+    "min": [
+      {
+        "$calc": [
+          "max",
+          "@batch_d.size.count.w",
+          {"$calc": ["+", {"$text_width": ["$param.label", "@batch_d.type.count"]}, 14]}
+        ]
+      },
+      "@batch_d.size.count.h"
+    ],
+    "max": [
+      {
+        "$calc": [
+          "max",
+          "@batch_d.size.count.w",
+          {"$calc": ["+", {"$text_width": ["$param.label", "@batch_d.type.count"]}, 14]}
+        ]
+      },
+      "@batch_d.size.count.h"
+    ]
+  },
+  "params": {
+    "label": {"type": "string", "default": "12"},
+    "color": {"type": "color", "default": "@batch_c.palette.bone_50"},
+    "rim": {"type": "color", "default": "@batch_c.palette.stone_500"}
+  },
+  "layers": [
+    {
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": {
+        "$calc": [
+          "max",
+          "@batch_d.size.count.w",
+          {"$calc": ["+", {"$text_width": ["$param.label", "@batch_d.type.count"]}, 14]}
+        ]
+      },
+      "h": 22,
+      "fill": "@batch_c.palette.night_900",
+      "corner": {"chamfer": 6},
+      "stroke": {"color": "$param.rim", "width": 1.3}
+    },
+    {
+      "type": "text",
+      "text": "$param.label",
+      "x": {
+        "$calc": [
+          "/",
+          {
+            "$calc": [
+              "max",
+              "@batch_d.size.count.w",
+              {"$calc": ["+", {"$text_width": ["$param.label", "@batch_d.type.count"]}, 14]}
+            ]
+          },
+          2
+        ]
+      },
+      "y": 16,
+      "typography": "@batch_d.type.count",
+      "fill": "$param.color",
+      "align": "middle"
+    }
+  ],
+  "states": {"default": {}},
+  "stretch": {"mode": "layout"},
+  "layout": {
+    "resize": "fixed",
+    "adaptation": ["reallocate", "relayout", "reflow", "compact", "scroll", "bounded_scale"],
+    "minimum_scale": 0.85,
+    "preview_bleed": [2, 2, 2, 2]
+  }
+}

@@ -18,6 +18,7 @@ extends "res://tests/run_all.gd"
 
 const World := preload("res://tests/fixtures/visual_world.gd")
 const Graphics := preload("res://scripts/graphics.gd")
+const PerfS := preload("res://scripts/perf_sections.gd")
 const RECIPES := [
 	"fire5{fire_hit:[electric3, ice3], burn:[poison3]}",
 	"electric5{electric_hit:[water2], chain:[ice3, fire3]}",
@@ -168,6 +169,8 @@ func _measure(scenario: String, preset: String, requested_size: float) -> Dictio
 	var gpu := []
 	var cpu := []
 	var wall := []
+	var sec_samples: Dictionary = {}
+	var anims_peak := 0
 	var trace := HashingContext.new()
 	trace.start(HashingContext.HASH_SHA256)
 	var flights: Array = []
@@ -177,9 +180,13 @@ func _measure(scenario: String, preset: String, requested_size: float) -> Dictio
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 11
 	var warm: int = wave_warmup if scenario == "wave" else warmup
+	PerfS.enabled = true
+	PerfS.take()
 	for frame in frames + warm:
+		PerfS.take()
 		var begin := Time.get_ticks_usec()
 		var dt := 1.0 / 60.0
+		PerfS.begin("sim_drive")
 		if scenario == "wave":
 			g._process(dt)
 		else:
@@ -199,10 +206,14 @@ func _measure(scenario: String, preset: String, requested_size: float) -> Dictio
 							g.vfx.field_start({"fid": 7000 + i, "kind": ["fire_trail", "lava_pool", "fire_field"][i % 3], "pos": Vector2(p.x * 0.5, -p.z * 0.5), "left": 3.0, "dur": 3.0})
 			for e in crowd:
 				if is_instance_valid(e): e.refresh_visual(g.now, dt)
+		PerfS.end("sim_drive")
 		g.vfx._process(dt)
+		PerfS.begin("cam_freeze")
 		g.cam_rig._process(dt)
 		World.freeze_tree(g)
+		PerfS.end("cam_freeze")
 		var cpu_ms := (Time.get_ticks_usec() - begin) / 1000.0
+		var frame_secs := PerfS.take()
 		if scenario == "wave":
 			var state := []
 			for e in g.enemies: state.append([e.eid, snappedf(e.s, 0.0001), snappedf(e.hp, 0.0001), e.alive])
@@ -214,6 +225,12 @@ func _measure(scenario: String, preset: String, requested_size: float) -> Dictio
 		var now_us := Time.get_ticks_usec()
 		if frame >= warm:
 			cpu.append(cpu_ms)
+			for sk in frame_secs.keys():
+				if not sec_samples.has(sk):
+					sec_samples[sk] = []
+				sec_samples[sk].append(float(frame_secs[sk]) / 1000.0)
+			if g.vfx.kit != null:
+				anims_peak = maxi(anims_peak, g.vfx.kit.anims.size())
 			if not cpu_only:
 				gpu.append(RenderingServer.viewport_get_measured_render_time_gpu(vp))
 				wall.append((now_us - last) / 1000.0)
@@ -222,10 +239,17 @@ func _measure(scenario: String, preset: String, requested_size: float) -> Dictio
 		if shots != "" and frame == warm + frames / 2:
 			DirAccess.make_dir_recursive_absolute(shots)
 			root.get_texture().get_image().save_png("%s/%s_%s.png" % [shots, scenario, preset])
+	PerfS.enabled = false
+	var sec_summary := {}
+	for sk in sec_samples.keys():
+		var arr: Array = sec_samples[sk]
+		while arr.size() < cpu.size():
+			arr.append(0.0)
+		sec_summary[sk] = _stats(arr)
 	var on_screen := 0
 	for e in g.enemies:
 		if e.visible and root.get_visible_rect().has_point(g.cam.unproject_position(e.global_position)): on_screen += 1
-	var row := {"on_screen_enemies": on_screen, "scenario": scenario, "preset": preset, "gpu_ms": _stats(gpu), "sim_vfx_cpu_ms": _stats(cpu), "frame_ms": _stats(wall),
+	var row := {"on_screen_enemies": on_screen, "scenario": scenario, "preset": preset, "gpu_ms": _stats(gpu), "sim_vfx_cpu_ms": _stats(cpu), "cpu_sections_ms": sec_summary, "anims_peak": anims_peak, "frame_ms": _stats(wall),
 		"camera_max_size": g.cam_rig.max_size, "camera_size": g.cam.size, "vfx_lod": g.vfx.kit.lod,
 		"samples": cpu.size(), "warmup_frames": warm, "cosmetics": g.vfx.kit.cosmetics,
 		"enemies": g.enemies.size(), "towers": g.towers.size(), "vfx_nodes_peak": peak_nodes, "vfx_has_kit": g.vfx.has_method("set_quality"),

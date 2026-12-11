@@ -1,0 +1,135 @@
+{
+  "id": "component.slot.layer",
+  "kind": "component",
+  "version": "1.0.0",
+  "size": {
+    "w": "$param.size",
+    "h": "$param.size",
+    "min": ["$param.size", "$param.size"],
+    "max": ["$param.size", "$param.size"]
+  },
+  "stretch": {"mode": "layout"},
+  "layout": {
+    "resize": "fixed",
+    "adaptation": ["reallocate", "relayout", "reflow", "compact", "scroll", "bounded_scale"],
+    "minimum_scale": 0.85,
+    "preview_bleed": [
+      "@craft.geometry.slot_bleed",
+      "@craft.geometry.slot_bleed",
+      "@craft.geometry.slot_bleed",
+      "@craft.geometry.slot_bleed"
+    ],
+    "hit_min": 32
+  },
+  "params": {
+    "size": {"type": "number", "default": "@craft.layer.2.slot"},
+    "owner": {"type": "string", "default": "fire"},
+    "sigil": {"type": "string", "default": "burn"},
+    "family": {"type": "string", "default": "electric"},
+    "grade": {"type": "integer", "default": 2},
+    "pulse": {"type": "number", "default": "@craft.geometry.drop_pulse"}
+  },
+  "layers": [
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": "$param.size",
+        "ring": true,
+        "ring_color": {
+          "$at": [
+            {
+              "blood": "@color.element.blood",
+              "electric": "@color.element.electric",
+              "fire": "@color.element.fire",
+              "golem": "@color.element.golem",
+              "hive": "@color.element.hive",
+              "ice": "@color.element.ice",
+              "light": "@color.element.light",
+              "mana": "@color.element.mana",
+              "meteor": "@color.element.meteor",
+              "poison": "@color.element.poison",
+              "stone": "@color.element.stone",
+              "volcano": "@color.element.volcano",
+              "water": "@color.element.water",
+              "wind": "@color.element.wind"
+            },
+            "$param.owner"
+          ]
+        },
+        "ring_alpha": "@craft.geometry.layer_open_alpha",
+        "beads": false
+      }
+    },
+    {
+      "ref": "decoration.sigil.select",
+      "params": {
+        "sigil": "$param.sigil",
+        "color": {
+          "$at": [
+            {
+              "blood": "@color.element.blood",
+              "electric": "@color.element.electric",
+              "fire": "@color.element.fire",
+              "golem": "@color.element.golem",
+              "hive": "@color.element.hive",
+              "ice": "@color.element.ice",
+              "light": "@color.element.light",
+              "mana": "@color.element.mana",
+              "meteor": "@color.element.meteor",
+              "poison": "@color.element.poison",
+              "stone": "@color.element.stone",
+              "volcano": "@color.element.volcano",
+              "water": "@color.element.water",
+              "wind": "@color.element.wind"
+            },
+            "$param.owner"
+          ]
+        },
+        "scale": {
+          "$calc": ["*", "@craft.geometry.layer_sigil_scale", {"$calc": ["/", "$param.size", "@craft.layer.2.slot"]}]
+        }
+      },
+      "transform": {
+        "translate": [
+          {
+            "$calc": [
+              "-",
+              {"$at": [[{"$calc": ["/", "$param.size", 2]}, {"$calc": ["/", "$param.size", 2]}], 0]},
+              {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}
+            ]
+          },
+          {
+            "$calc": [
+              "-",
+              {"$at": [[{"$calc": ["/", "$param.size", 2]}, {"$calc": ["/", "$param.size", 2]}], 1]},
+              {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "states": {
+    "open": {},
+    "filled": {
+      "layers": [
+        {
+          "ref": "component.slot.craft_socket",
+          "params": {
+            "size": "$param.size",
+            "family": "$param.family",
+            "grade": "$param.grade",
+            "ring": true,
+            "render": true,
+            "render_ratio": "@craft.geometry.layer_render",
+            "ring_alpha": "@craft.geometry.layer_filled_alpha"
+          }
+        },
+        {
+          "ref": "decoration.corner_chip",
+          "params": {"size": "$param.size", "family": "$param.owner", "sigil": "$param.sigil"}
+        }
+      ]
+    }
+  }
+}

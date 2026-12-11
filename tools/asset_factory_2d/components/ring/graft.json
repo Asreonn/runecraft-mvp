@@ -1,0 +1,186 @@
+{
+  "id": "component.ring.graft",
+  "kind": "component",
+  "version": "1.0.0",
+  "size": {
+    "w": "@craft.geometry.ring_canvas",
+    "h": "@craft.geometry.ring_canvas",
+    "min": ["@craft.geometry.ring_canvas", "@craft.geometry.ring_canvas"],
+    "max": ["@craft.geometry.ring_canvas", "@craft.geometry.ring_canvas"]
+  },
+  "stretch": {"mode": "layout"},
+  "layout": {
+    "resize": "fixed",
+    "adaptation": ["reallocate", "relayout", "reflow", "compact", "scroll", "bounded_scale"],
+    "minimum_scale": 0.85,
+    "preview_bleed": [
+      "@craft.geometry.slot_bleed",
+      "@craft.geometry.slot_bleed",
+      "@craft.geometry.slot_bleed",
+      "@craft.geometry.slot_bleed"
+    ]
+  },
+  "params": {
+    "family": {"type": "string", "default": "wind"},
+    "choices": {
+      "type": "array",
+      "default": [
+        {"sigil": "gust", "label": "Gust"},
+        {"sigil": "updraft", "label": "Updraft"},
+        {"sigil": "tailwind", "label": "Tailwind"}
+      ]
+    },
+    "orbit": {
+      "type": "object",
+      "default": {
+        "$if": [
+          {"$eq": [{"$count": ["$param.choices"]}, 5]},
+          {"radius": "@craft.geometry.ring_five_radius", "start": "@craft.geometry.ring_five_start", "step": "@craft.geometry.ring_five_step"},
+          {"radius": "@craft.graft_ring.radius", "start": "@craft.graft_ring.angles", "step": "@craft.geometry.ring_angle_step"}
+        ]
+      }
+    },
+    "hovered": {"type": "integer", "default": -1},
+    "picked": {"type": "integer", "default": -1},
+    "pick_progress": {"type": "number", "default": 0},
+    "fade": {"type": "number", "default": 0},
+    "picked_alpha": {"type": "number", "default": 1},
+    "ring_alpha": {"type": "number", "default": "@craft.geometry.ring_alpha"}
+  },
+  "layers": [
+    {
+      "type": "group",
+      "layers": [
+        {
+          "type": "circle",
+          "r": {"$at": ["$param.orbit", "radius"]},
+          "fill": "none",
+          "stroke": {
+            "color": "@material.channel.line",
+            "width": "@craft.geometry.ring_line",
+            "dash": ["@craft.geometry.ring_dash_on", "@craft.geometry.ring_dash_off"]
+          },
+          "opacity": {"$calc": ["*", "$param.ring_alpha", {"$calc": ["-", 1, "$param.pick_progress"]}]},
+          "glow": {"blur": "@craft.geometry.glyph_glow"}
+        },
+        {
+          "type": "each",
+          "items": "$param.choices",
+          "template": {
+            "ref": "component.ring.graft_chip",
+            "opacity": {
+              "$if": [
+                {"$eq": ["$param.picked", "$index"]},
+                "$param.picked_alpha",
+                {"$calc": ["-", 1, "$param.fade"]}
+              ]
+            },
+            "params": {
+              "sigil": {"$at": ["$item", "sigil"]},
+              "label": {"$at": ["$item", "label"]},
+              "family": "$param.family"
+            },
+            "transform": {
+              "translate": [
+                {
+                  "$calc": [
+                    "-",
+                    {
+                      "$at": [
+                        {
+                          "$polar": [
+                            {
+                              "$calc": [
+                                "+",
+                                {"$at": ["$param.orbit", "start"]},
+                                {"$calc": ["*", {"$at": ["$param.orbit", "step"]}, "$index"]}
+                              ]
+                            },
+                            {
+                              "$if": [
+                                {"$eq": ["$param.picked", "$index"]},
+                                {
+                                  "$calc": [
+                                    "*",
+                                    {"$at": ["$param.orbit", "radius"]},
+                                    {"$calc": ["-", 1, "$param.pick_progress"]}
+                                  ]
+                                },
+                                {"$at": ["$param.orbit", "radius"]}
+                              ]
+                            }
+                          ]
+                        },
+                        0
+                      ]
+                    },
+                    {"$calc": ["/", "@craft.graft_ring.chip", 2]}
+                  ]
+                },
+                {
+                  "$calc": [
+                    "-",
+                    {
+                      "$at": [
+                        {
+                          "$polar": [
+                            {
+                              "$calc": [
+                                "+",
+                                {"$at": ["$param.orbit", "start"]},
+                                {"$calc": ["*", {"$at": ["$param.orbit", "step"]}, "$index"]}
+                              ]
+                            },
+                            {
+                              "$if": [
+                                {"$eq": ["$param.picked", "$index"]},
+                                {
+                                  "$calc": [
+                                    "*",
+                                    {"$at": ["$param.orbit", "radius"]},
+                                    {"$calc": ["-", 1, "$param.pick_progress"]}
+                                  ]
+                                },
+                                {"$at": ["$param.orbit", "radius"]}
+                              ]
+                            }
+                          ]
+                        },
+                        1
+                      ]
+                    },
+                    {"$calc": ["/", "@craft.graft_ring.chip", 2]}
+                  ]
+                }
+              ]
+            },
+            "state": {
+              "$if": [
+                {"$eq": [{"$eq": ["$param.picked", -1]}, false]},
+                {"$if": [{"$eq": ["$param.picked", "$index"]}, "picked", "default"]},
+                {"$if": [{"$eq": ["$param.hovered", "$index"]}, "hover", "default"]}
+              ]
+            }
+          }
+        }
+      ],
+      "transform": {
+        "translate": [
+          {"$calc": ["/", "@craft.geometry.ring_canvas", 2]},
+          {"$calc": ["/", "@craft.geometry.ring_canvas", 2]}
+        ]
+      }
+    }
+  ],
+  "states": {
+    "default": {},
+    "hover": {"params": {"hovered": {"default": 0, "type": "integer"}}},
+    "picked": {
+      "params": {
+        "picked": {"default": 0, "type": "integer"},
+        "pick_progress": {"default": 1, "type": "number"},
+        "fade": {"default": 1, "type": "number"}
+      }
+    }
+  }
+}

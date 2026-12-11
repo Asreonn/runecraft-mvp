@@ -1,0 +1,211 @@
+{
+  "id": "motion.craft.ritual",
+  "kind": "motion",
+  "version": "1.0.0",
+  "clock": "craft_confirm",
+  "duration": "@motion.craft.total",
+  "tracks": [
+    {
+      "target": "lip_script",
+      "effect": "light_in_order",
+      "until": "@motion.craft.charge_end",
+      "params": {
+        "order": "clockwise",
+        "start_angle": "@craft.geometry.glyph_start",
+        "glow_rise": "@motion.craft.glyph_glow_rise",
+        "glow_fall": "@motion.craft.glyph_glow_fall"
+      }
+    },
+    {
+      "target": "lip_script",
+      "effect": "spin",
+      "until": "@motion.craft.burst",
+      "easing": "@motion.craft.cubic_in",
+      "params": {
+        "ramp": "@motion.craft.spin_ramp",
+        "max_deg_per_s": "@motion.craft.spin_max",
+        "deceleration": "exponential",
+        "decay_per_s": "@motion.craft.spin_decay"
+      }
+    },
+    {
+      "target": "altar.disc",
+      "effect": "charge_molten_ring",
+      "until": "@motion.craft.burst",
+      "easing": "@motion.craft.smoothstep",
+      "params": {"fall": "@motion.craft.molten_fall"}
+    },
+    {
+      "target": "ability_slots_and_labels",
+      "effect": "fade",
+      "duration": "@motion.craft.socket_fade",
+      "easing": "@motion.craft.smoothstep",
+      "params": {"to": 0.25}
+    },
+    {
+      "target": "altar.motes",
+      "effect": "spiral",
+      "until": "@motion.craft.mote_window",
+      "easing": "@motion.craft.cubic_in",
+      "params": {
+        "count": 26,
+        "seed": 91,
+        "sweep": 220,
+        "max_delay": "@motion.craft.mote_delay_max",
+        "lifetime": ["@motion.craft.mote_lifetime_min", "@motion.craft.mote_lifetime_max"]
+      }
+    },
+    {
+      "target": "altar.core",
+      "effect": "gather",
+      "until": "@motion.craft.implode",
+      "easing": "@motion.craft.smoothstep"
+    },
+    {
+      "target": "grafted_slots",
+      "effect": "lift",
+      "start": "@motion.craft.pull_start",
+      "duration": "@motion.craft.lift",
+      "easing": "@motion.craft.cubic_out",
+      "stagger": "@motion.craft.layer_stagger",
+      "params": {"order": "deepest_first", "scale": 1.18}
+    },
+    {
+      "target": "grafted_slots",
+      "effect": "fly_quadratic",
+      "start": "@motion.craft.pull_start",
+      "duration": "@motion.craft.pull",
+      "stagger": "@motion.craft.layer_stagger",
+      "params": {
+        "order": "deepest_first",
+        "offset": "@motion.craft.lift",
+        "includes_lift": true,
+        "destination": "altar.center",
+        "easing_mix": {"cubic_in": 0.7, "linear": 0.3},
+        "trail_samples": 10,
+        "trail_step": 0.045
+      }
+    },
+    {
+      "target": "layer_channels",
+      "effect": "fade_with_lift",
+      "start": "@motion.craft.pull_start",
+      "duration": "@motion.craft.lift",
+      "easing": "@motion.craft.smoothstep",
+      "stagger": "@motion.craft.layer_stagger",
+      "params": {"order": "deepest_first"}
+    },
+    {
+      "target": "altar.molten_ring",
+      "effect": "implode",
+      "start": "@motion.craft.implode",
+      "until": "@motion.craft.burst",
+      "easing": "@motion.craft.cubic_in",
+      "params": {"radius": [150, 10], "width": [7, 3], "opacity": [0.5, 1]}
+    },
+    {
+      "target": "slot.host",
+      "effect": "squash",
+      "start": "@motion.craft.implode",
+      "until": "@motion.craft.burst",
+      "params": {"scale": [1.16, 0.8]}
+    },
+    {
+      "target": "altar.disc",
+      "effect": "recoil",
+      "start": "@motion.craft.burst",
+      "duration": "@motion.craft.disc_recoil",
+      "params": {"scale": [1.05, 1]}
+    },
+    {
+      "target": "altar.flash",
+      "effect": "flash",
+      "start": "@motion.craft.burst",
+      "duration": "@motion.craft.chip_flash",
+      "easing": "@motion.craft.cubic_out",
+      "params": {"radius": [40, 240]}
+    },
+    {
+      "target": "altar.shock_ring",
+      "effect": "expand",
+      "start": "@motion.craft.burst",
+      "duration": "@motion.craft.shock",
+      "easing": "@motion.craft.cubic_out",
+      "params": {"radius": [50, 280], "width": [13, 1]}
+    },
+    {
+      "target": "altar.shards",
+      "effect": "scatter",
+      "start": "@motion.craft.burst",
+      "duration": "@motion.craft.shards",
+      "params": {"count": 18, "seed": 5, "spin_deg_per_s": 500}
+    },
+    {
+      "target": "slot.host",
+      "effect": "reveal",
+      "start": "@motion.craft.burst",
+      "duration": "@motion.craft.reveal_pop",
+      "easing": "@motion.craft.back_out",
+      "params": {
+        "source": "craft_result",
+        "alpha_rise": "@motion.craft.host_reveal_fade",
+        "halo_rise": "@motion.craft.halo_rise",
+        "tint": "result_grade"
+      }
+    },
+    {
+      "target": "slot.host.beads",
+      "effect": "reveal_in_order",
+      "start": "@motion.craft.burst",
+      "duration": "@motion.craft.bead_interval",
+      "easing": "@motion.craft.back_out",
+      "stagger": "@motion.craft.bead_interval",
+      "params": {"offset": "@motion.craft.bead_delay", "order": "clockwise"}
+    },
+    {
+      "target": "craft_result",
+      "effect": "deliver_quadratic",
+      "start": "@motion.craft.deliver",
+      "duration": "@motion.craft.deliver_time",
+      "easing": "@motion.craft.smoothstep",
+      "params": {
+        "source": "altar.center",
+        "destination": "inventory.result_slot",
+        "control_offset": [150, -40],
+        "trail_samples": 10,
+        "trail_step": 0.035
+      }
+    },
+    {
+      "target": "slot.host.empty",
+      "effect": "breathe",
+      "start": "@motion.craft.deliver",
+      "params": {
+        "mode": "sine",
+        "frequency": "@motion.craft.host_breath_rad_s",
+        "alpha_min": "@craft.geometry.host_breath_min",
+        "alpha_range": "@craft.geometry.host_breath_span"
+      }
+    },
+    {
+      "target": "inventory.result_slot",
+      "effect": "land",
+      "start": "@motion.craft.deliver",
+      "duration": "@motion.craft.inventory_pop",
+      "params": {
+        "offset": "@motion.craft.deliver_time",
+        "peak_scale": 1.2,
+        "glow": "@motion.craft.inventory_glow",
+        "ring_fade": "@motion.craft.inventory_ring_fade",
+        "shock": "@motion.craft.inventory_shock"
+      }
+    }
+  ],
+  "reduced_motion": {
+    "duration": "@motion.duration.reduced",
+    "actions": [
+      {"target": "inventory.result_slot", "effect": "show_craft_result"},
+      {"target": "altar", "effect": "clear_consumed_grafts"}
+    ]
+  }
+}

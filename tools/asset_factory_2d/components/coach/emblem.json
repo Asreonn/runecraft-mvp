@@ -1,0 +1,38 @@
+{
+  "id": "component.coach.emblem",
+  "kind": "component",
+  "version": "2.0.0",
+  "size": {
+    "w": 96,
+    "h": 96
+  },
+  "layers": [
+    {"ref": "component.hudv3.medallion_wave"},
+    {
+      "type": "circle",
+      "cx": 48,
+      "cy": 48,
+      "r": 33,
+      "fill": {
+        "type": "radial",
+        "stops": [
+          {"position": 0, "color": "@material.channel.line", "opacity": 0.65},
+          {"position": 0.65, "color": "@material.channel.line", "opacity": 0.22},
+          {"position": 1, "color": "@material.channel.line", "opacity": 0}
+        ]
+      }
+    },
+    {
+      "type": "image",
+      "src": "assets/ui/rune_mana_g5.png",
+      "x": 16,
+      "y": 16,
+      "w": 64,
+      "h": 64,
+      "postprocess": "rune"
+    }
+  ],
+  "states": {
+    "default": {}
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "screen.preview.f_batch_d_options",
+  "kind": "screen",
+  "version": "1.0.0",
+  "size": {"w": 1920, "h": 940},
+  "params": {},
+  "layers": [
+    {
+      "type": "image",
+      "src": "tools/asset_factory_2d/previews/references/bg_clean.png",
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+    },
+    {"type": "rect", "x": 0, "y": 0, "w": 1920, "h": 1080, "fill": "@batch_d.paint.option_scrim"},
+    {
+      "ref": "component.stage.structure",
+      "params": {"origin": [60, 140]},
+      "transform": {"translate": [60, 140]}
+    },
+    {
+      "type": "text",
+      "text": "A · framed diorama",
+      "x": 210,
+      "y": 400,
+      "typography": "@batch_d.type.caption",
+      "fill": "@color.text.secondary",
+      "align": "middle"
+    },
+    {
+      "ref": "component.bar.castle",
+      "params": {"origin": [80, 600], "progress": 1, "label": "20 / 20"},
+      "transform": {"translate": [80, 600]}
+    },
+    {
+      "ref": "component.bar.castle",
+      "params": {"origin": [80, 690], "progress": 0.55, "label": "11 / 20"},
+      "transform": {"translate": [80, 690]}
+    },
+    {
+      "ref": "component.bar.castle",
+      "params": {"origin": [80, 780], "progress": 0.2, "label": "4 / 20"},
+      "transform": {"translate": [80, 780]}
+    },
+    {
+      "type": "text",
+      "text": "A · capped slim bar",
+      "x": 200,
+      "y": 900,
+      "typography": "@batch_d.type.caption",
+      "fill": "@color.text.secondary",
+      "align": "middle"
+    }
+  ]
+}

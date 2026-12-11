@@ -1,0 +1,1104 @@
+{
+ "id": "component.slot.rune",
+ "kind": "component",
+ "version": "1.0.0",
+ "params": {
+  "w": {
+   "type": "number",
+   "default": 84
+  },
+  "h": {
+   "type": "number",
+   "default": 84
+  },
+  "family": {
+   "type": "string",
+   "default": "fire"
+  },
+  "grade": {
+   "type": "number",
+   "default": 3
+  },
+  "element_color": {
+   "type": "color",
+   "default": "@color.element.fire"
+  }
+ },
+ "size": {
+  "w": "$param.w",
+  "h": "$param.h",
+  "min": [
+   32,
+   24
+  ],
+  "max": [
+   4096,
+   4096
+  ]
+ },
+ "layers": [
+  {
+   "ref": "primitive.material.socket",
+   "params": {
+    "w": "$param.w",
+    "h": "$param.h",
+    "corner": {
+     "$calc": [
+      "*",
+      "$param.w",
+      "@slot.rune.chamfer"
+     ]
+    }
+   },
+   "shadow": "@elevation.raised"
+  },
+  {
+   "type": "rect",
+   "x": 7,
+   "y": 7,
+   "w": {
+    "$calc": [
+     "-",
+     "$param.w",
+     14
+    ]
+   },
+   "h": {
+    "$calc": [
+     "-",
+     "$param.h",
+     14
+    ]
+   },
+   "fill": "@color.alpha.transparent",
+   "corner": {
+    "chamfer": {
+     "$calc": [
+      "-",
+      {
+       "$calc": [
+        "*",
+        "$param.w",
+        "@slot.rune.chamfer"
+       ]
+      },
+      2.5
+     ]
+    }
+   },
+   "stroke": {
+    "color": "$param.element_color",
+    "width": "@border.channel"
+   },
+   "opacity": 0.55,
+   "glow": {
+    "blur": 3.2,
+    "color": "$param.element_color"
+   }
+  },
+  {
+   "type": "image",
+   "src": {
+    "$concat": [
+     "assets/ui/rune_",
+     "$param.family",
+     "_g",
+     "$param.grade",
+     ".png"
+    ]
+   },
+   "x": {
+    "$calc": [
+     "/",
+     {
+      "$calc": [
+       "-",
+       "$param.w",
+       {
+        "$calc": [
+         "*",
+         "$param.w",
+         "@slot.rune.render"
+        ]
+       }
+      ]
+     },
+     2
+    ]
+   },
+   "y": {
+    "$calc": [
+     "/",
+     {
+      "$calc": [
+       "-",
+       "$param.h",
+       {
+        "$calc": [
+         "*",
+         "$param.h",
+         "@slot.rune.render"
+        ]
+       }
+      ]
+     },
+     2
+    ]
+   },
+   "w": {
+    "$calc": [
+     "*",
+     "$param.w",
+     "@slot.rune.render"
+    ]
+   },
+   "h": {
+    "$calc": [
+     "*",
+     "$param.h",
+     "@slot.rune.render"
+    ]
+   },
+   "content": true,
+   "postprocess": "rune"
+  },
+  {
+   "ref": "decoration.beads.grade",
+   "params": {
+    "color": "@color.grade.bead",
+    "count": "$param.grade",
+    "start_angle": "@craft.geometry.bead_start",
+    "w": "$param.w",
+    "h": "$param.h"
+   },
+   "content": true
+  },
+  {
+   "type": "line",
+   "x1": {
+    "$calc": [
+     "*",
+     "$param.w",
+     "@slot.rune.chamfer"
+    ]
+   },
+   "x2": {
+    "$calc": [
+     "-",
+     "$param.w",
+     {
+      "$calc": [
+       "*",
+       "$param.w",
+       "@slot.rune.chamfer"
+      ]
+     }
+    ]
+   },
+   "y1": 5.5,
+   "y2": 5.5,
+   "opacity": 0.25,
+   "stroke": {
+    "color": "@color.frame.face",
+    "width": 1
+   }
+  }
+ ],
+ "layout": {
+  "resize": "reflow",
+  "adaptation": [
+   "reallocate",
+   "relayout",
+   "reflow",
+   "compact",
+   "scroll",
+   "bounded_scale"
+  ],
+  "minimum_scale": 0.85,
+  "preview_bleed": [
+   12,
+   16,
+   12,
+   16
+  ]
+ },
+ "stretch": {
+  "mode": "nine_slice",
+  "margins": [
+   26,
+   26,
+   26,
+   26
+  ],
+  "content_margins": [
+   26,
+   26,
+   26,
+   26
+  ],
+  "center": "tile",
+  "edges": "tile"
+ },
+ "states": {
+  "default": {},
+  "empty": {
+   "layers": [
+    {
+     "ref": "primitive.material.socket",
+     "params": {
+      "w": "$param.w",
+      "h": "$param.h",
+      "corner": {
+       "$calc": [
+        "*",
+        "$param.w",
+        "@slot.rune.chamfer"
+       ]
+      }
+     },
+     "shadow": "@elevation.raised"
+    },
+    {
+     "type": "line",
+     "x1": {
+      "$calc": [
+       "*",
+       "$param.w",
+       "@slot.rune.chamfer"
+      ]
+     },
+     "x2": {
+      "$calc": [
+       "-",
+       "$param.w",
+       {
+        "$calc": [
+         "*",
+         "$param.w",
+         "@slot.rune.chamfer"
+        ]
+       }
+      ]
+     },
+     "y1": 5.5,
+     "y2": 5.5,
+     "opacity": 0.25,
+     "stroke": {
+      "color": "@color.frame.face",
+      "width": 1
+     }
+    }
+   ]
+  },
+  "filled": {},
+  "hover": {
+   "layers": [
+    {
+     "ref": "primitive.material.socket",
+     "params": {
+      "w": "$param.w",
+      "h": "$param.h",
+      "corner": {
+       "$calc": [
+        "*",
+        "$param.w",
+        "@slot.rune.chamfer"
+       ]
+      }
+     },
+     "shadow": "@elevation.raised"
+    },
+    {
+     "type": "rect",
+     "x": 7,
+     "y": 7,
+     "w": {
+      "$calc": [
+       "-",
+       "$param.w",
+       14
+      ]
+     },
+     "h": {
+      "$calc": [
+       "-",
+       "$param.h",
+       14
+      ]
+     },
+     "fill": "@color.alpha.transparent",
+     "corner": {
+      "chamfer": {
+       "$calc": [
+        "-",
+        {
+         "$calc": [
+          "*",
+          "$param.w",
+          "@slot.rune.chamfer"
+         ]
+        },
+        2.5
+       ]
+      }
+     },
+     "stroke": {
+      "color": "$param.element_color",
+      "width": "@border.channel"
+     },
+     "opacity": "@opacity.muted",
+     "glow": {
+      "blur": 3.2,
+      "color": "$param.element_color"
+     }
+    },
+    {
+     "type": "image",
+     "src": {
+      "$concat": [
+       "assets/ui/rune_",
+       "$param.family",
+       "_g",
+       "$param.grade",
+       ".png"
+      ]
+     },
+     "x": {
+      "$calc": [
+       "/",
+       {
+        "$calc": [
+         "-",
+         "$param.w",
+         {
+          "$calc": [
+           "*",
+           "$param.w",
+           "@slot.rune.render"
+          ]
+         }
+        ]
+       },
+       2
+      ]
+     },
+     "y": {
+      "$calc": [
+       "/",
+       {
+        "$calc": [
+         "-",
+         "$param.h",
+         {
+          "$calc": [
+           "*",
+           "$param.h",
+           "@slot.rune.render"
+          ]
+         }
+        ]
+       },
+       2
+      ]
+     },
+     "w": {
+      "$calc": [
+       "*",
+       "$param.w",
+       "@slot.rune.render"
+      ]
+     },
+     "h": {
+      "$calc": [
+       "*",
+       "$param.h",
+       "@slot.rune.render"
+      ]
+     },
+     "content": true,
+     "postprocess": "rune"
+    },
+    {
+     "type": "rect",
+     "x": 2,
+     "y": 2,
+     "w": {
+      "$calc": [
+       "-",
+       "$param.w",
+       4
+      ]
+     },
+     "h": {
+      "$calc": [
+       "-",
+       "$param.h",
+       4
+      ]
+     },
+     "fill": "@color.alpha.transparent",
+     "corner": {
+      "chamfer": {
+       "$calc": [
+        "*",
+        "$param.w",
+        "@slot.rune.chamfer"
+       ]
+      }
+     },
+     "stroke": {
+      "color": "@color.rune.cyan",
+      "width": "@border.focus"
+     },
+     "glow": "@shadow.glow_rune"
+    },
+    {
+     "ref": "decoration.beads.grade",
+     "params": {
+      "color": "@color.grade.bead",
+      "count": "$param.grade",
+      "start_angle": "@craft.geometry.bead_start",
+      "w": "$param.w",
+      "h": "$param.h"
+     },
+     "content": true
+    },
+    {
+     "type": "line",
+     "x1": {
+      "$calc": [
+       "*",
+       "$param.w",
+       "@slot.rune.chamfer"
+      ]
+     },
+     "x2": {
+      "$calc": [
+       "-",
+       "$param.w",
+       {
+        "$calc": [
+         "*",
+         "$param.w",
+         "@slot.rune.chamfer"
+        ]
+       }
+      ]
+     },
+     "y1": 5.5,
+     "y2": 5.5,
+     "opacity": 0.25,
+     "stroke": {
+      "color": "@color.frame.face",
+      "width": 1
+     }
+    }
+   ]
+  },
+  "selected": {
+   "layers": [
+    {
+     "ref": "primitive.material.socket",
+     "params": {
+      "w": "$param.w",
+      "h": "$param.h",
+      "corner": {
+       "$calc": [
+        "*",
+        "$param.w",
+        "@slot.rune.chamfer"
+       ]
+      }
+     },
+     "shadow": "@elevation.raised"
+    },
+    {
+     "type": "rect",
+     "x": 7,
+     "y": 7,
+     "w": {
+      "$calc": [
+       "-",
+       "$param.w",
+       14
+      ]
+     },
+     "h": {
+      "$calc": [
+       "-",
+       "$param.h",
+       14
+      ]
+     },
+     "fill": "@color.alpha.transparent",
+     "corner": {
+      "chamfer": {
+       "$calc": [
+        "-",
+        {
+         "$calc": [
+          "*",
+          "$param.w",
+          "@slot.rune.chamfer"
+         ]
+        },
+        2.5
+       ]
+      }
+     },
+     "stroke": {
+      "color": "$param.element_color",
+      "width": "@border.channel"
+     },
+     "opacity": 0.55,
+     "glow": {
+      "blur": 3.2,
+      "color": "$param.element_color"
+     }
+    },
+    {
+     "type": "image",
+     "src": {
+      "$concat": [
+       "assets/ui/rune_",
+       "$param.family",
+       "_g",
+       "$param.grade",
+       ".png"
+      ]
+     },
+     "x": {
+      "$calc": [
+       "/",
+       {
+        "$calc": [
+         "-",
+         "$param.w",
+         {
+          "$calc": [
+           "*",
+           "$param.w",
+           "@slot.rune.render"
+          ]
+         }
+        ]
+       },
+       2
+      ]
+     },
+     "y": {
+      "$calc": [
+       "/",
+       {
+        "$calc": [
+         "-",
+         "$param.h",
+         {
+          "$calc": [
+           "*",
+           "$param.h",
+           "@slot.rune.render"
+          ]
+         }
+        ]
+       },
+       2
+      ]
+     },
+     "w": {
+      "$calc": [
+       "*",
+       "$param.w",
+       "@slot.rune.render"
+      ]
+     },
+     "h": {
+      "$calc": [
+       "*",
+       "$param.h",
+       "@slot.rune.render"
+      ]
+     },
+     "content": true,
+     "postprocess": "rune"
+    },
+    {
+     "type": "rect",
+     "x": -4,
+     "y": -4,
+     "w": {
+      "$calc": [
+       "+",
+       "$param.w",
+       8
+      ]
+     },
+     "h": {
+      "$calc": [
+       "+",
+       "$param.h",
+       8
+      ]
+     },
+     "fill": "@color.alpha.transparent",
+     "corner": {
+      "chamfer": {
+       "$calc": [
+        "+",
+        {
+         "$calc": [
+          "*",
+          "$param.w",
+          "@slot.rune.chamfer"
+         ]
+        },
+        1.5
+       ]
+      }
+     },
+     "stroke": {
+      "color": "@slot.rune.selected",
+      "width": "@border.select"
+     },
+     "glow": {
+      "blur": 3.2,
+      "color": "@slot.rune.selected"
+     },
+     "content": true
+    },
+    {
+     "ref": "decoration.beads.grade",
+     "params": {
+      "color": "@color.grade.bead",
+      "count": "$param.grade",
+      "start_angle": "@craft.geometry.bead_start",
+      "w": "$param.w",
+      "h": "$param.h"
+     },
+     "content": true
+    },
+    {
+     "type": "line",
+     "x1": {
+      "$calc": [
+       "*",
+       "$param.w",
+       "@slot.rune.chamfer"
+      ]
+     },
+     "x2": {
+      "$calc": [
+       "-",
+       "$param.w",
+       {
+        "$calc": [
+         "*",
+         "$param.w",
+         "@slot.rune.chamfer"
+        ]
+       }
+      ]
+     },
+     "y1": 5.5,
+     "y2": 5.5,
+     "opacity": 0.25,
+     "stroke": {
+      "color": "@color.frame.face",
+      "width": 1
+     }
+    }
+   ]
+  },
+  "locked": {
+   "layers": [
+    {
+     "ref": "primitive.material.socket",
+     "params": {
+      "w": "$param.w",
+      "h": "$param.h",
+      "corner": {
+       "$calc": [
+        "*",
+        "$param.w",
+        "@slot.rune.chamfer"
+       ]
+      }
+     },
+     "shadow": "@elevation.raised"
+    },
+    {
+     "type": "text",
+     "text": "\u00d7",
+     "x": {
+      "$calc": [
+       "/",
+       "$param.w",
+       2
+      ]
+     },
+     "y": {
+      "$calc": [
+       "+",
+       {
+        "$calc": [
+         "/",
+         "$param.h",
+         2
+        ]
+       },
+       10
+      ]
+     },
+     "typography": "@type.lintel",
+     "fill": "@color.text.muted",
+     "align": "center",
+     "content": true
+    },
+    {
+     "type": "line",
+     "x1": {
+      "$calc": [
+       "*",
+       "$param.w",
+       "@slot.rune.chamfer"
+      ]
+     },
+     "x2": {
+      "$calc": [
+       "-",
+       "$param.w",
+       {
+        "$calc": [
+         "*",
+         "$param.w",
+         "@slot.rune.chamfer"
+        ]
+       }
+      ]
+     },
+     "y1": 5.5,
+     "y2": 5.5,
+     "opacity": 0.25,
+     "stroke": {
+      "color": "@color.frame.face",
+      "width": 1
+     }
+    }
+   ]
+  },
+  "emblem": {
+   "params": {
+    "w": {
+     "type": "number",
+     "default": 128
+    },
+    "h": {
+     "type": "number",
+     "default": 128
+    }
+   },
+   "layers": [
+    {
+     "type": "circle",
+     "cx": {
+      "$calc": [
+       "/",
+       "$param.w",
+       2
+      ]
+     },
+     "cy": {
+      "$calc": [
+       "/",
+       "$param.h",
+       2
+      ]
+     },
+     "r": 96,
+     "fill": {
+      "type": "radial",
+      "stops": [
+       {
+        "position": 0,
+        "color": "@batch_e.palette.rune_cyan",
+        "opacity": 0.32
+       },
+       {
+        "position": 1,
+        "color": "@batch_e.palette.rune_cyan",
+        "opacity": 0
+       }
+      ]
+     }
+    },
+    {
+     "ref": "component.slot.craft_socket",
+     "params": {
+      "size": "$param.w",
+      "family": "$param.family",
+      "grade": "$param.grade",
+      "ring": true,
+      "render": true,
+      "ring_alpha": 0.8
+     }
+    }
+   ]
+  }
+ },
+ "variants": {
+  "element": {
+   "fire": {
+    "params": {
+     "family": {
+      "type": "string",
+      "default": "fire"
+     },
+     "element_color": {
+      "type": "color",
+      "default": "@color.element.fire"
+     }
+    }
+   },
+   "ice": {
+    "params": {
+     "family": {
+      "type": "string",
+      "default": "ice"
+     },
+     "element_color": {
+      "type": "color",
+      "default": "@color.element.ice"
+     }
+    }
+   },
+   "electric": {
+    "params": {
+     "family": {
+      "type": "string",
+      "default": "electric"
+     },
+     "element_color": {
+      "type": "color",
+      "default": "@color.element.electric"
+     }
+    }
+   },
+   "poison": {
+    "params": {
+     "family": {
+      "type": "string",
+      "default": "poison"
+     },
+     "element_color": {
+      "type": "color",
+      "default": "@color.element.poison"
+     }
+    }
+   },
+   "water": {
+    "params": {
+     "family": {
+      "type": "string",
+      "default": "water"
+     },
+     "element_color": {
+      "type": "color",
+      "default": "@color.element.water"
+     }
+    }
+   },
+   "stone": {
+    "params": {
+     "family": {
+      "type": "string",
+      "default": "stone"
+     },
+     "element_color": {
+      "type": "color",
+      "default": "@color.element.stone"
+     }
+    }
+   },
+   "light": {
+    "params": {
+     "family": {
+      "type": "string",
+      "default": "light"
+     },
+     "element_color": {
+      "type": "color",
+      "default": "@color.element.light"
+     }
+    }
+   },
+   "blood": {
+    "params": {
+     "family": {
+      "type": "string",
+      "default": "blood"
+     },
+     "element_color": {
+      "type": "color",
+      "default": "@color.element.blood"
+     }
+    }
+   },
+   "meteor": {
+    "params": {
+     "family": {
+      "type": "string",
+      "default": "meteor"
+     },
+     "element_color": {
+      "type": "color",
+      "default": "@color.element.meteor"
+     }
+    }
+   },
+   "volcano": {
+    "params": {
+     "family": {
+      "type": "string",
+      "default": "volcano"
+     },
+     "element_color": {
+      "type": "color",
+      "default": "@color.element.volcano"
+     }
+    }
+   },
+   "golem": {
+    "params": {
+     "family": {
+      "type": "string",
+      "default": "golem"
+     },
+     "element_color": {
+      "type": "color",
+      "default": "@color.element.golem"
+     }
+    }
+   },
+   "hive": {
+    "params": {
+     "family": {
+      "type": "string",
+      "default": "hive"
+     },
+     "element_color": {
+      "type": "color",
+      "default": "@color.element.hive"
+     }
+    }
+   },
+   "mana": {
+    "params": {
+     "family": {
+      "type": "string",
+      "default": "mana"
+     },
+     "element_color": {
+      "type": "color",
+      "default": "@color.element.mana"
+     }
+    }
+   },
+   "wind": {
+    "params": {
+     "family": {
+      "type": "string",
+      "default": "wind"
+     },
+     "element_color": {
+      "type": "color",
+      "default": "@color.element.wind"
+     }
+    }
+   }
+  },
+  "grade": {
+   "g1": {
+    "params": {
+     "grade": {
+      "type": "number",
+      "default": 1
+     }
+    }
+   },
+   "g2": {
+    "params": {
+     "grade": {
+      "type": "number",
+      "default": 2
+     }
+    }
+   },
+   "g3": {
+    "params": {
+     "grade": {
+      "type": "number",
+      "default": 3
+     }
+    }
+   },
+   "g4": {
+    "params": {
+     "grade": {
+      "type": "number",
+      "default": 4
+     }
+    }
+   },
+   "g5": {
+    "params": {
+     "grade": {
+      "type": "number",
+      "default": 5
+     }
+    }
+   }
+  }
+ },
+ "exceptions": [
+  {
+   "rule": "R_LAYER",
+   "path": "/layers/1/fill",
+   "reason": "F2 canonical component geometry uses shared palette, outline and corner tokens; no literal artwork colors."
+  },
+  {
+   "rule": "R_LAYER",
+   "path": "/layers/1/stroke/width",
+   "reason": "F2 canonical component geometry uses shared palette, outline and corner tokens; no literal artwork colors."
+  },
+  {
+   "rule": "R_LAYER",
+   "path": "/layers/1/opacity",
+   "reason": "F2 canonical component geometry uses shared palette, outline and corner tokens; no literal artwork colors."
+  },
+  {
+   "rule": "R_LAYER",
+   "path": "/layers/1/glow",
+   "reason": "F2 canonical component geometry uses shared palette, outline and corner tokens; no literal artwork colors."
+  },
+  {
+   "rule": "R_LAYER",
+   "path": "/layers/3/fill",
+   "reason": "F2 canonical component geometry uses shared palette, outline and corner tokens; no literal artwork colors."
+  },
+  {
+   "rule": "R_LAYER",
+   "path": "/layers/3/stroke/color",
+   "reason": "F2 canonical component geometry uses shared palette, outline and corner tokens; no literal artwork colors."
+  },
+  {
+   "rule": "R_LAYER",
+   "path": "/layers/3/stroke/width",
+   "reason": "F2 canonical component geometry uses shared palette, outline and corner tokens; no literal artwork colors."
+  },
+  {
+   "rule": "R_LAYER",
+   "path": "/layers/3/glow",
+   "reason": "F2 canonical component geometry uses shared palette, outline and corner tokens; no literal artwork colors."
+  }
+ ]
+}

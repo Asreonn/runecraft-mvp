@@ -1,0 +1,82 @@
+{
+  "id": "component.altar.lip_label",
+  "kind": "component",
+  "version": "1.0.0",
+  "size": {
+    "w": "@craft.geometry.label_canvas",
+    "h": "@craft.geometry.label_canvas",
+    "min": ["@craft.geometry.label_canvas", "@craft.geometry.label_canvas"],
+    "max": ["@craft.geometry.label_canvas", "@craft.geometry.label_canvas"]
+  },
+  "stretch": {"mode": "layout"},
+  "layout": {
+    "resize": "fixed",
+    "adaptation": ["reallocate", "relayout", "reflow", "compact", "scroll", "bounded_scale"],
+    "minimum_scale": 0.85,
+    "preview_bleed": [
+      "@craft.geometry.script_safe",
+      "@craft.geometry.script_safe",
+      "@craft.geometry.script_safe",
+      "@craft.geometry.script_safe"
+    ]
+  },
+  "params": {
+    "angle": {"type": "number", "default": "@craft.slot.ability_angles"},
+    "label": {"type": "string", "default": "Burn"},
+    "shift": {"type": "number", "default": 0},
+    "alpha": {"type": "number", "default": 1},
+    "separate_ink": {"type": "boolean", "default": false}
+  },
+  "layers": [
+    {
+      "type": "group",
+      "layers": [
+        {
+          "type": "text",
+          "text": "$param.label",
+          "x": 0,
+          "y": 0,
+          "typography": "@craft.geometry.lip_label",
+          "fill": "@craft.geometry.label_highlight",
+          "align": "middle",
+          "arc": {
+            "cx": {"$calc": ["/", "@craft.geometry.label_canvas", 2]},
+            "cy": {"$calc": ["/", "@craft.geometry.label_canvas", 2]},
+            "radius": "@craft.altar.label_radius",
+            "angle": {"$calc": ["+", "$param.angle", "$param.shift"]},
+            "half_span": "@craft.geometry.label_span",
+            "baseline_offset": "@craft.geometry.label_baseline",
+            "reverse_at_sine": "@craft.geometry.label_reverse"
+          },
+          "transform": {"translate": [0, "@craft.geometry.label_engrave"]},
+          "opacity": {"$if": ["$param.separate_ink", "$param.alpha", 1]}
+        },
+        {
+          "type": "text",
+          "text": "$param.label",
+          "x": 0,
+          "y": 0,
+          "typography": "@craft.geometry.lip_label",
+          "fill": "@material.lightstone.text",
+          "align": "middle",
+          "arc": {
+            "cx": {"$calc": ["/", "@craft.geometry.label_canvas", 2]},
+            "cy": {"$calc": ["/", "@craft.geometry.label_canvas", 2]},
+            "radius": "@craft.altar.label_radius",
+            "angle": {"$calc": ["+", "$param.angle", "$param.shift"]},
+            "half_span": "@craft.geometry.label_span",
+            "baseline_offset": "@craft.geometry.label_baseline",
+            "reverse_at_sine": "@craft.geometry.label_reverse"
+          },
+          "opacity": {"$if": ["$param.separate_ink", "$param.alpha", 1]}
+        }
+      ],
+      "opacity": {"$if": ["$param.separate_ink", 1, "$param.alpha"]}
+    }
+  ],
+  "states": {
+    "default": {},
+    "locked": {"params": {"alpha": {"default": "@craft.geometry.label_locked", "type": "number"}}},
+    "shifted": {"params": {"shift": {"default": "@craft.layer.label_shift", "type": "number"}}}
+  }
+}

@@ -1,0 +1,132 @@
+{
+ "id": "component.hudv3.card_back",
+ "kind": "component",
+ "version": "1.0.0",
+ "size": {
+  "w": 98,
+  "h": 134
+ },
+ "layers": [
+  {
+   "type": "rect",
+   "x": 0,
+   "y": 3,
+   "w": 98,
+   "h": 131,
+   "fill": "#000000",
+   "opacity": 0.35,
+   "corner": {
+    "chamfer": 10
+   }
+  },
+  {
+   "type": "rect",
+   "x": 0,
+   "y": 0,
+   "w": 98,
+   "h": 134,
+   "fill": "@batch_e.palette.night_700",
+   "corner": {
+    "chamfer": 10
+   },
+   "stroke": {
+    "color": "@batch_e.palette.ink_900",
+    "width": 1.8
+   }
+  },
+  {
+   "type": "rect",
+   "x": 3,
+   "y": 3,
+   "w": 92,
+   "h": 128,
+   "fill": "none",
+   "corner": {
+    "chamfer": 7.5
+   },
+   "stroke": {
+    "color": "@batch_c.palette.stone_500",
+    "width": 1.2,
+    "opacity": 0.7
+   }
+  },
+  {
+   "type": "rect",
+   "x": 9,
+   "y": 9,
+   "w": 80,
+   "h": 116,
+   "fill": "none",
+   "corner": {
+    "chamfer": 6
+   },
+   "stroke": {
+    "color": "@batch_c.palette.rune_cyan",
+    "width": 1,
+    "opacity": 0.35
+   }
+  },
+  {
+   "type": "path",
+   "d": "M60.5 34.3 L76.7 50.5 L76.7 73.5 L60.5 89.7 L37.5 89.7 L21.3 73.5 L21.3 50.5 L37.5 34.3 Z",
+   "fill": "@batch_c.palette.night_900",
+   "stroke": {
+    "color": "@batch_c.palette.stone_300",
+    "width": 2
+   }
+  },
+  {
+   "type": "path",
+   "d": "M58.2 39.8 L71.2 52.8 L71.2 71.2 L58.2 84.2 L39.8 84.2 L26.8 71.2 L26.8 52.8 L39.8 39.8 Z",
+   "fill": "none",
+   "stroke": {
+    "color": "@batch_c.palette.rune_cyan",
+    "width": 1.4,
+    "opacity": 0.6
+   }
+  },
+  {
+   "type": "path",
+   "d": "M49 48 L49 76 M40 50 L49 59 L58 50 M42 68 L49 75 L56 68",
+   "fill": "none",
+   "stroke": {
+    "color": "@batch_c.palette.rune_cyan_hot",
+    "width": 2.2
+   }
+  },
+  {
+   "type": "path",
+   "d": "M49 16 L53 20 L49 24 L45 20 Z",
+   "fill": "@batch_c.palette.rune_cyan"
+  },
+  {
+   "type": "path",
+   "d": "M49 104 L53 108 L49 112 L45 108 Z",
+   "fill": "@batch_c.palette.rune_cyan"
+  }
+ ],
+ "states": {
+  "default": {}
+ },
+ "stretch": {
+  "mode": "layout"
+ },
+ "layout": {
+  "resize": "fixed",
+  "adaptation": [
+   "reallocate",
+   "relayout",
+   "reflow",
+   "compact",
+   "scroll",
+   "bounded_scale"
+  ],
+  "minimum_scale": 0.85,
+  "preview_bleed": [
+   4,
+   4,
+   4,
+   4
+  ]
+ }
+}

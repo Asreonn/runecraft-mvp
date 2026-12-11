@@ -1,0 +1,64 @@
+{
+  "id": "component.slot.artifact.large",
+  "kind": "component",
+  "version": "1.0.0",
+  "params": {"rarity": {"type": "string", "default": "rare"}, "sigil": {"type": "string", "default": "r03"}},
+  "size": {"w": 108, "h": 124},
+  "layers": [
+    {"type": "regular_polygon", "cx": 54, "cy": 66, "r": 62, "n": 6, "fill": "@batch_e.paint.shadow_40"},
+    {
+      "ref": "primitive.material.socket",
+      "params": {"w": 108, "h": 124, "radius": 62, "border": "@batch_e.palette.ink_900", "edge_width": 2.2, "gold_face": true},
+      "variant": {"surface": "hexagon_flush"}
+    },
+    {
+      "type": "regular_polygon",
+      "cx": 54,
+      "cy": 62,
+      "r": 55,
+      "n": 6,
+      "fill": "@batch_e.palette.night_800",
+      "stroke": {
+        "color": {
+          "$at": [
+            {
+              "common": "@batch_e.palette.rarity_common",
+              "uncommon": "@batch_e.palette.rarity_uncommon",
+              "rare": "@batch_e.palette.rarity_rare",
+              "epic": "@batch_e.palette.rarity_epic",
+              "legendary": "@batch_e.palette.rarity_legendary"
+            },
+            "$param.rarity"
+          ]
+        },
+        "width": 2
+      }
+    },
+    {
+      "type": "circle",
+      "cx": 54,
+      "cy": 62,
+      "r": 49.6,
+      "fill": {
+        "type": "radial",
+        "stops": [
+          {"position": 0, "color": "@batch_e.palette.gold_200", "opacity": 0.32},
+          {"position": 1, "color": "@batch_e.palette.gold_200", "opacity": 0}
+        ]
+      }
+    },
+    {
+      "ref": "decoration.sigil.artifact_select",
+      "params": {"scale": {"$calc": ["/", 62, 22]}, "sigil": "$param.sigil"},
+      "transform": {"translate": [30, 38]}
+    }
+  ],
+  "states": {"default": {}},
+  "stretch": {"mode": "layout"},
+  "layout": {
+    "resize": "reflow",
+    "adaptation": ["reallocate", "relayout", "reflow", "compact", "scroll", "bounded_scale"],
+    "minimum_scale": 0.85,
+    "preview_bleed": [24, 24, 24, 24]
+  }
+}

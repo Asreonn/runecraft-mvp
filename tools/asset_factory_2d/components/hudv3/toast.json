@@ -1,0 +1,429 @@
+{
+ "id": "component.hudv3.toast",
+ "kind": "component",
+ "version": "1.0.0",
+ "size": {
+  "w": "$param.w",
+  "h": "$param.h",
+  "min": [
+   64,
+   40
+  ],
+  "max": [
+   2048,
+   512
+  ]
+ },
+ "params": {
+  "w": {
+   "type": "number",
+   "default": 160
+  },
+  "h": {
+   "type": "number",
+   "default": 52
+  }
+ },
+ "layers": [
+  {
+   "type": "rect",
+   "x": 0,
+   "y": 0,
+   "w": "$param.w",
+   "h": "$param.h",
+   "fill": "@batch_e.palette.night_800",
+   "corner": {
+    "chamfer": 8
+   },
+   "stroke": {
+    "color": "@batch_e.palette.ink_900",
+    "width": 2
+   }
+  },
+  {
+   "type": "rect",
+   "x": 4,
+   "y": 4,
+   "w": {
+    "$calc": [
+     "-",
+     "$param.w",
+     8
+    ]
+   },
+   "h": {
+    "$calc": [
+     "-",
+     "$param.h",
+     8
+    ]
+   },
+   "fill": "none",
+   "corner": {
+    "chamfer": 6
+   },
+   "stroke": {
+    "color": "@batch_c.palette.stone_500",
+    "width": 1,
+    "opacity": 0.45
+   }
+  },
+  {
+   "type": "rect",
+   "x": 6,
+   "y": 10,
+   "w": 4,
+   "h": {
+    "$calc": [
+     "-",
+     "$param.h",
+     20
+    ]
+   },
+   "fill": "@batch_c.palette.rune_cyan"
+  }
+ ],
+ "states": {
+  "info": {
+   "layers": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 0,
+     "w": "$param.w",
+     "h": "$param.h",
+     "fill": "@batch_e.palette.night_800",
+     "corner": {
+      "chamfer": 8
+     },
+     "stroke": {
+      "color": "@batch_e.palette.ink_900",
+      "width": 2
+     }
+    },
+    {
+     "type": "rect",
+     "x": 4,
+     "y": 4,
+     "w": {
+      "$calc": [
+       "-",
+       "$param.w",
+       8
+      ]
+     },
+     "h": {
+      "$calc": [
+       "-",
+       "$param.h",
+       8
+      ]
+     },
+     "fill": "none",
+     "corner": {
+      "chamfer": 6
+     },
+     "stroke": {
+      "color": "@batch_c.palette.stone_500",
+      "width": 1,
+      "opacity": 0.45
+     }
+    },
+    {
+     "type": "rect",
+     "x": 6,
+     "y": 10,
+     "w": 4,
+     "h": {
+      "$calc": [
+       "-",
+       "$param.h",
+       20
+      ]
+     },
+     "fill": "@batch_c.palette.rune_cyan"
+    }
+   ]
+  },
+  "blocked": {
+   "layers": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 0,
+     "w": "$param.w",
+     "h": "$param.h",
+     "fill": "@batch_e.palette.night_800",
+     "corner": {
+      "chamfer": 8
+     },
+     "stroke": {
+      "color": "@batch_e.palette.ink_900",
+      "width": 2
+     }
+    },
+    {
+     "type": "rect",
+     "x": 4,
+     "y": 4,
+     "w": {
+      "$calc": [
+       "-",
+       "$param.w",
+       8
+      ]
+     },
+     "h": {
+      "$calc": [
+       "-",
+       "$param.h",
+       8
+      ]
+     },
+     "fill": "none",
+     "corner": {
+      "chamfer": 6
+     },
+     "stroke": {
+      "color": "@batch_c.palette.stone_500",
+      "width": 1,
+      "opacity": 0.45
+     }
+    },
+    {
+     "type": "rect",
+     "x": 6,
+     "y": 10,
+     "w": 4,
+     "h": {
+      "$calc": [
+       "-",
+       "$param.h",
+       20
+      ]
+     },
+     "fill": "@batch_c.palette.red_400"
+    }
+   ]
+  },
+  "spent": {
+   "layers": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 0,
+     "w": "$param.w",
+     "h": "$param.h",
+     "fill": "@batch_e.palette.night_800",
+     "corner": {
+      "chamfer": 8
+     },
+     "stroke": {
+      "color": "@batch_e.palette.ink_900",
+      "width": 2
+     }
+    },
+    {
+     "type": "rect",
+     "x": 4,
+     "y": 4,
+     "w": {
+      "$calc": [
+       "-",
+       "$param.w",
+       8
+      ]
+     },
+     "h": {
+      "$calc": [
+       "-",
+       "$param.h",
+       8
+      ]
+     },
+     "fill": "none",
+     "corner": {
+      "chamfer": 6
+     },
+     "stroke": {
+      "color": "@batch_c.palette.stone_500",
+      "width": 1,
+      "opacity": 0.45
+     }
+    },
+    {
+     "type": "rect",
+     "x": 6,
+     "y": 10,
+     "w": 4,
+     "h": {
+      "$calc": [
+       "-",
+       "$param.h",
+       20
+      ]
+     },
+     "fill": "@batch_c.palette.gold_200"
+    }
+   ]
+  },
+  "gain": {
+   "layers": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 0,
+     "w": "$param.w",
+     "h": "$param.h",
+     "fill": "@batch_e.palette.night_800",
+     "corner": {
+      "chamfer": 8
+     },
+     "stroke": {
+      "color": "@batch_e.palette.ink_900",
+      "width": 2
+     }
+    },
+    {
+     "type": "rect",
+     "x": 4,
+     "y": 4,
+     "w": {
+      "$calc": [
+       "-",
+       "$param.w",
+       8
+      ]
+     },
+     "h": {
+      "$calc": [
+       "-",
+       "$param.h",
+       8
+      ]
+     },
+     "fill": "none",
+     "corner": {
+      "chamfer": 6
+     },
+     "stroke": {
+      "color": "@batch_c.palette.stone_500",
+      "width": 1,
+      "opacity": 0.45
+     }
+    },
+    {
+     "type": "rect",
+     "x": 6,
+     "y": 10,
+     "w": 4,
+     "h": {
+      "$calc": [
+       "-",
+       "$param.h",
+       20
+      ]
+     },
+     "fill": "#5CC46A"
+    }
+   ]
+  },
+  "warning": {
+   "layers": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 0,
+     "w": "$param.w",
+     "h": "$param.h",
+     "fill": "@batch_e.palette.night_800",
+     "corner": {
+      "chamfer": 8
+     },
+     "stroke": {
+      "color": "@batch_e.palette.ink_900",
+      "width": 2
+     }
+    },
+    {
+     "type": "rect",
+     "x": 4,
+     "y": 4,
+     "w": {
+      "$calc": [
+       "-",
+       "$param.w",
+       8
+      ]
+     },
+     "h": {
+      "$calc": [
+       "-",
+       "$param.h",
+       8
+      ]
+     },
+     "fill": "none",
+     "corner": {
+      "chamfer": 6
+     },
+     "stroke": {
+      "color": "@batch_c.palette.stone_500",
+      "width": 1,
+      "opacity": 0.45
+     }
+    },
+    {
+     "type": "rect",
+     "x": 6,
+     "y": 10,
+     "w": 4,
+     "h": {
+      "$calc": [
+       "-",
+       "$param.h",
+       20
+      ]
+     },
+     "fill": "#F2A33A"
+    }
+   ]
+  },
+  "default": {}
+ },
+ "stretch": {
+  "mode": "nine_slice",
+  "margins": [
+   16,
+   14,
+   16,
+   14
+  ],
+  "content_margins": [
+   46,
+   10,
+   16,
+   10
+  ],
+  "center": "tile",
+  "edges": "tile"
+ },
+ "layout": {
+  "resize": "fixed",
+  "adaptation": [
+   "reallocate",
+   "relayout",
+   "reflow",
+   "compact",
+   "scroll",
+   "bounded_scale"
+  ],
+  "minimum_scale": 0.85,
+  "preview_bleed": [
+   4,
+   4,
+   4,
+   4
+  ]
+ }
+}

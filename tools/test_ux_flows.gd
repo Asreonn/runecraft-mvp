@@ -286,9 +286,9 @@ func _run() -> void:
 	await _frames(4)
 	h.set_panel_collapsed(true, false, false)
 	await _frames(4)
-	g.toggle_pause()
-	_check(g.paused, "F7: pause toggle works cleanly during active combat")
-	g.toggle_pause()
+	h.open_menu()
+	_check(g.paused, "F7: the Esc pause menu stops combat (Model A: no tactical pause)")
+	h.close_menu()
 	_check(not g.paused and g.cam.global_transform.is_equal_approx(cam_before), "F7: UI toggling during combat preserves camera transform & resumes smoothly")
 
 	# ---- FLOW 8: Rapid panel switching + Save/Load state preservation ----

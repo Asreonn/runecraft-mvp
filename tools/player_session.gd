@@ -2,7 +2,6 @@ extends RefCounted
 ## Player-only adapter. Never grants resources or calls the bot build/auto-pick APIs.
 const T = preload("res://ui/i18n.gd")
 const Towers = preload("res://scripts/towers.gd")
-const Packs = preload("res://scripts/packs.gd")
 const MerchantSkin = preload("res://ui/merchant_skin.gd")
 const Bodies := preload("res://scripts/bodies.gd")
 const Keywords = preload("res://ui/keyword_text.gd")
@@ -81,7 +80,7 @@ func apply(a: Variant) -> Dictionary:
 		return _refused("merchant_invalid")
 	var type: String = a.type
 	var schemas := {
-		"buy_rune": ["type", "rune"], "buy_tower": ["type", "body"],
+		"buy_rune": ["type", "rune"], "buy_tower": ["type", "body", "grade"],
 		"buy_offer": ["type", "merchant", "offer"], "open_pack": ["type"], "pick_pack": ["type", "indices"],
 		"join_merchant": ["type", "merchant"], "build": ["type", "armory", "cell"], "sell": ["type", "tower"],
 		"socket": ["type", "tower", "inventory"], "unsocket": ["type", "tower"],
@@ -97,9 +96,9 @@ func apply(a: Variant) -> Dictionary:
 		if key not in schemas[type]:
 			return _refused("merchant_invalid")
 	for key in schemas[type]:
-		if not a.has(key):
+		if not a.has(key) and not (type == "buy_tower" and key == "grade"):
 			return _refused("merchant_invalid")
-	for key in ["rune", "class", "merchant", "offer", "ability", "pick", "poi"]:
+	for key in ["rune", "body", "merchant", "offer", "ability", "pick", "poi"]:
 		if a.has(key) and not a[key] is String:
 			return _refused("merchant_invalid")
 	if game.structures.is_open() and type not in ["choose", "cancel"]: return _refused("structure_pending")
@@ -117,7 +116,9 @@ func apply(a: Variant) -> Dictionary:
 	match type:
 		"interact_poi": ok = game.structures.interact(str(a.poi))
 		"choose":
-			var choice: int = _slot(a, "index", game.structures.decision_view().get("options", []).size())
+			var view: Dictionary = game.structures.decision_view()
+			var count: int = 1 if view.get("archetype", "") == "receipt" else view.get("options", []).size()
+			var choice: int = _slot(a, "index", count)
 			if choice >= 0: ok = game.structures.choose(choice)
 		"cancel": ok = game.structures.cancel()
 		"buy_rune":
@@ -125,7 +126,8 @@ func apply(a: Variant) -> Dictionary:
 			ok = game.buy_rune(a.rune)
 		"buy_tower":
 			# VN3-2b: the tower purchase delivers a v2 body at the native body quote.
-			var grade: int = clampi(int(_slot(a, "grade", 1)), 1, 5)
+			var grade := _slot(a, "grade", 6) if a.has("grade") else 1
+			if grade < 1: return _refused("merchant_invalid")
 			if not preload("res://scripts/bodies.gd").has(str(a.get("body", ""))): return _refused("merchant_invalid")
 			var why: String = game.buy_body_reason(str(a.body), grade)
 			if why != "": return _refused(why)
@@ -183,7 +185,7 @@ func apply(a: Variant) -> Dictionary:
 		"speed":
 			# JSON numbers arrive as floats; Array.has would not match 3.0 against 3.
 			fallback = "speed_invalid"
-			if (a.value is int or a.value is float) and float(a.value) in [1.0, 2.0, 3.0]:
+			if (a.value is int or a.value is float) and float(a.value) in _speed_choices():
 				game.set_speed(float(a.value))
 				ok = true
 		"wait":
@@ -191,6 +193,12 @@ func apply(a: Variant) -> Dictionary:
 	if ok:
 		return {"ok": true, "reason": ""}
 	return {"ok": false, "reason": game.message if game.notification_serial != notification_before else T.t(fallback)}
+
+func _speed_choices() -> Array[float]:
+	var choices: Array[float] = [1.0, 2.0, 3.0]
+	if game.speed5_open():
+		choices.append(5.0)
+	return choices
 
 func tick() -> void:
 	if game.structures.is_open(): return
@@ -278,7 +286,15 @@ func item_view(item: Variant) -> Variant:
 	if item == null: return null
 	var out := {"tooltip": plain(game.hud.tip_for(item))}
 	if Towers.is_body(item):
-		out.merge({"kind": "tower_body", "class": item.tower, "rarity": item.rarity, "socket_slots": int(Towers.data().rarities[item.rarity].slots), "stats": MerchantSkin.body_stats(item), "class_description": T.t("class_desc_" + str(item.tower))})
+		var v2: bool = Towers.is_v2_body(item)
+		var rarity: String = Bodies.rarity(str(item.tower)) if v2 else str(item.rarity)
+		var body_desc: String = MerchantSkin.body_tip(item) if v2 else T.t("class_desc_" + str(item.tower))
+		out.merge({"kind": "tower_body", "class": item.tower, "rarity": rarity, "socket_slots": 0, "stats": MerchantSkin.body_stats(item), "class_description": body_desc})
+		if v2:
+			out["body"] = item.tower
+			out["grade"] = int(item.grade)
+		else:
+			out["socket_slots"] = int(Towers.data().rarities[rarity].slots)
 	elif Towers.is_passive(item):
 		out.merge({"kind": "passive", "passive": item.passive, "tier": int(item.tier)})
 	else:
@@ -298,12 +314,17 @@ func _merchant_view(id: String) -> Dictionary:
 			row["pack"] = offer.pack.duplicate(true)
 			row["quality"] = offer.pack.quality
 			row["description"] = MerchantSkin.pack_name(offer.pack)
-			row["shown"] = int(Packs.data().sizes[offer.pack.size].shown)
-			row["kept"] = int(Packs.data().sizes[offer.pack.size].kept)
+			var counts: Dictionary = game.merchants.pack_counts(offer.pack)
+			row["shown"] = int(counts.shown)
+			row["kept"] = int(counts.kept)
+		elif offer.type == "artifact":
+			var id_key: String = str(offer.artifact)
+			row["item"] = {"kind": "artifact", "id": id_key, "name": T.t("artifact_" + id_key + "_name")}
+			row["description"] = plain(game.artifacts.tooltip(id_key))
 		else:
 			row["item"] = item_view(offer.item)
 			row["description"] = row.item.tooltip
-			row["quality"] = offer.item.get("rarity", offer.item.get("grade", offer.item.get("tier", 1)))
+			row["quality"] = row.item.get("rarity", offer.item.get("grade", offer.item.get("tier", 1)))
 		offers.append(row)
 	var recruit_why: String = game.merchants.recruit_reason(id) if id != "castle" else "merchant_joined"
 	return {"id": id, "name": T.t(game.merchants.identity(id).name_key), "joined": id == "castle" or game.merchants.joined(id), "join_price": game.merchants.recruit_cost(), "join_refused_reason": T.t(recruit_why) if recruit_why != "" else "", "offers": offers}
@@ -367,7 +388,20 @@ func observation() -> Dictionary:
 	var keywords := {}
 	for id in Keywords.glossary():
 		keywords[id] = {"name": Keywords.glossary()[id][lang].name, "text": plain(Keywords.definition(id))}
-	var hud := {"mana": game.mana, "mana_rate": game.economy.mana_rate(), "stones": game.stones, "wave": game.wave, "next_wave": next, "camp": game.camps.owner(next) + 1, "boss_next": game.campaign.boss_wave(next), "map_index": int(game.campaign.run.map_index), "castle_hp": game.castle_hp, "castle_max": game.castle_max, "speed": game.speed, "countdown": game.countdown, "phase": game.wave_state, "wave_plaque": T.t("lost") if game.wave_state == "lost" else T.t("campaign_plaque", {"map": game.campaign.run.map_index, "wave": next}) + (" · " + T.t("campaign_boss") if game.campaign.boss_wave(next) else "")}
+	var directed: bool = game.camps.roads_v1
+	var boss: bool = not directed and game.campaign.boss_wave(next)
+	var hud := {"mana": game.mana, "mana_rate": game.economy.mana_rate(), "mana_per_stone": game.spec.economy.mana_per_stone, "stones": game.stones, "wave": game.wave, "next_wave": next, "map_index": int(game.campaign.run.map_index), "castle_hp": game.castle_hp, "castle_max": game.castle_max, "speed": game.speed, "countdown": game.countdown, "phase": game.wave_state, "wave_plaque": T.t("lost") if game.wave_state == "lost" else T.t("campaign_plaque", {"map": game.campaign.run.map_index, "wave": next}) + (" · " + T.t("campaign_boss") if boss else "")}
+	if directed:
+		var visible_fronts := []
+		if game.wave_state in ["build", "spawning", "fighting"]:
+			for road: int in game.camps.front_roads(next):
+				var gate: Vector2i = game.map.road_net.roads[road].gate
+				visible_fronts.append({"name": T.t("director_gate_" + ["north", "east", "south", "west"][road]),
+					"cell": [gate.x, gate.y]})
+		hud["fronts"] = visible_fronts
+	else:
+		hud["camp"] = game.camps.owner(next) + 1
+		hud["boss_next"] = boss
 	return {"schema": 1, "structures": structures, "structure_choice": game.structures.decision_view(), "curses": game.structure_run.curses.map(func(id): return game.structures.curse_name(str(id))), "artifact_tokens": game.structure_run.artifact_tokens.map(func(_token): return T.t("structure_reward_artifact_token")), "language": lang, "decision": stop, "simulated_seconds": elapsed, "hud": hud, "map": {"size": [game.map.size.x, game.map.size.y], "cells": cells, "pois": pois}, "shop": shop, "merchants": merchants, "inventory": inventory, "armory": armory, "towers": placed, "craft": craft, "pack_choice": pending, "keywords": keywords, "last_wave": last_wave, "message": game.message, "results": results, "actions": action_list(build_cells)}
 
 func action_list(build_cells: Array) -> Array:
@@ -410,7 +444,7 @@ func action_list(build_cells: Array) -> Array:
 		"combine": {"a": runes, "b": runes}, "combine_body": {"a": bodies, "b": bodies}, "combine_passive": {"a": bodies, "b": bodies},
 		"craft_base": {"inventory": runes}, "graft": {"ability": "craft.base.abilities[].id", "inventory": runes, "pick": "inventory[slot].item.abilities[].id"},
 		"craft": {}, "cancel_craft": {}, "remove_pending": {"ability+index": "craft.pending[].ability + index"}, "ungraft": {"ability": "craft.base.abilities[].id", "index": "zero-based donor in craft.base.recipe"},
-		"scout": {"cell": {"x": [0, game.map.size.x - 1], "y": [0, game.map.size.y - 1]}}, "start_wave": {}, "early_call": {}, "speed": {"value": [1, 2, 3]}, "wait": {"seconds": {"min_exclusive": 0, "max": MAX_SECONDS}}}
+		"scout": {"cell": {"x": [0, game.map.size.x - 1], "y": [0, game.map.size.y - 1]}}, "start_wave": {}, "early_call": {}, "speed": {"value": _speed_choices()}, "wait": {"seconds": {"min_exclusive": 0, "max": MAX_SECONDS}}}
 	for key in domains:
 		var why := ""
 		if not game.merchants.pending.is_empty() and key not in ["open_pack", "pick_pack"] and not (game.structures.is_open() and key in ["choose", "cancel"]): why = T.t("merchant_pending")

@@ -1,0 +1,51 @@
+{
+  "id": "component.coach.pip",
+  "kind": "component",
+  "version": "2.0.0",
+  "size": {
+    "w": 8,
+    "h": 8
+  },
+  "layers": [
+    {"type": "regular_polygon", "n": 4, "cx": 4, "cy": 4, "r": 4, "fill": "@material.lightstone.mid"}
+  ],
+  "states": {
+    "default": {},
+    "done": {
+      "layers": [
+        {
+          "$replace": 0,
+          "type": "regular_polygon",
+          "n": 4,
+          "cx": 4,
+          "cy": 4,
+          "r": 4,
+          "fill": "@material.goldmetal.inlay"
+        }
+      ]
+    },
+    "active": {
+      "layers": [
+        {
+          "$replace": 0,
+          "type": "group",
+          "layers": [
+            {
+              "ref": "decoration.keystone.banner_gem",
+              "params": {"radius": 4, "glow": 0},
+              "transform": {"translate": [4, 4]}
+            },
+            {
+              "type": "regular_polygon",
+              "n": 4,
+              "cx": 4,
+              "cy": 4,
+              "r": 2,
+              "fill": "@material.channel.glyph"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+ "id": "component.hudv3.stage",
+ "kind": "component",
+ "version": "1.0.0",
+ "size": {
+  "w": 300,
+  "h": 172
+ },
+ "layers": [
+  {
+   "ref": "primitive.material.granite",
+   "params": {
+    "w": 300,
+    "h": 172,
+    "corner": 14
+   },
+   "shadow": "@elevation.panel"
+  },
+  {
+   "type": "rect",
+   "x": 12,
+   "y": 12,
+   "w": 276,
+   "h": 148,
+   "fill": "@batch_c.palette.night_900",
+   "corner": {
+    "chamfer": 10
+   },
+   "stroke": {
+    "color": "@batch_c.palette.ink_900",
+    "width": 2
+   }
+  },
+  {
+   "type": "ellipse",
+   "cx": 150,
+   "cy": 96,
+   "rx": 124,
+   "ry": 70,
+   "fill": {
+    "type": "radial",
+    "stops": [
+     {
+      "position": 0,
+      "color": "@batch_c.palette.gold_200",
+      "opacity": 0.32
+     },
+     {
+      "position": 0.5,
+      "color": "@batch_c.palette.gold_200",
+      "opacity": 0.12
+     },
+     {
+      "position": 1,
+      "color": "@batch_c.palette.gold_200",
+      "opacity": 0
+     }
+    ]
+   }
+  },
+  {
+   "type": "ellipse",
+   "cx": 150,
+   "cy": 138,
+   "rx": 80,
+   "ry": 11,
+   "fill": "@craft.geometry.black",
+   "opacity": 0.5
+  }
+ ],
+ "states": {
+  "default": {}
+ },
+ "stretch": {
+  "mode": "layout"
+ },
+ "layout": {
+  "resize": "fixed",
+  "adaptation": [
+   "reallocate",
+   "relayout",
+   "reflow",
+   "compact",
+   "scroll",
+   "bounded_scale"
+  ],
+  "minimum_scale": 0.85,
+  "preview_bleed": [
+   4,
+   4,
+   4,
+   4
+  ]
+ }
+}

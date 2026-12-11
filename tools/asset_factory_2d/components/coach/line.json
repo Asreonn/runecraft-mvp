@@ -1,0 +1,21 @@
+{
+  "id": "component.coach.line",
+  "kind": "component",
+  "version": "2.0.0",
+  "size": {
+    "w": 24,
+    "h": 8
+  },
+  "layers": [
+    {"type": "rect", "x": 0, "y": 2, "w": 24, "h": 3, "fill": "@batch_e.palette.ink_900"},
+    {
+      "type": "path",
+      "d": "M10 2 L12 6 L14 2 M11 4 H13",
+      "fill": "none",
+      "stroke": {"color": "@batch_e.palette.ink_900", "width": 2.3, "join": "round", "cap": "round"}
+    }
+  ],
+  "states": {
+    "default": {}
+  }
+}

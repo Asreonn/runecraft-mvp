@@ -1,0 +1,31 @@
+{
+  "id": "decoration.crucible",
+  "kind": "decoration",
+  "version": "1.0.0",
+  "size": {"w": {"$calc": ["*", "@craft.altar.radius", 2]}, "h": {"$calc": ["*", "@craft.altar.radius", 2]}},
+  "layers": [
+    {
+      "type": "group",
+      "layers": [
+        {
+          "type": "circle",
+          "r": {"$calc": ["+", {"$calc": ["/", "@craft.slot.host", 2]}, "@craft.geometry.crucible_outer"]},
+          "fill": "@craft.altar.crucible",
+          "stroke": {"color": "@craft.geometry.ink", "width": 2}
+        },
+        {
+          "type": "circle",
+          "r": {"$calc": ["+", {"$calc": ["/", "@craft.slot.host", 2]}, "@craft.geometry.crucible_inner"]},
+          "fill": "@craft.altar.basin_deep",
+          "stroke": {"color": "@craft.geometry.stone_edge", "width": "@craft.geometry.crucible_edge"}
+        }
+      ],
+      "transform": {
+        "translate": [
+          {"$calc": ["/", {"$calc": ["*", "@craft.altar.radius", 2]}, 2]},
+          {"$calc": ["/", {"$calc": ["*", "@craft.altar.radius", 2]}, 2]}
+        ]
+      }
+    }
+  ]
+}

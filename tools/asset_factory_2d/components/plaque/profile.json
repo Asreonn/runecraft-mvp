@@ -1,0 +1,127 @@
+{
+  "id": "component.plaque.profile",
+  "kind": "component",
+  "version": "1.0.0",
+  "params": {
+    "origin": {"type": "array", "default": [0, 0]},
+    "pieces": {"type": "string", "default": "128"},
+    "level": {"type": "string", "default": "7"},
+    "progress": {"type": "number", "default": 0.62},
+    "profile": {"type": "string", "default": "Profile 1"}
+  },
+  "size": {"w": 520, "h": 60},
+  "layers": [
+    {
+      "ref": "primitive.material.lightstone",
+      "params": {
+        "w": 520,
+        "h": 60,
+        "corner": 8,
+        "origin_x": {"$calc": ["+", {"$at": ["$param.origin", 0]}, 0, 0]},
+        "origin_y": {"$calc": ["+", {"$at": ["$param.origin", 1]}, 0, 0]},
+        "drop_shadow": true
+      },
+      "variant": {"surface": "reference_c"}
+    },
+    {
+      "type": "rect",
+      "x": 10,
+      "y": 10,
+      "w": 140,
+      "h": 40,
+      "fill": "@batch_e.palette.night_700",
+      "corner": {"chamfer": 6},
+      "stroke": {"color": "@batch_e.palette.stone_700", "width": 1.5}
+    },
+    {"type": "image", "src": "assets/ui/rune/resource__icon__krp-64.png", "x": 16, "y": 13, "w": 34, "h": 34},
+    {
+      "type": "text",
+      "text": "$param.pieces",
+      "x": 58,
+      "y": 38,
+      "typography": "@batch_e.type.sans_22_900",
+      "fill": "@batch_e.palette.gold_200",
+      "align": "start"
+    },
+    {
+      "type": "rect",
+      "x": 160,
+      "y": 10,
+      "w": 190,
+      "h": 40,
+      "fill": "@batch_e.palette.night_700",
+      "corner": {"chamfer": 6},
+      "stroke": {"color": "@batch_e.palette.stone_700", "width": 1.5}
+    },
+    {
+      "type": "rect",
+      "x": 165,
+      "y": 13,
+      "w": 34,
+      "h": 34,
+      "fill": {
+        "type": "linear",
+        "from": [0, 0],
+        "to": [0, 1],
+        "stops": [
+          {"position": 0, "color": "@batch_e.palette.gold_50"},
+          {"position": 0.5, "color": "@batch_e.palette.gold_200"},
+          {"position": 1, "color": "@batch_e.palette.gold_300"}
+        ]
+      },
+      "corner": {"chamfer": 10},
+      "stroke": {"color": "@batch_e.palette.ink_900", "width": 1.5}
+    },
+    {
+      "type": "text",
+      "text": "$param.level",
+      "x": 182,
+      "y": 37,
+      "typography": "@batch_e.type.sans_18_900",
+      "fill": "@batch_e.palette.ink_800",
+      "align": "middle"
+    },
+    {"type": "rect", "x": 208, "y": 26, "w": 130, "h": 8, "fill": "@batch_e.palette.night_900"},
+    {
+      "type": "rect",
+      "x": 208,
+      "y": 26,
+      "w": {"$calc": ["*", 130, {"$calc": ["min", 1, {"$calc": ["max", 0, "$param.progress"]}]}]},
+      "h": 8,
+      "fill": "@batch_e.palette.gold_300",
+      "visible": {"$lt": [0, {"$calc": ["min", 1, {"$calc": ["max", 0, "$param.progress"]}]}]}
+    },
+    {
+      "type": "rect",
+      "x": 360,
+      "y": 10,
+      "w": 150,
+      "h": 40,
+      "fill": "@batch_e.palette.night_700",
+      "corner": {"chamfer": 6},
+      "stroke": {"color": "@batch_e.palette.stone_700", "width": 1.5}
+    },
+    {
+      "ref": "icon.sigil.profile",
+      "params": {"scale": 0.85, "color": "@batch_e.palette.bone_100"},
+      "transform": {"translate": [{"$calc": ["-", 382, 24]}, {"$calc": ["-", 30, 24]}]}
+    },
+    {
+      "type": "text",
+      "text": "$param.profile",
+      "x": 402,
+      "y": 37,
+      "typography": "@batch_e.type.sans_19_800",
+      "fill": "@batch_e.palette.bone_50",
+      "align": "start"
+    }
+  ],
+  "states": {"default": {}},
+  "stretch": {"mode": "layout"},
+  "layout": {
+    "resize": "reflow",
+    "adaptation": ["reallocate", "relayout", "reflow", "compact", "scroll", "bounded_scale"],
+    "minimum_scale": 0.85,
+    "preview_bleed": [24, 24, 24, 24]
+  }
+}

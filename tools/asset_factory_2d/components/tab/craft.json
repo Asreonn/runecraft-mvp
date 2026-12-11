@@ -1,0 +1,74 @@
+{
+  "id": "component.tab.craft",
+  "kind": "component",
+  "version": "1.0.0",
+  "size": {
+    "w": "$param.w",
+    "h": "@tab.height",
+    "min": ["$param.w", "@tab.height"],
+    "max": ["$param.w", "@tab.height"]
+  },
+  "stretch": {"mode": "layout"},
+  "layout": {
+    "resize": "fixed",
+    "adaptation": ["reallocate", "relayout", "reflow", "compact", "scroll", "bounded_scale"],
+    "minimum_scale": 0.85
+  },
+  "params": {
+    "w": {
+      "type": "number",
+      "default": {
+        "$calc": [
+          "/",
+          {"$calc": ["-", "@craft.geometry.panel_w", {"$calc": ["*", "@craft.geometry.panel_tab_gap", 2]}]},
+          3
+        ]
+      }
+    },
+    "label": {"type": "string", "default": "Craft"}
+  },
+  "layers": [
+    {
+      "ref": "primitive.material.lightstone",
+      "variant": {"surface": "orbit"},
+      "params": {"w": "$param.w", "h": "@tab.height", "corner": "@craft.geometry.button_corner"}
+    },
+    {
+      "type": "text",
+      "text": "$param.label",
+      "x": {"$calc": ["/", "$param.w", 2]},
+      "y": "@craft.geometry.panel_tab_active_y",
+      "typography": "@type.tab",
+      "fill": "@material.lightstone.text",
+      "align": "middle"
+    }
+  ],
+  "states": {
+    "active": {},
+    "inactive": {
+      "layers": [
+        {
+          "ref": "primitive.material.socket",
+          "variant": {"surface": "orbit_tab"},
+          "params": {
+            "w": "$param.w",
+            "h": {"$calc": ["-", "@tab.height", "@craft.geometry.panel_tab_inactive_y"]},
+            "corner": "@craft.geometry.button_corner"
+          },
+          "transform": {"translate": [0, "@craft.geometry.panel_tab_inactive_y"]}
+        },
+        {
+          "type": "text",
+          "text": "$param.label",
+          "x": {"$calc": ["/", "$param.w", 2]},
+          "y": {
+            "$calc": ["+", "@craft.geometry.panel_tab_inactive_y", "@craft.geometry.panel_tab_inactive_baseline"]
+          },
+          "typography": "@craft.geometry.craft_tab_off",
+          "fill": "@tab.inactive_text",
+          "align": "middle"
+        }
+      ]
+    }
+  }
+}

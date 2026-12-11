@@ -1,0 +1,4335 @@
+{
+  "schema": "runecraft.balance_calc.v2",
+  "account": "fresh",
+  "army_sample_count": 32,
+  "hp_growth": 1.35,
+  "grade_cap": 3,
+  "start_unlocks": {
+    "bodies": [
+      "sentinel",
+      "hunter"
+    ],
+    "runes": [
+      "fire",
+      "water",
+      "electric",
+      "ice"
+    ],
+    "rune_grade_cap": 3
+  },
+  "dps_source_sha256": "7e103665f8a20b8f958a424469b7747b3e9d97a6d49eb82cfe5810baae380150",
+  "castle_quotes": {
+    "1": {
+      "map_scale": 1.0,
+      "tower_shelf_limit": 4,
+      "rune_shelf_limit": 8,
+      "common_g1_body_next_12": [
+        {
+          "checkout": 6,
+          "roads_pre_fix": 6,
+          "catalogue": 6
+        },
+        {
+          "checkout": 7,
+          "roads_pre_fix": 7,
+          "catalogue": 7
+        },
+        {
+          "checkout": 8,
+          "roads_pre_fix": 9,
+          "catalogue": 8
+        },
+        {
+          "checkout": 10,
+          "roads_pre_fix": 11,
+          "catalogue": 10
+        },
+        {
+          "checkout": 12,
+          "roads_pre_fix": 12,
+          "catalogue": 12
+        },
+        {
+          "checkout": 14,
+          "roads_pre_fix": 14,
+          "catalogue": 14
+        },
+        {
+          "checkout": 16,
+          "roads_pre_fix": 17,
+          "catalogue": 16
+        },
+        {
+          "checkout": 19,
+          "roads_pre_fix": 19,
+          "catalogue": 19
+        },
+        {
+          "checkout": 23,
+          "roads_pre_fix": 23,
+          "catalogue": 23
+        },
+        {
+          "checkout": 27,
+          "roads_pre_fix": 27,
+          "catalogue": 27
+        },
+        {
+          "checkout": 31,
+          "roads_pre_fix": 32,
+          "catalogue": 31
+        },
+        {
+          "checkout": 37,
+          "roads_pre_fix": 37,
+          "catalogue": 37
+        }
+      ],
+      "pack_quotes": {
+        "body": {
+          "small": {
+            "currency": "stones",
+            "resident": 10,
+            "visitor": 13
+          },
+          "large": {
+            "currency": "stones",
+            "resident": 16,
+            "visitor": 20
+          },
+          "mega": {
+            "currency": "stones",
+            "resident": 26,
+            "visitor": 33
+          }
+        },
+        "rune": {
+          "small": {
+            "currency": "stones",
+            "resident": 10,
+            "visitor": 13
+          },
+          "large": {
+            "currency": "stones",
+            "resident": 16,
+            "visitor": 20
+          }
+        },
+        "artifact": {
+          "small": {
+            "currency": "stones",
+            "resident": 9,
+            "visitor": 11
+          },
+          "large": {
+            "currency": "stones",
+            "resident": 14,
+            "visitor": 17
+          },
+          "mega": {
+            "currency": "stones",
+            "resident": 22,
+            "visitor": 28
+          }
+        }
+      }
+    },
+    "2": {
+      "map_scale": 1.12,
+      "tower_shelf_limit": 5,
+      "rune_shelf_limit": 8,
+      "common_g1_body_next_12": [
+        {
+          "checkout": 7,
+          "roads_pre_fix": 6,
+          "catalogue": 7
+        },
+        {
+          "checkout": 8,
+          "roads_pre_fix": 7,
+          "catalogue": 8
+        },
+        {
+          "checkout": 9,
+          "roads_pre_fix": 9,
+          "catalogue": 9
+        },
+        {
+          "checkout": 11,
+          "roads_pre_fix": 11,
+          "catalogue": 11
+        },
+        {
+          "checkout": 13,
+          "roads_pre_fix": 12,
+          "catalogue": 13
+        },
+        {
+          "checkout": 15,
+          "roads_pre_fix": 14,
+          "catalogue": 15
+        },
+        {
+          "checkout": 18,
+          "roads_pre_fix": 17,
+          "catalogue": 18
+        },
+        {
+          "checkout": 21,
+          "roads_pre_fix": 19,
+          "catalogue": 21
+        },
+        {
+          "checkout": 25,
+          "roads_pre_fix": 23,
+          "catalogue": 25
+        },
+        {
+          "checkout": 30,
+          "roads_pre_fix": 27,
+          "catalogue": 30
+        },
+        {
+          "checkout": 35,
+          "roads_pre_fix": 32,
+          "catalogue": 35
+        },
+        {
+          "checkout": 42,
+          "roads_pre_fix": 37,
+          "catalogue": 42
+        }
+      ],
+      "pack_quotes": {
+        "body": {
+          "small": {
+            "currency": "stones",
+            "resident": 11,
+            "visitor": 14
+          },
+          "large": {
+            "currency": "stones",
+            "resident": 18,
+            "visitor": 22
+          },
+          "mega": {
+            "currency": "stones",
+            "resident": 29,
+            "visitor": 36
+          }
+        },
+        "rune": {
+          "small": {
+            "currency": "stones",
+            "resident": 11,
+            "visitor": 14
+          },
+          "large": {
+            "currency": "stones",
+            "resident": 18,
+            "visitor": 22
+          }
+        },
+        "artifact": {
+          "small": {
+            "currency": "stones",
+            "resident": 10,
+            "visitor": 13
+          },
+          "large": {
+            "currency": "stones",
+            "resident": 15,
+            "visitor": 19
+          },
+          "mega": {
+            "currency": "stones",
+            "resident": 25,
+            "visitor": 31
+          }
+        }
+      }
+    },
+    "3": {
+      "map_scale": 1.24,
+      "tower_shelf_limit": 6,
+      "rune_shelf_limit": 8,
+      "common_g1_body_next_12": [
+        {
+          "checkout": 7,
+          "roads_pre_fix": 6,
+          "catalogue": 7
+        },
+        {
+          "checkout": 9,
+          "roads_pre_fix": 7,
+          "catalogue": 9
+        },
+        {
+          "checkout": 10,
+          "roads_pre_fix": 9,
+          "catalogue": 10
+        },
+        {
+          "checkout": 12,
+          "roads_pre_fix": 11,
+          "catalogue": 12
+        },
+        {
+          "checkout": 14,
+          "roads_pre_fix": 12,
+          "catalogue": 14
+        },
+        {
+          "checkout": 17,
+          "roads_pre_fix": 14,
+          "catalogue": 17
+        },
+        {
+          "checkout": 20,
+          "roads_pre_fix": 17,
+          "catalogue": 20
+        },
+        {
+          "checkout": 24,
+          "roads_pre_fix": 19,
+          "catalogue": 24
+        },
+        {
+          "checkout": 28,
+          "roads_pre_fix": 23,
+          "catalogue": 28
+        },
+        {
+          "checkout": 33,
+          "roads_pre_fix": 27,
+          "catalogue": 33
+        },
+        {
+          "checkout": 39,
+          "roads_pre_fix": 32,
+          "catalogue": 39
+        },
+        {
+          "checkout": 46,
+          "roads_pre_fix": 37,
+          "catalogue": 46
+        }
+      ],
+      "pack_quotes": {
+        "body": {
+          "small": {
+            "currency": "stones",
+            "resident": 12,
+            "visitor": 16
+          },
+          "large": {
+            "currency": "stones",
+            "resident": 20,
+            "visitor": 25
+          },
+          "mega": {
+            "currency": "stones",
+            "resident": 32,
+            "visitor": 40
+          }
+        },
+        "rune": {
+          "small": {
+            "currency": "stones",
+            "resident": 12,
+            "visitor": 16
+          },
+          "large": {
+            "currency": "stones",
+            "resident": 20,
+            "visitor": 25
+          }
+        },
+        "artifact": {
+          "small": {
+            "currency": "stones",
+            "resident": 11,
+            "visitor": 14
+          },
+          "large": {
+            "currency": "stones",
+            "resident": 17,
+            "visitor": 21
+          },
+          "mega": {
+            "currency": "stones",
+            "resident": 28,
+            "visitor": 35
+          }
+        }
+      }
+    },
+    "4": {
+      "map_scale": 1.3599999999999999,
+      "tower_shelf_limit": 7,
+      "rune_shelf_limit": 8,
+      "common_g1_body_next_12": [
+        {
+          "checkout": 8,
+          "roads_pre_fix": 6,
+          "catalogue": 8
+        },
+        {
+          "checkout": 10,
+          "roads_pre_fix": 7,
+          "catalogue": 10
+        },
+        {
+          "checkout": 11,
+          "roads_pre_fix": 9,
+          "catalogue": 11
+        },
+        {
+          "checkout": 13,
+          "roads_pre_fix": 11,
+          "catalogue": 13
+        },
+        {
+          "checkout": 16,
+          "roads_pre_fix": 12,
+          "catalogue": 16
+        },
+        {
+          "checkout": 19,
+          "roads_pre_fix": 14,
+          "catalogue": 19
+        },
+        {
+          "checkout": 22,
+          "roads_pre_fix": 17,
+          "catalogue": 22
+        },
+        {
+          "checkout": 26,
+          "roads_pre_fix": 19,
+          "catalogue": 26
+        },
+        {
+          "checkout": 31,
+          "roads_pre_fix": 23,
+          "catalogue": 31
+        },
+        {
+          "checkout": 36,
+          "roads_pre_fix": 27,
+          "catalogue": 36
+        },
+        {
+          "checkout": 43,
+          "roads_pre_fix": 32,
+          "catalogue": 43
+        },
+        {
+          "checkout": 50,
+          "roads_pre_fix": 37,
+          "catalogue": 50
+        }
+      ],
+      "pack_quotes": {
+        "body": {
+          "small": {
+            "currency": "stones",
+            "resident": 14,
+            "visitor": 17
+          },
+          "large": {
+            "currency": "stones",
+            "resident": 22,
+            "visitor": 27
+          },
+          "mega": {
+            "currency": "stones",
+            "resident": 35,
+            "visitor": 44
+          }
+        },
+        "rune": {
+          "small": {
+            "currency": "stones",
+            "resident": 14,
+            "visitor": 17
+          },
+          "large": {
+            "currency": "stones",
+            "resident": 22,
+            "visitor": 27
+          }
+        },
+        "artifact": {
+          "small": {
+            "currency": "stones",
+            "resident": 12,
+            "visitor": 15
+          },
+          "large": {
+            "currency": "stones",
+            "resident": 18,
+            "visitor": 23
+          },
+          "mega": {
+            "currency": "stones",
+            "resident": 30,
+            "visitor": 38
+          }
+        }
+      }
+    },
+    "5": {
+      "map_scale": 1.48,
+      "tower_shelf_limit": 8,
+      "rune_shelf_limit": 8,
+      "common_g1_body_next_12": [
+        {
+          "checkout": 9,
+          "roads_pre_fix": 6,
+          "catalogue": 9
+        },
+        {
+          "checkout": 10,
+          "roads_pre_fix": 7,
+          "catalogue": 10
+        },
+        {
+          "checkout": 12,
+          "roads_pre_fix": 9,
+          "catalogue": 12
+        },
+        {
+          "checkout": 15,
+          "roads_pre_fix": 11,
+          "catalogue": 15
+        },
+        {
+          "checkout": 17,
+          "roads_pre_fix": 12,
+          "catalogue": 17
+        },
+        {
+          "checkout": 20,
+          "roads_pre_fix": 14,
+          "catalogue": 20
+        },
+        {
+          "checkout": 24,
+          "roads_pre_fix": 17,
+          "catalogue": 24
+        },
+        {
+          "checkout": 28,
+          "roads_pre_fix": 19,
+          "catalogue": 28
+        },
+        {
+          "checkout": 33,
+          "roads_pre_fix": 23,
+          "catalogue": 33
+        },
+        {
+          "checkout": 39,
+          "roads_pre_fix": 27,
+          "catalogue": 39
+        },
+        {
+          "checkout": 46,
+          "roads_pre_fix": 32,
+          "catalogue": 46
+        },
+        {
+          "checkout": 55,
+          "roads_pre_fix": 37,
+          "catalogue": 55
+        }
+      ],
+      "pack_quotes": {
+        "body": {
+          "small": {
+            "currency": "stones",
+            "resident": 15,
+            "visitor": 19
+          },
+          "large": {
+            "currency": "stones",
+            "resident": 24,
+            "visitor": 30
+          },
+          "mega": {
+            "currency": "stones",
+            "resident": 38,
+            "visitor": 48
+          }
+        },
+        "rune": {
+          "small": {
+            "currency": "stones",
+            "resident": 15,
+            "visitor": 19
+          },
+          "large": {
+            "currency": "stones",
+            "resident": 24,
+            "visitor": 30
+          }
+        },
+        "artifact": {
+          "small": {
+            "currency": "stones",
+            "resident": 13,
+            "visitor": 17
+          },
+          "large": {
+            "currency": "stones",
+            "resident": 20,
+            "visitor": 25
+          },
+          "mega": {
+            "currency": "stones",
+            "resident": 33,
+            "visitor": 41
+          }
+        }
+      }
+    },
+    "6": {
+      "map_scale": 1.6,
+      "tower_shelf_limit": 8,
+      "rune_shelf_limit": 8,
+      "common_g1_body_next_12": [
+        {
+          "checkout": 10,
+          "roads_pre_fix": 6,
+          "catalogue": 10
+        },
+        {
+          "checkout": 11,
+          "roads_pre_fix": 7,
+          "catalogue": 11
+        },
+        {
+          "checkout": 13,
+          "roads_pre_fix": 9,
+          "catalogue": 13
+        },
+        {
+          "checkout": 16,
+          "roads_pre_fix": 11,
+          "catalogue": 16
+        },
+        {
+          "checkout": 19,
+          "roads_pre_fix": 12,
+          "catalogue": 19
+        },
+        {
+          "checkout": 22,
+          "roads_pre_fix": 14,
+          "catalogue": 22
+        },
+        {
+          "checkout": 26,
+          "roads_pre_fix": 17,
+          "catalogue": 26
+        },
+        {
+          "checkout": 31,
+          "roads_pre_fix": 19,
+          "catalogue": 31
+        },
+        {
+          "checkout": 36,
+          "roads_pre_fix": 23,
+          "catalogue": 36
+        },
+        {
+          "checkout": 43,
+          "roads_pre_fix": 27,
+          "catalogue": 43
+        },
+        {
+          "checkout": 50,
+          "roads_pre_fix": 32,
+          "catalogue": 50
+        },
+        {
+          "checkout": 59,
+          "roads_pre_fix": 37,
+          "catalogue": 59
+        }
+      ],
+      "pack_quotes": {
+        "body": {
+          "small": {
+            "currency": "stones",
+            "resident": 16,
+            "visitor": 20
+          },
+          "large": {
+            "currency": "stones",
+            "resident": 26,
+            "visitor": 32
+          },
+          "mega": {
+            "currency": "stones",
+            "resident": 42,
+            "visitor": 52
+          }
+        },
+        "rune": {
+          "small": {
+            "currency": "stones",
+            "resident": 16,
+            "visitor": 20
+          },
+          "large": {
+            "currency": "stones",
+            "resident": 26,
+            "visitor": 32
+          }
+        },
+        "artifact": {
+          "small": {
+            "currency": "stones",
+            "resident": 14,
+            "visitor": 18
+          },
+          "large": {
+            "currency": "stones",
+            "resident": 22,
+            "visitor": 27
+          },
+          "mega": {
+            "currency": "stones",
+            "resident": 36,
+            "visitor": 45
+          }
+        }
+      }
+    }
+  },
+  "graft_fees_mana": {
+    "2": 20.0,
+    "3": 26.0,
+    "4": 33.800000000000004,
+    "5": 43.94,
+    "6": 57.122000000000014,
+    "7": 74.25860000000002,
+    "8": 96.53618000000002
+  },
+  "conditional_effects": {
+    "amp_cap": 0.8,
+    "vulnerability_cap": 0.6,
+    "max_matching_hit_mult": 2.8800000000000003,
+    "jolt": {
+      "stop_s": 0.12,
+      "recover_s": 0.9,
+      "merge_below": 0.5
+    },
+    "jolt_unresisted_lost_travel_s": 0.5700000000000001,
+    "high_tower_hit_mult_on_high_ground": 1.2,
+    "castle_hp": 20,
+    "blood_oath_castle_hp": 12,
+    "blood_oath_damage_mult": 1.3,
+    "stone_giant_golem_hp_mult": 1.5
+  },
+  "scenarios": [
+    {
+      "tier_add": 0,
+      "variant": "actual",
+      "army": "focused",
+      "body": "sentinel",
+      "rune": "fire",
+      "rows": [
+        {
+          "map": 1,
+          "wave": 1,
+          "tier": 1,
+          "variant": "actual",
+          "hp_base": 8.724650666666674,
+          "budget_regular": 14.0,
+          "intro": null,
+          "count": 13.0,
+          "spawn_gap_s": 0.22,
+          "double_wave_allowed": true,
+          "manual_start": true,
+          "countdown_s": null,
+          "camps": [
+            {
+              "camp_id": 0,
+              "archetype": "outpost",
+              "budget_regular": 14.0,
+              "budget_total": 14.0,
+              "champion": false,
+              "kind_counts": {
+                "normal": 13.0
+              },
+              "elite_counts": {},
+              "ehp": 126.02273185185248,
+              "champion_ehp": 0.0,
+              "count": 13.0,
+              "speed_sum": 13.0,
+              "boss_release_s": 0.0,
+              "last_regular_release_s": 2.4000000000000004,
+              "first_regular_release_s": 0.0,
+              "type_stats": {
+                "normal": {
+                  "hp": 8.724650666666674,
+                  "speed": 1.0,
+                  "armor": 0.1,
+                  "shield": 0,
+                  "control_resist": 0
+                }
+              }
+            }
+          ],
+          "ehp": 126.02273185185199,
+          "sample_ehp_min": 126.02273185185199,
+          "sample_ehp_max": 126.02273185185199,
+          "income": {
+            "kill_mana": 78.0,
+            "kill_stones": 13.0,
+            "champion_mana": 0.0,
+            "champion_stones": 0.0,
+            "faith": 13.0,
+            "wave_clear_mana": 155.0
+          },
+          "towers": 2,
+          "grades": [
+            2,
+            1
+          ],
+          "mana_before": 8,
+          "stones_before": 7,
+          "progress_if_cleared": {
+            "xp": 13.0,
+            "legacy_level": 1,
+            "legacy_grace": 0,
+            "faith": 13.0,
+            "faith_level": 0,
+            "new_mechanics_after_run_max": 0
+          },
+          "geometry": "reference",
+          "geometry_seed": null,
+          "capacity": 402.7664200484094,
+          "ratio": 0.31289284701714964,
+          "champions": []
+        },
+        {
+          "map": 1,
+          "wave": 2,
+          "tier": 1,
+          "variant": "actual",
+          "hp_base": 9.124864000000006,
+          "budget_regular": 11.2,
+          "intro": "fast",
+          "count": 11.0,
+          "spawn_gap_s": 0.22,
+          "double_wave_allowed": false,
+          "manual_start": true,
+          "countdown_s": null,
+          "camps": [
+            {
+              "camp_id": 1,
+              "archetype": "camp",
+              "budget_regular": 11.2,
+              "budget_total": 11.2,
+              "champion": false,
+              "kind_counts": {
+                "fast": 1.0,
+                "normal": 10.0
+              },
+              "elite_counts": {},
+              "ehp": 110.6622950968889,
+              "champion_ehp": 0.0,
+              "count": 11.0,
+              "speed_sum": 11.449999999999994,
+              "boss_release_s": 0.0,
+              "last_regular_release_s": 2.0200000000000014,
+              "first_regular_release_s": 0.0,
+              "type_stats": {
+                "fast": {
+                  "hp": 5.219422208000004,
+                  "speed": 1.45,
+                  "armor": 0,
+                  "shield": 0,
+                  "control_resist": 0.1
+                },
+                "normal": {
+                  "hp": 9.489858560000007,
+                  "speed": 1.0,
+                  "armor": 0.1,
+                  "shield": 0,
+                  "control_resist": 0
+                }
+              }
+            }
+          ],
+          "ehp": 110.66229509688897,
+          "sample_ehp_min": 110.66229509688897,
+          "sample_ehp_max": 110.66229509688897,
+          "income": {
+            "kill_mana": 66.0,
+            "kill_stones": 11.0,
+            "champion_mana": 0.0,
+            "champion_stones": 0.0,
+            "faith": 11.0,
+            "wave_clear_mana": 160.0
+          },
+          "towers": 4,
+          "grades": [
+            2,
+            2,
+            1,
+            1
+          ],
+          "mana_before": 61.0,
+          "stones_before": 2.0,
+          "progress_if_cleared": {
+            "xp": 24.0,
+            "legacy_level": 1,
+            "legacy_grace": 0,
+            "faith": 24.0,
+            "faith_level": 0,
+            "new_mechanics_after_run_max": 0
+          },
+          "geometry": "reference",
+          "geometry_seed": null,
+          "capacity": 527.9632731580643,
+          "ratio": 0.20960225970823984,
+          "champions": []
+        },
+        {
+          "map": 1,
+          "wave": 3,
+          "tier": 1,
+          "variant": "actual",
+          "hp_base": 10.402344960000008,
+          "budget_regular": 26.0,
+          "intro": null,
+          "count": 23.59375,
+          "spawn_gap_s": 0.22,
+          "double_wave_allowed": false,
+          "manual_start": true,
+          "countdown_s": null,
+          "camps": [
+            {
+              "camp_id": 0,
+              "archetype": "outpost",
+              "budget_regular": 11.142857142857142,
+              "budget_total": 11.142857142857142,
+              "champion": false,
+              "kind_counts": {
+                "fast": 4.53125,
+                "normal": 5.5
+              },
+              "elite_counts": {},
+              "ehp": 96.65403834240026,
+              "champion_ehp": 0.0,
+              "count": 10.03125,
+              "speed_sum": 12.07031249999997,
+              "boss_release_s": 0.0,
+              "last_regular_release_s": 1.76125,
+              "first_regular_release_s": 0.0,
+              "type_stats": {
+                "fast": {
+                  "hp": 6.178992906240006,
+                  "speed": 1.45,
+                  "armor": 0,
+                  "shield": 0,
+                  "control_resist": 0.1
+                },
+                "normal": {
+                  "hp": 11.234532556800009,
+                  "speed": 1.0,
+                  "armor": 0.1,
+                  "shield": 0,
+                  "control_resist": 0
+                }
+              }
+            },
+            {
+              "camp_id": 1,
+              "archetype": "camp",
+              "budget_regular": 14.857142857142858,
+              "budget_total": 14.857142857142858,
+              "champion": false,
+              "kind_counts": {
+                "fast": 4.65625,
+                "normal": 8.90625
+              },
+              "elite_counts": {},
+              "ehp": 139.94599747968013,
+              "champion_ehp": 0.0,
+              "count": 13.5625,
+              "speed_sum": 15.657812499999963,
+              "boss_release_s": 0.0,
+              "last_regular_release_s": 2.4524999999999997,
+              "first_regular_release_s": 0.0,
+              "type_stats": {
+                "fast": {
+                  "hp": 6.178992906240006,
+                  "speed": 1.45,
+                  "armor": 0,
+                  "shield": 0,
+                  "control_resist": 0.1
+                },
+                "normal": {
+                  "hp": 11.234532556800009,
+                  "speed": 1.0,
+                  "armor": 0.1,
+                  "shield": 0,
+                  "control_resist": 0
+                }
+              }
+            }
+          ],
+          "ehp": 236.60003582208026,
+          "sample_ehp_min": 173.63594207232023,
+          "sample_ehp_max": 312.0703488000003,
+          "income": {
+            "kill_mana": 141.5625,
+            "kill_stones": 23.59375,
+            "champion_mana": 0.0,
+            "champion_stones": 0.0,
+            "faith": 23.59375,
+            "wave_clear_mana": 165.0
+          },
+          "towers": 5,
+          "grades": [
+            2,
+            2,
+            2,
+            2,
+            1
+          ],
+          "mana_before": 47.0,
+          "stones_before": 1.0,
+          "progress_if_cleared": {
+            "xp": 47.59375,
+            "legacy_level": 2,
+            "legacy_grace": 1,
+            "faith": 47.59375,
+            "faith_level": 0,
+            "new_mechanics_after_run_max": 0
+          },
+          "geometry": "reference",
+          "geometry_seed": null,
+          "capacity": 1145.8265092760919,
+          "ratio": 0.20648853374108003,
+          "champions": []
+        },
+        {
+          "map": 1,
+          "wave": 4,
+          "tier": 1,
+          "variant": "actual",
+          "hp_base": 11.858673254400005,
+          "budget_regular": 20.0,
+          "intro": null,
+          "count": 18.125,
+          "spawn_gap_s": 0.2,
+          "double_wave_allowed": false,
+          "manual_start": true,
+          "countdown_s": null,
+          "camps": [
+            {
+              "camp_id": 0,
+              "archetype": "outpost",
+              "budget_regular": 20.0,
+              "budget_total": 28.4,
+              "champion": true,
+              "kind_counts": {
+                "boss": 1.0,
+                "fast": 7.4375,
+                "normal": 9.6875
+              },
+              "elite_counts": {},
+              "ehp": 324.79786057994187,
+              "champion_ehp": 127.50445483130895,
+              "count": 18.125,
+              "speed_sum": 20.47187500000001,
+              "boss_release_s": 2.4437500000000005,
+              "last_regular_release_s": 3.2812500000000018,
+              "first_regular_release_s": 0.0,
+              "type_stats": {
+                "boss": {
+                  "hp": 159.38056853913608,
+                  "speed": 0.72,
+                  "armor": 0.25,
+                  "shield": 0,
+                  "control_resist": 0.3
+                },
+                "fast": {
+                  "hp": 7.304942724710404,
+                  "speed": 1.45,
+                  "armor": 0,
+                  "shield": 0,
+                  "control_resist": 0.1
+                },
+                "normal": {
+                  "hp": 13.281714044928007,
+                  "speed": 1.0,
+                  "armor": 0.1,
+                  "shield": 0,
+                  "control_resist": 0
+                }
+              }
+            }
+          ],
+          "ehp": 324.79786057994255,
+          "sample_ehp_min": 259.2885730770945,
+          "sample_ehp_max": 370.78118375424015,
+          "income": {
+            "kill_mana": 108.75,
+            "kill_stones": 27.125,
+            "champion_mana": 40.0,
+            "champion_stones": 4.0,
+            "faith": 32.125,
+            "wave_clear_mana": 170.0
+          },
+          "towers": 6,
+          "grades": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "mana_before": 51.5625,
+          "stones_before": 10.59375,
+          "progress_if_cleared": {
+            "xp": 65.71875,
+            "legacy_level": 2,
+            "legacy_grace": 1,
+            "faith": 79.71875,
+            "faith_level": 0,
+            "new_mechanics_after_run_max": 0
+          },
+          "geometry": "reference",
+          "geometry_seed": null,
+          "capacity": 1688.1712887702943,
+          "ratio": 0.1923962708882067,
+          "champions": [
+            {
+              "camp_id": 0,
+              "ehp": 127.50445483130895,
+              "single_target_capacity": 762.9611085179721,
+              "ratio": 0.16711789553596296
+            }
+          ]
+        },
+        {
+          "map": 1,
+          "wave": 5,
+          "tier": 1,
+          "variant": "actual",
+          "hp_base": 13.518887510016008,
+          "budget_regular": 24.0,
+          "intro": null,
+          "count": 21.6875,
+          "spawn_gap_s": 0.2,
+          "double_wave_allowed": false,
+          "manual_start": true,
+          "countdown_s": null,
+          "camps": [
+            {
+              "camp_id": 1,
+              "archetype": "camp",
+              "budget_regular": 24.0,
+              "budget_total": 35.2,
+              "champion": true,
+              "kind_counts": {
+                "boss": 1.0,
+                "fast": 6.90625,
+                "normal": 13.78125
+              },
+              "elite_counts": {},
+              "ehp": 500.42443430592067,
+              "champion_ehp": 200.72844174871778,
+              "count": 21.6875,
+              "speed_sum": 23.795312500000097,
+              "boss_release_s": 3.0187500000000003,
+              "last_regular_release_s": 3.98125,
+              "first_regular_release_s": 0.0,
+              "type_stats": {
+                "boss": {
+                  "hp": 188.18291413942282,
+                  "speed": 0.72,
+                  "armor": 0.25,
+                  "shield": 0,
+                  "control_resist": 0.3
+                },
+                "fast": {
+                  "hp": 8.625050231390212,
+                  "speed": 1.45,
+                  "armor": 0,
+                  "shield": 0,
+                  "control_resist": 0.1
+                },
+                "normal": {
+                  "hp": 15.681909511618567,
+                  "speed": 1.0,
+                  "armor": 0.1,
+                  "shield": 0,
+                  "control_resist": 0
+                }
+              }
+            }
+          ],
+          "ehp": 500.4244343059157,
+          "sample_ehp_min": 391.0022771563564,
+          "sample_ehp_max": 584.064007588283,
+          "income": {
+            "kill_mana": 130.125,
+            "kill_stones": 30.6875,
+            "champion_mana": 60.0,
+            "champion_stones": 6.0,
+            "faith": 35.6875,
+            "wave_clear_mana": 175.0
+          },
+          "towers": 6,
+          "grades": [
+            3,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "mana_before": 140.3125,
+          "stones_before": 41.71875,
+          "progress_if_cleared": {
+            "xp": 87.40625,
+            "legacy_level": 3,
+            "legacy_grace": 2,
+            "faith": 115.40625,
+            "faith_level": 1,
+            "new_mechanics_after_run_max": 1
+          },
+          "salvage_mana": 894,
+          "salvage_stones": 34,
+          "mana_after_map": 1479.4375,
+          "stones_after_map": 120.40625,
+          "geometry": "reference",
+          "geometry_seed": null,
+          "capacity": 2296.097835848051,
+          "ratio": 0.21794560601599397,
+          "champions": [
+            {
+              "camp_id": 1,
+              "ehp": 200.72844174871778,
+              "single_target_capacity": 895.0447358490479,
+              "ratio": 0.22426637877301728
+            }
+          ]
+        },
+        {
+          "map": 2,
+          "wave": 1,
+          "tier": 2,
+          "variant": "actual",
+          "hp_base": 11.77827840000001,
+          "budget_regular": 19.8,
+          "intro": null,
+          "count": 18.09375,
+          "spawn_gap_s": 0.22,
+          "double_wave_allowed": false,
+          "manual_start": true,
+          "countdown_s": null,
+          "camps": [
+            {
+              "camp_id": 0,
+              "archetype": "camp",
+              "budget_regular": 19.8,
+              "budget_total": 19.8,
+              "champion": false,
+              "kind_counts": {
+                "fast": 5.625,
+                "normal": 12.46875
+              },
+              "elite_counts": {},
+              "ehp": 199.61728079999918,
+              "champion_ehp": 0.0,
+              "count": 18.09375,
+              "speed_sum": 20.62500000000003,
+              "boss_release_s": 0.0,
+              "last_regular_release_s": 3.4087500000000004,
+              "first_regular_release_s": 0.0,
+              "type_stats": {
+                "fast": {
+                  "hp": 6.478053120000006,
+                  "speed": 1.45,
+                  "armor": 0,
+                  "shield": 0,
+                  "control_resist": 0.1
+                },
+                "normal": {
+                  "hp": 11.77827840000001,
+                  "speed": 1.0,
+                  "armor": 0.1,
+                  "shield": 0,
+                  "control_resist": 0
+                }
+              }
+            }
+          ],
+          "ehp": 199.6172808000002,
+          "sample_ehp_min": 136.56259456000015,
+          "sample_ehp_max": 248.6525440000003,
+          "income": {
+            "kill_mana": 108.5625,
+            "kill_stones": 18.09375,
+            "champion_mana": 0.0,
+            "champion_stones": 0.0,
+            "faith": 22.6171875,
+            "wave_clear_mana": 155.0
+          },
+          "towers": 6,
+          "grades": [
+            3,
+            3,
+            2,
+            2,
+            2,
+            2
+          ],
+          "mana_before": 13.4375,
+          "stones_before": 57.40625,
+          "progress_if_cleared": {
+            "xp": 105.5,
+            "legacy_level": 3,
+            "legacy_grace": 2,
+            "faith": 138.0234375,
+            "faith_level": 1,
+            "new_mechanics_after_run_max": 1
+          },
+          "geometry": "reference",
+          "geometry_seed": null,
+          "capacity": 2112.227466275467,
+          "ratio": 0.09450557953021477,
+          "champions": []
+        },
+        {
+          "map": 2,
+          "wave": 2,
+          "tier": 2,
+          "variant": "actual",
+          "hp_base": 12.318566400000009,
+          "budget_regular": 16.94,
+          "intro": "brute",
+          "count": 15.78125,
+          "spawn_gap_s": 0.22,
+          "double_wave_allowed": false,
+          "manual_start": true,
+          "countdown_s": null,
+          "camps": [
+            {
+              "camp_id": 1,
+              "archetype": "fortress",
+              "budget_regular": 16.94,
+              "budget_total": 16.94,
+              "champion": false,
+              "kind_counts": {
+                "brute": 1.0,
+                "fast": 2.15625,
+                "normal": 12.625
+              },
+              "elite_counts": {},
+              "ehp": 239.32014637439812,
+              "champion_ehp": 0.0,
+              "count": 15.78125,
+              "speed_sum": 16.591562499999974,
+              "boss_release_s": 0.0,
+              "last_regular_release_s": 2.780625000000001,
+              "first_regular_release_s": 0.0,
+              "type_stats": {
+                "brute": {
+                  "hp": 33.30940354560003,
+                  "speed": 0.84,
+                  "armor": 0.25,
+                  "shield": 0,
+                  "control_resist": 0.15
+                },
+                "fast": {
+                  "hp": 7.0462199808000054,
+                  "speed": 1.45,
+                  "armor": 0,
+                  "shield": 0,
+                  "control_resist": 0.1
+                },
+                "normal": {
+                  "hp": 12.81130905600001,
+                  "speed": 1.0,
+                  "armor": 0.1,
+                  "shield": 0,
+                  "control_resist": 0
+                }
+              }
+            }
+          ],
+          "ehp": 239.32014637440025,
+          "sample_ehp_min": 193.37959280640018,
+          "sample_ehp_max": 257.9343556608003,
+          "income": {
+            "kill_mana": 94.6875,
+            "kill_stones": 17.78125,
+            "champion_mana": 0.0,
+            "champion_stones": 0.0,
+            "faith": 20.9765625,
+            "wave_clear_mana": 160.0
+          },
+          "towers": 6,
+          "grades": [
+            3,
+            3,
+            3,
+            2,
+            2,
+            2
+          ],
+          "mana_before": 23.0,
+          "stones_before": 75.5,
+          "progress_if_cleared": {
+            "xp": 121.28125,
+            "legacy_level": 3,
+            "legacy_grace": 2,
+            "faith": 159.0,
+            "faith_level": 1,
+            "new_mechanics_after_run_max": 1
+          },
+          "geometry": "reference",
+          "geometry_seed": null,
+          "capacity": 2498.653971712705,
+          "ratio": 0.09577962738488276,
+          "champions": []
+        },
+        {
+          "map": 2,
+          "wave": 3,
+          "tier": 2,
+          "variant": "actual",
+          "hp_base": 14.04316569600001,
+          "budget_regular": 33.0,
+          "intro": null,
+          "count": 25.90625,
+          "spawn_gap_s": 0.22,
+          "double_wave_allowed": false,
+          "manual_start": true,
+          "countdown_s": null,
+          "camps": [
+            {
+              "camp_id": 0,
+              "archetype": "camp",
+              "budget_regular": 12.222222222222221,
+              "budget_total": 12.222222222222221,
+              "champion": false,
+              "kind_counts": {
+                "brute": 0.96875,
+                "fast": 2.65625,
+                "normal": 6.28125
+              },
+              "elite_counts": {},
+              "ehp": 178.9424057877115,
+              "champion_ehp": 0.0,
+              "count": 9.90625,
+              "speed_sum": 10.94656249999998,
+              "boss_release_s": 0.0,
+              "last_regular_release_s": 1.6968750000000001,
+              "first_regular_release_s": 0.0,
+              "type_stats": {
+                "brute": {
+                  "hp": 39.43320927436803,
+                  "speed": 0.84,
+                  "armor": 0.25,
+                  "shield": 0,
+                  "control_resist": 0.15
+                },
+                "fast": {
+                  "hp": 8.341640423424007,
+                  "speed": 1.45,
+                  "armor": 0,
+                  "shield": 0,
+                  "control_resist": 0.1
+                },
+                "normal": {
+                  "hp": 15.166618951680011,
+                  "speed": 1.0,
+                  "armor": 0.1,
+                  "shield": 0,
+                  "control_resist": 0
+                }
+              }
+            },
+            {
+              "camp_id": 1,
+              "archetype": "fortress",
+              "budget_regular": 20.77777777777778,
+              "budget_total": 20.77777777777778,
+              "champion": false,
+              "kind_counts": {
+                "brute": 2.0,
+                "fast": 2.21875,
+                "normal": 11.78125
+              },
+              "elite_counts": {},
+              "ehp": 322.1984944483177,
+              "champion_ehp": 0.0,
+              "count": 16.0,
+              "speed_sum": 16.678437499999966,
+              "boss_release_s": 0.0,
+              "last_regular_release_s": 3.0031250000000007,
+              "first_regular_release_s": 0.0,
+              "type_stats": {
+                "brute": {
+                  "hp": 39.43320927436803,
+                  "speed": 0.84,
+                  "armor": 0.25,
+                  "shield": 0,
+                  "control_resist": 0.15
+                },
+                "fast": {
+                  "hp": 8.341640423424007,
+                  "speed": 1.45,
+                  "armor": 0,
+                  "shield": 0,
+                  "control_resist": 0.1
+                },
+                "normal": {
+                  "hp": 15.166618951680011,
+                  "speed": 1.0,
+                  "armor": 0.1,
+                  "shield": 0,
+                  "control_resist": 0
+                }
+              }
+            }
+          ],
+          "ehp": 501.1409002360321,
+          "sample_ehp_min": 460.22262618931217,
+          "sample_ehp_max": 528.3038934835201,
+          "income": {
+            "kill_mana": 155.4375,
+            "kill_stones": 31.84375,
+            "champion_mana": 0.0,
+            "champion_stones": 0.0,
+            "faith": 36.09375,
+            "wave_clear_mana": 165.0
+          },
+          "towers": 6,
+          "grades": [
+            3,
+            3,
+            3,
+            3,
+            2,
+            2
+          ],
+          "mana_before": 23.6875,
+          "stones_before": 93.28125,
+          "progress_if_cleared": {
+            "xp": 147.1875,
+            "legacy_level": 4,
+            "legacy_grace": 3,
+            "faith": 195.09375,
+            "faith_level": 1,
+            "new_mechanics_after_run_max": 1
+          },
+          "geometry": "reference",
+          "geometry_seed": null,
+          "capacity": 3910.3310299407394,
+          "ratio": 0.1281581780158461,
+          "champions": []
+        },
+        {
+          "map": 2,
+          "wave": 4,
+          "tier": 2,
+          "variant": "actual",
+          "hp_base": 16.009208893440007,
+          "budget_regular": 26.400000000000002,
+          "intro": null,
+          "count": 19.28125,
+          "spawn_gap_s": 0.2,
+          "double_wave_allowed": false,
+          "manual_start": true,
+          "countdown_s": null,
+          "camps": [
+            {
+              "camp_id": 0,
+              "archetype": "camp",
+              "budget_regular": 26.400000000000002,
+              "budget_total": 37.6,
+              "champion": true,
+              "kind_counts": {
+                "boss": 1.0,
+                "brute": 3.96875,
+                "fast": 4.15625,
+                "normal": 10.15625
+              },
+              "elite_counts": {},
+              "ehp": 719.5254444109696,
+              "champion_ehp": 229.50801869635598,
+              "count": 19.28125,
+              "speed_sum": 19.516562499999996,
+              "boss_release_s": 2.6562499999999996,
+              "last_regular_release_s": 3.5125000000000006,
+              "first_regular_release_s": 0.0,
+              "type_stats": {
+                "boss": {
+                  "hp": 215.16376752783373,
+                  "speed": 0.72,
+                  "armor": 0.25,
+                  "shield": 0,
+                  "control_resist": 0.3
+                },
+                "brute": {
+                  "hp": 46.61881629769731,
+                  "speed": 0.84,
+                  "armor": 0.25,
+                  "shield": 0,
+                  "control_resist": 0.15
+                },
+                "fast": {
+                  "hp": 9.861672678359048,
+                  "speed": 1.45,
+                  "armor": 0,
+                  "shield": 0,
+                  "control_resist": 0.1
+                },
+                "normal": {
+                  "hp": 17.93031396065281,
+                  "speed": 1.0,
+                  "armor": 0.1,
+                  "shield": 0,
+                  "control_resist": 0
+                }
+              }
+            }
+          ],
+          "ehp": 719.5254444109676,
+          "sample_ehp_min": 519.2818148715729,
+          "sample_ehp_max": 799.2935512237677,
+          "income": {
+            "kill_mana": 115.6875,
+            "kill_stones": 36.21875,
+            "champion_mana": 69.0,
+            "champion_stones": 7.0,
+            "faith": 46.5625,
+            "wave_clear_mana": 170.0
+          },
+          "towers": 6,
+          "grades": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            2
+          ],
+          "mana_before": 90.125,
+          "stones_before": 125.125,
+          "progress_if_cleared": {
+            "xp": 166.46875,
+            "legacy_level": 4,
+            "legacy_grace": 3,
+            "faith": 241.65625,
+            "faith_level": 2,
+            "new_mechanics_after_run_max": 1
+          },
+          "geometry": "reference",
+          "geometry_seed": null,
+          "capacity": 4246.500653977311,
+          "ratio": 0.16943961700254384,
+          "champions": [
+            {
+              "camp_id": 0,
+              "ehp": 229.50801869635598,
+              "single_target_capacity": 1485.200965200535,
+              "ratio": 0.1545299417882935
+            }
+          ]
+        },
+        {
+          "map": 2,
+          "wave": 5,
+          "tier": 2,
+          "variant": "actual",
+          "hp_base": 18.250498138521607,
+          "budget_regular": 30.800000000000004,
+          "intro": null,
+          "count": 23.5,
+          "spawn_gap_s": 0.2,
+          "double_wave_allowed": false,
+          "manual_start": true,
+          "countdown_s": null,
+          "camps": [
+            {
+              "camp_id": 1,
+              "archetype": "fortress",
+              "budget_regular": 30.800000000000004,
+              "budget_total": 30.800000000000004,
+              "champion": false,
+              "kind_counts": {
+                "brute": 3.96875,
+                "fast": 2.65625,
+                "normal": 16.875
+              },
+              "elite_counts": {},
+              "ehp": 719.1490923683893,
+              "champion_ehp": 0.0,
+              "count": 23.5,
+              "speed_sum": 24.060312500000034,
+              "boss_release_s": 0.0,
+              "last_regular_release_s": 4.300000000000001,
+              "first_regular_release_s": 0.0,
+              "type_stats": {
+                "brute": {
+                  "hp": 55.04350238578116,
+                  "speed": 0.84,
+                  "armor": 0.25,
+                  "shield": 0,
+                  "control_resist": 0.15
+                },
+                "fast": {
+                  "hp": 11.643817812376785,
+                  "speed": 1.45,
+                  "armor": 0,
+                  "shield": 0,
+                  "control_resist": 0.1
+                },
+                "normal": {
+                  "hp": 21.170577840685063,
+                  "speed": 1.0,
+                  "armor": 0.1,
+                  "shield": 0,
+                  "control_resist": 0
+                }
+              }
+            }
+          ],
+          "ehp": 719.149092368396,
+          "sample_ehp_min": 631.2360626164262,
+          "sample_ehp_max": 764.0226314060565,
+          "income": {
+            "kill_mana": 141.0,
+            "kill_stones": 31.4375,
+            "champion_mana": 0.0,
+            "champion_stones": 0.0,
+            "faith": 34.3359375,
+            "wave_clear_mana": 175.0
+          },
+          "towers": 6,
+          "grades": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "mana_before": 190.8125,
+          "stones_before": 168.34375,
+          "progress_if_cleared": {
+            "xp": 189.96875,
+            "legacy_level": 5,
+            "legacy_grace": 4,
+            "faith": 275.9921875,
+            "faith_level": 2,
+            "new_mechanics_after_run_max": 1
+          },
+          "geometry": "reference",
+          "geometry_seed": null,
+          "capacity": 3395.808078404397,
+          "ratio": 0.21177554083277456,
+          "champions": []
+        },
+        {
+          "map": 2,
+          "wave": 6,
+          "tier": 2,
+          "variant": "actual",
+          "hp_base": 20.80556787791463,
+          "budget_regular": 28.6,
+          "intro": null,
+          "count": 18.90625,
+          "spawn_gap_s": 0.12,
+          "double_wave_allowed": false,
+          "manual_start": true,
+          "countdown_s": null,
+          "camps": [
+            {
+              "camp_id": 1,
+              "archetype": "fortress",
+              "budget_regular": 28.600000000000005,
+              "budget_total": 46.10000000000001,
+              "champion": true,
+              "kind_counts": {
+                "boss": 1.0,
+                "brute": 5.65625,
+                "fast": 1.78125,
+                "normal": 10.46875
+              },
+              "elite_counts": {},
+              "ehp": 1233.8562897833174,
+              "champion_ehp": 461.712602222215,
+              "count": 18.90625,
+              "speed_sum": 17.880296874999956,
+              "boss_release_s": 1.5487500000000003,
+              "last_regular_release_s": 2.03625,
+              "first_regular_release_s": 0.0,
+              "type_stats": {
+                "boss": {
+                  "hp": 269.64015969777364,
+                  "speed": 0.72,
+                  "armor": 0.27,
+                  "shield": 0,
+                  "control_resist": 0.32999999999999996
+                },
+                "brute": {
+                  "hp": 58.96297936601007,
+                  "speed": 0.84,
+                  "armor": 0.3,
+                  "shield": 0,
+                  "control_resist": 0.18
+                },
+                "fast": {
+                  "hp": 12.129646072824231,
+                  "speed": 1.4935,
+                  "armor": 0,
+                  "shield": 0,
+                  "control_resist": 0.12000000000000001
+                },
+                "normal": {
+                  "hp": 23.30223602326439,
+                  "speed": 1.0,
+                  "armor": 0.11,
+                  "shield": 0,
+                  "control_resist": 0.02
+                }
+              }
+            }
+          ],
+          "ehp": 1233.856289783317,
+          "sample_ehp_min": 1066.827449061024,
+          "sample_ehp_max": 1281.297020215658,
+          "income": {
+            "kill_mana": 113.4375,
+            "kill_stones": 39.21875,
+            "champion_mana": 138.0,
+            "champion_stones": 16.0,
+            "faith": 48.203125,
+            "wave_clear_mana": 180.0
+          },
+          "towers": 6,
+          "grades": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "mana_before": 506.8125,
+          "stones_before": 199.78125,
+          "progress_if_cleared": {
+            "xp": 208.875,
+            "legacy_level": 5,
+            "legacy_grace": 4,
+            "faith": 324.1953125,
+            "faith_level": 2,
+            "new_mechanics_after_run_max": 1
+          },
+          "salvage_mana": 1756,
+          "salvage_stones": 37,
+          "mana_after_map": 2786.25,
+          "stones_after_map": 301.0,
+          "geometry": "reference",
+          "geometry_seed": null,
+          "capacity": 3800.0579951937675,
+          "ratio": 0.32469406818103097,
+          "champions": [
+            {
+              "camp_id": 1,
+              "ehp": 461.712602222215,
+              "single_target_capacity": 1439.5024739635955,
+              "ratio": 0.3207445701367315
+            }
+          ]
+        },
+        {
+          "map": 3,
+          "wave": 1,
+          "tier": 3,
+          "variant": "actual",
+          "hp_base": 15.900675840000014,
+          "budget_regular": 16.94,
+          "intro": null,
+          "count": 14.21875,
+          "spawn_gap_s": 0.22,
+          "double_wave_allowed": true,
+          "manual_start": true,
+          "countdown_s": null,
+          "camps": [
+            {
+              "camp_id": 0,
+              "archetype": "camp",
+              "budget_regular": 16.94,
+              "budget_total": 16.94,
+              "champion": false,
+              "kind_counts": {
+                "brute": 0.53125,
+                "fast": 6.59375,
+                "normal": 7.09375
+              },
+              "elite_counts": {
+                "brute": 0.15625,
+                "fast": 0.375,
+                "normal": 0.46875
+              },
+              "ehp": 252.6247479419985,
+              "champion_ehp": 0.0,
+              "count": 14.21875,
+              "speed_sum": 17.100937499999972,
+              "boss_release_s": 0.0,
+              "last_regular_release_s": 2.6531249999999997,
+              "first_regular_release_s": 0.0,
+              "type_stats": {
+                "brute": {
+                  "hp": 41.34175718400004,
+                  "speed": 0.84,
+                  "armor": 0.25,
+                  "shield": 0,
+                  "control_resist": 0.15
+                },
+                "fast": {
+                  "hp": 8.745371712000008,
+                  "speed": 1.45,
+                  "armor": 0,
+                  "shield": 0,
+                  "control_resist": 0.1
+                },
+                "normal": {
+                  "hp": 15.900675840000014,
+                  "speed": 1.0,
+                  "armor": 0.1,
+                  "shield": 0,
+                  "control_resist": 0
+                }
+              }
+            }
+          ],
+          "ehp": 252.62474794200025,
+          "sample_ehp_min": 157.77003916800015,
+          "sample_ehp_max": 414.83096524800044,
+          "income": {
+            "kill_mana": 85.3125,
+            "kill_stones": 17.90625,
+            "champion_mana": 0.0,
+            "champion_stones": 0.0,
+            "faith": 26.390625,
+            "wave_clear_mana": 155.0
+          },
+          "towers": 6,
+          "grades": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "mana_before": 63.25,
+          "stones_before": 232.0,
+          "progress_if_cleared": {
+            "xp": 223.09375,
+            "legacy_level": 5,
+            "legacy_grace": 4,
+            "faith": 350.5859375,
+            "faith_level": 2,
+            "new_mechanics_after_run_max": 1
+          },
+          "geometry": "reference",
+          "geometry_seed": null,
+          "capacity": 2723.249714063617,
+          "ratio": 0.092765913693987,
+          "champions": []
+        },
+        {
+          "map": 3,
+          "wave": 2,
+          "tier": 3,
+          "variant": "actual",
+          "hp_base": 16.63006464000001,
+          "budget_regular": 19.360000000000003,
+          "intro": null,
+          "count": 16.28125,
+          "spawn_gap_s": 0.22,
+          "double_wave_allowed": false,
+          "manual_start": true,
+          "countdown_s": null,
+          "camps": [
+            {
+              "camp_id": 1,
+              "archetype": "town",
+              "budget_regular": 19.360000000000003,
+              "budget_total": 19.360000000000003,
+              "champion": false,
+              "kind_counts": {
+                "brute": 0.59375,
+                "fast": 7.5625,
+                "normal": 8.125
+              },
+              "elite_counts": {
+                "brute": 0.09375,
+                "fast": 0.5,
+                "normal": 0.40625
+              },
+              "ehp": 300.04285985855955,
+              "champion_ehp": 0.0,
+              "count": 16.28125,
+              "speed_sum": 19.58937500000002,
+              "boss_release_s": 0.0,
+              "last_regular_release_s": 3.0312500000000004,
+              "first_regular_release_s": 0.0,
+              "type_stats": {
+                "brute": {
+                  "hp": 44.96769478656003,
+                  "speed": 0.84,
+                  "armor": 0.25,
+                  "shield": 0,
+                  "control_resist": 0.15
+                },
+                "fast": {
+                  "hp": 9.512396974080007,
+                  "speed": 1.45,
+                  "armor": 0,
+                  "shield": 0,
+                  "control_resist": 0.1
+                },
+                "normal": {
+                  "hp": 17.29526722560001,
+                  "speed": 1.0,
+                  "armor": 0.1,
+                  "shield": 0,
+                  "control_resist": 0
+                }
+              }
+            }
+          ],
+          "ehp": 300.0428598585603,
+          "sample_ehp_min": 180.9277121433602,
+          "sample_ehp_max": 489.6482321203206,
+          "income": {
+            "kill_mana": 97.6875,
+            "kill_stones": 19.84375,
+            "champion_mana": 0.0,
+            "champion_stones": 0.0,
+            "faith": 29.671875,
+            "wave_clear_mana": 160.0
+          },
+          "towers": 6,
+          "grades": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "mana_before": 303.5625,
+          "stones_before": 249.90625,
+          "progress_if_cleared": {
+            "xp": 239.375,
+            "legacy_level": 6,
+            "legacy_grace": 5,
+            "faith": 380.2578125,
+            "faith_level": 3,
+            "new_mechanics_after_run_max": 1
+          },
+          "geometry": "reference",
+          "geometry_seed": null,
+          "capacity": 2711.8564542328195,
+          "ratio": 0.1106411290281373,
+          "champions": []
+        },
+        {
+          "map": 3,
+          "wave": 3,
+          "tier": 3,
+          "variant": "actual",
+          "hp_base": 18.958273689600013,
+          "budget_regular": 31.460000000000004,
+          "intro": null,
+          "count": 24.5,
+          "spawn_gap_s": 0.22,
+          "double_wave_allowed": false,
+          "manual_start": true,
+          "countdown_s": null,
+          "camps": [
+            {
+              "camp_id": 0,
+              "archetype": "camp",
+              "budget_regular": 13.67826086956522,
+              "budget_total": 13.67826086956522,
+              "champion": false,
+              "kind_counts": {
+                "brute": 0.84375,
+                "fast": 4.625,
+                "normal": 5.71875
+              },
+              "elite_counts": {
+                "brute": 0.125,
+                "fast": 0.34375,
+                "normal": 0.53125
+              },
+              "ehp": 291.73228531977566,
+              "champion_ehp": 0.0,
+              "count": 11.1875,
+              "speed_sum": 13.133749999999955,
+              "boss_release_s": 0.0,
+              "last_regular_release_s": 2.0400000000000005,
+              "first_regular_release_s": 0.0,
+              "type_stats": {
+                "brute": {
+                  "hp": 53.23483252039684,
+                  "speed": 0.84,
+                  "armor": 0.25,
+                  "shield": 0,
+                  "control_resist": 0.15
+                },
+                "fast": {
+                  "hp": 11.261214571622409,
+                  "speed": 1.45,
+                  "armor": 0,
+                  "shield": 0,
+                  "control_resist": 0.1
+                },
+                "normal": {
+                  "hp": 20.474935584768016,
+                  "speed": 1.0,
+                  "armor": 0.1,
+                  "shield": 0,
+                  "control_resist": 0
+                }
+              }
+            },
+            {
+              "camp_id": 1,
+              "archetype": "town",
+              "budget_regular": 17.78173913043479,
+              "budget_total": 17.78173913043479,
+              "champion": false,
+              "kind_counts": {
+                "brute": 2.0,
+                "fast": 2.78125,
+                "normal": 8.53125
+              },
+              "elite_counts": {},
+              "ehp": 367.36513331233016,
+              "champion_ehp": 0.0,
+              "count": 13.3125,
+              "speed_sum": 14.244062499999961,
+              "boss_release_s": 0.0,
+              "last_regular_release_s": 2.44625,
+              "first_regular_release_s": 0.0,
+              "type_stats": {
+                "brute": {
+                  "hp": 53.23483252039684,
+                  "speed": 0.84,
+                  "armor": 0.25,
+                  "shield": 0,
+                  "control_resist": 0.15
+                },
+                "fast": {
+                  "hp": 11.261214571622409,
+                  "speed": 1.45,
+                  "armor": 0,
+                  "shield": 0,
+                  "control_resist": 0.1
+                },
+                "normal": {
+                  "hp": 20.474935584768016,
+                  "speed": 1.0,
+                  "armor": 0.1,
+                  "shield": 0,
+                  "control_resist": 0
+                }
+              }
+            }
+          ],
+          "ehp": 659.0974186321059,
+          "sample_ehp_min": 526.8883423813635,
+          "sample_ehp_max": 843.9085950188545,
+          "income": {
+            "kill_mana": 147.0,
+            "kill_stones": 32.6875,
+            "champion_mana": 0.0,
+            "champion_stones": 0.0,
+            "faith": 45.328125,
+            "wave_clear_mana": 165.0
+          },
+          "towers": 6,
+          "grades": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "mana_before": 561.25,
+          "stones_before": 269.75,
+          "progress_if_cleared": {
+            "xp": 263.875,
+            "legacy_level": 6,
+            "legacy_grace": 5,
+            "faith": 425.5859375,
+            "faith_level": 3,
+            "new_mechanics_after_run_max": 1
+          },
+          "geometry": "reference",
+          "geometry_seed": null,
+          "capacity": 4593.387169554278,
+          "ratio": 0.14348832229965536,
+          "champions": []
+        },
+        {
+          "map": 3,
+          "wave": 4,
+          "tier": 3,
+          "variant": "actual",
+          "hp_base": 21.61243200614401,
+          "budget_regular": 24.200000000000003,
+          "intro": null,
+          "count": 18.125,
+          "spawn_gap_s": 0.2,
+          "double_wave_allowed": false,
+          "manual_start": true,
+          "countdown_s": null,
+          "camps": [
+            {
+              "camp_id": 0,
+              "archetype": "camp",
+              "budget_regular": 24.200000000000003,
+              "budget_total": 35.400000000000006,
+              "champion": true,
+              "kind_counts": {
+                "boss": 1.0,
+                "brute": 2.34375,
+                "fast": 7.0,
+                "normal": 7.78125
+              },
+              "elite_counts": {
+                "brute": 0.25,
+                "fast": 0.3125,
+                "normal": 0.4375
+              },
+              "ehp": 882.7934046296294,
+              "champion_ehp": 309.83582524008057,
+              "count": 18.125,
+              "speed_sum": 19.899999999999995,
+              "boss_release_s": 2.4937500000000004,
+              "last_regular_release_s": 3.3437500000000004,
+              "first_regular_release_s": 0.0,
+              "type_stats": {
+                "boss": {
+                  "hp": 290.4710861625755,
+                  "speed": 0.72,
+                  "armor": 0.25,
+                  "shield": 0,
+                  "control_resist": 0.3
+                },
+                "brute": {
+                  "hp": 62.93540200189137,
+                  "speed": 0.84,
+                  "armor": 0.25,
+                  "shield": 0,
+                  "control_resist": 0.15
+                },
+                "fast": {
+                  "hp": 13.313258115784715,
+                  "speed": 1.45,
+                  "armor": 0,
+                  "shield": 0,
+                  "control_resist": 0.1
+                },
+                "normal": {
+                  "hp": 24.205923846881294,
+                  "speed": 1.0,
+                  "armor": 0.1,
+                  "shield": 0,
+                  "control_resist": 0
+                }
+              }
+            }
+          ],
+          "ehp": 882.7934046296284,
+          "sample_ehp_min": 701.0304500766232,
+          "sample_ehp_max": 1136.064692546962,
+          "income": {
+            "kill_mana": 108.75,
+            "kill_stones": 34.8125,
+            "champion_mana": 78.0,
+            "champion_stones": 8.0,
+            "faith": 55.828125,
+            "wave_clear_mana": 170.0
+          },
+          "towers": 6,
+          "grades": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "mana_before": 873.25,
+          "stones_before": 302.4375,
+          "progress_if_cleared": {
+            "xp": 282.0,
+            "legacy_level": 7,
+            "legacy_grace": 6,
+            "faith": 481.4140625,
+            "faith_level": 3,
+            "new_mechanics_after_run_max": 1
+          },
+          "geometry": "reference",
+          "geometry_seed": null,
+          "capacity": 4247.656657686137,
+          "ratio": 0.2078306877822183,
+          "champions": [
+            {
+              "camp_id": 0,
+              "ehp": 309.83582524008057,
+              "single_target_capacity": 1485.200965200535,
+              "ratio": 0.20861542141419623
+            }
+          ]
+        },
+        {
+          "map": 3,
+          "wave": 5,
+          "tier": 3,
+          "variant": "actual",
+          "hp_base": 24.638172487004173,
+          "budget_regular": 29.040000000000006,
+          "intro": null,
+          "count": 18.8125,
+          "spawn_gap_s": 0.2,
+          "double_wave_allowed": false,
+          "manual_start": true,
+          "countdown_s": null,
+          "camps": [
+            {
+              "camp_id": 1,
+              "archetype": "town",
+              "budget_regular": 29.040000000000006,
+              "budget_total": 43.040000000000006,
+              "champion": true,
+              "kind_counts": {
+                "boss": 1.0,
+                "brute": 4.90625,
+                "fast": 3.3125,
+                "normal": 9.59375
+              },
+              "elite_counts": {
+                "brute": 0.40625,
+                "fast": 0.09375,
+                "normal": 0.5
+              },
+              "ehp": 1415.3192867055598,
+              "champion_ehp": 457.2844813587977,
+              "count": 18.8125,
+              "speed_sum": 18.518124999999973,
+              "boss_release_s": 2.731249999999999,
+              "last_regular_release_s": 3.53125,
+              "first_regular_release_s": 0.0,
+              "type_stats": {
+                "boss": {
+                  "hp": 342.9633610190981,
+                  "speed": 0.72,
+                  "armor": 0.25,
+                  "shield": 0,
+                  "control_resist": 0.3
+                },
+                "brute": {
+                  "hp": 74.30872822080458,
+                  "speed": 0.84,
+                  "armor": 0.25,
+                  "shield": 0,
+                  "control_resist": 0.15
+                },
+                "fast": {
+                  "hp": 15.719154046708661,
+                  "speed": 1.45,
+                  "armor": 0,
+                  "shield": 0,
+                  "control_resist": 0.1
+                },
+                "normal": {
+                  "hp": 28.580280084924837,
+                  "speed": 1.0,
+                  "armor": 0.1,
+                  "shield": 0,
+                  "control_resist": 0
+                }
+              }
+            }
+          ],
+          "ehp": 1415.3192867055486,
+          "sample_ehp_min": 1229.5871609869882,
+          "sample_ehp_max": 1563.658879312999,
+          "income": {
+            "kill_mana": 112.875,
+            "kill_stones": 41.25,
+            "champion_mana": 104.0,
+            "champion_stones": 10.0,
+            "faith": 60.46875,
+            "wave_clear_mana": 175.0
+          },
+          "towers": 6,
+          "grades": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "mana_before": 1230.0,
+          "stones_before": 345.25,
+          "progress_if_cleared": {
+            "xp": 300.8125,
+            "legacy_level": 7,
+            "legacy_grace": 6,
+            "faith": 541.8828125,
+            "faith_level": 4,
+            "new_mechanics_after_run_max": 1
+          },
+          "salvage_mana": 1929,
+          "salvage_stones": 41,
+          "mana_after_map": 3654.875,
+          "stones_after_map": 447.5,
+          "geometry": "reference",
+          "geometry_seed": null,
+          "capacity": 4209.881102782642,
+          "ratio": 0.336189847682409,
+          "champions": [
+            {
+              "camp_id": 1,
+              "ehp": 457.2844813587977,
+              "single_target_capacity": 1439.5024739635955,
+              "ratio": 0.3176684233822041
+            }
+          ]
+        },
+        {
+          "map": 4,
+          "wave": 1,
+          "tier": 4,
+          "variant": "actual",
+          "hp_base": 21.46591238400002,
+          "budget_regular": 23.958000000000006,
+          "intro": null,
+          "count": 18.125,
+          "spawn_gap_s": 0.22,
+          "double_wave_allowed": false,
+          "manual_start": true,
+          "countdown_s": null,
+          "camps": [
+            {
+              "camp_id": 0,
+              "archetype": "camp",
+              "budget_regular": 23.958000000000006,
+              "budget_total": 23.958000000000006,
+              "champion": false,
+              "kind_counts": {
+                "brute": 2.5,
+                "fast": 4.75,
+                "normal": 10.875
+              },
+              "elite_counts": {
+                "brute": 0.21875,
+                "fast": 0.25,
+                "normal": 0.53125
+              },
+              "ehp": 565.298839879201,
+              "champion_ehp": 0.0,
+              "count": 18.125,
+              "speed_sum": 19.862499999999994,
+              "boss_release_s": 0.0,
+              "last_regular_release_s": 3.4650000000000007,
+              "first_regular_release_s": 0.0,
+              "type_stats": {
+                "brute": {
+                  "hp": 55.81137219840006,
+                  "speed": 0.84,
+                  "armor": 0.25,
+                  "shield": 0,
+                  "control_resist": 0.15
+                },
+                "fast": {
+                  "hp": 11.806251811200012,
+                  "speed": 1.45,
+                  "armor": 0,
+                  "shield": 0,
+                  "control_resist": 0.1
+                },
+                "normal": {
+                  "hp": 21.46591238400002,
+                  "speed": 1.0,
+                  "armor": 0.1,
+                  "shield": 0,
+                  "control_resist": 0
+                }
+              }
+            }
+          ],
+          "ehp": 565.2988398792004,
+          "sample_ehp_min": 373.6261305504004,
+          "sample_ehp_max": 729.8410210560005,
+          "income": {
+            "kill_mana": 108.75,
+            "kill_stones": 26.0,
+            "champion_mana": 0.0,
+            "champion_stones": 0.0,
+            "faith": 40.9609375,
+            "wave_clear_mana": 155.0
+          },
+          "towers": 6,
+          "grades": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "mana_before": 692.875,
+          "stones_before": 370.5,
+          "progress_if_cleared": {
+            "xp": 318.9375,
+            "legacy_level": 7,
+            "legacy_grace": 6,
+            "faith": 582.84375,
+            "faith_level": 4,
+            "new_mechanics_after_run_max": 1
+          },
+          "geometry": "reference",
+          "geometry_seed": null,
+          "capacity": 3145.4119567093053,
+          "ratio": 0.1797217177461898,
+          "champions": []
+        },
+        {
+          "map": 4,
+          "wave": 2,
+          "tier": 4,
+          "variant": "actual",
+          "hp_base": 22.450587264000017,
+          "budget_regular": 29.28200000000001,
+          "intro": null,
+          "count": 22.25,
+          "spawn_gap_s": 0.22,
+          "double_wave_allowed": false,
+          "manual_start": true,
+          "countdown_s": null,
+          "camps": [
+            {
+              "camp_id": 1,
+              "archetype": "fortress",
+              "budget_regular": 29.28200000000001,
+              "budget_total": 29.28200000000001,
+              "champion": false,
+              "kind_counts": {
+                "brute": 3.0,
+                "fast": 3.9375,
+                "normal": 15.3125
+              },
+              "elite_counts": {
+                "brute": 0.40625,
+                "fast": 0.1875,
+                "normal": 0.40625
+              },
+              "ehp": 782.3000676254346,
+              "champion_ehp": 0.0,
+              "count": 22.25,
+              "speed_sum": 23.541875000000054,
+              "boss_release_s": 0.0,
+              "last_regular_release_s": 4.320625,
+              "first_regular_release_s": 0.0,
+              "type_stats": {
+                "brute": {
+                  "hp": 60.70638796185605,
+                  "speed": 0.84,
+                  "armor": 0.25,
+                  "shield": 0,
+                  "control_resist": 0.15
+                },
+                "fast": {
+                  "hp": 12.84173591500801,
+                  "speed": 1.45,
+                  "armor": 0,
+                  "shield": 0,
+                  "control_resist": 0.1
+                },
+                "normal": {
+                  "hp": 23.348610754560017,
+                  "speed": 1.0,
+                  "armor": 0.1,
+                  "shield": 0,
+                  "control_resist": 0
+                }
+              }
+            }
+          ],
+          "ehp": 782.3000676254402,
+          "sample_ehp_min": 630.6719193815044,
+          "sample_ehp_max": 923.5672698470398,
+          "income": {
+            "kill_mana": 133.5,
+            "kill_stones": 31.875,
+            "champion_mana": 0.0,
+            "champion_stones": 0.0,
+            "faith": 48.7265625,
+            "wave_clear_mana": 160.0
+          },
+          "towers": 6,
+          "grades": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "mana_before": 956.625,
+          "stones_before": 396.5,
+          "progress_if_cleared": {
+            "xp": 341.1875,
+            "legacy_level": 8,
+            "legacy_grace": 7,
+            "faith": 631.5703125,
+            "faith_level": 4,
+            "new_mechanics_after_run_max": 1
+          },
+          "geometry": "reference",
+          "geometry_seed": null,
+          "capacity": 3331.206088691799,
+          "ratio": 0.23483988885618842,
+          "champions": []
+        },
+        {
+          "map": 4,
+          "wave": 3,
+          "tier": 4,
+          "variant": "actual",
+          "hp_base": 25.593669480960017,
+          "budget_regular": 39.930000000000014,
+          "intro": null,
+          "count": 30.84375,
+          "spawn_gap_s": 0.22,
+          "double_wave_allowed": false,
+          "manual_start": true,
+          "countdown_s": null,
+          "camps": [
+            {
+              "camp_id": 0,
+              "archetype": "camp",
+              "budget_regular": 14.788888888888893,
+              "budget_total": 14.788888888888893,
+              "champion": false,
+              "kind_counts": {
+                "brute": 0.90625,
+                "fast": 3.125,
+                "normal": 8.34375
+              },
+              "elite_counts": {
+                "brute": 0.40625,
+                "fast": 0.21875,
+                "normal": 0.375
+              },
+              "ehp": 498.1455851513527,
+              "champion_ehp": 0.0,
+              "count": 12.375,
+              "speed_sum": 13.636249999999967,
+              "boss_release_s": 0.0,
+              "last_regular_release_s": 2.2075,
+              "first_regular_release_s": 0.0,
+              "type_stats": {
+                "brute": {
+                  "hp": 71.86702390253573,
+                  "speed": 0.84,
+                  "armor": 0.25,
+                  "shield": 0,
+                  "control_resist": 0.15
+                },
+                "fast": {
+                  "hp": 15.202639671690251,
+                  "speed": 1.45,
+                  "armor": 0,
+                  "shield": 0,
+                  "control_resist": 0.1
+                },
+                "normal": {
+                  "hp": 27.64116303943682,
+                  "speed": 1.0,
+                  "armor": 0.1,
+                  "shield": 0,
+                  "control_resist": 0
+                }
+              }
+            },
+            {
+              "camp_id": 1,
+              "archetype": "fortress",
+              "budget_regular": 25.14111111111112,
+              "budget_total": 25.14111111111112,
+              "champion": false,
+              "kind_counts": {
+                "brute": 2.96875,
+                "fast": 2.84375,
+                "normal": 12.65625
+              },
+              "elite_counts": {},
+              "ehp": 716.4099980893184,
+              "champion_ehp": 0.0,
+              "count": 18.46875,
+              "speed_sum": 19.273437499999993,
+              "boss_release_s": 0.0,
+              "last_regular_release_s": 3.507500000000001,
+              "first_regular_release_s": 0.0,
+              "type_stats": {
+                "brute": {
+                  "hp": 71.86702390253573,
+                  "speed": 0.84,
+                  "armor": 0.25,
+                  "shield": 0,
+                  "control_resist": 0.15
+                },
+                "fast": {
+                  "hp": 15.202639671690251,
+                  "speed": 1.45,
+                  "armor": 0,
+                  "shield": 0,
+                  "control_resist": 0.1
+                },
+                "normal": {
+                  "hp": 27.64116303943682,
+                  "speed": 1.0,
+                  "armor": 0.1,
+                  "shield": 0,
+                  "control_resist": 0
+                }
+              }
+            }
+          ],
+          "ehp": 1214.5555832406703,
+          "sample_ehp_min": 991.7035050482389,
+          "sample_ehp_max": 1434.883485780542,
+          "income": {
+            "kill_mana": 185.0625,
+            "kill_stones": 42.21875,
+            "champion_mana": 0.0,
+            "champion_stones": 0.0,
+            "faith": 65.296875,
+            "wave_clear_mana": 165.0
+          },
+          "towers": 6,
+          "grades": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "mana_before": 1250.125,
+          "stones_before": 428.375,
+          "progress_if_cleared": {
+            "xp": 372.03125,
+            "legacy_level": 8,
+            "legacy_grace": 7,
+            "faith": 696.8671875,
+            "faith_level": 4,
+            "new_mechanics_after_run_max": 1
+          },
+          "geometry": "reference",
+          "geometry_seed": null,
+          "capacity": 4882.3971623901725,
+          "ratio": 0.2487621434398192,
+          "champions": []
+        },
+        {
+          "map": 4,
+          "wave": 4,
+          "tier": 4,
+          "variant": "actual",
+          "hp_base": 29.176783208294417,
+          "budget_regular": 31.94400000000001,
+          "intro": null,
+          "count": 23.3125,
+          "spawn_gap_s": 0.2,
+          "double_wave_allowed": false,
+          "manual_start": true,
+          "countdown_s": null,
+          "camps": [
+            {
+              "camp_id": 0,
+              "archetype": "camp",
+              "budget_regular": 31.94400000000001,
+              "budget_total": 43.14400000000001,
+              "champion": true,
+              "kind_counts": {
+                "boss": 1.0,
+                "brute": 3.875,
+                "fast": 5.71875,
+                "normal": 12.71875
+              },
+              "elite_counts": {
+                "brute": 0.34375,
+                "fast": 0.25,
+                "normal": 0.40625
+              },
+              "ehp": 1538.2089258694712,
+              "champion_ehp": 418.278364074109,
+              "count": 23.3125,
+              "speed_sum": 24.26593750000006,
+              "boss_release_s": 3.25,
+              "last_regular_release_s": 4.3125,
+              "first_regular_release_s": 0.0,
+              "type_stats": {
+                "boss": {
+                  "hp": 392.135966319477,
+                  "speed": 0.72,
+                  "armor": 0.25,
+                  "shield": 0,
+                  "control_resist": 0.3
+                },
+                "brute": {
+                  "hp": 84.96279270255336,
+                  "speed": 0.84,
+                  "armor": 0.25,
+                  "shield": 0,
+                  "control_resist": 0.15
+                },
+                "fast": {
+                  "hp": 17.972898456309366,
+                  "speed": 1.45,
+                  "armor": 0,
+                  "shield": 0,
+                  "control_resist": 0.1
+                },
+                "normal": {
+                  "hp": 32.67799719328975,
+                  "speed": 1.0,
+                  "armor": 0.1,
+                  "shield": 0,
+                  "control_resist": 0
+                }
+              }
+            }
+          ],
+          "ehp": 1538.2089258694843,
+          "sample_ehp_min": 1127.209358739645,
+          "sample_ehp_max": 1792.206601623091,
+          "income": {
+            "kill_mana": 139.875,
+            "kill_stones": 43.4375,
+            "champion_mana": 87.0,
+            "champion_stones": 9.0,
+            "faith": 76.7265625,
+            "wave_clear_mana": 170.0
+          },
+          "towers": 6,
+          "grades": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "mana_before": 1600.1875,
+          "stones_before": 470.59375,
+          "progress_if_cleared": {
+            "xp": 395.34375,
+            "legacy_level": 9,
+            "legacy_grace": 8,
+            "faith": 773.59375,
+            "faith_level": 5,
+            "new_mechanics_after_run_max": 1
+          },
+          "geometry": "reference",
+          "geometry_seed": null,
+          "capacity": 4443.867404769806,
+          "ratio": 0.3461419492891382,
+          "champions": [
+            {
+              "camp_id": 0,
+              "ehp": 418.278364074109,
+              "single_target_capacity": 1485.200965200535,
+              "ratio": 0.281630818909165
+            }
+          ]
+        },
+        {
+          "map": 4,
+          "wave": 5,
+          "tier": 4,
+          "variant": "actual",
+          "hp_base": 33.261532857455634,
+          "budget_regular": 37.268000000000015,
+          "intro": null,
+          "count": 29.09375,
+          "spawn_gap_s": 0.2,
+          "double_wave_allowed": false,
+          "manual_start": true,
+          "countdown_s": null,
+          "camps": [
+            {
+              "camp_id": 1,
+              "archetype": "fortress",
+              "budget_regular": 37.268000000000015,
+              "budget_total": 37.268000000000015,
+              "champion": false,
+              "kind_counts": {
+                "brute": 5.0,
+                "fast": 4.03125,
+                "normal": 20.0625
+              },
+              "elite_counts": {
+                "brute": 0.375,
+                "fast": 0.15625,
+                "normal": 0.46875
+              },
+              "ehp": 1761.5522615374764,
+              "champion_ehp": 0.0,
+              "count": 29.09375,
+              "speed_sum": 30.107812500000136,
+              "boss_release_s": 0.0,
+              "last_regular_release_s": 5.418750000000001,
+              "first_regular_release_s": 0.0,
+              "type_stats": {
+                "brute": {
+                  "hp": 100.31678309808619,
+                  "speed": 0.84,
+                  "armor": 0.25,
+                  "shield": 0,
+                  "control_resist": 0.15
+                },
+                "fast": {
+                  "hp": 21.220857963056698,
+                  "speed": 1.45,
+                  "armor": 0,
+                  "shield": 0,
+                  "control_resist": 0.1
+                },
+                "normal": {
+                  "hp": 38.58337811464853,
+                  "speed": 1.0,
+                  "armor": 0.1,
+                  "shield": 0,
+                  "control_resist": 0
+                }
+              }
+            }
+          ],
+          "ehp": 1761.5522615374864,
+          "sample_ehp_min": 1502.3938733642858,
+          "sample_ehp_max": 2008.050478766818,
+          "income": {
+            "kill_mana": 174.5625,
+            "kill_stones": 42.59375,
+            "champion_mana": 0.0,
+            "champion_stones": 0.0,
+            "faith": 64.2578125,
+            "wave_clear_mana": 175.0
+          },
+          "towers": 6,
+          "grades": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "mana_before": 1997.0625,
+          "stones_before": 523.03125,
+          "progress_if_cleared": {
+            "xp": 424.4375,
+            "legacy_level": 9,
+            "legacy_grace": 8,
+            "faith": 837.8515625,
+            "faith_level": 5,
+            "new_mechanics_after_run_max": 1
+          },
+          "geometry": "reference",
+          "geometry_seed": null,
+          "capacity": 3689.4405143907684,
+          "ratio": 0.4774578298976502,
+          "champions": []
+        },
+        {
+          "map": 4,
+          "wave": 6,
+          "tier": 4,
+          "variant": "actual",
+          "hp_base": 37.918147457499416,
+          "budget_regular": 34.60600000000001,
+          "intro": null,
+          "count": 23.90625,
+          "spawn_gap_s": 0.12,
+          "double_wave_allowed": false,
+          "manual_start": true,
+          "countdown_s": null,
+          "camps": [
+            {
+              "camp_id": 1,
+              "archetype": "fortress",
+              "budget_regular": 34.60600000000001,
+              "budget_total": 52.10600000000001,
+              "champion": true,
+              "kind_counts": {
+                "boss": 1.0,
+                "brute": 6.46875,
+                "fast": 2.6875,
+                "normal": 13.75
+              },
+              "elite_counts": {
+                "brute": 0.40625,
+                "fast": 0.125,
+                "normal": 0.46875
+              },
+              "ehp": 2725.031276831794,
+              "champion_ehp": 841.4712175499878,
+              "count": 23.90625,
+              "speed_sum": 23.19753125000004,
+              "boss_release_s": 2.0249999999999995,
+              "last_regular_release_s": 2.6325000000000007,
+              "first_regular_release_s": 0.0,
+              "type_stats": {
+                "boss": {
+                  "hp": 491.4191910491925,
+                  "speed": 0.72,
+                  "armor": 0.27,
+                  "shield": 0,
+                  "control_resist": 0.32999999999999996
+                },
+                "brute": {
+                  "hp": 107.46002989455334,
+                  "speed": 0.84,
+                  "armor": 0.3,
+                  "shield": 0,
+                  "control_resist": 0.18
+                },
+                "fast": {
+                  "hp": 22.106279967722163,
+                  "speed": 1.4935,
+                  "armor": 0,
+                  "shield": 0,
+                  "control_resist": 0.12000000000000001
+                },
+                "normal": {
+                  "hp": 42.46832515239935,
+                  "speed": 1.0,
+                  "armor": 0.11,
+                  "shield": 0,
+                  "control_resist": 0.02
+                }
+              }
+            }
+          ],
+          "ehp": 2725.0312768318213,
+          "sample_ehp_min": 2293.5618295211502,
+          "sample_ehp_max": 3034.2929009672002,
+          "income": {
+            "kill_mana": 143.4375,
+            "kill_stones": 49.46875,
+            "champion_mana": 174.0,
+            "champion_stones": 20.0,
+            "faith": 82.1953125,
+            "wave_clear_mana": 180.0
+          },
+          "towers": 6,
+          "grades": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "mana_before": 2346.625,
+          "stones_before": 565.625,
+          "progress_if_cleared": {
+            "xp": 448.34375,
+            "legacy_level": 9,
+            "legacy_grace": 8,
+            "faith": 920.046875,
+            "faith_level": 6,
+            "new_mechanics_after_run_max": 1
+          },
+          "salvage_mana": 2102,
+          "salvage_stones": 46,
+          "mana_after_map": 5062.0625,
+          "stones_after_map": 693.09375,
+          "geometry": "reference",
+          "geometry_seed": null,
+          "capacity": 3943.5969772006238,
+          "ratio": 0.691001462012022,
+          "champions": [
+            {
+              "camp_id": 1,
+              "ehp": 841.4712175499878,
+              "single_target_capacity": 1439.5024739635955,
+              "ratio": 0.5845569790741939
+            }
+          ]
+        },
+        {
+          "map": 5,
+          "wave": 1,
+          "tier": 6,
+          "variant": "actual",
+          "hp_base": 39.12162531984005,
+          "budget_regular": 22.547140000000006,
+          "intro": null,
+          "count": 18.8125,
+          "spawn_gap_s": 0.22,
+          "double_wave_allowed": true,
+          "manual_start": true,
+          "countdown_s": null,
+          "camps": [
+            {
+              "camp_id": 0,
+              "archetype": "town",
+              "budget_regular": 22.547140000000006,
+              "budget_total": 22.547140000000006,
+              "champion": false,
+              "kind_counts": {
+                "brute": 1.1875,
+                "fast": 6.78125,
+                "normal": 10.84375
+              },
+              "elite_counts": {
+                "brute": 0.15625,
+                "fast": 0.71875,
+                "normal": 1.125
+              },
+              "ehp": 949.4397364297068,
+              "champion_ehp": 0.0,
+              "count": 18.8125,
+              "speed_sum": 21.674062500000023,
+              "boss_release_s": 0.0,
+              "last_regular_release_s": 3.6262500000000006,
+              "first_regular_release_s": 0.0,
+              "type_stats": {
+                "brute": {
+                  "hp": 101.71622583158413,
+                  "speed": 0.84,
+                  "armor": 0.25,
+                  "shield": 0,
+                  "control_resist": 0.15
+                },
+                "fast": {
+                  "hp": 21.51689392591203,
+                  "speed": 1.45,
+                  "armor": 0,
+                  "shield": 0,
+                  "control_resist": 0.1
+                },
+                "normal": {
+                  "hp": 39.12162531984005,
+                  "speed": 1.0,
+                  "armor": 0.1,
+                  "shield": 0,
+                  "control_resist": 0
+                }
+              }
+            }
+          ],
+          "ehp": 949.4397364297085,
+          "sample_ehp_min": 582.6948749027288,
+          "sample_ehp_max": 1601.3785297587867,
+          "income": {
+            "kill_mana": 112.875,
+            "kill_stones": 25.8125,
+            "champion_mana": 0.0,
+            "champion_stones": 0.0,
+            "faith": 58.1484375,
+            "wave_clear_mana": 155.0
+          },
+          "towers": 6,
+          "grades": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "mana_before": 1858.0625,
+          "stones_before": 610.09375,
+          "progress_if_cleared": {
+            "xp": 467.15625,
+            "legacy_level": 10,
+            "legacy_grace": 9,
+            "faith": 978.1953125,
+            "faith_level": 6,
+            "new_mechanics_after_run_max": 1
+          },
+          "geometry": "reference",
+          "geometry_seed": null,
+          "capacity": 3085.416534870356,
+          "ratio": 0.30771849625470504,
+          "champions": []
+        },
+        {
+          "map": 5,
+          "wave": 2,
+          "tier": 6,
+          "variant": "actual",
+          "hp_base": 40.91619528864004,
+          "budget_regular": 25.76816000000001,
+          "intro": null,
+          "count": 20.9375,
+          "spawn_gap_s": 0.22,
+          "double_wave_allowed": false,
+          "manual_start": true,
+          "countdown_s": null,
+          "camps": [
+            {
+              "camp_id": 1,
+              "archetype": "town",
+              "budget_regular": 25.76816000000001,
+              "budget_total": 25.76816000000001,
+              "champion": false,
+              "kind_counts": {
+                "brute": 1.3125,
+                "fast": 7.78125,
+                "normal": 11.84375
+              },
+              "elite_counts": {
+                "brute": 0.28125,
+                "fast": 0.65625,
+                "normal": 1.0625
+              },
+              "ehp": 1149.8797700869527,
+              "champion_ehp": 0.0,
+              "count": 20.9375,
+              "speed_sum": 24.229062500000072,
+              "boss_release_s": 0.0,
+              "last_regular_release_s": 4.064375,
+              "first_regular_release_s": 0.0,
+              "type_stats": {
+                "brute": {
+                  "hp": 110.63739206048267,
+                  "speed": 0.84,
+                  "armor": 0.25,
+                  "shield": 0,
+                  "control_resist": 0.15
+                },
+                "fast": {
+                  "hp": 23.404063705102107,
+                  "speed": 1.45,
+                  "armor": 0,
+                  "shield": 0,
+                  "control_resist": 0.1
+                },
+                "normal": {
+                  "hp": 42.55284310018564,
+                  "speed": 1.0,
+                  "armor": 0.1,
+                  "shield": 0,
+                  "control_resist": 0
+                }
+              }
+            }
+          ],
+          "ehp": 1149.8797700869438,
+          "sample_ehp_min": 727.8900216970643,
+          "sample_ehp_max": 1588.6394757402652,
+          "income": {
+            "kill_mana": 125.625,
+            "kill_stones": 28.6875,
+            "champion_mana": 0.0,
+            "champion_stones": 0.0,
+            "faith": 62.9296875,
+            "wave_clear_mana": 160.0
+          },
+          "towers": 6,
+          "grades": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "mana_before": 2125.9375,
+          "stones_before": 635.90625,
+          "progress_if_cleared": {
+            "xp": 488.09375,
+            "legacy_level": 10,
+            "legacy_grace": 9,
+            "faith": 1041.125,
+            "faith_level": 6,
+            "new_mechanics_after_run_max": 1
+          },
+          "geometry": "reference",
+          "geometry_seed": null,
+          "capacity": 3078.0590019788797,
+          "ratio": 0.3735730112215808,
+          "champions": []
+        },
+        {
+          "map": 5,
+          "wave": 3,
+          "tier": 6,
+          "variant": "actual",
+          "hp_base": 46.64446262904965,
+          "budget_regular": 41.873260000000016,
+          "intro": null,
+          "count": 32.3125,
+          "spawn_gap_s": 0.22,
+          "double_wave_allowed": false,
+          "manual_start": true,
+          "countdown_s": null,
+          "camps": [
+            {
+              "camp_id": 0,
+              "archetype": "town",
+              "budget_regular": 20.936630000000008,
+              "budget_total": 20.936630000000008,
+              "champion": false,
+              "kind_counts": {
+                "brute": 1.96875,
+                "fast": 3.03125,
+                "normal": 11.25
+              },
+              "elite_counts": {
+                "brute": 0.4375,
+                "fast": 0.34375,
+                "normal": 0.6875
+              },
+              "ehp": 1306.3219051102394,
+              "champion_ehp": 0.0,
+              "count": 16.25,
+              "speed_sum": 17.299062499999977,
+              "boss_release_s": 0.0,
+              "last_regular_release_s": 3.0962500000000017,
+              "first_regular_release_s": 0.0,
+              "type_stats": {
+                "brute": {
+                  "hp": 130.97765106237142,
+                  "speed": 0.84,
+                  "armor": 0.25,
+                  "shield": 0,
+                  "control_resist": 0.15
+                },
+                "fast": {
+                  "hp": 27.706810801655493,
+                  "speed": 1.45,
+                  "armor": 0,
+                  "shield": 0,
+                  "control_resist": 0.1
+                },
+                "normal": {
+                  "hp": 50.376019639373624,
+                  "speed": 1.0,
+                  "armor": 0.1,
+                  "shield": 0,
+                  "control_resist": 0
+                }
+              }
+            },
+            {
+              "camp_id": 1,
+              "archetype": "town",
+              "budget_regular": 20.936630000000008,
+              "budget_total": 20.936630000000008,
+              "champion": false,
+              "kind_counts": {
+                "brute": 2.0,
+                "fast": 4.0,
+                "normal": 10.0625
+              },
+              "elite_counts": {
+                "brute": 0.1875,
+                "normal": 0.34375
+              },
+              "ehp": 1127.303372818867,
+              "champion_ehp": 0.0,
+              "count": 16.0625,
+              "speed_sum": 17.542499999999972,
+              "boss_release_s": 0.0,
+              "last_regular_release_s": 3.040625000000001,
+              "first_regular_release_s": 0.0,
+              "type_stats": {
+                "brute": {
+                  "hp": 130.97765106237142,
+                  "speed": 0.84,
+                  "armor": 0.25,
+                  "shield": 0,
+                  "control_resist": 0.15
+                },
+                "fast": {
+                  "hp": 27.706810801655493,
+                  "speed": 1.45,
+                  "armor": 0,
+                  "shield": 0,
+                  "control_resist": 0.1
+                },
+                "normal": {
+                  "hp": 50.376019639373624,
+                  "speed": 1.0,
+                  "armor": 0.1,
+                  "shield": 0,
+                  "control_resist": 0
+                }
+              }
+            }
+          ],
+          "ehp": 2433.6252779291235,
+          "sample_ehp_min": 1889.9403368038343,
+          "sample_ehp_max": 2963.7891554498165,
+          "income": {
+            "kill_mana": 193.875,
+            "kill_stones": 46.75,
+            "champion_mana": 0.0,
+            "champion_stones": 0.0,
+            "faith": 93.7265625,
+            "wave_clear_mana": 165.0
+          },
+          "towers": 6,
+          "grades": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "mana_before": 2411.5625,
+          "stones_before": 664.59375,
+          "progress_if_cleared": {
+            "xp": 520.40625,
+            "legacy_level": 11,
+            "legacy_grace": 10,
+            "faith": 1134.8515625,
+            "faith_level": 7,
+            "new_mechanics_after_run_max": 1
+          },
+          "geometry": "reference",
+          "geometry_seed": null,
+          "capacity": 4725.816262723333,
+          "ratio": 0.51496400677387,
+          "champions": []
+        },
+        {
+          "map": 5,
+          "wave": 4,
+          "tier": 6,
+          "variant": "actual",
+          "hp_base": 53.17468739711659,
+          "budget_regular": 32.210200000000015,
+          "intro": null,
+          "count": 22.03125,
+          "spawn_gap_s": 0.2,
+          "double_wave_allowed": false,
+          "manual_start": true,
+          "countdown_s": null,
+          "camps": [
+            {
+              "camp_id": 0,
+              "archetype": "town",
+              "budget_regular": 32.210200000000015,
+              "budget_total": 46.210200000000015,
+              "champion": true,
+              "kind_counts": {
+                "boss": 1.0,
+                "brute": 5.875,
+                "fast": 2.78125,
+                "normal": 12.375
+              },
+              "elite_counts": {
+                "brute": 0.71875,
+                "fast": 0.28125,
+                "normal": 1.0
+              },
+              "ehp": 3523.388759649884,
+              "champion_ehp": 952.8903981563299,
+              "count": 22.03125,
+              "speed_sum": 21.342812500000015,
+              "boss_release_s": 3.2000000000000015,
+              "last_regular_release_s": 4.025,
+              "first_regular_release_s": 0.0,
+              "type_stats": {
+                "boss": {
+                  "hp": 714.6677986172471,
+                  "speed": 0.72,
+                  "armor": 0.25,
+                  "shield": 0,
+                  "control_resist": 0.3
+                },
+                "brute": {
+                  "hp": 154.84468970040353,
+                  "speed": 0.84,
+                  "armor": 0.25,
+                  "shield": 0,
+                  "control_resist": 0.15
+                },
+                "fast": {
+                  "hp": 32.755607436623826,
+                  "speed": 1.45,
+                  "armor": 0,
+                  "shield": 0,
+                  "control_resist": 0.1
+                },
+                "normal": {
+                  "hp": 59.55564988477059,
+                  "speed": 1.0,
+                  "armor": 0.1,
+                  "shield": 0,
+                  "control_resist": 0
+                }
+              }
+            }
+          ],
+          "ehp": 3523.388759649894,
+          "sample_ehp_min": 2826.2464517539465,
+          "sample_ehp_max": 4010.0804255745534,
+          "income": {
+            "kill_mana": 132.1875,
+            "kill_stones": 49.65625,
+            "champion_mana": 140.0,
+            "champion_stones": 14.0,
+            "faith": 106.171875,
+            "wave_clear_mana": 170.0
+          },
+          "towers": 6,
+          "grades": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "mana_before": 2770.4375,
+          "stones_before": 711.34375,
+          "progress_if_cleared": {
+            "xp": 542.4375,
+            "legacy_level": 11,
+            "legacy_grace": 10,
+            "faith": 1241.0234375,
+            "faith_level": 7,
+            "new_mechanics_after_run_max": 1
+          },
+          "geometry": "reference",
+          "geometry_seed": null,
+          "capacity": 4525.8873394992515,
+          "ratio": 0.7784967886628228,
+          "champions": [
+            {
+              "camp_id": 0,
+              "ehp": 952.8903981563299,
+              "single_target_capacity": 1485.200965200535,
+              "ratio": 0.6415902093274418
+            }
+          ]
+        },
+        {
+          "map": 5,
+          "wave": 5,
+          "tier": 6,
+          "variant": "actual",
+          "hp_base": 60.619143632712905,
+          "budget_regular": 38.65224000000001,
+          "intro": null,
+          "count": 27.40625,
+          "spawn_gap_s": 0.2,
+          "double_wave_allowed": false,
+          "manual_start": true,
+          "countdown_s": null,
+          "camps": [
+            {
+              "camp_id": 1,
+              "archetype": "town",
+              "budget_regular": 38.65224000000001,
+              "budget_total": 52.65224000000001,
+              "champion": true,
+              "kind_counts": {
+                "boss": 1.0,
+                "brute": 6.625,
+                "fast": 4.90625,
+                "normal": 14.875
+              },
+              "elite_counts": {
+                "brute": 0.78125,
+                "fast": 0.46875,
+                "normal": 0.75
+              },
+              "ehp": 4626.364218164496,
+              "champion_ehp": 1125.091305823152,
+              "count": 27.40625,
+              "speed_sum": 27.554062500000114,
+              "boss_release_s": 3.9625,
+              "last_regular_release_s": 5.156250000000001,
+              "first_regular_release_s": 0.0,
+              "type_stats": {
+                "boss": {
+                  "hp": 843.8184793673636,
+                  "speed": 0.72,
+                  "armor": 0.25,
+                  "shield": 0,
+                  "control_resist": 0.3
+                },
+                "brute": {
+                  "hp": 182.8273371962621,
+                  "speed": 0.84,
+                  "armor": 0.25,
+                  "shield": 0,
+                  "control_resist": 0.15
+                },
+                "fast": {
+                  "hp": 38.67501363767084,
+                  "speed": 1.45,
+                  "armor": 0,
+                  "shield": 0,
+                  "control_resist": 0.1
+                },
+                "normal": {
+                  "hp": 70.31820661394697,
+                  "speed": 1.0,
+                  "armor": 0.1,
+                  "shield": 0,
+                  "control_resist": 0
+                }
+              }
+            }
+          ],
+          "ehp": 4626.364218164576,
+          "sample_ehp_min": 3657.328057332064,
+          "sample_ehp_max": 5369.185731678263,
+          "income": {
+            "kill_mana": 164.4375,
+            "kill_stones": 56.78125,
+            "champion_mana": 140.0,
+            "champion_stones": 14.0,
+            "faith": 119.8125,
+            "wave_clear_mana": 175.0
+          },
+          "towers": 6,
+          "grades": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "mana_before": 3212.625,
+          "stones_before": 775.0,
+          "progress_if_cleared": {
+            "xp": 569.84375,
+            "legacy_level": 11,
+            "legacy_grace": 10,
+            "faith": 1360.8359375,
+            "faith_level": 8,
+            "new_mechanics_after_run_max": 1
+          },
+          "salvage_mana": 2275,
+          "salvage_stones": 49,
+          "mana_after_map": 6107.0625,
+          "stones_after_map": 908.78125,
+          "geometry": "reference",
+          "geometry_seed": null,
+          "capacity": 4640.193116524949,
+          "ratio": 0.9970197580115525,
+          "champions": [
+            {
+              "camp_id": 1,
+              "ehp": 1125.091305823152,
+              "single_target_capacity": 1439.5024739635955,
+              "ratio": 0.7815834471789904
+            }
+          ]
+        },
+        {
+          "map": 6,
+          "wave": 1,
+          "tier": 7,
+          "variant": "actual",
+          "hp_base": 52.81419418178406,
+          "budget_regular": 31.888098000000014,
+          "intro": null,
+          "count": 23.75,
+          "spawn_gap_s": 0.22,
+          "double_wave_allowed": false,
+          "manual_start": true,
+          "countdown_s": null,
+          "camps": [
+            {
+              "camp_id": 0,
+              "archetype": "camp",
+              "budget_regular": 31.888098000000014,
+              "budget_total": 31.888098000000014,
+              "champion": false,
+              "kind_counts": {
+                "brute": 3.4375,
+                "fast": 6.78125,
+                "normal": 13.53125
+              },
+              "elite_counts": {
+                "brute": 0.59375,
+                "fast": 0.4375,
+                "normal": 0.96875
+              },
+              "ehp": 1976.9288133597154,
+              "champion_ehp": 0.0,
+              "count": 23.75,
+              "speed_sum": 26.25156250000011,
+              "boss_release_s": 0.0,
+              "last_regular_release_s": 4.686249999999999,
+              "first_regular_release_s": 0.0,
+              "type_stats": {
+                "brute": {
+                  "hp": 137.31690487263856,
+                  "speed": 0.84,
+                  "armor": 0.25,
+                  "shield": 0,
+                  "control_resist": 0.15
+                },
+                "fast": {
+                  "hp": 29.047806799981235,
+                  "speed": 1.45,
+                  "armor": 0,
+                  "shield": 0,
+                  "control_resist": 0.1
+                },
+                "normal": {
+                  "hp": 52.81419418178406,
+                  "speed": 1.0,
+                  "armor": 0.1,
+                  "shield": 0,
+                  "control_resist": 0
+                }
+              }
+            }
+          ],
+          "ehp": 1976.928813359708,
+          "sample_ehp_min": 1232.9180219547595,
+          "sample_ehp_max": 2638.362411570012,
+          "income": {
+            "kill_mana": 142.5,
+            "kill_stones": 37.0,
+            "champion_mana": 0.0,
+            "champion_stones": 0.0,
+            "faith": 81.484375,
+            "wave_clear_mana": 155.0
+          },
+          "towers": 6,
+          "grades": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "mana_before": 2663.0625,
+          "stones_before": 817.78125,
+          "progress_if_cleared": {
+            "xp": 593.59375,
+            "legacy_level": 12,
+            "legacy_grace": 11,
+            "faith": 1442.3203125,
+            "faith_level": 8,
+            "new_mechanics_after_run_max": 1
+          },
+          "geometry": "reference",
+          "geometry_seed": null,
+          "capacity": 3472.7122821061976,
+          "ratio": 0.5692751523200483,
+          "champions": []
+        },
+        {
+          "map": 6,
+          "wave": 2,
+          "tier": 7,
+          "variant": "actual",
+          "hp_base": 55.23686363966405,
+          "budget_regular": 38.97434200000002,
+          "intro": null,
+          "count": 28.90625,
+          "spawn_gap_s": 0.22,
+          "double_wave_allowed": false,
+          "manual_start": true,
+          "countdown_s": null,
+          "camps": [
+            {
+              "camp_id": 1,
+              "archetype": "fortress",
+              "budget_regular": 38.97434200000002,
+              "budget_total": 38.97434200000002,
+              "champion": false,
+              "kind_counts": {
+                "brute": 5.0,
+                "fast": 5.6875,
+                "normal": 18.21875
+              },
+              "elite_counts": {
+                "brute": 1.09375,
+                "fast": 0.25,
+                "normal": 0.65625
+              },
+              "ehp": 2873.5336546199514,
+              "champion_ehp": 0.0,
+              "count": 28.90625,
+              "speed_sum": 30.665625000000155,
+              "boss_release_s": 0.0,
+              "last_regular_release_s": 5.668749999999997,
+              "first_regular_release_s": 0.0,
+              "type_stats": {
+                "brute": {
+                  "hp": 149.3604792816516,
+                  "speed": 0.84,
+                  "armor": 0.25,
+                  "shield": 0,
+                  "control_resist": 0.15
+                },
+                "fast": {
+                  "hp": 31.595486001887842,
+                  "speed": 1.45,
+                  "armor": 0,
+                  "shield": 0,
+                  "control_resist": 0.1
+                },
+                "normal": {
+                  "hp": 57.44633818525062,
+                  "speed": 1.0,
+                  "armor": 0.1,
+                  "shield": 0,
+                  "control_resist": 0
+                }
+              }
+            }
+          ],
+          "ehp": 2873.5336546199287,
+          "sample_ehp_min": 2300.0875516727847,
+          "sample_ehp_max": 3388.057367636785,
+          "income": {
+            "kill_mana": 173.4375,
+            "kill_stones": 47.28125,
+            "champion_mana": 0.0,
+            "champion_stones": 0.0,
+            "faith": 97.03125,
+            "wave_clear_mana": 160.0
+          },
+          "towers": 6,
+          "grades": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "mana_before": 2960.5625,
+          "stones_before": 854.78125,
+          "progress_if_cleared": {
+            "xp": 622.5,
+            "legacy_level": 12,
+            "legacy_grace": 11,
+            "faith": 1539.3515625,
+            "faith_level": 8,
+            "new_mechanics_after_run_max": 1
+          },
+          "geometry": "reference",
+          "geometry_seed": null,
+          "capacity": 3707.4018544074343,
+          "ratio": 0.7750801686641586,
+          "champions": []
+        },
+        {
+          "map": 6,
+          "wave": 3,
+          "tier": 7,
+          "variant": "actual",
+          "hp_base": 62.97002454921702,
+          "budget_regular": 53.14683000000002,
+          "intro": null,
+          "count": 39.375,
+          "spawn_gap_s": 0.22,
+          "double_wave_allowed": false,
+          "manual_start": true,
+          "countdown_s": null,
+          "camps": [
+            {
+              "camp_id": 0,
+              "archetype": "camp",
+              "budget_regular": 19.68401111111112,
+              "budget_total": 19.68401111111112,
+              "champion": false,
+              "kind_counts": {
+                "brute": 1.75,
+                "fast": 4.4375,
+                "normal": 8.9375
+              },
+              "elite_counts": {
+                "brute": 0.375,
+                "fast": 0.1875,
+                "normal": 0.84375
+              },
+              "ehp": 1572.274929210197,
+              "champion_ehp": 0.0,
+              "count": 15.125,
+              "speed_sum": 16.841874999999956,
+              "boss_release_s": 0.0,
+              "last_regular_release_s": 2.811875000000001,
+              "first_regular_release_s": 0.0,
+              "type_stats": {
+                "brute": {
+                  "hp": 176.8198289342014,
+                  "speed": 0.84,
+                  "armor": 0.25,
+                  "shield": 0,
+                  "control_resist": 0.15
+                },
+                "fast": {
+                  "hp": 37.404194582234915,
+                  "speed": 1.45,
+                  "armor": 0,
+                  "shield": 0,
+                  "control_resist": 0.1
+                },
+                "normal": {
+                  "hp": 68.00762651315439,
+                  "speed": 1.0,
+                  "armor": 0.1,
+                  "shield": 0,
+                  "control_resist": 0
+                }
+              }
+            },
+            {
+              "camp_id": 1,
+              "archetype": "fortress",
+              "budget_regular": 33.462818888888904,
+              "budget_total": 33.462818888888904,
+              "champion": false,
+              "kind_counts": {
+                "brute": 4.0,
+                "fast": 4.34375,
+                "normal": 15.90625
+              },
+              "elite_counts": {
+                "brute": 0.21875,
+                "fast": 0.15625,
+                "normal": 0.21875
+              },
+              "ehp": 2455.3468753557513,
+              "champion_ehp": 0.0,
+              "count": 24.25,
+              "speed_sum": 25.564687500000087,
+              "boss_release_s": 0.0,
+              "last_regular_release_s": 4.710624999999999,
+              "first_regular_release_s": 0.0,
+              "type_stats": {
+                "brute": {
+                  "hp": 176.8198289342014,
+                  "speed": 0.84,
+                  "armor": 0.25,
+                  "shield": 0,
+                  "control_resist": 0.15
+                },
+                "fast": {
+                  "hp": 37.404194582234915,
+                  "speed": 1.45,
+                  "armor": 0,
+                  "shield": 0,
+                  "control_resist": 0.1
+                },
+                "normal": {
+                  "hp": 68.00762651315439,
+                  "speed": 1.0,
+                  "armor": 0.1,
+                  "shield": 0,
+                  "control_resist": 0
+                }
+              }
+            }
+          ],
+          "ehp": 4027.6218045659352,
+          "sample_ehp_min": 3447.9866642169263,
+          "sample_ehp_max": 4850.455050977087,
+          "income": {
+            "kill_mana": 236.25,
+            "kill_stones": 57.25,
+            "champion_mana": 0.0,
+            "champion_stones": 0.0,
+            "faith": 126.328125,
+            "wave_clear_mana": 165.0
+          },
+          "towers": 6,
+          "grades": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "mana_before": 3294.0,
+          "stones_before": 902.0625,
+          "progress_if_cleared": {
+            "xp": 661.875,
+            "legacy_level": 13,
+            "legacy_grace": 12,
+            "faith": 1665.6796875,
+            "faith_level": 9,
+            "new_mechanics_after_run_max": 1
+          },
+          "geometry": "reference",
+          "geometry_seed": null,
+          "capacity": 5273.222165225197,
+          "ratio": 0.7637876194798882,
+          "champions": []
+        },
+        {
+          "map": 6,
+          "wave": 4,
+          "tier": 7,
+          "variant": "actual",
+          "hp_base": 71.78582798610738,
+          "budget_regular": 42.51746400000002,
+          "intro": null,
+          "count": 30.84375,
+          "spawn_gap_s": 0.2,
+          "double_wave_allowed": false,
+          "manual_start": true,
+          "countdown_s": null,
+          "camps": [
+            {
+              "camp_id": 0,
+              "archetype": "camp",
+              "budget_regular": 42.51746400000002,
+              "budget_total": 53.71746400000002,
+              "champion": true,
+              "kind_counts": {
+                "boss": 1.0,
+                "brute": 5.78125,
+                "fast": 7.59375,
+                "normal": 16.46875
+              },
+              "elite_counts": {
+                "brute": 0.5,
+                "fast": 0.4375,
+                "normal": 1.0625
+              },
+              "ehp": 4954.7276393783495,
+              "champion_ehp": 1029.1216300088352,
+              "count": 30.84375,
+              "speed_sum": 32.33593750000023,
+              "boss_release_s": 4.381250000000002,
+              "last_regular_release_s": 5.812500000000001,
+              "first_regular_release_s": 0.0,
+              "type_stats": {
+                "boss": {
+                  "hp": 964.8015281332832,
+                  "speed": 0.72,
+                  "armor": 0.25,
+                  "shield": 0,
+                  "control_resist": 0.3
+                },
+                "brute": {
+                  "hp": 209.0403310955447,
+                  "speed": 0.84,
+                  "armor": 0.25,
+                  "shield": 0,
+                  "control_resist": 0.15
+                },
+                "fast": {
+                  "hp": 44.220070039442156,
+                  "speed": 1.45,
+                  "armor": 0,
+                  "shield": 0,
+                  "control_resist": 0.1
+                },
+                "normal": {
+                  "hp": 80.40012734444026,
+                  "speed": 1.0,
+                  "armor": 0.1,
+                  "shield": 0,
+                  "control_resist": 0
+                }
+              }
+            }
+          ],
+          "ehp": 4954.7276393783395,
+          "sample_ehp_min": 3315.611918209891,
+          "sample_ehp_max": 6149.716407101405,
+          "income": {
+            "kill_mana": 185.0625,
+            "kill_stones": 57.40625,
+            "champion_mana": 114.0,
+            "champion_stones": 11.0,
+            "faith": 140.3125,
+            "wave_clear_mana": 170.0
+          },
+          "towers": 6,
+          "grades": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "mana_before": 3695.25,
+          "stones_before": 959.3125,
+          "progress_if_cleared": {
+            "xp": 692.71875,
+            "legacy_level": 13,
+            "legacy_grace": 12,
+            "faith": 1805.9921875,
+            "faith_level": 9,
+            "new_mechanics_after_run_max": 1
+          },
+          "geometry": "reference",
+          "geometry_seed": null,
+          "capacity": 4833.999673934054,
+          "ratio": 1.0249747566379195,
+          "champions": [
+            {
+              "camp_id": 0,
+              "ehp": 1029.1216300088352,
+              "single_target_capacity": 1485.200965200535,
+              "ratio": 0.6929174260736365
+            }
+          ]
+        },
+        {
+          "map": 6,
+          "wave": 5,
+          "tier": 7,
+          "variant": "actual",
+          "hp_base": 81.83584390416242,
+          "budget_regular": 49.603708000000026,
+          "intro": null,
+          "count": 35.71875,
+          "spawn_gap_s": 0.2,
+          "double_wave_allowed": false,
+          "manual_start": true,
+          "countdown_s": null,
+          "camps": [
+            {
+              "camp_id": 1,
+              "archetype": "fortress",
+              "budget_regular": 49.603708000000026,
+              "budget_total": 49.603708000000026,
+              "champion": false,
+              "kind_counts": {
+                "brute": 6.0,
+                "fast": 5.8125,
+                "normal": 23.90625
+              },
+              "elite_counts": {
+                "brute": 0.96875,
+                "fast": 0.25,
+                "normal": 0.78125
+              },
+              "ehp": 5628.104449083546,
+              "champion_ehp": 0.0,
+              "count": 35.71875,
+              "speed_sum": 37.374375000000114,
+              "boss_release_s": 0.0,
+              "last_regular_release_s": 6.800000000000001,
+              "first_regular_release_s": 0.0,
+              "type_stats": {
+                "brute": {
+                  "hp": 246.81690521495383,
+                  "speed": 0.84,
+                  "armor": 0.25,
+                  "shield": 0,
+                  "control_resist": 0.15
+                },
+                "fast": {
+                  "hp": 52.21126841085562,
+                  "speed": 1.45,
+                  "armor": 0,
+                  "shield": 0,
+                  "control_resist": 0.1
+                },
+                "normal": {
+                  "hp": 94.92957892882839,
+                  "speed": 1.0,
+                  "armor": 0.1,
+                  "shield": 0,
+                  "control_resist": 0
+                }
+              }
+            }
+          ],
+          "ehp": 5628.1044490835675,
+          "sample_ehp_min": 4709.561887969101,
+          "sample_ehp_max": 6560.688677081255,
+          "income": {
+            "kill_mana": 214.3125,
+            "kill_stones": 55.59375,
+            "champion_mana": 0.0,
+            "champion_stones": 0.0,
+            "faith": 116.875,
+            "wave_clear_mana": 175.0
+          },
+          "towers": 6,
+          "grades": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "mana_before": 4164.3125,
+          "stones_before": 1027.71875,
+          "progress_if_cleared": {
+            "xp": 728.4375,
+            "legacy_level": 14,
+            "legacy_grace": 13,
+            "faith": 1922.8671875,
+            "faith_level": 10,
+            "new_mechanics_after_run_max": 1
+          },
+          "geometry": "reference",
+          "geometry_seed": null,
+          "capacity": 4056.9083746638876,
+          "ratio": 1.3872890214213558,
+          "champions": []
+        },
+        {
+          "map": 6,
+          "wave": 6,
+          "tier": 7,
+          "variant": "actual",
+          "hp_base": 93.29286205074516,
+          "budget_regular": 46.06058600000002,
+          "intro": null,
+          "count": 30.28125,
+          "spawn_gap_s": 0.12,
+          "double_wave_allowed": false,
+          "manual_start": true,
+          "countdown_s": null,
+          "camps": [
+            {
+              "camp_id": 1,
+              "archetype": "fortress",
+              "budget_regular": 46.06058600000002,
+              "budget_total": 63.56058600000002,
+              "champion": true,
+              "kind_counts": {
+                "boss": 1.0,
+                "brute": 7.90625,
+                "fast": 4.40625,
+                "normal": 16.96875
+              },
+              "elite_counts": {
+                "brute": 0.8125,
+                "fast": 0.34375,
+                "normal": 0.84375
+              },
+              "ehp": 8137.648230113643,
+              "champion_ehp": 2070.334746879549,
+              "count": 30.28125,
+              "speed_sum": 30.190734375000147,
+              "boss_release_s": 2.5575,
+              "last_regular_release_s": 3.408750000000001,
+              "first_regular_release_s": 0.0,
+              "type_stats": {
+                "boss": {
+                  "hp": 1209.0754921776572,
+                  "speed": 0.72,
+                  "armor": 0.27,
+                  "shield": 0,
+                  "control_resist": 0.32999999999999996
+                },
+                "brute": {
+                  "hp": 264.39197105181177,
+                  "speed": 0.84,
+                  "armor": 0.3,
+                  "shield": 0,
+                  "control_resist": 0.18
+                },
+                "fast": {
+                  "hp": 54.38973857558443,
+                  "speed": 1.4935,
+                  "armor": 0,
+                  "shield": 0,
+                  "control_resist": 0.12000000000000001
+                },
+                "normal": {
+                  "hp": 104.48800549683459,
+                  "speed": 1.0,
+                  "armor": 0.11,
+                  "shield": 0,
+                  "control_resist": 0.02
+                }
+              }
+            }
+          ],
+          "ehp": 8137.648230113573,
+          "sample_ehp_min": 7090.448661708095,
+          "sample_ehp_max": 9185.618110418238,
+          "income": {
+            "kill_mana": 181.6875,
+            "kill_stones": 62.34375,
+            "champion_mana": 228.0,
+            "champion_stones": 27.0,
+            "faith": 143.4375,
+            "wave_clear_mana": 180.0
+          },
+          "towers": 6,
+          "grades": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "mana_before": 4553.625,
+          "stones_before": 1083.3125,
+          "progress_if_cleared": {
+            "xp": 758.71875,
+            "legacy_level": 14,
+            "legacy_grace": 13,
+            "faith": 2066.3046875,
+            "faith_level": 10,
+            "new_mechanics_after_run_max": 1
+          },
+          "mana_after_map": 5143.3125,
+          "stones_after_map": 1172.65625,
+          "geometry": "reference",
+          "geometry_seed": null,
+          "capacity": 4125.540275978123,
+          "ratio": 1.9725048565146346,
+          "champions": [
+            {
+              "camp_id": 1,
+              "ehp": 2070.334746879549,
+              "single_target_capacity": 1439.5024739635955,
+              "ratio": 1.4382293773896682
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

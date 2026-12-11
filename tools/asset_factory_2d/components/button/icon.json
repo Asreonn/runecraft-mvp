@@ -1,0 +1,134 @@
+{
+  "id": "component.button.icon",
+  "kind": "component",
+  "version": "1.0.0",
+  "size": {
+    "w": "@craft.geometry.icon_button_size",
+    "h": "@craft.geometry.icon_button_size",
+    "min": ["@craft.geometry.icon_button_size", "@craft.geometry.icon_button_size"],
+    "max": ["@craft.geometry.icon_button_size", "@craft.geometry.icon_button_size"]
+  },
+  "stretch": {"mode": "layout"},
+  "layout": {
+    "resize": "fixed",
+    "adaptation": ["reallocate", "relayout", "reflow", "compact", "scroll", "bounded_scale"],
+    "minimum_scale": 0.85,
+    "preview_bleed": [2, 2, 2, 2]
+  },
+  "params": {
+    "sigil": {"type": "string", "default": "expand"},
+    "disabled": {"type": "boolean", "default": false},
+    "pressed": {"type": "boolean", "default": false},
+    "hover": {"type": "boolean", "default": false}
+  },
+  "layers": [
+    {
+      "type": "group",
+      "layers": [
+        {
+          "ref": "primitive.material.lightstone",
+          "variant": {"surface": "orbit"},
+          "params": {
+            "w": "@craft.geometry.icon_button_size",
+            "h": "@craft.geometry.icon_button_size",
+            "corner": "@craft.geometry.button_corner",
+            "shade": {"$if": ["$param.pressed", "@craft.geometry.button_pressed_alpha", 0]},
+            "shine": {"$if": ["$param.hover", "@craft.geometry.button_hover_alpha", 0]}
+          }
+        },
+        {
+          "ref": "decoration.sigil.select",
+          "params": {
+            "sigil": "$param.sigil",
+            "color": "@material.lightstone.text",
+            "scale": "@craft.geometry.icon_button_scale",
+            "engraved": false,
+            "square": true
+          },
+          "transform": {
+            "translate": [
+              {
+                "$calc": [
+                  "-",
+                  {
+                    "$at": [
+                      [
+                        {"$calc": ["/", "@craft.geometry.icon_button_size", 2]},
+                        {"$calc": ["/", "@craft.geometry.icon_button_size", 2]}
+                      ],
+                      0
+                    ]
+                  },
+                  {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}
+                ]
+              },
+              {
+                "$calc": [
+                  "-",
+                  {
+                    "$at": [
+                      [
+                        {"$calc": ["/", "@craft.geometry.icon_button_size", 2]},
+                        {"$calc": ["/", "@craft.geometry.icon_button_size", 2]}
+                      ],
+                      1
+                    ]
+                  },
+                  {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "opacity": {"$if": ["$param.disabled", "@craft.geometry.button_disabled_alpha", 1]},
+      "transform": {"translate": [0, {"$if": ["$param.pressed", "@craft.geometry.button_pressed_y", 0]}]}
+    }
+  ],
+  "states": {
+    "default": {},
+    "hover": {"params": {"hover": {"default": true, "type": "boolean"}}},
+    "pressed": {"params": {"pressed": {"default": true, "type": "boolean"}}},
+    "disabled": {"params": {"disabled": {"default": true, "type": "boolean"}}}
+  },
+  "variants": {
+    "surface": {
+      "default": {},
+      "profile": {
+        "params": {
+          "w": {"type": "number", "default": 40},
+          "h": {"type": "number", "default": 38},
+          "origin": {"type": "array", "default": [0, 0]},
+          "scale": {"type": "number", "default": 0.8},
+          "corner": {"type": "number", "default": 8},
+          "shadow": {"type": "boolean", "default": false}
+        },
+        "size": {"w": "$param.w", "h": "$param.h", "min": [32, 24], "max": [4096, 4096]},
+        "layers": [
+          {
+            "ref": "primitive.material.lightstone",
+            "params": {
+              "w": "$param.w",
+              "h": "$param.h",
+              "corner": "$param.corner",
+              "origin_x": {"$calc": ["+", {"$at": ["$param.origin", 0]}, 0, 0]},
+              "origin_y": {"$calc": ["+", {"$at": ["$param.origin", 1]}, 0, 0]},
+              "drop_shadow": "$param.shadow"
+            },
+            "variant": {"surface": "reference_c"}
+          },
+          {
+            "ref": "decoration.sigil.select",
+            "params": {"sigil": "$param.sigil", "scale": "$param.scale", "color": "@batch_e.palette.ink_800", "engraved": false},
+            "transform": {
+              "translate": [
+                {"$calc": ["-", {"$calc": ["/", "$param.w", 2]}, 24]},
+                {"$calc": ["-", {"$calc": ["/", "$param.h", 2]}, 24]}
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

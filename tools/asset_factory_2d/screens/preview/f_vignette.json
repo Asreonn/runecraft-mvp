@@ -1,0 +1,609 @@
+{
+  "id": "screen.preview.f_vignette",
+  "kind": "screen",
+  "version": "1.0.0",
+  "size": {
+    "w": 1920,
+    "h": 1080,
+    "min": [
+      1920,
+      1080
+    ],
+    "max": [
+      1920,
+      1080
+    ]
+  },
+  "layout": {
+    "resize": "fixed",
+    "adaptation": [
+      "reflow"
+    ]
+  },
+  "layers": [
+    {
+      "type": "image",
+      "src": "tools/asset_factory_2d/previews/references/bg_clean.png",
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "fill": "@color.surface.overlay",
+      "opacity": 0.2
+    },
+    {
+      "ref": "component.plaque.resource",
+      "params": {"origin": [24, 16]},
+      "transform": {
+        "translate": [
+          24,
+          16
+        ]
+      }
+    },
+    {
+      "ref": "component.plaque.wave_start",
+      "params": {"origin": [740, 16]},
+      "transform": {"translate": [740, 16]}
+    },
+    {
+      "ref": "component.tab.switch",
+      "params": {
+        "label": "Craft"
+      },
+      "transform": {
+        "translate": [
+          1452,
+          16
+        ]
+      },
+      "state": "active"
+    },
+    {
+      "ref": "component.tab.switch",
+      "params": {
+        "label": "Merchant"
+      },
+      "transform": {
+        "translate": [
+          1604,
+          16
+        ]
+      },
+      "state": "inactive"
+    },
+    {
+      "ref": "component.tab.switch",
+      "params": {
+        "label": "Armory"
+      },
+      "transform": {
+        "translate": [
+          1756,
+          16
+        ]
+      },
+      "state": "inactive"
+    },
+    {
+      "ref": "component.panel.main",
+      "params": {
+        "w": 444,
+        "h": 806,
+        "title": "Runes"
+      },
+      "transform": {
+        "translate": [
+          1452,
+          70
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "12 / 24",
+      "x": 1870,
+      "y": 128,
+      "typography": "@type.secondary",
+      "fill": "@color.text.secondary",
+      "align": "right"
+    },
+    {
+      "ref": "component.slot.rune",
+      "params": {
+        "w": 84,
+        "h": 84
+      },
+      "transform": {
+        "translate": [
+          1478.0,
+          170
+        ]
+      },
+      "variant": {
+        "element": "fire",
+        "grade": "g3"
+      },
+      "state": "selected"
+    },
+    {
+      "ref": "component.slot.rune",
+      "params": {
+        "w": 84,
+        "h": 84
+      },
+      "transform": {
+        "translate": [
+          1580.6666666666667,
+          170
+        ]
+      },
+      "variant": {
+        "element": "ice",
+        "grade": "g2"
+      },
+      "state": "filled"
+    },
+    {
+      "ref": "component.slot.rune",
+      "params": {
+        "w": 84,
+        "h": 84
+      },
+      "transform": {
+        "translate": [
+          1683.3333333333333,
+          170
+        ]
+      },
+      "variant": {
+        "element": "poison",
+        "grade": "g1"
+      },
+      "state": "filled"
+    },
+    {
+      "ref": "component.slot.rune",
+      "params": {
+        "w": 84,
+        "h": 84
+      },
+      "transform": {
+        "translate": [
+          1786.0,
+          170
+        ]
+      },
+      "variant": {
+        "element": "electric",
+        "grade": "g4"
+      },
+      "state": "filled"
+    },
+    {
+      "ref": "component.slot.rune",
+      "params": {
+        "w": 84,
+        "h": 84
+      },
+      "transform": {
+        "translate": [
+          1478.0,
+          276
+        ]
+      },
+      "variant": {
+        "element": "water",
+        "grade": "g2"
+      },
+      "state": "filled"
+    },
+    {
+      "ref": "component.slot.rune",
+      "params": {
+        "w": 84,
+        "h": 84
+      },
+      "transform": {
+        "translate": [
+          1580.6666666666667,
+          276
+        ]
+      },
+      "variant": {
+        "element": "light",
+        "grade": "g5"
+      },
+      "state": "filled"
+    },
+    {
+      "ref": "component.slot.rune",
+      "params": {
+        "w": 84,
+        "h": 84
+      },
+      "transform": {
+        "translate": [
+          1683.3333333333333,
+          276
+        ]
+      },
+      "variant": {
+        "element": "blood",
+        "grade": "g1"
+      },
+      "state": "filled"
+    },
+    {
+      "ref": "component.slot.rune",
+      "params": {
+        "w": 84,
+        "h": 84
+      },
+      "transform": {
+        "translate": [
+          1786.0,
+          276
+        ]
+      },
+      "variant": {
+        "element": "meteor",
+        "grade": "g3"
+      },
+      "state": "filled"
+    },
+    {
+      "ref": "component.slot.rune",
+      "params": {
+        "w": 84,
+        "h": 84
+      },
+      "transform": {
+        "translate": [
+          1478.0,
+          382
+        ]
+      },
+      "variant": {
+        "element": "golem",
+        "grade": "g2"
+      },
+      "state": "filled"
+    },
+    {
+      "ref": "component.slot.rune",
+      "params": {
+        "w": 84,
+        "h": 84
+      },
+      "transform": {
+        "translate": [
+          1580.6666666666667,
+          382
+        ]
+      },
+      "variant": {
+        "element": "hive",
+        "grade": "g1"
+      },
+      "state": "filled"
+    },
+    {
+      "ref": "component.slot.rune",
+      "params": {
+        "w": 84,
+        "h": 84
+      },
+      "transform": {
+        "translate": [
+          1683.3333333333333,
+          382
+        ]
+      },
+      "variant": {
+        "element": "volcano",
+        "grade": "g4"
+      },
+      "state": "filled"
+    },
+    {
+      "ref": "component.slot.rune",
+      "params": {
+        "w": 84,
+        "h": 84
+      },
+      "transform": {
+        "translate": [
+          1786.0,
+          382
+        ]
+      },
+      "variant": {
+        "element": "wind",
+        "grade": "g2"
+      },
+      "state": "filled"
+    },
+    {
+      "ref": "component.slot.rune",
+      "params": {
+        "w": 84,
+        "h": 84
+      },
+      "transform": {
+        "translate": [
+          1478.0,
+          488
+        ]
+      },
+      "variant": {
+        "element": "fire",
+        "grade": "g1"
+      },
+      "state": "empty"
+    },
+    {
+      "ref": "component.slot.rune",
+      "params": {
+        "w": 84,
+        "h": 84
+      },
+      "transform": {
+        "translate": [
+          1580.6666666666667,
+          488
+        ]
+      },
+      "variant": {
+        "element": "fire",
+        "grade": "g1"
+      },
+      "state": "empty"
+    },
+    {
+      "ref": "component.slot.rune",
+      "params": {
+        "w": 84,
+        "h": 84
+      },
+      "transform": {
+        "translate": [
+          1683.3333333333333,
+          488
+        ]
+      },
+      "variant": {
+        "element": "fire",
+        "grade": "g1"
+      },
+      "state": "empty"
+    },
+    {
+      "ref": "component.slot.rune",
+      "params": {
+        "w": 84,
+        "h": 84
+      },
+      "transform": {
+        "translate": [
+          1786.0,
+          488
+        ]
+      },
+      "variant": {
+        "element": "fire",
+        "grade": "g1"
+      },
+      "state": "empty"
+    },
+    {
+      "ref": "component.section_header.carved",
+      "params": {
+        "w": 392,
+        "title": "Towers"
+      },
+      "transform": {
+        "translate": [
+          1478,
+          608
+        ]
+      }
+    },
+    {
+      "ref": "component.slot.rune",
+      "params": {
+        "w": 84,
+        "h": 84
+      },
+      "transform": {
+        "translate": [
+          1478.0,
+          658
+        ]
+      },
+      "variant": {
+        "element": "golem",
+        "grade": "g2"
+      },
+      "state": "filled"
+    },
+    {
+      "ref": "component.slot.rune",
+      "params": {
+        "w": 84,
+        "h": 84
+      },
+      "transform": {
+        "translate": [
+          1580.6666666666667,
+          658
+        ]
+      },
+      "variant": {
+        "element": "hive",
+        "grade": "g1"
+      },
+      "state": "filled"
+    },
+    {
+      "ref": "component.slot.rune",
+      "params": {
+        "w": 84,
+        "h": 84
+      },
+      "transform": {
+        "translate": [
+          1683.3333333333333,
+          658
+        ]
+      },
+      "variant": {
+        "element": "hive",
+        "grade": "g1"
+      },
+      "state": "empty"
+    },
+    {
+      "ref": "component.slot.rune",
+      "params": {
+        "w": 84,
+        "h": 84
+      },
+      "transform": {
+        "translate": [
+          1786.0,
+          658
+        ]
+      },
+      "variant": {
+        "element": "hive",
+        "grade": "g1"
+      },
+      "state": "empty"
+    },
+    {
+      "ref": "component.card.tower",
+      "state": "f2_hud",
+      "params": {"origin": [24, 744]},
+      "transform": {"translate": [24, 744]}
+    },
+    {
+      "ref": "component.panel.modal",
+      "params": {
+        "w": 860,
+        "h": 560
+      },
+      "transform": {
+        "translate": [
+          520,
+          250
+        ]
+      }
+    },
+    {
+      "ref": "component.card.choice",
+      "params": {
+        "w": 252,
+        "h": 360,
+        "image": "assets/ui/rune/resource__icon__mana.png",
+        "title": "Mana",
+        "value": "+800",
+        "value_color": "@color.text.mana"
+      },
+      "transform": {
+        "translate": [
+          546,
+          318
+        ]
+      },
+      "variant": {
+        "rarity": "rare"
+      },
+      "state": "default"
+    },
+    {
+      "ref": "component.card.choice",
+      "params": {
+        "w": 252,
+        "h": 360,
+        "image": "assets/ui/rune/resource__icon__mana-stone.png",
+        "title": "Mana stones",
+        "value": "+82",
+        "value_color": "@color.text.manastone"
+      },
+      "transform": {
+        "translate": [
+          824,
+          318
+        ]
+      },
+      "variant": {
+        "rarity": "epic"
+      },
+      "state": "default"
+    },
+    {
+      "ref": "component.card.choice",
+      "params": {
+        "w": 252,
+        "h": 360,
+        "image": "assets/ui/rune_ice_g3.png",
+        "title": "Ice rune",
+        "value": "G3",
+        "value_color": "@color.rarity.rare"
+      },
+      "transform": {
+        "translate": [
+          1102,
+          318
+        ]
+      },
+      "variant": {
+        "rarity": "rare"
+      },
+      "state": "selected"
+    },
+    {
+      "ref": "component.button.secondary",
+      "params": {
+        "w": 190,
+        "label": "Leave"
+      },
+      "transform": {
+        "translate": [
+          950,
+          744
+        ]
+      }
+    },
+    {
+      "ref": "component.button.primary",
+      "params": {
+        "w": 196,
+        "label": "Take"
+      },
+      "transform": {
+        "translate": [
+          1158,
+          744
+        ]
+      }
+    },
+    {
+      "ref": "component.tooltip.rich",
+      "transform": {
+        "translate": [
+          1060,
+          850
+        ]
+      }
+    }
+  ]
+}

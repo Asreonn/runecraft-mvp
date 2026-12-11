@@ -1,0 +1,21 @@
+[
+	["A fire1+strike", "fire1{fire_hit:[meteor2:meteor_strike]}", "A"],
+	["A burn+strike", "fire2{burn:[meteor3:meteor_strike]}", "A"],
+	["A ice+strike", "ice3{ice_hit:[meteor3:meteor_strike]}", "A"],
+	["A stone+shower", "stone3{stone_hit:[meteor2:meteor_area]}", "A"],
+	["A chain+ring", "electric3{chain:[meteor4:aftershock]}", "A"],
+	["A beam+shards", "light3{light_beam:[stone3:fragments]}", "A"],
+	["A burn+shards", "fire2{burn:[stone3:fragments]}", "A"],
+	["A chain+push", "electric2{chain:[water3:push]}", "A"],
+	["B burn5+strike", "fire4{burn:[meteor5:meteor_strike]}", "B"],
+	["B chain+shower", "electric4{chain:[meteor5:meteor_shower]}", "B"],
+	["B stonehit+shower", "stone5{stone_hit:[meteor5:meteor_shower]}", "B"],
+	["B poison+shower", "poison5{poison_tick:[meteor5:meteor_shower]}", "B"],
+	["B ice+shrapnel", "ice5{ice_hit:[meteor5:meteor_fragments]}", "B"],
+	["B beam+strike deep", "light5{light_beam:[meteor4:meteor_strike{meteor_strike:[stone5:fragments]}]}", "B"],
+	["B deep shower", "fire4{burn:[poison4:toxic_stack{toxic_stack:[meteor5:meteor_shower]}]}", "B"],
+	["B chain+wave", "electric4{chain:[water5:wave]}", "B"],
+	["B deep stone line", "electric4{chain:[stone4:fracture_line{fracture_line:[water5:wave]}]}", "B"],
+	["B deep strike", "electric4{chain:[meteor3:meteor_fragments{meteor_fragments:[meteor4:meteor_strike]}]}", "B"],
+	["B deep3 shower", "fire3{burn:[ice3:freeze{freeze:[electric3:chain{chain:[meteor5:meteor_shower]}]}]}", "B"]
+]

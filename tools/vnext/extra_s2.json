@@ -5,7 +5,7 @@
   ["s2a_pierce_burn", "light3{pierce:[fire2:burn]}", "A"],
   ["s2a_trail_poison", "fire3{fire_trail:[poison2:poison_tick]}", "A"],
   ["s2a_bleed_toxic", "blood2{bleed:[poison3:toxic_stack]}", "A"],
-  ["s2a_push_bleed", "water3{push:[blood3:bleed]}", "A"],
+  ["s2a_push_bleed", "water3{hydrostatic_head:[blood3:bleed]}", "A"],
   ["s2a_poison_trail", "poison3{poison_tick:[fire3:fire_trail]}", "A"],
   ["s2a_hit_pierce", "fire3{fire_hit:[light3:pierce]}", "A"],
   ["s2a_deep_bleed", "ice3{freeze:[electric2:chain{chain:[blood2:bleed]}]}", "A"],

@@ -1,0 +1,98 @@
+{
+ "id": "component.hudv3.lintel",
+ "kind": "component",
+ "version": "1.0.0",
+ "size": {
+  "w": "$param.w",
+  "h": 44,
+  "min": [
+   64,
+   44
+  ],
+  "max": [
+   1024,
+   44
+  ]
+ },
+ "params": {
+  "w": {
+   "type": "number",
+   "default": 160
+  }
+ },
+ "layers": [
+  {
+   "ref": "primitive.material.lightstone",
+   "params": {
+    "w": "$param.w",
+    "h": 44,
+    "corner": 9
+   },
+   "shadow": "@elevation.raised"
+  }
+ ],
+ "states": {
+  "default": {},
+  "gold": {
+   "layers": [
+    {
+     "ref": "primitive.material.goldmetal",
+     "params": {
+      "w": "$param.w",
+      "h": 44,
+      "corner": 9
+     },
+     "shadow": "@elevation.raised"
+    }
+   ]
+  },
+  "red": {
+   "layers": [
+    {
+     "ref": "primitive.material.redstone",
+     "params": {
+      "w": "$param.w",
+      "h": 44,
+      "corner": 9
+     },
+     "shadow": "@elevation.raised"
+    }
+   ]
+  }
+ },
+ "stretch": {
+  "mode": "nine_slice",
+  "margins": [
+   16,
+   14,
+   16,
+   14
+  ],
+  "content_margins": [
+   24,
+   4,
+   24,
+   4
+  ],
+  "center": "tile",
+  "edges": "tile"
+ },
+ "layout": {
+  "resize": "fixed",
+  "adaptation": [
+   "reallocate",
+   "relayout",
+   "reflow",
+   "compact",
+   "scroll",
+   "bounded_scale"
+  ],
+  "minimum_scale": 0.85,
+  "preview_bleed": [
+   4,
+   4,
+   4,
+   4
+  ]
+ }
+}

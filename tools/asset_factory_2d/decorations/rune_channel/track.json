@@ -1,0 +1,514 @@
+{
+  "id": "decoration.rune_channel.track",
+  "kind": "decoration",
+  "version": "1.0.0",
+  "params": {
+    "length": {
+      "type": "number",
+      "default": 360
+    },
+    "step": {
+      "type": "number",
+      "default": 120
+    },
+    "color": {
+      "type": "color",
+      "default": "@material.channel.line"
+    },
+    "glyph_color": {
+      "type": "color",
+      "default": "@material.channel.glyph"
+    }
+  },
+  "size": {
+    "w": "$param.length",
+    "h": 16
+  },
+  "layers": [
+    {
+      "type": "group",
+      "clip": {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": "$param.length",
+        "h": 16
+      },
+      "glow": "@elevation.glow",
+      "layers": [
+        {
+          "type": "repeat",
+          "count": {
+            "$calc": [
+              "ceil",
+              {
+                "$calc": [
+                  "/",
+                  "$param.length",
+                  {
+                    "$calc": [
+                      "*",
+                      4,
+                      "$param.step"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "step": [
+            {
+              "$calc": [
+                "*",
+                4,
+                "$param.step"
+              ]
+            },
+            0
+          ],
+          "layers": [
+            {
+              "type": "group",
+              "transform": {
+                "translate": [
+                  {
+                    "$calc": [
+                      "*",
+                      0,
+                      "$param.step"
+                    ]
+                  },
+                  0
+                ]
+              },
+              "layers": [
+                {
+                  "type": "line",
+                  "x1": 0,
+                  "x2": 16,
+                  "y1": 8,
+                  "y2": 8,
+                  "stroke": {
+                    "color": "$param.color",
+                    "width": "@material.channel.width"
+                  }
+                },
+                {
+                  "type": "path",
+                  "d": "M0 -7 L0 7 M0 -2 L5 -6 M0 3 L-5 -1",
+                  "transform": {
+                    "translate": [
+                      26,
+                      8
+                    ],
+                    "scale": 0.8
+                  },
+                  "fill": "none",
+                  "stroke": {
+                    "color": "$param.glyph_color",
+                    "width": 1.8,
+                    "cap": "round"
+                  }
+                },
+                {
+                  "type": "line",
+                  "x1": 36,
+                  "x2": "$param.step",
+                  "y1": 8,
+                  "y2": 8,
+                  "stroke": {
+                    "color": "$param.color",
+                    "width": "@material.channel.width"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "transform": {
+                "translate": [
+                  {
+                    "$calc": [
+                      "*",
+                      1,
+                      "$param.step"
+                    ]
+                  },
+                  0
+                ]
+              },
+              "layers": [
+                {
+                  "type": "line",
+                  "x1": 0,
+                  "x2": 16,
+                  "y1": 8,
+                  "y2": 8,
+                  "stroke": {
+                    "color": "$param.color",
+                    "width": "@material.channel.width"
+                  }
+                },
+                {
+                  "type": "path",
+                  "d": "M0 -7 L0 7 M-4 -5 L4 5",
+                  "transform": {
+                    "translate": [
+                      26,
+                      8
+                    ],
+                    "scale": 0.8
+                  },
+                  "fill": "none",
+                  "stroke": {
+                    "color": "$param.glyph_color",
+                    "width": 1.8,
+                    "cap": "round"
+                  }
+                },
+                {
+                  "type": "line",
+                  "x1": 36,
+                  "x2": "$param.step",
+                  "y1": 8,
+                  "y2": 8,
+                  "stroke": {
+                    "color": "$param.color",
+                    "width": "@material.channel.width"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "transform": {
+                "translate": [
+                  {
+                    "$calc": [
+                      "*",
+                      2,
+                      "$param.step"
+                    ]
+                  },
+                  0
+                ]
+              },
+              "layers": [
+                {
+                  "type": "line",
+                  "x1": 0,
+                  "x2": 16,
+                  "y1": 8,
+                  "y2": 8,
+                  "stroke": {
+                    "color": "$param.color",
+                    "width": "@material.channel.width"
+                  }
+                },
+                {
+                  "type": "path",
+                  "d": "M-4 -6 L0 6 L4 -6",
+                  "transform": {
+                    "translate": [
+                      26,
+                      8
+                    ],
+                    "scale": 0.8
+                  },
+                  "fill": "none",
+                  "stroke": {
+                    "color": "$param.glyph_color",
+                    "width": 1.8,
+                    "cap": "round"
+                  }
+                },
+                {
+                  "type": "line",
+                  "x1": 36,
+                  "x2": "$param.step",
+                  "y1": 8,
+                  "y2": 8,
+                  "stroke": {
+                    "color": "$param.color",
+                    "width": "@material.channel.width"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "transform": {
+                "translate": [
+                  {
+                    "$calc": [
+                      "*",
+                      3,
+                      "$param.step"
+                    ]
+                  },
+                  0
+                ]
+              },
+              "layers": [
+                {
+                  "type": "line",
+                  "x1": 0,
+                  "x2": 16,
+                  "y1": 8,
+                  "y2": 8,
+                  "stroke": {
+                    "color": "$param.color",
+                    "width": "@material.channel.width"
+                  }
+                },
+                {
+                  "type": "path",
+                  "d": "M0 -7 L0 7 M0 -7 L5 -3 L0 1",
+                  "transform": {
+                    "translate": [
+                      26,
+                      8
+                    ],
+                    "scale": 0.8
+                  },
+                  "fill": "none",
+                  "stroke": {
+                    "color": "$param.glyph_color",
+                    "width": 1.8,
+                    "cap": "round"
+                  }
+                },
+                {
+                  "type": "line",
+                  "x1": 36,
+                  "x2": "$param.step",
+                  "y1": 8,
+                  "y2": 8,
+                  "stroke": {
+                    "color": "$param.color",
+                    "width": "@material.channel.width"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variants": {
+    "surface": {
+      "default": {},
+      "orbit": {
+        "layers": [
+          {
+            "type": "group",
+            "layers": [
+              {
+                "type": "each",
+                "items": {
+                  "$range": [
+                    {
+                      "$calc": [
+                        "max",
+                        0,
+                        {
+                          "$calc": [
+                            "ceil",
+                            {
+                              "$calc": [
+                                "/",
+                                {
+                                  "$calc": [
+                                    "-",
+                                    "$param.length",
+                                    "@craft.geometry.panel_channel_head",
+                                    "@craft.geometry.panel_channel_tail"
+                                  ]
+                                },
+                                "@craft.geometry.panel_channel_step"
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "template": {
+                  "type": "group",
+                  "layers": [
+                    {
+                      "type": "line",
+                      "x1": {
+                        "$if": [
+                          {"$eq": ["$index", 0]},
+                          0,
+                          {
+                            "$calc": [
+                              "+",
+                              {
+                                "$calc": [
+                                  "-",
+                                  {
+                                    "$calc": [
+                                      "+",
+                                      "@craft.geometry.panel_channel_head",
+                                      {"$calc": ["*", "$index", "@craft.geometry.panel_channel_step"]}
+                                    ]
+                                  },
+                                  "@craft.geometry.panel_channel_step"
+                                ]
+                              },
+                              "@craft.geometry.panel_channel_gap"
+                            ]
+                          }
+                        ]
+                      },
+                      "y1": 8,
+                      "x2": {
+                        "$calc": [
+                          "-",
+                          {
+                            "$calc": [
+                              "+",
+                              "@craft.geometry.panel_channel_head",
+                              {"$calc": ["*", "$index", "@craft.geometry.panel_channel_step"]}
+                            ]
+                          },
+                          "@craft.geometry.panel_channel_gap"
+                        ]
+                      },
+                      "y2": 8,
+                      "stroke": {"color": "@material.channel.line", "width": "@material.channel.width"}
+                    },
+                    {
+                      "type": "path",
+                      "d": {
+                        "$at": [
+                          [
+                            "M0 -7 L0 7 M0 -2 L5 -6 M0 3 L-5 -1",
+                            "M0 -7 L0 7 M-4 -5 L4 5",
+                            "M-4 -6 L0 6 L4 -6",
+                            "M0 -7 L0 7 M0 -7 L5 -3 L0 1"
+                          ],
+                          {"$calc": ["%", "$index", 4]}
+                        ]
+                      },
+                      "fill": "none",
+                      "transform": {
+                        "translate": [
+                          {
+                            "$calc": [
+                              "+",
+                              "@craft.geometry.panel_channel_head",
+                              {"$calc": ["*", "$index", "@craft.geometry.panel_channel_step"]}
+                            ]
+                          },
+                          8
+                        ],
+                        "scale": "@craft.geometry.panel_channel_scale"
+                      },
+                      "stroke": {
+                        "color": "@material.channel.glyph",
+                        "width": "@craft.geometry.panel_channel_glyph",
+                        "cap": "round"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "line",
+                "x1": {
+                  "$if": [
+                    {
+                      "$eq": [
+                        {
+                          "$calc": [
+                            "max",
+                            0,
+                            {
+                              "$calc": [
+                                "ceil",
+                                {
+                                  "$calc": [
+                                    "/",
+                                    {
+                                      "$calc": [
+                                        "-",
+                                        "$param.length",
+                                        "@craft.geometry.panel_channel_head",
+                                        "@craft.geometry.panel_channel_tail"
+                                      ]
+                                    },
+                                    "@craft.geometry.panel_channel_step"
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        0
+                      ]
+                    },
+                    0,
+                    {
+                      "$calc": [
+                        "+",
+                        "@craft.geometry.panel_channel_head",
+                        {
+                          "$calc": [
+                            "*",
+                            {
+                              "$calc": [
+                                "-",
+                                {
+                                  "$calc": [
+                                    "max",
+                                    0,
+                                    {
+                                      "$calc": [
+                                        "ceil",
+                                        {
+                                          "$calc": [
+                                            "/",
+                                            {
+                                              "$calc": [
+                                                "-",
+                                                "$param.length",
+                                                "@craft.geometry.panel_channel_head",
+                                                "@craft.geometry.panel_channel_tail"
+                                              ]
+                                            },
+                                            "@craft.geometry.panel_channel_step"
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                1
+                              ]
+                            },
+                            "@craft.geometry.panel_channel_step"
+                          ]
+                        },
+                        "@craft.geometry.panel_channel_gap"
+                      ]
+                    }
+                  ]
+                },
+                "y1": 8,
+                "x2": "$param.length",
+                "y2": 8,
+                "stroke": {"color": "@material.channel.line", "width": "@material.channel.width"}
+              }
+            ],
+            "glow": {"blur": "@craft.geometry.glyph_glow"}
+          }
+        ]
+      }
+    }
+  }
+}

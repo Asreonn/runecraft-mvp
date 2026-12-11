@@ -1,0 +1,20 @@
+{
+  "id": "component.coach.action",
+  "kind": "component",
+  "version": "2.0.0",
+  "size": {
+    "w": 12,
+    "h": 12
+  },
+  "layers": [
+    {
+      "type": "path",
+      "d": "M6 1 L6 11 M2 1 L6 5 L10 1",
+      "fill": "none",
+      "stroke": {"color": "@material.channel.glyph", "width": 1.8, "join": "round", "cap": "round"}
+    }
+  ],
+  "states": {
+    "default": {}
+  }
+}

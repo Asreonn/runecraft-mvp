@@ -191,31 +191,33 @@ RUNES["electric"] = {
 # ---- Poison: stacks / pressure / contagion -----------------------------------------------------------
 POISON = {"family": "ApplyStatus", "status": "poison", "element": "poison", "dps": "$dps", "dur": "$dur",
           "max_stacks": "$max_stacks", "accel": "$accel", "heal_supp": "$heal_supp", "armor_bypass": 0.5,
-          "contagion_n": "$contagion", "contagion_range": 1.5, "contagion_frac": 0.5, "persist": "$persist"}
+          "contagion_n": "$contagion", "contagion_range": 1.5, "contagion_frac": 0.5, "persist": "$persist",
+          "acid_shred": "$acid_shred"}
 RUNES["poison"] = {
     "tr": "Zehir", "order": 4, "kind": "projectile", "element": "poison", "buy": "default",
-    "identity_tr": "Zehir tiki → yığılma → iyileşme baskısı → bulaşma → dirençli toksin.",
+    "identity_tr": "Zehir tiki (zehirli düşman az iyileşir) → yığılma → aşındırma → bulaşma → dirençli toksin.",
     "balance": {"role": "dot", "damage_stats": ["dps"]},
     "grades": {
-        "1": {"dps": 2.6, "dur": 4.0, "max_stacks": 2, "accel": 1.0},
-        "2": {"dps": 3.6, "dur": 4.5, "max_stacks": 3, "accel": 0.92},
-        "3": {"dps": 7.0, "dur": 5.0, "max_stacks": 4, "heal_supp": 0.30},
-        "4": {"dps": 14.0, "dur": 5.5, "max_stacks": 5, "contagion": 2},
-        "5": {"dps": 28.0, "dur": 6.0, "max_stacks": 8, "heal_supp": 0.40, "persist": 0.35},
+        # user 9 Dec 2026: healing cut is poison's own nature (every grade), not a mechanic; G3 is Corrosion
+        "1": {"dps": 2.6, "dur": 4.0, "max_stacks": 2, "accel": 1.0, "heal_supp": 0.20},
+        "2": {"dps": 3.6, "dur": 4.5, "max_stacks": 3, "accel": 0.92, "heal_supp": 0.25},
+        "3": {"dps": 7.0, "dur": 5.0, "max_stacks": 4, "heal_supp": 0.30, "acid_shred": 0.02},
+        "4": {"dps": 14.0, "dur": 5.5, "max_stacks": 5, "contagion": 2, "heal_supp": 0.35, "acid_shred": 0.025},
+        "5": {"dps": 28.0, "dur": 6.0, "max_stacks": 8, "heal_supp": 0.40, "persist": 0.35, "acid_shred": 0.03},
     },
     "ops": {"poison": POISON},
     "abilities": [
         ab("poison_tick", 1, ["poison"], "tick", "dot_tick", "Zehir Tiki", "apply_status",
            {"mode": "native_attack", "ops": {"poison": {"family": "ApplyStatus", "status": "poison", "element": "poison",
                                                         "dps": "$dps", "dur": "$dur", "max_stacks": "$max_stacks",
-                                                        "armor_bypass": 0.5}}},
+                                                        "armor_bypass": 0.5, "heal_supp": "$heal_supp"}}},
            trigger_key="slot_trigger_poison_tick", operation="add_status_stack", v4_op="InvokeNativeAttack"),
         ab("toxic_stack", 2, ["poison"], "threshold", "threshold", "Yığılma", "stack_count",
            {"mode": "transform", "patch": {"extra_max_stacks": 2, "accel": 0.85}},
            trigger_key="slot_trigger_poison_cap", operation="stack_count+accelerate_tick", anchor="host_status",
            v4_op="StackScaling"),
-        ab("heal_suppression", 3, ["poison"], "heal", "heal", "İyileşme Baskısı", "healing_reduction",
-           {"mode": "transform", "patch": {"heal_supp": "$heal_supp"}}, anchor="host_status", v4_op="HealDebuff"),
+        ab("corrosion", 3, ["poison"], "corrode", "status_apply", "Aşındırma", "armor_reduction",
+           {"mode": "transform", "patch": {"acid_shred": "$acid_shred"}}, anchor="host_status", v4_op="StatusArmorCorrode"),
         ab("contagion", 4, ["poison"], "infect", "death", "Bulaşma", "spread_on_death",
            {"mode": "transform", "patch": {"contagion_n": 2, "contagion_range": 1.5, "contagion_frac": 0.5}},
            anchor="host_status", v4_op="DeathStatusTransfer"),
@@ -224,24 +226,29 @@ RUNES["poison"] = {
     ],
 }
 
-# ---- Water: wet / position control / wave --------------------------------------------------------------
+# ---- Water: wet / hydrostatic head / decompression / pressure wave -------------------------------------
+HEAD_READER = {"family": "HeadReader", "head_rate": "$head_dmg"}
+DECOMPRESSION = {"family": "Decompression", "head_bonus": 0.35, "splash_frac": 0.35, "r": 0.7, "spread_head": 0}
+PRESSURE_WAVE = dict(DECOMPRESSION, r=1.2, spread_head=1)
+
 RUNES["water"] = {
     "tr": "Su", "order": 5, "kind": "projectile", "element": "water", "buy": "default",
-    "identity_tr": "Su darbesi → ıslatma → geri itiş → geri akış → gelgit.",
-    "balance": {"role": "control", "damage_stats": ["hit"]},
+    "identity_tr": "Su darbesi → ıslatma → su basıncı → basınç boşalması → basınç dalgası.",
+    "balance": {"role": "debuff", "damage_stats": ["hit"]},
     "grades": {
         "1": {"hit": 8.0},
         "2": {"hit": 14.0, "wet_dur": 3.0},
-        "3": {"hit": 28.0, "wet_dur": 3.5, "push": 0.35},
-        "4": {"hit": 58.0, "wet_dur": 4.0, "push": 0.45, "backflow": 0.35},
-        "5": {"hit": 120.0, "push": 0.55, "tide_r": 0.8},
+        "3": {"hit": 28.0, "wet_dur": 3.5, "head_dmg": 0.05},
+        "4": {"hit": 58.0, "wet_dur": 4.0, "head_dmg": 0.06,
+              "decomp_r": 0.7, "decomp_spread_head": 0},
+        "5": {"hit": 120.0, "head_dmg": 0.07,
+              "decomp_r": 1.2, "decomp_spread_head": 1},
     },
     "ops": {
         "hit": dmg("water", "$hit"),
         "wet": {"family": "ApplyStatus", "status": "wet", "dur": "$wet_dur", "control_resist_down": 0.2},
-        "push": {"family": "ForceMove", "dist": "$push"},
-        "replay": {"family": "Replay", "delay": 0.8, "frac": "$backflow"},
-        "wave": {"family": "AreaImpact", "r": "$tide_r", "frac": 0.4},
+        "head": HEAD_READER,
+        "decompression": dict(DECOMPRESSION, r="$decomp_r", spread_head="$decomp_spread_head"),
     },
     "abilities": [
         ab("water_hit", 1, ["hit"], "event", "projectile_hit", "Su Darbesi", "hit",
@@ -250,15 +257,14 @@ RUNES["water"] = {
            {"mode": "add", "ops": {"prime": {"family": "ApplyStatus", "status": "prime", "element": "@element",
                                              "prime_bonus": 0.25, "dur": "$wet_dur", "consume_on_hit": True}}},
            v4_op="PrimeStatus"),
-        ab("push", 3, ["push"], "push", "forced_move", "Geri İtiş", "force_move",
-           {"mode": "add", "ops": {"push": {"family": "ForceMove", "dist": "$push"}}}, v4_op="ForceMove"),
-        ab("backflow", 4, ["replay"], "replay", "impact_hit", "Geri Akış", "delay_replay",
-           {"mode": "add", "ops": {"replay": {"family": "Replay", "delay": 0.8, "frac": "$backflow"}}},
-           v4_op="DelayedExactReplay", v4_requires=("target", "repeatable")),
-        ab("wave", 5, ["wave"], "area", "impact_area", "Gelgit", "area_pulse",
-           {"mode": "add", "ops": {"wave": {"family": "TravelingWave", "shape": "fan", "length": 1.8,
-                                            "fan_deg": 75.0, "speed": 3.0, "front_width": 0.35, "frac": 0.55}}},
-           v4_op="TravelingFanWave", v4_requires=("world_position", "direction")),
+        ab("hydrostatic_head", 3, ["head"], "event", "impact_hit", "Su Basıncı", "hit",
+           {"mode": "add", "ops": {"head": HEAD_READER}, "inline_grafts": True}, v4_op="HeadReader"),
+        ab("decompression", 4, ["decompression"], "decompression", "decompression_splash",
+           "Basınç Boşalması", "area_pulse", {"mode": "add", "ops": {"decompression": DECOMPRESSION}},
+           trigger="impact_hit", v4_op="Decompression"),
+        ab("pressure_wave", 5, ["decompression"], "pressure_wave", "decompression_splash",
+           "Basınç Dalgası", "area_pulse", {"mode": "add", "ops": {"decompression": PRESSURE_WAVE}},
+           trigger="impact_hit", v4_op="Decompression"),
     ],
 }
 
@@ -394,9 +400,9 @@ RUNES["meteor"] = {
         "call": {"family": "MeteorCall", "period": "$period", "delay": "$delay"},
         "hit": dmg("impact", "$hit"),
         "area": {"family": "AreaImpact", "shape": "disc", "r": "$area_r", "frac": 0.6},
-        "frags": {"family": "SpawnFragments", "n": "$frags", "frac": 0.4, "radial": True},
-        "ring": {"family": "ExpandingRing", "delay": 0.7, "r": 1.0, "speed": 3.0, "front_width": 0.35, "frac": "$ring"},
-        "shower": {"family": "MultiImpact", "n": "$minis", "frac": 0.4, "spread": 0.6},
+        "frags": {"family": "SpawnFragments", "n": "$frags", "frac": 0.4, "radial": True, "impact_group": True},
+        "ring": {"family": "ExpandingRing", "delay": 0.7, "r": 1.0, "speed": 3.0, "front_width": 0.35, "frac": "$ring", "impact_group": True},
+        "shower": {"family": "MultiImpact", "n": "$minis", "frac": 0.4, "spread": 0.6, "impact_group": True},
     },
     "abilities": [
         ab("meteor_strike", 1, ["call", "hit"], "event", "impact_hit", "Meteor Düşüşü", "spawn_meteor",
@@ -407,15 +413,15 @@ RUNES["meteor"] = {
            {"mode": "add", "ops": {"area": {"family": "AreaImpact", "shape": "disc", "r": "$area_r", "frac": 0.8}}},
            v4_op="PointImpactDisc", v4_requires=("world_position",)),
         ab("meteor_fragments", 3, ["frags"], "fragment", "retarget", "Gök Şarapneli", "radial_fragment",
-           {"mode": "add", "ops": {"frags": {"family": "SpawnFragments", "n": 3, "frac": 1.4, "radial": True}}},
+           {"mode": "add", "ops": {"frags": {"family": "SpawnFragments", "n": 3, "frac": 1.4, "radial": True, "impact_group": True}}},
            v4_op="ImpactShards", v4_requires=("world_position",)),
         ab("aftershock", 4, ["ring"], "ring", "impact_area", "Artçı Halka", "delay_ring",
            {"mode": "add", "ops": {"ring": {"family": "ExpandingRing", "delay": 0.7, "r": 1.25, "speed": 3.0,
-                                            "front_width": 0.35, "frac": 0.7}}},
+                                            "front_width": 0.35, "frac": 0.7, "impact_group": True}}},
            v4_op="DelayedRing", v4_requires=("world_position",)),
         ab("meteor_shower", 5, ["shower"], "mini", "impact_hit", "Meteor Yağmuru", "meteor_shower",
            {"mode": "add", "ops": {"shower": {"family": "ScatteredImpacts", "n": 3, "spread": 0.75, "r": 0.45,
-                                              "delay": 0.25, "stagger_s": 0.15, "frac": 0.55}}},
+                                              "delay": 0.25, "stagger_s": 0.15, "frac": 0.55, "impact_group": True}}},
            v4_op="ScatteredImpacts", v4_requires=("world_position",)),
     ],
 }
@@ -438,6 +444,7 @@ RUNES["volcano"] = {
         "lava": dmg("lava", "$lava"),
         "splash": {"family": "AreaImpact", "shape": "splash", "r": "$splash_r", "max_targets": 3, "frac": 0.6},
         "pool": {"family": "CreateGroundField", "kind": "lava_pool", "r": 0.35, "dur": "$pool_dur",
+                 "field_charge_cap": 3, "merge_owner_cell": True,
                  "native": [dmg("lava", "$pool_dps")]},
     },
     "abilities": [
@@ -456,9 +463,10 @@ RUNES["volcano"] = {
                                               "carry_host": True}},
             "summon_patch": {"family": "SummonVolcano", "params": {"blobs": 2}}},
            chain_verb="ek toplar düşmandan düşmana zıplayarak", v4_op="ParallelVolley"),
-        ab("lava_pool", 4, ["pool"], "field", "field", "Lav Birikintisi", "leave_field",
+        ab("lava_pool", 4, ["pool"], "field", "field_enter", "Lav Birikintisi", "leave_field",
            {"mode": "add", "ops": {"pool": {"family": "CreateGroundField", "kind": "lava_pool", "r": 0.45,
-                                            "dur": "$pool_dur", "native": [dmg("@element", "$pool_dps")],
+                                            "dur": "$pool_dur", "field_charge_cap": 3, "merge_owner_cell": True,
+                                            "native": [dmg("@element", "$pool_dps")],
                                             "delivery": "event_position"}}},
            v4_op="StationaryField", v4_requires=("world_position",)),
         ab("heating_crater", 5, ["summon"], "ramp", "entity_attack", "Kızışan Krater", "ramp_attack_rate",
@@ -509,7 +517,7 @@ RUNES["golem"] = {
             "summon_patch": {"family": "SummonGolem", "params": {"slam_r": "$slam_r", "slam_every": 2,
                                                                   "slam_grounded_only": True, "slam_stagger_dur": 0.25}}},
            v4_op="GroundedShockwave", v4_requires=("world_position",)),
-        ab("intercept", 4, ["summon"], "intercept", "field", "Önleme", "intercept",
+        ab("intercept", 4, ["summon"], "intercept", "defense", "Önleme", "intercept",
            {"mode": "add", "ops": {"intercept": {"family": "Intercept", "r": 0.8, "dur": 2.5,
                                                  "hold_dur": "$intercept", "ally_only": True}},
             "summon_patch": {"family": "SummonGolem", "params": {"intercept": "$intercept"}}},
@@ -522,24 +530,26 @@ RUNES["golem"] = {
 }
 
 # ---- Hive: swarm / reproduction / coordination ----------------------------------------------------------------
-HIVE = {"family": "SummonHive", "life": "$life", "beetles": "$beetles", "spawn_s": 1.5, "bite_s": 1.0,
+HIVE = {"family": "SummonHive", "life": "$life", "beetles": "$beetles", "spawn_s": 1.5,
+        "initial_beetles": "$initial_beetles", "bite_s": "$bite_s",
         "speed": 2.5, "brood": "$brood", "focus": "$focus", "relay": "$relay", "mother": "$mother"}
 RUNES["hive"] = {
     "tr": "Kovan", "order": 12, "kind": "hive", "element": "physical", "buy": "summon",
     "identity_tr": "Kovan çağrısı → üreme → sürü odağı → sürü aktarımı → ana kovan.",
     "balance": {"role": "summon", "damage_stats": ["bite"]},
     "grades": {
-        "1": {"life": 10, "bite": 4.2, "beetles": 2},
-        "2": {"life": 11, "bite": 8.2, "brood": 1},
-        "3": {"life": 12, "bite": 11.6, "beetles": 3, "focus": 1},
-        "4": {"life": 14, "bite": 16.5, "beetles": 4, "relay": 1},
-        "5": {"life": 16, "bite": 25.0, "beetles": 5, "mother": 0.85, "mother_speed": 0.15},
+        "1": {"life": 10, "bite": 4.2, "beetles": 2, "initial_beetles": 2, "bite_s": 1.0},
+        "2": {"life": 11, "bite": 8.2, "brood": 1, "initial_beetles": 2, "bite_s": 1.0},
+        "3": {"life": 12, "bite": 11.6, "beetles": 3, "initial_beetles": 2, "bite_s": 1.0, "focus": 1},
+        "4": {"life": 14, "bite": 16.5, "beetles": 4, "initial_beetles": 2, "bite_s": 1.0, "relay": 1},
+        "5": {"life": 16, "bite": 25.0, "beetles": 5, "initial_beetles": 2, "bite_s": 0.5, "mother": 0.85, "mother_speed": 0.15},
     },
     "ops": {"summon": HIVE, "bite": dmg("physical", "$bite")},
     "abilities": [
         ab("beetle_bite", 1, ["summon", "bite"], "event", "entity_attack", "Kovan Çağrısı", "spawn_hive",
            {"mode": "native_attack", "ops": {"summon": {"family": "SummonHive", "life": "$life", "beetles": "$beetles",
-                                                        "spawn_s": 1.5, "bite_s": 1.0, "speed": 2.5,
+                                                        "spawn_s": 1.5, "initial_beetles": "$initial_beetles",
+                                                        "bite_s": "$bite_s", "speed": 2.5,
                                                         "attack": [dmg("physical", "$bite")]}},
             "owner": "summon", "owner_slot": "attack"},
            chain_verb="ısırık yandakine sıçrayarak", v4_op="InvokeNativeAttack"),
@@ -713,7 +723,7 @@ VNEXT = {
                       "note": "Provisional route-flow rewind credit, shared by all sources on one target. Only actual natural forward walking regenerates credit; actual backward route movement consumes it. Requests soften by credit/credit_max. Does not change legacy ForceMove."},
     "statuses_dot": ["burn", "poison", "bleed", "imprint"],
     "transform_keys": {
-        "extra_max_stacks": "add", "accel": "min", "heal_supp": "max", "contagion_n": "max",
+        "extra_max_stacks": "add", "accel": "min", "heal_supp": "max", "acid_shred": "max", "contagion_n": "max",
         "contagion_range": "max", "contagion_frac": "max", "echo_n": "max", "echo_range": "max",
         "persist": "max", "max_int": "max", "int_step": "max", "wound_ext": "max", "rupture": "max",
         "rupture_every": "min", "crystal_chance": "max", "cadence_ramp": "max", "cadence_step_s": "min",
@@ -734,10 +744,23 @@ V4 = {
 
 def build(spec: dict) -> dict:
     out = deepcopy(spec)
+    out["summon_decay"] = {"stretch": 1.6, "hive_hp": 100.0}
+    out.setdefault("summon_defense", {})["contact_window_s"] = 1.0
+    out["summon_defense"]["note"] = (
+        "D6: normal-enemy HP ratio W/M over W1/M1 scales both summon HP and contact DPS. "
+        "Strongest incoming reduction wins; frozen/stunned enemies cannot attack; navigation unchanged. "
+        "Golem defense grafts react once per attacker per contact cycle."
+    )
     out["version"] = 2
     out["date"] = "2026-11-22"
     out["status"] = "Crafting Engine V4 (70 abilities, 3 craft modes, K-V4-01..K-V4-10; Wind provisional)"
     out["runes"] = deepcopy(RUNES)
+    out["ability_migrations"] = {"water": {"push": "hydrostatic_head", "backflow": "decompression",
+                                           "wave": "pressure_wave"},
+                                 "poison": {"heal_suppression": "corrosion"}}   # user 9 Dec 2026
+    out["statuses"]["wet"]["head"] = {"step_s": 0.5, "cap": 5}
+    out["carriers"]["decompression_splash"] = dict(out["carriers"]["impact_area"], tr="basınç sıçraması",
+                                                   chain_verb="sıçrama")  # unique verb key (Claude 2026-12-02)
     out["vnext"] = VNEXT
     out["v4"] = V4
     c = out["coefficients"]
@@ -775,12 +798,12 @@ def build(spec: dict) -> dict:
                 "InvokeNativeAttack": "doğal saldırı", "Intercept": "önleme", "CadenceRamp": "hızlanan tempo",
                 "Volley": "çift atış", "Relay": "aktarım", "Aura": "komuta alanı", "Link": "bağ",
                 "OnDeath": "ölümde", "OnKill": "öldürmede", "MeteorFall": "meteor", "Wave": "sarsıntı dalgası",
-                "Guard": "koruma", "PathGather": "yolda yakınsama", "PathStream": "yol tüneli"})
+                "Guard": "koruma", "HeadReader": "su basıncı", "Decompression": "basınç boşalması", "PathGather": "yolda yakınsama", "PathStream": "yol tüneli"})
     out["element_tr"]["wind"] = "rüzgâr"
     out["principles"] = [
         "V4 (2026-11-22): 3 distinct crafting modes — Mode A MECHANIC_FUSION (G2-G5, host element/payload), Mode B NATIVE_ATTACK (G1, full donor native attack at actual item grade + G1 subtree only), Mode C ROOT_REPLACEMENT (same-family prepared A replaces B's root, never A+B).",
         "No gameplay caps: every meteor, volcano, fragment, wave and field is real. Power per contact falls with trigger pressure R = N/N0.",
-        "Distinct geometries, valid_hit_uid deduplication, ally-only support anchors, and zero rune-pair code.",
+        "Distinct geometries, valid_hit_uid deduplication, per-impact branch target groups, ally-only support anchors, and zero rune-pair code.",
     ]
     return out
 

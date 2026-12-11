@@ -1,0 +1,249 @@
+{
+  "id": "component.control.speed",
+  "kind": "component",
+  "version": "1.0.0",
+  "size": {
+    "w": "@batch_d.size.speed.w",
+    "h": "@batch_d.size.speed.h",
+    "min": ["@batch_d.size.speed.w", "@batch_d.size.speed.h"],
+    "max": ["@batch_d.size.speed.w", "@batch_d.size.speed.h"]
+  },
+  "params": {"active": {"type": "integer", "default": 1}, "hover": {"type": "integer", "default": -1}},
+  "layers": [
+    {
+      "type": "rect",
+      "x": -3,
+      "y": -3,
+      "w": 242,
+      "h": 52,
+      "fill": "@batch_c.palette.ink_900",
+      "corner": {"chamfer": 10}
+    },
+    {
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 57,
+      "h": "@batch_d.size.speed.h",
+      "fill": {
+        "$if": [
+          {"$eq": ["$param.active", 0]},
+          {
+            "type": "linear",
+            "from": [0, 0],
+            "to": [0, 1],
+            "stops": [
+              {"position": 0, "color": "@batch_c.palette.gold_50"},
+              {"position": 0.5, "color": "@batch_c.palette.gold_200"},
+              {"position": 1, "color": "@batch_c.palette.gold_300"}
+            ]
+          },
+          {
+            "type": "linear",
+            "from": [0, 0],
+            "to": [0, 1],
+            "stops": [
+              {"position": 0, "color": "@batch_d.palette.stone_100"},
+              {"position": 0.55, "color": "@batch_c.palette.stone_300"},
+              {"position": 1, "color": "@batch_c.palette.stone_500"}
+            ]
+          }
+        ]
+      },
+      "corner": {"chamfer": 8},
+      "stroke": {"color": "@batch_c.palette.ink_900", "width": 1.5}
+    },
+    {
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 57,
+      "h": "@batch_d.size.speed.h",
+      "fill": "@batch_d.paint.hover",
+      "corner": {"chamfer": 8},
+      "visible": {"$if": [{"$eq": ["$param.active", 0]}, false, {"$eq": ["$param.hover", 0]}]}
+    },
+    {
+      "ref": "icon.ui.pause",
+      "params": {"scale": 1, "color": "@batch_c.palette.ink_800"},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 28.5, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 23, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "rect",
+      "x": 59,
+      "y": 0,
+      "w": 57,
+      "h": "@batch_d.size.speed.h",
+      "fill": {
+        "$if": [
+          {"$eq": ["$param.active", 1]},
+          {
+            "type": "linear",
+            "from": [0, 0],
+            "to": [0, 1],
+            "stops": [
+              {"position": 0, "color": "@batch_c.palette.gold_50"},
+              {"position": 0.5, "color": "@batch_c.palette.gold_200"},
+              {"position": 1, "color": "@batch_c.palette.gold_300"}
+            ]
+          },
+          {
+            "type": "linear",
+            "from": [0, 0],
+            "to": [0, 1],
+            "stops": [
+              {"position": 0, "color": "@batch_d.palette.stone_100"},
+              {"position": 0.55, "color": "@batch_c.palette.stone_300"},
+              {"position": 1, "color": "@batch_c.palette.stone_500"}
+            ]
+          }
+        ]
+      },
+      "corner": {"chamfer": 8},
+      "stroke": {"color": "@batch_c.palette.ink_900", "width": 1.5}
+    },
+    {
+      "type": "rect",
+      "x": 59,
+      "y": 0,
+      "w": 57,
+      "h": "@batch_d.size.speed.h",
+      "fill": "@batch_d.paint.hover",
+      "corner": {"chamfer": 8},
+      "visible": {"$if": [{"$eq": ["$param.active", 1]}, false, {"$eq": ["$param.hover", 1]}]}
+    },
+    {
+      "type": "text",
+      "text": "1×",
+      "x": 87.5,
+      "y": 30,
+      "typography": "@batch_d.type.speed",
+      "fill": "@batch_c.palette.ink_800",
+      "align": "middle"
+    },
+    {
+      "type": "rect",
+      "x": 118,
+      "y": 0,
+      "w": 57,
+      "h": "@batch_d.size.speed.h",
+      "fill": {
+        "$if": [
+          {"$eq": ["$param.active", 2]},
+          {
+            "type": "linear",
+            "from": [0, 0],
+            "to": [0, 1],
+            "stops": [
+              {"position": 0, "color": "@batch_c.palette.gold_50"},
+              {"position": 0.5, "color": "@batch_c.palette.gold_200"},
+              {"position": 1, "color": "@batch_c.palette.gold_300"}
+            ]
+          },
+          {
+            "type": "linear",
+            "from": [0, 0],
+            "to": [0, 1],
+            "stops": [
+              {"position": 0, "color": "@batch_d.palette.stone_100"},
+              {"position": 0.55, "color": "@batch_c.palette.stone_300"},
+              {"position": 1, "color": "@batch_c.palette.stone_500"}
+            ]
+          }
+        ]
+      },
+      "corner": {"chamfer": 8},
+      "stroke": {"color": "@batch_c.palette.ink_900", "width": 1.5}
+    },
+    {
+      "type": "rect",
+      "x": 118,
+      "y": 0,
+      "w": 57,
+      "h": "@batch_d.size.speed.h",
+      "fill": "@batch_d.paint.hover",
+      "corner": {"chamfer": 8},
+      "visible": {"$if": [{"$eq": ["$param.active", 2]}, false, {"$eq": ["$param.hover", 2]}]}
+    },
+    {
+      "type": "text",
+      "text": "2×",
+      "x": 146.5,
+      "y": 30,
+      "typography": "@batch_d.type.speed",
+      "fill": "@batch_c.palette.ink_800",
+      "align": "middle"
+    },
+    {
+      "type": "rect",
+      "x": 177,
+      "y": 0,
+      "w": 57,
+      "h": "@batch_d.size.speed.h",
+      "fill": {
+        "$if": [
+          {"$eq": ["$param.active", 3]},
+          {
+            "type": "linear",
+            "from": [0, 0],
+            "to": [0, 1],
+            "stops": [
+              {"position": 0, "color": "@batch_c.palette.gold_50"},
+              {"position": 0.5, "color": "@batch_c.palette.gold_200"},
+              {"position": 1, "color": "@batch_c.palette.gold_300"}
+            ]
+          },
+          {
+            "type": "linear",
+            "from": [0, 0],
+            "to": [0, 1],
+            "stops": [
+              {"position": 0, "color": "@batch_d.palette.stone_100"},
+              {"position": 0.55, "color": "@batch_c.palette.stone_300"},
+              {"position": 1, "color": "@batch_c.palette.stone_500"}
+            ]
+          }
+        ]
+      },
+      "corner": {"chamfer": 8},
+      "stroke": {"color": "@batch_c.palette.ink_900", "width": 1.5}
+    },
+    {
+      "type": "rect",
+      "x": 177,
+      "y": 0,
+      "w": 57,
+      "h": "@batch_d.size.speed.h",
+      "fill": "@batch_d.paint.hover",
+      "corner": {"chamfer": 8},
+      "visible": {"$if": [{"$eq": ["$param.active", 3]}, false, {"$eq": ["$param.hover", 3]}]}
+    },
+    {
+      "type": "text",
+      "text": "3×",
+      "x": 205.5,
+      "y": 30,
+      "typography": "@batch_d.type.speed",
+      "fill": "@batch_c.palette.ink_800",
+      "align": "middle"
+    }
+  ],
+  "states": {
+    "default": {},
+    "paused": {"params": {"active": {"type": "integer", "default": 0}}},
+    "double": {"params": {"active": {"type": "integer", "default": 2}}},
+    "triple": {"params": {"active": {"type": "integer", "default": 3}}}
+  },
+  "stretch": {"mode": "layout"},
+  "layout": {
+    "resize": "fixed",
+    "adaptation": ["reallocate", "relayout", "reflow", "compact", "scroll", "bounded_scale"],
+    "minimum_scale": 0.85,
+    "preview_bleed": [4, 4, 4, 4]
+  }
+}

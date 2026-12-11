@@ -62,9 +62,9 @@ def layout(layout_id, towers, layers, shape, recipe_set, host_grade=None):
         root = ('fire', 1, 'fire_hit')
         donors = [('stone', 1, 'stone_hit'), ('light', 1, 'light_beam'), ('poison', 1, 'poison_tick'), ('blood', 1, 'bleed')]
     else:
-        # Intent behaviours: chain carries burn trail, freeze, push and poison.
+        # Intent behaviours: chain carries burn trail, freeze, hydrostatic head (Water push retired 2026-12-02) and poison.
         root = ('electric', 2, 'chain')
-        donors = [('fire', 3, 'fire_trail'), ('ice', 3, 'freeze'), ('water', 3, 'push'), ('poison', 1, 'poison_tick')]
+        donors = [('fire', 3, 'fire_trail'), ('ice', 3, 'freeze'), ('water', 3, 'hydrostatic_head'), ('poison', 1, 'poison_tick')]
     host = Node(root[0], int(host_grade) if host_grade is not None else root[1])
     cursor, attach = host, root[2]
     for rid, grade, pick in donors[:layers]:
@@ -104,7 +104,8 @@ def quote(nodes, spec=SPEC):
 
 def tower_stones(n, spec=SPEC):
     shop = spec['economy']['shop']
-    return sum(rounded(shop['tower_cost_base'] * min(shop['tower_cost_growth'] ** i, shop['tower_price_max_mult'])) for i in range(n))
+    discounted_base = shop['tower_cost_base'] * shop.get('tower_body_price_mult', 1.0)
+    return sum(rounded(discounted_base * min(shop['tower_cost_growth'] ** i, shop['tower_price_max_mult'])) for i in range(n))
 
 
 def choose_shared_layer_host_grade(form_id, recipe_set, mana_budget, stone_budget):

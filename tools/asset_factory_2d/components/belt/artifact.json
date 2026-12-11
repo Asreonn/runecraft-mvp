@@ -1,0 +1,42 @@
+{
+  "id": "component.belt.artifact",
+  "kind": "component",
+  "version": "1.0.0",
+  "params": {
+    "owned": {"type": "array", "default": [{"rarity": "common", "sigil": "c02"}]},
+    "target": {"type": "number", "default": 1},
+    "replace": {"type": "number", "default": -1},
+    "replace_mode": {"type": "boolean", "default": false},
+    "count": {"type": "number", "default": 6}
+  },
+  "size": {"w": {"$calc": ["+", 52, {"$calc": ["*", {"$calc": ["-", "$param.count", 1]}, 62]}]}, "h": 52},
+  "layers": [
+    {
+      "type": "each",
+      "items": {"$range": ["$param.count"]},
+      "template": {
+        "ref": "component.slot.artifact",
+        "params": {
+          "filled": {"$lt": ["$index", {"$count": ["$param.owned"]}]},
+          "artifact": {"$at": [{"$at": ["$param.owned", "$index", {"rarity": "common", "sigil": "c02"}]}, "sigil"]},
+          "rarity": {"$at": [{"$at": ["$param.owned", "$index", {"rarity": "common", "sigil": "c02"}]}, "rarity"]},
+          "target": {"$if": ["$param.replace_mode", false, {"$eq": ["$index", "$param.target"]}]},
+          "replace": {"$if": ["$param.replace_mode", {"$eq": ["$index", "$param.replace"]}, false]}
+        },
+        "variant": {"surface": "flush"},
+        "transform": {"translate": [{"$calc": ["*", "$index", 62]}, 0]}
+      }
+    }
+  ],
+  "states": {
+    "normal": {},
+    "replace": {"params": {"replace_mode": {"type": "boolean", "default": true}, "replace": {"type": "number", "default": 0}}}
+  },
+  "stretch": {"mode": "layout"},
+  "layout": {
+    "resize": "reflow",
+    "adaptation": ["reallocate", "relayout", "reflow", "compact", "scroll", "bounded_scale"],
+    "minimum_scale": 0.85,
+    "preview_bleed": [24, 24, 24, 24]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "component.xp.block",
+  "kind": "component",
+  "version": "1.0.0",
+  "params": {
+    "w": {"type": "number", "default": 772},
+    "level": {"type": "string", "default": "7"},
+    "progress": {"type": "number", "default": 0.48},
+    "gain": {"type": "number", "default": 0.33},
+    "gain_label": {"type": "string", "default": "+340 XP"},
+    "level_up": {"type": "boolean", "default": false}
+  },
+  "size": {"w": "$param.w", "h": 64},
+  "layers": [
+    {
+      "ref": "component.badge.level",
+      "params": {"level": "$param.level", "level_up": "$param.level_up"},
+      "variant": {"surface": "run_end"}
+    },
+    {
+      "ref": "component.bar.xp",
+      "params": {
+        "w": {"$calc": ["-", "$param.w", 84]},
+        "progress": "$param.progress",
+        "gain": "$param.gain",
+        "label": {"$concat": ["Level ", "$param.level"]},
+        "gain_label": "$param.gain_label"
+      },
+      "variant": {"surface": "segmented"},
+      "transform": {"translate": [84, 0]}
+    }
+  ],
+  "states": {
+    "normal": {},
+    "level_up": {"params": {"level_up": {"type": "boolean", "default": true}, "level": {"type": "string", "default": "8"}}}
+  },
+  "stretch": {"mode": "layout"},
+  "layout": {
+    "resize": "reflow",
+    "adaptation": ["reallocate", "relayout", "reflow", "compact", "scroll", "bounded_scale"],
+    "minimum_scale": 0.85,
+    "preview_bleed": [24, 24, 24, 24]
+  }
+}

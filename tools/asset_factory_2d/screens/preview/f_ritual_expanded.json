@@ -1,0 +1,305 @@
+{
+  "id": "screen.preview.f_ritual_expanded",
+  "kind": "screen",
+  "version": "1.0.0",
+  "size": {"w": 1920, "h": 1080},
+  "layers": [
+    {"type": "rect", "x": 0, "y": 0, "w": 1920, "h": 1080, "fill": "@craft.geometry.black"},
+    {
+      "type": "image",
+      "src": "tools/asset_factory_2d/screens/preview/backdrops/bg_clean.png",
+      "fit": "none",
+      "x": -144,
+      "y": -161,
+      "w": 2208,
+      "h": 1242
+    },
+    {"type": "rect", "x": 0, "y": 0, "w": 1920, "h": 1080, "fill": "@batch_e.paint.scrim_40"},
+    {
+      "ref": "component.panel.modal",
+      "params": {
+        "w": 1520,
+        "h": 900,
+        "origin": [200, 110],
+        "title": "Rune Table",
+        "title_show": true,
+        "title_size": 34,
+        "title_y": -32
+      },
+      "variant": {"surface": "reference_e"},
+      "transform": {"translate": [200, 110]}
+    },
+    {
+      "ref": "component.button.icon",
+      "params": {"sigil": "cross", "w": 44, "h": 44, "scale": 0.9, "corner": 9, "shadow": true, "origin": [1656, 132]},
+      "variant": {"surface": "profile"},
+      "transform": {"translate": [1656, 132]}
+    },
+    {
+      "type": "rect",
+      "x": 226,
+      "y": 136,
+      "w": 1040,
+      "h": 848,
+      "fill": "@batch_e.palette.night_900",
+      "corner": {"chamfer": 14},
+      "stroke": {"color": "@batch_e.palette.ink_900", "width": 2.4}
+    },
+    {
+      "type": "rect",
+      "x": 231,
+      "y": 141,
+      "w": 1030,
+      "h": 838,
+      "fill": "none",
+      "corner": {"chamfer": 12},
+      "stroke": {"color": "@batch_e.paint.stone_500_44", "width": 1.2}
+    },
+    {
+      "type": "rect",
+      "x": 234,
+      "y": 144,
+      "w": 1024,
+      "h": 832,
+      "fill": {
+        "type": "speckle",
+        "base": "@batch_e.palette.night_700",
+        "colors": ["@batch_e.palette.night_450", "@batch_e.palette.night_900", "@batch_e.palette.night_400"],
+        "tile": "@batch_c.sheet.granite_tile",
+        "count": "@batch_c.sheet.granite_speck_count",
+        "size": "@batch_c.sheet.granite_speck",
+        "seed": "@batch_c.sheet.granite_seed",
+        "opacity": "@batch_c.sheet.granite_speck_alpha"
+      },
+      "opacity": 0.25
+    },
+    {
+      "ref": "component.altar.graft_tree",
+      "params": {
+        "host_family": "fire",
+        "host_grade": 3,
+        "lit": 1,
+        "glyph_glow": 0,
+        "grafts": {
+          "0": ["electric", 2, [["spark", null], ["chain", ["poison", 1, [["venom", null]]]]]],
+          "1": [
+            "ice",
+            2,
+            [
+              ["chill", null],
+              [
+                "frost",
+                ["electric", 2, [["spark", null], ["chain", ["fire", 1, [["burn", null], ["fire_trail", null]]]]]]
+              ]
+            ]
+          ],
+          "2": ["water", 2, [["wet", null], ["hydrostatic_head", null], ["pressure_wave", null]]]
+        },
+        "expand": true,
+        "selected_slot": 9
+      },
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 663.75, {"$calc": ["*", {"$calc": ["/", "@craft.geometry.tree_canvas", 2]}, 1.75]}]},
+          {"$calc": ["-", 621.25, {"$calc": ["*", {"$calc": ["/", "@craft.geometry.tree_canvas", 2]}, 1.75]}]}
+        ],
+        "scale": 1.75
+      }
+    },
+    {"ref": "component.control.zoom", "params": {"origin": [248, 818]}, "transform": {"translate": [248, 818]}},
+    {
+      "type": "rect",
+      "x": 300,
+      "y": 918,
+      "w": 76,
+      "h": 32,
+      "fill": "@batch_e.palette.alpha_scrim",
+      "corner": {"chamfer": 7},
+      "stroke": {"color": "@batch_e.paint.stone_500_88", "width": 1.2}
+    },
+    {
+      "type": "text",
+      "text": "175 %",
+      "x": 338,
+      "y": 940,
+      "typography": "@batch_e.type.sans_16_900",
+      "fill": "@batch_e.palette.bone_100",
+      "align": "middle"
+    },
+    {
+      "type": "rect",
+      "x": 248,
+      "y": 158,
+      "w": 44,
+      "h": 28,
+      "fill": "@batch_e.palette.alpha_scrim",
+      "corner": {"chamfer": 6},
+      "stroke": {"color": "@batch_e.paint.stone_500_88", "width": 1.3}
+    },
+    {
+      "type": "text",
+      "text": "L1",
+      "x": 270,
+      "y": 178,
+      "typography": "@batch_e.type.sans_15_900",
+      "fill": "@batch_e.palette.bone_100",
+      "align": "middle"
+    },
+    {
+      "type": "rect",
+      "x": 300,
+      "y": 158,
+      "w": 44,
+      "h": 28,
+      "fill": "@batch_e.palette.alpha_scrim",
+      "corner": {"chamfer": 6},
+      "stroke": {"color": "@batch_e.paint.stone_500_88", "width": 1.3}
+    },
+    {
+      "type": "text",
+      "text": "L2",
+      "x": 322,
+      "y": 178,
+      "typography": "@batch_e.type.sans_15_900",
+      "fill": "@batch_e.palette.bone_100",
+      "align": "middle"
+    },
+    {
+      "type": "rect",
+      "x": 352,
+      "y": 158,
+      "w": 44,
+      "h": 28,
+      "fill": "@batch_e.palette.alpha_scrim",
+      "corner": {"chamfer": 6},
+      "stroke": {"color": "@batch_e.palette.gold_300", "width": 1.3}
+    },
+    {
+      "type": "text",
+      "text": "L3",
+      "x": 374,
+      "y": 178,
+      "typography": "@batch_e.type.sans_15_900",
+      "fill": "@batch_e.palette.gold_200",
+      "align": "middle"
+    },
+    {
+      "type": "rect",
+      "x": 404,
+      "y": 158,
+      "w": 44,
+      "h": 28,
+      "fill": "@batch_e.palette.alpha_scrim",
+      "corner": {"chamfer": 6},
+      "stroke": {"color": "@batch_e.paint.stone_500_88", "width": 1.3}
+    },
+    {
+      "type": "text",
+      "text": "L4",
+      "x": 426,
+      "y": 178,
+      "typography": "@batch_e.type.sans_15_900",
+      "fill": "@batch_e.palette.bone_100",
+      "align": "middle"
+    },
+    {
+      "ref": "component.section_header.carved",
+      "params": {"w": 398, "title": "Selected"},
+      "variant": {"surface": "reference_e"},
+      "transform": {"translate": [1296, 181]}
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {"size": 88, "family": "fire", "grade": 1, "ring": true, "render": true, "ring_alpha": 0.75},
+      "transform": {"translate": [1300, 238]}
+    },
+    {
+      "type": "text",
+      "text": "Fire G1",
+      "x": 1404,
+      "y": 272,
+      "typography": "@batch_e.type.title_28",
+      "fill": "@batch_e.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "on Chain · Electric G2",
+      "x": 1404,
+      "y": 300,
+      "typography": "@batch_e.type.sans_17_800",
+      "fill": "@batch_e.palette.text_secondary",
+      "align": "start"
+    },
+    {
+      "ref": "component.row.ability",
+      "params": {
+        "sigil": "burn",
+        "name": "Burn",
+        "runs": [
+          {"text": "Deals ", "fill": "@batch_e.palette.text_primary", "weight": 600},
+          {"text": "9", "fill": "@batch_e.palette.text_number", "weight": 900},
+          {"text": " fire / s for ", "fill": "@batch_e.palette.text_primary", "weight": 600},
+          {"text": "3 s", "fill": "@batch_e.palette.text_number", "weight": 900}
+        ]
+      },
+      "transform": {"translate": [1296, 346]},
+      "variant": {"surface": "positioned_runs"}
+    },
+    {
+      "ref": "component.row.ability",
+      "params": {
+        "sigil": "fire_trail",
+        "name": "Fire Trail",
+        "runs": [
+          {"text": "Leaves ", "fill": "@batch_e.palette.text_primary", "weight": 600},
+          {"text": "burning ground", "fill": "@batch_e.palette.element_fire", "weight": 900, "underline": true}
+        ]
+      },
+      "transform": {"translate": [1296, 420]},
+      "variant": {"surface": "positioned_runs"}
+    },
+    {
+      "ref": "component.button.danger",
+      "params": {"w": 398, "h": 46, "label": "Remove graft"},
+      "variant": {"surface": "reference_e"},
+      "transform": {"translate": [1296, 506]}
+    },
+    {
+      "ref": "component.section_header.carved",
+      "params": {"w": 398, "title": "Recipe"},
+      "variant": {"surface": "reference_e"},
+      "transform": {"translate": [1296, 591]}
+    },
+    {
+      "ref": "component.row.stat",
+      "params": {"w": 398, "label": "Grafts", "value": "11", "value_color": "@batch_e.palette.text_number", "has_icon": false},
+      "variant": {"surface": "narrow"},
+      "transform": {"translate": [1296, 636]}
+    },
+    {
+      "ref": "component.row.stat",
+      "params": {"w": 398, "label": "Depth", "value": "4", "value_color": "@batch_e.palette.text_number", "has_icon": false},
+      "variant": {"surface": "narrow"},
+      "transform": {"translate": [1296, 668]}
+    },
+    {
+      "ref": "component.row.stat",
+      "params": {
+        "w": 398,
+        "label": "Abilities",
+        "value": "3 / 5",
+        "value_color": "@batch_e.palette.text_number",
+        "has_icon": false
+      },
+      "variant": {"surface": "narrow"},
+      "transform": {"translate": [1296, 700]}
+    },
+    {
+      "ref": "component.button.craft",
+      "params": {"w": 398, "h": 72, "cost": "2 940"},
+      "state": "default",
+      "transform": {"translate": [1296, 900]}
+    }
+  ]
+}

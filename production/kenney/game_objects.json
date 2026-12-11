@@ -1,0 +1,2354 @@
+{
+ "date": "2026-11-25",
+ "packs": {
+  "TD": "Tower Defense Kit",
+  "CA": "Castle Kit",
+  "GY": "Graveyard Kit",
+  "NK": "Nature Kit",
+  "FT": "Fantasy Town Kit",
+  "SV": "Survival Kit",
+  "MD": "Mini Dungeon",
+  "HX": "Hexagon Kit",
+  "PI": "Pirate Kit",
+  "MA": "Mini Arena",
+  "PF": "Platformer Kit",
+  "PR": "Prototype Kit",
+  "HO": "Holiday Kit",
+  "SP": "Space Kit",
+  "RM": "Retro Medieval Kit",
+  "FD": "Food Kit",
+  "MC": "Mini Characters 1",
+  "MK": "Marble Kit",
+  "NC": "Nature Kit (Classic)",
+  "SS": "Space Station Kit"
+ },
+ "objects": [
+  {
+   "cat": "tiles",
+   "id": "grass",
+   "logic": "Temel zemin hücresi; kule kurulabilir. Harita + apron.",
+   "replaces": "tiles/grass(_b)",
+   "parts": [
+    "TD:tile",
+    "NK:ground_grass"
+   ],
+   "alt": [
+    "PF:block-grass-low",
+    "HX:grass"
+   ],
+   "build": "TD:tile tek parça; ton varyantı colormap'ten",
+   "variants": 2,
+   "new": false
+  },
+  {
+   "cat": "tiles",
+   "id": "path_straight",
+   "logic": "Düşman yolu, düz. Kule kurulamaz.",
+   "replaces": "tiles/path_straight(_b)",
+   "parts": [
+    "TD:tile-straight",
+    "NK:ground_pathStraight"
+   ],
+   "alt": [
+    "TD:tile-wide-straight"
+   ],
+   "build": "",
+   "variants": 2,
+   "new": false
+  },
+  {
+   "cat": "tiles",
+   "id": "path_straight_specks",
+   "logic": "Düz yolun taşlı varyantı (%25).",
+   "replaces": "tiles/path_straight_specks",
+   "parts": [
+    "NK:ground_pathRocks",
+    "TD:tile-dirt"
+   ],
+   "alt": [
+    "NK:path_stone"
+   ],
+   "build": "",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "tiles",
+   "id": "path_corner",
+   "logic": "Yol dönüşü.",
+   "replaces": "tiles/path_corner",
+   "parts": [
+    "TD:tile-corner-round",
+    "NK:ground_pathBend"
+   ],
+   "alt": [
+    "TD:tile-corner-square",
+    "NK:ground_pathCorner"
+   ],
+   "build": "",
+   "variants": 2,
+   "new": false
+  },
+  {
+   "cat": "tiles",
+   "id": "path_t",
+   "logic": "Yol T kavşağı (ana rota + giriş kolları).",
+   "replaces": "tiles/path_t",
+   "parts": [
+    "TD:tile-split",
+    "NK:ground_pathSplit"
+   ],
+   "alt": [
+    "TD:tile-wide-split"
+   ],
+   "build": "",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "tiles",
+   "id": "path_cross",
+   "logic": "Yol dört yol ağzı.",
+   "replaces": "tiles/path_cross",
+   "parts": [
+    "TD:tile-crossing",
+    "NK:ground_pathCross"
+   ],
+   "alt": [],
+   "build": "",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "tiles",
+   "id": "path_end",
+   "logic": "Yol ucu (rota başı).",
+   "replaces": "tiles/path_end",
+   "parts": [
+    "TD:tile-end-round",
+    "NK:ground_pathEnd"
+   ],
+   "alt": [
+    "TD:tile-end"
+   ],
+   "build": "",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "tiles",
+   "id": "path_entry",
+   "logic": "Dalga giriş noktası (world_rules entry): aktif girişi gösterir.",
+   "replaces": "(yok, yeni)",
+   "parts": [
+    "TD:tile-spawn",
+    "TD:spawn-round"
+   ],
+   "alt": [
+    "TD:tile-spawn-end-round",
+    "TD:spawn-square"
+   ],
+   "build": "Yol karosu + spawn halkası; aktif girişte parlayan halka",
+   "variants": 1,
+   "new": true
+  },
+  {
+   "cat": "tiles",
+   "id": "river_straight",
+   "logic": "Nehir, düz; geçilmez, kule kurulmaz.",
+   "replaces": "tiles/river_straight",
+   "parts": [
+    "NK:ground_riverStraight",
+    "TD:tile-river-straight"
+   ],
+   "alt": [],
+   "build": "",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "tiles",
+   "id": "river_corner",
+   "logic": "Nehir dönüşü.",
+   "replaces": "tiles/river_corner",
+   "parts": [
+    "NK:ground_riverBend",
+    "TD:tile-river-corner"
+   ],
+   "alt": [
+    "NK:ground_riverCorner"
+   ],
+   "build": "",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "tiles",
+   "id": "river_end",
+   "logic": "Nehir ucu (kaynak / göl ağzı).",
+   "replaces": "tiles/river_end",
+   "parts": [
+    "NK:ground_riverEnd"
+   ],
+   "alt": [
+    "NK:ground_riverEndClosed"
+   ],
+   "build": "",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "tiles",
+   "id": "river_t_cross",
+   "logic": "Nehir çatal/kavşak (v1 haritalar, ikinci nehir).",
+   "replaces": "tiles/river_t, river_cross",
+   "parts": [
+    "NK:ground_riverSplit",
+    "NK:ground_riverCross"
+   ],
+   "alt": [],
+   "build": "",
+   "variants": 2,
+   "new": false
+  },
+  {
+   "cat": "tiles",
+   "id": "bridge_crossing",
+   "logic": "Yolun nehri geçtiği hücre.",
+   "replaces": "tiles/bridge_crossing(_posts)",
+   "parts": [
+    "TD:tile-river-bridge",
+    "NK:bridge_wood"
+   ],
+   "alt": [
+    "NK:bridge_stone",
+    "CA:bridge-straight",
+    "NK:bridge_woodRound"
+   ],
+   "build": "Nehir karosu + köprü; taş/ahşap iki varyant",
+   "variants": 2,
+   "new": false
+  },
+  {
+   "cat": "tiles",
+   "id": "plateau_block",
+   "logic": "Yükselti hücresi (level 1), kule kurulur, menzil bonusu.",
+   "replaces": "tiles/plateau_grass_l1",
+   "parts": [
+    "NK:cliff_block_rock",
+    "NK:cliff_top_rock"
+   ],
+   "alt": [
+    "PF:block-grass",
+    "TD:tile-hill",
+    "NK:platform_grass"
+   ],
+   "build": "Kenar-duyarlı set: iç, kenar, dış köşe, iç köşe",
+   "variants": 4,
+   "new": false
+  },
+  {
+   "cat": "tiles",
+   "id": "plateau_edge_set",
+   "logic": "Plato kenar/köşe parçaları (yeni: düz blok yerine kenarı okunur yamaç).",
+   "replaces": "(yok, yeni)",
+   "parts": [
+    "NK:cliff_rock",
+    "NK:cliff_corner_rock",
+    "NK:cliff_cornerInner_rock",
+    "NK:cliff_half_rock"
+   ],
+   "alt": [
+    "NK:cliff_cornerLarge_rock",
+    "NK:hanging_moss"
+   ],
+   "build": "Maske ile seçilir; hanging_moss ara ara yamaçta",
+   "variants": 4,
+   "new": true
+  },
+  {
+   "cat": "tiles",
+   "id": "stairs",
+   "logic": "Platoya çıkış merdiveni.",
+   "replaces": "tiles/stairs_stone",
+   "parts": [
+    "NK:cliff_steps_rock",
+    "CA:stairs-stone"
+   ],
+   "alt": [
+    "NK:cliff_stepsCorner_rock",
+    "FT:stairsStone",
+    "MD:stairs"
+   ],
+   "build": "",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "tiles",
+   "id": "mountain",
+   "logic": "Geçilmez dağ kümesi (3-7 küme).",
+   "replaces": "props/deco_rock_mountain_a/b",
+   "parts": [
+    "NK:cliff_large_rock",
+    "TD:detail-rocks-large"
+   ],
+   "alt": [
+    "NK:rock_tallA",
+    "NK:rock_tallE",
+    "CA:rocks-large",
+    "NK:cliff_blockSlope_rock"
+   ],
+   "build": "Hücre başına büyük kaya + yanına 1-2 rock_tall; zirvede kar yok",
+   "variants": 3,
+   "new": false
+  },
+  {
+   "cat": "tiles",
+   "id": "waterfall",
+   "logic": "Nehrin plato kenarından düştüğü yer / apron kenarı (yaratıcı).",
+   "replaces": "(yok, yeni)",
+   "parts": [
+    "TD:tile-river-waterfall",
+    "NK:cliff_waterfall_rock"
+   ],
+   "alt": [
+    "NK:cliff_waterfallTop_rock"
+   ],
+   "build": "İsteğe bağlı",
+   "variants": 1,
+   "new": true
+  },
+  {
+   "cat": "tiles",
+   "id": "snow_biome",
+   "logic": "İkinci biyom (kampanya ileri haritaları, öneri).",
+   "replaces": "(yok, yeni)",
+   "parts": [
+    "TD:snow-tile",
+    "TD:snow-tile-straight",
+    "TD:snow-tile-river-straight",
+    "PF:block-snow"
+   ],
+   "alt": [
+    "HO:snow-pile",
+    "HO:tree-snow-a",
+    "TD:snow-detail-rocks"
+   ],
+   "build": "TD kar seti birebir aynı karo listesini kapsıyor",
+   "variants": 1,
+   "new": true
+  },
+  {
+   "cat": "decor",
+   "id": "tree",
+   "logic": "Orman + dağınık ağaç. Kullanıcı: kutu/küp ağaç, çam yok.",
+   "replaces": "props/deco_tree_box_*/cubes_*/round (x3 ton)",
+   "parts": [
+    "NK:tree_blocks",
+    "NK:tree_default",
+    "NK:tree_oak",
+    "NK:tree_fat"
+   ],
+   "alt": [
+    "NK:tree_blocks_dark",
+    "NK:tree_blocks_fall",
+    "NK:tree_default_dark",
+    "NK:tree_oak_fall",
+    "NK:tree_small",
+    "NK:tree_tall",
+    "NK:tree_plateau",
+    "NK:tree_simple"
+   ],
+   "build": "_dark = serin ton, _fall = sıcak ton (hazır!). Çam/koni yok",
+   "variants": 6,
+   "new": false
+  },
+  {
+   "cat": "decor",
+   "id": "forest_clump",
+   "logic": "Sık orman hücresi (tek mesh, performans).",
+   "replaces": "(ağaç dağılımı)",
+   "parts": [
+    "TD:tile-tree-quad",
+    "TD:tile-tree-double"
+   ],
+   "alt": [
+    "TD:tile-tree"
+   ],
+   "build": "Hazır grup karoları; ağaç modeli NK ile değiştirilebilir",
+   "variants": 2,
+   "new": true
+  },
+  {
+   "cat": "decor",
+   "id": "bush",
+   "logic": "Çalı (tek, küme, blok).",
+   "replaces": "props/deco_bush_*",
+   "parts": [
+    "NK:plant_bush",
+    "NK:plant_bushLarge",
+    "FT:hedge"
+   ],
+   "alt": [
+    "NK:plant_bushDetailed",
+    "NK:plant_bushSmall",
+    "FT:hedgeLarge",
+    "PF:hedge"
+   ],
+   "build": "FT:hedge = blok çalı",
+   "variants": 4,
+   "new": false
+  },
+  {
+   "cat": "decor",
+   "id": "grass_tuft",
+   "logic": "Çim tutamı (detay katmanı, yoğun).",
+   "replaces": "props/deco_grass_tiny, deco_grass_cube",
+   "parts": [
+    "NK:grass",
+    "NK:grass_large"
+   ],
+   "alt": [
+    "NK:grass_leafs",
+    "SV:grass",
+    "PI:grass-plant"
+   ],
+   "build": "",
+   "variants": 3,
+   "new": false
+  },
+  {
+   "cat": "decor",
+   "id": "flower",
+   "logic": "Çiçek yamaları (sarı/beyaz/kırmızı/mor).",
+   "replaces": "props/deco_flower_*",
+   "parts": [
+    "NK:flower_yellowA",
+    "NK:flower_redA",
+    "NK:flower_purpleA"
+   ],
+   "alt": [
+    "NK:flower_yellowB",
+    "NK:flower_yellowC",
+    "NK:flower_redB",
+    "NK:flower_purpleB",
+    "PF:flowers",
+    "PF:flowers-tall"
+   ],
+   "build": "",
+   "variants": 6,
+   "new": false
+  },
+  {
+   "cat": "decor",
+   "id": "clover",
+   "logic": "Yonca / yer yaprağı.",
+   "replaces": "props/deco_flower_clover_*",
+   "parts": [
+    "NK:plant_flatShort"
+   ],
+   "alt": [
+    "NK:lily_small"
+   ],
+   "build": "Yaratıcı: nilüfer yaprağı çimde yonca olur",
+   "variants": 2,
+   "new": false
+  },
+  {
+   "cat": "decor",
+   "id": "reeds",
+   "logic": "Nehir kıyısı sazlık.",
+   "replaces": "props/deco_reeds",
+   "parts": [
+    "NK:plant_flatTall",
+    "NK:grass_leafsLarge"
+   ],
+   "alt": [
+    "NK:crops_bambooStageA"
+   ],
+   "build": "Yaratıcı: bambu filizi = saz",
+   "variants": 2,
+   "new": false
+  },
+  {
+   "cat": "decor",
+   "id": "water_lily",
+   "logic": "Nehir üstü nilüfer (yeni).",
+   "replaces": "(yok, yeni)",
+   "parts": [
+    "NK:lily_large",
+    "NK:lily_small"
+   ],
+   "alt": [],
+   "build": "",
+   "variants": 2,
+   "new": true
+  },
+  {
+   "cat": "decor",
+   "id": "pebble",
+   "logic": "Çakıl / küçük taş (yol kenarı, POI çevresi).",
+   "replaces": "props/deco_stone_cube, deco_stone_pair",
+   "parts": [
+    "NK:stone_smallA",
+    "NK:stone_smallFlatA"
+   ],
+   "alt": [
+    "NK:rock_smallA",
+    "NK:rock_smallFlatB",
+    "PF:stones",
+    "MD:stones"
+   ],
+   "build": "",
+   "variants": 4,
+   "new": false
+  },
+  {
+   "cat": "decor",
+   "id": "rock",
+   "logic": "Orta kaya blokları.",
+   "replaces": "props/deco_rock_block_a/b/c",
+   "parts": [
+    "NK:rock_largeA",
+    "SV:rock-a"
+   ],
+   "alt": [
+    "NK:rock_largeC",
+    "SV:rock-b",
+    "SV:rock-c",
+    "PI:rocks-a",
+    "MD:rocks"
+   ],
+   "build": "",
+   "variants": 3,
+   "new": false
+  },
+  {
+   "cat": "decor",
+   "id": "boulder",
+   "logic": "Büyük tek kaya.",
+   "replaces": "props/deco_boulder_large",
+   "parts": [
+    "NK:rock_largeE",
+    "CA:rocks-large"
+   ],
+   "alt": [
+    "NK:stone_largeB"
+   ],
+   "build": "",
+   "variants": 2,
+   "new": false
+  },
+  {
+   "cat": "decor",
+   "id": "outcrop",
+   "logic": "Kaya çıkıntısı / sivri kaya.",
+   "replaces": "props/deco_rock_outcrop",
+   "parts": [
+    "NK:rock_tallB",
+    "NK:rock_tallF"
+   ],
+   "alt": [
+    "NK:cliff_blockHalf_rock"
+   ],
+   "build": "",
+   "variants": 2,
+   "new": false
+  },
+  {
+   "cat": "decor",
+   "id": "log",
+   "logic": "Kütük / devrik ağaç.",
+   "replaces": "props/deco_log_short",
+   "parts": [
+    "NK:log",
+    "NK:log_large"
+   ],
+   "alt": [
+    "SV:tree-log",
+    "GY:trunk-long",
+    "NK:log_stack"
+   ],
+   "build": "",
+   "variants": 3,
+   "new": false
+  },
+  {
+   "cat": "decor",
+   "id": "stump",
+   "logic": "Kesik ağaç (yeni, orman kenarı).",
+   "replaces": "(yok, yeni)",
+   "parts": [
+    "NK:stump_round",
+    "NK:stump_old"
+   ],
+   "alt": [
+    "NK:stump_squareDetailed",
+    "SV:tree-trunk"
+   ],
+   "build": "",
+   "variants": 2,
+   "new": true
+  },
+  {
+   "cat": "decor",
+   "id": "mushroom",
+   "logic": "Mantar kümesi (orman içi, yeni).",
+   "replaces": "(yok, yeni)",
+   "parts": [
+    "NK:mushroom_redGroup",
+    "NK:mushroom_tanGroup"
+   ],
+   "alt": [
+    "NK:mushroom_redTall"
+   ],
+   "build": "",
+   "variants": 2,
+   "new": true
+  },
+  {
+   "cat": "decor",
+   "id": "crate_barrel",
+   "logic": "Sandık/fıçı (POI süsü).",
+   "replaces": "props/deco_crate",
+   "parts": [
+    "SV:box",
+    "SV:barrel"
+   ],
+   "alt": [
+    "RM:detail_crate",
+    "PI:crate",
+    "MD:barrel",
+    "SV:box-large"
+   ],
+   "build": "",
+   "variants": 3,
+   "new": false
+  },
+  {
+   "cat": "decor",
+   "id": "fence",
+   "logic": "Çit parçası.",
+   "replaces": "props/deco_fence",
+   "parts": [
+    "NK:fence_simple",
+    "NK:fence_planks"
+   ],
+   "alt": [
+    "SV:fence",
+    "GY:fence-damaged",
+    "NK:fence_corner"
+   ],
+   "build": "",
+   "variants": 2,
+   "new": false
+  },
+  {
+   "cat": "decor",
+   "id": "marker_sign",
+   "logic": "Ahşap işaret / tabela.",
+   "replaces": "props/deco_wood_marker",
+   "parts": [
+    "SV:signpost-single",
+    "NK:sign"
+   ],
+   "alt": [
+    "SV:signpost",
+    "PF:sign"
+   ],
+   "build": "",
+   "variants": 2,
+   "new": false
+  },
+  {
+   "cat": "decor",
+   "id": "ruins",
+   "logic": "Eski kalıntı (yeni: haritaya hikaye; rün temasına uygun).",
+   "replaces": "(yok, yeni)",
+   "parts": [
+    "NK:statue_columnDamaged",
+    "NK:statue_block",
+    "GY:gravestone-broken"
+   ],
+   "alt": [
+    "NK:statue_head",
+    "MA:column-damaged",
+    "RM:column_damaged",
+    "GY:pillar-small",
+    "NK:statue_obelisk"
+   ],
+   "build": "",
+   "variants": 4,
+   "new": true
+  },
+  {
+   "cat": "decor",
+   "id": "mana_crystal",
+   "logic": "Mana kristali kümesi (yeni: mana/taş ekonomisine görsel ipucu).",
+   "replaces": "(yok, yeni)",
+   "parts": [
+    "TD:detail-crystal",
+    "TD:detail-crystal-large"
+   ],
+   "alt": [
+    "SP:rock_crystals",
+    "SP:rock_crystalsLargeA"
+   ],
+   "build": "Kristal rengi colormap'ten mor/mavi",
+   "variants": 2,
+   "new": true
+  },
+  {
+   "cat": "decor",
+   "id": "dirt_patch",
+   "logic": "Toprak yaması (çimi kırar).",
+   "replaces": "(yok, yeni)",
+   "parts": [
+    "TD:detail-dirt",
+    "TD:detail-dirt-large"
+   ],
+   "alt": [
+    "SV:patch-grass-large"
+   ],
+   "build": "",
+   "variants": 2,
+   "new": true
+  },
+  {
+   "cat": "decor",
+   "id": "farm_patch",
+   "logic": "Kabile yanında tarla (yeni).",
+   "replaces": "(yok, yeni)",
+   "parts": [
+    "NK:crops_wheatStageB",
+    "NK:crops_dirtRow"
+   ],
+   "alt": [
+    "NK:crops_cornStageC",
+    "NK:crop_pumpkin",
+    "GY:pumpkin"
+   ],
+   "build": "",
+   "variants": 2,
+   "new": true
+  },
+  {
+   "cat": "decor",
+   "id": "debris",
+   "logic": "Yıkıntı: kamp yıkılınca / savaş izi.",
+   "replaces": "(camp_collapse efekti)",
+   "parts": [
+    "GY:debris-wood",
+    "GY:debris"
+   ],
+   "alt": [
+    "CA:siege-catapult-demolished",
+    "GY:gravestone-debris"
+   ],
+   "build": "",
+   "variants": 2,
+   "new": true
+  },
+  {
+   "cat": "structures",
+   "id": "castle",
+   "logic": "Oyuncunun kalesi: HP barı, dalga hedefi, kale tezgâhı.",
+   "replaces": "props/v2/castle2(+idle), units/castle",
+   "parts": [
+    "CA:tower-square-base",
+    "CA:tower-square-mid-windows",
+    "CA:tower-square-top-roof-high",
+    "CA:wall",
+    "CA:wall-corner",
+    "CA:gate",
+    "CA:flag-banner-long"
+   ],
+   "alt": [
+    "CA:tower-hexagon-base",
+    "CA:tower-hexagon-roof",
+    "HX:building-castle",
+    "CA:flag-wide"
+   ],
+   "build": "Merkez kule + 4 köşe kule + kısa duvarlar + yol tarafında kapı; idle: sallanan bayraklar",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "structures",
+   "id": "castle_damage",
+   "logic": "Kale HP aşamaları (yeni: %66/%33'te hasar).",
+   "replaces": "(yok, yeni)",
+   "parts": [
+    "FT:wallBroken",
+    "GY:debris"
+   ],
+   "alt": [
+    "CA:siege-ram-demolished"
+   ],
+   "build": "Kale parçalarına kırık duvar + yıkıntı eklenir",
+   "variants": 2,
+   "new": true
+  },
+  {
+   "cat": "structures",
+   "id": "runestone",
+   "logic": "POI 1x1: rün taşı (ödül/keşif).",
+   "replaces": "props/v2/runestone2(+idle)",
+   "parts": [
+    "NK:statue_obelisk",
+    "NK:stone_smallFlatA"
+   ],
+   "alt": [
+    "GY:pillar-obelisk",
+    "NK:statue_block"
+   ],
+   "build": "Obelisk + ön yüzde rün glifi (2D Rune Pack) + idle: süzülen küçük kristal (TD:detail-crystal)",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "structures",
+   "id": "altar",
+   "logic": "POI 2x2: sunak (lütuf/lanet kararı).",
+   "replaces": "props/v2/altar2(+idle), poi_altar_pillar_a/b",
+   "parts": [
+    "GY:altar-stone",
+    "GY:pillar-small",
+    "GY:candle-multiple"
+   ],
+   "alt": [
+    "NK:statue_ring",
+    "GY:fire-basket",
+    "GY:altar-wood"
+   ],
+   "build": "Taş sunak + 2 sütun + mumlar; idle: sunak üstünde dönen halka (NK:statue_ring)",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "structures",
+   "id": "cave",
+   "logic": "POI 2x2: mağara (zindan/ödül).",
+   "replaces": "props/v2/cave2(+idle)",
+   "parts": [
+    "NK:cliff_blockCave_rock"
+   ],
+   "alt": [
+    "NK:cliff_cave_rock",
+    "GY:crypt-small-entrance",
+    "MD:gate",
+    "MD:wood-support"
+   ],
+   "build": "Kaya blok ağzı + girişte MD:wood-support kirişi; idle: ağızda nefes alan ışık",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "structures",
+   "id": "caravan",
+   "logic": "POI 2x1: kervan (ticaret).",
+   "replaces": "props/v2/caravan3, poi_caravan_wagon/cargo",
+   "parts": [
+    "FT:cartHigh",
+    "PR:animal-horse",
+    "SV:box",
+    "SV:barrel"
+   ],
+   "alt": [
+    "FT:cart",
+    "SV:bedroll-packed",
+    "PI:crate-bottles"
+   ],
+   "build": "Yaratıcı: prototip at arabayı çeker; yük = sandık+fıçı",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "structures",
+   "id": "tribe",
+   "logic": "POI 2x2: kabile (asker/katılım).",
+   "replaces": "props/v2/tribe3(+idle), poi_tribe_yurt/totem",
+   "parts": [
+    "SV:tent-canvas",
+    "NK:campfire_logs",
+    "NK:statue_head"
+   ],
+   "alt": [
+    "NK:tent_detailedClosed",
+    "PI:flag-pennant",
+    "SV:campfire-stand"
+   ],
+   "build": "Çadır + ateş + totem (NK:statue_head üst üste = totem, yaratıcı); idle: ateş",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "structures",
+   "id": "seraph_standard",
+   "logic": "Seraph sancağı (structures 'seraph').",
+   "replaces": "props/poi_seraph_standard",
+   "parts": [
+    "MK:banner-hanging-high",
+    "CA:flag-banner-long"
+   ],
+   "alt": [
+    "FT:bannerRed",
+    "MA:banner"
+   ],
+   "build": "",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "structures",
+   "id": "camp_gate",
+   "logic": "Düşman kampı kapısı (yol üstünde; şampiyon ölünce yıkılır).",
+   "replaces": "props/v2/camp4_gate",
+   "parts": [
+    "CA:wall-narrow-gate",
+    "SV:fence-fortified"
+   ],
+   "alt": [
+    "MD:gate",
+    "CA:metal-gate",
+    "SV:fence-doorway"
+   ],
+   "build": "",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "structures",
+   "id": "camp_wall",
+   "logic": "Kamp çiti/palisat.",
+   "replaces": "props/v2/camp4_wall",
+   "parts": [
+    "SV:fence-fortified"
+   ],
+   "alt": [
+    "CA:wall-narrow-wood-fence",
+    "CA:wall-narrow-wood"
+   ],
+   "build": "",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "structures",
+   "id": "camp_barricade",
+   "logic": "Kamp barikatı.",
+   "replaces": "props/v2/camp4_barricade",
+   "parts": [
+    "GY:debris-wood",
+    "SV:fence-fortified"
+   ],
+   "alt": [
+    "CA:siege-ram",
+    "SV:resource-planks"
+   ],
+   "build": "Yaratıcı: koçbaşı barikat olarak",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "structures",
+   "id": "camp_tower",
+   "logic": "Kamp gözcü kulesi.",
+   "replaces": "props/v2/camp4_tower",
+   "parts": [
+    "PI:tower-watch"
+   ],
+   "alt": [
+    "TD:wood-structure-high",
+    "SV:structure"
+   ],
+   "build": "",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "structures",
+   "id": "camp_tent",
+   "logic": "Kamp çadırları (büyük/küçük).",
+   "replaces": "props/v2/camp4_tent_big/small",
+   "parts": [
+    "SV:tent",
+    "SV:tent-canvas-half"
+   ],
+   "alt": [
+    "NK:tent_detailedOpen",
+    "NK:tent_smallOpen"
+   ],
+   "build": "",
+   "variants": 2,
+   "new": false
+  },
+  {
+   "cat": "structures",
+   "id": "camp_fire",
+   "logic": "Kamp ateşi (+idle alev).",
+   "replaces": "props/v2/camp4_fire(+idle)",
+   "parts": [
+    "SV:campfire-pit"
+   ],
+   "alt": [
+    "NK:campfire_stones",
+    "GY:fire-basket"
+   ],
+   "build": "",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "structures",
+   "id": "camp_siege",
+   "logic": "Kamp süsü: kuşatma makineleri (yeni; kamp tehdidi okunur).",
+   "replaces": "(yok, yeni)",
+   "parts": [
+    "CA:siege-catapult",
+    "CA:siege-ballista"
+   ],
+   "alt": [
+    "CA:siege-trebuchet",
+    "CA:siege-tower"
+   ],
+   "build": "Kamp yıkılınca *-demolished sürümü",
+   "variants": 2,
+   "new": true
+  },
+  {
+   "cat": "structures",
+   "id": "camp_flag",
+   "logic": "Kamp/şampiyon sancağı (yeni).",
+   "replaces": "(yok, yeni)",
+   "parts": [
+    "PI:flag-pirate-high"
+   ],
+   "alt": [
+    "CA:flag-pennant",
+    "PI:flag-pirate"
+   ],
+   "build": "Yaratıcı: korsan bayrağı = düşman bayrağı (colormap ile renk)",
+   "variants": 1,
+   "new": true
+  },
+  {
+   "cat": "structures",
+   "id": "stall_base",
+   "logic": "Tüccar tezgâhı ortak gövdesi.",
+   "replaces": "props/v2/stall_*",
+   "parts": [
+    "FT:stall",
+    "FT:stallStool"
+   ],
+   "alt": [
+    "FT:stallRed",
+    "FT:stallGreen",
+    "FT:stallBench"
+   ],
+   "build": "Her tüccar = tezgâh + kendi malları + satıcı figürü",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "structures",
+   "id": "stall_castle",
+   "logic": "Kale tezgâhı (castle_shelf: ortak gövde satışı).",
+   "replaces": "props/v2/stall_castle",
+   "parts": [
+    "FT:stallRed",
+    "CA:flag"
+   ],
+   "alt": [
+    "TD:tower-round-build-a"
+   ],
+   "build": "",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "structures",
+   "id": "stall_rune_trader",
+   "logic": "Rün tüccarı.",
+   "replaces": "props/v2/stall_rune_trader",
+   "parts": [
+    "FT:stallGreen",
+    "TD:detail-crystal",
+    "GY:candle"
+   ],
+   "alt": [
+    "SP:rock_crystals"
+   ],
+   "build": "",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "structures",
+   "id": "stall_tower_architect",
+   "logic": "Kule mimarı (gövde satar).",
+   "replaces": "props/v2/stall_tower_architect",
+   "parts": [
+    "FT:stall",
+    "TD:tower-round-build-c",
+    "SV:workbench"
+   ],
+   "alt": [
+    "SV:workbench-anvil",
+    "SV:tool-hammer"
+   ],
+   "build": "Yaratıcı: yarım kule iskeleti tezgâh yanında",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "structures",
+   "id": "stall_relic_dealer",
+   "logic": "Kalıntı tüccarı (eserler).",
+   "replaces": "props/v2/stall_relic_dealer",
+   "parts": [
+    "FT:stall",
+    "GY:urn",
+    "GY:detail-chalice"
+   ],
+   "alt": [
+    "PF:jewel",
+    "MA:trophy",
+    "PI:chest"
+   ],
+   "build": "",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "structures",
+   "id": "stall_gambler",
+   "logic": "Kumarbaz (zar + paket bahsi).",
+   "replaces": "props/v2/stall_gambler",
+   "parts": [
+    "FT:stallRed",
+    "PI:chest",
+    "PF:coin-gold"
+   ],
+   "alt": [
+    "MD:coin",
+    "HO:present-a-cube"
+   ],
+   "build": "Yaratıcı: hediye kutusu = sürpriz paket",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "structures",
+   "id": "merchant_npc",
+   "logic": "Tezgâh başında satıcı figürü (yeni, idle animasyonlu).",
+   "replaces": "(yok, yeni)",
+   "parts": [
+    "MC:character-male-c",
+    "MC:character-female-b"
+   ],
+   "alt": [
+    "MC:character-male-e",
+    "MC:character-female-e"
+   ],
+   "build": "Animasyonlu rig: idle/interact",
+   "variants": 4,
+   "new": true
+  },
+  {
+   "cat": "towers",
+   "id": "hunter",
+   "logic": "Odak: aynı hedefe art arda vuruş güçlenir.",
+   "replaces": "units/bodies/hunter_g1-5 (+idle)",
+   "parts": [
+    "TD:tower-round-bottom-a",
+    "TD:tower-round-middle-a",
+    "TD:tower-round-top-a",
+    "TD:weapon-ballista"
+   ],
+   "alt": [
+    "CA:siege-ballista"
+   ],
+   "build": "Uzun yuvarlak kule + tepede dönen balista (idle: nişan alır)",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "towers",
+   "id": "ricochet",
+   "logic": "Sekme: her atış yeni hedeflere sıçrar.",
+   "replaces": "units/bodies/ricochet_g1-5 (+idle)",
+   "parts": [
+    "TD:tower-square-bottom-b",
+    "TD:tower-square-middle-b",
+    "TD:weapon-cannon",
+    "MK:bump-a"
+   ],
+   "alt": [
+    "PI:cannon"
+   ],
+   "build": "Kare kule + top; 4 yanda tampon (MK:bump) — sekmeyi anlatır",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "towers",
+   "id": "prism",
+   "logic": "Prizma: atış hedefler arasında bölünür.",
+   "replaces": "units/bodies/prism_g1-5 (+idle)",
+   "parts": [
+    "TD:tower-round-bottom-c",
+    "TD:tower-round-crystals",
+    "SP:rock_crystalsLargeA"
+   ],
+   "alt": [
+    "TD:detail-crystal-large"
+   ],
+   "build": "Kristal taç; idle: dönen kristal",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "towers",
+   "id": "bell",
+   "logic": "Çan: her N. atış yankılanır.",
+   "replaces": "units/bodies/bell_g1-5 (+idle)",
+   "parts": [
+    "CA:tower-hexagon-base",
+    "CA:tower-hexagon-top-wood",
+    "GY:lantern-glass"
+   ],
+   "alt": [
+    "FT:pillarWood",
+    "MD:wood-structure"
+   ],
+   "build": "Altıgen kule, açık ahşap tepe; içte sallanan çan (fener gövdesi çan olur, yaratıcı)",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "towers",
+   "id": "piercer",
+   "logic": "Delici: hizalı hedefleri deler.",
+   "replaces": "units/bodies/piercer_g1-5 (+idle)",
+   "parts": [
+    "TD:tower-square-bottom-a",
+    "TD:tower-square-middle-c",
+    "MA:weapon-spear"
+   ],
+   "alt": [
+    "TD:weapon-ammo-arrow"
+   ],
+   "build": "Kare kule + dört yana uzanan mızraklar",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "towers",
+   "id": "marker",
+   "logic": "İşaretçi: işaretli hedef tüm kulelerden fazla hasar alır.",
+   "replaces": "units/bodies/marker_g1-5 (+idle)",
+   "parts": [
+    "CA:tower-square-base",
+    "CA:tower-square-mid-open",
+    "GY:lantern-candle"
+   ],
+   "alt": [
+    "GY:lightpost-single"
+   ],
+   "build": "Açık kafes katında büyük fener (işaret ışığı)",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "towers",
+   "id": "resonance",
+   "logic": "Rezonans: yakındaki kuleler hızlanır.",
+   "replaces": "units/bodies/resonance_g1-5 (+idle)",
+   "parts": [
+    "TD:tower-round-bottom-b",
+    "MK:support-four-middle",
+    "NK:statue_ring"
+   ],
+   "alt": [
+    "MK:fan-four"
+   ],
+   "build": "Sütun + iki dönen halka (NK:statue_ring)",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "towers",
+   "id": "harvest",
+   "logic": "Hasat: menzilde ölen düşman ölüm dalgası saçar.",
+   "replaces": "units/bodies/harvest_g1-5 (+idle)",
+   "parts": [
+    "CA:tower-base",
+    "FD:pot-stew",
+    "GY:candle-multiple"
+   ],
+   "alt": [
+    "NK:pot_large",
+    "GY:urn"
+   ],
+   "build": "Alçak taş taban + kaynayan kazan (yaratıcı: yemek kazanı)",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "towers",
+   "id": "trapper",
+   "logic": "Tuzakçı: yol karolarına tuzak kurar.",
+   "replaces": "units/bodies/trapper_g1-5 (+idle)",
+   "parts": [
+    "TD:wood-structure",
+    "MD:trap",
+    "PF:trap-spikes"
+   ],
+   "alt": [
+    "PF:spike-block",
+    "TD:wood-structure-part"
+   ],
+   "build": "Ahşap iskele + diken çenesi; tuzak modeli yolda da kullanılır",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "towers",
+   "id": "sentinel",
+   "logic": "Nöbetçi: düşman kaleye yaklaştıkça hasar artar.",
+   "replaces": "units/bodies/sentinel_g1-5 (+idle)",
+   "parts": [
+    "CA:tower-square-base-border",
+    "CA:tower-square-mid",
+    "CA:tower-square-top"
+   ],
+   "alt": [
+    "RM:battlement",
+    "RM:tower_top"
+   ],
+   "build": "Kısa, kalın burç; mazgallı tepe",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "towers",
+   "id": "rhythm",
+   "logic": "Ritim: her 4. atış çarpan.",
+   "replaces": "units/bodies/rhythm_g1-5 (+idle)",
+   "parts": [
+    "PI:tower-base",
+    "PI:tower-middle",
+    "TD:weapon-catapult"
+   ],
+   "alt": [
+    "CA:siege-catapult"
+   ],
+   "build": "Mancınık başlı kule; idle: kol yaylanır",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "towers",
+   "id": "current",
+   "logic": "Akıntı: vurduğu karoda kısa yavaşlatma.",
+   "replaces": "units/bodies/current_g1-5 (+idle)",
+   "parts": [
+    "FT:fountainRound",
+    "FT:fountainCenter",
+    "TD:tower-round-middle-c"
+   ],
+   "alt": [
+    "FT:fountainRoundDetail"
+   ],
+   "build": "Yaratıcı: çeşme kademeleri = su kulesi",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "towers",
+   "id": "disruptor",
+   "logic": "Bozucu: iyileşmeyi keser, zırhı kırar.",
+   "replaces": "units/bodies/disruptor_g1-5 (+idle)",
+   "parts": [
+    "TD:tower-square-bottom-c",
+    "NK:statue_obelisk",
+    "SP:machine_wireless"
+   ],
+   "alt": [
+    "GY:pillar-obelisk"
+   ],
+   "build": "Kırık/süzülen obelisk parçaları; idle: parçalar ayrı döner",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "towers",
+   "id": "executioner",
+   "logic": "Cellat: %40 HP altı hedefe güçlü.",
+   "replaces": "units/bodies/executioner_g1-5 (+idle)",
+   "parts": [
+    "CA:tower-square-base",
+    "CA:tower-square-mid-door",
+    "TD:weapon-turret"
+   ],
+   "alt": [
+    "MA:weapon-sword",
+    "SV:tool-axe-upgraded"
+   ],
+   "build": "Ağır kare kule + tepede kılıç/balta bıçakları",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "towers",
+   "id": "support_core",
+   "logic": "Destek (daire r1.6, sürekli).",
+   "replaces": "units/bodies/support_core_g1-5 (+idle)",
+   "parts": [
+    "TD:tower-round-base",
+    "TD:detail-crystal-large"
+   ],
+   "alt": [
+    "NK:pot_large"
+   ],
+   "build": "Alçak taş beşik + çekirdek kristal",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "towers",
+   "id": "support_horizon",
+   "logic": "Destek (daire r4.0): geniş alan.",
+   "replaces": "units/bodies/support_horizon_g1-5 (+idle)",
+   "parts": [
+    "NK:platform_stone",
+    "SP:satelliteDish_large"
+   ],
+   "alt": [
+    "SP:satelliteDish"
+   ],
+   "build": "Çok geniş alçak disk + çanak (yaratıcı: uydu çanağı = ufuk)",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "towers",
+   "id": "support_director",
+   "logic": "Destek (koni r3.5): yöne bakar.",
+   "replaces": "units/bodies/support_director_g1-5 (+idle)",
+   "parts": [
+    "CA:tower-base",
+    "SP:satelliteDish_detailed"
+   ],
+   "alt": [
+    "TD:weapon-turret"
+   ],
+   "build": "Dönen yönlendirici çanak (idle: koni yönü)",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "towers",
+   "id": "support_pulse",
+   "logic": "Destek (daire r2.5, nabız saati).",
+   "replaces": "units/bodies/support_pulse_g1-5 (+idle)",
+   "parts": [
+    "NK:statue_ring",
+    "NK:platform_stone"
+   ],
+   "alt": [
+    "MK:support-color-four-bottom"
+   ],
+   "build": "İç içe halkalar; idle: halka yükselip iner",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "towers",
+   "id": "support_resonator",
+   "logic": "Destek (saldıran alanı, link r3).",
+   "replaces": "units/bodies/support_resonator_g1-5 (+idle)",
+   "parts": [
+    "GY:pillar-square",
+    "SP:machine_wireless"
+   ],
+   "alt": [
+    "SP:machine_wirelessCable"
+   ],
+   "build": "İki kalın sütun + anten",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "towers",
+   "id": "support_annulus",
+   "logic": "Destek (halka r1.5-3.2).",
+   "replaces": "units/bodies/support_annulus_g1-5 (+idle)",
+   "parts": [
+    "NK:statue_ring",
+    "GY:border-pillar"
+   ],
+   "alt": [
+    "GY:iron-fence-border-curve"
+   ],
+   "build": "Geniş halka mühür + çevre dikmeleri",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "towers",
+   "id": "support_twins",
+   "logic": "Destek (daire r3.5): ikiz.",
+   "replaces": "units/bodies/support_twins_g1-5 (+idle)",
+   "parts": [
+    "GY:pillar-large",
+    "GY:lantern-glass"
+   ],
+   "alt": [
+    "GY:lightpost-double"
+   ],
+   "build": "Birebir iki aynı kütle",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "towers",
+   "id": "support_accumulator",
+   "logic": "Destek (daire r2.5, birikim saati).",
+   "replaces": "units/bodies/support_accumulator_g1-5 (+idle)",
+   "parts": [
+    "SP:machine_generator",
+    "SP:barrels"
+   ],
+   "alt": [
+    "SP:machine_generatorLarge"
+   ],
+   "build": "Pil/jeneratör (yaratıcı: uzay jeneratörü = mana aküsü)",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "towers",
+   "id": "support_crossing",
+   "logic": "Destek (çakışma, en az 2).",
+   "replaces": "units/bodies/support_crossing_g1-5 (+idle)",
+   "parts": [
+    "FT:fountainCornerInnerSquare",
+    "NK:path_stoneCircle"
+   ],
+   "alt": [
+    "MK:cross"
+   ],
+   "build": "Artı biçimli alçak taban",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "towers",
+   "id": "support_tracker",
+   "logic": "Destek (daire r4.0): izleyici.",
+   "replaces": "units/bodies/support_tracker_g1-5 (+idle)",
+   "parts": [
+    "TD:tower-round-base",
+    "SP:satelliteDish"
+   ],
+   "alt": [
+    "SP:turret_single"
+   ],
+   "build": "Dönen büyük göz/çanak",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "towers",
+   "id": "support_weaver",
+   "logic": "Destek (graf, 4 bağ).",
+   "replaces": "units/bodies/support_weaver_g1-5 (+idle)",
+   "parts": [
+    "GY:lightpost-all",
+    "NK:statue_column"
+   ],
+   "alt": [
+    "MK:support-four-top"
+   ],
+   "build": "Dört kollu direk: bağ uçları",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "towers",
+   "id": "support_sacrifice",
+   "logic": "Destek (daire r3): kurban taşı.",
+   "replaces": "units/bodies/support_sacrifice_g1-5 (+idle)",
+   "parts": [
+    "GY:altar-stone",
+    "NK:statue_block"
+   ],
+   "alt": [
+    "GY:altar-wood"
+   ],
+   "build": "Basamaklı sunak monoliti",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "towers",
+   "id": "support_threshold",
+   "logic": "Destek (daire r2.8, eşik saati).",
+   "replaces": "units/bodies/support_threshold_g1-5 (+idle)",
+   "parts": [
+    "CA:tower-square-arch",
+    "FT:wallArch"
+   ],
+   "alt": [
+    "MD:gate"
+   ],
+   "build": "Alçak geniş dört yönlü kapı",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "towers",
+   "id": "support_constellation",
+   "logic": "Destek (üçgen, partner r6).",
+   "replaces": "units/bodies/support_constellation_g1-5 (+idle)",
+   "parts": [
+    "NK:statue_obelisk",
+    "TD:detail-crystal"
+   ],
+   "alt": [
+    "SP:rock_crystals"
+   ],
+   "build": "Üç süzülen yıldız kristali (idle: yörünge)",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "towers",
+   "id": "grade_kit",
+   "logic": "Ortak derece seti (kullanıcı kararı: derece silueti değiştirmez, her kulede aynı süs).",
+   "replaces": "forge KIT (G2-G5)",
+   "parts": [
+    "NK:stone_smallFlatA",
+    "TD:detail-crystal",
+    "GY:candle",
+    "MA:trophy"
+   ],
+   "alt": [
+    "CA:rocks-small",
+    "GY:lantern-candle",
+    "NK:statue_ring",
+    "PF:jewel"
+   ],
+   "build": "G2: yerde 4 taş · G3: köşegende süzülen 4 kristal · G4: 8 mum/taş halkası · G5: altın taç (trophy/jewel)",
+   "variants": 4,
+   "new": false
+  },
+  {
+   "cat": "towers",
+   "id": "tower_build_anim",
+   "logic": "Kule kurulum aşaması (yeni: yerleştirince inşaat iskeleti).",
+   "replaces": "(yok, yeni)",
+   "parts": [
+    "TD:tower-round-build-a",
+    "TD:tower-round-build-c",
+    "TD:tower-round-build-f"
+   ],
+   "alt": [
+    "TD:tower-square-build-a"
+   ],
+   "build": "Kenney a→f inşaat sırası hazır",
+   "variants": 1,
+   "new": true
+  },
+  {
+   "cat": "towers",
+   "id": "tower_neutral",
+   "logic": "Nötr/gövdesiz kule (rün yuvası).",
+   "replaces": "units/tower",
+   "parts": [
+    "TD:tower-round-base",
+    "TD:tower-round-bottom-a"
+   ],
+   "alt": [],
+   "build": "",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "towers",
+   "id": "projectiles",
+   "logic": "Mermi modelleri (şu an VFX; isteğe bağlı).",
+   "replaces": "(vfx)",
+   "parts": [
+    "TD:weapon-ammo-arrow",
+    "TD:weapon-ammo-cannonball",
+    "TD:weapon-ammo-boulder"
+   ],
+   "alt": [
+    "PI:cannon-ball"
+   ],
+   "build": "",
+   "variants": 3,
+   "new": true
+  },
+  {
+   "cat": "enemies",
+   "id": "enemy_normal",
+   "logic": "Normal: hp 1.15, hız 1.0, zırh 0.12.",
+   "replaces": "units/enemy_normal",
+   "parts": [
+    "GY:character-skeleton"
+   ],
+   "alt": [
+    "GY:character-zombie"
+   ],
+   "build": "Animasyon: walk, die",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "enemies",
+   "id": "enemy_fast",
+   "logic": "Hızlı: hız 2.1, düşük hp.",
+   "replaces": "units/enemy_fast",
+   "parts": [
+    "GY:character-ghost"
+   ],
+   "alt": [
+    "PR:animal-dog"
+   ],
+   "build": "Animasyon: sprint; hayalet süzülür",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "enemies",
+   "id": "enemy_brute",
+   "logic": "Kaba: hp 2.6, zırh 0.4, yavaş.",
+   "replaces": "units/enemy_brute",
+   "parts": [
+    "MD:character-orc"
+   ],
+   "alt": [
+    "PR:animal-bison"
+   ],
+   "build": "x1.4 ölçek; elde MA:weapon-sword (holding-right)",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "enemies",
+   "id": "enemy_shielded",
+   "logic": "Kalkanlı.",
+   "replaces": "units/enemy_shielded",
+   "parts": [
+    "MA:character-soldier",
+    "PR:weapon-shield"
+   ],
+   "alt": [],
+   "build": "Kalkan sol ele (holding-left)",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "enemies",
+   "id": "enemy_mage",
+   "logic": "Büyücü.",
+   "replaces": "units/enemy_mage",
+   "parts": [
+    "GY:character-vampire",
+    "GY:lantern-candle"
+   ],
+   "alt": [
+    "MD:character-human"
+   ],
+   "build": "Pelerinli figür + elde fener/mum (asa yok → fener)",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "enemies",
+   "id": "enemy_support",
+   "logic": "Destekçi: periyodik iyileştirir/zırh verir (r2.5).",
+   "replaces": "units/enemy_support",
+   "parts": [
+    "GY:character-digger"
+   ],
+   "alt": [
+    "MC:character-female-d"
+   ],
+   "build": "Yaratıcı: mezarcı = ölüleri kaldıran şifacı; idle: interact",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "enemies",
+   "id": "enemy_boss",
+   "logic": "Boss: hp 12, zırh 0.25.",
+   "replaces": "units/enemy_boss",
+   "parts": [
+    "GY:character-zombie",
+    "MA:trophy"
+   ],
+   "alt": [
+    "GY:character-vampire"
+   ],
+   "build": "x2.2 ölçek + kafada trophy taç (yaratıcı); kampın şampiyonu da aynı model + sancak",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "enemies",
+   "id": "enemy_camp_champion",
+   "logic": "Kamp şampiyonu (ölmeden kamp yıkılmaz).",
+   "replaces": "(boss/brute ölçekli)",
+   "parts": [
+    "MD:character-orc",
+    "PI:flag-pirate-pennant"
+   ],
+   "alt": [],
+   "build": "Sırtta sancak",
+   "variants": 1,
+   "new": true
+  },
+  {
+   "cat": "enemies",
+   "id": "enemy_flyer_ufo",
+   "logic": "İsteğe bağlı: uçan düşman ailesi (gelecek).",
+   "replaces": "(yok)",
+   "parts": [
+    "TD:enemy-ufo-a"
+   ],
+   "alt": [
+    "TD:enemy-ufo-b",
+    "TD:enemy-ufo-beam"
+   ],
+   "build": "Tema uyumsuz (bilimkurgu) → yalnız ileride",
+   "variants": 1,
+   "new": true
+  },
+  {
+   "cat": "enemies",
+   "id": "summon_golem",
+   "logic": "Golem çağırma (taş rün).",
+   "replaces": "summons/golem",
+   "parts": [
+    "MD:character-orc"
+   ],
+   "alt": [
+    "NK:rock_largeD"
+   ],
+   "build": "Yaratıcı: ork rig'i colormap ile taş griye boyanır → yürüyen golem",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "enemies",
+   "id": "summon_bug",
+   "logic": "Böcek (kovan rün).",
+   "replaces": "summons/bug",
+   "parts": [
+    "FD:beet"
+   ],
+   "alt": [
+    "PF:bomb"
+   ],
+   "build": "Kenney'de böcek yok → küçük özel model ya da yaratıcı ikame",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "enemies",
+   "id": "summon_hive",
+   "logic": "Kovan.",
+   "replaces": "summons/hive",
+   "parts": [
+    "FD:honey",
+    "SV:barrel"
+   ],
+   "alt": [
+    "NK:pot_small"
+   ],
+   "build": "Yaratıcı: bal kavanozu = kovan",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "enemies",
+   "id": "summon_meteor",
+   "logic": "Meteor kayası.",
+   "replaces": "summons/meteor_rock(_v2)",
+   "parts": [
+    "SP:meteor_detailed"
+   ],
+   "alt": [
+    "SP:meteor"
+   ],
+   "build": "",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "enemies",
+   "id": "summon_lava_blob",
+   "logic": "Lav damlası (zıplar).",
+   "replaces": "summons/lava_blob",
+   "parts": [
+    "SP:meteor_half"
+   ],
+   "alt": [
+    "FD:pudding"
+   ],
+   "build": "Kırmızı-turuncu colormap",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "enemies",
+   "id": "summon_volcano",
+   "logic": "Yanardağ.",
+   "replaces": "summons/volcano",
+   "parts": [
+    "NK:rock_tallJ",
+    "NK:campfire_stones"
+   ],
+   "alt": [
+    "HX:stone-mountain"
+   ],
+   "build": "",
+   "variants": 1,
+   "new": false
+  },
+  {
+   "cat": "other",
+   "id": "rune_cube",
+   "logic": "14 rün x 5 derece (kullanıcı: aynı küp + renk + kalın ikon).",
+   "replaces": "runes/<rune>_g1-5",
+   "parts": [
+    "PR:shape-cube-rounded"
+   ],
+   "alt": [
+    "PR:figurine-cube"
+   ],
+   "build": "Küp + 2D 'Rune Pack' glifi; derece = boncuk",
+   "variants": 70,
+   "new": false
+  },
+  {
+   "cat": "other",
+   "id": "placement_select",
+   "logic": "Kule yerleştirme seçimi (çizgi ızgarası yok).",
+   "replaces": "(shader)",
+   "parts": [
+    "TD:selection-a"
+   ],
+   "alt": [
+    "TD:selection-b"
+   ],
+   "build": "",
+   "variants": 1,
+   "new": true
+  },
+  {
+   "cat": "other",
+   "id": "scout_wisp",
+   "logic": "Keşif ruhu (probe).",
+   "replaces": "(vfx)",
+   "parts": [
+    "GY:lantern-glass"
+   ],
+   "alt": [
+    "HO:lantern"
+   ],
+   "build": "",
+   "variants": 1,
+   "new": false
+  }
+ ],
+ "used_parts": {
+  "CA:bridge-straight": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Castle Kit/Models/GLB format/bridge-straight.glb",
+  "CA:flag": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Castle Kit/Models/GLB format/flag.glb",
+  "CA:flag-banner-long": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Castle Kit/Models/GLB format/flag-banner-long.glb",
+  "CA:flag-pennant": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Castle Kit/Models/GLB format/flag-pennant.glb",
+  "CA:flag-wide": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Castle Kit/Models/GLB format/flag-wide.glb",
+  "CA:gate": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Castle Kit/Models/GLB format/gate.glb",
+  "CA:metal-gate": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Castle Kit/Models/GLB format/metal-gate.glb",
+  "CA:rocks-large": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Castle Kit/Models/GLB format/rocks-large.glb",
+  "CA:rocks-small": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Castle Kit/Models/GLB format/rocks-small.glb",
+  "CA:siege-ballista": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Castle Kit/Models/GLB format/siege-ballista.glb",
+  "CA:siege-catapult": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Castle Kit/Models/GLB format/siege-catapult.glb",
+  "CA:siege-catapult-demolished": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Castle Kit/Models/GLB format/siege-catapult-demolished.glb",
+  "CA:siege-ram": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Castle Kit/Models/GLB format/siege-ram.glb",
+  "CA:siege-ram-demolished": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Castle Kit/Models/GLB format/siege-ram-demolished.glb",
+  "CA:siege-tower": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Castle Kit/Models/GLB format/siege-tower.glb",
+  "CA:siege-trebuchet": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Castle Kit/Models/GLB format/siege-trebuchet.glb",
+  "CA:stairs-stone": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Castle Kit/Models/GLB format/stairs-stone.glb",
+  "CA:tower-base": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Castle Kit/Models/GLB format/tower-base.glb",
+  "CA:tower-hexagon-base": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Castle Kit/Models/GLB format/tower-hexagon-base.glb",
+  "CA:tower-hexagon-roof": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Castle Kit/Models/GLB format/tower-hexagon-roof.glb",
+  "CA:tower-hexagon-top-wood": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Castle Kit/Models/GLB format/tower-hexagon-top-wood.glb",
+  "CA:tower-square-arch": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Castle Kit/Models/GLB format/tower-square-arch.glb",
+  "CA:tower-square-base": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Castle Kit/Models/GLB format/tower-square-base.glb",
+  "CA:tower-square-base-border": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Castle Kit/Models/GLB format/tower-square-base-border.glb",
+  "CA:tower-square-mid": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Castle Kit/Models/GLB format/tower-square-mid.glb",
+  "CA:tower-square-mid-door": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Castle Kit/Models/GLB format/tower-square-mid-door.glb",
+  "CA:tower-square-mid-open": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Castle Kit/Models/GLB format/tower-square-mid-open.glb",
+  "CA:tower-square-mid-windows": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Castle Kit/Models/GLB format/tower-square-mid-windows.glb",
+  "CA:tower-square-top": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Castle Kit/Models/GLB format/tower-square-top.glb",
+  "CA:tower-square-top-roof-high": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Castle Kit/Models/GLB format/tower-square-top-roof-high.glb",
+  "CA:wall": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Castle Kit/Models/GLB format/wall.glb",
+  "CA:wall-corner": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Castle Kit/Models/GLB format/wall-corner.glb",
+  "CA:wall-narrow-gate": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Castle Kit/Models/GLB format/wall-narrow-gate.glb",
+  "CA:wall-narrow-wood": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Castle Kit/Models/GLB format/wall-narrow-wood.glb",
+  "CA:wall-narrow-wood-fence": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Castle Kit/Models/GLB format/wall-narrow-wood-fence.glb",
+  "FD:beet": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Food Kit/Models/GLB format/beet.glb",
+  "FD:honey": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Food Kit/Models/GLB format/honey.glb",
+  "FD:pot-stew": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Food Kit/Models/GLB format/pot-stew.glb",
+  "FD:pudding": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Food Kit/Models/GLB format/pudding.glb",
+  "FT:bannerRed": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Fantasy Town Kit/Models/GLTF format/bannerRed.glb",
+  "FT:cart": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Fantasy Town Kit/Models/GLTF format/cart.glb",
+  "FT:cartHigh": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Fantasy Town Kit/Models/GLTF format/cartHigh.glb",
+  "FT:fountainCenter": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Fantasy Town Kit/Models/GLTF format/fountainCenter.glb",
+  "FT:fountainCornerInnerSquare": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Fantasy Town Kit/Models/GLTF format/fountainCornerInnerSquare.glb",
+  "FT:fountainRound": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Fantasy Town Kit/Models/GLTF format/fountainRound.glb",
+  "FT:fountainRoundDetail": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Fantasy Town Kit/Models/GLTF format/fountainRoundDetail.glb",
+  "FT:hedge": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Fantasy Town Kit/Models/GLTF format/hedge.glb",
+  "FT:hedgeLarge": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Fantasy Town Kit/Models/GLTF format/hedgeLarge.glb",
+  "FT:pillarWood": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Fantasy Town Kit/Models/GLTF format/pillarWood.glb",
+  "FT:stairsStone": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Fantasy Town Kit/Models/GLTF format/stairsStone.glb",
+  "FT:stall": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Fantasy Town Kit/Models/GLTF format/stall.glb",
+  "FT:stallBench": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Fantasy Town Kit/Models/GLTF format/stallBench.glb",
+  "FT:stallGreen": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Fantasy Town Kit/Models/GLTF format/stallGreen.glb",
+  "FT:stallRed": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Fantasy Town Kit/Models/GLTF format/stallRed.glb",
+  "FT:stallStool": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Fantasy Town Kit/Models/GLTF format/stallStool.glb",
+  "FT:wallArch": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Fantasy Town Kit/Models/GLTF format/wallArch.glb",
+  "FT:wallBroken": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Fantasy Town Kit/Models/GLTF format/wallBroken.glb",
+  "GY:altar-stone": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Graveyard Kit/Models/GLB format/altar-stone.glb",
+  "GY:altar-wood": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Graveyard Kit/Models/GLB format/altar-wood.glb",
+  "GY:border-pillar": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Graveyard Kit/Models/GLB format/border-pillar.glb",
+  "GY:candle": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Graveyard Kit/Models/GLB format/candle.glb",
+  "GY:candle-multiple": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Graveyard Kit/Models/GLB format/candle-multiple.glb",
+  "GY:character-digger": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Graveyard Kit/Models/GLB format/character-digger.glb",
+  "GY:character-ghost": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Graveyard Kit/Models/GLB format/character-ghost.glb",
+  "GY:character-skeleton": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Graveyard Kit/Models/GLB format/character-skeleton.glb",
+  "GY:character-vampire": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Graveyard Kit/Models/GLB format/character-vampire.glb",
+  "GY:character-zombie": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Graveyard Kit/Models/GLB format/character-zombie.glb",
+  "GY:crypt-small-entrance": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Graveyard Kit/Models/GLB format/crypt-small-entrance.glb",
+  "GY:debris": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Graveyard Kit/Models/GLB format/debris.glb",
+  "GY:debris-wood": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Graveyard Kit/Models/GLB format/debris-wood.glb",
+  "GY:detail-chalice": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Graveyard Kit/Models/GLB format/detail-chalice.glb",
+  "GY:fence-damaged": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Graveyard Kit/Models/GLB format/fence-damaged.glb",
+  "GY:fire-basket": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Graveyard Kit/Models/GLB format/fire-basket.glb",
+  "GY:gravestone-broken": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Graveyard Kit/Models/GLB format/gravestone-broken.glb",
+  "GY:gravestone-debris": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Graveyard Kit/Models/GLB format/gravestone-debris.glb",
+  "GY:iron-fence-border-curve": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Graveyard Kit/Models/GLB format/iron-fence-border-curve.glb",
+  "GY:lantern-candle": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Graveyard Kit/Models/GLB format/lantern-candle.glb",
+  "GY:lantern-glass": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Graveyard Kit/Models/GLB format/lantern-glass.glb",
+  "GY:lightpost-all": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Graveyard Kit/Models/GLB format/lightpost-all.glb",
+  "GY:lightpost-double": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Graveyard Kit/Models/GLB format/lightpost-double.glb",
+  "GY:lightpost-single": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Graveyard Kit/Models/GLB format/lightpost-single.glb",
+  "GY:pillar-large": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Graveyard Kit/Models/GLB format/pillar-large.glb",
+  "GY:pillar-obelisk": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Graveyard Kit/Models/GLB format/pillar-obelisk.glb",
+  "GY:pillar-small": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Graveyard Kit/Models/GLB format/pillar-small.glb",
+  "GY:pillar-square": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Graveyard Kit/Models/GLB format/pillar-square.glb",
+  "GY:pumpkin": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Graveyard Kit/Models/GLB format/pumpkin.glb",
+  "GY:trunk-long": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Graveyard Kit/Models/GLB format/trunk-long.glb",
+  "GY:urn": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Graveyard Kit/Models/GLB format/urn.glb",
+  "HO:lantern": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Holiday Kit/Models/GLB format/lantern.glb",
+  "HO:present-a-cube": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Holiday Kit/Models/GLB format/present-a-cube.glb",
+  "HO:snow-pile": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Holiday Kit/Models/GLB format/snow-pile.glb",
+  "HO:tree-snow-a": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Holiday Kit/Models/GLB format/tree-snow-a.glb",
+  "HX:building-castle": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Hexagon Kit/Models/GLB format/building-castle.glb",
+  "HX:grass": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Hexagon Kit/Models/GLB format/grass.glb",
+  "HX:stone-mountain": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Hexagon Kit/Models/GLB format/stone-mountain.glb",
+  "MA:banner": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Mini Arena/Models/GLB format/banner.glb",
+  "MA:character-soldier": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Mini Arena/Models/GLB format/character-soldier.glb",
+  "MA:column-damaged": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Mini Arena/Models/GLB format/column-damaged.glb",
+  "MA:trophy": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Mini Arena/Models/GLB format/trophy.glb",
+  "MA:weapon-spear": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Mini Arena/Models/GLB format/weapon-spear.glb",
+  "MA:weapon-sword": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Mini Arena/Models/GLB format/weapon-sword.glb",
+  "MC:character-female-b": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Mini Characters 1/Models/GLB format/character-female-b.glb",
+  "MC:character-female-d": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Mini Characters 1/Models/GLB format/character-female-d.glb",
+  "MC:character-female-e": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Mini Characters 1/Models/GLB format/character-female-e.glb",
+  "MC:character-male-c": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Mini Characters 1/Models/GLB format/character-male-c.glb",
+  "MC:character-male-e": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Mini Characters 1/Models/GLB format/character-male-e.glb",
+  "MD:barrel": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Mini Dungeon/Models/GLB format/barrel.glb",
+  "MD:character-human": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Mini Dungeon/Models/GLB format/character-human.glb",
+  "MD:character-orc": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Mini Dungeon/Models/GLB format/character-orc.glb",
+  "MD:coin": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Mini Dungeon/Models/GLB format/coin.glb",
+  "MD:gate": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Mini Dungeon/Models/GLB format/gate.glb",
+  "MD:rocks": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Mini Dungeon/Models/GLB format/rocks.glb",
+  "MD:stairs": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Mini Dungeon/Models/GLB format/stairs.glb",
+  "MD:stones": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Mini Dungeon/Models/GLB format/stones.glb",
+  "MD:trap": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Mini Dungeon/Models/GLB format/trap.glb",
+  "MD:wood-structure": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Mini Dungeon/Models/GLB format/wood-structure.glb",
+  "MD:wood-support": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Mini Dungeon/Models/GLB format/wood-support.glb",
+  "MK:banner-hanging-high": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Marble Kit/Models/GLB format/banner-hanging-high.glb",
+  "MK:bump-a": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Marble Kit/Models/GLB format/bump-a.glb",
+  "MK:cross": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Marble Kit/Models/GLB format/cross.glb",
+  "MK:fan-four": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Marble Kit/Models/GLB format/fan-four.glb",
+  "MK:support-color-four-bottom": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Marble Kit/Models/GLB format/support-color-four-bottom.glb",
+  "MK:support-four-middle": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Marble Kit/Models/GLB format/support-four-middle.glb",
+  "MK:support-four-top": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Marble Kit/Models/GLB format/support-four-top.glb",
+  "NK:bridge_stone": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/bridge_stone.glb",
+  "NK:bridge_wood": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/bridge_wood.glb",
+  "NK:bridge_woodRound": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/bridge_woodRound.glb",
+  "NK:campfire_logs": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/campfire_logs.glb",
+  "NK:campfire_stones": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/campfire_stones.glb",
+  "NK:cliff_blockCave_rock": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/cliff_blockCave_rock.glb",
+  "NK:cliff_blockHalf_rock": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/cliff_blockHalf_rock.glb",
+  "NK:cliff_blockSlope_rock": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/cliff_blockSlope_rock.glb",
+  "NK:cliff_block_rock": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/cliff_block_rock.glb",
+  "NK:cliff_cave_rock": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/cliff_cave_rock.glb",
+  "NK:cliff_cornerInner_rock": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/cliff_cornerInner_rock.glb",
+  "NK:cliff_cornerLarge_rock": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/cliff_cornerLarge_rock.glb",
+  "NK:cliff_corner_rock": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/cliff_corner_rock.glb",
+  "NK:cliff_half_rock": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/cliff_half_rock.glb",
+  "NK:cliff_large_rock": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/cliff_large_rock.glb",
+  "NK:cliff_rock": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/cliff_rock.glb",
+  "NK:cliff_stepsCorner_rock": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/cliff_stepsCorner_rock.glb",
+  "NK:cliff_steps_rock": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/cliff_steps_rock.glb",
+  "NK:cliff_top_rock": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/cliff_top_rock.glb",
+  "NK:cliff_waterfallTop_rock": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/cliff_waterfallTop_rock.glb",
+  "NK:cliff_waterfall_rock": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/cliff_waterfall_rock.glb",
+  "NK:crop_pumpkin": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/crop_pumpkin.glb",
+  "NK:crops_bambooStageA": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/crops_bambooStageA.glb",
+  "NK:crops_cornStageC": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/crops_cornStageC.glb",
+  "NK:crops_dirtRow": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/crops_dirtRow.glb",
+  "NK:crops_wheatStageB": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/crops_wheatStageB.glb",
+  "NK:fence_corner": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/fence_corner.glb",
+  "NK:fence_planks": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/fence_planks.glb",
+  "NK:fence_simple": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/fence_simple.glb",
+  "NK:flower_purpleA": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/flower_purpleA.glb",
+  "NK:flower_purpleB": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/flower_purpleB.glb",
+  "NK:flower_redA": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/flower_redA.glb",
+  "NK:flower_redB": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/flower_redB.glb",
+  "NK:flower_yellowA": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/flower_yellowA.glb",
+  "NK:flower_yellowB": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/flower_yellowB.glb",
+  "NK:flower_yellowC": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/flower_yellowC.glb",
+  "NK:grass": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/grass.glb",
+  "NK:grass_large": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/grass_large.glb",
+  "NK:grass_leafs": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/grass_leafs.glb",
+  "NK:grass_leafsLarge": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/grass_leafsLarge.glb",
+  "NK:ground_grass": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/ground_grass.glb",
+  "NK:ground_pathBend": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/ground_pathBend.glb",
+  "NK:ground_pathCorner": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/ground_pathCorner.glb",
+  "NK:ground_pathCross": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/ground_pathCross.glb",
+  "NK:ground_pathEnd": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/ground_pathEnd.glb",
+  "NK:ground_pathRocks": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/ground_pathRocks.glb",
+  "NK:ground_pathSplit": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/ground_pathSplit.glb",
+  "NK:ground_pathStraight": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/ground_pathStraight.glb",
+  "NK:ground_riverBend": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/ground_riverBend.glb",
+  "NK:ground_riverCorner": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/ground_riverCorner.glb",
+  "NK:ground_riverCross": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/ground_riverCross.glb",
+  "NK:ground_riverEnd": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/ground_riverEnd.glb",
+  "NK:ground_riverEndClosed": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/ground_riverEndClosed.glb",
+  "NK:ground_riverSplit": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/ground_riverSplit.glb",
+  "NK:ground_riverStraight": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/ground_riverStraight.glb",
+  "NK:hanging_moss": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/hanging_moss.glb",
+  "NK:lily_large": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/lily_large.glb",
+  "NK:lily_small": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/lily_small.glb",
+  "NK:log": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/log.glb",
+  "NK:log_large": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/log_large.glb",
+  "NK:log_stack": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/log_stack.glb",
+  "NK:mushroom_redGroup": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/mushroom_redGroup.glb",
+  "NK:mushroom_redTall": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/mushroom_redTall.glb",
+  "NK:mushroom_tanGroup": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/mushroom_tanGroup.glb",
+  "NK:path_stone": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/path_stone.glb",
+  "NK:path_stoneCircle": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/path_stoneCircle.glb",
+  "NK:plant_bush": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/plant_bush.glb",
+  "NK:plant_bushDetailed": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/plant_bushDetailed.glb",
+  "NK:plant_bushLarge": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/plant_bushLarge.glb",
+  "NK:plant_bushSmall": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/plant_bushSmall.glb",
+  "NK:plant_flatShort": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/plant_flatShort.glb",
+  "NK:plant_flatTall": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/plant_flatTall.glb",
+  "NK:platform_grass": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/platform_grass.glb",
+  "NK:platform_stone": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/platform_stone.glb",
+  "NK:pot_large": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/pot_large.glb",
+  "NK:pot_small": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/pot_small.glb",
+  "NK:rock_largeA": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/rock_largeA.glb",
+  "NK:rock_largeC": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/rock_largeC.glb",
+  "NK:rock_largeD": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/rock_largeD.glb",
+  "NK:rock_largeE": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/rock_largeE.glb",
+  "NK:rock_smallA": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/rock_smallA.glb",
+  "NK:rock_smallFlatB": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/rock_smallFlatB.glb",
+  "NK:rock_tallA": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/rock_tallA.glb",
+  "NK:rock_tallB": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/rock_tallB.glb",
+  "NK:rock_tallE": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/rock_tallE.glb",
+  "NK:rock_tallF": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/rock_tallF.glb",
+  "NK:rock_tallJ": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/rock_tallJ.glb",
+  "NK:sign": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/sign.glb",
+  "NK:statue_block": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/statue_block.glb",
+  "NK:statue_column": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/statue_column.glb",
+  "NK:statue_columnDamaged": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/statue_columnDamaged.glb",
+  "NK:statue_head": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/statue_head.glb",
+  "NK:statue_obelisk": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/statue_obelisk.glb",
+  "NK:statue_ring": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/statue_ring.glb",
+  "NK:stone_largeB": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/stone_largeB.glb",
+  "NK:stone_smallA": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/stone_smallA.glb",
+  "NK:stone_smallFlatA": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/stone_smallFlatA.glb",
+  "NK:stump_old": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/stump_old.glb",
+  "NK:stump_round": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/stump_round.glb",
+  "NK:stump_squareDetailed": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/stump_squareDetailed.glb",
+  "NK:tent_detailedClosed": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/tent_detailedClosed.glb",
+  "NK:tent_detailedOpen": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/tent_detailedOpen.glb",
+  "NK:tent_smallOpen": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/tent_smallOpen.glb",
+  "NK:tree_blocks": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/tree_blocks.glb",
+  "NK:tree_blocks_dark": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/tree_blocks_dark.glb",
+  "NK:tree_blocks_fall": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/tree_blocks_fall.glb",
+  "NK:tree_default": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/tree_default.glb",
+  "NK:tree_default_dark": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/tree_default_dark.glb",
+  "NK:tree_fat": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/tree_fat.glb",
+  "NK:tree_oak": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/tree_oak.glb",
+  "NK:tree_oak_fall": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/tree_oak_fall.glb",
+  "NK:tree_plateau": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/tree_plateau.glb",
+  "NK:tree_simple": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/tree_simple.glb",
+  "NK:tree_small": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/tree_small.glb",
+  "NK:tree_tall": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Nature Kit/Models/GLTF format/tree_tall.glb",
+  "PF:block-grass": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Platformer Kit/Models/GLB format/block-grass.glb",
+  "PF:block-grass-low": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Platformer Kit/Models/GLB format/block-grass-low.glb",
+  "PF:block-snow": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Platformer Kit/Models/GLB format/block-snow.glb",
+  "PF:bomb": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Platformer Kit/Models/GLB format/bomb.glb",
+  "PF:coin-gold": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Platformer Kit/Models/GLB format/coin-gold.glb",
+  "PF:flowers": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Platformer Kit/Models/GLB format/flowers.glb",
+  "PF:flowers-tall": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Platformer Kit/Models/GLB format/flowers-tall.glb",
+  "PF:hedge": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Platformer Kit/Models/GLB format/hedge.glb",
+  "PF:jewel": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Platformer Kit/Models/GLB format/jewel.glb",
+  "PF:sign": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Platformer Kit/Models/GLB format/sign.glb",
+  "PF:spike-block": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Platformer Kit/Models/GLB format/spike-block.glb",
+  "PF:stones": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Platformer Kit/Models/GLB format/stones.glb",
+  "PF:trap-spikes": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Platformer Kit/Models/GLB format/trap-spikes.glb",
+  "PI:cannon": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Pirate Kit/Models/GLB format/cannon.glb",
+  "PI:cannon-ball": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Pirate Kit/Models/GLB format/cannon-ball.glb",
+  "PI:chest": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Pirate Kit/Models/GLB format/chest.glb",
+  "PI:crate": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Pirate Kit/Models/GLB format/crate.glb",
+  "PI:crate-bottles": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Pirate Kit/Models/GLB format/crate-bottles.glb",
+  "PI:flag-pennant": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Pirate Kit/Models/GLB format/flag-pennant.glb",
+  "PI:flag-pirate": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Pirate Kit/Models/GLB format/flag-pirate.glb",
+  "PI:flag-pirate-high": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Pirate Kit/Models/GLB format/flag-pirate-high.glb",
+  "PI:flag-pirate-pennant": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Pirate Kit/Models/GLB format/flag-pirate-pennant.glb",
+  "PI:grass-plant": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Pirate Kit/Models/GLB format/grass-plant.glb",
+  "PI:rocks-a": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Pirate Kit/Models/GLB format/rocks-a.glb",
+  "PI:tower-base": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Pirate Kit/Models/GLB format/tower-base.glb",
+  "PI:tower-middle": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Pirate Kit/Models/GLB format/tower-middle.glb",
+  "PI:tower-watch": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Pirate Kit/Models/GLB format/tower-watch.glb",
+  "PR:animal-bison": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Prototype Kit/Models/GLB format/animal-bison.glb",
+  "PR:animal-dog": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Prototype Kit/Models/GLB format/animal-dog.glb",
+  "PR:animal-horse": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Prototype Kit/Models/GLB format/animal-horse.glb",
+  "PR:figurine-cube": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Prototype Kit/Models/GLB format/figurine-cube.glb",
+  "PR:shape-cube-rounded": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Prototype Kit/Models/GLB format/shape-cube-rounded.glb",
+  "PR:weapon-shield": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Prototype Kit/Models/GLB format/weapon-shield.glb",
+  "RM:battlement": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Retro Medieval Kit/Models/GLTF format/battlement.glb",
+  "RM:column_damaged": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Retro Medieval Kit/Models/GLTF format/column_damaged.glb",
+  "RM:detail_crate": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Retro Medieval Kit/Models/GLTF format/detail_crate.glb",
+  "RM:tower_top": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Retro Medieval Kit/Models/GLTF format/tower_top.glb",
+  "SP:barrels": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Space Kit/Models/GLTF format/barrels.glb",
+  "SP:machine_generator": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Space Kit/Models/GLTF format/machine_generator.glb",
+  "SP:machine_generatorLarge": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Space Kit/Models/GLTF format/machine_generatorLarge.glb",
+  "SP:machine_wireless": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Space Kit/Models/GLTF format/machine_wireless.glb",
+  "SP:machine_wirelessCable": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Space Kit/Models/GLTF format/machine_wirelessCable.glb",
+  "SP:meteor": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Space Kit/Models/GLTF format/meteor.glb",
+  "SP:meteor_detailed": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Space Kit/Models/GLTF format/meteor_detailed.glb",
+  "SP:meteor_half": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Space Kit/Models/GLTF format/meteor_half.glb",
+  "SP:rock_crystals": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Space Kit/Models/GLTF format/rock_crystals.glb",
+  "SP:rock_crystalsLargeA": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Space Kit/Models/GLTF format/rock_crystalsLargeA.glb",
+  "SP:satelliteDish": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Space Kit/Models/GLTF format/satelliteDish.glb",
+  "SP:satelliteDish_detailed": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Space Kit/Models/GLTF format/satelliteDish_detailed.glb",
+  "SP:satelliteDish_large": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Space Kit/Models/GLTF format/satelliteDish_large.glb",
+  "SP:turret_single": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Space Kit/Models/GLTF format/turret_single.glb",
+  "SV:barrel": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Survival Kit/Models/GLB format/barrel.glb",
+  "SV:bedroll-packed": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Survival Kit/Models/GLB format/bedroll-packed.glb",
+  "SV:box": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Survival Kit/Models/GLB format/box.glb",
+  "SV:box-large": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Survival Kit/Models/GLB format/box-large.glb",
+  "SV:campfire-pit": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Survival Kit/Models/GLB format/campfire-pit.glb",
+  "SV:campfire-stand": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Survival Kit/Models/GLB format/campfire-stand.glb",
+  "SV:fence": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Survival Kit/Models/GLB format/fence.glb",
+  "SV:fence-doorway": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Survival Kit/Models/GLB format/fence-doorway.glb",
+  "SV:fence-fortified": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Survival Kit/Models/GLB format/fence-fortified.glb",
+  "SV:grass": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Survival Kit/Models/GLB format/grass.glb",
+  "SV:patch-grass-large": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Survival Kit/Models/GLB format/patch-grass-large.glb",
+  "SV:resource-planks": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Survival Kit/Models/GLB format/resource-planks.glb",
+  "SV:rock-a": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Survival Kit/Models/GLB format/rock-a.glb",
+  "SV:rock-b": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Survival Kit/Models/GLB format/rock-b.glb",
+  "SV:rock-c": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Survival Kit/Models/GLB format/rock-c.glb",
+  "SV:signpost": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Survival Kit/Models/GLB format/signpost.glb",
+  "SV:signpost-single": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Survival Kit/Models/GLB format/signpost-single.glb",
+  "SV:structure": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Survival Kit/Models/GLB format/structure.glb",
+  "SV:tent": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Survival Kit/Models/GLB format/tent.glb",
+  "SV:tent-canvas": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Survival Kit/Models/GLB format/tent-canvas.glb",
+  "SV:tent-canvas-half": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Survival Kit/Models/GLB format/tent-canvas-half.glb",
+  "SV:tool-axe-upgraded": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Survival Kit/Models/GLB format/tool-axe-upgraded.glb",
+  "SV:tool-hammer": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Survival Kit/Models/GLB format/tool-hammer.glb",
+  "SV:tree-log": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Survival Kit/Models/GLB format/tree-log.glb",
+  "SV:tree-trunk": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Survival Kit/Models/GLB format/tree-trunk.glb",
+  "SV:workbench": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Survival Kit/Models/GLB format/workbench.glb",
+  "SV:workbench-anvil": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Survival Kit/Models/GLB format/workbench-anvil.glb",
+  "TD:detail-crystal": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/detail-crystal.glb",
+  "TD:detail-crystal-large": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/detail-crystal-large.glb",
+  "TD:detail-dirt": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/detail-dirt.glb",
+  "TD:detail-dirt-large": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/detail-dirt-large.glb",
+  "TD:detail-rocks-large": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/detail-rocks-large.glb",
+  "TD:enemy-ufo-a": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/enemy-ufo-a.glb",
+  "TD:enemy-ufo-b": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/enemy-ufo-b.glb",
+  "TD:enemy-ufo-beam": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/enemy-ufo-beam.glb",
+  "TD:selection-a": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/selection-a.glb",
+  "TD:selection-b": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/selection-b.glb",
+  "TD:snow-detail-rocks": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/snow-detail-rocks.glb",
+  "TD:snow-tile": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/snow-tile.glb",
+  "TD:snow-tile-river-straight": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/snow-tile-river-straight.glb",
+  "TD:snow-tile-straight": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/snow-tile-straight.glb",
+  "TD:spawn-round": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/spawn-round.glb",
+  "TD:spawn-square": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/spawn-square.glb",
+  "TD:tile": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/tile.glb",
+  "TD:tile-corner-round": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/tile-corner-round.glb",
+  "TD:tile-corner-square": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/tile-corner-square.glb",
+  "TD:tile-crossing": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/tile-crossing.glb",
+  "TD:tile-dirt": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/tile-dirt.glb",
+  "TD:tile-end": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/tile-end.glb",
+  "TD:tile-end-round": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/tile-end-round.glb",
+  "TD:tile-hill": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/tile-hill.glb",
+  "TD:tile-river-bridge": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/tile-river-bridge.glb",
+  "TD:tile-river-corner": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/tile-river-corner.glb",
+  "TD:tile-river-straight": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/tile-river-straight.glb",
+  "TD:tile-river-waterfall": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/tile-river-waterfall.glb",
+  "TD:tile-spawn": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/tile-spawn.glb",
+  "TD:tile-spawn-end-round": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/tile-spawn-end-round.glb",
+  "TD:tile-split": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/tile-split.glb",
+  "TD:tile-straight": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/tile-straight.glb",
+  "TD:tile-tree": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/tile-tree.glb",
+  "TD:tile-tree-double": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/tile-tree-double.glb",
+  "TD:tile-tree-quad": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/tile-tree-quad.glb",
+  "TD:tile-wide-split": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/tile-wide-split.glb",
+  "TD:tile-wide-straight": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/tile-wide-straight.glb",
+  "TD:tower-round-base": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/tower-round-base.glb",
+  "TD:tower-round-bottom-a": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/tower-round-bottom-a.glb",
+  "TD:tower-round-bottom-b": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/tower-round-bottom-b.glb",
+  "TD:tower-round-bottom-c": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/tower-round-bottom-c.glb",
+  "TD:tower-round-build-a": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/tower-round-build-a.glb",
+  "TD:tower-round-build-c": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/tower-round-build-c.glb",
+  "TD:tower-round-build-f": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/tower-round-build-f.glb",
+  "TD:tower-round-crystals": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/tower-round-crystals.glb",
+  "TD:tower-round-middle-a": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/tower-round-middle-a.glb",
+  "TD:tower-round-middle-c": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/tower-round-middle-c.glb",
+  "TD:tower-round-top-a": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/tower-round-top-a.glb",
+  "TD:tower-square-bottom-a": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/tower-square-bottom-a.glb",
+  "TD:tower-square-bottom-b": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/tower-square-bottom-b.glb",
+  "TD:tower-square-bottom-c": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/tower-square-bottom-c.glb",
+  "TD:tower-square-build-a": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/tower-square-build-a.glb",
+  "TD:tower-square-middle-b": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/tower-square-middle-b.glb",
+  "TD:tower-square-middle-c": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/tower-square-middle-c.glb",
+  "TD:weapon-ammo-arrow": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/weapon-ammo-arrow.glb",
+  "TD:weapon-ammo-boulder": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/weapon-ammo-boulder.glb",
+  "TD:weapon-ammo-cannonball": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/weapon-ammo-cannonball.glb",
+  "TD:weapon-ballista": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/weapon-ballista.glb",
+  "TD:weapon-cannon": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/weapon-cannon.glb",
+  "TD:weapon-catapult": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/weapon-catapult.glb",
+  "TD:weapon-turret": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/weapon-turret.glb",
+  "TD:wood-structure": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/wood-structure.glb",
+  "TD:wood-structure-high": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/wood-structure-high.glb",
+  "TD:wood-structure-part": "OpenGameAsset.net - Kenney Game Assets All-in-1/Kenney Game Assets All-in-1 v2.8/Kenney Game Assets All-in-1/3D assets/Tower Defense Kit/Models/GLB format/wood-structure-part.glb"
+ }
+}

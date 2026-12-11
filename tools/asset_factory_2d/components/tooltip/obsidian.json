@@ -1,0 +1,178 @@
+{
+ "id": "component.tooltip.obsidian",
+ "kind": "component",
+ "version": "1.0.0",
+ "params": {
+  "w": {
+   "type": "number",
+   "default": 380
+  },
+  "h": {
+   "type": "number",
+   "default": 126
+  },
+  "title": {
+   "type": "string",
+   "default": "Fire G3"
+  },
+  "line1": {
+   "type": "string",
+   "default": "Deals 23 fire damage and Burns"
+  },
+  "line2": {
+   "type": "string",
+   "default": "for 4.5 s. Grafts trigger on each hit."
+  },
+  "runs1": {
+   "type": "array",
+   "default": [
+    {
+     "text": "Deals "
+    },
+    {
+     "text": "23",
+     "fill": "@color.text.number",
+     "weight": 800
+    },
+    {
+     "text": " fire damage and "
+    },
+    {
+     "text": "Burns",
+     "fill": "@color.element.fire",
+     "weight": 800,
+     "underline": true
+    }
+   ]
+  },
+  "runs2": {
+   "type": "array",
+   "default": [
+    {
+     "text": "for "
+    },
+    {
+     "text": "4.5 s",
+     "fill": "@color.text.number",
+     "weight": 800
+    },
+    {
+     "text": ". Grafts trigger on each hit."
+    }
+   ]
+  }
+ },
+ "size": {
+  "w": "$param.w",
+  "h": "$param.h",
+  "min": [
+   32,
+   24
+  ],
+  "max": [
+   4096,
+   4096
+  ]
+ },
+ "layers": [
+  {
+   "ref": "primitive.material.obsidian",
+   "params": {
+    "w": "$param.w",
+    "h": "$param.h",
+    "corner": "@tooltip.corner"
+   },
+   "shadow": "@elevation.panel"
+  },
+  {
+   "type": "rect",
+   "x": 1,
+   "y": 10,
+   "w": "@tooltip.edge",
+   "h": {
+    "$calc": [
+     "-",
+     "$param.h",
+     20
+    ]
+   },
+   "fill": "@material.obsidian.edge",
+   "corner": {
+    "chamfer": 0
+   },
+   "glow": "@shadow.glow_rune",
+   "content": true
+  },
+  {
+   "type": "text",
+   "text": "$param.title",
+   "x": 22,
+   "y": 40,
+   "typography": "@type.card_title",
+   "fill": "@color.text.accent",
+   "align": "left",
+   "content": true
+  },
+  {
+   "type": "text",
+   "text": "$param.line1",
+   "x": 22,
+   "y": 76,
+   "typography": "@type.body",
+   "fill": "@color.text.primary",
+   "align": "left",
+   "content": true,
+   "runs": "$param.runs1"
+  },
+  {
+   "type": "text",
+   "text": "$param.line2",
+   "x": 22,
+   "y": 100.65,
+   "typography": "@type.body",
+   "fill": "@color.text.primary",
+   "align": "left",
+   "content": true,
+   "runs": "$param.runs2"
+  }
+ ],
+ "layout": {
+  "resize": "reflow",
+  "adaptation": [
+   "reallocate",
+   "relayout",
+   "reflow",
+   "compact",
+   "scroll",
+   "bounded_scale"
+  ],
+  "minimum_scale": 0.85
+ },
+ "stretch": {
+  "mode": "nine_slice",
+  "margins": [
+   10,
+   10,
+   10,
+   10
+  ],
+  "content_margins": [
+   10,
+   10,
+   10,
+   10
+  ],
+  "center": "tile",
+  "edges": "tile"
+ },
+ "states": {
+  "default": {}
+ },
+ "exceptions": [
+  {
+   "rule": "R_LAYER",
+   "path": "/layers/1/glow",
+   "reason": "F2 canonical component geometry uses shared palette, outline and corner tokens; no literal artwork colors."
+  }
+ ]
+}

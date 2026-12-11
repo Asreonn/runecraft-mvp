@@ -1,0 +1,296 @@
+{
+ "id": "rules.design.runecraft",
+ "version": "2.0.0",
+ "description": "Machine-readable RuneCraft 2D design rules. The validator enforces every rule with severity 'error'; 'warn' rules are reported. A spec may opt out of a rule only through its own `exceptions` entry (rule id + JSON path + reason).",
+ "rules": [
+  {
+   "id": "R_LAYER",
+   "severity": "error",
+   "check": "token_layer",
+   "allow": [
+    "semantic",
+    "component"
+   ],
+   "text": "Asset specs reference semantic or component tokens; raw primitives only through a documented exception."
+  },
+  {
+   "id": "R_RAW_COLOR",
+   "severity": "error",
+   "check": "no_literal",
+   "kinds": [
+    "color"
+   ],
+   "text": "No literal colour in a spec (#hex, rgb()). Every colour comes from a token."
+  },
+  {
+   "id": "R_RAW_DIMENSION",
+   "severity": "warn",
+   "check": "no_literal",
+   "kinds": [
+    "dimension"
+   ],
+   "allow_values": [
+    0,
+    1,
+    2
+   ],
+   "text": "Spacing, borders and corners come from tokens; 0/1/2 px geometry nudges are tolerated."
+  },
+  {
+   "id": "R_FONTS",
+   "severity": "error",
+   "check": "font_family_in",
+   "allowed": [
+    "{font.family.eczar}",
+    "{font.family.nunito}"
+   ],
+   "text": "Approved fonts only: Eczar (titles, mixed case, never all caps) and Nunito (text, numbers, buttons)."
+  },
+  {
+   "id": "R_TEXT_MIN",
+   "severity": "error",
+   "check": "min_font_size",
+   "min_px": 12,
+   "min_physical_px": 9,
+   "text": "No text below 12 design px (label_small 13 is the normal floor) and never below 9 physical px at any supported resolution."
+  },
+  {
+   "id": "R_TYPE_ROLE",
+   "severity": "warn",
+   "check": "typography_from_role",
+   "text": "Text uses a `type.*` role token, not ad-hoc family/size/weight combinations."
+  },
+  {
+   "id": "R_HIT_MIN",
+   "severity": "error",
+   "check": "min_interactive_size",
+   "min_px": 32,
+   "text": "Interactive targets are at least 32 × 32 design px (visual may be smaller; interaction bounds may not)."
+  },
+  {
+   "id": "R_BADGE_INSET",
+   "severity": "error",
+   "check": "child_inset",
+   "selector": "badge",
+   "exception_classes": ["decoration_inlay"],
+   "min_px": 10,
+   "text": "Badges, prices, counts and rarity chips sit ≥ 10 px inside the parent frame's inner edge; no edge-to-edge strips (DECISIONS 27 Nov)."
+  },
+  {
+   "id": "R_BANNER_FIT",
+   "severity": "error",
+   "check": "banner_within_parent",
+   "heights_px": [
+    64,
+    88
+   ],
+   "text": "A title banner is centred, never wider than its panel; text shrinks to fit (down to R_TEXT_MIN) instead of overflowing."
+  },
+  {
+   "id": "R_SHAPE_IDENTITY",
+   "severity": "error",
+   "check": "slot_shape",
+   "map": {
+    "rune": "octagon",
+    "tower": "octagon",
+    "artifact": "hexagon",
+    "enemy": "enemy_redstone",
+    "structure": "render"
+   },
+   "text": "Runes and tower portraits are octagonal, artifacts use a pointed hexagon, enemies use their redstone frame and structures use their own 3D render."
+  },
+  {
+   "id": "R_CORNERS",
+   "severity": "error",
+   "check": "corner_style_in",
+   "allowed": [
+    "chamfer",
+    "square"
+   ],
+   "text": "Chamfered (octagonal) corners at the token sizes; no rounded pills, no stepped/pixel corners."
+  },
+  {
+   "id": "R_SHADOW",
+   "severity": "error",
+   "check": "shadow_in",
+   "allowed": [
+    "{elevation.panel}",
+    "{elevation.raised}",
+    "{elevation.text}",
+    "{elevation.glow}"
+   ],
+   "text": "Four shadows only: soft panel shadow, hard raised drop, 1 px text shadow, rune glow."
+  },
+  {
+   "id": "R_GLOW_BUDGET",
+   "severity": "warn",
+   "check": "max_glow_per_view",
+   "max": 4,
+   "text": "Glow marks the rune channel of main panels, selection, element sockets and reward rarity — at most four glow sources per view besides sockets."
+  },
+  {
+   "id": "R_GRADIENT",
+   "severity": "error",
+   "check": "gradient_in",
+   "allowed": [
+    "lightstone",
+    "goldmetal",
+    "tablet",
+    "rarity_light"
+   ],
+   "text": "Gradients only as material definitions (light runestone, gold metal, raised tablet) and the soft rarity light behind rewards."
+  },
+  {
+   "id": "R_RED_RISK",
+   "severity": "warn",
+   "check": "color_usage",
+   "color": "{color.border.risk}",
+   "only_in": [
+    "risk",
+    "loss",
+    "destructive",
+    "health"
+   ],
+   "text": "Red frames/titles only for risk events and losses; structure choice cards stay neutral."
+  },
+  {
+   "id": "R_NO_RAYS",
+   "severity": "error",
+   "check": "forbidden_layer",
+   "values": [
+    "rays",
+    "light_rays",
+    "sunburst"
+   ],
+   "text": "No light-ray sprites anywhere (user, 27 Nov); use the soft halo."
+  },
+  {
+   "id": "R_NO_KEYCAPS",
+   "severity": "error",
+   "check": "forbidden_child",
+   "values": [
+    "keycap_number"
+   ],
+   "text": "No 1-2-3-4 shortcut numbers on cards; keyboard shortcuts keep working."
+  },
+  {
+   "id": "R_NO_HELPER_TEXT",
+   "severity": "warn",
+   "check": "forbidden_child",
+   "values": [
+    "helper_subtitle",
+    "hint_line",
+    "flavour_line"
+   ],
+   "text": "Panels show title + decision only; no helper subtitles, hint or flavour lines; gambles hide odds."
+  },
+  {
+   "id": "R_NO_SCRIM_CENTRE",
+   "severity": "warn",
+   "check": "forbidden_child",
+   "values": [
+    "screen_dim"
+   ],
+   "scope": "centre_panel",
+   "text": "Centre panels (packs, details) do not dim the screen."
+  },
+  {
+   "id": "R_NO_GRID_LINES",
+   "severity": "error",
+   "check": "forbidden_layer",
+   "values": [
+    "gameplay_grid"
+   ],
+   "text": "No drawn grid lines in gameplay."
+  },
+  {
+   "id": "R_STRETCH",
+   "severity": "error",
+   "check": "stretch_declared",
+   "kinds": [
+    "primitive",
+    "component",
+    "pattern"
+   ],
+   "text": "Every resizable asset declares stretch (nine-slice margins or layout); decorations are fixed-size and never stretched."
+  },
+  {
+   "id": "R_RESPONSIVE",
+   "severity": "error",
+   "check": "responsive_declared",
+   "kinds": [
+    "component",
+    "pattern",
+    "screen"
+   ],
+   "text": "Composite assets declare min/max size and the adaptation order: reallocate → relayout → reflow → compact variant → scroll → bounded scale (≥ 0.85)."
+  },
+  {
+   "id": "R_MOTION_TOKENS",
+   "severity": "error",
+   "check": "motion_from_tokens",
+   "text": "Durations and easings come from motion tokens; every animation has a reduced-motion form (duration.instant)."
+  },
+  {
+   "id": "R_PIXEL_SNAP",
+   "severity": "warn",
+   "check": "integer_geometry",
+   "text": "Outlines, rims and chamfers land on whole design pixels (at 1x and 2x)."
+  },
+  {
+   "id": "R_ICON_GRID",
+   "severity": "error",
+   "check": "icon_canvas",
+   "canvas_px": 48,
+   "safe_px": 40,
+   "stroke_px": 4,
+   "text": "Icons: 48 px canvas, 4 px safe margin, chunky single-colour glyph + dark outline, tinted by family; no thin line icons."
+  },
+  {
+   "id": "R_MATERIAL_ROLE",
+   "severity": "error",
+   "check": "material_by_role",
+   "map": {
+    "panel.main": "granite+channel",
+    "panel.secondary": "granite",
+    "panel.modal": "granite+channel+keystones",
+    "plaque": "lightstone",
+    "lintel": "lightstone",
+    "lintel.defeat": "redstone",
+    "lintel.victory": "goldmetal",
+    "tab.active": "lightstone",
+    "tab.inactive": "socket",
+    "card.choice": "tablet",
+    "tooltip": "obsidian",
+    "button.primary": "goldmetal",
+    "button.secondary": "lightstone",
+    "button.danger": "redstone",
+    "button.craft": "goldmetal",
+    "button.icon": "lightstone",
+    "altar.disc": "basin",
+    "ring.graft": "obsidian",
+    "slot": "socket"
+   },
+   "text": "Each component family has one material; the rune channel appears only on main panels and modals so components never read as the same asset repeated."
+  },
+  {
+   "id": "R_NO_TAILS",
+   "severity": "error",
+   "check": "forbidden_layer",
+   "values": [
+    "ribbon_tail",
+    "swallowtail",
+    "pixel_step_corner"
+   ],
+   "text": "No ribbon tails, swallowtails or voxel-stepped corners (user, 29 Nov)."
+  },
+  {
+   "id": "R_RUNE_RENDER",
+   "severity": "error",
+   "check": "rune_icon_source",
+   "value": "assets/ui/rune_<family>_g<grade>.png",
+   "text": "Rune sockets use post-processed game voxel renders at 84 % of the socket. Select the smallest raster at least as large as the display size, up to 256 px."
+  }
+ ],
+ "exceptions_policy": "Exceptions are listed in the asset spec itself and appear in `factory2d inspect` and in the review sheets."
+}

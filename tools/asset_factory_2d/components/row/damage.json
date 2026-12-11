@@ -1,0 +1,234 @@
+{
+  "id": "component.row.damage",
+  "kind": "component",
+  "version": "1.0.0",
+  "size": {
+    "w": "@batch_c.damage.width",
+    "h": "@batch_c.damage.height",
+    "min": ["@batch_c.damage.width", "@batch_c.damage.height"],
+    "max": ["@batch_c.damage.width", "@batch_c.damage.height"]
+  },
+  "params": {
+    "family": {"type": "string", "default": "fire"},
+    "name": {"type": "string", "default": "Ember Warden"},
+    "families": {"type": "array", "default": ["fire", "electric"]},
+    "weights": {"type": "array", "default": [70, 30]},
+    "percent": {"type": "number", "default": "@batch_c.damage.total_percent"},
+    "total": {"type": "string", "default": "9 840"},
+    "top": {"type": "boolean", "default": false},
+    "prefix": {"type": "array", "default": {"$prefix_sums": ["$param.weights"]}},
+    "share_width": {
+      "type": "number",
+      "default": {
+        "$if": [
+          {"$eq": [{"$at": ["$param.prefix", {"$count": ["$param.weights"]}]}, 0]},
+          0,
+          {
+            "$calc": [
+              "/",
+              {"$calc": ["*", "@batch_c.damage.bar_w", "$param.percent"]},
+              {
+                "$calc": ["*", {"$at": ["$param.prefix", {"$count": ["$param.weights"]}]}, "@batch_c.damage.total_percent"]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "layers": [
+    {
+      "type": "rect",
+      "x": {"$calc": ["-", 0, "@batch_c.damage.top_bleed_x"]},
+      "y": {"$calc": ["-", 0, "@batch_c.damage.top_bleed_y"]},
+      "w": {"$calc": ["+", "@batch_c.damage.width", {"$calc": ["*", 2, "@batch_c.damage.top_bleed_x"]}]},
+      "h": "@batch_c.damage.top_height",
+      "fill": "@batch_c.palette.night_700",
+      "corner": {"chamfer": "@batch_c.damage.top_corner"},
+      "stroke": {"color": "@batch_c.paint.gold_300_88", "width": "@batch_c.shared.outline_thin"},
+      "visible": "$param.top"
+    },
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "size": "@batch_c.damage.socket_size",
+        "family": "$param.family",
+        "grade": 3,
+        "ring": true,
+        "render": true,
+        "beads": false
+      },
+      "transform": {
+        "translate": [
+          {
+            "$calc": [
+              "-",
+              {"$calc": ["/", "@batch_c.damage.socket_size", 2]},
+              {"$calc": ["/", "@batch_c.damage.socket_size", 2]}
+            ]
+          },
+          {
+            "$calc": [
+              "-",
+              {"$calc": ["/", "@batch_c.damage.socket_size", 2]},
+              {"$calc": ["/", "@batch_c.damage.socket_size", 2]}
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "$param.name",
+      "x": "@batch_c.damage.label_x",
+      "y": "@batch_c.damage.label_y",
+      "typography": "@batch_c.type.list_label",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "rect",
+      "x": {"$calc": ["-", "@batch_c.damage.label_x", 2]},
+      "y": {"$calc": ["-", "@batch_c.damage.bar_y", 2]},
+      "w": {"$calc": ["+", "@batch_c.damage.bar_w", 2, 2]},
+      "h": "@batch_c.damage.well_h",
+      "fill": "@batch_c.palette.ink_900",
+      "corner": {"chamfer": "@batch_c.damage.well_corner"}
+    },
+    {
+      "type": "rect",
+      "x": "@batch_c.damage.label_x",
+      "y": "@batch_c.damage.bar_y",
+      "w": "@batch_c.damage.bar_w",
+      "h": "@batch_c.damage.bar_h",
+      "fill": "@batch_c.palette.night_900"
+    },
+    {
+      "type": "each",
+      "items": "$param.families",
+      "template": {
+        "type": "group",
+        "layers": [
+          {
+            "type": "rect",
+            "x": 0,
+            "y": 0,
+            "w": {
+              "$calc": [
+                "max",
+                0,
+                {
+                  "$calc": [
+                    "-",
+                    {"$calc": ["*", {"$at": ["$param.weights", "$index"]}, "$param.share_width"]},
+                    "@batch_c.damage.segment_gap"
+                  ]
+                }
+              ]
+            },
+            "h": "@batch_c.damage.bar_h",
+            "fill": {
+              "$at": [
+                {
+                  "blood": "@color.element.blood",
+                  "electric": "@color.element.electric",
+                  "fire": "@color.element.fire",
+                  "golem": "@color.element.golem",
+                  "hive": "@color.element.hive",
+                  "ice": "@color.element.ice",
+                  "light": "@color.element.light",
+                  "lightning": "@color.element.lightning",
+                  "mana": "@color.element.mana",
+                  "meteor": "@color.element.meteor",
+                  "poison": "@color.element.poison",
+                  "stone": "@color.element.stone",
+                  "volcano": "@color.element.volcano",
+                  "water": "@color.element.water",
+                  "wind": "@color.element.wind"
+                },
+                "$item"
+              ]
+            }
+          },
+          {
+            "type": "rect",
+            "x": 0,
+            "y": 0,
+            "w": {
+              "$calc": [
+                "max",
+                0,
+                {
+                  "$calc": [
+                    "-",
+                    {"$calc": ["*", {"$at": ["$param.weights", "$index"]}, "$param.share_width"]},
+                    "@batch_c.damage.segment_gap"
+                  ]
+                }
+              ]
+            },
+            "h": "@batch_c.damage.glint_height",
+            "fill": "@batch_c.paint.bone_50_55"
+          }
+        ],
+        "visible": {
+          "$eq": [
+            {
+              "$eq": [
+                {
+                  "$calc": [
+                    "max",
+                    0,
+                    {
+                      "$calc": [
+                        "-",
+                        {"$calc": ["*", {"$at": ["$param.weights", "$index"]}, "$param.share_width"]},
+                        "@batch_c.damage.segment_gap"
+                      ]
+                    }
+                  ]
+                },
+                0
+              ]
+            },
+            false
+          ]
+        },
+        "transform": {
+          "translate": [
+            {
+              "$calc": [
+                "+",
+                "@batch_c.damage.label_x",
+                {"$calc": ["*", {"$at": ["$param.prefix", "$index"]}, "$param.share_width"]}
+              ]
+            },
+            "@batch_c.damage.bar_y"
+          ]
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": "$param.total",
+      "x": "@batch_c.damage.width",
+      "y": "@batch_c.damage.total_y",
+      "typography": "@batch_c.type.value",
+      "fill": "@color.text.number",
+      "align": "end"
+    }
+  ],
+  "states": {"default": {}, "top": {"params": {"top": {"default": true, "type": "boolean"}}}},
+  "stretch": {"mode": "layout"},
+  "layout": {
+    "resize": "fixed",
+    "adaptation": ["reallocate", "relayout", "reflow", "compact", "scroll", "bounded_scale"],
+    "minimum_scale": "@batch_c.shared.minimum_scale",
+    "preview_bleed": [
+      "@batch_c.shared.glow_bleed",
+      "@batch_c.shared.glow_bleed",
+      "@batch_c.shared.glow_bleed",
+      "@batch_c.shared.glow_bleed"
+    ]
+  }
+}

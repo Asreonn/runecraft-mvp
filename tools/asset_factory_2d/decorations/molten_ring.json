@@ -1,0 +1,60 @@
+{
+  "id": "decoration.molten_ring",
+  "kind": "decoration",
+  "version": "1.0.0",
+  "size": {"w": {"$calc": ["*", "@craft.altar.radius", 2]}, "h": {"$calc": ["*", "@craft.altar.radius", 2]}},
+  "params": {"host_family": {"type": "string", "default": "fire"}, "charged": {"type": "boolean", "default": false}},
+  "layers": [
+    {
+      "type": "group",
+      "layers": [
+        {
+          "type": "circle",
+          "r": "@craft.slot.ability_orbit",
+          "fill": "none",
+          "stroke_pair": {
+            "groove": {"color": "@craft.geometry.ink", "width": "@craft.altar.molten_groove"},
+            "inlay": {
+              "color": {
+                "$at": [
+                  {
+                    "blood": "@color.element.blood",
+                    "electric": "@color.element.electric",
+                    "fire": "@color.element.fire",
+                    "golem": "@color.element.golem",
+                    "hive": "@color.element.hive",
+                    "ice": "@color.element.ice",
+                    "light": "@color.element.light",
+                    "mana": "@color.element.mana",
+                    "meteor": "@color.element.meteor",
+                    "poison": "@color.element.poison",
+                    "stone": "@color.element.stone",
+                    "volcano": "@color.element.volcano",
+                    "water": "@color.element.water",
+                    "wind": "@color.element.wind"
+                  },
+                  "$param.host_family"
+                ]
+              },
+              "width": "@craft.altar.molten_width"
+            },
+            "opacity": {"$if": ["$param.charged", "@craft.geometry.molten_charged", "@craft.geometry.molten_rest"]}
+          }
+        },
+        {
+          "type": "circle",
+          "r": "@craft.slot.ability_orbit",
+          "fill": "none",
+          "stroke": {"color": "@craft.geometry.bone", "width": 1},
+          "opacity": "@craft.geometry.molten_highlight"
+        }
+      ],
+      "transform": {
+        "translate": [
+          {"$calc": ["/", {"$calc": ["*", "@craft.altar.radius", 2]}, 2]},
+          {"$calc": ["/", {"$calc": ["*", "@craft.altar.radius", 2]}, 2]}
+        ]
+      }
+    }
+  ]
+}

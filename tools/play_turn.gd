@@ -115,6 +115,11 @@ func _run() -> void:
 		if not metadata.is_empty():
 			if int(metadata.get("version", 0)) != 1 or not metadata.get("journal") is Array:
 				fail("Invalid replay metadata"); return
+			# Replaying a new run from its seed must retain the validated run identity.
+			# Meta progression keys its claims on it, including while replaying this journal.
+			var saved_id: String = str(saved.get("run", {}).get("run_id", ""))
+			if origin.is_empty() and not saved_id.is_empty():
+				player.game.campaign.run["run_id"] = saved_id
 			for previous in metadata.journal:
 				if not previous is Dictionary or not previous.get("actions") is Array:
 					fail("Invalid replay turn"); return

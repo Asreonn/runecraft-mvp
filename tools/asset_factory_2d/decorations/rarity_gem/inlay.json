@@ -1,0 +1,87 @@
+{
+  "id": "decoration.rarity_gem.inlay",
+  "kind": "decoration",
+  "version": "1.0.0",
+  "params": {
+    "size": {
+      "type": "number",
+      "default": 20
+    },
+    "color": {
+      "type": "color",
+      "default": "@color.rarity.rare"
+    },
+    "tinted_glow": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "size": {
+    "w": "$param.size",
+    "h": "$param.size"
+  },
+  "layers": [
+    {
+      "type": "regular_polygon",
+      "n": 4,
+      "cx": {
+        "$calc": [
+          "/",
+          "$param.size",
+          2
+        ]
+      },
+      "cy": {
+        "$calc": [
+          "/",
+          "$param.size",
+          2
+        ]
+      },
+      "r": {
+        "$calc": [
+          "/",
+          "$param.size",
+          2
+        ]
+      },
+      "fill": "@color.ink.900"
+    },
+    {
+      "type": "regular_polygon",
+      "n": 4,
+      "cx": {
+        "$calc": [
+          "/",
+          "$param.size",
+          2
+        ]
+      },
+      "cy": {
+        "$calc": [
+          "/",
+          "$param.size",
+          2
+        ]
+      },
+      "r": {
+        "$calc": [
+          "*",
+          "$param.size",
+          0.35
+        ]
+      },
+      "fill": "$param.color",
+      "glow": {
+        "$if": ["$param.tinted_glow", "@elevation.glow", {"blur": "@craft.geometry.glyph_glow"}]
+      }
+    }
+  ],
+  "exceptions": [
+    {
+      "rule": "R_LAYER",
+      "path": "/layers/0/fill",
+      "reason": "Canonical F2 material geometry and palette source; reusable factory primitive or ornament, not a screen override."
+    }
+  ]
+}

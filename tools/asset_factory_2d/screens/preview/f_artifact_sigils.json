@@ -1,0 +1,2707 @@
+{
+  "id": "screen.preview.f_artifact_sigils",
+  "kind": "screen",
+  "version": "1.0.0",
+  "size": {"w": 1560, "h": 1000},
+  "params": {},
+  "layers": [
+    {"type": "rect", "x": 0, "y": 0, "w": 1560, "h": 1000, "fill": "@batch_c.palette.night_900"},
+    {
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 1560,
+      "h": 1000,
+      "fill": {
+        "type": "speckle",
+        "base": "@batch_c.palette.night_700",
+        "colors": ["@batch_c.palette.night_450", "@batch_c.palette.night_900", "@batch_c.palette.night_400"],
+        "tile": "@batch_c.sheet.granite_tile",
+        "count": "@batch_c.sheet.granite_speck_count",
+        "size": "@batch_c.sheet.granite_speck",
+        "seed": "@batch_c.sheet.granite_seed",
+        "opacity": "@batch_c.sheet.granite_speck_alpha"
+      },
+      "opacity": 0.5
+    },
+    {
+      "type": "text",
+      "text": "Artifact sigils · 25 own + specialisation artifacts",
+      "x": 40,
+      "y": 70,
+      "typography": "@batch_d.type.icon_sheet_title",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 90,
+      "cy": 173,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@craft.geometry.black",
+      "opacity": 0.35
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 90,
+      "cy": 170,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@batch_c.palette.night_800",
+      "stroke": {"color": "@batch_c.palette.ink_900", "width": 2}
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 90,
+      "cy": 170,
+      "r": 29,
+      "rotation": -90,
+      "fill": "none",
+      "stroke": {"color": "@color.rarity.common", "width": 2}
+    },
+    {
+      "type": "circle",
+      "cx": 90,
+      "cy": 170,
+      "r": 28,
+      "fill": {
+        "type": "radial",
+        "stops": [
+          {"position": 0, "color": "@batch_c.palette.gold_200", "opacity": 0.32},
+          {"position": 1, "color": "@batch_c.palette.gold_200", "opacity": 0}
+        ]
+      }
+    },
+    {
+      "ref": "icon.sigil.artifact.c01",
+      "params": {"scale": 1.35, "tone": "gold"},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 90, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 170, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "Journey Pouch",
+      "x": 90,
+      "y": 226,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "middle"
+    },
+    {
+      "type": "text",
+      "text": "C01 · common",
+      "x": 90,
+      "y": 246,
+      "typography": "@batch_d.type.artifact_caption",
+      "fill": "@color.rarity.common",
+      "align": "middle"
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 300,
+      "cy": 173,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@craft.geometry.black",
+      "opacity": 0.35
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 300,
+      "cy": 170,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@batch_c.palette.night_800",
+      "stroke": {"color": "@batch_c.palette.ink_900", "width": 2}
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 300,
+      "cy": 170,
+      "r": 29,
+      "rotation": -90,
+      "fill": "none",
+      "stroke": {"color": "@color.rarity.common", "width": 2}
+    },
+    {
+      "type": "circle",
+      "cx": 300,
+      "cy": 170,
+      "r": 28,
+      "fill": {
+        "type": "radial",
+        "stops": [
+          {"position": 0, "color": "@batch_c.palette.gold_200", "opacity": 0.32},
+          {"position": 1, "color": "@batch_c.palette.gold_200", "opacity": 0}
+        ]
+      }
+    },
+    {
+      "ref": "icon.sigil.artifact.c02",
+      "params": {"scale": 1.35, "tone": "gold"},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 300, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 170, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "Trader's Seal",
+      "x": 300,
+      "y": 226,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "middle"
+    },
+    {
+      "type": "text",
+      "text": "C02 · common",
+      "x": 300,
+      "y": 246,
+      "typography": "@batch_d.type.artifact_caption",
+      "fill": "@color.rarity.common",
+      "align": "middle"
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 510,
+      "cy": 173,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@craft.geometry.black",
+      "opacity": 0.35
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 510,
+      "cy": 170,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@batch_c.palette.night_800",
+      "stroke": {"color": "@batch_c.palette.ink_900", "width": 2}
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 510,
+      "cy": 170,
+      "r": 29,
+      "rotation": -90,
+      "fill": "none",
+      "stroke": {"color": "@color.rarity.common", "width": 2}
+    },
+    {
+      "type": "circle",
+      "cx": 510,
+      "cy": 170,
+      "r": 28,
+      "fill": {
+        "type": "radial",
+        "stops": [
+          {"position": 0, "color": "@batch_c.palette.gold_200", "opacity": 0.32},
+          {"position": 1, "color": "@batch_c.palette.gold_200", "opacity": 0}
+        ]
+      }
+    },
+    {
+      "ref": "icon.sigil.artifact.c03",
+      "params": {"scale": 1.35, "tone": "gold"},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 510, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 170, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "Aftershock Hammer",
+      "x": 510,
+      "y": 226,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "middle"
+    },
+    {
+      "type": "text",
+      "text": "C03 · common",
+      "x": 510,
+      "y": 246,
+      "typography": "@batch_d.type.artifact_caption",
+      "fill": "@color.rarity.common",
+      "align": "middle"
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 720,
+      "cy": 173,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@craft.geometry.black",
+      "opacity": 0.35
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 720,
+      "cy": 170,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@batch_c.palette.night_800",
+      "stroke": {"color": "@batch_c.palette.ink_900", "width": 2}
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 720,
+      "cy": 170,
+      "r": 29,
+      "rotation": -90,
+      "fill": "none",
+      "stroke": {"color": "@color.rarity.common", "width": 2}
+    },
+    {
+      "type": "circle",
+      "cx": 720,
+      "cy": 170,
+      "r": 28,
+      "fill": {
+        "type": "radial",
+        "stops": [
+          {"position": 0, "color": "@batch_c.palette.gold_200", "opacity": 0.32},
+          {"position": 1, "color": "@batch_c.palette.gold_200", "opacity": 0}
+        ]
+      }
+    },
+    {
+      "ref": "icon.sigil.artifact.c04",
+      "params": {"scale": 1.35, "tone": "gold"},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 720, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 170, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "Cracked Chalice",
+      "x": 720,
+      "y": 226,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "middle"
+    },
+    {
+      "type": "text",
+      "text": "C04 · common",
+      "x": 720,
+      "y": 246,
+      "typography": "@batch_d.type.artifact_caption",
+      "fill": "@color.rarity.common",
+      "align": "middle"
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 930,
+      "cy": 173,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@craft.geometry.black",
+      "opacity": 0.35
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 930,
+      "cy": 170,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@batch_c.palette.night_800",
+      "stroke": {"color": "@batch_c.palette.ink_900", "width": 2}
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 930,
+      "cy": 170,
+      "r": 29,
+      "rotation": -90,
+      "fill": "none",
+      "stroke": {"color": "@color.rarity.rare", "width": 2}
+    },
+    {
+      "type": "circle",
+      "cx": 930,
+      "cy": 170,
+      "r": 28,
+      "fill": {
+        "type": "radial",
+        "stops": [
+          {"position": 0, "color": "@batch_c.palette.gold_200", "opacity": 0.32},
+          {"position": 1, "color": "@batch_c.palette.gold_200", "opacity": 0}
+        ]
+      }
+    },
+    {
+      "ref": "icon.sigil.artifact.r01",
+      "params": {"scale": 1.35, "tone": "gold"},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 930, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 170, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "Rune Balance",
+      "x": 930,
+      "y": 226,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "middle"
+    },
+    {
+      "type": "text",
+      "text": "R01 · rare",
+      "x": 930,
+      "y": 246,
+      "typography": "@batch_d.type.artifact_caption",
+      "fill": "@color.rarity.rare",
+      "align": "middle"
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 1140,
+      "cy": 173,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@craft.geometry.black",
+      "opacity": 0.35
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 1140,
+      "cy": 170,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@batch_c.palette.night_800",
+      "stroke": {"color": "@batch_c.palette.ink_900", "width": 2}
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 1140,
+      "cy": 170,
+      "r": 29,
+      "rotation": -90,
+      "fill": "none",
+      "stroke": {"color": "@color.rarity.rare", "width": 2}
+    },
+    {
+      "type": "circle",
+      "cx": 1140,
+      "cy": 170,
+      "r": 28,
+      "fill": {
+        "type": "radial",
+        "stops": [
+          {"position": 0, "color": "@batch_c.palette.gold_200", "opacity": 0.32},
+          {"position": 1, "color": "@batch_c.palette.gold_200", "opacity": 0}
+        ]
+      }
+    },
+    {
+      "ref": "icon.sigil.artifact.r02",
+      "params": {"scale": 1.35, "tone": "gold"},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1140, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 170, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "Long Breath",
+      "x": 1140,
+      "y": 226,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "middle"
+    },
+    {
+      "type": "text",
+      "text": "R02 · rare",
+      "x": 1140,
+      "y": 246,
+      "typography": "@batch_d.type.artifact_caption",
+      "fill": "@color.rarity.rare",
+      "align": "middle"
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 1350,
+      "cy": 173,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@craft.geometry.black",
+      "opacity": 0.35
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 1350,
+      "cy": 170,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@batch_c.palette.night_800",
+      "stroke": {"color": "@batch_c.palette.ink_900", "width": 2}
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 1350,
+      "cy": 170,
+      "r": 29,
+      "rotation": -90,
+      "fill": "none",
+      "stroke": {"color": "@color.rarity.rare", "width": 2}
+    },
+    {
+      "type": "circle",
+      "cx": 1350,
+      "cy": 170,
+      "r": 28,
+      "fill": {
+        "type": "radial",
+        "stops": [
+          {"position": 0, "color": "@batch_c.palette.gold_200", "opacity": 0.32},
+          {"position": 1, "color": "@batch_c.palette.gold_200", "opacity": 0}
+        ]
+      }
+    },
+    {
+      "ref": "icon.sigil.artifact.r03",
+      "params": {"scale": 1.35, "tone": "gold"},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1350, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 170, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "Path Carver",
+      "x": 1350,
+      "y": 226,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "middle"
+    },
+    {
+      "type": "text",
+      "text": "R03 · rare",
+      "x": 1350,
+      "y": 246,
+      "typography": "@batch_d.type.artifact_caption",
+      "fill": "@color.rarity.rare",
+      "align": "middle"
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 90,
+      "cy": 323,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@craft.geometry.black",
+      "opacity": 0.35
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 90,
+      "cy": 320,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@batch_c.palette.night_800",
+      "stroke": {"color": "@batch_c.palette.ink_900", "width": 2}
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 90,
+      "cy": 320,
+      "r": 29,
+      "rotation": -90,
+      "fill": "none",
+      "stroke": {"color": "@color.rarity.rare", "width": 2}
+    },
+    {
+      "type": "circle",
+      "cx": 90,
+      "cy": 320,
+      "r": 28,
+      "fill": {
+        "type": "radial",
+        "stops": [
+          {"position": 0, "color": "@batch_c.palette.gold_200", "opacity": 0.32},
+          {"position": 1, "color": "@batch_c.palette.gold_200", "opacity": 0}
+        ]
+      }
+    },
+    {
+      "ref": "icon.sigil.artifact.r04",
+      "params": {"scale": 1.35, "tone": "gold"},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 90, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 320, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "Lasting Trace",
+      "x": 90,
+      "y": 376,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "middle"
+    },
+    {
+      "type": "text",
+      "text": "R04 · rare",
+      "x": 90,
+      "y": 396,
+      "typography": "@batch_d.type.artifact_caption",
+      "fill": "@color.rarity.rare",
+      "align": "middle"
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 300,
+      "cy": 323,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@craft.geometry.black",
+      "opacity": 0.35
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 300,
+      "cy": 320,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@batch_c.palette.night_800",
+      "stroke": {"color": "@batch_c.palette.ink_900", "width": 2}
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 300,
+      "cy": 320,
+      "r": 29,
+      "rotation": -90,
+      "fill": "none",
+      "stroke": {"color": "@color.rarity.rare", "width": 2}
+    },
+    {
+      "type": "circle",
+      "cx": 300,
+      "cy": 320,
+      "r": 28,
+      "fill": {
+        "type": "radial",
+        "stops": [
+          {"position": 0, "color": "@batch_c.palette.gold_200", "opacity": 0.32},
+          {"position": 1, "color": "@batch_c.palette.gold_200", "opacity": 0}
+        ]
+      }
+    },
+    {
+      "ref": "icon.sigil.artifact.r05",
+      "params": {"scale": 1.35, "tone": "gold"},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 300, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 320, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "Wandering Caster",
+      "x": 300,
+      "y": 376,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "middle"
+    },
+    {
+      "type": "text",
+      "text": "R05 · rare",
+      "x": 300,
+      "y": 396,
+      "typography": "@batch_d.type.artifact_caption",
+      "fill": "@color.rarity.rare",
+      "align": "middle"
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 510,
+      "cy": 323,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@craft.geometry.black",
+      "opacity": 0.35
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 510,
+      "cy": 320,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@batch_c.palette.night_800",
+      "stroke": {"color": "@batch_c.palette.ink_900", "width": 2}
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 510,
+      "cy": 320,
+      "r": 29,
+      "rotation": -90,
+      "fill": "none",
+      "stroke": {"color": "@color.rarity.rare", "width": 2}
+    },
+    {
+      "type": "circle",
+      "cx": 510,
+      "cy": 320,
+      "r": 28,
+      "fill": {
+        "type": "radial",
+        "stops": [
+          {"position": 0, "color": "@batch_c.palette.gold_200", "opacity": 0.32},
+          {"position": 1, "color": "@batch_c.palette.gold_200", "opacity": 0}
+        ]
+      }
+    },
+    {
+      "ref": "icon.sigil.artifact.r06",
+      "params": {"scale": 1.35, "tone": "gold"},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 510, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 320, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "Second Breath",
+      "x": 510,
+      "y": 376,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "middle"
+    },
+    {
+      "type": "text",
+      "text": "R06 · rare",
+      "x": 510,
+      "y": 396,
+      "typography": "@batch_d.type.artifact_caption",
+      "fill": "@color.rarity.rare",
+      "align": "middle"
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 720,
+      "cy": 323,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@craft.geometry.black",
+      "opacity": 0.35
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 720,
+      "cy": 320,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@batch_c.palette.night_800",
+      "stroke": {"color": "@batch_c.palette.ink_900", "width": 2}
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 720,
+      "cy": 320,
+      "r": 29,
+      "rotation": -90,
+      "fill": "none",
+      "stroke": {"color": "@color.rarity.rare", "width": 2}
+    },
+    {
+      "type": "circle",
+      "cx": 720,
+      "cy": 320,
+      "r": 28,
+      "fill": {
+        "type": "radial",
+        "stops": [
+          {"position": 0, "color": "@batch_c.palette.gold_200", "opacity": 0.32},
+          {"position": 1, "color": "@batch_c.palette.gold_200", "opacity": 0}
+        ]
+      }
+    },
+    {
+      "ref": "icon.sigil.artifact.r07",
+      "params": {"scale": 1.35, "tone": "gold"},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 720, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 320, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "Shared Target",
+      "x": 720,
+      "y": 376,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "middle"
+    },
+    {
+      "type": "text",
+      "text": "R07 · rare",
+      "x": 720,
+      "y": 396,
+      "typography": "@batch_d.type.artifact_caption",
+      "fill": "@color.rarity.rare",
+      "align": "middle"
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 930,
+      "cy": 323,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@craft.geometry.black",
+      "opacity": 0.35
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 930,
+      "cy": 320,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@batch_c.palette.night_800",
+      "stroke": {"color": "@batch_c.palette.ink_900", "width": 2}
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 930,
+      "cy": 320,
+      "r": 29,
+      "rotation": -90,
+      "fill": "none",
+      "stroke": {"color": "@color.rarity.rare", "width": 2}
+    },
+    {
+      "type": "circle",
+      "cx": 930,
+      "cy": 320,
+      "r": 28,
+      "fill": {
+        "type": "radial",
+        "stops": [
+          {"position": 0, "color": "@batch_c.palette.gold_200", "opacity": 0.32},
+          {"position": 1, "color": "@batch_c.palette.gold_200", "opacity": 0}
+        ]
+      }
+    },
+    {
+      "ref": "icon.sigil.artifact.r08",
+      "params": {"scale": 1.35, "tone": "gold"},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 930, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 320, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "Sacred Bargain",
+      "x": 930,
+      "y": 376,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "middle"
+    },
+    {
+      "type": "text",
+      "text": "R08 · rare",
+      "x": 930,
+      "y": 396,
+      "typography": "@batch_d.type.artifact_caption",
+      "fill": "@color.rarity.rare",
+      "align": "middle"
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 1140,
+      "cy": 323,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@craft.geometry.black",
+      "opacity": 0.35
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 1140,
+      "cy": 320,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@batch_c.palette.night_800",
+      "stroke": {"color": "@batch_c.palette.ink_900", "width": 2}
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 1140,
+      "cy": 320,
+      "r": 29,
+      "rotation": -90,
+      "fill": "none",
+      "stroke": {"color": "@color.rarity.epic", "width": 2}
+    },
+    {
+      "type": "circle",
+      "cx": 1140,
+      "cy": 320,
+      "r": 28,
+      "fill": {
+        "type": "radial",
+        "stops": [
+          {"position": 0, "color": "@batch_c.palette.gold_200", "opacity": 0.32},
+          {"position": 1, "color": "@batch_c.palette.gold_200", "opacity": 0}
+        ]
+      }
+    },
+    {
+      "ref": "icon.sigil.artifact.e01",
+      "params": {"scale": 1.35, "tone": "gold"},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1140, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 320, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "Legacy of Death",
+      "x": 1140,
+      "y": 376,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "middle"
+    },
+    {
+      "type": "text",
+      "text": "E01 · epic",
+      "x": 1140,
+      "y": 396,
+      "typography": "@batch_d.type.artifact_caption",
+      "fill": "@color.rarity.epic",
+      "align": "middle"
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 1350,
+      "cy": 323,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@craft.geometry.black",
+      "opacity": 0.35
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 1350,
+      "cy": 320,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@batch_c.palette.night_800",
+      "stroke": {"color": "@batch_c.palette.ink_900", "width": 2}
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 1350,
+      "cy": 320,
+      "r": 29,
+      "rotation": -90,
+      "fill": "none",
+      "stroke": {"color": "@color.rarity.epic", "width": 2}
+    },
+    {
+      "type": "circle",
+      "cx": 1350,
+      "cy": 320,
+      "r": 28,
+      "fill": {
+        "type": "radial",
+        "stops": [
+          {"position": 0, "color": "@batch_c.palette.gold_200", "opacity": 0.32},
+          {"position": 1, "color": "@batch_c.palette.gold_200", "opacity": 0}
+        ]
+      }
+    },
+    {
+      "ref": "icon.sigil.artifact.e02",
+      "params": {"scale": 1.35, "tone": "gold"},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1350, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 320, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "Echo Seed",
+      "x": 1350,
+      "y": 376,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "middle"
+    },
+    {
+      "type": "text",
+      "text": "E02 · epic",
+      "x": 1350,
+      "y": 396,
+      "typography": "@batch_d.type.artifact_caption",
+      "fill": "@color.rarity.epic",
+      "align": "middle"
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 90,
+      "cy": 473,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@craft.geometry.black",
+      "opacity": 0.35
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 90,
+      "cy": 470,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@batch_c.palette.night_800",
+      "stroke": {"color": "@batch_c.palette.ink_900", "width": 2}
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 90,
+      "cy": 470,
+      "r": 29,
+      "rotation": -90,
+      "fill": "none",
+      "stroke": {"color": "@color.rarity.epic", "width": 2}
+    },
+    {
+      "type": "circle",
+      "cx": 90,
+      "cy": 470,
+      "r": 28,
+      "fill": {
+        "type": "radial",
+        "stops": [
+          {"position": 0, "color": "@batch_c.palette.gold_200", "opacity": 0.32},
+          {"position": 1, "color": "@batch_c.palette.gold_200", "opacity": 0}
+        ]
+      }
+    },
+    {
+      "ref": "icon.sigil.artifact.e03",
+      "params": {"scale": 1.35, "tone": "gold"},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 90, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 470, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "Memory of the Path",
+      "x": 90,
+      "y": 526,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "middle"
+    },
+    {
+      "type": "text",
+      "text": "E03 · epic",
+      "x": 90,
+      "y": 546,
+      "typography": "@batch_d.type.artifact_caption",
+      "fill": "@color.rarity.epic",
+      "align": "middle"
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 300,
+      "cy": 473,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@craft.geometry.black",
+      "opacity": 0.35
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 300,
+      "cy": 470,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@batch_c.palette.night_800",
+      "stroke": {"color": "@batch_c.palette.ink_900", "width": 2}
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 300,
+      "cy": 470,
+      "r": 29,
+      "rotation": -90,
+      "fill": "none",
+      "stroke": {"color": "@color.rarity.epic", "width": 2}
+    },
+    {
+      "type": "circle",
+      "cx": 300,
+      "cy": 470,
+      "r": 28,
+      "fill": {
+        "type": "radial",
+        "stops": [
+          {"position": 0, "color": "@batch_c.palette.gold_200", "opacity": 0.32},
+          {"position": 1, "color": "@batch_c.palette.gold_200", "opacity": 0}
+        ]
+      }
+    },
+    {
+      "ref": "icon.sigil.artifact.e04",
+      "params": {"scale": 1.35, "tone": "gold"},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 300, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 470, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "Scales of Reward",
+      "x": 300,
+      "y": 526,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "middle"
+    },
+    {
+      "type": "text",
+      "text": "E04 · epic",
+      "x": 300,
+      "y": 546,
+      "typography": "@batch_d.type.artifact_caption",
+      "fill": "@color.rarity.epic",
+      "align": "middle"
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 510,
+      "cy": 473,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@craft.geometry.black",
+      "opacity": 0.35
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 510,
+      "cy": 470,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@batch_c.palette.night_800",
+      "stroke": {"color": "@batch_c.palette.ink_900", "width": 2}
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 510,
+      "cy": 470,
+      "r": 29,
+      "rotation": -90,
+      "fill": "none",
+      "stroke": {"color": "@color.rarity.epic", "width": 2}
+    },
+    {
+      "type": "circle",
+      "cx": 510,
+      "cy": 470,
+      "r": 28,
+      "fill": {
+        "type": "radial",
+        "stops": [
+          {"position": 0, "color": "@batch_c.palette.gold_200", "opacity": 0.32},
+          {"position": 1, "color": "@batch_c.palette.gold_200", "opacity": 0}
+        ]
+      }
+    },
+    {
+      "ref": "icon.sigil.artifact.e05",
+      "params": {"scale": 1.35, "tone": "gold"},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 510, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 470, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "Last Spark",
+      "x": 510,
+      "y": 526,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "middle"
+    },
+    {
+      "type": "text",
+      "text": "E05 · epic",
+      "x": 510,
+      "y": 546,
+      "typography": "@batch_d.type.artifact_caption",
+      "fill": "@color.rarity.epic",
+      "align": "middle"
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 720,
+      "cy": 473,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@craft.geometry.black",
+      "opacity": 0.35
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 720,
+      "cy": 470,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@batch_c.palette.night_800",
+      "stroke": {"color": "@batch_c.palette.ink_900", "width": 2}
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 720,
+      "cy": 470,
+      "r": 29,
+      "rotation": -90,
+      "fill": "none",
+      "stroke": {"color": "@color.rarity.legendary", "width": 2}
+    },
+    {
+      "type": "circle",
+      "cx": 720,
+      "cy": 470,
+      "r": 28,
+      "fill": {
+        "type": "radial",
+        "stops": [
+          {"position": 0, "color": "@batch_c.palette.gold_200", "opacity": 0.32},
+          {"position": 1, "color": "@batch_c.palette.gold_200", "opacity": 0}
+        ]
+      }
+    },
+    {
+      "ref": "icon.sigil.artifact.l01",
+      "params": {"scale": 1.35, "tone": "gold"},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 720, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 470, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "Venomous Winter",
+      "x": 720,
+      "y": 526,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "middle"
+    },
+    {
+      "type": "text",
+      "text": "L01 · legendary",
+      "x": 720,
+      "y": 546,
+      "typography": "@batch_d.type.artifact_caption",
+      "fill": "@color.rarity.legendary",
+      "align": "middle"
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 930,
+      "cy": 473,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@craft.geometry.black",
+      "opacity": 0.35
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 930,
+      "cy": 470,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@batch_c.palette.night_800",
+      "stroke": {"color": "@batch_c.palette.ink_900", "width": 2}
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 930,
+      "cy": 470,
+      "r": 29,
+      "rotation": -90,
+      "fill": "none",
+      "stroke": {"color": "@color.rarity.legendary", "width": 2}
+    },
+    {
+      "type": "circle",
+      "cx": 930,
+      "cy": 470,
+      "r": 28,
+      "fill": {
+        "type": "radial",
+        "stops": [
+          {"position": 0, "color": "@batch_c.palette.gold_200", "opacity": 0.32},
+          {"position": 1, "color": "@batch_c.palette.gold_200", "opacity": 0}
+        ]
+      }
+    },
+    {
+      "ref": "icon.sigil.artifact.l02",
+      "params": {"scale": 1.35, "tone": "gold"},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 930, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 470, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "Absolute Winter",
+      "x": 930,
+      "y": 526,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "middle"
+    },
+    {
+      "type": "text",
+      "text": "L02 · legendary",
+      "x": 930,
+      "y": 546,
+      "typography": "@batch_d.type.artifact_caption",
+      "fill": "@color.rarity.legendary",
+      "align": "middle"
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 1140,
+      "cy": 473,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@craft.geometry.black",
+      "opacity": 0.35
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 1140,
+      "cy": 470,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@batch_c.palette.night_800",
+      "stroke": {"color": "@batch_c.palette.ink_900", "width": 2}
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 1140,
+      "cy": 470,
+      "r": 29,
+      "rotation": -90,
+      "fill": "none",
+      "stroke": {"color": "@color.rarity.legendary", "width": 2}
+    },
+    {
+      "type": "circle",
+      "cx": 1140,
+      "cy": 470,
+      "r": 28,
+      "fill": {
+        "type": "radial",
+        "stops": [
+          {"position": 0, "color": "@batch_c.palette.gold_200", "opacity": 0.32},
+          {"position": 1, "color": "@batch_c.palette.gold_200", "opacity": 0}
+        ]
+      }
+    },
+    {
+      "ref": "icon.sigil.artifact.l03",
+      "params": {"scale": 1.35, "tone": "gold"},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1140, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 470, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "Broken Legion",
+      "x": 1140,
+      "y": 526,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "middle"
+    },
+    {
+      "type": "text",
+      "text": "L03 · legendary",
+      "x": 1140,
+      "y": 546,
+      "typography": "@batch_d.type.artifact_caption",
+      "fill": "@color.rarity.legendary",
+      "align": "middle"
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 1350,
+      "cy": 473,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@craft.geometry.black",
+      "opacity": 0.35
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 1350,
+      "cy": 470,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@batch_c.palette.night_800",
+      "stroke": {"color": "@batch_c.palette.ink_900", "width": 2}
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 1350,
+      "cy": 470,
+      "r": 29,
+      "rotation": -90,
+      "fill": "none",
+      "stroke": {"color": "@color.rarity.legendary", "width": 2}
+    },
+    {
+      "type": "circle",
+      "cx": 1350,
+      "cy": 470,
+      "r": 28,
+      "fill": {
+        "type": "radial",
+        "stops": [
+          {"position": 0, "color": "@batch_c.palette.gold_200", "opacity": 0.32},
+          {"position": 1, "color": "@batch_c.palette.gold_200", "opacity": 0}
+        ]
+      }
+    },
+    {
+      "ref": "icon.sigil.artifact.l04",
+      "params": {"scale": 1.35, "tone": "gold"},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1350, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 470, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "Shared Fate",
+      "x": 1350,
+      "y": 526,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "middle"
+    },
+    {
+      "type": "text",
+      "text": "L04 · legendary",
+      "x": 1350,
+      "y": 546,
+      "typography": "@batch_d.type.artifact_caption",
+      "fill": "@color.rarity.legendary",
+      "align": "middle"
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 90,
+      "cy": 623,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@craft.geometry.black",
+      "opacity": 0.35
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 90,
+      "cy": 620,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@batch_c.palette.night_800",
+      "stroke": {"color": "@batch_c.palette.ink_900", "width": 2}
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 90,
+      "cy": 620,
+      "r": 29,
+      "rotation": -90,
+      "fill": "none",
+      "stroke": {"color": "@color.rarity.legendary", "width": 2}
+    },
+    {
+      "type": "circle",
+      "cx": 90,
+      "cy": 620,
+      "r": 28,
+      "fill": {
+        "type": "radial",
+        "stops": [
+          {"position": 0, "color": "@batch_c.palette.gold_200", "opacity": 0.32},
+          {"position": 1, "color": "@batch_c.palette.gold_200", "opacity": 0}
+        ]
+      }
+    },
+    {
+      "ref": "icon.sigil.artifact.l05",
+      "params": {"scale": 1.35, "tone": "gold"},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 90, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 620, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "Garden of Death",
+      "x": 90,
+      "y": 676,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "middle"
+    },
+    {
+      "type": "text",
+      "text": "L05 · legendary",
+      "x": 90,
+      "y": 696,
+      "typography": "@batch_d.type.artifact_caption",
+      "fill": "@color.rarity.legendary",
+      "align": "middle"
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 300,
+      "cy": 623,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@craft.geometry.black",
+      "opacity": 0.35
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 300,
+      "cy": 620,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@batch_c.palette.night_800",
+      "stroke": {"color": "@batch_c.palette.ink_900", "width": 2}
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 300,
+      "cy": 620,
+      "r": 29,
+      "rotation": -90,
+      "fill": "none",
+      "stroke": {"color": "@color.rarity.common", "width": 2}
+    },
+    {
+      "type": "circle",
+      "cx": 300,
+      "cy": 620,
+      "r": 28,
+      "fill": {
+        "type": "radial",
+        "stops": [
+          {"position": 0, "color": "@batch_c.palette.gold_200", "opacity": 0.32},
+          {"position": 1, "color": "@batch_c.palette.gold_200", "opacity": 0}
+        ]
+      }
+    },
+    {
+      "ref": "icon.sigil.artifact.s01",
+      "params": {"scale": 1.35, "tone": "gold"},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 300, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 620, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "Spacious Satchel",
+      "x": 300,
+      "y": 676,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "middle"
+    },
+    {
+      "type": "text",
+      "text": "S01 · common",
+      "x": 300,
+      "y": 696,
+      "typography": "@batch_d.type.artifact_caption",
+      "fill": "@color.rarity.common",
+      "align": "middle"
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 510,
+      "cy": 623,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@craft.geometry.black",
+      "opacity": 0.35
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 510,
+      "cy": 620,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@batch_c.palette.night_800",
+      "stroke": {"color": "@batch_c.palette.ink_900", "width": 2}
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 510,
+      "cy": 620,
+      "r": 29,
+      "rotation": -90,
+      "fill": "none",
+      "stroke": {"color": "@color.rarity.common", "width": 2}
+    },
+    {
+      "type": "circle",
+      "cx": 510,
+      "cy": 620,
+      "r": 28,
+      "fill": {
+        "type": "radial",
+        "stops": [
+          {"position": 0, "color": "@batch_c.palette.gold_200", "opacity": 0.32},
+          {"position": 1, "color": "@batch_c.palette.gold_200", "opacity": 0}
+        ]
+      }
+    },
+    {
+      "ref": "icon.sigil.artifact.s02",
+      "params": {"scale": 1.35, "tone": "gold"},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 510, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 620, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "Charm Bag",
+      "x": 510,
+      "y": 676,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "middle"
+    },
+    {
+      "type": "text",
+      "text": "S02 · common",
+      "x": 510,
+      "y": 696,
+      "typography": "@batch_d.type.artifact_caption",
+      "fill": "@color.rarity.common",
+      "align": "middle"
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 720,
+      "cy": 623,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@craft.geometry.black",
+      "opacity": 0.35
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 720,
+      "cy": 620,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@batch_c.palette.night_800",
+      "stroke": {"color": "@batch_c.palette.ink_900", "width": 2}
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 720,
+      "cy": 620,
+      "r": 29,
+      "rotation": -90,
+      "fill": "none",
+      "stroke": {"color": "@color.rarity.rare", "width": 2}
+    },
+    {
+      "type": "circle",
+      "cx": 720,
+      "cy": 620,
+      "r": 28,
+      "fill": {
+        "type": "radial",
+        "stops": [
+          {"position": 0, "color": "@batch_c.palette.gold_200", "opacity": 0.32},
+          {"position": 1, "color": "@batch_c.palette.gold_200", "opacity": 0}
+        ]
+      }
+    },
+    {
+      "ref": "icon.sigil.artifact.s03",
+      "params": {"scale": 1.35, "tone": "gold"},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 720, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 620, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "Seal Breaker",
+      "x": 720,
+      "y": 676,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "middle"
+    },
+    {
+      "type": "text",
+      "text": "S03 · rare",
+      "x": 720,
+      "y": 696,
+      "typography": "@batch_d.type.artifact_caption",
+      "fill": "@color.rarity.rare",
+      "align": "middle"
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 930,
+      "cy": 623,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@craft.geometry.black",
+      "opacity": 0.35
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 930,
+      "cy": 620,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@batch_c.palette.night_800",
+      "stroke": {"color": "@batch_c.palette.ink_900", "width": 2}
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 930,
+      "cy": 620,
+      "r": 29,
+      "rotation": -90,
+      "fill": "none",
+      "stroke": {"color": "@color.rarity.common", "width": 2}
+    },
+    {
+      "type": "circle",
+      "cx": 930,
+      "cy": 620,
+      "r": 28,
+      "fill": {
+        "type": "radial",
+        "stops": [
+          {"position": 0, "color": "@batch_c.palette.gold_200", "opacity": 0.32},
+          {"position": 1, "color": "@batch_c.palette.gold_200", "opacity": 0}
+        ]
+      }
+    },
+    {
+      "ref": "icon.sigil.artifact.s04",
+      "params": {"scale": 1.35, "tone": "gold"},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 930, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 620, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "Sturdy Wall",
+      "x": 930,
+      "y": 676,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "middle"
+    },
+    {
+      "type": "text",
+      "text": "S04 · common",
+      "x": 930,
+      "y": 696,
+      "typography": "@batch_d.type.artifact_caption",
+      "fill": "@color.rarity.common",
+      "align": "middle"
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 1140,
+      "cy": 623,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@craft.geometry.black",
+      "opacity": 0.35
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 1140,
+      "cy": 620,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@batch_c.palette.night_800",
+      "stroke": {"color": "@batch_c.palette.ink_900", "width": 2}
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 1140,
+      "cy": 620,
+      "r": 29,
+      "rotation": -90,
+      "fill": "none",
+      "stroke": {"color": "@color.rarity.rare", "width": 2}
+    },
+    {
+      "type": "circle",
+      "cx": 1140,
+      "cy": 620,
+      "r": 28,
+      "fill": {
+        "type": "radial",
+        "stops": [
+          {"position": 0, "color": "@batch_c.palette.gold_200", "opacity": 0.32},
+          {"position": 1, "color": "@batch_c.palette.gold_200", "opacity": 0}
+        ]
+      }
+    },
+    {
+      "ref": "icon.sigil.artifact.s05",
+      "params": {"scale": 1.35, "tone": "gold"},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1140, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 620, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "Mana Spring",
+      "x": 1140,
+      "y": 676,
+      "typography": "@batch_d.type.icon_label",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "middle"
+    },
+    {
+      "type": "text",
+      "text": "S05 · rare",
+      "x": 1140,
+      "y": 696,
+      "typography": "@batch_d.type.artifact_caption",
+      "fill": "@color.rarity.rare",
+      "align": "middle"
+    },
+    {
+      "type": "text",
+      "text": "Specialisation artifacts reuse their ability sigil (tower ones use the tower sigil)",
+      "x": 40,
+      "y": 780,
+      "typography": "@batch_d.type.artifact_note",
+      "fill": "@batch_c.palette.bone_100",
+      "align": "start"
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 90,
+      "cy": 863,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@craft.geometry.black",
+      "opacity": 0.35
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 90,
+      "cy": 860,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@batch_c.palette.night_800",
+      "stroke": {"color": "@batch_c.palette.ink_900", "width": 2}
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 90,
+      "cy": 860,
+      "r": 29,
+      "rotation": -90,
+      "fill": "none",
+      "stroke": {"color": "@color.rarity.common", "width": 2}
+    },
+    {
+      "type": "circle",
+      "cx": 90,
+      "cy": 860,
+      "r": 28,
+      "fill": {
+        "type": "radial",
+        "stops": [
+          {"position": 0, "color": "@batch_c.palette.gold_200", "opacity": 0.32},
+          {"position": 1, "color": "@batch_c.palette.gold_200", "opacity": 0}
+        ]
+      }
+    },
+    {
+      "ref": "icon.sigil.ability.burn",
+      "params": {"scale": 1.35, "tone": "gold"},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 90, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 860, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "XUF07",
+      "x": 90,
+      "y": 920,
+      "typography": "@batch_d.type.artifact_caption",
+      "fill": "@color.rarity.common",
+      "align": "middle"
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 210,
+      "cy": 863,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@craft.geometry.black",
+      "opacity": 0.35
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 210,
+      "cy": 860,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@batch_c.palette.night_800",
+      "stroke": {"color": "@batch_c.palette.ink_900", "width": 2}
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 210,
+      "cy": 860,
+      "r": 29,
+      "rotation": -90,
+      "fill": "none",
+      "stroke": {"color": "@color.rarity.epic", "width": 2}
+    },
+    {
+      "type": "circle",
+      "cx": 210,
+      "cy": 860,
+      "r": 28,
+      "fill": {
+        "type": "radial",
+        "stops": [
+          {"position": 0, "color": "@batch_c.palette.gold_200", "opacity": 0.32},
+          {"position": 1, "color": "@batch_c.palette.gold_200", "opacity": 0}
+        ]
+      }
+    },
+    {
+      "ref": "icon.sigil.ability.ember_splash",
+      "params": {"scale": 1.35, "tone": "gold"},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 210, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 860, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "XUF10",
+      "x": 210,
+      "y": 920,
+      "typography": "@batch_d.type.artifact_caption",
+      "fill": "@color.rarity.epic",
+      "align": "middle"
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 330,
+      "cy": 863,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@craft.geometry.black",
+      "opacity": 0.35
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 330,
+      "cy": 860,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@batch_c.palette.night_800",
+      "stroke": {"color": "@batch_c.palette.ink_900", "width": 2}
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 330,
+      "cy": 860,
+      "r": 29,
+      "rotation": -90,
+      "fill": "none",
+      "stroke": {"color": "@color.rarity.rare", "width": 2}
+    },
+    {
+      "type": "circle",
+      "cx": 330,
+      "cy": 860,
+      "r": 28,
+      "fill": {
+        "type": "radial",
+        "stops": [
+          {"position": 0, "color": "@batch_c.palette.gold_200", "opacity": 0.32},
+          {"position": 1, "color": "@batch_c.palette.gold_200", "opacity": 0}
+        ]
+      }
+    },
+    {
+      "ref": "icon.sigil.ability.fire_trail",
+      "params": {"scale": 1.35, "tone": "gold"},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 330, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 860, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "XUF04",
+      "x": 330,
+      "y": 920,
+      "typography": "@batch_d.type.artifact_caption",
+      "fill": "@color.rarity.rare",
+      "align": "middle"
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 450,
+      "cy": 863,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@craft.geometry.black",
+      "opacity": 0.35
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 450,
+      "cy": 860,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@batch_c.palette.night_800",
+      "stroke": {"color": "@batch_c.palette.ink_900", "width": 2}
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 450,
+      "cy": 860,
+      "r": 29,
+      "rotation": -90,
+      "fill": "none",
+      "stroke": {"color": "@color.rarity.common", "width": 2}
+    },
+    {
+      "type": "circle",
+      "cx": 450,
+      "cy": 860,
+      "r": 28,
+      "fill": {
+        "type": "radial",
+        "stops": [
+          {"position": 0, "color": "@batch_c.palette.gold_200", "opacity": 0.32},
+          {"position": 1, "color": "@batch_c.palette.gold_200", "opacity": 0}
+        ]
+      }
+    },
+    {
+      "ref": "icon.sigil.ability.fire_hit",
+      "params": {"scale": 1.35, "tone": "gold"},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 450, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 860, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "XUF02",
+      "x": 450,
+      "y": 920,
+      "typography": "@batch_d.type.artifact_caption",
+      "fill": "@color.rarity.common",
+      "align": "middle"
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 570,
+      "cy": 863,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@craft.geometry.black",
+      "opacity": 0.35
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 570,
+      "cy": 860,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@batch_c.palette.night_800",
+      "stroke": {"color": "@batch_c.palette.ink_900", "width": 2}
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 570,
+      "cy": 860,
+      "r": 29,
+      "rotation": -90,
+      "fill": "none",
+      "stroke": {"color": "@color.rarity.common", "width": 2}
+    },
+    {
+      "type": "circle",
+      "cx": 570,
+      "cy": 860,
+      "r": 28,
+      "fill": {
+        "type": "radial",
+        "stops": [
+          {"position": 0, "color": "@batch_c.palette.gold_200", "opacity": 0.32},
+          {"position": 1, "color": "@batch_c.palette.gold_200", "opacity": 0}
+        ]
+      }
+    },
+    {
+      "ref": "icon.sigil.ability.burn",
+      "params": {"scale": 1.35, "tone": "gold"},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 570, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 860, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "XUF05",
+      "x": 570,
+      "y": 920,
+      "typography": "@batch_d.type.artifact_caption",
+      "fill": "@color.rarity.common",
+      "align": "middle"
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 690,
+      "cy": 863,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@craft.geometry.black",
+      "opacity": 0.35
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 690,
+      "cy": 860,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@batch_c.palette.night_800",
+      "stroke": {"color": "@batch_c.palette.ink_900", "width": 2}
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 690,
+      "cy": 860,
+      "r": 29,
+      "rotation": -90,
+      "fill": "none",
+      "stroke": {"color": "@color.rarity.rare", "width": 2}
+    },
+    {
+      "type": "circle",
+      "cx": 690,
+      "cy": 860,
+      "r": 28,
+      "fill": {
+        "type": "radial",
+        "stops": [
+          {"position": 0, "color": "@batch_c.palette.gold_200", "opacity": 0.32},
+          {"position": 1, "color": "@batch_c.palette.gold_200", "opacity": 0}
+        ]
+      }
+    },
+    {
+      "ref": "icon.sigil.ability.heat_wave",
+      "params": {"scale": 1.35, "tone": "gold"},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 690, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 860, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "XUF09",
+      "x": 690,
+      "y": 920,
+      "typography": "@batch_d.type.artifact_caption",
+      "fill": "@color.rarity.rare",
+      "align": "middle"
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 810,
+      "cy": 863,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@craft.geometry.black",
+      "opacity": 0.35
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 810,
+      "cy": 860,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@batch_c.palette.night_800",
+      "stroke": {"color": "@batch_c.palette.ink_900", "width": 2}
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 810,
+      "cy": 860,
+      "r": 29,
+      "rotation": -90,
+      "fill": "none",
+      "stroke": {"color": "@color.rarity.common", "width": 2}
+    },
+    {
+      "type": "circle",
+      "cx": 810,
+      "cy": 860,
+      "r": 28,
+      "fill": {
+        "type": "radial",
+        "stops": [
+          {"position": 0, "color": "@batch_c.palette.gold_200", "opacity": 0.32},
+          {"position": 1, "color": "@batch_c.palette.gold_200", "opacity": 0}
+        ]
+      }
+    },
+    {
+      "ref": "icon.sigil.ability.heating_crater",
+      "params": {"scale": 1.35, "tone": "gold"},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 810, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 860, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "XUF01",
+      "x": 810,
+      "y": 920,
+      "typography": "@batch_d.type.artifact_caption",
+      "fill": "@color.rarity.common",
+      "align": "middle"
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 930,
+      "cy": 863,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@craft.geometry.black",
+      "opacity": 0.35
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 930,
+      "cy": 860,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@batch_c.palette.night_800",
+      "stroke": {"color": "@batch_c.palette.ink_900", "width": 2}
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 930,
+      "cy": 860,
+      "r": 29,
+      "rotation": -90,
+      "fill": "none",
+      "stroke": {"color": "@color.rarity.common", "width": 2}
+    },
+    {
+      "type": "circle",
+      "cx": 930,
+      "cy": 860,
+      "r": 28,
+      "fill": {
+        "type": "radial",
+        "stops": [
+          {"position": 0, "color": "@batch_c.palette.gold_200", "opacity": 0.32},
+          {"position": 1, "color": "@batch_c.palette.gold_200", "opacity": 0}
+        ]
+      }
+    },
+    {
+      "ref": "icon.sigil.ability.burn",
+      "params": {"scale": 1.35, "tone": "gold"},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 930, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 860, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "XUF03",
+      "x": 930,
+      "y": 920,
+      "typography": "@batch_d.type.artifact_caption",
+      "fill": "@color.rarity.common",
+      "align": "middle"
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 1050,
+      "cy": 863,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@craft.geometry.black",
+      "opacity": 0.35
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 1050,
+      "cy": 860,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@batch_c.palette.night_800",
+      "stroke": {"color": "@batch_c.palette.ink_900", "width": 2}
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 1050,
+      "cy": 860,
+      "r": 29,
+      "rotation": -90,
+      "fill": "none",
+      "stroke": {"color": "@color.rarity.rare", "width": 2}
+    },
+    {
+      "type": "circle",
+      "cx": 1050,
+      "cy": 860,
+      "r": 28,
+      "fill": {
+        "type": "radial",
+        "stops": [
+          {"position": 0, "color": "@batch_c.palette.gold_200", "opacity": 0.32},
+          {"position": 1, "color": "@batch_c.palette.gold_200", "opacity": 0}
+        ]
+      }
+    },
+    {
+      "ref": "icon.sigil.ability.chain",
+      "params": {"scale": 1.35, "tone": "gold"},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1050, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 860, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "XUE04",
+      "x": 1050,
+      "y": 920,
+      "typography": "@batch_d.type.artifact_caption",
+      "fill": "@color.rarity.rare",
+      "align": "middle"
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 1170,
+      "cy": 863,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@craft.geometry.black",
+      "opacity": 0.35
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 1170,
+      "cy": 860,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@batch_c.palette.night_800",
+      "stroke": {"color": "@batch_c.palette.ink_900", "width": 2}
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 1170,
+      "cy": 860,
+      "r": 29,
+      "rotation": -90,
+      "fill": "none",
+      "stroke": {"color": "@color.rarity.common", "width": 2}
+    },
+    {
+      "type": "circle",
+      "cx": 1170,
+      "cy": 860,
+      "r": 28,
+      "fill": {
+        "type": "radial",
+        "stops": [
+          {"position": 0, "color": "@batch_c.palette.gold_200", "opacity": 0.32},
+          {"position": 1, "color": "@batch_c.palette.gold_200", "opacity": 0}
+        ]
+      }
+    },
+    {
+      "ref": "icon.sigil.ability.electric_hit",
+      "params": {"scale": 1.35, "tone": "gold"},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1170, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 860, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "XUE02",
+      "x": 1170,
+      "y": 920,
+      "typography": "@batch_d.type.artifact_caption",
+      "fill": "@color.rarity.common",
+      "align": "middle"
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 1290,
+      "cy": 863,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@craft.geometry.black",
+      "opacity": 0.35
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 1290,
+      "cy": 860,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@batch_c.palette.night_800",
+      "stroke": {"color": "@batch_c.palette.ink_900", "width": 2}
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 1290,
+      "cy": 860,
+      "r": 29,
+      "rotation": -90,
+      "fill": "none",
+      "stroke": {"color": "@color.rarity.rare", "width": 2}
+    },
+    {
+      "type": "circle",
+      "cx": 1290,
+      "cy": 860,
+      "r": 28,
+      "fill": {
+        "type": "radial",
+        "stops": [
+          {"position": 0, "color": "@batch_c.palette.gold_200", "opacity": 0.32},
+          {"position": 1, "color": "@batch_c.palette.gold_200", "opacity": 0}
+        ]
+      }
+    },
+    {
+      "ref": "icon.sigil.ability.chain",
+      "params": {"scale": 1.35, "tone": "gold"},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1290, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 860, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "XUE07",
+      "x": 1290,
+      "y": 920,
+      "typography": "@batch_d.type.artifact_caption",
+      "fill": "@color.rarity.rare",
+      "align": "middle"
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 1410,
+      "cy": 863,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@craft.geometry.black",
+      "opacity": 0.35
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 1410,
+      "cy": 860,
+      "r": 34,
+      "rotation": -90,
+      "fill": "@batch_c.palette.night_800",
+      "stroke": {"color": "@batch_c.palette.ink_900", "width": 2}
+    },
+    {
+      "type": "regular_polygon",
+      "n": 6,
+      "cx": 1410,
+      "cy": 860,
+      "r": 29,
+      "rotation": -90,
+      "fill": "none",
+      "stroke": {"color": "@color.rarity.common", "width": 2}
+    },
+    {
+      "type": "circle",
+      "cx": 1410,
+      "cy": 860,
+      "r": 28,
+      "fill": {
+        "type": "radial",
+        "stops": [
+          {"position": 0, "color": "@batch_c.palette.gold_200", "opacity": 0.32},
+          {"position": 1, "color": "@batch_c.palette.gold_200", "opacity": 0}
+        ]
+      }
+    },
+    {
+      "ref": "icon.sigil.ability.conductive",
+      "params": {"scale": 1.35, "tone": "gold"},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 1410, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 860, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "XUE08",
+      "x": 1410,
+      "y": 920,
+      "typography": "@batch_d.type.artifact_caption",
+      "fill": "@color.rarity.common",
+      "align": "middle"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+ "id": "component.hudv3.slider_track",
+ "kind": "component",
+ "version": "1.0.0",
+ "size": {
+  "w": "$param.w",
+  "h": 14,
+  "min": [
+   16,
+   14
+  ],
+  "max": [
+   1024,
+   14
+  ]
+ },
+ "params": {
+  "w": {
+   "type": "number",
+   "default": 120
+  }
+ },
+ "layers": [
+  {
+   "type": "rect",
+   "x": 0,
+   "y": 0,
+   "w": "$param.w",
+   "h": 14,
+   "fill": "@batch_e.palette.night_900",
+   "corner": {
+    "chamfer": 4
+   },
+   "stroke": {
+    "color": "@batch_e.palette.ink_900",
+    "width": 1.6
+   }
+  },
+  {
+   "type": "line",
+   "x1": 5,
+   "y1": 3.2,
+   "x2": {
+    "$calc": [
+     "-",
+     "$param.w",
+     5
+    ]
+   },
+   "y2": 3.2,
+   "stroke": {
+    "color": "@batch_c.palette.stone_500",
+    "width": 1
+   }
+  }
+ ],
+ "states": {
+  "default": {}
+ },
+ "stretch": {
+  "mode": "nine_slice",
+  "margins": [
+   7,
+   6,
+   7,
+   6
+  ],
+  "content_margins": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "center": "tile",
+  "edges": "tile"
+ },
+ "layout": {
+  "resize": "fixed",
+  "adaptation": [
+   "reallocate"
+  ],
+  "minimum_scale": 0.85,
+  "preview_bleed": [
+   2,
+   2,
+   2,
+   2
+  ]
+ }
+}

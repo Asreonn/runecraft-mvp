@@ -1,0 +1,44 @@
+{
+  "id": "motion.fixture.numeric",
+  "kind": "motion",
+  "version": "1.0.0",
+  "duration": 200,
+  "scene": {
+    "size": {
+      "w": 32,
+      "h": 32
+    },
+    "layers": [
+      {
+        "type": "circle",
+        "id": "point",
+        "cx": 16,
+        "cy": 16,
+        "r": 8,
+        "fill": "#ffffff",
+        "blend": "screen"
+      }
+    ]
+  },
+  "tracks": [
+    {
+      "target": "point",
+      "property": "opacity",
+      "duration": 200,
+      "from": 0,
+      "to": 1
+    }
+  ],
+  "reduced_motion": {
+    "duration": 0,
+    "tracks": [
+      {
+        "target": "point",
+        "property": "opacity",
+        "duration": 0,
+        "from": 1,
+        "to": 1
+      }
+    ]
+  }
+}

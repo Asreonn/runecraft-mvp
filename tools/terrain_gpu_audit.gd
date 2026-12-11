@@ -1,6 +1,7 @@
 extends SceneTree
 ## Headless mesh-data census. Draws are main-pass batch/surface estimates, NOT GPU counters.
 ## Run under the shared Godot lock; --out must stay inside tests/artifacts.
+## Optional historical comparison: --baseline res://tests/artifacts/PATH.gd.
 var game: Node
 var _tri_cache := {}
 var _start_target := Vector3.ZERO
@@ -134,9 +135,22 @@ func chunk_matrix(terrain: Node, cam: Camera3D) -> Array:
 	return rows
 
 func _run() -> void:
-	if "--decor-counts" in OS.get_cmdline_user_args():
+	var cli: PackedStringArray = OS.get_cmdline_user_args()
+	if "--decor-counts" in cli:
 		_decor_counts()
 		return
+	var baseline: Script
+	var baseline_at: int = cli.find("--baseline")
+	if baseline_at >= 0:
+		var path: String = "res://tests/artifacts/perf_w/baseline_terrain.gd"
+		if baseline_at + 1 < cli.size() and not cli[baseline_at + 1].begins_with("--"):
+			path = cli[baseline_at + 1]
+		if ResourceLoader.exists(path):
+			baseline = load(path) as Script
+		if baseline == null or not baseline.can_instantiate():
+			printerr("Historical terrain script unavailable: %s. Supply --baseline PATH to an archived script." % path)
+			quit(2)
+			return
 	create_timer(90.0).timeout.connect(func():
 		push_error("terrain audit watchdog")
 		quit(1))
@@ -149,10 +163,9 @@ func _run() -> void:
 	game.set_process(false) # freeze exploration/fog time; only explicit census steps run
 	await process_frame
 	var terrain: Node = game.wb.terrain
-	var cli := OS.get_cmdline_user_args()
-	if "--baseline" in cli:
+	if baseline != null:
 		var removed: Dictionary = terrain._removed_small.duplicate()
-		var original: Node = load("res://tests/artifacts/perf_w/baseline_terrain.gd").new()
+		var original: Node = baseline.new()
 		terrain.get_parent().add_child(original)
 		original.setup(game.map, game.world_rt.vis)
 		original._removed_small = removed

@@ -69,6 +69,7 @@ def export_text(spec, export, values):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="docs/RUNES_REPORT.md")
+    ap.add_argument("--check", action="store_true", help="Fail if the committed report differs from the current spec")
     args = ap.parse_args()
     spec = json.loads((ROOT / "data/rune_mechanics_v1.json").read_text(encoding="utf-8"))
     out = []
@@ -88,9 +89,10 @@ def main():
     w("## 1. Genel mekanikler")
     w("")
     w("### 1.1 Model (tek cümle)")
-    w("Her yetenek bir **olay** üretir. Bir aşı o olaya abone olur; olay her olduğunda verici rün, **kendi grade'inde açık** "
-      "yeteneklerini bir paket olarak o olayın hedefine ve taşıyıcısına uygular. Kodda rün çiftine özel kural yoktur; "
-      "13. rün bir JSON girdisidir.")
+    w("Her yetenek bir **olay** üretir. Bir aşı o olaya abone olur; olay her olduğunda verici rün, **yalnız seçilmiş "
+      "yeteneği ve onun alt ağacını** ev sahibinin elementine, durumuna, taşıyıcısına ve soyuna uyarlayarak uygular "
+      "(seçimsiz eski verici her açık yeteneği ayrı seçim gibi taşır). Kodda rün çiftine özel kural yoktur; "
+      "her rün bir JSON girdisidir.")
     w("")
     w("**İlkeler (spec `principles`):**")
     for p in spec.get("principles", []):
@@ -218,7 +220,14 @@ def main():
         w("")
         w("> Notlarım:")
         w("")
-    (ROOT / args.out).write_text("\n".join(out) + "\n", encoding="utf-8")
+    rendered = "\n".join(out) + "\n"
+    target = ROOT / args.out
+    if args.check:
+        if not target.exists() or target.read_text(encoding="utf-8") != rendered:
+            raise SystemExit(f"stale rune report: {args.out}; run python3 tools/rune_report.py")
+        print(f"current {args.out}: {len(runes)} runes")
+        return
+    target.write_text(rendered, encoding="utf-8")
     print(f"wrote {args.out}: {len(out)} lines, {len(runes)} runes")
 
 

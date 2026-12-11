@@ -1,0 +1,97 @@
+{
+  "id": "component.control.toggle",
+  "kind": "component",
+  "version": "1.0.0",
+  "size": {
+    "w": {"$calc": ["+", "@batch_c.controls.track_x", "@batch_c.toggle.well_w"]},
+    "h": "@batch_c.toggle.height",
+    "min": [{"$calc": ["+", "@batch_c.controls.track_x", "@batch_c.toggle.well_w"]}, "@batch_c.toggle.height"],
+    "max": [{"$calc": ["+", "@batch_c.controls.track_x", "@batch_c.toggle.well_w"]}, "@batch_c.toggle.height"]
+  },
+  "params": {
+    "label": {"type": "string", "default": "Screen shake"},
+    "on": {"type": "boolean", "default": false},
+    "origin": {"type": "array", "default": [0, 0]}
+  },
+  "layers": [
+    {
+      "type": "text",
+      "text": "$param.label",
+      "x": 0,
+      "y": "@batch_c.toggle.label_y",
+      "typography": "@batch_c.type.setting_label",
+      "fill": "@color.text.primary",
+      "align": "start"
+    },
+    {
+      "type": "rect",
+      "x": {"$calc": ["-", "@batch_c.controls.track_x", 2]},
+      "y": {"$calc": ["-", 0, 2]},
+      "w": {"$calc": ["+", "@batch_c.toggle.well_w", 2, 2]},
+      "h": {"$calc": ["+", "@batch_c.toggle.height", 2, 2]},
+      "fill": "@batch_c.palette.ink_900",
+      "corner": {"chamfer": "@batch_c.toggle.outer_corner"}
+    },
+    {
+      "type": "rect",
+      "x": "@batch_c.controls.track_x",
+      "y": 0,
+      "w": "@batch_c.toggle.well_w",
+      "h": "@batch_c.toggle.height",
+      "fill": "@batch_c.palette.night_700",
+      "corner": {"chamfer": "@batch_c.toggle.well_corner"},
+      "stroke": {"color": "@batch_c.palette.stone_500", "width": "@batch_c.toggle.well_line"}
+    },
+    {
+      "type": "rect",
+      "x": {"$calc": ["+", "@batch_c.controls.track_x", "@batch_c.toggle.channel_inset"]},
+      "y": "@batch_c.toggle.channel_inset",
+      "w": {"$calc": ["-", "@batch_c.toggle.well_w", {"$calc": ["*", 2, "@batch_c.toggle.channel_inset"]}]},
+      "h": {"$calc": ["-", "@batch_c.toggle.height", {"$calc": ["*", 2, "@batch_c.toggle.channel_inset"]}]},
+      "fill": "@batch_c.palette.rune_teal",
+      "corner": {"chamfer": "@batch_c.toggle.channel_corner"},
+      "visible": "$param.on"
+    },
+    {
+      "type": "line",
+      "x1": {"$calc": ["+", "@batch_c.controls.track_x", "@batch_c.toggle.lit_x"]},
+      "y1": {"$calc": ["/", "@batch_c.toggle.height", 2]},
+      "x2": {"$calc": ["+", "@batch_c.controls.track_x", "@batch_c.toggle.lit_end"]},
+      "y2": {"$calc": ["/", "@batch_c.toggle.height", 2]},
+      "stroke": {"color": "@batch_c.palette.rune_cyan", "width": 2},
+      "visible": "$param.on"
+    },
+    {
+      "ref": "primitive.material.lightstone",
+      "params": {
+        "w": "@batch_c.toggle.knob_w",
+        "h": "@batch_c.toggle.knob_h",
+        "corner": "@batch_c.toggle.knob_corner",
+        "origin_x": {
+          "$calc": [
+            "+",
+            {"$at": ["$param.origin", 0]},
+            {"$calc": ["+", "@batch_c.controls.track_x", {"$if": ["$param.on", "@batch_c.toggle.knob_on_x", 2]}]}
+          ]
+        },
+        "origin_y": {"$calc": ["+", {"$at": ["$param.origin", 1]}, {"$calc": ["-", 0, 2]}]},
+        "drop_shadow": false
+      },
+      "variant": {"surface": "reference_c"},
+      "transform": {
+        "translate": [
+          {"$calc": ["+", "@batch_c.controls.track_x", {"$if": ["$param.on", "@batch_c.toggle.knob_on_x", 2]}]},
+          {"$calc": ["-", 0, 2]}
+        ]
+      }
+    }
+  ],
+  "states": {"off": {}, "on": {"params": {"on": {"default": true, "type": "boolean"}}}},
+  "stretch": {"mode": "layout"},
+  "layout": {
+    "resize": "fixed",
+    "adaptation": ["reallocate", "relayout", "reflow", "compact", "scroll", "bounded_scale"],
+    "minimum_scale": "@batch_c.shared.minimum_scale",
+    "preview_bleed": [2, 2, 2, 2]
+  }
+}

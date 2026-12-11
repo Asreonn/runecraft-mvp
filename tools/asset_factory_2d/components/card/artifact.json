@@ -1,0 +1,173 @@
+{
+  "id": "component.card.artifact",
+  "kind": "component",
+  "version": "1.0.0",
+  "params": {
+    "rarity": {"type": "string", "default": "rare"},
+    "rarity_label": {
+      "type": "string",
+      "default": {"$at": [
+        {"common": "Common", "uncommon": "Uncommon", "rare": "Rare", "epic": "Epic", "legendary": "Legendary"},
+        "$param.rarity"
+      ]}
+    },
+    "sigil": {"type": "string", "default": "r03"},
+    "name": {"type": "string", "default": "Path Carver"},
+    "description": {"type": "string", "default": "Each Field extends 1 extra tile along the path"},
+    "lift": {"type": "number", "default": 0},
+    "status": {"type": "string", "default": "default"}
+  },
+  "size": {"w": 250, "h": 360},
+  "layers": [
+    {
+      "type": "group",
+      "layers": [
+        {
+          "ref": "component.card.choice",
+          "params": {
+            "w": 250,
+            "h": 360,
+            "rarity_color": {
+              "$at": [
+                {
+                  "common": "@batch_e.palette.rarity_common",
+                  "uncommon": "@batch_e.palette.rarity_uncommon",
+                  "rare": "@batch_e.palette.rarity_rare",
+                  "epic": "@batch_e.palette.rarity_epic",
+                  "legendary": "@batch_e.palette.rarity_legendary"
+                },
+                "$param.rarity"
+              ]
+            },
+            "tablet_shell": true,
+            "selected_rim": {"$eq": ["$param.status", "selected"]}
+          }
+        },
+        {
+          "type": "circle",
+          "cx": 125,
+          "cy": 108,
+          "r": 96,
+          "fill": {
+            "type": "radial",
+            "stops": [
+              {
+                "position": 0,
+                "color": {
+                  "$at": [
+                    {
+                      "common": "@batch_e.palette.rarity_common",
+                      "uncommon": "@batch_e.palette.rarity_uncommon",
+                      "rare": "@batch_e.palette.rarity_rare",
+                      "epic": "@batch_e.palette.rarity_epic",
+                      "legendary": "@batch_e.palette.rarity_legendary"
+                    },
+                    "$param.rarity"
+                  ]
+                },
+                "opacity": 0.32
+              },
+              {
+                "position": 1,
+                "color": {
+                  "$at": [
+                    {
+                      "common": "@batch_e.palette.rarity_common",
+                      "uncommon": "@batch_e.palette.rarity_uncommon",
+                      "rare": "@batch_e.palette.rarity_rare",
+                      "epic": "@batch_e.palette.rarity_epic",
+                      "legendary": "@batch_e.palette.rarity_legendary"
+                    },
+                    "$param.rarity"
+                  ]
+                },
+                "opacity": 0
+              }
+            ]
+          }
+        },
+        {
+          "ref": "component.slot.artifact.large",
+          "params": {"rarity": "$param.rarity", "sigil": "$param.sigil"},
+          "transform": {"translate": [71, 46]}
+        },
+        {
+          "type": "text",
+          "text": "$param.name",
+          "x": 125,
+          "y": 214,
+          "typography": "@batch_e.type.title_25",
+          "fill": "@batch_e.palette.bone_50",
+          "align": "middle"
+        },
+        {
+          "type": "each",
+          "items": {
+            "$number_runs": [
+              "$param.description",
+              "@batch_e.type.sans_17_600",
+              214,
+              4,
+              {"fill": "@batch_e.palette.text_number", "weight": 900}
+            ]
+          },
+          "template": {
+            "type": "text",
+            "x": {"$calc": ["+", 125, {"$at": ["$item", "offset"]}]},
+            "y": {"$calc": ["+", 250, {"$calc": ["*", {"$at": ["$item", "row"]}, 24]}]},
+            "typography": "@batch_e.type.sans_17_600",
+            "fill": {"$at": ["$item", "fill", "@batch_e.palette.text_primary"]},
+            "align": "start",
+            "text": {"$at": ["$item", "text"]},
+            "weight": {"$at": ["$item", "weight", 600]}
+          }
+        },
+        {
+          "type": "text",
+          "text": "$param.rarity_label",
+          "x": 125,
+          "y": 338,
+          "typography": "@batch_e.type.rarity",
+          "fill": {
+            "$at": [
+              {
+                "common": "@batch_e.palette.rarity_common",
+                "uncommon": "@batch_e.palette.rarity_uncommon",
+                "rare": "@batch_e.palette.rarity_rare",
+                "epic": "@batch_e.palette.rarity_epic",
+                "legendary": "@batch_e.palette.rarity_legendary"
+              },
+              "$param.rarity"
+            ]
+          },
+          "align": "middle"
+        },
+        {
+          "type": "rect",
+          "x": -3,
+          "y": -3,
+          "w": 256,
+          "h": 366,
+          "fill": "none",
+          "corner": {"chamfer": 16},
+          "stroke": {"color": "@batch_e.palette.rune_cyan", "width": 2},
+          "glow": {"blur": "@craft.geometry.glyph_glow"},
+          "visible": {"$eq": ["$param.status", "hover"]}
+        }
+      ],
+      "transform": {"translate": [0, "$param.lift"]}
+    }
+  ],
+  "states": {
+    "default": {},
+    "hover": {"params": {"lift": {"type": "number", "default": -4}, "status": {"type": "string", "default": "hover"}}},
+    "selected": {"params": {"lift": {"type": "number", "default": -10}, "status": {"type": "string", "default": "selected"}}}
+  },
+  "stretch": {"mode": "layout"},
+  "layout": {
+    "resize": "reflow",
+    "adaptation": ["reallocate", "relayout", "reflow", "compact", "scroll", "bounded_scale"],
+    "minimum_scale": 0.85,
+    "preview_bleed": [24, 24, 24, 24]
+  }
+}

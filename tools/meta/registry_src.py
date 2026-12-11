@@ -193,7 +193,7 @@ S = {
     "UC01": ("craft.event_reader", {}, "craft page", "each host ability shows its trigger count from the last wave", "count shown"),
     "UC03": ("graft.first_bond", {"power": 1.15}, "a graft node reachable from two host events in one delivery", "triggers once (earliest) ×1.15", "single trigger"),
     "UC05": ("graft.delayed_warning", {"delay_s": 0.25, "power": 1.15}, "delayed grafts (summons, meteors)", "", "delay + power"),
-    "UC07": ("graft.second_place", {"window_s": 1.0}, "same graft on the same target within 1 s", "retargets once to the nearest other enemy", "retarget"),
+    "UC07": ("graft.second_place", {"window_s": 1.0, "range_tiles": 1.5}, "same graft on the same target within 1 s", "retargets once to the nearest other enemy", "retarget"),
     "UC09": ("graft.repeat_filter", {"window_s": 0.2, "cap": 2.0}, "same graft node, same target, 0.2 s", "merged into one trigger, power summed (cap ×2)", "merge count"),
     # towers
     "UT01": ("tower.site_plan", {}, "first tower of the run", "always prefers boss/champion in range", "first-tower priority"),

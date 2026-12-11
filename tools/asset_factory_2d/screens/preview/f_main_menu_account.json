@@ -1,0 +1,352 @@
+{
+  "id": "screen.preview.f_main_menu_account",
+  "kind": "screen",
+  "version": "1.0.0",
+  "size": {"w": 1920, "h": 1080},
+  "layers": [
+    {"type": "rect", "x": 0, "y": 0, "w": 1920, "h": 1080, "fill": "@craft.geometry.black"},
+    {
+      "type": "image",
+      "src": "tools/asset_factory_2d/screens/preview/backdrops/bg_clean.png",
+      "fit": "none",
+      "x": -144,
+      "y": -161,
+      "w": 2208,
+      "h": 1242
+    },
+    {"type": "rect", "x": 0, "y": 0, "w": 1920, "h": 1080, "fill": "@batch_e.paint.scrim_19"},
+    {"ref": "component.plaque.profile", "params": {"origin": [24, 18]}, "transform": {"translate": [24, 18]}},
+    {
+      "ref": "component.slot.rune",
+      "variant": {"element": "mana", "grade": "g5"},
+      "state": "emblem",
+      "transform": {"translate": [186, 146]}
+    },
+    {
+      "ref": "component.lintel.stone",
+      "params": {
+        "w": {"$calc": ["+", {"$text_width": ["RuneCraft", "@batch_e.type.title_50"]}, 72]},
+        "title": "RuneCraft",
+        "title_size": 50,
+        "origin": [
+          {
+            "$calc": [
+              "-",
+              250,
+              {"$calc": ["/", {"$calc": ["+", {"$text_width": ["RuneCraft", "@batch_e.type.title_50"]}, 72]}, 2]}
+            ]
+          },
+          290
+        ]
+      },
+      "variant": {"surface": "reference_e"},
+      "transform": {
+        "translate": [
+          {
+            "$calc": [
+              "-",
+              250,
+              {"$calc": ["/", {"$calc": ["+", {"$text_width": ["RuneCraft", "@batch_e.type.title_50"]}, 72]}, 2]}
+            ]
+          },
+          290
+        ]
+      }
+    },
+    {
+      "ref": "component.button.nav",
+      "params": {"label": "Continue", "sigil": "play", "origin": [90, 400], "show_resume": false},
+      "variant": {"surface": "resume"},
+      "state": "default",
+      "transform": {"translate": [90, 400]}
+    },
+    {
+      "ref": "component.button.nav",
+      "params": {"label": "New run", "sigil": "plus", "origin": [90, 476]},
+      "variant": {"surface": "menu"},
+      "state": "default",
+      "transform": {"translate": [90, 476]}
+    },
+    {
+      "ref": "component.button.nav",
+      "params": {"label": "Account & Profile", "sigil": "profile", "origin": [90, 552]},
+      "variant": {"surface": "menu"},
+      "state": "active",
+      "transform": {"translate": [90, 552]}
+    },
+    {
+      "ref": "component.button.nav",
+      "params": {"label": "Grace Tree", "sigil": "tree", "origin": [90, 628]},
+      "variant": {"surface": "menu"},
+      "state": "default",
+      "transform": {"translate": [90, 628]}
+    },
+    {
+      "ref": "component.button.nav",
+      "params": {"label": "Specialization", "sigil": "crown", "origin": [90, 704]},
+      "variant": {"surface": "menu"},
+      "state": "default",
+      "transform": {"translate": [90, 704]}
+    },
+    {
+      "ref": "component.button.nav",
+      "params": {"label": "Settings", "sigil": "gear", "origin": [90, 780]},
+      "variant": {"surface": "menu"},
+      "state": "default",
+      "transform": {"translate": [90, 780]}
+    },
+    {
+      "ref": "component.button.nav",
+      "params": {"label": "Quit", "sigil": "door", "origin": [90, 870]},
+      "variant": {"surface": "menu_danger"},
+      "state": "default",
+      "transform": {"translate": [90, 870]}
+    },
+    {
+      "ref": "component.panel.modal",
+      "params": {
+        "w": 1380,
+        "h": 900,
+        "origin": [500, 110],
+        "title": "Account & Profile",
+        "title_first": true,
+        "title_show": true
+      },
+      "variant": {"surface": "reference_e"},
+      "transform": {"translate": [500, 110]}
+    },
+    {
+      "ref": "component.section_header.carved",
+      "params": {"w": 644.0, "title": "Holy Rune Pieces"},
+      "variant": {"surface": "reference_e"},
+      "transform": {"translate": [526, 159]}
+    },
+    {
+      "type": "rect",
+      "x": 526,
+      "y": 206,
+      "w": 96,
+      "h": 96,
+      "fill": {
+        "type": "linear",
+        "from": [0, 0],
+        "to": [0, 1],
+        "stops": [
+          {"position": 0, "color": "@batch_e.palette.gold_50"},
+          {"position": 0.5, "color": "@batch_e.palette.gold_200"},
+          {"position": 1, "color": "@batch_e.palette.gold_300"}
+        ]
+      },
+      "corner": {"chamfer": 28},
+      "stroke": {"color": "@batch_e.palette.ink_900", "width": 2.2}
+    },
+    {
+      "type": "rect",
+      "x": 532,
+      "y": 212,
+      "w": 84,
+      "h": 84,
+      "fill": "@batch_e.palette.night_800",
+      "corner": {"chamfer": 24},
+      "stroke": {"color": "@batch_e.palette.gold_500", "width": 1.3}
+    },
+    {"type": "image", "src": "assets/ui/rune/resource__icon__krp-64.png", "x": 542, "y": 220, "w": 64, "h": 64},
+    {
+      "ref": "component.well.number",
+      "params": {"w": 166.66666666666666, "value": "128", "label": "Spendable"},
+      "transform": {"translate": [646.0, 212]}
+    },
+    {
+      "ref": "component.well.number",
+      "params": {"w": 166.66666666666666, "value": "412", "label": "Total"},
+      "transform": {"translate": [824.6666666666666, 212]}
+    },
+    {
+      "ref": "component.well.number",
+      "params": {"w": 166.66666666666666, "value": "284", "label": "Spent"},
+      "transform": {"translate": [1003.3333333333333, 212]}
+    },
+    {
+      "ref": "component.section_header.carved",
+      "params": {"w": 644.0, "title": "Progress"},
+      "variant": {"surface": "reference_e"},
+      "transform": {"translate": [1210.0, 159]}
+    },
+    {
+      "ref": "component.xp.block",
+      "params": {"w": 644.0, "progress": 0.62, "gain": 0, "gain_label": ""},
+      "transform": {"translate": [1210.0, 218]}
+    },
+    {
+      "type": "text",
+      "text": "Specialization 3 / 8",
+      "x": 1294.0,
+      "y": 312,
+      "typography": "@batch_e.type.sans_17_800",
+      "fill": "@batch_e.palette.bone_100",
+      "align": "start"
+    },
+    {"type": "rect", "x": 1291.0, "y": 322, "w": 400.0, "h": 20, "fill": "@batch_e.palette.ink_900", "corner": {"chamfer": 5}},
+    {"type": "rect", "x": 1294.0, "y": 325, "w": 46.25, "h": 14, "fill": "@batch_e.palette.gold_300"},
+    {"type": "rect", "x": 1343.25, "y": 325, "w": 46.25, "h": 14, "fill": "@batch_e.palette.gold_300"},
+    {"type": "rect", "x": 1392.5, "y": 325, "w": 46.25, "h": 14, "fill": "@batch_e.palette.gold_300"},
+    {"type": "rect", "x": 1441.75, "y": 325, "w": 46.25, "h": 14, "fill": "@batch_e.palette.night_900"},
+    {"type": "rect", "x": 1491.0, "y": 325, "w": 46.25, "h": 14, "fill": "@batch_e.palette.night_900"},
+    {"type": "rect", "x": 1540.25, "y": 325, "w": 46.25, "h": 14, "fill": "@batch_e.palette.night_900"},
+    {"type": "rect", "x": 1589.5, "y": 325, "w": 46.25, "h": 14, "fill": "@batch_e.palette.night_900"},
+    {"type": "rect", "x": 1638.75, "y": 325, "w": 46.25, "h": 14, "fill": "@batch_e.palette.night_900"},
+    {
+      "ref": "component.button.secondary",
+      "params": {"w": 150, "h": 40, "label": "Open tree"},
+      "variant": {"surface": "reference_e"},
+      "transform": {"translate": [1704.0, 308]}
+    },
+    {
+      "ref": "component.section_header.carved",
+      "params": {"w": 644.0, "title": "Experience"},
+      "variant": {"surface": "reference_e"},
+      "transform": {"translate": [526, 373]}
+    },
+    {
+      "ref": "component.row.stat",
+      "params": {
+        "w": 644.0,
+        "label": "Rune families used",
+        "value": "9",
+        "value_color": "@batch_e.palette.text_number",
+        "has_icon": false
+      },
+      "variant": {"surface": "wide"},
+      "transform": {"translate": [526, 418]}
+    },
+    {
+      "ref": "component.row.stat",
+      "params": {"w": 644.0, "label": "Bodies used", "value": "14", "value_color": "@batch_e.palette.text_number", "has_icon": false},
+      "variant": {"surface": "wide"},
+      "transform": {"translate": [526, 452]}
+    },
+    {
+      "ref": "component.row.stat",
+      "params": {
+        "w": 644.0,
+        "label": "Cross-family crafts",
+        "value": "37",
+        "value_color": "@batch_e.palette.text_number",
+        "has_icon": false
+      },
+      "variant": {"surface": "wide"},
+      "transform": {"translate": [526, 486]}
+    },
+    {
+      "ref": "component.row.stat",
+      "params": {
+        "w": 644.0,
+        "label": "Camp bosses defeated",
+        "value": "11",
+        "value_color": "@batch_e.palette.text_number",
+        "has_icon": false
+      },
+      "variant": {"surface": "wide"},
+      "transform": {"translate": [526, 520]}
+    },
+    {
+      "ref": "component.row.stat",
+      "params": {"w": 644.0, "label": "Maps completed", "value": "2", "value_color": "@batch_e.palette.text_number", "has_icon": false},
+      "variant": {"surface": "wide"},
+      "transform": {"translate": [526, 554]}
+    },
+    {
+      "ref": "component.section_header.carved",
+      "params": {"w": 644.0, "title": "Recent"},
+      "variant": {"surface": "reference_e"},
+      "transform": {"translate": [1210.0, 373]}
+    },
+    {
+      "ref": "component.row.stat",
+      "params": {"w": 644.0, "label": "Map 2 · victory", "value": "+31", "value_color": "@batch_e.palette.gold_200", "has_icon": true},
+      "variant": {"surface": "wide"},
+      "transform": {"translate": [1210.0, 418]}
+    },
+    {
+      "ref": "component.row.stat",
+      "params": {
+        "w": 644.0,
+        "label": "Grace · Deep Roots II",
+        "value": "−40",
+        "value_color": "@batch_e.palette.text_secondary",
+        "has_icon": true
+      },
+      "variant": {"surface": "wide"},
+      "transform": {"translate": [1210.0, 452]}
+    },
+    {
+      "ref": "component.row.stat",
+      "params": {"w": 644.0, "label": "Map 3 · wave 14", "value": "+9", "value_color": "@batch_e.palette.gold_200", "has_icon": true},
+      "variant": {"surface": "wide"},
+      "transform": {"translate": [1210.0, 486]}
+    },
+    {
+      "ref": "component.row.stat",
+      "params": {
+        "w": 644.0,
+        "label": "Spec · Hunter's Eye",
+        "value": "−60",
+        "value_color": "@batch_e.palette.text_secondary",
+        "has_icon": true
+      },
+      "variant": {"surface": "wide"},
+      "transform": {"translate": [1210.0, 520]}
+    },
+    {
+      "ref": "component.section_header.carved",
+      "params": {"w": 1328, "title": "Profiles"},
+      "variant": {"surface": "reference_e"},
+      "transform": {"translate": [526, 607]}
+    },
+    {
+      "type": "text",
+      "text": "1 / 6",
+      "x": 1824,
+      "y": 630,
+      "typography": "@batch_e.type.sans_16_800",
+      "fill": "@batch_e.palette.text_secondary",
+      "align": "end"
+    },
+    {
+      "ref": "component.card.profile",
+      "params": {"w": 426.6666666666667, "origin": [526.0, 658]},
+      "state": "selected",
+      "transform": {"translate": [526.0, 658]}
+    },
+    {
+      "ref": "component.card.profile",
+      "params": {"w": 426.6666666666667, "origin": [976.6666666666667, 658]},
+      "state": "empty",
+      "transform": {"translate": [976.6666666666667, 658]}
+    },
+    {
+      "ref": "component.card.profile",
+      "params": {"w": 426.6666666666667, "origin": [1427.3333333333335, 658]},
+      "state": "empty",
+      "transform": {"translate": [1427.3333333333335, 658]}
+    },
+    {
+      "ref": "component.card.profile",
+      "params": {"w": 426.6666666666667, "origin": [526.0, 828]},
+      "state": "empty",
+      "transform": {"translate": [526.0, 828]}
+    },
+    {
+      "ref": "component.card.profile",
+      "params": {"w": 426.6666666666667, "origin": [976.6666666666667, 828]},
+      "state": "empty",
+      "transform": {"translate": [976.6666666666667, 828]}
+    },
+    {
+      "ref": "component.card.profile",
+      "params": {"w": 426.6666666666667, "origin": [1427.3333333333335, 828]},
+      "state": "empty",
+      "transform": {"translate": [1427.3333333333335, 828]}
+    }
+  ]
+}

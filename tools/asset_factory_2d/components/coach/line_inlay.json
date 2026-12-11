@@ -1,0 +1,22 @@
+{
+  "id": "component.coach.line_inlay",
+  "kind": "component",
+  "version": "2.0.0",
+  "size": {
+    "w": 24,
+    "h": 8
+  },
+  "layers": [
+    {"type": "rect", "x": 0, "y": 3, "w": 9, "h": 1, "fill": "@material.channel.line"},
+    {"type": "rect", "x": 15, "y": 3, "w": 9, "h": 1, "fill": "@material.channel.line"},
+    {
+      "type": "path",
+      "d": "M10 2 L12 6 L14 2 M11 4 H13",
+      "fill": "none",
+      "stroke": {"color": "@material.channel.glyph", "width": 1, "join": "round", "cap": "round"}
+    }
+  ],
+  "states": {
+    "default": {}
+  }
+}

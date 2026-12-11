@@ -1,0 +1,237 @@
+{
+ "generator": "production/units/pipeline/enemies_v3.py",
+ "language": "tower forge cells (4 voxels), forge MATERIALS, forge.bake light",
+ "files": [
+  {
+   "kind": "normal",
+   "cells": [
+    5,
+    5,
+    9
+   ],
+   "file": "assets/units/enemy_normal.glb",
+   "tris": 34,
+   "sha256": "ffd7ab4de56a471d7a9a8edb244aafce74953fc832c89bc387a09932960b31ca"
+  },
+  {
+   "kind": "fast",
+   "cells": [
+    4,
+    4,
+    7
+   ],
+   "file": "assets/units/enemy_fast.glb",
+   "tris": 50,
+   "sha256": "15b47ee5b2384959dfaeb87f9cab521876aeb9da15ad2bf0d5eba60ba010b783"
+  },
+  {
+   "kind": "brute",
+   "cells": [
+    8,
+    9,
+    11
+   ],
+   "file": "assets/units/enemy_brute.glb",
+   "tris": 100,
+   "sha256": "f20d93488f4003768bd7041df834d42e8dedbbc446f96c55f8b884e0b604a606"
+  },
+  {
+   "kind": "shielded",
+   "cells": [
+    5,
+    6,
+    8
+   ],
+   "file": "assets/units/enemy_shielded.glb",
+   "tris": 52,
+   "sha256": "217a14a8986db5ca6f6716bd15553ed007e7376cc3fb476111c2ff89e01941f3"
+  },
+  {
+   "kind": "support",
+   "cells": [
+    5,
+    5,
+    9
+   ],
+   "file": "assets/units/enemy_support.glb",
+   "tris": 40,
+   "sha256": "ad1de4e86a94b8be416e5b9bd152bfd836f69ef026820fb4edb9e8e49c567da1"
+  },
+  {
+   "kind": "mage",
+   "cells": [
+    6,
+    6,
+    9
+   ],
+   "file": "assets/units/enemy_mage.glb",
+   "tris": 36,
+   "sha256": "eeaf4d39fc7516ef71ded8fe9fb5b42deceaefcd2f055b3bd46c3d2bfb04f428"
+  },
+  {
+   "kind": "splitter",
+   "cells": [
+    5,
+    5,
+    6
+   ],
+   "file": "assets/units/enemy_splitter.glb",
+   "tris": 44,
+   "sha256": "3d2e4ad8e843157395165f87724bab85ace726c8721d48e42dc3b552d1dbd858"
+  },
+  {
+   "kind": "mudling",
+   "cells": [
+    4,
+    4,
+    4
+   ],
+   "file": "assets/units/enemy_mudling.glb",
+   "tris": 28,
+   "sha256": "b2ec22b3369fbe97ae73810550f2846529ce5dcd68f226cc5f21e8533584021f"
+  },
+  {
+   "kind": "mudlet",
+   "cells": [
+    3,
+    3,
+    3
+   ],
+   "file": "assets/units/enemy_mudlet.glb",
+   "tris": 28,
+   "sha256": "892965147f3f72e1e313a9d2b7322b472d9efe73728f7c6df1734041f34b22ae"
+  },
+  {
+   "kind": "necromancer",
+   "cells": [
+    5,
+    5,
+    9
+   ],
+   "file": "assets/units/enemy_necromancer.glb",
+   "tris": 40,
+   "sha256": "c1038c2d68263c50c3e800bab25d71739ae79500a6a592cc570363129bcbef02"
+  },
+  {
+   "kind": "rattle",
+   "cells": [
+    3,
+    3,
+    5
+   ],
+   "file": "assets/units/enemy_rattle.glb",
+   "tris": 44,
+   "sha256": "2d7761eb8d95a9c4a470af541c1e0a8d75b8d0729205c11ab1e260d441686415"
+  },
+  {
+   "kind": "portal",
+   "cells": [
+    5,
+    5,
+    8
+   ],
+   "file": "assets/units/enemy_portal.glb",
+   "tris": 72,
+   "sha256": "9a88f6076b4f60a5a017ef5ac7624750a4f38e937fe832b690fb11940a35421c"
+  },
+  {
+   "kind": "clockwright",
+   "cells": [
+    5,
+    5,
+    6
+   ],
+   "file": "assets/units/enemy_clockwright.glb",
+   "tris": 40,
+   "sha256": "6fec1ca951e60ebab84b0f861b90d271a192514adff1b19b75a1f57e91a4c74f"
+  },
+  {
+   "kind": "piper",
+   "cells": [
+    5,
+    6,
+    8
+   ],
+   "file": "assets/units/enemy_piper.glb",
+   "tris": 64,
+   "sha256": "5de754d6236b0d1c852ee36deb6ff76c4f0b832389254dd032f8e87c8ff70851"
+  },
+  {
+   "kind": "armadillo",
+   "cells": [
+    8,
+    5,
+    5
+   ],
+   "file": "assets/units/enemy_armadillo.glb",
+   "tris": 92,
+   "sha256": "0392137e822da6abef6df066ca8eba8cc783d5bc6826fc41a36b27d41763145b"
+  },
+  {
+   "kind": "oiler",
+   "cells": [
+    4,
+    4,
+    7
+   ],
+   "file": "assets/units/enemy_oiler.glb",
+   "tris": 36,
+   "sha256": "47be4607d6b50a4c0671428311aa22bbd2ccbb97d33811eee396a038222a4b68"
+  },
+  {
+   "kind": "boss_light",
+   "cells": [
+    7,
+    7,
+    11
+   ],
+   "file": "assets/units/enemy_boss_light.glb",
+   "tris": 64,
+   "sha256": "f5b4dd27730151a9ec49b7738f95151e4b4b42d7b4a4d0b31404d34a3caf67c2"
+  },
+  {
+   "kind": "boss_normal",
+   "cells": [
+    7,
+    7,
+    11
+   ],
+   "file": "assets/units/enemy_boss_normal.glb",
+   "tris": 86,
+   "sha256": "0ed8b0862b18205ac0c3badac994a39943f74b9cd417d36e69cb83f9b77f4f47"
+  },
+  {
+   "kind": "boss_escorted",
+   "cells": [
+    8,
+    8,
+    12
+   ],
+   "file": "assets/units/enemy_boss_escorted.glb",
+   "tris": 92,
+   "sha256": "956c0de64723792dd9c1f807bc87f57ac7c0c4ec45328af88c0908ce16f3e246"
+  },
+  {
+   "kind": "boss_warlord",
+   "cells": [
+    9,
+    9,
+    13
+   ],
+   "file": "assets/units/enemy_boss_warlord.glb",
+   "tris": 104,
+   "sha256": "e44c2f8e2cfe9cfcf0227119e19a8f1c437e24138dba4f7856b9d0b885d61e20"
+  },
+  {
+   "kind": "boss",
+   "cells": [
+    9,
+    9,
+    13
+   ],
+   "file": "assets/units/enemy_boss.glb",
+   "tris": 148,
+   "sha256": "7ed22939427560ea0387d9a3b750ebbe3b288df05457994f877cace5d10c6678"
+  }
+ ]
+}

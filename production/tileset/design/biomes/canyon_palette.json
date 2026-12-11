@@ -1,0 +1,191 @@
+{
+  "id": "runecraft_biome_canyon_v1",
+  "notes": "Desert Canyon: terracotta red-rock plateau, bleached limestone road, turquoise oasis channel, saguaro cacti & flat mesa hoodoos.",
+  "colors": {
+    "grass": {
+      "index": 1,
+      "hex": "#D68046",
+      "role": "terracotta desert top A"
+    },
+    "grass_b": {
+      "index": 2,
+      "hex": "#DE8A50",
+      "role": "terracotta desert top B"
+    },
+    "grass_dark": {
+      "index": 3,
+      "hex": "#B86632",
+      "role": "terracotta shadow"
+    },
+    "soil": {
+      "index": 4,
+      "hex": "#A8522E",
+      "role": "red-sandstone tile body"
+    },
+    "dirt": {
+      "index": 5,
+      "hex": "#EDE0C2",
+      "role": "bleached limestone road A"
+    },
+    "dirt_b": {
+      "index": 6,
+      "hex": "#F5EAD0",
+      "role": "bleached limestone road B"
+    },
+    "dirt_edge": {
+      "index": 7,
+      "hex": "#C9B186",
+      "role": "sandstone road curb"
+    },
+    "water": {
+      "index": 8,
+      "hex": "#1C9AB8",
+      "role": "oasis water mid (blue-keyed)"
+    },
+    "water_light": {
+      "index": 9,
+      "hex": "#58CAE0",
+      "role": "oasis shallow rim"
+    },
+    "water_deep": {
+      "index": 10,
+      "hex": "#126D8E",
+      "role": "oasis deep channel"
+    },
+    "riverbed": {
+      "index": 11,
+      "hex": "#104E66",
+      "role": "submerged bed"
+    },
+    "water_glint": {
+      "index": 12,
+      "hex": "#8CE2F2",
+      "role": "oasis shimmer"
+    },
+    "sand": {
+      "index": 13,
+      "hex": "#EBC374",
+      "role": "golden oasis sand bank"
+    },
+    "sand_shadow": {
+      "index": 14,
+      "hex": "#D4A85B",
+      "role": "sand shade"
+    },
+    "bank_wall": {
+      "index": 15,
+      "hex": "#BD8E4A",
+      "role": "sandstone bank wall"
+    },
+    "wood": {
+      "index": 16,
+      "hex": "#A87B4C",
+      "role": "palm-timber bridge planks"
+    },
+    "wood_light": {
+      "index": 17,
+      "hex": "#BC8F5E",
+      "role": "bridge alternate planks"
+    },
+    "wood_dark": {
+      "index": 18,
+      "hex": "#744F2C",
+      "role": "desert timber beams"
+    },
+    "plank_seam": {
+      "index": 19,
+      "hex": "#7D5834",
+      "role": "bridge plank seam"
+    },
+    "stone": {
+      "index": 20,
+      "hex": "#D9B684",
+      "role": "sandstone pier block"
+    },
+    "stone_dark": {
+      "index": 21,
+      "hex": "#C4723C",
+      "role": "ochre canyon cliff strata"
+    },
+    "stone_light": {
+      "index": 22,
+      "hex": "#ECD0A4",
+      "role": "lit sandstone cap"
+    },
+    "earth": {
+      "index": 23,
+      "hex": "#C96A3A",
+      "role": "burnt sienna rock"
+    },
+    "earth_b": {
+      "index": 24,
+      "hex": "#D67746",
+      "role": "burnt sienna B"
+    },
+    "earth_dark": {
+      "index": 25,
+      "hex": "#B5532E",
+      "role": "sub-rim red mesa band"
+    },
+    "rock": {
+      "index": 26,
+      "hex": "#E4CCA0",
+      "role": "carved sandstone stairs"
+    },
+    "rock_b": {
+      "index": 27,
+      "hex": "#EED8B0",
+      "role": "stairs tread B"
+    },
+    "rock_dark": {
+      "index": 28,
+      "hex": "#8F3D20",
+      "role": "deep canyon cliff strata"
+    },
+    "grass_light": {
+      "index": 29,
+      "hex": "#E6985C",
+      "role": "terracotta highlight"
+    },
+    "cactus": {
+      "index": 30,
+      "hex": "#4E9A48",
+      "role": "saguaro cactus mid"
+    },
+    "cactus_top": {
+      "index": 31,
+      "hex": "#6AB85C",
+      "role": "saguaro lit top"
+    },
+    "cactus_dark": {
+      "index": 32,
+      "hex": "#367534",
+      "role": "saguaro shaded base"
+    },
+    "palm_trunk": {
+      "index": 33,
+      "hex": "#9E7246",
+      "role": "palm tree trunk"
+    },
+    "mesa_top": {
+      "index": 34,
+      "hex": "#E39B5A",
+      "role": "mesa hoodoo lit top"
+    },
+    "scrub": {
+      "index": 35,
+      "hex": "#8A9C52",
+      "role": "sage desert scrub"
+    },
+    "marigold": {
+      "index": 36,
+      "hex": "#FFCA3A",
+      "role": "golden desert bloom"
+    },
+    "reed_gold": {
+      "index": 37,
+      "hex": "#D9A84E",
+      "role": "oasis reed head"
+    }
+  }
+}

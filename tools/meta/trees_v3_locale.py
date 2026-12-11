@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """ST3 skill trees v3: UI / effect-text strings (TR + EN) for ui/meta_trees_view.gd and scripts/meta/tree_text.gd.
 Node and sector names come from tools/meta/trees_v3.py. Idempotent: python3 tools/meta/trees_v3_locale.py"""
+import argparse
 import json
 import os
+from pathlib import Path
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 P = lambda *a: os.path.join(ROOT, *a)
@@ -28,17 +30,17 @@ L = {
     "st3_tree_grace": ("Lütuf", "Grace"),
     "st3_tier_small": ("küçük", "small"),
     "st3_tier_notable": ("önemli", "notable"),
-    "st3_tier_keystone": ("anahtar taş", "keystone"),
+    "st3_tier_keystone": ("kilit taşı", "keystone"),
     "st3_cost_hrp": ("{n} KRP", "{n} HRP"),
     "st3_cost_gp": ("{n} Lütuf puanı", "{n} Grace points"),
     "st3_start_open": ("başlangıçta açık", "open from the start"),
     "st3_owned_start": ("Başlangıçtan açık", "Open from the start"),
     "st3_owned_bought": ("Açıldı", "Unlocked"),
     "st3_owned_legacy": ("Eski kayıttan açık (ücretsiz)", "Kept from the old save (free)"),
-    "st3_hint_buy": ("Açmak için tıkla (çift tık / Enter)", "Unlock: double-click / Enter"),
+    "st3_hint_buy": ("Açmak için çift tık / Enter", "Unlock: double-click / Enter"),
     "st3_hint_alloc": ("Puan vermek için çift tık / Enter", "Allocate: double-click / Enter"),
     "st3_hint_refund": ("Geri almak için sağ tık / Delete (ücretsiz)", "Refund: right-click / Delete (free)"),
-    "st3_more": ("{v} (çarpan)", "{v} (more)"),
+    "st3_more": ("{v} (çarpan)", "{v} (multiplicative)"),
     # refusal reasons
     "st3_err_unknown": ("Bilinmeyen düğüm", "Unknown node"),
     "st3_err_parent": ("Önce bağlı düğümlerden biri: {nodes}", "Needs one connected node first: {nodes}"),
@@ -96,7 +98,7 @@ L = {
     "st3_fx_field_radius": ("{v} zemin alanı yarıçapı", "{v} ground field radius"),
     "st3_fx_field_duration": ("{v} zemin alanı süresi", "{v} ground field duration"),
     "st3_fx_status_duration": ("{v} durum süresi", "{v} status duration"),
-    "st3_fx_threshold_reduce": ("Eşik {v} adım (en az 2, tek vuruşla asla)", "Threshold {v} step (min 2, never one hit)"),
+    "st3_fx_threshold_reduce": ("Eşiği {v} azaltır (en az 2; asla tek vuruş)", "Reduces threshold by {v} (minimum 2; never one hit)"),
     "st3_fx_crit_chance": ("{v} kritik şansı", "{v} crit chance"),
     "st3_fx_crit_chance_set": ("Kritik şansı {v} (kritik yok)", "Crit chance {v} (no crits)"),
     "st3_fx_crit_mult": ("{v} kritik çarpanı", "{v} crit multiplier"),
@@ -110,7 +112,7 @@ L = {
     "st3_fx_tower_cost": ("{v} kule maliyeti", "{v} tower cost"),
     "st3_fx_chain_range": ("{v} zincir menzili", "{v} chain range"),
     "st3_fx_chain_bounces": ("{v} zincir sekmesi", "{v} chain hop"),
-    "st3_fx_support_potency": ("{v} destek yoğunluğu (Destekçi kuleler)", "{v} support potency (Supporter towers)"),
+    "st3_fx_support_potency": ("{v} destek gücü (Destekçi kuleler)", "{v} support potency (Supporter towers)"),
     "st3_fx_support_radius": ("{v} destek kapsaması (kare)", "{v} support coverage (tiles)"),
     "st3_fx_body_targets": ("{v} sekme / delme / bölünme hedefi", "{v} bounce / pierce / split target"),
     "st3_fx_shop_first_discount": ("{v} indirim: her tüccarda dalganın ilk alımı", "{v} off: first purchase per merchant per wave"),
@@ -146,7 +148,7 @@ L = {
     "st3_flag_tower_long_aim": ("Hedefi uçarken ölen mermi menzildeki yeni hedefe bir kez yönelir", "A bolt whose target dies mid-flight flies on once to a new target in range"),
     "st3_flag_tower_no_empty_shot": ("Varışta menzilden çıkacak hedef yerine kalacak bir hedefe atış", "Shots at a target that will have left range go to one that stays"),
     "st3_flag_tower_first_threat": ("İlk elit görünce bir kule ona kilitlenir", "When the first elite appears one tower focuses it"),
-    "st3_flag_tower_command_post": ("Rezonans auraları +1 kare uzanır", "Resonance auras reach +1 tile"),
+    "st3_flag_tower_command_post": ("Rezonans auraları +1 karo daha uzanır", "Resonance auras reach +1 tile"),
     "st3_flag_merchant_see_missing": ("Sahip olunmayan rünler tekliflerde öne çıkar", "Runes you do not own are favoured in offers"),
     "st3_flag_merchant_narrow_specialty": ("En çok sahip olduğun iki rün ailesi öne çıkar", "Your two most-owned rune families are favoured"),
     "st3_flag_merchant_offer_tag": ("Yenilemede iki rün ailesinden biri seçilebilir", "A reroll can be steered to one of two rune families"),
@@ -158,14 +160,14 @@ L = {
     "st3_w_dot": ("süreli hasar", "DoT"), "st3_w_hit": ("vuruş", "hits"), "st3_w_native": ("doğal rün", "native rune"),
     "st3_w_graft": ("aşı", "graft"), "st3_w_summon": ("çağrı", "summon"),
     "st3_w_status_burn": ("Yanma", "Burn"), "st3_w_status_poison": ("Zehir", "Poison"), "st3_w_status_bleed": ("Kanama", "Bleed"),
-    "st3_w_status_cold": ("Üşüme", "Cold"), "st3_w_status_charge": ("Yük", "Charge"), "st3_w_status_wet": ("Islaklık", "Wet"),
+    "st3_w_status_cold": ("Soğuk", "Cold"), "st3_w_status_charge": ("Yük", "Charge"), "st3_w_status_wet": ("Islaklık", "Wet"),
     "st3_w_status_counter": ("Sayaç", "Counter"),
     "st3_w_element_ice": ("Buz", "Ice"), "st3_w_element_electric": ("Elektrik", "Electric"),
     "st3_w_unit_rune": ("rün ürünleri", "rune products"), "st3_w_unit_tower": ("kule gövdesi ürünleri", "tower body products"),
-    "st3_w_mechanic_bounce": ("Sekme", "Bounce"), "st3_w_mechanic_pierce": ("Delme", "Pierce"), "st3_w_mechanic_split": ("Bölünme", "Split"),
+    "st3_w_mechanic_bounce": ("Sekme", "Bounce"), "st3_w_mechanic_pierce": ("Delme", "Pierce"), "st3_w_mechanic_split": ("Prizma", "Split"),
     "st3_w_tag_summon": ("çağrı (Volkan, Golem, Kovan)", "summon (Volcano, Golem, Hive)"),
     "st3_w_feature_shop_reroll": ("Pazar Yenileme", "Market Reroll"), "st3_w_feature_targeting": ("Nişan Talimatları", "Targeting Orders"),
-    "st3_w_feature_speed5": ("Beşli Hız (5×)", "5× Speed"),
+    "st3_w_feature_speed5": ("5× Hız", "5× Speed"),
     "st3_w_rarity_legendary": ("Efsanevi", "Legendary"), "st3_w_artifacts_common": ("sıradan", "common"),
     "st3_w_artifact_rarity_rare": ("Nadir", "Rare"), "st3_w_artifact_rarity_epic": ("Destansı", "Epic"), "st3_w_artifact_rarity_legendary": ("Efsanevi", "Legendary"),
     "st3_w_artifact_group_basic": ("temel (basit + ekonomi)", "basic (simple + economy)"), "st3_w_artifact_group_combat": ("savaş", "war"),
@@ -194,12 +196,24 @@ for b, (tr, en) in BODIES.items():
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="Verify generated locale values without writing")
+    args = parser.parse_args()
+    stale = []
     for i, lang in enumerate(("tr", "en")):
-        p = P("scripts/locale/%s.json" % lang)
-        d = json.load(open(p))
-        for k, v in L.items():
-            d["ui"][k] = v[i]
-        open(p, "w").write(json.dumps(d, indent=2, ensure_ascii=False) + "\n")
+        relative = f"scripts/locale/{lang}.json"
+        path = Path(P(relative))
+        document = json.loads(path.read_text(encoding="utf-8"))
+        changed = {key: values[i] for key, values in L.items() if document["ui"].get(key) != values[i]}
+        if not changed:
+            continue
+        if args.check:
+            stale.append(f"{relative} ({len(changed)} keys)")
+        else:
+            document["ui"].update(changed)
+            path.write_text(json.dumps(document, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    if stale:
+        parser.exit(1, "Stale generated ST3 locale: " + ", ".join(stale) + "\n")
     print("st3 strings:", len(L))
 
 

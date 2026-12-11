@@ -1,0 +1,51 @@
+{
+  "native_g3": [
+    "water3"
+  ],
+  "native_g5": [
+    "water5"
+  ],
+  "host_g3": [
+    "water3{hydrostatic_head:[blood2:intensity]}"
+  ],
+  "host_g4": [
+    "water4{decompression:[ice2:chill]}"
+  ],
+  "host_g5": [
+    "water5{pressure_wave:[ice3:freeze]}"
+  ],
+  "donor_fire": [
+    "fire3{fire_hit:[water3:hydrostatic_head]}",
+    "water2"
+  ],
+  "donor_electric": [
+    "electric3{electric_hit:[water5:pressure_wave]}",
+    "water2"
+  ],
+  "donor_ice": [
+    "ice3{ice_hit:[water4:decompression]}",
+    "water2"
+  ],
+  "donor_blood": [
+    "blood3{bleed:[water5:hydrostatic_head]}",
+    "water2"
+  ],
+  "donor_wind": [
+    "wind1{wind_hit:[water5:hydrostatic_head,water5:pressure_wave]}",
+    "water2"
+  ],
+  "nested": [
+    "ice3{ice_hit:[water4:decompression{decompression:[wind2:confluence{confluence:[blood1:bleed]}]}]}",
+    "water2"
+  ],
+  "support_native": [
+    "wind1",
+    "water2",
+    "water5"
+  ],
+  "support_grafted": [
+    "wind1",
+    "water2",
+    "wind1{wind_hit:[water5:hydrostatic_head,water5:pressure_wave]}"
+  ]
+}

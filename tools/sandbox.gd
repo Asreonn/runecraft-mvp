@@ -17,11 +17,18 @@ extends SceneTree
 ## The report has kills / leaks, enemy density (spacing, neighbours within chain range), damage per tower and
 ## element, and event counters (freezes, frozen kills, shards, chain hops, statuses, pushes, mini summons, ...).
 
+const Bodies := preload("res://scripts/bodies.gd")
+const SupportData := preload("res://scripts/support/support_data.gd")
 const Towers := preload("res://scripts/towers.gd")
 
 var game: Node
 var exp_cfg: Dictionary = {}
 var out := ""
+var _input_error := ""
+
+
+var perf_out := ""                 # --perf OUT.json: per-frame CPU/GPU sampling (tools/wave_perf_sampler.gd), run rendered
+var _perf
 
 
 func _initialize() -> void:
@@ -39,6 +46,8 @@ func _initialize() -> void:
 				describe = a[i + 1]
 			"--catalog":
 				catalog = true
+			"--perf":
+				perf_out = a[i + 1]
 	if describe != "" or catalog:
 		_offline(describe, catalog)
 		return
@@ -57,10 +66,12 @@ func _offline(describe: String, catalog: bool) -> void:
 	rl.set_locale("res://scripts/locale/en.json")
 	if describe != "":
 		var c: Dictionary = rl.compile_recipe(describe)
-		print(c.error.message if c.has("error") else rl.describe(c))
-		if not c.has("error"):
-			var kc: Dictionary = rl.cost(describe)
-			print("COST %d mana (runes %d + graft fees %d), %d runes, %d graft steps" % [kc.total_mana, kc.runes_mana, kc.graft_fees_mana, kc.nodes, kc.graft_steps])
+		if c.has("error"):
+			_fail("recipe %s: %s" % [describe, c.error.message])
+			return
+		print(rl.describe(c))
+		var kc: Dictionary = rl.cost(describe)
+		print("COST %d mana (runes %d + graft fees %d), %d runes, %d graft steps" % [kc.total_mana, kc.runes_mana, kc.graft_fees_mana, kc.nodes, kc.graft_steps])
 	if catalog:
 		var cat := {}
 		for rid in rl.spec.runes:
@@ -79,17 +90,36 @@ func _offline(describe: String, catalog: bool) -> void:
 	quit(0)
 
 
+func _fail(message: String) -> void:
+	printerr("SANDBOX_ERROR ", message)
+	quit(2)
+
+
 func _run() -> void:
+	var en = exp_cfg.get("enemies", {})
+	if not en is Dictionary or not en.get("mode", "stream") in ["stream", "waves"]:
+		_fail("enemies.mode must be stream or waves")
+		return
+	if not exp_cfg.get("towers", []) is Array:
+		_fail("towers must be an array")
+		return
+	if not exp_cfg.get("spec", {}) is Dictionary:
+		_fail("spec overrides must be an object")
+		return
 	var scene: Node = load("res://main.tscn").instantiate()
 	root.add_child(scene)
 	current_scene = scene
 	await process_frame
 	game = scene
 	game.sandbox = true
+	game.vfx.enemy_batch_enabled = not OS.get_cmdline_user_args().has("--enemy-node-visuals")
 	game.combat.audit_conv = bool(exp_cfg.get("audit_conversion", false))
 	game.mana = 1e9
 	game.stones = 1000000
 	_apply_spec(exp_cfg.get("spec", {}))
+	if not _input_error.is_empty():
+		_fail(_input_error)
+		return
 	if game.world_rt != null:                 # large world: everything explored (towers only target explored cells)
 		var vis = game.world_rt.vis
 		var cells: Array[Vector2i] = []
@@ -107,7 +137,9 @@ func _run() -> void:
 		game.sync_build()
 		game.artifacts.sync_effects()
 	var placed := _place_towers(exp_cfg.get("towers", []))
-	var en: Dictionary = exp_cfg.get("enemies", {})
+	if not _input_error.is_empty():
+		_fail(_input_error)
+		return
 	# "waves" mode: the game's real waves (packs, kinds, HP curve, bosses) back to back from wave `from`;
 	# otherwise the custom stream below
 	var waves_mode: bool = str(en.get("mode", "stream")) == "waves"
@@ -142,13 +174,18 @@ func _run() -> void:
 	var frames := 0
 	while game.now < duration:
 		frames += 1
-		if frames % 600 == 0:
+		if frames % 100 == 0:
 			print("SANDBOX_PROGRESS t=%.1f alive=%d" % [game.now, game.enemies.size()])
 		var before: float = game.now
 		if waves_mode:
 			if game.wave_state == "build" and game.countdown > wave_break:
 				game.countdown = wave_break
 			await process_frame
+			# Gameplay V2 D2: the real loop no longer counts down; the sandbox starts each wave after its break itself.
+			if game.wave_state == "build" and game.manual_start():
+				game.countdown -= game.now - before
+				if game.countdown <= 0.0:
+					game.start_wave()
 			stall = stall + 1 if game.now <= before else 0
 			if stall > 300:
 				print("SANDBOX_ERROR the simulation clock stopped")
@@ -177,6 +214,11 @@ func _run() -> void:
 			e.set_meta("born", game.now)
 			spawned += 1
 		await process_frame
+		if perf_out != "":
+			if _perf == null:
+				_perf = preload("res://tools/wave_perf_sampler.gd").new()
+				_perf.start(root)
+			_perf.sample(game)
 		stall = stall + 1 if game.now <= before else 0
 		if stall > 300:
 			print("SANDBOX_ERROR the simulation clock stopped (paused=%s state=%s)" % [game.paused, game.wave_state])
@@ -237,11 +279,18 @@ func _run() -> void:
 	var txt := JSON.stringify(res, " ")
 	if out != "":
 		var f := FileAccess.open(out, FileAccess.WRITE)
-		f.store_string(txt)
+		if f == null or not f.store_string(txt):
+			_fail("cannot write result " + out)
+			return
+		f.close()
+	if _perf != null:
+		var pr: Dictionary = _perf.write(perf_out)
+		print("PERF frame p50 %.2f p95 %.2f p99 %.2f ms | process p95 %.2f | gpu p95 %.2f | enemies p95 %.0f | minis p95 %.0f" % [pr.frame.p50, pr.frame.p95, pr.frame.p99, pr.process.p95, pr.gpu.p95, pr.enemies.p95, pr.minis.p95])
 	print("SANDBOX kills=%d leaked=%d real_dps=%.1f alive=%.1f gap=%.2f neighbours=%.2f freeze=%d kill_frozen=%d shards=%d chain_hits=%d" % [
 		res.enemies.killed, res.enemies.leaked, res.damage.real_dps, res.density.alive_avg, res.density.gap_tiles_avg,
 		res.density.neighbours_within_chain_range_avg, int(delta.get("freeze", 0)), int(delta.get("kill_frozen", 0)),
 		int(delta.get("shard", 0)), int(delta.get("prop.ChainTransfer.hit", 0))])
+	preload("res://scripts/glb.gd").clear_cache()
 	quit(0)
 
 
@@ -273,76 +322,128 @@ func _path_s(t) -> float:
 	return off * 0.5
 
 
-## Towers at path distances: the buildable cell nearest the path point `at` tiles from the start.
+## An exact cell takes precedence over a path distance.
+func _tower_cell(request: Dictionary) -> Variant:
+	if request.has("cell"):
+		var cell = request.cell
+		if not cell is Array or cell.size() != 2:
+			return null
+		for axis in cell:
+			if not _number(axis) or absf(axis) > 2147483647.0 or axis != floorf(axis):
+				return null
+		var exact := Vector2i(int(cell[0]), int(cell[1]))
+		return exact if game.wb.buildable.has(exact) and game.tower_at_cell(exact) == null else null
+	var at = request.get("at", 6.0)
+	var length: float = game.wb.curve.get_baked_length() * 0.5
+	if not _number(at):
+		return null
+	var route_s: float = float(at) + length if at < 0 else float(at)
+	if route_s < 0.0 or route_s > length:
+		return null
+	var want: Vector3 = game.path_point(route_s)
+	var best = null
+	var bd := INF
+	for c in game.wb.buildable:
+		if game.tower_at_cell(c) != null:
+			continue
+		var d: float = (game.cell_world(c) - want).length()
+		if d < bd:
+			bd = d
+			best = c
+	return best
+
+
+func _reject_placement(message: String) -> Array:
+	_input_error = message
+	return []
+
+
 func _place_towers(list: Array) -> Array:
 	var placed := []
-	for spec_t in list:
-		var at := float(spec_t.get("at", 6.0))
-		if at < 0.0:                         # negative: tiles back from the castle end of the path
-			at += game.wb.curve.get_baked_length() * 0.5
-		var want: Vector3 = game.path_point(at)
-		var best = null
-		var bd := INF
-		for c in game.wb.buildable.keys():
-			if game.tower_at_cell(c) != null:
-				continue
-			var d: float = (game.cell_world(c) - want).length()
-			if d < bd:
-				bd = d
-				best = c
-		if spec_t.has("cell"):
-			best = Vector2i(int(spec_t.cell[0]), int(spec_t.cell[1]))
-		if best == null:
-			print("SANDBOX_WARN no buildable cell for ", spec_t)
-			continue
-		var stones_paid: int = game.tower_cost()        # what this tower would cost a player now (grows per tower)
-		var t = game.place_tower(best, stones_paid)
-		if spec_t.has("body"):                       # ST3 telemetry: a v2 body (its own crit chance / multiplier)
-			t.configure_body(str(spec_t.body), int(spec_t.get("grade", 1)))
-		if spec_t.has("class") or spec_t.has("rarity"):
-			var cls := str(spec_t.get("class", "sharpshooter"))
-			var quality := str(spec_t.get("rarity", "common"))
+	for index in list.size():
+		var request = list[index]
+		var prefix := "towers[%d]" % index
+		if not request is Dictionary:
+			return _reject_placement(prefix + " must be an object")
+		var cell = _tower_cell(request)
+		if cell == null:
+			return _reject_placement("%s invalid placement: %s" % [prefix, request.get("cell", request.get("at", 6.0))])
+		var recipe = request.get("recipe", "fire1")
+		if not recipe is String:
+			return _reject_placement(prefix + ".recipe must be a string")
+		var compiled: Dictionary = game.rl.compile_recipe(recipe)
+		if compiled.has("error"):
+			return _reject_placement("%s recipe %s: %s" % [prefix, recipe, compiled.error.message])
+		if not compiled.rejected.is_empty():
+			return _reject_placement("%s recipe %s has rejected grafts: %s" % [prefix, recipe, compiled.rejected])
+		var body := str(request.get("body", ""))
+		if not body.is_empty() and not Bodies.has(body):
+			return _reject_placement("%s unknown body %s" % [prefix, body])
+		var mode = request.get("mode", "ally")
+		if request.has("mode") and (not mode is String or not SupportData.valid_mode(mode) or Bodies.role(body) != "supporter"):
+			return _reject_placement("%s.mode must be ally or enemy on a supporter body" % prefix)
+		var stones_paid: int = game.tower_cost()
+		var t = game.place_tower(cell, stones_paid)
+		if request.has("body"):
+			t.configure_body(body, int(request.get("grade", 1)))
+		if request.has("class") or request.has("rarity"):
+			var cls := str(request.get("class", "sharpshooter"))
+			var quality := str(request.get("rarity", "common"))
 			if not Towers.data().classes.has(cls) or not Towers.data().rarities.has(quality):
-				print("SANDBOX_ERROR unknown class or rarity")
-				quit(2)
-				return []
+				return _reject_placement(prefix + " unknown class or rarity")
 			t.configure(cls, quality, Towers.roll_stats(game.seed_value, t.tid, quality))
-		var supports: Array = spec_t.get("passives", [])
-		if supports.size() > t.passives.size():
-			print("SANDBOX_ERROR too many passives for rarity")
-			quit(2)
-			return []
-		for i in supports.size():
-			var pair = supports[i]
+		var passives = request.get("passives", [])
+		if not passives is Array or passives.size() > t.passives.size():
+			return _reject_placement(prefix + " invalid passive list or too many passives for rarity")
+		for i in passives.size():
+			var pair = passives[i]
 			if not pair is Array or pair.size() != 2 or not Towers.passive_ok({"passive": pair[0], "tier": pair[1]}):
-				print("SANDBOX_ERROR invalid passive")
-				quit(2)
-				return []
+				return _reject_placement(prefix + " invalid passive")
 			t.passives[i] = {"passive": pair[0], "tier": int(pair[1])}
-		var node: Dictionary = game.rl.parse(str(spec_t.get("recipe", "fire1")))
-		if node.has("error"):
-			print("SANDBOX_ERROR recipe ", spec_t.get("recipe"), ": ", node.error.message)
-			quit(2)
-			return []
-		t.set_rune(node)
-		if spec_t.has("mode"):                       # Supporter (2026-11-24): "ally" | "enemy"
-			game.set_support_mode(t, str(spec_t.mode))
+		t.set_rune(compiled.root)
+		if request.has("mode") and mode != t.support_mode and not game.set_support_mode(t, mode):
+			return _reject_placement("%s could not apply supporter mode %s" % [prefix, mode])
 		t.set_meta("stones_paid", stones_paid)
 		placed.append(t)
 	return placed
 
 
-## "a.b.c": value overrides on the live spec (game and compiler share the numbers after this).
+static func _number(value: Variant) -> bool:
+	return (value is float or value is int) and is_finite(float(value))
+
+
+## "a.b.c": override an existing scalar leaf in both the runtime and the compiler.
 func _apply_spec(over: Dictionary) -> void:
+	_input_error = _apply_checked_spec(over)
+
+
+func _apply_checked_spec(over: Dictionary) -> String:
+	return checked_overrides(over, [game.spec, game.rl.spec])
+
+
+## Atomic scalar overrides, with numeric path segments for arrays such as camp templates.
+static func checked_overrides(over: Dictionary, specs: Array) -> String:
+	var writes: Array = []
 	for path in over:
-		for sp in [game.spec, game.rl.spec]:
-			var parts: PackedStringArray = str(path).split(".")
-			var cur = sp
+		var parts: PackedStringArray = str(path).split(".")
+		var leaf := parts[-1]
+		for spec in specs:
+			var row = spec
 			for i in parts.size() - 1:
-				cur = cur.get(parts[i]) if cur is Dictionary else null
-				if cur == null:
-					break
-			if cur is Dictionary:
-				cur[parts[parts.size() - 1]] = over[path]
-			else:
-				print("SANDBOX_WARN unknown spec path ", path)
+				if row is Dictionary:
+					row = row.get(parts[i])
+				elif row is Array and parts[i].is_valid_int() and int(parts[i]) >= 0 and int(parts[i]) < row.size():
+					row = row[int(parts[i])]
+				else:
+					row = null
+			if not row is Dictionary or not row.has(leaf):
+				return "unknown spec override %s" % path
+			var before = row[leaf]
+			var value = over[path]
+			var compatible := (_number(before) and _number(value)) or (before is bool and value is bool) or (before is String and value is String)
+			if not compatible:
+				return "spec override %s must replace a scalar with a value of the same type" % path
+			writes.append([row, leaf, value])
+	for write in writes:
+		write[0][write[1]] = write[2]
+	return ""

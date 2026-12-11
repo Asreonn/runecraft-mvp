@@ -1,0 +1,535 @@
+{
+  "id": "component.altar.graft_tree",
+  "kind": "component",
+  "version": "1.0.0",
+  "size": {
+    "w": "@craft.geometry.tree_canvas",
+    "h": "@craft.geometry.tree_canvas",
+    "min": ["@craft.geometry.tree_canvas", "@craft.geometry.tree_canvas"],
+    "max": ["@craft.geometry.tree_canvas", "@craft.geometry.tree_canvas"]
+  },
+  "stretch": {"mode": "layout"},
+  "layout": {
+    "resize": "fixed",
+    "adaptation": ["reallocate", "relayout", "reflow", "compact", "scroll", "bounded_scale"],
+    "minimum_scale": 0.85,
+    "preview_bleed": [
+      "@craft.geometry.tree_bleed",
+      "@craft.geometry.tree_bleed",
+      "@craft.geometry.tree_bleed",
+      "@craft.geometry.tree_bleed"
+    ],
+    "graph_depth": {"$if": ["$param.expand", 4, 3]},
+    "overflow": "expanded_view",
+    "has_deeper_grafts": {"$at": ["$param.graph", "has_deeper"]}
+  },
+  "params": {
+    "host_family": {"type": "string", "default": "fire"},
+    "host_grade": {"type": "integer", "default": 3},
+    "host_present": {"type": "boolean", "default": true},
+    "charged": {"type": "boolean", "default": false},
+    "lit": {"type": "number", "default": 0},
+    "rotation": {"type": "number", "default": 0},
+    "glyph_glow": {"type": "number", "default": 1},
+    "grafts": {"type": "object", "default": {}},
+    "abilities": {
+      "type": "array",
+      "default": [
+        {"label": "Burn", "sigil": "burn", "locked": false},
+        {"label": "Fire Trail", "sigil": "trail", "locked": false},
+        {"label": "Flare", "sigil": "flare", "locked": false},
+        {"label": "G4", "sigil": "lock", "locked": true},
+        {"label": "G5", "sigil": "lock", "locked": true}
+      ]
+    },
+    "drop_target": {"type": "integer", "default": -1},
+    "drop_pulse": {"type": "number", "default": "@craft.geometry.drop_pulse"},
+    "breath": {"type": "number", "default": "@craft.geometry.host_breath"},
+    "ghost": {"type": "number", "default": 1},
+    "angles": {
+      "type": "array",
+      "default": [
+        {"$calc": ["+", "@craft.slot.ability_angles", {"$calc": ["*", "@craft.slot.angle_step", 0]}]},
+        {"$calc": ["+", "@craft.slot.ability_angles", {"$calc": ["*", "@craft.slot.angle_step", 1]}]},
+        {"$calc": ["+", "@craft.slot.ability_angles", {"$calc": ["*", "@craft.slot.angle_step", 2]}]},
+        {"$calc": ["+", "@craft.slot.ability_angles", {"$calc": ["*", "@craft.slot.angle_step", 3]}]},
+        {"$calc": ["+", "@craft.slot.ability_angles", {"$calc": ["*", "@craft.slot.angle_step", 4]}]}
+      ]
+    },
+    "graph": {
+      "type": "object",
+      "default": {
+        "$graft_layout": [
+          "$param.grafts",
+          {
+            "angles": "$param.angles",
+            "levels": {
+              "2": {
+                "radius": "@craft.layer.2.radius",
+                "size": "@craft.layer.2.slot",
+                "step": "@craft.layer.2.step",
+                "pad": "@craft.layer.2.pad",
+                "width": "@craft.layer.2.channel",
+                "cap": "@craft.geometry.channel_cap_l2"
+              },
+              "3": {
+                "radius": "@craft.layer.3.radius",
+                "size": "@craft.layer.3.slot",
+                "step": "@craft.layer.3.step",
+                "pad": "@craft.layer.3.pad",
+                "width": "@craft.layer.3.channel",
+                "cap": "@craft.geometry.channel_cap_l3"
+              },
+              "4": {
+                "$if": [
+                  "$param.expand",
+                  {
+                    "radius": "@craft.geometry.level4_radius",
+                    "size": "@craft.geometry.level4_slot",
+                    "step": "@craft.geometry.level4_step",
+                    "pad": "@craft.geometry.level4_pad",
+                    "width": "@craft.layer.3.channel",
+                    "cap": "@craft.geometry.channel_cap_l3"
+                  },
+                  null
+                ]
+              }
+            },
+            "radius": "@craft.slot.ability_orbit",
+            "size": "@craft.slot.ability",
+            "stub_inset": 2
+          }
+        ]
+      }
+    },
+    "expand": {"type": "boolean", "default": false},
+    "selected_slot": {"type": "number", "default": -1}
+  },
+  "layers": [
+    {
+      "type": "group",
+      "layers": [
+        {
+          "ref": "component.altar.disc",
+          "params": {
+            "host_family": "$param.host_family",
+            "rotation": "$param.rotation",
+            "lit": "$param.lit",
+            "glyph_glow": "$param.glyph_glow",
+            "label_mask": {"$if": ["$param.host_present", "$param.ghost", 0]},
+            "label_angles": [
+              {
+                "$calc": [
+                  "+",
+                  {"$at": ["$param.angles", 0]},
+                  {
+                    "$if": [
+                      {
+                        "$if": [
+                          {
+                            "$if": [
+                              {"$at": [{"$at": ["$param.abilities", 0]}, "locked"]},
+                              false,
+                              {"$eq": ["$param.drop_target", 0]}
+                            ]
+                          },
+                          true,
+                          {"$eq": [{"$eq": [{"$at": ["$param.grafts", 0, null]}, null]}, false]}
+                        ]
+                      },
+                      "@craft.layer.label_shift",
+                      0
+                    ]
+                  }
+                ]
+              },
+              {
+                "$calc": [
+                  "+",
+                  {"$at": ["$param.angles", 1]},
+                  {
+                    "$if": [
+                      {
+                        "$if": [
+                          {
+                            "$if": [
+                              {"$at": [{"$at": ["$param.abilities", 1]}, "locked"]},
+                              false,
+                              {"$eq": ["$param.drop_target", 1]}
+                            ]
+                          },
+                          true,
+                          {"$eq": [{"$eq": [{"$at": ["$param.grafts", 1, null]}, null]}, false]}
+                        ]
+                      },
+                      "@craft.layer.label_shift",
+                      0
+                    ]
+                  }
+                ]
+              },
+              {
+                "$calc": [
+                  "+",
+                  {"$at": ["$param.angles", 2]},
+                  {
+                    "$if": [
+                      {
+                        "$if": [
+                          {
+                            "$if": [
+                              {"$at": [{"$at": ["$param.abilities", 2]}, "locked"]},
+                              false,
+                              {"$eq": ["$param.drop_target", 2]}
+                            ]
+                          },
+                          true,
+                          {"$eq": [{"$eq": [{"$at": ["$param.grafts", 2, null]}, null]}, false]}
+                        ]
+                      },
+                      "@craft.layer.label_shift",
+                      0
+                    ]
+                  }
+                ]
+              },
+              {
+                "$calc": [
+                  "+",
+                  {"$at": ["$param.angles", 3]},
+                  {
+                    "$if": [
+                      {
+                        "$if": [
+                          {
+                            "$if": [
+                              {"$at": [{"$at": ["$param.abilities", 3]}, "locked"]},
+                              false,
+                              {"$eq": ["$param.drop_target", 3]}
+                            ]
+                          },
+                          true,
+                          {"$eq": [{"$eq": [{"$at": ["$param.grafts", 3, null]}, null]}, false]}
+                        ]
+                      },
+                      "@craft.layer.label_shift",
+                      0
+                    ]
+                  }
+                ]
+              },
+              {
+                "$calc": [
+                  "+",
+                  {"$at": ["$param.angles", 4]},
+                  {
+                    "$if": [
+                      {
+                        "$if": [
+                          {
+                            "$if": [
+                              {"$at": [{"$at": ["$param.abilities", 4]}, "locked"]},
+                              false,
+                              {"$eq": ["$param.drop_target", 4]}
+                            ]
+                          },
+                          true,
+                          {"$eq": [{"$eq": [{"$at": ["$param.grafts", 4, null]}, null]}, false]}
+                        ]
+                      },
+                      "@craft.layer.label_shift",
+                      0
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "transform": {"translate": [{"$calc": ["-", 0, "@craft.altar.radius"]}, {"$calc": ["-", 0, "@craft.altar.radius"]}]},
+          "state": {"$if": ["$param.charged", "charged", "rest"]}
+        },
+        {
+          "type": "each",
+          "items": "$param.abilities",
+          "template": {
+            "ref": "component.altar.lip_label",
+            "id": "ability-label",
+            "params": {
+              "angle": {"$at": ["$param.angles", "$index"]},
+              "label": {"$at": ["$item", "label"]},
+              "separate_ink": "$param.expand",
+              "shift": {
+                "$if": [
+                  {
+                    "$if": [
+                      {"$eq": [{"$eq": [{"$at": ["$param.grafts", "$index", null]}, null]}, false]},
+                      true,
+                      {"$if": [{"$at": ["$item", "locked"]}, false, {"$eq": ["$index", "$param.drop_target"]}]}
+                    ]
+                  },
+                  "@craft.layer.label_shift",
+                  0
+                ]
+              }
+            },
+            "transform": {
+              "translate": [
+                {"$calc": ["-", 0, {"$calc": ["/", "@craft.geometry.label_canvas", 2]}]},
+                {"$calc": ["-", 0, {"$calc": ["/", "@craft.geometry.label_canvas", 2]}]}
+              ]
+            },
+            "state": {
+              "$if": [
+                {"$at": ["$item", "locked"]},
+                "locked",
+                {
+                  "$if": [
+                    {
+                      "$if": [
+                        {"$eq": [{"$eq": [{"$at": ["$param.grafts", "$index", null]}, null]}, false]},
+                        true,
+                        {"$if": [{"$at": ["$item", "locked"]}, false, {"$eq": ["$index", "$param.drop_target"]}]}
+                      ]
+                    },
+                    "shifted",
+                    "default"
+                  ]
+                }
+              ]
+            }
+          },
+          "visible": "$param.host_present",
+          "opacity": "$param.ghost"
+        },
+        {
+          "ref": "component.slot.host",
+          "params": {"host_family": "$param.host_family", "grade": "$param.host_grade", "breath": "$param.breath"},
+          "transform": {
+            "translate": [
+              {"$calc": ["-", 0, {"$calc": ["/", "@craft.slot.host", 2]}]},
+              {"$calc": ["-", 0, {"$calc": ["/", "@craft.slot.host", 2]}]}
+            ]
+          },
+          "state": {"$if": ["$param.host_present", {"$if": ["$param.charged", "charged", "filled"]}, "empty"]}
+        },
+        {
+          "type": "group",
+          "layers": [
+            {
+              "type": "each",
+              "items": {"$at": ["$param.graph", "channels"]},
+              "template": {
+                "ref": "decoration.layer_channel",
+                "id": "layer-channel",
+                "params": {
+                  "angle": {"$at": ["$item", "angle"]},
+                  "stub_radius": {"$at": ["$item", "stub_radius"]},
+                  "radius": {"$at": ["$item", "radius"]},
+                  "start": {"$at": ["$item", "start"]},
+                  "end": {"$at": ["$item", "end"]},
+                  "width": {"$at": ["$item", "width"]},
+                  "cap": {"$at": ["$item", "cap"]},
+                  "family": {"$at": ["$item", "family"]}
+                },
+                "transform": {
+                  "translate": [
+                    {"$calc": ["-", 0, {"$calc": ["/", "@craft.geometry.tree_canvas", 2]}]},
+                    {"$calc": ["-", 0, {"$calc": ["/", "@craft.geometry.tree_canvas", 2]}]}
+                  ]
+                }
+              }
+            },
+            {
+              "type": "each",
+              "items": "$param.abilities",
+              "template": {
+                "ref": "component.slot.ability",
+                "id": "ability-slot",
+                "params": {
+                  "owner": "$param.host_family",
+                  "sigil": {"$at": ["$item", "sigil"]},
+                  "family": {
+                    "$if": [
+                      {"$eq": [{"$eq": [{"$at": ["$param.grafts", "$index", null]}, null]}, false]},
+                      {"$at": [{"$at": ["$param.grafts", "$index", null]}, 0]},
+                      "electric"
+                    ]
+                  },
+                  "grade": {
+                    "$if": [
+                      {"$eq": [{"$eq": [{"$at": ["$param.grafts", "$index", null]}, null]}, false]},
+                      {"$at": [{"$at": ["$param.grafts", "$index", null]}, 1]},
+                      2
+                    ]
+                  },
+                  "filled_target": {"$eq": [{"$eq": [{"$at": ["$param.grafts", "$index", null]}, null]}, false]},
+                  "pulse": "$param.drop_pulse"
+                },
+                "transform": {
+                  "translate": [
+                    {
+                      "$calc": [
+                        "-",
+                        {
+                          "$at": [{"$polar": [{"$at": ["$param.angles", "$index"]}, "@craft.slot.ability_orbit"]}, 0]
+                        },
+                        {
+                          "$calc": [
+                            "/",
+                            {
+                              "$if": [
+                                {
+                                  "$if": [{"$at": ["$item", "locked"]}, false, {"$eq": ["$index", "$param.drop_target"]}]
+                                },
+                                {"$calc": ["+", "@craft.slot.ability", "@craft.geometry.ability_drop_extra"]},
+                                "@craft.slot.ability"
+                              ]
+                            },
+                            2
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "$calc": [
+                        "-",
+                        {
+                          "$at": [{"$polar": [{"$at": ["$param.angles", "$index"]}, "@craft.slot.ability_orbit"]}, 1]
+                        },
+                        {
+                          "$calc": [
+                            "/",
+                            {
+                              "$if": [
+                                {
+                                  "$if": [{"$at": ["$item", "locked"]}, false, {"$eq": ["$index", "$param.drop_target"]}]
+                                },
+                                {"$calc": ["+", "@craft.slot.ability", "@craft.geometry.ability_drop_extra"]},
+                                "@craft.slot.ability"
+                              ]
+                            },
+                            2
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "state": {
+                  "$if": [
+                    {"$at": ["$item", "locked"]},
+                    "locked",
+                    {
+                      "$if": [
+                        {"$if": [{"$at": ["$item", "locked"]}, false, {"$eq": ["$index", "$param.drop_target"]}]},
+                        "drop_target",
+                        {
+                          "$if": [
+                            {"$eq": [{"$eq": [{"$at": ["$param.grafts", "$index", null]}, null]}, false]},
+                            "grafted",
+                            "open"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "each",
+              "items": {"$at": ["$param.graph", "slots"]},
+              "template": {
+                "ref": "component.slot.layer",
+                "id": "layer-slot",
+                "params": {
+                  "size": {"$at": ["$item", "size"]},
+                  "owner": {"$at": ["$item", "owner"]},
+                  "sigil": {"$at": ["$item", "sigil"]},
+                  "family": {
+                    "$if": [
+                      {"$eq": [{"$eq": [{"$at": ["$item", "node"]}, null]}, false]},
+                      {"$at": [{"$at": ["$item", "node"]}, 0]},
+                      "fire"
+                    ]
+                  },
+                  "grade": {
+                    "$if": [
+                      {"$eq": [{"$eq": [{"$at": ["$item", "node"]}, null]}, false]},
+                      {"$at": [{"$at": ["$item", "node"]}, 1]},
+                      1
+                    ]
+                  }
+                },
+                "transform": {
+                  "translate": [
+                    {
+                      "$calc": [
+                        "-",
+                        {"$at": [{"$at": ["$item", "position"]}, 0]},
+                        {"$calc": ["/", {"$at": ["$item", "size"]}, 2]}
+                      ]
+                    },
+                    {
+                      "$calc": [
+                        "-",
+                        {"$at": [{"$at": ["$item", "position"]}, 1]},
+                        {"$calc": ["/", {"$at": ["$item", "size"]}, 2]}
+                      ]
+                    }
+                  ]
+                },
+                "state": {"$if": [{"$eq": [{"$eq": [{"$at": ["$item", "node"]}, null]}, false]}, "filled", "open"]}
+              }
+            }
+          ],
+          "visible": "$param.host_present",
+          "opacity": "$param.ghost"
+        },
+        {
+          "type": "each",
+          "items": {"$at": ["$param.graph", "slots"]},
+          "template": {
+            "type": "rect",
+            "x": {
+              "$calc": [
+                "-",
+                {"$at": [{"$at": ["$item", "position"]}, 0]},
+                {"$calc": ["/", {"$calc": ["+", {"$at": ["$item", "size"]}, 10]}, 2]}
+              ]
+            },
+            "y": {
+              "$calc": [
+                "-",
+                {"$at": [{"$at": ["$item", "position"]}, 1]},
+                {"$calc": ["/", {"$calc": ["+", {"$at": ["$item", "size"]}, 10]}, 2]}
+              ]
+            },
+            "w": {"$calc": ["+", {"$at": ["$item", "size"]}, 10]},
+            "h": {"$calc": ["+", {"$at": ["$item", "size"]}, 10]},
+            "fill": "none",
+            "corner": {"chamfer": {"$calc": ["*", {"$calc": ["+", {"$at": ["$item", "size"]}, 10]}, 0.29]}},
+            "stroke": {"color": "@batch_e.palette.gold_200", "width": 2.2},
+            "glow": {"blur": "@craft.geometry.glyph_glow"},
+            "id": "selected-graft-rim",
+            "visible": {"$eq": ["$index", "$param.selected_slot"]}
+          },
+          "visible": "$param.host_present"
+        }
+      ],
+      "transform": {
+        "translate": [{"$calc": ["/", "@craft.geometry.tree_canvas", 2]}, {"$calc": ["/", "@craft.geometry.tree_canvas", 2]}]
+      }
+    }
+  ],
+  "states": {
+    "rest": {},
+    "charged": {
+      "params": {
+        "charged": {"default": true, "type": "boolean"},
+        "lit": {"default": 1, "type": "number"},
+        "rotation": {"default": 8, "type": "number"}
+      }
+    }
+  }
+}

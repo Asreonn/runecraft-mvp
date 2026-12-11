@@ -1,0 +1,202 @@
+{
+ "id": "component.hudv3.boss_banner_compact",
+ "kind": "component",
+ "version": "1.0.0",
+ "size": {
+  "w": 560,
+  "h": 64
+ },
+ "params": {},
+ "layers": [
+  {
+   "ref": "primitive.material.granite",
+   "params": {
+    "w": 540,
+    "h": 54,
+    "corner": 10
+   },
+   "shadow": "@elevation.panel",
+   "transform": {
+    "translate": [
+     18,
+     5
+    ]
+   }
+  },
+  {
+   "type": "line",
+   "x1": 40,
+   "y1": 14,
+   "x2": 556,
+   "y2": 14,
+   "stroke": {
+    "color": "@batch_e.palette.red_900",
+    "width": 2.4
+   }
+  },
+  {
+   "type": "polygon",
+   "points": [
+    [
+     34.0,
+     2.0
+    ],
+    [
+     42.95,
+     10.38
+    ],
+    [
+     55.21,
+     10.79
+    ],
+    [
+     55.62,
+     23.05
+    ],
+    [
+     64.0,
+     32.0
+    ],
+    [
+     55.62,
+     40.95
+    ],
+    [
+     55.21,
+     53.21
+    ],
+    [
+     42.95,
+     53.62
+    ],
+    [
+     34.0,
+     62.0
+    ],
+    [
+     25.05,
+     53.62
+    ],
+    [
+     12.79,
+     53.21
+    ],
+    [
+     12.38,
+     40.95
+    ],
+    [
+     4.0,
+     32.0
+    ],
+    [
+     12.38,
+     23.05
+    ],
+    [
+     12.79,
+     10.79
+    ],
+    [
+     25.05,
+     10.38
+    ]
+   ],
+   "fill": "@batch_e.palette.red_900",
+   "stroke": {
+    "color": "@batch_e.palette.ink_900",
+    "width": 2.0
+   }
+  },
+  {
+   "type": "regular_polygon",
+   "cx": 34,
+   "cy": 32,
+   "r": 21,
+   "n": 8,
+   "rotation": -67.5,
+   "fill": "@batch_e.palette.night_900",
+   "stroke": {
+    "color": "@batch_e.palette.red_400",
+    "width": 1.4
+   }
+  },
+  {
+   "type": "rect",
+   "x": 72,
+   "y": 36,
+   "w": 476,
+   "h": 18,
+   "fill": "@batch_e.palette.ink_900",
+   "corner": {
+    "chamfer": 5
+   }
+  },
+  {
+   "type": "rect",
+   "x": 75,
+   "y": 39,
+   "w": 470,
+   "h": 12,
+   "fill": "@batch_e.palette.night_900"
+  }
+ ],
+ "states": {
+  "default": {},
+  "fill": {
+   "layers": [
+    {
+     "type": "rect",
+     "x": 75,
+     "y": 39,
+     "w": 470,
+     "h": 12,
+     "fill": "@batch_e.palette.red_500"
+    },
+    {
+     "type": "rect",
+     "x": 75,
+     "y": 39,
+     "w": 470,
+     "h": 4,
+     "fill": "@batch_e.palette.red_300",
+     "opacity": 0.8
+    }
+   ]
+  },
+  "gain": {
+   "layers": [
+    {
+     "type": "rect",
+     "x": 75,
+     "y": 39,
+     "w": 470,
+     "h": 12,
+     "fill": "@batch_e.palette.bone_100",
+     "opacity": 0.67
+    }
+   ]
+  }
+ },
+ "stretch": {
+  "mode": "layout"
+ },
+ "layout": {
+  "resize": "fixed",
+  "adaptation": [
+   "reallocate",
+   "relayout",
+   "reflow",
+   "compact",
+   "scroll",
+   "bounded_scale"
+  ],
+  "minimum_scale": 0.85,
+  "preview_bleed": [
+   4,
+   4,
+   4,
+   4
+  ]
+ }
+}

@@ -1,0 +1,241 @@
+{
+  "id": "decoration.lip_script",
+  "kind": "decoration",
+  "version": "1.0.0",
+  "size": {"w": {"$calc": ["*", "@craft.altar.radius", 2]}, "h": {"$calc": ["*", "@craft.altar.radius", 2]}},
+  "layout": {
+    "preview_bleed": [
+      "@craft.geometry.script_safe",
+      "@craft.geometry.script_safe",
+      "@craft.geometry.script_safe",
+      "@craft.geometry.script_safe"
+    ]
+  },
+  "params": {
+    "ring_top": {"type": "color", "default": "@material.lightstone.top"},
+    "ring_face": {"type": "color", "default": "@craft.altar.lip"},
+    "ring_bottom": {"type": "color", "default": "@material.lightstone.bottom"},
+    "rotation": {"type": "number", "default": 0},
+    "lit": {"type": "number", "default": 0},
+    "glyph_glow": {"type": "number", "default": 1},
+    "label_mask": {"type": "number", "default": 1},
+    "label_angles": {
+      "type": "array",
+      "default": [
+        {"$calc": ["+", "@craft.slot.ability_angles", {"$calc": ["*", "@craft.slot.angle_step", 0]}]},
+        {"$calc": ["+", "@craft.slot.ability_angles", {"$calc": ["*", "@craft.slot.angle_step", 1]}]},
+        {"$calc": ["+", "@craft.slot.ability_angles", {"$calc": ["*", "@craft.slot.angle_step", 2]}]},
+        {"$calc": ["+", "@craft.slot.ability_angles", {"$calc": ["*", "@craft.slot.angle_step", 3]}]},
+        {"$calc": ["+", "@craft.slot.ability_angles", {"$calc": ["*", "@craft.slot.angle_step", 4]}]}
+      ]
+    }
+  },
+  "layers": [
+    {
+      "type": "group",
+      "layers": [
+        {
+          "type": "annulus",
+          "r": "@craft.altar.radius",
+          "inner": "@craft.altar.lip_inner",
+          "fill": {
+            "type": "linear",
+            "from": [0, 0],
+            "to": [0, 1],
+            "stops": [
+              {"position": 0, "color": "$param.ring_top"},
+              {"position": 0.55, "color": "$param.ring_face"},
+              {"position": 1, "color": "$param.ring_bottom"}
+            ]
+          },
+          "stroke": {"color": "@craft.geometry.ink", "width": 2}
+        },
+        {
+          "type": "circle",
+          "r": {"$calc": ["-", "@craft.altar.radius", "@craft.geometry.lip_highlight_inset"]},
+          "fill": "none",
+          "stroke": {"color": "@craft.geometry.highlight", "width": "@craft.geometry.lip_highlight_width"},
+          "opacity": "@craft.geometry.lip_highlight_alpha"
+        },
+        {
+          "type": "each",
+          "items": {"$range": ["@craft.altar.glyph_count"]},
+          "template": {
+            "type": "group",
+            "layers": [
+              {
+                "type": "path",
+                "d": {
+                  "$at": [
+                    [
+                      "M0 -7 L0 7 M0 -2 L5 -6 M0 3 L-5 -1",
+                      "M0 -7 L0 7 M-4 -5 L4 5",
+                      "M-4 -6 L0 6 L4 -6",
+                      "M0 -7 L0 7 M0 -7 L5 -3 L0 1",
+                      "M-4 -7 L4 0 L-4 7",
+                      "M0 -7 V7 M-4 -3 L4 3 M4 -3 L-4 3"
+                    ],
+                    {"$calc": ["%", "$index", 6]}
+                  ]
+                },
+                "fill": "none",
+                "stroke": {
+                  "color": "@material.lightstone.text",
+                  "width": "@craft.geometry.glyph_groove",
+                  "join": "round",
+                  "cap": "round"
+                }
+              },
+              {
+                "type": "path",
+                "d": {
+                  "$at": [
+                    [
+                      "M0 -7 L0 7 M0 -2 L5 -6 M0 3 L-5 -1",
+                      "M0 -7 L0 7 M-4 -5 L4 5",
+                      "M-4 -6 L0 6 L4 -6",
+                      "M0 -7 L0 7 M0 -7 L5 -3 L0 1",
+                      "M-4 -7 L4 0 L-4 7",
+                      "M0 -7 V7 M-4 -3 L4 3 M4 -3 L-4 3"
+                    ],
+                    {"$calc": ["%", "$index", 6]}
+                  ]
+                },
+                "fill": "none",
+                "stroke": {
+                  "color": "@material.channel.glyph",
+                  "width": "@craft.geometry.glyph_inlay",
+                  "join": "round",
+                  "cap": "round"
+                },
+                "opacity": {
+                  "$calc": [
+                    "*",
+                    "$param.glyph_glow",
+                    {
+                      "$calc": [
+                        "min",
+                        1,
+                        {
+                          "$calc": [
+                            "max",
+                            0,
+                            {
+                              "$calc": [
+                                "/",
+                                {
+                                  "$calc": [
+                                    "-",
+                                    {"$calc": ["*", "$param.lit", "@craft.altar.glyph_count"]},
+                                    "$index"
+                                  ]
+                                },
+                                "@craft.geometry.glyph_light_span"
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "glow": {"blur": "@craft.geometry.glyph_glow"}
+              }
+            ],
+            "transform": {
+              "translate": {
+                "$polar": [
+                  {
+                    "$calc": [
+                      "+",
+                      "@craft.geometry.glyph_start",
+                      {"$calc": ["*", "$index", {"$calc": ["/", 360, "@craft.altar.glyph_count"]}]},
+                      "$param.rotation"
+                    ]
+                  },
+                  "@craft.altar.label_radius"
+                ]
+              },
+              "rotate": {
+                "$calc": [
+                  "+",
+                  {
+                    "$calc": [
+                      "+",
+                      "@craft.geometry.glyph_start",
+                      {"$calc": ["*", "$index", {"$calc": ["/", 360, "@craft.altar.glyph_count"]}]},
+                      "$param.rotation"
+                    ]
+                  },
+                  "@craft.geometry.glyph_angle"
+                ]
+              },
+              "scale": "@craft.altar.glyph_scale"
+            },
+            "opacity": {
+              "$calc": [
+                "-",
+                1,
+                {
+                  "$calc": [
+                    "*",
+                    "$param.label_mask",
+                    {
+                      "$calc": [
+                        "-",
+                        1,
+                        {
+                          "$calc": [
+                            "smoothstep",
+                            {
+                              "$calc": [
+                                "/",
+                                {
+                                  "$calc": [
+                                    "-",
+                                    {
+                                      "$angle_gap": [
+                                        {
+                                          "$calc": [
+                                            "+",
+                                            "@craft.geometry.glyph_start",
+                                            {
+                                              "$calc": [
+                                                "*",
+                                                "$index",
+                                                {"$calc": ["/", 360, "@craft.altar.glyph_count"]}
+                                              ]
+                                            },
+                                            "$param.rotation"
+                                          ]
+                                        },
+                                        "$param.label_angles"
+                                      ]
+                                    },
+                                    "@craft.geometry.glyph_fade_near"
+                                  ]
+                                },
+                                "@craft.geometry.glyph_fade_span"
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "id": "lip-glyph"
+          }
+        }
+      ],
+      "transform": {
+        "translate": [
+          {"$calc": ["/", {"$calc": ["*", "@craft.altar.radius", 2]}, 2]},
+          {"$calc": ["/", {"$calc": ["*", "@craft.altar.radius", 2]}, 2]}
+        ]
+      }
+    }
+  ]
+}

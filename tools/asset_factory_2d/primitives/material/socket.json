@@ -1,0 +1,250 @@
+{
+  "id": "primitive.material.socket",
+  "kind": "primitive",
+  "version": "1.0.0",
+  "params": {
+    "w": {
+      "type": "number",
+      "default": 84
+    },
+    "h": {
+      "type": "number",
+      "default": 84
+    },
+    "corner": {
+      "type": "number",
+      "default": {
+        "$calc": [
+          "*",
+          "$param.w",
+          "@ratio.octagon_chamfer"
+        ]
+      }
+    },
+    "border": {
+      "type": "color",
+      "default": "@color.ink.900"
+    }
+  },
+  "size": {
+    "w": "$param.w",
+    "h": "$param.h"
+  },
+  "layers": [
+    {
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": {
+        "$calc": [
+          "-",
+          "$param.w",
+          0
+        ]
+      },
+      "h": {
+        "$calc": [
+          "-",
+          "$param.h",
+          0
+        ]
+      },
+      "corner": {
+        "chamfer": {
+          "$calc": [
+            "max",
+            0,
+            {
+              "$calc": [
+                "-",
+                "$param.corner",
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "fill": "@material.socket.fill",
+      "stroke": {
+        "color": "$param.border",
+        "width": 2,
+        "align": "inside"
+      }
+    },
+    {
+      "type": "rect",
+      "x": 4,
+      "y": 4,
+      "w": {
+        "$calc": [
+          "-",
+          "$param.w",
+          8
+        ]
+      },
+      "h": {
+        "$calc": [
+          "-",
+          "$param.h",
+          8
+        ]
+      },
+      "corner": {
+        "chamfer": {
+          "$calc": [
+            "max",
+            0,
+            {
+              "$calc": [
+                "-",
+                "$param.corner",
+                1.5
+              ]
+            }
+          ]
+        }
+      },
+      "fill": "none",
+      "stroke": {
+        "color": "@material.socket.inlay",
+        "width": 1.2,
+        "align": "inside"
+      }
+    }
+  ],
+  "exceptions": [
+    {
+      "rule": "R_LAYER",
+      "path": "/params/border/default",
+      "reason": "Canonical F2 material geometry and palette source; reusable factory primitive or ornament, not a screen override."
+    },
+    {
+      "rule": "R_LAYER",
+      "path": "/params/corner/default/$calc/2",
+      "reason": "Canonical F2 material geometry and palette source; reusable factory primitive or ornament, not a screen override."
+    }
+  ],
+  "variants": {
+    "surface": {
+      "hexagon": {
+        "params": {"radius": {"type": "number", "default": "@batch_c.artifact.radius"}},
+        "layers": [
+          {
+            "type": "regular_polygon",
+            "n": "@batch_c.shared.hex_sides",
+            "cx": {"$calc": ["/", "$param.w", 2]},
+            "cy": {"$calc": ["/", "$param.h", 2]},
+            "r": "$param.radius",
+            "fill": "@batch_c.palette.night_800",
+            "id": "artifact-face",
+            "rotation": "@batch_c.shared.top_angle",
+            "stroke": {"color": "@batch_c.palette.ink_900", "width": 2}
+          }
+        ]
+      },
+      "default": {},
+      "orbit": {
+        "layers": [
+          {
+            "type": "rect",
+            "x": 0,
+            "y": "@craft.geometry.socket_shadow_drop",
+            "w": "$param.w",
+            "h": "$param.h",
+            "corner": {"chamfer": "$param.corner"},
+            "fill": "@craft.geometry.black",
+            "opacity": "@craft.geometry.socket_shadow_alpha"
+          },
+          {
+            "type": "rect",
+            "x": 0,
+            "y": 0,
+            "w": "$param.w",
+            "h": "$param.h",
+            "corner": {"chamfer": "$param.corner"},
+            "fill": "@material.socket.fill",
+            "stroke": {"color": "$param.border", "width": 2},
+            "id": "socket-face"
+          },
+          {
+            "type": "rect",
+            "x": "@craft.geometry.socket_bevel_inset",
+            "y": "@craft.geometry.socket_bevel_inset",
+            "w": {"$calc": ["-", "$param.w", {"$calc": ["*", "@craft.geometry.socket_bevel_inset", 2]}]},
+            "h": {"$calc": ["-", "$param.h", {"$calc": ["*", "@craft.geometry.socket_bevel_inset", 2]}]},
+            "corner": {"chamfer": {"$calc": ["-", "$param.corner", "@craft.geometry.socket_bevel_corner"]}},
+            "fill": "none",
+            "stroke": {"color": "@craft.geometry.socket_inner", "width": "@craft.geometry.socket_bevel_width"}
+          },
+          {
+            "type": "line",
+            "x1": "$param.corner",
+            "y1": "@craft.geometry.socket_catch_y",
+            "x2": {"$calc": ["-", "$param.w", "$param.corner"]},
+            "y2": "@craft.geometry.socket_catch_y",
+            "stroke": {"color": "@craft.geometry.socket_highlight", "width": 1}
+          }
+        ]
+      },
+      "orbit_tab": {
+        "layers": [
+          {
+            "type": "rect",
+            "x": 0,
+            "y": 0,
+            "w": "$param.w",
+            "h": "$param.h",
+            "corner": {"chamfer": "$param.corner"},
+            "fill": "@craft.geometry.tab_inactive",
+            "stroke": {"color": "@craft.geometry.ink", "width": 2}
+          },
+          {
+            "type": "rect",
+            "x": "@craft.geometry.panel_tab_inner",
+            "y": "@craft.geometry.panel_tab_inner",
+            "w": {"$calc": ["-", "$param.w", {"$calc": ["*", 2, "@craft.geometry.panel_tab_inner"]}]},
+            "h": {"$calc": ["-", "$param.h", {"$calc": ["*", 2, "@craft.geometry.panel_tab_inner"]}]},
+            "corner": {"chamfer": {"$calc": ["-", "$param.corner", 2]}},
+            "fill": "none",
+            "stroke": {"color": "@craft.geometry.tab_inner", "width": 1}
+          }
+        ]
+      },
+      "hexagon_flush": {
+        "layers": [
+          {
+            "type": "regular_polygon",
+            "cx": {"$calc": ["/", "$param.w", 2]},
+            "cy": {"$calc": ["/", "$param.h", 2]},
+            "r": "$param.radius",
+            "n": 6,
+            "fill": {
+              "$if": [
+                "$param.gold_face",
+                {
+                  "type": "linear",
+                  "from": [0, 0],
+                  "to": [0, 1],
+                  "stops": [
+                    {"position": 0, "color": "@batch_e.palette.gold_50"},
+                    {"position": 0.5, "color": "@batch_e.palette.gold_200"},
+                    {"position": 1, "color": "@batch_e.palette.gold_300"}
+                  ]
+                },
+                "$param.face_color"
+              ]
+            },
+            "stroke": {"color": "$param.border", "width": "$param.edge_width"},
+            "id": "artifact-face"
+          }
+        ],
+        "params": {
+          "radius": {"type": "number", "default": 26},
+          "face_color": {"type": "color", "default": "@batch_e.palette.night_800"},
+          "gold_face": {"type": "boolean", "default": false},
+          "edge_width": {"type": "number", "default": 2}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "id": "icon.sigil.artifact.v3_hot_ground",
+  "kind": "icon",
+  "version": "1.0.0",
+  "size": {
+    "w": "@craft.geometry.sigil_canvas",
+    "h": "@craft.geometry.sigil_canvas"
+  },
+  "params": {
+    "tone": {
+      "type": "string",
+      "default": "gold"
+    },
+    "color": {
+      "type": "color",
+      "default": {
+        "$at": [
+          {
+            "family": "@batch_c.palette.gold_200",
+            "gold": "@batch_c.palette.gold_200",
+            "ink": "@batch_c.palette.ink_800"
+          },
+          "$param.tone"
+        ]
+      }
+    },
+    "scale": {
+      "type": "number",
+      "default": 1
+    }
+  },
+  "layers": [
+    {
+      "type": "group",
+      "layers": [
+        {
+          "type": "path",
+          "d": "M-9 7 H9 M-6 3 Q-4 0 -6 -3 Q-8 -6 -6 -9 M0 3 Q2 0 0 -3 Q-2 -6 0 -9 M6 3 Q8 0 6 -3 Q4 -6 6 -9",
+          "fill": "none",
+          "transform": {
+            "scale": "$param.scale"
+          },
+          "stroke_pair": {
+            "groove": {
+              "color": "@batch_c.palette.ink_900",
+              "width": {
+                "$calc": [
+                  "/",
+                  "@craft.geometry.sigil_groove",
+                  "$param.scale"
+                ]
+              },
+              "join": "round",
+              "cap": "round"
+            },
+            "offset": [
+              0,
+              {
+                "$calc": [
+                  "/",
+                  "@craft.geometry.sigil_engrave",
+                  "$param.scale"
+                ]
+              }
+            ],
+            "inlay": {
+              "color": "$param.color",
+              "width": {
+                "$calc": [
+                  "/",
+                  "@craft.geometry.sigil_width",
+                  "$param.scale"
+                ]
+              },
+              "join": "round",
+              "cap": "round"
+            }
+          }
+        }
+      ],
+      "transform": {
+        "translate": [
+          {
+            "$calc": [
+              "/",
+              "@craft.geometry.sigil_canvas",
+              2
+            ]
+          },
+          {
+            "$calc": [
+              "/",
+              "@craft.geometry.sigil_canvas",
+              2
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

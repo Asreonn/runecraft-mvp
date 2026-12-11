@@ -17,7 +17,7 @@
       "family": "grass",
       "kind": "tile",
       "file": "generated/grass/grass.vox",
-      "sha256": "3bd379098acaf5a86dc75f30d1c1550673017570e115211463a9545d973bf0ea",
+      "sha256": "0d2310cf9c1a8370d998354bc321088d38db5cc765259a03a7d3aa194288e576",
       "dimensions_voxels": [
         50,
         50,
@@ -94,7 +94,7 @@
       "family": "grass",
       "kind": "tile",
       "file": "generated/grass/grass_b.vox",
-      "sha256": "c0b43b48ba58a682fa9a7653c97557b99013a69daa13b4ecc8b7f1ce328f7fa1",
+      "sha256": "1e2a70122db14490d7edfb81cde457ff4a7f2702f988c35695abb7abe0285298",
       "dimensions_voxels": [
         50,
         50,
@@ -171,7 +171,7 @@
       "family": "paths",
       "kind": "tile",
       "file": "generated/paths/path_straight.vox",
-      "sha256": "fb5aacd2ecf96e6291db30c2027b052febc053e946b2edbd8e4814cfcb6be664",
+      "sha256": "e33fe186f83c4bd5250199511059f917eb1b80070dcd314eade972d8e961180f",
       "dimensions_voxels": [
         50,
         50,
@@ -257,7 +257,7 @@
       "family": "paths",
       "kind": "tile",
       "file": "generated/paths/path_straight_b.vox",
-      "sha256": "f78941aa1c6236fab14419732a0a0dcd399bdfd0afa2141b4bc92c0597fa5922",
+      "sha256": "e173a3da2ba3491a956f1bbd03f81bda2b1642b1edd3f6964e151bfa8d539adc",
       "dimensions_voxels": [
         50,
         50,
@@ -343,7 +343,7 @@
       "family": "paths",
       "kind": "tile",
       "file": "generated/paths/path_straight_specks.vox",
-      "sha256": "0a5497cbfe75c2f311ddaf535fc99c6ef6565faefd272789768d2cc3398663c4",
+      "sha256": "d3d09a3a00f1600dfa1730b277f0e5caad49707239ea140d1b3e4fa92bb090c8",
       "dimensions_voxels": [
         50,
         50,
@@ -431,7 +431,7 @@
       "family": "paths",
       "kind": "tile",
       "file": "generated/paths/path_straight_specks_b.vox",
-      "sha256": "cd31510617b8505f45b5d4cf31f3e5bb4eb309aabe8ec57a58ec5ef7bd561976",
+      "sha256": "f76fbeac16d39cf12b0ab45d0056d33bda88210518cb8b9adc23dc85feda5636",
       "dimensions_voxels": [
         50,
         50,
@@ -519,7 +519,7 @@
       "family": "paths",
       "kind": "tile",
       "file": "generated/paths/path_corner.vox",
-      "sha256": "990d320098ce40c9b7290f0be9baf123986289c5cee9ce815f2c2045271eaa78",
+      "sha256": "0f032c6b861189c66a5d71d623e890b88bc9f79325cd8e582ae70e8adaa15aa8",
       "dimensions_voxels": [
         50,
         50,
@@ -639,7 +639,7 @@
       "family": "paths",
       "kind": "tile",
       "file": "generated/paths/path_corner_b.vox",
-      "sha256": "8bf4d56438a63f092b02cd400e5d054ba4e2641066b0f3d2caad586fa6cbf73b",
+      "sha256": "c9ceb63be60ef8751877469a94653e97345b4db8f2d258a9db3e50fd29257e58",
       "dimensions_voxels": [
         50,
         50,
@@ -759,7 +759,7 @@
       "family": "paths",
       "kind": "tile",
       "file": "generated/paths/path_t.vox",
-      "sha256": "d90aec32f76d3bbff4c0f3def266296da608b3789f715a8deb6ef60c5b46909d",
+      "sha256": "91896a7881375a1981ae25972f1a860e239d2c8b171de737d67012ca0d9b8b62",
       "dimensions_voxels": [
         50,
         50,
@@ -879,7 +879,7 @@
       "family": "paths",
       "kind": "tile",
       "file": "generated/paths/path_t_b.vox",
-      "sha256": "1f45d0f416278259914717bf492de0f64a60c2666ed4e0f0b5992953838573a3",
+      "sha256": "0285be0b519a66ac8c4ea135ea02a4cb64dec9cc10ba8d874bcc36592e54ab57",
       "dimensions_voxels": [
         50,
         50,
@@ -999,7 +999,7 @@
       "family": "paths",
       "kind": "tile",
       "file": "generated/paths/path_cross.vox",
-      "sha256": "429aa90a2a77fd7c9b2b1caf37f261804e2704d922f893dc7a041731926e7a75",
+      "sha256": "bb2099b580d99c90a08d983f303fb331607d71d41a4a46605c8a007a3424153e",
       "dimensions_voxels": [
         50,
         50,
@@ -1067,7 +1067,7 @@
       "family": "paths",
       "kind": "tile",
       "file": "generated/paths/path_cross_b.vox",
-      "sha256": "dd9aaba37b5551e9bc188c7ca3942f1778363463d3efe49fa716877959947ed2",
+      "sha256": "871d7b23f7d34028591296e05382394fe4eae654d39ff7967df560edeb48cb85",
       "dimensions_voxels": [
         50,
         50,
@@ -1135,7 +1135,7 @@
       "family": "paths",
       "kind": "tile",
       "file": "generated/paths/path_end.vox",
-      "sha256": "d2df0efdc7ee2a1e09586f0ed75b35fe3fac2820252c0a50b2912fc2adbf2063",
+      "sha256": "e4b8ff6c853ff712ba765d18e3fbbe5715f87ca2ec20b16ce5e26b88a9ee4818",
       "dimensions_voxels": [
         50,
         50,
@@ -1255,7 +1255,7 @@
       "family": "paths",
       "kind": "tile",
       "file": "generated/paths/path_end_b.vox",
-      "sha256": "16884020b259ba9b25aa20297eb2b3a3ef89a53f3656dfb188ffe0c220347524",
+      "sha256": "d2043cc099d7e13e9be0222dca521d57433670fe7fe36715136c3c43aeb04669",
       "dimensions_voxels": [
         50,
         50,
@@ -1375,7 +1375,7 @@
       "family": "rivers",
       "kind": "tile",
       "file": "generated/rivers/river_straight.vox",
-      "sha256": "68a5f2dd8b3c895b063c05c44ff5c1384cac43539114ffeebe47aea4e5a486da",
+      "sha256": "6c53394d5d08a41cdcb236bf1bee863babd4e11df220ab29fc478c30d00bfcb1",
       "dimensions_voxels": [
         50,
         50,
@@ -1465,7 +1465,7 @@
       "family": "rivers",
       "kind": "tile",
       "file": "generated/rivers/river_straight_b.vox",
-      "sha256": "77e9b29adcf37236358c83f6ed1dd96cbaeae111db1f841e8f6af628d029d731",
+      "sha256": "42c2b8e8865afc3dd1de88dade35f2499a8812fcd9119040b29ca39921dd9527",
       "dimensions_voxels": [
         50,
         50,
@@ -1555,7 +1555,7 @@
       "family": "rivers",
       "kind": "tile",
       "file": "generated/rivers/river_corner.vox",
-      "sha256": "61dfe1cf68d2d99f31fc6197c100b077ed1edebba4204634bc4d0716facde4dd",
+      "sha256": "f46eb326c013009851301ed8b6fab921f5d1d313083397c35815bbbedc8900bc",
       "dimensions_voxels": [
         50,
         50,
@@ -1679,7 +1679,7 @@
       "family": "rivers",
       "kind": "tile",
       "file": "generated/rivers/river_corner_b.vox",
-      "sha256": "5406735849d4b9ec3c350ee2888bc122aa892efe8c4f2afa65da3cc2e674de91",
+      "sha256": "d5c4b1395893250a76e4e414b12b63dea573c33d860bf692c27f09db1c267e82",
       "dimensions_voxels": [
         50,
         50,
@@ -1803,7 +1803,7 @@
       "family": "rivers",
       "kind": "tile",
       "file": "generated/rivers/river_t.vox",
-      "sha256": "2e4ff095a74fae60ea20b623a625c710c44d25095193273b2f01d8e129123062",
+      "sha256": "093db57b43632ffcf69d1598de247d9829234b22baca80c21ebf4f1bc1db761c",
       "dimensions_voxels": [
         50,
         50,
@@ -1927,7 +1927,7 @@
       "family": "rivers",
       "kind": "tile",
       "file": "generated/rivers/river_t_b.vox",
-      "sha256": "6a70053380e23eadf7852f28e75242ce619aea741c4d0d21e291fdde1b39f0f7",
+      "sha256": "04febe3dfac9741e8d83f0b02d6be41d994f39ca6a8a6635904ba68042356b29",
       "dimensions_voxels": [
         50,
         50,
@@ -2051,7 +2051,7 @@
       "family": "rivers",
       "kind": "tile",
       "file": "generated/rivers/river_cross.vox",
-      "sha256": "16d129e49c91d95212cb57c633189f1a831b834e70d70cfac891b040baea096a",
+      "sha256": "b99c9a00935ebbac1bee979c6a8a37df4fa1d99d7d28fddf315c3e10e402cef0",
       "dimensions_voxels": [
         50,
         50,
@@ -2123,7 +2123,7 @@
       "family": "rivers",
       "kind": "tile",
       "file": "generated/rivers/river_cross_b.vox",
-      "sha256": "6d2b3d87f9590809b0184db31fde06c529d9c3f3be888459b5a660c85a579372",
+      "sha256": "ab163bd3a6d030ed6185dc7ec8e5b3f5dd2cd7e9b08bb98212b96eb433b6b2ec",
       "dimensions_voxels": [
         50,
         50,
@@ -2195,7 +2195,7 @@
       "family": "rivers",
       "kind": "tile",
       "file": "generated/rivers/river_end.vox",
-      "sha256": "71b3bc24bca8650d17b5b6b6a5392106caeaa027d7c38592b648254d2cf90031",
+      "sha256": "26faa95c4cfcacbeeb3192dd86b3a208631cb4508ae10e81e8e7ddebc284e330",
       "dimensions_voxels": [
         50,
         50,
@@ -2319,7 +2319,7 @@
       "family": "rivers",
       "kind": "tile",
       "file": "generated/rivers/river_end_b.vox",
-      "sha256": "07c1970e980211658cd813988bd04856955a04e3311b8aab0cc9be5b55caa3d1",
+      "sha256": "b7413a6d09d7fd6e151230d88259fb6630f6fb0ab01c6d4d60c32081cf0aa155",
       "dimensions_voxels": [
         50,
         50,
@@ -2443,13 +2443,13 @@
       "family": "bridges",
       "kind": "tile",
       "file": "generated/bridges/bridge_crossing.vox",
-      "sha256": "884baefebaa1b4453a05a8a6272e599835a15b9f1a82afd7a055c61b3e0a3e82",
+      "sha256": "cb6669e5cb15db1263e3f332af7f82a8c8dccd9745b2e2bca5fb30dceb6e8882",
       "dimensions_voxels": [
         50,
         50,
-        7
+        8
       ],
-      "occupied_voxels": 7256,
+      "occupied_voxels": 6972,
       "palette": "runecraft_terrain_v2",
       "palette_indices": [
         1,
@@ -2462,9 +2462,12 @@
         12,
         14,
         15,
-        16,
+        17,
+        18,
+        29,
         50,
-        51
+        51,
+        54
       ],
       "voxel_world_units": 0.04,
       "scale_contract_revision": 2,
@@ -2475,11 +2478,11 @@
       "tone_of": "bridge_crossing",
       "generator": "production/tileset/pipeline/generator/catalog.py:b_bridge",
       "generator_params": {
-        "rails": false
+        "rails": true
       },
       "source": "AI-generated (Claude, procedural)",
       "approval_status": "candidate",
-      "notes": "Path N-S on a deck 3 voxels above water; river E-W continues underneath.",
+      "notes": "Simple plank deck on stone piers with short stone corner pillars; water continues underneath.",
       "footprint_cells": [
         1,
         1
@@ -2538,13 +2541,13 @@
       "family": "bridges",
       "kind": "tile",
       "file": "generated/bridges/bridge_crossing_b.vox",
-      "sha256": "af774d845b928a3b237790eb1a4a5ee31c5e027c98bebb7c0c9adf6766791070",
+      "sha256": "ff37e468b38bb54bd1b886511a6a2f7e56cc70055339d2edebdfd0fe453b3056",
       "dimensions_voxels": [
         50,
         50,
-        7
+        8
       ],
-      "occupied_voxels": 7256,
+      "occupied_voxels": 6972,
       "palette": "runecraft_terrain_v2",
       "palette_indices": [
         2,
@@ -2557,9 +2560,12 @@
         12,
         14,
         15,
-        16,
+        17,
+        18,
+        29,
         50,
-        51
+        51,
+        54
       ],
       "voxel_world_units": 0.04,
       "scale_contract_revision": 2,
@@ -2570,11 +2576,11 @@
       "tone_of": "bridge_crossing",
       "generator": "production/tileset/pipeline/generator/catalog.py:b_bridge",
       "generator_params": {
-        "rails": false
+        "rails": true
       },
       "source": "AI-generated (Claude, procedural)",
       "approval_status": "candidate",
-      "notes": "Path N-S on a deck 3 voxels above water; river E-W continues underneath.",
+      "notes": "Simple plank deck on stone piers with short stone corner pillars; water continues underneath.",
       "footprint_cells": [
         1,
         1
@@ -2633,13 +2639,13 @@
       "family": "bridges",
       "kind": "tile",
       "file": "generated/bridges/bridge_crossing_posts.vox",
-      "sha256": "c16ccb8faa98aa03ddf14d3d42e1bf4a365f7cbf0f4650408226008a949df9d3",
+      "sha256": "5807002955c7228075f9a36193bb338df640b1f962b2a38d266932710796b463",
       "dimensions_voxels": [
         50,
         50,
-        9
+        5
       ],
-      "occupied_voxels": 7304,
+      "occupied_voxels": 6864,
       "palette": "runecraft_terrain_v2",
       "palette_indices": [
         1,
@@ -2652,9 +2658,11 @@
         12,
         14,
         15,
-        16,
+        17,
+        18,
         50,
-        51
+        51,
+        54
       ],
       "voxel_world_units": 0.04,
       "scale_contract_revision": 2,
@@ -2665,11 +2673,11 @@
       "tone_of": "bridge_crossing_posts",
       "generator": "production/tileset/pipeline/generator/catalog.py:b_bridge",
       "generator_params": {
-        "rails": true
+        "rails": false
       },
       "source": "AI-generated (Claude, procedural)",
       "approval_status": "candidate",
-      "notes": "",
+      "notes": "Same deck on stone piers, no corner pillars (plain variant).",
       "footprint_cells": [
         1,
         1
@@ -2728,13 +2736,13 @@
       "family": "bridges",
       "kind": "tile",
       "file": "generated/bridges/bridge_crossing_posts_b.vox",
-      "sha256": "96a9cd85f62a2798788b75d4fcd38f71015d88b3006e014c09410576179a5df4",
+      "sha256": "bc45709081b5aaf522673489cf5e694e360813d919a66b0fa20ef05734499fe2",
       "dimensions_voxels": [
         50,
         50,
-        9
+        5
       ],
-      "occupied_voxels": 7304,
+      "occupied_voxels": 6864,
       "palette": "runecraft_terrain_v2",
       "palette_indices": [
         2,
@@ -2747,9 +2755,11 @@
         12,
         14,
         15,
-        16,
+        17,
+        18,
         50,
-        51
+        51,
+        54
       ],
       "voxel_world_units": 0.04,
       "scale_contract_revision": 2,
@@ -2760,11 +2770,11 @@
       "tone_of": "bridge_crossing_posts",
       "generator": "production/tileset/pipeline/generator/catalog.py:b_bridge",
       "generator_params": {
-        "rails": true
+        "rails": false
       },
       "source": "AI-generated (Claude, procedural)",
       "approval_status": "candidate",
-      "notes": "",
+      "notes": "Same deck on stone piers, no corner pillars (plain variant).",
       "footprint_cells": [
         1,
         1
@@ -2823,13 +2833,13 @@
       "family": "bridges",
       "kind": "tile",
       "file": "generated/bridges/river_landing.vox",
-      "sha256": "5bfae7b4a7445c4fec14a95272d0e2375c17e76cdcb68e9b20c1813fed2cff95",
+      "sha256": "9a24c655d0cb3b58f1792b8c65042c3b379641817f4d74323203a26542a43166",
       "dimensions_voxels": [
         50,
         50,
         7
       ],
-      "occupied_voxels": 6500,
+      "occupied_voxels": 6564,
       "palette": "runecraft_terrain_v2",
       "palette_indices": [
         1,
@@ -2844,7 +2854,8 @@
         15,
         16,
         50,
-        51
+        51,
+        54
       ],
       "voxel_world_units": 0.04,
       "scale_contract_revision": 2,
@@ -2950,13 +2961,13 @@
       "family": "bridges",
       "kind": "tile",
       "file": "generated/bridges/river_landing_b.vox",
-      "sha256": "af798f626fd34387924f8773646914a69b7e428a2ead2d276b9906d0c72ae9bb",
+      "sha256": "6a476de580eb4213adcfccde9830e02237941abf0febe95c95a536fa2b1854d7",
       "dimensions_voxels": [
         50,
         50,
         7
       ],
-      "occupied_voxels": 6500,
+      "occupied_voxels": 6564,
       "palette": "runecraft_terrain_v2",
       "palette_indices": [
         2,
@@ -2971,7 +2982,8 @@
         15,
         16,
         50,
-        51
+        51,
+        54
       ],
       "voxel_world_units": 0.04,
       "scale_contract_revision": 2,
@@ -3077,7 +3089,7 @@
       "family": "levels",
       "kind": "tile",
       "file": "generated/levels/plateau_grass_l1.vox",
-      "sha256": "7d7b8d10bce319c8127301b3c815f6558a4f39b5f3567b707cf1005a81dbfc2b",
+      "sha256": "08f29e8cc36797e3763595672e0ef9fd5bc810a24aa46757da8a72eef1e04667",
       "dimensions_voxels": [
         50,
         50,
@@ -3160,7 +3172,7 @@
       "family": "levels",
       "kind": "tile",
       "file": "generated/levels/plateau_grass_l1_b.vox",
-      "sha256": "94f283aa483cb5b8b49e459da0dbacbbb1815f956fa33c0843e9039fb00fc4cb",
+      "sha256": "a93c787098be09847a379a3297935f907f74a554b7f5f00188aa915551528169",
       "dimensions_voxels": [
         50,
         50,
@@ -3243,7 +3255,7 @@
       "family": "levels",
       "kind": "tile",
       "file": "generated/levels/stairs_stone.vox",
-      "sha256": "daffd553278edcfd251134cd39bf00239050d01d0d1907f8123383a0e068ad5b",
+      "sha256": "3f8a05601743ddc37e95b5d634d9fcf352044b81346aa88d1ea5a616772a772b",
       "dimensions_voxels": [
         50,
         50,
@@ -3329,7 +3341,7 @@
       "family": "levels",
       "kind": "tile",
       "file": "generated/levels/stairs_stone_b.vox",
-      "sha256": "ce0a4da07bee782d73fb354b1b508b54fa649183df77147f0b8c48b7b8301d2e",
+      "sha256": "ce2e03b61f77b037070ecf15afc410a643bb0f3ca799aa737d434a1bc4bd7762",
       "dimensions_voxels": [
         50,
         50,
@@ -3415,7 +3427,7 @@
       "family": "decorations",
       "kind": "prop",
       "file": "generated/decorations/deco_bush_single.vox",
-      "sha256": "c7194c0ecf628be93744739a3f643376daf8da3cc70387e4a20d8c140a352be0",
+      "sha256": "e00207919db179c93d1e4f41930d03f4ebfd5a58cc7307c13016a7f0e056cd94",
       "dimensions_voxels": [
         11,
         11,
@@ -3451,7 +3463,7 @@
       "family": "decorations",
       "kind": "prop",
       "file": "generated/decorations/deco_bush_stack.vox",
-      "sha256": "fc24e8029c7cf6cb6935f0eb3d7aa0b108adb9d6f81ac069d2259b1f33c8e214",
+      "sha256": "9fea8f5214653fb00e3deaa2fc42e6a119a197cac61a2bf4c95c118cdb60b31b",
       "dimensions_voxels": [
         17,
         15,
@@ -3487,7 +3499,7 @@
       "family": "decorations",
       "kind": "prop",
       "file": "generated/decorations/deco_bush_cluster.vox",
-      "sha256": "2864f57489bc4de363db27829514035754e93d77ebc28dd8a52c6345880565ac",
+      "sha256": "0170cc9e65629d65a29e2887bb170a8b99d95c3fa4f53cd2b9a56a2afd5e094c",
       "dimensions_voxels": [
         22,
         20,
@@ -3523,7 +3535,7 @@
       "family": "decorations",
       "kind": "prop",
       "file": "generated/decorations/deco_flower_single.vox",
-      "sha256": "bebdd153b37935c6b6287c7a6d7186e36b88eae1159e6f48889d33c2f8dddec4",
+      "sha256": "3cbcdc00c41a9dbf4f63ac50bd6934ed2d44846af21fd94cf0b1d20921b13d3a",
       "dimensions_voxels": [
         7,
         7,
@@ -3560,7 +3572,7 @@
       "family": "decorations",
       "kind": "prop",
       "file": "generated/decorations/deco_flower_pair.vox",
-      "sha256": "bd9a18edb96979b3e58207cb340579764a3616182d5aa655928bd0497d0391f4",
+      "sha256": "1733b9766d7d06d708f6a08ef7acb2233b7aed9d06ce94c16a63ce76c9748964",
       "dimensions_voxels": [
         16,
         13,
@@ -3597,7 +3609,7 @@
       "family": "decorations",
       "kind": "prop",
       "file": "generated/decorations/deco_stone_cube.vox",
-      "sha256": "4b10b9a98df46268d4e9f0da5c562c383fc3c2159af1e81acd49988f61e4048f",
+      "sha256": "791ad6d6f1bea4acb96eabb7ebdb0090323cad9ada40290d44dd3da906ff8fc8",
       "dimensions_voxels": [
         8,
         8,
@@ -3633,7 +3645,7 @@
       "family": "decorations",
       "kind": "prop",
       "file": "generated/decorations/deco_stone_pair.vox",
-      "sha256": "237925b1397658da33a8f46f7c045910931e52a96bfc2c2bbdfba1a449104c37",
+      "sha256": "befd5f80fcff137490bb267ce62469539ee298592f14a647ce1538733daa65b9",
       "dimensions_voxels": [
         13,
         12,
@@ -3669,7 +3681,7 @@
       "family": "decorations",
       "kind": "prop",
       "file": "generated/decorations/deco_grass_cube.vox",
-      "sha256": "8f45c9eb25c27d7f3d32e08ebcb2c41022af61f271a356994abd30294dcdaa94",
+      "sha256": "b532d8798d63dbddef3693948d3c722dddf32694248777593b0f595b63155698",
       "dimensions_voxels": [
         6,
         6,
@@ -3704,7 +3716,7 @@
       "family": "decorations",
       "kind": "prop",
       "file": "generated/decorations/deco_reeds.vox",
-      "sha256": "6632961fe7694f9b9707e16a1274cc86839d0ab66288f8c9ebf8406039f439bb",
+      "sha256": "78c3e05f05dd2e7e4b3ff94a5f308a16fcdd04bc641631fec8cf98a09a9f811f",
       "dimensions_voxels": [
         7,
         5,
@@ -3740,7 +3752,7 @@
       "family": "decorations",
       "kind": "prop",
       "file": "generated/decorations/deco_wood_marker.vox",
-      "sha256": "b697ff0c53520fde2e3c278ad024ff9f844063a1882f4fef7919a794235dc6cf",
+      "sha256": "52581e411693771b8b234a5c1a8da366d174a9af6049798d2058162012576251",
       "dimensions_voxels": [
         6,
         3,
@@ -3777,7 +3789,7 @@
       "family": "decorations",
       "kind": "prop",
       "file": "generated/decorations/deco_log_short.vox",
-      "sha256": "2ef8e074975142efc1be11ff1f4624da5a5ae6a29fb75633ed8108a6b0be2cac",
+      "sha256": "e32e71781e97e877f750151ad42ed8e27be2a2225db0c4d1615e645f38216f53",
       "dimensions_voxels": [
         14,
         5,
@@ -3813,7 +3825,7 @@
       "family": "decorations",
       "kind": "prop",
       "file": "generated/decorations/deco_tree_round.vox",
-      "sha256": "c85a21f775cd50c2f067586f8a60b1b0bc4601a67dcb915aa96aaa04e6cb443f",
+      "sha256": "8a3869184b5f559ba7133a0ac0fc7b5abebe6a07812462aa01739ba36cabc5f5",
       "dimensions_voxels": [
         42,
         42,
@@ -3850,7 +3862,7 @@
       "family": "decorations",
       "kind": "prop",
       "file": "generated/decorations/deco_boulder_large.vox",
-      "sha256": "16b1f84d527c22b6f12ceb5977fdf76808220c9e70cfe68c373e238b5d5cab79",
+      "sha256": "cff916d198dc22b8c948b197407cf3f314321935a27ededa3293ba33393b0ddb",
       "dimensions_voxels": [
         18,
         15,
@@ -3887,7 +3899,7 @@
       "family": "decorations",
       "kind": "prop",
       "file": "generated/decorations/deco_fence.vox",
-      "sha256": "94ec03468da85d98f8ae8f2c70a06dc45b115be0caed57393edf04e9304b1f43",
+      "sha256": "46aac0c6860f916169cb56851fb0b72822b5016520cfc2a19406b901b32c35a8",
       "dimensions_voxels": [
         30,
         3,
@@ -3923,7 +3935,7 @@
       "family": "decorations",
       "kind": "prop",
       "file": "generated/decorations/deco_crate.vox",
-      "sha256": "2472a73e5065e2a608362f8f92d2b54d36e576edef8d01670dbddc7f2680450d",
+      "sha256": "bfe7e7edc9bf28326a3d27ef2be7129bbf31db78220ce3b1febdd70c2251de2e",
       "dimensions_voxels": [
         10,
         10,
@@ -3960,7 +3972,7 @@
       "family": "decorations",
       "kind": "prop",
       "file": "generated/decorations/deco_tree_box_tall.vox",
-      "sha256": "d3323327afed44254c40f325726bdc4ccc4aa80c5942ca779da0a4efd0b4d0ca",
+      "sha256": "015804537d4011a6f21cd1dff4b7e0ac6006d00c2f2ff646c8eb78fbb9cbd03e",
       "dimensions_voxels": [
         21,
         21,
@@ -3998,7 +4010,7 @@
       "family": "decorations",
       "kind": "prop",
       "file": "generated/decorations/deco_tree_box_side.vox",
-      "sha256": "bed93018935f863c32c419f558dc6539f988ce9a273d96a45db445c00ca563db",
+      "sha256": "fd879104a766e3922a3c82b731485df60931608639a98e07eac2ae96cbe6de8b",
       "dimensions_voxels": [
         31,
         23,
@@ -4036,7 +4048,7 @@
       "family": "decorations",
       "kind": "prop",
       "file": "generated/decorations/deco_tree_box_big.vox",
-      "sha256": "35c3ac50d972733c33e7a527b6308ec06b19508f3fbeea43c0b7fbc0fafd14f7",
+      "sha256": "675bd37bce7120e78f75823d71b4ed667ee1dac55ee98bb3b15c70521dbacc15",
       "dimensions_voxels": [
         44,
         39,
@@ -4074,7 +4086,7 @@
       "family": "decorations",
       "kind": "prop",
       "file": "generated/decorations/deco_tree_box_small.vox",
-      "sha256": "53a0bb08b1b4d13f483a3077ddd352eecb9430a4d0491c029b3b12cdf193639d",
+      "sha256": "3d50f33bca20e6ab41afc636f48326360e20920c4118b8fc06f9ebd9a7c913ce",
       "dimensions_voxels": [
         13,
         13,
@@ -4112,7 +4124,7 @@
       "family": "decorations",
       "kind": "prop",
       "file": "generated/decorations/deco_rock_block_a.vox",
-      "sha256": "efc22ca07e3fb4e915ab694f6d880058fab1fc05a7edf6a3a7521457374b3abb",
+      "sha256": "705ab4558c8dba8e0592c8a5611d82ede6b28e100ec66684d4ad89a564a60f2a",
       "dimensions_voxels": [
         26,
         24,
@@ -4149,7 +4161,7 @@
       "family": "decorations",
       "kind": "prop",
       "file": "generated/decorations/deco_rock_block_b.vox",
-      "sha256": "b36f78e40f871e97ab61d0a3b42bb6142b7b02cab7e75ab256374e0cfc777955",
+      "sha256": "2e60aa277e4e1c0ca5ec3c7a1ade5e9b9e7845fefe5378d806665ddf347941bb",
       "dimensions_voxels": [
         22,
         22,
@@ -4186,7 +4198,7 @@
       "family": "decorations",
       "kind": "prop",
       "file": "generated/decorations/deco_rock_block_c.vox",
-      "sha256": "688c93bd55dab717567d334c87a5a529dc32647dcebf63d150b0243d1657f20d",
+      "sha256": "7d8f942bcc5809f0b8b17c712d1e8c263da7c600ba75d6c151d7cf42ac6391cb",
       "dimensions_voxels": [
         36,
         28,
@@ -4223,7 +4235,7 @@
       "family": "decorations",
       "kind": "prop",
       "file": "generated/decorations/deco_bush_block_a.vox",
-      "sha256": "993e9ae0c8ece9aaac4b3cb619169075b03a02a76d8abd49db531b5a2287851b",
+      "sha256": "c4a061b739275196a0c91cb11ab8f94574ec1b848d77f92608e6235ff6119eb4",
       "dimensions_voxels": [
         19,
         16,
@@ -4259,7 +4271,7 @@
       "family": "decorations",
       "kind": "prop",
       "file": "generated/decorations/deco_bush_block_b.vox",
-      "sha256": "360dd973032733d94c886a4171b5c0446e5fc1a967fdca442aa4b3ba31f67c1d",
+      "sha256": "6979cb7c671ef12b6f1880ede46c0ad5fe1e39475675001be24617e286da7821",
       "dimensions_voxels": [
         24,
         15,
@@ -4295,7 +4307,7 @@
       "family": "decorations",
       "kind": "prop",
       "file": "generated/decorations/deco_bush_block_c.vox",
-      "sha256": "7653d4fcfcb1a316cbb7dc20b27dcc8976035d9f728ee70495bb592ab940294d",
+      "sha256": "95fdf971e2854ed0196c57352455ca40268fac30cee8d846529da4d3ae19e660",
       "dimensions_voxels": [
         14,
         14,
@@ -4331,7 +4343,7 @@
       "family": "decorations",
       "kind": "prop",
       "file": "generated/decorations/deco_flower_clover_white.vox",
-      "sha256": "4df67843c687ff8e52668d581e90990da1ff8a6d25676c5fa31331bbbd2b650f",
+      "sha256": "1fe4d56f883730aa86d3d712c27d76fc6b38cf596461d39ca9246774b113275f",
       "dimensions_voxels": [
         8,
         8,
@@ -4368,7 +4380,7 @@
       "family": "decorations",
       "kind": "prop",
       "file": "generated/decorations/deco_flower_clover_blue.vox",
-      "sha256": "2b8b5dd6c31bf89bbdffa6222cdfc9f8f843b6fae718dc737a63ea16adcc9ee1",
+      "sha256": "b3303956bf97a3771dd7ac510a2bdfbd4b6dfa0f36df448e56da8328dac754d3",
       "dimensions_voxels": [
         8,
         8,
@@ -4405,7 +4417,7 @@
       "family": "decorations",
       "kind": "prop",
       "file": "generated/decorations/deco_flower_clover_red.vox",
-      "sha256": "341e1fb431302230aca461310c7723004064bafe4bf33a99512e5d4bbf86c54f",
+      "sha256": "ed1691fc72848d3747b943db3cf5809923a67e1583d37edb0c2cf9d0a63faf8c",
       "dimensions_voxels": [
         8,
         8,
@@ -4442,7 +4454,7 @@
       "family": "decorations",
       "kind": "prop",
       "file": "generated/decorations/deco_tree_cubes_a.vox",
-      "sha256": "dfd8cc302582a2513ee1c7d347691cac9dcc318fe1fbdc94688a4933bf8f4098",
+      "sha256": "93ed233bb1859928cf0d2d65b7a034ea4debaa499870ab75d7e4ad08ce62e5f3",
       "dimensions_voxels": [
         40,
         40,
@@ -4480,7 +4492,7 @@
       "family": "decorations",
       "kind": "prop",
       "file": "generated/decorations/deco_tree_cubes_b.vox",
-      "sha256": "c1436126b1ba8e3a69b544d99fc0c18f6ce6bb7de5b4dc5a398f164b32e8141f",
+      "sha256": "0a81ec38d7d66c506e5ec63e79eea98f5ee7874397e6d9aa068440905f09602f",
       "dimensions_voxels": [
         36,
         36,
@@ -4518,7 +4530,7 @@
       "family": "decorations",
       "kind": "prop",
       "file": "generated/decorations/deco_tree_cubes_c.vox",
-      "sha256": "e671bbdbbdfa2547c2037d7f65558103f3c4d3fc98cbbb494f2e1c441f5bd0dd",
+      "sha256": "31778ab307fb488eba006e2a490a0488c9d666a35c1697ab5424ec39a64eb502",
       "dimensions_voxels": [
         30,
         30,
@@ -4556,7 +4568,7 @@
       "family": "decorations",
       "kind": "prop",
       "file": "generated/decorations/deco_rock_mountain_a.vox",
-      "sha256": "11377a2a6c6a443c152a6a665dcfa334856d2c640158baa341153609d867008c",
+      "sha256": "d8bbdb7914342c61bb06fb27b70a7cd22d0477a8d74cea55f43833859af37a5f",
       "dimensions_voxels": [
         48,
         48,
@@ -4594,7 +4606,7 @@
       "family": "decorations",
       "kind": "prop",
       "file": "generated/decorations/deco_rock_mountain_b.vox",
-      "sha256": "c58647153c71ef8a687e0816c466a0e6eee5d37452cad931ffe3c5c559ae80e3",
+      "sha256": "74f38f930ae590f8140b1fa903b2cb1521368829ed929ea43e0a63a497cca4cf",
       "dimensions_voxels": [
         46,
         46,
@@ -4632,7 +4644,7 @@
       "family": "decorations",
       "kind": "prop",
       "file": "generated/decorations/deco_rock_outcrop.vox",
-      "sha256": "18b5c12e6bd6a8a72cc58a7fce762d9d7088dd7e536880b9ced966583aadca33",
+      "sha256": "afad5bbe7c37ff0e34d7a7f2857981b94b2e8d2e3cb68f1204573c0c7bbf3f97",
       "dimensions_voxels": [
         26,
         26,
@@ -4670,7 +4682,7 @@
       "family": "decorations",
       "kind": "prop",
       "file": "generated/decorations/deco_grass_tiny.vox",
-      "sha256": "466f77b8ec0a868335460e25147a823292f4127b9f6c56dac8cedb492c743261",
+      "sha256": "320f1e472fea4819d64bb1ba7d738f9d4a139623cc299964be8ac2a91ce3f0c0",
       "dimensions_voxels": [
         5,
         4,
@@ -4705,7 +4717,7 @@
       "family": "decorations",
       "kind": "prop",
       "file": "generated/decorations/deco_flower_tiny_white.vox",
-      "sha256": "3d9264ee93e6a238560d0f18d1b5f1444abb385cc986c2396e3eb443dd2b8825",
+      "sha256": "693a92068400cdf557607c69e0dec1ae1f947db427efc7bf5b0c82a4685694ae",
       "dimensions_voxels": [
         3,
         3,
@@ -4742,7 +4754,7 @@
       "family": "decorations",
       "kind": "prop",
       "file": "generated/decorations/deco_flower_tiny_yellow.vox",
-      "sha256": "031cbe342920910e823501d075b55e441c2c1d5b63a3221635210b3c1e43b963",
+      "sha256": "66a2a21f1c805d524a84ed886505f01a525c47966163966f942b8a41f1f1be82",
       "dimensions_voxels": [
         3,
         3,
@@ -4778,7 +4790,7 @@
       "family": "decorations",
       "kind": "prop",
       "file": "generated/decorations/deco_tree_box_tall_warm.vox",
-      "sha256": "c541415f5c832c1316001cc04f68fa83add22522ec68c4b454e68de85b3e8d43",
+      "sha256": "29ad6bd38c7fd63f690144bd0ec18fe8e9e38f8f8d5588e8210646263f161efa",
       "dimensions_voxels": [
         21,
         21,
@@ -4816,7 +4828,7 @@
       "family": "decorations",
       "kind": "prop",
       "file": "generated/decorations/deco_tree_box_tall_cool.vox",
-      "sha256": "cf9024e9b6e28acd219ed80af38c2c3606e828c558bbb801e0977b2264a592ba",
+      "sha256": "43e86fa57249616c0f45ca2e32dca1990ca5a3e68479ff4488d65df24b7304ac",
       "dimensions_voxels": [
         21,
         21,
@@ -4854,7 +4866,7 @@
       "family": "decorations",
       "kind": "prop",
       "file": "generated/decorations/deco_tree_box_side_warm.vox",
-      "sha256": "8a955ea4ef6a0033d224edb00a71d855cff63a719d6ea0af39c383757ff8c8a1",
+      "sha256": "cf46ca21476317fd6bc8d4df20aa41e506e9eb09e4b1ac9b7c6418d60921d45c",
       "dimensions_voxels": [
         31,
         23,
@@ -4892,7 +4904,7 @@
       "family": "decorations",
       "kind": "prop",
       "file": "generated/decorations/deco_tree_box_side_cool.vox",
-      "sha256": "90eb77129616d87b1ae5e320009eed39eaa5e0961bbec59fae5137f0ed95f380",
+      "sha256": "9e2c27112ab052463c9af1228a82bf6d6970f21d45467fff66beb984cdef151b",
       "dimensions_voxels": [
         31,
         23,
@@ -4930,7 +4942,7 @@
       "family": "decorations",
       "kind": "prop",
       "file": "generated/decorations/deco_tree_box_big_warm.vox",
-      "sha256": "50e30d9591563d7f5726e7a1ec48e9545a810de93883da22740b29ff5b850eef",
+      "sha256": "da6636d7e03eb8b20e19b747143ba5d2d29009724fd1d1ded35bc448930490ab",
       "dimensions_voxels": [
         44,
         39,
@@ -4968,7 +4980,7 @@
       "family": "decorations",
       "kind": "prop",
       "file": "generated/decorations/deco_tree_box_big_cool.vox",
-      "sha256": "20ccdfc0b9db14b83028d43000df7f335b6c85842b6a2d4115defd158e9ad0cb",
+      "sha256": "8d6bccb0969912f2ca65b84cab95adbba66a308f5b314a8b63c52da69855248c",
       "dimensions_voxels": [
         44,
         39,
@@ -5006,7 +5018,7 @@
       "family": "decorations",
       "kind": "prop",
       "file": "generated/decorations/deco_tree_box_small_warm.vox",
-      "sha256": "2fb3a8a1b3009156c4b22f56d88dccc1244b4cc586e523d29f79bcc00424c139",
+      "sha256": "b4795355c0f64299b568d7dbc1dca63eb7eb7679f7fdbe6a7b3fd65d3577f46a",
       "dimensions_voxels": [
         13,
         13,
@@ -5044,7 +5056,7 @@
       "family": "decorations",
       "kind": "prop",
       "file": "generated/decorations/deco_tree_box_small_cool.vox",
-      "sha256": "90520b13ce9b4a927183fd4d88eb8d63ccac377b4c62f1d5c1c106a3ed5cfd35",
+      "sha256": "e57a6980b98b09b4fabe540491d5fecb1b34f6516fa9f327aaf9a54b637e6a6e",
       "dimensions_voxels": [
         13,
         13,
@@ -5082,7 +5094,7 @@
       "family": "decorations",
       "kind": "prop",
       "file": "generated/decorations/deco_tree_round_warm.vox",
-      "sha256": "a4fb8965c29af15111493c6bc22adbed30388341b047f54253cde57f122e79f0",
+      "sha256": "8cc89495e51845a79dc47470a62f790d5f698b31d5aaa0b844a3c1cb4c82de18",
       "dimensions_voxels": [
         42,
         42,
@@ -5119,7 +5131,7 @@
       "family": "decorations",
       "kind": "prop",
       "file": "generated/decorations/deco_tree_round_cool.vox",
-      "sha256": "ba05a8a6952c286ec013aeed9186d5220e1662633e87806186741945ce791746",
+      "sha256": "1cf35b4e8d9bac92f0dbab3bceef6b214d244153cba039c2bab6e26402b757d9",
       "dimensions_voxels": [
         42,
         42,
@@ -5156,7 +5168,7 @@
       "family": "decorations",
       "kind": "prop",
       "file": "generated/decorations/deco_tree_cubes_a_warm.vox",
-      "sha256": "6ca93c190e955017a0fe73a191744bc1ac31c71d29a663f5f93b89e637063ef7",
+      "sha256": "073147e8ab8573ebce59482e85348cd770507e87b2bc7ddac9cb289780ea84f0",
       "dimensions_voxels": [
         40,
         40,
@@ -5194,7 +5206,7 @@
       "family": "decorations",
       "kind": "prop",
       "file": "generated/decorations/deco_tree_cubes_a_cool.vox",
-      "sha256": "b38b6deb6a8f5ba8fececcef2b270e40238062deccf9adfba2fb8cd4fd7c549a",
+      "sha256": "75a92a75a1f021487a9da191c5ab49abfd4ef55708c4dfd9f9214603f1cdd773",
       "dimensions_voxels": [
         40,
         40,
@@ -5232,7 +5244,7 @@
       "family": "decorations",
       "kind": "prop",
       "file": "generated/decorations/deco_tree_cubes_b_warm.vox",
-      "sha256": "736191a3c9abfcfa913224e65346283ad75b77029147697dae85c984a3e2fdc2",
+      "sha256": "f574361ed49bba0e4c067d766fe28e9ad49510ee5923083258199264ec08a017",
       "dimensions_voxels": [
         36,
         36,
@@ -5270,7 +5282,7 @@
       "family": "decorations",
       "kind": "prop",
       "file": "generated/decorations/deco_tree_cubes_b_cool.vox",
-      "sha256": "21662b4766d87a468d11d4991d34f116eb0c11ae57e7f047b77846edee8d7388",
+      "sha256": "3b5e9f47c21f6a200b578b01e11749176e09a8a48941d6c95a68dee0d0edf893",
       "dimensions_voxels": [
         36,
         36,
@@ -5308,7 +5320,7 @@
       "family": "decorations",
       "kind": "prop",
       "file": "generated/decorations/deco_tree_cubes_c_warm.vox",
-      "sha256": "059908a64f6bb1e2dad3f903c6718319bd7d5d94d5a75069bf6a7cebadfd4261",
+      "sha256": "d2da0e71a814036682f9ac8799a461e3e38858e98d551f7151eccd880df62938",
       "dimensions_voxels": [
         30,
         30,
@@ -5346,7 +5358,7 @@
       "family": "decorations",
       "kind": "prop",
       "file": "generated/decorations/deco_tree_cubes_c_cool.vox",
-      "sha256": "8f57f7e11cdedbc6f20a908fec5f8e996dd048a27377a5e3afefd9e42ecb0dd5",
+      "sha256": "2a66ed1045509adf8d539db685aebebebf9970740547419595c31115d62e8027",
       "dimensions_voxels": [
         30,
         30,
@@ -5378,6 +5390,1027 @@
         30
       ],
       "placement": "grass; dense forest cells; cool green variant"
+    },
+    {
+      "id": "camp_gate",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/camp_gate.vox",
+      "sha256": "68fab00b7efad1a24f38f266c527d7346c1f1f5080b2ddb33cc88d7cdb4ae735",
+      "dimensions_voxels": [
+        14,
+        66,
+        46
+      ],
+      "occupied_voxels": 13440,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        14,
+        15,
+        16,
+        55
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "camp_gate",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_camp_gate",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        14,
+        66
+      ],
+      "placement": "enemy camp: across the camp's path cell (code orients it to the path)"
+    },
+    {
+      "id": "camp_tent_a",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/camp_tent_a.vox",
+      "sha256": "d848968fd55ec5bab79ae0125df7703d7d1bfe13a61e8eec0716d06c5ebb6b01",
+      "dimensions_voxels": [
+        28,
+        24,
+        20
+      ],
+      "occupied_voxels": 6108,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        16,
+        55,
+        56,
+        57
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "camp_tent_a",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_camp_tent_a",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        28,
+        24
+      ],
+      "placement": "enemy camp: neighbouring cells of the camp's path cell"
+    },
+    {
+      "id": "camp_tent_b",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/camp_tent_b.vox",
+      "sha256": "c7e820e6d8722fe4864934aa366e685ce390d1ae59fe62c610c2d3c29ab7e6e9",
+      "dimensions_voxels": [
+        34,
+        34,
+        38
+      ],
+      "occupied_voxels": 12124,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        16,
+        55,
+        56,
+        57
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "camp_tent_b",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_camp_tent_b",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        34,
+        34
+      ],
+      "placement": "enemy camp: neighbouring cells of the camp's path cell"
+    },
+    {
+      "id": "camp_fire",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/camp_fire.vox",
+      "sha256": "f4e521ac0317f3b3e475b2579268cb0eaa3bbff948d955b8480cb37f2c6c51bf",
+      "dimensions_voxels": [
+        16,
+        16,
+        12
+      ],
+      "occupied_voxels": 548,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        16,
+        18,
+        21,
+        58
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "camp_fire",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_camp_fire",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        16,
+        16
+      ],
+      "placement": "enemy camp: between the tents"
+    },
+    {
+      "id": "poi_tribe_yurt",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/poi_tribe_yurt.vox",
+      "sha256": "9dc9c6c448593930eb28a6a45cf719a7c3f7955d8440a53e37cebeed83cb042c",
+      "dimensions_voxels": [
+        34,
+        34,
+        28
+      ],
+      "occupied_voxels": 14686,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        16,
+        57,
+        59,
+        60
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "poi_tribe_yurt",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_poi_tribe_yurt",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        34,
+        34
+      ],
+      "placement": "Nomad Tribe (2x2): 2 yurts"
+    },
+    {
+      "id": "poi_tribe_totem",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/poi_tribe_totem.vox",
+      "sha256": "a5e99d7500eea85379d5a39d8dd71d8f5147e4ab9d5c973a0819a07145924409",
+      "dimensions_voxels": [
+        10,
+        20,
+        46
+      ],
+      "occupied_voxels": 2148,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        14,
+        16,
+        21,
+        59
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "poi_tribe_totem",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_poi_tribe_totem",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        10,
+        20
+      ],
+      "placement": "Nomad Tribe (2x2): totem between the yurts"
+    },
+    {
+      "id": "poi_altar",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/poi_altar.vox",
+      "sha256": "78002f32ecf4f93d8031448866da1e78c957d354c250a6877ac1c8495040fb44",
+      "dimensions_voxels": [
+        56,
+        56,
+        34
+      ],
+      "occupied_voxels": 28848,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        17,
+        18,
+        29,
+        61
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "poi_altar",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_poi_altar",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        56,
+        56
+      ],
+      "placement": "Ancient Altar (2x2): centre"
+    },
+    {
+      "id": "poi_altar_pillar_a",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/poi_altar_pillar_a.vox",
+      "sha256": "404dde6eb92f060c962869481773472cf3b00bbf40042e618d5eae571344e83e",
+      "dimensions_voxels": [
+        12,
+        12,
+        32
+      ],
+      "occupied_voxels": 2360,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        17,
+        29,
+        52
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "poi_altar_pillar_a",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_poi_altar_pillar_a",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        12,
+        12
+      ],
+      "placement": "Ancient Altar: standing pillar at a corner"
+    },
+    {
+      "id": "poi_altar_pillar_b",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/poi_altar_pillar_b.vox",
+      "sha256": "5fff697dc51560f446d695e6bdb4e016f0ad403dd18eab9f015e34bc5720dbae",
+      "dimensions_voxels": [
+        12,
+        12,
+        20
+      ],
+      "occupied_voxels": 1360,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        17,
+        29,
+        52
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "poi_altar_pillar_b",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_poi_altar_pillar_b",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        12,
+        12
+      ],
+      "placement": "Ancient Altar: broken pillar at a corner"
+    },
+    {
+      "id": "poi_caravan_wagon",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/poi_caravan_wagon.vox",
+      "sha256": "2d75476e910262bca35cfbd325777e0014d1044775cd6d3357a0ca1dc29e2570",
+      "dimensions_voxels": [
+        60,
+        32,
+        34
+      ],
+      "occupied_voxels": 12348,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        14,
+        16,
+        54,
+        57
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "poi_caravan_wagon",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_poi_caravan_wagon",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        60,
+        32
+      ],
+      "placement": "Abandoned Caravan (2x1): the wagon"
+    },
+    {
+      "id": "poi_caravan_cargo",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/poi_caravan_cargo.vox",
+      "sha256": "cf5abd32a26f9c577ee1af03359d674f427bfa7cb77780bf2be481964b884b4b",
+      "dimensions_voxels": [
+        34,
+        22,
+        14
+      ],
+      "occupied_voxels": 3100,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        14,
+        15,
+        16,
+        54
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "poi_caravan_cargo",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_poi_caravan_cargo",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        34,
+        22
+      ],
+      "placement": "Abandoned Caravan: spilled cargo beside it"
+    },
+    {
+      "id": "poi_cave",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/poi_cave.vox",
+      "sha256": "46043aead052622813abe4958f26e2805421c890a354a83167113fb2baa43595",
+      "dimensions_voxels": [
+        64,
+        72,
+        40
+      ],
+      "occupied_voxels": 108054,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        25,
+        34,
+        36,
+        62
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "poi_cave",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_poi_cave",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        64,
+        72
+      ],
+      "placement": "Mysterious Cave (2x2): rock mound, mouth to the front"
+    },
+    {
+      "id": "poi_runestone",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/poi_runestone.vox",
+      "sha256": "e1391747af1231be10f4149cac5aaf631573d627295966b3dfd5fb4b92290ea8",
+      "dimensions_voxels": [
+        22,
+        22,
+        56
+      ],
+      "occupied_voxels": 9584,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        18,
+        25,
+        29,
+        63
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "poi_runestone",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_poi_runestone",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        22,
+        22
+      ],
+      "placement": "Sacred Rune Stone (1x1)"
+    },
+    {
+      "id": "poi_seraph_standard",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/poi_seraph_standard.vox",
+      "sha256": "de27da39d3f766f738971bc9dfe2961f35ce74c1b49c88f785e41afaeb224f11",
+      "dimensions_voxels": [
+        6,
+        44,
+        62
+      ],
+      "occupied_voxels": 2992,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        20,
+        29,
+        63
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "poi_seraph_standard",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_poi_seraph_standard",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        6,
+        44
+      ],
+      "placement": "Seraph variant: beside any risky POI"
+    },
+    {
+      "id": "v3_raft_base",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/v3_raft_base.vox",
+      "sha256": "376c825da0b2d83bccb03013fb9cddb835a16d76786b1724d4cf1674340e70ec",
+      "dimensions_voxels": [
+        48,
+        48,
+        10
+      ],
+      "occupied_voxels": 10368,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        14,
+        15,
+        16,
+        18
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "v3_raft_base",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_v3_raft_base",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        48,
+        48
+      ],
+      "placement": "Run v3: tower raft base on river water cells"
+    },
+    {
+      "id": "v3_raft_foam",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/v3_raft_foam.vox",
+      "sha256": "ed2defaa16510bea797c63e2a7054dd072f6aa2b6faf3231dbd235258c34b159",
+      "dimensions_voxels": [
+        56,
+        56,
+        2
+      ],
+      "occupied_voxels": 640,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        20,
+        51
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "v3_raft_foam",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_v3_raft_foam",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        56,
+        56
+      ],
+      "placement": "Run v3: view-only water foam ring around raft base"
+    },
+    {
+      "id": "v3_rune_spring",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/v3_rune_spring.vox",
+      "sha256": "cb6bfd9a7ddbb1942843bdee2c619bc3c02f3e61f8fc1591db515bb2b06936a3",
+      "dimensions_voxels": [
+        40,
+        40,
+        18
+      ],
+      "occupied_voxels": 8328,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        17,
+        18,
+        29,
+        63
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "v3_rune_spring",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_v3_rune_spring",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        40,
+        40
+      ],
+      "placement": "Run v3 map element: rune spring (1 tile)"
+    },
+    {
+      "id": "v3_mana_crystal",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/v3_mana_crystal.vox",
+      "sha256": "ca610901680a8716dd2283eea3685164d325ae22f0f8f4b92b41b1544225fad2",
+      "dimensions_voxels": [
+        38,
+        38,
+        34
+      ],
+      "occupied_voxels": 12944,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        8,
+        34,
+        36,
+        51
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "v3_mana_crystal",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_v3_mana_crystal",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        38,
+        38
+      ],
+      "placement": "Run v3 map element: mana crystal cluster (1 tile)"
+    },
+    {
+      "id": "v3_old_foundation_a",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/v3_old_foundation_a.vox",
+      "sha256": "f14dc2f10042bb7af6e63ce5adea3bdf1602c6cff8a9e38f8d0463bc53295878",
+      "dimensions_voxels": [
+        48,
+        48,
+        8
+      ],
+      "occupied_voxels": 4664,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        17,
+        18,
+        29,
+        52
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "v3_old_foundation_a",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_v3_old_foundation_a",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        48,
+        48
+      ],
+      "placement": "Run v3 map element: old foundation tile A (buildable)"
+    },
+    {
+      "id": "v3_old_foundation_b",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/v3_old_foundation_b.vox",
+      "sha256": "fa4ecd2e45041614c2bc27c99451ee2bac12be866aaf67ce6ac515a01a7e3d2d",
+      "dimensions_voxels": [
+        48,
+        48,
+        8
+      ],
+      "occupied_voxels": 4416,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        17,
+        18,
+        29,
+        52
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "v3_old_foundation_b",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_v3_old_foundation_b",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        48,
+        48
+      ],
+      "placement": "Run v3 map element: old foundation tile B (buildable)"
+    },
+    {
+      "id": "v3_old_foundation_c",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/v3_old_foundation_c.vox",
+      "sha256": "4d7978cb221b8ec1761fe3fc4cb6852170e124e5ae138d5304e16d9cd32747f3",
+      "dimensions_voxels": [
+        48,
+        48,
+        8
+      ],
+      "occupied_voxels": 4528,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        17,
+        18,
+        29,
+        52
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "v3_old_foundation_c",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_v3_old_foundation_c",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        48,
+        48
+      ],
+      "placement": "Run v3 map element: old foundation tile C (buildable)"
+    },
+    {
+      "id": "v3_rock_ridge",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/v3_rock_ridge.vox",
+      "sha256": "e83c0b6f21f85804c4fa0e73b24cdbb88b107e15a45f66bb6820ba9c9d10c0a9",
+      "dimensions_voxels": [
+        48,
+        48,
+        22
+      ],
+      "occupied_voxels": 40052,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        18,
+        34,
+        36,
+        52
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "v3_rock_ridge",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_v3_rock_ridge",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        48,
+        48
+      ],
+      "placement": "Run v3 map element: raised rock shelf (buildable)"
+    },
+    {
+      "id": "v3_gate_open",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/v3_gate_open.vox",
+      "sha256": "a1258f63cae231a3edbabaf3fc5947aaa84cbf50a3986ce550f6ae3dd2d5f096",
+      "dimensions_voxels": [
+        16,
+        32,
+        26
+      ],
+      "occupied_voxels": 5396,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        14,
+        15,
+        16,
+        62
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "v3_gate_open",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_v3_gate_open",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        16,
+        32
+      ],
+      "placement": "Run v3 map element: wooden barricade gate beside road (open)"
+    },
+    {
+      "id": "v3_gate_closed",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/v3_gate_closed.vox",
+      "sha256": "781387ea854906e90a1391e60c6dfb3283e7c3678ae57035ad9469f2a5df7694",
+      "dimensions_voxels": [
+        48,
+        32,
+        26
+      ],
+      "occupied_voxels": 6448,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        14,
+        15,
+        16,
+        62
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "v3_gate_closed",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_v3_gate_closed",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        48,
+        32
+      ],
+      "placement": "Run v3 map element: wooden barricade gate beside road (closed)"
+    },
+    {
+      "id": "v3_current_stone",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/v3_current_stone.vox",
+      "sha256": "9cfd5bc126558329b01a7cd0f393aca138a60e69877dc7c83deeedcdcf9c43d0",
+      "dimensions_voxels": [
+        34,
+        24,
+        28
+      ],
+      "occupied_voxels": 11176,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        17,
+        18,
+        21,
+        29
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "v3_current_stone",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_v3_current_stone",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        34,
+        24
+      ],
+      "placement": "Run v3 map element: split standing stone (1 tile)"
+    },
+    {
+      "id": "v3_crystal_ridge_a",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/v3_crystal_ridge_a.vox",
+      "sha256": "f65522b333622c4aee86a90a3d9bf9d4885b0e9d91102bff6c3b97db9963ad25",
+      "dimensions_voxels": [
+        44,
+        44,
+        30
+      ],
+      "occupied_voxels": 23766,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        18,
+        34,
+        36,
+        61
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "v3_crystal_ridge_a",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_v3_crystal_ridge_a",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        44,
+        44
+      ],
+      "placement": "Run v3 terrain: jagged crystal ridge tile A"
+    },
+    {
+      "id": "v3_crystal_ridge_b",
+      "family": "decorations",
+      "kind": "prop",
+      "file": "generated/decorations/v3_crystal_ridge_b.vox",
+      "sha256": "c8d1dcbed99dc6991dfa2a1650f56f0a8310b23e889f44a5387071d5fe43708e",
+      "dimensions_voxels": [
+        42,
+        42,
+        30
+      ],
+      "occupied_voxels": 21424,
+      "palette": "runecraft_terrain_v2",
+      "palette_indices": [
+        18,
+        34,
+        36,
+        61
+      ],
+      "voxel_world_units": 0.04,
+      "scale_contract_revision": 2,
+      "coordinate_convention": "VOX +X east, +Y north, +Z up; Godot (X,Y,Z)->(X,Z,-Y)*0.04",
+      "rotation_degrees": 0,
+      "seed": 0,
+      "checker_tone": null,
+      "tone_of": "v3_crystal_ridge_b",
+      "generator": "production/tileset/pipeline/generator/decorations.py:p_v3_crystal_ridge_b",
+      "generator_params": {},
+      "source": "AI-generated (Claude, procedural)",
+      "approval_status": "candidate",
+      "notes": "",
+      "pivot": "bottom centre",
+      "footprint_voxels": [
+        42,
+        42
+      ],
+      "placement": "Run v3 terrain: jagged crystal ridge tile B"
     }
   ],
   "counts": {
@@ -5386,6 +6419,6 @@
     "rivers": 10,
     "bridges": 6,
     "levels": 4,
-    "decorations": 53
+    "decorations": 80
   }
 }

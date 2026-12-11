@@ -73,14 +73,16 @@ func _run() -> void:
 	game.vfx.set_process(false)
 	game.set_process_unhandled_input(false)
 	game.speed = 1.0
-	_require(game.world_kind == "classic" and game.mana == 80.0 and game.stones == 6 and game.castle_hp == 20 and not game.sandbox, "real initial state/classic required")
-	if failed: return
+	if not _capture_opening_wallet(): return
+	var wave_limit: int = mini(max_waves, game.camps.last_wave())
 	next_call = 3.0 + policy.randf_range(0.0, 5.0)
-	while game.wave_state != "lost":
+	while game.wave_state not in ["lost", "travel"]:
+		if not _resolve_camp_decisions(): return
+		if game.wave_state == "travel": break
 		# Close the completed wave BEFORE the next wave's shopping.
 		if game.wave_state == "build" and game.wave > rows.size():
 			_snapshot(false)
-			if game.wave >= max_waves: break
+			if game.wave >= wave_limit: break
 			next_call = game.now + policy.randf_range(2.0, 7.0)
 		_shop()
 		if failed: return
@@ -89,10 +91,8 @@ func _run() -> void:
 			game.start_wave()
 			early_income += game.mana - before
 		var dt := 0.05
-		passive_income += game.mana_regen * (minf(dt, maxf(0.0, game.countdown)) if game.wave_state == "build" else dt)
-		var previous: String = game.wave_state
+		passive_income += (0.0 if not game.passive_mana() else 1.0) * game.effective_mana_regen() * (minf(dt, maxf(0.0, game.countdown)) if game.wave_state == "build" else dt)
 		game._process(dt)
-		if previous != "build" and game.wave_state == "build": clear_income += game.wave_clear_reward(game.wave)
 		game.vfx._process(dt)
 		_capture_damage()
 		frame += 1
@@ -100,9 +100,10 @@ func _run() -> void:
 		if game.now > 12000.0:
 			_require(false, "simulation timeout")
 			return
-	if game.wave_state == "lost": _snapshot(true)
-	var result := {"schema":2, "persona":persona, "seed":bot_seed, "world":game.world_kind, "dt":0.05,
-		"runtime_script_sha256":runtime_hashes, "effective_spec_sha256":JSON.stringify(game.spec).sha256_text(),
+	if game.wave_state == "lost" or (game.wave_state == "travel" and game.wave > rows.size()):
+		_snapshot(game.wave_state == "lost")
+	var result := {"schema":2, "persona":persona, "seed":bot_seed, "world":game.world_kind, "dt":0.05, "wave_limit":wave_limit,
+		"runtime_script_sha256":runtime_hashes, "initial_wallet":opening_wallet, "mana_per_stone":game.spec.economy.mana_per_stone, "effective_spec_sha256":JSON.stringify(game.spec).sha256_text(),
 		"effective_towers_sha256":JSON.stringify(Towers.data()).sha256_text(), "budget":budget,
 		"replay":replay_enabled, "replay_errors":replay_errors, "ablate_passive":ablate, "substitute_class":substitute_class,
 		"lost_wave":game.wave if game.wave_state == "lost" else null, "completed":rows.size() - (1 if game.wave_state == "lost" else 0),
@@ -123,7 +124,7 @@ func _run() -> void:
 
 func _capture_damage() -> void:
 	# record_damage retains eight seconds, but timestamps identify this 50-ms step.
-	# One pass per step catches every HP removal (including DoT / summon ownership).
+	# One pass per step catches HP and shield removal, including DoT / summon ownership.
 	for tid in game.dmg_log:
 		var lst: Array = game.dmg_log[tid]
 		var cursor: Dictionary = log_cursors.get(tid, {"time":-1.0,"count":0})
@@ -139,6 +140,12 @@ func _capture_damage() -> void:
 				if at != last_time: last_time=at; last_count=0
 				last_count += 1
 		log_cursors[tid] = {"time":last_time,"count":last_count}
+
+func _reconcile_tower_damage(row: Dictionary) -> void:
+	var shield: float = float(row.combat_stats.get("real.shield", 0.0))
+	var attributed: float = row.damage_by_tower.values().reduce(func(a, b): return a + b, 0.0)
+	row["real_shield_damage"] = shield
+	row["tower_damage_residual"] = float(row.real_damage) + shield - attributed
 
 func _snapshot(lost: bool) -> void:
 	super._snapshot(lost)
@@ -169,9 +176,8 @@ func _snapshot(lost: bool) -> void:
 		setup["real_dps_wave"] = damage / maxf(0.05, float(row.duration))
 		setup["attack_speed_at_end"] = t.attack_speed()
 		setup["power_at_end"] = t.power_mult()
-		setup["blood_oath"] = t.blood_oath
 		setup["compiled_sha256"] = JSON.stringify(t.compiled).sha256_text()
-	row["tower_damage_residual"] = float(row.real_damage) - row.damage_by_tower.values().reduce(func(a,b): return a+b, 0.0)
+	_reconcile_tower_damage(row)
 	wave_damage_by_tower = damage_by_tower.duplicate(true)
 	if not lost and game.wave in [5,10,15,20,25]:
 		var checkpoint := FileAccess.open(out.get_basename() + "-w%d.save.json" % game.wave, FileAccess.WRITE)
@@ -220,6 +226,7 @@ func _goal() -> int:
 	return mini(9, 2 + game.wave / 3)
 
 func _shop() -> void:
+	if game.has_method("can_act") and not game.can_act("shop"): return      # Gameplay V2 D3: combat is read-only
 	if replay_enabled:
 		while replay_cursor < replay.size() and int(replay[replay_cursor].frame) <= frame:
 			var c: Dictionary = replay[replay_cursor]
@@ -310,7 +317,7 @@ func _execute(c: Dictionary) -> bool:
 			if game.store.free_slots() < _recipe_space(node) or not _can_pay(_recipe_quote(node)): return false
 			var idx := _make_recipe(node,0)
 			# Socket swaps the old paid rune back into inventory; it is not deleted.
-			_require(game.socket(t,idx), "deep recipe socket")
+			_require(game.socket(t,idx,false), "deep recipe socket")   # a rebuild is a swap, never the drag-combine
 			t.set_meta("deep_done",true)
 		"graft":
 			var t = _tower(int(c.tower))
@@ -342,6 +349,7 @@ func _role_spot(mana_position: int):
 	var cells: Array = game.wb.buildable.keys()
 	cells.sort_custom(func(a,b): return a.y < b.y if a.y != b.y else a.x < b.x)
 	for c in cells:
+		if not game.can_place(c): continue
 		var reach: float = game.build_range(c)
 		var score := 0.0
 		for i in game.map.path.size():

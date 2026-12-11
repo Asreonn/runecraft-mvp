@@ -1,0 +1,186 @@
+{
+  "id": "runecraft_biome_glacier_v1",
+  "notes": "Glacier & Ice Lake: crisp snowfield, dark frost-slate road, arctic fjord water, cyan ice spires & snow-capped pines.",
+  "colors": {
+    "grass": {
+      "index": 1,
+      "hex": "#DCEBF5",
+      "role": "snowfield top A"
+    },
+    "grass_b": {
+      "index": 2,
+      "hex": "#E4F1FA",
+      "role": "snowfield top B"
+    },
+    "grass_dark": {
+      "index": 3,
+      "hex": "#BBD4E6",
+      "role": "snow shadow"
+    },
+    "soil": {
+      "index": 4,
+      "hex": "#8AAEC7",
+      "role": "permafrost tile body"
+    },
+    "dirt": {
+      "index": 5,
+      "hex": "#728598",
+      "role": "dark frost-slate road A"
+    },
+    "dirt_b": {
+      "index": 6,
+      "hex": "#8194A8",
+      "role": "dark frost-slate road B"
+    },
+    "dirt_edge": {
+      "index": 7,
+      "hex": "#56697C",
+      "role": "frost-slate curb"
+    },
+    "water": {
+      "index": 8,
+      "hex": "#1E6EC4",
+      "role": "arctic fjord mid"
+    },
+    "water_light": {
+      "index": 9,
+      "hex": "#52B2EE",
+      "role": "fjord ice rim"
+    },
+    "water_deep": {
+      "index": 10,
+      "hex": "#11468A",
+      "role": "fjord deep channel"
+    },
+    "riverbed": {
+      "index": 11,
+      "hex": "#0E3466",
+      "role": "submerged bed"
+    },
+    "water_glint": {
+      "index": 12,
+      "hex": "#86D4FA",
+      "role": "fjord ice shimmer"
+    },
+    "sand": {
+      "index": 13,
+      "hex": "#BED9EB",
+      "role": "ice-shelf bank strip"
+    },
+    "sand_shadow": {
+      "index": 14,
+      "hex": "#9FC2DA",
+      "role": "ice-shelf shade"
+    },
+    "bank_wall": {
+      "index": 15,
+      "hex": "#7BAAC8",
+      "role": "ice-shelf bank wall"
+    },
+    "wood": {
+      "index": 16,
+      "hex": "#6B564A",
+      "role": "dark weathered bridge planks"
+    },
+    "wood_light": {
+      "index": 17,
+      "hex": "#7F695C",
+      "role": "bridge alternate planks"
+    },
+    "wood_dark": {
+      "index": 18,
+      "hex": "#4A3A32",
+      "role": "dark timber posts/trunks"
+    },
+    "plank_seam": {
+      "index": 19,
+      "hex": "#4E3E35",
+      "role": "bridge plank seam"
+    },
+    "stone": {
+      "index": 20,
+      "hex": "#92A8BC",
+      "role": "frosted granite block"
+    },
+    "stone_dark": {
+      "index": 21,
+      "hex": "#5A7088",
+      "role": "permafrost rock upper strata"
+    },
+    "stone_light": {
+      "index": 22,
+      "hex": "#C2D8E8",
+      "role": "frosted stone cap"
+    },
+    "earth": {
+      "index": 23,
+      "hex": "#72C6EB",
+      "role": "glacier ice upper band"
+    },
+    "earth_b": {
+      "index": 24,
+      "hex": "#84D2F2",
+      "role": "glacier ice B"
+    },
+    "earth_dark": {
+      "index": 25,
+      "hex": "#6BC4EA",
+      "role": "glacier cyan cliff lip"
+    },
+    "rock": {
+      "index": 26,
+      "hex": "#A4B8C9",
+      "role": "frost-stone stairs tread"
+    },
+    "rock_b": {
+      "index": 27,
+      "hex": "#B4C6D6",
+      "role": "stairs tread B"
+    },
+    "rock_dark": {
+      "index": 28,
+      "hex": "#465B72",
+      "role": "deep alpine cliff rock"
+    },
+    "grass_light": {
+      "index": 29,
+      "hex": "#EEF6FC",
+      "role": "snow highlight"
+    },
+    "ice_mid": {
+      "index": 30,
+      "hex": "#5EC4EC",
+      "role": "glacier crystal sides"
+    },
+    "ice_top": {
+      "index": 31,
+      "hex": "#C8EEFC",
+      "role": "glacier crystal lit top"
+    },
+    "ice_deep": {
+      "index": 32,
+      "hex": "#3494C8",
+      "role": "glacier crystal core/base"
+    },
+    "spruce": {
+      "index": 33,
+      "hex": "#2B5B5E",
+      "role": "arctic dark blue-spruce"
+    },
+    "spruce_dark": {
+      "index": 34,
+      "hex": "#1E4347",
+      "role": "arctic spruce shade"
+    },
+    "snow_cap": {
+      "index": 35,
+      "hex": "#ECF6FC",
+      "role": "thick snow cap on props"
+    },
+    "trunk": {
+      "index": 36,
+      "hex": "#5B4438",
+      "role": "frost-pine trunk"
+    }
+  }
+}

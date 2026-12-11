@@ -1,0 +1,191 @@
+{
+  "id": "runecraft_biome_mountain_v1",
+  "notes": "Alpine Mountain Pass: cool granite ground, warm cobble road, sapphire torrent, dark-teal pines, purple heather.",
+  "colors": {
+    "grass": {
+      "index": 1,
+      "hex": "#8E97A0",
+      "role": "granite highland top A"
+    },
+    "grass_b": {
+      "index": 2,
+      "hex": "#969FA8",
+      "role": "granite highland top B"
+    },
+    "grass_dark": {
+      "index": 3,
+      "hex": "#727C87",
+      "role": "granite shadow"
+    },
+    "soil": {
+      "index": 4,
+      "hex": "#56606C",
+      "role": "tile body / slate base"
+    },
+    "dirt": {
+      "index": 5,
+      "hex": "#CEB992",
+      "role": "warm highland cobble road A"
+    },
+    "dirt_b": {
+      "index": 6,
+      "hex": "#D8C5A0",
+      "role": "warm highland cobble road B"
+    },
+    "dirt_edge": {
+      "index": 7,
+      "hex": "#A58F6B",
+      "role": "road curb"
+    },
+    "water": {
+      "index": 8,
+      "hex": "#2072D8",
+      "role": "sapphire torrent mid"
+    },
+    "water_light": {
+      "index": 9,
+      "hex": "#58B4F2",
+      "role": "torrent shallow foam rim"
+    },
+    "water_deep": {
+      "index": 10,
+      "hex": "#144D9C",
+      "role": "torrent deep channel"
+    },
+    "riverbed": {
+      "index": 11,
+      "hex": "#183F73",
+      "role": "submerged bed"
+    },
+    "water_glint": {
+      "index": 12,
+      "hex": "#8CD4FA",
+      "role": "torrent glint streaks"
+    },
+    "sand": {
+      "index": 13,
+      "hex": "#B8BFC6",
+      "role": "gravel bank strip"
+    },
+    "sand_shadow": {
+      "index": 14,
+      "hex": "#9CA4AD",
+      "role": "gravel shade"
+    },
+    "bank_wall": {
+      "index": 15,
+      "hex": "#78828E",
+      "role": "river bank slate wall"
+    },
+    "wood": {
+      "index": 16,
+      "hex": "#9B7450",
+      "role": "mountain bridge planks"
+    },
+    "wood_light": {
+      "index": 17,
+      "hex": "#AE855F",
+      "role": "bridge alternate planks"
+    },
+    "wood_dark": {
+      "index": 18,
+      "hex": "#63462E",
+      "role": "timber posts/trunks"
+    },
+    "plank_seam": {
+      "index": 19,
+      "hex": "#6E4F34",
+      "role": "bridge plank seam"
+    },
+    "stone": {
+      "index": 20,
+      "hex": "#98A0AA",
+      "role": "granite block"
+    },
+    "stone_dark": {
+      "index": 21,
+      "hex": "#6B7684",
+      "role": "cliff slate upper strata"
+    },
+    "stone_light": {
+      "index": 22,
+      "hex": "#C2C9D1",
+      "role": "lit granite cap"
+    },
+    "earth": {
+      "index": 23,
+      "hex": "#7A8490",
+      "role": "mid granite cliff"
+    },
+    "earth_b": {
+      "index": 24,
+      "hex": "#858F9B",
+      "role": "mid granite B"
+    },
+    "earth_dark": {
+      "index": 25,
+      "hex": "#5E6976",
+      "role": "sub-rim cliff slate"
+    },
+    "rock": {
+      "index": 26,
+      "hex": "#B0B7BF",
+      "role": "stairs granite tread"
+    },
+    "rock_b": {
+      "index": 27,
+      "hex": "#BAC1C9",
+      "role": "stairs tread B"
+    },
+    "rock_dark": {
+      "index": 28,
+      "hex": "#505B68",
+      "role": "cliff slate deep strata"
+    },
+    "grass_light": {
+      "index": 29,
+      "hex": "#A2ACB6",
+      "role": "granite highlight"
+    },
+    "pine_mid": {
+      "index": 30,
+      "hex": "#235E4A",
+      "role": "alpine pine foliage sides"
+    },
+    "pine_top": {
+      "index": 31,
+      "hex": "#337B60",
+      "role": "alpine pine lit top"
+    },
+    "pine_dark": {
+      "index": 32,
+      "hex": "#184637",
+      "role": "alpine pine shaded band"
+    },
+    "trunk": {
+      "index": 33,
+      "hex": "#694B38",
+      "role": "weathered mountain trunk"
+    },
+    "heather": {
+      "index": 34,
+      "hex": "#B86CC8",
+      "role": "alpine purple heather"
+    },
+    "heather_lit": {
+      "index": 35,
+      "hex": "#DC9EE8",
+      "role": "heather bright bloom"
+    },
+    "lichen": {
+      "index": 36,
+      "hex": "#6D9C7A",
+      "role": "hardy highland lichen tuft"
+    },
+    "snow_dust": {
+      "index": 37,
+      "hex": "#DCE6EE",
+      "role": "high peak snow dusting"
+    }
+  }
+}

@@ -98,7 +98,8 @@ def equal_tasks():
             plan = {"target_spending":target,"commands":opts[target],"base_spending":d["spent"],"checkpoint":str(cp)}
             path = RUNS/f"equal-{d['persona']}-s{seed}.plan.json"
             path.write_text(json.dumps(plan,indent=2))
-            tasks.append((f"equal-{d['persona']}-s{seed}",["--world","classic","--seed",seed,"--checkpoint",cp,"--plan",path,"--waves",25]))
+            world = d['save'].get('world', {}).get('kind', 'classic')
+            tasks.append((f"equal-{d['persona']}-s{seed}",["--world",world,"--seed",seed,"--checkpoint",cp,"--plan",path,"--waves",25]))
     (RUNS/"equal-matching.json").write_text(json.dumps(matching,indent=2))
     return tasks
 
@@ -118,6 +119,19 @@ def passive_tasks(tag="study"):
     return tasks
 
 
+def fund_tasks():
+    tasks = []
+    for persona in ("simple", "builder", "crafter"):
+        for seed in (3, 17, 42):
+            checkpoint = RUNS / f"budget-{persona}-s{seed}-w10.save.json"
+            save = json.loads(checkpoint.read_text())["save"]
+            world = save.get("world", {}).get("kind", "classic")
+            export = RUNS / f"funded-{persona}-s{seed}.save.json"
+            tasks.append((f"fund-{persona}-s{seed}", ["--world", world, "--seed", seed,
+                "--checkpoint", checkpoint, "--waves", 11, "--export-checkpoint", export]))
+    return tasks
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("mode",choices=["equal","passive","fund"])
@@ -126,9 +140,9 @@ def main():
     p.add_argument("--resume",action="store_true",help="Keep validated receipts and rerun only missing/interrupted tasks")
     a = p.parse_args()
     if a.mode == "fund":
-        tasks = [(f"fund-{p}-s{s}",["--world","classic","--seed",s,"--checkpoint",RUNS/f"budget-{p}-s{s}-w10.save.json","--waves",11,"--export-checkpoint",RUNS/f"funded-{p}-s{s}.save.json"]) for p in ["simple","builder","crafter"] for s in [3,17,42]]
+        tasks = fund_tasks()
     else:
-        tasks = equal_tasks() if a.mode=="equal" else passive_tasks(a.source_tag)
+        tasks = equal_tasks() if a.mode == "equal" else passive_tasks(a.source_tag)
     kept = {}
     pending = []
     for name, args in tasks:

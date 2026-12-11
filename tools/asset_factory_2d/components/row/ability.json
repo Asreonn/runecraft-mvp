@@ -1,0 +1,115 @@
+{
+  "id": "component.row.ability",
+  "kind": "component",
+  "version": "1.0.0",
+  "size": {
+    "w": "@batch_d.size.ability.w",
+    "h": "@batch_d.size.ability.h",
+    "min": ["@batch_d.size.ability.w", "@batch_d.size.ability.h"],
+    "max": ["@batch_d.size.ability.w", "@batch_d.size.ability.h"]
+  },
+  "params": {
+    "family": {"type": "string", "default": "fire"},
+    "color": {
+      "type": "color",
+      "default": {
+        "$at": [
+          {
+            "fire": "@color.element.fire",
+            "ice": "@color.element.ice",
+            "electric": "@color.element.electric",
+            "poison": "@color.element.poison",
+            "water": "@color.element.water",
+            "stone": "@color.element.stone",
+            "light": "@color.element.light",
+            "blood": "@color.element.blood",
+            "meteor": "@color.element.meteor",
+            "volcano": "@color.element.volcano",
+            "golem": "@color.element.golem",
+            "hive": "@color.element.hive",
+            "mana": "@color.element.mana",
+            "wind": "@color.element.wind"
+          },
+          "$param.family"
+        ]
+      }
+    },
+    "sigil": {"type": "string", "default": "burn"},
+    "name": {"type": "string", "default": "Burn"},
+    "runs": {
+      "type": "array",
+      "default": [
+        {"text": "Deals ", "fill": "@color.text.primary", "weight": 600},
+        {"text": "23", "fill": "@color.text.number", "weight": 900},
+        {"text": " fire damage per second for ", "fill": "@color.text.primary", "weight": 600},
+        {"text": "4.5 s", "fill": "@color.text.number", "weight": 900}
+      ]
+    }
+  },
+  "layers": [
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {"size": 48, "ring": true, "ring_alpha": 0.6, "ring_color": "$param.color", "beads": false},
+      "transform": {"translate": [0, 0]}
+    },
+    {
+      "ref": "decoration.sigil.select",
+      "params": {"sigil": "$param.sigil", "scale": 0.95, "color": "$param.color", "engraved": true},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", 24, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]},
+          {"$calc": ["-", 24, {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "$param.name",
+      "x": 62,
+      "y": 18,
+      "typography": "@batch_d.type.ability_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "x": 62,
+      "y": 44,
+      "runs": "$param.runs",
+      "typography": "@batch_d.type.ability_runs",
+      "fill": "@color.text.primary"
+    }
+  ],
+  "states": {"default": {}},
+  "stretch": {"mode": "layout"},
+  "layout": {
+    "resize": "fixed",
+    "adaptation": ["reallocate", "relayout", "reflow", "compact", "scroll", "bounded_scale"],
+    "minimum_scale": 0.85,
+    "preview_bleed": [16, 16, 16, 16]
+  },
+  "variants": {
+    "surface": {
+      "default": {},
+      "positioned_runs": {
+        "layers": [
+          {
+            "$replace": 3,
+            "type": "each",
+            "items": {"$position_runs": ["$param.runs", "@batch_d.type.ability_runs"]},
+            "template": {
+              "type": "text",
+              "text": {"$at": ["$item", "text"]},
+              "x": {"$calc": ["+", 62, {"$at": ["$item", "offset"]}]},
+              "y": 44,
+              "typography": "@batch_d.type.ability_runs",
+              "fill": {"$at": ["$item", "fill", "@batch_e.palette.text_primary"]},
+              "weight": {"$at": ["$item", "weight", 600]},
+              "underline": {"$at": ["$item", "underline", false]}
+            }
+          }
+        ]
+      }
+    }
+  }
+}

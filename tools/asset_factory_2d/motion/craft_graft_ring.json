@@ -1,0 +1,90 @@
+{
+  "id": "motion.craft.graft_ring",
+  "kind": "motion",
+  "version": "1.0.0",
+  "clock": "graft_ring_open",
+  "duration": "@motion.craft.ring_preview_total",
+  "tracks": [
+    {"target": "ring.graft", "effect": "open_after_drop", "duration": "@motion.craft.ring_delay"},
+    {
+      "target": "ring.graft.outline",
+      "effect": "fade_in",
+      "duration": "@motion.craft.ring_fade_in",
+      "params": {"to": "@craft.geometry.ring_alpha"}
+    },
+    {
+      "target": "ring.graft.chips",
+      "effect": "pop",
+      "duration": "@motion.craft.ring_chip",
+      "easing": "@motion.craft.back_out",
+      "stagger": "@motion.craft.ring_stagger",
+      "params": {"radius": [0.6, 1], "direction": "outward"}
+    },
+    {
+      "target": "ring.graft.chip",
+      "effect": "hover",
+      "start": "@motion.craft.ring_hover_at",
+      "params": {"state": "hover", "event": "pointer_enter", "title": "above_chip"}
+    },
+    {
+      "target": "ring.graft.selected",
+      "effect": "fly_to_slot",
+      "start": "@motion.craft.ring_pick_at",
+      "duration": "@motion.craft.ring_pick_fly",
+      "easing": "@motion.craft.smoothstep",
+      "params": {"state": "picked", "event": "pick", "destination": "ability.drop_target"}
+    },
+    {
+      "target": "ring.graft.unselected",
+      "effect": "fade",
+      "start": "@motion.craft.ring_pick_at",
+      "duration": "@motion.craft.ring_loser_fade",
+      "easing": "@motion.craft.smoothstep"
+    },
+    {
+      "target": "ring.graft.selected",
+      "effect": "fade",
+      "start": "@motion.craft.ring_pick_at",
+      "duration": "@motion.craft.ring_pick_fade",
+      "easing": "@motion.craft.smoothstep",
+      "params": {"offset": "@motion.craft.ring_pick_fade_delay"}
+    },
+    {
+      "target": "ability.drop_target",
+      "effect": "landing_flash",
+      "start": "@motion.craft.ring_pick_at",
+      "duration": "@motion.craft.ring_landing_flash"
+    },
+    {
+      "target": "decoration.corner_chip",
+      "effect": "pop",
+      "start": "@motion.craft.ring_pick_at",
+      "duration": "@motion.craft.corner_chip_pop",
+      "easing": "@motion.craft.back_out",
+      "params": {"offset": "@motion.craft.ring_pick_fly"}
+    },
+    {
+      "target": "button.craft.cost",
+      "effect": "roll",
+      "start": "@motion.craft.ring_pick_at",
+      "duration": "@motion.craft.cost_roll",
+      "easing": "@motion.craft.smoothstep",
+      "params": {"offset": "@motion.craft.ring_pick_fly"}
+    },
+    {
+      "target": "button.craft",
+      "effect": "glow",
+      "start": "@motion.craft.ring_pick_at",
+      "duration": "@motion.craft.cost_glow_fade",
+      "params": {"offset": "@motion.craft.cost_glow_fade_at", "onset": "@motion.craft.cost_glow_start"}
+    }
+  ],
+  "reduced_motion": {
+    "duration": "@motion.duration.reduced",
+    "actions": [
+      {"target": "ring.graft.chips", "effect": "show_choices_on_open"},
+      {"target": "ability.drop_target", "effect": "show_picked_chip_on_pick"},
+      {"target": "button.craft.cost", "effect": "show_updated_cost_on_pick"}
+    ]
+  }
+}

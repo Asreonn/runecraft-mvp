@@ -1,0 +1,236 @@
+{
+  "id": "component.card.offer",
+  "kind": "component",
+  "version": "1.0.0",
+  "size": {
+    "w": "@batch_c.offer.width",
+    "h": "@batch_c.offer.height",
+    "min": ["@batch_c.offer.width", "@batch_c.offer.height"],
+    "max": ["@batch_c.offer.width", "@batch_c.offer.height"]
+  },
+  "params": {
+    "family": {"type": "string", "default": "ice"},
+    "grade": {"type": "integer", "default": 3},
+    "name": {"type": "string", "default": "Ice Rune"},
+    "rarity": {"type": "string", "default": "rare"},
+    "cost": {"type": "string", "default": "640"},
+    "lift": {"type": "number", "default": 0},
+    "poor": {"type": "boolean", "default": false},
+    "sold": {"type": "boolean", "default": false},
+    "hovered": {"type": "boolean", "default": false},
+    "rarity_color": {
+      "type": "color",
+      "default": {
+        "$at": [
+          {
+            "common": "@color.rarity.common",
+            "epic": "@color.rarity.epic",
+            "legendary": "@color.rarity.legendary",
+            "rare": "@color.rarity.rare",
+            "uncommon": "@color.rarity.uncommon"
+          },
+          "$param.rarity"
+        ]
+      }
+    }
+  },
+  "layers": [
+    {
+      "type": "group",
+      "layers": [
+        {
+          "type": "rect",
+          "x": 0,
+          "y": "@batch_c.tablet.shadow_y",
+          "w": "@batch_c.offer.width",
+          "h": "@batch_c.offer.height",
+          "fill": "@craft.geometry.black",
+          "corner": {"chamfer": "@batch_c.tablet.corner"},
+          "opacity": "@batch_c.tablet.shadow_alpha"
+        },
+        {
+          "ref": "primitive.material.tablet",
+          "params": {
+            "w": "@batch_c.offer.width",
+            "h": "@batch_c.offer.height",
+            "corner": "@batch_c.tablet.corner",
+            "catch_light": true
+          },
+          "variant": {"surface": "reference_c"}
+        },
+        {
+          "ref": "decoration.rarity_gem.inlay",
+          "params": {"size": "@batch_c.tablet.gem_size", "tinted_glow": false, "color": "$param.rarity_color"},
+          "transform": {
+            "translate": [
+              {
+                "$calc": [
+                  "-",
+                  {"$calc": ["/", "@batch_c.offer.width", 2]},
+                  {"$calc": ["/", "@batch_c.tablet.gem_size", 2]}
+                ]
+              },
+              {"$calc": ["-", "@batch_c.tablet.gem_y", {"$calc": ["/", "@batch_c.tablet.gem_size", 2]}]}
+            ]
+          },
+          "id": "edge-rarity-gem",
+          "rule_class": "decoration_inlay"
+        },
+        {
+          "type": "rect",
+          "x": {"$calc": ["-", 0, "@batch_c.tablet.selected_gap"]},
+          "y": {"$calc": ["-", 0, "@batch_c.tablet.selected_gap"]},
+          "w": {"$calc": ["+", "@batch_c.offer.width", {"$calc": ["*", 2, "@batch_c.tablet.selected_gap"]}]},
+          "h": {"$calc": ["+", "@batch_c.offer.height", {"$calc": ["*", 2, "@batch_c.tablet.selected_gap"]}]},
+          "fill": "none",
+          "corner": {"chamfer": "@batch_c.tablet.selected_corner"},
+          "stroke": {"color": "@batch_c.palette.gold_200", "width": "@batch_c.shared.outline_heavy"},
+          "glow": {"blur": "@craft.geometry.glyph_glow"},
+          "visible": false
+        },
+        {
+          "type": "circle",
+          "cx": {"$calc": ["/", "@batch_c.offer.width", 2]},
+          "cy": "@batch_c.offer.halo_y",
+          "r": "@batch_c.offer.halo_radius",
+          "fill": {
+            "type": "radial",
+            "stops": [
+              {
+                "position": "@batch_c.shared.zero",
+                "color": "$param.rarity_color",
+                "opacity": "@batch_c.shared.halo_alpha"
+              },
+              {
+                "position": "@batch_c.shared.full",
+                "color": "$param.rarity_color",
+                "opacity": "@batch_c.shared.zero"
+              }
+            ]
+          }
+        },
+        {
+          "ref": "component.slot.craft_socket",
+          "params": {
+            "size": "@batch_c.offer.socket_size",
+            "family": "$param.family",
+            "grade": "$param.grade",
+            "ring": true,
+            "render": true,
+            "beads": true
+          },
+          "transform": {
+            "translate": [
+              {
+                "$calc": [
+                  "-",
+                  {"$calc": ["/", "@batch_c.offer.width", 2]},
+                  {"$calc": ["/", "@batch_c.offer.socket_size", 2]}
+                ]
+              },
+              {"$calc": ["-", "@batch_c.offer.socket_y", {"$calc": ["/", "@batch_c.offer.socket_size", 2]}]}
+            ]
+          },
+          "opacity": {"$if": ["$param.poor", "@batch_c.offer.poor_alpha", "@batch_c.shared.full"]}
+        },
+        {
+          "type": "text",
+          "text": "$param.name",
+          "x": {"$calc": ["/", "@batch_c.offer.width", 2]},
+          "y": "@batch_c.offer.title_y",
+          "typography": "@batch_c.type.card_title",
+          "fill": "@batch_c.palette.bone_50",
+          "align": "middle"
+        },
+        {
+          "ref": "decoration.price_well.merchant",
+          "params": {
+            "w": {"$calc": ["-", "@batch_c.offer.width", {"$calc": ["*", 2, "@batch_c.price.left"]}]},
+            "cost": "$param.cost",
+            "poor": "$param.poor"
+          },
+          "id": "price-well",
+          "transform": {
+            "translate": ["@batch_c.price.left", {"$calc": ["-", "@batch_c.offer.height", "@batch_c.price.bottom_anchor"]}]
+          }
+        }
+      ],
+      "opacity": {"$if": ["$param.sold", "@batch_c.offer.sold_alpha", "@batch_c.shared.full"]},
+      "transform": {"translate": [0, "$param.lift"]}
+    },
+    {
+      "type": "rect",
+      "x": {"$calc": ["-", 0, "@batch_c.shared.rim_inset"]},
+      "y": {"$calc": ["-", 0, "@batch_c.shared.rim_inset"]},
+      "w": {"$calc": ["+", "@batch_c.offer.width", {"$calc": ["*", 2, "@batch_c.shared.rim_inset"]}]},
+      "h": {"$calc": ["+", "@batch_c.offer.height", {"$calc": ["*", 2, "@batch_c.shared.rim_inset"]}]},
+      "fill": "none",
+      "corner": {"chamfer": "@batch_c.offer.hover_corner"},
+      "stroke": {"color": "@batch_c.palette.rune_cyan", "width": "@batch_c.offer.hover_edge"},
+      "glow": {"blur": "@craft.geometry.glyph_glow"},
+      "visible": "$param.hovered",
+      "transform": {"translate": [0, "$param.lift"]}
+    },
+    {
+      "type": "group",
+      "layers": [
+        {
+          "type": "circle",
+          "cx": {"$calc": ["/", "@batch_c.offer.width", 2]},
+          "cy": "@batch_c.offer.socket_y",
+          "r": "@batch_c.offer.medallion",
+          "fill": "@batch_c.palette.night_900",
+          "stroke": {"color": "@batch_c.palette.bone_100", "width": 2}
+        },
+        {
+          "ref": "icon.sigil.check",
+          "params": {"scale": "@batch_c.offer.check_scale", "color": "@batch_c.palette.bone_50", "engraved": true},
+          "transform": {
+            "translate": [
+              {
+                "$calc": [
+                  "-",
+                  {"$calc": ["/", "@batch_c.offer.width", 2]},
+                  {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}
+                ]
+              },
+              {"$calc": ["-", "@batch_c.offer.socket_y", {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+            ]
+          }
+        }
+      ],
+      "visible": "$param.sold"
+    }
+  ],
+  "states": {
+    "default": {},
+    "hover": {
+      "params": {
+        "lift": {"default": "@batch_c.offer.hover_lift", "type": "number"},
+        "hovered": {"default": true, "type": "boolean"}
+      }
+    },
+    "poor": {"params": {"poor": {"default": true, "type": "boolean"}}},
+    "sold": {"params": {"sold": {"default": true, "type": "boolean"}}}
+  },
+  "stretch": {"mode": "layout"},
+  "layout": {
+    "resize": "fixed",
+    "adaptation": ["reallocate", "relayout", "reflow", "compact", "scroll", "bounded_scale"],
+    "minimum_scale": "@batch_c.shared.minimum_scale",
+    "preview_bleed": [
+      "@batch_c.shared.glow_bleed",
+      "@batch_c.shared.glow_bleed",
+      "@batch_c.shared.glow_bleed",
+      "@batch_c.shared.glow_bleed"
+    ]
+  },
+  "exceptions": [
+    {
+      "rule": "R_BADGE_INSET",
+      "class": "decoration_inlay",
+      "path": "/layers/0/layers/2",
+      "reason": "BatchC.card draws the rarity ornament at y=2 across the top frame."
+    }
+  ]
+}

@@ -1,0 +1,246 @@
+{
+  "id": "component.bar.xp",
+  "kind": "component",
+  "version": "1.0.0",
+  "size": {
+    "w": "@batch_d.size.xp.w",
+    "h": "@batch_d.size.xp.h",
+    "min": ["@batch_d.size.xp.w", "@batch_d.size.xp.h"],
+    "max": ["@batch_d.size.xp.w", "@batch_d.size.xp.h"]
+  },
+  "params": {
+    "progress": {"type": "number", "default": 0.62},
+    "gain": {"type": "number", "default": 0.14},
+    "label": {"type": "string", "default": "Level 7"},
+    "gain_label": {"type": "string", "default": "+120 XP"}
+  },
+  "layers": [
+    {
+      "type": "rect",
+      "x": 0,
+      "y": 20,
+      "w": 264,
+      "h": 18,
+      "fill": "@batch_c.palette.ink_900",
+      "corner": {"chamfer": 4}
+    },
+    {"type": "rect", "x": 2, "y": 22, "w": 260, "h": 14, "fill": "@batch_c.palette.night_900"},
+    {
+      "type": "rect",
+      "x": 2,
+      "y": 22,
+      "w": {"$calc": ["*", 260, {"$calc": ["min", 1, {"$calc": ["max", 0, "$param.progress"]}]}]},
+      "h": 14,
+      "fill": "@batch_c.palette.gold_300",
+      "visible": {
+        "$eq": [
+          {
+            "$eq": [{"$calc": ["*", 260, {"$calc": ["min", 1, {"$calc": ["max", 0, "$param.progress"]}]}]}, 0]
+          },
+          false
+        ]
+      }
+    },
+    {
+      "type": "rect",
+      "x": 2,
+      "y": 22,
+      "w": {"$calc": ["*", 260, {"$calc": ["min", 1, {"$calc": ["max", 0, "$param.progress"]}]}]},
+      "h": 4,
+      "fill": "@batch_d.paint.xp_glint",
+      "visible": {
+        "$eq": [
+          {
+            "$eq": [{"$calc": ["*", 260, {"$calc": ["min", 1, {"$calc": ["max", 0, "$param.progress"]}]}]}, 0]
+          },
+          false
+        ]
+      }
+    },
+    {
+      "type": "rect",
+      "x": {
+        "$calc": ["+", 2, {"$calc": ["*", 260, {"$calc": ["min", 1, {"$calc": ["max", 0, "$param.progress"]}]}]}]
+      },
+      "y": 22,
+      "w": {
+        "$calc": [
+          "*",
+          260,
+          {
+            "$calc": [
+              "min",
+              {"$calc": ["min", 1, {"$calc": ["max", 0, "$param.gain"]}]},
+              {"$calc": ["-", 1, {"$calc": ["min", 1, {"$calc": ["max", 0, "$param.progress"]}]}]}
+            ]
+          }
+        ]
+      },
+      "h": 14,
+      "fill": "@batch_d.paint.ghost",
+      "visible": {
+        "$eq": [
+          {
+            "$eq": [
+              {
+                "$calc": [
+                  "*",
+                  260,
+                  {
+                    "$calc": [
+                      "min",
+                      {"$calc": ["min", 1, {"$calc": ["max", 0, "$param.gain"]}]},
+                      {
+                        "$calc": ["-", 1, {"$calc": ["min", 1, {"$calc": ["max", 0, "$param.progress"]}]}]
+                      }
+                    ]
+                  }
+                ]
+              },
+              0
+            ]
+          },
+          false
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "$param.label",
+      "x": 2,
+      "y": 14,
+      "typography": "@batch_d.type.xp_label",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "$param.gain_label",
+      "x": 262,
+      "y": 14,
+      "typography": "@batch_d.type.number",
+      "fill": "@batch_c.palette.gold_200",
+      "align": "end"
+    }
+  ],
+  "states": {"default": {}},
+  "stretch": {"mode": "layout"},
+  "layout": {
+    "resize": "fixed",
+    "adaptation": ["reallocate", "relayout", "reflow", "compact", "scroll", "bounded_scale"],
+    "minimum_scale": 0.85,
+    "preview_bleed": [4, 4, 4, 4]
+  },
+  "variants": {
+    "surface": {
+      "default": {},
+      "segmented": {
+        "params": {"w": {"type": "number", "default": 520}},
+        "size": {"w": "$param.w", "h": 51, "min": [32, 24], "max": [4096, 4096]},
+        "layers": [
+          {
+            "type": "rect",
+            "x": -3,
+            "y": 27,
+            "w": {"$calc": ["+", "$param.w", 6]},
+            "h": 24,
+            "fill": "@batch_e.palette.ink_900",
+            "corner": {"chamfer": 5}
+          },
+          {"type": "rect", "x": 0, "y": 30, "w": "$param.w", "h": 18, "fill": "@batch_e.palette.night_900"},
+          {
+            "type": "rect",
+            "x": 0,
+            "y": 30,
+            "w": {"$calc": ["*", "$param.w", {"$calc": ["min", 1, {"$calc": ["max", 0, "$param.progress"]}]}]},
+            "h": 18,
+            "fill": "@batch_e.palette.gold_300",
+            "visible": {
+              "$lt": [0, {"$calc": ["*", "$param.w", {"$calc": ["min", 1, {"$calc": ["max", 0, "$param.progress"]}]}]}]
+            }
+          },
+          {
+            "type": "rect",
+            "x": 0,
+            "y": 30,
+            "w": {"$calc": ["*", "$param.w", {"$calc": ["min", 1, {"$calc": ["max", 0, "$param.progress"]}]}]},
+            "h": 5,
+            "fill": "@batch_e.paint.gold_50_88",
+            "visible": {
+              "$lt": [0, {"$calc": ["*", "$param.w", {"$calc": ["min", 1, {"$calc": ["max", 0, "$param.progress"]}]}]}]
+            }
+          },
+          {
+            "type": "rect",
+            "x": {"$calc": ["*", "$param.w", {"$calc": ["min", 1, {"$calc": ["max", 0, "$param.progress"]}]}]},
+            "y": 30,
+            "w": {
+              "$calc": [
+                "*",
+                "$param.w",
+                {
+                  "$calc": [
+                    "min",
+                    {"$calc": ["-", 1, {"$calc": ["min", 1, {"$calc": ["max", 0, "$param.progress"]}]}]},
+                    {"$calc": ["max", 0, "$param.gain"]}
+                  ]
+                }
+              ]
+            },
+            "h": 18,
+            "fill": "@batch_e.paint.gold_200_77",
+            "visible": {
+              "$lt": [
+                0,
+                {
+                  "$calc": [
+                    "*",
+                    "$param.w",
+                    {
+                      "$calc": [
+                        "min",
+                        {"$calc": ["-", 1, {"$calc": ["min", 1, {"$calc": ["max", 0, "$param.progress"]}]}]},
+                        {"$calc": ["max", 0, "$param.gain"]}
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "type": "each",
+            "items": {"$range": [9]},
+            "template": {
+              "type": "line",
+              "x1": {"$calc": ["/", {"$calc": ["*", "$param.w", {"$calc": ["+", "$index", 1]}]}, 10]},
+              "y1": 30,
+              "x2": {"$calc": ["/", {"$calc": ["*", "$param.w", {"$calc": ["+", "$index", 1]}]}, 10]},
+              "y2": 48,
+              "stroke": {"color": "@batch_e.paint.ink_900_aa", "width": 1}
+            }
+          },
+          {
+            "type": "text",
+            "text": "$param.label",
+            "x": 0,
+            "y": 20,
+            "typography": "@batch_e.type.sans_17_800",
+            "fill": "@batch_e.palette.bone_100",
+            "align": "start"
+          },
+          {
+            "type": "text",
+            "text": "$param.gain_label",
+            "x": "$param.w",
+            "y": 20,
+            "typography": "@batch_e.type.sans_17_900",
+            "fill": "@batch_e.palette.gold_200",
+            "align": "end",
+            "visible": {"$eq": [{"$eq": ["$param.gain_label", ""]}, false]}
+          }
+        ]
+      }
+    }
+  }
+}

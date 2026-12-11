@@ -10,7 +10,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "docs/design/crafting_v4/RuneCraft_130_Fuzyon_Senaryosu_QA_v2.json"
 SPEC = ROOT / "data/rune_mechanics_v1.json"
-LOCALE = ROOT / "scripts/locale/en.json"
 FIXTURE = ROOT / "tests/fixtures/crafting_v4/scenarios_130.json"
 SCENARIO_IDS = tuple(f"F{i:03}" for i in range(1, 131))
 
@@ -26,7 +25,6 @@ FAMILY_OVERRIDES = {
     "heat_wave": "ExpandingRing",
     "frost_nova": "ExpandingRing",
     "aftershock": "ExpandingRing",
-    "wave": "TravelingWave",
     "quake_step": "TravelingWave",
     "meteor_shower": "ScatteredImpacts",
     "wet": "ApplyStatus:prime",
@@ -39,7 +37,7 @@ FAMILY_OVERRIDES = {
 # Other in-place transforms retain their mechanics-spec patch identity.
 TRANSFORM_PATCHES = {
     "toxic_stack": "extra_max_stacks",
-    "heal_suppression": "heal_supp",
+    "corrosion": "acid_shred",
     "resistant_toxin": "persist",
     "intensity": "max_int",
     "open_wound": "wound_ext",
@@ -64,6 +62,17 @@ FORBIDDEN_STATS = {
     "rupture": ("status.bleed", "dmg.blood"),
     "quake_step": ("stun.wave",),
 }
+# The retired operators ran on secondary carriers. Exercise their replacements on
+# direct hits, while keeping the original scenario IDs and item grades where possible.
+DIRECT_WATER_HOSTS = {
+    "F045": ("wind", 1, "wind_hit"),
+    "F046": ("fire", 3, "fire_hit"),
+    "F047": ("light", 2, "light_beam"),
+    "F048": ("stone", 1, "stone_hit"),
+    "F050": ("electric", 2, "electric_hit"),
+}
+
+
 COMPARISONS = {
     "ring_disc_splash": ("F019", "F084", "F093"),
     "disc_vs_ground_slam": ("F083", "F105"),
@@ -109,7 +118,13 @@ def build():
     examples = read_json(SOURCE)["examples"]
     spec = read_json(SPEC)
     runes = spec["runes"]
-    locale = read_json(LOCALE)["runes"]
+    # Both labels come from the archived QA source, whose wording predates the current locale.
+    source_abilities = {}
+    for row in examples:
+        key = (row["donor_rune"], row["donor_ability"].split(" / ", 1)[0])
+        aid = row["donor_ability_id"]
+        require(source_abilities.get(key, aid) == aid, f"ambiguous QA ability label {key}")
+        source_abilities[key] = aid
     rune_names = {rune["tr"]: rune_id for rune_id, rune in runes.items()}
     require(len(rune_names) == len(runes), "Ambiguous Turkish rune names in the mechanics spec")
     source_ids = Counter(row["id"] for row in examples)
@@ -127,7 +142,8 @@ def build():
                     and 1 <= unlock_grade <= source_grade <= 5, "invalid donor grades")
             require(str(unlock_grade) in donor["grades"] and str(source_grade) in donor["grades"],
                     "donor grade absent from the mechanics spec")
-            ability_id = row["donor_ability_id"]
+            original_ability_id = row["donor_ability_id"]
+            ability_id = spec.get("ability_migrations", {}).get(donor_id, {}).get(original_ability_id, original_ability_id)
             donor_abilities = [a for a in donor["abilities"] if a["id"] == ability_id]
             require(len(donor_abilities) == 1 and donor_abilities[0]["grade"] == unlock_grade,
                     f"donor ability {donor_id}.{ability_id} does not unlock at G{unlock_grade}")
@@ -139,8 +155,14 @@ def build():
             host_id = rune_names[name]
             host = runes[host_id]
             require(grade in host["grades"], f"host {host_id} has no grade {grade}")
-            hosts = [a for a in host["abilities"] if a["grade"] == host_grade
-                     and locale[host_id]["abilities"][a["id"]]["name"] == host_ability_name]
+            original_host_ability = source_abilities.get((host_id, host_ability_name))
+            host_ability_id = spec.get("ability_migrations", {}).get(host_id, {}).get(original_host_ability, original_host_ability)
+            affected = (donor_id == "water" and original_ability_id != ability_id
+                        or host_id == "water" and original_host_ability != host_ability_id)
+            if scenario in DIRECT_WATER_HOSTS:
+                host_id, host_grade, host_ability_id = DIRECT_WATER_HOSTS[scenario]
+                host = runes[host_id]
+            hosts = [a for a in host["abilities"] if a["grade"] <= host_grade and a["id"] == host_ability_id]
             require(len(hosts) == 1, f"host label does not identify one ability: {row['host']!r}")
             host_ability = hosts[0]
             host_ability_id = host_ability["id"]
@@ -148,10 +170,13 @@ def build():
             recipe = f"{host_id}{host_grade}{{{host_ability_id}:[{donor_id}{source_grade}:{ability_id}]}}"
             require(canonical(parse(recipe, spec), spec) == recipe, f"noncanonical recipe: {recipe}")
             native = unlock_grade == 1
+            # User 2026-11-24: a grafted STATUS keeps its own element (burn stays fire); see rune_lib._compile_graft
+            gops = list(donor_abilities[0].get("graft", {}).get("ops", {}).values())
+            keeps = bool(gops) and all(o.get("family") == "ApplyStatus" for o in gops)
             forbidden = []
             if not native:
                 forbidden.extend(FORBIDDEN_STATS.get(ability_id, ()))
-                if donor["element"] != host["element"]:
+                if donor["element"] != host["element"] and not keeps:
                     damage = f"dmg.{donor['element']}"
                     if damage not in forbidden:
                         forbidden.append(damage)
@@ -166,13 +191,17 @@ def build():
                 "host_ability_id": host_ability_id,
                 "host_grade": host_grade,
                 "recipe": recipe,
-                "operator_class": row["operator_class"],
-                "host_event_class": row["host_event_class"],
+                "operator_class": {"hydrostatic_head": "HEAD_READER", "pressure_wave": "DECOMPRESSION",
+                                   "decompression": "DECOMPRESSION",
+                                   "corrosion": "ARMOR_DEBUFF"}.get(ability_id, row["operator_class"]),
+                "host_event_class": "decompression_splash" if host_ability["carrier"] == "decompression_splash"
+                                    else "direct_hit" if scenario in DIRECT_WATER_HOSTS else row["host_event_class"],
                 "expected_v4_family": expected_family(donor, donor_abilities[0], host, host_ability),
                 **PARAMETER_EXPECTATIONS.get(ability_id, {}),
-                "expected_element": (donor if native else host)["element"],
+                "expected_element": (donor if native or keeps else host)["element"],
                 "forbidden_stats": forbidden,
                 "comparison_group": comparison_by_id.get(scenario),
+                **({"seed_wet_head": True} if affected else {}),
             })
         except (KeyError, TypeError, ValueError) as exc:
             raise ValueError(f"{scenario}: {exc}") from exc

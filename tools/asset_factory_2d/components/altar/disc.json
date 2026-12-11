@@ -1,0 +1,102 @@
+{
+  "id": "component.altar.disc",
+  "kind": "component",
+  "version": "1.0.0",
+  "size": {
+    "w": {"$calc": ["*", "@craft.altar.radius", 2]},
+    "h": {"$calc": ["*", "@craft.altar.radius", 2]},
+    "min": [{"$calc": ["*", "@craft.altar.radius", 2]}, {"$calc": ["*", "@craft.altar.radius", 2]}],
+    "max": [{"$calc": ["*", "@craft.altar.radius", 2]}, {"$calc": ["*", "@craft.altar.radius", 2]}]
+  },
+  "stretch": {"mode": "layout"},
+  "layout": {
+    "resize": "fixed",
+    "adaptation": ["reallocate", "relayout", "reflow", "compact", "scroll", "bounded_scale"],
+    "minimum_scale": 0.85,
+    "preview_bleed": [
+      "@craft.geometry.tree_bleed",
+      "@craft.geometry.tree_bleed",
+      "@craft.geometry.tree_bleed",
+      "@craft.geometry.tree_bleed"
+    ]
+  },
+  "params": {
+    "host_family": {"type": "string", "default": "fire"},
+    "charged": {"type": "boolean", "default": false},
+    "rotation": {"type": "number", "default": 0},
+    "lit": {"type": "number", "default": 0},
+    "glyph_glow": {"type": "number", "default": 1},
+    "label_mask": {"type": "number", "default": 0},
+    "label_angles": {
+      "type": "array",
+      "default": [
+        {"$calc": ["+", "@craft.slot.ability_angles", {"$calc": ["*", "@craft.slot.angle_step", 0]}]},
+        {"$calc": ["+", "@craft.slot.ability_angles", {"$calc": ["*", "@craft.slot.angle_step", 1]}]},
+        {"$calc": ["+", "@craft.slot.ability_angles", {"$calc": ["*", "@craft.slot.angle_step", 2]}]},
+        {"$calc": ["+", "@craft.slot.ability_angles", {"$calc": ["*", "@craft.slot.angle_step", 3]}]},
+        {"$calc": ["+", "@craft.slot.ability_angles", {"$calc": ["*", "@craft.slot.angle_step", 4]}]}
+      ]
+    }
+  },
+  "layers": [
+    {
+      "type": "group",
+      "layers": [
+        {
+          "type": "group",
+          "layers": [
+            {
+              "type": "circle",
+              "r": {"$calc": ["+", "@craft.altar.radius", "@craft.geometry.disc_shadow_extra"]},
+              "fill": "@craft.geometry.black"
+            }
+          ],
+          "transform": {"translate": [0, "@craft.geometry.disc_shadow_drop"]},
+          "opacity": "@craft.geometry.disc_shadow_alpha",
+          "blur": "@craft.geometry.disc_shadow_blur"
+        }
+      ],
+      "transform": {
+        "translate": [
+          {"$calc": ["/", {"$calc": ["*", "@craft.altar.radius", 2]}, 2]},
+          {"$calc": ["/", {"$calc": ["*", "@craft.altar.radius", 2]}, 2]}
+        ]
+      }
+    },
+    {
+      "ref": "decoration.lip_script",
+      "params": {
+        "rotation": "$param.rotation",
+        "lit": "$param.lit",
+        "glyph_glow": "$param.glyph_glow",
+        "label_mask": "$param.label_mask",
+        "label_angles": "$param.label_angles"
+      }
+    },
+    {
+      "ref": "primitive.material.basin",
+      "transform": {
+        "translate": [
+          {"$calc": ["-", "@craft.altar.radius", "@craft.altar.lip_inner"]},
+          {"$calc": ["-", "@craft.altar.radius", "@craft.altar.lip_inner"]}
+        ]
+      }
+    },
+    {"ref": "decoration.seal", "params": {"host_family": "$param.host_family", "charged": "$param.charged"}},
+    {
+      "ref": "decoration.molten_ring",
+      "params": {"host_family": "$param.host_family", "charged": "$param.charged"}
+    },
+    {"ref": "decoration.crucible"}
+  ],
+  "states": {
+    "rest": {},
+    "charged": {
+      "params": {
+        "charged": {"default": true, "type": "boolean"},
+        "glyph_glow": {"default": 1, "type": "number"},
+        "lit": {"default": 1, "type": "number"}
+      }
+    }
+  }
+}

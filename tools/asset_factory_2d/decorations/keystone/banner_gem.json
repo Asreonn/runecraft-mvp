@@ -1,0 +1,25 @@
+{
+  "id": "decoration.keystone.banner_gem",
+  "kind": "decoration",
+  "version": "1.0.0",
+  "size": {
+    "w": 12,
+    "h": 12
+  },
+  "params": {
+    "radius": {"type": "number", "default": "@batch_c.banner.gem_radius"},
+    "glow": {"type": "number", "default": "@craft.geometry.glyph_glow"}
+  },
+  "layers": [
+    {
+      "type": "regular_polygon",
+      "n": "@batch_c.shared.diamond_sides",
+      "cx": 6,
+      "cy": 6,
+      "r": "$param.radius",
+      "fill": "@batch_c.palette.rune_cyan",
+      "glow": {"blur": "$param.glow"},
+      "transform": {"translate": [-6, -6]}
+    }
+  ]
+}

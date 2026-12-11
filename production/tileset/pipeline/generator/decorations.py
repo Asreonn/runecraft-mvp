@@ -860,6 +860,281 @@ PROPS += [
     _p("poi_seraph_standard", p_poi_seraph_standard, "Seraph variant: beside any risky POI"),
 ]
 
+
+# ---- Run v3 map elements and water raft base (IP 9; docs/design/run_v3/MAPS.md §2-4)
+def _paint_rock_tops(v, pal):
+    occ = v.v > 0
+    hz = np.where(occ.any(2), occ.shape[2] - 1 - np.argmax(occ[:, :, ::-1], axis=2), -1)
+    xs, ys = np.nonzero(hz >= 0)
+    v.v[xs, ys, hz[xs, ys]] = pal["rock"]
+    v.v[:, :, 0] = np.where(v.v[:, :, 0] > 0, pal["stone_dark"], 0)
+
+
+def p_v3_raft_base(pal):
+    """Square timber raft of 4 thick 12-vox logs (darker ends) on 4 grey stone corner posts (6 vox below deck)."""
+    v = Volume(48, 48, 10)
+    for x0 in (2, 38):
+        for y0 in (2, 38):
+            v.fill_box(x0, y0, 0, x0 + 8, y0 + 8, 6, pal["stone_dark"])
+    for x0 in (0, 12, 24, 36):
+        v.fill_box(x0, 0, 6, x0 + 12, 48, 10, pal["wood"])
+        v.fill_box(x0 + 1, 4, 9, x0 + 11, 44, 10, pal["wood_light"])
+        v.fill_box(x0, 0, 6, x0 + 12, 4, 10, pal["wood_dark"])
+        v.fill_box(x0, 44, 6, x0 + 12, 48, 10, pal["wood_dark"])
+        # 1-vox bevel along each log's top edges so the 4 logs read cleanly without stripes
+        v.carve_box(x0, 0, 9, x0 + 1, 48, 10)
+        v.carve_box(x0 + 11, 0, 9, x0 + 12, 48, 10)
+    return v.v
+
+
+def p_v3_raft_foam(pal):
+    """View-only ring around the 48x48 raft at water level: 4-vox-wide white-blue foam broken into 6 chunks."""
+    v = Volume(56, 56, 2)
+    chunks = [
+        # South and North pairs (inside the 26-vox river channel band [15..41])
+        (15, 0, 25, 4, (16, 1, 24, 4)),
+        (31, 0, 41, 4, (32, 1, 40, 4)),
+        (15, 52, 25, 56, (16, 52, 24, 55)),
+        (31, 52, 41, 56, (32, 52, 40, 55)),
+        # West and East centered chunks (also inside [15..41])
+        (0, 18, 4, 38, (1, 19, 4, 37)),
+        (52, 18, 56, 38, (52, 19, 55, 37)),
+    ]
+    for (x0, y0, x1, y1, crest) in chunks:
+        v.fill_box(x0, y0, 0, x1, y1, 2, pal["water_glint"])
+        cx0, cy0, cx1, cy1 = crest
+        v.fill_box(cx0, cy0, 1, cx1, cy1, 2, pal["petal_white"])
+    return v.v
+
+
+def p_v3_rune_spring(pal):
+    """Octagonal 40-vox stone basin (8-vox rim) with flat rune-gold water and 12-vox standing rune stone."""
+    S = 40
+    v = Volume(S, S, 18)
+    xs, ys = np.mgrid[0:S, 0:S]
+    d = np.minimum(xs, S - 1 - xs) + np.minimum(ys, S - 1 - ys)
+    outer = d >= 11
+    inner = (xs >= 8) & (xs < S - 8) & (ys >= 8) & (ys < S - 8) & (d >= 19)
+    wall = outer & ~inner
+    v.extrude_mask(outer, 0, 3, pal["stone_dark"])
+    v.extrude_mask(wall, 2, 5, pal["stone"])
+    v.extrude_mask(wall, 5, 6, pal["stone_light"])
+    v.extrude_mask(inner, 3, 5, pal["gold"])
+    # 3x3-voxel-block (9x9) standing rune stone on the north rim, 12 vox tall (z=6..18), with one carved notch
+    v.fill_box(15, 31, 6, 24, 40, 7, pal["stone_dark"])
+    v.fill_box(15, 31, 7, 24, 40, 17, pal["stone"])
+    v.fill_box(15, 31, 17, 24, 40, 18, pal["stone_light"])
+    v.carve_box(18, 31, 14, 21, 40, 18)
+    v.fill_box(18, 32, 13, 21, 39, 14, pal["gold"])
+    v.fill_box(17, 33, 14, 18, 38, 16, pal["gold"])
+    v.fill_box(21, 33, 14, 22, 38, 16, pal["gold"])
+    return v.v
+
+
+def p_v3_mana_crystal(pal):
+    """Cluster of 3 blocky crystal pillars (14x14, 10x10, 8x8; heights 34/24/16) on a 4-vox grey rock plinth."""
+    v = Volume(38, 38, 34)
+    v.fill_box(2, 4, 0, 36, 34, 4, pal["rock_dark"])
+    v.fill_box(4, 2, 0, 34, 36, 4, pal["rock_dark"])
+    v.fill_box(2, 4, 3, 36, 34, 4, pal["rock"])
+    v.fill_box(4, 2, 3, 34, 36, 4, pal["rock"])
+    # Smallest to tallest so taller pillars win any corner overlap cleanly
+    pillars = [
+        (6, 7, 8, 16, 3),     # 8x8, height 16
+        (22, 7, 10, 24, 3),   # 10x10, height 24
+        (12, 14, 14, 34, 4),  # 14x14, height 34
+    ]
+    for (x0, y0, s, h, cap) in pillars:
+        v.fill_box(x0, y0, 4, x0 + s, y0 + s, h - cap, pal["water"])
+        v.fill_box(x0, y0, h - cap, x0 + s, y0 + s, h, pal["water_glint"])
+    return v.v
+
+
+def _old_foundation(pal, walls, fallen, moss):
+    """Ruined square stone foundation: flat 2-vox paved interior (tower stands on it), 6-8 vox wall stubs, fallen blocks."""
+    v = Volume(48, 48, 8)
+    v.fill_box(6, 6, 0, 42, 42, 1, pal["stone_dark"])
+    v.fill_box(6, 6, 1, 42, 42, 2, pal["stone"])
+    for (x0, y0, x1, y1, h) in walls:
+        v.fill_box(x0, y0, 0, x1, y1, 2, pal["stone_dark"])
+        v.fill_box(x0, y0, 2, x1, y1, h - 1, pal["stone"])
+        v.fill_box(x0, y0, h - 1, x1, y1, h, pal["stone_light"])
+    for (x0, y0, x1, y1, h) in fallen:
+        v.fill_box(x0, y0, 0, x1, y1, 1, pal["stone_dark"])
+        v.fill_box(x0, y0, 1, x1, y1, h, pal["stone"])
+    for (x0, y0, x1, y1, z0, z1) in moss:
+        v.fill_box(x0, y0, z0, x1, y1, z1, pal["moss"])
+    return v.v
+
+
+def p_v3_old_foundation_a(pal):
+    walls = [
+        # SW L-corner stub
+        (4, 4, 18, 8, 8), (4, 8, 8, 20, 7), (18, 4, 24, 8, 6),
+        # NE L-corner stub
+        (30, 40, 44, 44, 8), (40, 28, 44, 40, 7), (24, 40, 30, 44, 6),
+        # Short NW stub
+        (4, 34, 8, 44, 6), (8, 40, 14, 44, 6),
+    ]
+    fallen = [(0, 14, 4, 18, 3), (44, 18, 48, 22, 3), (32, 0, 36, 4, 2)]
+    moss = [(4, 4, 8, 8, 7, 8), (40, 40, 44, 44, 7, 8)]
+    return _old_foundation(pal, walls, fallen, moss)
+
+
+def p_v3_old_foundation_b(pal):
+    walls = [
+        # North stubs with central doorway gap
+        (4, 40, 18, 44, 8), (30, 40, 44, 44, 7),
+        # South stubs with central doorway gap
+        (4, 4, 18, 8, 7), (30, 4, 44, 8, 8),
+        # Short low side stubs (open E/W for chaining)
+        (4, 8, 8, 14, 6), (40, 34, 44, 40, 6),
+    ]
+    fallen = [(20, 0, 24, 4, 3), (24, 44, 28, 48, 3)]
+    moss = [(12, 40, 16, 44, 7, 8), (32, 4, 36, 8, 7, 8)]
+    return _old_foundation(pal, walls, fallen, moss)
+
+
+def p_v3_old_foundation_c(pal):
+    walls = [
+        # NW, NE, SE corner stubs (SW collapsed)
+        (4, 32, 8, 44, 8), (8, 40, 20, 44, 7),
+        (32, 40, 44, 44, 6), (40, 30, 44, 40, 7),
+        (40, 4, 44, 18, 8), (28, 4, 40, 8, 7),
+    ]
+    fallen = [(0, 2, 4, 6, 3), (6, 0, 10, 4, 3), (44, 22, 48, 26, 2)]
+    moss = [(4, 40, 8, 44, 7, 8), (40, 4, 44, 8, 7, 8)]
+    return _old_foundation(pal, walls, fallen, moss)
+
+
+def p_v3_rock_ridge(pal):
+    """Single raised rock shelf: stepped sides, flat 36x36 top at z=22 for the tower, moss patches on two corners."""
+    v = Volume(48, 48, 22)
+    for (x0, y0, x1, y1, z1) in (
+        (0, 4, 48, 44, 7),
+        (4, 0, 44, 48, 7),
+        (2, 2, 46, 46, 11),
+        (3, 5, 45, 43, 16),
+        (5, 3, 43, 45, 16),
+        (6, 6, 42, 42, 22),
+    ):
+        v.fill_box(x0, y0, 0, x1, y1, z1, pal["rock_dark"])
+    _paint_rock_tops(v, pal)
+    # Moss patches on two opposite corners (NW & SE), flush with the flat 36x36 top and stepping onto the upper ledges
+    v.fill_box(6, 35, 20, 13, 42, 22, pal["moss"])
+    v.fill_box(3, 38, 14, 6, 43, 16, pal["moss"])
+    v.fill_box(35, 6, 20, 42, 13, 22, pal["moss"])
+    v.fill_box(42, 5, 14, 45, 10, 16, pal["moss"])
+    return v.v
+
+
+def _gate_posts(v, pal):
+    """Shared barricade post pair (y=2..10 and y=22..30, x=4..12, height 26) with dark iron collar bands."""
+    for y0 in (2, 22):
+        v.fill_box(2, y0 - 2, 0, 14, y0 + 10, 4, pal["wood_dark"])
+        v.fill_box(4, y0, 4, 12, y0 + 8, 25, pal["wood"])
+        v.fill_box(4, y0, 25, 12, y0 + 8, 26, pal["wood_light"])
+        v.fill_box(3, y0 - 1, 7, 13, y0 + 9, 10, pal["cave_dark"])
+        v.fill_box(3, y0 - 1, 19, 13, y0 + 9, 22, pal["cave_dark"])
+    # Pivot axle between the two posts
+    v.fill_box(6, 10, 13, 10, 22, 17, pal["wood_dark"])
+
+
+def p_v3_gate_open(pal):
+    """Wooden barricade post pair with the beam raised upright between the posts."""
+    v = Volume(16, 32, 26)
+    _gate_posts(v, pal)
+    v.fill_box(5, 13, 4, 11, 19, 12, pal["wood_dark"])      # counterweight tail below pivot
+    v.fill_box(4, 12, 12, 12, 20, 17, pal["cave_dark"])     # iron hinge block
+    v.fill_box(5, 13, 17, 11, 19, 25, pal["wood"])          # upright barricade beam
+    v.fill_box(5, 13, 25, 11, 19, 26, pal["wood_light"])
+    return v.v
+
+
+def p_v3_gate_closed(pal):
+    """Wooden barricade post pair with the beam lying across +X (reaches 25 vox over the adjacent road tile)."""
+    v = Volume(48, 32, 26)
+    _gate_posts(v, pal)
+    v.fill_box(0, 12, 11, 4, 20, 19, pal["wood_dark"])      # counterweight behind posts
+    v.fill_box(4, 12, 12, 12, 20, 18, pal["cave_dark"])     # iron hinge block
+    v.fill_box(12, 13, 12, 44, 19, 17, pal["wood"])         # horizontal barricade beam across road
+    v.fill_box(12, 13, 17, 44, 19, 18, pal["wood_light"])
+    v.fill_box(44, 12, 12, 48, 20, 18, pal["cave_dark"])    # iron end block
+    return v.v
+
+
+def p_v3_current_stone(pal):
+    """Split standing stone (two halves, 6-vox gap) in grey, electric-yellow blocks lining inner split faces."""
+    v = Volume(34, 24, 28)
+    v.fill_box(0, 0, 0, 34, 24, 3, pal["stone_dark"])
+    v.fill_box(0, 0, 3, 34, 24, 4, pal["stone"])
+    # Left half (x=2..14) and symmetric right half (x=20..32) -> exact 6-vox gap at x=14..20
+    for (x0, x1, tx0, tx1, cx0, cx1) in (
+        (2, 14, 4, 14, 6, 14),
+        (20, 32, 20, 30, 20, 28),
+    ):
+        v.fill_box(x0, 4, 4, x1, 20, 18, pal["stone"])
+        v.fill_box(tx0, 5, 18, tx1, 19, 25, pal["stone"])
+        v.fill_box(cx0, 6, 25, cx1, 18, 28, pal["stone_light"])
+    # Electric-yellow blocks lining the inner faces (x=11..14 and x=20..23) + plinth glow line
+    for (z0, z1) in ((6, 11), (13, 18), (20, 25)):
+        v.fill_box(11, 7, z0, 14, 17, z1, pal["petal_yellow"])
+        v.fill_box(20, 7, z0, 23, 17, z1, pal["petal_yellow"])
+    v.fill_box(15, 9, 3, 19, 15, 4, pal["petal_yellow"])
+    return v.v
+
+
+def p_v3_crystal_ridge_a(pal):
+    """Jagged rock mass with 2 embedded light-violet crystal blocks (variant A)."""
+    v = Volume(44, 44, 30)
+    for (x0, y0, x1, y1, z1) in (
+        (2, 3, 42, 41, 9),
+        (6, 7, 36, 35, 16),
+        (10, 12, 26, 28, 25),
+        (24, 4, 40, 20, 14),
+        (4, 24, 18, 38, 13),
+    ):
+        v.fill_box(x0, y0, 0, x1, y1, z1, pal["rock_dark"])
+    _paint_rock_tops(v, pal)
+    # 2 bold embedded light-violet crystal blocks jutting clearly above/out of the rock flanks
+    v.fill_box(22, 16, 10, 31, 25, 30, pal["altar_purple"])
+    v.fill_box(6, 8, 6, 15, 17, 22, pal["altar_purple"])
+    return v.v
+
+
+def p_v3_crystal_ridge_b(pal):
+    """Jagged rock mass with 2 embedded light-violet crystal blocks (variant B)."""
+    v = Volume(42, 42, 30)
+    for (x0, y0, x1, y1, z1) in (
+        (2, 2, 40, 38, 9),
+        (4, 8, 24, 32, 16),
+        (14, 14, 34, 32, 23),
+        (24, 4, 38, 20, 14),
+    ):
+        v.fill_box(x0, y0, 0, x1, y1, z1, pal["rock_dark"])
+    _paint_rock_tops(v, pal)
+    # 2 bold embedded light-violet crystal blocks jutting cleanly from crest and flank
+    v.fill_box(18, 18, 14, 27, 27, 30, pal["altar_purple"])
+    v.fill_box(6, 20, 8, 15, 29, 24, pal["altar_purple"])
+    return v.v
+
+
+PROPS += [
+    _p("v3_raft_base", p_v3_raft_base, "Run v3: tower raft base on river water cells"),
+    _p("v3_raft_foam", p_v3_raft_foam, "Run v3: view-only water foam ring around raft base"),
+    _p("v3_rune_spring", p_v3_rune_spring, "Run v3 map element: rune spring (1 tile)"),
+    _p("v3_mana_crystal", p_v3_mana_crystal, "Run v3 map element: mana crystal cluster (1 tile)"),
+    _p("v3_old_foundation_a", p_v3_old_foundation_a, "Run v3 map element: old foundation tile A (buildable)"),
+    _p("v3_old_foundation_b", p_v3_old_foundation_b, "Run v3 map element: old foundation tile B (buildable)"),
+    _p("v3_old_foundation_c", p_v3_old_foundation_c, "Run v3 map element: old foundation tile C (buildable)"),
+    _p("v3_rock_ridge", p_v3_rock_ridge, "Run v3 map element: raised rock shelf (buildable)"),
+    _p("v3_gate_open", p_v3_gate_open, "Run v3 map element: wooden barricade gate beside road (open)"),
+    _p("v3_gate_closed", p_v3_gate_closed, "Run v3 map element: wooden barricade gate beside road (closed)"),
+    _p("v3_current_stone", p_v3_current_stone, "Run v3 map element: split standing stone (1 tile)"),
+    _p("v3_crystal_ridge_a", p_v3_crystal_ridge_a, "Run v3 terrain: jagged crystal ridge tile A"),
+    _p("v3_crystal_ridge_b", p_v3_crystal_ridge_b, "Run v3 terrain: jagged crystal ridge tile B"),
+]
+
 def validate_prop(vol, pal_idx, problems, errors):
     for p in problems:
         errors.append(f"parse: {p}")

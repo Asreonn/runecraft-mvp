@@ -1,0 +1,286 @@
+{
+  "id": "component.chip.drag",
+  "kind": "component",
+  "version": "1.0.0",
+  "size": {
+    "w": {"$calc": ["+", {"$calc": ["+", "@batch_c.drag.art_left", "@batch_c.drag.chip_x"]}, "$param.chip_w"]},
+    "h": {"$calc": ["+", {"$calc": ["+", "@batch_c.drag.art_top", "@batch_c.drag.chip_y"]}, "@batch_c.drag.chip_h"]},
+    "min": [
+      {"$calc": ["+", {"$calc": ["+", "@batch_c.drag.art_left", "@batch_c.drag.chip_x"]}, "$param.chip_w"]},
+      {"$calc": ["+", {"$calc": ["+", "@batch_c.drag.art_top", "@batch_c.drag.chip_y"]}, "@batch_c.drag.chip_h"]}
+    ],
+    "max": [
+      {"$calc": ["+", {"$calc": ["+", "@batch_c.drag.art_left", "@batch_c.drag.chip_x"]}, "$param.chip_w"]},
+      {"$calc": ["+", {"$calc": ["+", "@batch_c.drag.art_top", "@batch_c.drag.chip_y"]}, "@batch_c.drag.chip_h"]}
+    ]
+  },
+  "params": {
+    "chip_w": {"type": "number", "default": "@batch_c.drag.combine_w"},
+    "combine": {"type": "boolean", "default": true},
+    "label": {"type": "string", "default": "Combine"},
+    "grade_label": {"type": "string", "default": "G3"},
+    "family": {"type": "string", "default": "fire"},
+    "grade": {"type": "integer", "default": 2}
+  },
+  "layers": [
+    {
+      "type": "rect",
+      "x": {
+        "$calc": [
+          "+",
+          {"$calc": ["-", "@batch_c.drag.art_left", {"$calc": ["/", "@batch_c.drag.render", 2]}]},
+          "@batch_c.drag.shadow_x"
+        ]
+      },
+      "y": {
+        "$calc": [
+          "+",
+          {"$calc": ["-", "@batch_c.drag.art_top", {"$calc": ["/", "@batch_c.drag.render", 2]}]},
+          "@batch_c.drag.shadow_y"
+        ]
+      },
+      "w": "@batch_c.drag.render",
+      "h": "@batch_c.drag.render",
+      "fill": "@craft.geometry.black",
+      "corner": {"chamfer": "@batch_c.drag.corner"},
+      "opacity": "@batch_c.shared.hard_shadow_alpha"
+    },
+    {
+      "type": "circle",
+      "cx": "@batch_c.drag.art_left",
+      "cy": "@batch_c.drag.art_top",
+      "r": "@batch_c.drag.light_radius",
+      "fill": {
+        "type": "radial",
+        "stops": [
+          {
+            "position": 0,
+            "color": {
+              "$at": [
+                {
+                  "blood": "@color.element.blood",
+                  "electric": "@color.element.electric",
+                  "fire": "@color.element.fire",
+                  "golem": "@color.element.golem",
+                  "hive": "@color.element.hive",
+                  "ice": "@color.element.ice",
+                  "light": "@color.element.light",
+                  "lightning": "@color.element.lightning",
+                  "mana": "@color.element.mana",
+                  "meteor": "@color.element.meteor",
+                  "poison": "@color.element.poison",
+                  "stone": "@color.element.stone",
+                  "volcano": "@color.element.volcano",
+                  "water": "@color.element.water",
+                  "wind": "@color.element.wind"
+                },
+                "$param.family"
+              ]
+            },
+            "opacity": "@batch_c.drag.light_alpha"
+          },
+          {
+            "position": "@batch_c.drag.mid_position",
+            "color": {
+              "$at": [
+                {
+                  "blood": "@color.element.blood",
+                  "electric": "@color.element.electric",
+                  "fire": "@color.element.fire",
+                  "golem": "@color.element.golem",
+                  "hive": "@color.element.hive",
+                  "ice": "@color.element.ice",
+                  "light": "@color.element.light",
+                  "lightning": "@color.element.lightning",
+                  "mana": "@color.element.mana",
+                  "meteor": "@color.element.meteor",
+                  "poison": "@color.element.poison",
+                  "stone": "@color.element.stone",
+                  "volcano": "@color.element.volcano",
+                  "water": "@color.element.water",
+                  "wind": "@color.element.wind"
+                },
+                "$param.family"
+              ]
+            },
+            "opacity": "@batch_c.drag.mid_alpha"
+          },
+          {
+            "position": 1,
+            "color": {
+              "$at": [
+                {
+                  "blood": "@color.element.blood",
+                  "electric": "@color.element.electric",
+                  "fire": "@color.element.fire",
+                  "golem": "@color.element.golem",
+                  "hive": "@color.element.hive",
+                  "ice": "@color.element.ice",
+                  "light": "@color.element.light",
+                  "lightning": "@color.element.lightning",
+                  "mana": "@color.element.mana",
+                  "meteor": "@color.element.meteor",
+                  "poison": "@color.element.poison",
+                  "stone": "@color.element.stone",
+                  "volcano": "@color.element.volcano",
+                  "water": "@color.element.water",
+                  "wind": "@color.element.wind"
+                },
+                "$param.family"
+              ]
+            },
+            "opacity": 0
+          }
+        ]
+      },
+      "blend": "screen"
+    },
+    {
+      "type": "image",
+      "src": {"$concat": ["assets/ui/rune_", "$param.family", "_g", "$param.grade", ".png"]},
+      "x": {"$calc": ["-", "@batch_c.drag.art_left", {"$calc": ["/", "@batch_c.drag.render", 2]}]},
+      "y": {
+        "$calc": [
+          "-",
+          {"$calc": ["-", "@batch_c.drag.art_top", "@batch_c.drag.rune_lift"]},
+          {"$calc": ["/", "@batch_c.drag.render", 2]}
+        ]
+      },
+      "w": "@batch_c.drag.render",
+      "h": "@batch_c.drag.render",
+      "postprocess": "rune"
+    },
+    {
+      "ref": "decoration.beads.grade",
+      "params": {"w": "@batch_c.drag.beads", "h": "@batch_c.drag.beads", "count": "$param.grade"},
+      "transform": {
+        "translate": [
+          {"$calc": ["-", "@batch_c.drag.art_left", {"$calc": ["/", "@batch_c.drag.beads", 2]}]},
+          {
+            "$calc": [
+              "-",
+              {"$calc": ["-", "@batch_c.drag.art_top", "@batch_c.drag.rune_lift"]},
+              {"$calc": ["/", "@batch_c.drag.beads", 2]}
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "rect",
+      "x": {"$calc": ["+", "@batch_c.drag.art_left", "@batch_c.drag.chip_x"]},
+      "y": {"$calc": ["+", "@batch_c.drag.art_top", "@batch_c.drag.chip_y"]},
+      "w": "$param.chip_w",
+      "h": "@batch_c.drag.chip_h",
+      "fill": "@batch_c.palette.alpha_scrim",
+      "corner": {"chamfer": "@batch_c.drag.chip_corner"},
+      "stroke": {
+        "color": {"$if": ["$param.combine", "@batch_c.palette.gold_300", "@batch_c.palette.rune_cyan"]},
+        "width": "@batch_c.shared.outline_medium"
+      }
+    },
+    {
+      "type": "text",
+      "text": "$param.label",
+      "x": {
+        "$calc": ["+", {"$calc": ["+", "@batch_c.drag.art_left", "@batch_c.drag.chip_x"]}, "@batch_c.drag.text_pad"]
+      },
+      "y": {
+        "$calc": ["+", {"$calc": ["+", "@batch_c.drag.art_top", "@batch_c.drag.chip_y"]}, "@batch_c.drag.text_baseline"]
+      },
+      "typography": "@batch_c.type.drag_label",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start",
+      "visible": "$param.combine"
+    },
+    {
+      "ref": "icon.sigil.arrow",
+      "params": {"scale": "@batch_c.drag.arrow_scale", "color": "@batch_c.palette.bone_100", "engraved": false},
+      "transform": {
+        "translate": [
+          {
+            "$calc": [
+              "-",
+              {
+                "$calc": ["+", {"$calc": ["+", "@batch_c.drag.art_left", "@batch_c.drag.chip_x"]}, "@batch_c.drag.arrow_x"]
+              },
+              {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}
+            ]
+          },
+          {
+            "$calc": [
+              "-",
+              {
+                "$calc": [
+                  "+",
+                  {"$calc": ["+", "@batch_c.drag.art_top", "@batch_c.drag.chip_y"]},
+                  {"$calc": ["/", "@batch_c.drag.chip_h", 2]}
+                ]
+              },
+              {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}
+            ]
+          }
+        ]
+      },
+      "visible": "$param.combine"
+    },
+    {
+      "type": "text",
+      "text": "$param.grade_label",
+      "x": {
+        "$calc": [
+          "-",
+          {"$calc": ["+", {"$calc": ["+", "@batch_c.drag.art_left", "@batch_c.drag.chip_x"]}, "$param.chip_w"]},
+          "@batch_c.drag.text_pad"
+        ]
+      },
+      "y": {
+        "$calc": ["+", {"$calc": ["+", "@batch_c.drag.art_top", "@batch_c.drag.chip_y"]}, "@batch_c.drag.text_baseline"]
+      },
+      "typography": "@batch_c.type.drag_grade",
+      "fill": "@batch_c.palette.gold_200",
+      "align": "end",
+      "visible": "$param.combine"
+    },
+    {
+      "type": "text",
+      "text": "$param.label",
+      "x": {
+        "$calc": [
+          "+",
+          {"$calc": ["+", "@batch_c.drag.art_left", "@batch_c.drag.chip_x"]},
+          {"$calc": ["/", "$param.chip_w", 2]}
+        ]
+      },
+      "y": {
+        "$calc": ["+", {"$calc": ["+", "@batch_c.drag.art_top", "@batch_c.drag.chip_y"]}, "@batch_c.drag.text_baseline"]
+      },
+      "typography": "@batch_c.type.drag_label",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "middle",
+      "visible": {"$eq": ["$param.combine", false]}
+    }
+  ],
+  "states": {
+    "combine": {},
+    "socket": {
+      "params": {
+        "combine": {"default": false, "type": "boolean"},
+        "chip_w": {"default": "@batch_c.drag.socket_w", "type": "number"},
+        "label": {"default": "Socket", "type": "string"}
+      }
+    }
+  },
+  "stretch": {"mode": "layout"},
+  "layout": {
+    "resize": "fixed",
+    "adaptation": ["reallocate", "relayout", "reflow", "compact", "scroll", "bounded_scale"],
+    "minimum_scale": "@batch_c.shared.minimum_scale",
+    "preview_bleed": [
+      "@batch_c.shared.glow_bleed",
+      "@batch_c.shared.glow_bleed",
+      "@batch_c.shared.glow_bleed",
+      "@batch_c.shared.glow_bleed"
+    ]
+  }
+}

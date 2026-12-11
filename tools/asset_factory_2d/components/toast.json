@@ -1,0 +1,87 @@
+{
+  "id": "component.toast",
+  "kind": "component",
+  "version": "1.0.0",
+  "size": {
+    "w": "@batch_c.toast.width",
+    "h": "@batch_c.toast.height",
+    "min": ["@batch_c.toast.width", "@batch_c.toast.height"],
+    "max": ["@batch_c.toast.width", "@batch_c.toast.height"]
+  },
+  "params": {
+    "amount": {"type": "string", "default": "+800"},
+    "message": {"type": "string", "default": "mana from the Sacred Rune Stone"},
+    "amount_width": {"type": "number", "default": {"$text_width": [{"$concat": ["$param.amount", " "]}, "@batch_c.type.number"]}},
+    "icon": {"type": "string", "default": "assets/ui/rune/resource__icon__mana.png"}
+  },
+  "layers": [
+    {
+      "type": "rect",
+      "x": 0,
+      "y": {"$calc": ["+", 0, "@batch_c.shared.shadow_small"]},
+      "w": "@batch_c.toast.width",
+      "h": "@batch_c.toast.height",
+      "fill": "@batch_c.paint.shadow_heavy",
+      "corner": {"chamfer": "@batch_c.toast.corner"},
+      "blur": "@batch_c.shared.soft_blur"
+    },
+    {
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": "@batch_c.toast.width",
+      "h": "@batch_c.toast.height",
+      "fill": "@batch_c.palette.alpha_scrim",
+      "corner": {"chamfer": "@batch_c.toast.corner"},
+      "stroke": {"color": "@batch_c.paint.stone_500_66", "width": "@batch_c.shared.outline_thin"}
+    },
+    {
+      "type": "rect",
+      "x": 1,
+      "y": "@batch_c.toast.edge_y",
+      "w": "@batch_c.toast.edge_width",
+      "h": {"$calc": ["-", "@batch_c.toast.height", {"$calc": ["*", 2, "@batch_c.toast.edge_y"]}]},
+      "fill": "@batch_c.palette.rune_cyan",
+      "glow": {"blur": "@craft.geometry.glyph_glow"}
+    },
+    {
+      "type": "image",
+      "src": "$param.icon",
+      "x": "@batch_c.toast.icon_x",
+      "y": "@batch_c.toast.icon_y",
+      "w": "@batch_c.toast.icon_size",
+      "h": "@batch_c.toast.icon_size"
+    },
+    {
+      "type": "text",
+      "text": "$param.amount",
+      "x": "@batch_c.toast.text_x",
+      "y": "@batch_c.toast.baseline",
+      "typography": "@batch_c.type.number",
+      "fill": "@color.text.mana",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "$param.message",
+      "x": {"$calc": ["+", "@batch_c.toast.text_x", "$param.amount_width"]},
+      "y": "@batch_c.toast.baseline",
+      "typography": "@batch_c.type.message",
+      "fill": "@color.text.primary",
+      "align": "start"
+    }
+  ],
+  "states": {"default": {}},
+  "stretch": {"mode": "layout"},
+  "layout": {
+    "resize": "fixed",
+    "adaptation": ["reallocate", "relayout", "reflow", "compact", "scroll", "bounded_scale"],
+    "minimum_scale": "@batch_c.shared.minimum_scale",
+    "preview_bleed": [
+      "@batch_c.shared.glow_bleed",
+      "@batch_c.shared.glow_bleed",
+      "@batch_c.shared.glow_bleed",
+      "@batch_c.shared.glow_bleed"
+    ]
+  }
+}

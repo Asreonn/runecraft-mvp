@@ -1,0 +1,137 @@
+{
+  "id": "component.button.craft",
+  "kind": "component",
+  "version": "1.0.0",
+  "size": {"w": "$param.w", "h": "$param.h", "min": ["$param.w", "$param.h"], "max": ["$param.w", "$param.h"]},
+  "stretch": {"mode": "layout"},
+  "layout": {
+    "resize": "reflow",
+    "adaptation": ["reallocate", "relayout", "reflow", "compact", "scroll", "bounded_scale"],
+    "minimum_scale": 0.85,
+    "preview_bleed": [
+      "@craft.geometry.button_bleed",
+      "@craft.geometry.button_bleed",
+      "@craft.geometry.button_bleed",
+      "@craft.geometry.button_bleed"
+    ]
+  },
+  "params": {
+    "w": {"type": "number", "default": "@craft.geometry.button_w"},
+    "h": {"type": "number", "default": "@craft.geometry.button_h"},
+    "label": {"type": "string", "default": "Craft"},
+    "cost": {"type": "string", "default": "1 730"},
+    "disabled": {"type": "boolean", "default": false},
+    "pressed": {"type": "boolean", "default": false},
+    "hover": {"type": "boolean", "default": false},
+    "glow": {"type": "number", "default": 0}
+  },
+  "layers": [
+    {
+      "type": "rect",
+      "x": 0,
+      "y": "@craft.geometry.button_shadow_drop",
+      "w": "$param.w",
+      "h": "$param.h",
+      "corner": {"chamfer": "@craft.geometry.button_corner"},
+      "fill": "@craft.geometry.black",
+      "opacity": "@craft.geometry.button_shadow_alpha",
+      "visible": {"$eq": ["$param.pressed", false]}
+    },
+    {
+      "type": "group",
+      "layers": [
+        {
+          "ref": "primitive.material.goldmetal",
+          "variant": {"surface": "orbit"},
+          "params": {
+            "w": "$param.w",
+            "h": "$param.h",
+            "corner": "@craft.geometry.button_corner",
+            "disabled": "$param.disabled",
+            "shade": {"$if": ["$param.pressed", "@craft.geometry.button_pressed_alpha", 0]},
+            "shine": {"$if": ["$param.hover", "@craft.geometry.button_hover_alpha", 0]}
+          }
+        },
+        {
+          "type": "text",
+          "text": "$param.label",
+          "x": "@craft.geometry.button_label_x",
+          "y": {"$calc": ["+", {"$calc": ["/", "$param.h", 2]}, "@craft.geometry.button_baseline"]},
+          "typography": "@craft.geometry.craft_action",
+          "fill": "@material.lightstone.text",
+          "align": "start"
+        },
+        {
+          "type": "rect",
+          "x": {"$calc": ["-", "$param.w", "@craft.geometry.button_well_w", "@craft.geometry.button_well_end"]},
+          "y": "@craft.geometry.button_well_y",
+          "w": "@craft.geometry.button_well_w",
+          "h": {"$calc": ["-", "$param.h", {"$calc": ["*", "@craft.geometry.button_well_y", 2]}]},
+          "corner": {"chamfer": "@craft.geometry.button_well_corner"},
+          "fill": "@craft.altar.basin",
+          "stroke": {"color": "@material.goldmetal.inlay", "width": "@craft.geometry.button_well_edge"}
+        },
+        {
+          "type": "image",
+          "src": "assets/ui/rune/resource__icon__mana.png",
+          "x": {
+            "$calc": [
+              "+",
+              {
+                "$calc": ["-", "$param.w", "@craft.geometry.button_well_w", "@craft.geometry.button_well_end"]
+              },
+              6
+            ]
+          },
+          "y": {"$calc": ["/", {"$calc": ["-", "$param.h", "@craft.geometry.button_well_icon"]}, 2]},
+          "w": "@craft.geometry.button_well_icon",
+          "h": "@craft.geometry.button_well_icon"
+        },
+        {
+          "type": "text",
+          "text": "$param.cost",
+          "x": {
+            "$calc": [
+              "-",
+              {
+                "$calc": [
+                  "+",
+                  {
+                    "$calc": ["-", "$param.w", "@craft.geometry.button_well_w", "@craft.geometry.button_well_end"]
+                  },
+                  "@craft.geometry.button_well_w"
+                ]
+              },
+              "@craft.geometry.button_cost_end"
+            ]
+          },
+          "y": {"$calc": ["+", {"$calc": ["/", "$param.h", 2]}, "@craft.geometry.button_baseline"]},
+          "typography": "@craft.geometry.craft_cost",
+          "fill": "@color.text.mana",
+          "align": "end"
+        }
+      ],
+      "transform": {"translate": [0, {"$if": ["$param.pressed", "@craft.geometry.button_pressed_y", 0]}]},
+      "opacity": {"$if": ["$param.disabled", "@craft.geometry.button_disabled_alpha", 1]}
+    },
+    {
+      "type": "rect",
+      "x": {"$calc": ["-", 0, "@craft.geometry.button_glow_out"]},
+      "y": {"$calc": ["-", 0, "@craft.geometry.button_glow_out"]},
+      "w": {"$calc": ["+", "$param.w", {"$calc": ["*", 2, "@craft.geometry.button_glow_out"]}]},
+      "h": {"$calc": ["+", "$param.h", {"$calc": ["*", 2, "@craft.geometry.button_glow_out"]}]},
+      "corner": {"chamfer": "@craft.geometry.button_glow_corner"},
+      "fill": "none",
+      "stroke": {"color": "@craft.geometry.gold", "width": "@craft.geometry.button_glow_width"},
+      "opacity": "$param.glow",
+      "glow": {"blur": "@craft.geometry.glyph_glow"}
+    }
+  ],
+  "states": {
+    "default": {},
+    "hover": {"params": {"hover": {"default": true, "type": "boolean"}}},
+    "pressed": {"params": {"pressed": {"default": true, "type": "boolean"}}},
+    "disabled": {"params": {"disabled": {"default": true, "type": "boolean"}}},
+    "glow": {"params": {"glow": {"default": 1, "type": "number"}}}
+  }
+}

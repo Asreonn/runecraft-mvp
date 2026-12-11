@@ -1,0 +1,77 @@
+{
+  "id": "icon.ui.mana",
+  "kind": "icon",
+  "version": "1.0.0",
+  "size": {
+    "w": "@craft.geometry.sigil_canvas",
+    "h": "@craft.geometry.sigil_canvas"
+  },
+  "params": {
+    "tone": {
+      "type": "string",
+      "default": "ink"
+    },
+    "color": {
+      "type": "color",
+      "default": {
+        "$at": [
+          {
+            "family": "@batch_c.palette.ink_800",
+            "gold": "@batch_c.palette.gold_200",
+            "ink": "@batch_c.palette.ink_800"
+          },
+          "$param.tone"
+        ]
+      }
+    },
+    "scale": {
+      "type": "number",
+      "default": 1
+    }
+  },
+  "layers": [
+    {
+      "type": "group",
+      "layers": [
+        {
+          "type": "path",
+          "d": "M0 -9 L6 -2 L0 9 L-6 -2 Z M0 -9 V9 M-6 -2 H6",
+          "fill": "none",
+          "transform": {
+            "scale": "$param.scale"
+          },
+          "stroke": {
+            "color": "$param.color",
+            "width": {
+              "$calc": [
+                "/",
+                "@craft.geometry.sigil_width",
+                "$param.scale"
+              ]
+            },
+            "join": "round",
+            "cap": "round"
+          }
+        }
+      ],
+      "transform": {
+        "translate": [
+          {
+            "$calc": [
+              "/",
+              "@craft.geometry.sigil_canvas",
+              2
+            ]
+          },
+          {
+            "$calc": [
+              "/",
+              "@craft.geometry.sigil_canvas",
+              2
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

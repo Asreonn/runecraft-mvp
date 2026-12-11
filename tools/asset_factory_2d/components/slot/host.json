@@ -1,0 +1,77 @@
+{
+  "id": "component.slot.host",
+  "kind": "component",
+  "version": "1.0.0",
+  "size": {
+    "w": "@craft.slot.host",
+    "h": "@craft.slot.host",
+    "min": ["@craft.slot.host", "@craft.slot.host"],
+    "max": ["@craft.slot.host", "@craft.slot.host"]
+  },
+  "stretch": {"mode": "layout"},
+  "layout": {
+    "resize": "fixed",
+    "adaptation": ["reallocate", "relayout", "reflow", "compact", "scroll", "bounded_scale"],
+    "minimum_scale": 0.85,
+    "preview_bleed": [
+      "@craft.geometry.slot_bleed",
+      "@craft.geometry.slot_bleed",
+      "@craft.geometry.slot_bleed",
+      "@craft.geometry.slot_bleed"
+    ]
+  },
+  "params": {
+    "host_family": {"type": "string", "default": "fire"},
+    "grade": {"type": "integer", "default": 3},
+    "breath": {"type": "number", "default": "@craft.geometry.host_breath"},
+    "charge": {"type": "number", "default": "@craft.geometry.host_ring_alpha"}
+  },
+  "layers": [
+    {
+      "ref": "component.slot.craft_socket",
+      "params": {
+        "family": "$param.host_family",
+        "grade": "$param.grade",
+        "size": "@craft.slot.host",
+        "ring_alpha": "@craft.geometry.host_ring_alpha",
+        "ring": true,
+        "render": true
+      }
+    }
+  ],
+  "states": {
+    "empty": {
+      "layers": [
+        {
+          "ref": "component.slot.craft_socket",
+          "params": {
+            "family": "$param.host_family",
+            "grade": "$param.grade",
+            "size": "@craft.slot.host",
+            "ring_alpha": "@craft.geometry.host_ring_alpha",
+            "dashed": true,
+            "beads": false,
+            "dash_alpha": "$param.breath",
+            "dash_on": "@craft.geometry.host_dash_on"
+          }
+        }
+      ]
+    },
+    "filled": {},
+    "charged": {
+      "layers": [
+        {
+          "ref": "component.slot.craft_socket",
+          "params": {
+            "family": "$param.host_family",
+            "grade": "$param.grade",
+            "size": "@craft.slot.host",
+            "ring_alpha": "$param.charge",
+            "ring": true,
+            "render": true
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,224 @@
+{
+ "id": "component.lintel.stone",
+ "kind": "component",
+ "version": "1.0.0",
+ "params": {
+  "w": {
+   "type": "number",
+   "default": 368
+  },
+  "h": {
+   "type": "number",
+   "default": 54
+  },
+  "title": {
+   "type": "string",
+   "default": "Sacred Rune Stone"
+  },
+  "title_size": {
+   "type": "number",
+   "default": "@font.size.32"
+  }
+ },
+ "size": {
+  "w": "$param.w",
+  "h": "$param.h",
+  "min": [
+   32,
+   24
+  ],
+  "max": [
+   4096,
+   4096
+  ]
+ },
+ "layers": [
+  {
+   "ref": "primitive.material.lightstone",
+   "params": {
+    "w": "$param.w",
+    "h": "$param.h",
+    "corner": "@lintel.corner"
+   },
+   "shadow": "@elevation.panel"
+  },
+  {
+   "type": "text",
+   "text": "$param.title",
+   "x": {
+    "$calc": [
+     "/",
+     "$param.w",
+     2
+    ]
+   },
+   "y": {
+    "$calc": [
+     "+",
+     {
+      "$calc": [
+       "/",
+       "$param.h",
+       2
+      ]
+     },
+     11
+    ]
+   },
+   "typography": "@type.lintel",
+   "fill": "@lintel.text",
+   "align": "center",
+   "content": true,
+   "size": "$param.title_size"
+  }
+ ],
+ "layout": {
+  "resize": "reflow",
+  "adaptation": [
+   "reallocate",
+   "relayout",
+   "reflow",
+   "compact",
+   "scroll",
+   "bounded_scale"
+  ],
+  "minimum_scale": 0.85
+ },
+ "stretch": {
+  "mode": "nine_slice",
+  "margins": [
+   16,
+   16,
+   16,
+   16
+  ],
+  "content_margins": [
+   16,
+   16,
+   16,
+   16
+  ],
+  "center": "tile",
+  "edges": "tile"
+ },
+ "states": {
+  "default": {}
+ },
+ "exceptions": [
+  {
+   "rule": "R_LAYER",
+   "path": "/params/title_size/default",
+   "reason": "Canonical lintel uses shared title size token."
+  }
+ ],
+ "variants": {
+  "surface": {
+   "default": {},
+   "reference_e": {
+    "params": {
+     "w": {
+      "type": "number",
+      "default": {
+       "$calc": [
+        "+",
+        {
+         "$text_width": [
+          "$param.title",
+          {
+           "fontFamily": "Eczar",
+           "fontSize": "$param.title_size",
+           "fontWeight": 700,
+           "lineHeight": 1,
+           "letterSpacing": 0
+          }
+         ]
+        },
+        72
+       ]
+      }
+     },
+     "h": {
+      "type": "number",
+      "default": {
+       "$calc": [
+        "+",
+        "$param.title_size",
+        22
+       ]
+      }
+     },
+     "origin": {
+      "type": "array",
+      "default": [
+       0,
+       0
+      ]
+     }
+    },
+    "layers": [
+     {
+      "ref": "primitive.material.lightstone",
+      "params": {
+       "w": "$param.w",
+       "h": "$param.h",
+       "corner": 10,
+       "origin_x": {
+        "$calc": [
+         "+",
+         {
+          "$at": [
+           "$param.origin",
+           0
+          ]
+         },
+         0,
+         0
+        ]
+       },
+       "origin_y": {
+        "$calc": [
+         "+",
+         {
+          "$at": [
+           "$param.origin",
+           1
+          ]
+         },
+         0,
+         0
+        ]
+       },
+       "drop_shadow": true
+      },
+      "variant": {
+       "surface": "reference_c"
+      }
+     },
+     {
+      "type": "text",
+      "text": "$param.title",
+      "x": {
+       "$calc": [
+        "/",
+        "$param.w",
+        2
+       ]
+      },
+      "y": {
+       "$calc": [
+        "+",
+        "$param.title_size",
+        4
+       ]
+      },
+      "typography": "@batch_e.type.title_32",
+      "fill": "@batch_e.palette.ink_800",
+      "align": "middle",
+      "size": "$param.title_size",
+      "content": true
+     }
+    ]
+   }
+  }
+ }
+}

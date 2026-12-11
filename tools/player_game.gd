@@ -6,9 +6,9 @@ var notification_serial: int = 0
 func _parse_args(_args: PackedStringArray) -> Dictionary:
 	return {"seed": str(player_seed), "lang": player_lang}
 
-func notify(text: String) -> void:
+func notify(text: String, kind := "info") -> void:
 	notification_serial += 1
-	super.notify(text)
+	super.notify(text, kind)
 
 # The ordinary game schedules travel with call_deferred. A serving process must never
 # rebuild a world while idle (outside the shared Godot lock). Advance it at the next turn.

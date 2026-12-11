@@ -1,0 +1,3953 @@
+{
+  "panel": {
+    "main": {
+      "material": {
+        "$type": "number",
+        "$value": 1,
+        "$description": "granite + rune channel (main panels only)"
+      },
+      "corner": {
+        "$type": "dimension",
+        "$value": "{corner.panel}"
+      },
+      "padding": {
+        "$type": "dimension",
+        "$value": "{space.24}"
+      },
+      "channel": {
+        "$type": "number",
+        "$value": 1
+      }
+    },
+    "secondary": {
+      "material": {
+        "$type": "number",
+        "$value": 1,
+        "$description": "granite, no channel (tower card, inspectors)"
+      },
+      "corner": {
+        "$type": "dimension",
+        "$value": "{corner.panel}"
+      },
+      "padding": {
+        "$type": "dimension",
+        "$value": "{space.24}"
+      }
+    },
+    "modal": {
+      "corner": {
+        "$type": "dimension",
+        "$value": "{corner.panel}"
+      },
+      "keystone": {
+        "$type": "dimension",
+        "$value": "{corner.keystone}"
+      },
+      "title": {
+        "$type": "typography",
+        "$value": "{type.lintel}"
+      }
+    }
+  },
+  "plaque": {
+    "height": {
+      "$type": "dimension",
+      "$value": "{size.plaque_h}"
+    },
+    "corner": {
+      "$type": "dimension",
+      "$value": "{corner.plaque}"
+    },
+    "well": {
+      "$type": "color",
+      "$value": "{color.night.700}"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{material.lightstone.text}"
+    }
+  },
+  "lintel": {
+    "corner": {
+      "$type": "dimension",
+      "$value": "{corner.panel}"
+    },
+    "pad_x": {
+      "$type": "dimension",
+      "$value": "{space.32}"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{material.lightstone.text}"
+    }
+  },
+  "tab": {
+    "height": {
+      "$type": "dimension",
+      "$value": "50px"
+    },
+    "corner": {
+      "$type": "dimension",
+      "$value": "{corner.plaque}"
+    },
+    "active_text": {
+      "$type": "color",
+      "$value": "{material.lightstone.text}"
+    },
+    "inactive_fill": {
+      "$type": "color",
+      "$value": "{color.night.800}"
+    },
+    "inactive_text": {
+      "$type": "color",
+      "$value": "{color.text.secondary}"
+    }
+  },
+  "button": {
+    "height": {
+      "$type": "dimension",
+      "$value": "{size.button_h}"
+    },
+    "corner": {
+      "$type": "dimension",
+      "$value": "{corner.button}"
+    },
+    "primary_text": {
+      "$type": "color",
+      "$value": "{material.goldmetal.text}"
+    },
+    "secondary_text": {
+      "$type": "color",
+      "$value": "{material.lightstone.text}"
+    },
+    "danger_text": {
+      "$type": "color",
+      "$value": "{material.redstone.text}"
+    },
+    "disabled_text": {
+      "$type": "color",
+      "$value": "{color.text.disabled}"
+    }
+  },
+  "card": {
+    "choice": {
+      "corner": {
+        "$type": "dimension",
+        "$value": "{corner.card}"
+      },
+      "gem": {
+        "$type": "dimension",
+        "$value": "10px"
+      },
+      "selected": {
+        "$type": "color",
+        "$value": "{color.gold.200}"
+      }
+    }
+  },
+  "tooltip": {
+    "corner": {
+      "$type": "dimension",
+      "$value": "{corner.tooltip}"
+    },
+    "max_width": {
+      "$type": "dimension",
+      "$value": "380px"
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.20}"
+    },
+    "title": {
+      "$type": "typography",
+      "$value": "{type.card_title}"
+    },
+    "body": {
+      "$type": "typography",
+      "$value": "{type.body}"
+    },
+    "edge": {
+      "$type": "dimension",
+      "$value": "3px"
+    }
+  },
+  "slot": {
+    "rune": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{size.slot.md}"
+      },
+      "chamfer": {
+        "$type": "number",
+        "$value": "{ratio.octagon_chamfer}"
+      },
+      "render": {
+        "$type": "number",
+        "$value": "{ratio.slot_render}"
+      },
+      "fill": {
+        "$type": "color",
+        "$value": "{material.socket.fill}"
+      },
+      "inlay": {
+        "$type": "color",
+        "$value": "{material.socket.inlay}"
+      },
+      "selected": {
+        "$type": "color",
+        "$value": "{material.socket.selected}"
+      }
+    },
+    "artifact": {
+      "shape": {
+        "$type": "number",
+        "$value": "{ratio.hexagon_tip}"
+      }
+    }
+  },
+  "beads": {
+    "plate": {
+      "$type": "color",
+      "$value": "{color.ink.900}"
+    },
+    "bead": {
+      "$type": "color",
+      "$value": "{color.bone.50}"
+    },
+    "size": {
+      "$type": "dimension",
+      "$value": "8px"
+    }
+  },
+  "badge": {
+    "inset": {
+      "$type": "dimension",
+      "$value": "{space.badge_inset}"
+    },
+    "background": {
+      "$type": "color",
+      "$value": "{color.ink.900}"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{color.bone.50}"
+    }
+  },
+  "bar": {
+    "health": {
+      "$type": "color",
+      "$value": "{color.red.400}"
+    },
+    "progress": {
+      "$type": "color",
+      "$value": "{color.gold.200}"
+    },
+    "mana": {
+      "$type": "color",
+      "$value": "{color.mana.400}"
+    },
+    "track": {
+      "$type": "color",
+      "$value": "{color.surface.deep}"
+    },
+    "height": {
+      "$type": "dimension",
+      "$value": "{space.8}"
+    }
+  },
+  "craft": {
+    "$description": "Rune Table (craft tab) — the D+C 'orbit seal' altar: light-runestone lip with carved script, iron basin with an engraved seal, molten ring in the host's element colour, crucible under the host; grafts layered on outer orbit arcs. craft concept approved 29 Nov (work/f2d_directions/craft_variants.py OrbitSeal, craft_f.py)",
+    "altar": {
+      "radius": {
+        "$type": "dimension",
+        "$value": "124px"
+      },
+      "lip_inner": {
+        "$type": "dimension",
+        "$value": "106px"
+      },
+      "label_radius": {
+        "$type": "dimension",
+        "$value": "115px",
+        "$description": "ability names carved on the lip"
+      },
+      "glyph_count": {
+        "$type": "number",
+        "$value": 18
+      },
+      "glyph_scale": {
+        "$type": "number",
+        "$value": 0.5
+      },
+      "lip": {
+        "$type": "color",
+        "$value": "{material.lightstone.mid}"
+      },
+      "basin": {
+        "$type": "color",
+        "$value": "{color.night.700}"
+      },
+      "basin_deep": {
+        "$type": "color",
+        "$value": "{color.night.800}"
+      },
+      "crucible": {
+        "$type": "color",
+        "$value": "{color.stone.300}"
+      },
+      "seal_line": {
+        "$type": "dimension",
+        "$value": "1.1px"
+      },
+      "seal_groove": {
+        "$type": "dimension",
+        "$value": "1.6px",
+        "$description": "dark cut added under every seal line"
+      },
+      "seal_rest_opacity": {
+        "$type": "number",
+        "$value": 0.45
+      },
+      "seal_charged_opacity": {
+        "$type": "number",
+        "$value": 0.95
+      },
+      "molten_width": {
+        "$type": "dimension",
+        "$value": "3.4px"
+      },
+      "molten_groove": {
+        "$type": "dimension",
+        "$value": "8px"
+      },
+      "centre_y": {
+        "$type": "dimension",
+        "$value": "372px",
+        "$description": "in the 1920×1080 right panel; layers grow upward"
+      }
+    },
+    "slot": {
+      "host": {
+        "$type": "dimension",
+        "$value": "86px"
+      },
+      "ability": {
+        "$type": "dimension",
+        "$value": "56px"
+      },
+      "ability_orbit": {
+        "$type": "dimension",
+        "$value": "76px"
+      },
+      "ability_angles": {
+        "$type": "number",
+        "$value": -126,
+        "$description": "G1 angle (deg, 0 = east, clockwise); G1..G5 = -126, -54, 18, 90, 162 (unlocked grades on the upper half)"
+      },
+      "angle_step": {
+        "$type": "number",
+        "$value": 72
+      },
+      "chip": {
+        "$type": "dimension",
+        "$value": "20px",
+        "$description": "corner chip: which ability a graft feeds"
+      },
+      "chip_min": {
+        "$type": "dimension",
+        "$value": "14px"
+      }
+    },
+    "layer": {
+      "2": {
+        "radius": {
+          "$type": "dimension",
+          "$value": "160px"
+        },
+        "slot": {
+          "$type": "dimension",
+          "$value": "38px"
+        },
+        "step": {
+          "$type": "number",
+          "$value": 25,
+          "$description": "deg between sub-slots"
+        },
+        "pad": {
+          "$type": "number",
+          "$value": 12,
+          "$description": "deg the arc runs past the outer slots"
+        },
+        "channel": {
+          "$type": "dimension",
+          "$value": "3.4px"
+        }
+      },
+      "3": {
+        "radius": {
+          "$type": "dimension",
+          "$value": "206px"
+        },
+        "slot": {
+          "$type": "dimension",
+          "$value": "30px"
+        },
+        "step": {
+          "$type": "number",
+          "$value": 15
+        },
+        "pad": {
+          "$type": "number",
+          "$value": 8
+        },
+        "channel": {
+          "$type": "dimension",
+          "$value": "2.6px"
+        }
+      },
+      "channel_outline": {
+        "$type": "dimension",
+        "$value": "3.6px",
+        "$description": "ink added around every channel"
+      },
+      "label_shift": {
+        "$type": "number",
+        "$value": 24,
+        "$description": "deg a grafted ability's lip label moves so the stub never cuts it"
+      }
+    },
+    "geometry": {
+      "$description": "Exact OrbitSeal and CraftF concept measurements used by batch A.",
+      "$extensions": {
+        "runecraft": {
+          "factory_only": true
+        }
+      },
+      "disc_shadow_drop": {
+        "$type": "dimension",
+        "$value": "12px"
+      },
+      "disc_shadow_extra": {
+        "$type": "dimension",
+        "$value": "2px"
+      },
+      "disc_shadow_blur": {
+        "$type": "dimension",
+        "$value": "12px"
+      },
+      "disc_shadow_alpha": {
+        "$type": "number",
+        "$value": 0.6
+      },
+      "lip_highlight_inset": {
+        "$type": "dimension",
+        "$value": "3px"
+      },
+      "lip_highlight_width": {
+        "$type": "dimension",
+        "$value": "1.1px"
+      },
+      "lip_highlight_alpha": {
+        "$type": "number",
+        "$value": 0.8
+      },
+      "basin_rim": {
+        "$type": "dimension",
+        "$value": "4px"
+      },
+      "basin_edge": {
+        "$type": "dimension",
+        "$value": "2.5px"
+      },
+      "basin_stop": {
+        "$type": "number",
+        "$value": 0.7
+      },
+      "seal_inset": {
+        "$type": "dimension",
+        "$value": "6px"
+      },
+      "seal_inner": {
+        "$type": "dimension",
+        "$value": "62px"
+      },
+      "seal_tick_short": {
+        "$type": "dimension",
+        "$value": "5px"
+      },
+      "seal_tick_long": {
+        "$type": "dimension",
+        "$value": "8px"
+      },
+      "seal_tick_width": {
+        "$type": "dimension",
+        "$value": "0.9px"
+      },
+      "seal_ticks": {
+        "$type": "number",
+        "$value": 30
+      },
+      "seal_tick_major": {
+        "$type": "number",
+        "$value": 3
+      },
+      "molten_rest": {
+        "$type": "number",
+        "$value": 0.75
+      },
+      "molten_charged": {
+        "$type": "number",
+        "$value": 1
+      },
+      "molten_highlight": {
+        "$type": "number",
+        "$value": 0.55
+      },
+      "crucible_outer": {
+        "$type": "dimension",
+        "$value": "8px"
+      },
+      "crucible_inner": {
+        "$type": "dimension",
+        "$value": "4px"
+      },
+      "crucible_edge": {
+        "$type": "dimension",
+        "$value": "1.2px"
+      },
+      "glyph_start": {
+        "$type": "number",
+        "$value": -90
+      },
+      "glyph_angle": {
+        "$type": "number",
+        "$value": 90
+      },
+      "glyph_groove": {
+        "$type": "dimension",
+        "$value": "2.4px"
+      },
+      "glyph_inlay": {
+        "$type": "dimension",
+        "$value": "2px"
+      },
+      "glyph_glow": {
+        "$type": "dimension",
+        "$value": "3.2px"
+      },
+      "glyph_fade_near": {
+        "$type": "number",
+        "$value": 14
+      },
+      "glyph_fade_span": {
+        "$type": "number",
+        "$value": 6
+      },
+      "glyph_light_span": {
+        "$type": "number",
+        "$value": 1.5
+      },
+      "label_size": {
+        "$type": "dimension",
+        "$value": "13px"
+      },
+      "label_span": {
+        "$type": "number",
+        "$value": 50
+      },
+      "label_reverse": {
+        "$type": "number",
+        "$value": 0.25
+      },
+      "label_tracking": {
+        "$type": "dimension",
+        "$value": "0.5px"
+      },
+      "label_baseline": {
+        "$type": "dimension",
+        "$value": "4.6px"
+      },
+      "label_engrave": {
+        "$type": "dimension",
+        "$value": "1.1px"
+      },
+      "label_locked": {
+        "$type": "number",
+        "$value": 0.55
+      },
+      "sigil_canvas": {
+        "$type": "dimension",
+        "$value": "48px"
+      },
+      "sigil_groove": {
+        "$type": "dimension",
+        "$value": "4.2px"
+      },
+      "sigil_width": {
+        "$type": "dimension",
+        "$value": "2.4px"
+      },
+      "sigil_engrave": {
+        "$type": "dimension",
+        "$value": "1.2px"
+      },
+      "chip_relative": {
+        "$type": "number",
+        "$value": 0.34
+      },
+      "chip_offset": {
+        "$type": "number",
+        "$value": 0.36
+      },
+      "chip_chamfer": {
+        "$type": "number",
+        "$value": 0.3
+      },
+      "chip_stroke": {
+        "$type": "dimension",
+        "$value": "1.3px"
+      },
+      "chip_glyph_basis": {
+        "$type": "dimension",
+        "$value": "40px"
+      },
+      "channel_cap_l2": {
+        "$type": "dimension",
+        "$value": "5px"
+      },
+      "level4_radius": {
+        "$type": "dimension",
+        "$value": "250px"
+      },
+      "level4_slot": {
+        "$type": "dimension",
+        "$value": "26px"
+      },
+      "level4_step": {
+        "$type": "number",
+        "$value": 11
+      },
+      "level4_pad": {
+        "$type": "number",
+        "$value": 6
+      },
+      "channel_cap_l3": {
+        "$type": "dimension",
+        "$value": "4px"
+      },
+      "channel_cap_width": {
+        "$type": "dimension",
+        "$value": "3.2px"
+      },
+      "channel_cap_edge": {
+        "$type": "dimension",
+        "$value": "1.3px"
+      },
+      "socket_chamfer": {
+        "$type": "number",
+        "$value": "{ratio.octagon_chamfer}"
+      },
+      "socket_shadow_drop": {
+        "$type": "dimension",
+        "$value": "2px"
+      },
+      "socket_shadow_alpha": {
+        "$type": "number",
+        "$value": 0.35
+      },
+      "socket_bevel_inset": {
+        "$type": "dimension",
+        "$value": "4px"
+      },
+      "socket_bevel_corner": {
+        "$type": "dimension",
+        "$value": "1.5px"
+      },
+      "socket_bevel_width": {
+        "$type": "dimension",
+        "$value": "1.5px"
+      },
+      "socket_catch_y": {
+        "$type": "dimension",
+        "$value": "5.5px"
+      },
+      "socket_inlay_inset": {
+        "$type": "dimension",
+        "$value": "7px"
+      },
+      "socket_inlay_corner": {
+        "$type": "dimension",
+        "$value": "2.5px"
+      },
+      "socket_inlay_width": {
+        "$type": "dimension",
+        "$value": "1.5px"
+      },
+      "socket_dash_width": {
+        "$type": "dimension",
+        "$value": "1.6px"
+      },
+      "socket_dash_on": {
+        "$type": "dimension",
+        "$value": "3px"
+      },
+      "socket_dash_off": {
+        "$type": "dimension",
+        "$value": "5px"
+      },
+      "socket_drop_dash_on": {
+        "$type": "dimension",
+        "$value": "5px"
+      },
+      "socket_drop_dash_off": {
+        "$type": "dimension",
+        "$value": "4px"
+      },
+      "socket_render": {
+        "$type": "number",
+        "$value": "{ratio.slot_render}"
+      },
+      "layer_render": {
+        "$type": "number",
+        "$value": 0.9
+      },
+      "layer_sigil_scale": {
+        "$type": "number",
+        "$value": 0.72
+      },
+      "host_ring_alpha": {
+        "$type": "number",
+        "$value": 0.75
+      },
+      "ability_open_alpha": {
+        "$type": "number",
+        "$value": 0.45
+      },
+      "ability_filled_alpha": {
+        "$type": "number",
+        "$value": 0.7
+      },
+      "ability_locked_alpha": {
+        "$type": "number",
+        "$value": 0.62
+      },
+      "ability_sigil_scale": {
+        "$type": "number",
+        "$value": 1.1
+      },
+      "ability_drop_extra": {
+        "$type": "dimension",
+        "$value": "6px"
+      },
+      "drop_pulse": {
+        "$type": "number",
+        "$value": 0.5
+      },
+      "layer_open_alpha": {
+        "$type": "number",
+        "$value": 0.6
+      },
+      "layer_filled_alpha": {
+        "$type": "number",
+        "$value": 0.75
+      },
+      "inventory_ring_alpha": {
+        "$type": "number",
+        "$value": 0.55
+      },
+      "bead_min_radius": {
+        "$type": "dimension",
+        "$value": "4px"
+      },
+      "bead_ratio": {
+        "$type": "number",
+        "$value": 0.06
+      },
+      "bead_offset": {
+        "$type": "dimension",
+        "$value": "1px"
+      },
+      "bead_edge": {
+        "$type": "dimension",
+        "$value": "2px"
+      },
+      "bead_start": {
+        "$type": "number",
+        "$value": -90
+      },
+      "ring_line": {
+        "$type": "dimension",
+        "$value": "1.6px"
+      },
+      "ring_dash_on": {
+        "$type": "dimension",
+        "$value": "2px"
+      },
+      "ring_dash_off": {
+        "$type": "dimension",
+        "$value": "6px"
+      },
+      "ring_alpha": {
+        "$type": "number",
+        "$value": 0.8
+      },
+      "ring_five_radius": {
+        "$type": "dimension",
+        "$value": "66px"
+      },
+      "ring_five_start": {
+        "$type": "number",
+        "$value": -96
+      },
+      "ring_five_step": {
+        "$type": "number",
+        "$value": 48
+      },
+      "ring_angle_step": {
+        "$type": "number",
+        "$value": 56
+      },
+      "ring_chip_shadow": {
+        "$type": "dimension",
+        "$value": "3px"
+      },
+      "ring_chip_shadow_alpha": {
+        "$type": "number",
+        "$value": 0.4
+      },
+      "ring_chip_line": {
+        "$type": "dimension",
+        "$value": "1.4px"
+      },
+      "ring_sigil_scale": {
+        "$type": "number",
+        "$value": 0.82
+      },
+      "ring_label_lift": {
+        "$type": "dimension",
+        "$value": "8px"
+      },
+      "ring_label_size": {
+        "$type": "dimension",
+        "$value": "15px"
+      },
+      "ring_label_outline": {
+        "$type": "dimension",
+        "$value": "3.2px"
+      },
+      "ring_canvas": {
+        "$type": "dimension",
+        "$value": "188px"
+      },
+      "script_safe": {
+        "$type": "dimension",
+        "$value": "8px"
+      },
+      "label_canvas": {
+        "$type": "dimension",
+        "$value": "248px"
+      },
+      "tree_canvas": {
+        "$type": "dimension",
+        "$value": "444px"
+      },
+      "tree_bleed": {
+        "$type": "dimension",
+        "$value": "12px"
+      },
+      "slot_bleed": {
+        "$type": "dimension",
+        "$value": "12px"
+      },
+      "chip_bleed": {
+        "$type": "dimension",
+        "$value": "9px"
+      },
+      "sigil_default_scale": {
+        "$type": "number",
+        "$value": 1
+      },
+      "button_w": {
+        "$type": "dimension",
+        "$value": "252px"
+      },
+      "button_h": {
+        "$type": "dimension",
+        "$value": "48px"
+      },
+      "button_corner": {
+        "$type": "dimension",
+        "$value": "{button.corner}"
+      },
+      "button_shadow_drop": {
+        "$type": "dimension",
+        "$value": "4px"
+      },
+      "button_shadow_alpha": {
+        "$type": "number",
+        "$value": 0.45
+      },
+      "button_pressed_y": {
+        "$type": "dimension",
+        "$value": "2px"
+      },
+      "button_pressed_alpha": {
+        "$type": "number",
+        "$value": 0.14
+      },
+      "button_hover_alpha": {
+        "$type": "number",
+        "$value": 0.12
+      },
+      "button_disabled_alpha": {
+        "$type": "number",
+        "$value": 0.45
+      },
+      "button_label_x": {
+        "$type": "dimension",
+        "$value": "28px"
+      },
+      "button_baseline": {
+        "$type": "dimension",
+        "$value": "8px"
+      },
+      "button_label_size": {
+        "$type": "dimension",
+        "$value": "21px"
+      },
+      "button_tracking": {
+        "$type": "dimension",
+        "$value": "0.4px"
+      },
+      "button_well_w": {
+        "$type": "dimension",
+        "$value": "128px"
+      },
+      "button_well_end": {
+        "$type": "dimension",
+        "$value": "8px"
+      },
+      "button_well_y": {
+        "$type": "dimension",
+        "$value": "7px"
+      },
+      "button_well_corner": {
+        "$type": "dimension",
+        "$value": "6px"
+      },
+      "button_well_edge": {
+        "$type": "dimension",
+        "$value": "1.2px"
+      },
+      "button_well_icon": {
+        "$type": "dimension",
+        "$value": "26px"
+      },
+      "button_cost_end": {
+        "$type": "dimension",
+        "$value": "12px"
+      },
+      "button_glow_out": {
+        "$type": "dimension",
+        "$value": "3px"
+      },
+      "button_glow_corner": {
+        "$type": "dimension",
+        "$value": "10px"
+      },
+      "button_glow_width": {
+        "$type": "dimension",
+        "$value": "2.5px"
+      },
+      "button_bleed": {
+        "$type": "dimension",
+        "$value": "12px"
+      },
+      "icon_button_size": {
+        "$type": "dimension",
+        "$value": "38px"
+      },
+      "icon_button_scale": {
+        "$type": "number",
+        "$value": 0.95
+      },
+      "panel_w": {
+        "$type": "dimension",
+        "$value": "444px"
+      },
+      "panel_h": {
+        "$type": "dimension",
+        "$value": "1048px"
+      },
+      "panel_frame_top": {
+        "$type": "dimension",
+        "$value": "48px"
+      },
+      "panel_frame_h": {
+        "$type": "dimension",
+        "$value": "1000px"
+      },
+      "panel_bleed_x": {
+        "$type": "dimension",
+        "$value": "14px"
+      },
+      "panel_bleed_y": {
+        "$type": "dimension",
+        "$value": "16px"
+      },
+      "panel_inset": {
+        "$type": "dimension",
+        "$value": "26px"
+      },
+      "panel_title_y": {
+        "$type": "dimension",
+        "$value": "106px"
+      },
+      "panel_icon_lift": {
+        "$type": "dimension",
+        "$value": "30px"
+      },
+      "panel_button_y": {
+        "$type": "dimension",
+        "$value": "514px"
+      },
+      "panel_cancel_x": {
+        "$type": "dimension",
+        "$value": "266px"
+      },
+      "panel_runes_heading": {
+        "$type": "dimension",
+        "$value": "608px"
+      },
+      "panel_runes_offset": {
+        "$type": "dimension",
+        "$value": "638px"
+      },
+      "panel_capacity_well": {
+        "$type": "dimension",
+        "$value": "88px"
+      },
+      "panel_inventory_rows": {
+        "$type": "number",
+        "$value": 4
+      },
+      "panel_tower_top": {
+        "$type": "dimension",
+        "$value": "34px"
+      },
+      "panel_tower_gap": {
+        "$type": "dimension",
+        "$value": "22px"
+      },
+      "panel_tab_gap": {
+        "$type": "dimension",
+        "$value": "8px"
+      },
+      "panel_cancel_h": {
+        "$type": "dimension",
+        "$value": "44px"
+      },
+      "panel_label_count_size": {
+        "$type": "dimension",
+        "$value": "18px"
+      },
+      "panel_divider_runes": {
+        "$type": "dimension",
+        "$value": "86.171875px"
+      },
+      "panel_divider_towers": {
+        "$type": "dimension",
+        "$value": "96.265625px"
+      },
+      "panel_x": {
+        "$type": "dimension",
+        "$value": "1452px"
+      },
+      "panel_channel_head": {
+        "$type": "dimension",
+        "$value": "20px"
+      },
+      "panel_channel_tail": {
+        "$type": "dimension",
+        "$value": "34px"
+      },
+      "panel_channel_gap": {
+        "$type": "dimension",
+        "$value": "10px"
+      },
+      "panel_channel_step": {
+        "$type": "dimension",
+        "$value": "120px"
+      },
+      "panel_channel_scale": {
+        "$type": "number",
+        "$value": 0.8
+      },
+      "panel_channel_glyph": {
+        "$type": "dimension",
+        "$value": "1.8px"
+      },
+      "panel_edge_corner": {
+        "$type": "dimension",
+        "$value": "12px"
+      },
+      "panel_shadow_y": {
+        "$type": "dimension",
+        "$value": "12px"
+      },
+      "panel_tab_inactive_y": {
+        "$type": "dimension",
+        "$value": "6px"
+      },
+      "panel_tab_inner": {
+        "$type": "dimension",
+        "$value": "3px"
+      },
+      "panel_tab_inactive_size": {
+        "$type": "dimension",
+        "$value": "22px"
+      },
+      "panel_tab_inactive_baseline": {
+        "$type": "dimension",
+        "$value": "29px"
+      },
+      "panel_tab_active_y": {
+        "$type": "dimension",
+        "$value": "33px"
+      },
+      "panel_section_baseline": {
+        "$type": "dimension",
+        "$value": "25px"
+      },
+      "panel_section_rule_y": {
+        "$type": "dimension",
+        "$value": "18px"
+      },
+      "panel_section_highlight_y": {
+        "$type": "dimension",
+        "$value": "19.5px"
+      },
+      "panel_section_mark_x": {
+        "$type": "dimension",
+        "$value": "6px"
+      },
+      "panel_section_mark_scale": {
+        "$type": "number",
+        "$value": 0.6
+      },
+      "host_dash_on": {
+        "$type": "dimension",
+        "$value": "6px"
+      },
+      "host_breath": {
+        "$type": "number",
+        "$value": 0.525
+      },
+      "host_breath_min": {
+        "$type": "number",
+        "$value": 0.35
+      },
+      "host_breath_span": {
+        "$type": "number",
+        "$value": 0.35
+      },
+      "drop_base_ring": {
+        "$type": "number",
+        "$value": 0.9
+      },
+      "drop_dash_base": {
+        "$type": "number",
+        "$value": 0.55
+      },
+      "drop_dash_span": {
+        "$type": "number",
+        "$value": 0.4
+      },
+      "ink": {
+        "$type": "color",
+        "$value": "{color.ink.900}"
+      },
+      "deep": {
+        "$type": "color",
+        "$value": "{color.night.900}"
+      },
+      "highlight": {
+        "$type": "color",
+        "$value": "{color.stone.50}"
+      },
+      "label_highlight": {
+        "$type": "color",
+        "$value": "#F0F4F8CC"
+      },
+      "socket_highlight": {
+        "$type": "color",
+        "$value": "#ACB8CC40"
+      },
+      "socket_inner": {
+        "$type": "color",
+        "$value": "{material.socket.inlay}"
+      },
+      "lock": {
+        "$type": "color",
+        "$value": "{color.stone.300}"
+      },
+      "white": {
+        "$type": "color",
+        "$value": "#FFFFFF"
+      },
+      "black": {
+        "$type": "color",
+        "$value": "#000000"
+      },
+      "bone": {
+        "$type": "color",
+        "$value": "{color.bone.50}"
+      },
+      "gold": {
+        "$type": "color",
+        "$value": "{color.gold.200}"
+      },
+      "stone_edge": {
+        "$type": "color",
+        "$value": "{color.stone.500}"
+      },
+      "chip_edge": {
+        "$type": "color",
+        "$value": "#78809888"
+      },
+      "bone_muted": {
+        "$type": "color",
+        "$value": "{color.bone.100}"
+      },
+      "tab_inactive": {
+        "$type": "color",
+        "$value": "#141520EE"
+      },
+      "tab_inner": {
+        "$type": "color",
+        "$value": "#78809855"
+      },
+      "panel_shadow": {
+        "$type": "color",
+        "$value": "#00000088"
+      },
+      "lip_label": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.nunito}",
+          "fontWeight": "{font.weight.black}",
+          "fontSize": "{craft.geometry.label_size}",
+          "lineHeight": "{font.line_height.tight}",
+          "letterSpacing": "{craft.geometry.label_tracking}"
+        }
+      },
+      "craft_action": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.nunito}",
+          "fontWeight": "{font.weight.black}",
+          "fontSize": "{craft.geometry.button_label_size}",
+          "lineHeight": "{font.line_height.tight}",
+          "letterSpacing": "{craft.geometry.button_tracking}"
+        }
+      },
+      "craft_cost": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.nunito}",
+          "fontWeight": "{font.weight.black}",
+          "fontSize": "{craft.geometry.button_label_size}",
+          "lineHeight": "{font.line_height.tight}",
+          "letterSpacing": 0
+        }
+      },
+      "graft_name": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.nunito}",
+          "fontWeight": "{font.weight.extrabold}",
+          "fontSize": "{craft.geometry.ring_label_size}",
+          "lineHeight": "{font.line_height.tight}",
+          "letterSpacing": 0
+        }
+      },
+      "craft_count": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.nunito}",
+          "fontWeight": "{font.weight.extrabold}",
+          "fontSize": "{craft.geometry.panel_label_count_size}",
+          "lineHeight": "{font.line_height.tight}",
+          "letterSpacing": 0
+        }
+      },
+      "craft_tab_off": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.eczar}",
+          "fontWeight": "{font.weight.bold}",
+          "fontSize": "{craft.geometry.panel_tab_inactive_size}",
+          "lineHeight": "{font.line_height.tight}",
+          "letterSpacing": 0
+        }
+      }
+    },
+    "graft_ring": {
+      "radius": {
+        "$type": "dimension",
+        "$value": "58px"
+      },
+      "chip": {
+        "$type": "dimension",
+        "$value": "34px"
+      },
+      "angles": {
+        "$type": "number",
+        "$value": -84,
+        "$description": "first chip; then -28, 28 (deg around the dropped slot)"
+      }
+    }
+  },
+  "inventory": {
+    "cell": {
+      "$type": "dimension",
+      "$value": "54px"
+    },
+    "columns": {
+      "$type": "number",
+      "$value": 6
+    },
+    "row_step": {
+      "$type": "dimension",
+      "$value": "66px"
+    },
+    "$description": "craft-tab rune/tower grids (orbit beads need the row gap)"
+  },
+  "batch_c": {
+    "$description": "Claude’s BatchC concept, 29 Nov 2026.",
+    "$extensions": {
+      "runecraft": {
+        "factory_only": true
+      }
+    },
+    "shared": {
+      "soft_blur": {
+        "$type": "dimension",
+        "$value": "10px"
+      },
+      "outline_medium": {
+        "$type": "dimension",
+        "$value": "1.3px"
+      },
+      "outline_thin": {
+        "$type": "dimension",
+        "$value": "1.2px"
+      },
+      "outline_heavy": {
+        "$type": "dimension",
+        "$value": "2.5px"
+      },
+      "rim_inset": {
+        "$type": "dimension",
+        "$value": "3px"
+      },
+      "shadow_small": {
+        "$type": "dimension",
+        "$value": "8px"
+      },
+      "shadow_large": {
+        "$type": "dimension",
+        "$value": "12px"
+      },
+      "glow_bleed": {
+        "$type": "dimension",
+        "$value": "16px"
+      },
+      "zero": {
+        "$type": "number",
+        "$value": 0
+      },
+      "full": {
+        "$type": "number",
+        "$value": 1
+      },
+      "halo_alpha": {
+        "$type": "number",
+        "$value": 0.32
+      },
+      "hard_shadow_alpha": {
+        "$type": "number",
+        "$value": 0.35
+      },
+      "minimum_scale": {
+        "$type": "number",
+        "$value": 0.85
+      },
+      "top_angle": {
+        "$type": "number",
+        "$value": -90
+      },
+      "hex_sides": {
+        "$type": "number",
+        "$value": 6
+      },
+      "diamond_sides": {
+        "$type": "number",
+        "$value": 4
+      }
+    },
+    "paint": {
+      "shadow_heavy": {
+        "$type": "color",
+        "$value": "#00000088"
+      },
+      "shadow_light": {
+        "$type": "color",
+        "$value": "#00000077"
+      },
+      "stone_500_88": {
+        "$type": "color",
+        "$value": "#78809888"
+      },
+      "stone_300_88": {
+        "$type": "color",
+        "$value": "#ACB8CC88"
+      },
+      "stone_500_aa": {
+        "$type": "color",
+        "$value": "#788098AA"
+      },
+      "stone_500_66": {
+        "$type": "color",
+        "$value": "#78809866"
+      },
+      "gold_300_88": {
+        "$type": "color",
+        "$value": "#D8A43C88"
+      },
+      "bone_50_55": {
+        "$type": "color",
+        "$value": "#F4ECDC55"
+      },
+      "hover_white": {
+        "$type": "color",
+        "$value": "#FFFFFF1F"
+      }
+    },
+    "palette": {
+      "ink_900": {
+        "$type": "color",
+        "$value": "{color.ink.900}"
+      },
+      "stone_500": {
+        "$type": "color",
+        "$value": "{color.stone.500}"
+      },
+      "bone_50": {
+        "$type": "color",
+        "$value": "{color.bone.50}"
+      },
+      "night_900": {
+        "$type": "color",
+        "$value": "{color.night.900}"
+      },
+      "rune_cyan": {
+        "$type": "color",
+        "$value": "{color.rune.cyan}"
+      },
+      "stone_50": {
+        "$type": "color",
+        "$value": "{color.stone.50}"
+      },
+      "night_700": {
+        "$type": "color",
+        "$value": "{color.night.700}"
+      },
+      "red_400": {
+        "$type": "color",
+        "$value": "{color.red.400}"
+      },
+      "red_300": {
+        "$type": "color",
+        "$value": "{color.red.300}"
+      },
+      "gold_200": {
+        "$type": "color",
+        "$value": "{color.gold.200}"
+      },
+      "bone_100": {
+        "$type": "color",
+        "$value": "{color.bone.100}"
+      },
+      "night_800": {
+        "$type": "color",
+        "$value": "{color.night.800}"
+      },
+      "gold_300": {
+        "$type": "color",
+        "$value": "{color.gold.300}"
+      },
+      "stone_300": {
+        "$type": "color",
+        "$value": "{color.stone.300}"
+      },
+      "ink_800": {
+        "$type": "color",
+        "$value": "{color.ink.800}"
+      },
+      "alpha_scrim": {
+        "$type": "color",
+        "$value": "{color.alpha.scrim}"
+      },
+      "gold_50": {
+        "$type": "color",
+        "$value": "{color.gold.50}"
+      },
+      "gold_500": {
+        "$type": "color",
+        "$value": "{color.gold.500}"
+      },
+      "rune_cyan_hot": {
+        "$type": "color",
+        "$value": "{color.rune.cyan_hot}"
+      },
+      "night_450": {
+        "$type": "color",
+        "$value": "{color.night.450}"
+      },
+      "rune_teal": {
+        "$type": "color",
+        "$value": "{color.rune.teal}"
+      },
+      "red_900": {
+        "$type": "color",
+        "$value": "{color.red.900}"
+      },
+      "night_400": {
+        "$type": "color",
+        "$value": "{color.night.400}"
+      }
+    },
+    "type": {
+      "card_title": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.eczar}",
+          "fontWeight": "{font.weight.bold}",
+          "fontSize": "21px",
+          "lineHeight": "{font.line_height.tight}",
+          "letterSpacing": "0px"
+        }
+      },
+      "message": {
+        "$extensions": {
+          "runecraft": {
+            "factory_only": false
+          }
+        },
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.nunito}",
+          "fontWeight": "{font.weight.semibold}",
+          "fontSize": "17px",
+          "lineHeight": "{font.line_height.tight}",
+          "letterSpacing": "0px"
+        }
+      },
+      "list_label": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.nunito}",
+          "fontWeight": "{font.weight.extrabold}",
+          "fontSize": "17px",
+          "lineHeight": "{font.line_height.tight}",
+          "letterSpacing": "0px"
+        }
+      },
+      "setting_label": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.nunito}",
+          "fontWeight": "{font.weight.bold}",
+          "fontSize": "18px",
+          "lineHeight": "{font.line_height.tight}",
+          "letterSpacing": "0px"
+        }
+      },
+      "setting_choice": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.nunito}",
+          "fontWeight": "{font.weight.extrabold}",
+          "fontSize": "18px",
+          "lineHeight": "{font.line_height.tight}",
+          "letterSpacing": "0px"
+        }
+      },
+      "number": {
+        "$extensions": {
+          "runecraft": {
+            "factory_only": false
+          }
+        },
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.nunito}",
+          "fontWeight": "{font.weight.black}",
+          "fontSize": "18px",
+          "lineHeight": "{font.line_height.tight}",
+          "letterSpacing": "0px"
+        }
+      },
+      "value": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.nunito}",
+          "fontWeight": "{font.weight.black}",
+          "fontSize": "19px",
+          "lineHeight": "{font.line_height.tight}",
+          "letterSpacing": "0px"
+        }
+      },
+      "drag_label": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.nunito}",
+          "fontWeight": "{font.weight.extrabold}",
+          "fontSize": "16px",
+          "lineHeight": "{font.line_height.tight}",
+          "letterSpacing": "0px"
+        }
+      },
+      "drag_grade": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.nunito}",
+          "fontWeight": "{font.weight.black}",
+          "fontSize": "16px",
+          "lineHeight": "{font.line_height.tight}",
+          "letterSpacing": "0px"
+        }
+      },
+      "wave_title": {
+        "$extensions": {
+          "runecraft": {
+            "factory_only": false
+          }
+        },
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.eczar}",
+          "fontWeight": "{font.weight.bold}",
+          "fontSize": "42px",
+          "lineHeight": "{font.line_height.tight}",
+          "letterSpacing": "0px"
+        }
+      },
+      "rank": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.nunito}",
+          "fontWeight": "{font.weight.black}",
+          "fontSize": "14px",
+          "lineHeight": "{font.line_height.tight}",
+          "letterSpacing": "0px"
+        }
+      },
+      "nav_title": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.eczar}",
+          "fontWeight": "{font.weight.bold}",
+          "fontSize": "27px",
+          "lineHeight": "{font.line_height.tight}",
+          "letterSpacing": "0px"
+        }
+      },
+      "save_subtitle": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.nunito}",
+          "fontWeight": "{font.weight.bold}",
+          "fontSize": "15px",
+          "lineHeight": "{font.line_height.tight}",
+          "letterSpacing": "0px"
+        }
+      },
+      "sheet_title": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.eczar}",
+          "fontWeight": "{font.weight.bold}",
+          "fontSize": "44px",
+          "lineHeight": "{font.line_height.tight}",
+          "letterSpacing": "0px"
+        }
+      },
+      "sheet_heading": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.eczar}",
+          "fontWeight": "{font.weight.bold}",
+          "fontSize": "30px",
+          "lineHeight": "{font.line_height.tight}",
+          "letterSpacing": "0px"
+        }
+      },
+      "sheet_caption": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.nunito}",
+          "fontWeight": "{font.weight.extrabold}",
+          "fontSize": "16px",
+          "lineHeight": "{font.line_height.tight}",
+          "letterSpacing": "0px"
+        }
+      }
+    },
+    "lightstone": {
+      "inlay": {
+        "$type": "dimension",
+        "$value": "4px"
+      },
+      "bevel_y": {
+        "$type": "dimension",
+        "$value": "3px"
+      },
+      "bevel_width": {
+        "$type": "dimension",
+        "$value": "1.5px"
+      },
+      "scatter_inset": {
+        "$type": "dimension",
+        "$value": "6px"
+      },
+      "speck_size": {
+        "$type": "dimension",
+        "$value": "2px"
+      },
+      "seed_x_factor": {
+        "$type": "number",
+        "$value": 7
+      },
+      "seed_modulus": {
+        "$type": "number",
+        "$value": 65536
+      },
+      "area_per_speck": {
+        "$type": "number",
+        "$value": 900
+      },
+      "bevel_alpha": {
+        "$type": "number",
+        "$value": 0.9
+      },
+      "middle_stop": {
+        "$type": "number",
+        "$value": 0.55
+      }
+    },
+    "tablet": {
+      "edge_y": {
+        "$type": "dimension",
+        "$value": "2.5px"
+      },
+      "edge_width": {
+        "$type": "dimension",
+        "$value": "1.5px"
+      },
+      "shadow_y": {
+        "$type": "dimension",
+        "$value": "6px"
+      },
+      "corner": {
+        "$type": "dimension",
+        "$value": "14px"
+      },
+      "gem_size": {
+        "$type": "dimension",
+        "$value": "20px"
+      },
+      "gem_y": {
+        "$type": "dimension",
+        "$value": "2px"
+      },
+      "selected_gap": {
+        "$type": "dimension",
+        "$value": "4px"
+      },
+      "selected_corner": {
+        "$type": "dimension",
+        "$value": "16px"
+      },
+      "shadow_alpha": {
+        "$type": "number",
+        "$value": 0.45
+      }
+    },
+    "price": {
+      "left": {
+        "$type": "dimension",
+        "$value": "14px"
+      },
+      "bottom_anchor": {
+        "$type": "dimension",
+        "$value": "48px"
+      },
+      "height": {
+        "$type": "dimension",
+        "$value": "34px"
+      },
+      "corner": {
+        "$type": "dimension",
+        "$value": "6px"
+      },
+      "icon_x": {
+        "$type": "dimension",
+        "$value": "8px"
+      },
+      "icon_y": {
+        "$type": "dimension",
+        "$value": "5px"
+      },
+      "icon_size": {
+        "$type": "dimension",
+        "$value": "24px"
+      },
+      "text_right": {
+        "$type": "dimension",
+        "$value": "10px"
+      },
+      "text_baseline": {
+        "$type": "dimension",
+        "$value": "24px"
+      },
+      "offer_width": {
+        "$type": "dimension",
+        "$value": "140px"
+      }
+    },
+    "offer": {
+      "width": {
+        "$type": "dimension",
+        "$value": "168px"
+      },
+      "height": {
+        "$type": "dimension",
+        "$value": "232px"
+      },
+      "hover_lift": {
+        "$type": "dimension",
+        "$value": "-4px"
+      },
+      "hover_corner": {
+        "$type": "dimension",
+        "$value": "16px"
+      },
+      "hover_edge": {
+        "$type": "dimension",
+        "$value": "2.2px"
+      },
+      "halo_y": {
+        "$type": "dimension",
+        "$value": "76px"
+      },
+      "halo_radius": {
+        "$type": "dimension",
+        "$value": "66px"
+      },
+      "socket_y": {
+        "$type": "dimension",
+        "$value": "78px"
+      },
+      "socket_size": {
+        "$type": "dimension",
+        "$value": "88px"
+      },
+      "title_y": {
+        "$type": "dimension",
+        "$value": "162px"
+      },
+      "medallion": {
+        "$type": "dimension",
+        "$value": "24px"
+      },
+      "sold_alpha": {
+        "$type": "number",
+        "$value": 0.5
+      },
+      "poor_alpha": {
+        "$type": "number",
+        "$value": 0.55
+      },
+      "check_scale": {
+        "$type": "number",
+        "$value": 1.5
+      }
+    },
+    "pack": {
+      "width": {
+        "$type": "dimension",
+        "$value": "176px"
+      },
+      "height": {
+        "$type": "dimension",
+        "$value": "240px"
+      },
+      "chest_y": {
+        "$type": "dimension",
+        "$value": "92px"
+      },
+      "halo_radius": {
+        "$type": "dimension",
+        "$value": "84px"
+      },
+      "render_size": {
+        "$type": "dimension",
+        "$value": "140px"
+      },
+      "shadow_drop": {
+        "$type": "dimension",
+        "$value": "50px"
+      },
+      "shadow_rx": {
+        "$type": "dimension",
+        "$value": "52px"
+      },
+      "shadow_ry": {
+        "$type": "dimension",
+        "$value": "10px"
+      },
+      "gem_y": {
+        "$type": "dimension",
+        "$value": "150px"
+      },
+      "title_y": {
+        "$type": "dimension",
+        "$value": "184px"
+      }
+    },
+    "artifact": {
+      "radius": {
+        "$type": "dimension",
+        "$value": "36px"
+      },
+      "inset": {
+        "$type": "dimension",
+        "$value": "5px"
+      },
+      "shadow_drop": {
+        "$type": "dimension",
+        "$value": "3px"
+      },
+      "halo_radius": {
+        "$type": "dimension",
+        "$value": "30px"
+      },
+      "rim_gap": {
+        "$type": "dimension",
+        "$value": "5px"
+      },
+      "width": {
+        "$type": "dimension",
+        "$value": "62.35382907247958px"
+      },
+      "sigil_scale": {
+        "$type": "number",
+        "$value": 1.45
+      },
+      "lock_scale": {
+        "$type": "number",
+        "$value": 1.1
+      }
+    },
+    "handle": {
+      "width": {
+        "$type": "dimension",
+        "$value": "30px"
+      },
+      "height": {
+        "$type": "dimension",
+        "$value": "74px"
+      },
+      "corner": {
+        "$type": "dimension",
+        "$value": "7px"
+      },
+      "sigil_scale": {
+        "$type": "number",
+        "$value": 0.9
+      }
+    },
+    "drag": {
+      "render": {
+        "$type": "dimension",
+        "$value": "60px"
+      },
+      "light_radius": {
+        "$type": "dimension",
+        "$value": "44px"
+      },
+      "beads": {
+        "$type": "dimension",
+        "$value": "58px"
+      },
+      "corner": {
+        "$type": "dimension",
+        "$value": "17px"
+      },
+      "rune_lift": {
+        "$type": "dimension",
+        "$value": "4px"
+      },
+      "shadow_x": {
+        "$type": "dimension",
+        "$value": "5px"
+      },
+      "shadow_y": {
+        "$type": "dimension",
+        "$value": "12px"
+      },
+      "chip_x": {
+        "$type": "dimension",
+        "$value": "44px"
+      },
+      "chip_y": {
+        "$type": "dimension",
+        "$value": "30px"
+      },
+      "combine_w": {
+        "$type": "dimension",
+        "$value": "148px"
+      },
+      "socket_w": {
+        "$type": "dimension",
+        "$value": "84px"
+      },
+      "chip_h": {
+        "$type": "dimension",
+        "$value": "30px"
+      },
+      "chip_corner": {
+        "$type": "dimension",
+        "$value": "6px"
+      },
+      "text_pad": {
+        "$type": "dimension",
+        "$value": "12px"
+      },
+      "text_baseline": {
+        "$type": "dimension",
+        "$value": "21px"
+      },
+      "arrow_x": {
+        "$type": "dimension",
+        "$value": "92px"
+      },
+      "art_left": {
+        "$type": "dimension",
+        "$value": "44px"
+      },
+      "art_top": {
+        "$type": "dimension",
+        "$value": "44px"
+      },
+      "light_alpha": {
+        "$type": "number",
+        "$value": 0.45
+      },
+      "mid_position": {
+        "$type": "number",
+        "$value": 0.35
+      },
+      "mid_alpha": {
+        "$type": "number",
+        "$value": 0.45
+      },
+      "arrow_scale": {
+        "$type": "number",
+        "$value": 0.7
+      }
+    },
+    "toast": {
+      "width": {
+        "$type": "dimension",
+        "$value": "520px"
+      },
+      "height": {
+        "$type": "dimension",
+        "$value": "48px"
+      },
+      "corner": {
+        "$type": "dimension",
+        "$value": "6px"
+      },
+      "edge_y": {
+        "$type": "dimension",
+        "$value": "9px"
+      },
+      "edge_width": {
+        "$type": "dimension",
+        "$value": "3px"
+      },
+      "icon_x": {
+        "$type": "dimension",
+        "$value": "18px"
+      },
+      "icon_y": {
+        "$type": "dimension",
+        "$value": "10px"
+      },
+      "icon_size": {
+        "$type": "dimension",
+        "$value": "28px"
+      },
+      "text_x": {
+        "$type": "dimension",
+        "$value": "56px"
+      },
+      "baseline": {
+        "$type": "dimension",
+        "$value": "31px"
+      }
+    },
+    "banner": {
+      "label_width": {
+        "$type": "dimension",
+        "$value": "160.078125px"
+      },
+      "label_padding": {
+        "$type": "dimension",
+        "$value": "72px"
+      },
+      "height": {
+        "$type": "dimension",
+        "$value": "64px"
+      },
+      "corner": {
+        "$type": "dimension",
+        "$value": "10px"
+      },
+      "baseline": {
+        "$type": "dimension",
+        "$value": "46px"
+      },
+      "keystone_size": {
+        "$type": "dimension",
+        "$value": "28px"
+      },
+      "keystone_y": {
+        "$type": "dimension",
+        "$value": "18px"
+      },
+      "keystone_corner": {
+        "$type": "dimension",
+        "$value": "7px"
+      },
+      "gem_radius": {
+        "$type": "dimension",
+        "$value": "6px"
+      },
+      "gem_y": {
+        "$type": "dimension",
+        "$value": "32px"
+      }
+    },
+    "damage": {
+      "width": {
+        "$type": "dimension",
+        "$value": "460px"
+      },
+      "height": {
+        "$type": "dimension",
+        "$value": "44px"
+      },
+      "top_bleed_x": {
+        "$type": "dimension",
+        "$value": "8px"
+      },
+      "top_bleed_y": {
+        "$type": "dimension",
+        "$value": "6px"
+      },
+      "top_height": {
+        "$type": "dimension",
+        "$value": "56px"
+      },
+      "top_corner": {
+        "$type": "dimension",
+        "$value": "6px"
+      },
+      "socket_size": {
+        "$type": "dimension",
+        "$value": "44px"
+      },
+      "label_x": {
+        "$type": "dimension",
+        "$value": "56px"
+      },
+      "label_y": {
+        "$type": "dimension",
+        "$value": "17px"
+      },
+      "bar_y": {
+        "$type": "dimension",
+        "$value": "28px"
+      },
+      "bar_w": {
+        "$type": "dimension",
+        "$value": "300px"
+      },
+      "bar_h": {
+        "$type": "dimension",
+        "$value": "10px"
+      },
+      "well_h": {
+        "$type": "dimension",
+        "$value": "14px"
+      },
+      "well_corner": {
+        "$type": "dimension",
+        "$value": "3px"
+      },
+      "glint_height": {
+        "$type": "dimension",
+        "$value": "3px"
+      },
+      "total_y": {
+        "$type": "dimension",
+        "$value": "38px"
+      },
+      "total_percent": {
+        "$type": "number",
+        "$value": 100
+      },
+      "segment_gap": {
+        "$type": "dimension",
+        "$value": "2px"
+      }
+    },
+    "node": {
+      "size": {
+        "$type": "dimension",
+        "$value": "62px"
+      },
+      "corner": {
+        "$type": "dimension",
+        "$value": "18px"
+      },
+      "shadow_drop": {
+        "$type": "dimension",
+        "$value": "3px"
+      },
+      "maxed_inset": {
+        "$type": "dimension",
+        "$value": "5px"
+      },
+      "maxed_corner": {
+        "$type": "dimension",
+        "$value": "15px"
+      },
+      "owned_inset": {
+        "$type": "dimension",
+        "$value": "4px"
+      },
+      "owned_corner": {
+        "$type": "dimension",
+        "$value": "16px"
+      },
+      "available_inset": {
+        "$type": "dimension",
+        "$value": "6px"
+      },
+      "available_corner": {
+        "$type": "dimension",
+        "$value": "14px"
+      },
+      "available_line": {
+        "$type": "dimension",
+        "$value": "1.6px"
+      },
+      "rank_gap": {
+        "$type": "dimension",
+        "$value": "6px"
+      },
+      "rank_w": {
+        "$type": "dimension",
+        "$value": "34px"
+      },
+      "rank_h": {
+        "$type": "dimension",
+        "$value": "20px"
+      },
+      "rank_corner": {
+        "$type": "dimension",
+        "$value": "5px"
+      },
+      "rank_baseline": {
+        "$type": "dimension",
+        "$value": "15px"
+      },
+      "shadow_alpha": {
+        "$type": "number",
+        "$value": 0.4
+      },
+      "locked_alpha": {
+        "$type": "number",
+        "$value": 0.55
+      },
+      "sigil_scale": {
+        "$type": "number",
+        "$value": 1.25
+      },
+      "metal_mid": {
+        "$type": "number",
+        "$value": 0.5
+      }
+    },
+    "link": {
+      "width": {
+        "$type": "dimension",
+        "$value": "140px"
+      },
+      "rise": {
+        "$type": "dimension",
+        "$value": "70px"
+      },
+      "ink_line": {
+        "$type": "dimension",
+        "$value": "8px"
+      },
+      "line": {
+        "$type": "dimension",
+        "$value": "3.4px"
+      },
+      "dash_on": {
+        "$type": "dimension",
+        "$value": "2px"
+      },
+      "dash_off": {
+        "$type": "dimension",
+        "$value": "6px"
+      },
+      "bleed": {
+        "$type": "dimension",
+        "$value": "4px"
+      }
+    },
+    "nav": {
+      "width": {
+        "$type": "dimension",
+        "$value": "300px"
+      },
+      "height": {
+        "$type": "dimension",
+        "$value": "58px"
+      },
+      "corner": {
+        "$type": "dimension",
+        "$value": "9px"
+      },
+      "hover_lift": {
+        "$type": "dimension",
+        "$value": "-2px"
+      },
+      "rim_corner": {
+        "$type": "dimension",
+        "$value": "11px"
+      },
+      "bar_x": {
+        "$type": "dimension",
+        "$value": "10px"
+      },
+      "bar_y": {
+        "$type": "dimension",
+        "$value": "12px"
+      },
+      "bar_w": {
+        "$type": "dimension",
+        "$value": "5px"
+      },
+      "sigil_x": {
+        "$type": "dimension",
+        "$value": "40px"
+      },
+      "title_x": {
+        "$type": "dimension",
+        "$value": "70px"
+      },
+      "title_sink": {
+        "$type": "dimension",
+        "$value": "10px"
+      },
+      "disabled_alpha": {
+        "$type": "number",
+        "$value": 0.45
+      }
+    },
+    "controls": {
+      "track_x": {
+        "$type": "dimension",
+        "$value": "250px"
+      },
+      "track_w": {
+        "$type": "dimension",
+        "$value": "220px"
+      }
+    },
+    "toggle": {
+      "height": {
+        "$type": "dimension",
+        "$value": "28px"
+      },
+      "well_w": {
+        "$type": "dimension",
+        "$value": "60px"
+      },
+      "well_corner": {
+        "$type": "dimension",
+        "$value": "8px"
+      },
+      "outer_corner": {
+        "$type": "dimension",
+        "$value": "9px"
+      },
+      "well_line": {
+        "$type": "dimension",
+        "$value": "1.4px"
+      },
+      "label_y": {
+        "$type": "dimension",
+        "$value": "20px"
+      },
+      "channel_inset": {
+        "$type": "dimension",
+        "$value": "4px"
+      },
+      "channel_corner": {
+        "$type": "dimension",
+        "$value": "6px"
+      },
+      "lit_x": {
+        "$type": "dimension",
+        "$value": "10px"
+      },
+      "lit_end": {
+        "$type": "dimension",
+        "$value": "30px"
+      },
+      "knob_on_x": {
+        "$type": "dimension",
+        "$value": "34px"
+      },
+      "knob_w": {
+        "$type": "dimension",
+        "$value": "24px"
+      },
+      "knob_h": {
+        "$type": "dimension",
+        "$value": "32px"
+      },
+      "knob_corner": {
+        "$type": "dimension",
+        "$value": "6px"
+      }
+    },
+    "slider": {
+      "label_y": {
+        "$type": "dimension",
+        "$value": "6px"
+      },
+      "ink_line": {
+        "$type": "dimension",
+        "$value": "10px"
+      },
+      "track_line": {
+        "$type": "dimension",
+        "$value": "6px"
+      },
+      "fill_line": {
+        "$type": "dimension",
+        "$value": "3px"
+      },
+      "tick_y": {
+        "$type": "dimension",
+        "$value": "9px"
+      },
+      "tick_end": {
+        "$type": "dimension",
+        "$value": "13px"
+      },
+      "knob_w": {
+        "$type": "dimension",
+        "$value": "22px"
+      },
+      "knob_h": {
+        "$type": "dimension",
+        "$value": "26px"
+      },
+      "knob_corner": {
+        "$type": "dimension",
+        "$value": "6px"
+      },
+      "value_x": {
+        "$type": "dimension",
+        "$value": "24px"
+      },
+      "value_y": {
+        "$type": "dimension",
+        "$value": "7px"
+      },
+      "count": {
+        "$type": "number",
+        "$value": 5
+      },
+      "intervals": {
+        "$type": "number",
+        "$value": 4
+      },
+      "percent": {
+        "$type": "number",
+        "$value": 100
+      },
+      "default_value": {
+        "$type": "number",
+        "$value": 0.85
+      }
+    },
+    "select": {
+      "height": {
+        "$type": "dimension",
+        "$value": "40px"
+      },
+      "corner": {
+        "$type": "dimension",
+        "$value": "8px"
+      },
+      "label_y": {
+        "$type": "dimension",
+        "$value": "26px"
+      },
+      "text_x": {
+        "$type": "dimension",
+        "$value": "16px"
+      },
+      "text_y": {
+        "$type": "dimension",
+        "$value": "27px"
+      },
+      "chev_x": {
+        "$type": "dimension",
+        "$value": "196px"
+      },
+      "list_y": {
+        "$type": "dimension",
+        "$value": "46px"
+      },
+      "list_h": {
+        "$type": "dimension",
+        "$value": "128px"
+      },
+      "list_corner": {
+        "$type": "dimension",
+        "$value": "6px"
+      },
+      "first_y": {
+        "$type": "dimension",
+        "$value": "10px"
+      },
+      "row_step": {
+        "$type": "dimension",
+        "$value": "38px"
+      },
+      "marker_x": {
+        "$type": "dimension",
+        "$value": "6px"
+      },
+      "marker_w": {
+        "$type": "dimension",
+        "$value": "3px"
+      },
+      "marker_y": {
+        "$type": "dimension",
+        "$value": "4px"
+      },
+      "marker_h": {
+        "$type": "dimension",
+        "$value": "24px"
+      },
+      "row_h": {
+        "$type": "dimension",
+        "$value": "32px"
+      },
+      "option_x": {
+        "$type": "dimension",
+        "$value": "20px"
+      },
+      "option_y": {
+        "$type": "dimension",
+        "$value": "22px"
+      },
+      "chev_scale": {
+        "$type": "number",
+        "$value": 0.75
+      }
+    },
+    "save": {
+      "width": {
+        "$type": "dimension",
+        "$value": "620px"
+      },
+      "height": {
+        "$type": "dimension",
+        "$value": "62px"
+      },
+      "corner": {
+        "$type": "dimension",
+        "$value": "10px"
+      },
+      "hover_corner": {
+        "$type": "dimension",
+        "$value": "12px"
+      },
+      "index_x": {
+        "$type": "dimension",
+        "$value": "12px"
+      },
+      "index_y": {
+        "$type": "dimension",
+        "$value": "13px"
+      },
+      "index_size": {
+        "$type": "dimension",
+        "$value": "36px"
+      },
+      "index_corner": {
+        "$type": "dimension",
+        "$value": "9px"
+      },
+      "index_baseline": {
+        "$type": "dimension",
+        "$value": "37px"
+      },
+      "title_x": {
+        "$type": "dimension",
+        "$value": "62px"
+      },
+      "title_y": {
+        "$type": "dimension",
+        "$value": "30px"
+      },
+      "sub_y": {
+        "$type": "dimension",
+        "$value": "52px"
+      },
+      "actions_right": {
+        "$type": "dimension",
+        "$value": "104px"
+      },
+      "action_step": {
+        "$type": "dimension",
+        "$value": "50px"
+      },
+      "action_y": {
+        "$type": "dimension",
+        "$value": "12px"
+      },
+      "action_w": {
+        "$type": "dimension",
+        "$value": "40px"
+      },
+      "action_h": {
+        "$type": "dimension",
+        "$value": "38px"
+      },
+      "action_corner": {
+        "$type": "dimension",
+        "$value": "8px"
+      },
+      "danger_inset": {
+        "$type": "dimension",
+        "$value": "3px"
+      },
+      "danger_corner": {
+        "$type": "dimension",
+        "$value": "6px"
+      },
+      "action_sigil_y": {
+        "$type": "dimension",
+        "$value": "31px"
+      },
+      "sigil_scale": {
+        "$type": "number",
+        "$value": 0.8
+      }
+    },
+    "sheet": {
+      "width": {
+        "$type": "dimension",
+        "$value": "2400px"
+      },
+      "height": {
+        "$type": "dimension",
+        "$value": "1640px"
+      },
+      "rule_w": {
+        "$type": "dimension",
+        "$value": "40px"
+      },
+      "rule_gap": {
+        "$type": "dimension",
+        "$value": "12px"
+      },
+      "granite_tile": {
+        "$type": "dimension",
+        "$value": "64px"
+      },
+      "granite_speck": {
+        "$type": "dimension",
+        "$value": "2px"
+      },
+      "handle_w": {
+        "$type": "dimension",
+        "$value": "70px"
+      },
+      "handle_h": {
+        "$type": "dimension",
+        "$value": "150px"
+      },
+      "handle_corner": {
+        "$type": "dimension",
+        "$value": "12px"
+      },
+      "handle_inlay": {
+        "$type": "dimension",
+        "$value": "6px"
+      },
+      "handle_cut": {
+        "$type": "dimension",
+        "$value": "3px"
+      },
+      "groove_x": {
+        "$type": "dimension",
+        "$value": "1px"
+      },
+      "groove_y": {
+        "$type": "dimension",
+        "$value": "1.5px"
+      },
+      "granite_alpha": {
+        "$type": "number",
+        "$value": 0.5
+      },
+      "granite_speck_alpha": {
+        "$type": "number",
+        "$value": 0.55
+      },
+      "granite_speck_count": {
+        "$type": "number",
+        "$value": 120
+      },
+      "granite_seed": {
+        "$type": "number",
+        "$value": 77
+      }
+    }
+  },
+  "batch_d": {
+    "$description": "Claude's Batch D concept and icon sheets, 29 Nov 2026.",
+    "$extensions": {
+      "runecraft": {
+        "factory_only": true
+      }
+    },
+    "type": {
+      "heading": {
+        "$extensions": {
+          "runecraft": {
+            "factory_only": false
+          }
+        },
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.eczar}",
+          "fontSize": "30px",
+          "fontWeight": 700,
+          "lineHeight": "{font.line_height.tight}",
+          "letterSpacing": "0px"
+        }
+      },
+      "sheet_title": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.eczar}",
+          "fontSize": "44px",
+          "fontWeight": 700,
+          "lineHeight": "{font.line_height.tight}",
+          "letterSpacing": "0px"
+        }
+      },
+      "icon_sheet_title": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.eczar}",
+          "fontSize": "38px",
+          "fontWeight": 700,
+          "lineHeight": "{font.line_height.tight}",
+          "letterSpacing": "0px"
+        }
+      },
+      "artifact_note": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.eczar}",
+          "fontSize": "24px",
+          "fontWeight": 700,
+          "lineHeight": "{font.line_height.tight}",
+          "letterSpacing": "0px"
+        }
+      },
+      "caption": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.nunito}",
+          "fontSize": "16px",
+          "fontWeight": 800,
+          "lineHeight": "{font.line_height.tight}",
+          "letterSpacing": "0px"
+        }
+      },
+      "speed": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.nunito}",
+          "fontSize": "19px",
+          "fontWeight": 900,
+          "lineHeight": "{font.line_height.tight}",
+          "letterSpacing": "0px"
+        }
+      },
+      "level": {
+        "$extensions": {
+          "runecraft": {
+            "factory_only": false
+          }
+        },
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.eczar}",
+          "fontSize": "26px",
+          "fontWeight": 700,
+          "lineHeight": "{font.line_height.tight}",
+          "letterSpacing": "0px"
+        }
+      },
+      "xp_label": {
+        "$extensions": {
+          "runecraft": {
+            "factory_only": false
+          }
+        },
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.nunito}",
+          "fontSize": "15px",
+          "fontWeight": 800,
+          "lineHeight": "{font.line_height.tight}",
+          "letterSpacing": "0px"
+        }
+      },
+      "number": {
+        "$extensions": {
+          "runecraft": {
+            "factory_only": false
+          }
+        },
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.nunito}",
+          "fontSize": "15px",
+          "fontWeight": 900,
+          "lineHeight": "{font.line_height.tight}",
+          "letterSpacing": "0px"
+        }
+      },
+      "boss_title": {
+        "$extensions": {
+          "runecraft": {
+            "factory_only": false
+          }
+        },
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.eczar}",
+          "fontSize": "22px",
+          "fontWeight": 700,
+          "lineHeight": "{font.line_height.tight}",
+          "letterSpacing": "0px"
+        }
+      },
+      "boss_hp": {
+        "$extensions": {
+          "runecraft": {
+            "factory_only": false
+          }
+        },
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.nunito}",
+          "fontSize": "16px",
+          "fontWeight": 900,
+          "lineHeight": "{font.line_height.tight}",
+          "letterSpacing": "0px"
+        }
+      },
+      "card_name": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.eczar}",
+          "fontSize": "26px",
+          "fontWeight": 700,
+          "lineHeight": "{font.line_height.tight}",
+          "letterSpacing": "0px"
+        }
+      },
+      "tower_name": {
+        "$extensions": {
+          "runecraft": {
+            "factory_only": false
+          }
+        },
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.eczar}",
+          "fontSize": "28px",
+          "fontWeight": 700,
+          "lineHeight": "{font.line_height.tight}",
+          "letterSpacing": "0px"
+        }
+      },
+      "card_subline": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.nunito}",
+          "fontSize": "17px",
+          "fontWeight": 800,
+          "lineHeight": "{font.line_height.tight}",
+          "letterSpacing": "0px"
+        }
+      },
+      "tower_subline": {
+        "$extensions": {
+          "runecraft": {
+            "factory_only": false
+          }
+        },
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.nunito}",
+          "fontSize": "18px",
+          "fontWeight": 800,
+          "lineHeight": "{font.line_height.tight}",
+          "letterSpacing": "0px"
+        }
+      },
+      "stat_label": {
+        "$extensions": {
+          "runecraft": {
+            "factory_only": false
+          }
+        },
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.nunito}",
+          "fontSize": "18px",
+          "fontWeight": 700,
+          "lineHeight": "{font.line_height.tight}",
+          "letterSpacing": "0px"
+        }
+      },
+      "stat_value": {
+        "$extensions": {
+          "runecraft": {
+            "factory_only": false
+          }
+        },
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.nunito}",
+          "fontSize": "20px",
+          "fontWeight": 900,
+          "lineHeight": "{font.line_height.tight}",
+          "letterSpacing": "0px"
+        }
+      },
+      "button": {
+        "$extensions": {
+          "runecraft": {
+            "factory_only": false
+          }
+        },
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.nunito}",
+          "fontSize": "19px",
+          "fontWeight": 900,
+          "lineHeight": "{font.line_height.tight}",
+          "letterSpacing": "0.4px"
+        }
+      },
+      "ability_name": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.eczar}",
+          "fontSize": "21px",
+          "fontWeight": 700,
+          "lineHeight": "{font.line_height.tight}",
+          "letterSpacing": "0px"
+        }
+      },
+      "ability_runs": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.nunito}",
+          "fontSize": "16px",
+          "fontWeight": 600,
+          "lineHeight": "{font.line_height.tight}",
+          "letterSpacing": "0px"
+        }
+      },
+      "active_tab": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.nunito}",
+          "fontSize": "16px",
+          "fontWeight": 900,
+          "lineHeight": "{font.line_height.tight}",
+          "letterSpacing": "0px"
+        }
+      },
+      "count": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.nunito}",
+          "fontSize": "14px",
+          "fontWeight": 900,
+          "lineHeight": "{font.line_height.tight}",
+          "letterSpacing": "0px"
+        }
+      },
+      "confirm_title": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.eczar}",
+          "fontSize": "32px",
+          "fontWeight": 700,
+          "lineHeight": "{font.line_height.tight}",
+          "letterSpacing": "0px"
+        }
+      },
+      "message": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.nunito}",
+          "fontSize": "18px",
+          "fontWeight": 600,
+          "lineHeight": "{font.line_height.tight}",
+          "letterSpacing": "0px"
+        }
+      },
+      "family_heading": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.nunito}",
+          "fontSize": "20px",
+          "fontWeight": 900,
+          "lineHeight": "{font.line_height.tight}",
+          "letterSpacing": "0px"
+        }
+      },
+      "glyph_name": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.nunito}",
+          "fontSize": "17px",
+          "fontWeight": 800,
+          "lineHeight": "{font.line_height.tight}",
+          "letterSpacing": "0px"
+        }
+      },
+      "glyph_grade": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.nunito}",
+          "fontSize": "14px",
+          "fontWeight": 800,
+          "lineHeight": "{font.line_height.tight}",
+          "letterSpacing": "0px"
+        }
+      },
+      "icon_label": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.nunito}",
+          "fontSize": "15px",
+          "fontWeight": 800,
+          "lineHeight": "{font.line_height.tight}",
+          "letterSpacing": "0px"
+        }
+      },
+      "artifact_caption": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.nunito}",
+          "fontSize": "13px",
+          "fontWeight": 800,
+          "lineHeight": "{font.line_height.tight}",
+          "letterSpacing": "0px"
+        }
+      }
+    },
+    "size": {
+      "speed": {
+        "w": {
+          "$type": "dimension",
+          "$value": "236px"
+        },
+        "h": {
+          "$type": "dimension",
+          "$value": "46px"
+        }
+      },
+      "level": {
+        "w": {
+          "$type": "dimension",
+          "$value": "58px"
+        },
+        "h": {
+          "$type": "dimension",
+          "$value": "58px"
+        }
+      },
+      "xp": {
+        "w": {
+          "$type": "dimension",
+          "$value": "264px"
+        },
+        "h": {
+          "$type": "dimension",
+          "$value": "40px"
+        }
+      },
+      "enemy_count": {
+        "w": {
+          "$type": "dimension",
+          "$value": "74px"
+        },
+        "h": {
+          "$type": "dimension",
+          "$value": "68px"
+        }
+      },
+      "castle": {
+        "w": {
+          "$type": "dimension",
+          "$value": "236px"
+        },
+        "h": {
+          "$type": "dimension",
+          "$value": "34px"
+        }
+      },
+      "boss": {
+        "w": {
+          "$type": "dimension",
+          "$value": "640px"
+        },
+        "h": {
+          "$type": "dimension",
+          "$value": "66px"
+        }
+      },
+      "enemy": {
+        "w": {
+          "$type": "dimension",
+          "$value": "420px"
+        },
+        "h": {
+          "$type": "dimension",
+          "$value": "300px"
+        }
+      },
+      "status": {
+        "w": {
+          "$type": "dimension",
+          "$value": "58px"
+        },
+        "h": {
+          "$type": "dimension",
+          "$value": "30px"
+        }
+      },
+      "ability": {
+        "w": {
+          "$type": "dimension",
+          "$value": "560px"
+        },
+        "h": {
+          "$type": "dimension",
+          "$value": "48px"
+        }
+      },
+      "scope": {
+        "w": {
+          "$type": "dimension",
+          "$value": "244px"
+        },
+        "h": {
+          "$type": "dimension",
+          "$value": "36px"
+        }
+      },
+      "scroll": {
+        "w": {
+          "$type": "dimension",
+          "$value": "12px"
+        },
+        "h": {
+          "$type": "dimension",
+          "$value": "200px"
+        }
+      },
+      "count": {
+        "w": {
+          "$type": "dimension",
+          "$value": "26px"
+        },
+        "h": {
+          "$type": "dimension",
+          "$value": "22px"
+        }
+      },
+      "confirm": {
+        "w": {
+          "$type": "dimension",
+          "$value": "460px"
+        },
+        "h": {
+          "$type": "dimension",
+          "$value": "210px"
+        }
+      },
+      "stage": {
+        "w": {
+          "$type": "dimension",
+          "$value": "300px"
+        },
+        "h": {
+          "$type": "dimension",
+          "$value": "242px"
+        }
+      },
+      "zoom": {
+        "w": {
+          "$type": "dimension",
+          "$value": "40px"
+        },
+        "h": {
+          "$type": "dimension",
+          "$value": "132px"
+        }
+      },
+      "tower": {
+        "w": {
+          "$type": "dimension",
+          "$value": "420px"
+        },
+        "h": {
+          "$type": "dimension",
+          "$value": "316px"
+        }
+      }
+    },
+    "paint": {
+      "slab_shadow": {
+        "$type": "color",
+        "$value": "#00000088"
+      },
+      "red_rim_faint": {
+        "$type": "color",
+        "$value": "#F06A5A99"
+      },
+      "stone_rim_faint": {
+        "$type": "color",
+        "$value": "#78809866"
+      },
+      "ghost": {
+        "$type": "color",
+        "$value": "#F2C14E66"
+      },
+      "xp_glint": {
+        "$type": "color",
+        "$value": "#FFD86B88"
+      },
+      "boss_glint": {
+        "$type": "color",
+        "$value": "#FF9EA8AA"
+      },
+      "castle_glint": {
+        "$type": "color",
+        "$value": "#FF9EA8CC"
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "#FFFFFF24"
+      },
+      "option_scrim": {
+        "$type": "color",
+        "$value": "#0E101CB0"
+      }
+    },
+    "palette": {
+      "stone_100": {
+        "$type": "color",
+        "$value": "{color.stone.100}"
+      }
+    }
+  },
+  "batch_e": {
+    "$description": "Claude’s Batch E screen concept, 29 Nov 2026.",
+    "$extensions": {
+      "runecraft": {
+        "factory_only": true
+      }
+    },
+    "palette": {
+      "alpha_scrim": {
+        "$type": "color",
+        "$value": "{color.alpha.scrim}"
+      },
+      "bone_100": {
+        "$type": "color",
+        "$value": "{color.bone.100}"
+      },
+      "bone_50": {
+        "$type": "color",
+        "$value": "{color.bone.50}"
+      },
+      "element_fire": {
+        "$type": "color",
+        "$value": "{color.element.fire}"
+      },
+      "gold_200": {
+        "$type": "color",
+        "$value": "{color.gold.200}"
+      },
+      "gold_300": {
+        "$type": "color",
+        "$value": "{color.gold.300}"
+      },
+      "gold_50": {
+        "$type": "color",
+        "$value": "{color.gold.50}"
+      },
+      "gold_500": {
+        "$type": "color",
+        "$value": "{color.gold.500}"
+      },
+      "ink_800": {
+        "$type": "color",
+        "$value": "{color.ink.800}"
+      },
+      "ink_900": {
+        "$type": "color",
+        "$value": "{color.ink.900}"
+      },
+      "night_400": {
+        "$type": "color",
+        "$value": "{color.night.400}"
+      },
+      "night_450": {
+        "$type": "color",
+        "$value": "{color.night.450}"
+      },
+      "night_700": {
+        "$type": "color",
+        "$value": "{color.night.700}"
+      },
+      "night_800": {
+        "$type": "color",
+        "$value": "{color.night.800}"
+      },
+      "night_900": {
+        "$type": "color",
+        "$value": "{color.night.900}"
+      },
+      "rarity_common": {
+        "$type": "color",
+        "$value": "{color.rarity.common}"
+      },
+      "rarity_epic": {
+        "$type": "color",
+        "$value": "{color.rarity.epic}"
+      },
+      "rarity_legendary": {
+        "$type": "color",
+        "$value": "{color.rarity.legendary}"
+      },
+      "rarity_rare": {
+        "$type": "color",
+        "$value": "{color.rarity.rare}"
+      },
+      "rarity_uncommon": {
+        "$type": "color",
+        "$value": "{color.rarity.uncommon}"
+      },
+      "red_300": {
+        "$type": "color",
+        "$value": "{color.red.300}"
+      },
+      "red_400": {
+        "$type": "color",
+        "$value": "{color.red.400}"
+      },
+      "red_500": {
+        "$type": "color",
+        "$value": "{color.red.500}"
+      },
+      "red_700": {
+        "$type": "color",
+        "$value": "{color.red.700}"
+      },
+      "red_900": {
+        "$type": "color",
+        "$value": "{color.red.900}"
+      },
+      "rune_cyan": {
+        "$type": "color",
+        "$value": "{color.rune.cyan}"
+      },
+      "rune_cyan_hot": {
+        "$type": "color",
+        "$value": "{color.rune.cyan_hot}"
+      },
+      "stone_300": {
+        "$type": "color",
+        "$value": "{color.stone.300}"
+      },
+      "stone_700": {
+        "$type": "color",
+        "$value": "{color.stone.700}"
+      },
+      "text_disabled": {
+        "$type": "color",
+        "$value": "{color.text.disabled}"
+      },
+      "text_number": {
+        "$type": "color",
+        "$value": "{color.text.number}"
+      },
+      "text_primary": {
+        "$type": "color",
+        "$value": "{color.text.primary}"
+      },
+      "text_secondary": {
+        "$type": "color",
+        "$value": "{color.text.secondary}"
+      }
+    },
+    "paint": {
+      "scrim_19": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0549019608,
+            0.062745098,
+            0.1098039216
+          ],
+          "alpha": 0.19
+        }
+      },
+      "scrim_33": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0549019608,
+            0.062745098,
+            0.1098039216
+          ],
+          "alpha": 0.33
+        }
+      },
+      "scrim_40": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0549019608,
+            0.062745098,
+            0.1098039216
+          ],
+          "alpha": 0.4
+        }
+      },
+      "stone_500_44": {
+        "$type": "color",
+        "$value": "#78809844"
+      },
+      "stone_500_55": {
+        "$type": "color",
+        "$value": "#78809855"
+      },
+      "stone_500_66": {
+        "$type": "color",
+        "$value": "#78809866"
+      },
+      "stone_500_88": {
+        "$type": "color",
+        "$value": "#78809888"
+      },
+      "stone_500_99": {
+        "$type": "color",
+        "$value": "#78809899"
+      },
+      "ink_900_22": {
+        "$type": "color",
+        "$value": "#1c1c2022"
+      },
+      "ink_900_26": {
+        "$type": "color",
+        "$value": "#1c1c2026"
+      },
+      "ink_900_aa": {
+        "$type": "color",
+        "$value": "#1c1c20aa"
+      },
+      "ink_900_cc": {
+        "$type": "color",
+        "$value": "#1c1c20cc"
+      },
+      "red_300_88": {
+        "$type": "color",
+        "$value": "#ff9ea888"
+      },
+      "red_300_aa": {
+        "$type": "color",
+        "$value": "#ff9ea8aa"
+      },
+      "gold_50_88": {
+        "$type": "color",
+        "$value": "#ffd86b88"
+      },
+      "gold_200_77": {
+        "$type": "color",
+        "$value": "#f2c14e77"
+      },
+      "night_800_cc": {
+        "$type": "color",
+        "$value": "#141520cc"
+      },
+      "shadow_45": {
+        "$type": "color",
+        "$value": "#00000073"
+      },
+      "shadow_40": {
+        "$type": "color",
+        "$value": "#00000066"
+      },
+      "shadow_53": {
+        "$type": "color",
+        "$value": "#00000088"
+      },
+      "shadow_47": {
+        "$type": "color",
+        "$value": "#00000077"
+      }
+    },
+    "type": {
+      "title_24": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Eczar",
+          "fontSize": "24px",
+          "fontWeight": 700,
+          "lineHeight": 1,
+          "letterSpacing": "0px"
+        }
+      },
+      "title_25": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Eczar",
+          "fontSize": "25px",
+          "fontWeight": 700,
+          "lineHeight": 1,
+          "letterSpacing": "0px"
+        }
+      },
+      "title_26": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Eczar",
+          "fontSize": "26px",
+          "fontWeight": 700,
+          "lineHeight": 1,
+          "letterSpacing": "0px"
+        }
+      },
+      "title_27": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Eczar",
+          "fontSize": "27px",
+          "fontWeight": 700,
+          "lineHeight": 1,
+          "letterSpacing": "0px"
+        }
+      },
+      "title_28": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Eczar",
+          "fontSize": "28px",
+          "fontWeight": 700,
+          "lineHeight": 1,
+          "letterSpacing": "0px"
+        }
+      },
+      "title_30": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Eczar",
+          "fontSize": "30px",
+          "fontWeight": 700,
+          "lineHeight": 1,
+          "letterSpacing": "0px"
+        }
+      },
+      "title_32": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Eczar",
+          "fontSize": "32px",
+          "fontWeight": 700,
+          "lineHeight": 1,
+          "letterSpacing": "0px"
+        }
+      },
+      "title_40": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Eczar",
+          "fontSize": "40px",
+          "fontWeight": 700,
+          "lineHeight": 1,
+          "letterSpacing": "0px"
+        }
+      },
+      "title_42": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Eczar",
+          "fontSize": "42px",
+          "fontWeight": 700,
+          "lineHeight": 1,
+          "letterSpacing": "0px"
+        }
+      },
+      "title_50": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Eczar",
+          "fontSize": "50px",
+          "fontWeight": 700,
+          "lineHeight": 1,
+          "letterSpacing": "0px"
+        }
+      },
+      "sans_15_800": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Nunito",
+          "fontSize": "15px",
+          "fontWeight": 800,
+          "lineHeight": 1,
+          "letterSpacing": "0px"
+        }
+      },
+      "sans_15_900": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Nunito",
+          "fontSize": "15px",
+          "fontWeight": 900,
+          "lineHeight": 1,
+          "letterSpacing": "0px"
+        }
+      },
+      "sans_16_800": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Nunito",
+          "fontSize": "16px",
+          "fontWeight": 800,
+          "lineHeight": 1,
+          "letterSpacing": "0px"
+        }
+      },
+      "sans_16_900": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Nunito",
+          "fontSize": "16px",
+          "fontWeight": 900,
+          "lineHeight": 1,
+          "letterSpacing": "0px"
+        }
+      },
+      "sans_17_600": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Nunito",
+          "fontSize": "17px",
+          "fontWeight": 600,
+          "lineHeight": 1,
+          "letterSpacing": "0px"
+        }
+      },
+      "sans_17_700": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Nunito",
+          "fontSize": "17px",
+          "fontWeight": 700,
+          "lineHeight": 1,
+          "letterSpacing": "0px"
+        }
+      },
+      "sans_17_800": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Nunito",
+          "fontSize": "17px",
+          "fontWeight": 800,
+          "lineHeight": 1,
+          "letterSpacing": "0px"
+        }
+      },
+      "sans_17_900": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Nunito",
+          "fontSize": "17px",
+          "fontWeight": 900,
+          "lineHeight": 1,
+          "letterSpacing": "0px"
+        }
+      },
+      "sans_18_700": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Nunito",
+          "fontSize": "18px",
+          "fontWeight": 700,
+          "lineHeight": 1,
+          "letterSpacing": "0px"
+        }
+      },
+      "sans_18_900": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Nunito",
+          "fontSize": "18px",
+          "fontWeight": 900,
+          "lineHeight": 1,
+          "letterSpacing": "0px"
+        }
+      },
+      "sans_19_800": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Nunito",
+          "fontSize": "19px",
+          "fontWeight": 800,
+          "lineHeight": 1,
+          "letterSpacing": "0px"
+        }
+      },
+      "sans_19_900": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Nunito",
+          "fontSize": "19px",
+          "fontWeight": 900,
+          "lineHeight": 1,
+          "letterSpacing": "0px"
+        }
+      },
+      "sans_20_900": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Nunito",
+          "fontSize": "20px",
+          "fontWeight": 900,
+          "lineHeight": 1,
+          "letterSpacing": "0px"
+        }
+      },
+      "sans_22_900": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Nunito",
+          "fontSize": "22px",
+          "fontWeight": 900,
+          "lineHeight": 1,
+          "letterSpacing": "0px"
+        }
+      },
+      "sans_32_900": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Nunito",
+          "fontSize": "32px",
+          "fontWeight": 900,
+          "lineHeight": 1,
+          "letterSpacing": "0px"
+        }
+      },
+      "sans_54_900": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Nunito",
+          "fontSize": "54px",
+          "fontWeight": 900,
+          "lineHeight": 1,
+          "letterSpacing": "0px"
+        }
+      },
+      "button": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Nunito",
+          "fontSize": "19px",
+          "fontWeight": 900,
+          "lineHeight": 1,
+          "letterSpacing": "0.4px"
+        }
+      },
+      "rarity": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Nunito",
+          "fontSize": "16px",
+          "fontWeight": 900,
+          "lineHeight": 1,
+          "letterSpacing": "1.5px"
+        }
+      }
+    }
+  },
+  "sample": {
+    "$extensions": {
+      "runecraft": {
+        "factory_only": true
+      }
+    },
+    "button": {
+      "label": {
+        "$type": "color",
+        "$value": "#EAEBEF"
+      },
+      "hover_face": {
+        "$type": "color",
+        "$value": "#555F6B"
+      },
+      "disabled_label": {
+        "$type": "color",
+        "$value": "#8D929B"
+      }
+    }
+  },
+  "hudv3": {
+    "awning": {
+      "castle": {
+        "$type": "color",
+        "$value": "#3E7BD6"
+      },
+      "rune_trader": {
+        "$type": "color",
+        "$value": "#3FC7C0"
+      },
+      "tower_architect": {
+        "$type": "color",
+        "$value": "#8A90A8"
+      },
+      "relic_dealer": {
+        "$type": "color",
+        "$value": "#A877E0"
+      },
+      "gambler": {
+        "$type": "color",
+        "$value": "#E2504F"
+      }
+    }
+  },
+  "merchant": {
+    "chest": {
+      "walnut_top": {
+        "$type": "color",
+        "$value": "#5E3F2C"
+      },
+      "walnut_mid": {
+        "$type": "color",
+        "$value": "#472E1F"
+      },
+      "walnut_dark": {
+        "$type": "color",
+        "$value": "#311E13"
+      },
+      "walnut_emboss": {
+        "$type": "color",
+        "$value": "#73503A"
+      },
+      "iron_light": {
+        "$type": "color",
+        "$value": "#707A90"
+      },
+      "iron_mid": {
+        "$type": "color",
+        "$value": "#4C5364"
+      },
+      "iron_dark": {
+        "$type": "color",
+        "$value": "#2A2E3A"
+      },
+      "lock_bezel": {
+        "$type": "color",
+        "$value": "#8892A8"
+      },
+      "ink": {
+        "$type": "color",
+        "$value": "{color.ink.900}"
+      },
+      "gold_trim": {
+        "$type": "color",
+        "$value": "{color.gold.200}"
+      },
+      "rivet": {
+        "$type": "color",
+        "$value": "{color.stone.200}"
+      },
+      "emboss_hi": {
+        "$type": "color",
+        "$value": "{color.stone.300}"
+      },
+      "gem_hi": {
+        "$type": "color",
+        "$value": "{color.bone.50}"
+      }
+    }
+  }
+}

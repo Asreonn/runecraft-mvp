@@ -1,0 +1,197 @@
+{
+  "id": "component.node.skill",
+  "kind": "component",
+  "version": "1.0.0",
+  "size": {
+    "w": "@batch_c.node.size",
+    "h": {"$calc": ["+", "@batch_c.node.size", "@batch_c.node.rank_gap", "@batch_c.node.rank_h"]},
+    "min": ["@batch_c.node.size", {"$calc": ["+", "@batch_c.node.size", "@batch_c.node.rank_gap", "@batch_c.node.rank_h"]}],
+    "max": ["@batch_c.node.size", {"$calc": ["+", "@batch_c.node.size", "@batch_c.node.rank_gap", "@batch_c.node.rank_h"]}]
+  },
+  "params": {
+    "sigil": {"type": "string", "default": "might"},
+    "rank": {"type": "string", "default": ""},
+    "status": {"type": "string", "default": "owned"}
+  },
+  "layers": [
+    {
+      "type": "rect",
+      "x": 0,
+      "y": "@batch_c.node.shadow_drop",
+      "w": "@batch_c.node.size",
+      "h": "@batch_c.node.size",
+      "fill": "@craft.geometry.black",
+      "corner": {"chamfer": "@batch_c.node.corner"},
+      "opacity": "@batch_c.node.shadow_alpha"
+    },
+    {
+      "type": "group",
+      "layers": [
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 0,
+          "w": "@batch_c.node.size",
+          "h": "@batch_c.node.size",
+          "fill": {
+            "$if": [
+              {"$eq": ["$param.status", "maxed"]},
+              {
+                "type": "linear",
+                "from": [0, 0],
+                "to": [0, 1],
+                "stops": [
+                  {"position": 0, "color": "@batch_c.palette.gold_50"},
+                  {"position": "@batch_c.node.metal_mid", "color": "@batch_c.palette.gold_200"},
+                  {"position": 1, "color": "@batch_c.palette.gold_300"}
+                ]
+              },
+              "@batch_c.palette.night_800"
+            ]
+          },
+          "corner": {"chamfer": "@batch_c.node.corner"},
+          "stroke": {"color": "@batch_c.palette.ink_900", "width": 2}
+        },
+        {
+          "type": "rect",
+          "x": "@batch_c.node.maxed_inset",
+          "y": "@batch_c.node.maxed_inset",
+          "w": {"$calc": ["-", "@batch_c.node.size", {"$calc": ["*", 2, "@batch_c.node.maxed_inset"]}]},
+          "h": {"$calc": ["-", "@batch_c.node.size", {"$calc": ["*", 2, "@batch_c.node.maxed_inset"]}]},
+          "fill": "@batch_c.palette.night_800",
+          "corner": {"chamfer": "@batch_c.node.maxed_corner"},
+          "stroke": {"color": "@batch_c.palette.gold_500", "width": "@batch_c.shared.outline_thin"},
+          "visible": {"$eq": ["$param.status", "maxed"]}
+        },
+        {
+          "type": "rect",
+          "x": "@batch_c.node.owned_inset",
+          "y": "@batch_c.node.owned_inset",
+          "w": {"$calc": ["-", "@batch_c.node.size", {"$calc": ["*", 2, "@batch_c.node.owned_inset"]}]},
+          "h": {"$calc": ["-", "@batch_c.node.size", {"$calc": ["*", 2, "@batch_c.node.owned_inset"]}]},
+          "fill": "none",
+          "corner": {"chamfer": "@batch_c.node.owned_corner"},
+          "stroke": {"color": "@batch_c.palette.gold_300", "width": 2},
+          "visible": {"$eq": ["$param.status", "owned"]}
+        },
+        {
+          "type": "rect",
+          "x": "@batch_c.node.available_inset",
+          "y": "@batch_c.node.available_inset",
+          "w": {"$calc": ["-", "@batch_c.node.size", {"$calc": ["*", 2, "@batch_c.node.available_inset"]}]},
+          "h": {"$calc": ["-", "@batch_c.node.size", {"$calc": ["*", 2, "@batch_c.node.available_inset"]}]},
+          "fill": "none",
+          "corner": {"chamfer": "@batch_c.node.available_corner"},
+          "stroke": {
+            "color": "@batch_c.palette.rune_cyan_hot",
+            "width": "@batch_c.node.available_line",
+            "dash": ["@craft.geometry.socket_drop_dash_on", "@craft.geometry.socket_drop_dash_off"]
+          },
+          "visible": {"$eq": ["$param.status", "available"]}
+        },
+        {
+          "ref": "decoration.sigil.select",
+          "params": {
+            "sigil": "$param.sigil",
+            "scale": "@batch_c.node.sigil_scale",
+            "color": {
+              "$if": [{"$eq": ["$param.status", "available"]}, "@batch_c.palette.bone_100", "@batch_c.palette.gold_200"]
+            },
+            "engraved": true
+          },
+          "transform": {
+            "translate": [
+              {
+                "$calc": [
+                  "-",
+                  {"$calc": ["/", "@batch_c.node.size", 2]},
+                  {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}
+                ]
+              },
+              {
+                "$calc": [
+                  "-",
+                  {"$calc": ["/", "@batch_c.node.size", 2]},
+                  {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}
+                ]
+              }
+            ]
+          },
+          "visible": {"$eq": [{"$eq": ["$param.status", "locked"]}, false]}
+        },
+        {
+          "ref": "icon.sigil.lock",
+          "params": {"scale": "@batch_c.shared.full", "color": "@batch_c.palette.stone_300", "engraved": true},
+          "transform": {
+            "translate": [
+              {
+                "$calc": [
+                  "-",
+                  {"$calc": ["/", "@batch_c.node.size", 2]},
+                  {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}
+                ]
+              },
+              {
+                "$calc": [
+                  "-",
+                  {"$calc": ["/", "@batch_c.node.size", 2]},
+                  {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}
+                ]
+              }
+            ]
+          },
+          "visible": {"$eq": ["$param.status", "locked"]}
+        }
+      ],
+      "opacity": {"$if": [{"$eq": ["$param.status", "locked"]}, "@batch_c.node.locked_alpha", "@batch_c.shared.full"]}
+    },
+    {
+      "type": "group",
+      "layers": [
+        {
+          "type": "rect",
+          "x": {"$calc": ["/", {"$calc": ["-", "@batch_c.node.size", "@batch_c.node.rank_w"]}, 2]},
+          "y": {"$calc": ["+", "@batch_c.node.size", "@batch_c.node.rank_gap"]},
+          "w": "@batch_c.node.rank_w",
+          "h": "@batch_c.node.rank_h",
+          "fill": "@batch_c.palette.night_900",
+          "corner": {"chamfer": "@batch_c.node.rank_corner"},
+          "stroke": {"color": "@batch_c.palette.stone_500", "width": "@batch_c.shared.outline_thin"},
+          "id": "rank-chip"
+        },
+        {
+          "type": "text",
+          "text": "$param.rank",
+          "x": {"$calc": ["/", "@batch_c.node.size", 2]},
+          "y": {"$calc": ["+", "@batch_c.node.size", "@batch_c.node.rank_gap", "@batch_c.node.rank_baseline"]},
+          "typography": "@batch_c.type.rank",
+          "fill": {
+            "$if": [{"$eq": ["$param.status", "available"]}, "@batch_c.palette.bone_100", "@batch_c.palette.gold_200"]
+          },
+          "align": "middle"
+        }
+      ],
+      "visible": {"$eq": [{"$eq": ["$param.rank", ""]}, false]}
+    }
+  ],
+  "states": {
+    "maxed": {"params": {"status": {"default": "maxed", "type": "string"}, "rank": {"default": "5/5", "type": "string"}}},
+    "owned": {"params": {"rank": {"default": "2/3", "type": "string"}}},
+    "available": {
+      "params": {"status": {"default": "available", "type": "string"}, "rank": {"default": "0/3", "type": "string"}}
+    },
+    "locked": {"params": {"status": {"default": "locked", "type": "string"}}}
+  },
+  "stretch": {"mode": "layout"},
+  "layout": {
+    "resize": "fixed",
+    "adaptation": ["reallocate", "relayout", "reflow", "compact", "scroll", "bounded_scale"],
+    "minimum_scale": "@batch_c.shared.minimum_scale",
+    "preview_bleed": [
+      "@batch_c.shared.glow_bleed",
+      "@batch_c.shared.glow_bleed",
+      "@batch_c.shared.glow_bleed",
+      "@batch_c.shared.glow_bleed"
+    ]
+  }
+}

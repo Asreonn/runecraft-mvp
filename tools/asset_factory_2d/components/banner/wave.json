@@ -1,0 +1,55 @@
+{
+  "id": "component.banner.wave",
+  "kind": "component",
+  "version": "1.0.0",
+  "size": {
+    "w": {"$calc": ["+", "$param.title_width", "@batch_c.banner.label_padding"]},
+    "h": "@batch_c.banner.height",
+    "min": [{"$calc": ["+", "$param.title_width", "@batch_c.banner.label_padding"]}, "@batch_c.banner.height"],
+    "max": [{"$calc": ["+", "$param.title_width", "@batch_c.banner.label_padding"]}, "@batch_c.banner.height"]
+  },
+  "params": {
+    "title": {"type": "string", "default": "Wave 12"},
+    "title_width": {"type": "number", "default": {"$text_width": ["$param.title", "@batch_c.type.wave_title"]}},
+    "origin": {"type": "array", "default": [0, 0]}
+  },
+  "layers": [
+    {
+      "ref": "primitive.material.lightstone",
+      "params": {
+        "w": {"$calc": ["+", "$param.title_width", "@batch_c.banner.label_padding"]},
+        "h": "@batch_c.banner.height",
+        "corner": "@batch_c.banner.corner",
+        "origin_x": {"$calc": ["+", {"$at": ["$param.origin", 0]}, 0]},
+        "origin_y": {"$calc": ["+", {"$at": ["$param.origin", 1]}, 0]},
+        "drop_shadow": true
+      },
+      "variant": {"surface": "reference_c"},
+      "transform": {"translate": [0, 0]}
+    },
+    {
+      "type": "text",
+      "text": "$param.title",
+      "x": {"$calc": ["/", {"$calc": ["+", "$param.title_width", "@batch_c.banner.label_padding"]}, 2]},
+      "y": "@batch_c.banner.baseline",
+      "typography": "@batch_c.type.wave_title",
+      "fill": "@batch_c.palette.ink_800",
+      "align": "middle"
+    },
+    {"ref": "decoration.keystone.banner_stone", "params": {"origin_x": {"$calc": ["+", {"$at": ["$param.origin", 0]}, {"$calc": ["-", 0, {"$calc": ["/", "@batch_c.banner.keystone_size", 2]}]}]}, "origin_y": {"$calc": ["+", {"$at": ["$param.origin", 1]}, "@batch_c.banner.keystone_y"]}}, "transform": {"translate": [{"$calc": ["-", 0, {"$calc": ["/", "@batch_c.banner.keystone_size", 2]}]}, "@batch_c.banner.keystone_y"]}},
+    {"ref": "decoration.keystone.banner_stone", "params": {"origin_x": {"$calc": ["+", {"$at": ["$param.origin", 0]}, {"$calc": ["-", {"$calc": ["+", "$param.title_width", "@batch_c.banner.label_padding"]}, {"$calc": ["/", "@batch_c.banner.keystone_size", 2]}]}]}, "origin_y": {"$calc": ["+", {"$at": ["$param.origin", 1]}, "@batch_c.banner.keystone_y"]}}, "transform": {"translate": [{"$calc": ["-", {"$calc": ["+", "$param.title_width", "@batch_c.banner.label_padding"]}, {"$calc": ["/", "@batch_c.banner.keystone_size", 2]}]}, "@batch_c.banner.keystone_y"]}}
+  ],
+  "states": {"default": {}},
+  "stretch": {"mode": "layout"},
+  "layout": {
+    "resize": "fixed",
+    "adaptation": ["reallocate", "relayout", "reflow", "compact", "scroll", "bounded_scale"],
+    "minimum_scale": "@batch_c.shared.minimum_scale",
+    "preview_bleed": [
+      "@batch_c.banner.keystone_size",
+      "@batch_c.banner.keystone_size",
+      "@batch_c.banner.keystone_size",
+      "@batch_c.banner.keystone_size"
+    ]
+  }
+}

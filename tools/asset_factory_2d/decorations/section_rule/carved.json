@@ -1,0 +1,49 @@
+{
+  "id": "decoration.section_rule.carved",
+  "kind": "decoration",
+  "version": "1.0.0",
+  "params": {
+    "length": {
+      "type": "number",
+      "default": 240
+    }
+  },
+  "size": {
+    "w": "$param.length",
+    "h": 16
+  },
+  "layers": [
+    {
+      "type": "line",
+      "x1": 0,
+      "x2": "$param.length",
+      "y1": 8,
+      "y2": 8,
+      "groove": {
+        "dark": "@material.granite.groove",
+        "light": "@material.granite.groove_light",
+        "width": 2,
+        "light_width": 1,
+        "offset": [
+          0,
+          1.5
+        ]
+      }
+    },
+    {
+      "ref": "decoration.corner_glyph.rune",
+      "transform": {
+        "translate": [
+          {
+            "$calc": [
+              "-",
+              "$param.length",
+              16
+            ]
+          },
+          0
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,600 @@
+{
+ "id": "component.button.primary",
+ "kind": "component",
+ "version": "1.0.0",
+ "params": {
+  "w": {
+   "type": "number",
+   "default": 196
+  },
+  "h": {
+   "type": "number",
+   "default": 44
+  },
+  "label": {
+   "type": "string",
+   "default": "Take"
+  }
+ },
+ "size": {
+  "w": "$param.w",
+  "h": "$param.h",
+  "min": [
+   32,
+   24
+  ],
+  "max": [
+   4096,
+   4096
+  ]
+ },
+ "layers": [
+  {
+   "ref": "primitive.material.goldmetal",
+   "params": {
+    "w": "$param.w",
+    "h": "$param.h",
+    "corner": "@button.corner"
+   },
+   "shadow": "@elevation.raised"
+  },
+  {
+   "type": "text",
+   "text": "$param.label",
+   "x": {
+    "$calc": [
+     "/",
+     "$param.w",
+     2
+    ]
+   },
+   "y": {
+    "$calc": [
+     "+",
+     {
+      "$calc": [
+       "/",
+       "$param.h",
+       2
+      ]
+     },
+     7
+    ]
+   },
+   "typography": "@type.button",
+   "fill": "@button.primary_text",
+   "align": "center",
+   "content": true
+  }
+ ],
+ "layout": {
+  "resize": "reflow",
+  "adaptation": [
+   "reallocate",
+   "relayout",
+   "reflow",
+   "compact",
+   "scroll",
+   "bounded_scale"
+  ],
+  "minimum_scale": 0.85
+ },
+ "stretch": {
+  "mode": "nine_slice",
+  "margins": [
+   12,
+   12,
+   12,
+   12
+  ],
+  "content_margins": [
+   12,
+   12,
+   12,
+   12
+  ],
+  "center": "tile",
+  "edges": "tile"
+ },
+ "states": {
+  "default": {},
+  "hover": {
+   "layers": [
+    {
+     "ref": "primitive.material.goldmetal",
+     "params": {
+      "w": "$param.w",
+      "h": "$param.h",
+      "corner": "@button.corner"
+     },
+     "shadow": "@elevation.raised"
+    },
+    {
+     "type": "text",
+     "text": "$param.label",
+     "x": {
+      "$calc": [
+       "/",
+       "$param.w",
+       2
+      ]
+     },
+     "y": {
+      "$calc": [
+       "+",
+       {
+        "$calc": [
+         "/",
+         "$param.h",
+         2
+        ]
+       },
+       7
+      ]
+     },
+     "typography": "@type.button",
+     "fill": "@button.primary_text",
+     "align": "center",
+     "content": true
+    },
+    {
+     "type": "rect",
+     "x": 2,
+     "y": 2,
+     "w": {
+      "$calc": [
+       "-",
+       "$param.w",
+       4
+      ]
+     },
+     "h": {
+      "$calc": [
+       "-",
+       "$param.h",
+       4
+      ]
+     },
+     "fill": "@color.alpha.transparent",
+     "corner": {
+      "chamfer": "@corner.button"
+     },
+     "stroke": {
+      "color": "@color.gold.50",
+      "width": "@border.focus"
+     },
+     "glow": "@shadow.glow_rune"
+    }
+   ]
+  },
+  "pressed": {
+   "layers": [
+    {
+     "type": "group",
+     "transform": {
+      "translate": [
+       0,
+       2
+      ]
+     },
+     "layers": [
+      {
+       "ref": "primitive.material.goldmetal",
+       "params": {
+        "w": "$param.w",
+        "h": "$param.h",
+        "corner": "@button.corner"
+       },
+       "shadow": "@elevation.raised"
+      },
+      {
+       "type": "text",
+       "text": "$param.label",
+       "x": {
+        "$calc": [
+         "/",
+         "$param.w",
+         2
+        ]
+       },
+       "y": {
+        "$calc": [
+         "+",
+         {
+          "$calc": [
+           "/",
+           "$param.h",
+           2
+          ]
+         },
+         7
+        ]
+       },
+       "typography": "@type.button",
+       "fill": "@button.primary_text",
+       "align": "center",
+       "content": true
+      }
+     ]
+    }
+   ]
+  },
+  "disabled": {
+   "layers": [
+    {
+     "type": "group",
+     "opacity": "@opacity.disabled",
+     "layers": [
+      {
+       "ref": "primitive.material.goldmetal",
+       "params": {
+        "w": "$param.w",
+        "h": "$param.h",
+        "corner": "@button.corner"
+       },
+       "shadow": "@elevation.raised"
+      },
+      {
+       "type": "text",
+       "text": "$param.label",
+       "x": {
+        "$calc": [
+         "/",
+         "$param.w",
+         2
+        ]
+       },
+       "y": {
+        "$calc": [
+         "+",
+         {
+          "$calc": [
+           "/",
+           "$param.h",
+           2
+          ]
+         },
+         7
+        ]
+       },
+       "typography": "@type.button",
+       "fill": "@button.primary_text",
+       "align": "center",
+       "content": true
+      }
+     ]
+    }
+   ]
+  },
+  "focus": {
+   "layers": [
+    {
+     "ref": "primitive.material.goldmetal",
+     "params": {
+      "w": "$param.w",
+      "h": "$param.h",
+      "corner": "@button.corner"
+     },
+     "shadow": "@elevation.raised"
+    },
+    {
+     "type": "text",
+     "text": "$param.label",
+     "x": {
+      "$calc": [
+       "/",
+       "$param.w",
+       2
+      ]
+     },
+     "y": {
+      "$calc": [
+       "+",
+       {
+        "$calc": [
+         "/",
+         "$param.h",
+         2
+        ]
+       },
+       7
+      ]
+     },
+     "typography": "@type.button",
+     "fill": "@button.primary_text",
+     "align": "center",
+     "content": true
+    },
+    {
+     "type": "rect",
+     "x": 3,
+     "y": 3,
+     "w": {
+      "$calc": [
+       "-",
+       "$param.w",
+       6
+      ]
+     },
+     "h": {
+      "$calc": [
+       "-",
+       "$param.h",
+       6
+      ]
+     },
+     "fill": "@color.alpha.transparent",
+     "corner": {
+      "chamfer": "@corner.button"
+     },
+     "stroke": {
+      "color": "@color.border.focus",
+      "width": "@border.focus"
+     },
+     "glow": "@shadow.glow_rune"
+    }
+   ]
+  }
+ },
+ "exceptions": [
+  {
+   "rule": "R_LAYER",
+   "path": "/layers/2/fill",
+   "reason": "F2 canonical component geometry uses shared palette, outline and corner tokens; no literal artwork colors."
+  },
+  {
+   "rule": "R_LAYER",
+   "path": "/layers/2/corner/chamfer",
+   "reason": "F2 canonical component geometry uses shared palette, outline and corner tokens; no literal artwork colors."
+  },
+  {
+   "rule": "R_LAYER",
+   "path": "/layers/2/stroke/color",
+   "reason": "F2 canonical component geometry uses shared palette, outline and corner tokens; no literal artwork colors."
+  },
+  {
+   "rule": "R_LAYER",
+   "path": "/layers/2/stroke/width",
+   "reason": "F2 canonical component geometry uses shared palette, outline and corner tokens; no literal artwork colors."
+  },
+  {
+   "rule": "R_LAYER",
+   "path": "/layers/2/glow",
+   "reason": "F2 canonical component geometry uses shared palette, outline and corner tokens; no literal artwork colors."
+  },
+  {
+   "rule": "R_LAYER",
+   "path": "/layers/0/opacity",
+   "reason": "F2 canonical component geometry uses shared palette, outline and corner tokens; no literal artwork colors."
+  }
+ ],
+ "variants": {
+  "surface": {
+   "reference_e": {
+    "layers": [
+     {
+      "type": "group",
+      "layers": [
+       {
+        "type": "rect",
+        "x": 0,
+        "y": 4,
+        "w": "$param.w",
+        "h": "$param.h",
+        "fill": "@batch_e.paint.shadow_45",
+        "corner": {
+         "chamfer": 8
+        }
+       },
+       {
+        "ref": "primitive.material.goldmetal",
+        "params": {
+         "w": "$param.w",
+         "h": "$param.h",
+         "corner": 8,
+         "border": "@batch_e.palette.ink_900"
+        },
+        "variant": {
+         "surface": "orbit"
+        }
+       },
+       {
+        "type": "polygon",
+        "points": [
+         [
+          14,
+          {
+           "$calc": [
+            "-",
+            {
+             "$calc": [
+              "/",
+              "$param.h",
+              2
+             ]
+            },
+            4
+           ]
+          }
+         ],
+         [
+          {
+           "$calc": [
+            "+",
+            14,
+            4
+           ]
+          },
+          {
+           "$calc": [
+            "/",
+            "$param.h",
+            2
+           ]
+          }
+         ],
+         [
+          14,
+          {
+           "$calc": [
+            "+",
+            {
+             "$calc": [
+              "/",
+              "$param.h",
+              2
+             ]
+            },
+            4
+           ]
+          }
+         ],
+         [
+          {
+           "$calc": [
+            "-",
+            14,
+            4
+           ]
+          },
+          {
+           "$calc": [
+            "/",
+            "$param.h",
+            2
+           ]
+          }
+         ]
+        ],
+        "fill": "@batch_e.palette.gold_500"
+       },
+       {
+        "type": "polygon",
+        "points": [
+         [
+          {
+           "$calc": [
+            "-",
+            "$param.w",
+            14
+           ]
+          },
+          {
+           "$calc": [
+            "-",
+            {
+             "$calc": [
+              "/",
+              "$param.h",
+              2
+             ]
+            },
+            4
+           ]
+          }
+         ],
+         [
+          {
+           "$calc": [
+            "+",
+            {
+             "$calc": [
+              "-",
+              "$param.w",
+              14
+             ]
+            },
+            4
+           ]
+          },
+          {
+           "$calc": [
+            "/",
+            "$param.h",
+            2
+           ]
+          }
+         ],
+         [
+          {
+           "$calc": [
+            "-",
+            "$param.w",
+            14
+           ]
+          },
+          {
+           "$calc": [
+            "+",
+            {
+             "$calc": [
+              "/",
+              "$param.h",
+              2
+             ]
+            },
+            4
+           ]
+          }
+         ],
+         [
+          {
+           "$calc": [
+            "-",
+            {
+             "$calc": [
+              "-",
+              "$param.w",
+              14
+             ]
+            },
+            4
+           ]
+          },
+          {
+           "$calc": [
+            "/",
+            "$param.h",
+            2
+           ]
+          }
+         ]
+        ],
+        "fill": "@batch_e.palette.gold_500"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "$param.label",
+      "x": {
+       "$calc": [
+        "/",
+        "$param.w",
+        2
+       ]
+      },
+      "y": {
+       "$calc": [
+        "+",
+        {
+         "$calc": [
+          "/",
+          "$param.h",
+          2
+         ]
+        },
+        7
+       ]
+      },
+      "typography": "@batch_e.type.button",
+      "fill": "@batch_e.palette.ink_800",
+      "align": "middle",
+      "content": true
+     }
+    ]
+   },
+   "default": {}
+  }
+ }
+}

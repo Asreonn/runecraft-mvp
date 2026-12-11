@@ -1,0 +1,149 @@
+{
+  "id": "decoration.sigil.artifact_select",
+  "kind": "decoration",
+  "version": "1.0.0",
+  "size": {"w": 48, "h": 48},
+  "params": {"sigil": {"type": "string", "default": "r03"}, "scale": {"type": "number", "default": 1}},
+  "layers": [
+    {
+      "ref": "icon.sigil.artifact._tower",
+      "params": {"scale": "$param.scale"},
+      "visible": {"$eq": ["$param.sigil", "_tower"]}
+    },
+    {
+      "ref": "icon.sigil.artifact.c01",
+      "params": {"scale": "$param.scale"},
+      "visible": {"$eq": ["$param.sigil", "c01"]}
+    },
+    {
+      "ref": "icon.sigil.artifact.c02",
+      "params": {"scale": "$param.scale"},
+      "visible": {"$eq": ["$param.sigil", "c02"]}
+    },
+    {
+      "ref": "icon.sigil.artifact.c03",
+      "params": {"scale": "$param.scale"},
+      "visible": {"$eq": ["$param.sigil", "c03"]}
+    },
+    {
+      "ref": "icon.sigil.artifact.c04",
+      "params": {"scale": "$param.scale"},
+      "visible": {"$eq": ["$param.sigil", "c04"]}
+    },
+    {
+      "ref": "icon.sigil.artifact.e01",
+      "params": {"scale": "$param.scale"},
+      "visible": {"$eq": ["$param.sigil", "e01"]}
+    },
+    {
+      "ref": "icon.sigil.artifact.e02",
+      "params": {"scale": "$param.scale"},
+      "visible": {"$eq": ["$param.sigil", "e02"]}
+    },
+    {
+      "ref": "icon.sigil.artifact.e03",
+      "params": {"scale": "$param.scale"},
+      "visible": {"$eq": ["$param.sigil", "e03"]}
+    },
+    {
+      "ref": "icon.sigil.artifact.e04",
+      "params": {"scale": "$param.scale"},
+      "visible": {"$eq": ["$param.sigil", "e04"]}
+    },
+    {
+      "ref": "icon.sigil.artifact.e05",
+      "params": {"scale": "$param.scale"},
+      "visible": {"$eq": ["$param.sigil", "e05"]}
+    },
+    {
+      "ref": "icon.sigil.artifact.l01",
+      "params": {"scale": "$param.scale"},
+      "visible": {"$eq": ["$param.sigil", "l01"]}
+    },
+    {
+      "ref": "icon.sigil.artifact.l02",
+      "params": {"scale": "$param.scale"},
+      "visible": {"$eq": ["$param.sigil", "l02"]}
+    },
+    {
+      "ref": "icon.sigil.artifact.l03",
+      "params": {"scale": "$param.scale"},
+      "visible": {"$eq": ["$param.sigil", "l03"]}
+    },
+    {
+      "ref": "icon.sigil.artifact.l04",
+      "params": {"scale": "$param.scale"},
+      "visible": {"$eq": ["$param.sigil", "l04"]}
+    },
+    {
+      "ref": "icon.sigil.artifact.l05",
+      "params": {"scale": "$param.scale"},
+      "visible": {"$eq": ["$param.sigil", "l05"]}
+    },
+    {
+      "ref": "icon.sigil.artifact.r01",
+      "params": {"scale": "$param.scale"},
+      "visible": {"$eq": ["$param.sigil", "r01"]}
+    },
+    {
+      "ref": "icon.sigil.artifact.r02",
+      "params": {"scale": "$param.scale"},
+      "visible": {"$eq": ["$param.sigil", "r02"]}
+    },
+    {
+      "ref": "icon.sigil.artifact.r03",
+      "params": {"scale": "$param.scale"},
+      "visible": {"$eq": ["$param.sigil", "r03"]}
+    },
+    {
+      "ref": "icon.sigil.artifact.r04",
+      "params": {"scale": "$param.scale"},
+      "visible": {"$eq": ["$param.sigil", "r04"]}
+    },
+    {
+      "ref": "icon.sigil.artifact.r05",
+      "params": {"scale": "$param.scale"},
+      "visible": {"$eq": ["$param.sigil", "r05"]}
+    },
+    {
+      "ref": "icon.sigil.artifact.r06",
+      "params": {"scale": "$param.scale"},
+      "visible": {"$eq": ["$param.sigil", "r06"]}
+    },
+    {
+      "ref": "icon.sigil.artifact.r07",
+      "params": {"scale": "$param.scale"},
+      "visible": {"$eq": ["$param.sigil", "r07"]}
+    },
+    {
+      "ref": "icon.sigil.artifact.r08",
+      "params": {"scale": "$param.scale"},
+      "visible": {"$eq": ["$param.sigil", "r08"]}
+    },
+    {
+      "ref": "icon.sigil.artifact.s01",
+      "params": {"scale": "$param.scale"},
+      "visible": {"$eq": ["$param.sigil", "s01"]}
+    },
+    {
+      "ref": "icon.sigil.artifact.s02",
+      "params": {"scale": "$param.scale"},
+      "visible": {"$eq": ["$param.sigil", "s02"]}
+    },
+    {
+      "ref": "icon.sigil.artifact.s03",
+      "params": {"scale": "$param.scale"},
+      "visible": {"$eq": ["$param.sigil", "s03"]}
+    },
+    {
+      "ref": "icon.sigil.artifact.s04",
+      "params": {"scale": "$param.scale"},
+      "visible": {"$eq": ["$param.sigil", "s04"]}
+    },
+    {
+      "ref": "icon.sigil.artifact.s05",
+      "params": {"scale": "$param.scale"},
+      "visible": {"$eq": ["$param.sigil", "s05"]}
+    }
+  ]
+}

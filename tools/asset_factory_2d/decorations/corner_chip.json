@@ -1,0 +1,246 @@
+{
+  "id": "decoration.corner_chip",
+  "kind": "decoration",
+  "version": "1.0.0",
+  "size": {"w": "$param.size", "h": "$param.size"},
+  "layout": {
+    "preview_bleed": [
+      "@craft.geometry.chip_bleed",
+      "@craft.geometry.chip_bleed",
+      "@craft.geometry.chip_bleed",
+      "@craft.geometry.chip_bleed"
+    ]
+  },
+  "params": {
+    "size": {"type": "number", "default": "@craft.slot.ability"},
+    "family": {"type": "string", "default": "fire"},
+    "sigil": {"type": "string", "default": "burn"}
+  },
+  "layers": [
+    {
+      "type": "rect",
+      "x": {
+        "$calc": [
+          "-",
+          {
+            "$at": [
+              [
+                {
+                  "$calc": [
+                    "-",
+                    {"$calc": ["/", "$param.size", 2]},
+                    {"$calc": ["*", "$param.size", "@craft.geometry.chip_offset"]}
+                  ]
+                },
+                {
+                  "$calc": [
+                    "+",
+                    {"$calc": ["/", "$param.size", 2]},
+                    {"$calc": ["*", "$param.size", "@craft.geometry.chip_offset"]}
+                  ]
+                }
+              ],
+              0
+            ]
+          },
+          {
+            "$calc": [
+              "/",
+              {
+                "$calc": [
+                  "max",
+                  "@craft.slot.chip_min",
+                  {"$calc": ["*", "$param.size", "@craft.geometry.chip_relative"]}
+                ]
+              },
+              2
+            ]
+          }
+        ]
+      },
+      "y": {
+        "$calc": [
+          "-",
+          {
+            "$at": [
+              [
+                {
+                  "$calc": [
+                    "-",
+                    {"$calc": ["/", "$param.size", 2]},
+                    {"$calc": ["*", "$param.size", "@craft.geometry.chip_offset"]}
+                  ]
+                },
+                {
+                  "$calc": [
+                    "+",
+                    {"$calc": ["/", "$param.size", 2]},
+                    {"$calc": ["*", "$param.size", "@craft.geometry.chip_offset"]}
+                  ]
+                }
+              ],
+              1
+            ]
+          },
+          {
+            "$calc": [
+              "/",
+              {
+                "$calc": [
+                  "max",
+                  "@craft.slot.chip_min",
+                  {"$calc": ["*", "$param.size", "@craft.geometry.chip_relative"]}
+                ]
+              },
+              2
+            ]
+          }
+        ]
+      },
+      "w": {
+        "$calc": ["max", "@craft.slot.chip_min", {"$calc": ["*", "$param.size", "@craft.geometry.chip_relative"]}]
+      },
+      "h": {
+        "$calc": ["max", "@craft.slot.chip_min", {"$calc": ["*", "$param.size", "@craft.geometry.chip_relative"]}]
+      },
+      "corner": {
+        "chamfer": {
+          "$calc": [
+            "*",
+            {
+              "$calc": [
+                "max",
+                "@craft.slot.chip_min",
+                {"$calc": ["*", "$param.size", "@craft.geometry.chip_relative"]}
+              ]
+            },
+            "@craft.geometry.chip_chamfer"
+          ]
+        }
+      },
+      "fill": "@craft.geometry.deep",
+      "stroke": {
+        "color": {
+          "$at": [
+            {
+              "blood": "@color.element.blood",
+              "electric": "@color.element.electric",
+              "fire": "@color.element.fire",
+              "golem": "@color.element.golem",
+              "hive": "@color.element.hive",
+              "ice": "@color.element.ice",
+              "light": "@color.element.light",
+              "mana": "@color.element.mana",
+              "meteor": "@color.element.meteor",
+              "poison": "@color.element.poison",
+              "stone": "@color.element.stone",
+              "volcano": "@color.element.volcano",
+              "water": "@color.element.water",
+              "wind": "@color.element.wind"
+            },
+            "$param.family"
+          ]
+        },
+        "width": "@craft.geometry.chip_stroke"
+      }
+    },
+    {
+      "ref": "decoration.sigil.select",
+      "params": {
+        "sigil": "$param.sigil",
+        "color": {
+          "$at": [
+            {
+              "blood": "@color.element.blood",
+              "electric": "@color.element.electric",
+              "fire": "@color.element.fire",
+              "golem": "@color.element.golem",
+              "hive": "@color.element.hive",
+              "ice": "@color.element.ice",
+              "light": "@color.element.light",
+              "mana": "@color.element.mana",
+              "meteor": "@color.element.meteor",
+              "poison": "@color.element.poison",
+              "stone": "@color.element.stone",
+              "volcano": "@color.element.volcano",
+              "water": "@color.element.water",
+              "wind": "@color.element.wind"
+            },
+            "$param.family"
+          ]
+        },
+        "scale": {
+          "$calc": [
+            "/",
+            {
+              "$calc": [
+                "max",
+                "@craft.slot.chip_min",
+                {"$calc": ["*", "$param.size", "@craft.geometry.chip_relative"]}
+              ]
+            },
+            "@craft.geometry.chip_glyph_basis"
+          ]
+        }
+      },
+      "transform": {
+        "translate": [
+          {
+            "$calc": [
+              "-",
+              {
+                "$at": [
+                  [
+                    {
+                      "$calc": [
+                        "-",
+                        {"$calc": ["/", "$param.size", 2]},
+                        {"$calc": ["*", "$param.size", "@craft.geometry.chip_offset"]}
+                      ]
+                    },
+                    {
+                      "$calc": [
+                        "+",
+                        {"$calc": ["/", "$param.size", 2]},
+                        {"$calc": ["*", "$param.size", "@craft.geometry.chip_offset"]}
+                      ]
+                    }
+                  ],
+                  0
+                ]
+              },
+              {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}
+            ]
+          },
+          {
+            "$calc": [
+              "-",
+              {
+                "$at": [
+                  [
+                    {
+                      "$calc": [
+                        "-",
+                        {"$calc": ["/", "$param.size", 2]},
+                        {"$calc": ["*", "$param.size", "@craft.geometry.chip_offset"]}
+                      ]
+                    },
+                    {
+                      "$calc": [
+                        "+",
+                        {"$calc": ["/", "$param.size", 2]},
+                        {"$calc": ["*", "$param.size", "@craft.geometry.chip_offset"]}
+                      ]
+                    }
+                  ],
+                  1
+                ]
+              },
+              {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

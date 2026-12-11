@@ -1,0 +1,103 @@
+{
+  "id": "component.portrait.boss",
+  "kind": "component",
+  "version": "1.0.0",
+  "params": {
+    "label": {"type": "string", "default": "Camp 1"},
+    "defeated": {"type": "boolean", "default": true},
+    "render": {"type": "string", "default": "assets/ui/enemy_boss.png"}
+  },
+  "size": {"w": 84, "h": 114},
+  "layers": [
+    {
+      "type": "group",
+      "layers": [
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 3,
+          "w": 84,
+          "h": 84,
+          "fill": "@batch_e.paint.shadow_40",
+          "corner": {"chamfer": 22}
+        },
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 0,
+          "w": 84,
+          "h": 84,
+          "fill": {"$if": ["$param.defeated", "@batch_e.palette.red_900", "@batch_e.palette.night_800"]},
+          "corner": {"chamfer": 22},
+          "stroke": {"color": "@batch_e.palette.ink_900", "width": 2}
+        },
+        {
+          "type": "rect",
+          "x": 5,
+          "y": 5,
+          "w": 74,
+          "h": 74,
+          "fill": "none",
+          "corner": {"chamfer": 19},
+          "stroke": {"color": {"$if": ["$param.defeated", "@batch_e.palette.red_400", "@batch_e.paint.stone_500_66"]}, "width": 1.4}
+        },
+        {
+          "type": "image",
+          "src": "$param.render",
+          "x": 4,
+          "y": 2,
+          "w": 76,
+          "h": 76,
+          "postprocess": "world_icon",
+          "source_size": 96,
+          "visible": "$param.defeated"
+        },
+        {
+          "ref": "icon.sigil.skull",
+          "params": {"scale": 1.5, "color": "@batch_e.palette.stone_300"},
+          "visible": {"$eq": ["$param.defeated", false]},
+          "transform": {"translate": [{"$calc": ["-", 42, 24]}, {"$calc": ["-", 42, 24]}]}
+        }
+      ],
+      "opacity": {"$if": ["$param.defeated", 1, 0.5]}
+    },
+    {
+      "type": "group",
+      "layers": [
+        {
+          "type": "rect",
+          "x": 54,
+          "y": 54,
+          "w": 28,
+          "h": 28,
+          "fill": "@batch_e.palette.night_900",
+          "corner": {"chamfer": 8},
+          "stroke": {"color": "@batch_e.palette.gold_300", "width": 1.5}
+        },
+        {
+          "ref": "decoration.sigil.select",
+          "params": {"sigil": "check", "scale": 0.7, "color": "@batch_e.palette.gold_200", "engraved": false},
+          "transform": {"translate": [{"$calc": ["-", 68, 24]}, {"$calc": ["-", 68, 24]}]}
+        }
+      ],
+      "visible": "$param.defeated"
+    },
+    {
+      "type": "text",
+      "text": "$param.label",
+      "x": 42,
+      "y": 108,
+      "typography": "@batch_e.type.sans_15_800",
+      "fill": {"$if": ["$param.defeated", "@batch_e.palette.text_secondary", "@batch_e.palette.text_disabled"]},
+      "align": "middle"
+    }
+  ],
+  "states": {"defeated": {}, "undefeated": {"params": {"defeated": {"type": "boolean", "default": false}}}},
+  "stretch": {"mode": "layout"},
+  "layout": {
+    "resize": "reflow",
+    "adaptation": ["reallocate", "relayout", "reflow", "compact", "scroll", "bounded_scale"],
+    "minimum_scale": 0.85,
+    "preview_bleed": [24, 24, 24, 24]
+  }
+}

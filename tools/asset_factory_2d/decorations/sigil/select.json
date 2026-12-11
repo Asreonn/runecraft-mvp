@@ -1,0 +1,192 @@
+{
+  "id": "decoration.sigil.select",
+  "kind": "decoration",
+  "version": "1.0.0",
+  "size": {"w": "@craft.geometry.sigil_canvas", "h": "@craft.geometry.sigil_canvas"},
+  "params": {
+    "color": {"type": "color", "default": "@color.element.fire"},
+    "scale": {"type": "number", "default": "@craft.geometry.sigil_default_scale"},
+    "engraved": {"type": "boolean", "default": true},
+    "square": {"type": "boolean", "default": false},
+    "sigil": {"type": "string", "default": "burn"}
+  },
+  "layers": [
+    {"ref": "icon.ui.menu", "visible": {"$eq": ["$param.sigil", "menu"]}, "params": {"color": "$param.color", "scale": "$param.scale"}},
+    {"ref": "icon.ui.minus", "visible": {"$eq": ["$param.sigil", "minus"]}, "params": {"color": "$param.color", "scale": "$param.scale"}},
+    {
+      "ref": "icon.sigil.burn",
+      "visible": {"$eq": ["$param.sigil", "burn"]},
+      "params": {"color": "$param.color", "scale": "$param.scale", "engraved": "$param.engraved", "square": "$param.square"}
+    },
+    {
+      "ref": "icon.sigil.trail",
+      "visible": {"$eq": ["$param.sigil", "trail"]},
+      "params": {"color": "$param.color", "scale": "$param.scale", "engraved": "$param.engraved", "square": "$param.square"}
+    },
+    {
+      "ref": "icon.sigil.flare",
+      "visible": {"$eq": ["$param.sigil", "flare"]},
+      "params": {"color": "$param.color", "scale": "$param.scale", "engraved": "$param.engraved", "square": "$param.square"}
+    },
+    {
+      "ref": "icon.sigil.lock",
+      "visible": {"$eq": ["$param.sigil", "lock"]},
+      "params": {"color": "$param.color", "scale": "$param.scale", "engraved": "$param.engraved", "square": "$param.square"}
+    },
+    {
+      "ref": "icon.sigil.spark",
+      "visible": {"$eq": ["$param.sigil", "spark"]},
+      "params": {"color": "$param.color", "scale": "$param.scale", "engraved": "$param.engraved", "square": "$param.square"}
+    },
+    {
+      "ref": "icon.sigil.chill",
+      "visible": {"$eq": ["$param.sigil", "chill"]},
+      "params": {"color": "$param.color", "scale": "$param.scale", "engraved": "$param.engraved", "square": "$param.square"}
+    },
+    {
+      "ref": "icon.sigil.frost",
+      "visible": {"$eq": ["$param.sigil", "frost"]},
+      "params": {"color": "$param.color", "scale": "$param.scale", "engraved": "$param.engraved", "square": "$param.square"}
+    },
+    {
+      "ref": "icon.sigil.chain",
+      "visible": {"$eq": ["$param.sigil", "chain"]},
+      "params": {"color": "$param.color", "scale": "$param.scale", "engraved": "$param.engraved", "square": "$param.square"}
+    },
+    {
+      "ref": "icon.sigil.venom",
+      "visible": {"$eq": ["$param.sigil", "venom"]},
+      "params": {"color": "$param.color", "scale": "$param.scale", "engraved": "$param.engraved", "square": "$param.square"}
+    },
+    {
+      "ref": "icon.sigil.gust",
+      "visible": {"$eq": ["$param.sigil", "gust"]},
+      "params": {"color": "$param.color", "scale": "$param.scale", "engraved": "$param.engraved", "square": "$param.square"}
+    },
+    {
+      "ref": "icon.sigil.updraft",
+      "visible": {"$eq": ["$param.sigil", "updraft"]},
+      "params": {"color": "$param.color", "scale": "$param.scale", "engraved": "$param.engraved", "square": "$param.square"}
+    },
+    {
+      "ref": "icon.sigil.tailwind",
+      "visible": {"$eq": ["$param.sigil", "tailwind"]},
+      "params": {"color": "$param.color", "scale": "$param.scale", "engraved": "$param.engraved", "square": "$param.square"}
+    },
+    {
+      "ref": "icon.sigil.expand",
+      "visible": {"$eq": ["$param.sigil", "expand"]},
+      "params": {"color": "$param.color", "scale": "$param.scale", "engraved": "$param.engraved", "square": "$param.square"}
+    },
+    {
+      "ref": "icon.sigil.check",
+      "params": {"scale": "$param.scale", "color": "$param.color", "engraved": "$param.engraved", "square": "$param.square"},
+      "visible": {"$eq": ["$param.sigil", "check"]}
+    },
+    {
+      "ref": "icon.sigil.chev_l",
+      "params": {"scale": "$param.scale", "color": "$param.color", "engraved": "$param.engraved", "square": "$param.square"},
+      "visible": {"$eq": ["$param.sigil", "chev_l"]}
+    },
+    {
+      "ref": "icon.sigil.chev_r",
+      "params": {"scale": "$param.scale", "color": "$param.color", "engraved": "$param.engraved", "square": "$param.square"},
+      "visible": {"$eq": ["$param.sigil", "chev_r"]}
+    },
+    {
+      "ref": "icon.sigil.chev_d",
+      "params": {"scale": "$param.scale", "color": "$param.color", "engraved": "$param.engraved", "square": "$param.square"},
+      "visible": {"$eq": ["$param.sigil", "chev_d"]}
+    },
+    {
+      "ref": "icon.sigil.arrow",
+      "params": {"scale": "$param.scale", "color": "$param.color", "engraved": "$param.engraved", "square": "$param.square"},
+      "visible": {"$eq": ["$param.sigil", "arrow"]}
+    },
+    {
+      "ref": "icon.sigil.eye",
+      "params": {"scale": "$param.scale", "color": "$param.color", "engraved": "$param.engraved", "square": "$param.square"},
+      "visible": {"$eq": ["$param.sigil", "eye"]}
+    },
+    {
+      "ref": "icon.sigil.crown",
+      "params": {"scale": "$param.scale", "color": "$param.color", "engraved": "$param.engraved", "square": "$param.square"},
+      "visible": {"$eq": ["$param.sigil", "crown"]}
+    },
+    {
+      "ref": "icon.sigil.play",
+      "params": {"scale": "$param.scale", "color": "$param.color", "engraved": "$param.engraved", "square": "$param.square"},
+      "visible": {"$eq": ["$param.sigil", "play"]}
+    },
+    {
+      "ref": "icon.sigil.tree",
+      "params": {"scale": "$param.scale", "color": "$param.color", "engraved": "$param.engraved", "square": "$param.square"},
+      "visible": {"$eq": ["$param.sigil", "tree"]}
+    },
+    {
+      "ref": "icon.sigil.book",
+      "params": {"scale": "$param.scale", "color": "$param.color", "engraved": "$param.engraved", "square": "$param.square"},
+      "visible": {"$eq": ["$param.sigil", "book"]}
+    },
+    {
+      "ref": "icon.sigil.gear",
+      "params": {"scale": "$param.scale", "color": "$param.color", "engraved": "$param.engraved", "square": "$param.square"},
+      "visible": {"$eq": ["$param.sigil", "gear"]}
+    },
+    {
+      "ref": "icon.sigil.door",
+      "params": {"scale": "$param.scale", "color": "$param.color", "engraved": "$param.engraved", "square": "$param.square"},
+      "visible": {"$eq": ["$param.sigil", "door"]}
+    },
+    {
+      "ref": "icon.sigil.cross",
+      "params": {"scale": "$param.scale", "color": "$param.color", "engraved": "$param.engraved", "square": "$param.square"},
+      "visible": {"$eq": ["$param.sigil", "cross"]}
+    },
+    {
+      "ref": "icon.sigil.load",
+      "params": {"scale": "$param.scale", "color": "$param.color", "engraved": "$param.engraved", "square": "$param.square"},
+      "visible": {"$eq": ["$param.sigil", "load"]}
+    },
+    {
+      "ref": "icon.sigil.might",
+      "params": {"scale": "$param.scale", "color": "$param.color", "engraved": "$param.engraved", "square": "$param.square"},
+      "visible": {"$eq": ["$param.sigil", "might"]}
+    },
+    {
+      "ref": "icon.sigil.ward",
+      "params": {"scale": "$param.scale", "color": "$param.color", "engraved": "$param.engraved", "square": "$param.square"},
+      "visible": {"$eq": ["$param.sigil", "ward"]}
+    },
+    {
+      "ref": "icon.sigil.ability.fire_trail",
+      "params": {"scale": "$param.scale", "color": "$param.color"},
+      "visible": {"$eq": ["$param.sigil", "fire_trail"]}
+    },
+    {
+      "ref": "icon.sigil.ability.wet",
+      "params": {"scale": "$param.scale", "color": "$param.color"},
+      "visible": {"$eq": ["$param.sigil", "wet"]}
+    },
+    {
+      "ref": "icon.sigil.ability.hydrostatic_head",
+      "params": {"scale": "$param.scale", "color": "$param.color"},
+      "visible": {"$eq": ["$param.sigil", "push"]}
+    },
+    {
+      "ref": "icon.sigil.ability.pressure_wave",
+      "params": {"scale": "$param.scale", "color": "$param.color"},
+      "visible": {"$eq": ["$param.sigil", "wave"]}
+    },
+    {
+      "ref": "icon.ui.plus",
+      "params": {"scale": "$param.scale", "color": "$param.color"},
+      "visible": {"$eq": ["$param.sigil", "plus"]}
+    },
+    {
+      "ref": "icon.sigil.profile",
+      "params": {"scale": "$param.scale", "color": "$param.color"},
+      "visible": {"$eq": ["$param.sigil", "profile"]}
+    }
+  ]
+}

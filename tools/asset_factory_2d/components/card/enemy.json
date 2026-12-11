@@ -1,0 +1,106 @@
+{
+  "id": "component.card.enemy",
+  "kind": "component",
+  "version": "1.0.0",
+  "size": {
+    "w": "@batch_d.size.enemy.w",
+    "h": "@batch_d.size.enemy.h",
+    "min": ["@batch_d.size.enemy.w", "@batch_d.size.enemy.h"],
+    "max": ["@batch_d.size.enemy.w", "@batch_d.size.enemy.h"]
+  },
+  "params": {
+    "origin": {"type": "array", "default": [0, 0]},
+    "enemy": {"type": "string", "default": "brute"},
+    "name": {"type": "string", "default": "Stonehide Brute"},
+    "detail": {"type": "string", "default": "Camp 3 · Wave 12"},
+    "stats": {"type": "array", "default": [["Health", "2 140 / 3 000"], ["Armor", "18"], ["Speed", "0.84"]]},
+    "statuses": {
+      "type": "array",
+      "default": [["burn", "fire", "3", 0.6], ["chill", "ice", "1", 0.3], ["venom", "poison", "5", 0.8]]
+    }
+  },
+  "layers": [
+    {
+      "ref": "primitive.material.granite",
+      "params": {
+        "w": 420,
+        "h": 300,
+        "corner": 12,
+        "origin_x": {"$calc": ["+", {"$at": ["$param.origin", 0]}, 0]},
+        "origin_y": {"$calc": ["+", {"$at": ["$param.origin", 1]}, 0]}
+      },
+      "transform": {"translate": [0, 0]},
+      "variant": {"surface": "reference_d"}
+    },
+    {
+      "ref": "primitive.material.redstone",
+      "params": {"w": 96, "h": 96, "corner": 24, "inset": 5, "inlay_chamfer": 21},
+      "transform": {"translate": [20, 24]},
+      "variant": {"surface": "enemy"}
+    },
+    {
+      "type": "image",
+      "src": {"$concat": ["assets/ui/", "enemy", "_", "$param.enemy", ".png"]},
+      "x": 24,
+      "y": 26,
+      "w": 88,
+      "h": 88,
+      "postprocess": "world_icon",
+      "source_size": 96
+    },
+    {
+      "type": "text",
+      "text": "$param.name",
+      "x": 134,
+      "y": 60,
+      "typography": "@batch_d.type.card_name",
+      "fill": "@batch_c.palette.bone_50",
+      "align": "start"
+    },
+    {
+      "type": "text",
+      "text": "$param.detail",
+      "x": 134,
+      "y": 88,
+      "typography": "@batch_d.type.card_subline",
+      "fill": "@color.text.secondary",
+      "align": "start"
+    },
+    {
+      "type": "each",
+      "items": "$param.statuses",
+      "template": {
+        "ref": "component.chip.status",
+        "params": {
+          "sigil": {"$at": ["$item", 0]},
+          "family": {"$at": ["$item", 1]},
+          "stacks": {"$at": ["$item", 2]},
+          "remaining": {"$at": ["$item", 3]}
+        },
+        "transform": {"translate": [{"$calc": ["+", 134, {"$calc": ["*", 66, "$index"]}]}, 100]}
+      }
+    },
+    {
+      "type": "each",
+      "items": "$param.stats",
+      "template": {
+        "ref": "component.row.stat",
+        "params": {
+          "label": {"$at": ["$item", 0]},
+          "value": {"$at": ["$item", 1]},
+          "leader_start": 90,
+          "leader_end": 246
+        },
+        "transform": {"translate": [22, {"$calc": ["+", 146, {"$calc": ["*", 28, "$index"]}]}]}
+      }
+    }
+  ],
+  "states": {"default": {}},
+  "stretch": {"mode": "layout"},
+  "layout": {
+    "resize": "fixed",
+    "adaptation": ["reallocate", "relayout", "reflow", "compact", "scroll", "bounded_scale"],
+    "minimum_scale": 0.85,
+    "preview_bleed": [30, 30, 30, 30]
+  }
+}

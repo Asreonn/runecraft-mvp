@@ -1,0 +1,70 @@
+{
+ "id": "component.hudv3.cell",
+ "kind": "component",
+ "version": "1.0.0",
+ "size": {
+  "w": 52,
+  "h": 52
+ },
+ "layers": [
+  {
+   "type": "rect",
+   "x": 0,
+   "y": 0,
+   "w": 52,
+   "h": 52,
+   "fill": "@batch_e.palette.night_700",
+   "corner": {
+    "chamfer": 12
+   },
+   "stroke": {
+    "color": "@batch_c.palette.stone_500",
+    "width": 1.6
+   }
+  }
+ ],
+ "states": {
+  "default": {},
+  "boss": {
+   "layers": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 52,
+     "h": 52,
+     "fill": "@batch_e.palette.red_900",
+     "corner": {
+      "chamfer": 12
+     },
+     "stroke": {
+      "color": "@batch_e.palette.red_400",
+      "width": 1.8
+     }
+    }
+   ]
+  }
+ },
+ "stretch": {
+  "mode": "layout"
+ },
+ "layout": {
+  "resize": "fixed",
+  "adaptation": [
+   "reallocate",
+   "relayout",
+   "reflow",
+   "compact",
+   "scroll",
+   "bounded_scale"
+  ],
+  "minimum_scale": 0.85,
+  "preview_bleed": [
+   4,
+   4,
+   4,
+   4
+  ]
+ },
+ "params": {}
+}

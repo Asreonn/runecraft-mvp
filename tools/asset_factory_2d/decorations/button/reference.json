@@ -1,0 +1,260 @@
+{
+  "id": "decoration.button.reference",
+  "kind": "decoration",
+  "version": "1.0.0",
+  "size": {
+    "w": "$param.w",
+    "h": 44
+  },
+  "params": {
+    "w": {
+      "type": "number",
+      "default": 180
+    },
+    "label": {
+      "type": "string",
+      "default": "Details"
+    },
+    "danger": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "layers": [
+    {
+      "type": "rect",
+      "x": 0,
+      "y": 4,
+      "w": "$param.w",
+      "h": 44,
+      "fill": "@craft.geometry.black",
+      "corner": {
+        "chamfer": 8
+      },
+      "opacity": 0.45
+    },
+    {
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": "$param.w",
+      "h": 44,
+      "fill": {
+        "$if": [
+          "$param.danger",
+          "@batch_c.palette.red_900",
+          {
+            "type": "linear",
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              0,
+              1
+            ],
+            "stops": [
+              {
+                "position": 0,
+                "color": "@batch_d.palette.stone_100"
+              },
+              {
+                "position": 0.55,
+                "color": "@batch_c.palette.stone_300"
+              },
+              {
+                "position": 1,
+                "color": "@batch_c.palette.stone_500"
+              }
+            ]
+          }
+        ]
+      },
+      "corner": {
+        "chamfer": 8
+      },
+      "stroke": {
+        "color": "@batch_c.palette.ink_900",
+        "width": 2
+      }
+    },
+    {
+      "type": "rect",
+      "x": 4,
+      "y": 4,
+      "w": {
+        "$calc": [
+          "-",
+          "$param.w",
+          8
+        ]
+      },
+      "h": 36,
+      "fill": "none",
+      "corner": {
+        "chamfer": 5
+      },
+      "stroke": {
+        "color": {
+          "$if": [
+            "$param.danger",
+            "@batch_c.palette.red_400",
+            "@batch_c.palette.stone_500"
+          ]
+        },
+        "width": {
+          "$if": [
+            "$param.danger",
+            1.4,
+            1.2
+          ]
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": "$param.label",
+      "x": {
+        "$calc": [
+          "/",
+          "$param.w",
+          2
+        ]
+      },
+      "y": 29,
+      "typography": "@batch_d.type.button",
+      "fill": {
+        "$if": [
+          "$param.danger",
+          "@batch_c.palette.red_300",
+          "@batch_c.palette.ink_800"
+        ]
+      },
+      "align": "middle"
+    }
+  ],
+  "variants": {
+    "kind": {
+      "default": {},
+      "primary": {
+        "layers": [
+          {
+            "type": "rect",
+            "x": 0,
+            "y": 4,
+            "w": "$param.w",
+            "h": 44,
+            "fill": "@craft.geometry.black",
+            "corner": {
+              "chamfer": 8
+            },
+            "opacity": 0.45
+          },
+          {
+            "type": "rect",
+            "x": 0,
+            "y": 0,
+            "w": "$param.w",
+            "h": 44,
+            "fill": {
+              "type": "linear",
+              "from": [
+                0,
+                0
+              ],
+              "to": [
+                0,
+                1
+              ],
+              "stops": [
+                {
+                  "position": 0,
+                  "color": "@material.goldmetal.top"
+                },
+                {
+                  "position": 0.5,
+                  "color": "@material.goldmetal.mid"
+                },
+                {
+                  "position": 1,
+                  "color": "@material.goldmetal.bottom"
+                }
+              ]
+            },
+            "corner": {
+              "chamfer": 8
+            },
+            "stroke": {
+              "color": "@batch_c.palette.ink_900",
+              "width": 2
+            }
+          },
+          {
+            "type": "rect",
+            "x": 4,
+            "y": 4,
+            "w": {
+              "$calc": [
+                "-",
+                "$param.w",
+                8
+              ]
+            },
+            "h": 36,
+            "fill": "none",
+            "corner": {
+              "chamfer": 5
+            },
+            "stroke": {
+              "color": "@material.goldmetal.inlay",
+              "width": 1.2
+            }
+          },
+          {
+            "type": "text",
+            "text": "$param.label",
+            "x": {
+              "$calc": [
+                "/",
+                "$param.w",
+                2
+              ]
+            },
+            "y": 29,
+            "typography": "@batch_d.type.button",
+            "fill": {
+              "$if": [
+                "$param.danger",
+                "@batch_c.palette.red_300",
+                "@batch_c.palette.ink_800"
+              ]
+            },
+            "align": "middle"
+          },
+          {
+            "type": "regular_polygon",
+            "n": 4,
+            "cx": 14,
+            "cy": 22,
+            "r": 4,
+            "fill": "@material.goldmetal.inlay"
+          },
+          {
+            "type": "regular_polygon",
+            "n": 4,
+            "cx": {
+              "$calc": [
+                "-",
+                "$param.w",
+                14
+              ]
+            },
+            "cy": 22,
+            "r": 4,
+            "fill": "@material.goldmetal.inlay"
+          }
+        ]
+      }
+    }
+  }
+}

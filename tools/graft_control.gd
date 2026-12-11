@@ -28,6 +28,7 @@ func _initialize() -> void:
 			"--out": out = args[i+1]
 			"--seed": bot_seed = int(args[i+1])
 			"--waves": max_waves = int(args[i+1])
+			"--origin-wave": origin_wave = int(args[i+1])
 			"--world": pass
 			_:
 				_require(false,"unknown option")
@@ -43,8 +44,7 @@ func _shop() -> void:
 		if n < 8:
 			var rid: String = ["electric","fire","ice","poison","electric","water","light","hive"][n]
 			var cls: String = ["volley","sharpshooter","volley","volley","sharpshooter","volley","sharpshooter","volley"][n]
-			if not _execute({"kind":"build","rune":rid,"class":cls,"mana_position":-1}): return
-			continue
+			if _execute({"kind":"build","rune":rid,"class":cls,"mana_position":-1}): continue
 		var done: bool = true
 		for t in game.towers:
 			if int(t.rune.grade) < 2:
@@ -76,6 +76,12 @@ func _recipe_for(j: int) -> Dictionary:
 		node.grafts[ab] = [branch]
 	return node
 
+func _intent_pick(donor: Dictionary) -> String:
+	# The planned branch must travel on its own ability. Leaves use the native default.
+	if donor.grafts.size() == 1:
+		return str(donor.grafts.keys()[0])
+	return str(donor.get("pick", ""))
+
 func _install(j: int, node: Dictionary) -> void:
 	var t = game.towers[j]
 	var root_slot: int = game.inventory.find(null)
@@ -83,7 +89,7 @@ func _install(j: int, node: Dictionary) -> void:
 	for ab in node.grafts:
 		for donor in node.grafts[ab]:
 			var donor_slot: int = _make_recipe(donor,1)
-			_require(game.craft_set_base(root_slot) and game.craft_add(str(ab),donor_slot),"legal table")
+			_require(game.craft_set_base(root_slot) and game.craft_add(str(ab),donor_slot,_intent_pick(donor)),"legal table")
 			var wallet: float = game.mana
 			_require(game.do_craft(),"paid graft")
 			graft_depth = 1
@@ -99,7 +105,7 @@ func _make_recipe(node: Dictionary, depth: int) -> int:
 	for ab in node.grafts:
 		for donor in node.grafts[ab]:
 			var donor_i: int = _make_recipe(donor,depth+1)
-			_require(game.craft_set_base(host_i) and game.craft_add(str(ab),donor_i),"nested table")
+			_require(game.craft_set_base(host_i) and game.craft_add(str(ab),donor_i,_intent_pick(donor)),"nested table")
 			var wallet: float = game.mana
 			_require(game.do_craft(),"nested paid craft")
 			graft_depth = depth+1
@@ -162,17 +168,26 @@ func _run() -> void:
 	game.vfx.set_process(false)
 	game.set_process_unhandled_input(false)
 	game.speed = 1.0
-	_require(game.world_kind == "classic" and not game.sandbox,"real classic")
+	_require(not game.sandbox, "expected a native campaign or classic map")
+	if failed: return
 	if arm != "baseline":
-		var source: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(checkpoint_path))
-		_require(game.restore(source.save),"public save restore")
+		var source = JSON.parse_string(FileAccess.get_file_as_string(checkpoint_path))
+		if not source is Dictionary or not source.get("save") is Dictionary:
+			_require(false, "checkpoint is missing or invalid: " + checkpoint_path)
+			return
+		if not game.restore(source.save):
+			_require(false, "public save restore refused: " + checkpoint_path)
+			return
 		spent = float(source.spent)
 		stone_spent = int(source.stones_spent)
-		_require(game.wave == origin_wave and game.wave_state == "build","W10 boundary")
+		_require(game.wave == origin_wave and game.wave_state == "build","checkpoint boundary")
 		_setup()
 		if failed: return
 	else:
-		_require(game.mana == 80.0 and game.stones == 6 and game.castle_hp == 20,"starting resources")
+		if not _capture_opening_wallet(): return
+		if origin_wave < 1 or origin_wave >= game.camps.last_wave():
+			_require(false, "checkpoint wave must precede the end of this map")
+			return
 		max_waves = origin_wave
 	var path_receipt: Array = []
 	for cell in game.map.path: path_receipt.append([cell.x,cell.y])
@@ -188,7 +203,9 @@ func _run() -> void:
 	var time_mark: float = game.now
 	var stats_mark: Dictionary = game.combat.stats.duplicate(true)
 	var wave_rows: Array = []
-	while game.wave_state != "lost":
+	while game.wave_state not in ["lost", "travel"]:
+		if not _resolve_camp_decisions(): return
+		if game.wave_state == "travel": break
 		if arm == "baseline": _shop()
 		if failed: return
 		if game.wave_state == "build":
@@ -211,14 +228,19 @@ func _run() -> void:
 		if game.now > 12000.0:
 			_require(false,"simulation timeout")
 			return
-	if game.wave_state == "lost": wave_rows.append(_control_row(true,hp_mark,damage_mark,kills_mark,leaks_mark,time_mark,stats_mark))
+	if game.wave_state in ["lost", "travel"] and game.wave > wave_mark:
+		wave_rows.append(_control_row(game.wave_state == "lost",hp_mark,damage_mark,kills_mark,leaks_mark,time_mark,stats_mark))
 	if arm == "baseline" and game.wave_state == "build":
 		var checkpoint: FileAccess = FileAccess.open(checkpoint_path,FileAccess.WRITE)
+		_require(checkpoint != null, "cannot write checkpoint: " + checkpoint_path)
+		if failed: return
 		checkpoint.store_string(JSON.stringify({"save":game.serialize(),"spent":spent,"stones_spent":stone_spent,"origin_wave":game.wave,"setup":_state(),"purchases":actions}))
 		checkpoint.close()
 	var hashes: Dictionary = _hashes()
-	var result: Dictionary = {"schema":3,"mini_spawned_total":game.combat.minis.spawned.duplicate(true),"hashes_at_start":hashes_at_start,"map_path_sha256":map_path_sha256,"mana_source_income":game.economy.source_income.duplicate(true),"allowed_rune_pool":["electric","fire","ice","poison","water","light","hive","volcano","mana"],"kind":"graft_control","arm":arm,"seed":bot_seed,"world":game.world_kind,"checkpoint":checkpoint_path,"checkpoint_sha256":FileAccess.get_sha256(checkpoint_path) if FileAccess.file_exists(checkpoint_path) else "","origin_wave":origin_wave,"budget_cap":control_cap,"checkpoint_wallet":checkpoint_wallet,"setup_spent":spent-setup_start_spent,"budget_unspent":control_cap-(spent-setup_start_spent),"spent":spent,"stones_spent":stone_spent,"before_setup":before_setup,"setup":_state(),"setup_purchases":setup_receipts,"baseline_purchases":actions if arm == "baseline" else [],"waves":wave_rows,"completed":game.wave-(1 if game.wave_state == "lost" else 0),"lost_wave":game.wave if game.wave_state == "lost" else null,"hp":game.castle_hp,"final_stats":game.combat.stats,"wallet_end":game.mana,"rune_income":game.economy.total_rune_income,"hashes":hashes,"dt":0.05}
+	var result: Dictionary = {"schema":3,"mini_spawned_total":game.combat.minis.spawned.duplicate(true),"hashes_at_start":hashes_at_start,"map_path_sha256":map_path_sha256,"mana_per_stone":game.spec.economy.mana_per_stone,"mana_source_income":game.economy.source_income.duplicate(true),"allowed_rune_pool":["electric","fire","ice","poison","water","light","hive","volcano","mana"],"kind":"graft_control","arm":arm,"seed":bot_seed,"world":game.world_kind,"checkpoint":checkpoint_path,"checkpoint_sha256":FileAccess.get_sha256(checkpoint_path) if FileAccess.file_exists(checkpoint_path) else "","origin_wave":origin_wave,"budget_cap":control_cap,"checkpoint_wallet":checkpoint_wallet,"setup_spent":spent-setup_start_spent,"budget_unspent":control_cap-(spent-setup_start_spent),"spent":spent,"stones_spent":stone_spent,"before_setup":before_setup,"setup":_state(),"setup_purchases":setup_receipts,"baseline_purchases":actions if arm == "baseline" else [],"waves":wave_rows,"completed":game.wave-(1 if game.wave_state == "lost" else 0),"lost_wave":game.wave if game.wave_state == "lost" else null,"hp":game.castle_hp,"final_stats":game.combat.stats,"wallet_end":game.mana,"rune_income":game.economy.total_rune_income,"hashes":hashes,"dt":0.05}
 	var output: FileAccess = FileAccess.open(out,FileAccess.WRITE)
+	_require(output != null, "cannot write result: " + out)
+	if failed: return
 	output.store_string(JSON.stringify(result,"  "))
 	output.close()
 	print("GRAFT_CONTROL arm=%s seed=%d completed=%d hp=%d setup=%.0f cap=%.0f wallet=%.0f" % [arm,bot_seed,result.completed,result.hp,result.setup_spent,control_cap,game.mana])
@@ -248,6 +270,6 @@ func _control_row(lost: bool, hp_before: int, damage_before: float, kills_before
 	for tid in damage_by_tower:
 		by_tower[tid] = float(damage_by_tower[tid])-float(wave_damage_by_tower.get(tid,0))
 	wave_damage_by_tower = damage_by_tower.duplicate(true)
-	var attributed: float = 0.0
-	for value in by_tower.values(): attributed += float(value)
-	return {"mini_spawned":mini_delta,"conversion_paid_mana":paid_mana,"conversion_paid_by_source":income_by_source,"damage_by_tower":by_tower,"tower_damage_residual":damage-attributed,"wave":game.wave,"lost":lost,"hp":game.castle_hp,"hp_lost":hp_before-game.castle_hp,"real_damage":damage,"duration":duration,"real_dps":damage/maxf(0.05,duration),"dps_per_mana_spent":damage/maxf(0.05,duration)/maxf(1.0,spent),"dps_per_mana_budget":damage/maxf(0.05,duration)/maxf(1.0,setup_start_spent+control_cap),"kills":float(game.combat.stats.get("kill",0))-kills_before,"leaks":float(game.combat.stats.get("leak",0))-leaks_before,"combat_stats":stats,"setup":_state()}
+	var row: Dictionary = {"mini_spawned":mini_delta,"conversion_paid_mana":paid_mana,"conversion_paid_by_source":income_by_source,"damage_by_tower":by_tower,"wave":game.wave,"lost":lost,"hp":game.castle_hp,"hp_lost":hp_before-game.castle_hp,"real_damage":damage,"duration":duration,"real_dps":damage/maxf(0.05,duration),"dps_per_mana_spent":damage/maxf(0.05,duration)/maxf(1.0,spent),"dps_per_mana_budget":damage/maxf(0.05,duration)/maxf(1.0,setup_start_spent+control_cap),"kills":float(game.combat.stats.get("kill",0))-kills_before,"leaks":float(game.combat.stats.get("leak",0))-leaks_before,"combat_stats":stats,"setup":_state()}
+	_reconcile_tower_damage(row)
+	return row

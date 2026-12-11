@@ -1,0 +1,43 @@
+{
+  "id": "component.coach.narrator",
+  "kind": "component",
+  "version": "1.0.0",
+  "size": {
+    "w": 600,
+    "h": 168
+  },
+  "layers": [
+    {
+      "ref": "primitive.material.granite",
+      "params": {
+        "w": 600,
+        "h": 168,
+        "corner": 12
+      },
+      "variant": {
+        "surface": "reference_d"
+      }
+    }
+  ],
+  "stretch": {
+    "mode": "nine_slice",
+    "margins": [
+      14,
+      14,
+      14,
+      14
+    ],
+    "content_margins": [
+      14,
+      14,
+      14,
+      14
+    ],
+    "center": "tile",
+    "edges": "tile"
+  },
+  "states": {
+    "default": {}
+  },
+  "exceptions": []
+}

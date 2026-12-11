@@ -1,0 +1,227 @@
+{
+  "id": "component.slot.artifact",
+  "kind": "component",
+  "version": "1.0.0",
+  "size": {
+    "w": "@batch_c.artifact.width",
+    "h": {"$calc": ["*", 2, "@batch_c.artifact.radius"]},
+    "min": ["@batch_c.artifact.width", {"$calc": ["*", 2, "@batch_c.artifact.radius"]}],
+    "max": ["@batch_c.artifact.width", {"$calc": ["*", 2, "@batch_c.artifact.radius"]}]
+  },
+  "params": {
+    "sigil": {"type": "string", "default": "eye"},
+    "filled": {"type": "boolean", "default": false},
+    "locked": {"type": "boolean", "default": false},
+    "selected": {"type": "boolean", "default": false}
+  },
+  "layers": [
+    {
+      "type": "regular_polygon",
+      "n": "@batch_c.shared.hex_sides",
+      "cx": {"$calc": ["/", "@batch_c.artifact.width", 2]},
+      "cy": {"$calc": ["+", "@batch_c.artifact.radius", "@batch_c.artifact.shadow_drop"]},
+      "r": "@batch_c.artifact.radius",
+      "fill": "@craft.geometry.black",
+      "opacity": "@batch_c.shared.hard_shadow_alpha"
+    },
+    {
+      "ref": "primitive.material.socket",
+      "params": {
+        "w": "@batch_c.artifact.width",
+        "h": {"$calc": ["*", 2, "@batch_c.artifact.radius"]},
+        "radius": "@batch_c.artifact.radius"
+      },
+      "variant": {"surface": "hexagon"}
+    },
+    {
+      "type": "regular_polygon",
+      "n": "@batch_c.shared.hex_sides",
+      "cx": {"$calc": ["/", "@batch_c.artifact.width", 2]},
+      "cy": "@batch_c.artifact.radius",
+      "r": {"$calc": ["-", "@batch_c.artifact.radius", "@batch_c.artifact.inset"]},
+      "fill": "none",
+      "stroke": {
+        "color": {"$if": ["$param.filled", "@batch_c.palette.gold_300", "@batch_c.paint.stone_500_66"]},
+        "width": "@craft.geometry.socket_inlay_width"
+      }
+    },
+    {
+      "type": "circle",
+      "cx": {"$calc": ["/", "@batch_c.artifact.width", 2]},
+      "cy": "@batch_c.artifact.radius",
+      "r": "@batch_c.artifact.halo_radius",
+      "fill": {
+        "type": "radial",
+        "stops": [
+          {
+            "position": "@batch_c.shared.zero",
+            "color": "@batch_c.palette.gold_200",
+            "opacity": "@batch_c.shared.halo_alpha"
+          },
+          {
+            "position": "@batch_c.shared.full",
+            "color": "@batch_c.palette.gold_200",
+            "opacity": "@batch_c.shared.zero"
+          }
+        ]
+      },
+      "visible": "$param.filled"
+    },
+    {
+      "ref": "decoration.sigil.select",
+      "params": {
+        "sigil": "$param.sigil",
+        "scale": "@batch_c.artifact.sigil_scale",
+        "color": "@batch_c.palette.gold_200",
+        "engraved": true
+      },
+      "transform": {
+        "translate": [
+          {
+            "$calc": [
+              "-",
+              {"$calc": ["/", "@batch_c.artifact.width", 2]},
+              {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}
+            ]
+          },
+          {"$calc": ["-", "@batch_c.artifact.radius", {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      },
+      "visible": "$param.filled"
+    },
+    {
+      "ref": "icon.sigil.lock",
+      "params": {"scale": "@batch_c.artifact.lock_scale", "color": "@batch_c.palette.stone_300", "engraved": true},
+      "transform": {
+        "translate": [
+          {
+            "$calc": [
+              "-",
+              {"$calc": ["/", "@batch_c.artifact.width", 2]},
+              {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}
+            ]
+          },
+          {"$calc": ["-", "@batch_c.artifact.radius", {"$calc": ["/", "@craft.geometry.sigil_canvas", 2]}]}
+        ]
+      },
+      "visible": "$param.locked"
+    },
+    {
+      "type": "regular_polygon",
+      "n": "@batch_c.shared.hex_sides",
+      "cx": {"$calc": ["/", "@batch_c.artifact.width", 2]},
+      "cy": "@batch_c.artifact.radius",
+      "r": {"$calc": ["+", "@batch_c.artifact.radius", "@batch_c.artifact.rim_gap"]},
+      "fill": "none",
+      "stroke": {"color": "@batch_c.palette.gold_200", "width": "@batch_c.shared.outline_heavy"},
+      "glow": {"blur": "@craft.geometry.glyph_glow"},
+      "visible": "$param.selected"
+    }
+  ],
+  "states": {
+    "empty": {},
+    "filled": {"params": {"filled": {"default": true, "type": "boolean"}}},
+    "selected": {"params": {"filled": {"default": true, "type": "boolean"}, "selected": {"default": true, "type": "boolean"}}},
+    "locked": {"params": {"locked": {"default": true, "type": "boolean"}}}
+  },
+  "stretch": {"mode": "layout"},
+  "layout": {
+    "resize": "fixed",
+    "adaptation": ["reallocate", "relayout", "reflow", "compact", "scroll", "bounded_scale"],
+    "minimum_scale": "@batch_c.shared.minimum_scale",
+    "preview_bleed": [
+      "@batch_c.shared.glow_bleed",
+      "@batch_c.shared.glow_bleed",
+      "@batch_c.shared.glow_bleed",
+      "@batch_c.shared.glow_bleed"
+    ]
+  },
+  "variants": {
+    "surface": {
+      "default": {},
+      "flush": {
+        "params": {
+          "artifact": {"type": "string", "default": "c02"},
+          "rarity": {"type": "string", "default": "common"},
+          "target": {"type": "boolean", "default": false},
+          "replace": {"type": "boolean", "default": false}
+        },
+        "size": {"w": 52, "h": 52, "min": [52, 52], "max": [52, 52]},
+        "layers": [
+          {
+            "ref": "primitive.material.socket",
+            "params": {"w": 52, "h": 52, "radius": 26, "border": "@batch_e.palette.ink_900"},
+            "variant": {"surface": "hexagon_flush"}
+          },
+          {
+            "type": "regular_polygon",
+            "cx": 26,
+            "cy": 26,
+            "r": 22,
+            "n": 6,
+            "fill": "none",
+            "stroke": {
+              "color": {
+                "$at": [
+                  {
+                    "common": "@batch_e.palette.rarity_common",
+                    "uncommon": "@batch_e.palette.rarity_uncommon",
+                    "rare": "@batch_e.palette.rarity_rare",
+                    "epic": "@batch_e.palette.rarity_epic",
+                    "legendary": "@batch_e.palette.rarity_legendary"
+                  },
+                  "$param.rarity"
+                ]
+              },
+              "width": 1.4
+            },
+            "visible": "$param.filled"
+          },
+          {
+            "type": "regular_polygon",
+            "cx": 26,
+            "cy": 26,
+            "r": 22,
+            "n": 6,
+            "fill": "none",
+            "stroke": {"color": "@batch_e.paint.stone_500_55", "width": 1.2},
+            "visible": {"$eq": ["$param.filled", false]}
+          },
+          {
+            "ref": "decoration.sigil.artifact_select",
+            "params": {"scale": 1.05, "sigil": "$param.artifact"},
+            "opacity": {"$if": ["$param.replace", 0.4, 1]},
+            "visible": "$param.filled",
+            "transform": {"translate": [2, 2]}
+          },
+          {
+            "type": "regular_polygon",
+            "cx": 26,
+            "cy": 26,
+            "r": 31,
+            "n": 6,
+            "fill": "none",
+            "stroke": {"color": "@batch_e.palette.rune_cyan_hot", "width": 2, "dash": [6, 4]},
+            "visible": "$param.target"
+          },
+          {
+            "type": "regular_polygon",
+            "cx": 26,
+            "cy": 26,
+            "r": 31,
+            "n": 6,
+            "fill": "none",
+            "stroke": {"color": "@batch_e.palette.red_400", "width": 2.2},
+            "visible": "$param.replace"
+          },
+          {
+            "ref": "decoration.sigil.select",
+            "params": {"sigil": "cross", "scale": 0.6, "color": "@batch_e.palette.red_300", "engraved": false},
+            "visible": "$param.replace",
+            "transform": {"translate": [{"$calc": ["-", 46, 24]}, {"$calc": ["-", 46, 24]}]}
+          }
+        ]
+      }
+    }
+  }
+}

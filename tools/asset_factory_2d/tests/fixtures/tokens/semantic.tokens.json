@@ -1,0 +1,18 @@
+{
+  "surface": {
+    "$type": "color",
+    "panel": {"$value": "{raw.color.paper}"},
+    "text": {"$value": "{raw.color.ink}"}
+  },
+  "fx": {
+    "wash": {"$type": "gradient", "$value": [
+      {"color": "{surface.panel}", "position": 0},
+      {"color": "{surface.text}", "position": 1}
+    ]},
+    "shadow": {"$type": "shadow", "$value": {
+      "color": "#11111180", "offsetX": "0px", "offsetY": "{raw.spacing.small}",
+      "blur": "4px", "spread": 0
+    }}
+  },
+  "type": {"body": {"$type": "fontFamily", "$value": "{raw.font.body}"}}
+}

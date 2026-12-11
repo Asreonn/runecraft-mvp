@@ -18,7 +18,6 @@ var mana_mode := "root"
 var root_indices := [0,4,8]
 var passive_income := 0.0
 var early_income := 0.0
-var clear_income := 0.0
 var income_start := {"passive":0.0,"early":0.0,"kill":0.0,"clear":0.0,"rune":0.0,"residual":0.0}
 var runtime_hashes: Dictionary = {}
 var spec_hash := ""
@@ -33,10 +32,11 @@ var out := ""
 var spent := 0.0
 var stone_spent := 0
 var damage_start := 0.0
-var mana_start := 80.0
+var opening_wallet: Dictionary = {}
+var mana_start := 0.0
 var rune_start := 0.0
 var spending_start := 0.0
-var stones_start := 6
+var stones_start := 0
 var stone_spending_start := 0
 var time_start := 0.0
 var kills_start := 0.0
@@ -80,6 +80,9 @@ func _initialize() -> void:
 			_require(false,"unknown option: "+key)
 			return
 		i += 1
+	if buy_passives or overrides.has("passive_pack_stones"):
+		_require(false, "passive packs were retired by VN3-2b")
+		return
 	if investments < 0 or investments > 3 or max_waves < 1 or max_waves > 25:
 		_require(false,"invalid arguments")
 		return
@@ -97,7 +100,7 @@ func _initialize() -> void:
 	_run.call_deferred()
 
 func _run() -> void:
-	for path in ["res://scripts/game.gd", "res://scripts/economy.gd", "res://scripts/combat.gd", "res://scripts/tower.gd", "res://scripts/rune_lib.gd", "res://scripts/enemy.gd", "res://scripts/rune_store.gd", "res://scripts/towers.gd", "res://tools/econ_bot.gd"]:
+	for path in ["res://scripts/game.gd", "res://scripts/economy.gd", "res://scripts/combat.gd", "res://scripts/tower.gd", "res://scripts/rune_lib.gd", "res://scripts/enemy.gd", "res://scripts/rune_store.gd", "res://scripts/towers.gd", "res://tools/econ_bot.gd", "res://tools/econ_bot_game.gd"]:
 		runtime_hashes[path] = FileAccess.get_sha256(path)
 	spec_hash = FileAccess.get_sha256("res://data/rune_mechanics_v1.json")
 	towers_hash = FileAccess.get_sha256("res://data/towers_v1.json")
@@ -110,7 +113,6 @@ func _run() -> void:
 	game.set_process_unhandled_input(false)
 	game.speed = 1.0
 	if overrides.has("g1_price"): game.spec.economy.rune_buy_g1_mana.default = overrides.g1_price
-	if overrides.has("passive_pack_stones"): preload("res://scripts/packs.gd").data().prices.passive_mult = float(overrides.passive_pack_stones) / game.economy.tower_cost(0)
 	if overrides.has("graft_base"): game.spec.economy.graft_fee["base_mana"] = overrides.graft_base
 	if overrides.has("graft_growth"): game.spec.economy.graft_fee["growth"] = overrides.graft_growth
 	game.rl.spec.economy = game.spec.economy.duplicate(true)
@@ -121,10 +123,11 @@ func _run() -> void:
 		for node in game.camps.nodes: node.free()
 		game.camps = EconomyCamps.new(game)
 	_require(not explore or game.world_rt != null, "exploration requires large world")
-	_require(game.mana == 80.0 and game.stones == 6 and game.castle_hp == 20 and not game.sandbox)
-	if failed: return
+	if failed or not _capture_opening_wallet(): return
 	var frames := 0
 	while game.wave_state not in ["lost", "travel"]:
+		if not _resolve_camp_decisions(): return
+		if game.wave_state == "travel": break
 		if frames % 10 == 0:
 			_shop()
 			if failed: return
@@ -143,10 +146,8 @@ func _run() -> void:
 				game.start_wave()
 				early_income += game.mana-wallet_before
 		var dt: float = 0.05 * game.time_mult()
-		passive_income += game.mana_regen * (minf(dt,maxf(0.0,game.countdown)) if game.wave_state == "build" else dt)
-		var previous_state: String = game.wave_state
+		passive_income += (0.0 if not game.passive_mana() else 1.0) * game.effective_mana_regen() * (minf(dt,maxf(0.0,game.countdown)) if game.wave_state == "build" else dt)
 		game._process(0.05)
-		if previous_state != "build" and game.wave_state == "build": clear_income += game.wave_clear_reward(game.wave)
 		game.vfx._process(0.05)
 		frames += 1
 		if frames % 100 == 0:
@@ -156,11 +157,12 @@ func _run() -> void:
 			quit(2)
 			return
 	if failed: return
-	if game.wave_state == "lost": _snapshot(true)
+	if game.wave_state == "lost" or (game.wave_state == "travel" and game.wave > rows.size()):
+		_snapshot(game.wave_state == "lost")
 	var result := {"seed":game.seed_value,"world":game.world_kind,"dt":0.05,"investments":investments,"wait":waiting,
 		"runtime_script_sha256":runtime_hashes,"mana_mode":mana_mode,"root_indices":root_indices,"effective_spec_sha256":JSON.stringify(game.spec).sha256_text(),"overrides":overrides,"effective_economy":game.spec.economy,"effective_towers":Towers.data(),"scale":game.spec.get("scale",{}),"build_order":build_order,"class_order":class_order,"passive_purchases_enabled":buy_passives,
 		"economy_reference":economy_reference,"exploring":explore,"exploration_spent":_exploration_spent(),"map_index":game.campaign.run.map_index,
-		"start_mana":80,"start_stones":6,"start_hp":20,"lost_wave":game.wave if game.wave_state == "lost" else null,
+		"start_mana":opening_wallet.mana,"start_stones":opening_wallet.stones,"start_hp":opening_wallet.hp,"lost_wave":game.wave if game.wave_state == "lost" else null,
 		"purchases":actions,"mana_investments":bought,"waves":rows,"snapshots":rows.filter(func(r): return int(r.wave) in [5,10,15,20,25]),"towers_sha256":towers_hash,"spec_sha256":spec_hash}
 	if out != "":
 		var f := FileAccess.open(out,FileAccess.WRITE)
@@ -168,7 +170,7 @@ func _run() -> void:
 			_require(false,"cannot write result: "+out)
 			return
 		f.store_string(JSON.stringify(result,"  "))
-	print("BOT_RESULT investments=%d completed=%d lost=%s gross=%.2f spending=%.2f hp=%d" % [investments,rows.size() - (1 if game.wave_state == "lost" else 0),str(result.lost_wave),game.mana+spent+_exploration_spent()-80.0,spent,game.castle_hp])
+	print("BOT_RESULT investments=%d completed=%d lost=%s gross=%.2f spending=%.2f hp=%d" % [investments,rows.size() - (1 if game.wave_state == "lost" else 0),str(result.lost_wave),game.mana+spent+_exploration_spent()-float(opening_wallet.mana),spent,game.castle_hp])
 	root.remove_child(game)
 	game.combat.minis.combat = null
 	game.free()
@@ -177,7 +179,29 @@ func _run() -> void:
 
 ## Research subclasses can select a historical scheduler without changing purchase policy.
 func _create_game() -> Node:
-	return load("res://main.tscn").instantiate()
+	return preload("res://tools/econ_bot_game.gd").new()
+
+func _capture_opening_wallet() -> bool:
+	var expected: Dictionary = game.spec.economy.start
+	_require(not game.sandbox and game.wave == 0 and game.wave_state == "build" and
+		game.mana == float(expected.mana) and game.stones == int(expected.mana_stone) and
+		game.castle_hp == int(expected.castle_hp), "expected a fresh run with the spec wallet")
+	if failed: return false
+	opening_wallet = {"mana": game.mana, "stones": game.stones, "hp": game.castle_hp}
+	mana_start = game.mana
+	stones_start = game.stones
+	return true
+
+## Historically these policies measured defence without relic buffs. Use the native
+## Leave action, and answer the required territory reveal so camp progression can continue.
+func _resolve_camp_decisions() -> bool:
+	for step in 8:
+		if not game.structures.is_open(): return true
+		var view: Dictionary = game.structures.decision_view()
+		var resolved: bool = game.structures.cancel() if view.get("cancel", false) else game.structures.choose(int(view.get("default_option", 0)))
+		if not resolved: break
+	_require(not game.structures.is_open(), "could not resolve the current camp decision")
+	return not failed
 
 func _idx(rid: String, grade: int) -> int:
 	for i in game.inventory.size():
@@ -222,6 +246,7 @@ func _spot(mana_position := -1) -> Variant:
 	var cells: Array = game.wb.buildable.keys()
 	cells.sort_custom(func(a,b): return a.y < b.y if a.y != b.y else a.x < b.x)
 	for c in cells:
+		if not game.can_place(c): continue
 		var score := 0.0
 		var reach: float = game.build_range(c)
 		for i in game.map.path.size():
@@ -242,6 +267,7 @@ func _spot(mana_position := -1) -> Variant:
 	return best
 
 func _shop() -> void:
+	if game.has_method("can_act") and not game.can_act("shop"): return      # Gameplay V2 D3: combat is read-only
 	# Six affordable defenders first. Upgrade every defender before adding more.
 	for step in 30:
 		var n: int = game.towers.size()
@@ -289,7 +315,6 @@ func _shop() -> void:
 			# Save for the investment while maintaining a combat reserve at low HP.
 			if game.castle_hp >= 12: return
 		if min_grade >= 3 and _buy_chain(): continue
-		if min_grade >= 3 and buy_passives and _buy_passive(): continue
 		var weakest = null
 		for t in game.towers:
 			if int(t.rune.grade) < 5 and (weakest == null or int(t.rune.grade) < int(weakest.rune.grade)): weakest=t
@@ -331,11 +356,11 @@ func _snapshot(lost: bool) -> void:
 				if payment.payback_wave == null and income >= float(payment.cumulative_cost): payment.payback_wave=game.wave
 			if inv.first_break_even_wave == null and income >= float(inv.payments[0].cumulative_cost): inv.first_break_even_wave=game.wave
 			inv.final_upgrade_payback_wave = inv.payback_wave
-	var sources := {"passive":passive_income,"early":early_income,"kill":float(game.combat.stats.get("kill",0))*float(game.spec.economy.mana_per_kill),"clear":clear_income,"rune":game.economy.total_rune_income}
-	sources["residual"] = game.mana+spent+_exploration_spent()-80.0-passive_income-early_income-float(sources.kill)-clear_income-game.economy.total_rune_income
+	var sources := {"passive":passive_income,"early":early_income,"kill":game.kill_income,"clear":game.wave_clear_income,"rune":game.economy.total_rune_income}
+	sources["residual"] = game.mana+spent+_exploration_spent()-float(opening_wallet.mana)-passive_income-early_income-float(sources.kill)-float(sources.clear)-game.economy.total_rune_income
 	var delta_sources: Dictionary = {}
 	for source in sources: delta_sources[source] = float(sources[source])-float(income_start[source])
-	var row := {"cumulative_elapsed":game.now,"income_sources":delta_sources,"cumulative_income_sources":sources,"wave":game.wave,"lost":lost,"gross_mana":gross,"cumulative_gross":game.mana+spent+_exploration_spent()-80.0,"net_mana":game.mana-mana_start,
+	var row := {"cumulative_elapsed":game.now,"income_sources":delta_sources,"cumulative_income_sources":sources,"wave":game.wave,"lost":lost,"gross_mana":gross,"cumulative_gross":game.mana+spent+_exploration_spent()-float(opening_wallet.mana),"net_mana":game.mana-mana_start,
 		"exploration_spent":_exploration_spent(),"wallet":game.mana,"spending":spent-spending_start,"cumulative_spending":spent,"rune_income":game.economy.total_rune_income-rune_start,
 		"cumulative_rune_income":game.economy.total_rune_income,"stones":game.stones,"stones_gained":game.stones-stones_start+stone_spent-stone_spending_start,
 		"stone_spending":stone_spent-stone_spending_start,"hp":game.castle_hp,"kills":float(game.combat.stats.get("kill",0))-kills_start,
@@ -378,22 +403,6 @@ func _require(ok: bool, detail := "purchase failed") -> void:
 	failed = true
 	push_error("BOT_INVALID_PURCHASE: " + detail)
 	quit(2)
-
-
-func _buy_passive() -> bool:
-	for t in game.towers:
-		for slot in t.passives.size():
-			if t.passives[slot] != null: continue
-			if game.stones < game.passive_pack_cost(): return false
-			var before: float = game.mana
-			var stones_before: int = game.stones
-			var idx: int = game.armory.find(null)
-			_require(idx >= 0, "passive inventory space")
-			_require(game.buy_passive_pack(), "passive pack")
-			_require(game.equip_passive(t, slot, idx), "passive equip")
-			_record("passive_pack",before,stones_before,"tower "+str(t.tid)+" slot "+str(slot))
-			return true
-	return false
 
 
 func _root_investment(t, cost: float) -> void:

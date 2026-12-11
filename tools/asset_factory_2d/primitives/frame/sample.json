@@ -1,0 +1,15 @@
+{
+  "id": "primitive.frame.sample",
+  "kind": "primitive",
+  "version": "1.0.0",
+  "size": {"w": 80, "h": 40},
+  "layers": [
+    {"type": "rect", "x": 0, "y": 0, "w": 80, "h": 40,
+     "corner": {"chamfer": 5}, "fill": "#555A64",
+     "stroke": {"color": "#B6B9C1", "width": 2, "align": "inside"}},
+    {"type": "rect", "x": 4, "y": 4, "w": 72, "h": 32,
+     "corner": {"chamfer": 3}, "fill": "#333841"}
+  ],
+  "stretch": {"mode": "nine_slice", "margins": [8, 8, 8, 8],
+              "content_margins": [10, 10, 10, 10], "center": "stretch", "edges": "stretch"}
+}
