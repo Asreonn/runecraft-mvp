@@ -354,7 +354,7 @@ func _ritual(g, t) -> void:
 	for i: int in stage.cards.size():
 		if Card.quality_of(m.pending.options[i]) == "legendary":
 			var halo: TextureRect = stage.cards[i].get_node_or_null("LegendaryHalo")
-			t.check(halo != null and halo.texture == V8.tex("vfx_glow") and stage.cards[i].get_node_or_null("LegendaryRays") == null, "legendary reveal uses a soft halo, no rays (2026-11-27)")
+			t.check(halo != null and halo.texture == preload("res://ui/f2d.gd").tex("hudv3.loot_glow", "card_legendary") and stage.cards[i].get_node_or_null("LegendaryRays") == null and stage.cards[i].get_node_or_null("LegendaryBeam") == null, "legendary reveal uses the factory glow, no rays or beam (asrin 11 Dec)")
 	stage._select(0)
 	t.check(stage.selected == [0] and m.pending == pending, "partial mega selection preserves paid escrow")
 	var faces: Array = stage.cards[0].find_children("*", "Control", true, false).filter(func(n): return n.get_script() == Card)

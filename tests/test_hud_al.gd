@@ -27,7 +27,8 @@ func run(g, t) -> void:
 	t.check(ms.active("al_test"), "fixture traveling merchant is active")
 	hud.open_merchant("castle")
 	t.check(mp.merchant_ids() == ["castle", "al_test"], "selector lists castle first, then discovered merchants", str(mp.merchant_ids()))
-	t.check(mp._prev.visible and mp._next.visible and mp._dots.get_child_count() == 2, "arrows and pager appear with two merchants")
+	var sw := mp.find_child("StallSwitcher", true, false) as Control
+	t.check(sw != null and sw.visible and mp._switch_segs.size() == 2 and not mp._prev.visible and bool(mp._switch_segs[0].get_meta("hudv3_active", false)), "two merchants show the stall switcher, castle lit, no arrows (asrin 11 Dec)")
 	var contents: VBoxContainer = mp._contents
 	var _hdr_i := -1
 	var _run_i := -1
@@ -49,7 +50,7 @@ func run(g, t) -> void:
 	t.check(hud.panel_collapsed, "pressing Merchant again on the castle closes the panel")
 	ms.traveling.erase("al_test")
 	hud.open_merchant("castle")
-	t.check((not mp._prev.visible or (mp._prev.disabled and mp._next.disabled)) and mp.merchant_ids() == ["castle"], "a single merchant disables/hides selector arrows")
+	t.check((not mp._prev.visible or (mp._prev.disabled and mp._next.disabled)) and not mp._switch_row.visible and mp.merchant_ids() == ["castle"], "a single merchant hides the stall switcher and arrows")
 
 	t.context = "al/packs"
 	t.check(mp.pack_cards().is_empty(), "castle merchant shows no packs (AV5)")

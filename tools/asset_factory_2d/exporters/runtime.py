@@ -80,6 +80,14 @@ def selections(service):
     yield Selection("hudv3.speed_track", margins=(12, 10, 12, 10))
     for state in ("default", "hover", "pressed", "active"):
         yield Selection("hudv3.speed_seg", state, state, margins=(8, 8, 8, 8))
+    # Loot reveal (Claude, 11 Dec, duet polish round 7, asrin: a clean glow, no rays): the rarity glow behind the chest
+    # (320), behind each card (240) and on a merchant chest tile (96), and the rarity edge on a face-down 98x134 card. 1:1, never scaled.
+    for rarity in ("common", "uncommon", "rare", "epic", "legendary"):
+        src = "default" if rarity == "common" else rarity
+        yield Selection("hudv3.loot_glow", rarity, src, {"d": 320})
+        yield Selection("hudv3.loot_glow", "card_" + rarity, src, {"d": 240})
+        yield Selection("hudv3.loot_glow", "tile_" + rarity, src, {"d": 96})
+        yield Selection("hudv3.card_tell", rarity, src)
     for name in ("medallion_level", "medallion_wave", "medallion_castle"):
         yield Selection(f"hudv3.{name}")
     for state in ("default", "boss"):

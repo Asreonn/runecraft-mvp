@@ -102,8 +102,8 @@ static func segment_track_size(count: int) -> Vector2:
 	return Vector2(SEG_PAD * 2.0 + count * SEG_W + maxi(0, count - 1) * SEG_GAP, SEG_H + SEG_PAD * 2.0)
 
 
-static func segment(index: int, text: String) -> Button:
-	var b := key(Rect2(SEG_PAD + index * (SEG_W + SEG_GAP), SEG_PAD, SEG_W, SEG_H), text)
+static func segment(index: int, text: String, icon_name := "") -> Button:
+	var b := key(Rect2(SEG_PAD + index * (SEG_W + SEG_GAP), SEG_PAD, SEG_W, SEG_H), text, icon_name)
 	b.set_meta("hudv3_seg", true)
 	b.add_theme_font_size_override("font_size", 17)
 	set_active(b, false)

@@ -18,6 +18,7 @@ const T := preload("res://ui/i18n.gd")
 const Keywords := preload("res://ui/keyword_text.gd")
 const GraphDraw := preload("res://ui/craft_graph_draw.gd")
 const Layout := preload("res://ui/craft_graph_layout.gd")
+const Tokens := preload("res://ui/tokens.gd")
 const GraftRing := preload("res://ui/graft_ring.gd")
 const RuneModes := preload("res://scripts/rune_modes.gd")
 
@@ -26,6 +27,12 @@ const HOST_S := 70.0   # 30 Nov: smaller centre rune (= craft_graph_layout host_
 const AB := 46.0
 const AB_LOCKED := 42.0
 const SLOT_R := 118.0
+## Graft arcs (asrin 11 Dec, duet polish round 7): the runes grafted onto each ability read as arcs on a band outside
+## the outermost ring, their own grafts on a thinner band outside that. The layout keeps ARC_BAND px free on every side.
+const ARC_BAND := 24.0
+const ARC_GAP := 7.0
+const ARC_W1 := 8.0
+const ARC_W2 := 5.0
 # Single inset diamond in the Penpot G1 bead export.
 const COLLAR_BEAD_REGION := Rect2(78, 32, 20, 20)
 
@@ -469,7 +476,8 @@ func _layout() -> void:
 	# Compute authoritative hybrid radial-tree layout from actual recipe tree
 	if graph_tree.is_empty():
 		graph_tree = Layout.extract_tree(game, _graph_base(), game.craft.pending)
-	graph_layout = Layout.compute_layout(graph_tree, Vector2(w, arena_h), false)
+	graph_layout = Layout.compute_layout(graph_tree, Vector2(w - ARC_BAND * 2.0, arena_h - ARC_BAND * 2.0), false)
+	_shift_layout(graph_layout, Vector2(ARC_BAND, ARC_BAND))
 	CIRCLE_C = graph_layout.center
 	slot_r = float(graph_layout.slot_r)
 
@@ -737,6 +745,87 @@ func _draw_elliptic_arc(c: Vector2, rad: float, xa: float, a0: float, a1: float,
 	draw_polyline(pts, Color(col, 0.50), 1.8, true)
 
 
+## Moves every position of a layout computed in a smaller box (the arc band margin) into table coordinates.
+static func _shift_layout(lay: Dictionary, off: Vector2) -> void:
+	lay["center"] = (lay["center"] as Vector2) + off
+	for rs in lay.get("root_slots", []):
+		rs["center"] = (rs["center"] as Vector2) + off
+	for nd in lay.get("nodes", []):
+		nd["center"] = (nd["center"] as Vector2) + off
+		if nd.has("parent_center"):
+			nd["parent_center"] = (nd["parent_center"] as Vector2) + off
+	for e in lay.get("edges", []):
+		e["from"] = (e["from"] as Vector2) + off
+		e["to"] = (e["to"] as Vector2) + off
+		e["ctrl"] = (e["ctrl"] as Vector2) + off
+	for a in lay.get("arcs", []):
+		a["center"] = (a["center"] as Vector2) + off
+	if lay.has("content_rect"):
+		var cr: Rect2 = lay["content_rect"]
+		lay["content_rect"] = Rect2(cr.position + off, cr.size)
+
+
+## Radius of the outermost ring: the circle art, the ability collars and every satellite socket.
+func _outer_ring_r() -> float:
+	var aspect := maxf(0.01, float(graph_layout.get("x_aspect", 1.0)))
+	var r := slot_r + 10.0
+	for rs in graph_layout.get("root_slots", []):
+		var d: Vector2 = (rs.center as Vector2) - CIRCLE_C
+		r = maxf(r, Vector2(d.x / aspect, d.y).length() + float(rs.collar_r))
+	for nd in graph_layout.get("nodes", []):
+		var d2: Vector2 = (nd.center as Vector2) - CIRCLE_C
+		r = maxf(r, Vector2(d2.x / aspect, d2.y).length() + float(nd.r))
+	return r
+
+
+func _draw_graft_arcs() -> void:
+	if game.craft.base == null:
+		return
+	var aspect := float(graph_layout.get("x_aspect", 1.0))
+	var r1 := _outer_ring_r() + ARC_GAP + ARC_W1 * 0.5
+	var r2 := r1 + ARC_W1 * 0.5 + 3.0 + ARC_W2 * 0.5
+	for rs in graph_layout.get("root_slots", []):
+		if bool(rs.locked) or not rs.has("sector"):
+			continue
+		var sec: Vector2 = rs.sector
+		var primary = rs.get("primary")
+		if primary == null:
+			_band_arc(r1, aspect, sec.x, sec.y, ARC_W1, Color(), false)
+			continue
+		_band_arc(r1, aspect, sec.x, sec.y, ARC_W1, _rune_col_by_name(str(primary.rune)), true)
+		var kids: Array = primary.get("children", [])
+		var n := kids.size() + int(primary.get("open_slots", 0))
+		if n <= 0:
+			continue
+		var step := (sec.y - sec.x) / float(n)
+		var gap := minf(0.02, step * 0.15)
+		for j in n:
+			var b0 := sec.x + step * float(j) + (gap if j > 0 else 0.0)
+			var b1 := sec.x + step * float(j + 1) - (gap if j < n - 1 else 0.0)
+			if j < kids.size():
+				_band_arc(r2, aspect, b0, b1, ARC_W2, _rune_col_by_name(str(kids[j].rune)), true)
+			else:
+				_band_arc(r2, aspect, b0, b1, ARC_W2, Color(), false)
+
+
+## One arc of the graft band, drawn like the factory part hudv3.graft_arc: ink edge, body, a thin outer rim.
+func _band_arc(r: float, aspect: float, a0: float, a1: float, w: float, body: Color, filled: bool) -> void:
+	var steps := maxi(10, int(ceil(absf(a1 - a0) * r / 5.0)))
+	var mid := PackedVector2Array()
+	var rim := PackedVector2Array()
+	for k in steps + 1:
+		var a := lerpf(a0, a1, float(k) / float(steps))
+		var dir := Vector2(cos(a) * aspect, sin(a))
+		mid.append(CIRCLE_C + dir * r)
+		rim.append(CIRCLE_C + dir * (r + w * 0.5 - 0.9))
+	draw_polyline(mid, Tokens.color("color.ink.900"), w + 2.6, true)
+	draw_polyline(mid, body if filled else Tokens.color("color.night.800"), w, true)
+	if filled:
+		draw_polyline(rim, Color(Tokens.color("color.stone.50"), 0.55), 1.2, true)
+	else:
+		draw_polyline(rim, Color(Tokens.color("color.stone.700"), 0.7), 1.0, true)
+
+
 func _draw() -> void:
 	var empty: bool = game.craft.base == null
 	var radius := slot_r + 10.0
@@ -763,17 +852,8 @@ func _draw() -> void:
 			var col := Color("#4A4655") if a.locked else (_rune_col(a.slot.node) if a.slot.node != null else Color("#7FE3F0"))
 			draw_line(start, end, col, 2.4, true)
 
-	# 5. Decorative outer branch arcs (canonical orbital arc OR adaptive concentric sector arc)
-	for arc in graph_layout.get("arcs", []):
-		var col := _rune_col_by_name(str(arc.get("rune", "")))
-		if bool(arc.get("concentric", false)):
-			_draw_elliptic_arc(arc.center, float(arc.radius), float(arc.get("x_aspect", 1.0)), float(arc.a0), float(arc.a1), 7.0, 4.0, col)
-		else:
-			var a0 := float(arc.base_ang) - float(arc.arc_half)
-			var a1 := float(arc.base_ang) + float(arc.arc_half)
-			draw_arc(arc.center, float(arc.radius), a0, a1, 32, Color("#141520"), 9.0, true)
-			draw_arc(arc.center, float(arc.radius), a0, a1, 32, Color("#1B1D2A"), 5.0, true)
-			draw_arc(arc.center, float(arc.radius), a0, a1, 32, Color(col, 0.58), 2.0, true)
+	# 5. Graft arcs on the outer band (round 7; replaces the decorative orbit arcs in this compact view)
+	_draw_graft_arcs()
 
 	# 6. Smooth curved parent -> child connectors for ALL visible depths (2, 3, 4+)
 	for edge in graph_layout.get("edges", []):

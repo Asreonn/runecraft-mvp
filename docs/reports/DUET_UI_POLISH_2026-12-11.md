@@ -358,3 +358,30 @@ asrin found the chest rays old-fashioned and asked for a proper glow instead. Fo
 - **Craft circle** (`mock7_hud_craft.png`, `mock7_craft_drag.png`): the altar and its sockets are unchanged in layout; the altar is drawn at 368 px instead of 392 so the arcs fit inside the panel with more than 12 px to spare. Band 1 (r 194, 10 wide) holds one arc per socket, coloured by the grafted rune's family and dim when empty. Band 2 (r 207, 6 wide) splits each graft's arc into that rune's own graft sockets, coloured when filled. While dragging, the target socket and its arc light up. Still no recipe line. Uses `hudv3.graft_arc` at the smaller widths.
 - Still mocks only: `graft_arc`, `loot_glow` and `card_tell` are specs, not published, and no game code changed this round.
 - Scripts: `scripts/gen_v7.py`, `mocks7.py`, `chest7.py`, `merchant7.py`.
+
+## Round 8: wired into the game (asrin, 11 Dec 21:18)
+
+asrin asked to put the new UI into the game for real, with the layout changes, not only asset swaps. Godot cannot run here, so every change below is untested and needs a run on asrin's PC.
+
+### What changed in the game
+
+- **Craft table** (`ui/craft_table.gd`): the circle, sockets and satellites keep their places. The layout is now computed 24 px smaller on every side and shifted back, so a band stays free outside the outermost ring. Each unlocked ability socket gets an arc on that band (8 px wide, 7 px out from the outermost collar or satellite), in the grafted rune's colour, dim when empty. Outside it, a thinner band (5 px) splits the arc into that rune's own grafts, coloured when filled. These replace the old decorative orbit arcs in the compact view; the expanded view is unchanged. The status text stays hidden.
+- **Chest opening** (`ui/pack_stage.gd`): the glow under the chest, the glow behind each face-down card and the legendary halo now use the factory `hudv3.loot_glow` at 1:1 (320, 240 px). Every face-down card gets its rarity edge (`hudv3.card_tell`, 98x134) until it turns. The legendary light beam is gone; the screen wash and sparks stay.
+- **Merchant** (`ui/merchant_panel.gd`, `ui/hudv3_parts.gd`): a stall switcher sits under the awning, one joined control with a segment per open stall (castle, gem, hammer, crown or scales icon, stall name as tooltip), the current stall lit. The prev and next keys only come back with more than 7 stalls; `cycle()` still works. Chest tiles of uncommon rarity and up sit in a small glow of their rarity (`hudv3.loot_glow` tile, 96 px).
+- **Factory**: `hudv3.loot_glow` is now parametric (`d`), published at 320, 240 and 96 px per rarity; `hudv3.card_tell` is published. Manifest: 292 ids, 0 missing files.
+- **Tests**: `tests/test_v8.gd` expects the factory glow and no beam; `tests/test_hud_al.gd` expects the stall switcher instead of the arrows with two merchants.
+
+### Deviations and what is left
+
+- The graft arcs are drawn in `craft_table.gd` with `draw_polyline`, because their angles come from the live recipe tree. That breaks the "no one-off art in GDScript" rule in the same way the existing connectors and orbit arcs already did. The colours come from tokens and rune colours.
+- Not wired: hold-to-open ring, chest queue and pity meter (no game logic behind them), the round 5 altar art in place of `craft_circle.png` (needs sized exports), and the remaining old-look rune slots, cards and beads. These are the next pass.
+
+### To test on asrin's PC
+
+1. `bash tests/run.sh -- --only f2d`, then the full `bash tests/run.sh` (craft geometry, v8 ritual, hud_al merchant).
+2. `bash tools/import_check.sh` for the two new texture folders.
+3. In game: craft table with 0, 1 and several grafts, and with locked sockets; arcs must stay inside the panel and not touch the satellites.
+4. Open a chest with a legendary inside: glow under the chest, edges on the face-down cards, no beam.
+5. Merchant with 1, 2 and 3+ traveling stalls: switcher shows and lights the right stall; with 1 stall it is hidden.
+
+Checks here: factory unit tests 92 run, the same 8 baseline errors; `tools/verify_layout.py` the same 8 baseline errors.
